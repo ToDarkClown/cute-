@@ -158,16 +158,23 @@ def build_look(stage, path, actor, name, windup):
         atlas_id = f"sheet_{clip_index}"
         atlases.append(f'[ext_resource type="Texture2D" path="res://{resource_path}" id="{atlas_id}"]')
         frame_entries = []
-        for i, frame in enumerate(frames_for(master.copy(), actor, clip, count)):
+        # Both moth looks use independent wing plates for movement only.
+        flight = actor == "frost_moth" and clip == "move"
+        samples = [None] * count if flight else frames_for(master.copy(), actor, clip, count)
+        for i, frame in enumerate(samples):
             x, y = i % COLUMNS * SIZE, i // COLUMNS * SIZE
-            sheet.paste(frame, (x, y))
+            if not flight:
+                sheet.paste(frame, (x, y))
             slice_id = f"{clip}_{i}"
             slices.append(f'[sub_resource type="AtlasTexture" id="{slice_id}"]\n'
                           f'atlas = ExtResource("{atlas_id}")\nregion = Rect2({x}, {y}, {SIZE}, {SIZE})\nfilter_clip = true')
             frame_entries.append(f'{{"duration": 1.0, "texture": SubResource("{slice_id}")}}')
         target = stage / resource_path
         target.parent.mkdir(parents=True, exist_ok=True)
-        sheet.save(target)
+        if flight:
+            target.write_bytes((stage / "moth_flight" / target.name).read_bytes())
+        else:
+            sheet.save(target)
         rows.append({"id": alias, "target": "res://" + resource_path, "canvas": list(sheet.size), "sha256": digest(target)})
         loop = clip in ("idle", "move")
         metadata.append({"name": clip, "source_alias": alias, "frames": count, "fps": FPS,
@@ -193,6 +200,7 @@ def main():
     monster_sheet, hat_sheet = (SOURCES / name for name in ("monster_masters.png", "thrower_hats_masters.png"))
     monsters = forge_cells(args.forge_scripts, monster_sheet, stage / "forge_monsters", 4, 2)
     hats = forge_cells(args.forge_scripts, hat_sheet, stage / "forge_hats", 2, 2)
+    subprocess.run(["node", str(ROOT / "tools/animate_frost_moth.cjs"), str(stage / "moth_flight")], check=True)
     config = json.loads((ROOT / "game/data/s5_battle_support.json").read_text(encoding="utf-8"))
     config.update(frames={}, poses={}, visuals={})
     images, resources = [], []

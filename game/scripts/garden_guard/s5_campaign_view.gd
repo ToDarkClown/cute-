@@ -74,7 +74,10 @@ func show_chapter(index: int, focus_name: String = "") -> void:
 	next.name = "CampaignNext"
 	next.disabled = chapter == chapters.size() - 1
 	app.s4_menu.menu_button(actions, "地图编辑器", func():app.open_editor(levels[0].id)).disabled = levels.is_empty()
-	app.s4_menu.menu_button(actions, "重玩本关", app.retry_current_mission)
+	var replay: Button = app.s4_menu.menu_button(actions, "重玩本关",
+		app.confirm_restart.bind(show_chapter.bind(chapter, "CampaignRestart")))
+	replay.name = "CampaignRestart"
+	replay.tooltip_text = "重新开始当前守护的关卡，操作前会再次确认"
 	app.s4_menu.menu_button(actions, "高级出征", func():app.s4_menu.mission(m.state.battle.level))
 	app.s4_menu.menu_button(actions, "返回战场", app.close_modal)
 	if not focus_name.is_empty():
@@ -156,7 +159,10 @@ func _level_card(grid: GridContainer, id: String, terminal: bool) -> void:
 	var pre := str(level.get("unlock_after", ""))
 	var gate := "先通关 " + Expectations.level_label(m, pre) if pre in m.campaign.positions else "尚未解锁"
 	var lanes: int = level.recipe.variants[0].paths.size()
+	var pending: bool = id == m.state.battle.get("level") and m.defeat_pending()
 	var condition := "已通关，可重玩" if won else "点选进入布阵" if available else gate
+	if pending:
+		condition = "回到失败复盘，选择重打或结束本局"
 	card.tooltip_text = "%s\n%d个入口 · %d波 · 初粮%d · 最多%d人\n%s" % [level.name, lanes, level.waves.size(), level.initial_food, level.team_cap, condition]
 	var note := Discovery.public_note(str(level.get("note", "")))
 	if not note.is_empty():
@@ -186,7 +192,7 @@ func _level_card(grid: GridContainer, id: String, terminal: bool) -> void:
 	if not available:
 		thumb.modulate.a = .55
 	var goal: String = {"survive":"守仓","harvest":"收获","escort":"护送","dual":"双筐"}.get(level.goal, "守护")
-	var state_text := "已通关" if won else "布阵" if available else "锁定"
+	var state_text := "待复盘" if pending else "已通关" if won else "布阵" if available else "锁定"
 	var info: Label = app.label(card, "%s · %d路 / %d波 · %s" % [state_text, lanes, level.waves.size(), goal], Vector2(11, 134), 13)
 	info.size = Vector2(181, 25)
 	info.add_theme_color_override("font_color", Kit.INK_SOFT)
@@ -204,7 +210,7 @@ func _level_card(grid: GridContainer, id: String, terminal: bool) -> void:
 		stamp.position = Vector2(9, 134)
 		stamp.add_theme_stylebox_override("panel", Kit.paper(Color("e1efd8") if won else Color("ffe0ab"), Color("c89859"), 7, 1))
 		card.add_child(stamp)
-		_caption(stamp, " 章末·%s " % ("已过" if won else state_text), 12, Color("5c4625"), true)
+		_caption(stamp, " 章末·%s " % ("待选" if pending else "已过" if won else state_text), 12, Color("5c4625"), true)
 		info.position.x = 90
 		info.size.x = 108
 		info.text = "%d路/%d波 · %s" % [lanes, level.waves.size(), goal]
@@ -493,23 +499,22 @@ func enter(id: String, return_to: Callable = Callable()) -> void:
 	var b=app.model.state.battle
 	var level: Dictionary = app.model.level(id)
 	app.main_view.warm_scene_art(level.get("map", "M01"), true, id)
+	# Choosing this level again resumes the decision, never discards its checkpoint.
+	if b.get("level") == id and app.model.defeat_pending():
+		app.show_result()
+		return
 	if b.get("level")==id and b.phase not in ["victory","defeat"]:
 		var current: Dictionary=app.model.level()
 		if app.model.campaign.is_campaign(id) and (current.get("recipe", {}) != level.get("recipe", {})
 				or current.get("content_revision", 1) != level.get("content_revision", 1)):
-			app.confirm("当前守护使用旧关卡版本。结束这场守护，按新版关卡重新布阵？", app.new_mission.bind(false, id), return_to)
+			app.confirm_campaign_change("按新版关卡重新布阵？", app.new_mission.bind(false, id), return_to, "当前守护使用旧关卡版本。")
 		else:app.close_modal()
 		return
 	var begin := func():
-		var spent_supply: bool = b.get("assist_used", false)
-		var prepared: bool = b.phase=="prep" and (b.get("started",false) or not b.guardians.is_empty()
-			or spent_supply or not b.get("facilities", []).is_empty() or b.get("harvest_count", 0)>0
-			or not b.get("goal", {}).get("shipped", {}).is_empty())
-		if b.phase in ["battle","reward","goal"] or prepared:
-			var message := "当前未完成的守护会结束。" + ("已用补给不退还。" if spent_supply else "") + "进入新关卡布阵？"
-			app.confirm(message, app.new_mission.bind(false, id), return_to)
+		if app.campaign_change_needs_confirmation():
+			app.confirm_campaign_change("进入新关卡布阵？", app.new_mission.bind(false, id), return_to)
 		else:
-			app.new_mission(false,id)
+			app.new_mission(false, id)
 	if level.goal != "survive" or MechanismUI.active(level.get("mechanics", {})):
 		show_mechanics(level, begin, "进入布阵", true, return_to)
 	else:

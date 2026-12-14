@@ -144,24 +144,30 @@ func test_boss() -> void:
 	check(resumed_b.phase == "defeat" and resumed_b.goal.result == "boss_escaped", "逃逸结果不可误判胜利")
 
 func test_order_defeat_quote() -> void:
-	# Quote from an existing formal replay price to exercise the future
-	# settlement path independently of the sample's no-wallet restriction.
-	var model := preview("G099")
+	# Use a formal run so the sample-mode restriction cannot hide a payout.
+	var model := Model.new()
+	profile_for(model, "G099")
+	check(model.start_mission(false, "G099"), "从正式关检查交货败局")
+	var balance: int = model.state.profile.coins
+	var ledger: Dictionary = model.state.profile.economy.duplicate(true)
 	var b: Dictionary = model.state.battle
 	var waves: Array = model.level().waves
 	b.grown_waves = range(waves.size())
 	for wave in waves:
 		for spawn in wave.spawns:
 			b.kills += 3 if spawn.enemy == "sprout_slime" else 1
-	var legacy: int = model.defeat_quote(b)
+	b.phase = "defeat"
+	var ordinary: int = model.defeat_quote(b)
 	b.mechanics = {"orders": {"daikon": 2}}
 	b.goal.shipped = {}
 	var missed: int = model.defeat_quote(b)
 	b.goal.shipped.daikon = 1
 	var partial: int = model.defeat_quote(b)
 	b.goal.shipped.daikon = 2
-	check(missed > 0 and missed < partial and partial < legacy, "欠单限制波次计分，保留有效击杀补偿")
-	check(model.defeat_quote(b) == legacy, "完成交货仍不能超过同一正式战败上限")
+	check(ordinary == 0 and missed == 0 and partial == 0 and model.defeat_quote(b) == 0,
+		"有击杀和过波时，普通、欠单、交部分和已交齐的败局都不计金币")
+	check(not model.settle_defeat() and not b.has("defeat_reward") and model.state.profile.coins == balance
+		and model.state.profile.economy == ledger, "交货进度不触发战败补偿或流水")
 
 func test_individual_rules() -> void:
 	var model := preview("S7M08")

@@ -137,7 +137,7 @@ func wave_details() -> void:
 	var queue: Array=m.wave_queue()
 	if queue.is_empty():return
 	var boss_config: Dictionary = m.state.battle.get("mechanics", {}).get("boss", {})
-	var boss: Dictionary = MechanismUI.Mechanics.boss_spec(boss_config)
+	var boss: Dictionary = MechanismUI.Mechanics.boss_spec(boss_config, m.Balance.regional_boss_block_mode(m.state.battle), m.state.battle.level)
 	var lane_count: int=m.map_data().paths.size()
 	var lanes: Array[Dictionary]=[]
 	for i in range(lane_count):lanes.append({})
@@ -179,7 +179,7 @@ func wave_details() -> void:
 		for group in lanes[lane].values():
 			var enemy: Dictionary=m.definition(group.enemy,false).duplicate(true)
 			if group.boss:
-				info_card(section, boss.name, "生命 %d\n%s" % [boss_config.hp, boss.description], app.art.portrait(enemy.actor), Color("f7e7cc"))
+				info_card(section, boss.name, "生命 %d\n%s" % [boss.get("hp", boss_config.hp), boss.description], app.art.portrait(enemy.actor), Color("f7e7cc"))
 				continue
 			enemy.armor=int(enemy.get("armor",0))+group.armor_bonus
 			if group.throw_armor>0:enemy.physical_resist_pct+=group.throw_armor

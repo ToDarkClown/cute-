@@ -60,12 +60,17 @@ func spawn(s: Dictionary) -> void:
 			Mechanics.record(b, {"kind": "ambush_spawn", "enemy": e.actor, "lane": e.lane, "progress": s.ambush_progress})
 	if s.get("boss", false):
 		var config: Dictionary = b.mechanics.boss
-		var spec := Mechanics.boss_spec(config)
-		e.hp = config.hp
-		e.max_hp = config.hp
+		var mode := Balance.regional_boss_block_mode(b)
+		var spec := Mechanics.boss_spec(config, mode, b.level)
+		e.hp = spec.get("hp", config.hp)
+		e.max_hp = e.hp
 		e.charge_spent = true
 		e.boss = {"id": config.id, "skill": spec.skill, "phase": 1, "ready": b.tick + spec.get("first_ready", 32),
 			"warning_until": -1, "active_until": -1, "summoned": 0}
+		if mode == "breakthrough":
+			e.boss.break_ready = false
+			e.boss.piercing = false
+			e.boss.passed_pads = []
 		Mechanics.record(b, {"kind": "boss_enter", "boss": config.id, "hp": e.hp})
 	if e.actor in Balance.SUPPORT_ENEMIES:
 		e.cast_ready=b.tick+12
@@ -83,7 +88,7 @@ func speed(e: Dictionary) -> float:
 	var haste:=1.22 if e.get("move_up_until",0)>m.state.battle.tick else 1.0
 	var boss: Dictionary = e.get("boss", {})
 	if boss.get("skill") == "charge" and boss.active_until > m.state.battle.tick:
-		var spec := Mechanics.boss_spec(m.state.battle.mechanics.boss)
+		var spec := Mechanics.boss_spec(m.state.battle.mechanics.boss, Balance.regional_boss_block_mode(m.state.battle), m.state.battle.level)
 		return d.speed * spec.speed * (1.0 - e.get("slow", 0.0)) * haste
 	return (d.get("charge_speed",d.speed) if e.charged else d.speed)*(1.0-e.get("slow",0.0))*haste
 
@@ -154,14 +159,21 @@ func tick() -> void:
 			e.collision_pending = 0
 			e.erase("boss_impact_pending")
 			# One collision, not an additional melee strike on a later charge.
-			if e.has("boss") and Balance.regional_boss_block_mode(b) == "charge":
-				continue
+			if e.has("boss"):
+				var mode := Balance.regional_boss_block_mode(b)
+				if mode == "breakthrough":
+					e.cooldown = m.definition(e.actor, false).interval_ticks
+					if e.boss.piercing:
+						e.target = -1
+						e.last_blocker = -1
+				if mode in ["charge", "breakthrough"]:
+					continue
 		if e.cooldown==0:
 			var d=m.definition(e.actor,false)
 			e.cooldown=d.interval_ticks
 			var amount := ceili(d.damage * (1.2 if e.elite else 1.0))
 			if e.has("boss"):
-				amount += Mechanics.boss_spec(mechanics.boss).get("attack_bonus", [0, 0])[e.boss.phase - 1]
+				amount += Mechanics.boss_spec(mechanics.boss, Balance.regional_boss_block_mode(b), b.level).get("attack_bonus", [0, 0])[e.boss.phase - 1]
 			attacks.append(action(e.id, e.target, amount, e.actor, "enemy"))
 			m.pose(e, "attack", 12)
 	settle_heals(heals)
@@ -258,7 +270,7 @@ func cart_engaged(enemy: Dictionary, cart: Dictionary, tick_index: int) -> bool:
 		and enemy.control_until <= tick_index and not cart.arrived and absf(enemy.distance - cart.distance) <= CART_REACH
 
 func tick_bosses(b: Dictionary, attacks: Array) -> void:
-	var spec := Mechanics.boss_spec(b.mechanics.boss)
+	var spec := Mechanics.boss_spec(b.mechanics.boss, Balance.regional_boss_block_mode(b), b.level)
 	for enemy in b.enemies.duplicate():
 		if not enemy.has("boss") or enemy.hp <= 0:
 			continue
@@ -273,28 +285,40 @@ func tick_bosses(b: Dictionary, attacks: Array) -> void:
 				state.ready = b.tick + 85
 				notice(b, "冲锋已被打断", {"kind": "boss_interrupt", "boss": state.id})
 			continue
+		var pressure := Mechanics.pressure_skill(state, spec)
+		if not pressure.is_empty() and (enemy.target < 0 or charge_disabled(enemy, b.tick)):
+			# This is a contact-only windup, not a new batch of reinforcements.
+			if state.warning_until >= 0:
+				state.warning_until = -1
+				state.ready = b.tick + spec.interval - (spec.get("phase_interval_cut", 30) if state.get("skill_phase", state.phase) == 2 else 0)
+				if charge_disabled(enemy, b.tick):
+					notice(b, pressure + "已被打断", {"kind": "boss_interrupt", "boss": state.id})
+			continue
 		if state.warning_until >= 0:
 			if state.warning_until <= b.tick:
 				cast_boss(b, enemy, spec, attacks)
 			continue
-		if b.tick < state.ready or b.tick < state.active_until or state.summoned >= spec.get("budget", 100):
+		if b.tick < state.ready or b.tick < state.active_until or (pressure.is_empty() and state.summoned >= spec.get("budget", 100)):
 			continue
 		state.warning_until = b.tick + spec.windup
 		if b.mechanics.boss.has("tactics_revision"):
 			state.skill_phase = state.phase
 		var telegraph: String = {"shell": "即将张壳", "charge": "准备冲锋", "summon": "正在召集支援"}[state.skill]
-		if state.phase == 2 and spec.has("shell_burst"):
+		if not pressure.is_empty():
+			telegraph = "准备" + pressure
+		elif state.phase == 2 and spec.has("shell_burst"):
 			telegraph = "蓄力术式反击"
 		elif state.phase == 2 and spec.has("frost_ticks"):
 			telegraph = "准备霜冻冲锋"
-		notice(b, spec.name + " · " + telegraph, {"kind": "boss_warning", "boss": state.id, "skill": state.skill})
+		notice(b, spec.name + " · " + telegraph, {"kind": "boss_warning", "boss": state.id, "skill": state.skill if pressure.is_empty() else "press"})
 
 func cast_boss(b: Dictionary, enemy: Dictionary, spec: Dictionary, attacks: Array) -> void:
 	var state: Dictionary = enemy.boss
 	var phase: int = state.get("skill_phase", state.phase)
 	state.warning_until = -1
 	state.ready = b.tick + spec.interval - (spec.get("phase_interval_cut", 30) if phase == 2 and state.skill != "shell" else 0)
-	Mechanics.record(b, {"kind": "boss_cast", "boss": state.id, "skill": state.skill, "phase": phase})
+	var pressure := Mechanics.pressure_skill(state, spec)
+	Mechanics.record(b, {"kind": "boss_cast", "boss": state.id, "skill": state.skill if pressure.is_empty() else "press", "phase": phase})
 	match state.skill:
 		"shell":
 			state.active_until = b.tick + spec.exposure[phase - 1]
@@ -310,8 +334,9 @@ func cast_boss(b: Dictionary, enemy: Dictionary, spec: Dictionary, attacks: Arra
 			state.active_until = b.tick + spec.duration
 			# A guard already in reach can intercept at the start point, before
 			# the first step. The normal post-movement pass catches new entries.
-			if Balance.regional_boss_block_mode(b) == "charge":
+			if Balance.regional_boss_block_mode(b) in ["charge", "breakthrough"]:
 				block_enemies()
+			return
 		"summon":
 			var batch: Array = spec.batches[phase - 1]
 			var spaced: bool = m.level().get("formation_revision", 0) == 1
@@ -324,10 +349,23 @@ func cast_boss(b: Dictionary, enemy: Dictionary, spec: Dictionary, attacks: Arra
 				if observation != null:
 					b.enemies.back().summoned_by = enemy.id
 				Mechanics.record(b, {"kind": "boss_summon", "boss": state.id, "enemy": batch[i], "count": state.summoned})
-				if b.level in ["G150","G300"]:
+				if b.level in ["G150","G300"] or (b.level == "G266" and state.has("break_ready")):
 					# Transient presentation only. The original position is sampled before movement.
 					m.events.append({"kind":"s7_regional_reinforcement","boss":state.id,
 						"enemy":batch[i],"origin":m.enemy_position(enemy),"at":m.enemy_position({"lane":enemy.lane,"distance":distance})})
+	# Occupation was resolved before the release, not at warning time.
+	# A counter and a summon batch are each one cast, not one hit per target.
+	if not state.has("break_ready") or enemy.target < 0 or charge_disabled(enemy, b.tick):
+		return
+	var breaks: bool = state.break_ready
+	state.break_ready = not breaks
+	Mechanics.record(b, {"kind": "boss_breakthrough" if breaks else "boss_intercepted", "boss": state.id, "guard": enemy.target})
+	if breaks:
+		# No speed bonus and no invulnerability window. Walk out of this
+		# contact only. A new, separate guard is eligible immediately.
+		mark_contact_pads(enemy, b.guardians)
+		enemy.target = -1
+		enemy.last_blocker = -1
 
 func action(from: int,to: int,raw: int,actor: String,kind: String = "normal",damage_type: String = "physical",penetration: int = 0) -> Dictionary:
 	return {"from":from,"to":to,"amount":raw,"actor":actor,"kind":kind,"damage_type":damage_type,"penetration":penetration}
@@ -451,19 +489,60 @@ func process_followups(attacks: Array) -> void:
 				targets.sort_custom(func(a,c):return pos(a).distance_to(point)<pos(c).distance_to(point) if pos(a).distance_to(point)!=pos(c).distance_to(point) else a.id<c.id)
 				for e in targets.slice(0,3):attacks.append(action(followup.source,e.id,4,"mushroom","chain"))
 
+# A breakthrough spends only the remaining charge time, never a teleport.
+# Remember crossed positions, not unit IDs: swapping a guard in place must
+# not recapture the boss while it is still crossing the same coverage disc.
+func update_passed_pads(enemy: Dictionary, blockers: Array) -> void:
+	var state: Dictionary = enemy.boss
+	if state.passed_pads.is_empty() and not state.piercing:
+		return
+	var point: Vector2 = pos(enemy)
+	if not state.passed_pads.is_empty():
+		var radius: float = m.stats("bigmouth").radius
+		for i in range(state.passed_pads.size()-1, -1, -1):
+			var crossing: Array = state.passed_pads[i]
+			# Pushback past the entrance is not a forward exit. A later
+			# approach still has to cross this disc before it can re-lock.
+			if enemy.distance > crossing[1] and point.distance_to(m.pad_position(crossing[0])) > radius:
+				state.passed_pads.remove_at(i)
+	if state.piercing and (m.state.battle.level == "G100" or enemy.collision_pending > 0):
+		mark_contact_pads(enemy, blockers)
+
+func mark_contact_pads(enemy: Dictionary, blockers: Array) -> void:
+	var point := pos(enemy)
+	for guard in blockers:
+		if guard.hp > 0 and guard.actor == "bigmouth" and not crossed_pad(enemy.boss, guard.pad) and point.distance_to(pad(guard)) <= values(guard).radius:
+			enemy.boss.passed_pads.append([guard.pad, enemy.distance])
+
+func crossed_pad(state: Dictionary, index: int) -> bool:
+	for crossing in state.passed_pads:
+		if crossing[0] == index:
+			return true
+	return false
+
 func block_enemies() -> void:
 	if not m.is_balance_v2():super.block_enemies();return
 	var b=m.state.battle;var occupied={};var order=b.enemies.filter(func(e):return e.hp>0)
 	var single := Balance.single_block(m)
+	var mode := Balance.regional_boss_block_mode(b)
+	var blockers: Array = b.guardians.filter(func(guard): return guard.hp > 0 and guard.actor == "bigmouth")
 	if b.balance_snapshot.has("regional_boss_block_revision"):
-		var mode := Balance.regional_boss_block_mode(b)
-		if mode == "pass" or mode == "charge":
+		if mode in ["pass", "charge", "breakthrough"]:
 			# Filter only the paired boss, before old-target reservations and
 			# ETA ordering. Reinforcements and ordinary rollers remain eligible.
 			for i in order.size():
 				var enemy: Dictionary = order[i]
 				if not enemy.has("boss") or enemy.boss.id != b.mechanics.boss.id:
 					continue
+				if mode == "breakthrough":
+					if enemy.boss.active_until <= b.tick or charge_disabled(enemy, b.tick):
+						enemy.boss.piercing = false
+					update_passed_pads(enemy, blockers)
+					if enemy.boss.piercing and (b.level == "G100" or enemy.collision_pending > 0):
+						# Keep a pending victim solely for this tick's hit. The
+						# ordinary movement pass skips its hold while piercing.
+						order.remove_at(i)
+					break
 				# The pre-move pass can end an active charge. Reserve that guard
 				# through this tick's damage settlement, never through the next.
 				var settling: bool = enemy.target >= 0 and enemy.collision_pending > 0
@@ -483,7 +562,6 @@ func block_enemies() -> void:
 			var x: float = arrival[a.id]
 			var y: float = arrival[c.id]
 			return x<y if x!=y else a.id<c.id)
-	var blockers: Array = b.guardians.filter(func(guard): return guard.hp > 0 and guard.actor == "bigmouth")
 	var reservations := {}
 	if single:
 		for e in order:
@@ -504,6 +582,8 @@ func block_enemies() -> void:
 			var candidates=[]
 			var point := pos(e)
 			for g in blockers:
+				if mode == "breakthrough" and e.has("boss") and crossed_pad(e.boss, g.pad):
+					continue
 				var d=values(g);var distance=point.distance_to(pad(g))
 				if occupied.get(g.id,0)<d.block and distance<=d.radius:candidates.append({"g":g,"distance":distance})
 			candidates.sort_custom(func(a,c):return a.distance<c.distance if a.distance!=c.distance else a.g.id<c.g.id)
@@ -513,14 +593,25 @@ func block_enemies() -> void:
 			if not e.first_contact:e.cooldown=maxi(e.cooldown,m.definition(e.actor,false).interval_ticks);e.first_contact=true
 			if e.charged and not e.impact_done:e.collision_pending=6;e.impact_done=true
 			var boss: Dictionary = e.get("boss", {})
-			if boss.get("skill") == "charge" and boss.active_until > b.tick and (not single or not charge_disabled(e, b.tick)):
-				var spec := Mechanics.boss_spec(b.mechanics.boss)
+			if boss.get("piercing", false) and b.level != "G100":
+				# The longer G156/G250 runs can reach another line. They may be
+				# stopped there, but never deal a second hit on this cast.
+				boss.piercing = false
+				boss.active_until = -1
+			elif boss.get("skill") == "charge" and boss.active_until > b.tick and (not single or not charge_disabled(e, b.tick)):
+				var spec := Mechanics.boss_spec(b.mechanics.boss, mode, b.level)
 				var phase: int = boss.get("skill_phase", boss.phase)
 				e.collision_pending = spec.damage + (spec.get("phase_impact_bonus", 0) if phase == 2 else 0)
-				if observation != null or spec.has("frost_ticks"):
+				if observation != null or spec.has("frost_ticks") or mode == "breakthrough":
 					e.boss_impact_pending = true
-				boss.active_until = -1
-				Mechanics.record(b, {"kind": "boss_intercepted", "boss": boss.id, "guard": e.target})
+				var breaks: bool = mode == "breakthrough" and boss.break_ready
+				if mode == "breakthrough":
+					boss.break_ready = not breaks
+					boss.piercing = breaks
+					update_passed_pads(e, blockers)
+				if not breaks:
+					boss.active_until = -1
+				Mechanics.record(b, {"kind": "boss_breakthrough" if breaks else "boss_intercepted", "boss": boss.id, "guard": e.target})
 			e.free_ticks=0;e.charged=false;e.charge_warning=0;e.charge_spent=true
 			if prior!=e.target:
 				m.events.append({"kind":"s5_block","from":e.target,"to":e.id})
@@ -594,7 +685,7 @@ func move_enemies() -> void:
 		if e.push_at==b.tick:
 			var pushed=minf(e.distance,e.push_distance);e.distance-=pushed;b.report.push_distance+=pushed;e.push_distance=0;e.push_at=-1
 			continue
-		if e.target!=-1 or e.control_until>b.tick or Balance.frozen(e,b.tick):continue
+		if (e.target != -1 and not e.get("boss", {}).get("piercing", false)) or e.control_until > b.tick or Balance.frozen(e,b.tick):continue
 		if e.pose in ["support_windup","support_cast","support_interrupt"]:continue
 		if e.actor==Balance.SHELL_THROWER and e.pose_until>b.tick and e.pose in ["windup","interrupt"]:continue
 		if e.get("boss", {}).get("skill") == "charge" and e.boss.warning_until >= 0:

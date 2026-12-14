@@ -618,6 +618,17 @@ func migrate_economy(old: Dictionary) -> Dictionary:
 	if migrated.is_empty():
 		blocked = true
 		error = "旧档余额超过安全换算范围，原文件已保留。"
+	# The boundary is optional. Validate a decoded battle with the same
+	# gameplay checks as a live save, only on load (not on every autosave).
+	# A stale/damaged boundary must not reject a healthy wallet or fall back
+	# to an older profile. Its absence simply leaves whole-level restart.
+	if not migrated.is_empty() and migrated.battle.has("wave_checkpoint"):
+		var notice: String = error
+		var candidate := migrated.duplicate()
+		candidate.battle = Model5.WaveCheckpoint.decode(validation_model, migrated.battle)
+		if candidate.battle.is_empty() or not valid_serial(candidate):
+			migrated.battle.erase("wave_checkpoint")
+		error = notice
 	return migrated
 
 func save(s: Dictionary) -> bool:

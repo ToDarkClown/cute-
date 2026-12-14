@@ -10,6 +10,7 @@ class NoTyping extends "res://scripts/garden_guard/s5_typing_input.gd":
 
 var assertions := 0
 var layouts := []
+var chip_metrics := []
 
 func check(ok: bool, reason: String) -> void:
 	assertions += 1
@@ -89,7 +90,7 @@ func run() -> void:
 		await frames(8)
 		await capture(spec[0])
 	check(app.boss_key.runner.is_empty() and app.typing_input.worker == null, "no live input bridge")
-	log_rows.append({"assertions": assertions, "layouts": layouts})
+	log_rows.append({"assertions": assertions, "layouts": layouts, "chip_metrics": chip_metrics})
 	write_report(report)
 
 func capture(label: String) -> void:
@@ -123,8 +124,63 @@ func capture(label: String) -> void:
 	if label.begins_with("16-"):
 		check(result.status_label == null, label + " no repeated status")
 	await super.capture(label)
+	if label.ends_with("-settled") or label.begins_with("2"):
+		await inspect_chip_ink(result, label)
+	if label in ["06-ball-normal-settled", "18-large-reduced-settled"] and OS.get_cmdline_user_args().has("--chip-scales"):
+		var window := result.get_window() as Window
+		var original := window.size
+		for pixels in [Vector2i(480, 400), Vector2i(960, 800)]:
+			window.size = pixels
+			await frames(8)
+			var sample := label + "-%d" % pixels.x
+			await super.capture(sample)
+			await inspect_chip_ink(result, sample)
+		window.size = original
+		await frames(4)
 	if popup:
 		await press_popup(result, label)
+
+# Compare only our own rendered viewport, with and without the real labels.
+# This checks glyph ink rather than a guessed font line-height or node bounds.
+func inspect_chip_ink(result: Control, sample: String) -> void:
+	var labels: Array[Label] = []
+	for child in result.get_children():
+		if child is Label and str(child.name).begins_with("ResultChip"):
+			labels.append(child)
+	var chips: Array = result.get("chips")
+	check(labels.size() == chips.size() and not labels.is_empty(), sample + " rendered chip labels")
+	if labels.is_empty() or labels.size() != chips.size(): return
+	var window := result.get_window()
+	var printed := window.get_texture().get_image()
+	var scale_px := Vector2(printed.get_size()) / window.get_visible_rect().size
+	var canvas := result.get_global_transform_with_canvas()
+	for item in labels: item.hide()
+	await RenderingServer.frame_post_draw
+	var blank := window.get_texture().get_image()
+	for item in labels: item.show()
+	if printed.get_size() != blank.get_size():
+		check(false, sample + " viewport size changed during measurement")
+		return
+	for i in labels.size():
+		var tag := sample + " " + labels[i].text
+		var logical: Rect2 = canvas * Rect2(chips[i].rect)
+		var frame := Rect2(logical.position * scale_px, logical.size * scale_px)
+		var bounds := Rect2i(frame.grow(3.0)).intersection(Rect2i(Vector2i.ZERO, printed.get_size()))
+		var left_top := bounds.end
+		var right_bottom := bounds.position
+		for y in range(bounds.position.y, bounds.end.y):
+			for x in range(bounds.position.x, bounds.end.x):
+				var delta := printed.get_pixel(x, y) - blank.get_pixel(x, y)
+				if maxf(absf(delta.r), maxf(absf(delta.g), absf(delta.b))) < .20: continue
+				left_top = left_top.min(Vector2i(x, y))
+				right_bottom = right_bottom.max(Vector2i(x + 1, y + 1))
+		var ink := Rect2(Vector2(left_top), Vector2(right_bottom - left_top))
+		var error_px := ink.get_center() - frame.get_center()
+		chip_metrics.append({"sample": sample, "text": labels[i].text,
+			"font_px": labels[i].get_theme_font_size("font_size"), "viewport": str(printed.get_size()),
+			"frame": str(frame), "ink": str(ink), "dx": error_px.x, "dy": error_px.y})
+		check(ink.has_area() and frame.encloses(ink), tag + " ink inside the badge: " + str(ink))
+		check(absf(error_px.x) <= 1.5 and absf(error_px.y) <= 1.5, tag + " ink center offset (px): " + str(error_px))
 
 ## 真实窗口处理鼠标移动和按放；不派发到其它应用，也不直调按钮回调。
 func press_popup(result: Variant, label: String) -> void:

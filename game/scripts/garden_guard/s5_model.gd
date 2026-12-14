@@ -2,6 +2,7 @@ extends "res://scripts/garden_guard/s4_frozen/s4_model.gd"
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Companion=preload("res://scripts/garden_guard/s5_companion.gd")
 const BossKey=preload("res://scripts/garden_guard/s5_boss_key.gd")
+const WaveCheckpoint = preload("res://scripts/garden_guard/s7_wave_checkpoint.gd")
 const S5Combat=preload("res://scripts/garden_guard/s5_combat_v2.gd")
 const TYPING_TONES := ["off", "keyboard", "paw", "bubble", "feather"]
 const TYPING_DESK_THEMES := ["wood", "cloud", "sport"]
@@ -51,7 +52,7 @@ var balance_stats_ranks: Dictionary = {}
 var wave_end_survivors: Variant = null
 var finishing_wave := false
 var terminal_payment_pending := false
-var allow_campaign_defeat_rewards := true
+var allow_campaign_defeat_rewards := false # Legacy harness switch; no longer enables a payout.
 var growth_context: Dictionary = {}
 var growth_values: Dictionary = {}
 var preview_growth_after := 0
@@ -507,6 +508,7 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	if terminal_payment_pending:
 		last_error = "请先保存本局结算"
 		return false
+	var close_failed_run := defeat_pending()
 	var previous=state.battle.duplicate(true)
 	var legacy_balance_retry: bool = retry and previous.get("level") == level_id \
 		and previous.get("balance_revision") == Balance.REVISION \
@@ -573,11 +575,17 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 		b.tactics_revision = int(previous.get("tactics_revision", 0)) if retry and previous.get("level") == level_id else 1
 		if b.tactics_revision == 1:
 			b.report.facility_events = []
-		if campaign.positions.has(level_id):b.defeat_policy = 1
 		var ranks: Dictionary = previous.get("growth_ranks", {}).duplicate() if legacy_balance_retry else Growth.battle_ranks(state.profile)
 		if not ranks.is_empty():
 			b.growth_ranks = ranks
 	starting_snapshot={}
+	if close_failed_run:
+		# Archive only once the destination has actually opened. On a refused
+		# entry, the previous attempt stays available for review or retry.
+		state.battle = previous
+		write_battle_report()
+		state.battle = b
+	_remember_wave_start()
 	return true
 
 func start_campaign_sample(id: String) -> bool:
@@ -1247,6 +1255,10 @@ func finish_wave() -> void:
 		b.goal.result="success"
 		settle()
 		archive_report()
+	else:
+		# Auto-growth, rebates, commands, final wound state and reward rolls
+		# are complete. No player choice or next-wave deployment has run.
+		_remember_wave_start()
 # A gate may also exist on a migrated profile that already had the right.
 # Only a positive pre-battle snapshot can suppress *new* enqueuing. Old pending IDs stay untouched.
 func growth_already_available(id: String, battle: Dictionary) -> bool:
@@ -1335,52 +1347,122 @@ func take_growth_notices(shown_ids: Array = []) -> String:
 	p.growth_notices = p.growth_notices.filter(func(id): return id not in read)
 	return pending.message if commit_economy(before) else ""
 
-func defeat_quote(battle: Dictionary) -> int:
-	if battle.kills <= 0:
+func _active_campaign(b: Dictionary) -> bool:
+	var id: String = b.get("level", "")
+	return b.get("ruleset") == "S5" and (campaign.positions.has(id) or id.begins_with("L")) \
+			and not b.get("growth_preview", false) and not b.get("editor_preview", false)
+
+
+func _remember_wave_start() -> void:
+	var b: Dictionary = state.battle
+	if _active_campaign(b) and b.phase in ["prep", "reward"] and b.wave < level().waves.size():
+		WaveCheckpoint.capture(self, b)
+
+
+func defeat_pending() -> bool:
+	var b: Dictionary = state.battle
+	return b.get("phase") == "defeat" and _active_campaign(b) and not b.get("report_saved", false) \
+			and not b.has("defeat_reward") and not b.has("coins_earned") and b.id not in state.profile.settled
+
+
+func retry_wave_number() -> int:
+	if terminal_payment_pending or not defeat_pending():
 		return 0
-	var stage := level()
-	var waves: Array = battle.get("balance_level", stage).waves
-	var total := 0
-	for wave in waves:
-		for spawn in wave.spawns:
-			total += 3 if spawn.enemy == "sprout_slime" else 1
-	var boss: Dictionary = battle.get("mechanics", {}).get("boss", {})
-	if not boss.is_empty():
-		total += Mechanics.boss_spec(boss).get("budget", 0)
-	var policy: Dictionary = Growth.config().defeat
-	var completed := clampf(float(battle.grown_waves.size()) / maxi(1, waves.size()), 0, 1)
-	var orders: Dictionary = battle.get("mechanics", {}).get("orders", {})
-	if not orders.is_empty():
-		var required := 0
-		var shipped := 0
-		for crop_id in orders:
-			required += int(orders[crop_id])
-			shipped += mini(int(orders[crop_id]), int(battle.goal.shipped.get(crop_id, 0)))
-		completed = minf(completed, float(shipped) / required)
-	var contribution := clampf(float(battle.kills) / maxi(1, total), 0, 1)
-	var progress := (completed * int(policy.completed_weight) + contribution * int(policy.kills_weight)) / 100.0
-	var replay: int = Economy.battle_quote(battle.level, false, stage.get("economy", {})).replay
-	return floori(replay * int(policy.payout_cap_pct) / 100.0 * progress)
+	var restored := WaveCheckpoint.decode(self, state.battle)
+	return int(restored.get("wave", -1)) + 1
+
+
+func can_retry_wave() -> bool:
+	return retry_wave_number() > 0
+
+
+func retry_wave() -> bool:
+	if terminal_payment_pending or not defeat_pending():
+		return false
+	var restored := WaveCheckpoint.decode(self, state.battle)
+	if restored.is_empty():
+		last_error = "本波没有可用的准备记录，请重新开始本关"
+		return false
+	# A second failure must see the same pre-choice boundary, not a fresh roll.
+	restored.wave_checkpoint = state.battle.wave_checkpoint.duplicate()
+	var original: Dictionary = state
+	state = original.duplicate()
+	state.battle = restored
+	return _commit_campaign_change(original, false)
+
+
+func finish_defeat() -> bool:
+	if terminal_payment_pending or not defeat_pending():
+		return false
+	var original: Dictionary = state
+	state = original.duplicate(true)
+	write_battle_report()
+	return _commit_campaign_change(original, true)
+
+
+func restart_campaign() -> bool:
+	var b: Dictionary = state.battle
+	if b.is_empty() or not b.has("level"):
+		return false
+	if not _active_campaign(b):
+		# Keep the original whole-level retry for legacy, editor and workbench
+		# runs. They do not acquire campaign wave retries or paid outcomes.
+		return _replace_campaign(b.level, false, b.get("modifier", ""), b.get("elite", false), true)
+	# A level restart is the explicit opt-in to revised regional boss rules.
+	# Resuming, replaying a wave, and low-level historical retries keep their snapshot.
+	var carry_route: bool = not Balance.upgrades_boss_block(b)
+	return _replace_campaign(b.level, false, b.get("modifier", ""), b.get("elite", false), carry_route)
+
+
+func replace_campaign(level_id: String, assist: bool = false, modifier: String = "", elite: bool = false) -> bool:
+	return _replace_campaign(level_id, assist, modifier, elite, false)
+
+
+func _replace_campaign(level_id: String, assist: bool, modifier: String, elite: bool, restart: bool) -> bool:
+	if terminal_payment_pending:
+		return false
+	var original: Dictionary = state
+	state = original.duplicate(true)
+	if not start_mission(assist, level_id, modifier, elite, restart):
+		state = original
+		return false
+	return _commit_campaign_change(original, true)
+
+
+func _commit_campaign_change(original: Dictionary, publish_profile: bool) -> bool:
+	# Use the application's synchronous, ordered save fence. Do not mutate the
+	# old battle object: open result handlers still identify it by reference.
+	# The fence can drain an earlier async save even if this write then fails.
+	var ok: bool = not economy_persist.is_valid() or economy_persist.call()
+	var changed: Dictionary = state
+	state = original
+	state.save_sequence = maxi(int(original.save_sequence), int(changed.save_sequence))
+	if not ok:
+		last_error = "保存失败，已保留原来的关卡进度"
+		return false
+	if publish_profile:
+		state.profile.assign(changed.profile)
+	state.mission_counter = changed.mission_counter
+	state.battle = changed.battle
+	events = []
+	combat.queue_key = ""
+	combat.queue_cache = []
+	combat.guardian_values = {}
+	balance_stats_key = ""
+	wave_end_survivors = null
+	last_error = ""
+	return true
+
+
+# Read-only compatibility for old strategy tools. No defeat path writes the
+# wallet or consumes the campaign transaction watermark, even on legacy saves.
+func defeat_quote(_battle: Dictionary) -> int:
+	return 0
+
 
 func settle_defeat() -> bool:
-	var b: Dictionary = state.battle
-	if b.phase != "defeat" or b.get("growth_preview", false) or b.get("editor_preview", false) or b.get("report_saved", false) or b.id in state.profile.settled or b.has("defeat_reward"):
-		return false
-	if not allow_campaign_defeat_rewards or b.get("defeat_policy", 0) != 1 or not campaign.positions.has(b.level) or not is_balance_v2():
-		return false
-	var reward := defeat_quote(b)
-	if reward <= 0:
-		return false
-	var before := state.duplicate(true)
-	var earned := Wallet.credit(state.profile, reward, "campaign_defeat", b.id, "campaign", int(state.mission_counter))
-	if not earned.ok:
-		return false
-	b.defeat_reward = reward
-	b.coins_earned = earned.applied
-	b.report.defeat_reward = earned.applied
-	write_battle_report()
-	terminal_payment_pending = not commit_economy(before)
-	return not terminal_payment_pending
+	return false
+
 
 func archive_report() -> void:
 	if finishing_wave:return
@@ -1388,15 +1470,20 @@ func archive_report() -> void:
 	if b.get("editor_preview", false) or campaign.sample_entries.has(b.get("level", "")) or Campaign.valid_sample_id(b.get("level", "")):return
 	if is_s5() and b.get("goal_deferred",false) and b.phase!="defeat":return
 	if b.phase == "victory" and b.id not in state.profile.settled:return
-	if b.phase == "defeat" and not b.get("report_saved", false):
-		last_error = ""
-		if settle_defeat() or terminal_payment_pending:
-			return
+	if defeat_pending():
+		# Keep a readable loss available across mode changes/relaunch. This is
+		# not a permanent report until the player chooses to leave the run.
+		b.report.outcome = "defeat"
+		b.report.objective = b.objective.duplicate(true)
+		b.report.goal = b.goal.duplicate(true)
+		return
 	write_battle_report()
 
 func write_battle_report() -> void:
 	if not is_s4() or not state.battle.get("report") is Dictionary or not state.battle.get("objective") is Dictionary:return
-	if is_s5():state.battle.report.goal=state.battle.goal.duplicate(true)
+	if is_s5():
+		state.battle.erase("wave_checkpoint")
+		state.battle.report.goal=state.battle.goal.duplicate(true)
 	super.archive_report()
 func complete_goal() -> void:
 	var b=state.battle

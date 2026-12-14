@@ -10,7 +10,12 @@ func fixture(id: String) -> RefCounted:
 	var m := Model.new()
 	check(m.start_campaign_preview(id, false, false, "F"), id + " official profile")
 	var b: Dictionary = m.state.battle
-	check(Balance.regional_boss_block_mode(b) == MODES[id], id + " new rules installed")
+	if id != "G050":
+		# Preserve the S7-5B-1 fixture here, including its disk/rewind
+		# checks. New encounters are covered by s7_regional_breakthrough_test.
+		check(Balance.regional_boss_block_mode(b) == "breakthrough", id+" new expedition profile")
+		b.balance_snapshot[KEY] = Balance.REGIONAL_BOSS_BLOCK
+	check(Balance.regional_boss_block_mode(b) == MODES[id], id + " expected rules installed")
 	var appearance := Objectives.boss_appearance(m.level())
 	var lane: int = appearance.lane
 	var pad := 0
@@ -210,7 +215,7 @@ func versions(m: RefCounted, id: String) -> void:
 		check((b.enemies[0].target == b.guardians[0].id) == (legacy or mode == "hold"), id + " disk contact rules")
 		check(play.start_mission(false,id,"",false,true) and Balance.regional_boss_block_mode(play.state.battle) == mode,
 			id + " retry inherits disk revision")
-		check(play.start_mission(false,id) and Balance.regional_boss_block_mode(play.state.battle) == MODES[id],
+		check(play.start_mission(false,id) and Balance.regional_boss_block_mode(play.state.battle) == ("hold" if id == "G050" else "breakthrough"),
 			id + " fresh expedition selects current revision")
 
 func isolation() -> void:

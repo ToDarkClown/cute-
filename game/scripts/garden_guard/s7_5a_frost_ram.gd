@@ -15,6 +15,7 @@ var phase_age := 100
 const IMPACT_SECONDS := 0.34
 var impact_left := 0.0
 var impact_ice := false
+var impact_breach := false
 var impact_guard := Vector2.ZERO
 var impact_frame := -1
 var impact_stamp := 0
@@ -78,8 +79,9 @@ func _consume_impacts(b: Dictionary) -> void:
 		var hit: Dictionary = rows[i]
 		if hit.wave != b.wave+1 or hit.tick < last_tick:
 			break
-		if hit.kind != "boss_intercepted" or hit.boss != "frost_ram" or hit.tick >= b.tick:
+		if hit.kind not in ["boss_intercepted","boss_breakthrough"] or hit.boss != "frost_ram" or hit.tick >= b.tick:
 			continue
+		impact_breach = hit.kind == "boss_breakthrough"
 		impact_ice = false
 		for j in range(i+1,rows.size()):
 			var frost: Dictionary = rows[j]
@@ -137,6 +139,15 @@ func _draw_impact(t: float, quiet: bool) -> void:
 	flash.append(flash[0])
 	draw_polyline(flash,Color(edge,fade),2.4,true)
 	draw_circle(touch,4,Color(Color.WHITE,fade))
+	if impact_breach:
+		# Split the frost fan in the direction of travel instead of bouncing.
+		var axis := Vector2.RIGHT if sprite.flip_h else Vector2.LEFT
+		for i in 2:
+			var tip := muzzle + axis*(6.0+i*10.0+(0.0 if quiet else 14.0*t)) + Vector2(0,22)
+			var delta := axis*8
+			var blade := PackedVector2Array([tip-delta+Vector2.UP*7,tip,tip-delta+Vector2.DOWN*7])
+			draw_polyline(blade, Color(BLUE,fade),5.0,true)
+			draw_polyline(blade, Color(LIGHT,fade),2.4,true)
 	if quiet:
 		return
 	for i in 9:
@@ -183,6 +194,8 @@ func _draw() -> void:
 	var t_hit := 1.0-impact_left/IMPACT_SECONDS
 	# Drive into contact even on a stationary cast, snap back, then settle.
 	var recoil := 0.0 if quiet else lerpf(-.65,1.0,smoothstep(.06,.32,t_hit))*(1.0-smoothstep(.38,.96,t_hit))
+	if impact_breach and not quiet:
+		recoil = -.55*(1.0-smoothstep(.16,.89,t_hit))
 	var flare := maxf(0,1.0-phase_age/18.0)
 	var crouch := (0.42+effort*.58 if winding else .65 if running else 0.0)
 	var bob := 0.0 if quiet else absf(step)*2.5
@@ -280,7 +293,8 @@ static func forecast(m: RefCounted, b: Dictionary, e: Dictionary) -> PackedVecto
 		return points
 	var distance: float = e.distance
 	points.append(m.enemy_position(e))
-	if e.target >= 0:
+	var can_breach: bool = s.get("break_ready",false)
+	if e.target >= 0 and not can_breach:
 		return points
 	var moving := e.duplicate()
 	moving.boss = s.duplicate()
@@ -292,19 +306,26 @@ static func forecast(m: RefCounted, b: Dictionary, e: Dictionary) -> PackedVecto
 		if g.actor != "bigmouth" or g.hp <= 0:
 			continue
 		var stats: Dictionary = m.combat.values(g)
-		if not full(b,g,stats.block):
+		if s.has("passed_pads") and m.combat.crossed_pad(s, g.pad):
+			continue
+		if not full(b,g,stats.block) or e.target == g.id:
 			var pad: Vector2 = m.pad_position(g.pad)
-			if m.Balance.regional_boss_block_mode(b) == "charge" and points[0].distance_to(pad) <= stats.radius:
-				# A free guard already in range intercepts on release, before the first step.
-				return points
 			available.append([pad,stats.radius])
-	for i in ticks:
-		distance = minf(limit,distance+advance)
-		var p: Vector2 = m.enemy_position({"lane":e.lane,"distance":distance})
-		points.append(p)
-		for slot in available:
-			if p.distance_to(slot[0]) <= slot[1]:
-				return points
+	# Stop at the first free, independent line AFTER a real breakthrough.
+	# Ignore just the discs touching that contact, never all remaining guards.
+	var start := 0 if m.Balance.regional_boss_block_mode(b) in ["charge","breakthrough"] else 1
+	for i in range(start,ticks+1):
+		if i > 0:
+			distance = minf(limit,distance+advance)
+			points.append(m.enemy_position({"lane":e.lane,"distance":distance}))
+		var hit := false
+		for j in range(available.size()-1,-1,-1):
+			var slot: Array = available[j]
+			if points[-1].distance_to(slot[0]) <= slot[1]:
+				if not can_breach: return points
+				hit = true
+				available.remove_at(j)
+		if hit: can_breach = false
 		if distance >= limit:
 			break
 	return points

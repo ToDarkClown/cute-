@@ -68,9 +68,13 @@ func plate_report(label: String) -> void:
 				if child.get_combined_minimum_size().y > child.size.y + 1.5:
 					label_clipped += 1
 	check(label_clipped == 0, label + ": no text line is truncated")
-	var wanted := ["原路重试", "返回选关", "下一关"] if app.model.state.battle.phase == "victory" else ["返回营地", "查看成长", "原路重试"]
+	var wanted := ["原路重试", "返回选关", "下一关"]
+	if app.model.state.battle.phase == "defeat":
+		wanted = ["结束本局", "查看成长", "重新开始本关"]
+		if app.model.state.battle.level == "G125":
+			wanted.append("重打第 1 波")
 	check(count_visible(app.modal_actions, "") == wanted.size() and
-		app.modal_actions.get_children().map(func(button): return button.text) == wanted, label + ": exactly three actions in order")
+		app.modal_actions.get_children().map(func(button): return button.text) == wanted, label + ": exact actions in order")
 	for button in app.modal_actions.get_children():
 		check(plate.encloses(button.get_global_rect()), label + " button in frame " + button.text)
 	check(app.content_body.get_node("ResultDetails").visible == false and
@@ -86,9 +90,13 @@ func open_result(level: String, victory: bool, long_reward: bool, large: bool) -
 	b.food = 120
 	app.main_view.rebuild()
 	app.paused = true
-	b.coins_earned = 1890 if long_reward else 0
-	b.economy_version = app.model.Economy.VERSION
-	b.economy_quote = {"base": 1234, "chapter": 567, "replay": 89} if long_reward else {"base": 0, "chapter": 0, "replay": 0}
+	if victory:
+		b.coins_earned = 1890 if long_reward else 0
+		b.economy_version = app.model.Economy.VERSION
+		b.economy_quote = {"base": 1234, "chapter": 567, "replay": 89} if long_reward else {"base": 0, "chapter": 0, "replay": 0}
+	elif level == "G050":
+		# Older, incomplete snapshot: no wave may be reconstructed for it.
+		b.erase("wave_checkpoint")
 	b.feedback = "整片田都保住了，伙伴们把最后一筐萝卜搬回了仓里，夜里可以睡个安稳觉。" if long_reward else ""
 	b.hp = 7 if victory else 0
 	if b.goal.kind == "dual":

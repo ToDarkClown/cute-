@@ -237,10 +237,8 @@ func clear_and_skip() -> void:
 		click("进入布阵")
 	check(app.model.state.battle.level=="G004" and app.model.state.battle.phase=="prep","next through original player flow")
 
-func losses() -> void:
+func first_wave_leak(b: Dictionary) -> void:
 	var m = app.model
-	var p: Dictionary = m.state.profile
-	var b := mission("G001")
 	app.paused = true
 	check(m.place("bigmouth",0) and m.start_wave(),"production defence")
 	b.hp = 1
@@ -249,7 +247,20 @@ func losses() -> void:
 	app.combat_step()
 	key(KEY_SPACE)
 	await frames()
-	check(b.phase=="defeat" and b.report_saved and readout().contains("萝卜仓失守") and readout().contains("第 1 路") and readout().contains("本次获得 0 金币"),"actual warehouse leak")
+	check(b.phase=="defeat" and m.defeat_pending() and not b.get("report_saved", false)
+		and readout().contains("萝卜仓失守") and readout().contains("第 1 路")
+		and not readout().contains("金币") and not readout().contains("本次获得"), "actual warehouse leak; no payout text")
+
+func losses() -> void:
+	var m = app.model
+	var b := mission("G001")
+	var p: Dictionary = m.state.profile
+	var balance: int = p.coins
+	var ledger: Dictionary = p.economy.duplicate(true)
+	var reports: Array = p.reports.duplicate(true)
+	await first_wave_leak(b)
+	check(m.can_retry_wave() and m.retry_wave_number()==1 and find_button("重打第 1 波")!=null
+		and p.coins==balance and p.economy==ledger and p.reports==reports, "retry offered before committing history")
 	await capture("A07-leak")
 	var snapshot := {"phase":"defeat","hp":0,"goal":{}}
 	var report := {"leaks":[{"lane":1,"wave":3,"amount":2},{"lane":0,"wave":0,"amount":4},{"lane":1,"wave":2,"amount":2}]}
@@ -262,12 +273,31 @@ func losses() -> void:
 	click("返回结算")
 	await frames()
 	check(readout()==trace["A07-leak"] and is_same(b,m.state.battle),"loss talent returns without starting")
-	point("原路重试")
-	check(m.state.battle.id!=b.id and m.state.battle.route==b.route and m.state.battle.seed==b.seed, "same route after loss")
-	m.allow_campaign_defeat_rewards = true
+	point("重打第 1 波")
+	await frames()
+	var retry: Dictionary = m.state.battle
+	check(retry.id==b.id and retry.phase=="prep" and retry.wave==0 and retry.guardians.is_empty()
+		and p.coins==balance and p.economy==ledger and p.reports==reports and not app.modal_open,
+		"first-wave rollback is pre-deployment, without a report or reward")
+	if retry.phase!="prep":
+		return
+	b = retry
+	await first_wave_leak(b)
+	point("重新开始本关")
+	await frames()
+	check(find_button("取消")!=null and find_button("确认")!=null and is_same(b,m.state.battle)
+		and p.reports==reports and m.defeat_pending(), "loss restart awaits a decision")
+	point("确认")
+	await frames()
+	check(m.state.battle.id!=b.id and m.state.battle.route==b.route and m.state.battle.seed==b.seed
+		and p.coins==balance and p.economy==ledger and not p.reports.is_empty() and p.reports[0].mission==b.id
+		and p.reports.count(b.report)==1, "same route after loss, one report, no reward")
 	for level in ["G025","G035","G067","G125"]:
 		b = mission(level)
+		p = m.state.profile
 		var before: int = p.coins
+		ledger = p.economy.duplicate(true)
+		reports = p.reports.duplicate(true)
 		b.kills = 3
 		match level:
 			"G025","G035":
@@ -304,8 +334,17 @@ func losses() -> void:
 			"G035":check(text.contains("订单未交齐") and text.contains(m.crop_name("leafy")+" 1 株") and text.contains("1/2"),"missing crop and shipped amount")
 			"G067":check(text.contains("运菜车耐久 0") and text.contains("已完成 0 / 3 站"),"escort evidence")
 			"G125":check(text.contains("南粮筐失守") and text.contains("北粮筐耐久 6") and text.contains("南粮筐耐久 0"),"dual evidence")
-		check(b.phase=="defeat" and b.get("report_saved",false) and b.get("coins_earned",0)>0 and p.coins-before==b.get("coins_earned",0) and text.contains("本次获得 %s 金币" % m.Economy.format(p.coins-before)),"posted defeat coins "+level)
+		check(b.phase=="defeat" and m.defeat_pending() and not b.get("report_saved",false) and not b.has("coins_earned")
+			and p.coins==before and p.economy==ledger and p.reports==reports
+			and not text.contains("金币") and not text.contains("本次获得"), "unposted defeat "+level)
 		await capture("A08-"+level)
+		point("结束本局")
+		await frames()
+		check(app.modal_open and find_button("重玩本关")!=null and not m.defeat_pending()
+			and m.state.battle.get("report_saved",false) and m.state.battle.id==b.id
+			and not p.reports.is_empty() and p.reports[0].mission==b.id and p.reports[0].outcome=="defeat"
+			and not p.reports[0].has("defeat_reward") and p.coins==before and p.economy==ledger,
+			"finish records defeat without payout and returns to selector "+level)
 		app.close_modal()
 
 func cap_and_retry() -> void:
@@ -328,6 +367,11 @@ func cap_and_retry() -> void:
 	check(text.contains("到账 +123") and text.contains("原定") and text.contains("首通") and text.contains("章末") and text.count("余额封顶")==1,"quoted split vs cap")
 	await capture("A04-credit")
 	point("原路重试")
+	await frames()
+	check(find_button("确认")!=null and find_button("取消")!=null and is_same(b,m.state.battle)
+		and p.coins==m.Wallet.MAX_BALANCE, "victory replay awaits confirmation, no second credit")
+	point("确认")
+	await frames()
 	var replay: Dictionary = m.state.battle
 	check(b.id != replay.id and b.route==replay.route and replay.seed==b.seed,"same route after victory")
 	terminal(replay)

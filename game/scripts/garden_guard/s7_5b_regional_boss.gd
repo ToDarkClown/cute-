@@ -3,6 +3,7 @@ extends "res://scripts/garden_guard/actor_view.gd"
 const Mechanics = preload("res://scripts/garden_guard/s7_2_mechanics.gd")
 const SpringSummerWalk = preload("res://scripts/garden_guard/s7_5b_walk_spring_summer.gd")
 const AutumnForestWalk = preload("res://scripts/garden_guard/s7_5b_walk_autumn_forest.gd")
+const RamPress = preload("res://scripts/garden_guard/s7_5b_ram_contact.gd")
 const PROFILES := {
 	"G050": ["iron_shell", Color("cce184"), Color("526843"), 106.0],
 	"G100": ["furrow_ram", Color("ffe5a5"), Color("316f7d"), 116.0],
@@ -18,7 +19,7 @@ const ART := {
 	"G300": {"idle":"res://assets/garden_guard_s7_5b/g300/idle.png"},
 }
 const DURATIONS := {"boss_enter": .50, "boss_phase": .66, "boss_cast": .38,
-	"boss_intercepted": .34, "boss_shell_burst": .36, "boss_summon": .42, "boss_interrupt": .29}
+	"boss_intercepted": .34, "boss_breakthrough": .34, "boss_shell_burst": .36, "boss_summon": .42, "boss_interrupt": .29}
 static var textures: Dictionary = {}
 static var disabled_for_test := false
 static var legacy_walk_for_test := false # A/B the same official route, no gameplay changes.
@@ -29,6 +30,9 @@ var regional_walk_visible := false
 var regional_walk_last_motion_ms := -1
 var level_id := ""
 var contact_point := Vector2.INF
+var line_fighter := false
+var held_pressure := 0.0
+var ram_press: RamPress
 var idle_art: Texture2D
 var cast_art: Texture2D
 var light := Color.WHITE
@@ -55,17 +59,25 @@ static func art(level: String, pose: String) -> Texture2D:
 		textures[key] = load(path) if not path.is_empty() and ResourceLoader.exists(path,"Texture2D") else null
 	return textures[key] as Texture2D
 
-static func matches(b: Dictionary, e: Dictionary) -> bool:
+# Only a new formal trial opts into its counterpart's presentation.
+# The level ID used for combat and all balance fields are left untouched.
+static func art_profile(b: Dictionary) -> String:
 	var id: String = b.get("level","")
+	if id in ["G156","G266"] and b.get("balance_snapshot",{}).has("regional_boss_block_revision"):
+		return "G100" if id == "G156" else "G150"
+	return id
+
+static func matches(b: Dictionary, e: Dictionary) -> bool:
+	var id := art_profile(b)
 	return not disabled_for_test and PROFILES.has(id) and e.get("boss", {}).get("id") == PROFILES[id][0] and art(id,"idle") != null
 
 func head_anchor() -> Vector2:
-	return position - Vector2(0,body_width*.74)
+	return position - Vector2(0,105.0 if ram_press != null else body_width*.74)
 
 func sample(b: Dictionary, e: Dictionary) -> void:
 	var initial := level_id.is_empty()
 	if initial:
-		level_id = b.level
+		level_id = art_profile(b)
 		var profile: Array = PROFILES[level_id]
 		idle_art = art(level_id,"idle")
 		cast_art = art(level_id,"cast")
@@ -73,8 +85,17 @@ func sample(b: Dictionary, e: Dictionary) -> void:
 		ink = profile[2]
 		body_width = profile[3]
 		sprite.hide()
+		if level_id == "G100" and e.boss.has("break_ready"):
+			ram_press = RamPress.new()
+			add_child(ram_press)
 	var state: Dictionary = e.boss
 	skill = state.skill
+	line_fighter = state.has("break_ready") and level_id in ["G150","G200","G300"]
+	held_pressure = 0.0
+	if line_fighter and e.target >= 0 and e.control_until <= b.tick:
+		# Weight shift about the planted feet, accenting actual attack poses.
+		var push := clampf(float(e.pose_until-b.tick)/12.0,0.0,1.0) if e.pose == "attack" else 0.0
+		held_pressure = .24+.12*sin(float(b.tick)*.22)+.64*push
 	warning = state.warning_until >= b.tick
 	active = state.active_until > b.tick
 	exposed = skill == "shell" and active
@@ -94,6 +115,8 @@ func sample(b: Dictionary, e: Dictionary) -> void:
 		recoil.clear()
 		shown_events.clear()
 		contact_point = Vector2.INF
+	if ram_press != null:
+		ram_press.sample(self,b,e,not same_battle)
 	if not same_battle or b.tick != last_tick:
 		var rows: Array = b.report.get("mechanics",[])
 		var earliest: int = last_tick if same_battle else b.tick-1
@@ -111,14 +134,16 @@ func sample(b: Dictionary, e: Dictionary) -> void:
 			if shown_events.get(kind,-1) == row.tick:
 				continue
 			shown_events[kind] = row.tick
-			recoil[kind] = float(DURATIONS[kind])
-			if kind in ["boss_intercepted","boss_shell_burst"]:
+			recoil[kind] = effect_duration(kind)
+			if kind in ["boss_intercepted","boss_breakthrough","boss_shell_burst"]:
 				contact_point = Vector2.INF
 				for guard in b.guardians:
 					if guard.id == row.get("guard",-1):
 						var pad: Array = b.route.pads[guard.pad]
 						contact_point = Vector2(pad[0],pad[1])
 						break
+				if ram_press != null:
+					ram_press.strike(self,contact_point,row.guard)
 		last_battle = b
 		last_tick = b.tick
 		last_wave = b.wave
@@ -135,8 +160,17 @@ func _process(dt: float) -> void:
 				recoil.erase(key)
 		queue_redraw()
 
+	if ram_press != null:
+		ram_press.advance(self,dt)
+
+func effect_duration(kind: String) -> float:
+	if ram_press != null:
+		if kind == "boss_intercepted": return RamPress.STOP_SECONDS
+		if kind == "boss_breakthrough": return RamPress.BREAK_SECONDS
+	return float(DURATIONS[kind])
+
 func pulse(kind: String) -> float:
-	return float(recoil.get(kind,0.0))/float(DURATIONS[kind])
+	return float(recoil.get(kind,0.0))/effect_duration(kind)
 
 func _draw() -> void:
 	if idle_art == null:
@@ -149,8 +183,9 @@ func _draw() -> void:
 	var landing := pulse("boss_enter")
 	var phase := pulse("boss_phase")
 	var cast := pulse("boss_cast")
-	var impact := pulse("boss_intercepted")
+	var impact := pulse("boss_intercepted") if ram_press == null else 0.0
 	var shell_burst := pulse("boss_shell_burst")
+	var breach := pulse("boss_breakthrough") if line_fighter else 0.0
 	var summon := pulse("boss_summon")
 	var interrupted := pulse("boss_interrupt")
 	var charge := skill == "charge" and active
@@ -162,6 +197,22 @@ func _draw() -> void:
 		displacement.x = facing*((2.9 if charge else 0.0)+2.0*cast-11.0*impact)
 		stretch = Vector2(1.0+.075*winding-.035*phase,1.0-.11*winding+.08*phase)
 		tilt = facing*(-.045*stride+.09*impact)
+		if line_fighter:
+			var drive := sin(PI*breach)
+			var weight := held_pressure+drive
+			if level_id == "G150":
+				# Lift the hedge to the side with a light forward step.
+				tilt += facing*(.072*held_pressure-.13*drive)
+				displacement.y -= 5.0*drive
+			elif level_id == "G200":
+				# Spread the shell at ground level and press the shield open.
+				stretch += Vector2(.055,-.078)*weight
+				tilt += facing*.042*weight
+			else:
+				# A low, deliberate shoulder dip before the roots part.
+				stretch.y -= .058*weight
+				tilt += facing*.08*weight
+			displacement.x += facing*5.0*drive
 	if root_walk or (regional and regional_walk_visible):
 		displacement.y -= 4.8*winding # squash around the planted foot, not through the road
 	if moving and skill == "summon" and cast > 0.0:
@@ -176,7 +227,10 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 	_draw_ground(landing, phase, summon, charge, facing, moving)
 	var sprite_rect := Rect2(-body_width*.5,-height*364.0/384.0,body_width,height)
-	if charge and moving and cast_art != null:
+	var braced := ram_press != null and not charge and (ram_press.held or ram_press.stop > .0)
+	if braced:
+		draw_set_transform(Vector2.ZERO,0.0,Vector2(-ram_press.face,1.0))
+	elif charge and moving and cast_art != null:
 		var axle := Vector2(0,-height*.44)
 		sprite_rect.position -= axle
 		draw_set_transform(displacement+axle,facing*gait*.53,Vector2(-facing,1))
@@ -184,7 +238,9 @@ func _draw() -> void:
 		draw_set_transform(displacement,tilt,Vector2(-facing*stretch.x, stretch.y))
 	# G300 keeps the rigid stone arches together, moving the paws separately.
 	var tint := Color.WHITE.lerp(light,.10*phase)
-	if root_walk:
+	if braced:
+		ram_press.draw_press(self,sprite_rect,idle_art,tint)
+	elif root_walk:
 		_draw_root(sprite_rect,tint,-1.25*pow(sin(TAU*root_distance/ROOT_CYCLE),2.0))
 	elif regional and regional_walk_visible and moving and not charge and not (level_id == "G100" and texture == cast_art):
 		if level_id in ["G050","G100"]:
@@ -193,6 +249,8 @@ func _draw() -> void:
 			AutumnForestWalk.draw_walk(self,level_id,texture,sprite_rect,tint,regional_walk_distance,regional_walk_axis(),true)
 	else:
 		draw_texture_rect(texture,sprite_rect,false,tint)
+	if ram_press != null:
+		ram_press.draw_glint(self,sprite_rect,braced,charge)
 	draw_set_transform(Vector2.ZERO)
 	_draw_signals(displacement, facing, phase, impact, shell_burst, interrupted, moving)
 
@@ -332,7 +390,7 @@ func _draw_signals(displacement: Vector2, facing: float, phase: float, impact: f
 				if warning or exposed:
 					draw_line(fore,fore+Vector2(-facing*10,-4),Color(light,opacity),2.5,true)
 			"G100":
-				if warning:
+				if warning and (ram_press == null or not ram_press.held):
 					draw_arc(fore,7.0,-.8,1.0,12,Color(light,opacity),2.0,true)
 			"G150":
 				var twig := fore+Vector2(-facing*21,-12)
@@ -343,11 +401,14 @@ func _draw_signals(displacement: Vector2, facing: float, phase: float, impact: f
 			"G300":
 				var rune := fore+Vector2(-facing*16,-7)
 				draw_polyline(PackedVector2Array([rune+Vector2(-4,2),rune+Vector2(0,-4),rune+Vector2(4,2),rune+Vector2(0,5)]),Color(light,opacity),2.2,true)
-	var contact := maxf(impact,shell_burst)
+	var contact := maxf(maxf(impact,shell_burst),pulse("boss_breakthrough")) if ram_press == null else 0.0
 	if contact > 0:
 		var center := Vector2(facing*42,-23)
 		if contact_point.is_finite():
 			center = center.lerp(contact_point-position+Vector2(0,-11),.53)
+		if line_fighter:
+			_draw_line_contact(center,facing,contact,pulse("boss_breakthrough")>0,moving)
+			return
 		if level_id == "G100":
 			var swell := 12.0 + (1.0-contact)*8.0 if moving else 10.0
 			var at := center + Vector2(0,9)
@@ -366,6 +427,40 @@ func _draw_signals(displacement: Vector2, facing: float, phase: float, impact: f
 		draw_line(p-Vector2(4,3),p+Vector2(4,3),Color(light,.85*interrupted),1.9,true)
 		draw_line(p+Vector2(-4,3),p+Vector2(4,-3),Color(light,.85*interrupted),1.9,true)
 
+
+func _draw_line_contact(center: Vector2, facing: float, strength: float, breach: bool, moving: bool) -> void:
+	# The contact ridge separates only after a successful second cast.
+	var t := 1.0-strength if moving else .42
+	var alpha := 1.0-smoothstep(.58,1.0,1.0-strength)
+	var split := (5.0+11.0*t) if breach else 0.0
+	var origin := center+Vector2(facing*t*(11.0 if breach else -4.0),0)
+	for side in [-1.0,1.0]:
+		var start := origin+Vector2(0,side*split)
+		var mid := start+Vector2(-facing*3,side*7)
+		var tip := start+Vector2(-facing*8,side*12)
+		var edge := PackedVector2Array([start,mid,tip])
+		draw_polyline(edge,Color(ink,.94*alpha),5.0,true)
+		draw_polyline(edge,Color(light,alpha),2.8,true)
+		if not breach: continue
+		var end := mid+Vector2(facing*(5+t*7),side*3)
+		match level_id:
+			"G150":
+				var d := Vector2(facing*5,side*-2)
+				draw_colored_polygon(PackedVector2Array([end-d,end+Vector2.UP*3,end+d,end+Vector2.DOWN*3]),Color(light,alpha))
+			"G200":
+				draw_circle(end,4,Color(ink,alpha),true,-1,true)
+				draw_circle(end,2.8,Color(light,alpha),true,-1,true)
+			"G300":
+				draw_polyline(PackedVector2Array([mid,end,end+Vector2(3*facing,-side*5)]),Color(light,alpha),2.7,true)
+	if breach:
+		for i in 2:
+			var tip := origin+Vector2(facing*(i*8+3),0)
+			var arm := tip-Vector2(facing*6,0)
+			var arrow := PackedVector2Array([arm+Vector2.UP*6,tip,arm+Vector2.DOWN*6])
+			draw_polyline(arrow,Color(ink,alpha),5,true)
+			draw_polyline(arrow,Color("fff5cd",alpha),2.6,true)
+	else:
+		draw_circle(origin,3.1,Color("fff6cd",alpha),true,-1,true)
 
 static func reinforcement_mark(layer: Node2D, event: Dictionary, level: String, quiet: bool, view: Node) -> void:
 	var mark := SpawnMark.new()

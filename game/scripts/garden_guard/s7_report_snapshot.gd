@@ -9,7 +9,7 @@ const RESULTS = {
 }
 const BOSS_EVENTS = {
 	"boss_enter": "登场", "boss_phase": "进入第二阶段", "boss_interrupt": "技能被打断",
-	"boss_intercepted": "遭拦截", "boss_shell_burst": "发动反击", "boss_summon": "召来援军",
+	"boss_intercepted": "遭拦截", "boss_breakthrough": "冲破防线", "boss_shell_burst": "发动反击", "boss_summon": "召来援军",
 	"boss_frost_hit": "冻住守卫", "boss_cast": "施放技能", "boss_defeated": "已击败", "boss_escaped": "突破防线"
 }
 

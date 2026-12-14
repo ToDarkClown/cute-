@@ -124,6 +124,9 @@ var startup_restoring=true
 var resource_badges: Control
 var slot_stake_badge: Control
 var battle_result_effect: BattleResultEffect
+var played_ending: Dictionary = {}
+var skip_release_key := KEY_NONE
+var skip_release_click := false
 var observed_battle: Dictionary={}
 var observed_profile: Dictionary={}
 var observed_food := 0
@@ -555,6 +558,7 @@ func _ready() -> void:
 	call_deferred("finish_startup")
 	if not store.error.is_empty():show_storage_problem()
 	elif model.state.battle.phase=="reward" and not small_mode():show_reward()
+	elif model.defeat_pending() and not small_mode():show_result()
 	var editor_arg := args.find("--qa-editor")
 	if preview and editor_arg >= 0 and editor_arg + 1 < args.size():
 		var level_id: String = args[editor_arg + 1]
@@ -1735,7 +1739,7 @@ func show_storage_problem() -> void:
 		var ok := false
 		if battle.get("phase") == "victory" and battle.id not in model.state.profile.settled:
 			ok = model.settle()
-		elif battle.get("phase") == "defeat" and not battle.get("report_saved", false):
+		elif battle.get("phase") == "defeat" and not battle.get("report_saved", false) and not model.defeat_pending():
 			model.archive_report()
 			ok = battle.get("report_saved", false) and store.save(model.state)
 		else:
@@ -2661,6 +2665,11 @@ func _process(dt: float) -> void:
 	if typing_listening and visible and typing_input.ready:
 		dispatch_typing_events(typing_events)
 	audio.current="battle" if not small_mode() and not paused and model.state.battle.phase=="battle" else "garden"
+	if not played_ending.is_empty() and not is_same(played_ending, model.state.battle):
+		# Replaying a wave reuses the mission ID, but not its visual or musical tail.
+		played_ending = {}
+		clear_battle_result(true)
+		audio.stop_outcome()
 	if is_instance_valid(battle_result_effect):audio.current="result"
 	if dt>2:accumulator=0;battle_clock.reset()
 	else:
@@ -3422,20 +3431,24 @@ func start_or_resume() -> void:
 		paused=false;accumulator=0;commit("第%d波开始 · %d路来敌" % [b.wave+1,active_lanes.size()],"night")
 	elif b.phase=="battle":paused=not paused;accumulator=0;commit()
 
+# Track the live terminal snapshot, not a permanent mission ID: a wave retry can reuse its ID.
 func play_battle_result() -> void:
 	var battle: Dictionary = model.state.battle
-	if not can_present_battle_result() or is_instance_valid(battle_result_effect) or not battle.phase in ["victory", "defeat"]:
+	if not can_present_battle_result() or is_instance_valid(battle_result_effect) or battle.phase not in ["victory", "defeat"]:
+		return
+	if model.terminal_payment_pending or (not preview and (save_failure or store.blocked)):
 		return
 	var won: bool = battle.phase == "victory"
+	if won and not battle_result_is_available(battle):
+		return
+	if is_same(played_ending, battle):
+		return
+	played_ending = battle
 	cancel_aim()
 	main_view.cancel_drag()
-	toast_time = 0
-	toast.hide()
-	toast_back.hide()
+	clear_notice()
 	resource_badges.hide()
-	for badge in resource_badges.get_children():
-		resource_badges.remove_child(badge)
-		badge.queue_free()
+	dismiss_resource_floats()
 	var effect := BattleResultEffect.new()
 	battle_result_effect = effect
 	effect.name = "BattleResultEffect"
@@ -3445,39 +3458,67 @@ func play_battle_result() -> void:
 		for guardian in battle.guardians:
 			if guardian.hp > 0:
 				guards.append(main_view.board.position + model.pad_position(guardian.pad) - Vector2(0, 25))
-	var detail: String
-	if won:
-		detail = "守住全部 %d 波" % model.level().waves.size()
-		var coins := result_coins(battle)
-		if coins > 0:
-			detail += "  ·  通关奖励 +%d" % coins
-	else:
-		detail = defeat_reason(battle)
-	var focus := Vector2.ZERO
-	var goal: Dictionary = battle.get("goal", {})
-	var missing_basket: bool = goal.get("result") == "basket_lost" and goal.get("hp", []).size() != 2
-	var missing_cart: bool = goal.get("result") == "cart_lost" and not goal.get("cart", {}).has("distance")
-	if not won and not missing_basket and not missing_cart:
-		focus = main_view.defeat_focus()
-	effect.play(won, detail, main_view.board.get_rect(), focus, guards, model.state.settings.reduced_motion, model.state.settings.large_text)
-	effect.finished.connect(finish_battle_result.bind(battle, battle.phase), CONNECT_ONE_SHOT)
+	var detail := outcome_caption(battle, won)
+	effect.play(won, detail, main_view.board.get_rect(), outcome_targets(battle, won), guards,
+			model.state.settings.reduced_motion, model.state.settings.large_text,
+			"" if won else ResultSummary.field_evidence(battle))
+	effect.finished.connect(finish_battle_result.bind(battle, battle.phase, effect), CONNECT_ONE_SHOT)
 	audio.current = "result"
 	audio.battle_outcome(won)
+
+func outcome_caption(b: Dictionary, won: bool) -> String:
+	if not won:
+		return defeat_reason(b)
+	if b.get("mechanics", {}).has("orders"):
+		return "订单已交齐"
+	match b.get("goal", {}).get("kind", ""):
+		"dual": return "两只粮筐都守住了"
+		"escort": return "运菜车顺利抵达"
+		"harvest": return "收获目标达成"
+	return "守住全部 %d 波" % model.level().waves.size()
+
+func outcome_targets(b: Dictionary, won: bool) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	var goal: Dictionary = b.get("goal", {})
+	var cause: String = goal.get("result", "")
+	var origin: Vector2 = main_view.board.position
+	if not won and cause in ["failed_harvest", "failed_orders"]:
+		# Missing cargo is global to the order, not the fault of an arbitrary first plot.
+		return points
+	if not won and cause == "cart_lost":
+		var cart: Dictionary = goal.get("cart", {})
+		if cart.has("distance") and cart.get("hp", -1) == 0:
+			points.append(main_view.defeat_focus())
+	elif cause == "basket_lost" or (won and goal.get("kind") == "dual"):
+		var hp: Array = goal.get("hp", [])
+		if hp.size() == 2 and b.get("route", {}).get("paths", []).size() >= 2:
+			for lane in 2:
+				if won or hp[lane] == 0:
+					points.append(origin + model.enemy_position({"lane":lane, "distance":model.path_length(lane)}) - Vector2(0,32))
+	elif won or (b.get("hp", -1) == 0 and goal.get("kind") != "dual"):
+		var home: Rect2 = main_view.active_granary_layout().visible_rect
+		points.append(origin + home.get_center())
+	return points
 
 func can_present_battle_result() -> bool:
 	return not (small_mode() or minimized_to_tray or modal_open) and get_window().mode != Window.MODE_MINIMIZED and main_view.is_visible_in_tree()
 
-func clear_battle_result() -> void:
+func clear_battle_result(allow_tail := false) -> void:
 	if not is_instance_valid(battle_result_effect):
 		return
+	if not allow_tail:
+		audio.stop_outcome(battle_result_effect.skipped)
 	battle_result_effect.set_process(false)
 	battle_result_effect.hide()
 	battle_result_effect.queue_free()
 	battle_result_effect = null
 
-func finish_battle_result(battle: Dictionary, phase: String) -> void:
-	clear_battle_result()
-	if can_present_battle_result() and is_same(battle, model.state.battle) and battle.phase == phase:
+func finish_battle_result(battle: Dictionary, phase: String, source: Control) -> void:
+	if not is_instance_valid(source) or source != battle_result_effect:
+		return
+	var same: bool = is_same(battle, model.state.battle) and battle.phase == phase
+	clear_battle_result(same and not battle_result_effect.skipped)
+	if same and can_present_battle_result():
 		show_result()
 
 func defeat_reason(battle: Dictionary) -> String:
@@ -3511,8 +3552,9 @@ func build_battle_result_content(body: VBoxContainer, b: Dictionary, won: bool) 
 	var failure := {} if won else ResultSummary.failure(model, b, s4_menu.report_loss(report))
 	var formal: bool = model.campaign.positions.has(b.level) and not b.get("editor_preview", false) \
 		and not b.get("growth_preview", false) and model.trial_level.is_empty()
-	var funds := ResultSummary.funds(model, b, result_coins(b))
-	var paid: bool = b.id in model.state.profile.settled if won else not b.get("editor_preview", false) and not model.campaign.sample_entries.has(b.level)
+	# Only victories have a payout. A historical defeat may still contain its old receipt.
+	var paid: bool = won and b.id in model.state.profile.settled
+	var funds: Dictionary = ResultSummary.funds(model, b, result_coins(b)) if paid else {}
 	var heading: String = funds.amount if won and paid else ("守护成功" if won else failure.title)
 	var card: VBoxContainer = s4_menu.info_card(body, heading, "", UiKit.Journal.texture("color/trophy" if won else "color/warning"),
 		Color("fff8dc") if won else Color("fff1e6"), 9, UiKit.INK_SOFT, "panel_paper_stitch")
@@ -3522,15 +3564,13 @@ func build_battle_result_content(body: VBoxContainer, b: Dictionary, won: bool) 
 	headline.add_theme_color_override("font_color", UiKit.COIN_INK if won else Color("89352a"))
 	if paid:
 		var balance := Label.new()
-		balance.text = funds.balance if won else funds.amount
+		balance.text = funds.balance
 		balance.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		balance.add_theme_font_size_override("font_size", 16 + (2 if model.state.settings.large_text else 0))
 		balance.add_theme_color_override("font_color", UiKit.COIN_INK)
 		card.get_child(0).add_child(balance)
-		if won and not funds.parts.is_empty():
+		if not funds.parts.is_empty():
 			s4_menu.text(card, funds.parts, 15).add_theme_color_override("font_color", UiKit.COIN_INK)
-		elif not won and b.get("defeat_reward", 0) > 0:
-			s4_menu.text(card, funds.balance, 15)
 	if not won and not failure.fact.is_empty():
 		s4_menu.text(card, failure.fact, 17).name = "ResultObservation"
 	s4_menu.text(card, ResultSummary.stats(model, b), 15).add_theme_color_override("font_color", UiKit.INK_SOFT)
@@ -3556,7 +3596,12 @@ func build_battle_result_content(body: VBoxContainer, b: Dictionary, won: bool) 
 		if not next.is_empty():
 			s4_menu.text(body, "接下来       " + next, 16).name = "ResultUpcoming"
 	var feedback: String = b.get("feedback", "")
-	if not feedback.is_empty():
+	if not won and model.can_retry_wave():
+		var wave: int = model.retry_wave_number()
+		var explanation := "回到第 %d 波结束时，再为下一波做准备。" % (wave - 1) if wave > 1 else "回到第 1 波首次布阵前。"
+		s4_menu.text(body, "重打：" + explanation + "不会自动开波。", 15).name = "ResultRetryHint"
+	# feedback describes the last completed wave, not the wave that just failed.
+	if won and not feedback.is_empty():
 		s4_menu.text(body, feedback, 15).add_theme_color_override("font_color", UiKit.INK_SOFT)
 
 	var row := HBoxContainer.new()
@@ -3613,19 +3658,31 @@ func return_to_result(battle: Dictionary, expanded: bool, source: String = "Resu
 		focus_result_action.call_deferred(origin)
 
 func build_battle_result_actions(won: bool) -> void:
-	var next := next_level_id() if won else ""
-	if not won:
-		s4_menu.menu_button(modal_actions, "返回营地", switch_mode.bind("garden"))
-		result_growth_button(modal_actions)
-	var retry: Button = s4_menu.menu_button(modal_actions, "原路重试", retry_current_mission)
-	var primary := retry
+	var primary: Button
 	if won:
+		var next := next_level_id()
+		var replay: Button = s4_menu.menu_button(modal_actions, "原路重试", _restart_from_result)
+		replay.name = "ResultRestart"
 		s4_menu.menu_button(modal_actions, "返回选关", show_levels)
 		if not next.is_empty():
 			primary = s4_menu.menu_button(modal_actions, "下一关", mission_prompt.bind(next))
 			primary.name = "ResultContinue"
 		else:
 			primary = s4_menu.menu_button(modal_actions, "返回战场", close_modal)
+	else:
+		var pending: bool = model.defeat_pending()
+		var finish: Button = s4_menu.menu_button(modal_actions, "结束本局" if pending else "返回选关", _finish_defeat)
+		finish.name = "ResultFinish"
+		if pending:
+			finish.tooltip_text = "保存这场失败的战报并返回选关，之后不能重打这一波"
+		result_growth_button(modal_actions)
+		primary = s4_menu.menu_button(modal_actions, "重新开始本关", _restart_from_result)
+		primary.name = "ResultRestart"
+		primary.tooltip_text = "放弃本关进度，从第 1 波重新布阵。操作前会再次确认。"
+		if model.can_retry_wave():
+			primary = s4_menu.menu_button(modal_actions, "重打第 %d 波" % model.retry_wave_number(), _retry_failed_wave)
+			primary.name = "ResultRetryWave"
+			primary.tooltip_text = "恢复本波前的守卫、粮食和目标状态，再选择何时开波"
 	primary.theme_type_variation = "JournalPrimaryAction"
 	focus_result_action.call_deferred(primary)
 
@@ -3633,34 +3690,126 @@ func focus_result_action(button: Button) -> void:
 	if is_instance_valid(button) and button.is_inside_tree() and button.is_visible_in_tree():
 		button.grab_focus()
 
+func _restart_from_result() -> void:
+	var expanded: bool = content_body.get_node("ResultDetails").visible
+	confirm_restart(return_to_result.bind(model.state.battle, expanded, "ResultRestart"))
+
+func campaign_change_needs_confirmation() -> bool:
+	var b: Dictionary = model.state.battle
+	if b.phase in ["victory", "defeat"]:
+		return model.defeat_pending()
+	return b.phase != "prep" or b.wave > 0 or b.get("started", false) or b.get("assist_used", false) \
+		or not b.guardians.is_empty() or not b.get("facilities", []).is_empty() or b.get("harvest_count", 0) > 0 \
+		or not b.get("goal", {}).get("shipped", {}).is_empty()
+
+func confirm_restart(back: Callable = Callable()) -> void:
+	if is_instance_valid(battle_result_effect):
+		return
+	var previous_aim: String = aim_tool
+	var cancel := func():
+		close_modal()
+		aim_tool = previous_aim
+		focus_result_action(main_view.restart_button)
+	var b: Dictionary = model.state.battle
+	var prefix := ""
+	if model.Balance.upgrades_boss_block(b):
+		prefix = "重开后将使用新版首领破阵规则。\n"
+	confirm_campaign_change("重新开始本关？", retry_current_mission, back if back.is_valid() else cancel, prefix)
+
+func confirm_campaign_change(title: String, action: Callable, back: Callable, prefix: String = "") -> void:
+	var b: Dictionary = model.state.battle
+	var message := prefix + "将丢弃本关布阵和波次进度，从第 1 波重新开始。全局成长不受影响。"
+	if model.defeat_pending():
+		message += "\n本局失败会记入战报，之后不能再重打这一波。"
+	if b.get("assist_used", false):
+		message += "\n已用补给不退还。"
+	var body: VBoxContainer = s4_menu.page(title, false, false, 528, true)
+	modal_back = back
+	s4_menu.info_card(body, "确认后重新布阵", message, UiKit.Journal.texture("color/warning"), Color("fff1e6"))
+	var yes: Button = s4_menu.menu_button(modal_actions, "确认", action)
+	yes.name = "RestartConfirm"
+	var no: Button = s4_menu.menu_button(modal_actions, "取消", back_or_close_modal)
+	no.name = "RestartCancel"
+	no.theme_type_variation = "JournalPrimaryAction"
+	focus_result_action.call_deferred(no)
+
+func _finish_defeat() -> void:
+	if model.state.battle.phase != "defeat":
+		return
+	if model.defeat_pending() and not model.finish_defeat():
+		notify(model.last_error if not model.last_error.is_empty() else "战报保存失败，可重试")
+		return
+	show_levels()
+
+func _retry_failed_wave() -> void:
+	if not model.can_retry_wave():
+		return
+	var wave: int = model.retry_wave_number()
+	if not model.retry_wave():
+		notify(model.last_error if not model.last_error.is_empty() else "未能恢复波次，请重试")
+		return
+	_return_to_deployment("重打第 %d 波 · 准备好再开始守护" % wave)
+
 func retry_current_mission() -> void:
-	var battle: Dictionary = model.state.battle
-	if not model.start_mission(false, battle.level, battle.get("modifier", ""), battle.get("elite", false), true):
+	if not model.restart_campaign():
 		notify(model.last_error if not model.last_error.is_empty() else "当前关卡无法重玩")
 		return
+	_return_to_deployment("第 1 波 · 重新布阵")
+
+func _return_to_deployment(message: String) -> void:
+	# The model has durably committed the transition. Rebind UI only after success.
 	close_modal()
 	paused = false
-	accumulator = 0
+	accumulator = 0.0
+	battle_clock.reset()
+	cancel_aim()
 	main_view.cancel_drag()
+	dismiss_resource_floats()
 	main_view.rebuild()
-	commit("原路重试，重新布阵")
+	show_resource_changes()
+	update_audio_mix()
+	if model.state.battle.phase == "reward":
+		show_reward()
+	else:
+		notify(message)
 
 func new_mission(assist: bool, level_id: String = "") -> void:
 	if level_id.is_empty():level_id=model.state.battle.level
 	# Regular entry never consumes an unsubmitted advanced-menu draft.
-	start_configured_mission(assist, level_id, "", false)
+	_enter_mission(assist, level_id, "", false)
 
 func start_configured_mission(assist: bool, level_id: String, modifier: String, elite: bool) -> void:
-	if not model.start_mission(assist, level_id, modifier, elite):
+	# Advanced departures can replace the same level as well as a different one.
+	if campaign_change_needs_confirmation():
+		var scroll: int = content_scroll.scroll_vertical if is_instance_valid(content_scroll) else 0
+		var back := func():
+			s4_menu.mission(level_id, scroll)
+			focus_result_action.call_deferred(modal_actions.get_child(1 if assist else 0))
+		confirm_campaign_change("确认重新出征？", _enter_mission.bind(assist, level_id, modifier, elite), back)
+		return
+	_enter_mission(assist, level_id, modifier, elite)
+
+func _enter_mission(assist: bool, level_id: String, modifier: String, elite: bool) -> void:
+	var pending: bool = model.defeat_pending()
+	var ok: bool = model.replace_campaign(level_id, assist, modifier, elite) if pending \
+		else model.start_mission(assist, level_id, modifier, elite)
+	if not ok:
 		notify(model.last_error if not model.last_error.is_empty() else "关卡或补给条件不满足")
 		return
 	paused=false
 	accumulator=0
+	battle_clock.reset()
 	close_modal()
 	main_view.cancel_drag()
 	main_view.rebuild()
 	apply_mode()
-	commit("收获成熟萝卜，再选择伙伴和草垫布阵")
+	if pending:
+		show_resource_changes()
+		update_audio_mix()
+		notify("收获成熟萝卜，再选择伙伴和草垫布阵")
+	else:
+		commit("收获成熟萝卜，再选择伙伴和草垫布阵")
+
 func hide_desktop() -> void:
 	if small_mode() and companion_menu.visible:
 		close_modal()
@@ -4075,10 +4224,27 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and handle_boss_key(event):
 		get_viewport().set_input_as_handled()
 		return
-	if is_instance_valid(battle_result_effect) and (event is InputEventKey or event is InputEventJoypadButton):
+	# A held key or mouse release which ends the animation must not press a sheet action.
+	if event is InputEventKey and skip_release_key != KEY_NONE and event.keycode == skip_release_key:
+		if not event.pressed or event.echo:
+			if not event.pressed:
+				skip_release_key = KEY_NONE
+			get_viewport().set_input_as_handled()
+			return
+		skip_release_key = KEY_NONE
+	if event is InputEventMouseButton and skip_release_click and event.button_index == MOUSE_BUTTON_LEFT:
+		skip_release_click = false
+		if not event.pressed:
+			get_viewport().set_input_as_handled()
+			return
+	if is_instance_valid(battle_result_effect) and (event is InputEventKey or event is InputEventJoypadButton or event is InputEventMouseButton):
 		get_viewport().set_input_as_handled()
 		if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE, KEY_ENTER, KEY_ESCAPE]:
-			battle_result_effect.finished.emit()
+			skip_release_key = event.keycode
+			battle_result_effect.complete(true)
+		elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			skip_release_click = true
+			battle_result_effect.skip_click()
 		return
 	if editor_layer!=null and editor_layer.visible and not modal_open:return
 	if event is InputEventKey and event.pressed and not event.echo:

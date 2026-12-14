@@ -32,7 +32,7 @@ const MAP_ORIGIN=Vector2(12,90)
 const SIDEBAR_WIDTH := 266
 const SIDEBAR_GAP := 8
 const SIDEBAR_RECT := Rect2(990, 90, 266, 540)
-const COMMAND_NOTE_BOUNDS := Rect2(550, 641, 335, 50)
+const COMMAND_NOTE_BOUNDS := Rect2(528, 641, 300, 50)
 const LEVEL_RECT := Rect2(12, 12, 294, 48)
 const FOOD_RECT := Rect2(316, 14, 114, 44)
 const COIN_RECT := Rect2(438, 14, 134, 44)
@@ -166,6 +166,7 @@ var hint: Label
 var recruit_form := ""
 var command_note: Control
 var start: Button
+var restart_button: Button
 var speed_button: Button
 var food_label: Label
 var coin_label: Label
@@ -954,11 +955,25 @@ func build_battle_controls() -> void:
 	guard_info.size = COMMAND_NOTE_BOUNDS.size
 	guard_info.hide()
 	editor_return=app.button(controls,"结束验证 · 返回地图编辑器",COMMAND_NOTE_BOUNDS,func():app.open_editor(app.editor_current_id));editor_return.visible=not app.editor_test_backup.is_empty();hint.visible=not editor_return.visible
+	# A separate, secondary full restart. Never share the large play/pause hit target.
+	restart_button = Button.new()
+	restart_button.name = "BattleRestart"
+	restart_button.text = "重新开始本关"
+	restart_button.theme_type_variation = "JournalSecondary"
+	restart_button.add_theme_font_size_override("font_size", 16 if large else 14)
+	restart_button.position = Vector2(836, 641)
+	restart_button.size = Vector2(132, 50)
+	restart_button.focus_mode = Control.FOCUS_ALL
+	restart_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	restart_button.tooltip_text = "从第 1 波重新布阵，操作前会再次确认"
+	restart_button.pressed.connect(app.confirm_restart)
+	restart_button.visible = app.model.is_s5() and app.editor_test_backup.is_empty()
+	controls.add_child(restart_button)
 	speed_button=Button.new()
 	speed_button.name="SpeedButton"
 	speed_button.text=""
-	speed_button.position=Vector2(902,641)
-	speed_button.size=Vector2(96,50)
+	speed_button.position=Vector2(976,641)
+	speed_button.size=Vector2(80,50)
 	speed_button.theme_type_variation="JournalSecondary"
 	speed_button.focus_mode=Control.FOCUS_ALL
 	speed_button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
@@ -966,20 +981,21 @@ func build_battle_controls() -> void:
 	controls.add_child(speed_button)
 	speed_note=app.label(speed_button,"1×",Vector2(0,4),18)
 	speed_note.add_theme_font_override("font", Kit.font(app.ui_theme.default_font, .45))
-	speed_note.size=Vector2(96,26)
+	speed_note.size=Vector2(speed_button.size.x,26)
 	speed_note.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	speed_note.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	speed_note.add_theme_color_override("font_color",Kit.INK)
 	var speed_caption: Label=app.label(speed_button,"倍速",Vector2(0,29),10)
-	speed_caption.size=Vector2(96,15)
+	speed_caption.size=Vector2(speed_button.size.x,15)
 	speed_caption.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	speed_caption.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	speed_caption.add_theme_color_override("font_color",Kit.INK_MUTED)
 	start=Button.new()
 	start.name="StartGuardButton"
 	start.text="开始守护"
-	start.position=Vector2(1010,641)
-	start.size=Vector2(246,50)
+	start.position=Vector2(1064,641)
+	start.size=Vector2(192,50)
+	start.add_theme_font_size_override("font_size", 17 if large else 16)
 	start.theme_type_variation="JournalArcadeCTA"
 	Kit.Journal.attach_centered_icon(start, "mono/play", 19, 8, Color("fff9e9"), "btn_cta")
 	start.focus_mode=Control.FOCUS_ALL
@@ -1068,6 +1084,7 @@ func guard_combat_description(actor: String, stats: Dictionary) -> String:
 		if actor=="bigmouth" and m.Balance.single_block(m):
 			var block_rule: String = m.Balance.block_config(m).block_rule
 			match m.Balance.regional_boss_block_mode(m.state.battle):
+				"breakthrough": block_rule = "每次拦一名。首领遇阻施技，第一次会停下，第二次冲破当前防线。"
 				"charge": block_rule = "每次阻挡一名地上敌人；首领只在冲锋时可拦。"
 				"pass": block_rule = "每次阻挡一名地上敌人；本关首领不会被拦停。"
 			effect=block_rule + " 其余敌人继续行动。接战且生命低于60%时减伤30%、持续2秒，冷却8秒。"
@@ -1116,6 +1133,10 @@ func _input(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 			var point=board.get_global_transform_with_canvas().affine_inverse()*event.position
 			if not Rect2(Vector2.ZERO,board.size).has_point(point):
+				# Opening a confirmation must not clear the deployment on cancel.
+				if restart_button.is_visible_in_tree() and Rect2(Vector2.ZERO, restart_button.size).has_point(
+						restart_button.get_global_transform_with_canvas().affine_inverse() * event.position):
+					return
 				# Inspecting a future recruit must not deselect a deployed guardian.
 				for preview: Button in guard_previews.values():
 					if preview.is_visible_in_tree() and Rect2(Vector2.ZERO, preview.size).has_point(
@@ -1832,9 +1853,9 @@ func refresh() -> void:
 
 func refresh_start(battle: Dictionary) -> void:
 	if start==null:return
-	start.text={"prep":"开始守护","battle":"继续守护" if app.paused else "暂停","reward":"待领奖 · 选卡","victory":"下一关 / 结算","defeat":"重试 / 结算","goal":"收获成熟作物"}.get(battle.phase,"继续")
+	start.text={"prep":"开始守护","battle":"继续守护" if app.paused else "暂停","reward":"待领奖 · 选卡","victory":"下一关 / 结算","defeat":"查看失败复盘","goal":"收获成熟作物"}.get(battle.phase,"继续")
 	var key: String = "%s:%s" % [battle.phase, str(app.paused and battle.phase == "battle")]
-	start.tooltip_text={"prep":"开始本波守护 · 空格","battle":"恢复守护 · 空格" if app.paused else "暂停守护 · 空格","reward":"选择一张改良卡继续","victory":"继续下一关或结算","defeat":"重试本关或结算","goal":"收获成熟作物推进目标"}.get(battle.phase,"继续守护")
+	start.tooltip_text={"prep":"开始本波守护 · 空格","battle":"恢复守护 · 空格" if app.paused else "暂停守护 · 空格","reward":"选择一张改良卡继续","victory":"继续下一关或结算","defeat":"查看失败原因与本局详情，选择如何重打","goal":"收获成熟作物推进目标"}.get(battle.phase,"继续守护")
 	if battle.phase == "goal" and battle.get("mechanics", {}).has("orders"):
 		start.text = "交付剩余订单"
 		start.tooltip_text = "在右侧菜地点击已成熟作物的「交货」"
@@ -2605,10 +2626,11 @@ func present(event: Dictionary) -> void:
 		return
 	if event.kind == "s7_regional_reinforcement":
 		var b: Dictionary = app.model.state.battle
+		var profile := RegionalBoss.art_profile(b)
 		if is_instance_valid(road_arrow_layer) and not RegionalBoss.disabled_for_test \
-				and RegionalBoss.PROFILES.has(b.level) and event.boss == RegionalBoss.PROFILES[b.level][0] \
-				and RegionalBoss.art(b.level,"idle") != null:
-			RegionalBoss.reinforcement_mark(road_arrow_layer,event,b.level,app.model.state.settings.reduced_motion,self)
+				and RegionalBoss.PROFILES.has(profile) and event.boss == RegionalBoss.PROFILES[profile][0] \
+				and RegionalBoss.art(profile,"idle") != null:
+			RegionalBoss.reinforcement_mark(road_arrow_layer,event,profile,app.model.state.settings.reduced_motion,self)
 		return
 	if not is_same(fx_battle, app.model.state.battle):
 		sync_actors()

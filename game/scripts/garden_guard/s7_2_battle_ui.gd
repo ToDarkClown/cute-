@@ -3,7 +3,7 @@ const FrostRam = preload("res://scripts/garden_guard/s7_5a_frost_ram.gd")
 
 const Mechanics = preload("res://scripts/garden_guard/s7_2_mechanics.gd")
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
-static var boss_plate := Kit.paper(Color("332c28"), Color("d4b77e"), 6, 1)
+const BossPlate = preload("res://scripts/garden_guard/s7_boss_plate.gd")
 
 static func active(config: Dictionary) -> bool:
 	return config.get("version", 0) == 1
@@ -124,48 +124,10 @@ static func boss_status(battle: Dictionary, enemy: Dictionary) -> String:
 		if battle.goal.get("boss_defeated", false):
 			return "首领已击败" if battle.phase in ["victory", "defeat"] else "首领已击败 · 清理余敌"
 		return "首领突破防线" if battle.goal.get("result", "") == "boss_escaped" else "等待首领进场"
-	var boss: Dictionary = enemy.boss
-	var spec := Mechanics.boss_spec(battle.mechanics.boss)
-	var remaining: int = boss.warning_until - battle.tick
-	if FrostRam.matches(battle,enemy):
-		if remaining >= 0:
-			var label := "霜冻蓄力" if boss.get("skill_phase",boss.phase) == 2 else "冲锋蓄力"
-			return "%s · %.1f 秒" % [label,remaining * .05]
-		if boss.active_until > battle.tick:
-			return "霜冻冲锋中" if boss.get("skill_phase",boss.phase) == 2 else "冲锋中"
-		if recent_mechanic(battle,"boss_frost_hit",spec.get("frost_ticks",0)):
-			return "受阻 · 冻结守卫"
-		if recent_mechanic(battle,"boss_intercepted",20):
-			return "冲锋受阻"
-		if recent_mechanic(battle,"boss_phase",20):
-			return "霜甲觉醒"
-		if recent_mechanic(battle,"boss_enter",18):
-			return "碾角入场"
-	if remaining >= 0:
-		var warning: String = {"shell": "即将张壳", "charge": "冲锋蓄力", "summon": "召集援兵"}[boss.skill]
-		var phase: int = boss.get("skill_phase", boss.phase)
-		if phase == 2 and spec.has("shell_burst"):
-			warning = "术式反击"
-		elif phase == 2 and spec.has("frost_ticks"):
-			warning = "霜冻冲锋"
-		return "%s · %.1f 秒" % [warning, remaining * .05]
-	match boss.skill:
-		"shell":
-			return "张壳破绽 · %.1f 秒" % ((boss.active_until - battle.tick) * .05) if boss.active_until > battle.tick else "收壳防御"
-		"charge":
-			if boss.active_until > battle.tick:
-				return "冲锋中"
-			if battle.get("level") == "G100" and boss.id == "furrow_ram" and recent_mechanic(battle, "boss_intercepted", 14):
-				return "冲锋已被拦下"
-			if recent_mechanic(battle, "boss_interrupt", 24):
-				return "冲锋已打断"
-			return "冲锋准备"
-		"summon":
-			var budget: int = spec.budget
-			if recent_mechanic(battle, "boss_summon", 24):
-				return "援兵已入场 · 余 %d/%d" % [budget - boss.summoned, budget]
-			return "援军余 %d/%d" % [budget - boss.summoned, budget] if boss.summoned < budget else "援军已用尽"
-	return ""
+	# Older readers expect the real countdown here. The renderer uses
+	# both channels, so a warning never erases a current interception.
+	var alert := BossPlate.telegraph(battle, enemy)
+	return alert if not alert.is_empty() else BossPlate.state(battle, enemy)
 
 static func recent_mechanic(battle: Dictionary, kind: String, ticks: int) -> bool:
 	var rows: Array = battle.report.get("mechanics", [])
@@ -199,21 +161,28 @@ static func objective_text(model: RefCounted, level: Dictionary, shipped: Dictio
 		objective = "击败首领、消灭余敌并守住仓库。首领突破防线或仓库生命归零时立即战败。"
 	return objective
 
-static func boss_block_note(mode: String) -> String:
+static func boss_block_note(mode: String, skill: String = "") -> String:
 	match mode:
 		"hold": return "大嘴有空位时可拦住首领。"
+		"breakthrough":
+			match skill:
+				"summon": return "被大嘴挡住时，第一次召集会停下，第二次破阵。援军耗尽后改为蓄力突围。"
+				"shell": return "被大嘴挡住时，第一次张壳会停下，第二次破阵。被打断不计次。"
+				_: return "冲锋撞上大嘴才计次。第一次停下，第二次破阵，后段可补防。"
 		"charge": return "平时不会被大嘴拦停。大嘴有空位时可拦下冲锋，但首领会继续前进。"
 		"pass": return "首领不会被大嘴拦停，援军仍可按各自规则阻挡。"
 	return ""
 
 static func boss_briefing(level: Dictionary, block_mode: String = "") -> Dictionary:
-	var boss: Dictionary = Mechanics.boss_spec(level.mechanics.boss)
+	var boss: Dictionary = Mechanics.boss_spec(level.mechanics.boss, block_mode, level.id)
 	var appearance := boss_appearance(level)
 	var entry := "第 %d 波从 %d 号道路进场。\n" % [appearance.wave, appearance.lane + 1] if not appearance.is_empty() else ""
 	var description: String = boss.description
 	if block_mode == "pass" and level.mechanics.boss.id == "root_caller":
 		description = description.replace("，近身攻击也会增强。", "。")
-	var note := boss_block_note(block_mode)
+	var note := boss_block_note(block_mode, boss.get("skill",""))
+	if block_mode == "breakthrough" and level.id == "G100":
+		note = "只有撞到有空位的大嘴才计次。沿途只撞一名，后段可补防。"
 	return {"name": boss.get("name", "区域首领"), "detail": entry + "生命降至 %d%% 进入第二阶段。\n" % boss.threshold + description + ("\n" + note if not note.is_empty() else "")}
 
 static func dual_pressure(config: Dictionary) -> String:
@@ -441,7 +410,7 @@ static func draw_warning_label(canvas: CanvasItem, at: Vector2, font: Font, tag:
 	canvas.draw_string(font, at + Vector2(-44, -radius - 6), tag, HORIZONTAL_ALIGNMENT_CENTER, 88, 14, ink)
 
 static func boss_bar_rect(head: Vector2, bounds: Vector2, large: bool) -> Rect2:
-	var extent := Vector2(152, 54) if large else Vector2(142, 48)
+	var extent := BossPlate.size_for(large)
 	var x := head.x - extent.x * .5
 	var y := head.y - extent.y - 8.0
 	if y < 5.0:
@@ -498,23 +467,4 @@ static func draw_boss(canvas: CanvasItem, font: Font, point: Vector2, head: Vect
 						canvas.draw_line(step-Vector2(1.5,3),step+Vector2(1.5,3),base,2.4,true)
 	var large: bool = model.state.settings.large_text
 	var plate := boss_bar_rect(head, bounds, large)
-	canvas.draw_style_box(boss_plate, plate)
-	var name_y := 17.0 if large else 15.0
-	canvas.draw_string(font, plate.position + Vector2(7, name_y), spec.name,
-		HORIZONTAL_ALIGNMENT_LEFT, plate.size.x - 42, 16 if large else 14, Color("fff1d3"))
-	canvas.draw_string(font, plate.position + Vector2(plate.size.x - 39, name_y), "阶段%d" % boss.phase,
-		HORIZONTAL_ALIGNMENT_RIGHT, 32, 12 if large else 10, base)
-	var track := Rect2(plate.position + Vector2(7, name_y + 5), Vector2(plate.size.x - 14, 6))
-	canvas.draw_rect(track, Color("736253"))
-	var ratio := clampf(float(enemy.hp) / float(enemy.max_hp), 0.0, 1.0)
-	canvas.draw_rect(Rect2(track.position, Vector2(track.size.x * ratio, track.size.y)),
-		Color("e6906d") if second else Color("d8b163"))
-	var cut := track.position + Vector2(track.size.x * float(spec.threshold) / 100.0, 0)
-	canvas.draw_line(cut, cut + Vector2(0, track.size.y), Color("fff3cd"), 1)
-	var caption := boss_status(battle,enemy)
-	if FrostRam.matches(battle,enemy) and FrostRam.passing_full_guard(model,battle,enemy):
-		caption = "大嘴满员 · 冲锋中"
-	elif battle.get("level") == "G100" and boss.id == "furrow_ram" and FrostRam.passing_full_guard(model,battle,enemy):
-		caption = "守卫满员 · 仍在冲锋"
-	canvas.draw_string(font, plate.position + Vector2(7, plate.size.y - 6), caption,
-		HORIZONTAL_ALIGNMENT_CENTER, track.size.x, 13 if large else 11, Color("ffd286") if warning else Color("f2e4cc"))
+	BossPlate.draw(canvas, font, plate, spec, enemy, BossPlate.state(battle,enemy), BossPlate.telegraph(battle,enemy), large)

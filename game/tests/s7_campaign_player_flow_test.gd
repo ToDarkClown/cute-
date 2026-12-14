@@ -104,7 +104,11 @@ func navigation() -> void:
 	view.cancel_drag()
 	check(view.select_recruit("bigmouth"),"carry before retry")
 	app.show_levels()
+	var before_retry: Dictionary = m.state.battle
 	click("重玩本关")
+	check(is_same(before_retry,m.state.battle) and find_button("取消")!=null, "ordinary replay waits for confirmation")
+	click("确认")
+	check(m.state.battle.id!=before_retry.id and m.state.battle.level=="G001", "confirmed ordinary restart")
 	check(view.selected.is_empty() and not view.recruit_preview.visible,"no carried recruit after retry")
 	view.cancel_drag()
 	app.show_levels()
@@ -199,6 +203,8 @@ func saved_challenge() -> void:
 	check(m.state.battle.id==b.id and m.state.battle.modifier=="rich" and m.state.battle.elite and m.state.battle.route==route,"load archived challenge snapshot in new AppScene")
 	app.show_levels()
 	click("重玩本关")
+	check(m.state.battle.id==b.id and find_button("取消")!=null, "restored challenge awaits confirmation")
+	click("确认")
 	var replay: Dictionary=m.state.battle
 	trace.challenge={"previous":b.id,"retry":replay.id,"modifier":replay.modifier,"elite":replay.elite,"lanes":replay.route.paths.size(),"waves":replay.balance_level.waves.size()}
 	check(replay.id!=b.id and replay.modifier=="rich" and replay.elite and replay.seed==seed_value and replay.route==route and replay.balance_level.waves==spawns,"real retry retains seed, challenge, route and frozen waves")

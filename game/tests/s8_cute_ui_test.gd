@@ -4,6 +4,12 @@ const App = preload("res://scenes/garden_guard/app.tscn")
 const Rules = preload("res://scripts/garden_guard/s5_arcade.gd").Deluxe
 const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 
+class NoKeys extends "res://scripts/garden_guard/s5_boss_key.gd":
+	func start(_binding: Array, _window: Window) -> void:
+		pass
+class NoTyping extends "res://scripts/garden_guard/s5_typing_input.gd":
+	func supported() -> bool:
+		return false
 var app: Node
 var report: String
 var baseline := false
@@ -199,7 +205,9 @@ func battle_result_checks() -> void:
 	app.model.state.battle = original
 	await frames()
 	check(app.modal_open and app.content_body.get_child_count() > 0, "valid dual defeat uses formal result body")
-	check(app.modal_actions.get_children().any(func(action): return action.text == "原路重试"), "battle retry remains bound")
+	check(app.modal_actions.get_children().any(func(action):
+		return action.name == "ResultRestart" and action.text == "重新开始本关" and not action.disabled
+			and not action.pressed.get_connections().is_empty()), "battle restart remains bound")
 	check(app.model.state.profile.coins == wallet, "presenting result leaves wallet stable")
 	app.close_modal()
 
@@ -280,14 +288,18 @@ func arcade_capture() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.is_empty() or not "--test-user" in args:
+	if args.size() < 2 or args[0].begins_with("--") or "--test-user" not in args or "--preview" in args:
 		quit(2)
 		return
 	report = args[0]
 	baseline = "--baseline" in args
 	app = App.instantiate()
+	app.boss_key = NoKeys.new()
+	app.typing_input = NoTyping.new()
 	root.add_child(app)
 	await frames(12)
+	check(app.store.folder == "user://test_garden_guard_s5" and app.boss_key.runner.is_empty()
+		and app.typing_input.worker == null and not app.store.blocked, "isolated profile without desktop input hooks")
 	app.close_modal()
 	app.set_main_window_scale(1.0)
 	await frames()

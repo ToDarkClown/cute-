@@ -1,6 +1,7 @@
 extends Node
 
 const MAIN_STORY_MUSIC = "res://assets/audio/music/sweet_shade_in_summer_noon.mp3"
+const Cadence = preload("res://scripts/garden_guard/s7_campaign_cadence.gd")
 const SceneryPop = preload("res://scripts/garden_guard/s7_4_scenery_pop.gd")
 const ARCADE_BUS := &"GardenGuardArcade"
 const WINDOW_BUS := &"GardenGuardWindow"
@@ -14,6 +15,9 @@ const COMMON_EFFECTS := {
 var garden: AudioStreamPlayer
 var battle: AudioStreamPlayer
 var main_story_music: AudioStreamPlayer
+var outcome_tracks: Array[AudioStreamPlayer] = []
+var ending_fade := false
+var duck_db := 0.0
 var main_story_active := false
 var arcade_active := false
 var arcade_gain := -1.0
@@ -51,6 +55,16 @@ func ensure_bus(bus: StringName) -> void:
 		AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
 
 func load_main_story_music() -> void:
+	# Precompute off the final hit. The sting has its own voices, never steals a combat effect.
+	if outcome_tracks.is_empty():
+		for track_name in ["FieldImpact", "FieldCadence"]:
+			var track := AudioStreamPlayer.new()
+			track.name = track_name
+			add_child(track)
+			outcome_tracks.append(track)
+		if DisplayServer.get_name() != "headless":
+			Cadence.streams(true)
+			Cadence.streams(false)
 	if not ResourceLoader.exists(MAIN_STORY_MUSIC):
 		return
 	var stream := load(MAIN_STORY_MUSIC) as AudioStreamMP3
@@ -67,13 +81,22 @@ func load_main_story_music() -> void:
 
 func _process(dt: float) -> void:
 	var target = linear_to_db(maxf(.0001,volume*.4))
+	if ending_fade:
+		var silent := true
+		for track in outcome_tracks:
+			track.volume_db = move_toward(track.volume_db, -80.0, dt * 760.0)
+			silent = silent and (not track.playing or track.volume_db <= -79.0)
+		if silent:
+			stop_outcome()
+	var duck := current == "result" and not ending_fade
+	duck_db = move_toward(duck_db, -11.0 if duck else 0.0, dt * (105.0 if duck else 30.0))
 	var quiet = arcade_active or (desktop and desktop_mute)
 	var fade_speed := 150.0 if current == "result" else 90.0
 	var use_main_story := main_story_active and main_story_music != null
 	garden.volume_db = move_toward(garden.volume_db,target if not use_main_story and not current in ["battle", "result"] and not quiet else -80,dt*fade_speed)
 	battle.volume_db = move_toward(battle.volume_db,target if not use_main_story and current == "battle" and not quiet else -80,dt*fade_speed)
 	if main_story_music != null:
-		main_story_music.volume_db = move_toward(main_story_music.volume_db, target if use_main_story and current != "result" and not quiet else -80, dt * fade_speed)
+		main_story_music.volume_db = move_toward(main_story_music.volume_db, target + duck_db if use_main_story and not quiet else -80, dt * fade_speed)
 func sound(name: String, active: bool = true, pitch: float = 1.0) -> void:
 	if DisplayServer.get_name() == "headless": return
 	if playback_muted() or (desktop and desktop_mute and not arcade_active and not active): return
@@ -143,6 +166,8 @@ func sync_window_music() -> void:
 			music.play()
 
 func set_window_mix(scope: String, gain: float, muted: bool) -> void:
+	if (muted or gain <= 0.0 or scope != "main") and (scope != window_scope or muted != output_muted or gain != window_gain):
+		stop_outcome()
 	if output_muted != muted:
 		output_muted = muted
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(OUTPUT_BUS), muted)
@@ -157,6 +182,7 @@ func set_window_mix(scope: String, gain: float, muted: bool) -> void:
 		set_bus_mix(WINDOW_BUS, gain, gain <= 0.0)
 
 func route_shared_players() -> void:
+	stop_outcome()
 	route_music_players()
 	for player in effects:
 		player.stop()
@@ -179,17 +205,19 @@ func set_bus_mix(name: StringName, gain: float, muted: bool) -> void:
 	AudioServer.set_bus_mute(bus, muted)
 
 func battle_outcome(won: bool) -> void:
-	if DisplayServer.get_name() == "headless" or playback_muted():
+	stop_outcome()
+	if DisplayServer.get_name() == "headless" or playback_muted() or desktop or arcade_active or outcome_tracks.is_empty():
 		return
-	var cue: AudioStream = preload("res://assets/audio/s4/wish_complete.wav") if won else preload("res://assets/audio/raid.wav")
-	if not won:
-		for effect in effects:
-			if effect.playing and effect.stream == cue:
-				effect.stop()
-	var player := free_effect()
-	if player == null:
-		player = effects[0]
-	play_effect(player, cue, 1.0 if won else 0.72, 0.86)
+	var clips := Cadence.streams(won)
+	for i in outcome_tracks.size():
+		play_effect(outcome_tracks[i], clips[i], 1.0, .72 if i == 0 else .84)
+
+func stop_outcome(fade := false) -> void:
+	ending_fade = fade
+	if not fade:
+		for track in outcome_tracks:
+			track.stop()
+		duck_db = 0.0
 
 func cabinet_sound(stream: AudioStream, pitch: float = 1.0) -> void:
 	if DisplayServer.get_name()=="headless" or playback_muted():return
@@ -204,6 +232,7 @@ func companion_note(stream: AudioStream, pitch: float) -> void:
 		play_effect(player, stream, pitch, .32)
 
 func stop_all() -> void:
+	stop_outcome()
 	for player in [garden,battle,main_story_music]+effects:
 		if is_instance_valid(player): player.stop(); player.stream = null
 

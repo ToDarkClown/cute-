@@ -342,13 +342,16 @@ func run() -> void:
 	check(celebrant != null and celebrant.position == model.pad_position(winning_guard.pad)
 		and celebrant.sprite.position.y + celebrant.foot_offset * celebrant.sprite.scale.y < celebrant.ground_y,
 		"a surviving guardian jumps without moving its sort anchor")
-	check(not app.resource_badges.visible and find_text(app.battle_result_effect, "通关奖励 +%d" % expected_coins) != null,
-		"the victory banner shows the coin reward without overlapping floating balances")
+	check(not app.resource_badges.visible and find_text(app.battle_result_effect, "守住了！") != null
+		and find_text(app.battle_result_effect, "通关奖励") == null,
+		"the field responds once and leaves the posted amount to the sheet")
 	await screenshot("victory_feedback")
 	press(KEY_SPACE)
 	await frames()
 	check(app.battle_result_effect == null and model.state.profile.coins == coins_before + expected_coins,
 		"skipping victory feedback clears the effect and preserves the single payout")
+	check(find_text(app.active_box, "到账 +" + model.Economy.format(expected_coins)) != null and app.resource_badges.get_child_count() == 0,
+		"the only result sheet shows the exact credited reward without overlapping floats")
 	check(app.modal_open and app.modal_actions.get_child_count() == 3 and app.modal_actions.get_child(0).text == "原路重试"
 		and app.modal_actions.get_child(1).text == "返回选关" and app.modal_actions.get_child(2).text == "下一关", "next level is the rightmost action")
 	var result_center: Vector2 = app.active_box.get_global_rect().get_center()
@@ -504,6 +507,10 @@ func run() -> void:
 	check(replay_button != null, "chapter browser offers replay of the current level")
 	if replay_button != null:
 		await click(replay_button.get_global_rect().get_center())
+		var confirm := app.active_box.find_child("RestartConfirm", true, false) as Button
+		check(confirm != null and is_same(model.state.battle, previous_battle), "chapter replay waits for confirmation")
+		if confirm != null:
+			await click(confirm.get_global_rect().get_center())
 		var restarted: Dictionary = model.state.battle
 		check(not app.modal_open and restarted.level == "G011" and restarted.phase == "prep",
 			"replay returns to preparation for the current level even while browsing another chapter")
@@ -568,18 +575,30 @@ func run() -> void:
 	model.combat.spawn({"enemy": model.wave_queue()[0].enemy, "lane": 0, "distance": model.path_length(0)})
 	app.combat_step()
 	var defeat: Control = app.battle_result_effect
-	check(battle.phase == "defeat" and battle.report_saved and defeat != null and not defeat.won and not app.modal_open,
-		"the terminal leak archives defeat and starts feedback before showing the results")
+	check(battle.phase == "defeat" and model.defeat_pending() and not battle.get("report_saved", false)
+		and defeat != null and not defeat.won and not app.modal_open,
+		"the terminal leak leaves outcome pending and starts feedback before the sheet")
 	check(find_text(defeat, "萝卜仓失守") != null, "defeat feedback names the failed objective")
 	await create_timer(0.52).timeout
 	await screenshot("defeat_feedback")
 	await create_timer(1.05).timeout
+	check(is_instance_valid(defeat) and defeat == app.battle_result_effect and not app.modal_open
+		and defeat.duration == 5.0 and defeat.heading.modulate.a == 1.0, "loss remains readable after old 1.1s cue")
+	if is_instance_valid(defeat):
+		var deadline: int = defeat.started_usec + 6000000
+		while is_instance_valid(app.battle_result_effect) and Time.get_ticks_usec() < deadline:
+			await process_frame
+	await frames()
 	check(app.battle_result_effect == null and app.modal_open and find_text(app.active_box, "守护未完成") != null,
 		"defeat automatically opens the result dialog when feedback finishes")
-	var retry := find_text(app.modal_actions, "原路重试")
+	var retry := find_text(app.modal_actions, "重新开始本关")
 	check(retry is Button, "defeat offers a same-route retry")
 	if retry is Button:
 		await click(retry.get_global_rect().get_center())
+		var confirm := app.active_box.find_child("RestartConfirm", true, false) as Button
+		check(confirm != null and model.defeat_pending(), "restart waits for confirmation")
+		if confirm != null:
+			await click(confirm.get_global_rect().get_center())
 	check(model.state.battle.phase == "prep" and model.state.battle.id != battle.id and not app.modal_open,
 		"retry returns to deployment with a fresh battle")
 
@@ -589,9 +608,10 @@ func run() -> void:
 	model.state.settings.reduced_motion = true
 	app.start_or_resume()
 	var gentle: Control = app.battle_result_effect
-	check(gentle != null and gentle.reduced_motion and gentle.duration < 1.0
-		and find_text(gentle, "收获不足") != null, "reduced motion keeps the harvest failure reason in a shorter effect")
+	check(gentle != null and gentle.reduced_motion and gentle.duration == 5.0
+		and find_text(gentle, "收获不足") != null, "reduced motion preserves harvest failure reading time")
 	if gentle != null:
+		await frames()
 		await click(gentle.center)
 	check(app.battle_result_effect == null and app.modal_open, "a click skips the reduced-motion effect")
 

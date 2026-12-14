@@ -497,10 +497,12 @@ func _chip(chip: Dictionary, at: Vector2, height: float, min_width: float = 0.0)
 		ink = palette.deep
 	chips.append({"rect": rect, "fill": fill, "ink": ink, "solid": tone == "record"})
 	var text: Label = _text(label, Vector2.ZERO, 11, ink, true)
-	text.size = Vector2(width - 8.0, height - 2.0)
-	text.position = Vector2(at.x + 4.0, at.y + 1.0)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	# Label 进树时的最小尺寸可能大于徽章。用实际排版框对齐纸面中心，
+	# 不假定写入 size 后仍是请求值；保留原字号、可读文字和徽章边界。
+	text.size = rect.size
+	text.position = rect.get_center() - text.size * 0.5
 	text.name = "ResultChip"
 	return rect
 

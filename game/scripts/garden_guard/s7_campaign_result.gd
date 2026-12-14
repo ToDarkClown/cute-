@@ -2,6 +2,7 @@ extends RefCounted
 ## Pure presentation of the finished run: never settles, archives, previews a level or marks a notice read.
 const Goals = preload("res://scripts/garden_guard/s7_campaign_expectations.gd")
 const MechanismUI = preload("res://scripts/garden_guard/s7_2_battle_ui.gd")
+const Mechanics = preload("res://scripts/garden_guard/s7_2_mechanics.gd")
 
 static func stats(model: Object, battle: Dictionary) -> String:
 	var fields := PackedStringArray()
@@ -106,3 +107,82 @@ static func failure(model: Object, b: Dictionary, loss: Dictionary = {}) -> Dict
 						loss.lane + 1, loss.lane_amount, loss.wave + 1, loss.amount]
 					result.tip = "下次可在第 %d 波前补强第 %d 路。" % [loss.wave + 1, loss.lane + 1]
 	return result
+
+# One line beneath the field's objective, not the heaviest lane from the whole
+# run. Combat increments tick after departures. Leaks use zero-based waves;
+# Mechanics.record stores one-based waves. Never infer a culprit from a roster.
+static func field_evidence(b: Dictionary) -> String:
+	if b.get("phase") != "defeat" or not b.get("goal") is Dictionary:
+		return ""
+	var goal: Dictionary = b.goal
+	var config: Dictionary = b.get("mechanics", {})
+	var report: Dictionary = b.get("report", {})
+	var wave := int(b.get("wave", -1))
+	var tick := int(b.get("tick", 0)) - 1
+	var prefix := "第 %d 波  ·  " % (wave + 1) if wave >= 0 else ""
+	var cause: String = goal.get("result", "")
+	match cause:
+		"failed_harvest", "failed_orders":
+			# A final delivery decision occurs after the wave counter has advanced.
+			var finish := "末波结束时" if b.get("goal_deferred", false) else "本局"
+			if config.has("orders") and goal.get("shipped") is Dictionary:
+				var required := 0
+				var sent := 0
+				for crop in config.orders:
+					var count := int(config.orders[crop])
+					required += count
+					sent += clampi(int(goal.shipped.get(crop,0)),0,count)
+				if required > sent:
+					return "%s已交货 %d / %d 株" % [finish, sent, required]
+			elif not config.has("orders") and b.get("harvest_count", -1) in [0,1]:
+				return "%s收获了 %d 株，还差 %d 株" % [finish, b.harvest_count, 2 - b.harvest_count]
+		"basket_lost":
+			var hp: Array = goal.get("hp", [])
+			if hp.size() != 2 or 0 not in hp:
+				return ""
+			if hp[0] == 0 and hp[1] == 0:
+				return prefix + "两只粮筐的耐久都已归零"
+			var other := 1 - hp.find(0)
+			var names: Array = config.get("dual", {}).get("names", [])
+			var intact: String = names[other] if names.size() == 2 else "另一只粮筐"
+			if intact.length() > 10:
+				intact = "另一只粮筐"
+			return prefix + "耐久归零，%s还剩 %d 点" % [intact, hp[other]]
+		"cart_lost":
+			var cart: Dictionary = goal.get("cart", {})
+			if cart.get("hp", -1) == 0:
+				var stops: Array = config.get("escort", {}).get("stops", [])
+				var completed := int(cart.get("stop_index",-1))
+				if completed >= 0 and completed < stops.size():
+					return prefix + "运菜车耐久归零，已完成 %d / %d 站" % [completed,stops.size()]
+				return prefix + "运菜车耐久归零"
+		"boss_escaped":
+			var boss_id: String = config.get("boss", {}).get("id", "")
+			var actor: String = Mechanics.boss_definition(boss_id).get("name", "")
+			if wave >= 0 and tick >= 0 and not actor.is_empty():
+				for event in report.get("mechanics", []):
+					if event is Dictionary and event.get("kind") == "boss_escaped" and event.get("boss") == boss_id \
+							and event.get("wave") == wave+1 and event.get("tick") == tick:
+						return prefix + actor + "抵达了终点"
+			return prefix + "未能拦住首领"
+		_:
+			if b.get("hp",-1) != 0 or goal.get("kind") == "dual":
+				return ""
+			var losses := 0
+			var lanes := {}
+			var paths: Array = b.get("route", {}).get("paths", [])
+			if wave >= 0 and tick >= 0:
+				for entry in report.get("leaks", []):
+					if not entry is Dictionary or entry.get("wave") != wave or entry.get("tick") != tick or entry.get("amount",0) <= 0:
+						continue
+					var lane := int(entry.get("lane",-1))
+					if lane < 0 or lane >= paths.size():
+						return prefix + "仓库耐久归零"
+					lanes[lane] = true
+					losses += int(entry.amount)
+			if lanes.size() == 1:
+				return prefix + "第 %d 路漏防，仓库失去最后 %d 点耐久" % [int(lanes.keys()[0])+1, losses]
+			if lanes.size() > 1:
+				return prefix + "多路同时漏防，仓库耐久归零"
+			return prefix + "仓库耐久归零"
+	return ""

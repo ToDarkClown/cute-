@@ -242,19 +242,33 @@ func defeat() -> void:
 	b.wave = 5
 	var late: int = m.defeat_quote(b)
 	var replay: int = m.Economy.battle_quote("G099", false).replay
-	check(zero == 0 and early > 0 and late > early and late <= replay / 2, "战败无贡献为零，临近通关更高且最高为重玩一半")
+	check(zero == 0 and early == 0 and late == 0 and replay > 0, "战败一律不发金币，重玩获胜仍有独立报价")
 	b.phase = "defeat"
+	var ledger: Dictionary = p.economy.duplicate(true)
+	var reports: Array = p.reports.duplicate(true)
+	var notices: Array = p.growth_notices.duplicate()
 	m.economy_persist = func():return false
 	m.archive_report()
-	check(p.coins == balance and not b.has("defeat_reward") and not b.get("report_saved", false), "失败保存后败局账务和战报均回滚")
+	check(m.defeat_pending() and b.report.outcome == "defeat" and p.reports == reports, "先保留败因，不写战报")
+	check(not m.finish_defeat() and m.defeat_pending() and is_same(b, m.state.battle)
+		and p.coins == balance and p.economy == ledger and p.reports == reports and p.growth_notices == notices,
+		"结束本局保存失败，待选败局、余额、战报和首通提醒均回滚")
 	var store := Store.new()
 	store.folder = "user://test_s7_1c_defeat"
 	m.economy_persist = func():return store.save(m.state)
-	m.archive_report()
-	check(b.get("coins_earned", 0) == late and p.coins == balance + late and not "G099" in p.cleared and p.settled.is_empty(), "真实钱包、存档和战报同步；无首通进度")
-	check(not m.settle_defeat() and not m.settle(), "同一战斗不能领取两次或改领胜利")
+	check(m.finish_defeat(), "明确结束本局后保存败因 " + store.error)
+	b = m.state.battle
+	p = m.state.profile
+	check(b.get("report_saved", false) and not b.has("defeat_reward") and not b.has("coins_earned")
+		and p.coins == balance and p.economy == ledger and "G099" not in p.cleared
+		and p.settled.is_empty() and p.growth_notices == notices, "不记账、不消耗结算号、无首通进度")
+	check(not m.finish_defeat() and not m.retry_wave() and not m.settle_defeat() and not m.settle()
+		and p.reports.size() == 1 and p.reports[0].mission == b.id and p.economy == ledger, "不能重复归档、回退或改领胜利")
 	var saved: Variant = store.load_state()
-	check(saved is Dictionary and saved.profile.coins == balance + late and saved.battle.report.defeat_reward == late, "重开恢复战败结果而不补发")
+	check(saved is Dictionary and saved.profile.coins == balance and saved.battle.report.outcome == "defeat"
+		and not saved.battle.report.has("defeat_reward") and saved.profile.economy == ledger, "重开恢复战败结果而不补发")
+	if saved is Dictionary and not saved.profile.reports.is_empty():
+		legacy_defeat_record(saved.duplicate(true))
 	m.economy_persist = Callable()
 	check(m.start_campaign_preview("G099", true), "正式关隔离试玩入口")
 	m.state.battle.kills = 10
@@ -262,6 +276,31 @@ func defeat() -> void:
 	m.archive_report()
 	check(not m.state.battle.has("defeat_reward"), "隔离试玩不发正式奖励")
 	evidence.defeat = {"zero": zero, "early": early, "late": late, "repeat_win": replay}
+
+# Construct the old paid schema only in a detached fixture, never through live settlement.
+func legacy_defeat_record(old: Dictionary) -> void:
+	var old_balance: int = old.profile.coins
+	var credit := Model.Wallet.credit(old.profile, 17, "campaign_defeat", old.battle.id, "campaign", int(old.mission_counter))
+	check(credit.ok and credit.applied == 17, "旧档样本含已入账的战败补偿")
+	old.battle.defeat_policy = 1
+	old.battle.defeat_reward = credit.applied
+	old.battle.coins_earned = credit.applied
+	old.battle.report.defeat_reward = credit.applied
+	old.profile.reports[0].defeat_reward = credit.applied
+	var store := Store.new()
+	store.folder = "user://test_s7_1c_legacy_defeat"
+	check(store.save(old), "旧战败账目可存档 " + store.error)
+	var loaded: Variant = store.load_state()
+	check(loaded is Dictionary, "可读取旧战败账目 " + store.error)
+	if not loaded is Dictionary:
+		return
+	var m := Model.new()
+	m.state = loaded
+	m.archive_report()
+	check(not m.defeat_pending() and not m.finish_defeat() and not m.retry_wave() and not m.settle_defeat()
+		and m.state.profile.coins == old_balance + 17 and m.state.profile.economy == old.profile.economy
+		and m.state.profile.reports == old.profile.reports and m.state.battle.get("defeat_reward") == 17,
+		"既往余额和战报原样保留，不追扣、不补发、不能回退")
 
 func audit_catalog() -> void:
 	var m := Model.new()

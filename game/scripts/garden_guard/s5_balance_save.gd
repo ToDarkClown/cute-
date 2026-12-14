@@ -19,8 +19,7 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 		if not config_snapshot is Dictionary or not config_snapshot.get("boss") is Dictionary \
 				or not config_snapshot.boss.get("id") is String or not level.get("id") is String \
 				or level.get("campaign_rules") != 2 or not snapshot.has("single_block_rules") \
-				or snapshot.regional_boss_block_revision != Balance.REGIONAL_BOSS_BLOCK \
-				or Balance.regional_boss_block_mode_for_level(level.id, config_snapshot.boss.id).is_empty():
+				or Balance.boss_rule_for_revision(level.id, config_snapshot.boss.id, snapshot.regional_boss_block_revision).is_empty():
 			return "区域首领阻挡规则快照无效"
 		snapshot.erase("regional_boss_block_revision")
 	if snapshot.has("single_block_rules"):
@@ -101,9 +100,10 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 		if e.has("boss"):
 			active_bosses += 1
 			var config: Dictionary = mechanics.get("boss", {})
-			var spec := Mechanics.boss_spec(config)
+			var mode := Balance.regional_boss_block_mode(b)
+			var spec := Mechanics.boss_spec(config, mode, b.level)
 			var state: Variant = e.boss
-			if spec.is_empty() or active_bosses > 1 or e.get("max_hp") != config.hp or not state is Dictionary \
+			if spec.is_empty() or active_bosses > 1 or e.get("max_hp") != spec.get("hp", config.hp) or not state is Dictionary \
 					or state.get("id") != config.id or state.get("skill") != spec.skill or not number(state.get("phase"),1,2):
 				return "首领状态或生命无效"
 			if not number(state.get("ready"),0,b.tick + maxi(spec.interval, spec.get("first_ready", 32))) or not number(state.get("warning_until"),-1,b.tick+spec.windup) \
@@ -111,6 +111,21 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 				return "首领技能时钟或召唤预算无效"
 			if e.has("boss_impact_pending") and (not e.boss_impact_pending is bool or e.collision_pending <= 0 or spec.skill != "charge"):
 				return "首领待结算冲撞无效"
+			if mode == "breakthrough":
+				if not state.get("break_ready") is bool or not state.get("piercing") is bool \
+						or not state.get("passed_pads") is Array or not b.route.get("pads") is Array \
+						or not number(e.get("lane"),0,b.route.paths.size()-1) \
+						or state.passed_pads.size() > b.route.pads.size() \
+						or (state.piercing and (spec.skill != "charge" or state.break_ready or state.active_until < b.tick or state.warning_until >= 0)):
+					return "首领破阵状态无效"
+				var passed := {}
+				for crossing in state.passed_pads:
+					if not crossing is Array or crossing.size() != 2 or not number(crossing[0], 0, b.route.pads.size()-1) \
+							or passed.has(int(crossing[0])) or not number(crossing[1], 0, m.path_length(e.lane), false):
+						return "首领破阵守位无效"
+					passed[int(crossing[0])] = true
+			elif state.has("break_ready") or state.has("piercing") or state.has("passed_pads"):
+				return "非破阵关卡含有破阵状态"
 			if state.has("skill_phase") and (not config.has("tactics_revision") or not number(state.skill_phase, 1, state.phase)):
 				return "首领蓄力阶段无效"
 		elif e.get("max_hp")!=ceili(d.hp*e.resolved_factor):return "v2怪物生命快照不同步"

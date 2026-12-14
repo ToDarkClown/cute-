@@ -98,7 +98,10 @@ func record_level(id: String, quiet: bool) -> void:
 	if id == "G200":
 		check(e.target == b.guardians[0].id,key+" shell can remain blocked during warning")
 	if id == "G100":
-		check(e.target == -1,key+" no charge contact during warning")
+		if e.boss.has("break_ready") and variant != "full":
+			check(e.target == b.guardians[0].id,key+" updated G100 stays held during warning")
+		else:
+			check(e.target == -1,key+" old or saturated guard cannot hold during warning")
 	if variant == "full":
 		check(e.target == -1,key+" full guard cannot hold the ram")
 	app.clear_notice()
@@ -165,6 +168,11 @@ func record_level(id: String, quiet: bool) -> void:
 	var events: Array = b.report.mechanics.filter(func(r): return r.tick >= start_tick and r.get("boss","") == e.boss.id)
 	var casts: Array = events.filter(func(r): return r.kind == "boss_cast")
 	var impacts: Array = events.filter(func(r): return r.kind == "boss_intercepted" or r.kind == "boss_shell_burst")
+	if id == "G200" and e.boss.has("break_ready") and variant != "interrupt":
+		var counter: Array = impacts.filter(func(r): return r.kind == "boss_shell_burst")
+		impacts = impacts.filter(func(r): return r.kind == "boss_intercepted")
+		check(counter.size()==1 and impacts.size()==1 and counter[0].guard==impacts[0].guard and counter[0].tick==impacts[0].tick,
+			key+" counter and interception are one contact, same tick and guard")
 	var summons: Array = events.filter(func(r): return r.kind == "boss_summon")
 	check(not samples.is_empty() and b.tick >= target_tick+19,key+" genuine app-clock interval")
 	if variant != "interrupt":
@@ -173,7 +181,10 @@ func record_level(id: String, quiet: bool) -> void:
 		check(impacts.size() == 1,key+" true contact on the actual guard")
 		if id == "G100" and casts.size() == 1 and impacts.size() == 1:
 			check(impacts[0].tick == casts[0].tick,key+" cast and hit same simulation step")
-			check(e.target == -1 and e.distance > samples[0][2],key+" moves on after charge contact")
+			if e.boss.has("break_ready"):
+				check(e.target == guard.id and e.boss.break_ready and not e.boss.piercing and is_equal_approx(e.distance,samples[0][2]),key+" first stop stays held")
+			else:
+				check(e.target == -1 and e.distance > samples[0][2],key+" moves on after charge contact")
 		if not baseline:
 			check(positive == 1,key+" one visual impact")
 			check(impact_end-impact_start >= 240000 and impact_end-impact_start <= 525000,key+" readable wall-time impact")

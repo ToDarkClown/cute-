@@ -51,12 +51,28 @@ static func rule_description(id: String) -> String:
 static func boss_definition(id: String) -> Dictionary:
 	return BOSSES.get(id, {})
 
-static func boss_spec(config: Dictionary) -> Dictionary:
+# G156 uses the same guard contacts, not G100's hit points or charge tuning.
+# The G100 profile requires BOTH the formal level and a compatible snapshot.
+const G100_BREAKTHROUGH := {
+	"hp": 610, "attack_bonus": [1, 2], "speed": 1.8, "duration": 32,
+	"description": "大嘴可挡住它。第一次冲撞会停下，第二次会冲破防线，之后重新计数。空冲不算。可用冻结或推退打断冲锋。"
+}
+
+static func boss_spec(config: Dictionary, block_mode: String = "", level_id: String = "") -> Dictionary:
 	var id: String = config.get("id", "")
 	var spec := boss_definition(id)
 	if config.get("tactics_revision", 0) == TACTICS_REVISION and BOSS_TACTICS.has(id):
-		return spec.merged(BOSS_TACTICS[id], true)
+		spec = spec.merged(BOSS_TACTICS[id], true)
+	if level_id == "G100" and block_mode == "breakthrough" and id == "furrow_ram":
+		return spec.merged(G100_BREAKTHROUGH, true)
 	return spec
+
+# Once the finite squad is exhausted, a held caller may still work its way
+# out. Derive this from the existing snapshot: no new spawn or damage table.
+static func pressure_skill(state: Dictionary, spec: Dictionary) -> String:
+	if state.skill != "summon" or not state.has("break_ready") or state.summoned < spec.budget:
+		return ""
+	return "拨篱" if state.id == "bramble_caller" else "踏根"
 
 static func reinforcement_distance(boss_distance: float, index: int, count: int, spaced: bool) -> float:
 	if not spaced:

@@ -11,6 +11,13 @@ var assertions := 0
 var payout_by_chapter := {}
 var special: Dictionary = {}
 
+class NoKeys extends "res://scripts/garden_guard/s5_boss_key.gd":
+	func start(_binding: Array, _window: Window) -> void:
+		pass
+class NoTyping extends "res://scripts/garden_guard/s5_typing_input.gd":
+	func supported() -> bool:
+		return false
+
 func _initialize() -> void:
 	call_deferred("run")
 
@@ -144,17 +151,30 @@ func test_wallet() -> void:
 	m.state.battle.grown_waves = [0]
 	var defeat_quote: int = m.defeat_quote(m.state.battle)
 	var before_defeat: int = m.state.profile.coins
+	var loss_id: String = m.state.battle.id
+	var ledger: Dictionary = m.state.profile.economy.duplicate(true)
+	var reports: Array = m.state.profile.reports.duplicate(true)
+	var notices: Array = m.state.profile.growth_notices.duplicate()
 	m.economy_persist = func(): return store.save(m.state)
 	m.archive_report()
-	check(defeat_quote > 0 and m.state.profile.coins == before_defeat + defeat_quote
-		and not "G101" in m.state.profile.cleared, "G101 contribution reward uses normal wallet without first clear " + store.error)
-	check(not m.settle_defeat(), "G101 same defeat cannot claim twice")
+	check(defeat_quote == 0 and m.defeat_pending() and m.state.profile.coins == before_defeat
+		and m.state.profile.economy == ledger and m.state.profile.reports == reports,
+		"G101 contribution defeat does not post a credit or report before the player decides")
+	check(m.finish_defeat() and m.state.profile.coins == before_defeat and m.state.profile.economy == ledger
+		and "G101" not in m.state.profile.cleared and loss_id not in m.state.profile.settled
+		and m.state.profile.growth_notices == notices, "G101 report commits without rewards or first clear " + store.error)
+	check(not m.settle_defeat() and not m.finish_defeat() and m.state.profile.reports.count(m.state.battle.report) == 1,
+		"G101 same defeat cannot pay or be reported twice")
 	loaded = store.load_state()
-	check(loaded is Dictionary and loaded.profile.coins == m.state.profile.coins
-		and loaded.battle.get("defeat_reward", 0) == defeat_quote, "G101 defeat and wallet survive reload " + store.error)
+	check(loaded is Dictionary and loaded.profile.coins == before_defeat and loaded.profile.economy == ledger
+		and loaded.battle.get("report_saved", false) and not loaded.battle.has("defeat_reward")
+		and not loaded.profile.reports.is_empty() and loaded.profile.reports[0].mission == loss_id,
+		"G101 report and unchanged wallet survive reload " + store.error)
 	if loaded is Dictionary:
 		m.state = loaded
-	check(m.start_mission(false, "G101", "", false, true), "G101 defeat can retry")
+		check(not m.defeat_pending() and not m.retry_wave() and not m.finish_defeat(), "Final G101 defeat stays closed")
+	check(m.restart_campaign() and m.state.battle.level == "G101" and m.state.battle.id != loss_id
+		and m.state.profile.coins == before_defeat and m.state.profile.economy == ledger, "G101 full restart pays nothing")
 	m.economy_persist = Callable()
 	var first_victories := 0
 	for index in range(101, 301):
@@ -195,9 +215,13 @@ func test_wallet() -> void:
 
 func test_editor() -> void:
 	var app: Node = load("res://scenes/garden_guard/app.tscn").instantiate()
+	app.boss_key = NoKeys.new()
+	app.typing_input = NoTyping.new()
 	root.add_child(app)
 	for index in range(3):
 		await process_frame
+	check(app.store.folder == "user://test_garden_guard_s5" and app.boss_key.runner.is_empty()
+		and app.typing_input.worker == null and not app.store.blocked, "Editor uses isolated profile and no input workers")
 	app.close_modal()
 	await app.open_editor("G225")
 	var editor: Control = app.editor_layer
@@ -230,7 +254,7 @@ func test_editor() -> void:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.is_empty() or not "--test-user" in args:
+	if args.size() < 2 or args[0].begins_with("--") or "--test-user" not in args or "--preview" in args:
 		quit(2)
 		return
 	var catalog := Model.Campaign.new()

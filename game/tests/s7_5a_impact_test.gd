@@ -81,8 +81,8 @@ func scenario(key: String) -> void:
 	if key == "first_step":
 		check(e.target == -1,"not engaged before release")
 	if held:
-		check(e.target == -1 and e.distance > 145.0 and e.boss.warning_until >= b.tick,
-			key+" moved through guard, no hard block during windup")
+		check(e.target == guard.id and is_equal_approx(e.distance,145.0) and e.boss.warning_until >= b.tick and not e.boss.break_ready,
+			key+" normal hold through windup; no impact until release")
 	check(b.tick == initial_tick,key+" fixture advance")
 	print(key," ready ",b.tick)
 	m.events.clear()
