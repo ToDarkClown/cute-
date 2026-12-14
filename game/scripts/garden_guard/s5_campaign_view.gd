@@ -3,6 +3,9 @@ const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Journal = Kit.Journal
 const MechanismUI = preload("res://scripts/garden_guard/s7_2_battle_ui.gd")
 
+const Expectations = preload("res://scripts/garden_guard/s7_campaign_expectations.gd")
+const Discovery = preload("res://scripts/garden_guard/s7_campaign_discovery.gd")
+
 class Thumbnail extends Control:
 	var level: Dictionary
 	func _draw() -> void:
@@ -18,98 +21,509 @@ func _init(controller: Node) -> void:app=controller
 func show_levels() -> void:
 	chapter = app.model.campaign.chapter_index(app.model.state.battle.get("level", ""))
 	show_chapter(chapter)
-func show_chapter(index: int) -> void:
+func show_chapter(index: int, focus_name: String = "") -> void:
 	var m = app.model
 	var chapters: Array = m.campaign.chapter_rows
-	if chapters.is_empty(): return
+	if chapters.is_empty():
+		return
 	chapter = clampi(index, 0, chapters.size() - 1)
-	var body = app.s4_menu.page("百夜守田 · %d关" % m.campaign.ids().size(), false, false, 1120, true)
+	app.dismiss_resource_floats()
+	var section: Dictionary = chapters[chapter]
+	var levels: Array = section.levels
+	var body: VBoxContainer = app.s4_menu.page("百夜守田 · %d关" % m.campaign.ordered_ids.size(), false, false, 1152, true)
+	body.add_theme_constant_override("separation", 8)
+	# 选章只切换这一页；期待始终以整个档案为准，不以当前战斗或浏览页推算。
 	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 9)
 	body.add_child(header)
-	var selector=OptionButton.new();selector.custom_minimum_size=Vector2(420,42);selector.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
+	var selector := OptionButton.new()
+	selector.name = "CampaignChapterSelector"
+	selector.custom_minimum_size = Vector2(392, 41)
+	selector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	selector.fit_to_longest_item = false
+	selector.clip_text = true
 	header.add_child(selector)
-	var profile: Dictionary = m.state.profile
-	for item in m.Growth.milestones(m):
-		if item.get("planned", false) or m.Growth.milestone_open(item, profile):
-			continue
-		var objective := "%s · %s" % [item.name, m.Growth.progress_label(item, profile)]
-		var button: Button = app.s4_menu.menu_button(header, objective, app.s4_menu.growth_journey.bind(show_chapter.bind(chapter)))
-		button.name = "GrowthMilestone"
-		break
-	app.s4_menu.menu_button(header, "成长旅程", app.s4_menu.growth_journey.bind(show_chapter.bind(chapter)))
-	for section in chapters:
-		selector.add_item("%s · 第%d章 · %s" % [section.region_name, section.number, section.name])
-	selector.select(chapter);selector.item_selected.connect(show_chapter)
-	var grid=app.s4_menu.card_grid(body,5)
-	var maps := {}
-	var chapter_levels: Array = chapters[chapter].levels
-	for entry in chapter_levels:
-		var id=entry.id;var l=m.campaign.level(id);var available=m.available_level(id);var won=id in m.state.profile.cleared
-		if available:
-			maps[l.map] = true
-		var card=Button.new();card.custom_minimum_size=Vector2(204,204);card.size_flags_horizontal=Control.SIZE_EXPAND_FILL;card.disabled=not available
-		for state in ["normal", "disabled"]:
-			card.add_theme_stylebox_override(state, Journal.style("panel_card" if available else "panel_card_locked"))
+	for row in chapters:
+		selector.add_item("%s · 第 %d 章 · %s" % [row.region_name, row.number, row.name])
+	selector.select(chapter)
+	selector.item_selected.connect(_select_chapter)
+	var cleared: Array = m.state.profile.cleared
+	var complete := _cleared(levels)
+	_caption(header, "%d / %d 已守" % [complete, levels.size()], 14, Kit.INK_SOFT)
+	var region_back := show_chapter.bind(chapter, "CampaignRegion")
+	_small_action(header, "区域画册", _region.bind(section.region, region_back), "CampaignRegion", "map")
+	if not levels.is_empty():
+		var gate := str(levels.back().id)
+		var preview := Discovery.quote(m, gate)
+		var title := "章末 · 已首通" if gate in cleared else "章末 · 额外 %s" % m.Economy.format(preview.chapter) if preview.chapter > 0 else "章末挑战"
+		var back := show_chapter.bind(chapter, "CampaignChapterEnd")
+		_small_action(header, title, _chapter_end.bind(chapter, back), "CampaignChapterEnd", "check" if gate in cleared else "flag")
+	_small_action(header, "最近战报", _reports.bind(chapter), "CampaignRecentReports", "report")
+	var nodes := Expectations.next_nodes(m, 3)
+	_promises(body, nodes)
+	var grid: GridContainer = app.s4_menu.card_grid(body, 5)
+	grid.name = "CampaignGrid"
+	grid.add_theme_constant_override("v_separation", 8)
+	for entry in levels:
+		_level_card(grid, entry.id, entry == levels.back())
+	var actions: Container = app.modal_actions
+	var prev: Button = app.s4_menu.menu_button(actions, "上一章", _flip.bind(-1))
+	prev.name = "CampaignPrevious"
+	prev.disabled = chapter == 0
+	var next: Button = app.s4_menu.menu_button(actions, "下一章", _flip.bind(1))
+	next.name = "CampaignNext"
+	next.disabled = chapter == chapters.size() - 1
+	app.s4_menu.menu_button(actions, "地图编辑器", func():app.open_editor(levels[0].id)).disabled = levels.is_empty()
+	app.s4_menu.menu_button(actions, "重玩本关", app.retry_current_mission)
+	app.s4_menu.menu_button(actions, "高级出征", func():app.s4_menu.mission(m.state.battle.level))
+	app.s4_menu.menu_button(actions, "返回战场", app.close_modal)
+	if not focus_name.is_empty():
+		var fallback := "CampaignGoal_" + str(nodes[0].gate) if focus_name.begins_with("CampaignGoal_") and not nodes.is_empty() else "CampaignChapterSelector"
+		_focus(focus_name, fallback)
+
+func _select_chapter(index: int) -> void:
+	show_chapter(index, "CampaignChapterSelector")
+
+func _flip(direction: int) -> void:
+	show_chapter(chapter + direction, "CampaignPrevious" if direction < 0 else "CampaignNext")
+
+func _reports(index: int) -> void:
+	app.s4_menu.reports(show_chapter.bind(index, "CampaignRecentReports"))
+
+func _focus(key: String, fallback: String = "CampaignBack") -> void:
+	var node := app.modal.find_child(key, true, false) as BaseButton
+	if node == null or node.disabled:
+		node = app.modal.find_child(fallback, true, false) as BaseButton
+	if node != null and not node.disabled:
+		_restore_focus.call_deferred(node)
+
+func _restore_focus(node: BaseButton) -> void:
+	if is_instance_valid(node) and node.is_inside_tree() and node.is_visible_in_tree() and not node.disabled:
+		node.grab_focus()
+
+func _cleared(levels: Array) -> int:
+	var count := 0
+	for entry in levels:
+		if entry.id in app.model.state.profile.cleared:
+			count += 1
+	return count
+
+func _caption(parent: Container, value: String, px: int, ink: Color, bold := false, wrap := false) -> Label:
+	# 先设换行再入树。否则父 VBox 会按整串文字的自然宽度伸展，挤出底部操作区。
+	var caption := Label.new()
+	caption.text = value
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption.add_theme_font_size_override("font_size", px + (2 if app.model.state.settings.large_text else 0))
+	caption.add_theme_color_override("font_color", ink)
+	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if bold:
+		caption.add_theme_font_override("font", Kit.font(app.ui_theme.default_font, .5))
+	if wrap:
+		caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(caption)
+	return caption
+
+func _small_action(parent: Container, label: String, callback: Callable, key: String, icon: String = "") -> Button:
+	var btn: Button = app.s4_menu.menu_button(parent, label, callback)
+	btn.name = key
+	btn.size_flags_horizontal = Control.SIZE_SHRINK_END
+	btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	btn.autowrap_mode = TextServer.AUTOWRAP_OFF
+	btn.add_theme_font_size_override("font_size", 15 + (2 if app.model.state.settings.large_text else 0))
+	btn.theme_type_variation = "JournalSecondary"
+	if not icon.is_empty():
+		btn.icon = Journal.texture("color/" + icon)
+		btn.add_theme_constant_override("icon_max_width", 19)
+	return btn
+
+func _level_card(grid: GridContainer, id: String, terminal: bool) -> void:
+	var m = app.model
+	var level: Dictionary = m.campaign.level(id)
+	var available: bool = m.available_level(id)
+	var won: bool = id in m.state.profile.cleared
+	var card := Button.new()
+	card.name = "CampaignLevel_" + id
+	card.custom_minimum_size = Vector2(202, 167)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.disabled = not available
+	for state in ["normal", "disabled"]:
+		card.add_theme_stylebox_override(state, Journal.style("panel_card" if available else "panel_card_locked"))
+	card.add_theme_stylebox_override("hover", Journal.style("panel_card_hover"))
+	card.add_theme_stylebox_override("pressed", Journal.style("panel_card_selected"))
+	card.add_theme_stylebox_override("focus", Journal.focus_ring(14))
+	grid.add_child(card)
+	var pre := str(level.get("unlock_after", ""))
+	var gate := "先通关 " + Expectations.level_label(m, pre) if pre in m.campaign.positions else "尚未解锁"
+	var lanes: int = level.recipe.variants[0].paths.size()
+	var condition := "已通关，可重玩" if won else "点选进入布阵" if available else gate
+	card.tooltip_text = "%s\n%d个入口 · %d波 · 初粮%d · 最多%d人\n%s" % [level.name, lanes, level.waves.size(), level.initial_food, level.team_cap, condition]
+	var note := Discovery.public_note(str(level.get("note", "")))
+	if not note.is_empty():
+		card.tooltip_text += "\n" + note
+	card.accessibility_name = "%s，%s" % [level.name, condition]
+	var label: Label = app.label(card, level.name, Vector2(11, 6), 14)
+	label.clip_text = true
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# 先解除标题的自然最小宽度，再为右侧的锁 / 旗标让出固定空间。
+	label.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	label.offset_left = 11
+	label.offset_top = 6
+	label.offset_right = -36
+	label.offset_bottom = 31
+	label.add_theme_color_override("font_color", Kit.INK)
+	var thumb := Thumbnail.new()
+	thumb.level = level
+	thumb.position = Vector2(10, 33)
+	thumb.size = Vector2(185, 96)
+	thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(thumb)
+	thumb.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	thumb.offset_left = 10
+	thumb.offset_right = -10
+	thumb.offset_top = 33
+	thumb.offset_bottom = 129
+	if not available:
+		thumb.modulate.a = .55
+	var goal: String = {"survive":"守仓","harvest":"收获","escort":"护送","dual":"双筐"}.get(level.goal, "守护")
+	var state_text := "已通关" if won else "布阵" if available else "锁定"
+	var info: Label = app.label(card, "%s · %d路 / %d波 · %s" % [state_text, lanes, level.waves.size(), goal], Vector2(11, 134), 13)
+	info.size = Vector2(181, 25)
+	info.add_theme_color_override("font_color", Kit.INK_SOFT)
+	var mark := _picture(card, Journal.texture("color/check" if won else "color/lock" if not available else "color/flag"), 20)
+	mark.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	mark.offset_left = -32
+	mark.offset_top = 9
+	mark.offset_right = -12
+	mark.offset_bottom = 29
+	if terminal:
+		card.tooltip_text += "\n本章终点 · 从上方章末按钮查看详情"
+		var stamp := PanelContainer.new()
+		stamp.name = "ChapterSeal"
+		stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stamp.position = Vector2(9, 134)
+		stamp.add_theme_stylebox_override("panel", Kit.paper(Color("e1efd8") if won else Color("ffe0ab"), Color("c89859"), 7, 1))
+		card.add_child(stamp)
+		_caption(stamp, " 章末·%s " % ("已过" if won else state_text), 12, Color("5c4625"), true)
+		info.position.x = 90
+		info.size.x = 108
+		info.text = "%d路/%d波 · %s" % [lanes, level.waves.size(), goal]
+	card.pressed.connect(enter.bind(id, show_chapter.bind(chapter, str(card.name))))
+	if available:
+		app.main_view.warm_scene_art(level.map, true, id)
+
+func _picture(parent: Control, texture: Texture2D, side: float) -> TextureRect:
+	var picture := TextureRect.new()
+	picture.texture = texture
+	picture.custom_minimum_size = Vector2(side, side)
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	parent.add_child(picture)
+	return picture
+
+func _promises(body: VBoxContainer, nodes: Array) -> void:
+	if nodes.is_empty():
+		if app.model.campaign.ordered_ids.all(func(id):return id in app.model.state.profile.cleared):
+			_caption(body, "主线全部守完 · 可在下方选择已过的关卡重玩", 16, Color("426c3c"), true)
+		return
+	var strip := HBoxContainer.new()
+	strip.name = "CampaignGoals"
+	strip.add_theme_constant_override("separation", 8)
+	body.add_child(strip)
+	_caption(strip, "主线接下来", 15, Color("715336"), true)
+	for index in nodes.size():
+		var node: Dictionary = nodes[index]
+		var item: Dictionary = node.items[0]
+		var first := index == 0
+		var card := Button.new()
+		card.name = "CampaignGoal_" + str(node.gate)
+		card.set_meta("gate", node.gate)
+		card.set_meta("remaining", node.remaining)
+		card.set_meta("item_count", node.items.size())
+		card.custom_minimum_size = Vector2(0, 67)
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.size_flags_stretch_ratio = 1.24 if first else 1.0
+		card.add_theme_stylebox_override("normal", Kit.paper(Color("e0efd1") if first else Color("fffbf2"), Color("75985c") if first else Color("d5be9a"), 13, 2 if first else 1))
 		card.add_theme_stylebox_override("hover", Journal.style("panel_card_hover"))
 		card.add_theme_stylebox_override("pressed", Journal.style("panel_card_selected"))
-		card.add_theme_stylebox_override("focus", Journal.focus_ring(14))
-		card.add_theme_color_override("font_color", Kit.INK)
-		grid.add_child(card)
-		card.tooltip_text="%s\n%d个入口 · %d波 · 初粮%d · 最多%d人\n%s\n%s" % [l.name,l.recipe.variants[0].paths.size(),l.waves.size(),l.initial_food,l.team_cap,l.get("note",l.recipe.name),"已通关，可重玩" if won else "点选进入布阵" if available else "先通关 "+str(l.unlock_after)]
-		var title=app.label(card,l.name,Vector2(9,8),14);title.size=Vector2(185,25);title.clip_text=true
-		var thumb=Thumbnail.new();thumb.level=l;thumb.position=Vector2(9,38);thumb.size=Vector2(185,112);thumb.mouse_filter=Control.MOUSE_FILTER_IGNORE;card.add_child(thumb)
-		var goal={"survive":"守仓","harvest":"收获","escort":"护送","dual":"双筐"}[l.goal]
-		var info=app.label(card,("已通关 · " if won else "布阵 · " if available else "锁定 · ")+"%d路 / %d波 · %s" % [l.recipe.variants[0].paths.size(),l.waves.size(),goal],Vector2(9,163),13);info.size=Vector2(185,34);info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-		info.add_theme_color_override("font_color", Kit.INK_SOFT)
-		var mark := TextureRect.new()
-		mark.texture = Journal.texture("color/check" if won else "color/lock" if not available else "color/flag")
-		mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		mark.position = Vector2(172, 9)
-		mark.size = Vector2(20, 20)
-		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		card.add_child(mark)
-		if not available:thumb.modulate.a=.55
-		card.pressed.connect(func():enter(id))
-	for map_id in maps:
-		app.main_view.warm_scene_art(map_id, true)
-	for lv in chapter_levels:
-		var lid := str(lv.get("id", ""))
-		if not lid.is_empty():
-			app.main_view.warm_scene_art(lv.get("map", "M01"), true, lid)
-	app.s4_menu.menu_button(app.modal_actions,"上一章",func():show_chapter(chapter-1)).disabled=chapter==0
-	app.s4_menu.menu_button(app.modal_actions,"下一章",func():show_chapter(chapter+1)).disabled=chapter==chapters.size()-1
-	app.s4_menu.menu_button(app.modal_actions,"地图编辑器",func():app.open_editor(chapter_levels[0].id)).disabled=chapter_levels.is_empty()
-	app.s4_menu.menu_button(app.modal_actions,"重玩本关",app.retry_current_mission)
-	app.s4_menu.menu_button(app.modal_actions,"高级出征",func():app.s4_menu.mission(m.state.battle.level))
-	app.s4_menu.menu_button(app.modal_actions,"返回战场",app.close_modal)
-func enter(id: String) -> void:
+		card.add_theme_stylebox_override("focus", Journal.focus_ring(13))
+		strip.add_child(card)
+		var group := HBoxContainer.new()
+		group.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(group)
+		group.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 7)
+		group.add_theme_constant_override("separation", 9)
+		_picture(group, _badge(item), 48 if item.kind == "guard" else 33 if first else 29)
+		var info := VBoxContainer.new()
+		info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info.alignment = BoxContainer.ALIGNMENT_CENTER
+		info.add_theme_constant_override("separation", 0)
+		group.add_child(info)
+		var level := Expectations.level_label(app.model, node.gate)
+		var title := "章末奖励" if item.kind == "chapter_reward" else str(item.title)
+		var distance := _distance(node)
+		var extra := "  +%d" % (node.items.size() - 1) if node.items.size() > 1 else ""
+		var heading := _caption(info, level + " · " + title + extra, 16 if first else 15, Kit.INK, true)
+		heading.name = "CampaignGoalTitle"
+		heading.clip_text = true
+		heading.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		_caption(info, distance, 14, Color("3b6933") if first else Kit.INK_SOFT, first).name = "CampaignGoalDistance"
+		card.tooltip_text = "%s · %s%s\n%s · %s" % [level, title, extra, distance, item.timing]
+		card.accessibility_name = card.tooltip_text + "，查看同关内容"
+		card.pressed.connect(_details.bind(node.gate))
+		if index + 1 != nodes.size():
+			_caption(strip, "›", 20, Color("947959"))
+
+func _distance(node: Dictionary) -> String:
+	if int(node.remaining) < 0:
+		return "通关%s后开放" % Expectations.level_label(app.model, node.gate)
+	return "再通关 %d 关" % node.remaining
+
+func _badge(item: Dictionary) -> Texture2D:
+	if item.kind == "guard" and not str(item.get("target_id", "")).is_empty():
+		return app.art.card_portrait(item.target_id)
+	var key: String = {
+		"region":"map", "partner":"paw", "tool":"skill", "feature":"fence", "crop":"sprout",
+		"garden":"house", "chapter_reward":"trophy", "chapter":"flag", "talent":"star"
+	}.get(item.kind, "leaf")
+	if item.id == "battle_plot":
+		key = "sprout"
+	return Journal.texture("color/" + key)
+
+func _sheet(title: String, width: int, back: Callable, label: String = "返回选关") -> VBoxContainer:
+	app.dismiss_resource_floats()
+	var body: VBoxContainer = app.s4_menu.page(title, false, false, width, true)
+	app.modal_back = back
+	app.modal_actions.alignment = BoxContainer.ALIGNMENT_END
+	_small_action(app.modal_actions, label, back, "CampaignBack")
+	# 详情行的标题/专精说明可以很长；按钮固定在滚动区外。
+	_set_width.call_deferred(app.content_layout, width - 40)
+	return body
+
+func _set_width(layout: VBoxContainer, width: int) -> void:
+	if is_instance_valid(layout) and layout == app.content_layout:
+		layout.size.x = width
+		app.queue_modal_fit()
+
+func _details(gate: String, restore: String = "") -> void:
+	var choices := Expectations.next_nodes(app.model, 3)
+	var index := choices.find_custom(func(node):return node.gate == gate)
+	var origin := "CampaignGoal_" + gate
+	if index < 0:
+		show_chapter(chapter, origin)
+		return
+	var node: Dictionary = choices[index]
+	var back := show_chapter.bind(chapter, origin)
+	var body := _sheet(Expectations.level_label(app.model, gate) + " · 首通之后", 844, back)
+	body.name = "CampaignGoalDetail"
+	_caption(body, _distance(node) + " · 本关首通后开放以下内容", 16, Color("45613b"), true)
+	for item in node.items:
+		_item_detail(body, item, gate)
+	_focus(restore if not restore.is_empty() else "CampaignBack")
+
+func _item_detail(body: VBoxContainer, item: Dictionary, gate: String) -> void:
+	var panel := PanelContainer.new()
+	Journal.apply_surface(panel, "panel_card")
+	body.add_child(panel)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	panel.add_child(row)
+	_picture(row, _badge(item), 68 if item.kind == "guard" else 40)
+	var info := VBoxContainer.new()
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(info)
+	_caption(info, item.title, 18, Kit.INK, true, true)
+	var timing := str(item.timing)
+	var effect := str(item.effect)
+	var details := PackedStringArray()
+	if item.kind in ["chapter_reward", "chapter"]:
+		timing = "第 %d 章 · %s" % [int(item.chapter_number), timing]
+	if not timing.is_empty() and not timing in effect:
+		details.append(timing)
+	if not effect.is_empty() and (item.levels.is_empty() or item.kind == "garden"):
+		details.append(effect)
+	if not details.is_empty():
+		_caption(info, " · ".join(details), 15, Kit.INK_SOFT, false, true)
+	if item.kind in ["talent", "partner"]:
+		for part in item.levels:
+			var line := HBoxContainer.new()
+			line.add_theme_constant_override("separation", 10)
+			info.add_child(line)
+			var key := "CampaignGrowth_" + str(part.id)
+			var change := "%s · 第 %d 级  %s" % [part.name, part.level, part.effect]
+			if item.kind == "partner":
+				var actor: Dictionary = app.model.lookup(app.model.data.guardians, part.actor)
+				change = "%s · %s · %d 星  %s" % [actor.get("name", "伙伴"), part.name, part.level, part.effect]
+			_caption(line, change, 15, Kit.INK, false, true)
+			var caption := "查看专精" if item.preview_target == "partners" else "查看天赋"
+			_small_action(line, caption, _growth.bind(gate, part.id, key), key)
+	elif item.kind == "guard":
+		var key := "CampaignGuard_" + str(item.target_id)
+		_small_action(row, "查看守卫", _guard.bind(gate, item.target_id, key), key)
+	elif item.preview_target == "garden":
+		if app.s4_menu.can_open_growth_garden():
+			_small_action(row, "前往小院", app.s4_menu.open_growth_garden, "CampaignGarden")
+		else:
+			_caption(info, "当前守护中，仅预览。返回小院后可查看建设条件。", 14, Kit.INK_SOFT, false, true)
+	elif item.kind in ["chapter_reward", "chapter"]:
+		var back := _details.bind(gate, "CampaignViewChapter")
+		_small_action(row, "章末详情", _chapter_end.bind(app.model.campaign.chapter_index(gate), back, "返回目标"), "CampaignViewChapter")
+	elif item.kind == "region":
+		var back := _details.bind(gate, "CampaignViewRegion")
+		_small_action(row, "看看风景", _region.bind(item.target_id, back, "返回目标"), "CampaignViewRegion")
+
+func _guard(gate: String, id: String, key: String) -> void:
+	app.main_view.show_guard_preview(id, _details.bind(gate, key))
+
+func _growth(gate: String, id: String, key: String) -> void:
+	app.s4_menu.talents(_details.bind(gate, key), "返回目标", id, true)
+
+func _chapter_end(index: int, back: Callable, back_title: String = "返回选关") -> void:
+	var m = app.model
+	var section: Dictionary = m.campaign.chapter_rows[index]
+	var gate := str(section.levels.back().id)
+	var q := Discovery.quote(m, gate)
+	if q.is_empty():
+		back.call()
+		return
+	var body := _sheet("第 %d 章 · %s" % [int(section.number), section.name], 800, back, back_title)
+	body.name = "CampaignEndDetail"
+	var heading := Expectations.level_label(m, gate)
+	var target: Dictionary = m.campaign.level(gate)
+	var status := "章末已首通" if q.cleared else "可出征" if m.available_level(gate) else "尚未开放"
+	_caption(body, "%s · %s     本章已守 %d / %d" % [heading, status, _cleared(section.levels), section.levels.size()], 17, Kit.INK, true)
+	var description := ""
+	if not q.cleared:
+		description = "首通基础 %s" % m.Economy.format(q.base)
+		if q.chapter > 0:
+			description += "  +  章末额外 %s" % m.Economy.format(q.chapter)
+		description += "  ·  重打报价 %s" % m.Economy.format(q.replay)
+	else:
+		description = "首通已完成，重打不再发放首通奖励。"
+	var price := "重打报价 %s 金币" % m.Economy.format(q.replay) if q.cleared else "首通合计报价 %s 金币" % m.Economy.format(q.total)
+	var rewards: VBoxContainer = app.s4_menu.info_card(body, price, description, Kit.coin_icon(64), Color("fffbef"))
+	rewards.name = "CampaignEndQuote"
+	_caption(rewards, "实际到账以结算为准，受钱包上限限制。", 14, Kit.INK_SOFT, false, true)
+	var note := Discovery.public_note(str(target.get("mechanics", {}).get("briefing", target.get("note", ""))))
+	if not note.is_empty():
+		_caption(body, "章末提示 · " + note, 16, Kit.INK, false, true)
+	var row := Discovery.chapter_visitor(m, section.levels)
+	if not row.is_empty():
+		var card := PanelContainer.new()
+		card.name = "CampaignVisitor"
+		Journal.apply_surface(card, "panel_card")
+		body.add_child(card)
+		var contents := HBoxContainer.new()
+		card.add_child(contents)
+		var portrait := _picture(contents, null, 88)
+		portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		Discovery.portrait(portrait, app.art, row)
+		var copy := VBoxContainer.new()
+		copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		copy.alignment = BoxContainer.ALIGNMENT_CENTER
+		contents.add_child(copy)
+		_caption(copy, "%s · %s" % ["区域首领" if row.boss else "本章来客", row.title], 18, Kit.INK, true, true)
+		_caption(copy, "%s 第 %d 波登场 · %s" % [Expectations.level_label(m, row.id), row.wave, row.effect], 15, Kit.INK_SOFT, false, true)
+	_focus("CampaignBack")
+
+func _region(region: String, back: Callable, back_title: String = "返回选关") -> void:
+	var m = app.model
+	var regions := {}
+	var rows: Array = m.campaign.chapter_rows
+	for i in rows.size():
+		var section: Dictionary = rows[i]
+		if not section.levels.is_empty():
+			regions.get_or_add(section.region, []).append(i)
+	if region not in regions:
+		back.call()
+		return
+	var group: Array = regions[region]
+	var first: Dictionary = rows[group[0]].levels[0]
+	var prerequisite := str(first.get("unlock_after", ""))
+	var opened: bool = m.available_level(first.id)
+	var condition := "起始区域，已开放" if not first.get("unlock_after") else "通关%s后进入" % Expectations.level_label(m, prerequisite)
+	if opened and first.get("unlock_after"):
+		condition = "已开放 · " + condition
+	var body := _sheet("区域画册", 1024, back, back_title)
+	var choices := HBoxContainer.new()
+	body.add_child(choices)
+	for key in regions:
+		var mark: Button = app.s4_menu.menu_button(choices, rows[regions[key][0]].region_name, _region.bind(key, back, back_title))
+		mark.name = "CampaignRegion_" + key
+		mark.theme_type_variation = "PrimaryAction" if key == region else "JournalSecondary"
+		mark.add_theme_font_size_override("font_size", 15 + (2 if m.state.settings.large_text else 0))
+	var pages := HBoxContainer.new()
+	pages.add_theme_constant_override("separation", 15)
+	body.add_child(pages)
+	var pane := VBoxContainer.new()
+	pane.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pane.size_flags_stretch_ratio = 1.3
+	pages.add_child(pane)
+	var view := Discovery.Vista.new()
+	pane.add_child(view)
+	var far := not opened
+	if far and prerequisite in m.campaign.positions:
+		var previous: int = m.campaign.chapter_index(prerequisite)
+		var prior: Array = regions.get(rows[previous].region, [])
+		far = prior.is_empty() or not m.available_level(rows[prior[0]].levels[0].id)
+	view.setup(app.art, region, far)
+	var caption: String = Discovery.Palette.get(view.style.get("id", ""), "")
+	_caption(pane, rows[group[0]].region_name + (" · 一角" if far else ""), 19, Kit.INK, true)
+	if not caption.is_empty():
+		_caption(pane, caption, 15, Kit.INK_SOFT, false, true)
+	var list := VBoxContainer.new()
+	list.name = "CampaignRegionChapters"
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 7)
+	pages.add_child(list)
+	_caption(list, condition, 16, Color("436b38"), true, true).name = "CampaignRegionCondition"
+	for i in group:
+		var row: Dictionary = rows[i]
+		var count := _cleared(row.levels)
+		var title := "第 %d 章 · %s    %d / %d" % [int(row.number), row.name, count, row.levels.size()]
+		var entry: Button = app.s4_menu.menu_button(list, title, _select_chapter.bind(i))
+		entry.name = "CampaignRegionChapter_" + str(row.id)
+		entry.tooltip_text = "浏览章节 · " + title
+	_caption(list, "选择章节仅浏览，不会进入战斗。", 14, Kit.INK_SOFT)
+	_focus("CampaignRegion_" + region)
+
+func enter(id: String, return_to: Callable = Callable()) -> void:
 	var b=app.model.state.battle
 	var level: Dictionary = app.model.level(id)
 	app.main_view.warm_scene_art(level.get("map", "M01"), true, id)
 	if b.get("level")==id and b.phase not in ["victory","defeat"]:
 		var current: Dictionary=app.model.level()
-		if current.get("recipe",{})!=app.model.campaign.level(id).recipe or current.get("content_revision", 1) != app.model.campaign.level(id).get("content_revision", 1):
-			app.confirm("当前守护使用旧关卡版本。结束这场守护，按新版关卡重新布阵？",func():app.new_mission(false,id))
+		if app.model.campaign.is_campaign(id) and (current.get("recipe", {}) != level.get("recipe", {})
+				or current.get("content_revision", 1) != level.get("content_revision", 1)):
+			app.confirm("当前守护使用旧关卡版本。结束这场守护，按新版关卡重新布阵？", app.new_mission.bind(false, id), return_to)
 		else:app.close_modal()
 		return
 	var begin := func():
-		if b.phase in ["battle","reward","goal"] or (b.phase=="prep" and (b.get("started",false) or not b.guardians.is_empty())):
-			app.confirm("当前未完成的守护会结束。进入新关卡布阵？",func():app.new_mission(false,id))
+		var spent_supply: bool = b.get("assist_used", false)
+		var prepared: bool = b.phase=="prep" and (b.get("started",false) or not b.guardians.is_empty()
+			or spent_supply or not b.get("facilities", []).is_empty() or b.get("harvest_count", 0)>0
+			or not b.get("goal", {}).get("shipped", {}).is_empty())
+		if b.phase in ["battle","reward","goal"] or prepared:
+			var message := "当前未完成的守护会结束。" + ("已用补给不退还。" if spent_supply else "") + "进入新关卡布阵？"
+			app.confirm(message, app.new_mission.bind(false, id), return_to)
 		else:
 			app.new_mission(false,id)
 	if level.goal != "survive" or MechanismUI.active(level.get("mechanics", {})):
-		show_mechanics(level, begin)
+		show_mechanics(level, begin, "进入布阵", true, return_to)
 	else:
 		begin.call()
 
-func show_mechanics(level: Dictionary, begin: Callable = Callable(), action_text: String = "进入布阵", can_return: bool = true) -> void:
+func show_mechanics(level: Dictionary, begin: Callable = Callable(), action_text: String = "进入布阵", can_return: bool = true, return_to: Callable = Callable()) -> void:
 	var body: VBoxContainer = app.s4_menu.page("出征简报", false, not begin.is_valid(), 820, true)
 	MechanismUI.add_deployment_briefing(app.s4_menu, body, app.model, level)
 	if begin.is_valid():
 		app.modal_actions.alignment = BoxContainer.ALIGNMENT_END
 		if can_return:
-			var back: Button = app.s4_menu.menu_button(app.modal_actions, "返回", app.close_modal)
+			if return_to.is_valid():
+				app.modal_back = return_to
+			var back: Button = app.s4_menu.menu_button(app.modal_actions, "返回", return_to if return_to.is_valid() else app.close_modal)
 			back.size_flags_horizontal = Control.SIZE_SHRINK_END
 			back.custom_minimum_size = Vector2(108, 46)
 		var button: Button = app.s4_menu.menu_button(app.modal_actions, action_text, begin)

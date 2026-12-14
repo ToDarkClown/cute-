@@ -1,0 +1,197 @@
+{
+	"assertions": 255,
+	"failures": [
+		"play_slots: blank closes and releases focus",
+		"play_slots: no gameplay action from dismissal press or release",
+		"play_slots: outside on active control closes",
+		"play_slots: resized viewport dismissal",
+		"play_fruit: blank closes and releases focus",
+		"play_fruit: no gameplay action from dismissal press or release",
+		"play_fruit: outside on active control closes",
+		"play_fruit: resized viewport dismissal",
+		"play_pack: blank closes and releases focus",
+		"play_pack: no gameplay action from dismissal press or release",
+		"play_pack: outside on active control closes",
+		"play_pack: resized viewport dismissal",
+		"play_pea: blank closes and releases focus",
+		"play_pea: no gameplay action from dismissal press or release",
+		"play_pea: outside on active control closes",
+		"play_pea: resized viewport dismissal",
+		"play_bubble: blank closes and releases focus",
+		"play_bubble: no gameplay action from dismissal press or release",
+		"play_bubble: outside on active control closes",
+		"play_bubble: resized viewport dismissal",
+		"play_marble: blank closes and releases focus",
+		"play_marble: no gameplay action from dismissal press or release",
+		"play_marble: outside on active control closes",
+		"play_marble: resized viewport dismissal",
+		"play_ball: blank closes and releases focus",
+		"play_ball: no gameplay action from dismissal press or release",
+		"play_ball: outside on active control closes",
+		"play_ball: resized viewport dismissal",
+		"play_pinball: blank closes and releases focus",
+		"play_pinball: no gameplay action from dismissal press or release",
+		"play_pinball: outside on active control closes",
+		"play_pinball: resized viewport dismissal",
+		"play_sky: blank closes and releases focus",
+		"play_sky: no gameplay action from dismissal press or release",
+		"play_sky: outside on active control closes",
+		"play_sky: resized viewport dismissal"
+	],
+	"samples": {
+		"play_ball": {
+			"button": "(378.0, 362.0)",
+			"delivered": [
+				true,
+				false
+			],
+			"extent": "(288, 240)",
+			"gain": 0.68,
+			"host": "(0.0, 0.0)",
+			"logical": "(480, 400)",
+			"panel": "(336.0, 311.5)",
+			"pos": "(193.0, 175.0)",
+			"resized": "(360, 300)",
+			"state_unchanged": false,
+			"target": "@Control@627"
+		},
+		"play_bubble": {
+			"button": "(410.0, 22.0)",
+			"delivered": [
+				true,
+				false
+			],
+			"extent": "(288, 240)",
+			"gain": 0.54,
+			"host": "(0.0, 0.0)",
+			"logical": "(480, 400)",
+			"panel": "(368.0, 73.5)",
+			"pos": "(193.0, 175.0)",
+			"resized": "(360, 300)",
+			"state_unchanged": false,
+			"target": "@Control@549"
+		},
+		"play_fruit": {
+			"button": "(676.0, 48.0)",
+			"delivered": [
+				true,
+				false
+			],
+			"extent": "(684, 531)",
+			"gain": 0.33,
+			"host": "(0.0, 20.0)",
+			"logical": "(760, 590)",
+			"panel": "(634.0, 102.5)",
+			"pos": "(139.9, 467.1)",
+			"resized": "(570, 443)",
+			"state_unchanged": false,
+			"target": "@Control@332"
+		},
+		"play_marble": {
+			"button": "(378.0, 356.5)",
+			"delivered": [
+				true,
+				false
+			],
+			"extent": "(360, 300)",
+			"gain": 0.61,
+			"host": "(0.0, 0.0)",
+			"logical": "(480, 400)",
+			"panel": "(336.0, 303.5)",
+			"pos": "(193.0, 175.0)",
+			"resized": "(288, 240)",
+			"state_unchanged": false,
+			"target": "@Control@581"
+		},
+		"play_pack": {
+			"button": "(1084.0, 41.0)",
+			"delivered": [
+				true,
+				false
+			],
+			"extent": "(1600, 900)",
+			"gain": 0.4,
+			"host": "(0.0, 0.0)",
+			"logical": "(1280, 720)",
+			"panel": "(1000.0, 97.5)",
+			"pos": "(640.0, 529.4)",
+			"state_unchanged": false,
+			"target": "PackOdds_normal"
+		},
+		"play_pea": {
+			"button": "(392.0, 370.0)",
+			"delivered": [
+				true,
+				false
+			],
+			"extent": "(360, 300)",
+			"gain": 0.47,
+			"host": "(0.0, 0.0)",
+			"logical": "(480, 400)",
+			"panel": "(336.0, 311.5)",
+			"pos": "(193.0, 175.0)",
+			"resized": "(288, 240)",
+			"state_unchanged": false,
+			"target": "@Control@535"
+		},
+		"play_pinball": {
+			"button": "(372.0, 371.0)",
+			"delivered": [
+				true,
+				false
+			],
+			"extent": "(360, 300)",
+			"gain": 0.75,
+			"host": "(0.0, 0.0)",
+			"logical": "(480, 400)",
+			"panel": "(330.0, 319.5)",
+			"pos": "(193.0, 175.0)",
+			"resized": "(288, 240)",
+			"state_unchanged": false,
+			"target": "@Control@679"
+		},
+		"play_sky": {
+			"button": "(329.0, 31.5)",
+			"delivered": [
+				true,
+				false
+			],
+			"extent": "(240, 366)",
+			"gain": 0.82,
+			"host": "(0.0, 0.0)",
+			"logical": "(400, 610)",
+			"panel": "(287.0, 84.5)",
+			"pos": "(245.0, 32.5)",
+			"resized": "(300, 458)",
+			"state_unchanged": false,
+			"target": "SkyPause"
+		},
+		"play_slots": {
+			"button": "(676.0, 48.0)",
+			"delivered": [
+				true,
+				false
+			],
+			"extent": "(570, 540)",
+			"gain": 0.26,
+			"host": "(0.0, 0.0)",
+			"logical": "(760, 720)",
+			"panel": "(620.0, 100.5)",
+			"pos": "(212.3929, 520.1429)",
+			"resized": "(684, 648)",
+			"state_unchanged": false,
+			"target": "ReelWager"
+		}
+	},
+	"saved_gains": {
+		"play_ball": 0.69,
+		"play_bubble": 0.52,
+		"play_fruit": 0.26,
+		"play_marble": 0.6,
+		"play_pack": 0.35,
+		"play_pea": 0.44,
+		"play_pinball": 0.77,
+		"play_sky": 0.85,
+		"play_slots": 0.19
+	}
+}

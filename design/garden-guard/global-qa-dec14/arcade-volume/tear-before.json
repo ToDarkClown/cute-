@@ -1,0 +1,16 @@
+{
+	"assertions": 22,
+	"failures": [
+		"play_pack: volume icon opens",
+		"play_pack: volume button does not start a tear",
+		"play_pack: slider wins over full-surface tear",
+		"play_pack: dismissal consumes a would-be full tear",
+		"play_pack: next full gesture tears the pack once"
+	],
+	"samples": {
+		"play_pack": {
+			"tears": 3
+		}
+	},
+	"saved_gains": {}
+}

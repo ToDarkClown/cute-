@@ -1,0 +1,153 @@
+{
+  "before": {
+    "shop": {
+      "assertions": 74,
+      "failures": [
+        "load legacy scene_home_straw",
+        "load legacy scene_home_moss",
+        "load legacy scene_home_river",
+        "load legacy scene_home_berry",
+        "load legacy scene_home_plum",
+        "load legacy scene_home_honey",
+        "load legacy scene_home_toadstool",
+        "load legacy scene_home_silo",
+        "load legacy scene_home_windmill",
+        "load legacy scene_home_burrow",
+        "load legacy scene_home_pagoda",
+        "load legacy scene_home_pumpkin",
+        "preserve active regional slots",
+        "keep retired selection without an invalid slot",
+        "retired backup restores progress",
+        "damaged backup without main never silently overwritten",
+        "existing wallet book without version cannot be multiplied as legacy",
+        "buy-and-wear without selected item cannot charge",
+        "newer legacy primary wins over valid but stale backup",
+        "legacy purchases and current outfit survive real startup",
+        "removed preview cannot still be purchased",
+        "cancelled trial does not spend",
+        "buy and equip first region",
+        "other region's unbought trial cannot strip equipped skin",
+        "regional reset leaves others intact"
+      ],
+      "observations": {
+        "final_coins": 23500,
+        "startup_wallet": 6000
+      },
+      "stage": "shop"
+    },
+    "new": {
+      "assertions": 9,
+      "failures": [],
+      "observations": {
+        "final_coins": 6231
+      },
+      "stage": "new"
+    },
+    "resume": {
+      "assertions": 5,
+      "failures": [
+        "recovery action available: resume"
+      ],
+      "observations": {
+        "final_coins": 6000
+      },
+      "stage": "resume"
+    },
+    "original": {
+      "assertions": 3,
+      "failures": [],
+      "observations": {
+        "final_coins": 6173
+      },
+      "stage": "original"
+    }
+  },
+  "after": {
+    "public_save_1797220069982477300": {
+      "shop": {
+        "assertions": 82,
+        "failures": [],
+        "observations": {
+          "final_coins": 28900,
+          "startup_wallet": 46500
+        },
+        "stage": "shop"
+      },
+      "new": {
+        "assertions": 9,
+        "failures": [],
+        "observations": {
+          "final_coins": 6231
+        },
+        "stage": "new"
+      },
+      "resume": {
+        "assertions": 9,
+        "failures": [],
+        "observations": {
+          "final_coins": 6249
+        },
+        "stage": "resume"
+      },
+      "original": {
+        "assertions": 3,
+        "failures": [],
+        "observations": {
+          "final_coins": 6173
+        },
+        "stage": "original"
+      },
+      "bad_recovery": {
+        "assertions": 6,
+        "failures": [],
+        "observations": {
+          "final_coins": 6000
+        },
+        "stage": "bad_recovery"
+      }
+    },
+    "public_save_1797220120012505700": {
+      "shop": {
+        "assertions": 82,
+        "failures": [],
+        "observations": {
+          "final_coins": 28900,
+          "startup_wallet": 46500
+        },
+        "stage": "shop"
+      },
+      "new": {
+        "assertions": 9,
+        "failures": [],
+        "observations": {
+          "final_coins": 6231
+        },
+        "stage": "new"
+      },
+      "resume": {
+        "assertions": 9,
+        "failures": [],
+        "observations": {
+          "final_coins": 6249
+        },
+        "stage": "resume"
+      },
+      "original": {
+        "assertions": 3,
+        "failures": [],
+        "observations": {
+          "final_coins": 6173
+        },
+        "stage": "original"
+      },
+      "bad_recovery": {
+        "assertions": 6,
+        "failures": [],
+        "observations": {
+          "final_coins": 6000
+        },
+        "stage": "bad_recovery"
+      }
+    }
+  }
+}

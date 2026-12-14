@@ -35,58 +35,163 @@ var gate: Label
 var prerequisite: Label
 var price: Label
 var effect: Label
+var change_row: HBoxContainer
 var total: Label
+var future: Label
+var future_box: VBoxContainer
+var current_title: Label
+var future_title: Label
+var ladder: GridContainer
+var ladder_caption: Label
+var arrow: Label
+var ranks: Array[Label] = []
+var model: RefCounted
+var large: bool
+
+
+func note(parent: Container, value: String, points: int, color := INK_MUTED, stretch := false) -> Label:
+	var line := Label.new()
+	line.mouse_filter = MOUSE_FILTER_IGNORE
+	line.text = value
+	line.add_theme_font_size_override("font_size", points + (2 if large else 0))
+	line.add_theme_color_override("font_color", color)
+	if stretch:
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		line.size_flags_horizontal = SIZE_EXPAND_FILL
+	parent.add_child(line)
+	return line
+
 
 func setup(controller: Node) -> void:
+	model = controller.model
+	large = model.state.settings.large_text
 	mouse_filter = MOUSE_FILTER_IGNORE
-	var surface := Kit.paper(Color("fff9ebe2"), Color("bda888"), 12, 1)
+	var surface := Kit.paper(Color("fff9ebf6"), Color("bda888"), 12, 1)
 	surface.set_content_margin_all(12)
 	add_theme_stylebox_override("panel", surface)
 	var body := VBoxContainer.new()
 	body.mouse_filter = MOUSE_FILTER_IGNORE
 	body.add_theme_constant_override("separation", 5)
 	add_child(body)
-	title = controller.s4_menu.text(body, "", 17)
-	progress_title = controller.s4_menu.text(body, "", 13)
-	progress_title.add_theme_color_override("font_color", INK_MUTED)
+	var heading := HBoxContainer.new()
+	heading.mouse_filter = MOUSE_FILTER_IGNORE
+	body.add_child(heading)
+	title = note(heading, "", 17, Color("513c2a"), true)
+	progress_title = note(heading, "", 14, MET)
+	progress_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+	var compare := HBoxContainer.new()
+	compare.mouse_filter = MOUSE_FILTER_IGNORE
+	compare.add_theme_constant_override("separation", 10)
+	body.add_child(compare)
+	var owned := VBoxContainer.new()
+	owned.mouse_filter = MOUSE_FILTER_IGNORE
+	owned.size_flags_horizontal = SIZE_EXPAND_FILL
+	compare.add_child(owned)
+	current_title = note(owned, "", 13)
+	total = note(owned, "", 15, Color("5d4936"), true)
+	arrow = note(compare, "→", 20, Color("98733f"))
+	arrow.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	future_box = VBoxContainer.new()
+	future_box.mouse_filter = MOUSE_FILTER_IGNORE
+	future_box.size_flags_horizontal = SIZE_EXPAND_FILL
+	compare.add_child(future_box)
+	future_title = note(future_box, "", 13, MET)
+	future = note(future_box, "", 15, MET, true)
+	future.name = "GrowthNextTotal"
+
 	current = VBoxContainer.new()
 	current.mouse_filter = MOUSE_FILTER_IGNORE
-	current.add_theme_constant_override("separation", 3)
+	current.add_theme_constant_override("separation", 4)
 	body.add_child(current)
-	next_rank = controller.s4_menu.text(current, "", 13)
-	next_rank.add_theme_color_override("font_color", INK_MUTED)
-	gate = controller.s4_menu.text(current, "", 13)
-	prerequisite = controller.s4_menu.text(current, "", 13)
-	price = controller.s4_menu.text(current, "", 13)
-	effect = controller.s4_menu.text(current, "", 17)
-	var separator := HSeparator.new()
-	separator.mouse_filter = MOUSE_FILTER_IGNORE
-	body.add_child(separator)
-	var total_label: Label = controller.s4_menu.text(body, "已解锁总属性", 13)
-	total_label.add_theme_color_override("font_color", INK_MUTED)
-	total = controller.s4_menu.text(body, "", 15)
-	for label in [title, progress_title, next_rank, gate, prerequisite, price, effect, total_label, total]:
-		label.mouse_filter = MOUSE_FILTER_IGNORE
+	change_row = HBoxContainer.new()
+	change_row.mouse_filter = MOUSE_FILTER_IGNORE
+	current.add_child(change_row)
+	note(change_row, "本级新增  ", 14, Color("885d30"))
+	effect = note(change_row, "", 17, Color("513c2a"), true)
+	var conditions := HFlowContainer.new()
+	conditions.mouse_filter = MOUSE_FILTER_IGNORE
+	conditions.add_theme_constant_override("h_separation", 14)
+	conditions.add_theme_constant_override("v_separation", 2)
+	current.add_child(conditions)
+	gate = note(conditions, "", 13)
+	prerequisite = note(conditions, "", 13)
+	next_rank = note(conditions, "", 13)
+	price = note(conditions, "", 13)
 
-func show_talent(id: String, heading: String, offer: Dictionary, wallet: int) -> void:
+	ladder_caption = note(body, "", 13, Color("885d30"), true)
+	ladder = GridContainer.new()
+	ladder.name = "TalentLevels"
+	ladder.columns = 4
+	ladder.mouse_filter = MOUSE_FILTER_IGNORE
+	ladder.add_theme_constant_override("h_separation", 10)
+	ladder.add_theme_constant_override("v_separation", 2)
+	body.add_child(ladder)
+
+
+func gate_label(id: String) -> String:
+	if id.is_empty():
+		return "无关卡要求"
+	var index: int = model.campaign.positions.get(id, -1)
+	return "第 %d 关" % (index + 1) if index >= 0 else "指定关卡"
+
+
+func show_talent(id: String, heading: String, offer: Dictionary, wallet: int, pinned := false) -> void:
 	var item: Dictionary = Growth.items()[id]
 	var unit := "星" if item.kind == "partners" else "级"
 	title.text = heading
-	progress_title.text = "%d/%d %s%s" % [offer.rank, offer.maximum, unit, " · 已满" if offer.maxed else ""]
+	progress_title.text = "%d/%d %s%s" % [offer.rank, offer.maximum, unit, " · 已满级" if offer.maxed else ""]
+	current_title.text = "当前累计" if offer.active else "当前"
+	total.text = unlocked_text(id, offer.rank)
 	current.visible = not offer.maxed
+	future_box.visible = not offer.maxed
+	arrow.visible = not offer.maxed
 	if current.visible:
-		next_rank.text = "第 %d %s效果" % [offer.rank + 1, unit]
+		future_title.text = "升至 %d %s后" % [offer.rank + 1, unit]
+		future.text = unlocked_text(id, offer.rank + 1)
+		# A single-rank talent is already shown in full in the comparison.
 		effect.text = offer.next.text
-		set_requirement(gate, "通关 %s" % offer.gate if not offer.gate.is_empty() else "", offer.gate_open)
+		change_row.visible = offer.maximum > 1 and (offer.active or (not item.legacy and effect.text != future.text))
+		set_requirement(gate, "通关" + gate_label(offer.gate) if not offer.gate.is_empty() else "", offer.gate_open)
 		var parent_text := ""
-		if not item.parent.is_empty() and (not offer.active or not offer.has_parent):
+		if not item.parent.is_empty() and (pinned or not offer.active or not offer.has_parent):
 			parent_text = "前置「%s」" % Growth.items()[item.parent].name
 		set_requirement(prerequisite, parent_text, offer.has_parent)
+		set_requirement(next_rank, "上一级 %d %s" % [offer.rank, unit] if offer.active else "", offer.active)
 		price.text = "%s 金币" % Growth.Economy.format(offer.price)
 		if not offer.can_afford:
 			price.text += " · 还差 %s" % Growth.Economy.format(offer.price - wallet)
-		price.add_theme_color_override("font_color", MET if offer.can_afford else INK_MUTED)
-	total.text = unlocked_text(id, offer.rank)
+		price.add_theme_color_override("font_color", MET if offer.can_afford else Color("9c4a32"))
+	ladder.visible = pinned and (item.kind == "partners" or offer.rank + 1 < offer.maximum)
+	ladder_caption.visible = ladder.visible
+	if ladder.visible:
+		show_levels(id, unit, offer)
+
+
+func show_levels(id: String, unit: String, offer: Dictionary) -> void:
+	# Reuse the same cells as selection changes. A preview never buys, creates a
+	# simulated profile or calls offer() with invented progress.
+	ladder_caption.text = ("三星专精" if unit == "星" else "后续等级") + "  ·  依次培养，战斗效果从下次出征生效"
+	var aggregate := not bool(Growth.items()[id].legacy)
+	var count: int = (offer.maximum + 1) * ladder.columns
+	while ranks.size() < count:
+		ranks.append(note(ladder, "", 13, INK_MUTED, ranks.size() % ladder.columns == 3))
+	for i in ranks.size():
+		var row := floori(float(i) / ladder.columns)
+		ranks[i].visible = i < count and (row == 0 or unit == "星" or row > offer.rank + 1)
+	for rank in range(0, offer.maximum + 1):
+		var cells := ["星级" if unit == "星" else "等级", "通关要求", "所需金币", "累计效果" if aggregate else "本级新增"]
+		var color := Color("83674b")
+		if rank > 0:
+			var step := Growth.level(id, rank)
+			cells = ["%d %s" % [rank, unit], gate_label(step.gate) if not step.gate.is_empty() else "不限",
+					Growth.Economy.format(step.cost), unlocked_text(id, rank).replace("\n", "，") if aggregate else step.text]
+			color = MET if rank <= offer.rank else Color("513c2a") if rank == offer.rank + 1 else INK_MUTED
+		for column in cells.size():
+			var cell := ranks[rank * ladder.columns + column]
+			cell.text = cells[column]
+			cell.add_theme_color_override("font_color", color)
+
 
 func set_requirement(label: Label, text: String, met: bool) -> void:
 	label.visible = not text.is_empty()
