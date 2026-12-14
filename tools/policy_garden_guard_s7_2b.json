@@ -1,6 +1,6 @@
 {
   "id": "s7_2b",
-  "provenance": "OpenAI ImageGen, project escort battle screenshot as visual reference, crop and RGBA resample for runtime.",
+  "provenance": "Original PNG: OpenAI ImageGen, project escort battle screenshot as visual reference, crop and RGBA resample for runtime. Independent body and wheel: original project SVGs; see provenance on each row.",
   "images": [
     {
       "id": "s7_2b_escort_cart",
@@ -9,6 +9,34 @@
       "sha256": "d0c87c7ff2c202e5e2a000f1e87347fbbe595f230bed7fd682744d188ade3904",
       "source": "design/garden-guard/s7-2b-evidence/escort-cart-source.png",
       "source_sha256": "6c4bfc7d6715f627520358798622ed905b7be75fd70bd89c8f27bbb4420cc643",
+      "release_review": "pending_release_review"
+    },
+    {
+      "id": "s7_2b_escort_cart_garden_body",
+      "target": "res://assets/garden_guard/s7_2b/escort_cart_garden_body.svg",
+      "canvas": [
+        320,
+        224
+      ],
+      "sha256": "f0307a824e3675c9e8be7ec83ae87b7a92d96fd461916a3083a7f97975e8f7f5",
+      "source": "design/garden-guard/s7-2b-evidence/escort-cart-svg/escort_cart_garden_body.svg",
+      "source_sha256": "f0307a824e3675c9e8be7ec83ae87b7a92d96fd461916a3083a7f97975e8f7f5",
+      "provenance": "Original project-authored SVG geometry and gradients. Exact source snapshot from local 204c6a97a283c8229a3d2b77e5f1d088e8e6127b:game/assets/garden_guard/s7_2b/escort_cart_garden_body.svg. No external files, embedded images or fonts.",
+      "license": "Project original; no third-party component identified.",
+      "release_review": "pending_release_review"
+    },
+    {
+      "id": "s7_2b_escort_cart_garden_wheel",
+      "target": "res://assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg",
+      "canvas": [
+        130,
+        130
+      ],
+      "sha256": "298f7149e1c945f3f6f1379c9c46c321c0592c01fce9602eb051d05491d7ae73",
+      "source": "design/garden-guard/s7-2b-evidence/escort-cart-svg/escort_cart_garden_wheel.svg",
+      "source_sha256": "298f7149e1c945f3f6f1379c9c46c321c0592c01fce9602eb051d05491d7ae73",
+      "provenance": "Original project-authored SVG geometry and gradients. Exact source snapshot from local 204c6a97a283c8229a3d2b77e5f1d088e8e6127b:game/assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg. No external files, embedded images or fonts.",
+      "license": "Project original; no third-party component identified.",
       "release_review": "pending_release_review"
     }
   ]

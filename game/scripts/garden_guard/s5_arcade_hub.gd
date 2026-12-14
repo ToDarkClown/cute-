@@ -357,7 +357,9 @@ func _open_recent() -> void:
 	if entry.is_empty():
 		return
 	var stage := 1
-	if entry.get("resume", "") == "checkpoint":
+	# A suspended session always resumes its exact board, even when a higher
+	# checkpoint exists. A stage > 1 means starting a new round instead.
+	if entry.get("resume", "") == "checkpoint" and Registry.session_kind(model.state.camp).is_empty():
 		stage = maxi(1, int(model.camp_goals.breakout_checkpoint()))
 	_launch(id, stage)
 
@@ -783,7 +785,10 @@ func enter(source: Object, art_source: Object, resume_scroll: bool = false) -> v
 	_start_ambient()
 	back.grab_focus()
 
-func leave() -> void:
+func leave(opened_id: String = "") -> void:
+	# Only the app can confirm the transition (e.g. pack assets load asynchronously).
+	if not opened_id.is_empty():
+		_remember(opened_id)
 	var focus := get_viewport().gui_get_focus_owner()
 	hide()
 	if is_instance_valid(focus) and is_ancestor_of(focus):
@@ -817,20 +822,26 @@ func _refresh_cards() -> void:
 		var locked := not Registry.enabled(entry, model)
 		var resuming: bool = active == id and not str(entry.get("resume", "")).is_empty()
 		var pending: bool = id == "play_pack" and pending_pack
-		var state := "未解锁" if locked else "进行中" if resuming else "待开卡包" if pending else ""
+		var busy := not active.is_empty() and not resuming
+		var state := "未解锁" if locked else "进行中" if resuming else "待开卡包" if pending else "暂不可用" if busy else ""
 		var title := _title_of(entry)
 		var stats := _stat_line(entry)
-		card.action.disabled = locked
-		card.action.tooltip_text = "通关后解锁" if locked else ""
+		var unavailable := locked or busy
+		var hint := "通关后解锁" if locked else "请先从最近游玩返回并结束当前一局" if busy else ""
+		card.action.disabled = unavailable
+		card.action.tooltip_text = hint
+		card.action.mouse_default_cursor_shape = Control.CURSOR_ARROW if unavailable else Control.CURSOR_POINTING_HAND
 		if card.kind == "feature":
 			var look := Lobby.look(str(id))
 			var blurb := str(look.get("blurb", entry.description))
 			card.set_texts(str(look.get("kicker", "")), title, blurb, stats)
 			if card.cta != null:
-				card.cta.disabled = locked
+				card.cta.disabled = unavailable
+				card.cta.tooltip_text = hint
+				card.cta.mouse_default_cursor_shape = card.action.mouse_default_cursor_shape
 				var action_str := Registry.action_label(entry, model, resuming) if resuming else "进入" + title
-				card.cta.text = action_str + "  ›"
-			card.action_label.text = Registry.action_label(entry, model, resuming) + "  ›"
+				card.cta.text = "本局结束后可玩" if busy else action_str + "  ›"
+			card.action_label.text = "本局结束后可玩" if busy else Registry.action_label(entry, model, resuming) + "  ›"
 		else:
 			var meta := stats if not stats.is_empty() else str(Lobby.look(str(id)).get("note", ""))
 			if card.meta_text != meta:
@@ -854,8 +865,10 @@ func cover_ready(id: String, texture: Texture2D) -> void:
 			card.queue_redraw()
 
 func _launch(id: String, stage: int) -> void:
-	if not Registry.enabled(Registry.game(id), model):
+	var entry := Registry.game(id)
+	if entry.is_empty() or not Registry.enabled(entry, model):
 		return
-	_remember(id)
-	_update_recent()
+	var active := Registry.session_kind(model.state.camp)
+	if not active.is_empty() and (id != active or entry.resume.is_empty() or stage != 1):
+		return
 	game_requested.emit(id, stage)

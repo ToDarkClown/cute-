@@ -15,6 +15,7 @@ enum State {
 	CARD_INSPECTION, RESULTS,
 }
 
+const PackReceipt = preload("res://scripts/card_pack/pack_receipt.gd")
 const CardViewScript = preload("res://scripts/card_pack/card_view.gd")
 const TearablePackScript = preload("res://scripts/card_pack/tearable_pack.gd")
 const RarityRevealScript = preload("res://scripts/card_pack/rarity_reveal.gd")
@@ -75,7 +76,7 @@ var _balance_label: Label
 var _coin_balance := -1
 var _coins_left_to_show := 0
 var _pack_coins_left := 0
-var _reward_header: VBoxContainer
+var _reward_header: Control
 var _reward_title: Label
 var _reward_number: Label
 var _reward_line: HBoxContainer
@@ -326,6 +327,12 @@ func _on_stand_picked() -> void:
 	_pack.input_enabled = true
 	_pack.drag_area = self
 	_pack.drag_exclusions.assign([_action, _exit_button])
+	# The embedded cabinet also owns a toolbar and a slider. The full-table
+	# tear gesture runs before GUI picking, so yield to those controls too.
+	for path in ["ArcadeToolbar", "ArcadeVolumeSettings"]:
+		var overlay := get_parent().get_node_or_null(path) as Control
+		if overlay != null:
+			_pack.drag_exclusions.append(overlay)
 	state = State.WAIT_TEAR
 	_update_price()
 	_set_prompt(TEAR_PROMPT, TEAR_ACTION)
@@ -1048,20 +1055,23 @@ func _build_reward_header() -> void:
 	add_child(_reward_fx)
 
 func _show_reward_summary(amount: int, final: bool) -> void:
-	var net := amount if final else amount - _pack_cost()
-	var title := "卡片总价值"
-	var details := "开包花费 %s   ·   预计净收益 %s" % [CoinFormat.format(_pack_cost()), _signed(net)]
 	if final:
-		title = EconomyText.net_title(net, "金币")
-		details = "获得 %s 金币   ·   卡片总价值 %s   ·   开包投入 %s 金币" % [
-			CoinFormat.format(_received_value()), CoinFormat.format(_pack_value()), CoinFormat.format(_pack_cost())]
-		if _coin_balance >= 0:
-			details += "   ·   当前金币 %s" % CoinFormat.format(_coin_balance)
-	_reward_number.text = _signed(amount) if final else CoinFormat.format(amount)
-	if _reward_title.text != title:
-		_reward_title.text = title
-		_reward_title.add_theme_color_override("font_color", Kit.COIN_LIGHT if final and net != 0 else Color("f2dfb5"))
-	_reward_number.add_theme_font_size_override("font_size", 42 if final else 35)
+		if not _reward_header is PackReceipt:
+			var receipt := PackReceipt.new()
+			_reward_header.name = "PackRunningValue"
+			add_child(receipt)
+			receipt.mount(_reward_title, _reward_line, _reward_number, _reward_details, _dex_large_text)
+			remove_child(_reward_header)
+			_reward_header.queue_free()
+			_reward_header = receipt
+		(_reward_header as PackReceipt).present(amount, EconomyText.net_title(amount, "金币"), _signed(amount),
+			CoinFormat.format(_received_value()), CoinFormat.format(_pack_value()), CoinFormat.format(_pack_cost()),
+			CoinFormat.format(_coin_balance) if _coin_balance >= 0 else "")
+		return
+	var net := amount - _pack_cost()
+	var details := "开包花费 %s   ·   预计净收益 %s" % [CoinFormat.format(_pack_cost()), _signed(net)]
+	_reward_number.text = CoinFormat.format(amount)
+	_reward_title.text = "卡片总价值"
 	# 明细每帧都要跟上计数，否则滚动过程中金额会停在旧值上。
 	if _reward_details.text != details:
 		_reward_details.text = details
@@ -1319,15 +1329,23 @@ func _show_finish_bar() -> void:
 	_finish_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_finish_bar.offset_left = -196
 	_finish_bar.offset_right = 196
-	_finish_bar.offset_top = -150
-	_finish_bar.offset_bottom = -96
+	_finish_bar.offset_top = -104
+	_finish_bar.offset_bottom = -50
 	_finish_bar.z_index = 80
 	add_child(_finish_bar)
+	PackReceipt.place_mat(_world)
+	PackReceipt.place_caption(_finish_bar, _payload, _dex_large_text)
+	# Only the short, skippable wallet animation uses this extra button.
+	_action.position = Vector2(size.x * .5 + 222, size.y - 101)
+	_action.size = Vector2(152, 48)
 
 	var again := _button("再来一包", _on_replay, true)
 	again.name = "CardPackAgain"
 	again.position = Vector2(0, 0)
 	again.size = Vector2(184, 54)
+	again.add_theme_font_size_override("font_size", 20 if _dex_large_text else 18)
+	for slot in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
+		again.add_theme_color_override(slot, Color("233b20"))
 	_finish_bar.add_child(again)
 
 	var dex := _button("卡牌图鉴", _on_dex, false, "color/book")
@@ -1335,7 +1353,7 @@ func _show_finish_bar() -> void:
 	dex.position = Vector2(208, 0)
 	dex.size = Vector2(184, 54)
 	dex.clip_text = true
-	dex.add_theme_font_size_override("font_size", 17)
+	dex.add_theme_font_size_override("font_size", 20 if _dex_large_text else 18)
 	_finish_bar.add_child(dex)
 
 

@@ -169,12 +169,26 @@ func check_coins_are_not_paid_twice() -> void:
 	if replay != null:
 		# 用真实鼠标事件点击，避免直接 emit 信号绕过输入链路。
 		var point: Vector2 = replay.get_global_rect().get_center()
+		var host := app.companion_window as Window
+		if host.is_embedded():
+			# The embedding viewport is responsible for hover and button capture.
+			host.position = Vector2i(16, 16)
+			point = Vector2(host.position) + host.get_final_transform() * point
+			host = root
+		var motion := InputEventMouseMotion.new()
+		motion.position = point
+		motion.global_position = point
+		motion.relative = Vector2.ONE
+		host.push_input(motion, true)
+		check(replay.is_hovered(), "pointer reaches replay before pressing")
 		for pressed in [true, false]:
 			var event := InputEventMouseButton.new()
 			event.button_index = MOUSE_BUTTON_LEFT
 			event.position = point
+			event.global_position = point
+			event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
 			event.pressed = pressed
-			app.companion_window.push_input(event, true)
+			host.push_input(event, true)
 		await frames(6)
 	check(wallet() == before + paid, "starting a new round does not credit again")
 	check(not app.model.state.camp.activity.is_empty(), "replay really starts a new round")

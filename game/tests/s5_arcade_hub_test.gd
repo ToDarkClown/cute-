@@ -48,6 +48,19 @@ func launch_from_hub(id: String) -> void:
 	if button != null and not button.disabled:
 		button.pressed.emit()
 
+func click_main(node: Button) -> void:
+	var point: Vector2 = node.get_global_rect().get_center()
+	var motion := InputEventMouseMotion.new()
+	motion.position = point
+	root.push_input(motion, true)
+	check(root.gui_get_hovered_control() == node, "pointer targets " + str(node.name))
+	for pressed in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.position = point
+		event.pressed = pressed
+		root.push_input(event, true)
+
 func check_hub() -> void:
 	check(app.arcade_hub_open and app.arcade_hub.is_visible_in_tree() and not app.small_mode(), "hub owns the main canvas")
 	check(not app.main_view.is_visible_in_tree() and not app.modal_open, "battlefield and menu are both inactive in the hub")
@@ -96,8 +109,10 @@ func run() -> void:
 		app.model.place("bigmouth", pad)
 	app.main_view.refresh()
 	check(app.main_view.hud.text == "守卫 %d/%d" % [cap, cap], "roster displays the current guard count and limit")
-	check(not app.main_view.select_recruit("bigmouth") and app.toast.text == "守卫已满 · 上限 %d 位" % cap,
-		"recruiting at the limit tells the player why")
+	var rejected: bool = not app.main_view.select_recruit("bigmouth")
+	var limit := app.main_view.board.get_node_or_null("BattleFailureFloat/Value") as Label
+	check(rejected and limit != null and limit.is_visible_in_tree() and limit.text == "守卫数量已满 %d/%d" % [cap, cap],
+		"recruiting at the limit tells the player why on the board")
 	app.model.state.battle = prep.duplicate(true)
 	app.clear_notice()
 	app.main_view.refresh()
@@ -159,6 +174,7 @@ func run() -> void:
 		await frames()
 		check_hub()
 		check(not app.companion_window.visible and app.model.state.camp.activity.is_empty(), "exit leaves no activity window: " + id)
+		check(not app.arcade_hub.recent.is_empty() and app.arcade_hub.recent.front() == id, "recent matches the accepted launch: " + id)
 		check(app.model.state.profile.coins == wallet, "opening and exiting without play does not charge: " + id)
 		check(app.model.state.battle == snapshot, "battle snapshot survives: " + id)
 
@@ -273,6 +289,50 @@ func run() -> void:
 	launch_from_hub("play_pea")
 	check(app.model.state.camp.activity.get("id") == session, "resume reuses saved activity identity")
 	app.desktop_view.exit_activity()
+	app.close_arcade_hub()
+
+	# Suspended boards take precedence over the restart checkpoint. Resolve the
+	# real save again; the restored board and its actor must not be reconstructed.
+	app.model.state.camp.breakout_checkpoint = 4
+	app.open_arcade_hub()
+	launch_from_hub("play_ball")
+	await frames()
+	var board_id: int = app.model.state.camp.activity.id
+	app.model.state.camp.activity.paused = true
+	check(app.flush_save() and app.store.save(app.model.state), "save suspended stage one with checkpoint four")
+	app.audio.stop_all()
+	app.free()
+	await frames()
+	app = AppScene.instantiate()
+	root.add_child(app)
+	await frames()
+	app.close_modal()
+	app.open_arcade_hub()
+	await frames()
+	var hub: Control = app.arcade_hub
+	check(hub.recent.front() == "play_ball" and not hub.recent_hit.disabled, "suspended game is first in recent")
+	check(not hub.stalls.play_ball.resume_button.visible, "new checkpoint stays hidden while a board exists")
+	for id in hub.stalls:
+		check(hub.stalls[id].action.disabled == (id != "play_ball"), "only the suspended board is playable: " + str(id))
+	check(hub.cta.disabled and not hub.cta.tooltip_text.is_empty(), "featured CTA states why it cannot start")
+	click_main(hub.cta)
+	hub._launch("play_pack", 1)
+	check(hub.recent.front() == "play_ball" and hub.visible and not app.card_stage, "rejected launch never replaces recent")
+	click_main(hub.recent_hit)
+	await frames()
+	check(app.arcade_source == "hub" and not hub.visible and app.model.state.camp.activity.get("id") == board_id
+		and app.model.state.camp.activity.get("stage") == 1, "recent resumes the exact suspended board")
+	app.desktop_view.exit_activity()
+	await frames()
+	check(not hub.cta.disabled and hub.stalls.play_ball.resume_button.visible, "exit restores all controls")
+	click_main(hub.recent_hit)
+	await frames()
+	check(app.model.state.camp.activity.get("stage") == 4 and app.model.state.camp.activity.get("id") != board_id,
+		"recent starts the checkpoint when no board is suspended")
+	app.desktop_view.exit_activity()
+	await frames()
+	hub._launch("play_bubble", -1)
+	check(hub.recent.front() == "play_ball" and not app.small_mode(), "failed start leaves recent intact")
 	app.close_arcade_hub()
 
 	# Exercise the editor's actual isolated mission entry and rollback.

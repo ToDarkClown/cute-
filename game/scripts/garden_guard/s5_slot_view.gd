@@ -2064,10 +2064,12 @@ func draw_reels() -> void:
 		hint = "金币不足"
 	elif preview:
 		hint = "特效预览"
-	if not reel_win.active:
-		draw_rail(font, reel_result_text(reel_shown_payout()) if has_result else hint,
-			reel_shown_payout() > 0, short_stake)
-	draw_reel_sign(font, "达成 %d 条连线" % reel_lines.size() if has_result else "调整投入")
+	var settled: bool = has_result and not reel_win.active
+	if settled:
+		draw_reel_receipt(font, reel_shown_payout(), short_stake)
+	elif not reel_win.active:
+		draw_rail(font, hint, short_stake)
+	draw_reel_sign(font, "达成 %d 条连线" % reel_lines.size() if has_result else "调整投入", settled)
 	draw_reel_keys()
 
 func reel_shown_payout() -> int:
@@ -2077,21 +2079,66 @@ func reel_shown_payout() -> int:
 		return reel_win.shown_amount()
 	return preview_paid if not preview_grid.is_empty() else int(activity().paid)
 
-static func reel_result_text(paid: int) -> String:
-	return "获得 %s 金币" % FruitWinEffect.coin_text(paid, false) if paid > 0 else "本轮未获奖励"
+static func reel_result_parts(paid: int) -> PackedStringArray:
+	if paid <= 0:
+		return PackedStringArray(["本轮未获奖励"])
+	return PackedStringArray(["获得", FruitWinEffect.coin_text(paid, false), "金币"])
 
-func draw_rail(font: Font, result: String, paid: bool, short_stake: bool) -> void:
+static func reel_result_text(paid: int) -> String:
+	return " ".join(reel_result_parts(paid))
+
+## 停轮且领奖演出已退场。保留原黄铜轨道，中央票窗只放已显示的毛派彩，
+## 侧签和单位不参与金额的缩放；未获奖励没有冒充中奖的亮灯。
+func draw_reel_receipt(font: Font, paid: int, short_stake: bool) -> void:
 	var rail := ReelCabinet.RAIL_INNER
-	var tone := Color("ffb19a") if short_stake else (ReelCabinet.RESULT_GOLD if paid else ReelCabinet.CREAM_TEXT)
+	var words := reel_result_parts(paid)
+	var receipt_ink := Color("ffb19a") if short_stake else Color("fff6dc")
+	var area := rail.grow_individual(2, 0, 2, 0)
+	Cabinet.fill_round(self, area, 5, Color("113837"), Color("092422"))
+	if paid <= 0:
+		ReelCabinet.text(self, font, words[0], rail, 16 + font_size_bonus,
+			receipt_ink if short_stake else Color("d1ded0"))
+		for side in [-1, 1]:
+			var p := rail.get_center() + Vector2(side * 80, 0)
+			draw_line(p, p + Vector2(side * 42, 0), Color("83987a"), 1.0, true)
+			draw_circle(p, 2, Color("d5bb7d"), true, -1, true)
+		return
+	var stub := Rect2(rail.position, Vector2(64, rail.size.y))
+	var unit := Rect2(rail.end - stub.size, stub.size)
+	var amount := rail.grow_individual(-67, 0, -67, 0)
+	Cabinet.fill_round(self, stub.grow(-1), 4, Color("346e57"), Color("174139"))
+	for seam in [stub.end.x, unit.position.x]:
+		draw_dashed_line(Vector2(seam, rail.position.y + 2), Vector2(seam, rail.end.y - 2),
+			Color("d6b477"), 1.0, 2.6)
+	ReelCabinet.text(self, font, words[0], stub, 15 + font_size_bonus, Color("fff1ce"))
+	ReelCabinet.text(self, font, words[2], unit, 14 + font_size_bonus, Color("e6d7ae"))
+	var digits := words[1]
+	var points := Cabinet.fit_points(font, digits, amount, 22 + font_size_bonus, 10, 5, 1.0)
+	ReelCabinet.text(self, font, digits, amount, points, receipt_ink)
+
+func draw_rail(font: Font, result: String, short_stake: bool) -> void:
+	var rail := ReelCabinet.RAIL_INNER
+	var tone := Color("ffb19a") if short_stake else ReelCabinet.CREAM_TEXT
 	var pts := Cabinet.fit_points(font, result, rail, 16 + font_size_bonus, 11, 6.0, 1.0)
 	ReelCabinet.text(self, font, result, rail, pts, tone)
 
-func draw_reel_sign(font: Font, caption: String) -> void:
+func draw_reel_sign(font: Font, caption: String, settled: bool) -> void:
 	var plate := ReelCabinet.SIGN2.grow_individual(-12.0, -10.0, -12.0, -48.0)
-	ReelCabinet.carved(self, font, caption,
-		Rect2(plate.position.x, plate.position.y + 4.0, plate.size.x, 26.0), 14 + font_size_bonus)
+	var top := plate.position.y + (0.0 if settled else 4.0)
+	ReelCabinet.carved(self, font, caption, Rect2(plate.position.x, top, plate.size.x, 26.0), 14 + font_size_bonus)
+	if settled:
+		# 按左侧连线图的编号排灯；不从派彩金额反推获奖线。
+		var stride: float = plate.size.x / (Rules.LINES.size() + 1.0)
+		for i in Rules.LINES.size():
+			var p := Vector2(plate.position.x + stride * (i + 1), top + 30.5)
+			draw_circle(p + Vector2.DOWN, 3.4, Color("ffdc97"), true, -1, true)
+			draw_circle(p, 3.4, Color("633617"), true, -1, true)
+			if Rules.LINES[i] in reel_lines:
+				draw_circle(p, 2.5, Color("62f8b4"), true, -1, true)
+				draw_circle(p + Vector2.UP, 1.2, Color("fffdc9"), true, -1, true)
+	var foot := plate.position.y + (36.0 if settled else 32.0)
 	ReelCabinet.carved(self, font, "左键加押 · 右键减押",
-		Rect2(plate.position.x, plate.position.y + 32.0, plate.size.x, 20.0), 10 + font_size_bonus,
+		Rect2(plate.position.x, foot, plate.size.x, 20.0), 10 + font_size_bonus,
 		ReelCabinet.WOOD_HINT)
 
 func draw_reel_keys() -> void:

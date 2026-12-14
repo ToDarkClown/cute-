@@ -357,11 +357,7 @@ func run() -> void:
 	await check_result_feedback()
 	await check_interrupted_wallet()
 	var shortcuts: Node = app.main_view.find_child("BattleShortcuts", true, false)
-	var main_dex := shortcuts.get_child(3) as Button
-	check(main_dex.text == "图鉴", "主战场保留图鉴快捷入口")
-	main_dex.pressed.emit()
-	await process_frame
-	check(app.modal.find_child("CardDexBook",true,false) != null, "主战场图鉴直接打开卡牌书")
+	check(not shortcuts.has_node("BattleDex"), "主战场不再常驻卡牌图鉴")
 	app.switch_mode("garden")
 	await process_frame
 	await check_companion_exit("garden")

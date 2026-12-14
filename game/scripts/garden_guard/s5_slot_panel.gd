@@ -13,6 +13,9 @@ const Depth = preload("res://scripts/garden_guard/s5_fruit_depth.gd")
 ## 黄铜框内的标题、金额、脚注各占一行，使用当前画布坐标。
 const PANEL := Rect2(276.675, 183.225, 211.05, 95.025)
 const AMOUNT_RECT := Rect2(307.2, 220, 150, 31)
+# 落定后的千分位逗号低于数字基线，给铜边和下方明细留出间距。
+const GROUPED_AMOUNT_RECT := Rect2(307.2, 218, 150, 31)
+const GROUPED_AMOUNT_POINTS := 26
 const TITLE_BASELINE := 209.0
 const FOOTER_BASELINE := 261.0
 const AMOUNT_MAX_POINTS := 30
@@ -228,9 +231,8 @@ static func lit_strength(view, a: Dictionary, id: String) -> float:
 
 # ---------------------------------------------------------------- 中央显示器
 
-static func line(view, text: String, baseline: float, points: int, shade: Color) -> void:
+static func line(view, text: String, baseline: float, points: int, shade: Color, width: float = 164.0) -> void:
 	var font: Font = view.app.ui_theme.default_font
-	var width := 164.0
 	var font_points := Cabinet.fit_points(font, text, Rect2(0, 0, width, 24), points + view.font_size_bonus, 8, 1.0)
 	view.draw_string(font, Vector2(PANEL.get_center().x - width * .5, baseline),
 		text, HORIZONTAL_ALIGNMENT_CENTER, width, font_points, shade)
@@ -247,6 +249,8 @@ static func draw_screen(view, a: Dictionary) -> void:
 	# 显示器：深红珐琅铭牌 + 厚黄铜框 + 顶部一撮叶片，读作整台机器的信息核心。
 	draw_frame(view, glow, closed and int(a.paid) > 0)
 	_draw_glass(view)
+	if closed and view.motion.is_empty() and not view.fruit_win.active:
+		_settled_glass(view, int(a.paid) > 0)
 	view.total_label.visible = state == AWARD_RESULT or (state == AWARDS and (
 		revealed > 0 or Rules.is_continuous_award(a) or view.fruit_shown_total() > 0))
 	match state:
@@ -281,6 +285,26 @@ static func _draw_glass(view) -> void:
 		Vector2(310, 254), Vector2(286, 254)]),
 		PackedColorArray([Color(1, .88, .70, .055), Color(1, .88, .70, .04),
 			Color(1, .88, .70, 0), Color(1, .88, .70, 0)]))
+
+## 只在最后一帧落定：铜框仍是原来的红底，两端斜切的玻璃内胆托住真实派彩。
+static func _settled_glass(view: Control, paid: bool) -> void:
+	var well := Rect2(380.5 - 87, 214, 174, 35)
+	var center := well.get_center()
+	var outline := PackedVector2Array([
+		Vector2(-77,-17.5), Vector2(77,-17.5), Vector2(87,0),
+		Vector2(77,17.5), Vector2(-77,17.5), Vector2(-87,0), Vector2(-77,-17.5)])
+	for i in range(outline.size()):
+		outline[i] += center
+	var dark := Color("092525") if paid else Color("192827")
+	var light := Color("1a5046") if paid else Color("33413d")
+	view.draw_polygon(outline.slice(0, 6), PackedColorArray([dark, dark, light, dark, dark, light]))
+	view.draw_polyline(outline, Color("321508"), 3.0, true)
+	view.draw_polyline(outline, Color("c48b46"), 1.0, true)
+	view.draw_line(outline[4], outline[3], Color("f9da91"), 1.0, true)
+	for side in [-1, 1]:
+		var p := center + Vector2(79 * side, 0)
+		view.draw_colored_polygon(PackedVector2Array([p + Vector2.UP * 4, p + Vector2.RIGHT * 2,
+			p + Vector2.DOWN * 4, p + Vector2.LEFT * 2]), Color("eacd87") if paid else Color("a4a696"))
 
 static func _draw_idle(view) -> void:
 	# 待机时屏幕不空着：中间一枚极淡的黄铜纹章，下面两行提示。
@@ -333,10 +357,10 @@ static func _draw_special(view, a: Dictionary, revealed: int, invested: int, clo
 	if show != null and not show.empty():
 		title = show.current_name(a)
 	var finishing: bool = show != null and show.finishing() and not closed
-	line(view, "派奖完成" if finishing else title, TITLE_BASELINE, 13, tint)
+	line(view, "派奖完成" if finishing else title, TITLE_BASELINE, 13, tint, 88.0 if closed else 164.0)
 	var total := int(a.paid) if closed else int(view.fruit_shown_total())
 	if view.total_label.visible:
-		_set_total(view, total, profit, 0.0 if show == null else show.completion_pulse())
+		_set_total(view, total, profit, 0.0 if show == null else show.completion_pulse(), closed)
 	var footer := "已揭晓 %d / %d" % [revealed, a.gifts.size()]
 	if a.gifts.is_empty():
 		footer = "彩金到账"
@@ -353,18 +377,20 @@ static func _draw_special(view, a: Dictionary, revealed: int, invested: int, clo
 	if finishing or closed:
 		footer = result_detail(invested, total - invested)
 		tag = ""
-	line(view, tag + footer, FOOTER_BASELINE, 11, Color("ffe4b6"))
+	line(view, tag + footer, FOOTER_BASELINE, 11, Color("fff2de") if closed else Color("ffe4b6"))
 
 static func result_detail(invested: int, net: int) -> String:
 	return "投入 %s · %s" % [money(invested, false), net_phrase(net)]
 
-static func _set_total(view, total: int, profit: bool, pulse: float = 0.0) -> void:
+static func _set_total(view, total: int, profit: bool, pulse: float, closed: bool) -> void:
 	var label: Label = view.total_label
 	label.text = money(total, true)
 	label.add_theme_color_override("font_color", Kit.COIN_LIGHT)
 	label.material = view.total_ink if profit else null
-	FruitWin.layout_amount(label, view.total_ink, label.text, AMOUNT_RECT,
-		AMOUNT_MAX_POINTS + view.font_size_bonus, AMOUNT_MIN_POINTS, 1.0 + .13 * clampf(pulse, 0.0, 1.0))
+	var grouped := closed and total >= 1000
+	FruitWin.layout_amount(label, view.total_ink, label.text, GROUPED_AMOUNT_RECT if grouped else AMOUNT_RECT,
+		GROUPED_AMOUNT_POINTS if grouped else AMOUNT_MAX_POINTS + view.font_size_bonus,
+		AMOUNT_MIN_POINTS, 1.0 + .13 * clampf(pulse, 0.0, 1.0))
 
 ## 单次派彩：最大数字是真实派彩，倍率退到标题行，净盈亏落在明细行。
 static func _draw_result(view, a: Dictionary, invested: int, net: int, money_gold: bool) -> void:
@@ -373,7 +399,7 @@ static func _draw_result(view, a: Dictionary, invested: int, net: int, money_gol
 	var lamp := int(a.stop)
 	var odds := int(Rules.TRACK[lamp][1])
 	line(view, "本轮获得" if paid > 0 else "本轮未获得金币", TITLE_BASELINE, 13,
-		Color("ffe6b4") if money_gold or paid > 0 else INK)
+		Color("ffe6b4") if money_gold or paid > 0 else INK, 88.0 if settled else 164.0)
 	var odds_baseline := TITLE_BASELINE + 9
 	var odds_center := Vector2(PANEL.get_center().x + 47, odds_baseline - 4)
 	# 倍率先在金额区闪一下，再退回标题右端空位。
@@ -388,7 +414,15 @@ static func _draw_result(view, a: Dictionary, invested: int, net: int, money_gol
 		return
 	var counted: float = 0.0 if settled else age - FruitWin.NET_START
 	view.fruit_win.multiplier.hide()
-	view.ink("×%d" % odds, Vector2(odds_center.x - 18, odds_baseline), 9, Color("e6b970"), 36, true)
+	if settled:
+		# 保持倍率在右肩，不压在玻璃的铜边上。
+		var chip := Rect2(PANEL.get_center().x + 45, 205.5, 30, 12)
+		Cabinet.fill_round(view, chip, 5, Color("87522c"), Color("55311d"))
+		view.ink("×%d" % odds, Vector2(chip.position.x, 215), 9, Color("fff2ca"), chip.size.x, true)
+	else:
+		view.ink("×%d" % odds, Vector2(odds_center.x - 18, odds_baseline), 9, Color("e6b970"), 36, true)
+	var grouped := settled and paid >= 1000
 	view.fruit_win.show_payout(paid, money_gold, counted, 0.0 if settled else FruitWin.NET_COUNT,
-		FruitWin.NET_BOUNCE, AMOUNT_RECT, AMOUNT_MAX_POINTS + view.font_size_bonus, AMOUNT_MIN_POINTS)
-	line(view, result_detail(invested, net), FOOTER_BASELINE, 11, Color("ffe4b6"))
+		FruitWin.NET_BOUNCE, GROUPED_AMOUNT_RECT if grouped else AMOUNT_RECT,
+		GROUPED_AMOUNT_POINTS if grouped else AMOUNT_MAX_POINTS + view.font_size_bonus, AMOUNT_MIN_POINTS)
+	line(view, result_detail(invested, net), FOOTER_BASELINE, 11, Color("fff2de") if settled else Color("ffe4b6"))

@@ -3,6 +3,11 @@ extends SceneTree
 ## and long reward text, normal and large type. Checks are geometric: the plate
 ## has to stay inside the field, keep its actions visible and clip no row.
 
+class NoKeys extends "res://scripts/garden_guard/s5_boss_key.gd":
+	func start(_binding: Array, _window: Window) -> void: pass
+class NoTyping extends "res://scripts/garden_guard/s5_typing_input.gd":
+	func supported() -> bool: return false
+
 var app: Node
 var failures: Array[String] = []
 var assertions := 0
@@ -63,7 +68,14 @@ func plate_report(label: String) -> void:
 				if child.get_combined_minimum_size().y > child.size.y + 1.5:
 					label_clipped += 1
 	check(label_clipped == 0, label + ": no text line is truncated")
-	check(count_visible(app.modal_actions, "") == 2, label + ": exactly two actions")
+	var wanted := ["原路重试", "返回选关", "下一关"] if app.model.state.battle.phase == "victory" else ["返回营地", "查看成长", "原路重试"]
+	check(count_visible(app.modal_actions, "") == wanted.size() and
+		app.modal_actions.get_children().map(func(button): return button.text) == wanted, label + ": exactly three actions in order")
+	for button in app.modal_actions.get_children():
+		check(plate.encloses(button.get_global_rect()), label + " button in frame " + button.text)
+	check(app.content_body.get_node("ResultDetails").visible == false and
+		app.content_body.get_global_rect().end.y <= app.content_scroll.get_global_rect().end.y + 2,
+		label + ": folded report fits without scrolling")
 	check(plate.size.y < view.y - 40.0, label + ": plate never fills the window")
 
 func open_result(level: String, victory: bool, long_reward: bool, large: bool) -> void:
@@ -94,9 +106,14 @@ func close() -> void:
 	await frames(4)
 
 func run() -> void:
+	if "--test-user" not in OS.get_cmdline_user_args():
+		quit(2)
+		return
 	var report := OS.get_cmdline_user_args()[0]
 	folder = report.get_base_dir()
 	app = load("res://scenes/garden_guard/app.tscn").instantiate()
+	app.boss_key = NoKeys.new()
+	app.typing_input = NoTyping.new()
 	app.store.folder = "user://result_plate_probe"
 	root.add_child(app)
 	await frames(10)
@@ -118,9 +135,15 @@ func run() -> void:
 		await plate_report(tag + " victory large text")
 		await shoot(tag + "_victory_large")
 		await close()
-		await open_result("G050", false, false, false)
+		await open_result("G125", false, false, false)
+		check(app.model.state.battle.goal.kind == "dual" and app.defeat_reason(app.model.state.battle) == "南粮筐失守", "actual dual level")
 		await plate_report(tag + " dual defeat")
 		await shoot(tag + "_defeat_dual")
+		await close()
+		# Keep the historical G050 fixture as a negative case: no basket can be inferred from an empty hp array.
+		await open_result("G050", false, false, false)
+		check(app.defeat_reason(app.model.state.battle) == "本局目标未完成", "incomplete basket snapshot stays neutral")
+		plate_report(tag + " unknown goal")
 		await close()
 	root.size = Vector2i(1280, 720)
 	await frames(6)
@@ -129,4 +152,7 @@ func run() -> void:
 	var output := FileAccess.open(report, FileAccess.WRITE)
 	output.store_string(JSON.stringify({"assertions": assertions, "failures": failures, "shots": shots}))
 	output.close()
+	app.audio.stop_all()
+	app.queue_free()
+	await frames(4)
 	quit(0 if failures.is_empty() else 1)

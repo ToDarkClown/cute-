@@ -1,0 +1,242 @@
+{
+  "godot": "4.7.2.stable",
+  "mode": "headless, isolated --test-user, deterministic deltas and cue request counts",
+  "sha256": {
+    "prior_view": "bec020ada6d1cf5b1a3f36656c643ea290ac4e101c1ee14d5b35f6e90f6a3cbf",
+    "game/scripts/garden_guard/s5_bubble_view.gd": "3d0a2c380b975cf0e9774933667b9f198bfb30c7d3a796254e064de852704a41",
+    "game/tests/s5_bubble_coin_feedback_test.gd": "3fb9fd6208b9dfd3951c8d323f7b8f719a054e7addc0d475530f866baff7bc90",
+    "game/tests/s5_bubble_test.gd": "89128ab21b3d2d9c1c249cff08861c6d0b07539138c189773d47db4e834f9501"
+  },
+  "checks": {
+    "baseline": {
+      "report": "tmp/checks/bubble-coin-1214/baseline-1797221711382732500/probe.json",
+      "sha256": "306cf6b9b8373c9402d02afdfc2179cd33f408e47954b29a5f61ba2c9150f0e9",
+      "passed": 5,
+      "failures": []
+    },
+    "after": {
+      "report": "tmp/checks/bubble-coin-1214/after-1797221866065778200/probe.json",
+      "sha256": "f381f74f6e46497f97dbadc9e5996806be765e6cb579252b945c0a6529a781ee",
+      "passed": 5,
+      "failures": []
+    },
+    "reg1": {
+      "report": "tmp/checks/bubble-coin-1214/reg1-1797221875574625700/s5_bubble_test.json",
+      "sha256": "6855637d6584fd593b1173b39d9e75e6734380555f1559f3123b506d7f122126",
+      "passed": 1015,
+      "failures": []
+    },
+    "integration": {
+      "report": "tmp/checks/bubble-coin-1214/integration-1797222050177073500/probe.json",
+      "sha256": "5cbad735700986e562a6a6df539ffd4ed57cedc6fb9d0d7d63821eb76dd027cc",
+      "passed": 121,
+      "failures": []
+    },
+    "validate2": {
+      "report": "tmp/checks/bubble-coin-1214/validate2-1797222119439287100/s5_bubble_coin_feedback_test.json",
+      "sha256": "5cbad735700986e562a6a6df539ffd4ed57cedc6fb9d0d7d63821eb76dd027cc",
+      "passed": 121,
+      "failures": []
+    },
+    "reg2": {
+      "report": "tmp/checks/bubble-coin-1214/reg2-1797222131465604200/s5_bubble_test.json",
+      "sha256": "6855637d6584fd593b1173b39d9e75e6734380555f1559f3123b506d7f122126",
+      "passed": 1015,
+      "failures": []
+    }
+  },
+  "integration_rounds_identical": true,
+  "before": {
+    "audio_calls": {
+      "attach": 1,
+      "coin": 191,
+      "energy": 1,
+      "harvest": 1,
+      "pop": 1,
+      "shoot": 1
+    },
+    "coin_emissions": 768,
+    "credit": 140,
+    "estimate": 210,
+    "flight": 13.3333333333333,
+    "hud": 13.3666666666667,
+    "peak": 8,
+    "pop": 14,
+    "score": 305
+  },
+  "after": {
+    "audio_calls": {
+      "attach": 1,
+      "coin": 1,
+      "energy": 1,
+      "harvest": 1,
+      "pop": 1,
+      "shoot": 1
+    },
+    "coin_emissions": 6,
+    "credit": 140,
+    "estimate": 210,
+    "flight": 0.766666666666667,
+    "hud": 0.833333333333333,
+    "peak": 6,
+    "pop": 14,
+    "score": 305
+  },
+  "final": [
+    {
+      "audio": {
+        "attach": 1,
+        "coin": 1,
+        "energy": 1,
+        "pop": 1,
+        "shoot": 1
+      },
+      "credit": 30,
+      "earned": 45,
+      "emissions": 3,
+      "first_delta": 20,
+      "flight": 0.633333333333333,
+      "fps": 60,
+      "hud": 0.833333333333333,
+      "peak": 3,
+      "pop": 3,
+      "quote": 45,
+      "reduced": false,
+      "score": 30,
+      "updates": 26
+    },
+    {
+      "audio": {
+        "attach": 1,
+        "coin": 1,
+        "energy": 1,
+        "harvest": 1,
+        "pop": 1,
+        "shoot": 1
+      },
+      "credit": 140,
+      "earned": 210,
+      "emissions": 6,
+      "first_delta": 20,
+      "flight": 0.766666666666667,
+      "fps": 60,
+      "hud": 0.833333333333333,
+      "peak": 6,
+      "pop": 14,
+      "quote": 210,
+      "reduced": false,
+      "score": 305,
+      "updates": 191
+    },
+    {
+      "audio": {
+        "attach": 1,
+        "coin": 1,
+        "energy": 1,
+        "harvest": 1,
+        "pop": 1,
+        "shoot": 1
+      },
+      "credit": 140,
+      "earned": 210,
+      "emissions": 6,
+      "first_delta": 21,
+      "flight": 0.8,
+      "fps": 15,
+      "hud": 0.8,
+      "peak": 6,
+      "pop": 14,
+      "quote": 210,
+      "reduced": false,
+      "score": 305,
+      "updates": 172
+    },
+    {
+      "audio": {
+        "attach": 1,
+        "coin": 1,
+        "energy": 1,
+        "harvest": 1,
+        "pop": 1,
+        "shoot": 1
+      },
+      "credit": 140,
+      "earned": 210,
+      "emissions": 0,
+      "first_delta": 20,
+      "flight": 0.0,
+      "fps": 60,
+      "hud": 0.833333333333333,
+      "peak": 0,
+      "pop": 14,
+      "quote": 210,
+      "reduced": true,
+      "score": 305,
+      "updates": 191
+    },
+    {
+      "audio": {
+        "attach": 2,
+        "energy": 2,
+        "harvest": 1,
+        "pop": 2,
+        "shoot": 2
+      },
+      "capped_at": 15,
+      "credit": 220,
+      "earned": 37,
+      "later": 37
+    },
+    {
+      "audio": {
+        "attach": 4,
+        "coin": 1,
+        "combo": 1,
+        "energy": 3,
+        "harvest": 4,
+        "pop": 4,
+        "power_ready": 1,
+        "shoot": 4
+      },
+      "chain": 4,
+      "credit": 560,
+      "earned": 840,
+      "emissions": 12,
+      "quote": 840,
+      "score": 1586
+    },
+    {
+      "audio": {
+        "attach": 1,
+        "drop_land": 1,
+        "energy": 1,
+        "harvest": 1,
+        "pop": 1,
+        "reward": 1
+      },
+      "earned": 375,
+      "fall": 11,
+      "quote": 375,
+      "score": 250
+    },
+    {
+      "audio": {},
+      "earned": 45,
+      "quote": 45,
+      "resumed": true
+    },
+    {
+      "audio": {
+        "attach": 1,
+        "clear": 1,
+        "coin": 1,
+        "energy": 1,
+        "harvest": 2,
+        "pop": 1,
+        "shoot": 1
+      },
+      "paid": 205,
+      "stage": 2
+    }
+  ]
+}

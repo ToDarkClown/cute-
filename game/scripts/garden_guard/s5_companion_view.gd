@@ -40,6 +40,42 @@ class LifeTarget extends Control:
 			owner_view.pet_life.offer_food(data.food, position + at)
 		else:
 			owner_view.feed_selected(data.food)
+## A shared child of each game's own viewport (the pack shop uses the main window).
+## Intercept before GUI picking and before the flight view's right-button action.
+class ArcadeVolumePanel extends Panel:
+	var consumed_button := MOUSE_BUTTON_NONE
+
+	func _input(event: InputEvent) -> void:
+		if not event is InputEventMouseButton or event.button_index not in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
+			return
+		if consumed_button == event.button_index:
+			consumed_button = MOUSE_BUTTON_NONE
+			if not event.pressed:
+				get_viewport().set_input_as_handled()
+				return
+		if not event.pressed or not is_visible_in_tree():
+			return
+		var local: Vector2 = get_global_transform_with_canvas().affine_inverse() * event.position
+		if Rect2(Vector2.ZERO, size).has_point(local):
+			# Leave left press/drag/release to HSlider, even if the drag ends outside.
+			if event.button_index == MOUSE_BUTTON_LEFT:
+				return
+		else:
+			var icon := get_parent().get_node_or_null("ArcadeToolbar/Volume") as Button
+			if icon != null and event.button_index == MOUSE_BUTTON_LEFT:
+				var point: Vector2 = icon.get_global_transform_with_canvas().affine_inverse() * event.position
+				if Rect2(Vector2.ZERO, icon.size).has_point(point):
+					return
+			hide()
+		consumed_button = event.button_index
+		get_viewport().set_input_as_handled()
+
+	func toggle() -> void:
+		if not visible:
+			# z_index changes drawing, not GUI picking. Some games add controls later.
+			move_to_front()
+		visible = not visible
+
 class GardenGlyph extends Control:
 	## Small runtime glyph for the one quick-bar entry without painted art.
 	var kind := ""
@@ -265,7 +301,7 @@ func add_arcade_toolbar(parent: Control, right: float, top: float, height: float
 	elif kind.is_empty() or kind in Arcade.Slots.NAMES:exit_text = "返回"
 	var volume_panel := build_arcade_volume_panel(parent, audio_kind, right, top, height)
 	items.append(["Minimize", "最小化窗口", app.minimize_arcade_window])
-	items.append(["Volume", "本小游戏音量设置", func(): volume_panel.visible = not volume_panel.visible])
+	items.append(["Volume", "本小游戏音量设置", volume_panel.toggle])
 	if include_exit:
 		items.append(["Exit", exit_text, func(): exit_activity.call_deferred()])
 	var row := HBoxContainer.new()
@@ -293,10 +329,10 @@ func dress_arcade_toolbar_button(button: Button, icon: String) -> void:
 	button.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(14))
 	button.draw.connect(draw_arcade_icon.bind(button, icon))
 
-func build_arcade_volume_panel(parent: Control, kind: String, right: float, top: float, height: float) -> Panel:
+func build_arcade_volume_panel(parent: Control, kind: String, right: float, top: float, height: float) -> ArcadeVolumePanel:
 	const WIDTH := 204.0
 	const HEIGHT := 65.0
-	var panel := Panel.new()
+	var panel := ArcadeVolumePanel.new()
 	panel.name = "ArcadeVolumeSettings"
 	panel.z_index = 36
 	panel.position = Vector2(right - WIDTH, top + height + 6 if top < 100 else top - HEIGHT - 6)

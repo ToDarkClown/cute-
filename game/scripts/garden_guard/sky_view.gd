@@ -133,9 +133,11 @@ func build_controls() -> void:
 			if run != null and run.phase == "death":
 				return
 			var won: bool = active.phase == "clear"
-			action("SkyContinue", "下一关" if won else "重新出发", Rect2(61, 390, 278, 46),
+			build_report(active, won)
+			action("SkyContinue", "下一关" if won else "重新出发", Rect2(59, 399, 282, 46),
 				launch.bind(int(active.stage) + int(won), active.next_loadout if won else {}), true)
-			action("SkySelect", "返回选关", Rect2(61, 447, 278, 37), show_selection)
+			var back := action("SkySelect", "返回选关", Rect2(59, 459, 282, 38), show_selection)
+			dress_sky_dark_key(back)
 
 func action(id: String, label: String, rect: Rect2, pressed: Callable, primary := false) -> Button:
 	var button: Button = app.button(controls, label, rect, pressed)
@@ -403,6 +405,9 @@ func _process(dt: float) -> void:
 						run.economy_credit, int(run.economy_seconds * 1000.0))):
 				build_controls()
 				app.commit("", "")
+				# Only this just-settled sortie has its own persistent coin readout.
+				if int(active.coins) > 0:
+					app.dismiss_resource_floats()
 		if is_instance_valid(pause_button):
 			pause_button.text = "▶" if active.paused else "Ⅱ"
 		if is_instance_valid(super_button):
@@ -460,7 +465,7 @@ func _draw() -> void:
 		art.combat(run)
 		draw_flight(run, active.paused)
 	else:
-		draw_menu(active, config, run)
+		draw_menu(active, config)
 	draw_header(number, run.score if live else 0, live)
 
 func draw_header(number: int, score: int, live: bool) -> void:
@@ -469,7 +474,7 @@ func draw_header(number: int, score: int, live: bool) -> void:
 	art.title(Progress.TITLE, Vector2(20, 36), 24, CREAM)
 	art.title("第 %d 关  ·  %06d" % [number, score] if live else "田园航线", Vector2(21, 56), 12, GOLD)
 
-func draw_menu(active: Dictionary, config: Dictionary, run: Battle) -> void:
+func draw_menu(active: Dictionary, config: Dictionary) -> void:
 	draw_rect(Battle.FIELD, Color(.10, .12, .14, .43))
 	if active.phase == "select":
 		var shape := Rect2(27, 120, 346, 449)
@@ -480,23 +485,101 @@ func draw_menu(active: Dictionary, config: Dictionary, run: Battle) -> void:
 		art.title("鼠标跟随 / 方向键或 WASD    空格 · 脉冲", Vector2(200, 204), 11, CREAM, true)
 		art.title("%d / %d" % [page + 1, ceili(float(checkpoint()) / PAGE_SIZE)], Vector2(200, 481), 13, GOLD, true)
 		return
+	if active.phase in ["clear", "lost"]:
+		return
 	var title: String = Battle.Routes.TITLES[int(active.stage) - 1] if active.stage <= 5 else Battle.Routes.TITLES[config.theme]
-	var won: bool = active.phase == "clear"
-	var lost: bool = active.phase == "lost"
 	card(Rect2(39, 194, 322, 310))
-	art.ship("ship_00", Vector2(200, 253), Vector2(64, 68), .08 if won else 0.0)
-	art.title("航线已守住" if won else "战机返航" if lost else title, Vector2(200, 316), 30, GOLD if won else CREAM, true)
-	if won or lost:
-		art.title("得分 %06d" % int(active.score), Vector2(102, 352), 17, MINT, true)
-		art.title("获得金币 +%s" % app.model.Economy.format(app.model.Economy.presented_amount(active, "coins")),
-			Vector2(264, 352), 17, Kit.COIN_LIGHT, true)
-		if won:
-			art.title("武器强化随下一次出航保留", Vector2(200, 376), 12, CREAM, true)
-	else:
-		art.title("方向键 / WASD / 鼠标移动", Vector2(200, 345), 15, CREAM, true)
-		art.title("自动射击   ·   3 点耐久   ·   空格释放脉冲", Vector2(200, 367), 12, MINT, true)
-	if run != null and won and run.config.major:
-		art.title("大型目标已击毁", Vector2(200, 531), 15, GOLD, true)
+	art.ship("ship_00", Vector2(200, 253), Vector2(64, 68), 0.0)
+	art.title(title, Vector2(200, 316), 30, CREAM, true)
+	art.title("方向键 / WASD / 鼠标移动", Vector2(200, 345), 15, CREAM, true)
+	art.title("自动射击   ·   3 点耐久   ·   空格释放脉冲", Vector2(200, 367), 12, MINT, true)
+
+# One static instrument face per result. No draw callback changes the activity or wallet.
+func build_report(active: Dictionary, won: bool) -> void:
+	var plate := Control.new()
+	plate.name = "SkyReport"
+	plate.size = Vector2(CANVAS)
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	controls.add_child(plate)
+	plate.draw.connect(draw_report_face.bind(plate, won))
+
+	var stage := int(active.stage)
+	var major := stage % 5 == 0
+	var route := "大型目标" if major else "巡航航线"
+	if stage <= Battle.Routes.TITLES.size():
+		route = Battle.Routes.TITLES[stage - 1]
+	if won and major:
+		route = "大型目标已击毁"
+	var note := "下一关保留武器强化" if won else "重新出发时，武器将恢复初始状态"
+	var coins: int = app.model.Economy.presented_amount(active, "coins")
+	report_text(plate, "Outcome", "航线已守住" if won else "航线失守", Rect2(98, 178, 204, 46),
+		29, Color("422619") if won else Color("712d26"))
+	report_text(plate, "Stage", "第 %d 关   ·   %s" % [stage, route], Rect2(52, 230, 296, 26), 16, CREAM)
+	report_text(plate, "ScoreTitle", "本关得分", Rect2(94, 266, 72, 40), 16, Color("c1d5ce"))
+	report_text(plate, "Score", app.model.Economy.format(int(active.score)), Rect2(170, 266, 158, 40),
+		27, Color("e4fcf5"), HORIZONTAL_ALIGNMENT_RIGHT)
+	report_text(plate, "CoinsTitle", "获得金币", Rect2(94, 311, 72, 40), 16, Color("f1d4a7"))
+	report_text(plate, "Coins", "+" + app.model.Economy.format(coins), Rect2(170, 311, 158, 40),
+		27, Kit.COIN_LIGHT, HORIZONTAL_ALIGNMENT_RIGHT)
+	report_text(plate, "Equipment", note, Rect2(51, 360, 298, 30), 15, MINT if won else Color("f2c5b4"))
+
+func report_text(parent: Control, id: String, text: String, bounds: Rect2, px: int, ink: Color,
+		align := HORIZONTAL_ALIGNMENT_CENTER) -> void:
+	var label := Label.new()
+	label.name = id
+	label.text = text
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.horizontal_alignment = align
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var face := Kit.font(art.font, .55) if px > 20 else art.font
+	while px > 12 and face.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > bounds.size.x:
+		px -= 1
+	label.add_theme_font_override("font", face)
+	label.add_theme_font_size_override("font_size", px)
+	label.add_theme_color_override("font_color", ink)
+	label.position = bounds.position
+	label.size = bounds.size
+	parent.add_child(label)
+
+func draw_report_face(plate: Control, won: bool) -> void:
+	var center := Vector2(200, 136)
+	var accent := Color("88dcc0") if won else Color("e5a087")
+	var rim := Color("d9aa6c")
+	var plane := Art.new(plate, art.font)
+	plate.draw_style_box(Kit.paper(Color("664736"), Color("322322"), 20, 2, 12), Rect2(31, 115, 338, 412))
+	plate.draw_style_box(Kit.paper(Color("1f2e39"), rim, 16, 2), Rect2(35, 118, 330, 404))
+	plate.draw_style_box(Kit.outline(Color("755844"), 12, 1), Rect2(40, 123, 320, 394))
+	for at in [Vector2(51, 134), Vector2(349, 134), Vector2(51, 506), Vector2(349, 506)]:
+		plate.draw_circle(at, 3.5, Color("956944"), true, -1, true)
+		plate.draw_circle(at + Vector2(0, -1), 2.5, rim, true, -1, true)
+		plate.draw_line(at - Vector2(1, 1), at + Vector2(1, 1), Color("654331"), 1, true)
+	# Wing bars converge on the same dial, brass on clear, muted steel on return.
+	plane.glow(center, 100, Color(accent, .22))
+	for side in [-1, 1]:
+		for i in range(3):
+			var start := center + Vector2(side * 39, i * 9 - 5)
+			var end := center + Vector2(side * (103 - 15 * i), i * 9 - 5)
+			var edge := end - Vector2(side * 7, -6)
+			plate.draw_colored_polygon(PackedVector2Array([start, end, edge, start + Vector2(0, 6)]),
+				Color("bd8651") if won else Color("78888c"))
+			plate.draw_line(start, end, GOLD if won else Color("b8c6ca"), 1.5, true)
+	plate.draw_circle(center, 48, Color("241f26"), true, -1, true)
+	plate.draw_circle(center, 44, Color("163e43") if won else Color("49353a"), true, -1, true)
+	plate.draw_arc(center, 45, 0, TAU, 80, rim, 2, true)
+	plate.draw_arc(center, 31, 0, TAU, 64, Color(accent, .45), 1, true)
+	for i in range(32):
+		var ray := Vector2.from_angle(i * TAU / 32.0)
+		plate.draw_line(center + ray * (34 if i % 4 == 0 else 39), center + ray * 42, accent, 1, true)
+	plane.glow(center, 47, Color(accent, .52))
+	plane.ship("ship_00", center, Vector2(72, 76), .08 if won else -.18)
+	plate.draw_style_box(Kit.Journal.style("plaque_wood"), Rect2(83, 178, 234, 46))
+	plate.draw_style_box(Kit.paper(Color("14232e"), Color("4a6264"), 10), Rect2(55, 262, 290, 93))
+	plate.draw_line(Vector2(71, 308), Vector2(329, 308), Color("364852"))
+	plate.draw_texture_rect(Kit.coin_icon(), Rect2(68, 320, 22, 22), false)
+	var star := PackedVector2Array()
+	for i in range(10):
+		star.append(Vector2(79, 286) + Vector2.from_angle(i * TAU / 10.0 - PI / 2) * (11 if i % 2 == 0 else 5.5))
+	plate.draw_colored_polygon(star, Color("8dd4c6"))
 
 func card(rect: Rect2) -> void:
 	draw_style_box(card_style, rect)

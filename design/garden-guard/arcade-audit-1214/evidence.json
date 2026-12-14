@@ -1,0 +1,216 @@
+{
+  "scope": "local win11 headless",
+  "before": {
+    "assertions": 5,
+    "evidence": [
+      {
+        "expected": "/root/GardenGuard/@Control@229/ArcadeHub/ArcadeScroll/ArcadeStage/ArcadeRecent/ArcadeRecentHit",
+        "hover": "/root/GardenGuard/@Control@229/ArcadeHub/ArcadeScroll/ArcadeStage/ArcadeRecent/ArcadeRecentHit",
+        "id": "recent",
+        "point": "(977.0, 35.0)",
+        "received": [
+          "down",
+          "pressed"
+        ],
+        "targeted": true,
+        "track": [
+          "(93.0, 23.0) InputEventMouseMotion",
+          "(93.0, 23.0) InputEventMouseButton",
+          "(93.0, 23.0) InputEventMouseButton"
+        ]
+      },
+      {
+        "expected": "/root/GardenGuard/@Control@229/ArcadeHub/ArcadeScroll/ArcadeStage/ArcadeHero/ArcadeCard_play_bubble/ArcadeHeroStart",
+        "hover": "/root/GardenGuard/@Control@229/ArcadeHub/ArcadeScroll/ArcadeStage/ArcadeHero/ArcadeCard_play_bubble/ArcadeHeroStart",
+        "id": "blocked hero",
+        "point": "(144.0, 312.0)",
+        "received": [
+          "down",
+          "pressed"
+        ],
+        "targeted": true,
+        "track": [
+          "(88.0, 22.0) InputEventMouseMotion",
+          "(88.0, 22.0) InputEventMouseButton",
+          "(88.0, 22.0) InputEventMouseButton"
+        ]
+      },
+      {
+        "expected": "/root/GardenGuard/@Window@230/@Control@232/@Control@392/ArcadeResultPanel/@Button@493",
+        "hover": "/root/GardenGuard/@Window@230/@Control@232/@Control@392/ArcadeResultPanel/@Button@493",
+        "id": "retry",
+        "point": "(213.5, 615.5)",
+        "received": [
+          "down",
+          "pressed"
+        ],
+        "targeted": true,
+        "track": [
+          "(65.0, 19.0) InputEventMouseMotion",
+          "(65.0, 19.0) InputEventMouseButton",
+          "(65.0, 19.0) InputEventMouseButton"
+        ]
+      },
+      {
+        "expected": "/root/GardenGuard/@Window@230/@Control@232/@Control@392/@Control@515/@Button@558",
+        "hover": "/root/GardenGuard/@Window@230/@Control@232/@Control@392/@Control@515/@Button@558",
+        "id": "lever",
+        "point": "(1020.5, 571.1429)",
+        "received": [
+          "down",
+          "pressed"
+        ],
+        "targeted": true,
+        "track": [
+          "(89.57141, 158.1072) InputEventMouseMotion",
+          "(89.57141, 158.1072) InputEventMouseButton",
+          "(89.57141, 158.1072) InputEventMouseButton"
+        ]
+      }
+    ],
+    "failures": [
+      "recent resumed",
+      "saved not replaced"
+    ]
+  },
+  "reports": [
+    {
+      "report": "tmp/checks/arcade-audit-1214/base-1797219511382790600/economy_v3_acceptance_test.json",
+      "sha256": "706be9da23fcc652b8c3e0c021d92e93e8f72fafc51ec7966f69b4fb5805f02d",
+      "assertions": 893,
+      "failures": []
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/base-1797219511382790600/economy_v3_test.json",
+      "sha256": "f275a56a2772a792e36f46c67e411d307fe72f448c4abaf51e9cb5aaa2820d99",
+      "assertions": 278,
+      "failures": []
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/base-1797219511382790600/s5_arcade_hub_test.json",
+      "sha256": "d5f50d8fbe8bd12e30dc5d4ab22721df8f7a6cb6c0e99b9bfc021b7e7febd034",
+      "assertions": 211,
+      "failures": [
+        "recruiting at the limit tells the player why"
+      ]
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/base-1797219511382790600/s5_bubble_test.json",
+      "sha256": "6855637d6584fd593b1173b39d9e75e6734380555f1559f3123b506d7f122126",
+      "assertions": 1015,
+      "failures": []
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/base-1797219511382790600/s5_marble_test.json",
+      "sha256": "0f9659a518500ec4b0ee1080b57a019dba03a56f2921f383552783c53af87c9b",
+      "assertions": 134,
+      "failures": []
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/base-1797219511382790600/s5_pinball_test.json",
+      "sha256": "a1dd3c6546e94778c12b57cde10e2ea42a1c601dd90978a06010bce4e43a2504",
+      "assertions": 51,
+      "failures": []
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/base-1797219511382790600/s5_seed_test.json",
+      "sha256": "65767f8cd86b62c6233dc07daa6176333cf9cf998e87d07a9c50eb3d8af6457c",
+      "assertions": 105,
+      "failures": []
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/base-1797219511382790600/s5_slot_test.json",
+      "sha256": "58481501182bed4c9341e7738e8e27ab7414c54c07bbba93d177826193fca57a",
+      "assertions": 395,
+      "failures": [
+        "pulling the lever starts reels through pointer input",
+        "reels keep spinning after focus loss",
+        "reel round starts with exactly one shared stake deduction",
+        "reel travels between rows while spinning",
+        "enter during animation cannot debit again",
+        "enter during animation cannot issue another stake badge",
+        "three lines pay five times the wager once",
+        "Space clears the presentation without making a transaction",
+        "reel probability disclosure opens directly",
+        "return closes reel cabinet",
+        "fruit cabinet opens through arcade menu",
+        "current character image in fixed betting slot 0",
+        "current character image in fixed betting slot 1"
+      ]
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/base-1797219511382790600/s6_fruit_v4_test.json",
+      "sha256": "1ea4332779766b315fbe9617450bdf8ca2836f7e338d26466d7439512a40caa0",
+      "assertions": 622,
+      "failures": []
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/base-1797219511382790600/s7_3_result_panel_test.json",
+      "sha256": "c432e170bf7f65a9c8f67363bb8d4ce4960fb6e0c21a8c56e257e281528836a5",
+      "assertions": 101,
+      "failures": [
+        "replay really starts a new round"
+      ]
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/base-1797219511382790600/s7_lobby_test.json",
+      "sha256": "c220ea7732e67ef4cdb66d5124231a97c4e88457a85c6b85dccc2bfadf28b14f",
+      "assertions": 85,
+      "failures": []
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/base-1797219648198461000/s5_breakout_test.json",
+      "sha256": "bf9da5d4f07e1969cd45eb787215a97a31ccf7991fbcb65c64be47a1a281d367",
+      "assertions": 137,
+      "failures": []
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/fixture-1797220103314194800/s7_3_result_panel_test.json",
+      "sha256": "f4b154d1276949567fdf74006fb605d8a68ce5e58abad6196ed56e394f6e15c3",
+      "assertions": 102,
+      "failures": [
+        "pointer reaches replay before pressing",
+        "replay really starts a new round"
+      ]
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/round1-1797220271324027600/s5_arcade_hub_test.json",
+      "sha256": "99a1fecd467eac4f8ca5b3b704019851db5c6865cf9a4702c61c5fff23702ac9",
+      "assertions": 242,
+      "failures": []
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/round1-1797220271324027600/s7_3_result_panel_test.json",
+      "sha256": "31fd06f02049508cfe58e38cac06593679fcce7c2d56c1e5fe7f409fb70e715f",
+      "assertions": 102,
+      "failures": []
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/round1-1797220271324027600/s7_lobby_test.json",
+      "sha256": "c220ea7732e67ef4cdb66d5124231a97c4e88457a85c6b85dccc2bfadf28b14f",
+      "assertions": 85,
+      "failures": []
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/verify-1797220448253534600/s5_arcade_hub_test.json",
+      "sha256": "99a1fecd467eac4f8ca5b3b704019851db5c6865cf9a4702c61c5fff23702ac9",
+      "assertions": 242,
+      "failures": []
+    },
+    {
+      "report": "tmp/checks/arcade-audit-1214/verify-1797220448253534600/s7_3_result_panel_test.json",
+      "sha256": "31fd06f02049508cfe58e38cac06593679fcce7c2d56c1e5fe7f409fb70e715f",
+      "assertions": 102,
+      "failures": []
+    }
+  ],
+  "hashes": {
+    "game/scripts/garden_guard/s5_arcade_hub.gd": "858760d01f9a62caf60211c6c30a1404ebf1c187a891d530e9b70bb48cc86484",
+    "game/tests/s5_arcade_hub_test.gd": "cfe8d4fa3639832848e1fa5a386c8f456e5ea78d84588b2c1be0f084170f120c",
+    "game/tests/s7_3_result_panel_test.gd": "d799481025d35cfcf02997760585b83ee0498e5efb5864ad74a2b09874896048"
+  },
+  "unverified_slot_fixture": {
+    "candidate": "tmp/checks/arcade-audit-1214/slot-embedded-unverified.patch",
+    "original_equals_final_sha256": "17ea660f3fff34eddf1d8723c4658beb20c1a175f367b89d20d30f58bca9459b"
+  }
+}

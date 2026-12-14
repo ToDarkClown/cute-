@@ -2,7 +2,7 @@ extends Control
 ## 小游戏公共结算组件（S7-3）。
 ##
 ## 五款分数挑战小游戏（丰收果园 / 田园泡泡龙 / 连珠小径 / 田园弹球 / 花园弹珠台）
-## 共用同一张纸面、同一套暗纹、同一组统计与金币排版，只用主题点缀色、标题图标和
+## 共用同一只木托、同一套票据、同一组统计与金币排版，只用主题点缀色、标题图标和
 ## 统计字段区分。整页结算（page）与局内结算（popup）共用同一套绘制与动画。
 ##
 ## 只做表现：金币数字、余额、纪录、统计、补给、徽章全部由调用方传入，
@@ -29,30 +29,26 @@ const Paint = preload("res://scripts/garden_guard/s5_seed_paint.gd")
 const Catalog = preload("res://scripts/garden_guard/s5_seed_catalog.gd")
 const PAPER_CLIP := preload("res://scripts/garden_guard/shaders/result_paper_clip.gdshader")
 
-# ------------------------------------------------------------------ 纸面
-const PAPER_LIGHT := Color("fffbf2")
-const PAPER := Color("f3e9d3")
-const PAPER_EDGE := Color("e6d8ba")
-const PAPER_LINE := Color("d5c4a3")
-const INK := Color("493b2d")
-const INK_SOFT := Color("8a7965")
-const INK_FAINT := Color("a8997f")
-const GOLD := Color("c9a24a")
+# ------------------------------------------------------------------ 木托、票面与主题
+const INK := Color("392f2b")
+const INK_SOFT := Color("705f54")
+const GOLD := Color("c59438")
 const GOLD_LIGHT := Color("f0d59a")
-const CLAY := Color("b4613f")
-const WHITE_PAPER := Color("fffdf7")
+const CLAY := Color("984b36")
+const WHITE_PAPER := Color("fffefa")
+const PAPER_LINE := Color("d7c9b9")
 
 ## 主题：主点缀色、深色（文字/线）、浅底（按钮与徽章）。金币颜色全局统一，不随主题。
 const THEMES := {
-	"play_pea": {"accent": Color("86a35b"), "deep": Color("587337"), "soft": Color("edf3de"),
+	"play_pea": {"accent": Color("819f3e"), "deep": Color("4c6924"), "soft": Color("edf3de"),
 		"glyph": "seed", "title": "丰收果园"},
-	"play_bubble": {"accent": Color("80a9bd"), "deep": Color("4d7488"), "soft": Color("e8f1f5"),
+	"play_bubble": {"accent": Color("4a9aba"), "deep": Color("215f78"), "soft": Color("dff2f5"),
 		"glyph": "bubble", "title": "田园泡泡龙"},
-	"play_marble": {"accent": Color("718a58"), "deep": Color("4b6238"), "soft": Color("eaefe1"),
+	"play_marble": {"accent": Color("48967d"), "deep": Color("2a6550"), "soft": Color("def1e8"),
 		"glyph": "bead", "title": "连珠小径"},
-	"play_ball": {"accent": Color("c59a59"), "deep": Color("82602c"), "soft": Color("f6eddc"),
+	"play_ball": {"accent": Color("c77151"), "deep": Color("984129"), "soft": Color("ffe8dc"),
 		"glyph": "brick", "title": "田园弹球"},
-	"play_pinball": {"accent": Color("b99654"), "deep": Color("7d5f2c"), "soft": Color("f5eedf"),
+	"play_pinball": {"accent": Color("9278ae"), "deep": Color("674a83"), "soft": Color("efe7f8"),
 		"glyph": "pinball", "title": "花园弹珠台"},
 }
 const FALLBACK_THEME := {"accent": Color("8a9a5b"), "deep": Color("586b38"),
@@ -61,21 +57,17 @@ const FALLBACK_THEME := {"accent": Color("8a9a5b"), "deep": Color("586b38"),
 # ------------------------------------------------------------------ 几何
 const PAGE := Rect2(12, 8, 456, 384)
 const PAGE_RADIUS := 20
-const PAGE_LEFT := 28.0
-const PAGE_RIGHT := 452.0
-const ACTION_PRIMARY := Rect2(24, 338, 130, 38)
-const ACTION_SECONDARY := Rect2(166, 338, 130, 38)
+const ACTION_PRIMARY := Rect2(26, 338, 136, 38)
+const ACTION_SECONDARY := Rect2(170, 338, 132, 38)
 const POPUP_RADIUS := 16
-const POPUP_WIDTH := 368.0
-
-# ------------------------------------------------------------------ 静态纹理
-static var _light_tex: GradientTexture2D
-static var _edge_tex: GradientTexture2D
 static var _grain_tex: ImageTexture
-static var _fiber_tex: ImageTexture
-static var _mottle_tex: ImageTexture
-static var _coin_tex: Texture2D
-static var _soft_tex: Texture2D
+var appear: Tween
+var ticket: Rect2
+var badge_origin := Vector2.ZERO
+var fold_y := 0.0
+var tear_y := 0.0
+var coin_box := Rect2()
+var record_box := Rect2()
 
 var app: Node
 var data: Dictionary
@@ -139,7 +131,7 @@ func setup(controller: Node, payload: Dictionary) -> void:
 	_build_paper_layers()
 	count_total = int(data.get("coins", 0))
 	count_from = clampi(int(data.get("coin_from", 0)), 0, count_total)
-	spark_on = bool(data.get("record", {}).get("fresh", false)) or not str(data.get("rewards", {}).get("token", "")).is_empty()
+	spark_on = count_total > 0 and (bool(data.get("record", {}).get("fresh", false)) or not str(data.get("rewards", {}).get("token", "")).is_empty())
 	if mode == "page":
 		_build_page()
 	else:
@@ -162,8 +154,10 @@ func finish_animations() -> void:
 		wallet.text = _wallet_text(count_total)
 	bar_t = 1.0
 	spark_t = 1.0
-	for fly in flies:
-		fly.age = 99.0
+	flies.clear()
+	if appear != null and appear.is_valid():
+		appear.kill()
+	modulate.a = 1.0
 	_refresh()
 
 # ------------------------------------------------------------------ 纸面层
@@ -233,169 +227,137 @@ func _build_backdrop() -> void:
 # ------------------------------------------------------------------ 构建
 
 func _build_page() -> void:
-	if data.get("grade", {}).is_empty():
-		var chip: Dictionary = data.get("chip", {})
-		if not chip.is_empty():
-			_chip(chip, Vector2(PAGE_LEFT, 68), 24)
-	_build_hero(Vector2(PAGE_LEFT, 106), 44)
-	status_label = _text(_status_text(), Vector2(50, 37), 9.5, INK_SOFT)
-	status_label.size = Vector2(300, 14)
-	var title: Label = _text(str(data.get("title", palette.title)), Vector2(50, 12), 18, INK, true)
-	title.name = "ResultTitle"
-	# 状态行按标题字号的实际 ascent 定位，大字号时也不会压到标题上。
-	var title_px: int = title.get_theme_font_size("font_size")
-	status_label.position.y = title.position.y + font.get_ascent(title_px) + 5
-	_build_grade()
-	_build_body()
+	ticket = Rect2(24, 18, 432, 305)
+	fold_y = 68.0
+	tear_y = 233.0
+	_build_header()
+	_build_hero(Vector2(42, 76), 35)
+	_build_record()
+	_build_stats(Rect2(36, 170, 408, 59))
 	_build_rewards()
-	_build_reply()
+	var reply: Dictionary = data.get("reply", {})
+	if not str(reply.get("text", "")).is_empty():
+		reply_label = _line(str(reply.text), Rect2(78, 289, 355, 26), 12, INK)
+		reply_label.name = "ResultReply"
 	for action in data.get("actions", []):
 		var rect := ACTION_PRIMARY if action_buttons.is_empty() else ACTION_SECONDARY
+		if data.actions.size() == 1:
+			rect.size.x = 167
 		_action(str(action.label), rect, action.callback, bool(action.get("primary", action_buttons.is_empty())))
 
 func _build_popup() -> void:
-	var inside := sheet.grow(-22)
-	var title: Label = _text(str(data.get("title", palette.title)), Vector2(inside.position.x, inside.position.y + 2), 19, INK, true)
-	title.name = "ResultTitle"
-	var chip: Dictionary = data.get("chip", {})
-	if not chip.is_empty():
-		var width := 62.0
-		_chip(chip, Vector2(inside.end.x - width, inside.position.y + 4), 20, width)
-	status_label = _text(_status_text(), Vector2(inside.position.x, inside.position.y + 26), 9.5, INK_SOFT)
-	status_label.size = Vector2(200, 14)
-	_build_hero(Vector2(inside.position.x, inside.position.y + 52), 34)
-	var note := str(data.get("coin_note", ""))
+	# 局内卡仍由连珠自己的两个按钮收尾，不能拿预计金额当成钱包余额。
+	ticket = Rect2(sheet.position + Vector2(10, 10), sheet.size - Vector2(20, 62))
+	fold_y = ticket.position.y + 50
+	tear_y = ticket.end.y - 61
+	_build_header()
+	_build_hero(Vector2(ticket.position.x + 16, fold_y + 7), 26)
+	var note: String = data.get("coin_note", "")
 	if not note.is_empty():
-		var hint: Label = _text(note, Vector2(inside.position.x, inside.position.y + 98), 9, INK_FAINT)
-		hint.name = "ResultCoinNote"
-	var stats: Array = data.get("stats", [])
-	var columns := maxi(1, stats.size())
-	var width := inside.size.x / float(columns)
-	var top := inside.position.y + 120.0
-	for i in range(stats.size()):
-		var x := inside.position.x + width * float(i)
-		_text(str(stats[i][0]), Vector2(x, top), 9, INK_SOFT)
-		var value: Label = _text(str(stats[i][1]), Vector2(x, top + 14), 15, INK, true)
-		_fit(value, width - 10.0)
-		if i > 0:
-			separators.append(Rect2(x - 1, top, 1, 34))
+		_line(note, Rect2(ticket.position.x + 16, tear_y - 21, ticket.size.x - 32, 19), 11, INK_SOFT).name = "ResultCoinNote"
+	_build_stats(Rect2(ticket.position.x + 6, tear_y + 2, ticket.size.x - 12, 55))
 
-## 金币主视觉：本局金额是大数字，余额是次要信息。
-func _build_hero(at: Vector2, font_size: int) -> void:
-	_text("预计金币" if not bool(data.get("coins_paid", true)) else "本局获得",
-		at + Vector2(2, -8), 9, INK_SOFT)
-	hero = _text(_coin_text(count_from), at + Vector2(0, 4), font_size, Kit.COIN_INK, true)
-	hero.name = "ArcadeCoinResult"
-	unit_label = _text("金币", at + Vector2(2, 4), 11, Color("8a5f24"))
-	unit_label.name = "ArcadeCoinUnit"
-	var number_width: float = bold.get_string_size(hero.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
-		font_size + (2 if large else 0)).x
-	hero_at = at
-	unit_label.position = at + Vector2(number_width + 8, font_size * .62)
-	if count_total <= 0:
-		# 零金币：不画灰金币，也不留空，用一行小字说明本局没有入账。
-		var unit_width: float = font.get_string_size("金币", HORIZONTAL_ALIGNMENT_LEFT, -1,
-			11 + (2 if large else 0)).x
-		zero_label = _text(str(data.get("zero_hint", "")), Vector2.ZERO, 9, INK_FAINT)
-		zero_label.name = "ResultZeroHint"
-		zero_label.position = at + Vector2(number_width + 8 + unit_width + 14, font_size * .42)
-	if int(data.get("balance", 0)) >= 0:
-		wallet = _text(_wallet_text(count_from), Vector2.ZERO, 10, Color("8a6a3c"))
-		wallet.name = "ArcadeCoinBalance"
-		wallet.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		wallet.size = Vector2(200, 14)
-		wallet.position = Vector2(sheet.end.x - 24 - wallet.size.x, at.y - 13)
-	# 数字太长时整体收窄，长度以「金币」单位之前为准。
-	_fit_hero(number_width, font_size)
-
-func _fit_hero(number_width: float, font_size: int) -> void:
-	var limit := 188.0 if mode == "page" else 150.0
-	if number_width <= limit:
-		return
-	var size_px := font_size
-	while size_px > 18:
-		size_px -= 1
-		if bold.get_string_size(hero.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x <= limit:
-			break
-	hero.add_theme_font_size_override("font_size", size_px + (2 if large else 0))
-	_sync_hero()
-
-## 评价徽章：丰收果园沿用既有评价规则；其余游戏只给状态徽章。
-func _build_grade() -> void:
+func _build_header() -> void:
+	badge_origin = ticket.position + Vector2(13, 3)
 	var grade: Dictionary = data.get("grade", {})
-	if grade.is_empty():
-		return
-	var chip := {"label": str(grade.get("label", "")), "tone": "grade", "tier": int(grade.get("tier", 1))}
-	var rect := _chip(chip, Vector2(PAGE_LEFT, 66), 26, 96)
-	var note: Label = _text(str(grade.get("note", "")), Vector2(PAGE_LEFT + rect.size.x + 10, 74), 9, INK_SOFT)
-	note.size = Vector2(PAGE_RIGHT - note.position.x - 4, 14)
+	var chip: Dictionary = data.get("chip", {})
+	var detail := _status_text()
+	if not grade.is_empty():
+		chip = {"label": grade.label, "tone": "grade", "tier": grade.tier}
+		detail = detail.trim_prefix("本局结束 · ") + "  ·  " + str(grade.get("note", ""))
+	elif detail == str(chip.get("label", "")):
+		detail = ""
+	elif bool(data.get("record", {}).get("fresh", false)):
+		detail = detail.trim_prefix("新纪录！")
+	var at := ticket.position + Vector2(66, 10 if detail.is_empty() else 0)
+	var title := _line(str(data.get("title", palette.title)), Rect2(at, Vector2(145, 30)), 18, INK, true)
+	title.name = "ResultTitle"
+	if not chip.is_empty():
+		_chip(chip, Vector2(at.x + ceilf(_width(title)) + 11, at.y + 5), 21)
+	if not detail.is_empty():
+		var sub := Rect2(at + Vector2(0, 29), Vector2(ticket.end.x - 14 - at.x, 18))
+		status_label = _line(detail, sub, 11, INK_SOFT)
+		status_label.name = "ResultStatus"
 
-func _build_body() -> void:
-	var stats: Array = data.get("stats", [])
-	var columns := 2 if stats.size() > 3 else maxi(1, stats.size())
-	var rows := int(ceil(float(stats.size()) / float(columns)))
-	var cell_w := 248.0 / float(columns)
-	var top := 190.0
-	for i in range(stats.size()):
-		var row := i / columns
-		var column := i % columns
-		var x := PAGE_LEFT + float(column) * cell_w
-		var y := top + float(row) * 34.0
-		_text(str(stats[i][0]), Vector2(x, y), 9, INK_SOFT)
-		var value: Label = _text(str(stats[i][1]), Vector2(x, y + 13), 15, INK, true)
-		_fit(value, cell_w - 12.0)
-		if column > 0:
-			separators.append(Rect2(x - 12, y + 1, 1, 28))
+## 固定币图与金额左端；先量终值，翻数过程不因进位改字号。
+func _build_hero(at: Vector2, font_size: int) -> void:
+	var popup := mode == "popup"
+	var limit := 182.0 if popup else 137.0
+	var paid := bool(data.get("coins_paid", true))
+	_line("本局获得" if paid else "预计金币", Rect2(at.x, at.y - 4, 100, 18), 11, INK_SOFT)
+	coin_box = Rect2(at + Vector2(1, 11), Vector2(43, 43)) if popup else Rect2(at + Vector2(-2, 16), Vector2(48, 48))
+	hero_at = at + Vector2(54 if count_total > 0 else 0, 11 if popup else 13)
+	if count_total <= 0:
+		hero_at.y = at.y + 18
+		font_size -= 5
+	hero = _text(_coin_text(count_total), hero_at, font_size, Color("965510") if count_total > 0 else INK, true)
+	hero.name = "ArcadeCoinResult"
+	_fit(hero, limit)
+	hero.text = _coin_text(count_from)
+	hero.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	unit_label = _text("金币", Vector2.ZERO, 13, Color("82501c") if count_total > 0 else INK_SOFT)
+	unit_label.name = "ArcadeCoinUnit"
+	_sync_hero()
+	if count_total <= 0 and not str(data.get("zero_hint", "")).is_empty():
+		var x := unit_label.position.x + 40
+		zero_label = _line(str(data.zero_hint), Rect2(x, at.y + 23, ticket.end.x - 16 - x if popup else 265 - x, 29), 11, INK_SOFT)
+		zero_label.name = "ResultZeroHint"
+	if paid and int(data.get("balance", -1)) >= 0:
+		wallet = _line(_wallet_text(count_total), Rect2(at.x, at.y + 68, 218, 20), 12, INK_SOFT)
+		wallet.name = "ArcadeCoinBalance"
+		wallet.text = _wallet_text(count_from)
+
+func _build_record() -> void:
 	var record: Dictionary = data.get("record", {})
 	if record.is_empty():
 		return
-	var rx := 300.0
-	_text(str(record.get("caption", "最高纪录")), Vector2(rx, 190), 9, INK_SOFT)
-	record_label = _text(str(record.get("value", "0")), Vector2(rx, 202), 20, INK, true)
+	record_box = Rect2(276, 76, 165, 87)
+	var fresh := bool(record.get("fresh", false))
+	_line(str(record.get("caption", "最高纪录")), Rect2(305, 78, 72, 19), 11, palette.deep)
+	record_label = _line(str(record.get("value", "0")), Rect2(288, 100, 141, 29), 18, palette.deep, true)
 	record_label.name = "ResultRecord"
-	_fit(record_label, 148.0)
-	var note: Label = _text(str(record.get("note", "")), Vector2(rx, 243), 9.5,
-		Color("b2721c") if bool(record.get("fresh", false)) else INK_SOFT)
-	note.name = "ResultRecordNote"
-	_fit(note, 152.0)
-	bar_rect = Rect2(rx, 232, 140, 5)
-	if bool(record.get("fresh", false)):
-		var badge := {"label": "新纪录", "tone": "record"}
-		_chip(badge, Vector2(PAGE_RIGHT - 50, 194), 20, 50)
+	if fresh:
+		_chip({"label": "新纪录", "tone": "record"}, Vector2(379, 80), 19, 52)
+	bar_rect = Rect2(288, 131, 141, 6)
+	_line(str(record.get("note", "")), Rect2(288, 138, 142, 20), 11, palette.deep).name = "ResultRecordNote"
+
+func _build_stats(area: Rect2) -> void:
+	var stats: Array = data.get("stats", [])
+	var width := area.size.x / maxi(1, stats.size())
+	for i in range(stats.size()):
+		var at := area.position + Vector2(i * width + 4, 3)
+		_line(str(stats[i][0]), Rect2(at, Vector2(width - 8, 19)), 11, INK_SOFT, false, true)
+		_line(str(stats[i][1]), Rect2(at + Vector2(0, 22), Vector2(width - 8, 27)), 17, INK, true, true)
+		if i > 0:
+			separators.append(Rect2(at.x - 5, at.y + 6, 1, 33))
 
 func _build_rewards() -> void:
 	var rewards: Dictionary = data.get("rewards", {})
-	if rewards.is_empty():
-		return
 	var supply := str(rewards.get("supply", ""))
-	if not supply.is_empty():
-		var tone: Color = CLAY if bool(rewards.get("supply_full", false)) else palette.deep
-		var label: Label = _text(supply, Vector2(PAGE_LEFT, 268), 9.5, tone)
-		label.name = "ResultSupply"
-		_fit(label, 300.0)
-	var token := str(rewards.get("token", ""))
-	if not token.is_empty():
-		var width := 92.0
-		var rect := Rect2(PAGE_RIGHT - width, 265, width, 20)
-		chips.append({"rect": rect, "fill": palette.soft, "ink": palette.deep})
-		var text: Label = _text(token, Vector2.ZERO, 9, palette.deep)
-		text.size = Vector2(width - 6, 14)
-		text.position = Vector2(rect.position.x + 3, rect.position.y + 3)
-		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		text.name = "ResultToken"
 	var tiers := str(rewards.get("tiers", ""))
+	var token := str(rewards.get("token", ""))
+	var width := 242 if not token.is_empty() else 362
+	if not supply.is_empty():
+		var ink: Color = CLAY if bool(rewards.get("supply_full", false)) else palette.deep
+		_line(supply, Rect2(71, 245 if tiers.is_empty() else 237, width, 25), 12, ink, true).name = "ResultSupply"
+	if not token.is_empty():
+		var label := _line(token, Rect2(311, 247, 126, 21), 12, palette.deep, true)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		label.name = "ResultToken"
 	if not tiers.is_empty():
-		var line: Label = _text(tiers, Vector2(PAGE_LEFT, 283), 8.5, INK_FAINT)
-		line.name = "ResultTiers"
-		_fit(line, PAGE_RIGHT - PAGE_LEFT)
+		_line(tiers, Rect2(71, 259, 365, 18), 10, INK_SOFT).name = "ResultTiers"
 
-func _build_reply() -> void:
-	var reply: Dictionary = data.get("reply", {})
-	if reply.is_empty() or str(reply.get("text", "")).is_empty():
-		return
-	reply_label = _text("伙伴 · " + str(reply.text), Vector2(PAGE_LEFT + 38, 300), 10, INK_SOFT)
-	reply_label.name = "ResultReply"
-	_fit(reply_label, PAGE_RIGHT - PAGE_LEFT - 52)
+func _width(label: Label) -> float:
+	return label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
+
+func _line(value: String, rect: Rect2, px: int, ink: Color, weight := false, center := false) -> Label:
+	var label := _text(value, rect.position, px, ink, weight)
+	_fit(label, rect.size.x)
+	label.size = rect.size
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if center:
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return label
 
 # ------------------------------------------------------------------ 文字与按钮
 
@@ -414,13 +376,14 @@ func _fit(label: Label, width: float) -> void:
 		size_px -= 1
 	label.add_theme_font_size_override("font_size", size_px)
 
-## 数字长度变了就把「金币」单位跟着挪，避免压在数字上。
 func _sync_hero() -> void:
-	if hero == null or unit_label == null:
-		return
-	var size_px := hero.get_theme_font_size("font_size")
-	var width: float = bold.get_string_size(hero.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
-	unit_label.position = hero_at + Vector2(width + 8, size_px * .62)
+	var width := ceilf(_width(hero))
+	var height := 42.0 if mode == "popup" else 54.0
+	if count_total <= 0:
+		height -= 8.0
+	hero.size = Vector2(width, height)
+	var baseline := height * .5 + hero.get_theme_font_size("font_size") * .30
+	unit_label.position = hero_at + Vector2(width + 6, roundf(baseline - unit_label.get_theme_font_size("font_size")))
 
 ## 本局金币：正数带「+」，0 就写 0，不伪造进账。
 ## 状态行和左侧徽章不重复：「本局结束 · 到达第 3 关」在徽章已经写了「本局结束」时只留后半句。
@@ -512,7 +475,7 @@ static func style_action(button: Button, palette: Dictionary, primary: bool) -> 
 func _chip(chip: Dictionary, at: Vector2, height: float, min_width: float = 0.0) -> Rect2:
 	var label := str(chip.get("label", ""))
 	var size_px := 11 + (2 if large else 0)
-	var width := maxf(min_width, font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x + 22.0)
+	var width := maxf(min_width, bold.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x + 14.0)
 	var rect := Rect2(at, Vector2(width, height))
 	var fill: Color = palette.soft
 	var ink: Color = palette.deep
@@ -524,7 +487,7 @@ func _chip(chip: Dictionary, at: Vector2, height: float, min_width: float = 0.0)
 		fill = Color("f3ead2")
 		ink = Color("5e4c33")
 	elif tone == "record":
-		fill = Color("cf5c4c")
+		fill = Color("ae4c39")
 		ink = Color("fffaf2")
 	elif tone == "grade" and int(chip.get("tier", 1)) >= 3:
 		fill = Color("fbf0d5")
@@ -541,17 +504,9 @@ func _chip(chip: Dictionary, at: Vector2, height: float, min_width: float = 0.0)
 	text.name = "ResultChip"
 	return rect
 
-## 徽章底：圆角胶囊 + 同色细边，和纸面用同一套描边语言。
 func _draw_chips() -> void:
 	for chip in chips:
-		var rect: Rect2 = chip.rect
-		var style := StyleBoxFlat.new()
-		style.bg_color = chip.fill
-		style.border_color = Color(chip.fill.darkened(.16), .75) if bool(chip.get("solid", false)) else Color(chip.ink, .38)
-		style.set_border_width_all(1)
-		style.set_corner_radius_all(int(rect.size.y * .5))
-		style.anti_aliasing = true
-		layer.draw_style_box(style, rect)
+		_box(chip.rect, chip.fill, 6, Color(chip.ink, .21))
 
 # ------------------------------------------------------------------ 动画
 
@@ -583,7 +538,7 @@ func _begin_animations() -> void:
 	animating = true
 	set_process(true)
 	modulate.a = 0.0
-	var appear := create_tween()
+	appear = create_tween()
 	appear.tween_property(self, "modulate:a", 1.0, .20).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	if count_total > count_from:
 		counted = true
@@ -613,7 +568,7 @@ func _begin_animations() -> void:
 
 func _build_flies() -> void:
 	# 种子从金币区左下角飞进金额：起手点比数字低一点，飞行才有「收进篮子」的方向感。
-	var origin := Vector2(sheet.position.x + 40, sheet.position.y + 196)
+	var origin := Vector2(48, 159)
 	for i in range(9):
 		flies.append({"age": -0.05 * float(i), "life": .62,
 			"from": origin + Vector2(float(i % 5) * 11.0, -float(i % 3) * 9.0),
@@ -626,7 +581,7 @@ func _process(dt: float) -> void:
 		bar_t = clampf((clock - .22) / .46, 0.0, 1.0)
 		dirty = true
 	if spark_on:
-		spark_t = clampf((clock - .46) / .84, 0.0, 1.0)
+		spark_t = clampf((clock - .46) / .76, 0.0, 1.0)
 		dirty = true
 	if not flies.is_empty():
 		for fly in flies:
@@ -642,202 +597,106 @@ func _process(dt: float) -> void:
 
 # ------------------------------------------------------------------ 绘制
 
-## 纸面层（会被圆角裁切）：底色、受光、边缘、云斑、纤维、颗粒。
-## 只有内容层会随动画变化；纸面层建好一次就不用再重画。
 func _refresh() -> void:
 	if is_instance_valid(content_layer):
 		content_layer.queue_redraw()
 
-func _draw_paper() -> void:
-	var rect := sheet
-	var radius := PAGE_RADIUS if mode == "page" else POPUP_RADIUS
-	var base := StyleBoxFlat.new()
-	base.bg_color = PAPER
-	base.border_color = PAPER_LINE
-	base.set_border_width_all(1)
-	base.set_corner_radius_all(radius)
-	base.anti_aliasing = true
-	base.corner_detail = 12
-	paper_layer.draw_style_box(base, rect)
-	# 受光：中心偏上的柔和椭圆，奶油纸的亮面；不做线性渐变。
-	paper_layer.draw_texture_rect(_light(), rect.grow(-2), false, Color(1.0, 0.995, 0.975, .96))
-	# 边缘过渡：四周一圈极淡的纸边暖色，没有暗角。
-	paper_layer.draw_texture_rect(_edge(), rect.grow(-1), false, Color(1, 1, 1, .80))
-	# 云斑：低频噪声拉伸，打散平涂感。
-	paper_layer.draw_texture_rect(_mottle(), rect.grow(-radius + 2), false, Color(1, 1, 1, .70))
-	# 纤维与颗粒：两层静态纹理平铺，全部结算页共用一份。
-	paper_layer.draw_texture_rect(_fiber(), rect.grow(-radius + 2), true, Color(1, 1, 1, .85))
-	paper_layer.draw_texture_rect(_grain(), rect.grow(-radius + 2), true, Color(1, 1, 1, .90))
-	if mode == "page":
-		# 标题区的淡色装饰带：只有顶部两角圆，跟随纸面外轮廓。
-		var band := StyleBoxFlat.new()
-		band.bg_color = Color(palette.accent, .055)
-		band.border_color = Color.TRANSPARENT
-		band.set_border_width_all(0)
-		band.corner_radius_top_left = radius
-		band.corner_radius_top_right = radius
-		band.anti_aliasing = true
-		paper_layer.draw_style_box(band, Rect2(rect.position + Vector2(1, 1), Vector2(rect.size.x - 2, 54)))
+## 木托有独立受光边、底边和木纹；票据有落影、撕线和只占页眉的主题色。
+## 桌面静止时不重复建材质或请求重绘。
+func _box(rect: Rect2, fill: Color, radius: int, edge := Color.TRANSPARENT) -> void:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.set_corner_radius_all(radius)
+	style.corner_detail = 10
+	if edge.a > 0.0:
+		style.border_color = edge
+		style.set_border_width_all(1)
+	layer.draw_style_box(style, rect)
 
-## 内容层（纸面之上、文字之下）：暗纹、边缘结构、金币图标、纪录条、徽章、碎光。
+func _draw_paper() -> void:
+	layer = paper_layer
+	var radius := PAGE_RADIUS if mode == "page" else POPUP_RADIUS
+	_box(sheet, Color("ad754c"), radius, Color("84553c"))
+	var face := sheet.grow(-2)
+	face.size.y -= 3
+	_box(face, Color("e7be94"), radius - 2, Color("ffedcc"))
+	_woodgrain(face)
+	_box(ticket.grow(2), Color("bf8b61"), 12, Color("ce9e70"))
+	_box(Rect2(ticket.position + Vector2(0, 3), ticket.size), Color("855436", .48), 10)
+	_box(ticket, WHITE_PAPER, 10)
+	var header := Rect2(ticket.position, Vector2(ticket.size.x, fold_y - ticket.position.y))
+	_box(header, palette.soft, 10)
+	layer.draw_rect(Rect2(header.position.x, fold_y - 12, header.size.x, 12), palette.soft)
+	layer.draw_line(Vector2(ticket.position.x, fold_y), Vector2(ticket.end.x, fold_y), Color(palette.accent, .42))
+	if mode == "page":
+		_box(Rect2(36, 170, 408, 57), Color("f5f2ec"), 8)
+		if record_box.has_area():
+			_box(record_box, Color(palette.soft, .76), 9, Color(palette.accent, .37))
+			_icon("color/trophy", Rect2(286, 81, 17, 17))
+		if not str(data.get("rewards", {}).get("supply", "")).is_empty():
+			_icon("color/satchel", Rect2(41, 246, 24, 24))
+		if reply_label != null:
+			_box(Rect2(36, 282, 408, 36), Color("f4efe9"), 8)
+			_reply_avatar()
+	for divider in separators:
+		layer.draw_rect(divider, PAPER_LINE)
+	for x in range(int(ticket.position.x) + 14, int(ticket.end.x) - 14, 8):
+		layer.draw_rect(Rect2(x, tear_y, 4, 1), Color("cabaa7"))
+	for x in [ticket.position.x, ticket.end.x]:
+		layer.draw_circle(Vector2(x, tear_y), 5, Color("b28059"), true, -1, true)
+		layer.draw_circle(Vector2(x, tear_y + 1), 4, Color("e7be94"), true, -1, true)
+	layer.draw_texture_rect(_grain(), ticket.grow(-4), true, Color(1, 1, 1, .34))
+	_draw_chips()
+	_game_mark()
+	if count_total > 0:
+		layer.draw_texture_rect(Kit.coin_icon(80), coin_box, false)
+
+func _woodgrain(face: Rect2) -> void:
+	var grain := PackedVector2Array()
+	for i in range(1, int(face.size.y / 6.0)):
+		grain.clear()
+		var y := face.position.y + i * 6.0
+		var pad := 11 if i < 3 or y > face.end.y - 16 else 3
+		for x in range(int(face.position.x + pad), int(face.end.x) - pad, 6):
+			var dy := sin(.048 * x + 1.8 * i) + sin(.024 * x + .71 * i) * 1.5
+			grain.append(Vector2(x, y + dy))
+		layer.draw_polyline(grain, Color("9e592c", .12) if i % 3 else Color("fff0cd", .34), 1.1, true)
+
+func _icon(key: String, rect: Rect2) -> void:
+	var tex := Kit.Journal.texture(key)
+	if tex != null:
+		layer.draw_texture_rect(tex, rect, false)
+
+## 只复用机台的球、砖、挡板和小院果树素材。
+func _game_mark() -> void:
+	var at := badge_origin
+	match palette.glyph:
+		"brick":
+			_icon("scene/breakout/brk_brick_f_0", Rect2(at + Vector2(0, 4), Vector2(22, 12)))
+			_icon("scene/breakout/brk_brick_f_1", Rect2(at + Vector2(23, 4), Vector2(22, 12)))
+			_icon("scene/breakout/brk_ball", Rect2(at + Vector2(21, 17), Vector2(15, 15)))
+			_icon("scene/breakout/brk_paddle", Rect2(at + Vector2(4, 32), Vector2(38, 9)))
+		"bubble":
+			_icon("scene/bubble/bub_ball_2_blue", Rect2(at + Vector2(10, 1), Vector2(25, 25)))
+			_icon("scene/bubble/bub_ball_1_green", Rect2(at + Vector2(0, 17), Vector2(25, 25)))
+			_icon("scene/bubble/bub_ball_0_red", Rect2(at + Vector2(20, 17), Vector2(25, 25)))
+		"bead":
+			_icon("scene/marble/marble_red", Rect2(at + Vector2(0, 20), Vector2(18, 18)))
+			_icon("scene/marble/marble_blue", Rect2(at + Vector2(10, 7), Vector2(18, 18)))
+			_icon("scene/marble/marble_green", Rect2(at + Vector2(26, 11), Vector2(18, 18)))
+			_icon("scene/marble/marble_orange", Rect2(at + Vector2(24, 27), Vector2(16, 16)))
+		"pinball":
+			_icon("scene/pinball/pin_bumper_wisteria_0", Rect2(at + Vector2(0, 2), Vector2(39, 39)))
+			_icon("scene/pinball/pin_ball", Rect2(at + Vector2(26, 23), Vector2(19, 19)))
+		_:
+			_icon("scene/garden/tree_fruit", Rect2(at + Vector2(2, 1), Vector2(41, 41)))
+
 func _draw_content() -> void:
 	draws += 1
 	layer = content_layer
-	var rect := sheet
-	var radius := PAGE_RADIUS if mode == "page" else POPUP_RADIUS
-	_motifs(rect, radius)
-	# 内侧受光线，纸才有厚度。
-	var inner := StyleBoxFlat.new()
-	inner.bg_color = Color.TRANSPARENT
-	inner.border_color = Color(WHITE_PAPER, .55)
-	inner.set_border_width_all(1)
-	inner.set_corner_radius_all(radius - 4)
-	inner.anti_aliasing = true
-	content_layer.draw_style_box(inner, rect.grow(-4))
-	if mode == "page":
-		# 浅浮雕：上沿受光、下沿压暗各一条细线。
-		var left := rect.position.x + float(radius)
-		var right := rect.end.x - float(radius)
-		content_layer.draw_line(Vector2(left, rect.position.y + 3.5), Vector2(right, rect.position.y + 3.5),
-			Color(WHITE_PAPER, .65), 1.0, true)
-		content_layer.draw_line(Vector2(left, rect.end.y - 3.5), Vector2(right, rect.end.y - 3.5),
-			Color(0.42, 0.33, 0.20, .07), 1.0, true)
-		_rule()
-		_coin_icon()
-		_separators()
-		_record_bar()
-		_reply_avatar()
-	else:
-		_separators()
-	_dividers()
-	_draw_chips()
+	_record_bar()
 	_sparkles()
 	_flies()
-
-## 田园暗纹：细藤、麦穗、叶片轮廓，2%~4% 透明度，只落在留白与边缘。
-func _motifs(rect: Rect2, radius: int) -> void:
-	var tint := Color(INK, .045)
-	var x0 := rect.position.x
-	var y0 := rect.position.y
-	var x1 := rect.end.x
-	var y1 := rect.end.y
-	# 左侧竖向细藤
-	_vine(PackedVector2Array([Vector2(x0 + 9, y0 + 70), Vector2(x0 + 13, y0 + 150),
-		Vector2(x0 + 8, y0 + 232), Vector2(x0 + 12, y0 + 300)]), tint)
-	for i in range(4):
-		_leaf(Vector2(x0 + 12, y0 + 96 + float(i) * 52), -1.1 + .3 * float(i), 13.0, tint)
-	# 右侧留白处的叶簇
-	_leaf(Vector2(x1 - 46, y0 + 116), -0.55, 26.0, tint)
-	_leaf(Vector2(x1 - 30, y0 + 134), 0.35, 20.0, tint)
-	_leaf(Vector2(x1 - 62, y0 + 138), -1.35, 16.0, tint)
-	# 右侧留白的麦穗，和叶簇一起把大片留白撑住
-	_wheat(Vector2(x1 - 52, y0 + 168), 24.0, tint)
-
-func _vine(points: PackedVector2Array, tint: Color) -> void:
-	layer.draw_polyline(points, tint, 1.0, true)
-
-## 叶片 = 两段对称弧 + 一条叶脉。
-func _leaf(at: Vector2, angle: float, length: float, tint: Color) -> void:
-	var tip := at + Vector2(cos(angle), sin(angle)) * length
-	var normal := Vector2(-sin(angle), cos(angle)) * length * .34
-	var outline := PackedVector2Array()
-	for i in range(7):
-		var t := float(i) / 6.0
-		outline.append(at.lerp(tip, t) + normal * sin(PI * t))
-	for i in range(5, 0, -1):
-		var t := float(i) / 6.0
-		outline.append(at.lerp(tip, t) - normal * sin(PI * t))
-	layer.draw_colored_polygon(outline, tint)
-	layer.draw_line(at, tip, Color(tint, minf(1.0, tint.a * 1.5)), .8, true)
-
-func _wheat(base: Vector2, height: float, tint: Color) -> void:
-	layer.draw_line(base, base - Vector2(0, height), tint, 1.0, true)
-	for i in range(3):
-		var y := base.y - height * (.42 + .19 * float(i))
-		layer.draw_line(Vector2(base.x, y), Vector2(base.x - 5, y - 5), tint, 1.0, true)
-		layer.draw_line(Vector2(base.x, y), Vector2(base.x + 5, y - 5), tint, 1.0, true)
-
-## 标题分隔线：主题色淡线 + 左侧一个小叶节点。
-func _rule() -> void:
-	var y := 58.0
-	layer.draw_line(Vector2(PAGE_LEFT, y), Vector2(PAGE_RIGHT, y), Color(palette.accent, .38), 1.0, true)
-	# 分隔线左端一个小叶节点，呼应纸面的田园暗纹。
-	_leaf(Vector2(PAGE_LEFT - 2, y), -.35, 9.0, Color(palette.accent, .55))
-	layer.draw_circle(Vector2(PAGE_RIGHT - 4, y), 1.6, Color(palette.accent, .55), true, -1.0, true)
-	_glyph(Vector2(36, 24), 15.0, palette.accent)
-
-## 游戏专属小图标：同一套线条语言，只换形状与主题色。
-func _glyph(at: Vector2, size: float, tint: Color) -> void:
-	var s := size
-	match str(palette.get("glyph", "seed")):
-		"bubble":
-			layer.draw_circle(at, s * .46, Color(tint, .92), true, -1.0, true)
-			layer.draw_circle(at + Vector2(-s * .15, -s * .16), s * .16, Color(WHITE_PAPER, .85), true, -1.0, true)
-		"bead":
-			for i in range(3):
-				layer.draw_circle(at + Vector2(-s * .34 + s * .34 * float(i), s * .18 - s * .18 * float(i)),
-					s * .17, tint if i % 2 == 0 else tint.lightened(.25), true, -1.0, true)
-		"brick":
-			# 两层砖：上面两块错缝，下面一块居中，读成砖墙而不是等号。
-			for i in range(2):
-				layer.draw_rect(Rect2(at + Vector2(-s * .46 + s * .5 * float(i), -s * .38), Vector2(s * .42, s * .24)), tint)
-			layer.draw_rect(Rect2(at + Vector2(-s * .22, s * .02), Vector2(s * .42, s * .24)), tint.darkened(.12))
-		"pinball":
-			# 花灯：五片花瓣围一盏灯，和机台上的四盏花灯同一意象。
-			for i in range(5):
-				var angle := TAU * float(i) / 5.0 - PI * .5
-				layer.draw_circle(at + Vector2(cos(angle), sin(angle)) * s * .30, s * .17,
-					Color(tint, .85), true, -1.0, true)
-			layer.draw_circle(at, s * .18, Color(WHITE_PAPER, .95), true, -1.0, true)
-			layer.draw_circle(at, s * .11, tint, true, -1.0, true)
-		_:
-			# 种子：一颗斜放的水滴 + 一片小叶。
-			var seed := PackedVector2Array()
-			for i in range(10):
-				var a := TAU * float(i) / 10.0
-				seed.append(at + Vector2(cos(a) * s * .30, sin(a) * s * .42).rotated(-.5))
-			layer.draw_colored_polygon(seed, tint)
-			_leaf(at + Vector2(s * .18, -s * .2), -.8, s * .55, Color(tint, .8))
-
-## 正文分隔线：右侧纪录栏的竖线、统计单元格之间的细线。
-func _separators() -> void:
-	if mode == "page":
-		layer.draw_line(Vector2(288, 190), Vector2(288, 256), Color(PAPER_LINE, .8), 1.0, true)
-	for rect in separators:
-		layer.draw_rect(rect, Color(PAPER_LINE, .8))
-
-func _dividers() -> void:
-	if mode == "popup":
-		layer.draw_line(Vector2(sheet.position.x + 22, sheet.position.y + 136),
-			Vector2(sheet.end.x - 22, sheet.position.y + 136), Color(PAPER_LINE, .8), 1.0, true)
-		return
-	layer.draw_line(Vector2(PAGE_LEFT - 4, 184), Vector2(PAGE_RIGHT + 4, 184), Color(PAPER_LINE, .85), 1.0, true)
-	layer.draw_line(Vector2(20, 330), Vector2(460, 330), Color(PAPER_LINE, .45), 1.0, true)
-
-## 金币图标：全局统一的一枚，主题色不参与；右上角余额旁配同套小金币图标。
-func _coin_icon() -> void:
-	if wallet != null:
-		var small_coin := Kit.Journal.texture("color/coin")
-		if small_coin != null:
-			var w_size := wallet.get_theme_font_size("font_size")
-			var w_width: float = font.get_string_size(wallet.text, HORIZONTAL_ALIGNMENT_LEFT, -1, w_size).x
-			var icon_x := wallet.position.x + wallet.size.x - w_width - 18.0
-			layer.draw_texture_rect(small_coin, Rect2(icon_x, wallet.position.y + 1.0, 14.0, 14.0), false)
-	var tex := _coin()
-	if hero == null or unit_label == null:
-		return
-	var size_px := hero.get_theme_font_size("font_size")
-	var unit_width: float = font.get_string_size(unit_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
-		unit_label.get_theme_font_size("font_size")).x
-	var at := Vector2(unit_label.position.x + unit_width + 20, hero.position.y + size_px * .62)
-	var box := Rect2(at - Vector2(21, 21), Vector2(42, 42))
-	if count_total <= 0:
-		return
-	# 落地时轻微跳动：只在大数字收尾阶段发生。
-	var pop := 1.0
-	if animating and counted and count_shown >= count_total:
-		pop = 1.0 + .06 * sin(minf(1.0, (clock - span + .5) * 6.0) * PI)
-	layer.draw_texture_rect(tex, Rect2(box.position + box.size * (1.0 - pop) * .5, box.size * pop), false)
 
 func _record_bar() -> void:
 	var record: Dictionary = data.get("record", {})
@@ -861,36 +720,20 @@ func _record_bar() -> void:
 		layer.draw_rect(Rect2(bar_rect.position, Vector2(fill_w, bar_rect.size.y)), fill)
 		layer.draw_rect(Rect2(bar_rect.position, Vector2(fill_w, 1.5)), Color(WHITE_PAPER, .55))
 
-## 伙伴反馈：一枚小头像 + 暖纸对话气泡 + 一句台词，读者一眼知道这是谁在说话。
 func _reply_avatar() -> void:
-	if reply_label == null:
-		return
-	var r_size := reply_label.get_theme_font_size("font_size")
-	var r_width: float = font.get_string_size(reply_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, r_size).x
-	var bubble_w := minf(PAGE_RIGHT - (PAGE_LEFT + 30.0), r_width + 20.0)
-	var bubble := StyleBoxFlat.new()
-	bubble.bg_color = Color("fffaf0", .94)
-	bubble.border_color = Color(PAPER_LINE, .95)
-	bubble.set_border_width_all(1)
-	bubble.set_corner_radius_all(11)
-	bubble.anti_aliasing = true
-	layer.draw_style_box(bubble, Rect2(PAGE_LEFT + 30.0, 295.0, bubble_w, 24.0))
+	var center := Vector2(55, 300)
 	var actor := str(data.get("reply", {}).get("actor", ""))
-	var center := Vector2(PAGE_LEFT + 13, 307)
-	layer.draw_circle(center, 13.0, Color(palette.soft, .98), true, -1.0, true)
-	layer.draw_arc(center, 13.0, 0, TAU, 24, Color(palette.accent, .5), 1.0, true)
 	var tex: Texture2D = null
 	if actor != "" and app.get("art") != null and app.art.has_method("card_portrait"):
 		tex = app.art.card_portrait(actor)
 	if tex != null:
-		# 角色帧自带透明边，28px 直接画在圈里就是一枚小头像。
-		layer.draw_texture_rect(tex, Rect2(center - Vector2(12, 12), Vector2(24, 24)), false)
+		layer.draw_texture_rect(tex, Rect2(center - Vector2(16, 16), Vector2(32, 32)), false)
 
 ## 新纪录 / 徽章的金色碎光：只有新纪录或特殊奖励才出现。
 func _sparkles() -> void:
 	if not spark_on or spark_t <= 0.0 or spark_t >= 1.0:
 		return
-	var center := Vector2(PAGE_RIGHT - 40, 204) if mode == "page" else sheet.get_center()
+	var center := Vector2(405, 92) if mode == "page" else sheet.get_center()
 	var alpha := sin(PI * spark_t)
 	for i in range(6):
 		var angle := TAU * float(i) / 6.0 + spark_t * .6
@@ -904,8 +747,7 @@ func _sparkles() -> void:
 func _flies() -> void:
 	if flies.is_empty() or hero == null:
 		return
-	var size_px := hero.get_theme_font_size("font_size")
-	var target := hero.position + Vector2(18, size_px * .55)
+	var target := coin_box.get_center()
 	for fly in flies:
 		if float(fly.age) < 0.0:
 			continue
@@ -922,40 +764,6 @@ func _flies() -> void:
 			layer.draw_circle(at, 2.0 * (1.0 - k * .5), Color(GOLD_LIGHT, 1.0 - k * .35), true, -1.0, true)
 
 # ------------------------------------------------------------------ 静态纹理
-
-static func _light() -> Texture2D:
-	if _light_tex != null:
-		return _light_tex
-	var gradient := Gradient.new()
-	gradient.set_color(0, Color(1, 1, 1, 1))
-	gradient.set_color(1, Color(1, 1, 1, 0))
-	gradient.add_point(.42, Color(1, 1, 1, .90))
-	gradient.add_point(.72, Color(1, 1, 1, .52))
-	gradient.add_point(.90, Color(1, 1, 1, .16))
-	_light_tex = GradientTexture2D.new()
-	_light_tex.gradient = gradient
-	_light_tex.fill = GradientTexture2D.FILL_RADIAL
-	_light_tex.fill_from = Vector2(.5, .34)
-	_light_tex.fill_to = Vector2(.96, .34)
-	_light_tex.width = 256
-	_light_tex.height = 256
-	return _light_tex
-
-static func _edge() -> Texture2D:
-	if _edge_tex != null:
-		return _edge_tex
-	var gradient := Gradient.new()
-	gradient.set_color(0, Color(PAPER_EDGE, 0))
-	gradient.set_color(1, Color(PAPER_EDGE, .85))
-	gradient.add_point(.58, Color(PAPER_EDGE, .10))
-	_edge_tex = GradientTexture2D.new()
-	_edge_tex.gradient = gradient
-	_edge_tex.fill = GradientTexture2D.FILL_RADIAL
-	_edge_tex.fill_from = Vector2(.5, .5)
-	_edge_tex.fill_to = Vector2(1.0, .5)
-	_edge_tex.width = 256
-	_edge_tex.height = 256
-	return _edge_tex
 
 ## 纤维颗粒：静态 64×64 平铺，浅色与深色两种细点，全部结算页共用。
 static func _grain() -> Texture2D:
@@ -974,43 +782,3 @@ static func _grain() -> Texture2D:
 				image.set_pixel(x, y, Color(.44, .36, .24, (.13 - n) / .13 * .11))
 	_grain_tex = ImageTexture.create_from_image(image)
 	return _grain_tex
-
-## 纤维：64×64 里的横向短线，铺开像纸浆纤维的走向。
-static func _fiber() -> Texture2D:
-	if _fiber_tex != null:
-		return _fiber_tex
-	var image := Image.create(64, 64, false, Image.FORMAT_RGBA8)
-	image.fill(Color(1, 1, 1, 0))
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 51477
-	for i in range(150):
-		var y := rng.randi_range(0, 63)
-		var length := rng.randi_range(3, 11)
-		var x0 := rng.randi_range(0, 63)
-		var alpha := rng.randf_range(.03, .10)
-		var dark := rng.randf() < .45
-		var tint := Color(.46, .38, .26, alpha) if dark else Color(1, 1, 1, alpha * .8)
-		for k in range(length):
-			image.set_pixel((x0 + k) % 64, y, tint)
-	_fiber_tex = ImageTexture.create_from_image(image)
-	return _fiber_tex
-
-## 云斑：8×8 低分辨率噪声拉伸成柔和的大块明暗。
-static func _mottle() -> Texture2D:
-	if _mottle_tex != null:
-		return _mottle_tex
-	var image := Image.create(8, 8, false, Image.FORMAT_RGBA8)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 76231
-	for y in range(8):
-		for x in range(8):
-			var v := rng.randf()
-			var tint := Color(PAPER_EDGE, v * .10) if v > .5 else Color(1, 1, 1, (1.0 - v) * .12)
-			image.set_pixel(x, y, tint)
-	_mottle_tex = ImageTexture.create_from_image(image)
-	return _mottle_tex
-
-static func _coin() -> Texture2D:
-	if _coin_tex == null:
-		_coin_tex = Kit.coin_icon(64)
-	return _coin_tex

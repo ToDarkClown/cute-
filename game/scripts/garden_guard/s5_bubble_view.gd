@@ -55,7 +55,10 @@ const RAINBOW_BODY := Color("f4eee2")
 const LOW_PARTICLES := 36
 const FULL_PARTICLES := 112
 const FX_LIMIT := 96
-const COIN_LIMIT := 8
+const COIN_LIMIT := 6
+# A full flight lasts .54 + 5 * .045 = .765 s. Hits inside this fixed window
+# share the same purse and chime; no queued or extended second flight.
+const COIN_WINDOW := .84
 const END_SECONDS := 1.12
 const SWAP_TIME := 0.17
 const BAKE_SETTLE := .20
@@ -72,9 +75,6 @@ var revision := -1
 var seen := 0
 var shown_reward := 2.0
 var reward_target := 2
-var reward_start := 2
-var reward_anim := 1.0
-var reward_bump := 0
 var coin_origin := Vector2.INF
 var coin_pulse := 0.0
 var coin_flight := 0.0
@@ -113,7 +113,7 @@ var coins: Array[Dictionary] = []
 var effect_index := 0
 var particle_index := 0
 var coin_index := 0
-var drop_pitch := 0
+var drop_chimed := false
 var audio_ref: Node
 var backdrop: Node2D
 var moving_layer := Node2D.new()
@@ -136,7 +136,6 @@ func configure(a: Dictionary, face: Font, reward: int) -> void:
 	font = face
 	seen = a.event_seq
 	reward_target = reward
-	reward_start = reward
 	shown_reward = reward
 	# Adopt the resumed run instead of replaying its gauges from zero.
 	last_energy = int(a.bubble.energy)
@@ -373,7 +372,7 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, quote: int, audio: Node
 	var modes := int(symbols) + 2 * int(light_fx) + 4 * int(reduced) + 8 * int(a.paused)
 	var has_preview: bool = Rules.can_play(a) and (int(a.color) == Rules.BOMB or int(a.color) == Rules.RAINBOW)
 	var needs_redraw: bool = second != last_second or modes != last_modes or has_preview != last_preview \
-		or not a.shot.is_empty() or a.bubble.press > 0.0 or reward_anim < 1.0 or banner_time > 0.0 \
+		or not a.shot.is_empty() or a.bubble.press > 0.0 or banner_time > 0.0 \
 		or recoil > 0.0 or swap_time > 0.0 or reload_time > 0.0 or shake > 0.0 or impact_time > 0.0 \
 		or coin_pulse > 0.0 or coin_flight > 0.0 or press_alert > 0.0 or energy_glow > 0.0 \
 		or ready_pulse > 0.0 or hover_next or end_age >= 0.0
@@ -387,6 +386,9 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, quote: int, audio: Node
 		end_launched = false
 	if a.ended:
 		if end_age < 0.0:
+			clear_coin_feedback()
+			reward_target = quote
+			shown_reward = quote
 			end_age = 0.0
 			end_cause = a.get("end_cause", "line")
 			banner = ""
@@ -445,32 +447,49 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, quote: int, audio: Node
 		if coin.life > 0.0:
 			needs_redraw = true
 			coin.age += step
-			if coin.age >= coin.life:
+			if reduced or coin.age >= coin.life:
 				coin.life = 0.0
+	var cleared := 0
+	var bell := "coin"
+	var pitch := 0
 	if not a.paused:
 		for event in a.events:
-			if event.seq > seen:
-				needs_redraw = true
-				seen = event.seq
-				receive(event, audio)
-	if quote != reward_target:
+			if event.seq <= seen:
+				continue
+			needs_redraw = true
+			seen = event.seq
+			match event.kind:
+				"pop":
+					cleared += int(event.value)
+					coin_origin = Vector2(event.x, event.y)
+				"combo", "reward":
+					# Both use the coin bell. Keep the highest-priority cue only.
+					if bell == "coin" or event.kind == "reward":
+						bell = event.kind
+						pitch = int(event.value)
+				"stage":
+					cleared = 0
+			receive(event, audio)
+	# The economy releases the time-capped estimate in +1 steps even while
+	# idle. Only a real match starts FX; the estimate itself is never delayed.
+	var gained := quote - reward_target
+	if cleared > 0 and gained > 0 and coin_flight <= 0.0:
+		award_coins(gained, cleared)
+		if audio != null:
+			audio.cue(bell, pitch)
+	elif coin_flight > 0.0:
+		coin_delta = maxi(0, coin_delta + gained)
+	if gained != 0:
 		needs_redraw = true
-		var gained := quote - reward_target
-		reward_start = roundi(shown_reward)
-		reward_bump = gained
 		reward_target = quote
-		reward_anim = 0.0
-		if gained > 0:
-			award_coins(gained)
-	reward_anim = minf(1.0, reward_anim + step / .52)
-	shown_reward = float(reward_target) if reduced else lerpf(reward_start, reward_target, smoothstep(.30, 1.0, reward_anim))
+		shown_reward = quote
 	recoil = maxf(0.0, recoil - step)
 	swap_time = maxf(0.0, swap_time - step)
 	reload_time = maxf(0.0, reload_time - step)
 	shake = maxf(0.0, shake - step)
 	banner_time = maxf(0.0, banner_time - step)
 	impact_time = maxf(0.0, impact_time - step)
-	coin_pulse = maxf(0.0, coin_pulse - step)
+	coin_pulse = 0.0 if reduced else maxf(0.0, coin_pulse - step)
 	coin_flight = maxf(0.0, coin_flight - step)
 	press_alert = maxf(0.0, press_alert - step)
 	energy_glow = maxf(0.0, energy_glow - step)
@@ -523,12 +542,21 @@ func lowest_bubble() -> Vector2:
 			lowest = p
 	return lowest
 
-func award_coins(amount: int) -> void:
+func clear_coin_feedback() -> void:
+	coin_flight = 0.0
+	coin_pulse = 0.0
+	coin_delta = 0
+	for coin in coins:
+		coin.life = 0.0
+
+func award_coins(amount: int, cleared: int = 3) -> void:
 	coin_delta = amount
+	coin_flight = COIN_WINDOW
+	if reduced:
+		return
 	coin_pulse = .52
-	coin_flight = .72
 	var origin := coin_origin if coin_origin.is_finite() else Vector2(240, 210)
-	var count := mini(COIN_LIMIT, 3 + amount)
+	var count := mini(COIN_LIMIT, 2 + ceili(cleared / 3.0))
 	for i in range(count):
 		var coin := coins[coin_index % COIN_LIMIT]
 		coin_index += 1
@@ -536,8 +564,6 @@ func award_coins(amount: int) -> void:
 		coin.delay = i * .045
 		coin.life = .54 + coin.delay
 		coin.from = origin
-	if audio_ref != null:
-		audio_ref.cue("coin", amount)
 
 func draw_play_layer() -> void:
 	if activity.is_empty():
@@ -980,7 +1006,7 @@ func receive(e: Dictionary, audio: Node) -> void:
 				spawn_sparks(at, Rules.GOLD, 8, true)
 				small_text(at - Vector2(0, 30), "好手感 ×%d" % (strength + 1), 1)
 		"fall":
-			drop_pitch = 0
+			drop_chimed = false
 			for i in range(e.balls.size()):
 				var ball: Dictionary = e.balls[i]
 				var p := Vector2(ball.x, ball.y)
@@ -1034,8 +1060,6 @@ func receive(e: Dictionary, audio: Node) -> void:
 			prize.tier = 1 if not maxed() else 0
 			prize.text = "奖励分 +%d" % (e.value * Rules.GOLD_CREDIT)
 			spawn_sparks(at, Rules.GOLD, 8, true)
-		"reward":
-			coin_origin = at
 		"power_ready":
 			banner = "炸弹泡泡就绪" if e.color == Rules.BOMB else "彩虹泡泡就绪"
 			notice_kind = "ready"
@@ -1064,8 +1088,7 @@ func receive(e: Dictionary, audio: Node) -> void:
 			for effect in effects:
 				if effect.life > 0.0 and effect.kind in ["text", "drop"]:
 					effect.life = 0.0
-			for coin in coins:
-				coin.life = 0.0
+			clear_coin_feedback()
 			preview = {}
 			preview_key = ""
 			var record: bool = int(activity.bubble.get("new_best", 0)) == int(e.value)
@@ -1074,7 +1097,8 @@ func receive(e: Dictionary, audio: Node) -> void:
 			banner_time = .63
 			if record:
 				spawn_sparks(Vector2(240, 170), Rules.GOLD, 10, true)
-	audio.cue(e.kind, e.value)
+	if e.kind not in ["combo", "reward"]:
+		audio.cue(e.kind, e.value)
 
 func maxed() -> bool:
 	return Rules.rank(activity.bubble.credit) >= Rules.COIN_GOALS.size()
@@ -1160,8 +1184,10 @@ func drop_lands(effect: Dictionary, audio: Node) -> void:
 	spawn_shards(at, effect.color, 3)
 	var ring := take_effect("ring", at, effect.color, .22, 1)
 	ring.tier = 1
-	audio.cue("drop_land", drop_pitch)
-	drop_pitch += 1
+	# Detached bubbles share one landing rustle, independent of their count.
+	if not drop_chimed and not reduced:
+		audio.cue("drop_land", 0)
+		drop_chimed = true
 
 func mark(canvas: CanvasItem, at: Vector2, color: int, radius: float, opacity: float = 1.0) -> void:
 	if color < Rules.BOMB and not symbols:
@@ -1537,7 +1563,7 @@ func draw_header(a: Dictionary) -> void:
 	var purse_text := "预计 %s 金币" % CoinFormat.format(roundi(shown_reward))
 	# While coins fly in, the purse itself reports the gain.
 	if coin_flight > 0.0 and coin_delta > 0:
-		purse_text = "获得 +%s" % CoinFormat.format(coin_delta)
+		purse_text = "预计 +%s" % CoinFormat.format(coin_delta)
 	var purse_size := fit(purse_text, px(11), HEADER_WIDTH - 20.0, 8)
 	var purse_width := width_of(purse_text, purse_size)
 	var icon_x := HEADER_CENTER - (purse_width + 16.0) * .5 + 6.0
