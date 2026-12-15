@@ -557,11 +557,25 @@ func refresh_fitting_controls(formal: Dictionary, owned: Array) -> void:
 			refresh())
 		btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		btn.custom_minimum_size = Vector2(36 if embedded else 50, 36)
-		btn.icon = app.cosmetic_visuals.item_texture(id)
-		btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		btn.expand_icon = true
-		btn.add_theme_constant_override("icon_max_width", 28)
 		btn.disabled = comparing
+		# JournalSecondary reserves text padding. Fit the art separately inside
+		# the raised face; the original button still owns input and tooltips.
+		var icon := TextureRect.new()
+		icon.name = "FittingIcon"
+		icon.texture = app.cosmetic_visuals.fitting_icon(id)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.focus_mode = Control.FOCUS_NONE
+		if comparing:
+			icon.self_modulate.a = 0.65
+		btn.add_child(icon)
+		icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		icon.offset_left = 5
+		icon.offset_right = -5
+		icon.offset_top = 4
+		icon.offset_bottom = -7
 		var reg_prefix := (str(item_data.get("region_name", "")) + " · ") if target == "scene_home" and not str(item_data.get("region_name", "")).is_empty() else ""
 		btn.tooltip_text = reg_prefix + (item_name if comparing else "移除「%s」" % item_name)
 		btn.accessibility_name = btn.tooltip_text

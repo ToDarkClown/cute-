@@ -2,6 +2,14 @@ extends RefCounted
 ## 游乐园大厅的编排配置：精选位、普通位、每个项目的主题色与封面裁切区。
 
 const Registry = preload("res://scripts/garden_guard/s5_arcade_registry.gd")
+const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
+# These skins are first used by the lobby draw callbacks, not its cover catalog.
+const FIRST_DRAW_SKINS := [
+	"lobby_bg", "lobby_sign", "lobby_garland", "lobby_garland_pin",
+	"lobby_frame_wood", "lobby_frame_wood_hover", "lobby_ticket",
+	"lobby_note", "lobby_note_rose", "lobby_note_wheat", "lobby_ribbon_s",
+	"lobby_awning_rose", "lobby_speech",
+]
 const PATH := "res://data/s7_arcade_lobby.json"
 
 static var _cache: Dictionary = {}
@@ -12,6 +20,14 @@ static func data() -> Dictionary:
 		var parsed: Variant = JSON.parse_string(text) if not text.is_empty() else null
 		_cache = parsed if parsed is Dictionary else {}
 	return _cache
+
+static func first_draw_texture_paths() -> Array[String]:
+	var paths: Array[String] = []
+	for id in FIRST_DRAW_SKINS:
+		var path: String = Journal.entry("scene/lobby/" + id).get("texture", "")
+		if not path.is_empty():
+			paths.append(path)
+	return paths
 
 static func featured() -> Array:
 	return data().get("featured", [])

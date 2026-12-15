@@ -43,7 +43,7 @@ func refresh() -> void:
 	current = cart.hp
 	maximum = cart.get("max_hp", 6)
 	var safe: bool = cart.arrived and current > 0
-	badge = "已送达" if safe else "%d / %d" % [current, maximum]
+	badge = "已送达" if safe else "耐久 %d / %d" % [current, maximum]
 	status = MechanicsUI.escort_status(battle)
 	detail = MechanicsUI.escort_destination(battle) if config.has("escort") else "目标 · 保护运菜车直至清场"
 	if safe and not config.has("escort"):
@@ -53,13 +53,15 @@ func refresh() -> void:
 	warning = str(ambush.get("text", ""))
 	if not safe and current > 0 and current * 3 <= maximum:
 		warning = "生命危急" if warning.is_empty() else "生命危急 · " + warning
-	tone = DANGER if not safe and current * 3 <= maximum else GREEN
+	tone = GREEN
+	if not safe and current * 2 <= maximum:
+		tone = DANGER if current * 3 <= maximum else Color("985719")
 	var next := [title, status, detail, warning, badge, current, maximum, tone, urgent, large]
 	if signature == next:
 		return
 	signature = next
 	size = Vector2(314 + pad * 3, 83 + pad)
-	accessibility_name = "%s，%s，%s，生命 %d/%d" % [title, status, detail, current, maximum]
+	accessibility_name = "%s，%s，%s，耐久 %d/%d" % [title, status, detail, current, maximum]
 	if not warning.is_empty():
 		accessibility_name += "，" + warning
 	queue_redraw()

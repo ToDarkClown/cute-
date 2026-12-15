@@ -28,7 +28,7 @@ var skip_hint: Label
 var caption_at := Vector2.ZERO
 var bloom: GradientTexture2D
 
-func play(victory: bool, detail: String, arena: Rect2, points: PackedVector2Array, survivors: PackedVector2Array, reduced: bool, large: bool, evidence := "") -> void:
+func play(victory: bool, detail: String, arena: Rect2, points: PackedVector2Array, survivors: PackedVector2Array, reduced: bool, large: bool, evidence := "", tips := PackedStringArray()) -> void:
 	started_usec = Time.get_ticks_usec()
 	opening_frame = Engine.get_process_frames()
 	won = victory
@@ -75,9 +75,49 @@ func play(victory: bool, detail: String, arena: Rect2, points: PackedVector2Arra
 	if explain:
 		var fact := _caption(heading, evidence, Rect2(-370,55,740,32), 20 if large else 18, Color("fff4da"), ink, 5)
 		fact.name = "FailureEvidence"
+	if not won and not tips.is_empty():
+		_add_tips(tips, large, 87.0 if explain else 52.0)
 	skip_hint = _caption(self, "点击或按空格查看结算", Rect2(center.x-165, field.end.y-38,330,26), 17 if large else 15, Color("fff9e9"), Color("493829"), 5)
 	skip_hint.name = "Skip"
 	_update_lettering()
+
+# A non-interactive note in field coordinates. Measure the live font so
+# large text and longer specialty names stay clear of the skip prompt.
+func _add_tips(tips: PackedStringArray, large: bool, below: float) -> void:
+	var card := Panel.new()
+	card.name = "FailureTips"
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	heading.add_child(card)
+	var paper := StyleBoxFlat.new()
+	paper.bg_color = Color("392c2bec")
+	paper.set_corner_radius_all(15)
+	paper.set_border_width_all(1)
+	paper.border_color = Color("e1ba8b9c")
+	paper.shadow_size = 4
+	paper.shadow_color = Color(0.10,0.05,0.04,0.18)
+	card.add_theme_stylebox_override("panel", paper)
+	var width := 0.0
+	var y := 11.0
+	for i in tips.size():
+		var accent := i == 2
+		var ink := Color("ffe2a0") if accent else Color("fff5e3")
+		var line := _caption(card, tips[i], Rect2(35,y,1,1), 21 if large else 19, ink, Color("412929"), 0)
+		line.name = "Tip%d" % i
+		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		line.add_theme_constant_override("shadow_offset_y", 1)
+		line.size = line.get_combined_minimum_size().ceil()
+		width = maxf(width, line.size.x)
+		var leaf := ColorRect.new()
+		leaf.color = GOLD if accent else MINT
+		leaf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		leaf.size = Vector2(7,7)
+		leaf.position = Vector2(21,roundf(y + line.size.y*.5) - 5)
+		leaf.rotation = PI*.25
+		card.add_child(leaf)
+		y += line.size.y + 5
+	card.size = Vector2(width+55, y+6)
+	card.position = Vector2(-roundf(card.size.x*.5), below+13)
+	caption_at.y = minf(caption_at.y, field.end.y - 58 - card.position.y - card.size.y)
 
 func _caption(host: Control, text: String, bounds: Rect2, points: int, tint: Color, ink: Color, outline: int) -> Label:
 	var label := Label.new()

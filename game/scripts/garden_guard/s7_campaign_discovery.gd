@@ -17,7 +17,7 @@ static func public_note(note: String) -> String:
 	for marker in ["样板", "评审", "规划", "S7", "G", "调试", "测试"]:
 		if marker in note:
 			return ""
-	return note
+	return Mechanics.player_briefing(note)
 
 static func quote(model: Object, gate: String) -> Dictionary:
 	if gate not in model.campaign.positions or gate in model.campaign.sample_entries:

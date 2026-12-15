@@ -11,6 +11,11 @@ func run() -> void:
 	var count := args[3].to_int()
 	var results := []
 	var m := Model.new()
+	var stages: Array = ["G001", "G002", "G003", "G004", "G005", "G006", "G007"]
+	for gate in m.campaign.progression.recruit_after.values():
+		if gate not in stages:
+			stages.append(gate)
+	stages.sort()
 	for entry in manifest.levels.slice(start, start + count):
 		var path := folder.path_join(entry.path)
 		var level := Model.Campaign.read_json(path)
@@ -25,7 +30,7 @@ func run() -> void:
 			m.campaign.cached_levels[id] = level
 			m.trial_level = id
 			m.state = m.fresh()
-			for stage in ["G001", "G002", "G003", "G004", "G005", "G006", "G007", "G008", "G012", "G018", "G025", "G035"]:
+			for stage in stages:
 				if stage.trim_prefix("G").to_int() < id.trim_prefix("G").to_int():
 					m.state.profile.cleared.append(stage)
 					m.unlock_clear(stage)

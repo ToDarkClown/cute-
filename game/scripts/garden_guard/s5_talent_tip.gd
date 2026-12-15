@@ -152,7 +152,7 @@ func show_talent(id: String, heading: String, offer: Dictionary, wallet: int, pi
 		# A single-rank talent is already shown in full in the comparison.
 		effect.text = offer.next.text
 		change_row.visible = offer.maximum > 1 and (offer.active or (not item.legacy and effect.text != future.text))
-		set_requirement(gate, "通关" + gate_label(offer.gate) if not offer.gate.is_empty() else "", offer.gate_open)
+		set_requirement(gate, "原有资格" if offer.inherited else "通关" + gate_label(offer.gate) if not offer.gate.is_empty() else "", offer.gate_open)
 		var parent_text := ""
 		if not item.parent.is_empty() and (pinned or not offer.active or not offer.has_parent):
 			parent_text = "前置「%s」" % Growth.items()[item.parent].name
@@ -186,6 +186,8 @@ func show_levels(id: String, unit: String, offer: Dictionary) -> void:
 			var step := Growth.level(id, rank)
 			cells = ["%d %s" % [rank, unit], gate_label(step.gate) if not step.gate.is_empty() else "不限",
 					Growth.Economy.format(step.cost), unlocked_text(id, rank).replace("\n", "，") if aggregate else step.text]
+			if Growth.carried(model.state.profile, id, rank) and step.gate not in model.state.profile.cleared:
+				cells[1] = "原有资格"
 			color = MET if rank <= offer.rank else Color("513c2a") if rank == offer.rank + 1 else INK_MUTED
 		for column in cells.size():
 			var cell := ranks[rank * ladder.columns + column]

@@ -271,11 +271,18 @@ func _promises(body: VBoxContainer, nodes: Array) -> void:
 		var title := "章末奖励" if item.kind == "chapter_reward" else str(item.title)
 		var distance := _distance(node)
 		var extra := "  +%d" % (node.items.size() - 1) if node.items.size() > 1 else ""
-		var heading := _caption(info, level + " · " + title + extra, 16 if first else 15, Kit.INK, true)
+		var heading_text := level + " · " + title + extra
+		var subtitle := distance
+		# A full name + specialty + stars overflows the two narrower goal cards.
+		# Keep the gate and the partner together; put the tier by the distance.
+		if item.kind == "partner" and not item.levels.is_empty():
+			heading_text = level + " · " + title.get_slice("专精", 0) + extra
+			subtitle = "%d 星专精 · %s" % [item.levels[0].level, distance]
+		var heading := _caption(info, heading_text, 16 if first else 15, Kit.INK, true)
 		heading.name = "CampaignGoalTitle"
 		heading.clip_text = true
 		heading.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		_caption(info, distance, 14, Color("3b6933") if first else Kit.INK_SOFT, first).name = "CampaignGoalDistance"
+		_caption(info, subtitle, 14, Color("3b6933") if first else Kit.INK_SOFT, first).name = "CampaignGoalDistance"
 		card.tooltip_text = "%s · %s%s\n%s · %s" % [level, title, extra, distance, item.timing]
 		card.accessibility_name = card.tooltip_text + "，查看同关内容"
 		card.pressed.connect(_details.bind(node.gate))

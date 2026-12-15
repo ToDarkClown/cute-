@@ -49,6 +49,31 @@ func check_guard_replacement() -> void:
 	check(not m.place("bigmouth", 0) and b.food == cost, "仍然禁止在存活守卫的守位重复部署")
 	check(store.save(m.state) and store.load_state() is Dictionary, "补部署后的战斗可保存并读回 " + store.error)
 
+func check_mixed_checkpoint(mixed: Dictionary, old_battle: Dictionary, old_wallet: int) -> void:
+	# Negative control: the checkpoint is intact, but its permissions belong to
+	# a newer generation of the battle. Drop only that boundary on load.
+	var store := Store.new()
+	store.folder = "user://test_garden_guard_s7_mixed_checkpoint"
+	check(store.save(mixed), "混代检查点样本可写 " + store.error)
+	var disk: Variant = store.read_file(store.folder + "/save.json")
+	if not disk is Dictionary or not disk.battle.has("wave_checkpoint"):
+		check(false, "混代样本写入后仍含检查点")
+		return
+	var model := Model.new()
+	var cp: Dictionary = disk.battle.wave_checkpoint
+	check(cp.checksum == model.WaveCheckpoint.signature(model, cp.payload)
+		and cp.payload.has("campaign_recruits") and cp.payload.has("campaign_systems")
+		and not disk.battle.has("campaign_recruits") and not disk.battle.has("campaign_systems"),
+		"混代检查点校验和完整，但与旧战斗权限不一致")
+	var migrated: Variant = store.load_state()
+	check(migrated is Dictionary and not migrated.battle.has("wave_checkpoint")
+		and migrated.battle == model.normalize(old_battle) and migrated.profile.coins == old_wallet,
+		"混代存档只剥离失配检查点，完整保留旧战斗和金币")
+	if migrated is Dictionary:
+		model.state = migrated
+		check(model.restart_campaign() and model.state.battle.route.paths.size() == 2
+			and model.state.profile.coins == old_wallet, "混代存档仍可按旧双路线整关重开")
+
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.is_empty() or "--test-user" not in args:
@@ -72,6 +97,7 @@ func run() -> void:
 	check(b.route.paths.size() == 1 and m.wave_queue() == catalog.level("G001").waves[0].spawns, "新版使用逐条相同的编队")
 	check(m.can_recruit("bigmouth") and m.can_recruit("healer") and not m.can_recruit("longneck"), "初始只开放两个战斗守卫")
 	check(not m.tool_open("whistle_focus") and not m.facilities_open(), "首关工具及设施门槛")
+	var before_deploy: Dictionary = b.duplicate(true)
 	check(m.place("bigmouth", 0) and m.start_wave(), "实际部署并开波")
 	for i in range(81): m.tick()
 	var store := Store.new()
@@ -80,6 +106,15 @@ func run() -> void:
 	var restored = store.load_state()
 	check(restored is Dictionary and restored.battle == m.normalize(m.state.battle), "读档保留进行中战斗")
 	if restored is Dictionary:
+		# Positive control: a valid boundary survives disk and restores the
+		# original mission, not merely another start of the same level.
+		var resumed := Model.new()
+		resumed.state = restored.duplicate(true)
+		resumed.state.battle.hp = 0
+		resumed.tick()
+		check(resumed.retry_wave_number() == 1 and resumed.retry_wave(), "合法检查点读档后失守可重打首波")
+		check(resumed.state.battle == m.normalize(before_deploy) and resumed.state.profile.coins == restored.profile.coins,
+			"合法检查点精确回到首次部署前且不改金币")
 		m.state = restored
 		check(m.start_mission(false, "G001", "", false, true) and m.state.battle.route.paths.size() == 1, "重试单路版本")
 	var previous := Model.new()
@@ -91,8 +126,13 @@ func run() -> void:
 	previous.state.battle.erase("campaign_recruits")
 	previous.state.battle.erase("campaign_systems")
 	previous.state.profile.unlocked.append("longneck")
+	# The old format predates wave checkpoints. Keep the intentionally
+	# inconsistent transitional fixture separate from this genuine legacy one.
+	var mixed: Dictionary = previous.state.duplicate(true)
+	previous.state.battle.erase("wave_checkpoint")
 	var old_wallet: int = previous.state.profile.coins
 	var old_battle: Dictionary = previous.state.battle.duplicate(true)
+	check_mixed_checkpoint(mixed, old_battle, old_wallet)
 	var legacy_store := Store.new()
 	legacy_store.folder = "user://test_garden_guard_s7_legacy"
 	check(legacy_store.save(previous.state), "合法旧档可写 " + legacy_store.error)
@@ -114,7 +154,7 @@ func run() -> void:
 	for id in fresh.campaign.ids().slice(1, 35):
 		fresh.state.profile.cleared.append(id)
 		fresh.unlock_clear(id)
-	check(fresh.state.profile.campaign_recruits.size() == 8, "G035 首通开放全部守卫")
+	check(fresh.state.profile.campaign_recruits == ["bigmouth","healer","longneck","fog","mushroom"], "G035 有五位守卫，鸡、猫、铃铛依次在后续章节招募")
 	check(fresh.start_mission(false, "G001"), "推进后可从目录重新进入首关")
 	check(fresh.facilities_open() and fresh.equip_facility(0, "root_trap"), "一条路线可装备正式路线设施")
 	check(not fresh.equip_facility(1, "root_trap"), "第二个槽不存在")

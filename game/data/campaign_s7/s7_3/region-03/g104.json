@@ -4,7 +4,7 @@
   "map": "M01",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -267,12 +267,14 @@
           "at_tick": 117
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 117
+          "at_tick": 117,
+          "throw_damage": 12,
+          "throw_armor": 8
         }
       ],
-      "resolved_threat": 15.4
+      "resolved_threat": 16.4
     },
     {
       "wave": 3,
@@ -423,7 +425,7 @@
   "formation_revision": 1,
   "threat_budget": [
     7.2,
-    15.4,
+    16.4,
     17.8,
     23.1
   ]

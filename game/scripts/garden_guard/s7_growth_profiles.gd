@@ -60,7 +60,8 @@ static func install(model: RefCounted, id: String, future_after: int = 0, omit: 
 		for key in model.Growth.items():
 			if not key in sequence and (model.Growth.items()[key].kind == "talents" or id == "G"):
 				sequence.append(key)
-	if future_after > 100 and id != "G" and not "partners" in omit:
+	if id != "G" and not "partners" in omit and model.Growth.config().partners.keys().any(
+			func(key): return model.growth_offer(key).get("gate_open", false)):
 		var partner_cap := floori(budget * (.26 if future_after < 150 else .35))
 		var partners: Array = PARTNER_PRIORITIES[plan.style].duplicate()
 		if id in ["D", "E"]:

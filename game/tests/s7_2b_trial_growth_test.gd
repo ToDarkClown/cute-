@@ -38,7 +38,7 @@ func run() -> void:
 	root.add_child(app)
 	await frames(10)
 	trial = app.model
-	var settings := {"growth":"A", "progress_after":99, "starting_coins":400000,
+	var settings := {"growth":"A", "progress_after":89, "starting_coins":400000,
 		"partner_stars":0, "talent_ranks":{}}
 	check(trial.start_campaign_preview("G099", false, false, "A", settings), "按工作台配置进入正式 G099")
 	check(trial.state.battle.get("growth_ranks", {}).is_empty() and trial.state.profile.tree.is_empty(),
@@ -61,7 +61,7 @@ func run() -> void:
 
 	var purchase_ranks := []
 	for rank in range(1, 4):
-		var gate: int = [100, 150, 250][rank - 1]
+		var gate: int = [90, 160, 265][rank - 1]
 		trial.preview_growth_after = gate - 1
 		check(not trial.growth_offer("spec_mushroom").ready, "%d 星在 G%d 前显示锁定" % [rank, gate])
 		trial.preview_growth_after = gate

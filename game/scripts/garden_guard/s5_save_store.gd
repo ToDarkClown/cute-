@@ -183,7 +183,7 @@ func valid_serial(value: Variant) -> bool:
 			return reject("小院托管配置无效")
 	for section in ["profile","camp","settings"]:
 		for key in defaults[section]:
-			if key in ["economy_version", "economy", "production_plots", "campaign_recruits", "growth_ranks", "growth_seen", "growth_notices"]:continue
+			if key in ["economy_version", "economy", "production_plots", "campaign_recruits", "growth_ranks", "growth_seen", "growth_notices", "guardian_gate_carry_v1"]:continue
 			if not s[section].has(key):return reject("缺少字段"+section+"/"+key)
 	if not p.last_coin_mission is String or (not p.last_coin_mission.is_empty() and not p.last_coin_mission in p.settled):return reject("金币结算记录无效")
 	var growth := Model5.Growth
@@ -239,6 +239,7 @@ func valid_serial(value: Variant) -> bool:
 	if not unique(p.unlocked,ids(model.data.guardians)) or not unique(p.tools,ids(model.s5.tools)):return reject("未知伙伴或工具")
 	if p.has("campaign_recruits") and not unique(p.campaign_recruits, p.unlocked):
 		return reject("主线招募进度无效")
+	if not growth.valid_carry(p):return reject("守卫培养资格无效")
 	if p.has("campaign_legacy_systems"):
 		var prior = p.campaign_legacy_systems
 		if not prior is Dictionary or not prior.get("third_plot") is bool or not unique(prior.get("tools"), p.tools) or not unique(prior.get("crops"), p.crops):
@@ -605,7 +606,8 @@ func load_serial() -> Variant:
 func persist_migration(state: Dictionary) -> bool:
 	var notice: String = error
 	var disk: Variant = read_file(folder+"/save.json")
-	if disk is Dictionary and valid(disk) and disk.profile.has("economy_version") and disk.profile.has("campaign_recruits"):
+	if disk is Dictionary and valid(disk) and disk.profile.has("economy_version") and disk.profile.has("campaign_recruits") \
+			and disk.profile.has("guardian_gate_carry_v1"):
 		error = notice
 		return true
 	if not save(state):

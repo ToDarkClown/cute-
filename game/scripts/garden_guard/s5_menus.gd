@@ -1,4 +1,5 @@
 extends "res://scripts/garden_guard/s4_menus.gd"
+const PartnerStars := preload("res://scripts/garden_guard/s7_partner_stars.gd")
 const TalentTree=preload("res://scripts/garden_guard/s5_talent_tree.gd")
 const MechanismUI = preload("res://scripts/garden_guard/s7_2_battle_ui.gd")
 const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
@@ -597,6 +598,7 @@ func guardian(g: Dictionary) -> void:
 	var phase := "准备期" if editable else "战斗中 · 仅可查看" if b.phase == "battle" else "本波已结束"
 	var body := page("守卫属性", false, true, 620)
 	var card := info_card(body, m.definition(g.actor).name, "守位 %d · %s" % [g.pad + 1, phase], app.art.portrait(g.actor), FEATURE_TINT)
+	PartnerStars.new().add_detail(card, m, g.actor, true, 16 if m.state.settings.large_text else 14)
 	var metrics := card_grid(card, 4, true)
 	var calm_bell: bool = g.actor == "bell" and b.get("form", "") == "bell_calm"
 	var interval: int = m.effective_interval(g)

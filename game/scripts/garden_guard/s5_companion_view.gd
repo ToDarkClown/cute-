@@ -308,6 +308,9 @@ func add_arcade_toolbar(parent: Control, right: float, top: float, height: float
 	row.name = "ArcadeToolbar"
 	row.z_index = 35
 	row.position = Vector2(right - (36.0 * items.size() + 6.0 * (items.size() - 1)), top)
+	if audio_kind == "play_pack":
+		# 卡包工具条右侧还有独立退出键；左对齐面板，避开顶部结算票据。
+		volume_panel.position.x = row.position.x
 	row.add_theme_constant_override("separation", 6)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(row)

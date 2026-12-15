@@ -90,7 +90,7 @@ func layout(scale: float, large: bool) -> void:
 		check(button.disabled and peek != null and not peek.disabled and peek.is_visible_in_tree(), "separate visible preview: " + actor)
 		if peek != null:
 			check(button.get_global_rect().encloses(peek.get_global_rect()) and peek.focus_mode == Control.FOCUS_ALL, "preview hitbox stays inside locked card: " + actor)
-			check(peek.get_meta("next_guard") == (actor == "fog"), "only the next guardian is highlighted: " + actor)
+			check(peek.get_meta("next_guard") == (actor == "longneck"), "only the next guardian is highlighted: " + actor)
 		var cost: Label = button.get_node("RecruitCost")
 		check(cost.get_theme_font("font").get_string_size(cost.text, HORIZONTAL_ALIGNMENT_LEFT, -1, cost.get_theme_font_size("font_size")).x <= cost.size.x, "gate fits: " + actor)
 		check(not "G0" in button.tooltip_text and "通关第" in cost.text, "player-facing unlock text: " + actor)
@@ -98,27 +98,29 @@ func layout(scale: float, large: bool) -> void:
 func preview() -> void:
 	var view: Control = app.main_view
 	var m: RefCounted = app.model
-	var fog: Button = card("fog").get_node("GuardPreview_fog")
-	var near: TextureRect = card("fog").get_node("PortraitFrame/Portrait")
+	var longneck: Button = card("longneck").get_node("GuardPreview_longneck")
+	var near: TextureRect = card("longneck").get_node("PortraitFrame/Portrait")
 	var far: TextureRect = card("claude").get_node("PortraitFrame/Portrait")
-	check(near.texture != null and near.modulate.r > far.modulate.r and view.recruit_glyphs.fog.kind == "lock", "gray-color portrait and lock")
+	check(near.texture != null and near.modulate.r > far.modulate.r and view.recruit_glyphs.longneck.kind == "lock", "gray-color portrait and lock")
 	var battle: Dictionary = m.state.battle.duplicate(true)
 	var wallet: int = m.state.profile.coins
 	var reports: Array = m.state.profile.reports.duplicate(true)
 	await click(card("bigmouth"))
 	check(view.selected == "bigmouth", "carry one open recruit")
-	await click(fog)
+	await click(longneck)
 	check(app.modal_open and app.modal.find_child("GuardPreviewPage", true, false) != null, "mouse opens upcoming guardian")
 	if not app.modal_open:
 		return
 	var gate: Label = app.modal.find_child("GuardPreviewCondition", true, false)
 	var effect: Label = app.modal.find_child("GuardPreviewEffect", true, false)
-	check(gate != null and "第 4 关" in gate.text and "再通关 4 关" in gate.text, "real remaining distance and gate")
-	check(effect != null and "减速" in effect.text, "real combat effect")
+	check(gate != null and "第 5 关" in gate.text and "再通关 5 关" in gate.text, "real remaining distance and gate")
+	check(effect != null and "4" in effect.text, "real combat effect")
+	var hint: Label = app.modal.find_child("SpecialtyHint", true, false)
+	check(hint != null and "定心" in hint.text and "第 100 关" in hint.text, "locked guard has future specialty and gate")
 	check(not view.recruit_preview.visible and view.selected == "bigmouth", "preview hides cursor art without dropping the recruit")
-	await shot("g001-fog-preview")
+	await shot("g001-longneck-preview")
 	await key(KEY_ESCAPE)
-	check(not app.modal_open and fog.has_focus() and view.selected == "bigmouth", "Escape returns to the same preview and carried guardian")
+	check(not app.modal_open and longneck.has_focus() and view.selected == "bigmouth", "Escape returns to the same preview and carried guardian")
 	await key(KEY_ENTER)
 	check(app.modal_open, "Enter reopens the focused preview")
 	if app.modal_open:
@@ -131,35 +133,36 @@ func preview() -> void:
 	await click_at(view.MAP_ORIGIN + m.pad_position(0))
 	var placed: int = view.selected_guard_id
 	check(placed >= 0, "select a deployed guardian")
-	await click(fog)
+	await click(longneck)
 	await key(KEY_ESCAPE)
 	check(view.selected_guard_id == placed and placed >= 0, "preview also preserves deployed guardian selection")
 
 func snapshot() -> void:
 	var m: RefCounted = app.model
 	var view: Control = app.main_view
-	for id in m.campaign.ordered_ids.slice(0, 4):
+	for id in m.campaign.ordered_ids.slice(0, 5):
 		m.state.profile.cleared.append(id)
 		m.unlock_clear(id)
 	view.refresh()
 	await frames()
-	check(not m.can_recruit("fog") and "fog" in m.state.profile.campaign_recruits and card("fog").disabled, "old deployment keeps its permissions")
-	check(card("fog").get_node("RecruitCost").text == "下次出征可用" and "下次出征可用" in card("fog").tooltip_text, "old deployment explains when the unlock takes effect")
-	check(card("mushroom").get_node("GuardPreview_mushroom").get_meta("next_guard"), "next guardian advances after the profile changes")
+	check(not m.can_recruit("longneck") and "longneck" in m.state.profile.campaign_recruits and card("longneck").disabled, "old deployment keeps its permissions")
+	check(m.guard_unlock_hint("longneck") == "下次出征可用" and m.guard_unlock_hint("bell") == "通关第 80 关后解锁", "codex uses active permissions and correct next clear")
+	check(card("longneck").get_node("RecruitCost").text == "下次出征可用" and "下次出征可用" in card("longneck").tooltip_text, "old deployment explains when the unlock takes effect")
+	check(card("fog").get_node("GuardPreview_fog").get_meta("next_guard"), "next guardian advances after the profile changes")
 	var old: Dictionary = m.state.battle.duplicate(true)
-	await click(card("fog").get_node("GuardPreview_fog"))
+	await click(card("longneck").get_node("GuardPreview_longneck"))
 	if app.modal_open:
 		var gate: Label = app.modal.find_child("GuardPreviewCondition", true, false)
 		check(gate != null and gate.text == "下次出征可用", "preview does not claim an old deployment can recruit")
 		await key(KEY_ESCAPE)
-	check(not view.select_recruit("fog") and old == m.state.battle, "the preview cannot bypass a snapshot lock")
-	app.new_mission(false, "G005")
+	check(not view.select_recruit("longneck") and old == m.state.battle, "the preview cannot bypass a snapshot lock")
+	app.new_mission(false, "G006")
 	await frames()
-	check(m.state.battle.level == "G005" and m.can_recruit("fog") and not card("fog").disabled, "newly deployed roster reads the real profile")
-	check("粮" in card("fog").get_node("RecruitCost").text, "newly recruited partner has an actual food cost")
+	check(m.state.battle.level == "G006" and m.can_recruit("longneck") and not card("longneck").disabled, "newly deployed roster reads the real profile")
+	check("粮" in card("longneck").get_node("RecruitCost").text, "newly recruited partner has an actual food cost")
 	var food: int = m.state.battle.food
-	await click(card("fog"))
-	check(view.selected == "fog" and food == m.state.battle.food and not app.modal_open, "open recruit selects normally without a premature cost")
+	await click(card("longneck"))
+	check(view.selected == "longneck" and food == m.state.battle.food and not app.modal_open, "open recruit selects normally without a premature cost")
 
 func battle_info() -> void:
 	var m: RefCounted = app.model
@@ -187,7 +190,7 @@ func battle_info() -> void:
 	check(not app.modal_open and info.has_focus() and app.paused and app.speed == speed and m.state.battle == b and history == m.state.profile.reports, "A06: preserve pause, focus, speed, phase and archive")
 	var sidebar := view.find_child("BattleSidebar", true, false) as VBoxContainer
 	check(sidebar.size.x <= 266 and sidebar.size.y <= 540, "active large-text sidebar stays aligned: %s" % sidebar.size)
-	await shot("g005-paused-large")
+	await shot("g006-paused-large")
 
 func order_intro() -> void:
 	var m: RefCounted = app.model
@@ -209,9 +212,72 @@ func order_intro() -> void:
 	check(farm.get_global_rect().encloses(note.get_global_rect()), "intro copy fits inside the farm")
 	await shot("g035-order-large")
 
+func specialty_cards() -> void:
+	var m: RefCounted = app.model
+	check(m.start_campaign_preview("G121"), "natural profile after stage 120")
+	m.state.settings.large_text = true
+	m.state.settings.tutorial = false
+	app.refresh_text_size()
+	app.clear_notice()
+	await frames(6)
+	var bell := card("bell")
+	check(not bell.disabled and "第 150 关" in bell.tooltip_text and "天赋树" in bell.tooltip_text, "0-star bell shows next exact threshold")
+	check("还差" in card("bigmouth").tooltip_text, "affordable stage, not enough coins")
+	await shot("g121-recruits")
+	check(m.start_campaign_preview("G291"), "all three star milestones cleared")
+	m.state.settings.tutorial = false
+	m.state.settings.large_text = true
+	m.add_coins(300000)
+	app.refresh_text_size()
+	await frames(6)
+	var before: Dictionary = m.state.battle.duplicate(true)
+	var rows := {"bigmouth":3, "healer":2, "fog":1, "bell":1}
+	for actor in rows:
+		for rank in range(1, rows[actor]+1):
+			check(m.buy_growth("spec_" + actor, rank), "buy through account " + actor + str(rank))
+	app.main_view.refresh()
+	await frames(4)
+	check(m.state.battle == before, "profile star purchases do not change battle or checkpoint")
+	var pending = card("bigmouth").get_node("SpecialtyStars")
+	check(pending.filled == 0 and pending.pending == 3 and "本局 0 星，下次出征 3 星" in card("bigmouth").tooltip_text, "pending stars explicitly explained")
+	app.new_mission(false,"G291")
+	app.clear_notice()
+	app.dismiss_resource_floats()
+	await frames(7)
+	for actor in m.guardian_ids_by_food():
+		var button := card(actor)
+		var badge = button.get_node("SpecialtyStars")
+		check(badge.visible and badge.filled == rows.get(actor,0) and badge.pending == 0, "actual active tier on " + actor)
+		check(button.get_global_rect().encloses(badge.get_global_rect()) and not badge.get_global_rect().intersects(button.get_node("PortraitFrame").get_global_rect()), "star strip fits " + actor)
+		check(badge.mouse_filter == Control.MOUSE_FILTER_IGNORE, "star strip has no hit target")
+	check("已满星" in card("bigmouth").tooltip_text and "可在天赋树升至 2 星" in card("bell").tooltip_text, "max and upgrade hints")
+	await shot("g291-stars")
+	await click_at(card("bigmouth").get_node("SpecialtyStars").get_global_rect().get_center())
+	check(app.main_view.selected == "bigmouth", "star strip passes click through to recruit")
+	app.main_view.cancel_drag()
+	if m.place("bigmouth", 0):
+		app.s4_menu.guardian(m.state.battle.guardians[0])
+		await frames()
+		var row: Control = app.modal.find_child("PartnerSpecialty_bigmouth", true, false)
+		check(row != null and "已满星" in row.get_node("SpecialtyHint").text, "deployed guardian has specialty label")
+		await shot("guardian-stars")
+		app.close_modal()
+	else:
+		check(false, "place a guardian")
+
 func garden_codex() -> void:
 	app.switch_mode("garden")
 	await frames()
+	app.open_manage_center("companions")
+	await frames(9)
+	for actor in app.model.guardian_ids_by_food():
+		var strip: Control = app.manage_center.content.find_child("PartnerSpecialty_" + actor,true,false)
+		check(strip != null and strip.get_node("SpecialtyStars").filled == app.model.Growth.rank(app.model.state.profile, "spec_" + actor), "garden shows account stars " + actor)
+		var hint: Label = strip.get_node("SpecialtyHint")
+		check(hint.get_line_count() == 2 and not hint.text.is_empty(), "garden title and action fit two lines " + actor)
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		check(app.manage_window.get_texture().get_image().save_png(output.get_base_dir().path_join("garden-stars.png")) == OK,"native garden roster capture")
 	app.open_manage_center("codex")
 	await frames()
 	var reference: Button
@@ -269,6 +335,7 @@ func run() -> void:
 	await snapshot()
 	await battle_info()
 	await order_intro()
+	await specialty_cards()
 	await garden_codex()
 	var report := FileAccess.open(output, FileAccess.WRITE)
 	report.store_string(JSON.stringify({"assertions":checks.size(),"checks":checks,"failures":failures,"sizes":sizes}, "\t"))

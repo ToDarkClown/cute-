@@ -125,7 +125,7 @@ func summary(id: String, growth: String, policy: String, variant: String) -> Dic
 func production_splash(rank: int) -> void:
 	var model := Model.new()
 	profile_for(model, "G100")
-	model.preview_growth_after = 250
+	model.preview_growth_after = 265
 	model.add_coins(150000)
 	var wallet: int = model.state.profile.coins
 	for tier in range(1, rank + 1):

@@ -1,0 +1,359 @@
+{
+  "id": "G206",
+  "name": "206 · 山口接力 · 护筐",
+  "map": "M02",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "dual",
+  "region_id": "region-05",
+  "chapter": 21,
+  "chapter_id": "chapter-21",
+  "chapter_name": "山口接力",
+  "map_template": "s7m06",
+  "difficulty": "easy",
+  "strategy_hint": "分开保护两筐，按受损一侧调配守卫。",
+  "initial_food": 16,
+  "team_cap": 9,
+  "granary_hp": 10,
+  "hp_multiplier": 1.19,
+  "unlock_after": "G205",
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "enabled_terrain": [
+    "fertile",
+    "highground",
+    "wetland"
+  ],
+  "route_pool": [
+    "G206_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        5,
+        0
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "fertile_plot": 1,
+    "highground_pad": 3,
+    "id": "G206_map",
+    "name": "山口接力 · 护筐",
+    "pad_cells": [
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              14,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              14,
+              5
+            ]
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              14,
+              2
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        10,
+        1
+      ]
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "侦察前队",
+      "formation": "patrol",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 39
+        }
+      ],
+      "resolved_threat": 6.2
+    },
+    {
+      "wave": 2,
+      "name": "快速冲线",
+      "formation": "rush",
+      "spawns": [
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 28
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 28
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 28
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 56
+        }
+      ],
+      "resolved_threat": 10.1
+    },
+    {
+      "wave": 3,
+      "name": "错时分路",
+      "formation": "offset",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 2,
+          "at_tick": 9
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 18
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 48
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 0,
+          "at_tick": 57
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 78
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 87
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 96
+        }
+      ],
+      "resolved_threat": 14.6
+    }
+  ],
+  "mechanics": {
+    "version": 1,
+    "briefing": "分开保护两筐，按受损一侧调配守卫。",
+    "rules": [],
+    "dual": {
+      "names": [
+        "上方粮筐",
+        "下方粮筐"
+      ],
+      "pressure": [
+        "上方粮筐压力较高",
+        "上方粮筐压力较高",
+        "上方粮筐压力较高"
+      ]
+    }
+  },
+  "economy": {
+    "first": 5200,
+    "replay": 1265,
+    "chapter_end": 0
+  },
+  "note": "分开保护两筐，按受损一侧调配守卫。",
+  "allow_gate_switch": false,
+  "elite_offer": false,
+  "seedling_objective": true,
+  "formation_revision": 1,
+  "threat_budget": [
+    6.2,
+    10.1,
+    14.6
+  ]
+}

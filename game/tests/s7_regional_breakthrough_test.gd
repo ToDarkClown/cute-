@@ -256,6 +256,12 @@ func run() -> void:
 		return
 	for id in MODES.keys()+TRIALS:
 		var m:=setup(id)
+		var tips := {"G100":"长颈哨兵", "G156":"冲锋预警", "G266":"召唤预警"}
+		if tips.has(id):
+			var note: String = m.level().mechanics.briefing
+			var visible := Objectives.Mechanics.player_briefing(note)
+			check(tips[id] in visible and "复核" not in visible, id+" actionable boss hint")
+			check(visible == preload("res://scripts/garden_guard/s7_campaign_discovery.gd").public_note(note), id+" preview matches deployment")
 		if m.state.battle.guardians.size()<2: continue
 		clock_case(m,id)
 		if id not in NEW: continue

@@ -704,7 +704,15 @@ func check_companion_exit(mode: String) -> void:
 		return
 	var opening: Control = app.card_opening
 	check(is_instance_valid(opening) and app.current_window() == root and app.model.state.mode == mode, "小窗开包仍保留模式 " + mode)
-	check(root.position == origin, "开包台沿用打开它的小窗位置 " + mode)
+	# The main window includes a native frame. Preserve the requested origin
+	# on each axis unless its outer bounds would leave the work area.
+	var outer := Rect2i(DisplayServer.window_get_position_with_decorations(root.get_window_id()),
+		DisplayServer.window_get_size_with_decorations(root.get_window_id()))
+	var desired := origin - (root.position - outer.position)
+	var nearest := desired.clamp(area.position, (area.end - outer.size).max(area.position))
+	check(outer.position == nearest, "开包台就近显示 %s：请求 %s，预期 %s，实际 %s" % [mode, origin, nearest, outer])
+	if outer.size.x <= area.size.x and outer.size.y <= area.size.y:
+		check(area.encloses(outer), "开包台含窗口边框完整可见 " + mode)
 	check(await wait_for_state(opening, opening.State.WAIT_TEAR) and opening._payload == null, "退出前停留在选包台 " + mode)
 	var balance: int = app.model.state.profile.coins
 	var back := opening.find_child("CardPackExit", true, false) as Button

@@ -90,7 +90,85 @@ func check_arcade_audio(host: Control, id: String) -> void:
 	volume.pressed.emit()
 	check(not panel.visible, id + " closes the audio panel")
 
+func victory_next_button() -> Button:
+	return app.modal_actions.get_node_or_null("ResultContinue") as Button
+
+# A bare phase change has no receipt and must not reveal the victory sheet.
+# Finish a real G001 through combat_step, then return twice to catch duplicate settlement.
+func check_victory_return() -> Dictionary:
+	app.new_mission(false, "G001")
+	var model = app.model
+	var view = app.main_view
+	var battle: Dictionary = model.state.battle
+	var profile: Dictionary = model.state.profile
+	var before: int = profile.coins
+	var receipts: int = profile.settled.size()
+	var trace := {"id": battle.id, "before": before, "returns": []}
+	check(battle.level == "G001" and battle.phase == "prep" and battle.id not in profile.settled,
+		"G001 starts without a receipt")
+	view.plot_action(0)
+	for pad in [0, 2, 4, 6]:
+		if battle.food < model.definition("bigmouth").cost:
+			break
+		check(view.select_recruit("bigmouth"), "select G001 attacker")
+		view.drop_actor("bigmouth", pad)
+	var waves := 0
+	for step in 16:
+		if battle.phase == "prep":
+			view.start.pressed.emit()
+			if battle.phase != "battle":
+				break
+			waves += 1
+			while battle.phase == "battle" and battle.tick < 1800:
+				if not app.combat_step():
+					break
+		elif battle.phase == "reward" and not app.reward_buttons.is_empty():
+			app.reward_ready_at = 0
+			app.reward_buttons.front().pressed.emit()
+		else:
+			break
+	trace.waves = waves
+	trace.phase = battle.phase
+	check(battle.phase == "victory" and waves == 3 and waves == model.level().waves.size(), "G001 three-wave victory")
+	if battle.phase != "victory":
+		return trace
+	var balance: int = profile.coins
+	var ledger: Array = profile.settled.duplicate()
+	var snapshot: Dictionary = battle.duplicate(true)
+	trace.paid = balance - before
+	check(balance > before and balance - before == battle.get("coins_earned", -1)
+		and ledger.size() == receipts + 1 and ledger.count(battle.id) == 1, "victory issued exactly one payment and receipt")
+	if is_instance_valid(app.battle_result_effect):
+		app.open_arcade_hub()
+		check(not app.arcade_hub_open, "ending blocks hub navigation")
+		app.finish_battle_result(battle, battle.phase, app.battle_result_effect)
+	if not app.modal_open:
+		app.start_or_resume()
+	app.open_arcade_hub()
+	check(app.modal_open and not app.arcade_hub_open and victory_next_button() != null, "victory modal blocks navigation")
+	for visit in 2:
+		app.close_modal()
+		app.open_arcade_hub()
+		check_hub()
+		app.close_arcade_hub()
+		var button := victory_next_button()
+		var returned: bool = app.modal_open and not app.arcade_hub_open and button != null and not button.disabled
+		trace.returns.append({"dialog": returned, "coins": model.state.profile.coins, "receipts": model.state.profile.settled.count(battle.id)})
+		check(returned and model.state.battle == snapshot, "return restores phase and dialog: victory")
+		check(model.state.profile.coins == balance and model.state.profile.settled == ledger, "return never repeats payment or receipt")
+	var next := victory_next_button()
+	if next != null and not next.disabled:
+		next.pressed.emit()
+	trace.next_level = model.state.battle.level
+	check(trace.next_level == "G002" and model.state.profile.coins == balance and model.state.profile.settled == ledger,
+		"continue to G002 without paying again")
+	return trace
+
 func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if "--test-user" not in args or "--preview" in args:
+		quit(2)
+		return
 	app = AppScene.instantiate()
 	root.add_child(app)
 	await frames()
@@ -233,7 +311,7 @@ func run() -> void:
 	app.paused = true
 
 	var campaign: Dictionary = app.model.state.battle
-	for phase in ["reward", "victory", "defeat"]:
+	for phase in ["reward", "defeat"]:
 		campaign.phase = phase
 		if phase == "reward":
 			campaign.candidates = app.model.reward_candidates()
@@ -352,8 +430,12 @@ func run() -> void:
 	else:
 		check(false, "editor could not open")
 
-	var report := FileAccess.open(OS.get_cmdline_user_args()[0], FileAccess.WRITE)
-	report.store_string(JSON.stringify({"assertions": assertions, "failures": failures, "windows": window_samples}, "\t"))
+	if is_instance_valid(app.editor_layer):
+		app.close_editor()
+		app.close_modal()
+	var victory := check_victory_return()
+	var report := FileAccess.open(args[0], FileAccess.WRITE)
+	report.store_string(JSON.stringify({"assertions": assertions, "failures": failures, "windows": window_samples, "victory": victory}, "\t"))
 	print("S5 arcade hub: %d assertions, %d failures" % [assertions, failures.size()])
 	app.audio.stop_all()
 	app.queue_free()

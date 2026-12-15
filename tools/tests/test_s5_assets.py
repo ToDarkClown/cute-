@@ -23,6 +23,12 @@ class S5ProfileTests(unittest.TestCase):
    shutil.copyfile(ROOT/rel,self.root/rel)
   rel='tools/policy_garden_guard_s6_typing.json'
   shutil.copyfile(ROOT/rel,self.root/rel)
+  # The game copy already includes runtime layers, but not their design masters.
+  for source in read_json(ROOT/rel)['sources']:
+   if source.startswith('game/'):continue
+   dest=self.root/source
+   dest.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/source,dest)
   shutil.copyfile(ROOT/'research/garden-guard/generated_art_manifest_s5_shop.json',self.root/'research/garden-guard/generated_art_manifest_s5_shop.json')
   extension=json.loads((ROOT/'tools/policy_garden_guard_s5_shop.json').read_text('utf8'))
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_disguises.json',self.root/'tools/policy_garden_guard_s5_shop_disguises.json')

@@ -8,6 +8,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from check_garden_guard import GardenChecker
+from studio_guard import ImportStalled, run_guarded
 from check_assets import IMAGE_SUFFIXES, TEXT_SUFFIXES, exact_file, image_metadata, sha, engine_errors
 
 class S3Checker(GardenChecker):
@@ -126,17 +127,29 @@ class S3Checker(GardenChecker):
             for key in ['APPDATA','LOCALAPPDATA','TEMP','TMP']:
                 folder=scratch/stage/key.lower();folder.mkdir(parents=True);env[key]=str(folder)
             log_path=scratch/(stage+'.log')
+            command=[binary,'--headless','--path',str(game),*args]
             try:
-                with log_path.open('w',encoding='utf8') as log:
-                    result=subprocess.run([binary,'--headless','--path',str(game),*args],
-                                          env=env,stdout=log,stderr=subprocess.STDOUT,timeout=90)
-            except (OSError,subprocess.TimeoutExpired) as exc:
+                if stage=='import':
+                    # Slow cold scans may outlast a minute; neither a frozen
+                    # importer nor endlessly changing log output may run forever.
+                    code=run_guarded(command,env=env,logfile=log_path,timeout=300,import_idle=90)
+                else:
+                    with log_path.open('w',encoding='utf8') as log:
+                        code=subprocess.run(command,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=90).returncode
+            except ImportStalled as exc:
+                self.error('godot_import_stalled',f'{exc}; see {log_path}')
+                return
+            except subprocess.TimeoutExpired as exc:
+                reason='godot_import_hard_timeout' if stage=='import' else 'godot_execution'
+                self.error(reason,f'{stage}: {exc}; see {log_path}')
+                return
+            except (OSError,RuntimeError) as exc:
                 self.error('godot_execution',f'{stage}: {exc}; see {log_path}')
                 return
             fatal,environment=engine_errors(log_path.read_text('utf8',errors='replace'));notes+=environment
             for error in fatal:self.error('godot_execution',error)
-            if result.returncode:self.error('godot_exit',result.returncode)
-            if fatal or result.returncode:
+            if code:self.error('godot_exit',code)
+            if fatal or code:
                 if stage=='inspect' and report.is_file():break
                 return
         if not report.exists():self.error('godot_report','No fresh report');return

@@ -186,3 +186,74 @@ static func field_evidence(b: Dictionary) -> String:
 				return prefix + "多路同时漏防，仓库耐久归零"
 			return prefix + "仓库耐久归零"
 	return ""
+
+# Keep this readable during the five-second cue. Advice never changes the
+# battle snapshot; a purchased rank only applies to a new expedition.
+static func field_tips(model: Object, b: Dictionary) -> PackedStringArray:
+	if b.get("phase") != "defeat":
+		return PackedStringArray()
+	var goal: Dictionary = b.get("goal", {})
+	var config: Dictionary = b.get("mechanics", {})
+	var tips := PackedStringArray()
+	match goal.get("result", ""):
+		"failed_harvest", "failed_orders":
+			if config.has("orders") or goal.get("result") == "failed_orders":
+				return PackedStringArray(["留一块菜地，专种订单里缺的菜。", "菜熟了先点「交货」，别全收成粮。"])
+			return PackedStringArray(["第一株一熟就收，腾出地来接着种。", "别等打完最后一波，收尾时菜就不长了。"])
+		"basket_lost":
+			var hp: Array = goal.get("hp", [])
+			var names: Array = config.get("dual", {}).get("names", [])
+			if hp.size() == 2 and hp.count(0) == 1 and names.size() == 2 and str(names[hp.find(0)]).length() <= 8:
+				tips.append("先给%s这一路补个守卫。" % names[hp.find(0)])
+				tips.append("另一边也留个人，别全挪过来。")
+			else:
+				tips.append("两只粮筐前都留个守卫。")
+				tips.append("开波前看看哪边来得多，再往那边补人。")
+		"cart_lost":
+			tips.append("先把守卫挪到车子停靠的下一站。")
+			tips.append("车一停，先打贴着车身的那几只。")
+		"boss_escaped":
+			var spec := Mechanics.boss_definition(config.get("boss", {}).get("id", ""))
+			var whistle: bool = "whistle_focus" in b.get("tools", []) and model.tool_open("whistle_focus")
+			tips.append("让几名守卫的射程叠在首领那条路上。")
+			match spec.get("skill", ""):
+				"summon":
+					if model.can_recruit("mushroom"):
+						tips.append("蘑菇投手守路口，专打成群的援军。")
+					else:
+						tips.append("前排盯住首领，后面留人清援军。")
+				"charge":
+					tips.append("别把守卫全摆在前头，冲锋过后还得有人接。")
+				"shell":
+					tips.append("等它张壳，再用「哨声突击」集火。" if whistle else "把火力留到它张壳的时候。")
+				_:
+					tips.append("等首领走进射程，再用「哨声突击」。" if whistle else "终点前再留个守卫，接住漏过去的。")
+		_:
+			tips.append("把守卫挪近路边，让来客在圈里多走几步。")
+			tips.append("仓库前也留个守卫，拦住漏过去的。")
+	if not b.get("editor_preview", false) and not b.get("growth_preview", false) and model.campaign != null and model.campaign.is_campaign(b.get("level", "")):
+		var growth := _growth_tip(model, b)
+		if not growth.is_empty():
+			tips.append(growth)
+	return tips
+
+static func _growth_tip(model: Object, b: Dictionary) -> String:
+	var actors := {}
+	for guard in b.get("guardians", []):
+		var actor: String = guard.get("actor", "")
+		if actor.is_empty() or actors.has(actor):
+			continue
+		actors[actor] = true
+		var id := "spec_" + actor
+		var offer: Dictionary = model.growth_offer(id)
+		if offer.get("ready", false):
+			var name: String = model.lookup(model.data.guardians, actor).get("name", "")
+			if not name.is_empty():
+				return "下次出征前，把%s的专精「%s」升到 %d 星。" % [name, model.Growth.items()[id].name, offer.rank + 1]
+	if model.growth_offer("roots").get("ready", false):
+		return "下次出征前，点天赋「扎根」，守卫能打得更远。"
+	if actors.has("bigmouth") and model.growth_offer("bark").get("ready", false):
+		return "下次出征前，点天赋「硬皮」，大嘴能多扛一会儿。"
+	if (actors.has("bigmouth") or actors.has("healer")) and model.growth_offer("watch").get("ready", false):
+		return "下次出征前，看看天赋树里的「守望」。"
+	return ""

@@ -93,6 +93,32 @@ func sample_loss(stage: String) -> void:
 		var mismatch: Dictionary = b.duplicate(true)
 		mismatch.mechanics.boss.id = "iron_shell"
 		check("古根" not in Summary.field_evidence(mismatch) and "厚壳" not in Summary.field_evidence(mismatch), "no boss named on conflict")
+	var tips := Summary.field_tips(m, b)
+	check(tips.size() in [2,3] and tips[0] != tips[1],stage+" two distinct tactics")
+	if stage in ["G025","G075"]:
+		check(tips.size() == 2 and ("交货" if stage == "G075" else "收") in tips[1],stage+" crop advice, not upgrades")
+	if stage == "G125":
+		check("北粮筐" in tips[0] and "南粮筐" not in tips[0],stage+" actual lost basket")
+	if stage == "G067":
+		check("车" in tips[0],stage+" escort hint")
+	if stage == "G300":
+		check("援军" in tips[1] and "蘑菇投手" in tips[1],"summon tactics")
+		check(tips.size() == 3 and "扎根" in tips[2] and "下次出征" in tips[2],"affordable talent for a fresh build")
+		var profile: Dictionary = m.state.profile
+		profile.coins = 0
+		check(Summary.field_tips(m,b).size() == 2,"no unaffordable advice")
+		profile.coins = 50000
+		var specialty := Summary.field_tips(m,b)
+		check(specialty.size() == 3 and "专精" in specialty[2] and "屹立" in specialty[2],"deployed guard specialty")
+		profile.coins = coins
+		var alternate: Dictionary = b.duplicate(true)
+		alternate.mechanics.boss.id = "iron_shell"
+		check("张壳" in Summary.field_tips(m,alternate)[1],"shell tactics")
+		alternate.mechanics.boss.id = "furrow_ram"
+		check("冲锋" in Summary.field_tips(m,alternate)[1],"charge tactics")
+		alternate.phase = "victory"
+		check(Summary.field_tips(m,alternate).is_empty(),"no defeat advice on wins")
+		check(m.state.profile.coins == coins and Summary.field_tips(m,b) == tips,"read-only deterministic advice")
 	var fx = app.battle_result_effect
 	var hidden := not native and root.mode == Window.MODE_MINIMIZED
 	if hidden:
@@ -100,7 +126,7 @@ func sample_loss(stage: String) -> void:
 		fx = app.BattleResultEffect.new()
 		app.root.add_child(fx)
 		fx.play(false,app.outcome_caption(b,false),app.main_view.board.get_rect(),app.outcome_targets(b,false),
-			PackedVector2Array(),true,true,evidence)
+			PackedVector2Array(),true,true,evidence,tips)
 	check(is_instance_valid(fx),stage+" effect")
 	if not is_instance_valid(fx):
 		return
@@ -119,8 +145,21 @@ func sample_loss(stage: String) -> void:
 			and ink.x <= bounds.size.x and not fx.skip_hint.get_global_rect().intersects(bounds),stage+" fit "+id+" "+str(bounds))
 		words.append(label.text)
 		last = bounds
+	var card := fx.heading.get_node_or_null("FailureTips") as Panel
+	check(card != null,stage+" advice present")
+	if card != null:
+		var box := card.get_global_rect()
+		check(card.mouse_filter == Control.MOUSE_FILTER_IGNORE and fx.field.encloses(box)
+			and not box.intersects(last) and not box.intersects(fx.skip_hint.get_global_rect()),stage+" advice clear "+str(box))
+		for i in tips.size():
+			var line := card.get_node_or_null("Tip%d" % i) as Label
+			check(line != null and line.text == tips[i] and line.is_visible_in_tree()
+				and box.encloses(line.get_global_rect()) and not last.intersects(line.get_global_rect())
+				and line.get_visible_line_count() == 1,stage+" advice fit "+str(i))
+			if line != null:
+				last = line.get_global_rect()
 	var text := " / ".join(words)
-	trace.append({"stage":stage,"screen":str(root.size),"text":text})
+	trace.append({"stage":stage,"screen":str(root.size),"text":text,"tips":Array(tips)})
 	check(expected in text and evidence in text,stage+" field matches terminal record")
 	if stage=="G075":
 		for crop in b.mechanics.orders:

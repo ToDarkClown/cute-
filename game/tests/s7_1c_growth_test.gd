@@ -33,7 +33,7 @@ func progression() -> void:
 	var m := Model.new()
 	var p: Dictionary = m.state.profile
 	check(not m.buy_growth("bark", 1) and not m.buy_growth("roots", 2), "前置与目标等级非法时不扣款")
-	check(not m.buy_growth("spec_bigmouth", 1), "G100 前无法购买伙伴专精")
+	check(not m.buy_growth("spec_bigmouth", 1), "G120 前无法购买大嘴专精")
 	check(m.buy_growth("roots", 1) and m.buy_growth("watch", 1) and not m.buy_growth("watch", 2), "初版一级原价，后续等级受进度门槛约束")
 	clear_gate(m, "G006")
 	check(m.start_mission(false, "G001"), "正式关建立旧的战斗快照")

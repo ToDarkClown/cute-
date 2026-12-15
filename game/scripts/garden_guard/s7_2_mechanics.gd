@@ -173,6 +173,17 @@ static func validate(level: Dictionary) -> String:
 		return "每场首领战必须恰有一名首领"
 	return ""
 
+## Keep authored and historical snapshots intact. Custom briefings pass through.
+static func player_briefing(note: String) -> String:
+	match note:
+		"给第一排留补位粮，预留控制打断冲锋。":
+			return "大嘴在前排拦截，两名长颈哨兵集中输出。留粮补位，冲锋预警时可用控场打断。"
+		"复核冲锋打断及错路补救。":
+			return "先看首领从哪条路进场。看到冲锋预警时用控场打断，后段留一个位置补防。"
+		"复核召唤上限、后援点杀和近战补位。":
+			return "让蘑菇投手清理援军。留粮等召唤预警，指向首领施放哨声突击，集火结束后再吹哨。"
+	return note
+
 static func record(battle: Dictionary, event: Dictionary) -> void:
 	event.wave = battle.wave + 1
 	event.tick = battle.tick

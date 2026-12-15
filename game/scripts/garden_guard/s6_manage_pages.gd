@@ -3,6 +3,7 @@ extends RefCounted
 ## existing model: no page keeps its own copy of coins, stock or progress.
 
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const PartnerStars := preload("res://scripts/garden_guard/s7_partner_stars.gd")
 const Journal = Kit.Journal
 const Garden = preload("res://scripts/garden_guard/s5_garden.gd")
 const DECOR_POSITIONS := {"A": "左边", "B": "中间", "C": "右边"}
@@ -215,6 +216,7 @@ func companion_card(parent: Container, actor: String, current: bool) -> VBoxCont
 	page_line(status_row, "正在休息" if m.state.camp.sleep and current else "正在院里陪你" if current else "在伙伴名单里", 13, Kit.INK_MUTED)
 	page_chip(status_row, "当前伙伴" if current else ("已解锁" if actor in m.state.profile.unlocked else "未解锁"),
 		Color("e6efd6") if current or actor in m.state.profile.unlocked else Color("f2e6ce"))
+	PartnerStars.new().add_detail(column, m, actor, false, 12 + center.text_step(), true)
 	var value: int = goals.affection(actor)
 	var meter := page_bar(column, value, goals.AFFECTION_MAX, Kit.ROSE)
 	# Only the active companion keeps the historical node name; the roster has

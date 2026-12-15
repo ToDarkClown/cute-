@@ -586,6 +586,10 @@ func finish_startup() -> void:
 		queue_mode_art()
 		# Queue decoding only after the initial window has rendered.
 		prewarm_arcade_covers()
+		if model.state.mode == "main" and not small_mode() and model.state.battle.phase == "prep":
+			# Share the existing one-at-a-time texture queue. Do not block on
+			# this optional warmup or construct the lobby view before it is opened.
+			queue_art(ArcadeLobby.first_draw_texture_paths(), true)
 
 func queue_mode_art() -> void:
 	# The first alternative mode can reuse imported textures; its scene tree is built only on entry.
@@ -1747,6 +1751,10 @@ func show_storage_problem() -> void:
 		if ok:
 			autosave_error=false
 			close_modal()
+			# A successful retry resolves the priority-2 autosave alert. Other
+			# critical notices (e.g. unsettled arcade rewards) keep their priority.
+			if toast != null and toast.text.begins_with("保存失败 · "):
+				clear_notice()
 			notify("保存成功")
 			if battle.get("phase") in ["victory", "defeat"]:show_result()
 		else:
@@ -1874,10 +1882,15 @@ func layout_notice() -> void:
 		extent = dock.size
 		position_value = dock.position
 	elif card_stage:
-		# Keep the reward header clear even if a notice starts just before the last flip.
-		position_value.y = 135.0
+		# Reserve the centre for the album caption, even before the last flip.
+		if notice_priority == 1:
+			extent = measure_notice(272.0, 76.0, font_size, padding)
+			position_value = Vector2(72, 168 - extent.y * .5)
+		else:
+			position_value.y = 135.0
 	elif small:
-		if bubble_result:
+		# 成就沿用结算页右上角位置，避开泡泡龙第二行的警戒线与关卡说明。
+		if bubble_result and notice_priority != 1:
 			position_value = Vector2(canvas.x-24-extent.x, 38-extent.y*.5)
 		elif arcade_result:
 			position_value = Vector2(canvas.x-16-extent.x, 12)
@@ -3425,10 +3438,14 @@ func start_or_resume() -> void:
 	if b.phase=="prep":
 		if not model.start_wave():notify_battle_failure("先在草垫上放置至少一位能攻击的伙伴，再开始守护");return
 		var active_lanes := {}
+		var boss_wave := false
 		for spawn in model.wave_queue():
 			active_lanes[spawn.lane]=true
+			boss_wave = boss_wave or spawn.get("boss", false)
 			if spawn.enemy in model.rules.enemy_families_added and not spawn.enemy in model.state.settings.seen_enemies:model.state.settings.seen_enemies.append(spawn.enemy)
-		paused=false;accumulator=0;commit("第%d波开始 · %d路来敌" % [b.wave+1,active_lanes.size()],"night")
+		# At 3× the opening banner would cover the first boss warning in the command dock.
+		paused=false;accumulator=0
+		commit("" if boss_wave else "第%d波开始 · %d路来敌" % [b.wave+1,active_lanes.size()],"night")
 	elif b.phase=="battle":paused=not paused;accumulator=0;commit()
 
 # Track the live terminal snapshot, not a permanent mission ID: a wave retry can reuse its ID.
@@ -3461,7 +3478,7 @@ func play_battle_result() -> void:
 	var detail := outcome_caption(battle, won)
 	effect.play(won, detail, main_view.board.get_rect(), outcome_targets(battle, won), guards,
 			model.state.settings.reduced_motion, model.state.settings.large_text,
-			"" if won else ResultSummary.field_evidence(battle))
+			"" if won else ResultSummary.field_evidence(battle), ResultSummary.field_tips(model, battle))
 	effect.finished.connect(finish_battle_result.bind(battle, battle.phase, effect), CONNECT_ONE_SHOT)
 	audio.current = "result"
 	audio.battle_outcome(won)
@@ -3544,10 +3561,12 @@ func show_result() -> void:
 	var body: VBoxContainer = s4_menu.page("守护胜利" if won else "守护未完成", false, false, 670, true)
 	center_modal_on_board = true
 	modal_actions.alignment = BoxContainer.ALIGNMENT_END
-	build_battle_result_content(body, battle, won)
-	build_battle_result_actions(won)
+	# Decode the checkpoint once for this sheet. The action validates it again.
+	var retry_number: int = 0 if won else model.retry_wave_number()
+	build_battle_result_content(body, battle, won, retry_number)
+	build_battle_result_actions(won, retry_number)
 
-func build_battle_result_content(body: VBoxContainer, b: Dictionary, won: bool) -> void:
+func build_battle_result_content(body: VBoxContainer, b: Dictionary, won: bool, retry_number: int) -> void:
 	var report: Dictionary = b.get("report", {})
 	var failure := {} if won else ResultSummary.failure(model, b, s4_menu.report_loss(report))
 	var formal: bool = model.campaign.positions.has(b.level) and not b.get("editor_preview", false) \
@@ -3596,10 +3615,10 @@ func build_battle_result_content(body: VBoxContainer, b: Dictionary, won: bool) 
 		if not next.is_empty():
 			s4_menu.text(body, "接下来       " + next, 16).name = "ResultUpcoming"
 	var feedback: String = b.get("feedback", "")
-	if not won and model.can_retry_wave():
-		var wave: int = model.retry_wave_number()
-		var explanation := "回到第 %d 波结束时，再为下一波做准备。" % (wave - 1) if wave > 1 else "回到第 1 波首次布阵前。"
-		s4_menu.text(body, "重打：" + explanation + "不会自动开波。", 15).name = "ResultRetryHint"
+	if retry_number > 0:
+		var boundary := "第 %d 波结束时" % (retry_number - 1) if retry_number > 1 else "首次布阵前"
+		var hint := "重打会回到%s，不会自动开波。选择「结束本局」后无法重打本波。" % boundary
+		s4_menu.text(body, hint, 15).name = "ResultRetryHint"
 	# feedback describes the last completed wave, not the wave that just failed.
 	if won and not feedback.is_empty():
 		s4_menu.text(body, feedback, 15).add_theme_color_override("font_color", UiKit.INK_SOFT)
@@ -3657,7 +3676,7 @@ func return_to_result(battle: Dictionary, expanded: bool, source: String = "Resu
 	if origin != null:
 		focus_result_action.call_deferred(origin)
 
-func build_battle_result_actions(won: bool) -> void:
+func build_battle_result_actions(won: bool, retry_number: int) -> void:
 	var primary: Button
 	if won:
 		var next := next_level_id()
@@ -3674,13 +3693,13 @@ func build_battle_result_actions(won: bool) -> void:
 		var finish: Button = s4_menu.menu_button(modal_actions, "结束本局" if pending else "返回选关", _finish_defeat)
 		finish.name = "ResultFinish"
 		if pending:
-			finish.tooltip_text = "保存这场失败的战报并返回选关，之后不能重打这一波"
+			finish.tooltip_text = "保存战报并返回选关" + ("，之后无法重打本波" if retry_number > 0 else "")
 		result_growth_button(modal_actions)
 		primary = s4_menu.menu_button(modal_actions, "重新开始本关", _restart_from_result)
 		primary.name = "ResultRestart"
 		primary.tooltip_text = "放弃本关进度，从第 1 波重新布阵。操作前会再次确认。"
-		if model.can_retry_wave():
-			primary = s4_menu.menu_button(modal_actions, "重打第 %d 波" % model.retry_wave_number(), _retry_failed_wave)
+		if retry_number > 0:
+			primary = s4_menu.menu_button(modal_actions, "重打第 %d 波" % retry_number, _retry_failed_wave)
 			primary.name = "ResultRetryWave"
 			primary.tooltip_text = "恢复本波前的守卫、粮食和目标状态，再选择何时开波"
 	primary.theme_type_variation = "JournalPrimaryAction"
@@ -3742,9 +3761,9 @@ func _finish_defeat() -> void:
 	show_levels()
 
 func _retry_failed_wave() -> void:
-	if not model.can_retry_wave():
-		return
 	var wave: int = model.retry_wave_number()
+	if wave <= 0:
+		return
 	if not model.retry_wave():
 		notify(model.last_error if not model.last_error.is_empty() else "未能恢复波次，请重试")
 		return
@@ -4195,7 +4214,8 @@ func build_codex_content(body: VBoxContainer) -> void:
 		if state_v2_codex():
 			role+="\n"+(main_view.paper_seal_description(definition.skill.shield) if g.id=="claude" else definition.skill.trigger)
 		if not model.can_recruit(g.id):role+=" · "+model.guard_unlock_hint(g.id)
-		s4_menu.info_card(guard_cards,g.name,detail+"\n"+role,art.portrait(g.id),Color("fff9eb"),12,Color("665447"),"panel_card")
+		var card: VBoxContainer = s4_menu.info_card(guard_cards,g.name,detail+"\n"+role,art.portrait(g.id),Color("fff9eb"),12,Color("665447"),"panel_card")
+		s4_menu.PartnerStars.new().add_detail(card, model, actor, not garden_idle(), 15 if model.state.settings.large_text else 13)
 	var enemy_cards=s4_menu.card_grid(s4_menu.card_section(body,"来客"),2)
 	for original in model.data.enemies:
 		var enemy=model.definition(original.id,false) if state_v2_codex() else original

@@ -180,7 +180,7 @@ func migrate(old: Dictionary) -> Dictionary:
 		Progress.install(current)
 		if not current.profile.has("growth_ranks"):
 			camp_goals.migrate_plot_automation(current.camp)
-		Growth.install(current.profile)
+		Growth.install(current.profile, true)
 		Cosmetics.install(current.profile)
 		cosmetic_shop.migrate_fieldwear(current.profile)
 		if not current.profile.has("economy_version"):
@@ -394,7 +394,12 @@ func escort_lane() -> int:
 func guard_unlock_hint(actor: String) -> String:
 	if campaign != null and campaign.is_campaign(state.battle.get("level", "")):
 		var gate: String = campaign.progression.recruit_after.get(actor, "")
-		return "通关 " + gate + " 解锁" if not gate.is_empty() else "初始开放"
+		if not can_recruit(actor) and actor in state.profile.get("campaign_recruits", []):
+			return "下次出征可用"
+		if actor in campaign.progression.initial:
+			return "初始开放"
+		var index: int = campaign.positions.get(gate, -1)
+		return "通关第 %d 关后解锁" % (index + 1) if index >= 0 else "暂未开放"
 	return companion_unlock_hint(actor)
 
 func companion_unlock_hint(actor: String) -> String:
@@ -1268,6 +1273,18 @@ func growth_already_available(id: String, battle: Dictionary) -> bool:
 	match id.get_slice("/", 0):
 		"guard":
 			return target in battle.get("campaign_recruits", [])
+		"talents":
+			for key in Growth.items():
+				var item: Dictionary = Growth.items()[key]
+				if item.kind != "talents":
+					continue
+				for i in item.levels.size():
+					if item.levels[i].gate == target and Growth.rank(state.profile, key) <= i and not Growth.carried(state.profile, key, i + 1):
+						return false
+			return true
+		"specialization":
+			var tier := id.get_slice("/", 2).to_int()
+			return Growth.rank(state.profile, target) >= tier or Growth.carried(state.profile, target, tier)
 		"facilities":
 			return not legacy.is_empty() or systems.get("facilities", false)
 		"battle_plot":
@@ -1321,7 +1338,7 @@ func pending_growth_notices(shown_ids: Array = [], first_only: bool = false) -> 
 		return {}
 	var names: Array[String] = []
 	var read: Array[String] = []
-	for item in Growth.milestones(self):
+	for item in Growth.notification_list(self, p):
 		if item.id not in p.growth_notices or item.id in p.growth_seen:
 			continue
 		if not shown_ids.is_empty() and item.id not in shown_ids:

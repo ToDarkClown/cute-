@@ -1,4 +1,5 @@
 extends Control
+const PartnerStars := preload("res://scripts/garden_guard/s7_partner_stars.gd")
 const FrostRam = preload("res://scripts/garden_guard/s7_5a_frost_ram.gd")
 const RegionalBoss = preload("res://scripts/garden_guard/s7_5b_regional_boss.gd")
 const GroundArt=preload("res://scripts/garden_guard/s5_ground_art.gd")
@@ -1023,11 +1024,17 @@ func select_recruit(actor: String) -> bool:
 		refresh()
 		return true
 	refresh_recruit_cards(app.model.state.battle)
-	hint.text="点草垫放置 "+app.model.definition(actor).name+"\n右键取消"
+	hint.text=placement_hint(actor)
 	guard_info.hide()
 	hint.visible=not editor_return.visible
 	queue_redraw()
 	return true
+
+func placement_hint(actor: String) -> String:
+	var m = app.model
+	if actor == "bell" and m.is_balance_v2():
+		return MechanismUI.bell_hint(m, m.state.battle, true) + "\n点草垫放置 · 右键取消"
+	return "点草垫放置 " + m.definition(actor).name + "\n右键取消"
 
 func update_recruit_preview() -> void:
 	if not is_instance_valid(recruit_preview):return
@@ -1194,9 +1201,17 @@ func set_facility_hover(slot: int) -> void:
 	board.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND if slot>=0 else Control.CURSOR_ARROW
 	queue_redraw()
 
+func learning_bell(battle: Dictionary) -> bool:
+	return battle.level in ["G081", "G082", "G083"] and app.model.can_recruit("bell")
+
 func drop_actor(actor: String, pad: int) -> void:
 	if selected_guard_id>=0:
-		if app.model.swap_guardian(selected_guard_id,pad):cancel_drag();app.commit("守位已调整 · 保留伤势与技能计数")
+		if app.model.swap_guardian(selected_guard_id,pad):
+			cancel_drag()
+			# The command dock should immediately show the new reach after a move.
+			var battle: Dictionary = app.model.state.battle
+			var live_note: bool = battle.goal.kind == "dual" or learning_bell(battle)
+			app.commit("" if live_note else "守位已调整 · 保留伤势与技能计数")
 		else:app.notify_battle_failure("准备期可调整守位；战斗中守位固定")
 		return
 	if app.model.place(actor,pad):
@@ -1470,6 +1485,11 @@ func build_sidebar() -> void:
 		portrait.size=Vector2(portrait_size - 4, portrait_size - 4)
 		portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		frame.add_child(portrait)
+		var stars := PartnerStars.new()
+		stars.name = "SpecialtyStars"
+		stars.size = Vector2(39, 12)
+		stars.position = Vector2(4, portrait_size + 4)
+		btn.add_child(stars)
 		var glyph:=StateGlyph.new()
 		glyph.position=Vector2(30, 3)
 		glyph.size=Vector2(15, 15)
@@ -1805,13 +1825,14 @@ func refresh() -> void:
 		coin_label.text = coin_text
 	refresh_level_sign()
 	var wave_count: int=m.level().waves.size()
-	var enemy_count: int=m.wave_queue().size()
+	var queue: Array = m.wave_queue()
+	var enemy_count: int=queue.size()
 	forecast.text="第 %d/%d 波 · %d 只 ›" % [mini(b.wave+1,wave_count),wave_count,enemy_count]
 	forecast.disabled=enemy_count==0
 	forecast.tooltip_text="" if forecast.disabled else "查看波次详情"
 	if m.is_balance_v2() and not forecast.disabled:
 		var upcoming=[];var lower=b.tick if b.phase=="battle" else 0
-		for spawn in m.wave_queue():
+		for spawn in queue:
 			if spawn.at_tick>=lower and spawn.at_tick<=lower+160:upcoming.append("第%d路 %.2f秒 %s%s" % [spawn.lane+1,(spawn.at_tick-lower)*.05,m.definition(spawn.enemy,false).name," · 精英" if spawn.get("elite",false) else ""])
 		forecast.tooltip_text="未来8秒入口预告\n"+"\n".join(upcoming)
 		forecast.set_meta(&"tooltip_summary", "未来 8 秒有 %d 条入场预告 · 点击查看完整波次和来客属性" % upcoming.size())
@@ -1832,7 +1853,18 @@ func refresh() -> void:
 			skill_keys.append("Q" if i == 0 else "W")
 	var shortcut := "/".join(skill_keys) + " 快速施放 · " if not skill_keys.is_empty() else ""
 	hint.text="左键施放 · 右键取消\n瞄准时战斗继续" if not app.aim_tool.is_empty() else "已暂停 · 空格或「继续守护」恢复\n右键守卫查看属性" if b.phase=="battle" and app.paused else "右键守卫查看属性 / 移除\n" + shortcut + "空格暂停"
-	if not selected.is_empty() and selected_guard_id<0 and app.aim_tool.is_empty():hint.text="点草垫放置 "+m.definition(selected).name+"\n右键取消"
+	if not selected.is_empty() and selected_guard_id<0 and app.aim_tool.is_empty():
+		hint.text=placement_hint(selected)
+	elif selected.is_empty() and app.aim_tool.is_empty() and m.is_balance_v2():
+		if b.phase == "prep":
+			if b.goal.kind == "dual" and not queue.is_empty():
+				hint.text = MechanismUI.basket_forecast(m, b, queue)
+			elif learning_bell(b):
+				hint.text = MechanismUI.bell_hint(m, b, false) + "\n点守卫，再点草垫就能换位"
+		elif b.phase == "battle" and b.get("mechanics", {}).has("boss"):
+			var focus_hint := MechanismUI.boss_focus_hint(m, b)
+			if not focus_hint.is_empty():
+				hint.text = focus_hint
 	var inspected: Array=b.guardians.filter(func(g):return g.id==selected_guard_id and g.hp>0)
 	guard_info.visible=not inspected.is_empty() and not editor_return.visible
 	hint.visible=not guard_info.visible and not editor_return.visible
@@ -1844,6 +1876,8 @@ func refresh() -> void:
 		var conditions:=BattleFX.statuses(guard,b.tick)
 		if not conditions.is_empty():
 			guard_info.text+="\n"+" · ".join(conditions.map(func(id):return BattleFX.NAMES[id]))
+		elif m.is_balance_v2() and b.phase == "prep":
+			guard_info.text = "%s · %d/%d · 范围 %d · %s\n点空草垫移位，点另一位守卫换位" % [m.definition(guard.actor).name, guard.hp, stats.hp, stats.radius, action]
 	if arcade_dot!=null:
 		arcade_dot.visible=not app.small_mode() and not ArcadeRegistry.session_kind(m.state.camp).is_empty()
 	update_recruit_preview()
@@ -1992,6 +2026,14 @@ func refresh_skills(battle: Dictionary) -> void:
 		var id: String=battle.tools[i] if m.is_s5() else ["whistle_focus","radish_aid"][i]
 		var spec: Dictionary=m.lookup(m.s5.tools,id)
 		var display_name: String="哨声集火" if id=="whistle_focus" and not m.is_s5() else str(spec.get("name",id))
+		# Focus outlasts the cast and can remain active after the final charge.
+		# Read simulation ticks so pausing and speed changes preserve the duration.
+		var focusing := false
+		if id == "whistle_focus" and battle.phase == "battle" and battle.get("focus_id", -1) >= 0:
+			var remaining: int = battle.focus_until - battle.tick
+			if remaining > 0 and battle.enemies.any(func(e): return e.id == battle.focus_id and e.hp > 0):
+				display_name = "哨声 · 集火%d秒" % ceili(remaining / 20.0)
+				focusing = true
 		skill_icons[i].texture=app.art.texture(spec.icon)
 		skill_names[i].text=display_name
 		var left: int=battle.get("commands_left",0)
@@ -2016,7 +2058,7 @@ func refresh_skills(battle: Dictionary) -> void:
 			color=Kit.CLAY_DARK
 		elif battle.phase!="battle":
 			state="off"
-			caption="开战后可用"
+			caption="开战后每次 %d 粮" % cost if battle.phase == "prep" and cost > 0 else "开战后可用"
 			color=Kit.INK_MUTED
 		elif left<=0:
 			state="off"
@@ -2030,10 +2072,18 @@ func refresh_skills(battle: Dictionary) -> void:
 			caption="剩 %d 次 · %d 粮" % [left,cost]
 		skill_states[i].text=caption
 		skill_states[i].add_theme_color_override("font_color",color)
-		skill_names[i].add_theme_color_override("font_color",Kit.INK if state in ["ready","aim"] else Kit.INK_MUTED)
+		skill_names[i].add_theme_color_override("font_color",Kit.LEAF_DARK if focusing else Kit.INK if state in ["ready","aim"] else Kit.INK_MUTED)
 		skill_icons[i].modulate=Color(1,1,1,1) if state in ["ready","aim"] else Color(.78,.75,.70,.8)
 		tool_buttons[i].disabled=not unlocked or battle.phase!="battle" or left<=0 or not enough
-		tool_buttons[i].tooltip_text=m.tool_effect(id)+"\n"+("按 %s 立即施放，消耗 %d 粮和 1 次共享次数。" % [key,cost] if unlocked else caption)
+		var instruction := caption
+		if unlocked:
+			instruction = "按 %s 立即施放。" % key
+			if id == "whistle_focus":
+				instruction = "指向敌人按 %s 集火。未指定时优先攻击最接近出口的敌人。" % key
+			elif id == "radish_aid":
+				instruction = "指向受伤守卫按 %s 救治。未指定时优先救治生命比例最低的守卫。" % key
+			instruction += "\n消耗 %d 粮和 1 次共享次数。" % cost
+		tool_buttons[i].tooltip_text = m.tool_effect(id) + "\n" + instruction
 		tool_buttons[i].accessibility_name=display_name+"，"+caption
 		if tool_buttons[i].get_meta("visual_state","")==state:continue
 		tool_buttons[i].set_meta("visual_state",state)
@@ -2105,14 +2155,18 @@ func _sync_guard_card(card: RecruitButton, definition: Dictionary, permissions: 
 	var portrait := frame.get_node("Portrait") as TextureRect
 	var cost := card.get_node("RecruitCost") as Label
 	var preview: Button = guard_previews.get(actor)
+	var stars := card.get_node("SpecialtyStars") as PartnerStars
+	stars.visible = not card.disabled
 	if not card.disabled:
 		if preview != null:
 			preview.hide()
 		portrait.modulate = Color.WHITE
-		frame.position.y = 8 if frame.size.y < 38 else 10
+		frame.position.y = 3
 		cost.text = "%d粮" % definition.cost
 		card.tooltip_text = "%s\n%s · %s\n%s" % [spec.name, cost.text, GUARD_OUTPUT_TYPES[actor], guard_combat_description(actor, m.stats(actor))]
-		card.accessibility_description = card.tooltip_text
+		var progress := stars.bind(m, actor, true)
+		card.tooltip_text += "\n" + progress
+		card.accessibility_description = card.tooltip_text + "（%d 星）" % stars.filled
 		return
 	var condition := _guard_condition(actor, permissions)
 	var pending := condition == "下次出征可用"
@@ -2191,6 +2245,7 @@ func show_guard_preview(actor: String, back: Callable = Callable()) -> void:
 	var gate: Label = app.s4_menu.text(copy, condition, 16)
 	gate.name = "GuardPreviewCondition"
 	gate.add_theme_color_override("font_color", Kit.LEAF_DARK)
+	PartnerStars.new().add_detail(copy, m, actor, false, 15 if m.state.settings.large_text else 14)
 	var close: Button = app.s4_menu.menu_button(app.modal_actions, "返回" if back.is_valid() else "关闭预览", app.back_or_close_modal)
 	close.name = "GuardPreviewBack"
 	close.focus_mode = Control.FOCUS_ALL
@@ -2207,7 +2262,8 @@ func refresh_recruit_cards(battle: Dictionary) -> void:
 	roster_tag.tooltip_text="准备阶段可招募和调整守位。" if prep else "本波结束后进入准备阶段才能再次布阵；点击场上伙伴可查看范围。"
 	var profile: Dictionary = m.state.profile
 	var permissions: Array = profile.get("campaign_recruits", profile.unlocked)
-	var profile_key := hash([permissions, profile.cleared.size()])
+	var profile_key := hash([permissions, profile.cleared.size(), profile.coins, profile.get("growth_ranks", {}),
+		battle.get("growth_ranks", {})])
 	var changed: bool = guard_profile_key != profile_key or recruit_form != battle.get("form", "")
 	if changed:
 		guard_profile_key = profile_key

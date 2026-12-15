@@ -6,6 +6,7 @@
 
 | 文件 | 对应组件 | 许可 |
 | --- | --- | --- |
+| `Kokoro-Apache-2.0.txt` | 水果机普通话播报（Kokoro-82M-v1.1-zh / zf_001，随包仅含合成音频） | Apache-2.0（模型与音色） |
 | `Godot-and-third-party.txt` | Godot Engine 4.7.2 及内置第三方库 | MIT 及各内置组件许可 |
 | `Noto-CJK-OFL.txt` | Noto Sans CJK SC Regular | SIL OFL 1.1 |
 | `Brown-Bunny-source.md` | Brown Bunny Sprites（Haiyoooo） | 作者自定义许可，要求署名 |

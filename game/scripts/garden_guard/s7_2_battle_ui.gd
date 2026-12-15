@@ -22,6 +22,85 @@ static func order_missing(model: RefCounted, battle: Dictionary) -> String:
 			entries.append("%s %d 株" % [model.crop_name(crop), remaining])
 	return "、".join(entries)
 
+# The forecast describes the actual wave, not the optional authored briefing.
+# A lane in range is not a prediction that this formation will win.
+static func basket_forecast(model: RefCounted, battle: Dictionary, queue: Array) -> String:
+	var names: Array = battle.get("mechanics", {}).get("dual", {}).get("names", ["上筐", "下筐"])
+	var counts := [0, 0]
+	var lanes := {}
+	for spawn in queue:
+		var lane: int = spawn.lane
+		counts[lane % 2] += 1
+		lanes[lane] = false
+	var paths: Array = model.map_data().paths
+	for guard in battle.guardians:
+		if guard.hp <= 0 or guard.actor in ["healer", "bell"]:
+			continue
+		var stats: Dictionary = model.guardian_stats(guard)
+		if stats.damage <= 0:
+			continue
+		var center: Vector2 = model.pad_position(guard.pad)
+		for lane in lanes:
+			if lanes[lane]:
+				continue
+			var path: Array = paths[lane]
+			for i in range(1, path.size()):
+				var a := Vector2(path[i-1][0], path[i-1][1])
+				var z := Vector2(path[i][0], path[i][1])
+				if center.distance_to(Geometry2D.get_closest_point_to_segment(center, a, z)) <= stats.radius:
+					lanes[lane] = true
+					break
+	var missing := [[], []]
+	for lane in range(paths.size()):
+		if lanes.has(lane) and not lanes[lane]:
+			missing[lane % 2].append(str(lane + 1))
+	var lines := PackedStringArray()
+	for i in 2:
+		var note := "各路都有火力" if missing[i].is_empty() else "第" + "、".join(missing[i]) + "路缺火力"
+		lines.append("%s %d只 · %s" % [names[i], counts[i], note] if counts[i] else names[i] + " · 本波没有来敌")
+	return "\n".join(lines)
+
+static func bell_hint(model: RefCounted, battle: Dictionary, placing: bool) -> String:
+	var calm: bool = battle.form == "bell_calm"
+	if not placing:
+		var counts := PackedInt32Array()
+		var ready := 0
+		for guard in battle.guardians:
+			if guard.actor == "bell" and guard.hp > 0:
+				var count: int = model.combat.bell_targets(guard, battle.guardians, calm).size()
+				counts.append(count)
+				if count >= (1 if calm else 2):
+					ready += 1
+		if counts.size() > 1:
+			return "%d/%d 只铃铛身边有伙伴能加盾" % [ready, counts.size()] if calm else "%d/%d 只铃铛身边够两位伙伴" % [ready, counts.size()]
+		if counts.size() == 1:
+			if calm:
+				return "铃铛能给身边的伙伴加盾" if ready else "铃铛身边还没有伙伴能加盾"
+			return "铃铛身边有 %d 位伙伴，能加速" % counts[0] if ready else "铃铛身边还差 %d 位伙伴才加速" % (2 - counts[0])
+	return "铃铛靠近伙伴，能给伙伴加盾" if calm else "铃铛身边要有两位伙伴才加速"
+
+static func boss_focus_hint(model: RefCounted, battle: Dictionary) -> String:
+	var boss := lived_boss(battle)
+	if boss.is_empty():
+		return ""
+	var target: String = "%d 路 · %s" % [boss.lane + 1, Mechanics.boss_spec(battle.mechanics.boss).name]
+	if battle.get("focus_id", -1) == boss.id and battle.focus_until > battle.tick:
+		return "%s\n正在集火 · 还剩 %.1f 秒" % [target, (battle.focus_until - battle.tick) * .05]
+	var warning := BossPlate.telegraph(battle, boss)
+	if warning.is_empty():
+		return ""
+	# Only suggest control if this slot can actually reach this boss now.
+	var point: Vector2 = model.enemy_position(boss)
+	if boss.boss.skill == "charge":
+		for i in battle.tools.size():
+			var id: String = battle.tools[i]
+			if id in ["radish_decoy", "grass_hedge"] and boss in model.tool_preview(id, point):
+				return "%s\n指向首领按 %s 打断冲锋" % [target, "Q" if i == 0 else "W"]
+	var slot: int = battle.tools.find("whistle_focus")
+	if slot >= 0 and not model.tool_preview("whistle_focus", point, boss.id).is_empty():
+		return "%s\n指向首领按 %s 集火" % [target, "Q" if slot == 0 else "W"]
+	return target + "\n" + warning
+
 static func progress_text(model: RefCounted, battle: Dictionary, compact: bool = true) -> String:
 	var config: Dictionary = battle.get("mechanics", {})
 	var goal: Dictionary = battle.get("goal", {})
@@ -35,6 +114,9 @@ static func progress_text(model: RefCounted, battle: Dictionary, compact: bool =
 		if compact:
 			return text + " · 站点 %d/%d" % [reached, escort.stops.size()]
 		return "%s · 完成 %d/%d 站 · %s · %s" % [text, reached, escort.stops.size(), escort_status(battle), escort_destination(battle)]
+	if goal.get("kind", "") == "dual":
+		var names: Array = config.get("dual", {}).get("names", ["上筐", "下筐"])
+		return "%s %d/6 · %s %d/6" % [names[0], goal.hp[0], names[1], goal.hp[1]]
 	if not active(config):
 		return ""
 	if config.has("orders"):
@@ -47,9 +129,6 @@ static func progress_text(model: RefCounted, battle: Dictionary, compact: bool =
 			total += int(config.orders[crop])
 			delivered += int(shipped.get(crop, 0))
 		return "订单 %d/%d 件" % [delivered, total]
-	if config.has("dual"):
-		var names: Array = config.dual.names
-		return "%s %d/6 · %s %d/6" % [names[0], goal.hp[0], names[1], goal.hp[1]]
 	if config.has("boss"):
 		if goal.get("boss_defeated", false):
 			return "首领已击败 · 清理余敌" if battle.phase == "battle" else "首领已击败"
@@ -241,7 +320,7 @@ static func add_deployment_briefing(menu: RefCounted, body: VBoxContainer, model
 			block_mode = model.Balance.regional_boss_block_mode_for_level(level.id, config.boss.get("id", ""))
 		var boss := boss_briefing(level, block_mode)
 		menu.info_card(body, "首领 · " + boss.name, boss.detail, null, Color("f8e6ce"))
-	var briefing: String = config.get("briefing", "")
+	var briefing := Mechanics.player_briefing(config.get("briefing", ""))
 	if not briefing.is_empty():
 		menu.info_card(body, "本关提示", briefing, null, Color("fbf0d8"), 9)
 	var rules: Array = config.get("rules", [])
@@ -264,7 +343,7 @@ static func add_deployment_briefing(menu: RefCounted, body: VBoxContainer, model
 static func add_briefing(menu: RefCounted, body: VBoxContainer, model: RefCounted, level: Dictionary, shipped: Dictionary = {}) -> void:
 	var config: Dictionary = level.get("mechanics", {})
 	var objective := objective_text(model, level, shipped)
-	var briefing: String = config.get("briefing", "")
+	var briefing := Mechanics.player_briefing(config.get("briefing", ""))
 	menu.info_card(body, "主要目标", objective + ("\n" + briefing if not briefing.is_empty() else ""), null, Color("edf2d8"))
 	menu.info_card(body, "来敌威胁", describe_threats(model, level))
 	if config.has("dual"):

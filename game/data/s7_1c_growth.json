@@ -334,7 +334,7 @@
 			"icon": "leaf_projectile",
 			"levels": [
 				{
-					"gate": "G015",
+					"gate": "G030",
 					"cost": 6500,
 					"effects": {
 						"mushroom_damage": 1
@@ -412,7 +412,7 @@
 			"icon": "heart_icon",
 			"levels": [
 				{
-					"gate": "G022",
+					"gate": "G080",
 					"cost": 7200,
 					"effects": {
 						"bell_hp": 8
@@ -420,7 +420,7 @@
 					"text": "铃铛生命上限 +8"
 				},
 				{
-					"gate": "G065",
+					"gate": "G090",
 					"cost": 12000,
 					"effects": {
 						"bell_hp": 8
@@ -614,7 +614,7 @@
 			"icon": "heart_icon",
 			"levels": [
 				{
-					"gate": "G047",
+					"gate": "G085",
 					"cost": 10500,
 					"effects": {
 						"bell_hp": 6
@@ -676,7 +676,7 @@
 			"icon": "heart_icon",
 			"levels": [
 				{
-					"gate": "G040",
+					"gate": "G060",
 					"cost": 9400,
 					"effects": {
 						"claude_hp": 6
@@ -708,7 +708,7 @@
 			"actor": "bigmouth",
 			"levels": [
 				{
-					"gate": "G100",
+					"gate": "G120",
 					"cost": 15000,
 					"effects": {
 						"brace_pct": 4
@@ -716,7 +716,7 @@
 					"text": "低生命架势期间，所受伤害额外减少 4 个百分点（保留原触发和冷却）"
 				},
 				{
-					"gate": "G150",
+					"gate": "G190",
 					"cost": 26000,
 					"effects": {
 						"brace_pct": 4
@@ -724,7 +724,7 @@
 					"text": "低生命架势期间，所受伤害额外减少 4 个百分点（保留原触发和冷却）"
 				},
 				{
-					"gate": "G250",
+					"gate": "G270",
 					"cost": 50000,
 					"effects": {
 						"brace_pct": 4
@@ -738,7 +738,7 @@
 			"actor": "healer",
 			"levels": [
 				{
-					"gate": "G100",
+					"gate": "G140",
 					"cost": 15000,
 					"effects": {
 						"triage_heal": 2
@@ -746,7 +746,7 @@
 					"text": "对低于 35% 生命的急救目标，额外治疗 +2（每名医师原有 5 秒冷却）"
 				},
 				{
-					"gate": "G150",
+					"gate": "G210",
 					"cost": 26000,
 					"effects": {
 						"triage_heal": 2
@@ -754,7 +754,7 @@
 					"text": "对低于 35% 生命的急救目标，额外治疗 +2（每名医师原有 5 秒冷却）"
 				},
 				{
-					"gate": "G250",
+					"gate": "G280",
 					"cost": 50000,
 					"effects": {
 						"triage_heal": 2
@@ -768,7 +768,7 @@
 			"actor": "fog",
 			"levels": [
 				{
-					"gate": "G100",
+					"gate": "G110",
 					"cost": 15000,
 					"effects": {
 						"mist_ticks": 4
@@ -776,7 +776,7 @@
 					"text": "浓雾脉冲减速延长 0.2 秒（8 秒冷却，减速取最大值）"
 				},
 				{
-					"gate": "G150",
+					"gate": "G180",
 					"cost": 26000,
 					"effects": {
 						"mist_ticks": 4
@@ -784,7 +784,7 @@
 					"text": "浓雾脉冲减速延长 0.2 秒（8 秒冷却，减速取最大值）"
 				},
 				{
-					"gate": "G250",
+					"gate": "G240",
 					"cost": 50000,
 					"effects": {
 						"mist_ticks": 4
@@ -798,7 +798,7 @@
 			"actor": "mushroom",
 			"levels": [
 				{
-					"gate": "G100",
+					"gate": "G090",
 					"cost": 15000,
 					"effects": {
 						"splash_damage": 1
@@ -806,7 +806,7 @@
 					"text": "孢子对每个次级目标的伤害 +1（满级 +3，目标上限沿用原规则）"
 				},
 				{
-					"gate": "G150",
+					"gate": "G160",
 					"cost": 26000,
 					"effects": {
 						"splash_damage": 1
@@ -814,7 +814,7 @@
 					"text": "孢子对每个次级目标的伤害 +1（满级 +3，目标上限沿用原规则）"
 				},
 				{
-					"gate": "G250",
+					"gate": "G265",
 					"cost": 50000,
 					"effects": {
 						"splash_damage": 1
@@ -836,7 +836,7 @@
 					"text": "每第四次普攻的定心叶刃附伤 +2"
 				},
 				{
-					"gate": "G150",
+					"gate": "G170",
 					"cost": 26000,
 					"effects": {
 						"power_bonus": 2
@@ -844,7 +844,7 @@
 					"text": "每第四次普攻的定心叶刃附伤 +2"
 				},
 				{
-					"gate": "G250",
+					"gate": "G230",
 					"cost": 50000,
 					"effects": {
 						"power_bonus": 2
@@ -858,7 +858,7 @@
 			"actor": "bell",
 			"levels": [
 				{
-					"gate": "G100",
+					"gate": "G150",
 					"cost": 15000,
 					"effects": {
 						"bell_ticks": 4
@@ -866,7 +866,7 @@
 					"text": "团队攻速增益延长 0.2 秒（3 秒冷却，同类取最强，宁静形态护盾沿用原规则）"
 				},
 				{
-					"gate": "G150",
+					"gate": "G220",
 					"cost": 26000,
 					"effects": {
 						"bell_ticks": 4
@@ -874,7 +874,7 @@
 					"text": "团队攻速增益延长 0.2 秒（3 秒冷却，同类取最强，宁静形态护盾沿用原规则）"
 				},
 				{
-					"gate": "G250",
+					"gate": "G290",
 					"cost": 50000,
 					"effects": {
 						"bell_ticks": 4
@@ -888,7 +888,7 @@
 			"actor": "deepseek",
 			"levels": [
 				{
-					"gate": "G100",
+					"gate": "G130",
 					"cost": 15000,
 					"effects": {
 						"tidal_pixels": 6
@@ -896,7 +896,7 @@
 					"text": "同路推退距离 +6（上限 80，精英减半，水域形态沿用区域减速）"
 				},
 				{
-					"gate": "G150",
+					"gate": "G200",
 					"cost": 26000,
 					"effects": {
 						"tidal_pixels": 6
@@ -904,7 +904,7 @@
 					"text": "同路推退距离 +6（上限 80，精英减半，水域形态沿用区域减速）"
 				},
 				{
-					"gate": "G250",
+					"gate": "G260",
 					"cost": 50000,
 					"effects": {
 						"tidal_pixels": 6
@@ -918,7 +918,7 @@
 			"actor": "claude",
 			"levels": [
 				{
-					"gate": "G100",
+					"gate": "G125",
 					"cost": 15000,
 					"effects": {
 						"seal_shield": 1
@@ -926,7 +926,7 @@
 					"text": "保护结界的同名护盾 +1（总盾上限 10，同名取较高值，6 秒失效）"
 				},
 				{
-					"gate": "G150",
+					"gate": "G195",
 					"cost": 26000,
 					"effects": {
 						"seal_shield": 1
@@ -1127,27 +1127,6 @@
 			"preview": "talents"
 		},
 		{
-			"id": "specialization",
-			"name": "伙伴专精 ★",
-			"gate": "G100",
-			"details": "八名守卫的专属机制开始成长。",
-			"preview": "partners"
-		},
-		{
-			"id": "specialization_2",
-			"name": "伙伴专精 ★★",
-			"gate": "G150",
-			"details": "八名守卫的第二级专精。",
-			"preview": "partners"
-		},
-		{
-			"id": "specialization_3",
-			"name": "伙伴专精 ★★★",
-			"gate": "G250",
-			"details": "八名守卫的最终一级专精。",
-			"preview": "partners"
-		},
-		{
 			"id": "region_3",
 			"name": "第三大区域",
 			"gate": "G100",
@@ -1187,5 +1166,14 @@
 			"preview": "",
 			"planned": true
 		}
-	]
+	],
+	"campaign_talent_gates": {
+		"tide_reach": "G040",
+		"tide_damage": "G045",
+		"tide_health": "G050",
+		"paper_reach": "G060",
+		"paper_guard": "G065",
+		"paper_damage": "G070",
+		"paper_health": "G075"
+	}
 }

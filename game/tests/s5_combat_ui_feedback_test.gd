@@ -453,6 +453,7 @@ func run() -> void:
 	var distance: float = enemy.distance
 	model.combat.move_enemies()
 	check(enemy.distance == distance, "a blocked melee contact stops moving")
+	enemy.hp = maxi(enemy.hp, model.whistle_damage() + 1)
 	var hp: int = enemy.hp
 	press(KEY_Q)
 	check(enemy.hp < hp and battle.food == 2 and battle.commands_left == remaining - 1 and app.aim_tool.is_empty(), "Q deals damage immediately and spends grain and one charge")
@@ -462,6 +463,22 @@ func run() -> void:
 	check(guard.hp == injured_hp + 32 and battle.food == 0 and battle.commands_left == remaining - 2 and app.aim_tool.is_empty(), "W immediately heals one injured guardian")
 	press(KEY_Q)
 	check(battle.commands_left == 0, "empty charges cannot be spent")
+	view.refresh_skills(battle)
+	check("集火6秒" in view.skill_names[0].text and "用完" in view.skill_states[0].text, "focus timer coexists with depleted charges")
+	check("指向敌人" in view.tool_buttons[0].tooltip_text and "生命比例" in view.tool_buttons[1].tooltip_text, "quick cast targeting explained")
+	await screenshot("whistle_focus")
+	var focused := battle.duplicate(true)
+	focused.tick = focused.focus_until - 1
+	view.refresh_skills(focused)
+	check("集火1秒" in view.skill_names[0].text, "last focus tick rounds up")
+	focused.enemies[0].hp = 0
+	view.refresh_skills(focused)
+	check("集火" not in view.skill_names[0].text, "no countdown on lethal cast")
+	focused.enemies[0].hp = 1
+	focused.tick = focused.focus_until
+	view.refresh_skills(focused)
+	check("集火" not in view.skill_names[0].text, "focus timer expires at the simulation boundary")
+	view.refresh_skills(battle)
 
 	if not "G010" in model.state.profile.cleared:model.state.profile.cleared.append("G010")
 	var recruit_gate: String = model.campaign.progression.recruit_after.longneck

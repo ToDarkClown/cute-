@@ -14,6 +14,7 @@ var app: Node
 var assertions = 0
 var failures: Array = []
 var captures: Array = []
+var slot_pixels: Dictionary = {}
 var folder: String
 func _initialize() -> void: call_deferred("run")
 func check(value: bool, message: String) -> void:
@@ -61,6 +62,74 @@ func capture(name: String, viewport: Viewport) -> void:
 	var path = folder + "/" + name + ".png"
 	viewport.get_texture().get_image().save_png(path)
 	captures.append(path)
+func worn_button(shop: Control, id: String) -> Button:
+	var art: Texture2D = app.cosmetic_visuals.fitting_icon(id)
+	for btn in shop.slots.get_children():
+		var icon := btn.get_node_or_null("FittingIcon") as TextureRect
+		if icon != null and art != null and icon.texture == art:
+			return btn
+	return null
+
+# Count only pixels contributed by the slot image, not its wooden button,
+# shadow or the moving character. Read this game's own viewport both times.
+func measure_slot(shop: Control, id: String, context: String) -> void:
+	var key := context + "/" + id
+	var btn := worn_button(shop, id)
+	check(btn != null and btn.is_visible_in_tree(), key + " slot mounted and reuses cached icon")
+	if btn == null: return
+	var icon := btn.get_node("FittingIcon") as TextureRect
+	var view := btn.get_viewport()
+	check(icon.mouse_filter == Control.MOUSE_FILTER_IGNORE and icon.focus_mode == Control.FOCUS_NONE
+		and not btn.tooltip_text.is_empty() and btn.accessibility_name == btn.tooltip_text, key + " input and name stay on button")
+	check(btn.get_global_rect().grow(-3).encloses(icon.get_global_rect())
+		and icon.size.x >= 24 and icon.size.y >= 23, key + " leaves a clickable rim")
+	var focus := view.gui_get_focus_owner()
+	await RenderingServer.frame_post_draw
+	var shown := view.get_texture().get_image()
+	icon.hide()
+	await RenderingServer.frame_post_draw
+	var blank := view.get_texture().get_image()
+	icon.show()
+	check(view.gui_get_focus_owner() == focus, key + " no focus changes")
+	var ratio := Vector2(shown.get_size()) / view.get_visible_rect().size
+	var rect := btn.get_global_rect()
+	var box := Rect2i(Vector2i((rect.position * ratio).round()), Vector2i((rect.size * ratio).round()))
+	check(Rect2i(Vector2i.ZERO, shown.get_size()).encloses(box), key + " button inside rendered window")
+	box = box.intersection(Rect2i(Vector2i.ZERO, shown.get_size()))
+	var ink := Rect2i()
+	var count := 0
+	for y in range(box.position.y, box.end.y):
+		for x in range(box.position.x, box.end.x):
+			var diff := shown.get_pixel(x, y) - blank.get_pixel(x, y)
+			if maxf(absf(diff.r), maxf(absf(diff.g), absf(diff.b))) < 0.055: continue
+			var pixel := Rect2i(x, y, 1, 1)
+			ink = pixel if count == 0 else ink.merge(pixel)
+			count += 1
+	var source := icon.texture.get_size()
+	var expected := source * minf(icon.size.x / source.x, icon.size.y / source.y)
+	var actual := Vector2(ink.size) / ratio
+	slot_pixels[key] = {"window": [shown.get_width(), shown.get_height()], "ink": [ink.size.x, ink.size.y],
+		"pixels": count, "expected_logical": [expected.x, expected.y], "actual_logical": [actual.x, actual.y]}
+	check(box.grow(-2).encloses(ink) and count >= 12, key + " visible, no clipping at button rim")
+	check(maxf(actual.x, actual.y) >= 20 and actual.x >= expected.x * 0.72 and actual.y >= expected.y * 0.72
+		and actual.x <= expected.x + 2 and actual.y <= expected.y + 2, key + " occupies its fitted area without stretching")
+
+func verify_remove_slot(shop: Control) -> void:
+	var before: Dictionary = app.model.state.profile.duplicate(true)
+	var head := worn_button(shop, "shell_slime_fieldwear")
+	if head == null: return
+	await click(head)
+	check(not shop.draft().has("head") and shop.draft().get("aura") == "dew_charms"
+		and shop.slots.get_child_count() == 1, "clicking slot icon removes only the chosen draft piece")
+	await click(shop.compare_button)
+	var saved := worn_button(shop, "shell_slime_fieldwear")
+	check(saved != null and saved.disabled and shop.comparing, "formal comparison displays disabled slots")
+	if saved != null: await click(saved)
+	check(shop.comparing and not shop.draft().has("head"), "disabled slot cannot alter draft")
+	await click(shop.reset_button)
+	check(not shop.comparing and shop.slots.get_child_count() == 2 and before == app.model.state.profile,
+		"reset restores both slots without buying or changing equipment")
+
 func fit(shop: Control, description: String) -> void:
 	for control in [shop.wallet, shop.targets, shop.grid.get_parent(), shop.slots, shop.buy_button, shop.apply_button, shop.clip_picker, shop.compare_button, shop.reset_button]:
 		var rect: Rect2 = control.get_global_rect()
@@ -154,6 +223,7 @@ func run() -> void:
 	check(shop.buy_button.disabled and "还差 5,400 金币" in shop.detail.text, "unaffordable product shows the amount missing")
 	check(shop.shortage_help.visible and shop.shortage_help.tooltip_text == "通关或在小院收菜可获得金币。",
 		"coin shortage explains how to earn coins")
+	await measure_slot(shop, "straw_hat", "main")
 	await capture("main_try_on", root)
 	await click(shop.scope_buttons.toys)
 	check(not shop.shortage_help.visible, "switching tabs clears the previous shortage hint")
@@ -232,7 +302,10 @@ func run() -> void:
 	var new_outfits: Dictionary = app.store.load_state().profile.cosmetics.equipped
 	check(new_outfits.shell_slime == {"head":"shell_slime_fieldwear","aura":"dew_charms"}, "new costume and accessory purchase persist together")
 	check(not new_outfits.has("slime"), "purchasing a shell slime outfit leaves plain slime unchanged")
+	await measure_slot(shop, "shell_slime_fieldwear", "main")
+	await measure_slot(shop, "dew_charms", "main")
 	await capture("main_shell_slime_fieldwear", root)
+	await verify_remove_slot(shop)
 	app.close_modal()
 	await settle()
 	var original_battle: Dictionary = app.model.state.battle.duplicate(true)
@@ -280,6 +353,7 @@ func run() -> void:
 		await click(garden_shop.compare_button)
 		check(not garden_shop.comparing and garden_shop.preview_sprite.sprite_frames == app.cosmetic_visuals.frames("slime", "battle", {"skin":"slime_garden"}), "garden restores its fitting draft")
 		check(actual_sprite.sprite_frames == actual_frames, "garden partner retains its saved appearance during fitting")
+		await measure_slot(garden_shop, "slime_garden", "embedded")
 		await capture("garden_storefront", app.manage_window)
 		app.close_manage_center()
 		await settle()
@@ -323,6 +397,7 @@ func run() -> void:
 		check(app.model.state.camp == before_feed, mode + " ignores real feeding during preview")
 		app.dismiss_unfocused_menu()
 		check(app.shop_open(), mode + " store persists through focus change")
+		await measure_slot(shop, "slime_garden", mode)
 		await capture(mode + "_storefront", app.companion_menu)
 		await capture(mode + "_actor", app.companion_window)
 		app.close_modal()
@@ -337,6 +412,15 @@ func run() -> void:
 	check(await storefront_ready(), "main navigation opens the storefront with large text")
 	fit(app.shop_view, "large text")
 	await capture("main_large_text", root)
+	var full_size := root.size
+	root.size = Vector2i(960, 540)
+	await settle()
+	check(root.size == Vector2i(960, 540), "compact large-text storefront window")
+	await click(product("paper_ring"))
+	await measure_slot(app.shop_view, "paper_ring", "large_text_960")
+	await capture("main_large_text_slot_960", root)
+	root.size = full_size
+	await settle()
 	var escape=InputEventKey.new()
 	escape.keycode=KEY_ESCAPE; escape.pressed=true
 	root.push_input(escape,true)
@@ -380,7 +464,7 @@ func run() -> void:
 
 func finish_report(report: String) -> void:
 	var file = FileAccess.open(report, FileAccess.WRITE)
-	file.store_string(JSON.stringify({"assertions":assertions,"failures":failures,"captures":captures}, "  "))
+	file.store_string(JSON.stringify({"assertions":assertions,"failures":failures,"captures":captures,"slot_pixels":slot_pixels}, "  "))
 	print("Shop UI: ", assertions, " assertions; ", failures)
 	app.queue_free()
 	await settle()
@@ -789,5 +873,6 @@ func verify_scene_equipment() -> void:
 			continue
 		check(bounds.encloses(control.get_global_rect()),
 			"garden shop control stays inside its page: " + str(control))
+	await measure_slot(shop, "scene_seed_honey", "embedded")
 	await capture("scene_models_small_shop",app.manage_window)
 	app.close_manage_center()

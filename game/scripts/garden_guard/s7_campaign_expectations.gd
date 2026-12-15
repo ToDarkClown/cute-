@@ -112,7 +112,7 @@ static func next_guard(model: Object) -> Dictionary:
 	return best
 
 ## 按运行时合并后的实际等级汇总（包括旧树一级）。同一等级已经拥有时不再推荐。
-static func _tiers(profile: Dictionary, gate_filter: String) -> Dictionary:
+static func _tiers(profile: Dictionary, gate_filter: String, account: Dictionary) -> Dictionary:
 	var out := {}
 	var catalog := Growth.items()
 	var ids := catalog.keys()
@@ -123,7 +123,7 @@ static func _tiers(profile: Dictionary, gate_filter: String) -> Dictionary:
 		for i in range(owned, item.levels.size()):
 			var level: Dictionary = item.levels[i]
 			var gate: String = level.get("gate", "")
-			if gate.is_empty() or (not gate_filter.is_empty() and gate != gate_filter):
+			if gate.is_empty() or (not gate_filter.is_empty() and gate != gate_filter) or Growth.carried(account, id, i + 1):
 				continue
 			var key: String = item.kind + "/" + gate
 			out.get_or_add(key, []).append({"id": id, "level": i + 1, "name": item.name,
@@ -195,7 +195,7 @@ static func _events(model: Object, battle: Dictionary = {}) -> Dictionary:
 	var only: String = battle.get("level", "")
 	var groups := {}
 	var advanced := {}
-	var tiers := _tiers(p if only.is_empty() else battle, only)
+	var tiers := _tiers(p if only.is_empty() else battle, only, p)
 	for milestone in Growth.milestones(model as RefCounted):
 		var gate: String = milestone.get("gate", "")
 		if not _formal(c, gate) or milestone.get("planned", false) or milestone.id == "new_boss":

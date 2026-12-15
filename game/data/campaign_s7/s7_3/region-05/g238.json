@@ -4,7 +4,7 @@
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -233,9 +233,11 @@
           "at_tick": 56
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 78
+          "at_tick": 78,
+          "throw_damage": 12,
+          "throw_armor": 8
         },
         {
           "enemy": "armadillo",
@@ -278,7 +280,7 @@
           "at_tick": 390
         }
       ],
-      "resolved_threat": 21.1
+      "resolved_threat": 22.1
     },
     {
       "wave": 4,
@@ -372,7 +374,7 @@
   "threat_budget": [
     6.2,
     15.6,
-    21.1,
+    22.1,
     22.4
   ]
 }

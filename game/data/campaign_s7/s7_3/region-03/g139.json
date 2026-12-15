@@ -4,7 +4,7 @@
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 1,
+  "content_revision": 2,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -228,9 +228,11 @@
           "at_tick": 39
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 78
+          "at_tick": 78,
+          "throw_damage": 12,
+          "throw_armor": 8
         },
         {
           "enemy": "brass_beetle",
@@ -248,7 +250,7 @@
           "at_tick": 117
         }
       ],
-      "resolved_threat": 15.2
+      "resolved_threat": 16.2
     },
     {
       "wave": 3,
@@ -476,7 +478,7 @@
   "formation_revision": 1,
   "threat_budget": [
     7.2,
-    15.2,
+    16.2,
     17.4,
     22.8,
     24.9

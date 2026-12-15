@@ -99,6 +99,9 @@ func cards(large: bool) -> bool:
 	var payload := Payload.new()
 	payload.pack_id = &"garden_detail"
 	var ids := ["fog","bell","longneck","claude","herb_snail"] if large else ["bigmouth","healer","longneck","mushroom","roller"]
+	if large:
+		payload.meta = {"title": Collection.PACKS.normal.name, "price": Collection.PACKS.normal.price,
+			"coin_total": 4500, "new_ids": ids}
 	for id in ids:
 		var entry: Dictionary = Collection.catalog().filter(func(row):return row.id == id)[0]
 		var card = Collection.make_card(entry, 2, app.art)
@@ -110,8 +113,16 @@ func cards(large: bool) -> bool:
 	app.clear_notice()
 	app.notify("成就达成 · 小院开场")
 	await capture("large" if large else "cards")
-	var overlap: bool = app.toast_back.get_global_rect().intersects(opening._reward_header.get_global_rect())
-	print("DETAIL_HEADER_OVERLAP ",overlap)
+	var notice: Rect2 = app.toast_back.get_global_rect()
+	var overlap: bool = notice.intersects(opening._reward_header.get_global_rect())
+	var caption := opening.find_child("CardAlbumCaption", true, false)
+	if not app.toast_back.is_visible_in_tree() or caption == null or not caption.is_visible_in_tree():
+		failures.append("missing achievement or caption")
+	else:
+		for item in caption.get_children():
+			if item.is_visible_in_tree() and notice.intersects(item.get_global_rect()):
+				overlap = true
+	print("DETAIL_HEADER_OR_CAPTION_OVERLAP ",overlap)
 	if overlap and not "--before" in OS.get_cmdline_user_args(): failures.append("notice")
 	app.clear_notice()
 	app.close_modal()

@@ -8,6 +8,7 @@ var art: RefCounted
 var config: Dictionary
 var cache: Dictionary = {}
 var frames_cache: Dictionary = {}
+var fitting_icons: Dictionary = {}
 var palette_shader: Shader
 var warmed_masks: Dictionary = {}
 var expansion_targets: Dictionary
@@ -183,6 +184,40 @@ func item_texture(id: String) -> Texture2D:
 		var context := portrait_context(spec)
 		return frames(actor, context, {"skin":id}).get_frame_texture("idle", 0)
 	return texture(spec.get("texture", ""))
+
+# Only the removable slots use trimmed art. Each source (including an individual
+# atlas frame) is stable in the visual library across fitting-room refreshes.
+func fitting_icon(id: String) -> Texture2D:
+	var source := item_texture(id)
+	if source == null:
+		return null
+	if not fitting_icons.has(source):
+		fitting_icons[source] = _trim_fitting_icon(source)
+	return fitting_icons[source]
+
+func _trim_fitting_icon(source: Texture2D) -> Texture2D:
+	var sheet := source
+	var frame := Rect2i(Vector2i.ZERO, Vector2i(source.get_size()))
+	if source is AtlasTexture:
+		sheet = source.atlas
+		frame = Rect2i(source.region)
+	if sheet == null or not frame.has_area():
+		return source
+	var image := sheet.get_image()
+	if image == null or image.is_empty() or (image.is_compressed() and image.decompress() != OK):
+		return source
+	if image.get_size() != Vector2i(sheet.get_size()) or not Rect2i(Vector2i.ZERO, image.get_size()).encloses(frame):
+		return source
+	# Scan only this cel, not its neighbours. Keep even faint and detached pixels.
+	var local := image if frame.size == image.get_size() else image.get_region(frame)
+	var ink := local.get_used_rect()
+	if not ink.has_area() or ink.size == frame.size:
+		return source
+	var trimmed := AtlasTexture.new()
+	trimmed.atlas = sheet
+	trimmed.region = Rect2(ink.position + frame.position, ink.size)
+	trimmed.filter_clip = true
+	return trimmed
 
 func equipment_texture(id: String) -> Texture2D:
 	var spec = config.items.get(id, {})

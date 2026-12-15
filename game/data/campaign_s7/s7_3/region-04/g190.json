@@ -4,7 +4,7 @@
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -231,9 +231,11 @@
           "at_tick": 78
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 1,
-          "at_tick": 117
+          "at_tick": 117,
+          "throw_damage": 12,
+          "throw_armor": 8
         },
         {
           "enemy": "clover_medic",
@@ -251,7 +253,7 @@
           "at_tick": 156
         }
       ],
-      "resolved_threat": 19.7
+      "resolved_threat": 20.7
     },
     {
       "wave": 3,
@@ -517,7 +519,7 @@
   "formation_revision": 1,
   "threat_budget": [
     7.2,
-    19.7,
+    20.7,
     20.4,
     31.86,
     27.56

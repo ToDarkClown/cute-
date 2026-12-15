@@ -194,6 +194,7 @@ func leak(expected: int) -> bool:
 		return false
 	var summary := text_on_sheet()
 	check("萝卜仓失守" in summary and "金币" not in summary and "不会自动开波" in summary, "reason and preparation explained without any defeat money")
+	check("「结束本局」后无法重打本波" in summary, "finish consequence visible without hovering")
 	fits(app.modal_actions.get_children(), "defeat wave %d" % expected)
 	return true
 
@@ -324,6 +325,7 @@ func destinations() -> void:
 	app.show_result()
 	await frames()
 	check(button("ResultRetryWave") == null and button("ResultRestart").has_focus(), "no checkpoint: only full replay gets focus")
+	check("重打本波" not in text_on_sheet() and "重打" not in button("ResultFinish").tooltip_text, "no checkpoint: no misleading warning")
 	await shot("missing-checkpoint")
 	if not await press("ResultFinish"):
 		return

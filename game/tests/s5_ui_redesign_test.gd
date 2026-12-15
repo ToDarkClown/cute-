@@ -41,8 +41,11 @@ func card(actor: String) -> Button:
 			return button
 	return null
 
-func style(control: Control, state: String) -> StyleBoxFlat:
-	return control.get_theme_stylebox(state) as StyleBoxFlat
+func has_card_skin(control: Control, state: String, skin: String) -> bool:
+	if control == null:
+		return false
+	var box := control.get_theme_stylebox(state) as StyleBoxTexture
+	return box != null and box.texture != null and box.texture == Kit.Journal.texture(skin)
 
 func expected_count(name: String) -> int:
 	match name:
@@ -94,8 +97,14 @@ func run() -> void:
 	check(shop.position.y == talents.position.y and shop.get_global_rect().end.x < talents.position.x, "成长功能组同排且顺序稳定")
 	check(arcade.get_global_rect().size.x > help.get_global_rect().size.x * 3.0
 		and arcade.get_global_rect().size.y > settings.get_global_rect().size.y, "游乐园入口权重高于次级功能")
-	check(arcade.icon != null and arcade.icon_alignment == HORIZONTAL_ALIGNMENT_LEFT, "游乐园入口带原创手柄图标")
-	check(help.get_global_rect().end.x == 1256 and help.get_global_rect().size.x <= 36, "帮助留在次级角落不抢焦点")
+	var pad_visible := false
+	for icon in arcade.find_children("*", "TextureRect", true, false):
+		if icon.texture != null and icon.texture == Kit.Journal.texture("color/gamepad"):
+			var bounds: Rect2 = icon.get_global_rect()
+			pad_visible = icon.is_visible_in_tree() and bounds.has_area() and arcade.get_global_rect().encloses(bounds) and bounds.end.x < arcade.get_global_rect().get_center().x
+	check(pad_visible, "游乐园入口左侧显示手柄图标")
+	var help_rect := help.get_global_rect()
+	check(help_rect.end.x >= 1256 and help_rect.end.x <= 1280 and help_rect.size.x <= 40 and help_rect.position.y <= 24, "帮助留在次级角落不抢焦点")
 	var buttons := nav_buttons(view)
 	for i in range(buttons.size()):
 		for j in range(i + 1, buttons.size()):
@@ -136,15 +145,16 @@ func run() -> void:
 	battle.food = 0
 	view.refresh()
 	await frames(2)
-	check(bigmouth != null and style(bigmouth, "normal").bg_color != style(locked_card, "normal").bg_color,
-		"缺粮与未解锁使用不同底色")
+	check(has_card_skin(bigmouth, "normal", "panel_card") and has_card_skin(locked_card, "disabled", "panel_card_locked")
+		and view.recruit_glyphs.bigmouth.kind == "short" and view.recruit_glyphs[locked_card.actor_id].kind == "lock",
+		"缺粮与未解锁使用不同卡面和标记")
 	check(bigmouth.get_node("RecruitCost").get_theme_color("font_color") == Kit.DANGER, "缺粮费用使用警告色")
 	battle.food = 12
 	view.refresh()
 	check(bigmouth != null and view.select_recruit("bigmouth"), "可招募卡进入携带状态")
 	await frames(2)
-	check(style(bigmouth, "normal").border_width_left == 2 and style(bigmouth, "normal").border_color == Kit.LEAF,
-		"选中卡使用更粗的绿色描边")
+	check(has_card_skin(bigmouth, "normal", "panel_card_selected") and view.recruit_glyphs.bigmouth.kind == "check",
+		"选中卡显示选中卡面和勾选标记")
 	view.cancel_drag()
 	view.refresh()
 	battle.phase = "battle"
@@ -152,7 +162,7 @@ func run() -> void:
 	await frames(2)
 	var roster_tag: Label = view.find_child("RosterPhaseTag", true, false)
 	check(roster_tag.text.contains("战斗中"), "战斗中守卫营帐显示不可招募")
-	check(style(bigmouth, "normal").bg_color != style(bigmouth, "hover").bg_color, "战斗态仍保留悬停反馈")
+	check(has_card_skin(bigmouth, "normal", "panel_card") and has_card_skin(bigmouth, "hover", "panel_card_hover"), "战斗态仍保留悬停反馈")
 	battle.phase = "prep"
 	view.refresh()
 	check(roster_tag.text.contains("备战"), "准备期恢复可招募状态")
@@ -160,6 +170,11 @@ func run() -> void:
 	# 战斗控制栏
 	check(view.tool_buttons.size() == 2 and view.skill_names.size() == 2 and view.skill_states.size() == 2, "两个主动技能槽完整")
 	check(view.start.get_global_rect().size.x > view.speed_button.get_global_rect().size.x * 2.0, "开始守护是独立尺寸的主行动")
+	# The first mission gates tools. Exercise both the real gate and the unlocked captions.
+	var locked_tools: Array = battle.campaign_systems.locked_tools
+	check(battle.tools[0] in locked_tools and view.skill_states[0].text.contains("开放"), "首关显示技能解锁条件")
+	var commands_before: int = battle.commands_left
+	battle.campaign_systems.locked_tools = []
 	battle.phase = "battle"
 	battle.commands_left = 0
 	view.refresh()
@@ -168,6 +183,9 @@ func run() -> void:
 	battle.phase = "prep"
 	view.refresh()
 	check(view.skill_states[0].text.contains("开战"), "备战期技能说明可用时机")
+	battle.campaign_systems.locked_tools = locked_tools
+	battle.commands_left = commands_before
+	view.refresh()
 
 	# 游乐园大厅
 	app.open_arcade_hub()

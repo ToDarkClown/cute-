@@ -101,7 +101,7 @@ func snap(name: String) -> void:
 			var title: Label = card.get_child(0)
 			var mark: TextureRect = card.get_child(3)
 			check(title.get_rect().end.x <= mark.position.x - 3 and card.tooltip_text.begins_with(title.text), name + " title clear of marker " + title.text)
-		for label in app.modal.find_children("CampaignGoalTitle", "Label", true, false):
+		for label in app.modal.find_children("CampaignGoalTitle", "Label", true, false) + app.modal.find_children("CampaignGoalDistance", "Label", true, false):
 			var font: Font = label.get_theme_font("font")
 			check(font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x <= label.size.x + 1, name + " full goal " + label.text)
 	evidence.append({"name": name, "body": str(app.content_body.size), "scroll": str(app.content_scroll.size), "grid": str(grid.get_rect()) if grid else "", "chapter": app.campaign_view.chapter})
@@ -168,7 +168,7 @@ func run() -> void:
 	await frames(6)
 	check(app.resource_badges.get_child_count() == 0, "old charge does not cover goals")
 	await snap("01-new")
-	check(goals() == ["G002", "G003", "G004"], "A01 initial")
+	check(goals() == ["G002", "G003", "G005"], "A01 initial")
 	if get_button("CampaignGoal_G003") != null:
 		await navigation()
 		await regions()
@@ -196,18 +196,18 @@ func navigation() -> void:
 	await back("CampaignGoal_G003")
 	check(snapshot() == before, "A02 multi preview no writes")
 	before = await progress(3, 0)
-	check(goals() == ["G004", "G005", "G006"], "A01 cleared three")
+	check(goals() == ["G005", "G006", "G007"], "A01 cleared three")
 	await hit("CampaignNext")
-	check(app.campaign_view.chapter == 1 and goals() == ["G004", "G005", "G006"], "A02 page independent")
+	check(app.campaign_view.chapter == 1 and goals() == ["G005", "G006", "G007"], "A02 page independent")
 	await hit("CampaignLevel_G011", true)
 	check(app.campaign_view.chapter == 1 and snapshot() == before, "B03 locked card no transition")
 	await snap("03-chapter-two")
-	var actor := str(app.model.campaign.progression.recruit_after.find_key("G004"))
-	await hit("CampaignGoal_G004")
+	var actor := str(app.model.campaign.progression.recruit_after.find_key("G005"))
+	await hit("CampaignGoal_G005")
 	await hit("CampaignGuard_" + actor)
 	check(app.content_body.name == "GuardPreviewPage", "A02 guard preview")
 	await back("CampaignGuard_" + actor)
-	await back("CampaignGoal_G004")
+	await back("CampaignGoal_G005")
 	check(app.campaign_view.chapter == 1 and before == snapshot(), "A02 guard restores origin")
 	await hit("CampaignGoal_G006")
 	check("第三块" in text_of(app.content_body) and "硬皮" in text_of(app.content_body), "A01 plot + talent")
@@ -337,7 +337,7 @@ func cancel_deployment() -> void:
 		await hit(key)
 		if gate == "G300":
 			await hit("S72BeginDeployment")
-		check("未完成的守护会结束" in text_of(app.content_body) and is_same(battle, app.model.state.battle), gate + " real confirmation")
+		check("将丢弃本关布阵和波次进度" in text_of(app.content_body) and is_same(battle, app.model.state.battle), gate + " real confirmation")
 		if gate == "G002":
 			await back(key)
 		else:
@@ -368,7 +368,7 @@ func sizes() -> void:
 		if primary != null:
 			primary.grab_focus()
 			await keypress(KEY_ENTER)
-			check(get_button("CampaignGrowth_spec_healer") != null, "A12 keyboard specialization")
+			check(get_button("CampaignGrowth_spec_longneck") != null, "A12 keyboard specialization")
 			await snap("14-specialization-%d" % extent.x)
 			await back("CampaignGoal_G100")
 		check(before == snapshot(), "A12 large-text read-only")

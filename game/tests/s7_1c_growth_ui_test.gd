@@ -107,7 +107,7 @@ func run() -> void:
 	check(tree.zoom > zoom_before and location.distance_to(location_after) < 0.01, "滚轮以鼠标为缩放中心")
 	tree.reset_view()
 
-	model.preview_growth_after = 130
+	model.preview_growth_after = 140
 	TalentInput.click(other, true)
 	await frames()
 	check(model.Growth.rank(model.state.profile, "watch") == 2 and model.state.profile.coins == coins - 9000
@@ -125,7 +125,7 @@ func run() -> void:
 	TalentInput.click(spec, true)
 	await frames()
 	check(model.Growth.rank(model.state.profile, "spec_healer") == 1
-		and "伙伴专精" in tree.tip.title.text and "第 150 关" in tree.tip.gate.text
+		and "伙伴专精" in tree.tip.title.text and "第 210 关" in tree.tip.gate.text
 		and "急救治疗 +2" in tree.tip.total.text, "同一张图可以购买伙伴专精，虚线不新增前置")
 	await shot("03-医师专精.png", root)
 
@@ -187,17 +187,18 @@ func run() -> void:
 		if DisplayServer.get_name() != "headless":
 			check(first_goal != null and first_goal.has_focus(), "键盘焦点回到发起节点")
 	app.close_modal()
-	profile_for(model, "G100")
-	check(model.start_mission(false, "G100"), "advance the isolated profile to companion specialization threshold")
+	profile_for(model, "G140")
+	check(model.start_mission(false, "G140"), "advance the isolated profile to companion specialization threshold")
 	app.main_view.rebuild()
 	app.show_levels()
 	await frames(8)
-	var spec_goal := app.modal.find_child("CampaignGoal_G100", true, false) as Button
+	var spec_goal := app.modal.find_child("CampaignGoal_G140", true, false) as Button
 	check(spec_goal != null, "unmet specialization is visible on the real next node")
 	if is_instance_valid(spec_goal):
 		var before_wallet: int = model.state.profile.coins
 		spec_goal.pressed.emit()
 		await frames(8)
+		check(app.modal.find_child("CampaignGrowth_spec_bell", true, false) == null, "G140 不提前推荐尚未开放的铃铛专精")
 		var jump := app.modal.find_child("CampaignGrowth_spec_healer", true, false) as Button
 		check(jump != null, "节点能打开指定医师专精，而不是默认大嘴")
 		if is_instance_valid(jump):
@@ -207,6 +208,26 @@ func run() -> void:
 			check(tree != null and tree.selected == "spec_healer", "节点直接定位医师专精")
 			check(model.state.profile.coins == before_wallet and model.Growth.rank(model.state.profile, "spec_healer") == 0,
 				"查看未来专精不扣款或学习")
+	app.close_modal()
+	profile_for(model, "G290")
+	check(model.start_mission(false, "G290"), "铃铛专精的独立成长节点")
+	app.main_view.rebuild()
+	app.show_levels()
+	await frames(8)
+	var bell_goal := app.modal.find_child("CampaignGoal_G290", true, false) as Button
+	check(bell_goal != null, "第 290 关预告铃铛的三星专精")
+	if is_instance_valid(bell_goal):
+		var wallet: int = model.state.profile.coins
+		bell_goal.pressed.emit()
+		await frames(8)
+		var bell_jump := app.modal.find_child("CampaignGrowth_spec_bell", true, false) as Button
+		check(bell_jump != null, "铃铛单独开放的专精可预览")
+		if is_instance_valid(bell_jump):
+			bell_jump.pressed.emit()
+			await frames(9)
+			tree = app.modal.find_child("TalentTree", true, false)
+			check(tree != null and tree.selected == "spec_bell" and "第 290 关" in tree.tip.ranks[13].text, "直接定位铃铛专精及首通门槛")
+			check(model.state.profile.coins == wallet and model.Growth.rank(model.state.profile, "spec_bell") == 0, "预览不购买")
 	app.close_modal()
 	# The safe existing route to the garden remains available outside combat.
 	check(app.s4_menu.can_open_growth_garden(), "准备阶段可前往小院建设")
@@ -227,10 +248,13 @@ func run() -> void:
 		check(window.mode == Window.MODE_MINIMIZED and model.state.camp.online > online + .4, "Windows 最小化时小院模拟继续推进")
 		window.mode = Window.MODE_WINDOWED
 	app.switch_mode("main")
+	var defeat_wallet: int = model.state.profile.coins
 	model.state.battle.phase = "defeat"
 	app.show_result()
 	await frames(8)
-	check(find_label(app, "0 金币") != null and find_label(app, "查看成长") != null, "隔离档战败结果显示实际到账与成长入口")
+	check(model.state.profile.coins == defeat_wallet and find_label(app, "战败金币") == null
+		and find_label(app, "查看成长") != null and find_label(app, "重新开始本关") != null,
+		"战败不发金币，保留成长与重新布阵入口")
 	await shot("07-战败结算.png", root)
 	app.queue_free()
 	await frames(8)
