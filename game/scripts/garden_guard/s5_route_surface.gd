@@ -129,6 +129,9 @@ var washes: Array[Dictionary] = []
 var patches: Array[Dictionary] = []
 var wetland_cells: Array[Vector2] = []
 var wetland_ripple_draw := Callable()
+## -1 keeps the old authored/preview renderer; formal campaigns use 0 or 1.
+var campaign_wetland := -1
+var wet_road_marks := PackedVector2Array()
 var board_ready := false
 var ground_sprite: Sprite2D
 var terrain_sprite: Sprite2D
@@ -184,8 +187,10 @@ func _sync_ground_sprites() -> void:
 		terrain_sprite.texture = null
 
 
-func setup(route: Dictionary, map_id: String, library: RefCounted, resolved_theme: Dictionary = {}) -> void:
+func setup(route: Dictionary, map_id: String, library: RefCounted, resolved_theme: Dictionary = {},
+		wetland_rule: int = -1) -> void:
 	basket_terminals = bool(route.get("dual", false))
+	campaign_wetland = wetland_rule
 	vista_touch.clear()
 	surface_id = map_id
 	art = library
@@ -216,6 +221,7 @@ func setup(route: Dictionary, map_id: String, library: RefCounted, resolved_them
 	washes.clear()
 	patches.clear()
 	wetland_cells.clear()
+	wet_road_marks.clear()
 	for pad in route.pads:
 		guard_pads.append(Vector2(pad[0], pad[1]))
 	for key in route.masks:
@@ -237,7 +243,18 @@ func setup(route: Dictionary, map_id: String, library: RefCounted, resolved_them
 		lanes.append(converted)
 		actor_routes.append(ActorRoute.new(converted))
 	for cell in route.get("wetland_cells", []):
-		wetland_cells.append(Vector2(60 + 56 * int(cell[0]), 88 + 56 * int(cell[1])))
+		var point := Vector2(60 + 56 * int(cell[0]), 88 + 56 * int(cell[1]))
+		wetland_cells.append(point)
+		if campaign_wetland == 1:
+			var nearest := point
+			var distance := INF
+			for path in actor_routes:
+				var snapped := path.snap_point(point)
+				var d := snapped.distance_squared_to(point)
+				if d < distance:
+					nearest = snapped
+					distance = d
+			wet_road_marks.append(nearest)
 	_sync_ground_sprites()
 	_build_scene()
 	queue_redraw()
@@ -825,7 +842,10 @@ func _draw() -> void:
 			var tint := Color(ground.get("patch_tint", "#ffffff"), patch.alpha * patch_alpha)
 			draw_texture_rect(texture, Rect2(-size.x * .5, -size.y * .5, size.x, size.y), false, tint)
 	draw_set_transform(Vector2.ZERO)
-	_draw_wetland()
+	# Campaign wet cells are on the path, not ornamental ponds. Old recipes
+	# may contain them even when the wetland slowdown is disabled.
+	if campaign_wetland < 0:
+		_draw_wetland()
 	var road_cfg: Dictionary = theme.get("road", {})
 	var shoulder_alias := str(road_cfg.get("shoulder_texture", road_cfg.get("texture", "")))
 	var road_alias := str(road_cfg.get("texture", ""))
@@ -835,6 +855,8 @@ func _draw() -> void:
 		draw_mesh(road_mesh, art.texture(road_alias))
 	if road_detail_mesh:
 		draw_mesh(road_detail_mesh, art.texture(road_alias))
+	if campaign_wetland == 1:
+		_draw_wet_road()
 	var edge_alpha := float(road_cfg.get("edge_alpha", 0.0))
 	if edge_alpha > 0.001 and not road_edge_lines.is_empty():
 		var edge_ink := Color(road_cfg.get("edge_color", "#6f593f"), edge_alpha)
@@ -882,6 +904,28 @@ func _draw_wash(wash: Dictionary) -> void:
 		var next := (i + 1) % points
 		draw_polygon(PackedVector2Array([center, inner[i], inner[next]]), PackedColorArray([inner_color, inner_color, inner_color]))
 		draw_polygon(PackedVector2Array([inner[i], inner[next], outer[next], outer[i]]), PackedColorArray([inner_color, inner_color, outer_color, outer_color]))
+
+
+func _draw_wet_road() -> void:
+	for point in wet_road_marks:
+		# Inside the solid ribbon, even where the visual actor path rounds a
+		# corner. Soft damp soil and two glints, no pond rim or reeds to peek
+		# out from behind the road and read as an obstruction.
+		var radius := Vector2(16.0,8.0)
+		var outer := PackedVector2Array()
+		var count := 20
+		for i in count:
+			var angle := TAU*float(i)/float(count)
+			var shape := 1.0 + .10*sin(angle*3.0) + .07*cos(angle*5.0)
+			var edge := Vector2.from_angle(angle)*radius*shape
+			outer.append(point+edge)
+		for i in count:
+			draw_polygon(PackedVector2Array([point,outer[i],outer[(i+1)%count]]),
+				PackedColorArray([Color("#657d72",.59),Color("#657d72",0.0),Color("#657d72",0.0)]))
+		draw_line(point+Vector2(-8.0,1.0),point+Vector2(-2.0,.1),Color("#ebe9cf",.63),1.35,true)
+		draw_line(point+Vector2(2.0,3.0),point+Vector2(6.0,2.5),Color("#ebe9cf",.48),1.05,true)
+	if wetland_ripple_draw.is_valid() and not wet_road_marks.is_empty():
+		wetland_ripple_draw.call(self)
 
 
 func _draw_wetland() -> void:

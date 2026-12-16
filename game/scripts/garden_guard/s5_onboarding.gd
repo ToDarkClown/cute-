@@ -14,6 +14,7 @@ const KEYS := [
 	"new","M04","whistle_focus","radish_aid","harvest","leafy","heal","lanes","thrower","bigmouth",
 	"longneck","fog","mushroom","deepseek","claude","bell","growth","arcade","garden.sow","garden.pick","garden.pet",
 	"plant","wave.info","talent.entry","levels.entry","route.pick","route.info","speed","heal.start","shift","recall",
+	"skill.manual","skill.equip","skill.cast","skill.pass",
 	"S01","S02","S03","S04","S05","sky.done","skip.main","skip.garden","skip.sky","skip.growth","skip.arcade"
 ]
 
@@ -242,7 +243,7 @@ static func prep(m: RefCounted, selected: String, done: Callable) -> Dictionary:
 	if not done.call("harvest") and m.battle_crop_open("leafy"):
 		var crop := harvest(m)
 		if not crop.is_empty(): return crop
-	if not done.call("leafy") and m.battle_crop_open("leafy"):
+	if b.level != "G004" and not done.call("leafy") and m.battle_crop_open("leafy"):
 		for i in b.plots.size():
 			if b.plots[i] < 0:
 				return hint("leafy","plot","叶菜长得快。右键空田能换种子。",i)
@@ -262,6 +263,10 @@ static func prep(m: RefCounted, selected: String, done: Callable) -> Dictionary:
 		return hint(actor,actor,text)
 	return {}
 
+static func skill_course(m: RefCounted) -> bool:
+	var b: Dictionary = m.state.battle
+	return b.get("level") == "G003" and "G003" not in m.state.profile.cleared
+
 static func skill(m: RefCounted, done: Callable) -> Dictionary:
 	var b: Dictionary = m.state.battle
 	if b.level in m.state.profile.cleared or b.commands_left <= 0 or b.food < m.ACTIVE_SKILL_FOOD_COST: return {}
@@ -269,9 +274,9 @@ static func skill(m: RefCounted, done: Callable) -> Dictionary:
 		if done.call(id) or not id in b.tools or not m.tool_open(id): continue
 		var target: Dictionary = m.quick_tool_target(id,Vector2.INF)
 		if target.is_empty() or m.tool_preview(id,target.point,target.id).is_empty(): continue
-		var message := "点哨声，让伙伴先集火前面的敌人。" if id=="whistle_focus" else "有人受伤了，点急救能补回生命。"
+		var message := "点哨声瞄准，再左键点怪集火。" if id=="whistle_focus" else "点急救瞄准，再左键点受伤守卫。"
 		if id=="whistle_focus" and b.level=="G006" and b.wave == 1 and b.enemies.any(func(e):return e.actor=="shell_thrower" and m.targetable(e)):
-			message="鼠标指着投手按%s，试试集火！" % ("Q" if b.tools.find(id)==0 else "W")
+			message="按 %s 瞄准，再左键点投手集火！" % ("Q" if b.tools.find(id)==0 else "W")
 		return hint(id,"tool",message,b.tools.find(id))
 	return {}
 

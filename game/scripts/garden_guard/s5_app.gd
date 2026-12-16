@@ -76,7 +76,10 @@ var menu_width := 548
 var compact_menu := false
 const MENU_PANEL_INSET := 10
 var aim_tool=""
-var aim_was_paused=false
+var aim_battle: Dictionary = {}
+var aim_error := ""
+var aim_consumed_left := false
+var aim_consumed_right := false
 var reward_ready_at=0
 var reward_focus=0
 var reward_buttons=[]
@@ -329,7 +332,7 @@ func guide_open_profile(created: bool) -> void:
 	# Only the real creation branches may set this marker. Neither fresh()
 	# (also used to validate saves) nor migration can prove a new user.
 	if created and not FileAccess.file_exists(store.folder+"/save.json") and not FileAccess.file_exists(store.folder+"/save.bak.json"):
-		model.state.settings.s5_tutorials = ["guide1.new"]
+		model.state.settings.s5_tutorials = ["guide1.new","guide1.skill.manual"]
 	guide_flags = FieldGuide.Rules.resume(model.state.settings.get("s5_tutorials",[]))
 
 func guide_enabled(chapter: String) -> bool:
@@ -2610,42 +2613,69 @@ func flush_passthrough() -> void:
 	if companion_window.mouse_passthrough_polygon!=polygon:companion_window.mouse_passthrough_polygon=polygon
 func on_focus_exited() -> void:
 	focused=false
-func use_tool_slot(slot: int, quick: bool = false) -> void:
-	if small_mode() or arcade_hub_open or not model.is_s5() or model.state.battle.phase!="battle" or modal_open:return
-	if model.state.battle.commands_left<=0:
-		notify("主动技能次数用完了，守住本波后恢复 1 次")
-		return
-	if model.state.battle.food<model.ACTIVE_SKILL_FOOD_COST:
-		notify("施放主动技能需要 %d 粮" % model.ACTIVE_SKILL_FOOD_COST)
-		return
-	var id: String=model.state.battle.tools[slot]
-	if not quick and id not in ["whistle_focus","radish_aid"]:
-		begin_aim(id)
-		return
-	var cursor=main_view.board.get_local_mouse_position()
-	if not Rect2(Vector2.ZERO,main_view.board.size).has_point(cursor):cursor=Vector2.INF
-	var target=model.quick_tool_target(id,cursor)
 	cancel_aim()
-	if target.is_empty():
-		notify_battle_failure("还没有受伤的守卫" if id=="radish_aid" else "还没有可打击的敌人")
-		return
-	aim_tool=id
-	confirm_aim(target.point,target.id)
-	cancel_aim()
+func use_tool_slot(slot: int) -> void:
+	var slots: Array = model.state.battle.get("tools",[])
+	if slot >= 0 and slot < slots.size():
+		begin_aim(slots[slot])
+
+func skill_aim_available(id: String) -> bool:
+	var b: Dictionary = model.state.battle
+	return not id.is_empty() and model.is_s5() and b.get("phase")=="battle" and id in b.get("tools",[]) and model.tool_open(id) \
+		and not (small_mode() or arcade_hub_open or card_stage or modal_open or minimized_to_tray or save_failure or store.blocked) \
+		and not (is_instance_valid(editor_layer) and editor_layer.visible) and not is_instance_valid(battle_result_effect)
 
 func begin_aim(id: String) -> void:
-	if small_mode() or arcade_hub_open or model.state.battle.phase!="battle" or modal_open or model.state.battle.get("commands_left",0)<=0:return
-	if aim_tool==id:cancel_aim();return
-	cancel_aim();aim_was_paused=paused;aim_tool=id
-	main_view.queue_redraw()
+	if not skill_aim_available(id): return
+	if aim_tool==id:
+		cancel_aim()
+		return
+	var b: Dictionary = model.state.battle
+	if b.commands_left<=0:
+		notify("主动技能次数用完了，守住本波后恢复 1 次")
+		return
+	if b.food<model.ACTIVE_SKILL_FOOD_COST:
+		notify("施放主动技能需要 %d 粮" % model.ACTIVE_SKILL_FOOD_COST)
+		return
+	cancel_aim()
+	main_view.cancel_drag()
+	aim_tool=id
+	aim_battle=b
+	main_view.start_skill_aim()
+	main_view.refresh()
+
+func skill_aim_active() -> bool:
+	return not aim_tool.is_empty() and is_same(aim_battle,model.state.battle) and skill_aim_available(aim_tool)
+
 func cancel_aim() -> void:
-	if aim_tool.is_empty():return
+	if aim_tool.is_empty(): return
 	aim_tool=""
+	aim_battle={}
+	aim_error=""
+	if is_instance_valid(main_view):
+		main_view.end_skill_aim()
+
+func aim_click(point: Vector2) -> void:
+	if not skill_aim_active(): return
+	var selected: Dictionary = main_view.skill_aim_pick(point)
+	if selected.is_empty():
+		var b: Dictionary = model.state.battle
+		aim_error = "粮食不足" if b.food < model.ACTIVE_SKILL_FOOD_COST else "本波次数已用完" if b.commands_left <= 0 else "附近没有受伤守卫" if aim_tool=="radish_aid" else "这里没有可用目标"
+		main_view.refresh()
+		return
+	confirm_aim(point,selected.id)
+
 func confirm_aim(p: Vector2, target: int) -> void:
+	if not skill_aim_active(): return
 	if model.use_tool(aim_tool,p,target):
-		var id=aim_tool;cancel_aim();present_events();commit("",{"whistle_focus":"s5_bean_burst","radish_aid":"aid_pop","bean_bomb":"s5_bean_burst","radish_decoy":"s5_decoy","grass_hedge":"s5_hedge"}.get(id,"click"))
-	elif model.state.battle.food<model.ACTIVE_SKILL_FOOD_COST:notify_battle_failure("施放主动技能需要 %d 粮" % model.ACTIVE_SKILL_FOOD_COST)
-	else:notify_battle_failure("没有有效目标 · 粮和次数保留")
+		var id=aim_tool
+		cancel_aim()
+		present_events()
+		if commit("",{"whistle_focus":"s5_bean_burst","radish_aid":"aid_pop","bean_bomb":"s5_bean_burst","radish_decoy":"s5_decoy","grass_hedge":"s5_hedge"}.get(id,"click")) and is_instance_valid(field_guide):
+			field_guide.finish_skill_practice(true)
+	else:
+		aim_error="没有有效目标 · 粮和次数保留"
+		main_view.refresh()
 func economy_activity_seconds() -> float:
 	return float(model.state.camp.activity.get("economy_ms", 0.0)) / 1000.0
 
@@ -2716,7 +2746,7 @@ func _process(dt: float) -> void:
 		clear_typing_feedback()
 	if typing_window_wait_until > 0 and (typing_input.ready or typing_input.failed or Time.get_ticks_msec() >= typing_window_wait_until):
 		apply_mode()
-	if not aim_tool.is_empty() and model.state.battle.phase!="battle":cancel_aim()
+	if not aim_tool.is_empty() and not skill_aim_active():cancel_aim()
 	poll_save()
 	var bridge_was_ready := boss_key.ready
 	var presses := boss_key.poll()
@@ -2851,9 +2881,12 @@ func combat_step() -> bool:
 		main_view.capture_enemy_distances()
 	var previous_wave: int = model.state.battle.wave
 	var dispatched_tick: int = model.state.battle.tick
+	var previous_spawn: int = model.state.battle.spawn_cursor
 	model.tick()
 	dispatch_battle_events(previous_wave, dispatched_tick)
+	if is_instance_valid(field_guide) and field_guide.try_skill_practice(previous_spawn): return false
 	if model.state.battle.phase!="battle":
+		cancel_aim()
 		var terminal: bool = model.state.battle.phase in ["victory", "defeat"]
 		if economy_dev != null and model.state.battle.phase == "defeat":
 			economy_dev.bucket("campaign").failed_rounds += 1
@@ -3322,6 +3355,10 @@ func clear_modal_contents() -> void:
 
 func close_modal() -> void:
 	if modal==null:return
+	var b: Dictionary = model.state.battle
+	if b.get("level")=="G002" and b.get("phase")=="prep" and guide_enabled("main") and not guide_seen("recall") and is_instance_valid(modal_actions) and modal_actions.has_node("RecallGuardian"):
+		guide_checkpoint("recall")
+		main_view.cancel_drag() # The next two-lane cue belongs to the battlefield, not a selected guard.
 	var restore_settings_focus := settings_return_focus
 	tooltip_style.dismiss()
 	clear_modal_contents()
@@ -3536,7 +3573,11 @@ func start_or_resume() -> void:
 		var offer_speed: bool = guide_enabled("main") and b.level == "G001" and "G001" not in model.state.profile.cleared and not guide_seen("speed") and (not is_instance_valid(field_guide) or not field_guide.collapsed.has("speed")) and model.state.settings.main_speed_index == 0
 		if commit("" if boss_wave or explain or offer_speed else "第%d波开始 · %d路来敌" % [b.wave+1,active_lanes.size()],"night") and guide_enabled("main"):
 			field_guide.started(explain, offer_speed)
-	elif b.phase=="battle":paused=not paused;accumulator=0;commit()
+	elif b.phase=="battle":
+		cancel_aim()
+		if is_instance_valid(field_guide) and field_guide.owns_skill_pause():
+			field_guide.finish_skill_practice(false)
+		else: paused=not paused;accumulator=0;commit()
 
 # Track the live terminal snapshot, not a permanent mission ID: a wave retry can reuse its ID.
 func play_battle_result() -> void:
@@ -3814,10 +3855,8 @@ func campaign_change_needs_confirmation() -> bool:
 func confirm_restart(back: Callable = Callable()) -> void:
 	if is_instance_valid(battle_result_effect):
 		return
-	var previous_aim: String = aim_tool
 	var cancel := func():
 		close_modal()
-		aim_tool = previous_aim
 		focus_result_action(main_view.restart_button)
 	var b: Dictionary = model.state.battle
 	var prefix := ""
@@ -4343,6 +4382,23 @@ func _input(event: InputEvent) -> void:
 			skip_release_click = true
 			battle_result_effect.skip_click()
 		return
+	if event is InputEventMouseButton:
+		if event.button_index==MOUSE_BUTTON_LEFT and aim_consumed_left:
+			aim_consumed_left=false
+			if not event.pressed:
+				get_viewport().set_input_as_handled()
+				return
+		if event.button_index==MOUSE_BUTTON_RIGHT:
+			if aim_consumed_right:
+				aim_consumed_right=false
+				if not event.pressed:
+					get_viewport().set_input_as_handled()
+					return
+			if event.pressed and not aim_tool.is_empty():
+				aim_consumed_right=true
+				cancel_aim()
+				get_viewport().set_input_as_handled()
+				return
 	if editor_layer!=null and editor_layer.visible and not modal_open:return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var focus=current_window().gui_get_focus_owner()
@@ -4362,12 +4418,14 @@ func _input(event: InputEvent) -> void:
 					if not card_opening.close_pack_odds() and not card_opening.close_dex():card_opening.close_opening()
 				else:back_or_close_modal()
 			elif not main_view.selected.is_empty():main_view.cancel_drag()
-			elif not small_mode():paused=not paused;main_view.refresh()
+			elif not small_mode():
+				if is_instance_valid(field_guide) and field_guide.owns_skill_pause():field_guide.finish_skill_practice(false)
+				else:paused=not paused;main_view.refresh()
 			get_viewport().set_input_as_handled();return
 		if modal_open and not reward_buttons.is_empty() and model.state.battle.phase=="reward" and not small_mode():s4_menu.reward_key(event);return
 		if not modal_open and not small_mode():
 			if event.keycode==KEY_SPACE:start_or_resume()
-			if event.keycode in [KEY_Q,KEY_W] and model.is_s5():use_tool_slot(0 if event.keycode==KEY_Q else 1,true)
+			if event.keycode in [KEY_Q,KEY_W] and model.is_s5():use_tool_slot(0 if event.keycode==KEY_Q else 1)
 			if event.keycode in [KEY_SPACE,KEY_Q,KEY_W]:get_viewport().set_input_as_handled()
 func show_levels() -> void:campaign_view.show_levels()
 func choose_seed(index: int=0,desktop: bool=false) -> void:

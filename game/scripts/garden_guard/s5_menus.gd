@@ -954,34 +954,49 @@ func tools() -> void:
 	var m=app.model
 	var b=m.state.battle
 	var body=page("主动技能",false,true,930)
+	body.name="BattleSkillConfig"
 	if not m.is_s5():
 		text(body,"新出征后可装备主动技能。")
 		return
-	text(body,"Q/W 快速施放，优先选择鼠标附近的目标。命中有效目标才消耗 %d 粮和 1 次共享次数。\n剩余 %d/%d 次，每守住一波恢复 1 次。%s" % [m.ACTIVE_SKILL_FOOD_COST,b.commands_left,b.tool_capacity,"本场配置已锁定" if b.started else "先选槽位，再选技能"])
+	text(body,"Q/W 或点击技能槽进入瞄准。左键选附近最近的有效目标，右键或 Esc 取消。命中才消耗 %d 粮和 1 次共享次数。\n剩余 %d/%d 次，每守住一波恢复 1 次。%s" % [m.ACTIVE_SKILL_FOOD_COST,b.commands_left,b.tool_capacity,"本场配置已锁定" if b.started else "先选槽位，再选技能"])
+	var editable: bool = b.phase=="prep" and not b.started
+	var teaching: bool = app.guide_enabled("main") and app.FieldGuide.Rules.skill_course(m)
 	var slots=card_grid(card_section(body,"施放槽位"),2,true)
 	for i in range(2):
 		var slot=i
 		var spec=m.lookup(m.s5.tools,b.tools[slot])
 		var active=tool_slot_selected==slot
-		menu_button(slots,("Q" if i==0 else "W")+"   "+spec.name+("  ✓" if active and not b.started else ""),func():
+		var slot_button := menu_button(slots,("Q" if i==0 else "W")+"   "+str(spec.get("name","未装备"))+("  ✓" if active and editable else ""),func():
 			tool_slot_selected=slot
-			tools(),spec.icon,b.started)
+			tools(),spec.get("icon",""),not editable)
+		slot_button.name="EquipSlot_"+("Q" if i==0 else "W")
 	var cards=card_grid(card_section(body,"可装备技能"),3)
 	for t in m.s5.tools:
 		var equipped=b.tools.find(t.id)
-		var unlocked=t.id in m.state.profile.tools
+		var unlocked=t.id in m.state.profile.tools and m.tool_open(t.id)
 		var card=info_card(cards,t.name,m.tool_effect(t.id),app.art.texture(t.icon),Color("e7edce") if equipped>=0 else Color("fff9eb"))
-		var unlock_hint="在天赋树解锁" if t.id in ["bean_bomb","grass_hedge"] else "通关 %s 解锁" % t.unlock_after
+		var unlock_hint="在天赋树解锁" if t.id in ["bean_bomb","grass_hedge"] else "通关 %s 解锁" % m.campaign.progression.tools_after.get(t.id,t.unlock_after)
 		var action=unlock_hint if not unlocked else "已装备 · "+("Q" if equipped==0 else "W") if equipped>=0 else "装备"
 		if unlocked and equipped>=0 and equipped!=tool_slot_selected and not b.started:action="与 %s 槽交换" % ("Q" if equipped==0 else "W")
+		var confirm_current: bool = teaching and t.id=="whistle_focus" and equipped==tool_slot_selected and not app.guide_seen("skill.equip")
+		if confirm_current: action="使用本配置"
 		var equip_button=choice(card,action,func():
 			var loadout=b.tools.duplicate()
 			if equipped>=0:loadout[equipped]=loadout[tool_slot_selected]
 			loadout[tool_slot_selected]=t.id
 			if m.equip_tools(loadout):
+				if teaching and t.id=="whistle_focus": app.guide_mark("skill.equip")
 				app.commit()
-				tools(), "",not unlocked or equipped==tool_slot_selected or b.started)
+				tools(), "",not unlocked or not editable or (equipped==tool_slot_selected and not confirm_current))
 		equip_button.name="Equip_"+t.id
+	if editable and b.tools[tool_slot_selected]!="":
+		menu_button(app.modal_actions,"清空当前槽",func():
+			var loadout: Array = b.tools.duplicate()
+			loadout[tool_slot_selected]=""
+			if m.equip_tools(loadout):
+				app.commit()
+				tools())
+
 
 func presets() -> void:
 	var m = app.model
@@ -1743,10 +1758,11 @@ func guide() -> void:
 	menu_button(card_section(body,"进度"),"成就",achievements.bind(guide),"s3_badge_c01")
 	info_card(body,"第一场守护","选大嘴，再点来路旁的草垫。放好后点「开始守护」。它会自己攻击，觉得慢可点「倍速」，漏过去的敌人会扣仓库耐久。",app.art.actor_frames("bunny").get_frame_texture("idle",1), FEATURE_TINT)
 	info_card(body,"看看下一波","点右上角的波次旗子，能看到每条路会来哪些敌人。地上箭头也会标出来路。")
-	info_card(body,"种菜和收粮","点成熟的菜收粮，点空田播种。每守住一波，菜就长一轮。想换种子，右键点空田。")
+	info_card(body,"第 3 关 · 天赋和主动技能","天赋可以只看不买。准备时先选 Q / W 槽装备哨声突击。第二只来客登场暂停时，按槽位键进入瞄准，再左键点敌人；成功就继续，也可直接点「继续」。")
+	info_card(body,"种菜和收粮","点成熟的菜收粮，点空田播种。每守住一波，菜就长一轮。想换种子，右键点空田。第 4 关可试试长得快的叶菜。")
 	info_card(body,"换位和撤回","准备时点守卫，再点空草垫移位，点另一位守卫就能互换。右键查看「移除守卫」能返多少粮，不必真的移除。")
 	info_card(body,"路线改造","路线改造能强化本关守卫或补给，三张里选一张。鼠标移到战场左上角的嫩芽上，可以回看本局的改造和奖励。")
-	info_card(body,"照应后排","有了哨声集火，把鼠标指向投手再按技能键。把医师放在大嘴守卫等伙伴旁的草垫上，就能治疗范围内的伤员；解锁急救后也能应急。")
+	info_card(body,"照应后排","按哨声槽位键瞄准，再左键点投手集火。把医师放在大嘴守卫等伙伴旁的草垫上，就能治疗范围内的伤员；解锁急救后也能应急。")
 	info_card(body,"守住以后","结算时可以去下一关，也可以先看战报。首通解锁新守卫或专精资格，开了专精还要在天赋树里升级。")
 	info_card(body,"选关和重打","点「战役关卡」看各关地图、解锁条件和战报。「高级出征」可自选条件重打当前关，不是下一关。")
 	info_card(body,"小院","点空田播种，右键田地选种。点幼苗能浇水，成熟再收获。摸摸伙伴，或从小屋按钮去管理中心看看。",app.art.texture("s5_mode_garden"))

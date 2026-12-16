@@ -95,10 +95,10 @@ static func boss_focus_hint(model: RefCounted, battle: Dictionary) -> String:
 		for i in battle.tools.size():
 			var id: String = battle.tools[i]
 			if id in ["radish_decoy", "grass_hedge"] and boss in model.tool_preview(id, point):
-				return "%s\n指向首领按 %s 打断冲锋" % [target, "Q" if i == 0 else "W"]
+				return "%s\n%s 瞄准首领，左键打断" % [target, "Q" if i == 0 else "W"]
 	var slot: int = battle.tools.find("whistle_focus")
 	if slot >= 0 and not model.tool_preview("whistle_focus", point, boss.id).is_empty():
-		return "%s\n指向首领按 %s 集火" % [target, "Q" if slot == 0 else "W"]
+		return "%s\n%s 瞄准首领，左键集火" % [target, "Q" if slot == 0 else "W"]
 	return target + "\n" + warning
 
 static func progress_text(model: RefCounted, battle: Dictionary, compact: bool = true) -> String:

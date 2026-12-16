@@ -545,6 +545,11 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	b.talents=[]
 	b.lane_rules="simultaneous_v1"
 	b.tools=["whistle_focus","radish_aid"]
+	# Preserve manual selections for new-profile slots, and explicit edits when restarting a level.
+	if retry and previous.get("ruleset")=="S5" and previous.get("level")==level_id:
+		b.tools=previous.tools.duplicate()
+	elif custom and "guide1.skill.manual" in state.settings.get("s5_tutorials",[]):
+		b.tools=previous.get("tools",["",""]).duplicate() if previous.get("ruleset")=="S5" else ["",""]
 	if custom and (not retry or previous.has("campaign_systems")):
 		var grandfathered: Dictionary = state.profile.get("campaign_legacy_systems", {})
 		b.campaign_systems = previous.campaign_systems.duplicate(true) if retry and previous.has("campaign_systems") else {
@@ -706,9 +711,9 @@ func enemy_armor(enemy: Dictionary) -> int:
 
 func equip_tools(tools: Array) -> bool:
 	var b=state.battle
-	if not is_s5() or b.started or tools.size()!=2 or tools[0]==tools[1]:return false
+	if not is_s5() or b.started or b.phase!="prep" or tools.size()!=2 or (tools[0]!="" and tools[0]==tools[1]):return false
 	for id in tools:
-		if not id in state.profile.tools:return false
+		if not id is String or (id!="" and (id not in state.profile.tools or (id not in b.tools and not tool_open(id)))):return false
 	b.tools=tools.duplicate();return true
 func facility_position(slot: int) -> Vector2:
 	if not is_s5():return super.facility_position(slot)
@@ -1405,6 +1410,10 @@ func retry_wave() -> bool:
 	if restored.is_empty():
 		last_error = "本波没有可用的准备记录，请重新开始本关"
 		return false
+	# The G003 exercise records skill setup separately from the first-wave
+	# deployment boundary. Keep the chosen slots, not the spent grain/charges.
+	if restored.level=="G003" and restored.wave==0 and "guide1.skill.equip" in state.settings.get("s5_tutorials",[]):
+		restored.tools=state.battle.tools.duplicate()
 	# A second failure must see the same pre-choice boundary, not a fresh roll.
 	restored.wave_checkpoint = state.battle.wave_checkpoint.duplicate()
 	var original: Dictionary = state

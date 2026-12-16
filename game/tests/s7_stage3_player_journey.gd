@@ -158,7 +158,7 @@ func control_route() -> void:
 		enemy = UI.lived_boss(b)
 		if not enemy.is_empty() and enemy.boss.warning_until > b.tick:break
 	await display_frame()
-	check(not enemy.is_empty() and "W 打断冲锋" in v.hint.text, "control guidance requires usable equipped slot")
+	check(not enemy.is_empty() and "W 瞄准" in v.hint.text and "左键打断" in v.hint.text, "control guidance requires usable equipped slot")
 	if enemy.is_empty():return
 	mark("control_warning", v.hint.text)
 	await shot("G100-control")
@@ -168,7 +168,7 @@ func control_route() -> void:
 	m.tick()
 	await display_frame()
 	check(b.report.mechanics.any(func(x):return x.kind == "boss_interrupt") and b.food == 0, "G100 actual interruption, no automatic cast")
-	check("打断冲锋" not in v.hint.text, "no stale control suggestion")
+	check("左键打断" not in v.hint.text, "no stale control suggestion")
 	mark("interrupt", [UI.boss_status(b,enemy),b.food])
 
 func boss(id: String, wave: int) -> void:
@@ -191,23 +191,26 @@ func boss(id: String, wave: int) -> void:
 		enemy = UI.lived_boss(b)
 		if not enemy.is_empty() and enemy.boss.warning_until > b.tick:break
 	await display_frame()
-	check(not enemy.is_empty() and "指向首领" in view.hint.text, id + " telegraph names target")
+	check(not enemy.is_empty() and "瞄准首领" in view.hint.text and "左键" in view.hint.text, id + " telegraph names target")
 	if enemy.is_empty():return
 	mark("warning", [view.hint.text, UI.boss_status(b, enemy), enemy.id, enemy.hp])
 	await shot(id+"-warning")
 	var motion := InputEventMouseMotion.new()
 	motion.position = view.board.global_position + m.enemy_position(enemy)
 	root.push_input(motion, true)
-	# Viewport.push_input does not move the OS cursor. Exercise the Q binding
-	# independently, then pass a known board coordinate to the same resolver.
+	# Exercise Q to arm and pass a known coordinate through real board input.
 	var health: int = enemy.hp
 	var food: int = b.food
 	mark("focus_input", "Q" if id == "G100" else "directed")
 	if id == "G100":
 		await key(KEY_Q)
 		await display_frame()
+		mark("q_armed", [b.focus_id,enemy.hp,b.focus_until,view.hint.text,view.skill_names[0].text])
+		check(app.aim_tool=="whistle_focus" and b.food==food, id + " Q aims only")
+		await click_at(motion.position)
+		await display_frame()
 		mark("q_damage", [b.focus_id,enemy.hp,b.focus_until,view.hint.text,view.skill_names[0].text])
-		check(b.focus_id >= 0 and b.food == food - m.ACTIVE_SKILL_FOOD_COST, id + " Q fires one shot")
+		check(b.focus_id>=0 and b.food==food-m.ACTIVE_SKILL_FOOD_COST, id + " field click fires one shot")
 	if b.focus_id != enemy.id:
 		check(not "正在集火" in view.hint.text, id + " other targets do not claim boss focus")
 		var target: Dictionary = m.quick_tool_target("whistle_focus", m.enemy_position(enemy))

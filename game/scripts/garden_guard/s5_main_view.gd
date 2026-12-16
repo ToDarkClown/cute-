@@ -77,6 +77,7 @@ class RouteUpgradeBadge extends Panel:
 class Board extends Control:
 	var owner_view: Control
 	func _get_tooltip(point: Vector2) -> String:
+		if not owner_view.app.aim_tool.is_empty(): return ""
 		if owner_view.facility_target_at(point)>=0:return "路线设施"
 		return owner_view.status_tooltip(point)
 	func _can_drop_data(_point: Vector2, data: Variant) -> bool:
@@ -196,6 +197,11 @@ var farm_order_counts: Dictionary = {}
 var farm_order_intro_battle := ""
 var plot_styles: Dictionary
 var tool_buttons=[]
+const SKILL_PICK_NEAR := 55.0
+var skill_pointer := Vector2.INF
+var skill_aim_sample: Dictionary = {}
+var skill_ground_layer: Node2D
+var skill_cursor_layer: Node2D
 var elapsed=0.0
 var facility_light_time := 0.0
 var hovered_facility := -1
@@ -649,7 +655,7 @@ func build_growth_strip() -> void:
 	talents.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	talents.tooltip_text="天赋树 · 用金币强化守护"
 	talents.pressed.connect(func():
-		if app.guide_enabled("main") and app.model.state.battle.level == "G002": app.guide_mark("talent.entry")
+		if app.guide_enabled("main") and app.model.state.battle.level == "G003": app.guide_mark("talent.entry")
 		app.s4_menu.talents())
 	add_child(talents)
 
@@ -716,7 +722,10 @@ func build_battlefield() -> void:
 		set_pad_hover(pad_target_at(local)))
 	board.mouse_exited.connect(func():
 		set_facility_hover(-1)
-		set_pad_hover(-1))
+		set_pad_hover(-1)
+		if not app.aim_tool.is_empty():
+			skill_pointer=Vector2.INF
+			update_skill_reticle())
 	ambient=Node2D.new()
 	ambient.name="SceneAmbient"
 	ambient.draw.connect(draw_ambient)
@@ -770,6 +779,10 @@ func build_battlefield() -> void:
 	road_arrow_layer.hide()
 	road_arrow_layer.draw.connect(draw_ground_arrows)
 	board.add_child(road_arrow_layer)
+	skill_ground_layer=Node2D.new()
+	skill_ground_layer.name="SkillGroundMark"
+	skill_ground_layer.draw.connect(draw_skill_ground)
+	board.add_child(skill_ground_layer)
 	actor_layer=Node2D.new()
 	actor_layer.y_sort_enabled=true
 	board.add_child(actor_layer)
@@ -794,6 +807,11 @@ func build_battlefield() -> void:
 	entry_cues.hide()
 	entry_cues.draw.connect(draw_entry_cues)
 	board.add_child(entry_cues)
+	skill_cursor_layer=Node2D.new()
+	skill_cursor_layer.name="SkillPointer"
+	skill_cursor_layer.z_index=4
+	skill_cursor_layer.draw.connect(draw_skill_reticle)
+	board.add_child(skill_cursor_layer)
 	var escort: bool = app.model.state.battle.get("goal", {}).get("kind", "") == "escort"
 	throw_preview=app.button(board,"远投预告",Rect2(398 if escort else 56,10,200,34),func():entry_cues.queue_redraw())
 	throw_preview.toggle_mode=true
@@ -1383,7 +1401,7 @@ func set_facility_hover(slot: int) -> void:
 	if slot >= 0 and slot != facility_highlight_slot:
 		facility_highlight_slot = slot
 		facility_hover_strength = 0.0
-	board.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND if slot>=0 else Control.CURSOR_ARROW
+	board.mouse_default_cursor_shape=Control.CURSOR_CROSS if not app.aim_tool.is_empty() else Control.CURSOR_POINTING_HAND if slot>=0 else Control.CURSOR_ARROW
 	queue_redraw()
 
 func learning_bell(battle: Dictionary) -> bool:
@@ -1431,13 +1449,20 @@ func play_recruit_landing(guard_id: int) -> void:
 		landing.play("land")
 func board_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
+		if not app.aim_tool.is_empty():
+			if skill_pointer!=event.position: app.aim_error=""
+			skill_pointer=event.position
+			update_skill_reticle()
 		set_facility_hover(facility_target_at(event.position))
 		set_pad_hover(pad_target_at(event.position))
 		return
 	if app.modal_open:return
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index==MOUSE_BUTTON_RIGHT:
-			if not app.aim_tool.is_empty():app.cancel_aim();cancel_drag();return
+			if not app.aim_tool.is_empty():
+				app.cancel_aim()
+				board.accept_event()
+				return
 			var guard=guard_at(event.position)
 			cancel_drag()
 			if not guard.is_empty():
@@ -1449,11 +1474,12 @@ func board_input(event: InputEvent) -> void:
 		if event.button_index!=MOUSE_BUTTON_LEFT:return
 		var p=event.position;var m=app.model
 		if not app.aim_tool.is_empty():
-			var target=-1;var radius=38.0
-			for entity in m.state.battle.guardians if app.aim_tool=="radish_aid" else m.state.battle.enemies:
-				var q=m.pad_position(entity.pad) if entity.has("pad") else m.enemy_position(entity);var d=p.distance_to(q)
-				if d<radius:radius=d;target=entity.id
-			app.confirm_aim(p,target);return
+			skill_pointer=p
+			app.aim_consumed_left=true
+			board.accept_event()
+			app.aim_click(p)
+			update_skill_reticle()
+			return
 		var pad := nearest_pad(p)
 		if pad >= 0 and not selected.is_empty() and selected_guard_id < 0:
 			drop_actor(selected, pad)
@@ -1486,6 +1512,106 @@ func board_input(event: InputEvent) -> void:
 			board.accept_event()
 			return
 	queue_redraw()
+
+func aim_point_on_field(p: Vector2) -> bool:
+	if not p.is_finite() or not is_instance_valid(board) or not Rect2(Vector2.ZERO,board.size).has_point(p): return false
+	for control in [route_upgrade_icon,throw_preview,route_upgrade_hover]:
+		if is_instance_valid(control) and control.is_visible_in_tree() and control.get_rect().has_point(p): return false
+	return true
+
+func skill_actor_anchor(unit: Dictionary) -> Vector2:
+	var view: Node2D = nodes.get(unit.id)
+	if is_same(fx_battle,app.model.state.battle) and is_instance_valid(view) and view.visible:
+		return view.position
+	return app.model.pad_position(unit.pad) if unit.has("pad") else app.model.enemy_position(unit)
+
+func skill_aim_pick(p: Vector2) -> Dictionary:
+	if not app.skill_aim_active() or not aim_point_on_field(p): return {}
+	var m: RefCounted = app.model
+	var b: Dictionary = m.state.battle
+	if b.commands_left<=0 or b.food<m.ACTIVE_SKILL_FOOD_COST: return {}
+	var id: String = app.aim_tool
+	var ally := id=="radish_aid"
+	var single := ally or id=="whistle_focus"
+	var best_id := -1
+	if single:
+		var best := SKILL_PICK_NEAR * SKILL_PICK_NEAR
+		for unit in b.guardians if ally else b.enemies:
+			if ally:
+				if unit.hp<=0 or unit.hp>=m.stats(unit.actor).hp: continue
+			elif not m.targetable(unit): continue
+			var foot := skill_actor_anchor(unit)
+			var view = nodes.get(unit.id)
+			var body_y := clampf(view.sprite.position.y,-72.0,-19.0) if is_instance_valid(view) else -32.0
+			# Match both the visible body and its ground contact, not the path's
+			# pre-smoothed point. Equal distances resolve by stable unit ID.
+			var hit := Geometry2D.get_closest_point_to_segment(p,foot,foot+Vector2(0,body_y))
+			var dist := p.distance_squared_to(hit)
+			if dist < best or (dist==best and (best_id<0 or unit.id<best_id)):
+				best=dist
+				best_id=unit.id
+		if best_id<0: return {}
+	var targets: Array = m.tool_preview(id,p,best_id)
+	if targets.is_empty(): return {}
+	return {"id":best_id,"targets":targets}
+
+func start_skill_aim() -> void:
+	if not is_instance_valid(board): return
+	set_facility_hover(-1)
+	set_pad_hover(-1)
+	board.mouse_default_cursor_shape=Control.CURSOR_CROSS
+	skill_pointer=board.get_local_mouse_position()
+	update_skill_reticle()
+
+func end_skill_aim() -> void:
+	skill_pointer=Vector2.INF
+	skill_aim_sample={}
+	if is_instance_valid(board): board.mouse_default_cursor_shape=Control.CURSOR_ARROW
+	if is_instance_valid(skill_ground_layer): skill_ground_layer.queue_redraw()
+	if is_instance_valid(skill_cursor_layer): skill_cursor_layer.queue_redraw()
+
+func update_skill_reticle() -> void:
+	if not is_instance_valid(skill_cursor_layer): return
+	skill_aim_sample=skill_aim_pick(skill_pointer)
+	skill_ground_layer.queue_redraw()
+	skill_cursor_layer.queue_redraw()
+
+func draw_skill_ground() -> void:
+	if not app.skill_aim_active() or not aim_point_on_field(skill_pointer): return
+	var warm := Color("aa7858")
+	var leaf := Color("5f814e")
+	var valid := not skill_aim_sample.is_empty()
+	if app.aim_tool not in ["whistle_focus","radish_aid"]:
+		var radius: float = app.model.tool_radius(app.aim_tool)
+		var ink := leaf if valid else warm
+		for i in 12:
+			var angle := TAU*i/12.0
+			skill_ground_layer.draw_arc(skill_pointer,radius,angle+.04,angle+.40,8,Color(ink,.48),1.6,true)
+	if valid:
+		for unit in skill_aim_sample.targets:
+			var foot := skill_actor_anchor(unit)
+			skill_ground_layer.draw_set_transform(foot+Vector2(0,4),0,Vector2(1,.36))
+			for angle in [0.0,PI]:
+				skill_ground_layer.draw_arc(Vector2.ZERO,27,angle-.48,angle+.48,8,Color("fff3d5"),5,true)
+				skill_ground_layer.draw_arc(Vector2.ZERO,27,angle-.48,angle+.48,8,leaf,2.5,true)
+		skill_ground_layer.draw_set_transform(Vector2.ZERO)
+
+func draw_skill_reticle() -> void:
+	if not app.skill_aim_active() or not aim_point_on_field(skill_pointer): return
+	var valid := not skill_aim_sample.is_empty()
+	var ink := Color("436341") if valid else Color("975c48")
+	var radius := 16.0 if app.model.state.settings.large_text else 14.0
+	for i in 4:
+		var angle := i*PI*.5 + PI*.25
+		var half := .39 if valid else .22
+		skill_cursor_layer.draw_arc(skill_pointer,radius,angle-half,angle+half,8,Color("fff5dc"),4.5,true)
+		skill_cursor_layer.draw_arc(skill_pointer,radius,angle-half,angle+half,8,ink,1.8,true)
+	var reach := 3.0
+	for direction: Vector2 in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
+		var from := skill_pointer+direction*reach
+		var to := skill_pointer+direction*(reach+3.0)
+		skill_cursor_layer.draw_line(from,to,Color("fff5dc"),3.6,true)
+		skill_cursor_layer.draw_line(from,to,ink,1.3,true)
 
 func _scenery_click(point: Vector2) -> bool:
 	if not app.model.is_s5() or not Rect2(Vector2.ZERO, board.size).has_point(point):
@@ -2052,10 +2178,11 @@ func refresh() -> void:
 	var skill_keys := PackedStringArray()
 	var equipped_tools: Array = b.get("tools", ["whistle_focus", "radish_aid"])
 	for i in range(equipped_tools.size()):
-		if m.tool_open(equipped_tools[i]):
+		if not str(equipped_tools[i]).is_empty() and m.tool_open(equipped_tools[i]):
 			skill_keys.append("Q" if i == 0 else "W")
-	var shortcut := "/".join(skill_keys) + " 快速施放 · " if not skill_keys.is_empty() else ""
-	hint.text="左键施放 · 右键取消\n瞄准时战斗继续" if not app.aim_tool.is_empty() else "已暂停 · 空格或「继续守护」恢复\n右键守卫查看属性" if b.phase=="battle" and app.paused else "右键守卫查看属性 / 移除\n" + shortcut + "空格暂停"
+	var shortcut := "/".join(skill_keys) + " 瞄准 · 左键释放 · " if not skill_keys.is_empty() else ""
+	var aim_note: String = app.aim_error if not app.aim_error.is_empty() else ("战斗已暂停" if app.paused else "瞄准时战斗继续")
+	hint.text="左键释放 · 右键 / Esc 取消\n" + aim_note if not app.aim_tool.is_empty() else "已暂停 · 空格或「继续守护」恢复\n右键守卫查看属性" if b.phase=="battle" and app.paused else "右键守卫查看属性 / 移除\n" + shortcut + "空格暂停"
 	if not selected.is_empty() and selected_guard_id<0 and app.aim_tool.is_empty():
 		hint.text=placement_hint(selected)
 	elif selected.is_empty() and app.aim_tool.is_empty() and m.is_balance_v2():
@@ -2228,7 +2355,7 @@ func refresh_skills(battle: Dictionary) -> void:
 		var key: String="Q" if i==0 else "W"
 		var id: String=battle.tools[i] if m.is_s5() else ["whistle_focus","radish_aid"][i]
 		var spec: Dictionary=m.lookup(m.s5.tools,id)
-		var display_name: String="哨声集火" if id=="whistle_focus" and not m.is_s5() else str(spec.get("name",id))
+		var display_name: String="哨声集火" if id=="whistle_focus" and not m.is_s5() else str(spec.get("name","未装备" if id.is_empty() else id))
 		# Focus outlasts the cast and can remain active after the final charge.
 		# Read simulation ticks so pausing and speed changes preserve the duration.
 		var focusing := false
@@ -2237,17 +2364,21 @@ func refresh_skills(battle: Dictionary) -> void:
 			if remaining > 0 and battle.enemies.any(func(e): return e.id == battle.focus_id and e.hp > 0):
 				display_name = "哨声 · 集火%d秒" % ceili(remaining / 20.0)
 				focusing = true
-		skill_icons[i].texture=app.art.texture(spec.icon)
+		skill_icons[i].texture=app.art.texture(spec.get("icon","tools_icon")) if not id.is_empty() else null
 		skill_names[i].text=display_name
 		var left: int=battle.get("commands_left",0)
 		var cost: int=m.ACTIVE_SKILL_FOOD_COST if m.is_s5() else 0
-		var aiming: bool=app.aim_tool==id
+		var aiming: bool=not id.is_empty() and app.aim_tool==id
 		var enough: bool=not m.is_s5() or battle.food>=cost
-		var unlocked: bool=not m.is_s5() or m.tool_open(id)
+		var unlocked: bool=not m.is_s5() or (not id.is_empty() and m.tool_open(id))
 		var state := "ready"
 		var caption := "剩 %d 次" % left
 		var color := Kit.LEAF_DARK
-		if not unlocked:
+		if id.is_empty():
+			state="off"
+			caption="准备时到主动技能装备"
+			color=Kit.INK_MUTED
+		elif not unlocked:
 			state="off"
 			var gate: String = m.campaign.progression.tools_after.get(id, "")
 			var target := Expectations.level_label(m, gate)
@@ -2257,7 +2388,7 @@ func refresh_skills(battle: Dictionary) -> void:
 			color=Kit.INK_MUTED
 		elif aiming:
 			state="aim"
-			caption="选择目标 · 右键取消"
+			caption="左键确认 · 右键取消"
 			color=Kit.CLAY_DARK
 		elif battle.phase!="battle":
 			state="off"
@@ -2280,13 +2411,13 @@ func refresh_skills(battle: Dictionary) -> void:
 		tool_buttons[i].disabled=not unlocked or battle.phase!="battle" or left<=0 or not enough
 		var instruction := caption
 		if unlocked:
-			instruction = "按 %s 立即施放。" % key
+			instruction = "按 %s 瞄准，在战场上左键释放。右键或 Esc 取消。" % key
 			if id == "whistle_focus":
-				instruction = "指向敌人按 %s 集火。未指定时优先攻击最接近出口的敌人。" % key
+				instruction = "按 %s 瞄准，左键集火瞄准点附近最近的敌人。" % key
 			elif id == "radish_aid":
-				instruction = "指向受伤守卫按 %s 救治。未指定时优先救治生命比例最低的守卫。" % key
+				instruction = "按 %s 瞄准，左键救治瞄准点附近最近的受伤守卫。" % key
 			instruction += "\n消耗 %d 粮和 1 次共享次数。" % cost
-		tool_buttons[i].tooltip_text = m.tool_effect(id) + "\n" + instruction
+		tool_buttons[i].tooltip_text = instruction if id.is_empty() else m.tool_effect(id) + "\n" + instruction
 		tool_buttons[i].accessibility_name=display_name+"，"+caption
 		if tool_buttons[i].get_meta("visual_state","")==state:continue
 		tool_buttons[i].set_meta("visual_state",state)
@@ -3102,6 +3233,7 @@ func _process(dt: float) -> void:
 	if awake:
 		battle_fx.advance(dt * app.speed)
 	if app.small_mode():return
+	if not app.aim_tool.is_empty(): update_skill_reticle()
 	if is_instance_valid(escort_cart):
 		escort_cart.update_cart(dt * app.speed, awake)
 	if is_instance_valid(mechanism_cues):
@@ -3360,6 +3492,8 @@ func sync_scene() -> void:
 		key = "%s|%s|%d|%s|%s" % [str(b.route.get("recipe_id","")),str(b.route.get("variant","")),b.route.get("lanes",[]).size(),visual_id,str(b.map)]
 	var pilot_level := str(b.get("level", ""))
 	var pilot_mode := AtmospherePilot.mode_for(pilot_level, visual_id)
+	var wetland_rule := int("wetland" in m.level().enabled_terrain) if b.route.get("version",1) == 2 else -1
+	key += "|wet:%d" % wetland_rule
 	var tier: int = app.atmosphere_weather.tier_for(b) if pilot_mode == "snow" else -1
 	if pilot_mode == "forest":
 		key += "|authored" if pilot_level == "G200" else "|regional"
@@ -3371,7 +3505,7 @@ func sync_scene() -> void:
 	sample_route=b.route
 	sample_map=b.map
 	road_samples.clear()
-	route_surface.setup(b.route,b.map,app.art,resolved_theme)
+	route_surface.setup(b.route,b.map,app.art,resolved_theme,wetland_rule)
 	for lane in range(b.route.paths.size()):
 		for distance in range(0,int(m.path_length(lane))+1,10):
 			road_samples.append(m.enemy_position({"lane":lane,"distance":distance}))
@@ -3454,8 +3588,8 @@ func sync_scene() -> void:
 		if not terrain_alias.is_empty():
 			summer_theme["summer_brook_terrain_texture"] = app.art.texture(terrain_alias)
 		summer_theme["atmosphere_level_id"] = pilot_level
-		var wet: Array[Vector2] = route_surface.wetland_cells
-		summer_theme["summer_life_wetland_points"] = PackedVector2Array(wet)
+		var wet: PackedVector2Array = route_surface.wet_road_marks if route_surface.campaign_wetland >= 0 else PackedVector2Array(route_surface.wetland_cells)
+		summer_theme["summer_life_wetland_points"] = wet
 		summer_theme["summer_pond_surface_owner"] = route_surface
 		var summer_surfaces := _atmosphere_prop_footprints()
 		summer_theme["summer_life_prop_rects"] = summer_surfaces
@@ -4935,18 +5069,6 @@ func _draw() -> void:
 			GroundArt.granary_landmark(self, origin, painted, home_tex, damage, wobble, granary_cheer, scenery_feedback.flat_brightness("granary"))
 			var bar_center := LandmarkHomes.health_bar_center(home_layout.visible_rect, origin, SCENE_TAG_RECT)
 			draw_goal_health(bar_center, b.hp, 10)
-	if not app.aim_tool.is_empty() and board!=null:
-		var p=board.get_local_mouse_position()
-		if Rect2(Vector2.ZERO,board.size).has_point(p):
-			var tool=m.lookup(m.s5.tools,app.aim_tool)
-			var targets=m.tool_preview(app.aim_tool,p)
-			var tint=Color("486d54") if not targets.is_empty() else Color("bd715a")
-			var radius: float=m.tool_radius(app.aim_tool)
-			CombatMarks.wash(self,origin+p,Vector2.ONE*radius,tint,.40)
-			CombatMarks.dabs(self,origin+p,Vector2.ONE*radius,tint,.93,8)
-			if tool.target in ["ground","road"]:
-				for target in targets:
-					CombatMarks.dabs(self,origin+m.enemy_position(target),Vector2(21,21),tint,.98,4,.40)
 	for effect in effects:
 		var size := 14.0+float(effect.age)*70.0
 		var alpha := clampf(1.0-float(effect.age)*2.0,0.0,1.0)

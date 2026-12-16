@@ -194,14 +194,16 @@ func _draw() -> void:
 		draw_texture_rect(_mask_texture, BOUNDS, false)
 
 func _draw_ponds(surface: CanvasItem) -> void:
-	# Native wetland inner ovals are (22,10.5). The Surface then draws lilies,
-	# roads and guards above these short strokes.
+	# Formal wet-road glints stay inside the small damp mark; old preview
+	# layouts still put these ripples inside the native pond.
+	var on_road: bool = surface.campaign_wetland == 1
+	var limit := Vector2(13.0,6.6) if on_road else Vector2(20.0,9.7)
 	var active := _ponds.size() if not _dense else mini(4, _ponds.size())
 	for i in range(active):
 		var p := _ponds[i]
 		var seed := int(absf(p.x)) * 7 + int(absf(p.y)) * 13
 		var phase := fposmod((_time if not _reduced else 0.0) * 0.47 + float(seed % 79) / 79.0, 1.0)
-		var radius := lerpf(3.5, 17.5, phase)
+		var radius := lerpf(3.5, 10.5 if on_road else 17.5, phase)
 		var alpha := 0.48 * smoothstep(0.0, 0.17, phase) * (1.0 - smoothstep(0.63, 1.0, phase))
 		if _reduced:
 			alpha *= 0.52
@@ -210,7 +212,7 @@ func _draw_ponds(surface: CanvasItem) -> void:
 			var angle := (0.05 + float(seed % 6) * 0.16) + float(j) * TAU / 21.0
 			var offset := Vector2(cos(angle), sin(angle) * 0.43) * radius
 			var at := p + Vector2(-3.5, 2.0) + offset
-			var relative := (at - p) / Vector2(20.0, 9.7)
+			var relative := (at - p) / limit
 			if not Rect2(Vector2.ZERO, Vector2(BOARD)).has_point(at) or relative.length_squared() > 1.0:
 				if segment.size() >= 2:
 					surface.draw_polyline(segment, Color(0.78, 0.95, 0.85, alpha), 1.0, true)
