@@ -19,6 +19,12 @@
 | `Arcade-Breakout-MIT.txt` | godot-breakout（Mads） | MIT |
 | `Shapita-Foil-MIT.txt` | Card Shop Lite 两份 Shader | MIT |
 | `OpenTracks-Sweet-Shade.md` | Sweet Shade in Summer Noon | OpenTracks 自定义许可 |
+| `OpenTracks-24105.md` | Dappled Afternoon · 小院第二首轮播曲 | OpenTracks 自定义许可 |
+| `OpenTracks-24146.md` | Margaret · 主线整备阶段配乐 | OpenTracks 自定义许可 |
+| `OpenTracks-23973.md` | BGM - 174 - Snow Puppet · 主线雪地战斗 | OpenTracks 自定义许可 |
+| `OpenTracks-24095.md` | 星座の旅 · 主线夏季战斗 | OpenTracks 自定义许可 |
+| `OpenTracks-23958.md` | Answer Quizman · 主线首领波 | OpenTracks 自定义许可 |
+| `OpenTracks-Becoming.md` | The Slow Art of Becoming · 小院 | OpenTracks 自定义许可 |
 | `Radish-Sky-sources.md` | 萝卜空战设计参考与素材来源 | 说明文件 |
 | `manifest.json` | 机器可读的第三方登记与发行阻断项 | 内部审计登记，不随发行复制 |
 

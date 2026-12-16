@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-12-16",
   "project": "守住萝卜田与桌边团子兔",
   "release_target": "Steam Windows 商业发行，闭源",
   "policy": {
@@ -24,9 +24,9 @@
       "license": "Apache-2.0 (model and voice); locally generated WAV output.",
       "license_file": "licenses/Kokoro-Apache-2.0.txt",
       "pck_path": null,
-      "scope": "The retained random-big WAV, inactive in gameplay. Model, code, voice weights and dictionaries are build-time only.",
+      "scope": "The retired random-big WAV is archived outside the game project; it is not played or exportable. Keep the source record and notice. Model, code, voice weights and dictionaries are build-time only.",
       "local_files": [
-        "game/assets/audio/s5/fruit_machine_v3/voice/fruit_voice_random_big.wav"
+        "research/garden-guard/retired-runtime-20261215/assets/audio/s5/fruit_machine_v3/voice/fruit_voice_random_big.wav"
       ],
       "code_markers": [],
       "obligations": [
@@ -325,6 +325,168 @@
       "status": "cleared",
       "optional_godot_imports": [
         "game/assets/audio/music/sweet_shade_in_summer_noon.mp3"
+      ]
+    },
+    {
+      "id": "opentracks-becoming",
+      "name": "The Slow Art of Becoming",
+      "category": "C",
+      "author": "Yosuke Matsuura（マツウラヨウスケ）",
+      "copyright": "© Yosuke Matsuura",
+      "source": "https://opentracks.com/en/bgm/detail/24135",
+      "version": "24135 / Track 1 / 2026-12-12",
+      "license": "OpenTracks Audio Source Usage License",
+      "license_file": "licenses/OpenTracks-Becoming.md",
+      "pck_path": null,
+      "scope": "小院背景音乐，仅以游戏导入资源使用，禁止分发独立音源。",
+      "local_files": [
+        "game/scripts/garden_guard/audio_service.gd"
+      ],
+      "code_markers": [
+        "the_slow_art_of_becoming"
+      ],
+      "obligations": [
+        "仅作游戏内配乐，不独立分发或登记指纹",
+        "核实成品音源保护和游戏使用条款"
+      ],
+      "status": "cleared",
+      "optional_godot_imports": [
+        "game/assets/audio/music/the_slow_art_of_becoming.mp3"
+      ]
+    },
+    {
+      "id": "opentracks-dappled-afternoon",
+      "name": "Dappled Afternoon",
+      "category": "C",
+      "author": "MFP【Marron Fields Production】",
+      "copyright": "© MFP【Marron Fields Production】",
+      "source": "https://opentracks.com/en/bgm/detail/24105",
+      "version": "24105 / 2026-12-15",
+      "license": "OpenTracks Audio Source Usage License",
+      "license_file": "licenses/OpenTracks-24105.md",
+      "pck_path": null,
+      "scope": "小院第二首轮播曲，限游戏导入资源，不单独分发。",
+      "local_files": [
+        "game/scripts/garden_guard/audio_service.gd"
+      ],
+      "code_markers": [
+        "dappled_afternoon.mp3"
+      ],
+      "obligations": [
+        "仅作游戏内配乐，不独立分发或登记指纹",
+        "核实成品音源保护和游戏使用条款"
+      ],
+      "status": "cleared",
+      "optional_godot_imports": [
+        "game/assets/audio/music/dappled_afternoon.mp3"
+      ]
+    },
+    {
+      "id": "opentracks-margaret",
+      "name": "Margaret",
+      "category": "C",
+      "author": "ゆうきわたる",
+      "copyright": "© ゆうきわたる",
+      "source": "https://opentracks.com/en/bgm/detail/24146",
+      "version": "24146 / 2026-12-15",
+      "license": "OpenTracks Audio Source Usage License",
+      "license_file": "licenses/OpenTracks-24146.md",
+      "pck_path": null,
+      "scope": "主线整备阶段配乐，限游戏导入资源，不单独分发。",
+      "local_files": [
+        "game/scripts/garden_guard/audio_service.gd"
+      ],
+      "code_markers": [
+        "margaret.mp3"
+      ],
+      "obligations": [
+        "仅作游戏内配乐，不独立分发或登记指纹",
+        "核实成品音源保护和游戏使用条款"
+      ],
+      "status": "cleared",
+      "optional_godot_imports": [
+        "game/assets/audio/music/margaret.mp3"
+      ]
+    },
+    {
+      "id": "opentracks-snow-puppet",
+      "name": "BGM - 174 - Snow Puppet",
+      "category": "C",
+      "author": "Sound Of Incense",
+      "copyright": "© Sound Of Incense",
+      "source": "https://opentracks.com/en/bgm/detail/23973",
+      "version": "23973 / 2026-12-14",
+      "license": "OpenTracks Audio Source Usage License",
+      "license_file": "licenses/OpenTracks-23973.md",
+      "pck_path": null,
+      "scope": "主线雪地战斗，限游戏导入资源，不单独分发。",
+      "local_files": [
+        "game/scripts/garden_guard/audio_service.gd"
+      ],
+      "code_markers": [
+        "snow_puppet.mp3"
+      ],
+      "obligations": [
+        "仅作游戏内配乐，不独立分发或登记指纹",
+        "核实成品音源保护和游戏使用条款"
+      ],
+      "status": "cleared",
+      "optional_godot_imports": [
+        "game/assets/audio/music/snow_puppet.mp3"
+      ]
+    },
+    {
+      "id": "opentracks-constellation-journey",
+      "name": "星座の旅",
+      "category": "C",
+      "author": "shimtone",
+      "copyright": "© shimtone",
+      "source": "https://opentracks.com/en/bgm/detail/24095",
+      "version": "24095 / 2026-12-03",
+      "license": "OpenTracks Audio Source Usage License",
+      "license_file": "licenses/OpenTracks-24095.md",
+      "pck_path": null,
+      "scope": "主线夏季战斗，限游戏导入资源，不单独分发。",
+      "local_files": [
+        "game/scripts/garden_guard/audio_service.gd"
+      ],
+      "code_markers": [
+        "constellation_journey.mp3"
+      ],
+      "obligations": [
+        "仅作游戏内配乐，不独立分发或登记指纹",
+        "核实成品音源保护和游戏使用条款"
+      ],
+      "status": "cleared",
+      "optional_godot_imports": [
+        "game/assets/audio/music/constellation_journey.mp3"
+      ]
+    },
+    {
+      "id": "opentracks-answer-quizman",
+      "name": "Answer Quizman",
+      "category": "C",
+      "author": "shimtone",
+      "copyright": "© shimtone",
+      "source": "https://opentracks.com/en/bgm/detail/23958",
+      "version": "23958 / 2026-10-21",
+      "license": "OpenTracks Audio Source Usage License",
+      "license_file": "licenses/OpenTracks-23958.md",
+      "pck_path": null,
+      "scope": "主线首领波，限游戏导入资源，不单独分发。",
+      "local_files": [
+        "game/scripts/garden_guard/audio_service.gd"
+      ],
+      "code_markers": [
+        "answer_quizman.mp3"
+      ],
+      "obligations": [
+        "仅作游戏内配乐，不独立分发或登记指纹",
+        "核实成品音源保护和游戏使用条款"
+      ],
+      "status": "cleared",
+      "optional_godot_imports": [
+        "game/assets/audio/music/answer_quizman.mp3"
       ]
     }
   ],

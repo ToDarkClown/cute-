@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-16",
  "root": "game/assets",
  "counts": {
-  "files": 2156,
-  "assets": 2152,
-  "used": 2032,
-  "unused": 120,
+  "files": 2075,
+  "assets": 2071,
+  "used": 2035,
+  "unused": 36,
   "non_asset": 4
  },
  "files": [
@@ -979,7 +979,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/audio_service.gd",
-     9
+     17
     ],
     [
      "game/scripts/garden_guard/s5_bubble_audio.gd",
@@ -1036,16 +1036,91 @@
    "aliases": []
   },
   {
-   "res": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3",
+   "res": "res://assets/audio/music/answer_quizman.mp3",
    "kind": "音频",
-   "bytes": 8371353,
+   "bytes": 2831753,
    "w": null,
    "h": null,
    "status": "使用中",
    "refs": [
     [
      "game/scripts/garden_guard/audio_service.gd",
-     3
+     9
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/audio/music/constellation_journey.mp3",
+   "kind": "音频",
+   "bytes": 4853550,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     7
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/audio/music/dappled_afternoon.mp3",
+   "kind": "音频",
+   "bytes": 6882836,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     5
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/audio/music/margaret.mp3",
+   "kind": "音频",
+   "bytes": 1429059,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     6
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/audio/music/snow_puppet.mp3",
+   "kind": "音频",
+   "bytes": 8044881,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     8
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/audio/music/the_slow_art_of_becoming.mp3",
+   "kind": "音频",
+   "bytes": 10167528,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     4
     ]
    ],
    "aliases": []
@@ -1060,7 +1135,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/audio_service.gd",
-     10
+     18
     ]
    ],
    "aliases": []
@@ -1075,7 +1150,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/audio_service.gd",
-     11
+     19
     ]
    ],
    "aliases": []
@@ -1086,13 +1161,8 @@
    "bytes": 13274,
    "w": null,
    "h": null,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/scripts/garden_guard/audio_service.gd",
-     184
-    ]
-   ],
+   "status": "使用中·音频名",
+   "refs": [],
    "aliases": []
   },
   {
@@ -1398,10 +1468,6 @@
      5451
     ],
     [
-     "game/scripts/garden_guard/audio_service.gd",
-     184
-    ],
-    [
      "game/scripts/garden_guard/s5_bubble_audio.gd",
      17
     ],
@@ -1412,6 +1478,10 @@
     [
      "game/scripts/garden_guard/s5_marble_audio.gd",
      10
+    ],
+    [
+     "game/scripts/garden_guard/s5_marble_audio.gd",
+     16
     ]
    ],
    "aliases": []
@@ -1892,21 +1962,6 @@
    "aliases": []
   },
   {
-   "res": "res://assets/audio/s5/fruit_machine_v3/voice/bonus_trigger.wav",
-   "kind": "音频",
-   "bytes": 117074,
-   "w": null,
-   "h": null,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/tests/s5_fruit_pace_test.gd",
-     124
-    ]
-   ],
-   "aliases": []
-  },
-  {
    "res": "res://assets/audio/s5/fruit_machine_v3/voice/chain_award.wav",
    "kind": "音频",
    "bytes": 113730,
@@ -1994,21 +2049,6 @@
    "h": null,
    "status": "使用中·音频名",
    "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_random_big.wav",
-   "kind": "音频",
-   "bytes": 54066,
-   "w": null,
-   "h": null,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/tests/s5_fruit_pace_test.gd",
-     151
-    ]
-   ],
    "aliases": []
   },
   {
@@ -3036,11 +3076,15 @@
    "refs": [
     [
      "game/scripts/card_pack/card_pack_opening.gd",
-     30
+     31
     ],
     [
      "game/scripts/card_pack/card_view.gd",
      27
+    ],
+    [
+     "game/scripts/card_pack/pack_receipt.gd",
+     5
     ],
     [
      "game/scripts/card_pack/rarity_reveal.gd",
@@ -3053,10 +3097,6 @@
     [
      "game/scripts/card_pack/tearable_pack.gd",
      13
-    ],
-    [
-     "game/scripts/garden_guard/s4_app_base.gd",
-     62
     ]
    ],
    "aliases": []
@@ -3064,7 +3104,7 @@
   {
    "res": "res://assets/fonts/OFL.txt",
    "kind": "许可/说明",
-   "bytes": 4301,
+   "bytes": 4393,
    "w": null,
    "h": null,
    "status": "非素材",
@@ -3377,486 +3417,6 @@
    ]
   },
   {
-   "res": "res://assets/garden_guard/s5_fruit_kit/a0.png",
-   "kind": "位图",
-   "bytes": 16817,
-   "w": 162,
-   "h": 55,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/a1.png",
-   "kind": "位图",
-   "bytes": 17506,
-   "w": 173,
-   "h": 51,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/a2.png",
-   "kind": "位图",
-   "bytes": 16011,
-   "w": 173,
-   "h": 51,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/a3.png",
-   "kind": "位图",
-   "bytes": 15720,
-   "w": 148,
-   "h": 56,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/a4.png",
-   "kind": "位图",
-   "bytes": 14913,
-   "w": 150,
-   "h": 56,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/a5.png",
-   "kind": "位图",
-   "bytes": 16656,
-   "w": 169,
-   "h": 51,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/a6.png",
-   "kind": "位图",
-   "bytes": 17089,
-   "w": 174,
-   "h": 51,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/a7.png",
-   "kind": "位图",
-   "bytes": 17850,
-   "w": 173,
-   "h": 52,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b0.png",
-   "kind": "位图",
-   "bytes": 37899,
-   "w": 133,
-   "h": 168,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b0_glass.png",
-   "kind": "位图",
-   "bytes": 743,
-   "w": 104,
-   "h": 33,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b0_icon.png",
-   "kind": "位图",
-   "bytes": 22762,
-   "w": 106,
-   "h": 98,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b0_plate_off.png",
-   "kind": "位图",
-   "bytes": 10477,
-   "w": 133,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b0_plate_on.png",
-   "kind": "位图",
-   "bytes": 8431,
-   "w": 133,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b1.png",
-   "kind": "位图",
-   "bytes": 37259,
-   "w": 134,
-   "h": 168,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b1_glass.png",
-   "kind": "位图",
-   "bytes": 781,
-   "w": 105,
-   "h": 33,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b1_icon.png",
-   "kind": "位图",
-   "bytes": 22081,
-   "w": 107,
-   "h": 98,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b1_plate_off.png",
-   "kind": "位图",
-   "bytes": 10519,
-   "w": 134,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b1_plate_on.png",
-   "kind": "位图",
-   "bytes": 8422,
-   "w": 134,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b2.png",
-   "kind": "位图",
-   "bytes": 34599,
-   "w": 134,
-   "h": 168,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b2_glass.png",
-   "kind": "位图",
-   "bytes": 776,
-   "w": 105,
-   "h": 33,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b2_icon.png",
-   "kind": "位图",
-   "bytes": 19588,
-   "w": 107,
-   "h": 98,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b2_plate_off.png",
-   "kind": "位图",
-   "bytes": 10478,
-   "w": 134,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b2_plate_on.png",
-   "kind": "位图",
-   "bytes": 8397,
-   "w": 134,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b3.png",
-   "kind": "位图",
-   "bytes": 36043,
-   "w": 133,
-   "h": 168,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b3_glass.png",
-   "kind": "位图",
-   "bytes": 753,
-   "w": 104,
-   "h": 33,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b3_icon.png",
-   "kind": "位图",
-   "bytes": 21284,
-   "w": 106,
-   "h": 98,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b3_plate_off.png",
-   "kind": "位图",
-   "bytes": 10525,
-   "w": 133,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b3_plate_on.png",
-   "kind": "位图",
-   "bytes": 8433,
-   "w": 133,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b4.png",
-   "kind": "位图",
-   "bytes": 30631,
-   "w": 134,
-   "h": 168,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b4_glass.png",
-   "kind": "位图",
-   "bytes": 765,
-   "w": 105,
-   "h": 33,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b4_icon.png",
-   "kind": "位图",
-   "bytes": 17829,
-   "w": 107,
-   "h": 98,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b4_plate_off.png",
-   "kind": "位图",
-   "bytes": 10656,
-   "w": 134,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b4_plate_on.png",
-   "kind": "位图",
-   "bytes": 8565,
-   "w": 134,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b5.png",
-   "kind": "位图",
-   "bytes": 31680,
-   "w": 130,
-   "h": 168,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b5_glass.png",
-   "kind": "位图",
-   "bytes": 751,
-   "w": 101,
-   "h": 33,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b5_icon.png",
-   "kind": "位图",
-   "bytes": 19450,
-   "w": 103,
-   "h": 98,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b5_plate_off.png",
-   "kind": "位图",
-   "bytes": 10451,
-   "w": 130,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b5_plate_on.png",
-   "kind": "位图",
-   "bytes": 8521,
-   "w": 130,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b6.png",
-   "kind": "位图",
-   "bytes": 29404,
-   "w": 129,
-   "h": 168,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b6_glass.png",
-   "kind": "位图",
-   "bytes": 762,
-   "w": 100,
-   "h": 33,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b6_icon.png",
-   "kind": "位图",
-   "bytes": 16979,
-   "w": 102,
-   "h": 98,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b6_plate_off.png",
-   "kind": "位图",
-   "bytes": 10441,
-   "w": 129,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b6_plate_on.png",
-   "kind": "位图",
-   "bytes": 8380,
-   "w": 129,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b7.png",
-   "kind": "位图",
-   "bytes": 33453,
-   "w": 130,
-   "h": 168,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b7_glass.png",
-   "kind": "位图",
-   "bytes": 759,
-   "w": 101,
-   "h": 33,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b7_icon.png",
-   "kind": "位图",
-   "bytes": 21109,
-   "w": 103,
-   "h": 98,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b7_plate_off.png",
-   "kind": "位图",
-   "bytes": 10340,
-   "w": 130,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/b7_plate_on.png",
-   "kind": "位图",
-   "bytes": 8412,
-   "w": 130,
-   "h": 115,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
    "res": "res://assets/garden_guard/s5_fruit_kit/bet_faces_depth.png",
    "kind": "位图",
    "bytes": 160699,
@@ -3902,16 +3462,6 @@
    "aliases": []
   },
   {
-   "res": "res://assets/garden_guard/s5_fruit_kit/cell_plate.png",
-   "kind": "位图",
-   "bytes": 6532,
-   "w": 144,
-   "h": 76,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
    "res": "res://assets/garden_guard/s5_fruit_kit/dial_backing_depth.png",
    "kind": "位图",
    "bytes": 184188,
@@ -3939,16 +3489,6 @@
      36
     ]
    ],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/gallery.png",
-   "kind": "位图",
-   "bytes": 22380,
-   "w": 173,
-   "h": 81,
-   "status": "未使用",
-   "refs": [],
    "aliases": []
   },
   {
@@ -3984,7 +3524,7 @@
   {
    "res": "res://assets/garden_guard/s5_fruit_kit/layout.json",
    "kind": "数据",
-   "bytes": 9707,
+   "bytes": 9139,
    "w": null,
    "h": null,
    "status": "非素材",
@@ -4007,301 +3547,11 @@
    "aliases": []
   },
   {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p0.png",
-   "kind": "位图",
-   "bytes": 18602,
-   "w": 149,
-   "h": 80,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p1.png",
-   "kind": "位图",
-   "bytes": 18623,
-   "w": 151,
-   "h": 80,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p10.png",
-   "kind": "位图",
-   "bytes": 18230,
-   "w": 150,
-   "h": 73,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p11.png",
-   "kind": "位图",
-   "bytes": 16510,
-   "w": 150,
-   "h": 70,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p12.png",
-   "kind": "位图",
-   "bytes": 17962,
-   "w": 150,
-   "h": 77,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p13.png",
-   "kind": "位图",
-   "bytes": 18118,
-   "w": 147,
-   "h": 77,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p14.png",
-   "kind": "位图",
-   "bytes": 19681,
-   "w": 145,
-   "h": 77,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p15.png",
-   "kind": "位图",
-   "bytes": 20194,
-   "w": 148,
-   "h": 77,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p16.png",
-   "kind": "位图",
-   "bytes": 18761,
-   "w": 147,
-   "h": 77,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p17.png",
-   "kind": "位图",
-   "bytes": 19118,
-   "w": 151,
-   "h": 77,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p18.png",
-   "kind": "位图",
-   "bytes": 18413,
-   "w": 149,
-   "h": 77,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p19.png",
-   "kind": "位图",
-   "bytes": 17272,
-   "w": 149,
-   "h": 70,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p2.png",
-   "kind": "位图",
-   "bytes": 20455,
-   "w": 147,
-   "h": 80,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p20.png",
-   "kind": "位图",
-   "bytes": 17359,
-   "w": 149,
-   "h": 73,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p21.png",
-   "kind": "位图",
-   "bytes": 17941,
-   "w": 149,
-   "h": 72,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p22.png",
-   "kind": "位图",
-   "bytes": 17917,
-   "w": 149,
-   "h": 72,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p23.png",
-   "kind": "位图",
-   "bytes": 17111,
-   "w": 149,
-   "h": 73,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p3.png",
-   "kind": "位图",
-   "bytes": 20316,
-   "w": 148,
-   "h": 80,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p3_neutral.png",
-   "kind": "位图",
-   "bytes": 18652,
-   "w": 148,
-   "h": 80,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p4.png",
-   "kind": "位图",
-   "bytes": 20047,
-   "w": 145,
-   "h": 80,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p5.png",
-   "kind": "位图",
-   "bytes": 18184,
-   "w": 147,
-   "h": 80,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p6.png",
-   "kind": "位图",
-   "bytes": 19377,
-   "w": 150,
-   "h": 80,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p7.png",
-   "kind": "位图",
-   "bytes": 18857,
-   "w": 150,
-   "h": 73,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p8.png",
-   "kind": "位图",
-   "bytes": 18149,
-   "w": 150,
-   "h": 72,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/p9.png",
-   "kind": "位图",
-   "bytes": 18040,
-   "w": 150,
-   "h": 72,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/record.png",
-   "kind": "位图",
-   "bytes": 26767,
-   "w": 223,
-   "h": 81,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/result.png",
-   "kind": "位图",
-   "bytes": 124384,
-   "w": 402,
-   "h": 181,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
    "res": "res://assets/garden_guard/s5_fruit_kit/result_blank.png",
    "kind": "位图",
    "bytes": 70700,
    "w": 402,
    "h": 181,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/rules.png",
-   "kind": "位图",
-   "bytes": 22358,
-   "w": 170,
-   "h": 81,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/shell_base.png",
-   "kind": "位图",
-   "bytes": 218745,
-   "w": 1448,
-   "h": 161,
    "status": "未使用",
    "refs": [],
    "aliases": []
@@ -4322,16 +3572,6 @@
    "aliases": []
   },
   {
-   "res": "res://assets/garden_guard/s5_fruit_kit/shell_console.png",
-   "kind": "位图",
-   "bytes": 263596,
-   "w": 1448,
-   "h": 230,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
    "res": "res://assets/garden_guard/s5_fruit_kit/shell_console_bg.png",
    "kind": "位图",
    "bytes": 265347,
@@ -4344,16 +3584,6 @@
      26
     ]
    ],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/shell_middle.png",
-   "kind": "位图",
-   "bytes": 589214,
-   "w": 1448,
-   "h": 520,
-   "status": "未使用",
-   "refs": [],
    "aliases": []
   },
   {
@@ -4372,16 +3602,6 @@
    "aliases": []
   },
   {
-   "res": "res://assets/garden_guard/s5_fruit_kit/shell_top.png",
-   "kind": "位图",
-   "bytes": 313391,
-   "w": 1448,
-   "h": 175,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
    "res": "res://assets/garden_guard/s5_fruit_kit/shell_top_bg.png",
    "kind": "位图",
    "bytes": 323291,
@@ -4394,26 +3614,6 @@
      24
     ]
    ],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/start.png",
-   "kind": "位图",
-   "bytes": 66014,
-   "w": 361,
-   "h": 125,
-   "status": "未使用",
-   "refs": [],
-   "aliases": []
-  },
-  {
-   "res": "res://assets/garden_guard/s5_fruit_kit/total_blank.png",
-   "kind": "位图",
-   "bytes": 10730,
-   "w": 380,
-   "h": 24,
-   "status": "未使用",
-   "refs": [],
    "aliases": []
   },
   {
@@ -16813,7 +16013,7 @@
   {
    "res": "res://assets/garden_guard_s5_battle_support/frost_moth_move.png",
    "kind": "位图",
-   "bytes": 1494932,
+   "bytes": 1358871,
    "w": 1536,
    "h": 1152,
    "status": "使用中",
@@ -16873,7 +16073,7 @@
   {
    "res": "res://assets/garden_guard_s5_battle_support/frost_moth_pearl_move.png",
    "kind": "位图",
-   "bytes": 1510075,
+   "bytes": 1367332,
    "w": 1536,
    "h": 1152,
    "status": "使用中",
@@ -24094,7 +23294,7 @@
   {
    "res": "res://assets/garden_guard_s5_sky/LICENSES.md",
    "kind": "许可/说明",
-   "bytes": 742,
+   "bytes": 749,
    "w": null,
    "h": null,
    "status": "非素材",
@@ -24429,14 +23629,14 @@
   {
    "res": "res://assets/garden_guard_s5_typing/KUROCAT-LICENSE.txt",
    "kind": "许可/说明",
-   "bytes": 1077,
+   "bytes": 1098,
    "w": null,
    "h": null,
    "status": "非素材",
    "refs": [
     [
      "game/scripts/garden_guard/s5_typing_view.gd",
-     41
+     132
     ]
    ],
    "aliases": []
@@ -29744,7 +28944,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/s7_5b_regional_boss.gd",
-     12
+     15
     ]
    ],
    "aliases": []
@@ -29759,7 +28959,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/s7_5b_regional_boss.gd",
-     12
+     15
     ]
    ],
    "aliases": []
@@ -29774,7 +28974,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/s7_5b_regional_boss.gd",
-     13
+     16
     ]
    ],
    "aliases": []
@@ -29789,7 +28989,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/s7_5b_regional_boss.gd",
-     13
+     16
     ]
    ],
    "aliases": []
@@ -29804,7 +29004,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/s7_5b_regional_boss.gd",
-     14
+     17
     ]
    ],
    "aliases": []
@@ -29819,7 +29019,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/s7_5b_regional_boss.gd",
-     14
+     17
     ]
    ],
    "aliases": []
@@ -29834,7 +29034,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/s7_5b_regional_boss.gd",
-     15
+     18
     ]
    ],
    "aliases": []
@@ -29849,7 +29049,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/s7_5b_regional_boss.gd",
-     15
+     18
     ]
    ],
    "aliases": []
@@ -29864,7 +29064,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/s7_5b_regional_boss.gd",
-     16
+     19
     ]
    ],
    "aliases": []

@@ -136,6 +136,9 @@ func valid_serial(value: Variant) -> bool:
 		validation_defaults.settings.erase("typing_feedback_level")
 		validation_defaults.settings.erase("typing_desk_theme")
 		validation_defaults.settings.erase("typing_tone")
+		validation_defaults.settings.erase("s5_tutorials")
+	if not preload("res://scripts/garden_guard/s5_onboarding.gd").valid_list(s.settings.get("s5_tutorials",[])):
+		return reject("新手引导记录无效")
 	var model=validation_model;model.state=s;var defaults=validation_defaults
 	var p=s.profile;var c=s.camp
 	for key in ["settled","point_events"]:

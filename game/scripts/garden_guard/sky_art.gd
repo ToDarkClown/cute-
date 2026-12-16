@@ -170,18 +170,41 @@ func combat(run: RefCounted) -> void:
 		panel.draw_circle(p, 4, style[1], true, -1, true)
 	for enemy in run.enemies.live:
 		draw_enemy(run, enemy)
+	if run.cards != null and run.cards.event_state == "active":
+		var previous := Vector2.INF
+		for enemy in run.enemies.live:
+			if not run.cards.marked(enemy): continue
+			var center: Vector2 = enemy.p
+			if not FIELD.has_point(center): continue
+			var anchor := center + Vector2(0, -enemy.radius - 7)
+			if anchor.y < FIELD.position.y + 7:
+				anchor = center + Vector2(0, enemy.radius + 5)
+			if previous.is_finite() and previous.distance_to(anchor) < 145:
+				panel.draw_dashed_line(previous, anchor, Color("ffdf9190"), 1.3, 5)
+			previous = anchor
+			if run.cards.event_kind == "elite":
+				var diamond := PackedVector2Array([anchor+Vector2(0,-7),anchor+Vector2(7,0),anchor+Vector2(0,7),
+					anchor+Vector2(-7,0),anchor+Vector2(0,-7)])
+				panel.draw_polyline(diamond, Color("351b31"), 5, true)
+				panel.draw_polyline(diamond, Color("ffc49c"), 2.4, true)
+			elif run.cards.event_kind == "squad":
+				var mark := PackedVector2Array([anchor + Vector2(-6,-3), anchor + Vector2(0,1), anchor + Vector2(6,-3)])
+				panel.draw_polyline(mark, Color("482530"), 4.2, true)
+				panel.draw_polyline(mark, Color("ffec95"), 2.3, true)
 	draw_boss(run)
 	for bullet in run.friendly.live:
 		draw_friendly(bullet, run)
 	draw_pulse(run)
 	for fx in run.effects.live:
-		draw_effect(fx)
+		if fx.kind != "contact": draw_effect(fx)
 	for laser in run.lasers:
 		draw_laser(laser, run)
+	draw_telegraph(run)
 	for bullet in run.hostile.live:
 		draw_hostile(bullet)
 	draw_player(run)
-	draw_telegraph(run)
+	for fx in run.effects.live:
+		if fx.kind == "contact": draw_effect(fx)
 	draw_combo(run)
 
 func draw_enemy(run: RefCounted, enemy: Dictionary) -> void:
@@ -241,7 +264,14 @@ func draw_friendly(bullet: Dictionary, run: RefCounted) -> void:
 		return
 	var direction: Vector2 = bullet.v.normalized()
 	match int(bullet.type):
+		3:
+			var n := direction.orthogonal()
+			var tip := p + direction * 10
+			panel.draw_polyline(PackedVector2Array([p - 3 * n, tip, p + 3 * n]), Color("443349"), 4.2, true)
+			panel.draw_polyline(PackedVector2Array([p - 3 * n, tip, p + 3 * n]), Color("feebaf"), 1.9, true)
+			panel.draw_line(p - direction * 8, tip, Color("92eeea"), 1.5)
 		1:
+			var accent := Color("ffc4b6") if bullet.source == "rocket" else Color("ffcf8a")
 			var hist: Array = bullet.hist
 			if hist.size() > 1:
 				var points := PackedVector2Array()
@@ -253,7 +283,11 @@ func draw_friendly(bullet: Dictionary, run: RefCounted) -> void:
 				panel.draw_polyline(points, Color(1, .93, .72, .80), 1.0, true)
 			glow(p, 8.0, Color(1, .72, .38, .45), true)
 			panel.draw_line(p - direction * 7.0, p + direction * 5.0, Color(.14, .10, .09, .55), 4.6, true)
-			panel.draw_line(p - direction * 6.0, p + direction * 4.0, Color("ffcf8a"), 2.6, true)
+			panel.draw_line(p - direction * 6.0, p + direction * 4.0, accent, 2.6, true)
+			if bullet.source == "rocket":
+				var n := direction.orthogonal()
+				panel.draw_line(p - direction * 4 + n * 4, p + direction * 2, accent, 1.75, true)
+				panel.draw_line(p - direction * 4 - n * 4, p + direction * 2, accent, 1.75, true)
 			panel.draw_line(p - direction * 3.0, p + direction * 2.0, Color("fffdf2"), 1.2, true)
 			panel.draw_circle(p - direction * 8.0, 1.6, Color(1, .82, .5, .9), true, -1, true)
 		2:
@@ -280,9 +314,32 @@ func draw_hostile(bullet: Dictionary) -> void:
 		return
 	var tint: Color = BULLETS[clampi(int(bullet.type), 0, 3)]
 	var radius := 4.4 if bullet.type < 2 else 5.8
+	var direction: Vector2 = bullet.v.normalized()
+	if bullet.type == 3 and Vector2(bullet.lock).is_finite() and (bullet.lock - p).dot(direction) > 0:
+		var aim_at: Vector2 = bullet.lock
+		panel.draw_dashed_line(p, aim_at, Color("6d2734c0"), 4, 8)
+		panel.draw_dashed_line(p, aim_at, Color("ffd8b7d9"), 1.5, 8)
+		panel.draw_arc(aim_at, 10, 0, TAU, 18, Color("491c2c"), 4, true)
+		panel.draw_arc(aim_at, 10, 0, TAU, 18, Color("ffdab5"), 1.8, true)
+		for offset in [Vector2(13,0),Vector2(-13,0),Vector2(0,13),Vector2(0,-13)]:
+			panel.draw_line(aim_at + offset, aim_at + offset * .62, Color("ffdab5"), 2, true)
 	if load < 240:
-		var tail: Vector2 = bullet.v.normalized() * radius * 2.4
+		var tail := direction * radius * 2.4
 		panel.draw_line(p - tail, p, Color(tint, .52), radius * .9, false)
+	if bullet.type == 2 and bullet.split > 0:
+		var center := p + direction * 3
+		var n := direction.orthogonal()
+		var split_soon: bool = bullet.split - bullet.age <= .24
+		var extent := 9.0 if split_soon else 6.8
+		var diamond := PackedVector2Array([center + direction * extent, center + n * (extent * .75),
+			center - direction * extent, center - n * (extent * .75), center + direction * extent])
+		panel.draw_colored_polygon(diamond, Color("ffe4a6") if split_soon else Color("ffad70"))
+		panel.draw_polyline(diamond, Color("442638"), 1.8, true)
+		if split_soon:
+			for angle in [-.26, .26]:
+				var ray := direction.rotated(angle)
+				panel.draw_line(center + ray * 11, center + ray * 26, Color("ffdeb5"), 2, true)
+		return
 	var extent := Vector2(radius + 7.0, (radius + 7.0) * (1.0 if bullet.type != 2 else .92))
 	panel.draw_texture_rect(pellets[clampi(int(bullet.type), 0, 3)], Rect2(p - extent, extent * 2), false)
 
@@ -336,7 +393,14 @@ func draw_player(run: RefCounted) -> void:
 	ship("ship_00", p, Vector2(46, 51), run.bank, tint)
 	panel.draw_circle(p + Vector2(0, 2), 5.0, Color("173a35"), true, -1, true)
 	panel.draw_circle(p + Vector2(0, 2), 2.4, Color("fbfff2"), true, -1, true)
-	if run.invincible > 0 or run.pulse_age >= 0.0:
+	if run.cards != null and run.cards.shield > 0:
+		for i in 6:
+			var start := i * TAU / 6.0
+			panel.draw_arc(p, 26, start + .07, start + .98, 9, Color("285047"), 4, true)
+			panel.draw_arc(p, 26, start + .07, start + .98, 9, Color("acecc5"), 1.9, true)
+		if "guard_pair" in run.cards.picks:
+			panel.draw_arc(p, 31, .6, 2.54, 20, Color("fef3bf"), 1.5, true)
+	elif run.invincible > 0 or run.pulse_age >= 0.0:
 		var breathe := .45 + .2 * sin(run.clock * 9.0)
 		panel.draw_arc(p, 29, 0, TAU, 34, Color(.66, 1, .9, breathe), 1.6, true)
 	if run.hurt_flash > .1:
@@ -395,6 +459,12 @@ func draw_effect(fx: Dictionary) -> void:
 	var tint: Color = fx.tint
 	var fragments := int(round(11.0 * detail))
 	match fx.kind:
+		"short_beam":
+			var tip := Vector2(p.x, FIELD.position.y)
+			var a := (1.0 - t) * (.65 if reduced else 1.0)
+			panel.draw_line(p, tip, Color(tint, .28 * a), fx.size * 2)
+			panel.draw_line(p, tip, Color(tint, .84 * a), 4.4)
+			panel.draw_line(p, tip, Color(1,1,1,a), 1.6)
 		"shock":
 			panel.draw_arc(p, maxf(3.0, fx.size * t), 0, TAU, 34, Color(tint, pow(1.0 - t, 1.5) * .8), 3.0 - t * 2.0, true)
 			panel.draw_arc(p, maxf(2.0, fx.size * t * .72), 0, TAU, 30, Color(tint, pow(1.0 - t, 2.0) * .5), 1.5, true)
@@ -434,6 +504,15 @@ func draw_effect(fx: Dictionary) -> void:
 				var at: Vector2 = points[2 + index * 3]
 				panel.draw_line(at, at + normal * (7.0 - float(index) * 4.0 + sin(t * 20) * 3.0), Color(tint, .7 * (1.0 - t)), 1.4, true)
 				panel.draw_line(at, at - normal * (6.0 + float(index) * 3.0), Color(tint, .6 * (1.0 - t)), 1.4, true)
+		"contact":
+			var spread: float = fx.size * (.64 + t * .36)
+			for i in 6:
+				var direction := Vector2.from_angle(i * PI / 3.0 + .31)
+				panel.draw_line(p + direction * spread * .45, p + direction * spread,
+					Color("803734").lerp(Color(tint, 1.0 - t), .54), 4.6, true)
+				panel.draw_line(p + direction * spread * .45, p + direction * spread,
+					Color(tint, 1.0 - t), 1.8, true)
+			panel.draw_circle(p, maxf(1.0, 3.0 * (1.0 - t)), Color("fff0cb"), true, -1, true)
 		"hurt":
 			panel.draw_arc(p, fx.size * t * .9, 0, TAU, 30, Color(tint, (1.0 - t) * .75), 3.0, true)
 			for index in range(6):
@@ -459,14 +538,31 @@ func draw_telegraph(run: RefCounted) -> void:
 	if run.pending_skill >= 0 and run.warning > 0:
 		var skill: int = run.pending_skill
 		if skill in [3, 13]:
-			if skill == 3:
-				warn_lane(run.warning_x, run.boss_position.y + 20, 26.0, run.clock)
-				if run.boss_phase >= 3:
-					warn_lane(clampf(run.warning_x + (86 if run.warning_x < 200 else -86), 40, 360),
-						run.boss_position.y + 20, 22.0, run.clock)
-			else:
-				for side in [-50.0, 50.0]:
-					warn_lane(clampf(run.warning_x + side, 37, 363), run.boss_position.y + 20, 19.0, run.clock)
+			for lane in run.warning_lanes():
+				var y: float = run.telegraph_origin().y
+				var first: float = clampf(lane.x + lane.drift * lane.warmup, 30, 370)
+				warn_lane(first, y, lane.width, run.clock, lane.drift * .34)
+		elif skill in [0,7]:
+			var source: Vector2 = run.telegraph_origin()
+			for data in run.fan_sources(skill, source, run.aim):
+				var start: Vector2 = data[0]
+				for i in data[2]:
+					var angle: float = data[1] + (i - (data[2] - 1) * .5) * data[3]
+					var direction := Vector2.from_angle(angle)
+					var length := minf(180, maxf(60, (FIELD.end.y - start.y) / maxf(.1, direction.y)))
+					panel.draw_dashed_line(start, start + direction * length, Color(1,.75,.44,.60), 1.6, 6)
+					panel.draw_circle(start + direction * 40, 2.2, Color("ffe4a1"))
+		elif skill in [2,10]:
+			var sign_rotation := -1 if skill == 2 else 1
+			var p: Vector2 = run.telegraph_origin()
+			var spin: float = 0.0 if reduced else run.warning * -3.0
+			for i in 5:
+				var angle: float = sign_rotation * (i * TAU / 5 + spin)
+				var dir := Vector2.from_angle(angle)
+				var head := p + dir * 49
+				var tangent := dir.rotated(PI / 2 * sign_rotation)
+				panel.draw_arc(p,49,angle-sign_rotation*.96, angle,18,Color("ffe29c"),2.1,true)
+				panel.draw_colored_polygon(PackedVector2Array([head + tangent*7, head-dir*4, head+dir*4]), Color("ffdc8e"))
 		else:
 			var source: Vector2 = run.boss_position + Vector2(0, 22)
 			var tight: float = 34.0 - run.warning * 15.0
@@ -475,12 +571,28 @@ func draw_telegraph(run: RefCounted) -> void:
 			panel.draw_circle(source, 4.0, Color(1, .7, .45, .8), true, -1, true)
 	for laser in run.lasers:
 		if laser.age < laser.warmup:
-			warn_lane(laser.x, laser.top, laser.width, run.clock)
+			var first: float = clampf(laser.x + laser.drift * (laser.warmup - laser.age), 30, 370)
+			warn_lane(first, laser.top, laser.width, run.clock, laser.drift * .34)
 
-func warn_lane(x: float, top: float, width: float, time: float) -> void:
-	panel.draw_rect(Rect2(x - width * .5, top, width, FIELD.end.y - top), Color(1, .36, .24, .16))
-	for y in range(int(top), int(FIELD.end.y) - 7, 18):
-		panel.draw_line(Vector2(x, y), Vector2(x, y + 7), Color(1, .74, .5, .62 + .22 * sin(time * 22)), 2, true)
+func warn_lane(x: float, top: float, width: float, time: float, drift := 0.0) -> void:
+	# 显示从预热结束到收束的扫过范围，碰撞仍由原判定点半径计算。双侧深描边在机械地景和最小窗口下也可辨。
+	var end_x := clampf(x + drift, 30, 370)
+	var left := minf(x, end_x) - width * .5
+	var right := maxf(x, end_x) + width * .5
+	var bottom: float = FIELD.end.y
+	panel.draw_rect(Rect2(left, top, right-left, bottom-top), Color("ef4c3760"))
+	for border in [left, right]:
+		panel.draw_line(Vector2(border,top),Vector2(border,bottom),Color("402536cd"),3.5,true)
+		panel.draw_line(Vector2(border,top),Vector2(border,bottom),Color("ffd177e0"),1.6,true)
+	var middle := (left + right) * .5
+	var radius := minf((right - left) * .38, 7.5)
+	var offset := 0.0 if reduced else fposmod(time * 31, 44)
+	for i in 9:
+		var tip := Vector2(middle, top + 12 + offset + 44 * i)
+		if tip.y >= bottom - 5: break
+		var chevron := PackedVector2Array([tip + Vector2(-radius,-5),tip,tip + Vector2(radius,-5)])
+		panel.draw_polyline(chevron,Color("642938d9"),4,true)
+		panel.draw_polyline(chevron,Color("ffeca4"),2.1,true)
 
 func draw_combo(run: RefCounted) -> void:
 	if run.combo < 5:

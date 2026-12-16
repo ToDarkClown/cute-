@@ -1,6 +1,13 @@
 extends Node
 
 const MAIN_STORY_MUSIC = "res://assets/audio/music/sweet_shade_in_summer_noon.mp3"
+const GARDEN_MUSIC = "res://assets/audio/music/the_slow_art_of_becoming.mp3"
+const GARDEN_AFTERNOON = "res://assets/audio/music/dappled_afternoon.mp3"
+const PREPARATION_MUSIC = "res://assets/audio/music/margaret.mp3"
+const SUMMER_MUSIC = "res://assets/audio/music/constellation_journey.mp3"
+const SNOW_MUSIC = "res://assets/audio/music/snow_puppet.mp3"
+const BOSS_MUSIC = "res://assets/audio/music/answer_quizman.mp3"
+const SceneTheme = preload("res://scripts/garden_guard/s5_scene_theme.gd")
 const Cadence = preload("res://scripts/garden_guard/s7_campaign_cadence.gd")
 const SceneryPop = preload("res://scripts/garden_guard/s7_4_scenery_pop.gd")
 const ARCADE_BUS := &"GardenGuardArcade"
@@ -13,7 +20,16 @@ const COMMON_EFFECTS := {
 }
 
 var garden: AudioStreamPlayer
+var default_garden_loop: AudioStreamWAV
+var preparation_track: AudioStreamMP3
+var courtyard_playlist: Array[AudioStreamMP3] = []
+var courtyard_track: AudioStreamMP3
+var courtyard_position := 0.0
 var battle: AudioStreamPlayer
+var default_battle_loop: AudioStreamWAV
+var scored_battle: Dictionary = {}
+var scored_wave := -1
+var battle_trim_db := 0.0
 var main_story_music: AudioStreamPlayer
 var outcome_tracks: Array[AudioStreamPlayer] = []
 var ending_fade := false
@@ -44,8 +60,13 @@ func _ready() -> void:
 		player.stream.loop_mode = AudioStreamWAV.LOOP_FORWARD; player.stream.loop_end = player.stream.data.size()/2
 		player.volume_db = -80; add_child(player)
 		if DisplayServer.get_name() != "headless": player.play()
-		if name == "garden_loop": garden = player
-		else: battle = player
+		if name == "garden_loop":
+			garden = player
+			default_garden_loop = player.stream
+			garden.finished.connect(advance_courtyard_track)
+		else:
+			battle = player
+			default_battle_loop = player.stream
 	for i in range(6):
 		var player = AudioStreamPlayer.new(); add_child(player); effects.append(player)
 
@@ -79,6 +100,39 @@ func load_main_story_music() -> void:
 	if DisplayServer.get_name() != "headless" and not arcade_active:
 		main_story_music.play()
 
+func select_campaign_music(model: RefCounted) -> void:
+	var encounter: Dictionary = model.state.battle
+	if is_same(scored_battle, encounter) and scored_wave == encounter.wave:
+		return
+	# Read the active wave snapshot once, including restored or retried waves.
+	var restart := not is_same(scored_battle, encounter)
+	scored_battle = encounter
+	scored_wave = encounter.wave
+	var region := SceneTheme.region_for_level(model.campaign, encounter.level)
+	var path := ""
+	if region == "region-02":
+		path = SUMMER_MUSIC
+	elif region == "region-05":
+		path = SNOW_MUSIC
+	for spawn in model.wave_queue():
+		if spawn.get("boss", false) and ResourceLoader.exists(BOSS_MUSIC):
+			path = BOSS_MUSIC
+			break
+	var next: AudioStream = default_battle_loop
+	if not path.is_empty() and ResourceLoader.exists(path):
+		var track := load(path) as AudioStreamMP3
+		if track != null:
+			# Snow Puppet has a composed ending. Replay the full tail before restarting.
+			track.loop = true
+			next = track
+	if battle.stream == next and not restart:
+		return
+	battle_trim_db = 0.0 if next == default_battle_loop else (-3.0 if path == SUMMER_MUSIC else -5.0)
+	battle.volume_db = -80
+	battle.stream = next
+	if not arcade_active and DisplayServer.get_name() != "headless":
+		battle.play()
+
 func _process(dt: float) -> void:
 	var target = linear_to_db(maxf(.0001,volume*.4))
 	if ending_fade:
@@ -92,9 +146,13 @@ func _process(dt: float) -> void:
 	duck_db = move_toward(duck_db, -11.0 if duck else 0.0, dt * (105.0 if duck else 30.0))
 	var quiet = arcade_active or (desktop and desktop_mute)
 	var fade_speed := 150.0 if current == "result" else 90.0
-	var use_main_story := main_story_active and main_story_music != null
+	var use_main_story := main_story_active and main_story_music != null and (
+		battle.stream == default_battle_loop if current in ["battle", "result"] else preparation_track == null)
 	garden.volume_db = move_toward(garden.volume_db,target if not use_main_story and not current in ["battle", "result"] and not quiet else -80,dt*fade_speed)
-	battle.volume_db = move_toward(battle.volume_db,target if not use_main_story and current == "battle" and not quiet else -80,dt*fade_speed)
+	var in_combat: bool = not use_main_story and current == "battle" and not quiet
+	battle.volume_db = move_toward(battle.volume_db,target + battle_trim_db if in_combat else -80,dt*fade_speed)
+	if battle.playing:
+		battle.stream_paused = not in_combat and battle.volume_db <= -80
 	if main_story_music != null:
 		main_story_music.volume_db = move_toward(main_story_music.volume_db, target + duck_db if use_main_story and not quiet else -80, dt * fade_speed)
 func sound(name: String, active: bool = true, pitch: float = 1.0) -> void:
@@ -155,7 +213,52 @@ func route_music_players() -> void:
 	for music in music_players():
 		music.bus = bus
 
+func select_garden_loop(scope: String) -> void:
+	var next: AudioStream = default_garden_loop
+	if scope == "garden":
+		if courtyard_playlist.is_empty():
+			for path in [GARDEN_MUSIC, GARDEN_AFTERNOON]:
+				if ResourceLoader.exists(path):
+					var track := load(path) as AudioStreamMP3
+					if track != null:
+						track.loop = false
+						courtyard_playlist.append(track)
+			if not courtyard_playlist.is_empty():
+				courtyard_track = courtyard_playlist.front()
+		if courtyard_track != null:
+			next = courtyard_track
+	elif scope == "main":
+		if preparation_track == null and ResourceLoader.exists(PREPARATION_MUSIC):
+			preparation_track = load(PREPARATION_MUSIC) as AudioStreamMP3
+		if preparation_track != null:
+			preparation_track.loop = true
+			next = preparation_track
+	if garden.stream == next:
+		return
+	remember_courtyard_position()
+	garden.volume_db = -80
+	garden.stream = next
+	if not arcade_active and DisplayServer.get_name() != "headless":
+		garden.play(courtyard_position if next == courtyard_track else 0.0)
+
+func advance_courtyard_track() -> void:
+	if arcade_active or window_scope != "garden" or courtyard_track == null or garden.stream != courtyard_track:
+		return
+	var index := (courtyard_playlist.find(courtyard_track) + 1) % courtyard_playlist.size()
+	courtyard_track = courtyard_playlist[index]
+	courtyard_position = 0.0
+	garden.stream = courtyard_track
+	garden.volume_db = -80
+	if DisplayServer.get_name() != "headless":
+		garden.play()
+
+func remember_courtyard_position() -> void:
+	if courtyard_track != null and garden.stream == courtyard_track and garden.playing:
+		courtyard_position = fposmod(garden.get_playback_position(), courtyard_track.get_length())
+
 func sync_window_music() -> void:
+	if arcade_active:
+		remember_courtyard_position()
 	for music in music_players():
 		if arcade_active:
 			music.volume_db = -80
@@ -163,7 +266,7 @@ func sync_window_music() -> void:
 				music.stop()
 		elif DisplayServer.get_name() != "headless" and music.stream != null and not music.playing:
 			music.volume_db = -80
-			music.play()
+			music.play(courtyard_position if music == garden and music.stream == courtyard_track else 0.0)
 
 func set_window_mix(scope: String, gain: float, muted: bool) -> void:
 	if (muted or gain <= 0.0 or scope != "main") and (scope != window_scope or muted != output_muted or gain != window_gain):
@@ -173,6 +276,7 @@ func set_window_mix(scope: String, gain: float, muted: bool) -> void:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(OUTPUT_BUS), muted)
 	if window_scope != scope:
 		window_scope = scope
+		select_garden_loop(scope)
 		if arcade_active:
 			route_music_players()
 		else:

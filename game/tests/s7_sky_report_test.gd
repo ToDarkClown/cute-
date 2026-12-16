@@ -137,9 +137,14 @@ func inspect_sample(tag: String, sample: Dictionary) -> void:
 	var plate: Control = view.controls.get_node_or_null("SkyReport")
 	if plate == null: return
 	plate.free()
+	# A legacy report is a saved activity without a live battle object.
+	# Do not lend temporary choices from the current sortie to the sample.
+	var live: Battle = app.model.camp_goals.sky_run
+	app.model.camp_goals.sky_run = null
 	view.build_report(sample, sample.phase == "clear")
 	view.controls.move_child(view.controls.get_node("SkyReport"), 0)
 	await inspect_report(tag, sample)
+	app.model.camp_goals.sky_run = live
 	view.build_controls()
 	await frames()
 
@@ -147,14 +152,25 @@ func pilot(b: Battle, time: float) -> void:
 	Driver.salt = 1.0
 	var target := Battle.HOME
 	for i in int(time * 60):
-		if i % 6 == 0: target = Driver.choose(b, target)
+		# Use the same authenticated Battle selection as the normal view.
+		# The report fixture may also run against a card-free comparator.
+		if b.cards != null and not b.cards.offer.is_empty():
+			var want := "beam" if b.cards.picks.is_empty() else "beam_pair"
+			var choice: String = want if want in b.cards.offer else b.cards.offer.front()
+			var turn := b.cards.picks.size() + 1
+			var chosen := b.choose_card(b.cards.activity_id,b.cards.attempt,turn,choice)
+			check(chosen, "report pilot explicitly applies legal choice %d" % turn)
+			if not chosen: return
+			b.cards.preview(1.0)
+		if i % 6 == 0: target = Driver.careful(b, target) if b.cards != null else Driver.choose(b, target)
 		if b.phase == "boss": b.use_super()
 		b.advance(1.0 / 60.0, Vector2.ZERO, target)
 		b.sounds.clear()
 		if b.phase in ["death", "crash", "won", "lost"]: break
 
 func finish_loss(b: Battle) -> void:
-	for i in 3:
+	for i in 4:
+		if b.hull == 0: break
 		b.invincible = 0
 		b.damage_player("test")
 	check(b.phase == "crash" and view.find_child("SkyContinue", true, false) == null, "crash before result")
@@ -194,6 +210,8 @@ func exercise() -> void:
 	if not click(view.find_child("SkyContinue", true, false)): return
 	b = app.model.camp_goals.sky_run
 	check(active.stage == 2 and active.phase == "flight" and b.loadout() == next_gear, "stage 2 retained equipment")
+	if b.cards != null:
+		check(b.cards.picks.is_empty() and b.cards.shield == 0, "stage 2 never inherits temporary perks")
 	pilot(b, 14)
 	finish_loss(b)
 	check(active.score == b.score and active.coins > 0 and profile.coins == balance + active.coins, "legitimate credit on loss")

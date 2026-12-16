@@ -1,0 +1,1809 @@
+{
+  "at": "2026-12-15T21:25:23+08:00",
+  "scope": "Local source only. Not a release build, physical Win10 test, or human QA.",
+  "hardware": {
+    "OS": "Microsoft Windows 11 家庭中文版",
+    "Build": "22000",
+    "CPU": "12th Gen Intel(R) Core(TM) i5-1240P",
+    "GPU": {
+      "Name": "Intel(R) Iris(R) Xe Graphics",
+      "DriverVersion": "32.0.101.7085",
+      "CurrentHorizontalResolution": 3072,
+      "CurrentVerticalResolution": 1920,
+      "CurrentRefreshRate": 60
+    },
+    "RAMKiB": 16454388,
+    "HEAD": "3aca70373f5124940d7430c9021fc3297ead40ff",
+    "GameTree": "7db1fa9df358444d085b44bc41d9dae3f24d82a1",
+    "ToolsTree": "b86c207913bdbf4297bbcf37241020cc739abb52",
+    "template_precheck": {
+      "preset_paths_found": [
+        false,
+        false
+      ],
+      "project_and_standard_paths": [],
+      "project_paths_found": [
+        false,
+        false
+      ]
+    }
+  },
+  "source": {
+    "date": "2026-12-15T21:10:25+08:00",
+    "count": 5885,
+    "same": true,
+    "no_cache": true,
+    "sha256": "2ad37c15f7241f709284b4d47ccf1cf4b3b8762c47cd503c57252d98ad41ce1a",
+    "system": "Windows-11-10.0.22000-SP0",
+    "engine_sha256": "ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424"
+  },
+  "source_unchanged": {
+    "sha256": "2ad37c15f7241f709284b4d47ccf1cf4b3b8762c47cd503c57252d98ad41ce1a",
+    "same": true,
+    "processes": "clear",
+    "date": "2026-12-15T21:12:37+08:00"
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:33:02) [MSC v.1944 64 bit (AMD64)]",
+  "tools_set": {
+    "count": 1365,
+    "sha256": "5c52c870de33387fa2632d5b1a0b7f7159d7ce03b1e6dfb7f0fc4a9cf9f7a16e"
+  },
+  "key_files": {
+    "game/data/campaign_s7/world.json": "8f8b0458d138c06ab9303882efcafe5008d646972a62ab6f0c9d8f9bd7bd6e57",
+    "game/data/s5_balance_v2.json": "3278ac662e114fe94a59f93cbe75e0bc30e21bef10eff2ed4085698321f83689",
+    "game/export_presets.cfg": "8e24ca477853ae58091dd69e16c4a993693a64e0998fb1def5c7de91faabe96d",
+    "game/native/windows/typing_capture.dll": "6e36a04ad9c24c3ff6d094614bd5ac17a496d1c57a39b072d6e0aace7774f3bc",
+    "game/project.godot": "2e04969d785dd9221d04aa6332aa7a699658b2e4e17cd11dc0252d21a2b2979d",
+    "game/scripts/garden_guard/s5_app.gd": "18f668a4ff7b197d134b9d723969b4b5736d38f8e8ef474034c8f72fbf5b331e",
+    "game/scripts/garden_guard/s7_arcade_lobby.gd": "5536399b108d74410d0bb6aaea71c4ae6c31b8e7b6428c89f326a1a372973da1"
+  },
+  "engine": {
+    "import": {
+      "stage": "import",
+      "timeout": 300,
+      "idle": 90,
+      "before": "clear",
+      "start": "2026-12-15T21:11:00+08:00",
+      "exit": 0,
+      "seconds": 56.281,
+      "end": "2026-12-15T21:11:56+08:00",
+      "after": "clear"
+    },
+    "inspect": {
+      "stage": "inspect",
+      "timeout": 90,
+      "idle": null,
+      "before": "clear",
+      "start": "2026-12-15T21:11:59+08:00",
+      "exit": 0,
+      "seconds": 26.985,
+      "end": "2026-12-15T21:12:26+08:00",
+      "after": "clear"
+    },
+    "startup": {
+      "stage": "startup",
+      "timeout": 90,
+      "idle": null,
+      "before": "clear",
+      "start": "2026-12-15T21:12:29+08:00",
+      "exit": 0,
+      "seconds": 4.672,
+      "end": "2026-12-15T21:12:33+08:00",
+      "after": "clear"
+    },
+    "textures": 2000,
+    "inspection": {
+      "animations_checked": 387,
+      "errors": [],
+      "frames_checked": 3419
+    }
+  },
+  "gates": {
+    "balance": {
+      "exit": 0,
+      "log": "{\"complete\": true, \"assertions\": 2626, \"failures\": [], \"levels\": 100, \"waves\": 516, \"direct_count_range\": [2, 38], \"max_potential_entities\": 45, \"same_time_first_spawns\": 1, \"scope\": \"installed data, identities and numeric invariants; gameplay requires Godot trajectory reports\"}"
+    },
+    "plan": {
+      "exit": 0,
+      "log": "{\"passed\": 21, \"failed\": 0, \"scope\": \"planned data and source facts only\"}"
+    },
+    "strict": {
+      "exit": 0,
+      "log": "OK  third-party licenses\n  components: 12\n  cleared:    12\n  blockers:   0\n  review:     4\n  WARN  opentracks-sweet-shade: optional audio absent from this checkout: game/assets/audio/music/sweet_shade_in_summer_noon.mp3"
+    }
+  },
+  "samples": {
+    "lobby-a": {
+      "start": "2026-12-15T21:12:58+08:00",
+      "before": "clear",
+      "timeout": 90,
+      "exit": 0,
+      "end": "2026-12-15T21:13:08+08:00",
+      "seconds": 9.625,
+      "after": "clear",
+      "fatal": [],
+      "notes": [],
+      "early_first_ms": 86.082,
+      "hot_median_ms": 16.1295,
+      "visits": 31,
+      "min_covers": 9,
+      "dpi": 192,
+      "window": "(1600, 900)"
+    },
+    "lobby-b": {
+      "start": "2026-12-15T21:13:10+08:00",
+      "before": "clear",
+      "timeout": 90,
+      "exit": 0,
+      "end": "2026-12-15T21:13:19+08:00",
+      "seconds": 8.875,
+      "after": "clear",
+      "fatal": [],
+      "notes": [],
+      "early_first_ms": 84.878,
+      "hot_median_ms": 15.2855,
+      "visits": 31,
+      "min_covers": 9,
+      "dpi": 192,
+      "window": "(1600, 900)"
+    },
+    "cross-a": {
+      "start": "2026-12-15T21:16:18+08:00",
+      "before": "clear",
+      "timeout": 90,
+      "exit": 0,
+      "end": "2026-12-15T21:16:35+08:00",
+      "seconds": 16.469,
+      "after": "clear",
+      "fatal": [],
+      "notes": [],
+      "device": {
+        "adapter": "Intel(R) Iris(R) Xe Graphics",
+        "covers": 9,
+        "engine": "4.7.2-stable (official)",
+        "renderer": "gl_compatibility",
+        "screen_size": "(3072, 1920)",
+        "screens": 1,
+        "skins_cached": 13,
+        "typing_bridge": false,
+        "warmup_frames": 100,
+        "work": "[P: (0, 0), S: (3072, 1824)]"
+      },
+      "failures": [],
+      "samples": {
+        "garden": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 120.989,
+          "pos": "(2088, 1192)",
+          "ready_ms": 91.241,
+          "size": "(960, 600)",
+          "visible": true
+        },
+        "lobby": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 39.087,
+          "pos": "(80, 80)",
+          "ready_ms": 23.326,
+          "size": "(1600, 900)",
+          "visible": true
+        },
+        "main": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 85.317,
+          "pos": "(80, 80)",
+          "ready_ms": 30.982,
+          "size": "(1600, 900)",
+          "visible": true
+        },
+        "pet": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 12.728,
+          "pos": "(2088, 1192)",
+          "ready_ms": 7.683,
+          "size": "(472, 400)",
+          "visible": true
+        },
+        "play_ball": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 124.659,
+          "pos": "(80, 80)",
+          "ready_ms": 100.774,
+          "size": "(720, 600)",
+          "visible": true
+        },
+        "play_bubble": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 127.741,
+          "pos": "(80, 80)",
+          "ready_ms": 49.247,
+          "size": "(720, 600)",
+          "visible": true
+        },
+        "play_fruit": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 869.645,
+          "pos": "(80, 80)",
+          "ready_ms": 629.165,
+          "size": "(1140, 885)",
+          "visible": true
+        },
+        "play_marble": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 118.64,
+          "pos": "(80, 80)",
+          "ready_ms": 54.151,
+          "size": "(720, 600)",
+          "visible": true
+        },
+        "play_pack": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 71.935,
+          "pos": "(80, 80)",
+          "ready_ms": 21.971,
+          "size": "(1600, 900)",
+          "visible": true
+        },
+        "play_pea": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 109.881,
+          "pos": "(80, 80)",
+          "ready_ms": 36.897,
+          "size": "(720, 600)",
+          "visible": true
+        },
+        "play_pinball": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 148.105,
+          "pos": "(80, 80)",
+          "ready_ms": 74.148,
+          "size": "(720, 600)",
+          "visible": true
+        },
+        "play_sky": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 377.352,
+          "pos": "(80, 80)",
+          "ready_ms": 350.24,
+          "size": "(600, 915)",
+          "visible": true
+        },
+        "play_slots": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 584.411,
+          "pos": "(80, 80)",
+          "ready_ms": 207.381,
+          "size": "(1140, 1080)",
+          "visible": true
+        },
+        "typing": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 43.355,
+          "pos": "(2088, 1192)",
+          "ready_ms": 4.315,
+          "size": "(536, 564)",
+          "visible": true
+        }
+      }
+    },
+    "cross-b": {
+      "start": "2026-12-15T21:20:10+08:00",
+      "before": "clear",
+      "timeout": 90,
+      "exit": 0,
+      "end": "2026-12-15T21:20:33+08:00",
+      "seconds": 21.391,
+      "after": "clear",
+      "fatal": [],
+      "notes": [],
+      "device": {
+        "adapter": "Intel(R) Iris(R) Xe Graphics",
+        "covers": 9,
+        "engine": "4.7.2-stable (official)",
+        "notice_after_delay": true,
+        "renderer": "gl_compatibility",
+        "screen_size": "(3072, 1920)",
+        "screens": 1,
+        "skins_after_12_frames": 11,
+        "skins_cached": 13,
+        "typing_bridge": false,
+        "warmup_frames": 100,
+        "work": "[P: (0, 0), S: (3072, 1824)]"
+      },
+      "failures": [],
+      "samples": {
+        "garden": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 121.205,
+          "pos": "(2088, 1192)",
+          "ready_ms": 93.401,
+          "size": "(960, 600)",
+          "visible": true
+        },
+        "lobby": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 38.371,
+          "pos": "(80, 80)",
+          "ready_ms": 23.383,
+          "size": "(1600, 900)",
+          "visible": true
+        },
+        "main": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 113.332,
+          "pos": "(80, 80)",
+          "ready_ms": 24.702,
+          "size": "(1600, 900)",
+          "visible": true
+        },
+        "pet": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 10.614,
+          "pos": "(2088, 1192)",
+          "ready_ms": 6.49,
+          "size": "(472, 400)",
+          "visible": true
+        },
+        "play_ball": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 126.135,
+          "pos": "(80, 80)",
+          "ready_ms": 104.775,
+          "size": "(720, 600)",
+          "visible": true,
+          "volume_close": true,
+          "volume_open": true
+        },
+        "play_bubble": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 133.25,
+          "pos": "(80, 80)",
+          "ready_ms": 56.065,
+          "size": "(720, 600)",
+          "visible": true,
+          "volume_close": true,
+          "volume_open": true
+        },
+        "play_fruit": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 775.9,
+          "pos": "(80, 80)",
+          "ready_ms": 643.561,
+          "size": "(1140, 885)",
+          "visible": true,
+          "volume_close": true,
+          "volume_open": true
+        },
+        "play_marble": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 119.123,
+          "pos": "(80, 80)",
+          "ready_ms": 45.515,
+          "size": "(720, 600)",
+          "visible": true,
+          "volume_close": true,
+          "volume_open": true
+        },
+        "play_pack": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 70.858,
+          "pos": "(80, 80)",
+          "ready_ms": 20.751,
+          "size": "(1600, 900)",
+          "visible": true,
+          "volume_close": true,
+          "volume_open": true
+        },
+        "play_pea": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 118.626,
+          "pos": "(80, 80)",
+          "ready_ms": 40.884,
+          "size": "(720, 600)",
+          "visible": true,
+          "volume_close": true,
+          "volume_open": true
+        },
+        "play_pinball": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 167.006,
+          "pos": "(80, 80)",
+          "ready_ms": 93.759,
+          "size": "(720, 600)",
+          "visible": true,
+          "volume_close": true,
+          "volume_open": true
+        },
+        "play_sky": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 357.119,
+          "pos": "(80, 80)",
+          "ready_ms": 333.088,
+          "size": "(600, 915)",
+          "visible": true,
+          "volume_close": true,
+          "volume_open": true
+        },
+        "play_slots": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 485.807,
+          "pos": "(80, 80)",
+          "ready_ms": 207.473,
+          "size": "(1140, 1080)",
+          "visible": true,
+          "volume_close": true,
+          "volume_open": true
+        },
+        "typing": {
+          "contained": true,
+          "dpi": 192,
+          "first_draw_ms": 35.876,
+          "pos": "(2088, 1192)",
+          "ready_ms": 4.736,
+          "size": "(536, 564)",
+          "visible": true
+        }
+      }
+    }
+  },
+  "tests": {
+    "time": "2026-12-15T21:25:22+08:00",
+    "count": 123,
+    "modules": {
+      "test_s3_assets": 8,
+      "test_s4_assets": 6,
+      "test_s5_assets": 31,
+      "test_campaign_s7": 7,
+      "test_check_assets": 19,
+      "test_cute_ui_assets": 6,
+      "test_garden_guard": 10,
+      "test_import_watchdog": 8,
+      "test_license_registry": 8,
+      "test_reviewed_s7_content": 4,
+      "test_s5_balance_data": 6,
+      "test_s5_runtime_runner": 8,
+      "test_s5_sky_notices": 2
+    },
+    "invalid": [],
+    "missing": [],
+    "status": "passed",
+    "passed": 123,
+    "slowest": {
+      "case": "test_s5_assets.S5ProfileTests.test_hd_wrong_frame_order",
+      "start": "2026-12-15T21:11:18+08:00",
+      "status": "passed",
+      "limit": 360,
+      "exit": 0,
+      "end": "2026-12-15T21:12:01+08:00",
+      "seconds": 42.844
+    },
+    "start": "2026-12-15T21:07:07+08:00",
+    "end": "2026-12-15T21:25:07+08:00",
+    "seconds": 914.388,
+    "game_unchanged": true,
+    "tools_unchanged": true,
+    "source_sha256": "2ad37c15f7241f709284b4d47ccf1cf4b3b8762c47cd503c57252d98ad41ce1a"
+  },
+  "evidence": {
+    "batch.py": "0b9034d25f4b4b8626c6145ef16758d1414232541f0d6531379a8404ce46f00a",
+    "carry.py": "b4f78d803b51cefafe5460770a5a9d5f776cf6b33c819c7dfff3ac329826777d",
+    "checks.py": "c2c99c1a33ba461f67dae77fd1751e5ccc372edc8e1fcea1b2963319d7b5523c",
+    "cold.py": "96c93b5e85ac15054d52038c51f4b2df422ffe05211f2b092dda6b54a8dd8ae5",
+    "complete.py": "abfc8725d0a2b037553b1eb2634466c7eb672fbf488bac0dcf9be75c072ed76a",
+    "delta.py": "d36f1732dcd4084128aa9b2d74e2eb32ce2f9c7dd032d6db1184933c051b5b2b",
+    "native.py": "365bcc3b9e5a1707ce746ed29fb8d6679aa000b5b521c573eacda2a0decbf574",
+    "second.py": "18728e18107da23e28211f138d758ca8a678475950f85a1547df0e9a0e7453f7",
+    "summary.py": "bb2c4252f4078d09f1d7fcc9548bb6e93d24233fba1675f7f5e457ad891b6874",
+    "cross.gd": "4c4ea7634dd2b1061e6796c4a82470c58424de612fbf394d0e52bb24c4a26d8b",
+    "crossb.gd": "557ae51f2671d86be2197e97405a3467806f706cefb194b49b4c548fa3d16ea0",
+    "final.json": "69dd49e6c46e4e5dee625c8a4d1aef855e82bc727f4267641ef655de1ca1c4a5",
+    "hardware.json": "9752474501f2d9f557270620eb20147fc39168d8372b571498b91879bb5fc2b6",
+    "hash0-game.json": "86dbc34e59297c427ab8511916ad880b53c9eafa70bd5e8185aff770d6f28f42",
+    "hash0-tools.json": "448d7edfdb79794fa8393c46e9e6908108034e64c509278c0115fe453dcda92e",
+    "hash1-game.json": "86dbc34e59297c427ab8511916ad880b53c9eafa70bd5e8185aff770d6f28f42",
+    "hash1-tools.json": "448d7edfdb79794fa8393c46e9e6908108034e64c509278c0115fe453dcda92e",
+    "plan.json": "6eb3a2c892041ef2161f8fc76f6cd6bbdb9de17286b91acccb23e9897f7b7e5e",
+    "plan123.json": "36835b806f90f2f923969577a1758a42e36e417509eaa39420db69da9574df17",
+    "cold/import.log": "6fae7f2cd56735a0b2d7840a4db4f6c4c825059d5673fa276b124da7ed0ecf4d",
+    "cold/inspect.log": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c",
+    "cold/startup.log": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c",
+    "cold/godot.json": "61127f36b0fe697b73b969649fa4d01a2c2d22f386b5ce7789b7098777456992",
+    "cold/import-delta.json": "73b5109ad31524105051fb502a70136af107c765a3206d84a8e6569499733318",
+    "cold/import.json": "c233cacf844c8c398e432059a6f27d04855bc117af5f78af6bccff25f8271238",
+    "cold/inspect.json": "617d14e70612cf28d1c72d9e0a7295ae391226e85233a7dfdd46c7920041c9d1",
+    "cold/result.json": "3346cadbc02a570ffa5d6af65cb88ceb14aa6dce20883e86d6c6f5420f31961e",
+    "cold/startup.json": "364556a33eb0710d4c38a35fad3b585fec6897364316b2d6f8e4b9f145316140",
+    "cold/unchanged.json": "1af591db50ea1ac5b532ceaf6509325ee4beed7b1d3febeed409a59a8667ccd5",
+    "cold/verified.json": "614875f0f34143b99a9e646b405fb35635cab8421a9f9a370f0bd3ae266e04a5",
+    "cross-a/garden.png": "a0e83267c32b94ab0e6a588dfbbe1218a9cbab8cb727d1cbad210f0f4f89360a",
+    "cross-a/lobby.png": "36f3124180ed3ad3274ebcca00238846a8a5bfcf7b47c55bdd358c308c2d8cb7",
+    "cross-a/main.png": "80e8cf4bd24bc04cd2d53fb3ecc8effbca2856450ecf9c059e42dc85f71b9745",
+    "cross-a/pet.png": "d080312aa8110fd1d63c5a436d38da116abd6fa3cb62d8b94547fd33476ad652",
+    "cross-a/play_ball.png": "62dfb56137a4c9f086852895e0afd9c1dcbee161ed7b5aef18f815d08ef0c893",
+    "cross-a/play_bubble.png": "3638279a668344c176bca5e09f9b2164d83e38be21d0b87e998c7c3408421421",
+    "cross-a/play_fruit.png": "38902ae027a814d632193e1c4cac186edf3ab0a86af1f650788324cd5652f03f",
+    "cross-a/play_marble.png": "b785a5b130125109b03d3215d49b49d1292f690783454d8a6e1d93c64eabf501",
+    "cross-a/play_pack.png": "8f883fe585e53694a7af19e7cf0795247de975c36174161bf9cc2145afcd2aed",
+    "cross-a/play_pea.png": "b167aad7c536eaa1ed1b2b68902027dc58e2ef2a3adf6d9499e299fff7fc9528",
+    "cross-a/play_pinball.png": "d0b0fdd03afe3dc18f9d05a6f0ebf5a08ebb023a9f72da18b3dc3035bf50c54e",
+    "cross-a/play_sky.png": "b969333359ec3392e2ae806b96f6bd4be724cad94157baf117b38196869141ea",
+    "cross-a/play_slots.png": "97ffeb8d4d1d98bfa73902b235a32b5a12696b895b521b84baf944bd13b1d203",
+    "cross-a/typing.png": "fe8c1297feb948ba99cd064e48b8459579c7f2790e84b45c02f952e36a0a1ced",
+    "cross-b/garden.png": "8acb7dd2bf6faa20885b9aea1e3e934fe75667c7fc1958fd7d467502f164ae05",
+    "cross-b/lobby.png": "0034a1e757fa4a8f95df40c2cbafd5aaee4eeff60a3b4d2b6a45b0335866cc2a",
+    "cross-b/main.png": "145aa5ec359bca6d0dbcf259695ace5c77592ca11a9036b1d625eb4966f8a4ad",
+    "cross-b/pet.png": "d080312aa8110fd1d63c5a436d38da116abd6fa3cb62d8b94547fd33476ad652",
+    "cross-b/play_ball.png": "61170bcbfe342ccea3b5a3dbd107e32ae2b463be70211a68d86ea931cb03e92e",
+    "cross-b/play_bubble.png": "3638279a668344c176bca5e09f9b2164d83e38be21d0b87e998c7c3408421421",
+    "cross-b/play_fruit.png": "38902ae027a814d632193e1c4cac186edf3ab0a86af1f650788324cd5652f03f",
+    "cross-b/play_marble.png": "090113865343262efa3311432477f74af2a6a22d9fadeefcc65be737df433967",
+    "cross-b/play_pack.png": "ea272a97af6901019d422a1f7bbbb8a648dbc8a084ba0c66b050716e8fadee92",
+    "cross-b/play_pea.png": "b873a5131298c7a0908790c4cf7fd40c199c7101abfea7178fb5b98229a954e4",
+    "cross-b/play_pinball.png": "41676571cecaa47894af1f4af2e615d99a148ddd03afe68294c35489adb4f419",
+    "cross-b/play_sky.png": "d41ee1a048473f50f1c9ace41be903c467cc12308265a1193bb5ee69738ccab1",
+    "cross-b/play_slots.png": "97ffeb8d4d1d98bfa73902b235a32b5a12696b895b521b84baf944bd13b1d203",
+    "cross-b/typing.png": "f0db59d0eb5ac28926f91f36dbcb48f93da932db5a48c651ea5c842767db52b1",
+    "cross-a/report.json": "c44c38ef926e112e388509ce20b0f374f44b0e786c45635e789cfd794fb70748",
+    "cross-b/report.json": "3b3b50327ef5ccda0bf61d4c9985137746f457af0d79a551de08ecbe86414f18",
+    "lobby-a/report.json": "e71e1a798e4e1e2c48b143b46ee1f2e33be3da1d148425539aec2aab55b68984",
+    "lobby-b/report.json": "77879e6f45674d29d2d4ec5360b450cd2380316ca51d9d89293e18bd99673255"
+  },
+  "cases": [
+    {
+      "dir": "00",
+      "id": "test_s3_assets.S3ProfileTests.test_wrong_effect_binding",
+      "start": "2026-12-15T21:07:07+08:00",
+      "end": "2026-12-15T21:07:22+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 15.046,
+      "log_sha256": "a3703ab85fbc7da4a7d654f052a2c6792dddd35e78caff3f2f5471ee2fe0e498"
+    },
+    {
+      "dir": "01",
+      "id": "test_s4_assets.S4ProfileTests.test_complete_188_images",
+      "start": "2026-12-15T21:07:22+08:00",
+      "end": "2026-12-15T21:07:29+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 7.125,
+      "log_sha256": "16ddf95558e0341ae5b6b19392622637042f352803b6cd63df46c983491e0139"
+    },
+    {
+      "dir": "02",
+      "id": "test_s4_assets.S4ProfileTests.test_derived_child_wrong_actor",
+      "start": "2026-12-15T21:07:29+08:00",
+      "end": "2026-12-15T21:07:43+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 13.906,
+      "log_sha256": "7484dcc7f8f2e9cf2316e5cce7cff579a923b8fdaa94f8714ea1215f378deb90"
+    },
+    {
+      "dir": "03",
+      "id": "test_s4_assets.S4ProfileTests.test_frozen_s3_loop",
+      "start": "2026-12-15T21:07:43+08:00",
+      "end": "2026-12-15T21:07:49+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 6.266,
+      "log_sha256": "fecc5d78af7e86bb1cfda923af5ee233f5b9e480eb08e70d3dd5f306cbbcd621"
+    },
+    {
+      "dir": "04",
+      "id": "test_s4_assets.S4ProfileTests.test_s3_policy_frozen",
+      "start": "2026-12-15T21:07:49+08:00",
+      "end": "2026-12-15T21:07:56+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 6.765,
+      "log_sha256": "e42fa8a20e9efca1bc13cc42c4afe17e7bb0f3fab66dda14d6705e08af262f97"
+    },
+    {
+      "dir": "05",
+      "id": "test_s4_assets.S4ProfileTests.test_underground_wrong_actor_binding",
+      "start": "2026-12-15T21:07:56+08:00",
+      "end": "2026-12-15T21:08:14+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 18.36,
+      "log_sha256": "ac2190639221cfbb365617592ca5d42c335923fa1c51ccd02d613be4cb02b561"
+    },
+    {
+      "dir": "06",
+      "id": "test_s4_assets.S4ProfileTests.test_unregistered_theme",
+      "start": "2026-12-15T21:08:14+08:00",
+      "end": "2026-12-15T21:08:32+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 17.656,
+      "log_sha256": "02581205544f17a5b138fdda41f5bea4be1a1b9a3055c13a1e40167d77581f59"
+    },
+    {
+      "dir": "07",
+      "id": "test_s5_assets.S5ProfileTests.test_battle_support_art_tampering",
+      "start": "2026-12-15T21:20:59+08:00",
+      "end": "2026-12-15T21:21:16+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 16.906,
+      "log_sha256": "a0738bc69a3953128e6fe52c76a217365adb4080e9aae8e56b123fb256be113c"
+    },
+    {
+      "dir": "08",
+      "id": "test_s5_assets.S5ProfileTests.test_cabinet_art_tampering",
+      "start": "2026-12-15T21:21:16+08:00",
+      "end": "2026-12-15T21:21:24+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 7.781,
+      "log_sha256": "b87aa785ebbbb10d35dc0b23c7cb9d46a531d01be06ee5b308eac1ab6fea95ee"
+    },
+    {
+      "dir": "09",
+      "id": "test_s5_assets.S5ProfileTests.test_complete_frozen_baseline_plus_independent_shop",
+      "start": "2026-12-15T21:21:24+08:00",
+      "end": "2026-12-15T21:21:42+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 18.609,
+      "log_sha256": "13d877edca73844e2d38739a3239e58790745b2146c2ef994c2cf842adfb7dc3"
+    },
+    {
+      "dir": "10",
+      "id": "test_s5_assets.S5ProfileTests.test_disconnected_runtime_route",
+      "start": "2026-12-15T21:21:42+08:00",
+      "end": "2026-12-15T21:22:12+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 29.969,
+      "log_sha256": "d113b3c52559441d25eee02f8ad811376b07420002c5dc66d72960a3b4ec1d5a"
+    },
+    {
+      "dir": "11",
+      "id": "test_s5_assets.S5ProfileTests.test_disguise_missing_skin_pose",
+      "start": "2026-12-15T21:22:12+08:00",
+      "end": "2026-12-15T21:22:28+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 15.672,
+      "log_sha256": "4b7c06739fdfc96236a3f251a2c624b6034a3a652456a2a13c93b67d9d412cb0"
+    },
+    {
+      "dir": "12",
+      "id": "test_s5_assets.S5ProfileTests.test_disguise_repeated_transition_pose",
+      "start": "2026-12-15T21:08:41+08:00",
+      "end": "2026-12-15T21:09:00+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 19.11,
+      "log_sha256": "2d6b4877915d5288cbe2688f5aab4e8c40e4aaa547d3b0fadbd31a74644c48af"
+    },
+    {
+      "dir": "13",
+      "id": "test_s5_assets.S5ProfileTests.test_final_png_tampering",
+      "start": "2026-12-15T21:09:00+08:00",
+      "end": "2026-12-15T21:09:21+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 21.031,
+      "log_sha256": "17b3624732639b1ab0775be9efd5e4d66f27640cde7f4fc8c10fdb1c09c05e8c"
+    },
+    {
+      "dir": "14",
+      "id": "test_s5_assets.S5ProfileTests.test_frozen_s4_code_drift",
+      "start": "2026-12-15T21:09:21+08:00",
+      "end": "2026-12-15T21:09:41+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 20.734,
+      "log_sha256": "1c5d1290853ca47698b7b46d1fd95ae32ce300d239ccb1aed929f65d067d6c96"
+    },
+    {
+      "dir": "15",
+      "id": "test_s5_assets.S5ProfileTests.test_fruit_machine_audio_inventory_and_hash",
+      "start": "2026-12-15T21:22:28+08:00",
+      "end": "2026-12-15T21:22:36+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 7.734,
+      "log_sha256": "b3c7f126953ee63076ffe6cc2c571cad9e18e152e85938750d9e107dc995eb93"
+    },
+    {
+      "dir": "16",
+      "id": "test_s5_assets.S5ProfileTests.test_garden_crop_tampering",
+      "start": "2026-12-15T21:09:41+08:00",
+      "end": "2026-12-15T21:10:02+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 20.844,
+      "log_sha256": "944c59ac5150d834dba4706deaa1f802f9e0bd7d3532dd2d8170e4183189ecc5"
+    },
+    {
+      "dir": "17",
+      "id": "test_s5_assets.S5ProfileTests.test_hd_missing_clip",
+      "start": "2026-12-15T21:10:02+08:00",
+      "end": "2026-12-15T21:10:24+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 21.719,
+      "log_sha256": "e8a4ba057bf7b8518c94360eaa30ae4e34d166ccda1added79e7f1fc445b82dd"
+    },
+    {
+      "dir": "18",
+      "id": "test_s5_assets.S5ProfileTests.test_hd_png_tampering",
+      "start": "2026-12-15T21:10:24+08:00",
+      "end": "2026-12-15T21:10:51+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 27.438,
+      "log_sha256": "907f95abc5f8ccb6355332541598851b33a818f451195a4e518940da711a4edd"
+    },
+    {
+      "dir": "19",
+      "id": "test_s5_assets.S5ProfileTests.test_hd_wrong_binding",
+      "start": "2026-12-15T21:10:51+08:00",
+      "end": "2026-12-15T21:11:18+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 26.453,
+      "log_sha256": "6563ee139eceb46474605cbc40fdc532cb415f2b4dab9f86473b7a58bad9b10a"
+    },
+    {
+      "dir": "20",
+      "id": "test_s5_assets.S5ProfileTests.test_hd_wrong_frame_order",
+      "start": "2026-12-15T21:11:18+08:00",
+      "end": "2026-12-15T21:12:01+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 42.844,
+      "log_sha256": "2d760681b0d79e9ad217f1f41b9dcc9ede2d8a5508da6cf4cce4fadf29abafaf"
+    },
+    {
+      "dir": "21",
+      "id": "test_s5_assets.S5ProfileTests.test_radish_cat_idle_art_tampering",
+      "start": "2026-12-15T21:12:01+08:00",
+      "end": "2026-12-15T21:12:28+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 27.297,
+      "log_sha256": "cac4af668398138caa12650be52fd7daea001431d06db844bd63b990c477ebdf"
+    },
+    {
+      "dir": "22",
+      "id": "test_s5_assets.S5ProfileTests.test_retired_planter_binding_is_rejected",
+      "start": "2026-12-15T21:13:28+08:00",
+      "end": "2026-12-15T21:13:51+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 22.922,
+      "log_sha256": "a77a3b1c5eb481634f20a98dd581d63d41dcb808a2813e93a381e0114b8017ea"
+    },
+    {
+      "dir": "23",
+      "id": "test_s5_assets.S5ProfileTests.test_retired_root_bun_binding_is_rejected",
+      "start": "2026-12-15T21:13:51+08:00",
+      "end": "2026-12-15T21:14:20+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 29.297,
+      "log_sha256": "1c651cfa97b3a3320cfdddd9cb91f2957daa88690dce24187b07e77c37712b66"
+    },
+    {
+      "dir": "24",
+      "id": "test_s5_assets.S5ProfileTests.test_s6_typing_part_tampering",
+      "start": "2026-12-15T21:14:20+08:00",
+      "end": "2026-12-15T21:14:27+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 7.36,
+      "log_sha256": "cc7f8d9d1882722dc2dc97337e2928d178494da918b1d1a55cbff82e827349d9"
+    },
+    {
+      "dir": "25",
+      "id": "test_s5_assets.S5ProfileTests.test_second_collection_pose_is_bound_to_approval",
+      "start": "2026-12-15T21:14:27+08:00",
+      "end": "2026-12-15T21:14:47+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 19.468,
+      "log_sha256": "ae55a2204c57285b009b94bf5b9a09537135f10325e2762d44bff75630d7a970"
+    },
+    {
+      "dir": "26",
+      "id": "test_s5_assets.S5ProfileTests.test_shell_thrower_art_tampering",
+      "start": "2026-12-15T21:14:47+08:00",
+      "end": "2026-12-15T21:15:06+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 19.141,
+      "log_sha256": "ad55e8251f55cd6574e0257d6fa7c2443d2d4843e46c439af16d6023e53b079a"
+    },
+    {
+      "dir": "27",
+      "id": "test_s5_assets.S5ProfileTests.test_shop_missing_head_pose",
+      "start": "2026-12-15T21:15:06+08:00",
+      "end": "2026-12-15T21:15:25+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 19.188,
+      "log_sha256": "2403ea72e438fae10891e3093d734d3867ed9a229edc24047b6b7aa6a72bae9b"
+    },
+    {
+      "dir": "28",
+      "id": "test_s5_assets.S5ProfileTests.test_shop_png_tampering",
+      "start": "2026-12-15T21:15:25+08:00",
+      "end": "2026-12-15T21:15:44+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 18.75,
+      "log_sha256": "b74fc24440ed528364c9ab378823a1ee5cb5502489ec4a2120c4712af18f53df"
+    },
+    {
+      "dir": "29",
+      "id": "test_s5_assets.S5ProfileTests.test_shop_price_drift",
+      "start": "2026-12-15T21:15:44+08:00",
+      "end": "2026-12-15T21:16:03+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 18.64,
+      "log_sha256": "740c21e25d56c9d73606b0df86799c7486fba7f02ef369b76a72a7060c417da7"
+    },
+    {
+      "dir": "30",
+      "id": "test_s5_assets.S5ProfileTests.test_shop_resource_drift",
+      "start": "2026-12-15T21:16:53+08:00",
+      "end": "2026-12-15T21:17:10+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 16.875,
+      "log_sha256": "e69681ef16729cc2eed49918708591cc2d91a887c95ac2c20d8404c9db55e592"
+    },
+    {
+      "dir": "31",
+      "id": "test_s5_assets.S5ProfileTests.test_shop_wrong_skin_binding",
+      "start": "2026-12-15T21:17:10+08:00",
+      "end": "2026-12-15T21:17:29+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 19.079,
+      "log_sha256": "728811eff7d86bb1a4a2a2bf604e39826b1c680251506792b49247b6316b4d91"
+    },
+    {
+      "dir": "32",
+      "id": "test_s5_assets.S5ProfileTests.test_sky_sprite_tampering",
+      "start": "2026-12-15T21:17:29+08:00",
+      "end": "2026-12-15T21:17:48+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 19.203,
+      "log_sha256": "ac88535ae361865f5a1d99ba22738592b84df9e93e0c7ac86ac791c50f7a907e"
+    },
+    {
+      "dir": "33",
+      "id": "test_s5_assets.S5ProfileTests.test_slender_typing_pose_tampering",
+      "start": "2026-12-15T21:17:48+08:00",
+      "end": "2026-12-15T21:18:11+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 22.343,
+      "log_sha256": "a7a0e3e22c4eb6ffaa13650dd6692ac51878d4883e6291ddb046365f23ec2f53"
+    },
+    {
+      "dir": "34",
+      "id": "test_s5_assets.S5ProfileTests.test_typing_cat_layer_tampering",
+      "start": "2026-12-15T21:18:11+08:00",
+      "end": "2026-12-15T21:18:32+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 21.391,
+      "log_sha256": "d5abc33e1ef159d10fecc06fc822c6e5e851e967887bf87345e0fdbbe9726c0c"
+    },
+    {
+      "dir": "35",
+      "id": "test_s5_assets.S5ProfileTests.test_wrong_card_rarity_binding",
+      "start": "2026-12-15T21:18:32+08:00",
+      "end": "2026-12-15T21:19:08+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 35.922,
+      "log_sha256": "f4aa57c77daa78c74c9974d9f1141e3344e9e22fbda20dcfe8f6db917e49772c"
+    },
+    {
+      "dir": "36",
+      "id": "test_s5_assets.S5ProfileTests.test_wrong_life_actor_binding",
+      "start": "2026-12-15T21:19:08+08:00",
+      "end": "2026-12-15T21:19:38+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 30.312,
+      "log_sha256": "d104fe732784cd8be9db4211041bfb3a87801718ccc83e27437ff3fda2c28fa1"
+    },
+    {
+      "dir": "37",
+      "id": "test_s5_assets.S5ProfileTests.test_wrong_objective",
+      "start": "2026-12-15T21:19:38+08:00",
+      "end": "2026-12-15T21:20:02+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 23.672,
+      "log_sha256": "21b235252dfde0801891f96a1de62f0e5c92dd9bedf49cc7ca7402c2a6212cf3"
+    },
+    {
+      "dir": "38",
+      "id": "test_campaign_s7.CampaignPipelineTest.test_budget_and_counter_validation_tracks_selected_content",
+      "start": "2026-12-15T21:16:26+08:00",
+      "end": "2026-12-15T21:16:26+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.125,
+      "log_sha256": "44535ecfdbd2b5e7282a7bb8729b8b4c360d7ef1bb6e066c5ca4c1e02c281e75"
+    },
+    {
+      "dir": "39",
+      "id": "test_campaign_s7.CampaignPipelineTest.test_fingerprints_ignore_palette_and_collinear_waypoints",
+      "start": "2026-12-15T21:16:26+08:00",
+      "end": "2026-12-15T21:16:26+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.125,
+      "log_sha256": "092d9c78ad66902e617fa24641e1aceb78f92d8e341b0ccfad4f817c60862897"
+    },
+    {
+      "dir": "40",
+      "id": "test_campaign_s7.CampaignPipelineTest.test_formal_world_allows_authored_templates_without_play_duplicates",
+      "start": "2026-12-15T21:16:26+08:00",
+      "end": "2026-12-15T21:16:27+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.844,
+      "log_sha256": "00f923fbafd517eddf2465e7801f3d93b933cb559ba8ebd67c72566161238992"
+    },
+    {
+      "dir": "41",
+      "id": "test_campaign_s7.CampaignPipelineTest.test_future_economy_is_explicit_and_optional",
+      "start": "2026-12-15T21:16:27+08:00",
+      "end": "2026-12-15T21:16:27+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.109,
+      "log_sha256": "73e32428a1b70343f791b5e451a1d9c467591ec93bba52ebcfd5a18854129bcf"
+    },
+    {
+      "dir": "42",
+      "id": "test_campaign_s7.CampaignPipelineTest.test_manifest_references_sparse_ordered_ids_without_reading_maps",
+      "start": "2026-12-15T21:16:27+08:00",
+      "end": "2026-12-15T21:16:28+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.172,
+      "log_sha256": "384f31f5168836568675db449f954fb38e17a2bae3b7394a17c803a12d64c853"
+    },
+    {
+      "dir": "43",
+      "id": "test_campaign_s7.CampaignPipelineTest.test_seeded_flat_output_is_reproducible_and_variants_are_reachable",
+      "start": "2026-12-15T21:16:28+08:00",
+      "end": "2026-12-15T21:16:28+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.156,
+      "log_sha256": "69aafc51dd12a3ef982171681ef8912fb10fe8d0cf0397efd865520ed8881574"
+    },
+    {
+      "dir": "44",
+      "id": "test_campaign_s7.CampaignPipelineTest.test_write_new_preserves_preexisting_output",
+      "start": "2026-12-15T21:16:28+08:00",
+      "end": "2026-12-15T21:16:28+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.156,
+      "log_sha256": "573ed57f8ef1efca03e42c4442e288fcb1db798ef3f42d285e92a581b525606e"
+    },
+    {
+      "dir": "45",
+      "id": "test_check_assets.AssetPreflightTests.test_absolute_research_reference_is_rejected",
+      "start": "2026-12-15T21:16:28+08:00",
+      "end": "2026-12-15T21:16:29+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.828,
+      "log_sha256": "8c8af0739f7f2934d7bff60f01d399a12b1d1c5499c869ea1693b78f58ecf81b"
+    },
+    {
+      "dir": "46",
+      "id": "test_check_assets.AssetPreflightTests.test_adopted_runtime_copy_must_be_original_bytes",
+      "start": "2026-12-15T21:16:29+08:00",
+      "end": "2026-12-15T21:16:29+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.703,
+      "log_sha256": "c95288818923aaf057b2927c76192d397b6582e05683c04eebc3229e18d8dc4a"
+    },
+    {
+      "dir": "47",
+      "id": "test_check_assets.AssetPreflightTests.test_animated_preview_adoption_is_rejected",
+      "start": "2026-12-15T21:16:29+08:00",
+      "end": "2026-12-15T21:16:30+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.578,
+      "log_sha256": "9ffae31bbd87a39643759fde73b8804bcd8cf386091d10e8bdeda3c0bb17f64d"
+    },
+    {
+      "dir": "48",
+      "id": "test_check_assets.AssetPreflightTests.test_broken_resource_reference_is_rejected",
+      "start": "2026-12-15T21:16:30+08:00",
+      "end": "2026-12-15T21:16:31+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.859,
+      "log_sha256": "f8e9cf78a8ddd2c898419a1a419e64953a1bf1bde44279dc43804182bd8b0d86"
+    },
+    {
+      "dir": "49",
+      "id": "test_check_assets.AssetPreflightTests.test_changed_source_bytes_are_rejected",
+      "start": "2026-12-15T21:16:31+08:00",
+      "end": "2026-12-15T21:16:32+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.687,
+      "log_sha256": "3c8c92e26cf2a7bd4541beae2fdc35d7a6b82cc080c87004acc7a4c0eaa6685f"
+    },
+    {
+      "dir": "50",
+      "id": "test_check_assets.AssetPreflightTests.test_comment_paths_do_not_produce_false_references",
+      "start": "2026-12-15T21:16:32+08:00",
+      "end": "2026-12-15T21:16:32+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.407,
+      "log_sha256": "8d782bd68a42cfdb182b494e4801de6a1f81f51228ab72d1df70aa49bc5d96eb"
+    },
+    {
+      "dir": "51",
+      "id": "test_check_assets.AssetPreflightTests.test_current_sources_pass_but_game_is_not_checked",
+      "start": "2026-12-15T21:16:32+08:00",
+      "end": "2026-12-15T21:16:33+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.734,
+      "log_sha256": "4b7cb03bc7b06163b3b428be7f8fd29d5bd6a4ff62b3654578bb02e2b618b36a"
+    },
+    {
+      "dir": "52",
+      "id": "test_check_assets.AssetPreflightTests.test_document_status_drift_is_rejected",
+      "start": "2026-12-15T21:16:33+08:00",
+      "end": "2026-12-15T21:16:33+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.609,
+      "log_sha256": "ec1ef66002fc7e466fab3e182b66bef1b0069868afba8b9141d5fee6462470b4"
+    },
+    {
+      "dir": "53",
+      "id": "test_check_assets.AssetPreflightTests.test_duplicate_registration_is_rejected",
+      "start": "2026-12-15T21:16:33+08:00",
+      "end": "2026-12-15T21:16:34+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.797,
+      "log_sha256": "6d04d638530876c72447c203535898abed346deb69064708a03ec7cc8e46f10c"
+    },
+    {
+      "dir": "54",
+      "id": "test_check_assets.AssetPreflightTests.test_fps_loop_and_order_cannot_drift_from_policy",
+      "start": "2026-12-15T21:16:34+08:00",
+      "end": "2026-12-15T21:16:35+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.578,
+      "log_sha256": "a76eef3fd2866033f49946c4c74b149a0c3beeab793c80045ec9d351320e4f82"
+    },
+    {
+      "dir": "55",
+      "id": "test_check_assets.AssetPreflightTests.test_incomplete_game_directory_is_not_silently_skipped",
+      "start": "2026-12-15T21:16:35+08:00",
+      "end": "2026-12-15T21:16:35+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.625,
+      "log_sha256": "6a0763db23e91e874ad5c23664edaf6393054b528ea80a48a675ec135539bc42"
+    },
+    {
+      "dir": "56",
+      "id": "test_check_assets.AssetPreflightTests.test_inline_unregistered_spriteframes_is_rejected",
+      "start": "2026-12-15T21:16:35+08:00",
+      "end": "2026-12-15T21:16:36+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.796,
+      "log_sha256": "5f4b7907561c42ea3875f76dcf767462322443ac4d74cf8ba1e2130b220f2f93"
+    },
+    {
+      "dir": "57",
+      "id": "test_check_assets.AssetPreflightTests.test_missing_game_fails_strict_mode",
+      "start": "2026-12-15T21:16:36+08:00",
+      "end": "2026-12-15T21:16:37+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.516,
+      "log_sha256": "c26cacfd7c29dc6ebc8fdf495ce39100b743176734e4f6da17b691cf43fd473a"
+    },
+    {
+      "dir": "58",
+      "id": "test_check_assets.AssetPreflightTests.test_offline_certificate_note_does_not_hide_resource_errors",
+      "start": "2026-12-15T21:16:37+08:00",
+      "end": "2026-12-15T21:16:37+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.328,
+      "log_sha256": "d99fd72050ca25f740c7332f3a9c69ac2aaf50343d24221c20ae187461017dc8"
+    },
+    {
+      "dir": "59",
+      "id": "test_check_assets.AssetPreflightTests.test_path_traversal_and_absolute_names_are_rejected",
+      "start": "2026-12-15T21:16:37+08:00",
+      "end": "2026-12-15T21:16:37+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.312,
+      "log_sha256": "1d05dd0f84d0d7625f75a975a9a5c1e001258e81c4b0121707af48c0820c21c7"
+    },
+    {
+      "dir": "60",
+      "id": "test_check_assets.AssetPreflightTests.test_reserve_image_cannot_enter_game",
+      "start": "2026-12-15T21:16:37+08:00",
+      "end": "2026-12-15T21:16:38+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.625,
+      "log_sha256": "5095e77d19f5b4525ed3b660a299f6a9d324294e83d2132bd2d2e2dfa098b87d"
+    },
+    {
+      "dir": "61",
+      "id": "test_check_assets.AssetPreflightTests.test_source_case_mismatch_is_rejected_on_windows_too",
+      "start": "2026-12-15T21:16:38+08:00",
+      "end": "2026-12-15T21:16:38+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.5,
+      "log_sha256": "a590359ee8cae50cf9dadc5c0e88c16fcfc2a32d1a947423863aad3be3de4017"
+    },
+    {
+      "dir": "62",
+      "id": "test_check_assets.AssetPreflightTests.test_swapped_sleep_idle_aliases_cannot_be_blessed_by_catalog",
+      "start": "2026-12-15T21:16:38+08:00",
+      "end": "2026-12-15T21:16:39+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.485,
+      "log_sha256": "01321f975231251f989c564365d7cdd7e9025451d3a2c6adac82a1d35c9cdcad"
+    },
+    {
+      "dir": "63",
+      "id": "test_check_assets.AssetPreflightTests.test_wrong_frame_grid_is_rejected",
+      "start": "2026-12-15T21:16:39+08:00",
+      "end": "2026-12-15T21:16:39+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.484,
+      "log_sha256": "828006f69b6ea250c87479625c6b60d48b21006e7c723018a1411b4c0c38aad5"
+    },
+    {
+      "dir": "64",
+      "id": "test_cute_ui_assets.JournalAssetTests.test_broken_consumer_is_rejected",
+      "start": "2026-12-15T21:16:39+08:00",
+      "end": "2026-12-15T21:16:40+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.125,
+      "log_sha256": "4dddfa4eaf50516976c90644f47a1ed45c98b31f0a955326bf82ff0267a0cb1f"
+    },
+    {
+      "dir": "65",
+      "id": "test_cute_ui_assets.JournalAssetTests.test_changed_deployment_is_rejected",
+      "start": "2026-12-15T21:16:40+08:00",
+      "end": "2026-12-15T21:16:40+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.14,
+      "log_sha256": "8cdee6470c4e2c064d3a208ceedf3167c2211f830584a10ff6ee90ca8743573a"
+    },
+    {
+      "dir": "66",
+      "id": "test_cute_ui_assets.JournalAssetTests.test_registration_preserves_bytes_and_corrects_rule_height",
+      "start": "2026-12-15T21:16:40+08:00",
+      "end": "2026-12-15T21:16:40+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.157,
+      "log_sha256": "933243938d97609996c5e3faf8659ecea6fe6ff19b8206f332223e2e20a773ab"
+    },
+    {
+      "dir": "67",
+      "id": "test_cute_ui_assets.JournalAssetTests.test_runtime_geometry_drift_is_rejected",
+      "start": "2026-12-15T21:16:40+08:00",
+      "end": "2026-12-15T21:16:40+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.171,
+      "log_sha256": "6f76b162faf720cacaf5ddaad9f7b8044272d6483bb7fe80bd288483d1830eba"
+    },
+    {
+      "dir": "68",
+      "id": "test_cute_ui_assets.JournalAssetTests.test_scene_registration_keeps_logical_size_and_checks_revisions",
+      "start": "2026-12-15T21:16:40+08:00",
+      "end": "2026-12-15T21:16:40+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.204,
+      "log_sha256": "ad3c775b41cf5a07c89b21938f951c97a17f581b694344cf692c402a5451814d"
+    },
+    {
+      "dir": "69",
+      "id": "test_cute_ui_assets.JournalAssetTests.test_scene_slice_excludes_transparent_padding_from_visible_size",
+      "start": "2026-12-15T21:16:40+08:00",
+      "end": "2026-12-15T21:16:40+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.141,
+      "log_sha256": "451f519068ec9d5193e0e984f5a50925c6a15034f2cebc4942538dbfada5373a"
+    },
+    {
+      "dir": "70",
+      "id": "test_garden_guard.GardenProfileTests.test_catalog_cannot_bless_wrong_idle",
+      "start": "2026-12-15T21:22:50+08:00",
+      "end": "2026-12-15T21:22:54+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 4.657,
+      "log_sha256": "ab5838d82d83658831a5f679ceb795fed89a7cbf099d5768932de3f78485cac7"
+    },
+    {
+      "dir": "71",
+      "id": "test_garden_guard.GardenProfileTests.test_generated_canvas_and_hash_drift",
+      "start": "2026-12-15T21:22:54+08:00",
+      "end": "2026-12-15T21:22:59+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 4.812,
+      "log_sha256": "85bdeaa3f929b656ef112fff115ec297d66f1713bee235e7857916f5c1e88b93"
+    },
+    {
+      "dir": "72",
+      "id": "test_garden_guard.GardenProfileTests.test_new_map_canvas_fault",
+      "start": "2026-12-15T21:22:59+08:00",
+      "end": "2026-12-15T21:23:04+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 4.781,
+      "log_sha256": "5c33641bfd6a06fdc1b1854abec9d7fed7715fd03fc4ab9a62d50ed77db15944"
+    },
+    {
+      "dir": "73",
+      "id": "test_garden_guard.GardenProfileTests.test_runtime_wave_drift_rejected",
+      "start": "2026-12-15T21:23:04+08:00",
+      "end": "2026-12-15T21:23:17+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 13.031,
+      "log_sha256": "bf4bbb7643ed8888e6fedf130ba2850c63a6837eb7bdf3bba1e055839a6bffea"
+    },
+    {
+      "dir": "74",
+      "id": "test_garden_guard.GardenProfileTests.test_source_tampering",
+      "start": "2026-12-15T21:23:17+08:00",
+      "end": "2026-12-15T21:23:22+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 5.328,
+      "log_sha256": "c3e0e12c9fa1ea1224b4592d348a28923c5372e57876a9c478cb1d0d473fac94"
+    },
+    {
+      "dir": "75",
+      "id": "test_garden_guard.GardenProfileTests.test_stage_one_audit_still_checks_58_items",
+      "start": "2026-12-15T21:23:22+08:00",
+      "end": "2026-12-15T21:23:28+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 5.375,
+      "log_sha256": "77bd57ee0ae0808797f3f80c37bd5f6540e5b4307ef9bde92a202bbf293f74a4"
+    },
+    {
+      "dir": "76",
+      "id": "test_garden_guard.GardenProfileTests.test_stage_two_has_separate_full_approval",
+      "start": "2026-12-15T21:23:28+08:00",
+      "end": "2026-12-15T21:23:33+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 5.453,
+      "log_sha256": "27645f58513aaca2aa587631664324995cc530f299e3ecd875039dc09e56e3f4"
+    },
+    {
+      "dir": "77",
+      "id": "test_garden_guard.GardenProfileTests.test_unregistered_image",
+      "start": "2026-12-15T21:23:33+08:00",
+      "end": "2026-12-15T21:23:47+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 13.313,
+      "log_sha256": "be136cd48f1338c0acbcb0b24e0d8f2d8ba72b801e89ab6c48641409b425b8ee"
+    },
+    {
+      "dir": "78",
+      "id": "test_garden_guard.GardenProfileTests.test_valid_profile",
+      "start": "2026-12-15T21:23:47+08:00",
+      "end": "2026-12-15T21:23:51+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 4.922,
+      "log_sha256": "332eb81105bc56afd0cdfd974b7d6ddfe1dc5a6104d89fd81e570e251feb041f"
+    },
+    {
+      "dir": "79",
+      "id": "test_garden_guard.GardenProfileTests.test_wrong_scene_alias",
+      "start": "2026-12-15T21:23:51+08:00",
+      "end": "2026-12-15T21:24:05+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 13.187,
+      "log_sha256": "4f5dd48c62c160462110b39a9cb1e98e686235651943e0f02b31cacc94ab33ee"
+    },
+    {
+      "dir": "80",
+      "id": "test_import_watchdog.ImportGuardTests.test_live_files_still_hit_hard_cap",
+      "start": "2026-12-15T21:20:41+08:00",
+      "end": "2026-12-15T21:20:41+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.234,
+      "log_sha256": "1da16aeed9f93c332297a94fde42193e66a0460ecbaa054644fc3655e09f9271"
+    },
+    {
+      "dir": "81",
+      "id": "test_import_watchdog.ImportGuardTests.test_live_scan_files_and_stage_change_extend_only_idle_budget",
+      "start": "2026-12-15T21:20:41+08:00",
+      "end": "2026-12-15T21:20:41+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.234,
+      "log_sha256": "33caaf44a297fd27cf97cf4dd3a50edaa5bdf09d2c023d535fc697d160735f30"
+    },
+    {
+      "dir": "82",
+      "id": "test_import_watchdog.ImportGuardTests.test_nonzero_exit_is_not_retried",
+      "start": "2026-12-15T21:20:41+08:00",
+      "end": "2026-12-15T21:20:41+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.235,
+      "log_sha256": "d802d0cffaf5e346d0a965436abd4bc2c630b55bc832dd290884e2bfbefb668b"
+    },
+    {
+      "dir": "83",
+      "id": "test_import_watchdog.ImportGuardTests.test_reimport_file_pass_cannot_extend_absolute_deadline",
+      "start": "2026-12-15T21:20:41+08:00",
+      "end": "2026-12-15T21:20:42+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.234,
+      "log_sha256": "a0ade7bd9bd45a20001bc0b673b3213ec46068a23e51a54b9d130992e8e28484"
+    },
+    {
+      "dir": "84",
+      "id": "test_import_watchdog.ImportGuardTests.test_reimport_preparation_and_file_pass_share_one_label",
+      "start": "2026-12-15T21:20:42+08:00",
+      "end": "2026-12-15T21:20:42+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.25,
+      "log_sha256": "20e121cd799eb588b3a24460e818f86794e731b965d8d5a96f0982b866712b4b"
+    },
+    {
+      "dir": "85",
+      "id": "test_import_watchdog.ImportGuardTests.test_reimport_reset_does_not_accept_replayed_or_noisy_progress",
+      "start": "2026-12-15T21:20:42+08:00",
+      "end": "2026-12-15T21:20:42+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.25,
+      "log_sha256": "ebc5d2f1501864bbfe2b714b470be1a6f574e577f96b6b5193c2a3d3713845e4"
+    },
+    {
+      "dir": "86",
+      "id": "test_import_watchdog.ImportGuardTests.test_s3_pipeline_error_codes_and_unchanged_other_stage_limits",
+      "start": "2026-12-15T21:20:42+08:00",
+      "end": "2026-12-15T21:20:42+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.25,
+      "log_sha256": "e3e0759674bcc0d1b4a9e601d23115ddd4b05a68d5a5f5010cf37a6ee3bac4ff"
+    },
+    {
+      "dir": "87",
+      "id": "test_import_watchdog.ImportGuardTests.test_stalled_and_noisy_scans_stop_once",
+      "start": "2026-12-15T21:20:42+08:00",
+      "end": "2026-12-15T21:20:43+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.235,
+      "log_sha256": "2bff9be49558c51f9d9af2b5ba84128589916c92bb5a29e795ad536831e51eb9"
+    },
+    {
+      "dir": "88",
+      "id": "test_license_registry.LicenseRegistryTests.test_commercial_staging_rejects_unresolved_file",
+      "start": "2026-12-15T21:20:43+08:00",
+      "end": "2026-12-15T21:20:44+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.938,
+      "log_sha256": "5959a1e98052fe2180b83a79d9eec39cfb73a70dfde39d212fad8fc02fcd0767"
+    },
+    {
+      "dir": "89",
+      "id": "test_license_registry.LicenseRegistryTests.test_every_in_pck_license_is_exported",
+      "start": "2026-12-15T21:20:44+08:00",
+      "end": "2026-12-15T21:20:44+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.453,
+      "log_sha256": "15b99d3c6f325818ec159552aa68e1ac216de2af60285eca009ebf78b4571d36"
+    },
+    {
+      "dir": "90",
+      "id": "test_license_registry.LicenseRegistryTests.test_export_preset_keeps_notice_filters",
+      "start": "2026-12-15T21:20:44+08:00",
+      "end": "2026-12-15T21:20:44+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.421,
+      "log_sha256": "f49065900fdfde5f2b55fea80d1658eed8afb9123e6bad3ec11122227803b4a0"
+    },
+    {
+      "dir": "91",
+      "id": "test_license_registry.LicenseRegistryTests.test_manifest_is_structurally_valid",
+      "start": "2026-12-15T21:20:44+08:00",
+      "end": "2026-12-15T21:20:45+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.438,
+      "log_sha256": "9da379f0eee0e9cf50a84f95e73c47e568d458c11d9bc3dfe2f0b608deca5cd0"
+    },
+    {
+      "dir": "92",
+      "id": "test_license_registry.LicenseRegistryTests.test_notices_mention_every_cleared_component",
+      "start": "2026-12-15T21:20:45+08:00",
+      "end": "2026-12-15T21:20:45+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.437,
+      "log_sha256": "af193d6b75a9e6aab8f867a6101d3358556ea80b01ebd2bb02176bd71cd6a773"
+    },
+    {
+      "dir": "93",
+      "id": "test_license_registry.LicenseRegistryTests.test_optional_music_with_source_requires_godot_import",
+      "start": "2026-12-15T21:20:45+08:00",
+      "end": "2026-12-15T21:20:46+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.656,
+      "log_sha256": "3850f34e8e77a22084f9e59cebe4b9239f9f7e93257b5d06ada748444d740043"
+    },
+    {
+      "dir": "94",
+      "id": "test_license_registry.LicenseRegistryTests.test_pinhead_archived_and_pck_copies_match",
+      "start": "2026-12-15T21:20:46+08:00",
+      "end": "2026-12-15T21:20:46+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.453,
+      "log_sha256": "e887402f1216e712236403c24810248a21aab08a43a432a665a6aa4c2006a71e"
+    },
+    {
+      "dir": "95",
+      "id": "test_license_registry.LicenseRegistryTests.test_strict_staging_allows_cleared_manifest",
+      "start": "2026-12-15T21:20:46+08:00",
+      "end": "2026-12-15T21:20:47+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.922,
+      "log_sha256": "448b883f740cea7da55a88d1a5582cfd89aef674a8afd41adef573e70db363bb"
+    },
+    {
+      "dir": "96",
+      "id": "test_reviewed_s7_content.ContentReceipts.test_both_checkout_styles_and_exact_ancestor",
+      "start": "2026-12-15T21:20:47+08:00",
+      "end": "2026-12-15T21:20:47+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.109,
+      "log_sha256": "aefed6e08c28136ca3b0bd42b9e8156d1bfcd847a3555a9c778e79f9b57f1ec0"
+    },
+    {
+      "dir": "97",
+      "id": "test_reviewed_s7_content.ContentReceipts.test_escort_source_and_runtime_tampering",
+      "start": "2026-12-15T21:20:47+08:00",
+      "end": "2026-12-15T21:20:48+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.141,
+      "log_sha256": "69b5fc1ae0db79f5c0ea3cbab5460066559ce9679de38da401cc8e9be2fe5ac9"
+    },
+    {
+      "dir": "98",
+      "id": "test_reviewed_s7_content.ContentReceipts.test_extra_gameplay_change_or_reverted_block",
+      "start": "2026-12-15T21:20:48+08:00",
+      "end": "2026-12-15T21:20:48+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.093,
+      "log_sha256": "c98c621063207070d58400a4f3e360bce2b8636f0d217bae7724730d7ec04d72"
+    },
+    {
+      "dir": "99",
+      "id": "test_reviewed_s7_content.ContentReceipts.test_unrelated_frozen_file_stays_byte_exact",
+      "start": "2026-12-15T21:20:48+08:00",
+      "end": "2026-12-15T21:20:48+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.094,
+      "log_sha256": "39da25c67639991bbcf78f806bd85228b5d12dd5dcf09fd9c42ecdb568d57310"
+    },
+    {
+      "dir": "100",
+      "id": "test_s3_assets.S3ProfileTests.test_complete_profile",
+      "start": "2026-12-15T21:24:05+08:00",
+      "end": "2026-12-15T21:24:10+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 5.485,
+      "log_sha256": "902eb368e899e6a4acc43595882e16b1ce9195465bf0595cb6d92f73413813fe"
+    },
+    {
+      "dir": "101",
+      "id": "test_s3_assets.S3ProfileTests.test_new_image_tampering",
+      "start": "2026-12-15T21:24:10+08:00",
+      "end": "2026-12-15T21:24:16+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 5.438,
+      "log_sha256": "1163eaea8c2336d8ebb1d23673eee0d7b14e7e538ef9799d4ebccad3b32c6a30"
+    },
+    {
+      "dir": "102",
+      "id": "test_s3_assets.S3ProfileTests.test_provenance_cannot_refresh_itself",
+      "start": "2026-12-15T21:24:16+08:00",
+      "end": "2026-12-15T21:24:21+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 5.594,
+      "log_sha256": "d1b7ae6f50c4717c704182be6f93cf6a740bcbe7c7fbf71e052ba03dd3b31b34"
+    },
+    {
+      "dir": "103",
+      "id": "test_s3_assets.S3ProfileTests.test_s2_policy_is_still_frozen",
+      "start": "2026-12-15T21:24:21+08:00",
+      "end": "2026-12-15T21:24:27+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 5.703,
+      "log_sha256": "4fb03c2579f9fdf07b2de3bfbe231d03a3f4afc7913dcad1c7133876efa4572d"
+    },
+    {
+      "dir": "104",
+      "id": "test_s3_assets.S3ProfileTests.test_s2_runtime_is_still_frozen",
+      "start": "2026-12-15T21:24:27+08:00",
+      "end": "2026-12-15T21:24:33+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 5.625,
+      "log_sha256": "5dbb39fa93a1bbeec818ca06818a8a4bf7a510872942f909c82e16e7313738b7"
+    },
+    {
+      "dir": "105",
+      "id": "test_s3_assets.S3ProfileTests.test_undocumented_png",
+      "start": "2026-12-15T21:24:33+08:00",
+      "end": "2026-12-15T21:24:49+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 16.797,
+      "log_sha256": "3ecdf8fa6149a140933c7355d9fb02781fce5e770e32c3aff1f9b39ac672c49e"
+    },
+    {
+      "dir": "106",
+      "id": "test_s3_assets.S3ProfileTests.test_wrong_actor_binding",
+      "start": "2026-12-15T21:24:49+08:00",
+      "end": "2026-12-15T21:25:07+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 17.406,
+      "log_sha256": "e928e00d948756777bdd2623bcb7afa840154ed00caa6b40973c91e6b6e5f9b5"
+    },
+    {
+      "dir": "107",
+      "id": "test_s5_balance_data.BalanceDataTests.test_authored_stagger_cannot_be_replaced_with_simultaneous",
+      "start": "2026-12-15T21:20:48+08:00",
+      "end": "2026-12-15T21:20:48+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.265,
+      "log_sha256": "10bd39b0b3fc03a62cc236e2565d664a89346e330b9de258b0e928a12639f505"
+    },
+    {
+      "dir": "108",
+      "id": "test_s5_balance_data.BalanceDataTests.test_enemy_resistance_drift_rejected",
+      "start": "2026-12-15T21:20:48+08:00",
+      "end": "2026-12-15T21:20:48+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.25,
+      "log_sha256": "cbfea92068127145ee8fee7e601ba3e98af77382f3c51faf63147dbb7f76e783"
+    },
+    {
+      "dir": "109",
+      "id": "test_s5_balance_data.BalanceDataTests.test_guardian_stat_drift_rejected",
+      "start": "2026-12-15T21:20:48+08:00",
+      "end": "2026-12-15T21:20:49+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.25,
+      "log_sha256": "48b83c14aa868beda2089e0cf42db9926701b6d8926f58e11200fc799430c9d3"
+    },
+    {
+      "dir": "110",
+      "id": "test_s5_balance_data.BalanceDataTests.test_reviewed_runtime_passes",
+      "start": "2026-12-15T21:20:49+08:00",
+      "end": "2026-12-15T21:20:49+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.25,
+      "log_sha256": "8a9b6fd15e982c8f6e3ffb42f194bf48f1cb654879d3d223047dbedeb62b55df"
+    },
+    {
+      "dir": "111",
+      "id": "test_s5_balance_data.BalanceDataTests.test_unknown_revision_rejected",
+      "start": "2026-12-15T21:20:49+08:00",
+      "end": "2026-12-15T21:20:49+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.25,
+      "log_sha256": "626c7677348b4df545a0ea32ce23244db710b3fc8a1c2382940c7d0890290eae"
+    },
+    {
+      "dir": "112",
+      "id": "test_s5_balance_data.BalanceDataTests.test_unmapped_talent_rejected",
+      "start": "2026-12-15T21:20:49+08:00",
+      "end": "2026-12-15T21:20:49+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.235,
+      "log_sha256": "864ae95319d37dde3cc240f0a2022a1b71d47da033c601794ae6be34d377c92c"
+    },
+    {
+      "dir": "113",
+      "id": "test_s5_runtime_runner.RuntimeReportPathTests.test_busy_desktop_prevents_launch",
+      "start": "2026-12-15T21:20:49+08:00",
+      "end": "2026-12-15T21:20:50+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.234,
+      "log_sha256": "d4eb6b607dfa1188c94c60c03c269c04d034e3d081bdd35c266bbf63dd6d17bb"
+    },
+    {
+      "dir": "114",
+      "id": "test_s5_runtime_runner.RuntimeReportPathTests.test_fresh_profiles_and_positional_arguments",
+      "start": "2026-12-15T21:20:50+08:00",
+      "end": "2026-12-15T21:20:50+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.234,
+      "log_sha256": "232304b343180b9d5aa347429cd19cd6dd464f7ee042b3e47c45eee4a8a99ee9"
+    },
+    {
+      "dir": "115",
+      "id": "test_s5_runtime_runner.RuntimeReportPathTests.test_long_run_rejected_before_launch",
+      "start": "2026-12-15T21:20:50+08:00",
+      "end": "2026-12-15T21:20:50+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.204,
+      "log_sha256": "53fc5b4ef992c16772e23f831811a167fafd70763acf085d87922e357bfaf4a3"
+    },
+    {
+      "dir": "116",
+      "id": "test_s5_runtime_runner.RuntimeReportPathTests.test_memory_pressure_kills_and_waits_without_retry",
+      "start": "2026-12-15T21:20:50+08:00",
+      "end": "2026-12-15T21:20:50+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.219,
+      "log_sha256": "b8ae928753f204f432311221b2a3f823a69f8520af450b6ff6fc3ea775c1685a"
+    },
+    {
+      "dir": "117",
+      "id": "test_s5_runtime_runner.RuntimeReportPathTests.test_project_guidance_fits_and_keeps_required_sections",
+      "start": "2026-12-15T21:20:50+08:00",
+      "end": "2026-12-15T21:20:50+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.219,
+      "log_sha256": "3aa7b91da2ad286bb9ddeeb04de8186760168cfe70a63e228c82694fd8bc9d85"
+    },
+    {
+      "dir": "118",
+      "id": "test_s5_runtime_runner.RuntimeReportPathTests.test_relative_report_is_absolute_in_engine_arguments",
+      "start": "2026-12-15T21:20:50+08:00",
+      "end": "2026-12-15T21:20:51+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.234,
+      "log_sha256": "df3c3b0538060e4bf5fee4bc4cafb4e9648ff9c1b6a559de33c49c412564f4fd"
+    },
+    {
+      "dir": "119",
+      "id": "test_s5_runtime_runner.RuntimeReportPathTests.test_suite_resolves_report_before_constructing_child_commands",
+      "start": "2026-12-15T21:20:51+08:00",
+      "end": "2026-12-15T21:20:51+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.219,
+      "log_sha256": "b879a4cc12d6eaf914c91dad67ac7fda696b0bcf8fe3bfeb6b320b3ac309f315"
+    },
+    {
+      "dir": "120",
+      "id": "test_s5_runtime_runner.RuntimeReportPathTests.test_timeout_keeps_log_and_waits",
+      "start": "2026-12-15T21:20:51+08:00",
+      "end": "2026-12-15T21:20:51+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.266,
+      "log_sha256": "e16607fcf3239f0e1b89c5096c859c5109daf5b3ceb204b44287f90a0ce9e3cd"
+    },
+    {
+      "dir": "121",
+      "id": "test_s5_sky_notices.RadishSkyNoticeTests.test_release_staging_preserves_notice_bytes",
+      "start": "2026-12-15T21:20:51+08:00",
+      "end": "2026-12-15T21:20:51+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.093,
+      "log_sha256": "fa9b087017c0374d841e35c776b4bad987134b2590390e4f84e46e10c16457c7"
+    },
+    {
+      "dir": "122",
+      "id": "test_s5_sky_notices.RadishSkyNoticeTests.test_windows_export_manifest_includes_notice",
+      "start": "2026-12-15T21:20:51+08:00",
+      "end": "2026-12-15T21:20:51+08:00",
+      "exit": 0,
+      "status": "passed",
+      "seconds": 0.078,
+      "log_sha256": "b523a6db1e1fa8a83028baf72bb2f7a1d25a636a8c1f81edd3e5fa42e575577e"
+    }
+  ]
+}

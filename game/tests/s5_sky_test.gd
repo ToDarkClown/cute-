@@ -415,8 +415,22 @@ func snapshot(app: Node, name: String) -> void:
 	check(image != null and image.save_png(report_path.get_base_dir() + "/sky_" + name + ".png") == OK,
 		"capture " + name)
 
+class NoKeys extends "res://scripts/garden_guard/s5_boss_key.gd":
+	func start(_binding: Array, _window: Window) -> void: pass
+
+class NoTyping extends "res://scripts/garden_guard/s5_typing_input.gd":
+	func supported() -> bool: return false
+
+func accept_draft(run: Battle) -> void:
+	if run.cards == null or run.cards.offer.is_empty(): return
+	var id := "beam" if "beam" in run.cards.offer else str(run.cards.offer[0])
+	check(run.choose_card(run.cards.activity_id, run.cards.attempt, run.cards.picks.size() + 1, id), "explicit choice")
+	run.cards.preview(1.0)
+
 func ui_test() -> void:
 	var app: Node = load("res://scenes/garden_guard/app.tscn").instantiate()
+	app.boss_key = NoKeys.new()
+	app.typing_input = NoTyping.new()
 	root.add_child(app)
 	await frames()
 	app.switch_mode("garden")
@@ -495,6 +509,7 @@ func ui_test() -> void:
 		view.find_child("SkyContinue", true, false).pressed.emit()
 		run = app.model.camp_goals.sky_run
 		check(active.stage == 2 and run.loadout() == expected_gear, "next sortie retains equipment")
+		accept_draft(run)
 		# Pulse readout follows real energy immediately on both full-charge pickup and release,
 		# while energy_display keeps animating the progress bar.
 		run.enemies.clear()
@@ -543,6 +558,7 @@ func live_flight(app: Node, view: Control, run: Battle) -> void:
 			last = Time.get_ticks_usec()
 		if frame % 6 == 0:
 			target = Driver.choose(run, target)
+		accept_draft(run)
 		view.pointer = target
 		if run.phase == "boss":
 			run.use_super()

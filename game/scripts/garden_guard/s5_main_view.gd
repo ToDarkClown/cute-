@@ -585,8 +585,8 @@ func build_mode_strip() -> void:
 	strip.add_theme_stylebox_override("panel", Kit.Journal.style("seg_track"))
 	add_child(strip)
 	var entries := [["小院", "GardenModeButton", func():app.switch_mode("garden"), "小院 · 种植、收获与布置"],
-		["桌宠", "PetModeButton", func():app.switch_mode("pet"), "桌宠 · 桌边陪伴与互动"],
-		["打字", "TypingModeButton", func():app.switch_mode("typing"), "打字模式 · 键盘敲击与陪伴"]]
+		["桌宠", "PetModeButton", func():app.switch_mode("pet"), "桌宠未锁定时可拖动。右键打开菜单，点「返回游戏」回到主线。"],
+		["打字", "TypingModeButton", func():app.switch_mode("typing"), "伙伴会跟着敲键和点鼠标。右键可返回游戏，有多位可选时还能更换伙伴。"]]
 	for index in range(entries.size()):
 		var entry: Array = entries[index]
 		var button := Button.new()

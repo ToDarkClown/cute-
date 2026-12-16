@@ -25,7 +25,7 @@ class LicenseRegistryTests(unittest.TestCase):
 
     def test_manifest_is_structurally_valid(self):
         self.assertEqual([], self.report['errors'])
-        self.assertEqual(12, self.report['components'])
+        self.assertEqual(18, self.report['components'])
         self.assertEqual(0, self.report['blockers'])
 
     def test_optional_music_with_source_requires_godot_import(self):
@@ -65,7 +65,12 @@ class LicenseRegistryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / 'release'
             result = stage_licenses(output)
-            self.assertEqual(12, result['components'])
+            self.assertEqual(18, result['components'])
+            for track in (23973, 24095, 23958):
+                self.assertTrue((output / 'licenses' / f'OpenTracks-{track}.md').exists())
+            self.assertTrue((output / 'licenses' / 'OpenTracks-24105.md').exists())
+            self.assertTrue((output / 'licenses' / 'OpenTracks-24146.md').exists())
+            self.assertTrue((output / 'licenses' / 'OpenTracks-Becoming.md').exists())
             self.assertTrue((output / 'THIRD-PARTY-NOTICES.txt').exists())
             self.assertTrue((output / 'THIRD-PARTY-REFERENCES.md').exists())
             self.assertTrue((output / 'licenses' / 'COMPONENTS.txt').exists())

@@ -241,6 +241,7 @@ func migrate(old: Dictionary) -> Dictionary:
 	install_campaign_recruits(s.profile)
 	return s
 func migrate_settings(settings: Dictionary) -> void:
+	if not settings.has("s5_tutorials"): settings.s5_tutorials = []
 	for key in ["garden_volume", "pet_volume", "typing_volume"]:
 		if not settings.has(key):
 			settings[key] = settings.volume

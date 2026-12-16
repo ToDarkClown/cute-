@@ -37,6 +37,7 @@ const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 const Cards = preload("res://scripts/garden_guard/s7_lobby_cards.gd")
 const Lobby = preload("res://scripts/garden_guard/s7_arcade_lobby.gd")
+const WindowAudio = preload("res://scripts/garden_guard/audio_service.gd")
 
 const ALL := "全部游戏"
 const TAB_ORDER := [ALL]
@@ -104,8 +105,15 @@ var garland_box: StyleBoxTexture
 var cta: Button
 var clock := 0.0
 var built := false
+var arrival := AudioStreamPlayer.new()
+var last_arrival_ms := -10000
 
 func _ready() -> void:
+	add_child(arrival)
+	arrival.bus = WindowAudio.WINDOW_BUS
+	arrival.volume_db = -9.0
+	arrival.stream = WindowAudio.Cadence.fair_arrival()
+	hidden.connect(arrival.stop)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	# 大厅是一整页，盖在资源浮动提示之上；通知层仍是 CanvasLayer，保持最上。
 	z_index = 120
@@ -784,6 +792,14 @@ func enter(source: Object, art_source: Object, resume_scroll: bool = false) -> v
 	_refresh_cards()
 	_start_ambient()
 	back.grab_focus()
+	# A cabinet return restores the same visit. Never replay the greeting there.
+	var now := Time.get_ticks_msec()
+	var bus := AudioServer.get_bus_index(WindowAudio.WINDOW_BUS)
+	var output := AudioServer.get_bus_index(WindowAudio.OUTPUT_BUS)
+	if not resume_scroll and now - last_arrival_ms >= 10000 and bus >= 0 and output >= 0 \
+			and not AudioServer.is_bus_mute(bus) and not AudioServer.is_bus_mute(output):
+		last_arrival_ms = now
+		arrival.play()
 
 func leave(opened_id: String = "") -> void:
 	# Only the app can confirm the transition (e.g. pack assets load asynchronously).

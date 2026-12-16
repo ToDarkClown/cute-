@@ -5,6 +5,14 @@ from check_s4 import S4Checker
 from reviewed_s7_content import matches_receipt
 from check_assets import IMAGE_SUFFIXES,TEXT_SUFFIXES,exact_file,image_metadata,sha
 from cute_ui_assets import check_cute_ui
+
+# Original art/voice policies remain frozen. Only these files move outside res://.
+RUNTIME_RETIREMENT = 'research/garden-guard/retired-runtime-20261215'
+FRUIT_BUILD_INPUT = 'assets/garden_guard/s5_fruit_kit/result_blank.png'
+RETIRED_VOICE = frozenset(
+ 'assets/audio/s5/fruit_machine_v3/voice/' + name
+ for name in ('bonus_trigger.wav', 'fruit_voice_random_big.wav')
+)
 class S5Checker(S4Checker):
  def __init__(self,root):super().__init__(root);self.stage='S5'
  def refresh_hash(self,path,previous):
@@ -248,6 +256,7 @@ class S5Checker(S4Checker):
                'cabinet_art_provenance','Both cabinet kits require recorded source and approval')
   self.cabinet_reference_art=set()
   counts={}
+  archived=set()
   for kit,count in [('fruit',99),('reel',36)]:
    rows=policy['kits'][kit]['images']
    counts[f'{kit}_images']=len(rows)
@@ -259,12 +268,22 @@ class S5Checker(S4Checker):
                  'cabinet_art_path',path)
     self.require(row['use'] in ('runtime','reference') and bool(row['source']),
                  'cabinet_art_provenance',path)
-    raw=exact_file(self.root/'game',path).read_bytes()
+    retired=kit=='fruit' and row['use']=='reference' and path!=FRUIT_BUILD_INPUT
+    raw=exact_file(self.root/RUNTIME_RETIREMENT if retired else self.root/'game',path).read_bytes()
     self.require(image_metadata(raw)==(*row['canvas'],1),'cabinet_art_canvas',path)
     self.require(sha(raw)==row['sha256'],'cabinet_art_hash',path)
-    approved[path]=row['sha256']
-    if row['use']=='reference':self.cabinet_reference_art.add(path)
-  self.stages['cabinet_art']={'status':'checked',**counts,'reference_images':len(self.cabinet_reference_art)}
+    if retired:
+     self.require(not (self.root/'game'/path).exists(),'cabinet_art_retirement',path)
+     archived.add(path)
+    else:
+     approved[path]=row['sha256']
+     if row['use']=='reference':self.cabinet_reference_art.add(path)
+  self.require(len(archived)==84 and self.cabinet_reference_art=={FRUIT_BUILD_INPUT},
+               'cabinet_art_retirement','84 archived reference slices plus one retained artwork build input')
+  excludes=re.findall(r'^exclude_filter="([^"]*)"\s*$',(self.root/'game/export_presets.cfg').read_text('utf-8'),re.M)
+  self.require(len(excludes)==1 and FRUIT_BUILD_INPUT in {x.strip() for x in excludes[0].split(',')},
+               'cabinet_art_retirement','The retained artwork build input must be excluded from the candidate')
+  self.stages['cabinet_art']={'status':'checked',**counts,'reference_images':85,'archived_reference_images':len(archived)}
 
  def check_arcade_covers(self, approved):
   """Independent approval for the nine stall covers cut from one contact sheet."""
@@ -907,7 +926,12 @@ class S5Checker(S4Checker):
   retired_paths={retired_planter[6:],retired_root_bun[6:],*(path[6:] for path in retired_typing)}
   # AudioService uses its built-in music when the licensed local MP3 is absent.
   # Its optional import is checked by the license registry when supplied.
-  optional_music='res://assets/audio/music/sweet_shade_in_summer_noon.mp3'
+  optional_music={'res://assets/audio/music/sweet_shade_in_summer_noon.mp3'}
+  for track in self.load('tools/policy_garden_guard_opentracks.json')['tracks']:
+   path=track['file']
+   optional_music.add(path)
+   if (game/path[6:]).exists():
+    self.require(sha(exact_file(game,path[6:]).read_bytes())==track['sha256'],'audio_hash',path)
   refs=set()
   for p in game.rglob('*'):
    if not p.is_file() or '.godot' in p.relative_to(game).parts:continue
@@ -922,7 +946,7 @@ class S5Checker(S4Checker):
     self.require(not any(path in text for path in retired_typing),'retired_typing_reference',relative)
     for path in re.findall(r'"(res://[^"\n]+)"',text):
      if '%' in path or path.endswith('/') or path=='res://assets/audio/':continue
-     if (relative=='scripts/garden_guard/audio_service.gd' and path==optional_music
+     if (relative=='scripts/garden_guard/audio_service.gd' and path in optional_music
          and not (game/path[6:]).exists()):continue
      try:exact_file(game,path[6:])
      except ValueError as exc:self.error('missing_reference',str(exc))
@@ -971,8 +995,12 @@ class S5Checker(S4Checker):
   self.require(len(baseline) == 34 and len(fruit) == 9 and len(voices) == 23 and len(generated) == 25
                and len(approved) == 91,
                'audio_count', '34 baseline WAVs, 9 fruit machine effects, 22 V4 announcements, 1 retained voice and 25 prepared V4 assets')
+  for path in RETIRED_VOICE:
+   archived = exact_file(self.root / RUNTIME_RETIREMENT, path)
+   self.require(sha(archived.read_bytes()) == approved.get(path), 'audio_hash', path)
+  expected = approved.keys() - RETIRED_VOICE
   actual = {path.relative_to(game).as_posix() for path in (game / 'assets/audio').rglob('*.wav')}
-  self.require(actual == approved.keys(), 'audio_inventory',
-               f'Missing: {sorted(approved.keys() - actual)}; unregistered: {sorted(actual - approved.keys())}')
-  for path in actual & approved.keys():
+  self.require(actual == expected, 'audio_inventory',
+               f'Missing: {sorted(expected - actual)}; unregistered: {sorted(actual - expected)}')
+  for path in actual & expected:
    self.require(sha(exact_file(game, path).read_bytes()) == approved[path], 'audio_hash', path)

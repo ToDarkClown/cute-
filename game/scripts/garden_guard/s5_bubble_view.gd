@@ -1711,7 +1711,7 @@ func plate_text() -> String:
 	if not activity.shot.is_empty():
 		return "飞行中"
 	if Rules.can_play(activity):
-		return "待发射"
+		return "左键发射"
 	return ""
 
 func draw_plate(a: Dictionary) -> void:

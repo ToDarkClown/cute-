@@ -463,6 +463,7 @@ def main():
     add("")
     add("- 霜扇蛾及珍珠造型的飞行图集原位替换，复用项目既有原画；源、生成命令与图集规格见 [素材调用与登记规范 §6](素材调用与登记规范.md)。")
     add("- 主线胜败演出：`s7_campaign_cadence.gd` 原创程序合成两组敲击声和短乐（内存生成，无独立资源文件）；参数、来源及样本哈希见 [素材调用与登记规范 §8](素材调用与登记规范.md)。")
+    add("- 2026-12-15 移出 84 张跑灯水果机参考切片及 2 条停用语音，见 [归档及哈希](../../research/garden-guard/retired-runtime-20261215/inventory.csv)。保留的 result_blank.png 是大厅封面重制输入，已在导出预设明确排除。")
     add("- 新增或替换素材后重跑 `python -X utf8 tools/build_asset_registry.py`，本表与 `asset_registry.json` 一起刷新。")
     add("- `python -X utf8 tools/build_asset_registry.py --check` 在存在未使用素材时返回非零，可用于发行前巡检。")
     add("- 判定为「未使用」只代表当前代码与数据没有引用；若某素材由外部工具链在运行时按目录扫描加载，"

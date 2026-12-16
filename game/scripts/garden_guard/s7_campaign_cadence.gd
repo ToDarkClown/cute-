@@ -54,6 +54,23 @@ const DUSK := [
 ]
 static var _clips := {}
 
+# A wooden double tap, a skipping plucked phrase and one answering glass bell.
+# Short enough to sit over the preparation music without becoming a second loop.
+static func fair_arrival() -> AudioStreamWAV:
+	if not _clips.has("fair"):
+		_clips["fair"] = _render([
+			[0.000, 262.0, .108, .29, Voice.WOOD],
+			[0.038, 523.25, .246, .30, Voice.PLUCK],
+			[0.151, 392.0, .094, .18, Voice.WOOD],
+			[0.168, 659.26, .218, .24, Voice.PLUCK],
+			[0.290, 783.99, .285, .28, Voice.PLUCK],
+			[0.514, 659.26, .158, .16, Voice.REED],
+			[0.645, 392.0, .342, .19, Voice.PLUCK],
+			[0.651, 1046.50, .644, .24, Voice.GLASS],
+			[0.770, 783.99, .428, .105, Voice.GLASS],
+		], 1.30)
+	return _clips["fair"]
+
 static func streams(won: bool) -> Array:
 	if not _clips.has(won):
 		_clips[won] = [

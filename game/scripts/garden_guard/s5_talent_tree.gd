@@ -111,6 +111,7 @@ var pressing := false
 var dragging := false
 var double_press := false
 var tip_layout_queued := false
+var first_inspection := ""
 var overview := true
 var read_only := false
 
@@ -200,6 +201,22 @@ func setup(controller: Node, initial: String = "", preview_only := false) -> voi
 					target = key
 					break
 		focus_node.call_deferred(target)
+	elif not read_only and app.has_method("guide_enabled") and app.guide_enabled("growth") and not app.guide_seen("growth"):
+		explain_open_talent.call_deferred()
+
+func explain_open_talent() -> void:
+	if not is_inside_tree() or not is_visible_in_tree() or not inspected.is_empty() or pressing or app.save_failure or app.store.blocked: return
+	for id in buttons:
+		var offer: Dictionary = app.model.growth_offer(id)
+		if offer.maxed or not offer.gate_open or not offer.has_parent: continue
+		if first_inspection.is_empty(): first_inspection=id
+		if offer.can_afford:
+			first_inspection=id
+			break
+	if first_inspection.is_empty(): return
+	# Reuse the talent's own cost, effects and prerequisites. Never click,
+	# select, move the keyboard focus, purchase or acknowledge growth notices.
+	update_selection()
 
 func build_map() -> void:
 	var items := Growth.items()
@@ -299,6 +316,11 @@ func update_node_style(id: String, related: String) -> void:
 
 func update_selection() -> void:
 	var id := "" if dragging else (hovered if not hovered.is_empty() else selected)
+	if not first_inspection.is_empty():
+		if not id.is_empty() or dragging or pressing:
+			first_inspection = ""
+			if not id.is_empty(): app.guide_mark("growth")
+		else: id = first_inspection
 	if id != inspected:
 		var previous := inspected
 		inspected = id
@@ -313,6 +335,9 @@ func update_selection() -> void:
 		return
 	var offer: Dictionary = app.model.growth_offer(id)
 	tip.show_talent(id, category(id) + " · " + Growth.items()[id].name, offer, app.model.state.profile.coins, selected == id)
+	if not first_inspection.is_empty():
+		tip.ladder_caption.visible=true
+		tip.ladder_caption.text="已开放，单击看看详情，不会扣金币。" if offer.can_afford else "金币不够？先去小院收菜，或去游乐园玩一局。"
 	queue_tip_layout()
 
 func set_hovered(id: String) -> void:

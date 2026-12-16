@@ -1,0 +1,1748 @@
+{
+  "date": "2026-12-15T22:43:32+08:00",
+  "scope": "Local Windows 11 Home Build 22000, Godot 4.7.2 stable; source/candidate dev smoke only; not independent QA or a public release.",
+  "head": "3aca70373f5124940d7430c9021fc3297ead40ff",
+  "game_files": 5713,
+  "before_game_sha256": "bc169aa90de2be42e3ec503ea23516ec412d73483d4a17255cc28acd5e48fd1b",
+  "game_sha256": "65cce9dfc86782517fa6fe6daa12fd16bee1683cd1d46f38597b43c9d82148a6",
+  "before_app_sha256": "18f668a4ff7b197d134b9d723969b4b5736d38f8e8ef474034c8f72fbf5b331e",
+  "app_sha256": "c6fbe7b8f5d53ecbff3a78848e698175b937febec4f0b90cd20e8d60e1a13852",
+  "tools_files": 1539,
+  "tools_sha256": "4542e92f2dd9cf47ecadb11bfac2d8a689a6af71ddc79551dd3fddd680bdc682",
+  "cold": {
+    "cold": {
+      "sha256": "bc169aa90de2be42e3ec503ea23516ec412d73483d4a17255cc28acd5e48fd1b",
+      "result": {
+        "status": "checked",
+        "animations": 387,
+        "frames": 3419,
+        "environment_notes": []
+      },
+      "textures": 1916,
+      "import": {
+        "start": "2026-12-15T22:18:07+08:00",
+        "end": "2026-12-15T22:18:48+08:00",
+        "seconds": 40.969,
+        "exit": 0
+      },
+      "inspect": {
+        "start": "2026-12-15T22:18:50+08:00",
+        "end": "2026-12-15T22:19:10+08:00",
+        "seconds": 19.922,
+        "exit": 0
+      },
+      "startup": {
+        "start": "2026-12-15T22:19:12+08:00",
+        "end": "2026-12-15T22:19:17+08:00",
+        "seconds": 4.266,
+        "exit": 0
+      }
+    },
+    "final-cold": {
+      "sha256": "65cce9dfc86782517fa6fe6daa12fd16bee1683cd1d46f38597b43c9d82148a6",
+      "result": {
+        "status": "checked",
+        "animations": 387,
+        "frames": 3419,
+        "environment_notes": []
+      },
+      "textures": 1916,
+      "import": {
+        "start": "2026-12-15T22:23:59+08:00",
+        "end": "2026-12-15T22:24:52+08:00",
+        "seconds": 53.391,
+        "exit": 0
+      },
+      "inspect": {
+        "start": "2026-12-15T22:24:55+08:00",
+        "end": "2026-12-15T22:25:20+08:00",
+        "seconds": 25.297,
+        "exit": 0
+      },
+      "startup": {
+        "start": "2026-12-15T22:25:23+08:00",
+        "end": "2026-12-15T22:25:28+08:00",
+        "seconds": 5.312,
+        "exit": 0
+      }
+    }
+  },
+  "checks": {
+    "strict": {
+      "exit": 0,
+      "log": "OK  third-party licenses\n  components: 12\n  cleared:    12\n  blockers:   0\n  review:     4\n  WARN  opentracks-sweet-shade: optional audio absent from this checkout: game/assets/audio/music/sweet_shade_in_summer_noon.mp3"
+    },
+    "plan": {
+      "exit": 0,
+      "log": "{\"passed\": 21, \"failed\": 0, \"scope\": \"planned data and source facts only\"}"
+    },
+    "balance": {
+      "exit": 0,
+      "log": "{\"complete\": true, \"assertions\": 2626, \"failures\": [], \"levels\": 100, \"waves\": 516, \"direct_count_range\": [2, 38], \"max_potential_entities\": 45, \"same_time_first_spawns\": 1, \"scope\": \"installed data, identities and numeric invariants; gameplay requires Godot trajectory reports\"}"
+    }
+  },
+  "performance": {
+    "a-100": {
+      "count": 2,
+      "median_ms": 39.0045,
+      "samples": [
+        {
+          "test": "a-1-100",
+          "first_draw_ms": 38.39,
+          "before": {
+            "cover_queue": 0,
+            "frames": 100,
+            "memory": 138494442,
+            "missing_skins": [],
+            "mode_queue": 0,
+            "one_active": "",
+            "time_ms": 7429
+          },
+          "call_ms": 23.42,
+          "pre_draw_ms": 37.081,
+          "from_main_first_ms": 1850.877,
+          "first_main_from_probe_ms": 954.803,
+          "main_100_p95_ms": 30.303,
+          "main_100_max_ms": 73.559,
+          "godot_mem_at_100": 138493414,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        },
+        {
+          "test": "a-2-100",
+          "first_draw_ms": 39.619,
+          "before": {
+            "cover_queue": 0,
+            "frames": 100,
+            "memory": 138494442,
+            "missing_skins": [],
+            "mode_queue": 0,
+            "one_active": "",
+            "time_ms": 7980
+          },
+          "call_ms": 24.106,
+          "pre_draw_ms": 38.294,
+          "from_main_first_ms": 1788.194,
+          "first_main_from_probe_ms": 985.724,
+          "main_100_p95_ms": 25.936,
+          "main_100_max_ms": 70.446,
+          "godot_mem_at_100": 138493414,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        }
+      ]
+    },
+    "a-12": {
+      "count": 4,
+      "median_ms": 96.19,
+      "samples": [
+        {
+          "test": "a-1-12",
+          "first_draw_ms": 93.714,
+          "before": {
+            "cover_queue": 0,
+            "frames": 12,
+            "memory": 138165670,
+            "missing_skins": [
+              "lobby_bg.png",
+              "lobby_sign.png"
+            ],
+            "mode_queue": 59,
+            "one_active": "lobby_garland.png",
+            "time_ms": 6788
+          },
+          "call_ms": 22.987,
+          "pre_draw_ms": 92.433,
+          "from_main_first_ms": 349.022,
+          "first_main_from_probe_ms": 985.703,
+          "main_100_p95_ms": 31.079,
+          "main_100_max_ms": 97.469,
+          "godot_mem_at_100": 141438004,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        },
+        {
+          "test": "a-2-12",
+          "first_draw_ms": 98.996,
+          "before": {
+            "cover_queue": 0,
+            "frames": 12,
+            "memory": 156259605,
+            "missing_skins": [
+              "lobby_bg.png",
+              "lobby_sign.png"
+            ],
+            "mode_queue": 59,
+            "one_active": "lobby_garland.png",
+            "time_ms": 6342
+          },
+          "call_ms": 27.062,
+          "pre_draw_ms": 97.706,
+          "from_main_first_ms": 317.149,
+          "first_main_from_probe_ms": 1019.962,
+          "main_100_p95_ms": 26.347,
+          "main_100_max_ms": 103.096,
+          "godot_mem_at_100": 141438004,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        },
+        {
+          "test": "a-3-12",
+          "first_draw_ms": 95.672,
+          "before": {
+            "cover_queue": 0,
+            "frames": 12,
+            "memory": 157699506,
+            "missing_skins": [
+              "lobby_bg.png",
+              "lobby_sign.png"
+            ],
+            "mode_queue": 59,
+            "one_active": "lobby_garland.png",
+            "time_ms": 6505
+          },
+          "call_ms": 25.22,
+          "pre_draw_ms": 94.337,
+          "from_main_first_ms": 330.86,
+          "first_main_from_probe_ms": 961.341,
+          "main_100_p95_ms": 27.736,
+          "main_100_max_ms": 99.332,
+          "godot_mem_at_100": 141438004,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        },
+        {
+          "test": "a-4-12",
+          "first_draw_ms": 96.708,
+          "before": {
+            "cover_queue": 0,
+            "frames": 12,
+            "memory": 157552244,
+            "missing_skins": [
+              "lobby_bg.png",
+              "lobby_sign.png"
+            ],
+            "mode_queue": 59,
+            "one_active": "lobby_garland.png",
+            "time_ms": 6141
+          },
+          "call_ms": 23.899,
+          "pre_draw_ms": 95.155,
+          "from_main_first_ms": 313.42,
+          "first_main_from_probe_ms": 1024.602,
+          "main_100_p95_ms": 26.932,
+          "main_100_max_ms": 100.734,
+          "godot_mem_at_100": 141438004,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        }
+      ]
+    },
+    "a-4": {
+      "count": 1,
+      "median_ms": 106.021,
+      "samples": [
+        {
+          "test": "a-1-4",
+          "first_draw_ms": 106.021,
+          "before": {
+            "cover_queue": 0,
+            "frames": 4,
+            "memory": 142850277,
+            "missing_skins": [
+              "lobby_bg.png",
+              "lobby_sign.png",
+              "lobby_garland.png",
+              "lobby_garland_pin.png",
+              "lobby_frame_wood.png",
+              "lobby_frame_wood_hover.png",
+              "lobby_ticket.png",
+              "lobby_note.png",
+              "lobby_note_rose.png",
+              "lobby_note_wheat.png"
+            ],
+            "mode_queue": 67,
+            "one_active": "lobby_ribbon_s.png",
+            "time_ms": 6109
+          },
+          "call_ms": 25.021,
+          "pre_draw_ms": 104.154,
+          "from_main_first_ms": 149.621,
+          "first_main_from_probe_ms": 1008.036,
+          "main_100_p95_ms": 28.808,
+          "main_100_max_ms": 109.795,
+          "godot_mem_at_100": 141437952,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        }
+      ]
+    },
+    "b-100": {
+      "count": 2,
+      "median_ms": 39.9105,
+      "samples": [
+        {
+          "test": "b-1-100",
+          "first_draw_ms": 40.19,
+          "before": {
+            "cover_queue": 0,
+            "frames": 100,
+            "memory": 138495266,
+            "missing_skins": [],
+            "mode_queue": 0,
+            "one_active": "",
+            "time_ms": 8190
+          },
+          "call_ms": 24.726,
+          "pre_draw_ms": 38.843,
+          "from_main_first_ms": 1821.611,
+          "first_main_from_probe_ms": 993.615,
+          "main_100_p95_ms": 24.964,
+          "main_100_max_ms": 100.669,
+          "godot_mem_at_100": 138494238,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        },
+        {
+          "test": "b-2-100",
+          "first_draw_ms": 39.631,
+          "before": {
+            "cover_queue": 0,
+            "frames": 100,
+            "memory": 138495270,
+            "missing_skins": [],
+            "mode_queue": 0,
+            "one_active": "",
+            "time_ms": 7774
+          },
+          "call_ms": 24.009,
+          "pre_draw_ms": 38.322,
+          "from_main_first_ms": 1812.555,
+          "first_main_from_probe_ms": 962.99,
+          "main_100_p95_ms": 25.955,
+          "main_100_max_ms": 99.29,
+          "godot_mem_at_100": 138494242,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        }
+      ]
+    },
+    "b-12": {
+      "count": 4,
+      "median_ms": 41.7995,
+      "samples": [
+        {
+          "test": "b-1-12",
+          "first_draw_ms": 45.252,
+          "before": {
+            "cover_queue": 0,
+            "frames": 12,
+            "memory": 157823594,
+            "missing_skins": [
+              "lobby_awning_rose.png",
+              "lobby_speech.png"
+            ],
+            "mode_queue": 59,
+            "one_active": "lobby_ribbon_s.png",
+            "time_ms": 6923
+          },
+          "call_ms": 30.311,
+          "pre_draw_ms": 43.972,
+          "from_main_first_ms": 341.291,
+          "first_main_from_probe_ms": 998.229,
+          "main_100_p95_ms": 25.738,
+          "main_100_max_ms": 101.466,
+          "godot_mem_at_100": 141438852,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        },
+        {
+          "test": "b-2-12",
+          "first_draw_ms": 40.104,
+          "before": {
+            "cover_queue": 0,
+            "frames": 12,
+            "memory": 138165938,
+            "missing_skins": [
+              "lobby_awning_rose.png",
+              "lobby_speech.png"
+            ],
+            "mode_queue": 62,
+            "one_active": "lobby_ribbon_s.png",
+            "time_ms": 6441
+          },
+          "call_ms": 25.126,
+          "pre_draw_ms": 38.762,
+          "from_main_first_ms": 410.236,
+          "first_main_from_probe_ms": 988.919,
+          "main_100_p95_ms": 33.758,
+          "main_100_max_ms": 113.533,
+          "godot_mem_at_100": 141438840,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        },
+        {
+          "test": "b-3-12",
+          "first_draw_ms": 42.24,
+          "before": {
+            "cover_queue": 0,
+            "frames": 12,
+            "memory": 138165938,
+            "missing_skins": [
+              "lobby_awning_rose.png",
+              "lobby_speech.png"
+            ],
+            "mode_queue": 62,
+            "one_active": "lobby_ribbon_s.png",
+            "time_ms": 6299
+          },
+          "call_ms": 26.68,
+          "pre_draw_ms": 40.891,
+          "from_main_first_ms": 370.571,
+          "first_main_from_probe_ms": 987.174,
+          "main_100_p95_ms": 29.577,
+          "main_100_max_ms": 103.336,
+          "godot_mem_at_100": 141438840,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        },
+        {
+          "test": "b-4-12",
+          "first_draw_ms": 41.359,
+          "before": {
+            "cover_queue": 0,
+            "frames": 12,
+            "memory": 138166418,
+            "missing_skins": [
+              "lobby_awning_rose.png",
+              "lobby_speech.png"
+            ],
+            "mode_queue": 59,
+            "one_active": "lobby_ribbon_s.png",
+            "time_ms": 6258
+          },
+          "call_ms": 25.754,
+          "pre_draw_ms": 40.006,
+          "from_main_first_ms": 352.124,
+          "first_main_from_probe_ms": 978.844,
+          "main_100_p95_ms": 26.497,
+          "main_100_max_ms": 102.737,
+          "godot_mem_at_100": 141438840,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        }
+      ]
+    },
+    "b-4": {
+      "count": 1,
+      "median_ms": 65.667,
+      "samples": [
+        {
+          "test": "b-1-4",
+          "first_draw_ms": 65.667,
+          "before": {
+            "cover_queue": 0,
+            "frames": 4,
+            "memory": 150419440,
+            "missing_skins": [
+              "lobby_garland_pin.png",
+              "lobby_frame_wood.png",
+              "lobby_frame_wood_hover.png",
+              "lobby_ticket.png",
+              "lobby_note.png",
+              "lobby_note_rose.png",
+              "lobby_note_wheat.png",
+              "lobby_ribbon_s.png",
+              "lobby_awning_rose.png",
+              "lobby_speech.png"
+            ],
+            "mode_queue": 67,
+            "one_active": "lobby_garland.png",
+            "time_ms": 6093
+          },
+          "call_ms": 32.295,
+          "pre_draw_ms": 63.544,
+          "from_main_first_ms": 205.944,
+          "first_main_from_probe_ms": 1066.783,
+          "main_100_p95_ms": 32.198,
+          "main_100_max_ms": 115.931,
+          "godot_mem_at_100": 141438724,
+          "device": "Intel(R) Iris(R) Xe Graphics",
+          "dpi": 192,
+          "warns": [],
+          "exit": 0
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "dir": "00",
+      "test": "test_s3_assets.S3ProfileTests.test_wrong_effect_binding",
+      "begin": "2026-12-15T22:26:08+08:00",
+      "end": "2026-12-15T22:26:26+08:00",
+      "seconds": 17.406,
+      "exit": 0,
+      "log_sha256": "6253e937121c9813ebd13572a3e11ff263ad61ad6e8bca8e8772ac0df5278ce0"
+    },
+    {
+      "dir": "01",
+      "test": "test_s4_assets.S4ProfileTests.test_complete_188_images",
+      "begin": "2026-12-15T22:26:26+08:00",
+      "end": "2026-12-15T22:26:34+08:00",
+      "seconds": 8.094,
+      "exit": 0,
+      "log_sha256": "416cc8e33f3f1255e8045ece2db02e2e93a885b77feb2eacb29a304df3138583"
+    },
+    {
+      "dir": "02",
+      "test": "test_s4_assets.S4ProfileTests.test_derived_child_wrong_actor",
+      "begin": "2026-12-15T22:26:34+08:00",
+      "end": "2026-12-15T22:27:01+08:00",
+      "seconds": 27.219,
+      "exit": 0,
+      "log_sha256": "d237ad228d3ec3744bb9a0d3c54d23dd2595b270754ad206d472d5a80c5fc231"
+    },
+    {
+      "dir": "03",
+      "test": "test_s4_assets.S4ProfileTests.test_frozen_s3_loop",
+      "begin": "2026-12-15T22:27:01+08:00",
+      "end": "2026-12-15T22:27:29+08:00",
+      "seconds": 28.391,
+      "exit": 0,
+      "log_sha256": "6eb8bb192b7a01ed1fc735b38078b5566ca8664767fbaaa207a9dba1f6b3c3a0"
+    },
+    {
+      "dir": "04",
+      "test": "test_s4_assets.S4ProfileTests.test_s3_policy_frozen",
+      "begin": "2026-12-15T22:27:29+08:00",
+      "end": "2026-12-15T22:27:40+08:00",
+      "seconds": 11.0,
+      "exit": 0,
+      "log_sha256": "3680e3888bc92771e98bd57599973010d3cdd8d17f4a13d92459298792bef37a"
+    },
+    {
+      "dir": "05",
+      "test": "test_s4_assets.S4ProfileTests.test_underground_wrong_actor_binding",
+      "begin": "2026-12-15T22:27:40+08:00",
+      "end": "2026-12-15T22:28:07+08:00",
+      "seconds": 26.141,
+      "exit": 0,
+      "log_sha256": "36202bcd690b67452f3050a53c7fa8b9968a92b67ca309916f07573adbd07740"
+    },
+    {
+      "dir": "06",
+      "test": "test_s4_assets.S4ProfileTests.test_unregistered_theme",
+      "begin": "2026-12-15T22:28:07+08:00",
+      "end": "2026-12-15T22:28:30+08:00",
+      "seconds": 23.938,
+      "exit": 0,
+      "log_sha256": "1cff1f3d36e3d5be6b147e0a3cbb154b509ca46b6ff5eea7705d90c52f205629"
+    },
+    {
+      "dir": "07",
+      "test": "test_s5_assets.S5ProfileTests.test_battle_support_art_tampering",
+      "begin": "2026-12-15T22:28:31+08:00",
+      "end": "2026-12-15T22:29:00+08:00",
+      "seconds": 29.719,
+      "exit": 0,
+      "log_sha256": "4a4290803c31be8875ea1ddfc24a00d99a6401ab570af40dfdadbc6d0539f4ea"
+    },
+    {
+      "dir": "08",
+      "test": "test_s5_assets.S5ProfileTests.test_cabinet_art_tampering",
+      "begin": "2026-12-15T22:24:08+08:00",
+      "end": "2026-12-15T22:24:16+08:00",
+      "seconds": 8.64,
+      "exit": 0,
+      "log_sha256": "4635ef76196981633dc0d046cda3e1d38216f5f8056776790761eddea1ce99d3"
+    },
+    {
+      "dir": "09",
+      "test": "test_s5_assets.S5ProfileTests.test_complete_frozen_baseline_plus_independent_shop",
+      "begin": "2026-12-15T22:24:16+08:00",
+      "end": "2026-12-15T22:25:00+08:00",
+      "seconds": 43.563,
+      "exit": 0,
+      "log_sha256": "2931b208c574b9e7a71d5f737cfc868dd61c6f81ae04d2846d34ab9b5d14518f"
+    },
+    {
+      "dir": "10",
+      "test": "test_s5_assets.S5ProfileTests.test_disconnected_runtime_route",
+      "begin": "2026-12-15T22:32:54+08:00",
+      "end": "2026-12-15T22:33:28+08:00",
+      "seconds": 34.141,
+      "exit": 0,
+      "log_sha256": "32653c13ea15eac0e8b55d08394e1b34301ee79d833429c0109234a144ae8b60"
+    },
+    {
+      "dir": "11",
+      "test": "test_s5_assets.S5ProfileTests.test_disguise_missing_skin_pose",
+      "begin": "2026-12-15T22:33:28+08:00",
+      "end": "2026-12-15T22:33:54+08:00",
+      "seconds": 26.422,
+      "exit": 0,
+      "log_sha256": "5f05e8f4541f7a71cc3c05da017880d7197d60b421deb246739f3412d80d7acc"
+    },
+    {
+      "dir": "12",
+      "test": "test_s5_assets.S5ProfileTests.test_disguise_repeated_transition_pose",
+      "begin": "2026-12-15T22:33:55+08:00",
+      "end": "2026-12-15T22:34:14+08:00",
+      "seconds": 19.921,
+      "exit": 0,
+      "log_sha256": "58d095350526299b5f4191356002abd42f993085f7e0211ef7d747980dbb56d8"
+    },
+    {
+      "dir": "13",
+      "test": "test_s5_assets.S5ProfileTests.test_final_png_tampering",
+      "begin": "2026-12-15T22:34:14+08:00",
+      "end": "2026-12-15T22:34:34+08:00",
+      "seconds": 19.766,
+      "exit": 0,
+      "log_sha256": "21833c84fdac82eb88a8bf16f7bcdc64b42087a1e87ec405f4a09e644e324947"
+    },
+    {
+      "dir": "14",
+      "test": "test_s5_assets.S5ProfileTests.test_frozen_s4_code_drift",
+      "begin": "2026-12-15T22:34:34+08:00",
+      "end": "2026-12-15T22:34:54+08:00",
+      "seconds": 20.172,
+      "exit": 0,
+      "log_sha256": "c465050c6b8bca048b8b05f676b305d59bc40607a8d024d6af6dcefbe65de7ad"
+    },
+    {
+      "dir": "15",
+      "test": "test_s5_assets.S5ProfileTests.test_fruit_machine_audio_inventory_and_hash",
+      "begin": "2026-12-15T22:25:00+08:00",
+      "end": "2026-12-15T22:25:10+08:00",
+      "seconds": 10.562,
+      "exit": 0,
+      "log_sha256": "46a415cde4c27828597ddf0de76df938f593cd1b798b475c81c8dfd691b967c1"
+    },
+    {
+      "dir": "16",
+      "test": "test_s5_assets.S5ProfileTests.test_garden_crop_tampering",
+      "begin": "2026-12-15T22:34:54+08:00",
+      "end": "2026-12-15T22:35:15+08:00",
+      "seconds": 20.859,
+      "exit": 0,
+      "log_sha256": "9f9e14d45409f16871f191c5efdf382012ab06c058a6b8bfa091df4998aca7e8"
+    },
+    {
+      "dir": "17",
+      "test": "test_s5_assets.S5ProfileTests.test_hd_missing_clip",
+      "begin": "2026-12-15T22:35:15+08:00",
+      "end": "2026-12-15T22:35:48+08:00",
+      "seconds": 32.641,
+      "exit": 0,
+      "log_sha256": "175a7c56dfc495f518266005a900ec202e7a67b616b2cc4066b552375689fe60"
+    },
+    {
+      "dir": "18",
+      "test": "test_s5_assets.S5ProfileTests.test_hd_png_tampering",
+      "begin": "2026-12-15T22:35:48+08:00",
+      "end": "2026-12-15T22:36:09+08:00",
+      "seconds": 21.172,
+      "exit": 0,
+      "log_sha256": "7bf140d6c52988634e5cc793763582927caf7d2d033a07b7bfbddc2baca5ebf4"
+    },
+    {
+      "dir": "19",
+      "test": "test_s5_assets.S5ProfileTests.test_hd_wrong_binding",
+      "begin": "2026-12-15T22:36:09+08:00",
+      "end": "2026-12-15T22:36:29+08:00",
+      "seconds": 20.234,
+      "exit": 0,
+      "log_sha256": "5b620602c06751247265abe56698ced22c1ce04fa439fa8c46de08ec5d63c30b"
+    },
+    {
+      "dir": "20",
+      "test": "test_s5_assets.S5ProfileTests.test_hd_wrong_frame_order",
+      "begin": "2026-12-15T22:36:29+08:00",
+      "end": "2026-12-15T22:36:50+08:00",
+      "seconds": 20.688,
+      "exit": 0,
+      "log_sha256": "da742b63f901e65140d5159f34a299eec025a222451cfe3719eaa2f68c572694"
+    },
+    {
+      "dir": "21",
+      "test": "test_s5_assets.S5ProfileTests.test_radish_cat_idle_art_tampering",
+      "begin": "2026-12-15T22:36:50+08:00",
+      "end": "2026-12-15T22:37:10+08:00",
+      "seconds": 20.031,
+      "exit": 0,
+      "log_sha256": "29d019d297ee0725742641e228704b11a18d113b667be11d7c7a6bad69b0af85"
+    },
+    {
+      "dir": "22",
+      "test": "test_s5_assets.S5ProfileTests.test_retired_audio_tampering_and_reentry",
+      "begin": "2026-12-15T22:25:10+08:00",
+      "end": "2026-12-15T22:25:20+08:00",
+      "seconds": 9.359,
+      "exit": 0,
+      "log_sha256": "f7be9bff113ddff4c9e04f6c5ad0fa46f229e83f2f4a684c1cdc4e3c44775839"
+    },
+    {
+      "dir": "23",
+      "test": "test_s5_assets.S5ProfileTests.test_retired_cabinet_art_tampering_and_reentry",
+      "begin": "2026-12-15T22:25:20+08:00",
+      "end": "2026-12-15T22:25:30+08:00",
+      "seconds": 10.281,
+      "exit": 0,
+      "log_sha256": "2d4a5171036c21e6ba07369f32b3200e8fbcad29eacea04c96a8b25a72eb6edd"
+    },
+    {
+      "dir": "24",
+      "test": "test_s5_assets.S5ProfileTests.test_retired_planter_binding_is_rejected",
+      "begin": "2026-12-15T22:37:10+08:00",
+      "end": "2026-12-15T22:37:43+08:00",
+      "seconds": 32.844,
+      "exit": 0,
+      "log_sha256": "6fac00059497bed66811c72050d23661349b3fcb7b2d9a60af0fcc245d1ea7ff"
+    },
+    {
+      "dir": "25",
+      "test": "test_s5_assets.S5ProfileTests.test_retired_root_bun_binding_is_rejected",
+      "begin": "2026-12-15T22:37:43+08:00",
+      "end": "2026-12-15T22:38:15+08:00",
+      "seconds": 31.906,
+      "exit": 0,
+      "log_sha256": "bd4faeeba04198582079c42a74a45e41cedc0db7972df46d8017fbd02e5aa75d"
+    },
+    {
+      "dir": "26",
+      "test": "test_s5_assets.S5ProfileTests.test_s6_typing_part_tampering",
+      "begin": "2026-12-15T22:38:15+08:00",
+      "end": "2026-12-15T22:38:23+08:00",
+      "seconds": 8.438,
+      "exit": 0,
+      "log_sha256": "ddc17c3637c19db52174090153381cac86b6c325fbda44e44f7284c92d4ec808"
+    },
+    {
+      "dir": "27",
+      "test": "test_s5_assets.S5ProfileTests.test_second_collection_pose_is_bound_to_approval",
+      "begin": "2026-12-15T22:38:23+08:00",
+      "end": "2026-12-15T22:38:44+08:00",
+      "seconds": 20.625,
+      "exit": 0,
+      "log_sha256": "815f4b0eab6fbbd50c2fe6e816f1957338ce4671492576f4a398dfb4f065b7e5"
+    },
+    {
+      "dir": "28",
+      "test": "test_s5_assets.S5ProfileTests.test_shell_thrower_art_tampering",
+      "begin": "2026-12-15T22:38:44+08:00",
+      "end": "2026-12-15T22:39:05+08:00",
+      "seconds": 21.25,
+      "exit": 0,
+      "log_sha256": "66e6e0d2c32dbad87b05dd60676f480d07383aa789bed49ad8a43ce1e1d89d27"
+    },
+    {
+      "dir": "29",
+      "test": "test_s5_assets.S5ProfileTests.test_shop_missing_head_pose",
+      "begin": "2026-12-15T22:39:05+08:00",
+      "end": "2026-12-15T22:39:26+08:00",
+      "seconds": 20.891,
+      "exit": 0,
+      "log_sha256": "992d8615cc61efd58d2efc20174567682cb7a46367205daf72d4534148191b33"
+    },
+    {
+      "dir": "30",
+      "test": "test_s5_assets.S5ProfileTests.test_shop_png_tampering",
+      "begin": "2026-12-15T22:39:26+08:00",
+      "end": "2026-12-15T22:39:47+08:00",
+      "seconds": 21.406,
+      "exit": 0,
+      "log_sha256": "801f504ccd970708754e62c7a3c911c8d6f20e435a23fa180a1201fa726afef6"
+    },
+    {
+      "dir": "31",
+      "test": "test_s5_assets.S5ProfileTests.test_shop_price_drift",
+      "begin": "2026-12-15T22:39:47+08:00",
+      "end": "2026-12-15T22:40:07+08:00",
+      "seconds": 19.797,
+      "exit": 0,
+      "log_sha256": "00e5f02331b7be077657e8c81bf968a7f283e2a3dfc3bf01282dbc2eabfb5392"
+    },
+    {
+      "dir": "32",
+      "test": "test_s5_assets.S5ProfileTests.test_shop_resource_drift",
+      "begin": "2026-12-15T22:40:07+08:00",
+      "end": "2026-12-15T22:40:27+08:00",
+      "seconds": 19.562,
+      "exit": 0,
+      "log_sha256": "c5928f0d91b7f1e4603ac9a5802d4f0237f9378a6c03a600a33410080634c804"
+    },
+    {
+      "dir": "33",
+      "test": "test_s5_assets.S5ProfileTests.test_shop_wrong_skin_binding",
+      "begin": "2026-12-15T22:40:27+08:00",
+      "end": "2026-12-15T22:40:46+08:00",
+      "seconds": 19.5,
+      "exit": 0,
+      "log_sha256": "71f7509b4ed19c6f6875a0ebaa8014b3be98abd40cb78969e84e9bcbeab25e7a"
+    },
+    {
+      "dir": "34",
+      "test": "test_s5_assets.S5ProfileTests.test_sky_sprite_tampering",
+      "begin": "2026-12-15T22:40:46+08:00",
+      "end": "2026-12-15T22:41:06+08:00",
+      "seconds": 19.641,
+      "exit": 0,
+      "log_sha256": "8b39b18095a0a55a7d304652316076a5dcdf624ec1f28e7f89f041afc4db14fb"
+    },
+    {
+      "dir": "35",
+      "test": "test_s5_assets.S5ProfileTests.test_slender_typing_pose_tampering",
+      "begin": "2026-12-15T22:41:06+08:00",
+      "end": "2026-12-15T22:41:27+08:00",
+      "seconds": 20.625,
+      "exit": 0,
+      "log_sha256": "4acb1df6e758863d302c03640f46950c1f6362564538d0c94b3b45c93919f50b"
+    },
+    {
+      "dir": "36",
+      "test": "test_s5_assets.S5ProfileTests.test_typing_cat_layer_tampering",
+      "begin": "2026-12-15T22:41:27+08:00",
+      "end": "2026-12-15T22:41:43+08:00",
+      "seconds": 16.625,
+      "exit": 0,
+      "log_sha256": "866a964ab6b20e7cb88d6a046ae229b19065081832d1d0172a335ccbcd1ff4c0"
+    },
+    {
+      "dir": "37",
+      "test": "test_s5_assets.S5ProfileTests.test_wrong_card_rarity_binding",
+      "begin": "2026-12-15T22:41:43+08:00",
+      "end": "2026-12-15T22:42:16+08:00",
+      "seconds": 33.25,
+      "exit": 0,
+      "log_sha256": "565e8c1c595454de5c11dbc05777201c1105d124016052ec15f15e4cfaa1b3d5"
+    },
+    {
+      "dir": "38",
+      "test": "test_s5_assets.S5ProfileTests.test_wrong_life_actor_binding",
+      "begin": "2026-12-15T22:42:16+08:00",
+      "end": "2026-12-15T22:42:48+08:00",
+      "seconds": 31.813,
+      "exit": 0,
+      "log_sha256": "97351868f01ecc43d1ccf9b803121abfc25b812a3bc13e8cb225daebab53ed31"
+    },
+    {
+      "dir": "39",
+      "test": "test_s5_assets.S5ProfileTests.test_wrong_objective",
+      "begin": "2026-12-15T22:42:48+08:00",
+      "end": "2026-12-15T22:43:21+08:00",
+      "seconds": 33.094,
+      "exit": 0,
+      "log_sha256": "392e9e5c3bba881e1655290a0bce8415f04064ef65b20a20d32f7e016f9ede77"
+    },
+    {
+      "dir": "40",
+      "test": "test_campaign_s7.CampaignPipelineTest.test_budget_and_counter_validation_tracks_selected_content",
+      "begin": "2026-12-15T22:25:30+08:00",
+      "end": "2026-12-15T22:25:30+08:00",
+      "seconds": 0.172,
+      "exit": 0,
+      "log_sha256": "44535ecfdbd2b5e7282a7bb8729b8b4c360d7ef1bb6e066c5ca4c1e02c281e75"
+    },
+    {
+      "dir": "41",
+      "test": "test_campaign_s7.CampaignPipelineTest.test_fingerprints_ignore_palette_and_collinear_waypoints",
+      "begin": "2026-12-15T22:25:30+08:00",
+      "end": "2026-12-15T22:25:30+08:00",
+      "seconds": 0.109,
+      "exit": 0,
+      "log_sha256": "092d9c78ad66902e617fa24641e1aceb78f92d8e341b0ccfad4f817c60862897"
+    },
+    {
+      "dir": "42",
+      "test": "test_campaign_s7.CampaignPipelineTest.test_formal_world_allows_authored_templates_without_play_duplicates",
+      "begin": "2026-12-15T22:25:30+08:00",
+      "end": "2026-12-15T22:25:32+08:00",
+      "seconds": 1.265,
+      "exit": 0,
+      "log_sha256": "611be8b656417f20c43d9a7131c80375a7c628ef78d916593e4338f8198a8bec"
+    },
+    {
+      "dir": "43",
+      "test": "test_campaign_s7.CampaignPipelineTest.test_future_economy_is_explicit_and_optional",
+      "begin": "2026-12-15T22:25:32+08:00",
+      "end": "2026-12-15T22:25:32+08:00",
+      "seconds": 0.203,
+      "exit": 0,
+      "log_sha256": "366e6d5e3e2c5c3542a537db1f86def73f7348e6803648b584b9580f86458d6b"
+    },
+    {
+      "dir": "44",
+      "test": "test_campaign_s7.CampaignPipelineTest.test_manifest_references_sparse_ordered_ids_without_reading_maps",
+      "begin": "2026-12-15T22:25:32+08:00",
+      "end": "2026-12-15T22:25:32+08:00",
+      "seconds": 0.203,
+      "exit": 0,
+      "log_sha256": "c111a3624de8a59188df5f1591339651977a76868240cdf3600be8ee1d6ee187"
+    },
+    {
+      "dir": "45",
+      "test": "test_campaign_s7.CampaignPipelineTest.test_seeded_flat_output_is_reproducible_and_variants_are_reachable",
+      "begin": "2026-12-15T22:25:32+08:00",
+      "end": "2026-12-15T22:25:32+08:00",
+      "seconds": 0.157,
+      "exit": 0,
+      "log_sha256": "47333fb716b1ab05a69edc125d0a35194014cb50c4d99f557fde78575667908e"
+    },
+    {
+      "dir": "46",
+      "test": "test_campaign_s7.CampaignPipelineTest.test_write_new_preserves_preexisting_output",
+      "begin": "2026-12-15T22:25:32+08:00",
+      "end": "2026-12-15T22:25:32+08:00",
+      "seconds": 0.156,
+      "exit": 0,
+      "log_sha256": "573ed57f8ef1efca03e42c4442e288fcb1db798ef3f42d285e92a581b525606e"
+    },
+    {
+      "dir": "47",
+      "test": "test_check_assets.AssetPreflightTests.test_absolute_research_reference_is_rejected",
+      "begin": "2026-12-15T22:25:32+08:00",
+      "end": "2026-12-15T22:25:33+08:00",
+      "seconds": 0.781,
+      "exit": 0,
+      "log_sha256": "8681cb32a97342428314235ff1ca5bb8ddd625c4a68204dc665a5bd395297190"
+    },
+    {
+      "dir": "48",
+      "test": "test_check_assets.AssetPreflightTests.test_adopted_runtime_copy_must_be_original_bytes",
+      "begin": "2026-12-15T22:25:33+08:00",
+      "end": "2026-12-15T22:25:34+08:00",
+      "seconds": 0.625,
+      "exit": 0,
+      "log_sha256": "06de8c8cb5db7b46f530f007e5a043d27f65857c9772ec661fc21b2163e52272"
+    },
+    {
+      "dir": "49",
+      "test": "test_check_assets.AssetPreflightTests.test_animated_preview_adoption_is_rejected",
+      "begin": "2026-12-15T22:25:34+08:00",
+      "end": "2026-12-15T22:25:34+08:00",
+      "seconds": 0.547,
+      "exit": 0,
+      "log_sha256": "3c3c7d70c2217af7c89ea3f520be7f93d17f014a182677b18bbeb208ac07ebcf"
+    },
+    {
+      "dir": "50",
+      "test": "test_check_assets.AssetPreflightTests.test_broken_resource_reference_is_rejected",
+      "begin": "2026-12-15T22:25:34+08:00",
+      "end": "2026-12-15T22:25:35+08:00",
+      "seconds": 0.687,
+      "exit": 0,
+      "log_sha256": "8c13079d7d892b336a125ff28f677445235e6c65e2cdda668a9358e618b3302f"
+    },
+    {
+      "dir": "51",
+      "test": "test_check_assets.AssetPreflightTests.test_changed_source_bytes_are_rejected",
+      "begin": "2026-12-15T22:25:35+08:00",
+      "end": "2026-12-15T22:25:35+08:00",
+      "seconds": 0.531,
+      "exit": 0,
+      "log_sha256": "42c04a5968f8bc69eb107494c60e413c25bdc2a2795840697a1e49ee4210f4ed"
+    },
+    {
+      "dir": "52",
+      "test": "test_check_assets.AssetPreflightTests.test_comment_paths_do_not_produce_false_references",
+      "begin": "2026-12-15T22:25:35+08:00",
+      "end": "2026-12-15T22:25:36+08:00",
+      "seconds": 0.359,
+      "exit": 0,
+      "log_sha256": "f35e6981b562d0add1b6e29335f8edc2d7599896219e97646bf5b8a1a5edc8dd"
+    },
+    {
+      "dir": "53",
+      "test": "test_check_assets.AssetPreflightTests.test_current_sources_pass_but_game_is_not_checked",
+      "begin": "2026-12-15T22:25:36+08:00",
+      "end": "2026-12-15T22:25:36+08:00",
+      "seconds": 0.516,
+      "exit": 0,
+      "log_sha256": "7b2f9ede12d31c8bb62e57bbf45fc0474a8f39bf93dbae671aca84beb2efca78"
+    },
+    {
+      "dir": "54",
+      "test": "test_check_assets.AssetPreflightTests.test_document_status_drift_is_rejected",
+      "begin": "2026-12-15T22:25:36+08:00",
+      "end": "2026-12-15T22:25:37+08:00",
+      "seconds": 0.516,
+      "exit": 0,
+      "log_sha256": "c79dcdf2cbe8726ee80cd8f98db1cf491589c8d337dab963211bce0f7c83d184"
+    },
+    {
+      "dir": "55",
+      "test": "test_check_assets.AssetPreflightTests.test_duplicate_registration_is_rejected",
+      "begin": "2026-12-15T22:25:37+08:00",
+      "end": "2026-12-15T22:25:37+08:00",
+      "seconds": 0.594,
+      "exit": 0,
+      "log_sha256": "51e488f629025d87f6b37404c62722a00108225b5144e24139b55d6d96be08bc"
+    },
+    {
+      "dir": "56",
+      "test": "test_check_assets.AssetPreflightTests.test_fps_loop_and_order_cannot_drift_from_policy",
+      "begin": "2026-12-15T22:25:37+08:00",
+      "end": "2026-12-15T22:25:38+08:00",
+      "seconds": 0.5,
+      "exit": 0,
+      "log_sha256": "b802ec9521e0297b184d2c094c6f973b0bda870eaf1d11e5754dd6eb95221369"
+    },
+    {
+      "dir": "57",
+      "test": "test_check_assets.AssetPreflightTests.test_incomplete_game_directory_is_not_silently_skipped",
+      "begin": "2026-12-15T22:25:38+08:00",
+      "end": "2026-12-15T22:25:39+08:00",
+      "seconds": 0.61,
+      "exit": 0,
+      "log_sha256": "089f6bee1138b7cf6d3e3267e925914d065536e3c89d9ccf6c87147ac721166a"
+    },
+    {
+      "dir": "58",
+      "test": "test_check_assets.AssetPreflightTests.test_inline_unregistered_spriteframes_is_rejected",
+      "begin": "2026-12-15T22:25:39+08:00",
+      "end": "2026-12-15T22:25:39+08:00",
+      "seconds": 0.657,
+      "exit": 0,
+      "log_sha256": "9884a50d9c58a9026c56bbb6a17b1b0bde077cb6f139a94723921b6c6af2ac86"
+    },
+    {
+      "dir": "59",
+      "test": "test_check_assets.AssetPreflightTests.test_missing_game_fails_strict_mode",
+      "begin": "2026-12-15T22:25:39+08:00",
+      "end": "2026-12-15T22:25:40+08:00",
+      "seconds": 0.515,
+      "exit": 0,
+      "log_sha256": "f5fe26dbe7199d2ab6138ab6402c36b4a5f070866db63dd4d1282c00a140d122"
+    },
+    {
+      "dir": "60",
+      "test": "test_check_assets.AssetPreflightTests.test_offline_certificate_note_does_not_hide_resource_errors",
+      "begin": "2026-12-15T22:25:40+08:00",
+      "end": "2026-12-15T22:25:40+08:00",
+      "seconds": 0.391,
+      "exit": 0,
+      "log_sha256": "78c003f2021e14a530a6a093cf257c5dd895aa5c2e4a18bb94fb105e8561bca6"
+    },
+    {
+      "dir": "61",
+      "test": "test_check_assets.AssetPreflightTests.test_path_traversal_and_absolute_names_are_rejected",
+      "begin": "2026-12-15T22:25:40+08:00",
+      "end": "2026-12-15T22:25:40+08:00",
+      "seconds": 0.344,
+      "exit": 0,
+      "log_sha256": "f1d3d274c8bafa6aa9ba3c0f1b3e1241d44fc4343decb926d63f4634ced73ca7"
+    },
+    {
+      "dir": "62",
+      "test": "test_check_assets.AssetPreflightTests.test_reserve_image_cannot_enter_game",
+      "begin": "2026-12-15T22:25:41+08:00",
+      "end": "2026-12-15T22:25:41+08:00",
+      "seconds": 0.796,
+      "exit": 0,
+      "log_sha256": "2614faaac53c50b87aeffee9d62c245acbe4d0c54e0d82cb0f44175920169721"
+    },
+    {
+      "dir": "63",
+      "test": "test_check_assets.AssetPreflightTests.test_source_case_mismatch_is_rejected_on_windows_too",
+      "begin": "2026-12-15T22:25:41+08:00",
+      "end": "2026-12-15T22:25:42+08:00",
+      "seconds": 0.594,
+      "exit": 0,
+      "log_sha256": "a5ccca479d576b7dca34e23eb16e2f7cfeed803ff9ac2ee18867ebbefbd02ded"
+    },
+    {
+      "dir": "64",
+      "test": "test_check_assets.AssetPreflightTests.test_swapped_sleep_idle_aliases_cannot_be_blessed_by_catalog",
+      "begin": "2026-12-15T22:25:42+08:00",
+      "end": "2026-12-15T22:25:43+08:00",
+      "seconds": 0.797,
+      "exit": 0,
+      "log_sha256": "5aeb004b9a3782671117f37c4230ea2d1e72562d6b4e69948db5df9d52ae80de"
+    },
+    {
+      "dir": "65",
+      "test": "test_check_assets.AssetPreflightTests.test_wrong_frame_grid_is_rejected",
+      "begin": "2026-12-15T22:25:43+08:00",
+      "end": "2026-12-15T22:25:43+08:00",
+      "seconds": 0.687,
+      "exit": 0,
+      "log_sha256": "4db50a0e313a394ed71124eefee954f463d6eed46f26c2996de021a0f0d85547"
+    },
+    {
+      "dir": "66",
+      "test": "test_cute_ui_assets.JournalAssetTests.test_broken_consumer_is_rejected",
+      "begin": "2026-12-15T22:25:43+08:00",
+      "end": "2026-12-15T22:25:44+08:00",
+      "seconds": 0.14,
+      "exit": 0,
+      "log_sha256": "04ed3a0cbfa636eb0dccef7428c8d7be5b272416249286f4ec7419ebae7cd620"
+    },
+    {
+      "dir": "67",
+      "test": "test_cute_ui_assets.JournalAssetTests.test_changed_deployment_is_rejected",
+      "begin": "2026-12-15T22:25:44+08:00",
+      "end": "2026-12-15T22:25:44+08:00",
+      "seconds": 0.157,
+      "exit": 0,
+      "log_sha256": "8cdee6470c4e2c064d3a208ceedf3167c2211f830584a10ff6ee90ca8743573a"
+    },
+    {
+      "dir": "68",
+      "test": "test_cute_ui_assets.JournalAssetTests.test_registration_preserves_bytes_and_corrects_rule_height",
+      "begin": "2026-12-15T22:25:44+08:00",
+      "end": "2026-12-15T22:25:44+08:00",
+      "seconds": 0.187,
+      "exit": 0,
+      "log_sha256": "7bc94aaa91c81d8272bebee6cb211db3cde4c40f8ed903c9359deb754bd371f8"
+    },
+    {
+      "dir": "69",
+      "test": "test_cute_ui_assets.JournalAssetTests.test_runtime_geometry_drift_is_rejected",
+      "begin": "2026-12-15T22:25:44+08:00",
+      "end": "2026-12-15T22:25:44+08:00",
+      "seconds": 0.172,
+      "exit": 0,
+      "log_sha256": "57ebed823e3c80eff7fbf592207a6cbeaeb84b124f459b43945b0df8406b2d2e"
+    },
+    {
+      "dir": "70",
+      "test": "test_cute_ui_assets.JournalAssetTests.test_scene_registration_keeps_logical_size_and_checks_revisions",
+      "begin": "2026-12-15T22:25:44+08:00",
+      "end": "2026-12-15T22:25:44+08:00",
+      "seconds": 0.203,
+      "exit": 0,
+      "log_sha256": "9adbb4b270485b6cf8baa1c9ccffa18b38829d814107a877a2af299a5e03b6d8"
+    },
+    {
+      "dir": "71",
+      "test": "test_cute_ui_assets.JournalAssetTests.test_scene_slice_excludes_transparent_padding_from_visible_size",
+      "begin": "2026-12-15T22:25:44+08:00",
+      "end": "2026-12-15T22:25:44+08:00",
+      "seconds": 0.14,
+      "exit": 0,
+      "log_sha256": "9871b1a70abb7e590cbd23260a09903f2b5b2041b2ab19d0a1260974c2f45fd8"
+    },
+    {
+      "dir": "72",
+      "test": "test_garden_guard.GardenProfileTests.test_catalog_cannot_bless_wrong_idle",
+      "begin": "2026-12-15T22:29:00+08:00",
+      "end": "2026-12-15T22:29:06+08:00",
+      "seconds": 6.0,
+      "exit": 0,
+      "log_sha256": "0f735eb310be43b813dae3450d0148e9b3a0c4897f983e46540ef796318888df"
+    },
+    {
+      "dir": "73",
+      "test": "test_garden_guard.GardenProfileTests.test_generated_canvas_and_hash_drift",
+      "begin": "2026-12-15T22:29:06+08:00",
+      "end": "2026-12-15T22:29:12+08:00",
+      "seconds": 5.906,
+      "exit": 0,
+      "log_sha256": "79dabde03631a4eea1a09dfb6e753f113d19905b42b4350acd494d83d87ffef4"
+    },
+    {
+      "dir": "74",
+      "test": "test_garden_guard.GardenProfileTests.test_new_map_canvas_fault",
+      "begin": "2026-12-15T22:29:12+08:00",
+      "end": "2026-12-15T22:29:18+08:00",
+      "seconds": 6.297,
+      "exit": 0,
+      "log_sha256": "529050717b59b50bff5229c6b78444eaf7a10df93495e300388d17d2a31b4723"
+    },
+    {
+      "dir": "75",
+      "test": "test_garden_guard.GardenProfileTests.test_runtime_wave_drift_rejected",
+      "begin": "2026-12-15T22:29:18+08:00",
+      "end": "2026-12-15T22:29:43+08:00",
+      "seconds": 24.078,
+      "exit": 0,
+      "log_sha256": "53ab054622d91e413386f0f1cd80130ea46a2ef44e4fa7167742720b424af850"
+    },
+    {
+      "dir": "76",
+      "test": "test_garden_guard.GardenProfileTests.test_source_tampering",
+      "begin": "2026-12-15T22:29:43+08:00",
+      "end": "2026-12-15T22:29:49+08:00",
+      "seconds": 6.578,
+      "exit": 0,
+      "log_sha256": "a4e35d41a99632755edc5492bd903561a9512a0660808a1854f3fd30a0a3b502"
+    },
+    {
+      "dir": "77",
+      "test": "test_garden_guard.GardenProfileTests.test_stage_one_audit_still_checks_58_items",
+      "begin": "2026-12-15T22:29:49+08:00",
+      "end": "2026-12-15T22:29:57+08:00",
+      "seconds": 7.547,
+      "exit": 0,
+      "log_sha256": "3ee3735ddc204bebd09d9f9c207588681e6c12d606a844c59977b652afcc418d"
+    },
+    {
+      "dir": "78",
+      "test": "test_garden_guard.GardenProfileTests.test_stage_two_has_separate_full_approval",
+      "begin": "2026-12-15T22:29:57+08:00",
+      "end": "2026-12-15T22:30:04+08:00",
+      "seconds": 7.062,
+      "exit": 0,
+      "log_sha256": "7715fbaeae8c6dfcc9637f4d81f36193229cbb6f1ab141f8346e6d03c2421365"
+    },
+    {
+      "dir": "79",
+      "test": "test_garden_guard.GardenProfileTests.test_unregistered_image",
+      "begin": "2026-12-15T22:30:04+08:00",
+      "end": "2026-12-15T22:30:34+08:00",
+      "seconds": 30.5,
+      "exit": 0,
+      "log_sha256": "bcf03ae959985d0645ec99d4e4b384ae44b99cef979c991078922e74866973e0"
+    },
+    {
+      "dir": "80",
+      "test": "test_garden_guard.GardenProfileTests.test_valid_profile",
+      "begin": "2026-12-15T22:30:34+08:00",
+      "end": "2026-12-15T22:30:56+08:00",
+      "seconds": 21.829,
+      "exit": 0,
+      "log_sha256": "a60855d987ac24f306fa23afa541036b00310516f075f0a0192d8c6904012fcc"
+    },
+    {
+      "dir": "81",
+      "test": "test_garden_guard.GardenProfileTests.test_wrong_scene_alias",
+      "begin": "2026-12-15T22:30:56+08:00",
+      "end": "2026-12-15T22:31:22+08:00",
+      "seconds": 26.078,
+      "exit": 0,
+      "log_sha256": "a0f64caf4df08b4122d9f16690ab350831fdb38f62a2043b1275d17378a65a6f"
+    },
+    {
+      "dir": "82",
+      "test": "test_import_watchdog.ImportGuardTests.test_live_files_still_hit_hard_cap",
+      "begin": "2026-12-15T22:25:44+08:00",
+      "end": "2026-12-15T22:25:45+08:00",
+      "seconds": 0.329,
+      "exit": 0,
+      "log_sha256": "f2659193fe2afc3c726ba92ec1fa12e5e9dfede33abd14424e88f28330eeea0a"
+    },
+    {
+      "dir": "83",
+      "test": "test_import_watchdog.ImportGuardTests.test_live_scan_files_and_stage_change_extend_only_idle_budget",
+      "begin": "2026-12-15T22:25:45+08:00",
+      "end": "2026-12-15T22:25:45+08:00",
+      "seconds": 0.296,
+      "exit": 0,
+      "log_sha256": "27ac0f85ec8ab7bb3fcb167e1f81d296e52b85de492927fba284421fc0b6247a"
+    },
+    {
+      "dir": "84",
+      "test": "test_import_watchdog.ImportGuardTests.test_nonzero_exit_is_not_retried",
+      "begin": "2026-12-15T22:25:45+08:00",
+      "end": "2026-12-15T22:25:45+08:00",
+      "seconds": 0.266,
+      "exit": 0,
+      "log_sha256": "e57bbbd4c0ff336fbebe9a1695b321fd09c0a49783b42540e27d408532f74fa2"
+    },
+    {
+      "dir": "85",
+      "test": "test_import_watchdog.ImportGuardTests.test_reimport_file_pass_cannot_extend_absolute_deadline",
+      "begin": "2026-12-15T22:25:45+08:00",
+      "end": "2026-12-15T22:25:46+08:00",
+      "seconds": 0.281,
+      "exit": 0,
+      "log_sha256": "eae0537e863c922814a1a7707fd19891bed6e607d6c8566464bf4d2c7a8f979d"
+    },
+    {
+      "dir": "86",
+      "test": "test_import_watchdog.ImportGuardTests.test_reimport_preparation_and_file_pass_share_one_label",
+      "begin": "2026-12-15T22:25:46+08:00",
+      "end": "2026-12-15T22:25:46+08:00",
+      "seconds": 0.297,
+      "exit": 0,
+      "log_sha256": "60f522b5c3f4bdc81c8bd0bb3d6607a1393c0138dd42957296bbb12711ecf8f7"
+    },
+    {
+      "dir": "87",
+      "test": "test_import_watchdog.ImportGuardTests.test_reimport_reset_does_not_accept_replayed_or_noisy_progress",
+      "begin": "2026-12-15T22:25:46+08:00",
+      "end": "2026-12-15T22:25:46+08:00",
+      "seconds": 0.328,
+      "exit": 0,
+      "log_sha256": "3b6815419aaa798e4b14b9592e1f8834ea4fc0589fcdb283bd137da3d12d9acb"
+    },
+    {
+      "dir": "88",
+      "test": "test_import_watchdog.ImportGuardTests.test_s3_pipeline_error_codes_and_unchanged_other_stage_limits",
+      "begin": "2026-12-15T22:25:46+08:00",
+      "end": "2026-12-15T22:25:47+08:00",
+      "seconds": 0.312,
+      "exit": 0,
+      "log_sha256": "5fd2cd05372468232e051c9b6d5f88d4c1a576364847e0fd74c8ee4e06b22fa0"
+    },
+    {
+      "dir": "89",
+      "test": "test_import_watchdog.ImportGuardTests.test_stalled_and_noisy_scans_stop_once",
+      "begin": "2026-12-15T22:25:47+08:00",
+      "end": "2026-12-15T22:25:47+08:00",
+      "seconds": 0.329,
+      "exit": 0,
+      "log_sha256": "5830bc39d8223b5577548bfbad4d2395143d8239dbe964a5c3f74f664139e3ef"
+    },
+    {
+      "dir": "90",
+      "test": "test_license_registry.LicenseRegistryTests.test_commercial_staging_rejects_unresolved_file",
+      "begin": "2026-12-15T22:25:47+08:00",
+      "end": "2026-12-15T22:25:48+08:00",
+      "seconds": 1.156,
+      "exit": 0,
+      "log_sha256": "02588ab68473411086f33564907ace8801f8c73a57f0503f2d106f47e6d725d8"
+    },
+    {
+      "dir": "91",
+      "test": "test_license_registry.LicenseRegistryTests.test_every_in_pck_license_is_exported",
+      "begin": "2026-12-15T22:25:48+08:00",
+      "end": "2026-12-15T22:25:49+08:00",
+      "seconds": 0.64,
+      "exit": 0,
+      "log_sha256": "949336d426075cad0b20eb61439370cd540b7edfcf2cfc08856e4e9c1a054dd3"
+    },
+    {
+      "dir": "92",
+      "test": "test_license_registry.LicenseRegistryTests.test_export_preset_keeps_notice_filters",
+      "begin": "2026-12-15T22:25:49+08:00",
+      "end": "2026-12-15T22:25:49+08:00",
+      "seconds": 0.703,
+      "exit": 0,
+      "log_sha256": "b7b2760ab697464ea6ead7a3b75e49e072cbd2c959846746b4c4f7aad04183dc"
+    },
+    {
+      "dir": "93",
+      "test": "test_license_registry.LicenseRegistryTests.test_manifest_is_structurally_valid",
+      "begin": "2026-12-15T22:25:49+08:00",
+      "end": "2026-12-15T22:25:50+08:00",
+      "seconds": 0.594,
+      "exit": 0,
+      "log_sha256": "b956c5a6e400a1dfb59d7db6cdd860fe83adeba0126a843331ea0fbb1423c915"
+    },
+    {
+      "dir": "94",
+      "test": "test_license_registry.LicenseRegistryTests.test_notices_mention_every_cleared_component",
+      "begin": "2026-12-15T22:25:50+08:00",
+      "end": "2026-12-15T22:25:51+08:00",
+      "seconds": 0.5,
+      "exit": 0,
+      "log_sha256": "1dc572d474bdb6dd3af3fe8a3a8c07ccfac2d14e9a78cf6583c285076ad37b28"
+    },
+    {
+      "dir": "95",
+      "test": "test_license_registry.LicenseRegistryTests.test_optional_music_with_source_requires_godot_import",
+      "begin": "2026-12-15T22:25:51+08:00",
+      "end": "2026-12-15T22:25:51+08:00",
+      "seconds": 0.875,
+      "exit": 0,
+      "log_sha256": "36af0f76fe9506953426a1f2a987f5c228cefa683f9aad305d9d2dadcd3387cd"
+    },
+    {
+      "dir": "96",
+      "test": "test_license_registry.LicenseRegistryTests.test_pinhead_archived_and_pck_copies_match",
+      "begin": "2026-12-15T22:25:51+08:00",
+      "end": "2026-12-15T22:25:52+08:00",
+      "seconds": 0.781,
+      "exit": 0,
+      "log_sha256": "7755f08ed78a5acdcbdb19a7531f5c74fe1012c645290d1c9f7f7dd414a4ede3"
+    },
+    {
+      "dir": "97",
+      "test": "test_license_registry.LicenseRegistryTests.test_strict_staging_allows_cleared_manifest",
+      "begin": "2026-12-15T22:25:52+08:00",
+      "end": "2026-12-15T22:25:54+08:00",
+      "seconds": 1.375,
+      "exit": 0,
+      "log_sha256": "f284e62a15e8fbbb7bf3c7915d3a7efe232c3a781e20e84c083c3caf7b89565e"
+    },
+    {
+      "dir": "98",
+      "test": "test_reviewed_s7_content.ContentReceipts.test_both_checkout_styles_and_exact_ancestor",
+      "begin": "2026-12-15T22:25:54+08:00",
+      "end": "2026-12-15T22:25:54+08:00",
+      "seconds": 0.172,
+      "exit": 0,
+      "log_sha256": "df15c40de23c4ca96e85e55c7aa850299d6dc3636a85433f51fba1ee64d7b47b"
+    },
+    {
+      "dir": "99",
+      "test": "test_reviewed_s7_content.ContentReceipts.test_escort_source_and_runtime_tampering",
+      "begin": "2026-12-15T22:25:54+08:00",
+      "end": "2026-12-15T22:25:54+08:00",
+      "seconds": 0.265,
+      "exit": 0,
+      "log_sha256": "1c651072ae7dd57582ca6980e30181e03780c57bab591dc01910b00fb02d9b7c"
+    },
+    {
+      "dir": "100",
+      "test": "test_reviewed_s7_content.ContentReceipts.test_extra_gameplay_change_or_reverted_block",
+      "begin": "2026-12-15T22:25:54+08:00",
+      "end": "2026-12-15T22:25:54+08:00",
+      "seconds": 0.281,
+      "exit": 0,
+      "log_sha256": "e1e20b4983844959cacad8bba3f22f03131ed1e3d1adf6e0f78283f631608371"
+    },
+    {
+      "dir": "101",
+      "test": "test_reviewed_s7_content.ContentReceipts.test_unrelated_frozen_file_stays_byte_exact",
+      "begin": "2026-12-15T22:25:54+08:00",
+      "end": "2026-12-15T22:25:55+08:00",
+      "seconds": 0.297,
+      "exit": 0,
+      "log_sha256": "689a6f8be84fe0e9d61b227d5eb0f240cd33a62946b30731738e561dc87133f6"
+    },
+    {
+      "dir": "102",
+      "test": "test_s3_assets.S3ProfileTests.test_complete_profile",
+      "begin": "2026-12-15T22:31:22+08:00",
+      "end": "2026-12-15T22:31:29+08:00",
+      "seconds": 6.672,
+      "exit": 0,
+      "log_sha256": "555515c2b3ea6af4783141187d142db327abda969edf659acd89c91b171514c0"
+    },
+    {
+      "dir": "103",
+      "test": "test_s3_assets.S3ProfileTests.test_new_image_tampering",
+      "begin": "2026-12-15T22:31:29+08:00",
+      "end": "2026-12-15T22:31:36+08:00",
+      "seconds": 6.75,
+      "exit": 0,
+      "log_sha256": "6c132723ea4502a0a3d3cee9c45041e41a89662f1d4c70d0bb39e1ccab02af04"
+    },
+    {
+      "dir": "104",
+      "test": "test_s3_assets.S3ProfileTests.test_provenance_cannot_refresh_itself",
+      "begin": "2026-12-15T22:31:36+08:00",
+      "end": "2026-12-15T22:31:42+08:00",
+      "seconds": 6.375,
+      "exit": 0,
+      "log_sha256": "55d5afaf0752158c764ad6b3f568d4ec338720bd869e8fb7a3f9172474e8541b"
+    },
+    {
+      "dir": "105",
+      "test": "test_s3_assets.S3ProfileTests.test_s2_policy_is_still_frozen",
+      "begin": "2026-12-15T22:31:42+08:00",
+      "end": "2026-12-15T22:31:49+08:00",
+      "seconds": 7.265,
+      "exit": 0,
+      "log_sha256": "60434cc090317e44a1547c7951b89f8277e57bc73fd26f58d8e2e8ecaaa344a1"
+    },
+    {
+      "dir": "106",
+      "test": "test_s3_assets.S3ProfileTests.test_s2_runtime_is_still_frozen",
+      "begin": "2026-12-15T22:31:49+08:00",
+      "end": "2026-12-15T22:31:56+08:00",
+      "seconds": 6.688,
+      "exit": 0,
+      "log_sha256": "f19e96672973de2733e2a87a2f2c462bb73d309c65ca5b3ad34e68ac9789c91f"
+    },
+    {
+      "dir": "107",
+      "test": "test_s3_assets.S3ProfileTests.test_undocumented_png",
+      "begin": "2026-12-15T22:31:56+08:00",
+      "end": "2026-12-15T22:32:25+08:00",
+      "seconds": 29.469,
+      "exit": 0,
+      "log_sha256": "db535104ccd7546c85f3be7f40b657680ec7ec01bc8cd8eb5572090ab6297d79"
+    },
+    {
+      "dir": "108",
+      "test": "test_s3_assets.S3ProfileTests.test_wrong_actor_binding",
+      "begin": "2026-12-15T22:32:25+08:00",
+      "end": "2026-12-15T22:32:47+08:00",
+      "seconds": 21.859,
+      "exit": 0,
+      "log_sha256": "05287af2e73af7fa6dea5df98acc688efa16f866f681207a761d23a25cac9428"
+    },
+    {
+      "dir": "109",
+      "test": "test_s5_balance_data.BalanceDataTests.test_authored_stagger_cannot_be_replaced_with_simultaneous",
+      "begin": "2026-12-15T22:25:55+08:00",
+      "end": "2026-12-15T22:25:55+08:00",
+      "seconds": 0.562,
+      "exit": 0,
+      "log_sha256": "9686730f98c7cc8a6af0b852c6bf561734992608ed8d0c5e97a8b6b466ee02c3"
+    },
+    {
+      "dir": "110",
+      "test": "test_s5_balance_data.BalanceDataTests.test_enemy_resistance_drift_rejected",
+      "begin": "2026-12-15T22:25:55+08:00",
+      "end": "2026-12-15T22:25:56+08:00",
+      "seconds": 0.485,
+      "exit": 0,
+      "log_sha256": "384c18562ab1770d69f6d01c2fe009dc9b04ca37ff7716d1c4cf82782a8f3ddf"
+    },
+    {
+      "dir": "111",
+      "test": "test_s5_balance_data.BalanceDataTests.test_guardian_stat_drift_rejected",
+      "begin": "2026-12-15T22:25:56+08:00",
+      "end": "2026-12-15T22:25:56+08:00",
+      "seconds": 0.578,
+      "exit": 0,
+      "log_sha256": "511541913abae13619c54eea7b4ba6441b5afefdac61102cb6c4b928a5241853"
+    },
+    {
+      "dir": "112",
+      "test": "test_s5_balance_data.BalanceDataTests.test_reviewed_runtime_passes",
+      "begin": "2026-12-15T22:25:56+08:00",
+      "end": "2026-12-15T22:25:57+08:00",
+      "seconds": 0.484,
+      "exit": 0,
+      "log_sha256": "0b7efb7e92171c36b9588019735c96bb25a529e0428730352bed147457ea9291"
+    },
+    {
+      "dir": "113",
+      "test": "test_s5_balance_data.BalanceDataTests.test_unknown_revision_rejected",
+      "begin": "2026-12-15T22:25:57+08:00",
+      "end": "2026-12-15T22:25:57+08:00",
+      "seconds": 0.375,
+      "exit": 0,
+      "log_sha256": "12bde0a2414b2567ae20b7a4c98d49d19a433ad2bd1eda49a42648554c252108"
+    },
+    {
+      "dir": "114",
+      "test": "test_s5_balance_data.BalanceDataTests.test_unmapped_talent_rejected",
+      "begin": "2026-12-15T22:25:57+08:00",
+      "end": "2026-12-15T22:25:57+08:00",
+      "seconds": 0.296,
+      "exit": 0,
+      "log_sha256": "aac32273be41a3528b9fdc50db3ce21311fbede08b146f03607e58d4e6f7cbfb"
+    },
+    {
+      "dir": "115",
+      "test": "test_s5_runtime_runner.RuntimeReportPathTests.test_busy_desktop_prevents_launch",
+      "begin": "2026-12-15T22:25:57+08:00",
+      "end": "2026-12-15T22:25:58+08:00",
+      "seconds": 0.282,
+      "exit": 0,
+      "log_sha256": "8e50822aec7c83ba4526da6df4b2c8d3e4604ada54eff1d3cea3fcc8ee0aaa58"
+    },
+    {
+      "dir": "116",
+      "test": "test_s5_runtime_runner.RuntimeReportPathTests.test_fresh_profiles_and_positional_arguments",
+      "begin": "2026-12-15T22:25:58+08:00",
+      "end": "2026-12-15T22:25:58+08:00",
+      "seconds": 0.391,
+      "exit": 0,
+      "log_sha256": "801aafde507f66dab2ada09d9dbf85984d7ef14d16fdf8d55e4b0ed610b5e6bb"
+    },
+    {
+      "dir": "117",
+      "test": "test_s5_runtime_runner.RuntimeReportPathTests.test_long_run_rejected_before_launch",
+      "begin": "2026-12-15T22:25:58+08:00",
+      "end": "2026-12-15T22:25:58+08:00",
+      "seconds": 0.281,
+      "exit": 0,
+      "log_sha256": "2668b47f84df9aab905919110cc468f76f6ced32afc10170620eb4cd4f6f01fd"
+    },
+    {
+      "dir": "118",
+      "test": "test_s5_runtime_runner.RuntimeReportPathTests.test_memory_pressure_kills_and_waits_without_retry",
+      "begin": "2026-12-15T22:25:58+08:00",
+      "end": "2026-12-15T22:25:59+08:00",
+      "seconds": 0.344,
+      "exit": 0,
+      "log_sha256": "0b828db660317a8a9b1aa257ad6fab136824a95d2a1e66adc6504252d8713828"
+    },
+    {
+      "dir": "119",
+      "test": "test_s5_runtime_runner.RuntimeReportPathTests.test_project_guidance_fits_and_keeps_required_sections",
+      "begin": "2026-12-15T22:25:59+08:00",
+      "end": "2026-12-15T22:25:59+08:00",
+      "seconds": 0.266,
+      "exit": 0,
+      "log_sha256": "3aa7b91da2ad286bb9ddeeb04de8186760168cfe70a63e228c82694fd8bc9d85"
+    },
+    {
+      "dir": "120",
+      "test": "test_s5_runtime_runner.RuntimeReportPathTests.test_relative_report_is_absolute_in_engine_arguments",
+      "begin": "2026-12-15T22:25:59+08:00",
+      "end": "2026-12-15T22:25:59+08:00",
+      "seconds": 0.296,
+      "exit": 0,
+      "log_sha256": "1771e021f14266cec77a772630dcc0e589aef19ac26e156850971f390a199af3"
+    },
+    {
+      "dir": "121",
+      "test": "test_s5_runtime_runner.RuntimeReportPathTests.test_suite_resolves_report_before_constructing_child_commands",
+      "begin": "2026-12-15T22:25:59+08:00",
+      "end": "2026-12-15T22:26:00+08:00",
+      "seconds": 0.297,
+      "exit": 0,
+      "log_sha256": "552898cd65205acee22e32cfdc63e61107bf456d5e0e492359f5cbb53c383652"
+    },
+    {
+      "dir": "122",
+      "test": "test_s5_runtime_runner.RuntimeReportPathTests.test_timeout_keeps_log_and_waits",
+      "begin": "2026-12-15T22:26:00+08:00",
+      "end": "2026-12-15T22:26:00+08:00",
+      "seconds": 0.265,
+      "exit": 0,
+      "log_sha256": "73d648b5e4cb914f00a0e75c5992c8677221bacfe9ef4486394a6c0828b79fe1"
+    },
+    {
+      "dir": "123",
+      "test": "test_s5_sky_notices.RadishSkyNoticeTests.test_release_staging_preserves_notice_bytes",
+      "begin": "2026-12-15T22:26:00+08:00",
+      "end": "2026-12-15T22:26:00+08:00",
+      "seconds": 0.11,
+      "exit": 0,
+      "log_sha256": "fa9b087017c0374d841e35c776b4bad987134b2590390e4f84e46e10c16457c7"
+    },
+    {
+      "dir": "124",
+      "test": "test_s5_sky_notices.RadishSkyNoticeTests.test_windows_export_manifest_includes_notice",
+      "begin": "2026-12-15T22:26:00+08:00",
+      "end": "2026-12-15T22:26:00+08:00",
+      "seconds": 0.125,
+      "exit": 0,
+      "log_sha256": "b523a6db1e1fa8a83028baf72bb2f7a1d25a636a8c1f81edd3e5fa42e575577e"
+    }
+  ],
+  "pending": [],
+  "warnings": [],
+  "evidence": {
+    "timing.py": "047b87c8540741c25c55b5cd86bc874af229d018c777152531071370904cd97d",
+    "timing.gd": "5d142b10d0c564ca947e959073429820abd3bd9f0c3eef5b49676e4c7ed4a7df",
+    "final_cold.py": "cd195240a4fc832a549e18460cf7adb290858cf1a32c37cc5319051f38330d12",
+    "hash-final-game.json": "7bec7dcdf1408552c2df843bcfc999a7b612f5cbdad377d59ca240d7b5ca3535",
+    "complete.py": "dc847c268d161d60a8c17d0372f1c863b171ae57bfaa9a4a8b81c34a443c4ac0",
+    "plan123.json": "4bbaa305ad6ba3bbd34527b024b9421a9ff5620bb29eebb71f4c404fb6bb67d8"
+  },
+  "candidate_path_smoke": {
+    "date": "2026-12-15T22:37:23+08:00",
+    "same_candidate_hashes": true,
+    "verified_file_count": 21,
+    "app_exe_sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+    "pck_sha256": "ad89e34a16e02d072b567a95dc3ad45cd42fd3d2101c00c1e7ebcbe7920ac649",
+    "fixture_sha256": "7efb7efca6c0abf06aafcac33b13de0d21ab2216f18f0f4e8e5d255ab0090a2b",
+    "path": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\stage45-22000-2216\\candidate-dir-隔离 含空格 & 复测",
+    "scope": "Windows 11 build 22000 local dev host, not clean dual Windows, no system ACL or real user save access",
+    "cases": [
+      {
+        "start": "2026-12-15T22:35:10+08:00",
+        "before": "clear",
+        "input_sha256": null,
+        "actual_cmd": [
+          "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\stage45-22000-2216\\candidate-dir-隔离 含空格 & 复测\\GardenGuard.exe",
+          "--log-file",
+          "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\stage45-22000-2216\\candidate-path-smoke\\fresh\\godot.log",
+          "--",
+          "--test-user",
+          "--smoke-test"
+        ],
+        "exit": 0,
+        "end": "2026-12-15T22:35:23+08:00",
+        "seconds": 11.516,
+        "after": "clear",
+        "errors": [],
+        "notes": [],
+        "log_sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+        "save_sha256": "4536c87fa7186aaa6d79266dea9e3fdc11d7d370d7481ea4a1470220bc3d4e67",
+        "schema": 5,
+        "save_sequence": 1,
+        "ruleset": "S5",
+        "gold": null,
+        "verified": true
+      },
+      {
+        "start": "2026-12-15T22:35:25+08:00",
+        "before": "clear",
+        "input_sha256": "4536c87fa7186aaa6d79266dea9e3fdc11d7d370d7481ea4a1470220bc3d4e67",
+        "actual_cmd": [
+          "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\stage45-22000-2216\\candidate-dir-隔离 含空格 & 复测\\GardenGuard.exe",
+          "--log-file",
+          "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\stage45-22000-2216\\candidate-path-smoke\\reopen\\godot.log",
+          "--",
+          "--test-user",
+          "--smoke-test"
+        ],
+        "exit": 0,
+        "end": "2026-12-15T22:35:34+08:00",
+        "seconds": 7.859,
+        "after": "clear",
+        "errors": [],
+        "notes": [],
+        "log_sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+        "save_sha256": "d3cad5ed79952078d37daa953bda8b76a9dbb4258079624f53df4e1fef08de2d",
+        "schema": 5,
+        "save_sequence": 2,
+        "ruleset": "S5",
+        "gold": null,
+        "verified": true
+      },
+      {
+        "start": "2026-12-15T22:35:35+08:00",
+        "before": "clear",
+        "input_sha256": "7efb7efca6c0abf06aafcac33b13de0d21ab2216f18f0f4e8e5d255ab0090a2b",
+        "actual_cmd": [
+          "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\stage45-22000-2216\\candidate-dir-隔离 含空格 & 复测\\GardenGuard.exe",
+          "--log-file",
+          "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\stage45-22000-2216\\candidate-path-smoke\\migration\\godot.log",
+          "--",
+          "--test-user",
+          "--smoke-test"
+        ],
+        "exit": 0,
+        "end": "2026-12-15T22:35:44+08:00",
+        "seconds": 7.0,
+        "after": "clear",
+        "errors": [],
+        "notes": [],
+        "log_sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+        "verified_policy": true,
+        "migration_original_sha256": "7efb7efca6c0abf06aafcac33b13de0d21ab2216f18f0f4e8e5d255ab0090a2b",
+        "save_sha256": "2392dd5ce2a3ae699e549ee648aa285f014a6b8e6a8df093b8cc19e813ab835a",
+        "schema": 5,
+        "save_sequence": 2,
+        "ruleset": "S4",
+        "preserved_profile_fields": 17,
+        "preserved_camp_fields": 31,
+        "expected_default_crops": [
+          "carrot",
+          "tomato",
+          "pumpkin"
+        ],
+        "expected_materials": {
+          "carrot": 0,
+          "tomato": 0,
+          "pumpkin": 0
+        },
+        "expected_friendship": {
+          "claude": 0,
+          "deepseek": 0
+        },
+        "historical_assertion": "tools/package_s5.py legacy exact crops/materials comparison rejects documented additive defaults; old package script unchanged and not used to export"
+      }
+    ]
+  }
+}

@@ -45,13 +45,29 @@ func run() -> void:
 	var arcade_bus := AudioServer.get_bus_index(app.audio.ARCADE_BUS)
 	var output_bus := AudioServer.get_bus_index(app.audio.OUTPUT_BUS)
 	check(slider_is(main, .65, true) and bus_has_gain(window_bus, .65), "Main starts at its saved gain")
-	var main_bgm: AudioStreamPlayer = app.audio.main_story_music if app.audio.main_story_music != null else app.audio.garden
+	var main_bgm: AudioStreamPlayer = app.audio.garden
+	if ResourceLoader.exists(app.audio.PREPARATION_MUSIC):
+		check(main_bgm.stream.resource_path == app.audio.PREPARATION_MUSIC and main_bgm.stream.loop
+			and absf(main_bgm.stream.get_length() - 89.0) < 1.0, "Margaret loops during main preparation")
+		app.audio.current = "battle"
+		app.audio._process(1.0)
+		var combat: AudioStreamPlayer = app.audio.main_story_music if app.audio.main_story_music != null else app.audio.battle
+		check(main_bgm.volume_db < -79 and combat.volume_db > -20, "Combat replaces Margaret")
+		app.audio.current = "garden"
+	elif app.audio.main_story_music != null:
+		main_bgm = app.audio.main_story_music
 	app.audio._process(1.0)
 	check(main_bgm.bus == app.audio.WINDOW_BUS and main_bgm.volume_db > -20.0 and app.audio.main_story_active,
 		"Main BGM fades in on the window bus")
 	main_bgm.play()
 	app.close_modal()
+	app.open_arcade_hub()
+	var greeting: AudioStreamPlayer = app.arcade_hub.arrival
+	check(greeting.playing and greeting.bus == app.audio.WINDOW_BUS
+		and greeting.stream.loop_mode == AudioStreamWAV.LOOP_DISABLED
+		and is_equal_approx(greeting.stream.get_length(), 1.30), "Lobby greeting plays once on the window bus")
 	app.start_arcade_game("play_sky")
+	check(not greeting.playing, "Cabinet entry stops the lobby greeting immediately")
 	check(app.audio.arcade_active and not app.audio.main_story_active and window_music_silenced(app.audio),
 		"Entering play_sky immediately stops main BGM and keeps window BGM off the arcade bus")
 	await process_frame
@@ -64,6 +80,11 @@ func run() -> void:
 	check(not app.audio.arcade_active and app.audio.main_story_active
 		and main_bgm.bus == app.audio.WINDOW_BUS and main_bgm.volume_db > -20.0,
 		"Exiting play_sky restores main BGM on the window bus")
+	check(not greeting.playing and app.arcade_hub.visible, "Returning to the lobby does not replay the greeting")
+	app.close_arcade_hub()
+	app.open_arcade_hub()
+	check(not greeting.playing, "Reopening the lobby immediately is quiet")
+	app.close_arcade_hub()
 	app.open_settings()
 	main = app.find_child("VolumeSlider", true, false) as HSlider
 	global_mute = app.find_child("Setting_global_mute", true, false) as CheckBox
@@ -92,6 +113,20 @@ func run() -> void:
 	await process_frame
 
 	app.switch_mode("garden")
+	var garden_stream: AudioStream = app.audio.garden.stream
+	if ResourceLoader.exists(app.audio.GARDEN_MUSIC):
+		check(garden_stream is AudioStreamMP3 and garden_stream.resource_path == app.audio.GARDEN_MUSIC
+			and not garden_stream.loop and absf(garden_stream.get_length() - 254.1) < 1.0,
+			"Garden starts with the complete OpenTracks 24135 import")
+	elif not ResourceLoader.exists(app.audio.GARDEN_AFTERNOON):
+		check(garden_stream == app.audio.default_garden_loop, "Source-only checkout uses the original garden loop")
+	if ResourceLoader.exists(app.audio.GARDEN_AFTERNOON):
+		app.audio.garden.finished.emit()
+		var afternoon: AudioStream = app.audio.garden.stream
+		check(afternoon.resource_path == app.audio.GARDEN_AFTERNOON and not afternoon.loop
+			and absf(afternoon.get_length() - 172.0) < 1.0, "Next garden track is Dappled Afternoon")
+		app.audio.garden.finished.emit()
+		check(app.audio.garden.stream == garden_stream, "Garden playlist wraps to its first track")
 	app.open_manage_center("settings")
 	var garden := app.manage_window.find_child("ManageVolume", true, false) as HSlider
 	var garden_mute := app.manage_window.find_child("Setting_camp_mute", true, false) as CheckBox
@@ -114,8 +149,10 @@ func run() -> void:
 	app.audio._process(1.0)
 	check(not app.audio.arcade_active and app.audio.garden.bus == app.audio.WINDOW_BUS and app.audio.garden.volume_db > -20.0,
 		"Exiting an arcade restores garden BGM on the window bus")
+	check(app.audio.garden.stream == garden_stream, "Arcade exit retains the loaded garden track")
 
 	app.switch_mode("pet")
+	check(app.audio.garden.stream == app.audio.default_garden_loop, "Pet never inherits the courtyard MP3")
 	app.s4_menu.pet_menu_ui().settings()
 	var pet := app.companion_menu.find_child("PetVolumeSlider", true, false) as HSlider
 	check(slider_is(pet, 0.0, false), "Pet keeps its mute after the garden is unmuted")

@@ -64,3 +64,38 @@ static func choose(run, current: Vector2) -> Vector2:
 				best = destination
 				best_score = score
 	return best
+
+# 稳健对照驾驶。以预计运动轨迹避开将要交叉的子弹和扫描边界，
+# 不是免伤；仅提供与真人相同的指针座标。保留 choose 给历史轨迹。
+static func careful(run, current: Vector2) -> Vector2:
+	var wanted := choose(run, current)
+	if run.phase not in ["waves", "boss", "entry"]: return wanted
+	var p: Vector2 = run.player
+	var y := wanted.y
+	var samples := [wanted, Vector2(p.x,y), Vector2(p.x,466), Vector2(wanted.x,463),
+		Vector2(p.x,y - 26), Vector2(wanted.x,y - 32)]
+	for dx in [-112.0,-70.0,-38.0,-18.0,18.0,38.0,70.0,112.0]:
+		samples.append(Vector2(clampf(p.x + dx, 39, 361), y))
+	var hazards: Array = run.hostile.live.filter(func(b): return b.p.y > 345 and b.p.y < 570)
+	var best := wanted
+	var score := INF
+	for requested in samples:
+		var goal := Vector2(clampf(requested.x, 39, 361), clampf(requested.y, 414, 522))
+		var price := goal.distance_to(wanted) * .30 + goal.distance_to(p) * .14
+		for horizon in [.035,.080,.14,.26,.41]:
+			var at := p.move_toward(goal, horizon * Battle.Tuning.POINTER_SPEED)
+			for shot in hazards:
+				var dist := at.distance_squared_to(shot.p + shot.v * horizon)
+				if dist < 22.0 * 22.0: price += (484.0 - dist) * (.31 if horizon < .15 else .14)
+			for laser in run.lasers:
+				if laser.age + horizon < laser.warmup or laser.age + horizon > laser.warmup + .34 or at.y < laser.top: continue
+				var lx := clampf(float(laser.x) + float(laser.drift) * horizon, 30.0, 370.0)
+				if absf(at.x - lx) < float(laser.width) * .5 + 11.0: price += 320
+			for enemy in run.enemies.live:
+				if not enemy.armed or enemy.p.y < 354: continue
+				var reach := float(enemy.radius) * .65 + 20
+				if at.distance_squared_to(enemy.p + Vector2(0, enemy.speed * horizon)) < reach * reach: price += 48
+		if price < score:
+			score = price
+			best = goal
+	return best

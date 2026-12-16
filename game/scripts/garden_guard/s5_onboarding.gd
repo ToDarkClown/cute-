@@ -1,0 +1,217 @@
+extends RefCounted
+## Observable facts only. No calls to place(), use_tool(), settle() or the disk.
+const FIRST := "G001"
+const LATER := {
+	"longneck":"长颈打得远，看看它能照顾哪条路。",
+	"fog":"雾团能减速，让跑得快的多挨几下。",
+	"mushroom":"小怪挤在一起？蘑菇投手能打到一片。",
+	"deepseek":"鸡太美能把敌人往回推，给前排喘口气。",
+	"claude":"萝卜猫能在路上布下纸封，看看它的射程。",
+	"bell":"铃铛团子能帮身边的伙伴打得更快。"
+}
+
+const KEYS := [
+	"new","M04","whistle_focus","radish_aid","harvest","leafy","heal","lanes","thrower","bigmouth",
+	"longneck","fog","mushroom","deepseek","claude","bell","growth","arcade","garden.sow","garden.pick","garden.pet",
+	"S01","S02","S03","S04","S05","sky.done","skip.main","skip.garden","skip.sky","skip.growth","skip.arcade"
+]
+
+static func resume(values: Variant) -> Dictionary:
+	# Do not reinterpret or overwrite ambiguous legacy/future arrays.
+	var restored := {}
+	if not values is Array or values.size()>KEYS.size() or "guide1.new" not in values: return {}
+	for id in values:
+		if not id is String or not id.begins_with("guide1."): return {}
+		var key: String = id.trim_prefix("guide1.")
+		if not key in KEYS or restored.has(key): return {}
+		restored[key] = true
+	return restored
+
+static func valid_list(raw: Variant) -> bool:
+	if not raw is Array or raw.size()>64: return false
+	var owned := false
+	for id in raw:
+		if not id is String or id.length()>64: return false
+		if id.begins_with("guide1."): owned=true
+	# Earlier versions never wrote steps. Leave unknown arrays intact and quiet.
+	return not owned or not resume(raw).is_empty()
+
+static func hint(id: String, target: String, copy: String, index := -1, extra := "") -> Dictionary:
+	return {"id":id,"target":target,"copy":copy,"index":index,"extra":extra}
+
+# First contact between this actual range circle and a lane, in travel pixels.
+static func contact(path: Array, point: Vector2, radius: float) -> float:
+	var walked := 0.0
+	for i in range(1, path.size()):
+		var a := Vector2(path[i-1][0],path[i-1][1])
+		var b := Vector2(path[i][0],path[i][1])
+		var length := a.distance_to(b)
+		if length <= 0.0: continue
+		var axis := a.direction_to(b)
+		var along := (point-a).dot(axis)
+		var half_sq := radius * radius - pow((point-a).cross(axis), 2)
+		if half_sq >= 0:
+			var half := sqrt(half_sq)
+			if along + half >= 0 and along - half <= length:
+				return walked + maxf(0, along-half)
+		walked += length
+	return INF
+
+static func lanes(m: RefCounted) -> Array:
+	var result := []
+	for spawn in m.wave_queue():
+		if spawn.lane not in result: result.append(spawn.lane)
+	return result
+
+static func recommend(m: RefCounted, actor: String, incoming: Array) -> Dictionary:
+	var best := -1
+	var covered := 0
+	var earliest := INF
+	var error := ""
+	var legal := false
+	var map: Dictionary = m.map_data()
+	for pad in map.pads.size():
+		var reason: String = m.placement_error(actor, pad)
+		if not reason.is_empty():
+			if error.is_empty() or reason != "部署位置已占用": error = reason
+			continue
+		legal = true
+		var radius: float = m.guardian_stats({"actor":actor,"pad":pad}).radius
+		var hits := 0
+		var at := INF
+		for lane in incoming:
+			var first := contact(map.paths[lane], m.pad_position(pad), radius)
+			if is_finite(first):
+				hits += 1
+				at = minf(at, first)
+		if hits > covered or (hits == covered and at < earliest):
+			covered = hits
+			earliest = at
+			best = pad
+
+	return {"pad":best, "error":"" if legal else error}
+
+static func uncovered(m: RefCounted, incoming: Array) -> int:
+	var paths: Array = m.map_data().paths
+	for lane in incoming:
+		var covered := false
+		for g in m.state.battle.guardians:
+			if g.hp <= 0: continue
+			var d: Dictionary = m.guardian_stats(g)
+			if d.damage > 0 and is_finite(contact(paths[lane],m.pad_position(g.pad),d.radius)):
+				covered = true
+				break
+		if not covered: return lane
+	return -1
+
+static func harvest(m: RefCounted) -> Dictionary:
+	for i in m.state.battle.plots.size():
+		if m.mature(i): return hint("harvest","plot","菜熟了！点这里收粮，再安排守卫。",i)
+	return {}
+
+static func first_prep(m: RefCounted, selected: String) -> Dictionary:
+	var b: Dictionary = m.state.battle
+	if not selected.is_empty():
+		if m.stats(selected).damage <= 0:
+			if m.can_start(): return {}
+			return hint("healer_first", "bigmouth", "医师能治伤，还得有位能打的伙伴。") if deployable(m, "bigmouth") else shortage(m,"bigmouth")
+		var pick := recommend(m,selected,lanes(m))
+		if pick.pad >= 0:
+			return hint("M02","pad","放到路旁的草垫上，能早些拦住它们。",pick.pad,"其他空草垫也行，右键可以取消。")
+		if not pick.error.is_empty(): return shortage(m,selected)
+		return hint("M02","board","选一块空草垫，看看圆圈能否够到路。")
+	if not m.can_start():
+		if not deployable(m, "bigmouth"): return shortage(m, "bigmouth")
+		return hint("M01","bigmouth","先选大嘴，它会自动攻击。",-1,"点右边的守卫，再点路旁的草垫。")
+	if b.wave == 0: return hint("M03","start","准备好啦，点这里开始守护！",-1,"也可以按空格开波。")
+	if b.wave == 1: return hint("M05","start","看看下一波的来路，准备好就继续。")
+	return {}
+
+static func deployable(m: RefCounted, actor: String) -> bool:
+	if not m.can_recruit(actor): return false
+	for p in m.map_data().pads.size():
+		if m.placement_error(actor,p).is_empty(): return true
+	return false
+
+static func shortage(m: RefCounted, actor: String) -> Dictionary:
+	var ready := harvest(m)
+	if not ready.is_empty(): return ready
+	var error: String = m.placement_error(actor,0)
+	for p in m.map_data().pads.size():
+		if error != "部署位置已占用": break
+		error = m.placement_error(actor,p)
+	if error.is_empty(): return {}
+	return hint("shortage","board",error if m.state.battle.guardians.is_empty() else error+"。可右键移除守卫。")
+
+static func prep(m: RefCounted, selected: String, done: Callable) -> Dictionary:
+	var b: Dictionary = m.state.battle
+	if b.level in m.state.profile.cleared: return {}
+	if b.level == FIRST:
+		var first := first_prep(m,selected)
+		if not first.is_empty(): return first
+	if not selected.is_empty(): return {}
+	if b.level == "G002" and not done.call("lanes"):
+		var active := lanes(m)
+		if active.size() == 2:
+			var open := uncovered(m,active)
+			if open >= 0: return hint("lanes","entry","这次有两条来路，看看哪边还没人守。",open)
+	if b.level == "G006" and b.wave == 1 and not done.call("thrower"):
+		for spawn in m.wave_queue():
+			if spawn.enemy == "shell_thrower":
+				var can_focus: bool = "whistle_focus" in b.tools and m.tool_open("whistle_focus") and b.food >= m.ACTIVE_SKILL_FOOD_COST and b.commands_left > 0
+				return hint("thrower","entry","投手会打后排，开波后试试哨声集火。" if can_focus else "投手会打后排，留心这一路。",spawn.lane)
+	if not done.call("heal") and b.guardians.any(func(g):return g.hp>0 and g.hp<m.guardian_stats(g).hp) and deployable(m,"healer") and not b.guardians.any(func(g):return g.actor=="healer" and g.hp>0):
+		return hint("heal","healer","有伙伴受伤了，看看医师能照顾到哪儿。")
+	if b.level=="G006" and b.wave==0 and not done.call("longneck") and deployable(m,"longneck"):
+		return hint("longneck","longneck",LATER.longneck)
+	if not done.call("harvest") and m.battle_crop_open("leafy"):
+		var crop := harvest(m)
+		if not crop.is_empty(): return crop
+	if not done.call("leafy") and m.battle_crop_open("leafy"):
+		for i in b.plots.size():
+			if b.plots[i] < 0:
+				return hint("leafy","plot","叶菜长得快。右键空田能换种子。",i)
+	# A newly opened partner takes precedence over earlier, untried alternatives.
+	var actors := LATER.keys()
+	var gates: Dictionary = m.campaign.progression.recruit_after
+	actors.sort_custom(func(a,c):return gates.get(a,"") > gates.get(c,""))
+	for actor in actors:
+		if done.call(actor) or not m.can_recruit(actor) or m.campaign.progression.recruit_after.get(actor) not in m.state.profile.cleared: continue
+		if b.guardians.any(func(g):return g.actor==actor and g.hp>0): continue
+		if actor == "fog" and not m.wave_queue().any(func(e):return not e.get("boss",false) and m.definition(e.enemy,false).get("speed",0)>0): continue
+		if actor == "bell" and not m.can_start(): continue
+		if not deployable(m,actor): continue
+		var text: String = LATER[actor]
+		if actor == "bell" and b.form=="bell_calm": text = "铃铛团子能给身边的伙伴补上护盾。"
+		if actor == "deepseek" and b.form=="deepseek_pool": text = "鸡太美能留下球印，减慢路过的敌人。"
+		return hint(actor,actor,text)
+	return {}
+
+static func skill(m: RefCounted, done: Callable) -> Dictionary:
+	var b: Dictionary = m.state.battle
+	if b.level in m.state.profile.cleared or b.commands_left <= 0 or b.food < m.ACTIVE_SKILL_FOOD_COST: return {}
+	for id in ["whistle_focus","radish_aid"]:
+		if done.call(id) or not id in b.tools or not m.tool_open(id): continue
+		var target: Dictionary = m.quick_tool_target(id,Vector2.INF)
+		if target.is_empty() or m.tool_preview(id,target.point,target.id).is_empty(): continue
+		var message := "点哨声，让伙伴先集火前面的敌人。" if id=="whistle_focus" else "有人受伤了，点急救能补回生命。"
+		if id=="whistle_focus" and b.level=="G006" and b.wave == 1 and b.enemies.any(func(e):return e.actor=="shell_thrower" and m.targetable(e)):
+			message="鼠标指着投手按%s，试试集火！" % ("Q" if b.tools.find(id)==0 else "W")
+		return hint(id,"tool",message,b.tools.find(id))
+	return {}
+
+static func garden(m: RefCounted, done: Callable) -> Dictionary:
+	var camp: Dictionary = m.state.camp
+	var plots: Array = m.camp_goals.production_plots()
+	var empty := -1
+	for i in range(plots.size()+1):
+		var bed: Dictionary = camp if i==0 else plots[i-1]
+		var growing: bool = bed.crop if i==0 else not bed.crop_id.is_empty()
+		if growing and bed.remaining<=0 and not done.call("garden.pick"):
+			return hint("garden.pick","element","菜熟了，点这里收获。",i)
+		if not growing and empty<0: empty=i
+	if empty>=0 and not done.call("garden.sow") and not m.state.profile.crops.is_empty():
+		return hint("garden.sow","element","点空田播种，右键可换种。",empty)
+	if done.call("garden.pick") and not done.call("garden.pet") and not camp.sleep:
+		return hint("garden.pet","element","摸摸旁边的小伙伴吧。")
+	return {}

@@ -112,7 +112,7 @@ func check_voice_gate() -> void:
 	check(narrator.line("bonus_trigger") == "幸运派奖", "the muted notice keeps its text for documentation")
 	check(narrator.path("bonus_trigger").ends_with("bonus_trigger.wav"),
 		"the muted notice keeps a documented file slot")
-	check(ResourceLoader.exists(narrator.path("bonus_trigger")), "the muted recording still exists on disk")
+	check(not ResourceLoader.exists(narrator.path("bonus_trigger")), "the muted recording is outside the runtime")
 	# 反向证明：把三份真实录音塞回配置，播放层依然拦得住。
 	Voice.cache.clear()
 	var saved := {}
@@ -121,7 +121,7 @@ func check_voice_gate() -> void:
 			saved[id] = [str(group[id].voice_path), group[id].get("voice_enabled")]
 	Slots.Fruit.config.awards.lucky_lamp.voice_path = narrator.path("train")
 	Slots.Fruit.config.awards.lucky_lamp.voice_enabled = true
-	Slots.Fruit.config.notices.bonus_trigger.voice_path = "res://assets/audio/s5/fruit_machine_v3/voice/bonus_trigger.wav"
+	Slots.Fruit.config.notices.bonus_trigger.voice_path = narrator.path("small_apple")
 	Slots.Fruit.config.notices.bonus_trigger.voice_enabled = true
 	Slots.Fruit.config.notices.congratulations.voice_path = "res://assets/audio/s5/fruit_machine_v3/voice/jackpot.wav"
 	Slots.Fruit.config.notices.congratulations.voice_enabled = true
@@ -148,8 +148,8 @@ func check_voice_gate() -> void:
 			loaded += 1
 	check(loaded == 21, "21 formal award recordings stay in service (%d)" % loaded)
 	# 旧版「随机大图」录音没有被任何奖项注册。
-	var legacy := "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_random_big.wav"
-	check(ResourceLoader.exists(legacy), "the legacy random-big recording still exists on disk")
+	var legacy := str(Slots.Fruit.config.voice_directory).path_join("fruit_voice_random_big.wav")
+	check(not ResourceLoader.exists(legacy), "the legacy random-big recording is outside the runtime")
 	for id in Slots.Fruit.config.awards:
 		check(not str(Slots.Fruit.config.awards[id].voice_path).ends_with("fruit_voice_random_big.wav"),
 			id + " never falls back to the legacy random-big recording")

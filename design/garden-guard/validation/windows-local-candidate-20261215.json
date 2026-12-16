@@ -1,0 +1,253 @@
+{
+  "system_confirmed": "Microsoft Windows 11 build 22000; local computer is named win10, not a true Windows 10 validation",
+  "candidate_class": "local internal, not approved for external distribution",
+  "no_steam_upload": true,
+  "source_fingerprint_sha256": "65cce9dfc86782517fa6fe6daa12fd16bee1683cd1d46f38597b43c9d82148a6",
+  "template_source": "https://downloads.godotengine.org/?flavor=stable&platform=templates&slug=export_templates.tpz&version=4.7.2",
+  "publisher_manifest": "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/SHA512-SUMS.txt",
+  "official_tpz_sha512": "ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079",
+  "template_members": [
+    {
+      "path": "templates/version.txt",
+      "member_bytes": 13,
+      "compressed_bytes": 13,
+      "crc32": "44969cbd",
+      "sha256": "38885c88f75abbc797a1db7559719800279a00cfb9fa8b2e2868a7f6f84bad2e",
+      "version": "4.7.2.stable"
+    },
+    {
+      "path": "templates/windows_debug_x86_64.exe",
+      "member_bytes": 103176704,
+      "compressed_bytes": 34252108,
+      "crc32": "aa0a0164",
+      "sha256": "51498b72b3a237f882ebd7d1787f06a4bc1eaf0572daab93837adcfd3cfdc107",
+      "PE_machine": "0x8664"
+    },
+    {
+      "path": "templates/windows_release_x86_64.exe",
+      "member_bytes": 109268480,
+      "compressed_bytes": 37890306,
+      "crc32": "1ee85628",
+      "sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+      "PE_machine": "0x8664"
+    }
+  ],
+  "candidate_a": {
+    "before": "A - source-equivalent preset, windows template paths only; do not start or distribute",
+    "status": "rejected for development artifact leakage",
+    "entries": 5214,
+    "blocked_paths": [
+      ".godot/exported/133200997/export-55a9220af1f880de77da34be208eac59-demo.scn",
+      "scenes/card_pack/demo.tscn.remap",
+      "scripts/card_pack/card_preview.gd.remap",
+      "scripts/card_pack/card_preview.gdc",
+      "tools/build_fruit_audio.gd.remap",
+      "tools/build_fruit_audio.gdc"
+    ],
+    "exe_sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+    "pck_sha256": "6981591f6ddf7d69fc1f4e6c7cb2a910f620d082439bdf64d49833a24761ab88",
+    "publisher_sha512": "ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079",
+    "started": false
+  },
+  "candidate_b": {
+    "status": "internal local candidate; not submitted, not commercial clearance, not Win10/11 clean matrix passed",
+    "folder": "D:\\GG-Candidate-20261215-2221\\candidate-B-internal",
+    "root_source_hash": "65cce9dfc86782517fa6fe6daa12fd16bee1683cd1d46f38597b43c9d82148a6",
+    "shadow_export_preset_sha256": "7a55ccc30442e3c06dd89b7207beeeb7a8db79f7b16c06b17ed40c68886cfba2",
+    "template_publisher_sha512": "ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079",
+    "pck_entries": 5208,
+    "cold_import": {
+      "command": [
+        "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+        "--headless",
+        "--path",
+        "D:\\GG-Candidate-20261215-2221\\cold-source-b\\game",
+        "--editor",
+        "--import"
+      ],
+      "returncode": 0,
+      "seconds": 64.40600000000268,
+      "errors": [],
+      "sha256": "fd9c629dd3670daa8a29dc18c2e402a6310b1a79446a8c9fec948d048e8220c1",
+      "unchanged": true
+    },
+    "export": {
+      "label": "export-release",
+      "command": [
+        "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+        "--headless",
+        "--path",
+        "D:\\GG-Candidate-20261215-2221\\cold-source-b\\game",
+        "--export-release",
+        "Windows S5",
+        "D:\\GG-Candidate-20261215-2221\\candidate-B-internal\\GardenGuard.exe"
+      ],
+      "returncode": 0,
+      "seconds": 31.547000000005937,
+      "errors": [],
+      "log": "export-release.log",
+      "log_sha256": "e57bcbef069cedf3dce178e9ced8181a2cf0a6d7ddcb2527ffbc3401dd07f055"
+    }
+  },
+  "files": [
+    {
+      "path": "GardenGuard.exe",
+      "bytes": 109268480,
+      "sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562"
+    },
+    {
+      "path": "GardenGuard.pck",
+      "bytes": 203524324,
+      "sha256": "ad89e34a16e02d072b567a95dc3ad45cd42fd3d2101c00c1e7ebcbe7920ac649"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.txt",
+      "bytes": 7523,
+      "sha256": "a778c2dfa23d405d0beb5a1ae4b9721efde83f6352798bdd6540504905d9ddc8"
+    },
+    {
+      "path": "THIRD-PARTY-REFERENCES.md",
+      "bytes": 22031,
+      "sha256": "9da2a62fc8d7666baafc219f43456c64dc818015f758cbf6dceae6e91db53b31"
+    },
+    {
+      "path": "licenses/Arcade-Breakout-MIT.txt",
+      "bytes": 1082,
+      "sha256": "e4adc7fe62eaabd818004b367b24c32bef8f3e60ec73f1194364fd4e63989748"
+    },
+    {
+      "path": "licenses/Arcade-Bubbles-MIT.txt",
+      "bytes": 1083,
+      "sha256": "22b4473f3c5def98338cb1444fd9e38b981de36ef6851bf0d7aaca370277e17f"
+    },
+    {
+      "path": "licenses/Brown-Bunny-source.md",
+      "bytes": 1818,
+      "sha256": "930073822f6acfba33a970c8c5a8b1897280b99a71085e01f9010544ef34f9f1"
+    },
+    {
+      "path": "licenses/COMPONENTS.txt",
+      "bytes": 4205,
+      "sha256": "e9505424dd661c759ed832f2630695bc1716ef29ab360ef613886fc74c22d084"
+    },
+    {
+      "path": "licenses/Godot-Slot-Machine-MIT.txt",
+      "bytes": 1340,
+      "sha256": "4405013faccd0153296091eb435ab8d5ce1054ecf7d31c5877fa8cb0ed94e524"
+    },
+    {
+      "path": "licenses/Godot-and-third-party.txt",
+      "bytes": 109291,
+      "sha256": "c8313d00cc3075a24ad7eed60baee28e732c77e6f8a09070ed852158a0ac5688"
+    },
+    {
+      "path": "licenses/Kokoro-Apache-2.0.txt",
+      "bytes": 11560,
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    {
+      "path": "licenses/KuroCat-MIT.txt",
+      "bytes": 1098,
+      "sha256": "4701f92a154a83f462ebbe3fcae7749f70e229c3290cc5a7b886f0aef2768012"
+    },
+    {
+      "path": "licenses/KuroCat-source.md",
+      "bytes": 2428,
+      "sha256": "0bd5d8163db5a1d0fd4105041a4b3a1fdaa210c39abebbc88279f0d72b2eb0f3"
+    },
+    {
+      "path": "licenses/Noto-CJK-OFL.txt",
+      "bytes": 4393,
+      "sha256": "88f117575237307bdd86a17ef15e21790fc9a662fe4dfb103ca1ca077f0d9982"
+    },
+    {
+      "path": "licenses/OpenTracks-Sweet-Shade.md",
+      "bytes": 2214,
+      "sha256": "04b4e23c62a1bcc691c4b8f7f2c70d139821459433f0813906608a8afd20110a"
+    },
+    {
+      "path": "licenses/Pinhead-MIT.txt",
+      "bytes": 1711,
+      "sha256": "83b87d66e227cf7605bb2ee823a676659c94fa60706ee19c33ca7679fb5f3d38"
+    },
+    {
+      "path": "licenses/README.md",
+      "bytes": 2486,
+      "sha256": "ff09f2103009994891fc68bf4196dfde8aad5cee7479b17c403ada0c259a3e28"
+    },
+    {
+      "path": "licenses/Radish-Sky-sources.md",
+      "bytes": 2836,
+      "sha256": "612dd5a1dd75b0ea225c202d4e69835bfc3cbbabc2978afa67e9a5e14031da68"
+    },
+    {
+      "path": "licenses/Shapita-Foil-MIT.txt",
+      "bytes": 1229,
+      "sha256": "b2d6508cfc567c9b9ab2b36712b50038cc2c122ed6fadbbd6787ee8046a1683c"
+    },
+    {
+      "path": "licenses/Skill-Tree-Kit-MIT.txt",
+      "bytes": 1394,
+      "sha256": "7d3f0cbd88a9844a9e072a36bd1600e2646836cc6e3f9b04d18ea2f6f7acdd18"
+    },
+    {
+      "path": "typing_capture.dll",
+      "bytes": 24576,
+      "sha256": "6e36a04ad9c24c3ff6d094614bd5ac17a496d1c57a39b072d6e0aace7774f3bc"
+    }
+  ],
+  "pck": {
+    "entries": 5208,
+    "format": 4,
+    "version": [
+      4,
+      7,
+      2
+    ],
+    "required_campaign_data_paths": 577,
+    "expected_active_voice": 21,
+    "explicit_source_exclusions": 88,
+    "archived_import_targets_excluded": 86,
+    "explained_dev_paths_excluded": [
+      ".godot/exported/133200997/export-55a9220af1f880de77da34be208eac59-demo.scn",
+      "scenes/card_pack/demo.tscn.remap",
+      "scripts/card_pack/card_preview.gd.remap",
+      "scripts/card_pack/card_preview.gdc",
+      "tools/build_fruit_audio.gd.remap",
+      "tools/build_fruit_audio.gdc"
+    ],
+    "missing": [],
+    "leaks": []
+  },
+  "local_smokes": [
+    {
+      "label": "native-first-boot",
+      "seconds": 11.468999999997322,
+      "returncode": 0,
+      "warnings": [],
+      "game_log_sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "label": "native-g300",
+      "seconds": 7.5939999999973224,
+      "returncode": 0,
+      "warnings": [],
+      "game_log_sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    }
+  ],
+  "evidence_hashes": {
+    "candidate-final-receipt.json": "5a60bc80dae99977aca1672e94194851a5a778ee807ee60abe29bda7dafc60ae",
+    "candidate-pck-directory.json": "506f3f121ae7734aa272eb894a2e3601bcf67f34fb29dab81b4dc60cc489c9cf",
+    "cold-import.json": "68fd84006f3bd4fa8fa1c04ca83ad366218a0a7c23d97442c3ecee3a023b472e",
+    "cold-source-b-inputs.json": "fe2961348c258d7b010a48b40290538ab47424b8cb9af9e00a2141c699001776",
+    "export-release.json": "7fff5b9738d80f3d8a8270570aa1238b49fdba6eb48647736fd7e7ce93215d1b",
+    "native-first-boot.json": "b18bdd7028fef0cae941380d8fbbb80a2f124028a9c9065153e563650eb58904",
+    "native-g300.json": "2ebdeb529709e795ec68089ff3d7e6ad9f4e6dc83680079c2398d52cf6d013d4"
+  },
+  "unresolved": [
+    "QA/preview command line flags remain in B app; decide release guard and keep isolated QA path",
+    "Repeat on genuine clean Win10 and Win11 standard users with identical hashes, no Godot/Python",
+    "Performance acceptance, production naming/metadata/signing, third-party review/Valve form remain pending",
+    "No upload or release"
+  ]
+}

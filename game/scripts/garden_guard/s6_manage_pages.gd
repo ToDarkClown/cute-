@@ -1378,7 +1378,7 @@ func settings() -> void:
 		app.close_manage_center()
 		app.hide_desktop())
 	min_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var guide_btn := page_small(window_row, "重看生活引导", func() -> void:
+	var guide_btn := page_small(window_row, "重看新手引导", func() -> void:
 		app.close_manage_center()
 		app.s4_menu.guide())
 	guide_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL

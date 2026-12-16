@@ -2,17 +2,20 @@
 import json,shutil,unittest
 from pathlib import Path
 import test_s4_assets as fixtures
-from check_s5 import S5Checker
+from check_s5 import RUNTIME_RETIREMENT, S5Checker
 from cute_ui_assets import ARCHIVE, POLICY, read_json
 ROOT=fixtures.ROOT
 class S5ProfileTests(unittest.TestCase):
  def setUp(self):
   fixtures.S4ProfileTests.setUp(self)
+  music_policy = 'tools/policy_garden_guard_opentracks.json'
+  shutil.copyfile(ROOT/music_policy,self.root/music_policy)
   for rel in ['tools/policy_garden_guard_s5.json','tools/policy_garden_guard_s5_typing.json','tools/tests/s4_runtime_fixture.zip','research/garden-guard/catalog_garden_guard_s5.json','research/garden-guard/generated_art_manifest_s5.json','research/garden-guard/audio_manifest_s5.json','research/garden-guard/audio_manifest_s5_fruit_machine_v3.json','research/garden-guard/audio_manifest_s5_fruit_generated.json','design/garden-guard/s5_asset_plan.json','design/garden-guard/s5_plan.json']:
    dest=self.root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
   shutil.copytree(ROOT/'research/garden-guard/s5',self.root/'research/garden-guard/s5')
   voice_manifest = 'research/garden-guard/audio_manifest_s5_fruit_voice_v4.json'
   shutil.copyfile(ROOT/voice_manifest, self.root/voice_manifest)
+  shutil.copytree(ROOT/RUNTIME_RETIREMENT,self.root/RUNTIME_RETIREMENT)
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_hd.json',self.root/'tools/policy_garden_guard_s5_hd.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop.json',self.root/'tools/policy_garden_guard_s5_shop.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_expansion.json',self.root/'tools/policy_garden_guard_s5_shop_expansion.json')
@@ -78,19 +81,33 @@ class S5ProfileTests(unittest.TestCase):
  def test_complete_frozen_baseline_plus_independent_shop(self):
   c,a=self.checker();self.assertFalse(c.errors,c.errors)
   journal=read_json(self.root/POLICY)['assets']
-  self.assertEqual(len(a)-len(journal),1574)
+  self.assertEqual(len(a)-len(journal),1490)
   self.assertEqual(c.stages['s7_2b_art']['images'],3)
   self.assertEqual(c.stages['s7_4_battle_maps']['images'],303)
   self.assertEqual(c.stages['s7_4_landmark_homes']['images'],62)
   self.assertEqual(c.stages['s7_4_atmosphere']['images'],10)
   self.assertEqual(c.stages['s7_5b_regional_boss_art']['images'],9)
   self.assertEqual(c.stages['cute_ui'],{'status':'checked','images':len(journal)})
-  self.assertEqual(c.stages['cabinet_art'],{'status':'checked','fruit_images':99,'reel_images':36,'reference_images':85})
+  self.assertEqual(c.stages['cabinet_art'],{'status':'checked','fruit_images':99,'reel_images':36,'reference_images':85,'archived_reference_images':84})
  def test_cabinet_art_tampering(self):
   path=self.root/'game/assets/garden_guard/s5_reel_kit/lever_ball.png'
   path.write_bytes(path.read_bytes()+b'changed')
   checker=S5Checker(self.root);checker.check_cabinet_art({})
   self.assertEqual({e['code'] for e in checker.errors},{'cabinet_art_hash'})
+ def test_retired_cabinet_art_tampering_and_reentry(self):
+  rel='assets/garden_guard/s5_fruit_kit/a0.png'
+  path=self.root/RUNTIME_RETIREMENT/rel
+  path.write_bytes(path.read_bytes()+b'changed')
+  shutil.copyfile(path,self.root/'game'/rel)
+  c=S5Checker(self.root);c.check_cabinet_art({})
+  self.assertEqual({e['code'] for e in c.errors},{'cabinet_art_hash','cabinet_art_retirement'})
+ def test_retired_audio_tampering_and_reentry(self):
+  rel='assets/audio/s5/fruit_machine_v3/voice/bonus_trigger.wav'
+  path=self.root/RUNTIME_RETIREMENT/rel
+  path.write_bytes(path.read_bytes()+b'changed')
+  shutil.copyfile(path,self.root/'game'/rel)
+  c=S5Checker(self.root);c.check_audio(self.root/'game')
+  self.assertEqual({e['code'] for e in c.errors},{'audio_hash','audio_inventory'})
  def test_s6_typing_part_tampering(self):
   path=self.root/'game/assets/garden_guard_s6_typing/fog_body.svg'
   path.write_bytes(path.read_bytes()+b'changed')

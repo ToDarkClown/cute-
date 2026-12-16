@@ -1,0 +1,93 @@
+{
+  "scope": "Win10 post-retirement targeted regression, not the 123 pre-retirement cases, not export approval",
+  "asset_inventory": "research/garden-guard/retired-runtime-20261215/inventory.csv",
+  "asset_inventory_sha256": "93beef7217bd55451c82044e155cd4d36c58b10410f9ef83dc74abe09e244e89",
+  "candidate_exported": false,
+  "retired_pngs": 84,
+  "retired_wavs": 2,
+  "archived_sidecars": 86,
+  "retained_offline_input": "assets/garden_guard/s5_fruit_kit/result_blank.png",
+  "excluded_presets": 1,
+  "approved_voice_clips_remaining": 21,
+  "archive_sha256_verified": 172,
+  "project_plan": {
+    "passed": 21,
+    "failed": 0
+  },
+  "hardware_result_ref": "see separate prior Win10 pre-retirement snapshot, not reproduced here",
+  "runs": [
+    {
+      "label": "s5_fruit_pace_test",
+      "mode": "headless",
+      "passed": 352,
+      "failed": 0,
+      "report": "tmp/checks/retired-runtime-20261215/s5_fruit_pace_test.json",
+      "report_sha256": "ee2e0b36c4b5af283b4931d84317868a0c8d98642c945c766fefb79b3ad9e33c",
+      "log_sha256": "2959841b5ef2717b955e3cd6b10a80144ad0f3b20d062f66d60344852435f43b"
+    },
+    {
+      "label": "s6_fruit_cabinet_ui_test",
+      "mode": "headless",
+      "passed": 287,
+      "failed": 0,
+      "report": "tmp/checks/retired-runtime-20261215/s6_fruit_cabinet_ui_test.retest.json",
+      "report_sha256": "11cb449fa6a33a62bb0491fafc41ebf8ab7f3f5866c2468c927fa3d7b5b3d9bc",
+      "log_sha256": "05b717b2d2fbacabc2e7ac5c9e9472f51a6c4806c5b297bce912cc019954334c"
+    },
+    {
+      "label": "s5_card_pack_test",
+      "mode": "native window",
+      "passed": 532,
+      "failed": 0,
+      "report": "tmp/checks/retired-runtime-20261215/s5_card_pack_test.retest.json",
+      "report_sha256": "8978c625fc6f047b39d3aabddf450b00087cc7608858c7fe9e1e9476cd9baffb",
+      "log_sha256": "2a903907ffa668ced0ad5e0deda47aa0faddefdcedecd0d22709b666433466c8"
+    },
+    {
+      "label": "asset_check",
+      "report": "tmp/checks/retired-runtime-20261215/final/asset_check.json",
+      "report_sha256": "416397f9961df2d9bdfd79fe30ee20db477752416b0b05e42ce88fb8e3259872",
+      "status": "passed",
+      "game": {
+        "status": "checked",
+        "images": 1916,
+        "literal_references": 2856
+      },
+      "godot": {
+        "status": "checked",
+        "animations": 387,
+        "frames": 3419,
+        "environment_notes": []
+      }
+    },
+    {
+      "label": "license_check",
+      "report": "tmp/checks/retired-runtime-20261215/final/license_check.json",
+      "report_sha256": "cfac9fc865bc3108b96e20af6a5caecb90c996b22ec6032c2189e587af1dd45d",
+      "errors": 0,
+      "review_items": 4
+    },
+    {
+      "label": "s5_balance_data",
+      "report": "tmp/checks/retired-runtime-20261215/final/s5_balance_data.json",
+      "report_sha256": "0cb1b2d1f5651ba39a89629c1065ff87b41d729c3bd40f963a446b79512f337c",
+      "assertions": 2626,
+      "failures": []
+    }
+  ],
+  "python_fault_tests": {
+    "passed": 5,
+    "failed": 0,
+    "scopes": [
+      "baseline",
+      "active cabinet tamper",
+      "audio membership and tamper",
+      "archived PNG tamper and runtime re-entry",
+      "archived WAV tamper and runtime re-entry"
+    ]
+  },
+  "prior_card_source_files": [
+    "libfile_24f936540f5c8191835156fd93a5970b",
+    "libfile_ef3f2d04bde481919826380fec61841d"
+  ]
+}

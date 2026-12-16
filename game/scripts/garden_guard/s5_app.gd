@@ -319,6 +319,61 @@ var economy_dev: RefCounted
 var atmosphere_weather := preload("res://scripts/garden_guard/s7_4_atmosphere_weather.gd").new()
 var economy_production_frame := 0.0
 
+const FieldGuide = preload("res://scripts/garden_guard/s5_field_guide.gd")
+var field_guide: FieldGuide
+var guide_flags := {}
+
+func guide_open_profile(created: bool) -> void:
+	guide_flags = {}
+	if preview or economy_dev != null or store.blocked or save_failure: return
+	# Only the real creation branches may set this marker. Neither fresh()
+	# (also used to validate saves) nor migration can prove a new user.
+	if created and not FileAccess.file_exists(store.folder+"/save.json") and not FileAccess.file_exists(store.folder+"/save.bak.json"):
+		model.state.settings.s5_tutorials = ["guide1.new"]
+	guide_flags = FieldGuide.Rules.resume(model.state.settings.get("s5_tutorials",[]))
+
+func guide_enabled(chapter: String) -> bool:
+	return guide_flags.has("new") and model.state.settings.tutorial and not guide_seen("skip."+chapter) \
+		and (chapter != "sky" or not guide_seen("sky.done"))
+
+func guide_seen(key: String) -> bool:
+	return guide_flags.has(key)
+
+func guide_mark(key: String) -> void:
+	if guide_seen(key) or not guide_seen("new") or not model.state.settings.tutorial: return
+	if save_failure or store.blocked or model.terminal_payment_pending or not editor_test_backup.is_empty(): return
+	if not key in FieldGuide.Rules.KEYS: return
+	guide_flags[key] = true
+	if not preview and "guide1.new" in model.state.settings.s5_tutorials:
+		model.state.settings.s5_tutorials.append("guide1."+key)
+
+# For actions whose successful transaction already detached its own snapshot.
+# No saves from drawing, skill tracking or passive hover.
+func guide_checkpoint(key: String) -> void:
+	if guide_seen(key): return
+	guide_mark(key)
+	if not preview and guide_seen(key): request_save()
+
+func guide_skip(chapter: String) -> void:
+	guide_checkpoint("skip."+chapter)
+
+func guide_observe() -> void:
+	if guide_enabled("arcade") and not model.state.camp.activity.is_empty(): guide_mark("arcade")
+	if not guide_enabled("main") or not model.is_balance_v2() or not editor_test_backup.is_empty(): return
+	var b: Dictionary = model.state.battle
+	for command in b.report.get("commands",[]):
+		if command.id in ["whistle_focus","radish_aid"]: guide_mark(command.id)
+	for g in b.guardians:
+		guide_mark("heal" if g.actor == "healer" else g.actor)
+	if b.get("harvest_count",0)>0 and model.battle_crop_open("leafy"): guide_mark("harvest")
+	if "leafy" in b.get("plot_crops",[]): guide_mark("leafy")
+	if is_instance_valid(field_guide): field_guide.logged(b)
+	if b.phase == "battle":
+		if b.level=="G001" and b.wave==0: guide_mark("M04")
+		if b.level=="G002": guide_mark("lanes")
+		if b.level=="G006" and b.wave==1: guide_mark("thrower")
+
+
 func _ready() -> void:
 	# Overlap the non-main gameplay view with ordinary window setup. The
 	# join below still completes before input is possible on the main view.
@@ -382,6 +437,7 @@ func _ready() -> void:
 		model.state=loaded
 		atmosphere_weather.restore(model.state.battle)
 		if not store.persist_migration(model.state):save_failure=true
+	guide_open_profile(loaded == null and store.error.is_empty())
 	var legacy_position: Dictionary = model.state.settings.companion_window
 	for key in ["pet_window", "typing_window"]:
 		if not model.state.settings.has(key) and legacy_position.has("position"):
@@ -492,6 +548,9 @@ func _ready() -> void:
 	companion_window.size_changed.connect(remember_arcade_size)
 	companion_window.focus_exited.connect(desktop_view.cancel_furniture_drag)
 	modal=Control.new();modal.z_index=50;modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);modal.visible=false;root.add_child(modal)
+	field_guide = FieldGuide.new()
+	root.add_child(field_guide)
+	field_guide.setup(self)
 	notice_layer=CanvasLayer.new()
 	notice_layer.name="Notifications"
 	notice_layer.layer=10
@@ -589,7 +648,10 @@ func finish_startup() -> void:
 		if model.state.mode == "main" and not small_mode() and model.state.battle.phase == "prep":
 			# Share the existing one-at-a-time texture queue. Do not block on
 			# this optional warmup or construct the lobby view before it is opened.
-			queue_art(ArcadeLobby.first_draw_texture_paths(), true)
+			var lobby_paths := ArcadeLobby.first_draw_texture_paths()
+			# Priority pushes to the front; reverse input to load background first.
+			lobby_paths.reverse()
+			queue_art(lobby_paths, true)
 
 func queue_mode_art() -> void:
 	# The first alternative mode can reuse imported textures; its scene tree is built only on entry.
@@ -723,6 +785,7 @@ func commit(message: String = "", sound_name: String = "click", refresh_ui: bool
 	if not preview:
 		if model.terminal_payment_pending:save_failure=true
 		if store.blocked or save_failure:paused=true;if_storage_error();return false
+		guide_observe()
 		request_save()
 	if not message.is_empty():notify(message)
 	update_audio_mix()
@@ -1657,6 +1720,7 @@ func quit_game() -> void:
 		if not model.camp_goals.SkyProgress.settle(model,run.phase != "lost",run.score,run.loadout(),
 				run.economy_credit,int(run.economy_seconds*1000.0)):
 			return
+		if run.cards!=null and guide_enabled("sky"): guide_mark("sky.done")
 	if not model.camp_goals.checkpoint_activity():
 		return
 	if not editor_test_backup.is_empty():model.state=editor_test_backup;editor_test_backup={}
@@ -1708,6 +1772,7 @@ func _resume_independent(path: String) -> void:
 	model.terminal_payment_pending = false
 	model.camp_goals.auto_retry_after.clear()
 	model.state = loaded
+	guide_open_profile(false)
 	atmosphere_weather.restore(model.state.battle)
 	model.state.camp.pet_held = false
 	if model.state.mode == "desktop":
@@ -1779,6 +1844,7 @@ func show_storage_problem() -> void:
 		model.terminal_payment_pending = false
 		model.camp_goals.auto_retry_after.clear()
 		model.state = model.fresh()
+		guide_open_profile(true)
 		# Use the same official starting mission as a normal new profile.
 		model.start_mission(false, model.campaign.ids().front())
 		close_modal()
@@ -2684,6 +2750,8 @@ func _process(dt: float) -> void:
 		clear_battle_result(true)
 		audio.stop_outcome()
 	if is_instance_valid(battle_result_effect):audio.current="result"
+	if audio.current == "battle" and model.is_s5() and not audio.arcade_active:
+		audio.select_campaign_music(model)
 	if dt>2:accumulator=0;battle_clock.reset()
 	else:
 		if economy_dev != null and visible:
@@ -2761,6 +2829,7 @@ func _process(dt: float) -> void:
 	if window_check_timer>=1:window_check_timer=0;clamp_window()
 	if refresh_timer>=.1:refresh_timer=0;refresh_active_views();update_passthrough()
 	if visible and not small_mode() and not arcade_hub_open and not card_stage:main_view.sync_actors()
+	if guide_flags.has("new") or field_guide.visible: field_guide.update_guide(dt)
 	if save_timer >= 5:
 		save_timer = 0
 		# Typing advances no persistent simulation. Mode, settings, selection and
@@ -3302,6 +3371,7 @@ func show_card_pack_shop(source: String = "") -> void:
 		return
 	# 先登记再切窗：apply_mode() 会刷新伙伴窗，晚一步登记会被下一次进台顶掉。
 	card_opening=opening
+	if guide_enabled("arcade"): guide_mark("arcade")
 	if not card_stage:
 		pause_for_arcade()
 		arcade_source = source
@@ -3445,7 +3515,9 @@ func start_or_resume() -> void:
 			if spawn.enemy in model.rules.enemy_families_added and not spawn.enemy in model.state.settings.seen_enemies:model.state.settings.seen_enemies.append(spawn.enemy)
 		# At 3× the opening banner would cover the first boss warning in the command dock.
 		paused=false;accumulator=0
-		commit("" if boss_wave else "第%d波开始 · %d路来敌" % [b.wave+1,active_lanes.size()],"night")
+		var explain: bool = guide_enabled("main") and b.level == "G001" and b.wave == 0 and not guide_seen("M04") and "G001" not in model.state.profile.cleared
+		if commit("" if boss_wave or explain else "第%d波开始 · %d路来敌" % [b.wave+1,active_lanes.size()],"night") and guide_enabled("main"):
+			field_guide.started(explain)
 	elif b.phase=="battle":paused=not paused;accumulator=0;commit()
 
 # Track the live terminal snapshot, not a permanent mission ID: a wave retry can reuse its ID.
@@ -3682,7 +3754,7 @@ func build_battle_result_actions(won: bool, retry_number: int) -> void:
 		var next := next_level_id()
 		var replay: Button = s4_menu.menu_button(modal_actions, "原路重试", _restart_from_result)
 		replay.name = "ResultRestart"
-		s4_menu.menu_button(modal_actions, "返回选关", show_levels)
+		s4_menu.menu_button(modal_actions, "返回选关", show_levels).name = "ResultLevels"
 		if not next.is_empty():
 			primary = s4_menu.menu_button(modal_actions, "下一关", mission_prompt.bind(next))
 			primary.name = "ResultContinue"
@@ -3895,6 +3967,7 @@ func settings_toggle(parent: Container, title: String, key: String, description:
 			notify("设置已更新")
 			return
 		model.state.settings[key]=on
+		if key=="tutorial" and not on: field_guide.clear()
 		commit("设置已更新")
 		if key=="large_text":
 			var scroll: ScrollContainer=companion_menu_scroll if small_mode() else content_scroll
@@ -3986,7 +4059,7 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 		]:settings_toggle(options,entry[0],entry[1],entry[2])
 		var management=s4_menu.card_section(body,"帮助与游戏管理")
 		var help=s4_menu.info_card(management,"操作说明与工具","")
-		s4_menu.choice(help,"重看生活引导",s4_menu.guide)
+		s4_menu.choice(help,"重看新手引导",s4_menu.guide)
 		var session=s4_menu.info_card(management,"窗口与退出","最小化后可从任务栏恢复。老板键可收进系统托盘。")
 		s4_menu.choice(session,"最小化到任务栏",func():hide_desktop.call_deferred())
 		s4_menu.choice(session,"退出并保存",quit_game)
@@ -4141,7 +4214,7 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 	modal_actions.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var existing_close: Control = modal_actions.get_child(0) if modal_actions.get_child_count() > 0 else null
 	var guide_btn := Button.new()
-	guide_btn.text = "重看生活引导"
+	guide_btn.text = "重看新手引导"
 	guide_btn.theme_type_variation = "GhostButton"
 	guide_btn.custom_minimum_size = Vector2(118, 38)
 	guide_btn.add_theme_font_size_override("font_size", 13 + (2 if model.state.settings.large_text else 0))
@@ -4325,7 +4398,8 @@ func choose_seed(index: int=0,desktop: bool=false) -> void:
 				notify("这块田已有作物，收获后再换种子")
 				return
 			var result=model.camp_farm(crop_id) if desktop else model.farm(index,false,crop_id)
-			close_modal();commit(result,"sow"))
+			close_modal()
+			if commit(result,"sow") and desktop and model.state.camp.crop: guide_checkpoint("garden.sow"))
 func next_level_id() -> String:
 	var id=model.state.battle.get("level","")
 	if model.campaign.is_campaign(id):

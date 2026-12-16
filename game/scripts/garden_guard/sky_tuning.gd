@@ -8,7 +8,6 @@ const HULL_MAX := 3
 const INVULN := 1.5
 const HIT_RADIUS := 5.4
 const HIT_RADIUS_SQ := 29.16
-const CONTACT_PAD := 1.5
 const PLAYER_SPEED := 342.0
 const POINTER_SPEED := 1180.0
 

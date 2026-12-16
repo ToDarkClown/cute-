@@ -1285,12 +1285,16 @@ func story(w: Dictionary, from_album: bool = false) -> void:
 	if from_album:
 		menu_button(app.modal_actions, "返回相册", collections).tooltip_text=""
 func guide() -> void:
-	var body:=page("帮助")
+	var body:=page("新手引导")
+	body.name = "GuideReview"
 	menu_button(card_section(body,"进度"),"成就",achievements.bind(guide),"s3_badge_c01")
-	info_card(body,"小院","左键点击田地可播种、浇水或收获，右键可选种和开启自动种植。菜单的「仓库」显示蔬菜库存，「收藏」可以接受心愿、查看相册或布置挂饰。",app.art.texture("s5_mode_garden"))
-	info_card(body,"桌宠","左键摸摸，右键打开菜单，拖动调整位置。选中食物后会立即喂食。Ctrl＋滚轮调整窗口大小。",app.art.texture("s5_mode_pet"))
-	info_card(body,"小游戏","主战场和小院点「小游戏」，桌宠右键打开菜单。从主战场开始的小游戏，退出后会返回战场。",app.art.texture("s5_camp_ball"))
-	app.model.state.camp.intro_seen=true
+	info_card(body,"第一场守护","选大嘴，再点来路旁的草垫。放好后点「开始守护」。它会自己攻击，漏过去的敌人会扣仓库耐久。",app.art.actor_frames("bunny").get_frame_texture("idle",1), FEATURE_TINT)
+	info_card(body,"看看下一波","地上的箭头会指出来路。两条路都来敌时，看看哪条还缺人。右键守卫可以查看属性或移除。")
+	info_card(body,"照应后排","有了哨声集火，把鼠标指向投手再按技能键。医师能治疗受伤的伙伴；解锁急救后也能应急。菜熟了，点一下就能收粮。")
+	info_card(body,"守住以后","结算时可以去下一关，也可以先看战报。首通解锁新守卫或专精资格，开了专精还要在天赋树里升级。")
+	info_card(body,"小院","点空田播种，右键田地选种。点幼苗能浇水，成熟再收获。摸摸伙伴，或从小屋按钮去管理中心看看。",app.art.texture("s5_mode_garden"))
+	info_card(body,"桌宠和打字","桌宠未锁定时可拖动。打字伙伴会跟着敲键或点鼠标，不需要输入指定文字。右键打开菜单，有多位可选时点「更换伙伴」，点「返回游戏」就能回到主线。",app.art.texture("s5_mode_pet"))
+	info_card(body,"游乐园","选喜欢的游戏进入。萝卜空战会自动开火；移动鼠标或按方向键躲开预警、接住强化。能量满后按空格或右键蓄力释放脉冲。",app.art.texture("s5_camp_ball"))
 const ReportSnapshot = preload("res://scripts/garden_guard/s7_report_snapshot.gd")
 
 func reports(back: Callable = Callable()) -> void:

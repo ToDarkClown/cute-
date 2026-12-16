@@ -202,6 +202,7 @@ var garden_menu_button: Button
 var garden_plot_button: Button
 var production_button: Button
 var garden_scene: Control
+var garden_guide: Control
 var visitor_chip: Button
 var garden_quick_tab: Button
 var garden_quick_bar: HBoxContainer
@@ -281,6 +282,7 @@ func clear_view() -> void:
 	garden_plot_button = null
 	production_button = null
 	garden_scene = null
+	garden_guide = null
 	visitor_chip = null
 	garden_quick_tab = null
 	# The collapse tween outlives the bar; stop it before the nodes go away.
@@ -567,6 +569,10 @@ func rebuild() -> void:
 		character=LifeTarget.new();character.owner_view=self;character.position=foot_position()-Vector2(72,132);character.size=Vector2(144,154);character.mouse_filter=Control.MOUSE_FILTER_STOP;character.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND;character.gui_input.connect(character_input);character.z_index=22 if garden else 0;add_child(character)
 	if garden and not activity and not result:
 		build_garden_overlay()
+		if app.guide_seen("new") and not app.guide_seen("skip.garden"):
+			garden_guide = preload("res://scripts/garden_guard/s5_field_guide.gd").new()
+			add_child(garden_guide)
+			garden_guide.setup(app,true)
 
 func garden_actor_scale(actor: String) -> float:
 	return .77 if actor in ["longneck", "mushroom", "claude"] else .79 if actor in ["bell", "deepseek"] else .81
@@ -636,8 +642,8 @@ func build_garden_overlay() -> void:
 	add_child(garden_quick_bar)
 	for entry in [["塔防主线", "sword", func() -> void: app.switch_mode("main"), "继续守护萝卜田的关卡"],
 			["游乐园", "gamepad", func() -> void: app.s4_menu.play_menu(), "挑选一个小游戏"],
-			["桌宠模式", "paw", func() -> void: app.switch_mode("pet"), "让伙伴单独在桌面上陪你"],
-			["打字模式", "keyboard", func() -> void: app.switch_mode("typing"), "让伙伴陪你打字"],
+			["桌宠模式", "paw", func() -> void: app.switch_mode("pet"), "未锁定时可拖动。右键打开菜单，点「返回游戏」"],
+			["打字模式", "keyboard", func() -> void: app.switch_mode("typing"), "伙伴跟着敲键或点击。右键返回游戏，有多位可选时还可更换伙伴"],
 			["萝卜小铺", "shop", func() -> void: app.open_shop(), "购买或更换装扮"]]:
 		var entry_button := garden_round_button("", Vector2.ZERO, entry[2])
 		entry_button.reparent(garden_quick_bar, false)
@@ -789,6 +795,7 @@ func request_bed_action(index: int) -> void:
 	else:
 		var message: String = app.model.camp_goals.tend_plot(index - 1)
 		if message.begins_with("已收获") and app.commit(message, "harvest"):
+			app.guide_checkpoint("garden.pick")
 			garden_scene.play_pop(index)
 		elif not message.is_empty() and not message.begins_with("已收获"):
 			app.notify(message)
@@ -797,9 +804,9 @@ func sow_bed(index: int, crop: String) -> void:
 	var camp: Dictionary = app.model.state.camp
 	var plots: Array = app.model.camp_goals.production_plots()
 	if index == 0 and not camp.crop:
-		app.commit(app.model.camp_farm(crop), "sow")
+		if app.commit(app.model.camp_farm(crop), "sow") and camp.crop: app.guide_checkpoint("garden.sow")
 	elif index > 0 and index <= plots.size() and String(plots[index - 1].crop_id).is_empty():
-		app.commit(app.model.camp_goals.tend_plot(index - 1, crop), "sow")
+		if app.commit(app.model.camp_goals.tend_plot(index - 1, crop), "sow") and not plots[index-1].crop_id.is_empty(): app.guide_checkpoint("garden.sow")
 
 func open_bed_detail(index: int) -> void:
 	app.open_manage_center("planting", index)
@@ -1294,6 +1301,7 @@ func exit_activity() -> void:
 	var result: Dictionary = app.model.state.camp.get("activity_result", {})
 	var show_reaction: bool = not result.is_empty() or active.get("ended", false) or active.get("level_done", false)
 	var partner: String = result.get("actor", active.get("actor", ""))
+	var flew: bool = active.get("phase")=="flight" and app.model.camp_goals.sky_run != null and app.model.camp_goals.sky_run.cards != null
 	app.model.camp_goals.stop_activity()
 	if activity_open():
 		if not is_same(active, app.model.state.camp.activity):
@@ -1301,6 +1309,7 @@ func exit_activity() -> void:
 			refresh()
 		app.notify("小游戏结算失败，请重试退出")
 		return
+	if flew and app.guide_enabled("sky"): app.guide_mark("sky.done")
 	var completed: bool = not result.is_empty() or active.get("phase") in ["clear", "lost"] or app.model.state.profile.arcade_completed > previous_rounds
 	var message: String="已返回，得分与奖励已保存" if completed else "已退出本局，未发放奖励"
 	if Arcade.Slots.is_slot(active):
@@ -1327,13 +1336,13 @@ func water_plot() -> void:
 
 func farm() -> void:
 	var c=app.model.state.camp
-	if not c.crop:app.commit(app.model.camp_farm(c.crop_id),"sow");return
+	if not c.crop: sow_bed(0,c.crop_id);return
 	if c.remaining > 0:
 		water_plot()
 		return
 	var result: String = app.model.camp_farm(c.crop_id)
 	if not c.crop and is_instance_valid(garden_scene):garden_scene.play_pop(0)
-	app.commit(result, "harvest" if not c.crop else "click")
+	if app.commit(result, "harvest" if not c.crop else "click") and not c.crop: app.guide_checkpoint("garden.pick")
 func interact(kind: String) -> void:
 	if kind in ["garden","main"]:app.switch_mode(kind);return
 	if kind=="feed":app.s4_menu.food();return
@@ -1356,8 +1365,9 @@ func interact(kind: String) -> void:
 func commit_pet_response() -> void:
 	var bell: bool = app.model.state.camp.selected_companion_id == "bell"
 	var audible: bool = not is_instance_valid(pet_life) or pet_life.life.mode == "free"
-	if app.commit("", "click" if audible and not bell else "") and bell and audible:
-		app.audio.sound("bell_chime", false)
+	if app.commit("", "click" if audible and not bell else ""):
+		if app.garden_idle(): app.guide_checkpoint("garden.pet")
+		if bell and audible: app.audio.sound("bell_chime", false)
 func visitor_portrait(visitor: Dictionary) -> Texture2D:
 	var actor := String(visitor.get("actor", ""))
 	var icon: Texture2D = app.art.portrait(actor) if not actor.is_empty() else null
@@ -1753,6 +1763,7 @@ func _process(dt: float) -> void:
 	update_ambient(minf(dt, .1))
 	if app.model.state.mode == "garden":
 		update_garden_quick_bar(dt)
+		if is_instance_valid(garden_guide): garden_guide.update_garden(self,dt)
 	if is_instance_valid(pet_life):
 		var hidden: bool = app.minimized_to_tray or not app.companion_window.visible or app.companion_window.mode == Window.MODE_MINIMIZED
 		if furniture_captured() and (hidden or app.modal_open or not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)):

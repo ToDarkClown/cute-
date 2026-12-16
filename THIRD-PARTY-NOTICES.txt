@@ -75,6 +75,11 @@ MIT 全文　game/scripts/card_pack/Shapita-Foil-MIT.txt，归档副本 licenses
 卡牌模块的设计参考与实际使用范围　game/scripts/card_pack/LICENSES.md
 本地文件：game/scripts/card_pack/shaders/holographic_foil.gdshader、rays.gdshader。
 
+The Slow Art of Becoming
+© Yosuke Matsuura（マツウラヨウスケ） · OpenTracks 24135 · Track 1
+https://opentracks.com/en/bgm/detail/24135
+小院场景伴奏。禁止提取后另作他用或独立分发。来源与许可说明见 licenses/OpenTracks-Becoming.md。
+
 Sweet Shade in Summer Noon
 作曲及音源权利人　松浦洋介（Yosuke Matsuura）
 来源　OpenTracks（原 DOVA-SYNDROME），曲目编号 22409
@@ -100,6 +105,31 @@ S5 主线地图环境美术（AI 辅助生成）
 Kokoro 水果机普通话女声播报
 模型与音色：Hexgrad 的 Kokoro-82M-v1.1-zh，使用 zf_001。上游模型与音色采用 Apache-2.0。
 来源：https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
-本声明覆盖工程保留的「随机大图」WAV，游戏内已停用该条播报。
-当前 22 条播报由项目用户直接提供，交付的 MP3 已转为 WAV。来源与哈希登记在 research/garden-guard/audio_manifest_s5_fruit_voice_v4.json。
-完整许可见 licenses/Kokoro-Apache-2.0.txt。音频目录为 game/assets/audio/s5/fruit_machine_v3/voice/。
+本声明保留旧「随机大图」WAV 的来源：该文件自 2026-12-15 起移至 research/garden-guard/retired-runtime-20261215/，不随游戏发行。
+22 条 AI 合成语音由项目用户直接提供，交付的 MP3 已转为 WAV。21 条当前可播；「幸运派奖」已停用并一同移出游戏。来源与哈希登记在 research/garden-guard/audio_manifest_s5_fruit_voice_v4.json。
+完整许可见 licenses/Kokoro-Apache-2.0.txt。现行语音目录为 game/assets/audio/s5/fruit_machine_v3/voice/。
+
+Dappled Afternoon
+© MFP【Marron Fields Production】 · OpenTracks 24105
+https://opentracks.com/en/bgm/detail/24105
+小院第二首轮播曲。禁止提取另用或单独分发。详见 licenses/OpenTracks-24105.md。
+
+Margaret
+© ゆうきわたる · OpenTracks 24146
+https://opentracks.com/en/bgm/detail/24146
+主线整备阶段配乐。禁止提取另用或单独分发。详见 licenses/OpenTracks-24146.md。
+
+BGM - 174 - Snow Puppet
+Music by Sound Of Incense · OpenTracks 23973
+https://opentracks.com/en/bgm/detail/23973
+主线雪地战斗。禁止提取另用或单独分发。详见 licenses/OpenTracks-23973.md。
+
+星座の旅
+Music by shimtone · OpenTracks 24095
+https://opentracks.com/en/bgm/detail/24095
+主线夏季战斗。禁止提取另用或单独分发。详见 licenses/OpenTracks-24095.md。
+
+Answer Quizman
+Music by shimtone · OpenTracks 23958
+https://opentracks.com/en/bgm/detail/23958
+主线首领波。禁止提取另用或单独分发。详见 licenses/OpenTracks-23958.md。

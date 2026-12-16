@@ -182,7 +182,7 @@ func check_auto_fit() -> void:
 	for amount in [0, 2000, 20000000]:
 		view.fruit_win.show_payout(amount, true, .60, .53, .16, Dial.AMOUNT_RECT,
 			Dial.AMOUNT_MAX_POINTS + view.font_size_bonus, Dial.AMOUNT_MIN_POINTS)
-		Dial._set_total(view, amount, true, 1.0)
+		Dial._set_total(view, amount, true, 1.0, false)
 		var payout: Label = view.fruit_win.payout_label
 		var total: Label = view.total_label
 		check(payout.position.is_equal_approx(total.position)

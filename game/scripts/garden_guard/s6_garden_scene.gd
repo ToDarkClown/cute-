@@ -467,6 +467,9 @@ func input_polygon() -> PackedVector2Array:
 	for control: Control in [view.production_button, view.visitor_chip, view.garden_quick_bar]:
 		if is_instance_valid(control) and control.visible:
 			overlay.append(control.get_rect().grow(4))
+	var guide := view.get_node_or_null("FieldGuide")
+	if is_instance_valid(guide) and guide.visible:
+		overlay.append(guide.bubble.get_rect().grow(4))
 	if app.toast_back.is_visible_in_tree() and app.toast_back.get_viewport() == app.companion_window:
 		overlay.append(app.toast_back.get_rect().grow(4))
 	# Callers scale the result into window pixels in place. Packed arrays share

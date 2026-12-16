@@ -1,0 +1,52 @@
+{
+  "provenance": "2026-12-15 至 16 · 用户提供的 OpenTracks 原音，限游戏配乐",
+  "license": "OpenTracks Audio Source Usage License",
+  "tracks": [
+    {
+      "id": "opentracks-becoming",
+      "source": "https://opentracks.com/en/bgm/detail/24135",
+      "track": 1,
+      "mode": "garden",
+      "file": "res://assets/audio/music/the_slow_art_of_becoming.mp3",
+      "sha256": "e1160460517fc6ecb278bd9a675e875149da2633f4990dfcf763ca6dcc263550"
+    },
+    {
+      "id": "opentracks-dappled-afternoon",
+      "source": "https://opentracks.com/en/bgm/detail/24105",
+      "mode": "garden",
+      "file": "res://assets/audio/music/dappled_afternoon.mp3",
+      "sha256": "f21ca3a77991476e5f3e8234e8516c36fca0d9adb822370298def1d3e272a91a"
+    },
+    {
+      "id": "opentracks-margaret",
+      "source": "https://opentracks.com/en/bgm/detail/24146",
+      "mode": "main",
+      "file": "res://assets/audio/music/margaret.mp3",
+      "sha256": "3ec2c05f2a1223af9e50001cbff9938c805b5f68c14f15433efdf2573bdc3a22"
+    },
+    {
+      "id": "opentracks-snow-puppet",
+      "source": "https://opentracks.com/en/bgm/detail/23973",
+      "mode": "main",
+      "scene": "snow",
+      "file": "res://assets/audio/music/snow_puppet.mp3",
+      "sha256": "370d804855615f9436ac9b3e393aac16acd0f92c35a27c4ae755ac5b0a5905d4"
+    },
+    {
+      "id": "opentracks-constellation-journey",
+      "source": "https://opentracks.com/en/bgm/detail/24095",
+      "mode": "main",
+      "scene": "summer",
+      "file": "res://assets/audio/music/constellation_journey.mp3",
+      "sha256": "6d6483dfceb91372d3cd6d6fbc8fe04e467d631afadeb05532de61b8e0d043b4"
+    },
+    {
+      "id": "opentracks-answer-quizman",
+      "source": "https://opentracks.com/en/bgm/detail/23958",
+      "mode": "main",
+      "scene": "boss",
+      "file": "res://assets/audio/music/answer_quizman.mp3",
+      "sha256": "a43e71fe928cbbe5d8c81ff1930ddd2889dcaf1e7321a88c4bae5dbf1d10061a"
+    }
+  ]
+}
