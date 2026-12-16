@@ -98,52 +98,104 @@ func check_settlement(m: RefCounted) -> void:
 		restored = store.load_state()
 		check(restored != null and restored.battle.form == id, "chosen route restores " + id)
 
-func check_route_summary() -> void:
+func _collect_label_text(node: Node) -> String:
+	var parts := PackedStringArray()
+	if node is Label:
+		parts.append(node.text)
+	for child in node.get_children():
+		var sub := _collect_label_text(child)
+		if not sub.is_empty():
+			parts.append(sub)
+	return "\n".join(parts)
+
+func check_route_summary(report: String = "") -> void:
 	var app := preload("res://scenes/garden_guard/app.tscn").instantiate()
 	root.add_child(app)
 	await process_frame
 	setup(app.model)
 	app.main_view.rebuild()
 	var icon: Panel = app.main_view.route_upgrade_icon
+	var hover_card: PanelContainer = app.main_view.route_upgrade_hover
 	var picture := icon.get_child(0) as TextureRect
 	check(picture.texture != null and icon.modulate.a < 1.0, "map shows a translucent talent icon")
+	check(hover_card != null and not hover_card.visible, "instant hover card starts hidden")
 	check(icon.position == Vector2(12, 10) and not icon.get_global_rect().intersects(app.main_view.throw_preview.get_global_rect()), "talent icon stays at top left clear of throw preview")
 	check("尚未选择" in icon.tooltip_text, "new battle explains empty selection")
 
 	offer_fixture(app.model, ["route_ranged", "bigmouth_counter", "field_rations"])
 	app.commit()
 	check("尚未选择" in icon.tooltip_text, "unclaimed candidates do not appear in the summary")
+	app.model.state.battle.wave = 1
 	app.s4_menu.select_reward("route_ranged", "qa_route")
 	var battle: Dictionary = app.model.state.battle
+	battle.wave = 3
 	battle.reward_queue = [{"source":"qa_ordinary", "kind":"ordinary", "candidates":["bite", "thick_hide", "repair"]}]
 	app.model.next_reward()
 	app.s4_menu.select_reward("bite", "qa_ordinary")
 	check("远程火力" in icon.tooltip_text and "+3" in icon.tooltip_text, "route summary updates after the normal reward action")
 	check("锋利小牙" in icon.tooltip_text and "+15%" in icon.tooltip_text, "route and ordinary rewards are both listed")
+	check(battle.get("reward_history", []).size() == 2 and battle.reward_history[0].wave == 1 and battle.reward_history[1].wave == 3, "per-wave reward history records each wave choice")
 	await process_frame
 	var motion := InputEventMouseMotion.new()
 	motion.position = icon.get_global_transform_with_canvas() * (icon.size * 0.5)
 	root.push_input(motion, true)
 	check(root.gui_get_hovered_control() == icon and is_equal_approx(icon.modulate.a, 1.0), "mouse motion reaches and highlights the talent icon")
-	if DisplayServer.get_name() != "headless":
-		var deadline := Time.get_ticks_msec() + 2400
-		var popup: PopupPanel
-		while Time.get_ticks_msec() < deadline:
-			var entry: Dictionary = app.tooltip_style._active.get(root.get_instance_id(), {})
-			popup = entry.get("panel") as PopupPanel
-			if is_instance_valid(popup) and popup.visible:
-				break
-			await process_frame
-		check(is_instance_valid(popup) and popup.visible and "锋利小牙" in popup.get_child(0).text, "hover opens the real tooltip with the selected effects")
+	var hover_text := _collect_label_text(hover_card)
+	check(hover_card.visible and "远程火力" in hover_text and "锋利小牙" in hover_text, "hover immediately opens instant preview card with selected effects")
+	check(hover_card.size.y < 260.0, "instant hover card hugs content without vertical stretch")
+	if DisplayServer.get_name() != "headless" and not report.is_empty():
+		await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(report.get_base_dir() + "/s5_route_hover.png")
 	motion.position = icon.get_global_transform_with_canvas() * Vector2(10, 60)
 	root.push_input(motion, true)
-	check(root.gui_get_hovered_control() != icon and is_equal_approx(icon.modulate.a, 0.72), "leaving the icon restores translucency")
+	check(root.gui_get_hovered_control() != icon and is_equal_approx(icon.modulate.a, 0.72) and not hover_card.visible, "leaving the icon restores translucency and hides instant preview")
+
+	# Clicking the top-left sprout icon opens the structured per-wave route upgrades modal.
+	var click_at: Vector2 = icon.get_global_transform_with_canvas() * (icon.size * 0.5)
+	motion.position = click_at
+	root.push_input(motion, true)
+	for pressed in [true, false]:
+		var press := InputEventMouseButton.new()
+		press.position = click_at
+		press.button_index = MOUSE_BUTTON_LEFT
+		press.pressed = pressed
+		root.push_input(press, true)
+	for _i in 6: await process_frame
+	var modal_body: Control = app.modal.find_child("RouteUpgradeModal", true, false)
+	var core_card: Control = app.modal.find_child("CoreRouteCard", true, false)
+	var ord_card: Control = app.modal.find_child("OrdinaryRewardsCard", true, false)
+	var timeline_card: Control = app.modal.find_child("WaveTimelineCard", true, false)
+	check(app.modal_open and modal_body != null and not hover_card.visible, "clicking sprout icon opens route upgrade modal and hides hover card")
+	check(core_card != null and ord_card != null and timeline_card != null, "modal separates core route upgrade, ordinary rewards, and wave timeline")
+	if core_card != null and ord_card != null and timeline_card != null:
+		check("远程火力" in _collect_label_text(core_card) and not "锋利小牙" in _collect_label_text(core_card), "core block keeps primary route upgrade separate from ordinary rewards")
+		check("锋利小牙" in _collect_label_text(ord_card) and "第 3 波" in _collect_label_text(ord_card) and "+15%" in _collect_label_text(ord_card), "ordinary rewards block lists wave reward and true effect separately")
+		check(timeline_card.find_child("WaveBlock_1", true, false) != null and timeline_card.find_child("WaveBlock_3", true, false) != null, "timeline builds distinct per-wave blocks")
+		check("远程火力" in _collect_label_text(timeline_card.find_child("WaveBlock_1", true, false)), "wave 1 block shows wave 1 route upgrade")
+		check("锋利小牙" in _collect_label_text(timeline_card.find_child("WaveBlock_3", true, false)) and "+15%" in _collect_label_text(timeline_card.find_child("WaveBlock_3", true, false)), "wave 3 block shows wave 3 reward and true effect")
+	if DisplayServer.get_name() != "headless" and not report.is_empty():
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(report.get_base_dir() + "/s5_route_modal.png")
+	app.close_modal()
+	await process_frame
+	app.model.state.settings.large_text = true
+	app.refresh_text_size()
+	app.s4_menu.route_upgrades()
+	for _i in 6: await process_frame
+	if DisplayServer.get_name() != "headless" and not report.is_empty():
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(report.get_base_dir() + "/s5_route_modal_large.png")
+	app.close_modal()
+	app.model.state.settings.large_text = false
+	app.refresh_text_size()
+	await process_frame
 
 	while app.save_thread != null or not app.pending_save.is_empty():
 		await process_frame
 		app.poll_save()
 	var restored: Variant = app.store.load_state()
-	check(restored != null and restored.battle.form == "route_ranged" and restored.battle.upgrades == ["bite"], "reward selections are present in the saved battle: " + app.store.error)
+	check(restored != null and restored.battle.form == "route_ranged" and restored.battle.upgrades == ["bite"] and restored.battle.get("reward_history", []).size() == 2, "reward selections and wave history are present in the saved battle: " + app.store.error)
 	if restored != null:
 		app.model.state = restored
 		app.main_view.rebuild()
@@ -201,13 +253,54 @@ func check_cards(report: String) -> void:
 			app.close_modal()
 	app.audio.stop_all()
 
+func check_starter_cards() -> void:
+	var m := Model.new()
+	check(m.start_mission(false, "G001"),"fresh starter mission")
+	var b: Dictionary = m.state.battle
+	check(not m.facilities_open() and not m.tool_open("whistle_focus") and not m.tool_open("radish_aid"), "starter systems really locked")
+	check(m.place("bigmouth",0),"starter deployment")
+	var locked := ["route_whistle","route_aid","route_bomb","route_facility"]
+	for actors in [b.guardians, []]:
+		for seed in range(1,401):
+			var ids := Cards.candidates(m,actors,[seed])
+			check(ids.size()==3 and ids[0]!=ids[1] and ids[1]!=ids[2] and ids[0]!=ids[2] and not ids.any(func(id):return id in locked),"only usable distinct starter cards")
+	var snapshot: Dictionary = b.campaign_systems.duplicate(true)
+	b.campaign_systems.locked_tools = ["radish_aid"]
+	b.campaign_systems.facilities = true
+	var seen := {}
+	for seed in range(1,401):
+		for card in Cards.candidates(m,b.guardians,[seed]):
+			seen[card]=true
+	check(seen.has("route_facility") and seen.has("route_whistle") and not seen.has("route_aid"),"partial unlock honours existing expedition and skill gates")
+	b.campaign_systems = snapshot
+	check(m.start_wave(),"start first wave for reward")
+	m.finish_wave()
+	var original: Array = b.candidates.duplicate()
+	var store:=Store.new()
+	store.folder = "user://starter_cards_test"
+	check(store.save(m.state),"pending starter save "+store.error)
+	var saved=store.load_state()
+	check(saved!=null and saved.battle.candidates==original and saved.battle.reward_rng==b.reward_rng,"pending starter candidates survive reload")
+	check(m.start_mission(false,"G001","",false,true) and m.place("bigmouth",0) and m.start_wave(),"same seed restart")
+	m.finish_wave()
+	b=m.state.battle
+	check(b.candidates==original,"restart keeps deterministic offer")
+	var legacy := ["bigmouth_counter","route_whistle","route_facility"]
+	b.candidates=legacy.duplicate()
+	b.reward_queue.front().candidates=legacy.duplicate()
+	b.reward_queue.front().rarities=legacy.map(func(id):return Cards.rarity(id))
+	check(store.save(m.state),"pre-fix pending draft remains saveable "+store.error)
+	saved=store.load_state()
+	check(saved!=null and saved.battle.candidates==legacy and saved.battle.reward_queue.front().candidates==legacy,"old locked offers not redrawn or removed on load")
+
 func run() -> void:
+	check_starter_cards()
 	var report := OS.get_cmdline_user_args()[0]
 	var m := Model.new()
 	setup(m)
 	check_draws(m)
 	check_settlement(m)
-	await check_route_summary()
+	await check_route_summary(report)
 	if DisplayServer.get_name() != "headless":
 		await check_cards(report)
 	var result := JSON.stringify({"assertions":assertions,"failures":failures})

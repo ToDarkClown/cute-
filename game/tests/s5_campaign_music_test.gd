@@ -19,6 +19,7 @@ func run() -> void:
 		return
 	var audio := Sound.new()
 	root.add_child(audio)
+	audio.load_main_story_music()
 	audio.set_window_mix("main", .65, false)
 	audio.main_story_active = true
 	audio.select_garden_loop("main")
@@ -28,12 +29,16 @@ func run() -> void:
 	for item in records.tracks:
 		check(FileAccess.get_sha256(item.file) == item.sha256 and ResourceLoader.exists(item.file),
 			"Private project sync: missing or different music " + item.file)
-	for pair in [[Sound.SUMMER_MUSIC, 121.26], [Sound.SNOW_MUSIC, 201.06], [Sound.BOSS_MUSIC, 90.0]]:
+	for pair in [[Sound.SUMMER_MUSIC, 121.26], [Sound.SNOW_MUSIC, 201.06], [Sound.BOSS_MUSIC, 90.0], [Sound.AUTUMN_MUSIC, 146.14], [Sound.FOREST_MUSIC, 211.25], [Sound.ANCIENT_MUSIC, 199.95], [Sound.LOBBY_MUSIC, 197.65]]:
 		var stream := load(pair[0]) as AudioStreamMP3
 		check(stream != null and absf(stream.get_length() - pair[1]) < .6, "Complete track " + pair[0])
+	var spring_playback: AudioStreamPlayback
 	var bosses := {"G050":3, "G100":3, "G150":4, "G156":3, "G200":3, "G250":3, "G266":4, "G300":4}
-	for id in ["G001", "G050", "G051", "G100", "G101", "G150", "G156", "G200", "G201", "G250", "G251", "G266", "G300"]:
-		var m := Model.new()
+	var m := Model.new()
+	var tracks := [Sound.MAIN_STORY_MUSIC, Sound.SUMMER_MUSIC, Sound.AUTUMN_MUSIC, Sound.FOREST_MUSIC, Sound.SNOW_MUSIC, Sound.ANCIENT_MUSIC]
+	var waves := 0
+	for day in range(1, 301):
+		var id := "G%03d" % day
 		for prior in m.campaign.predecessors(id):
 			if prior not in m.state.profile.cleared:
 				m.state.profile.cleared.append(prior)
@@ -42,23 +47,31 @@ func run() -> void:
 		var b: Dictionary = m.state.battle
 		for wave in m.level().waves.size():
 			b.wave = wave
-			audio.current = "battle"
-			audio.select_campaign_music(m)
-			audio._process(1.0)
-			var expected := audio.default_battle_loop.resource_path
-			if wave + 1 == bosses.get(id, -1):
-				expected = Sound.BOSS_MUSIC
-			elif id in ["G051", "G100"]:
-				expected = Sound.SUMMER_MUSIC
-			elif id in ["G201", "G250"]:
-				expected = Sound.SNOW_MUSIC
-			check(audio.battle.stream.resource_path == expected, "%s wave %d: %s" % [id, wave+1, audio.battle.stream.resource_path])
-			check(audio.battle.volume_db > -20 and audio.garden.volume_db <= -79, id + " battle mix")
-			audio.current = "garden"
-			audio._process(1.0)
-			check(audio.battle.volume_db <= -79 and audio.garden.volume_db > -20, id + " preparation mix")
+			var boss: bool = wave + 1 == bosses.get(id, -1)
+			waves += 1
+			var expected: String = tracks[floori((day - 1) / 50.0)]
+			var label: String = "%s wave %d" % [id, wave + 1]
+			for phase in ["prep", "battle", "victory"]:
+				b.phase = phase
+				audio.current = "garden" if phase == "prep" else ("battle" if phase == "battle" else "result")
+				audio.select_campaign_music(m)
+				audio._process(1.0)
+				var chapter: AudioStream = audio.main_story_music.stream
+				if id == "G001" and wave == 0 and phase == "prep":
+					audio.main_story_music.play()
+					spring_playback = audio.main_story_music.get_stream_playback()
+				if day <= 50:
+					check(spring_playback != null and audio.main_story_music.get_stream_playback() == spring_playback,
+						label + " same playback across waves and missions")
+				var playing_boss: bool = boss and phase != "victory"
+				check((chapter.resource_path if chapter != null else "") == expected, label + " chapter")
+				check(audio.garden.volume_db <= -79, label + " no fallback")
+				check((audio.battle.volume_db > -79) == playing_boss, label + " boss mix " + phase)
+				if playing_boss:
+					check(audio.battle.stream.resource_path == Sound.BOSS_MUSIC, label + " shared boss")
+				check((audio.main_story_music.volume_db > -79) == (not expected.is_empty() and not playing_boss), label + " chapter mix " + phase)
 	audio.free()
 	var file := FileAccess.open(OS.get_cmdline_user_args()[0], FileAccess.WRITE)
-	file.store_string(JSON.stringify({"assertions": assertions, "failures": failures}))
+	file.store_string(JSON.stringify({"waves": waves, "assertions": assertions, "failures": failures}))
 	file.close()
 	quit(0 if failures.is_empty() else 1)

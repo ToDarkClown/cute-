@@ -21,6 +21,9 @@ var last_target := Rect2()
 var offered := {}
 var tail := PackedVector2Array()
 var current := ""
+# Optional discoveries yield to the normal wave flow. Keep them short, and
+# retire them only after a real action or the next committed wave.
+const DISCOVERIES := {"M05":"wave.info","route.info":"route.info","talent.entry":"talent.entry","levels.entry":"levels.entry"}
 var chapter := "main"
 var current_battle: Dictionary = {}
 var collapsed := {}
@@ -28,6 +31,7 @@ var hint_time := 0.0
 var pulse_time := 0.0
 var nod_time := 0.0
 var first_opening := false
+var speed_prompt := false
 var route_failed := ""
 var losses := 0
 var last_loss: Dictionary = {}
@@ -105,6 +109,8 @@ func action(value: String, key: String, callback: Callable) -> Button:
 
 func fold() -> void:
 	collapsed[current] = true
+	if current == "M04": first_opening = false
+	last_prep_frame = -1
 	clear()
 
 func skip() -> void:
@@ -114,7 +120,7 @@ func skip() -> void:
 func clear() -> void:
 	if garden and visible: app.update_passthrough()
 	if nod_badge: nod_badge.hide()
-	if hint_hidden and is_instance_valid(app.main_view.hint) and not app.main_view.editor_return.visible and not app.main_view.guard_info.visible:
+	if hint_hidden and is_instance_valid(app.main_view.hint) and app.editor_test_backup.is_empty() and not app.main_view.guard_info.visible:
 		app.main_view.hint.show()
 		app.main_view.refresh()
 	hint_hidden = false
@@ -123,8 +129,9 @@ func clear() -> void:
 	hint_time = 0
 	hide()
 
-func started(explain: bool) -> void:
+func started(explain: bool, offer_speed := false) -> void:
 	first_opening = explain
+	speed_prompt = offer_speed
 	watch_kill = explain
 	opening_age = 0.0
 
@@ -169,6 +176,12 @@ func target_rect(h: Dictionary) -> Rect2:
 			return point_rect(point,Vector2(34,22))
 		"board": return control_rect(v.board)
 		"start": return control_rect(v.start)
+		"speed": return control_rect(v.speed_button)
+		"forecast": return control_rect(v.forecast)
+		"route.info": return control_rect(v.route_upgrade_icon)
+		"talent.entry": return control_rect(v.get_node_or_null("TalentButton"))
+		"levels.entry": return control_rect(v.find_child("BattleLevels", true, false))
+		"guard": return point_rect(m.pad_position(h.index) - Vector2(0,25),Vector2(40,42))
 		"plot": return control_rect(v.plot_buttons[h.index]) if h.index < v.plot_buttons.size() else Rect2()
 		"tool": return control_rect(v.tool_buttons[h.index]) if h.index < v.tool_buttons.size() else Rect2()
 		"element": return control_rect(h.element)
@@ -196,6 +209,14 @@ func in_modal(b: Dictionary) -> Dictionary:
 			if losses >= 2 and not loss.is_empty():
 				retry = "来路没守住。把守卫挪到路旁试试。"
 			h = Rules.hint("M07","element",retry)
+	if element == null and b.level == Rules.FIRST and b.level not in app.model.state.profile.cleared and b.phase == "reward" and b.get("reward_kind", "") == "form" and not app.guide_seen("route.pick"):
+		element = app.modal.find_child("RewardCardRow", true, false)
+		if element != null:
+			h = Rules.hint("route.pick","element","路线改造能强化本关守卫或补给，选一张带走吧！",-1,"卡上写着具体效果，只在本关生效，直接点卡选定。")
+	if element == null and b.phase == "prep" and b.level in ["G003","G004"] and not app.guide_seen("recall"):
+		element = app.modal_actions.get_node_or_null("RecallGuardian") if is_instance_valid(app.modal_actions) else null
+		if element != null:
+			h = Rules.hint("refund","element","先看看能返几粮。不想移除就点「关闭」。")
 	if element == null and app.model.state.profile.cleared.is_empty() and b.phase == "prep" and b.guardians.is_empty():
 		element = app.modal.find_child("CampaignLevel_G001",true,false)
 		h = Rules.hint("M00","element","一起守住第一块萝卜田吧！")
@@ -208,12 +229,42 @@ func in_battle(b: Dictionary) -> Dictionary:
 	if b.level == Rules.FIRST and b.wave == 0 and first_opening:
 		if b.leaks > 0 or b.guardians.any(func(g):return g.hp < app.model.guardian_stats(g).hp) or opening_age >= 2.5:
 			first_opening = false
-			return {}
-		var paths := Rules.lanes(app.model)
-		if paths.is_empty(): return {}
-		return Rules.hint("M04","entry","守住这条路，漏过去的会扣仓库耐久。",paths[0])
+		else:
+			var paths := Rules.lanes(app.model)
+			if paths.is_empty(): return {}
+			return Rules.hint("M04","entry","守住这条路，漏过去的会扣仓库耐久。",paths[0])
+	if b.level == Rules.FIRST and b.level not in app.model.state.profile.cleared and speed_prompt and not app.guide_seen("speed") and app.model.state.settings.main_speed_index == 0:
+		return Rules.hint("speed","speed","点这里可以切换倍速，觉得慢就加速吧！",-1,"每点一次依次切 1.5×、2×、3×，再点回 1×。")
 	if b.enemies.any(func(e):return e.has("boss") or e.get("throw_at",-1) >= 0 or e.get("charge_warning",0)>0 or e.get("cast_at",-1)>=0) or not b.get("seed_projectiles",[]).is_empty(): return {}
 	return Rules.skill(app.model,app.guide_seen)
+
+func finished(key: String) -> bool:
+	return app.guide_seen(key) or (key in DISCOVERIES.values() and collapsed.has("M05" if key == "wave.info" else key))
+
+func preparation(b: Dictionary, selected: String) -> Dictionary:
+	if b.level not in app.model.state.profile.cleared and selected.is_empty():
+		if not b.get("form","").is_empty() and app.guide_seen("route.pick") and not finished("route.info"):
+			return Rules.hint("route.info","route.info","改造选好啦！移到嫩芽可预览，点开看各波详情。")
+		if b.level=="G002" and b.wave==0 and b.guardians.is_empty() and app.guide_enabled("growth") and not app.guide_seen("growth") and not finished("talent.entry"):
+			return Rules.hint("talent.entry","talent.entry","点开天赋树，看看金币能帮伙伴学些什么。")
+		if b.level=="G005" and b.wave==0 and b.guardians.is_empty() and not finished("levels.entry"):
+			return Rules.hint("levels.entry","levels.entry","点战役关卡，看看后面的地图和解锁条件。")
+		if b.level in ["G003","G004"] and not b.guardians.is_empty():
+			for guard in b.guardians:
+				if guard.hp <= 0: continue
+				if not finished("shift"):
+					return Rules.hint("shift","guard","点守卫再点草垫能换位，右键可移除返粮。",guard.pad)
+				if not finished("recall"):
+					return Rules.hint("recall","guard","右键点守卫，看看移除后能返多少粮。",guard.pad)
+	return Rules.prep(app.model,selected,finished)
+
+func has_prep_followup() -> bool:
+	var b: Dictionary = app.model.state.battle
+	if b.phase != "prep" or not app.guide_enabled("main") or not app.model.is_balance_v2() or b.level not in app.model.campaign.positions:
+		return false
+	if not app.editor_test_backup.is_empty(): return false
+	var h := preparation(b, app.main_view.selected)
+	return not h.is_empty() and not collapsed.has(h.id)
 
 func select_hint(b: Dictionary) -> Dictionary:
 	var v: Control = app.main_view
@@ -227,14 +278,20 @@ func select_hint(b: Dictionary) -> Dictionary:
 	if app.save_failure or app.store.blocked or app.model.terminal_payment_pending or is_instance_valid(app.battle_result_effect): return {}
 	if app.toast_time > 0 or v.board.has_node("BattleFailureFloat") or v.show_order_intro() or not app.editor_test_backup.is_empty(): return {}
 	if app.modal_open: return in_modal(b)
-	if get_viewport().gui_is_dragging() or v.dragging or v.selected_guard_id>=0 or not app.aim_tool.is_empty(): return {}
+	if get_viewport().gui_is_dragging() or v.dragging or not app.aim_tool.is_empty(): return {}
+	if v.selected_guard_id>=0:
+		if b.phase=="prep" and b.level in ["G003","G004"] and b.level not in app.model.state.profile.cleared and not finished("shift"):
+			for index in app.model.map_data().pads.size():
+				if not b.guardians.any(func(g):return g.pad==index):
+					return Rules.hint("destination","pad","点空草垫挪过去，点另一位守卫就能互换。",index)
+		return {}
 	if b.phase == "prep":
 		# Placement eligibility is static between transactions. Always re-read
 		# visible geometry; never recompute six cards' ranges on an idle frame.
 		var stamp := hash([b.wave,b.food,b.guardians,b.plots,b.get("plot_crops",[]),b.commands_left,v.selected,
-			app.guide_flags, app.model.state.profile.cleared.size()])
+			b.get("form",""), b.harvest_count, app.guide_flags, app.model.state.profile.cleared.size()])
 		if last_prep_frame < 0 or prep_key != stamp:
-			cached_prep = Rules.prep(app.model,v.selected,app.guide_seen)
+			cached_prep = preparation(b,v.selected)
 			last_prep_frame = Engine.get_process_frames()
 			prep_key = stamp
 		return cached_prep
@@ -247,6 +304,7 @@ func update_guide(dt: float) -> void:
 		if not current_battle.is_empty():
 			watch_kill = false
 			first_opening = false
+			speed_prompt = false
 		current_battle = b
 		last_prep_frame = -1
 		nod_time = 0
@@ -301,7 +359,13 @@ func present(h: Dictionary,dt: float) -> void:
 	var active: bool = app.companion_window.has_focus() if garden else app.focused and not app.main_view.dragging
 	if active:
 		hint_time += minf(dt,.1)
-	if hint_time >= .45 and current in Rules.LATER: offered[current] = true
+	if hint_time >= .45:
+		if current in Rules.LATER: offered[current] = true
+		elif current in DISCOVERIES: offered[DISCOVERIES[current]] = true
+		elif current == "refund": offered["recall"] = true
+	if current in DISCOVERIES and hint_time >= 5.0 and not bubble.get_rect().has_point(get_local_mouse_position()):
+		fold()
+		return
 	if hint_time >= 6 and hint_time < 6.6 and not reduced:
 		pulse_time = sin((hint_time-6)*PI/.6)
 		queue_redraw()
@@ -361,6 +425,9 @@ func layout_hint(value: String, large: bool, rect: Rect2, target: String) -> voi
 	bubble.size = Vector2(width,height)
 	var center := rect.get_center()
 	var x := clampf(center.x-width*.5,12,size.x-width-12)
+	if current == "route.pick":
+		var box := control_rect(app.active_box)
+		x = clampf(box.position.x if box.has_area() else rect.position.x,12,size.x-width-12)
 	var y := clampf(center.y-height*.5,12,size.y-height-12)
 	var above := Vector2(x,rect.position.y-height-18)
 	var below := Vector2(x,rect.end.y+18)
@@ -370,17 +437,20 @@ func layout_hint(value: String, large: bool, rect: Rect2, target: String) -> voi
 	if garden:
 		options = [left,above,below,right] if current=="garden.pet" else [above,below,right,left]
 	elif current=="M04": options = [below,above,right,left]
+	elif current=="heal.pad":
+		options = [below,above,right,left]
+		var guards: Array = app.model.state.battle.get("guardians", []).filter(func(g): return g.hp > 0)
+		var clear_options: Array = options.filter(func(pos):
+			var box := Rect2(pos, bubble.size)
+			return not guards.any(func(g): return box.intersects(point_rect(app.model.pad_position(g.pad) - Vector2(0,25), Vector2(40,42)))))
+		if not clear_options.is_empty(): options = clear_options + options
+	elif current in ["refund","route.pick"]: options = [above,below,left,right]
 	elif target=="element": options = [right,left,above,below]
-	elif target == "start":
-		# Stay on the board: the horizontal strip to the left of Start is interactive.
-		var corner := Vector2(control_rect(app.main_view.board).end.x-width-10,control_rect(app.main_view.board).end.y-height-10)
-		if Rect2(Vector2.ZERO,size).grow(-10).encloses(Rect2(corner,bubble.size)):
-			bubble.position = corner
-			var tip := corner+bubble.size-Vector2(5,5)
-			tail=PackedVector2Array([tip+Vector2(-12,3),tip+Vector2(28,24),tip+Vector2(3,-12)])
-			queue_redraw()
-			return
-	elif target not in ["pad","tool","entry"]: options = [left,right,above,below]
+	elif target in ["talent.entry","levels.entry","guard"]: options = [below,above,left,right]
+	elif target=="route.info": options = [right,below,left,above]
+	# Start and speed sit below the crop panel; allow the bubble over the panel so
+	# they can use the same short tail as any target with room directly above it.
+	elif target not in ["pad","tool","entry","start","speed"]: options = [left,right,above,below]
 	var safe := Rect2(Vector2.ZERO,size).grow(-10)
 	bubble.position = Vector2(x, 96)
 	tail = PackedVector2Array()

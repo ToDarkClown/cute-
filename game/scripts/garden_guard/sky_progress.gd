@@ -50,6 +50,10 @@ static func settle(model: Variant, won: bool, score: int, gear: Dictionary, cred
 	model.update_achievements()
 	return model.commit_economy(before)
 
+# 历史在途档保留自己的起装，从同一关重新起飞；不改读取结构和旧结算回执。
+static func launch_gear(active: Dictionary, stage: int, archived: Dictionary) -> Dictionary:
+	return archived if active.get("phase") == "flight" and int(active.get("stage", 0)) == stage else {}
+
 static func select_stage(active: Dictionary, stage: int, checkpoint: int, carried: Dictionary = {}) -> bool:
 	if stage < 1 or stage > checkpoint or active.get("kind") != KIND:
 		return false

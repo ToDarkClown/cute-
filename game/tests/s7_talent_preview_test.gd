@@ -4,6 +4,13 @@ extends "res://tests/s5_campaign_test.gd"
 const AppScene := preload("res://scenes/garden_guard/app.tscn")
 const Pointer := preload("res://tests/s7_talent_input.gd")
 
+class NoKeys extends "res://scripts/garden_guard/s5_boss_key.gd":
+	func start(_binding: Array, _window: Window) -> void:
+		pass
+class NoTyping extends "res://scripts/garden_guard/s5_typing_input.gd":
+	func supported() -> bool:
+		return false
+
 var app: Node
 var shots: Array[String] = []
 var returns := 0
@@ -44,6 +51,18 @@ func fits(tree: Control, id: String) -> void:
 	check(tip.visible and tree.map.get_global_rect().grow(.1).encloses(rect),
 			"%s 逐级预览完整可见，矩形 %s / %s" % [id, rect, tree.map.get_global_rect()])
 	check(not rect.intersects(tree.buttons[id].get_global_rect()), id + " 不遮挡选中节点")
+	if tip.current.visible:
+		var left: Rect2 = tip.owned_box.get_global_rect()
+		var right: Rect2 = tip.future_box.get_global_rect()
+		var cost: Rect2 = tip.price.get_global_rect()
+		check(left.end.x < right.position.x and left.grow(.1).encloses(tip.total.get_global_rect())
+				and right.grow(.1).encloses(tip.future.get_global_rect()), id + " 当前和升级后分栏完整")
+		check(cost.position.y > right.end.y and rect.grow(.1).encloses(cost), id + " 消耗单列在对比栏下方")
+		for condition in [tip.gate, tip.prerequisite, tip.next_rank, tip.no_gate]:
+			if condition.visible:
+				var row: Rect2 = condition.get_global_rect()
+				check(row.end.x < cost.position.x and row.position.y > left.end.y and rect.grow(.1).encloses(row),
+						id + " 条件不穿过对比栏或价格：" + condition.text)
 	if tip.ladder.visible:
 		check(rect.grow(.1).encloses(tip.ladder.get_global_rect()), id + " 等级列表留在面板内")
 
@@ -55,6 +74,8 @@ func run() -> void:
 		return
 	output = args[0]
 	app = AppScene.instantiate()
+	app.boss_key = NoKeys.new()
+	app.typing_input = NoTyping.new()
 	root.add_child(app)
 	await frames(18)
 	root.size = Vector2i(1280,720)
@@ -118,6 +139,7 @@ func run() -> void:
 	check(returns == 2 and not app.modal_open, "鼠标单击返回结算一次")
 
 	m.state.settings.large_text = true
+	m.state.settings.reduced_motion = true
 	app.refresh_text_size()
 	app.s4_menu.talents()
 	await frames(9)
@@ -157,12 +179,33 @@ func run() -> void:
 	check(m.Growth.rank(m.state.profile,"roots") == 1 and m.state.profile.coins == before-cost,
 			"正常入口双击按真实报价扣款一次")
 	check("已满级" in tree.tip.progress_title.text and not tree.tip.current.visible, "满级不显示多余下一级")
+	check(tree.debit.visible and tree.debit.text == "−%s 金币" % m.Economy.format(before - m.state.profile.coins)
+			and tree.debit.get_global_rect().end.x < tree.balance.get_global_rect().position.x
+			and not tree.debit.get_global_rect().intersects(tree.map.get_global_rect()),
+			"减动模式按实际扣款列账，在余额左侧，不占用树内空间")
+	Pointer.move(root, Pointer.center(tree.buttons.watch))
+	await frames(7)
+	check(tree.hovered == "watch" and tree.tip.total.text == "尚未解锁"
+			and "扎根" in tree.tip.prerequisite.text and "已达成" in tree.tip.prerequisite.text
+			and "+15%" in tree.tip.future.text and "治疗 +1" in tree.tip.future.text,
+			"只悬停守望：已达成扎根，未购买，右栏显示实际一级效果")
+	fits(tree, "watch")
+	capture("talent-watch-hover")
+	before = m.state.profile.coins
 	Pointer.click(tree.buttons.watch, true)
 	await frames(8)
+	check(tree.debit.visible and tree.debit.text == "−%s 金币" % m.Economy.format(before - m.state.profile.coins)
+			and tree.find_children("TalentDebit", "Label", true, false).size() == 1
+			and app.resource_badges.get_child_count() == 0,
+			"连续激活只更新单条扣款，不重复飘字")
 	check("已达成" in tree.tip.next_rank.text and "15%" in tree.tip.total.text and "治疗 +2" in tree.tip.future.text,
 			"旧等级与新等级合并展示，同时显示上一级状态")
 	fits(tree,"watch")
 	capture("talent-watch-large")
+	await create_timer(2.15).timeout
+	await frames(3)
+	check(not tree.debit.visible and tree.balance.text == "金币 %s" % m.Economy.format(m.state.profile.coins),
+			"短时扣款自动收起，余额保留")
 	var funds: int = m.state.profile.coins
 	m.state.profile.coins = 0
 	tree.focus_node("spec_longneck")
@@ -172,6 +215,7 @@ func run() -> void:
 	check("还差" in tree.tip.price.text and "已达成" in tree.tip.gate.text and m.Growth.rank(m.state.profile,"spec_longneck") == 0,
 			"只缺金币不能购买")
 	fits(tree, "spec_longneck")
+	check(not tree.debit.visible, "金币不足时不生成扣款提示")
 	capture("talent-insufficient")
 	m.state.profile.coins = funds
 	check(m.state.battle == original, "档案购买没有重建当前出征快照")

@@ -3,6 +3,7 @@ const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Journal = Kit.Journal
 const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 const LandmarkHomes = preload("res://scripts/garden_guard/s7_4_landmark_homes.gd")
+const BasketTerminal = preload("res://scripts/garden_guard/s7_basket_terminal.gd")
 const COIN_SOURCE_HINT = "通关或在小院收菜可获得金币。"
 const STILL_ACTION := ""
 # Minimum seconds per authored cycle, local to the fitting room. A two-frame
@@ -804,6 +805,13 @@ func refresh_preview() -> void:
 			scene_preview.modulate = app.cosmetic_visuals.scene_tint(hid if not hid.is_empty() else "s74_landmark_home_", scene_variant == "damaged")
 			return
 		var id: String = loadout.get("skin", "")
+		if target == "scene_basket" and id.is_empty():
+			var snow := LandmarkHomes.resolve_region_id(app.model, app.model.state.battle) == "region-05"
+			var basket: Texture2D = app.art.texture(BasketTerminal.base_alias(snow, false))
+			if basket != null:
+				scene_preview.texture = basket
+				scene_preview.modulate = BasketTerminal.basket_tint(scene_variant == "damaged")
+				return
 		var variant = "daikon" if target == "scene_seed" and scene_variant == "default" else scene_variant
 		scene_preview.texture = app.cosmetic_visuals.garden_scene_texture(target, id, variant) if embedded else app.cosmetic_visuals.scene_texture(target, id, variant)
 		scene_preview.modulate = app.cosmetic_visuals.scene_tint(id, variant == "damaged")

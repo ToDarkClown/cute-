@@ -25,7 +25,7 @@ func craft(n := 1, seed_value := 93410, gear: Dictionary = {}) -> Battle:
 
 func card_pool() -> void:
 	group = "V01"
-	check(Cards.CATALOG.size() == 20 and Cards.BASICS.size() == 5 and Cards.UTILITIES.size() == 10, "full catalog")
+	check(Cards.CATALOG.size() == 26 and Cards.BASICS.size() == 8 and Cards.UTILITIES.size() == 10, "full catalog")
 	check(Cards.candidates([], {}).is_empty(), "empty catalog no phantom card")
 	check(Cards.candidates(["guard"], {"fan": [], "guard": [], "beam_pair": []}) == ["fan"], "missing pair: valid base only")
 	check(Cards.candidates(["guard","guard_pair"], Cards.CATALOG).is_empty(), "no third draw")
@@ -53,7 +53,7 @@ func card_pool() -> void:
 			b.begin_cards(13, 7, false, true)
 			var c := b.cards
 			var options := c.options(b)
-			check(options == c.offer and options.size() == 3 and options[0] in Cards.GROUPS[0] and options[1] in Cards.GROUPS[1] and options[2] == "guard",
+			check(options == c.offer and options.size() == 3 and Cards.NEW_BASICS[posmod(n - 2, Cards.NEW_BASICS.size())] in options and options[2] == "guard",
 				"preflight offer grouped")
 			check(b.blocked() and b.clock == 0.0 and b.cards.issued == 1, "only one later in-flight cutoff")
 			for base in Cards.BASICS:
@@ -63,7 +63,7 @@ func card_pool() -> void:
 				check(pairs == c.options(b) and pairs.size() == 3 and pairs[0] == base + "_pair" and base not in pairs 					and pairs[1] in Cards.BASICS and pairs[2] in c.enabled_utility(b), "stable pair " + str(base))
 				for id in pairs: seen[id] = true
 			check(b.config == Battle.Routes.stage(n, seed_value), "RNG isolation")
-	check(seen.size() == Cards.CATALOG.size(), "all twenty entries reachable")
+	check(seen.size() == Cards.CATALOG.size(), "all twenty-six entries reachable")
 
 func state(b: Battle) -> Array:
 	return [b.phase, b.phase_time, b.clock, b.stage_time, b.economy_seconds, b.economy_credit,
@@ -71,7 +71,7 @@ func state(b: Battle) -> Array:
 		b.loadout(), b.player, b.cannon, b.secondary, b.invincible, b.pulse_age,
 		b.pulse_serial, b.combo, b.chain_left, b.drops, b.lasers, b.enemies.live, b.effects.live,
 		b.hostile.live, b.friendly.live, b.damage_by, b.cards.beam_left, b.cards.event_state, b.cards.deadline,
-		b.cards.picks, b.cards.offer, b.cards.resume_left].duplicate(true)
+		b.cards.picks, b.cards.offer, b.cards.special_left].duplicate(true)
 
 func timeline(fps: int) -> Array:
 	var b := craft()
@@ -94,14 +94,11 @@ func timeline(fps: int) -> Array:
 			and not b.choose_card(13, 7, turn - 1, id) and not b.choose_card(13, 7, turn, "absent"), "stale choice")
 		check(b.choose_card(13, 7, turn, id) and not b.choose_card(13, 7, turn, id), "one choice")
 		var frozen := b.clock
-		c.preview(.59)
-		b.advance(.1, Vector2.UP, Vector2.INF)
-		check(b.clock == frozen and c.frozen(), "resume buffer")
-		c.preview(.02)
+		check(not b.blocked() and b.clock == frozen, "immediate unfreeze without retroactive time")
 		b.advance(Battle.STEP, Vector2.ZERO, Battle.HOME)
 		check(is_equal_approx(b.clock - frozen, Battle.STEP), "single resumed tick")
 		if turn == 2: break
-	check(result.size() == 2 and result[0][0] == 3 and result[1][0] == 9, "schedule thresholds")
+	check(result.size() == 2 and result[0][0] >= int(c.thresholds[0]) and result[1][0] >= int(c.thresholds[1]), "schedule thresholds")
 	return result
 
 func schedule() -> void:
@@ -112,7 +109,7 @@ func schedule() -> void:
 		check(first == timeline(fps), "fps invariance")
 	var b := craft()
 	b.cards.saw_target = true
-	b.next_flight = 3
+	b.next_flight = int(b.cards.thresholds[0])
 	b.shot(b.hostile, b.player - Vector2(0, 50), Vector2(0, 149), 0)
 	b.advance(.05, Vector2.ZERO, Battle.HOME)
 	check(not b.cards.frozen(), "predicted danger")
@@ -133,12 +130,11 @@ func schedule() -> void:
 	b.advance(.05, Vector2.ZERO, Battle.HOME)
 	check(b.phase == "waves" and b.cards.frozen() and "warning" not in b.sounds, "offer before entry")
 	check(b.choose_card(13, 7, 1, "guard"), "short route pick")
-	b.cards.preview(1)
 	b.advance(.05, Vector2.ZERO, Battle.HOME)
 	check(b.phase == "entry" and not b.cards.frozen() and b.sounds.count("warning") == 1, "no double offer in short route")
 	b = craft()
 	b.cards.saw_target = true
-	b.next_flight = 3
+	b.next_flight = int(b.cards.thresholds[0])
 	b.hull = 1
 	b.shot(b.hostile, b.player, Vector2.ZERO, 0)
 	b.advance(Battle.STEP, Vector2.ZERO, Battle.HOME)
@@ -147,7 +143,6 @@ func schedule() -> void:
 func select(b: Battle, id: String) -> void:
 	b.cards.offer = [id] # 定靶实验用确定配置；自然候选由 V01 单独检查。
 	check(b.choose_card(13, 7, b.cards.picks.size() + 1, id), "choose " + id)
-	b.cards.preview(1)
 
 func power_tests() -> void:
 	group = "V04"
@@ -514,7 +509,7 @@ func event_b() -> void:
 	var c := b.cards
 	check(c.event_kind == "elite" and c.event_state == "active" and c.deadline > b.clock + 7.95 and c.members.size() == 1,
 		"elite beam only after first live elite is armed")
-	b.next_flight = 9
+	b.next_flight = int(c.thresholds[1])
 	c.issued = 1
 	b.clock = c.deadline - 1.0
 	c.after_step(b)
@@ -545,6 +540,52 @@ func event_b() -> void:
 		c.after_step(b)
 		check(c.event_state == ("failed" if collision else "success") and b.hull == 3 and b.score == 0,
 			"shield hit counts / no penalty")
+
+func new_ordnance() -> void:
+	group = "V3.1 projectile"
+	var b := craft()
+	select(b, "bank")
+	b.cards.fire_specials(b, .13)
+	check(b.friendly.live.size() == 1 and b.friendly.live[0].type == Cards.SHOT_BANK, "one seed before evolution")
+	b.friendly.clear()
+	select(b, "bank_pair")
+	b.cards.fire_specials(b, .13)
+	check(b.friendly.live.size() == 2 and b.friendly.live[0].v.x * b.friendly.live[1].v.x < 0, "two lanes after evolution")
+	b.friendly.clear()
+	b.shot(b.friendly, Vector2(20.5,420),Vector2(-360,-385),Cards.SHOT_BANK,16,0,"bank")
+	b.step_shots(Battle.STEP)
+	check(b.friendly.live[0].bounced and b.friendly.live[0].v.x > 0 and b.friendly.live[0].damage == 20.0, "reflection changes direction and impact")
+	b.step_shots(Battle.STEP)
+	check(b.friendly.live[0].damage == 20.0, "reflection modifier only once")
+	b = craft()
+	select(b, "leaf")
+	dummy(b,303,299,98)
+	b.enemies.live[0].hp = 100.0
+	b.shot(b.friendly, Vector2(200,507),Vector2(30,-480),Cards.SHOT_LEAF,11,0,"leaf")
+	for i in 80: b.step_shots(Battle.STEP)
+	check(b.enemies.live[0].hp == 89.0 and not b.friendly.live[0].returning, "outbound clips one time")
+	for i in 78: b.step_shots(Battle.STEP)
+	check(b.enemies.live[0].hp == 78.0 and b.friendly.live[0].returning, "returns and tags once")
+	for i in 54: b.step_shots(Battle.STEP)
+	check(b.friendly.live.is_empty() and b.enemies.live[0].hp == 78.0, "no loop")
+	b = craft()
+	select(b, "pod")
+	for offset in [0.0, 20.0, 45.0]:
+		dummy(b,200 + offset,315,int(offset))
+		b.enemies.live.back().hp = 100
+	b.shot(b.friendly, Vector2(200,340),Vector2(0,-397),Cards.SHOT_POD,20,.52,"pod")
+	for i in 8: b.step_shots(Battle.STEP)
+	check(b.friendly.live.is_empty() and b.enemies.live[0].hp < 85 and b.enemies.live[1].hp < 95
+		and b.enemies.live[2].hp == 100, "limited impact splash and removes one pod")
+	select(b, "pod_pair")
+	b.pod_burst(Vector2(200,315),24)
+	check(b.enemies.live[2].hp < 100 and b.economy_credit == 0, "larger splash without phantom credit")
+	check(Progress.launch_gear({"phase":"clear","stage":1},2,{"power":6}).is_empty(),"fresh launch disregards receipt")
+	check(Progress.launch_gear({"phase":"flight","stage":2},2,{"power":5,"energy":34,"weapons":["laser"]}).power == 5,"old archive readable")
+	for n in [1,2,3,4,5,6,10,50,100]:
+		var r := Battle.Routes.stage(n,93410)
+		check(r.flights.size() == (16 if n <= 5 else (14 if n % 5 == 0 else 13)), "active extended flights " + str(n))
+		check(r.drops[7][0] == 66 and r.drops[8][0] == 74 and r.gate > r.flights.back()[0], "paced pickups and natural entry")
 
 func warnings() -> void:
 	group = "V04_boss"
@@ -607,7 +648,7 @@ func business() -> void:
 		var b := Battle.new(1, 93410, old)
 		m.camp_goals.sky_run = b
 		b.begin_cards(a.id, a.economy_attempt, true)
-		b.next_flight = 3
+		b.next_flight = int(b.cards.thresholds[0])
 		b.cards.saw_target = true
 		b.advance(.05, Vector2.ZERO, Battle.HOME)
 		check(not b.cards.offer.is_empty(), "pending choices")
@@ -627,7 +668,6 @@ func business() -> void:
 		var won: bool = case == "death"
 		if won:
 			check(b.choose_card(a.id, a.economy_attempt, 1, "fan"), "valid choice")
-			b.cards.preview(1.0)
 			b.change_phase("boss")
 			b.boss_vulnerable = true
 			b.boss_hp = 1
@@ -661,6 +701,7 @@ func run() -> void:
 	power_tests()
 	contact()
 	additional_cards()
+	new_ordnance()
 	ranges()
 	event_tests()
 	event_b()

@@ -153,13 +153,13 @@
     {
       "id": "autumn_wheat_farm",
       "kind": "field",
-      "name": "丘陵晒麦场",
+      "name": "田头晒麦场",
       "water_only": false,
       "props": [
-        {"alias": "s74_autumn_hero_harvest_furrows", "x": -22.5, "y": -18.5, "w": 151, "h": 79},
-        {"alias": "s74_autumn_hero_wheat_bale", "x": 76.5, "y": -7, "w": 43, "h": 32},
-        {"alias": "s74_autumn_hero_wheat_bale", "x": 72.5, "y": 22.5, "w": 31, "h": 23},
-        {"alias": "s5_scene_prop_fence", "x": 28.5, "y": 40, "w": 45, "h": 36}
+        {"alias": "s74_autumn_hero_harvest_furrows", "x": -27.5, "y": -16.5, "w": 148, "h": 77},
+        {"alias": "s74_autumn_bound_wheat", "x": 76, "y": -11, "w": 51, "h": 52},
+        {"alias": "s74_autumn_hero_wheat_bale", "x": 39, "y": 40, "w": 41, "h": 30},
+        {"alias": "s74_autumn_hero_wheat_bale", "x": 78.5, "y": 29, "w": 30, "h": 22}
       ]
     },
     {
@@ -168,22 +168,22 @@
       "name": "果酒谷仓",
       "water_only": false,
       "props": [
-        {"alias": "s74_autumn_hero_copper_barn", "x": 32.5, "y": -15, "w": 129, "h": 89},
-        {"alias": "s74_autumn_hero_harvest_apple_tree", "x": -65.5, "y": -6.5, "w": 63, "h": 58},
-        {"alias": "s74_autumn_hero_apple_crate", "x": -55, "y": 38, "w": 28, "h": 25},
-        {"alias": "s5_scene_prop_barrel", "x": -25.5, "y": 47, "w": 25, "h": 25}
+        {"alias": "s74_autumn_hero_copper_barn", "x": 31, "y": -3.5, "w": 139, "h": 96},
+        {"alias": "s74_autumn_hero_apple_crate", "x": -61, "y": 2.5, "w": 37, "h": 34},
+        {"alias": "s5_scene_prop_barrel", "x": -57, "y": 37, "w": 29, "h": 29},
+        {"alias": "s5_scene_prop_barrel", "x": -88.5, "y": 36.5, "w": 24, "h": 24}
       ]
     },
     {
       "id": "autumn_market_canopy",
       "kind": "yard",
-      "name": "屋檐下的果摊",
+      "name": "屋檐下的果蔬摊",
       "water_only": false,
       "props": [
-        {"alias": "s74_autumn_hero_copper_market", "x": -19, "y": -13.5, "w": 123, "h": 74},
-        {"alias": "s74_autumn_hero_apple_crate", "x": 62, "y": 7.5, "w": 33, "h": 30},
-        {"alias": "s74_autumn_hero_apple_crate", "x": 44, "y": 39, "w": 25, "h": 23},
-        {"alias": "s5_scene_prop_crate", "x": 70, "y": 39, "w": 21, "h": 21}
+        {"alias": "s74_autumn_hero_copper_market", "x": -33.5, "y": -16.5, "w": 135, "h": 82},
+        {"alias": "s74_autumn_hero_apple_crate", "x": 59, "y": -9.5, "w": 40, "h": 36},
+        {"alias": "s74_autumn_pumpkin_patch", "x": 51.5, "y": 42.5, "w": 41, "h": 30},
+        {"alias": "s5_scene_prop_crate", "x": 88, "y": 25.5, "w": 26, "h": 26}
       ]
     },
     {
@@ -192,32 +192,92 @@
       "name": "山坳苹果园",
       "water_only": false,
       "props": [
-        {"alias": "s74_autumn_hero_harvest_apple_tree", "x": 38.5, "y": -14, "w": 93, "h": 86},
-        {"alias": "s74_autumn_hero_harvest_apple_tree", "x": -48, "y": 9, "w": 74, "h": 68},
-        {"alias": "s74_autumn_hero_apple_crate", "x": 22.5, "y": 44, "w": 29, "h": 26},
-        {"alias": "s5_scene_prop_bucket", "x": 48.5, "y": 46.5, "w": 19, "h": 19}
+        {"alias": "s74_autumn_hero_harvest_apple_tree", "x": 28.5, "y": -2, "w": 111, "h": 102},
+        {"alias": "s74_autumn_hero_harvest_apple_tree", "x": -57, "y": -6, "w": 54, "h": 50},
+        {"alias": "s74_autumn_hero_apple_crate", "x": -45.5, "y": 38, "w": 33, "h": 30},
+        {"alias": "s5_scene_prop_bucket", "x": -74.5, "y": 30.5, "w": 19, "h": 19}
       ]
     },
     {
       "id": "autumn_terraces",
       "kind": "field",
-      "name": "林间高低麦垄",
+      "name": "田垄收成",
       "water_only": false,
       "props": [
-        {"alias": "s74_autumn_hero_harvest_furrows", "x": -21.5, "y": -20, "w": 151, "h": 79},
-        {"alias": "s74_autumn_hero_harvest_apple_tree", "x": 81.5, "y": 24, "w": 50, "h": 51},
-        {"alias": "s74_autumn_hero_wheat_bale", "x": -66, "y": 36, "w": 37, "h": 27}
+        {"alias": "s74_autumn_hero_harvest_furrows", "x": 26, "y": -13.5, "w": 138, "h": 72},
+        {"alias": "s74_autumn_bound_wheat", "x": -70.5, "y": -7, "w": 49, "h": 51},
+        {"alias": "s5_scene_prop_crate", "x": -60, "y": 34.5, "w": 26, "h": 26},
+        {"alias": "s74_autumn_pumpkin_patch", "x": -27, "y": 37.5, "w": 34, "h": 24}
       ]
     },
     {
       "id": "autumn_straw_stack",
       "kind": "field",
-      "name": "田埂草垛",
+      "name": "草垛旁扎麦捆",
       "water_only": false,
       "props": [
-        {"alias": "s74_autumn_hero_wheat_bale", "x": -19.5, "y": -13, "w": 55, "h": 40},
-        {"alias": "s74_autumn_hero_wheat_bale", "x": 28.5, "y": -6.5, "w": 37, "h": 27},
-        {"alias": "s5_scene_prop_crate", "x": 2.5, "y": 21.5, "w": 23, "h": 23}
+        {"alias": "s74_autumn_hero_wheat_bale", "x": -27, "y": 4, "w": 67, "h": 49},
+        {"alias": "s74_autumn_bound_wheat", "x": 35.5, "y": -14.5, "w": 50, "h": 52},
+        {"alias": "s74_autumn_hero_wheat_bale", "x": 30.5, "y": 27.5, "w": 36, "h": 26}
+      ]
+    },
+    {
+      "id": "autumn_press_house",
+      "kind": "yard",
+      "name": "林边榨果坊",
+      "water_only": false,
+      "props": [
+        {"alias": "s74_autumn_cider_press", "x": -41, "y": 0, "w": 97, "h": 106},
+        {"alias": "s74_autumn_hero_apple_crate", "x": 31.5, "y": 23, "w": 42, "h": 38},
+        {"alias": "s5_scene_prop_barrel", "x": 72.5, "y": 6, "w": 34, "h": 34},
+        {"alias": "s5_scene_prop_bucket", "x": 69.5, "y": 37, "w": 22, "h": 22}
+      ]
+    },
+    {
+      "id": "autumn_pumpkin_run",
+      "kind": "grove",
+      "name": "南瓜车装货点",
+      "water_only": false,
+      "props": [
+        {"alias": "s74_autumn_harvest_wain", "x": 35, "y": -6, "w": 124, "h": 100},
+        {"alias": "s74_autumn_pumpkin_patch", "x": -72.5, "y": 6.5, "w": 49, "h": 35},
+        {"alias": "s5_scene_prop_crate", "x": -45.5, "y": 41.5, "w": 29, "h": 29},
+        {"alias": "s74_autumn_bound_wheat", "x": -48.5, "y": -33, "w": 37, "h": 38}
+      ]
+    },
+    {
+      "id": "autumn_shade_press",
+      "kind": "yard",
+      "name": "桶边新果",
+      "water_only": false,
+      "props": [
+        {"alias": "s74_autumn_cider_press", "x": 9, "y": -2, "w": 72, "h": 80},
+        {"alias": "s5_scene_prop_barrel", "x": -42, "y": -2, "w": 24, "h": 24},
+        {"alias": "s74_autumn_hero_apple_crate", "x": -54, "y": 27.5, "w": 32, "h": 29},
+        {"alias": "s5_scene_prop_bucket", "x": 60, "y": 19, "w": 20, "h": 20}
+      ]
+    },
+    {
+      "id": "autumn_little_wain",
+      "kind": "grove",
+      "name": "田边卸车",
+      "water_only": false,
+      "props": [
+        {"alias": "s74_autumn_harvest_wain", "x": -22.5, "y": 0, "w": 87, "h": 70},
+        {"alias": "s74_autumn_pumpkin_patch", "x": 45, "y": 19, "w": 42, "h": 30},
+        {"alias": "s5_scene_prop_crate", "x": 38.5, "y": -11.5, "w": 25, "h": 25}
+      ]
+    },
+    {
+      "id": "autumn_pick_site",
+      "kind": "grove",
+      "name": "树下采果",
+      "water_only": false,
+      "props": [
+        {"alias": "s74_autumn_hero_harvest_apple_tree", "x": -27.5, "y": -5, "w": 77, "h": 71},
+        {"alias": "s74_autumn_hero_apple_crate", "x": 30, "y": -10, "w": 30, "h": 27},
+        {"alias": "s74_autumn_hero_apple_crate", "x": 37, "y": 24, "w": 36, "h": 33},
+        {"alias": "s5_scene_prop_bucket", "x": 57, "y": -5.5, "w": 18, "h": 18}
       ]
     }
   ],
@@ -372,9 +432,10 @@
       "name": "古根抱碑",
       "water_only": false,
       "props": [
-        {"alias": "s74_ancient_hero_ancient_roots", "x": -29.5, "y": -8.5, "w": 133, "h": 104},
-        {"alias": "s74_ancient_hero_moss_marker", "x": 67.5, "y": 9, "w": 57, "h": 57},
-        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": 68.5, "y": 50, "w": 27, "h": 21}
+        {"alias": "s74_ancient_hero_ancient_roots", "x": -32, "y": -2.5, "w": 133, "h": 104},
+        {"alias": "s74_ancient_hero_moss_marker", "x": 67, "y": -1, "w": 55, "h": 55},
+        {"alias": "s74_ancient_fern_caps", "x": 55, "y": 42, "w": 33, "h": 25},
+        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": 86.5, "y": 39, "w": 24, "h": 19}
       ]
     },
     {
@@ -383,10 +444,10 @@
       "name": "倾墙残陶",
       "water_only": false,
       "props": [
-        {"alias": "s74_ancient_sprite_016", "x": -16.5, "y": -20.5, "w": 171, "h": 54},
-        {"alias": "s74_ancient_hero_moss_stone", "x": 27, "y": 28, "w": 48, "h": 39},
-        {"alias": "s74_ancient_sprite_007", "x": -15, "y": 26, "w": 32, "h": 33},
-        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": 86, "y": -7, "w": 32, "h": 25}
+        {"alias": "s74_ancient_sprite_016", "x": 0, "y": -26, "w": 179, "h": 56},
+        {"alias": "s74_ancient_ivy_urns", "x": -28, "y": 30, "w": 53, "h": 48},
+        {"alias": "s74_ancient_sprite_007", "x": -71.5, "y": 19.5, "w": 28, "h": 29},
+        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": 19, "y": 21.5, "w": 35, "h": 27}
       ]
     },
     {
@@ -395,10 +456,10 @@
       "name": "青玉藏殿",
       "water_only": false,
       "props": [
-        {"alias": "s74_ancient_hero_jade_archive", "x": -1, "y": -3, "w": 112, "h": 101},
-        {"alias": "s74_ancient_hero_moss_marker", "x": -80, "y": 12.5, "w": 42, "h": 42},
-        {"alias": "s74_ancient_hero_moss_stone", "x": 79.5, "y": 34, "w": 43, "h": 35},
-        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": -69, "y": 45.5, "w": 20, "h": 16}
+        {"alias": "s74_ancient_hero_jade_archive", "x": 8.5, "y": 0, "w": 117, "h": 105},
+        {"alias": "s74_ancient_moss_lamp", "x": -80, "y": -11, "w": 52, "h": 55},
+        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": -67.5, "y": 30.5, "w": 25, "h": 20},
+        {"alias": "s74_ancient_hero_moss_stone", "x": 88.5, "y": 38.5, "w": 35, "h": 28}
       ]
     },
     {
@@ -407,22 +468,22 @@
       "name": "苔石断层",
       "water_only": false,
       "props": [
-        {"alias": "s74_ancient_hero_moss_stone", "x": -43, "y": -16.5, "w": 86, "h": 69},
-        {"alias": "s74_ancient_hero_moss_stone", "x": 28, "y": 5, "w": 52, "h": 42},
-        {"alias": "s74_ancient_sprite_007", "x": 70.5, "y": 19, "w": 31, "h": 32},
-        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": -5.5, "y": 39.5, "w": 29, "h": 23}
+        {"alias": "s74_ancient_hero_moss_stone", "x": -24, "y": -12, "w": 78, "h": 63},
+        {"alias": "s74_ancient_sprite_007", "x": 38, "y": -19, "w": 38, "h": 39},
+        {"alias": "s74_ancient_fern_caps", "x": 40.5, "y": 21.5, "w": 45, "h": 34},
+        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": -6.5, "y": 33, "w": 27, "h": 21}
       ]
     },
     {
       "id": "ancient_sunken_gate",
       "kind": "ruin",
-      "name": "埋石残门",
+      "name": "青芽遗门",
       "water_only": false,
       "props": [
-        {"alias": "s74_ancient_hero_moss_marker", "x": -62, "y": -4, "w": 62, "h": 62},
-        {"alias": "s74_ancient_sprite_016", "x": 32, "y": -33, "w": 122, "h": 38},
-        {"alias": "s74_ancient_sprite_007", "x": 9.5, "y": 9, "w": 39, "h": 40},
-        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": -33.5, "y": 41.5, "w": 27, "h": 21}
+        {"alias": "s74_ancient_sprout_gate", "x": -39, "y": -0.5, "w": 122, "h": 108},
+        {"alias": "s74_ancient_hero_moss_stone", "x": 55.5, "y": -8.5, "w": 59, "h": 48},
+        {"alias": "s74_ancient_ivy_urns", "x": 52, "y": 36.5, "w": 40, "h": 36},
+        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": 88, "y": 28, "w": 24, "h": 19}
       ]
     },
     {
@@ -431,9 +492,67 @@
       "name": "草间铭石",
       "water_only": false,
       "props": [
-        {"alias": "s74_ancient_hero_moss_marker", "x": -8, "y": -12, "w": 58, "h": 58},
-        {"alias": "s74_ancient_sprite_007", "x": 38, "y": 1.5, "w": 30, "h": 31},
-        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": -38.5, "y": 29.5, "w": 29, "h": 23}
+        {"alias": "s74_ancient_hero_moss_marker", "x": 24.5, "y": -12, "w": 63, "h": 63},
+        {"alias": "s74_ancient_sprite_007", "x": -27.5, "y": -6.5, "w": 35, "h": 36},
+        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": -42.5, "y": 25, "w": 27, "h": 21},
+        {"alias": "s74_ancient_fern_caps", "x": -12, "y": 33, "w": 28, "h": 21}
+      ]
+    },
+    {
+      "id": "ancient_water_court",
+      "kind": "ruin",
+      "name": "石阶汲水处",
+      "water_only": false,
+      "props": [
+        {"alias": "s74_ancient_ritual_basin", "x": 16, "y": 3.5, "w": 130, "h": 99},
+        {"alias": "s74_ancient_moss_lamp", "x": -79.5, "y": -24, "w": 55, "h": 58},
+        {"alias": "s74_ancient_ivy_urns", "x": -73.5, "y": 25, "w": 37, "h": 34},
+        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": 95, "y": 24.5, "w": 24, "h": 19}
+      ]
+    },
+    {
+      "id": "ancient_lantern_path",
+      "kind": "shelf",
+      "name": "断墙照路灯",
+      "water_only": false,
+      "props": [
+        {"alias": "s74_ancient_moss_lamp", "x": -63.5, "y": -5.5, "w": 81, "h": 86},
+        {"alias": "s74_ancient_sprite_016", "x": 42, "y": -4, "w": 124, "h": 39},
+        {"alias": "s74_ancient_fern_caps", "x": 1, "y": 33.5, "w": 40, "h": 30},
+        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": 37.5, "y": 32, "w": 27, "h": 21}
+      ]
+    },
+    {
+      "id": "ancient_moss_cistern",
+      "kind": "shelf",
+      "name": "苔井旧陶",
+      "water_only": false,
+      "props": [
+        {"alias": "s74_ancient_ritual_basin", "x": -22.5, "y": -2, "w": 89, "h": 68},
+        {"alias": "s74_ancient_ivy_urns", "x": 46.5, "y": 17.5, "w": 41, "h": 37},
+        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": 40, "y": -15, "w": 28, "h": 22}
+      ]
+    },
+    {
+      "id": "ancient_fern_hollow",
+      "kind": "grove",
+      "name": "树根菌圃",
+      "water_only": false,
+      "props": [
+        {"alias": "s74_ancient_hero_ancient_roots", "x": 23.5, "y": -0.5, "w": 92, "h": 72},
+        {"alias": "s74_ancient_fern_caps", "x": -47.5, "y": 20, "w": 44, "h": 33},
+        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": -43.5, "y": -10, "w": 24, "h": 19}
+      ]
+    },
+    {
+      "id": "ancient_lantern_niche",
+      "kind": "ruin",
+      "name": "苔灯与旧陶罐",
+      "water_only": false,
+      "props": [
+        {"alias": "s74_ancient_moss_lamp", "x": -21.5, "y": -6.5, "w": 70, "h": 73},
+        {"alias": "s74_ancient_ivy_urns", "x": 36.5, "y": 1, "w": 40, "h": 36},
+        {"alias": "s74_ancient_hero_tiny_ground_cover", "x": 37.5, "y": 32.5, "w": 26, "h": 21}
       ]
     }
   ]

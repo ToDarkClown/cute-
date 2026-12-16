@@ -488,6 +488,114 @@
       "optional_godot_imports": [
         "game/assets/audio/music/answer_quizman.mp3"
       ]
+    },
+    {
+      "id": "opentracks-sunset",
+      "name": "Sunset",
+      "category": "C",
+      "author": "えだまめ88",
+      "copyright": "© えだまめ88",
+      "source": "https://opentracks.com/bgm/detail/23634",
+      "version": "23634 / 2026-07-14",
+      "license": "OpenTracks Audio Source Usage License",
+      "license_file": "licenses/OpenTracks-23634.md",
+      "pck_path": null,
+      "scope": "金秋丰收镇游戏内配乐，禁止单独分发。",
+      "local_files": [
+        "game/scripts/garden_guard/audio_service.gd"
+      ],
+      "code_markers": [
+        "sunset.mp3"
+      ],
+      "obligations": [
+        "仅作游戏内配乐，不独立分发或登记指纹",
+        "核实成品音源保护和游戏使用条款"
+      ],
+      "status": "cleared",
+      "optional_godot_imports": [
+        "game/assets/audio/music/sunset.mp3"
+      ]
+    },
+    {
+      "id": "opentracks-melty-night",
+      "name": "Melty Night",
+      "category": "C",
+      "author": "modus",
+      "copyright": "© modus",
+      "source": "https://opentracks.com/bgm/detail/22744",
+      "version": "22744 / 2025-10-17",
+      "license": "OpenTracks Audio Source Usage License",
+      "license_file": "licenses/OpenTracks-22744.md",
+      "pck_path": null,
+      "scope": "萤火幽林游戏内配乐，禁止单独分发。",
+      "local_files": [
+        "game/scripts/garden_guard/audio_service.gd"
+      ],
+      "code_markers": [
+        "melty_night.mp3"
+      ],
+      "obligations": [
+        "仅作游戏内配乐，不独立分发或登记指纹",
+        "核实成品音源保护和游戏使用条款"
+      ],
+      "status": "cleared",
+      "optional_godot_imports": [
+        "game/assets/audio/music/melty_night.mp3"
+      ]
+    },
+    {
+      "id": "opentracks-hidden-land",
+      "name": "秘境の地",
+      "category": "C",
+      "author": "くれっぷ",
+      "copyright": "© くれっぷ",
+      "source": "https://opentracks.com/bgm/detail/21845",
+      "version": "21845 / 2025-03-01",
+      "license": "OpenTracks Audio Source Usage License",
+      "license_file": "licenses/OpenTracks-21845.md",
+      "pck_path": null,
+      "scope": "远古萝卜之森游戏内配乐，禁止单独分发。",
+      "local_files": [
+        "game/scripts/garden_guard/audio_service.gd"
+      ],
+      "code_markers": [
+        "hidden_land.mp3"
+      ],
+      "obligations": [
+        "仅作游戏内配乐，不独立分发或登记指纹",
+        "核实成品音源保护和游戏使用条款"
+      ],
+      "status": "cleared",
+      "optional_godot_imports": [
+        "game/assets/audio/music/hidden_land.mp3"
+      ]
+    },
+    {
+      "id": "opentracks-tokotoko-kids",
+      "name": "とことこきっず",
+      "category": "C",
+      "author": "Sakuttipanda",
+      "copyright": "© Sakuttipanda",
+      "source": "https://opentracks.com/bgm/detail/23333",
+      "version": "23333 / 2026-04-17",
+      "license": "OpenTracks Audio Source Usage License",
+      "license_file": "licenses/OpenTracks-23333.md",
+      "pck_path": null,
+      "scope": "萝卜游乐园大厅游戏内配乐，禁止单独分发。",
+      "local_files": [
+        "game/scripts/garden_guard/audio_service.gd"
+      ],
+      "code_markers": [
+        "tokotoko_kids.mp3"
+      ],
+      "obligations": [
+        "仅作游戏内配乐，不独立分发或登记指纹",
+        "核实成品音源保护和游戏使用条款"
+      ],
+      "status": "cleared",
+      "optional_godot_imports": [
+        "game/assets/audio/music/tokotoko_kids.mp3"
+      ]
     }
   ],
   "blockers": [],

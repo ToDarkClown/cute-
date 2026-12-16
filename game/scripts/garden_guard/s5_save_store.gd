@@ -491,6 +491,18 @@ func valid_serial(value: Variant) -> bool:
 	var route_ids := ["field_rations"] + ids(model.rules.forms)
 	if balance_v2:route_ids.append_array(RouteUpgrades.CARDS.keys())
 	if b.get("form") != "" and not b.get("form") in route_ids:return reject("未知改造")
+	if b.has("reward_history"):
+		var history: Variant = b.reward_history
+		if not history is Array or history.size() > 32:return reject("波次改造记录无效")
+		var ordinary_ids := ["field_rations"] + ids(model.data.upgrades)
+		for entry in history:
+			if not entry is Dictionary or not number(entry.get("wave"), 0, model.level().waves.size(), true):return reject("波次改造记录波次无效")
+			var kind: Variant = entry.get("kind")
+			var source: Variant = entry.get("source")
+			var id: Variant = entry.get("id")
+			if not kind in ["form", "ordinary"] or not source is String or source.length() > 120 or not id is String:return reject("波次改造记录内容无效")
+			var allowed_ids: Array = [""] + (route_ids if kind == "form" else ordinary_ids)
+			if not id in allowed_ids:return reject("波次改造记录卡片无效")
 	for key in ["guardians","enemies","plots","plot_crops","facilities","pending","followups","zones","seals","reward_queue","candidates"]:
 		if not b.get(key) is Array:return reject("缺少战斗数组"+key)
 	if b.plots.size() not in [2,3] or b.plot_crops.size() != b.plots.size():

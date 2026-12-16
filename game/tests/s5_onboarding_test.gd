@@ -41,6 +41,13 @@ func _initialize() -> void:
 			check(not m.start_wave() and step()=="M01","failed start does not advance")
 			var spare := 1 if choice.pad == 0 else 0
 			check(m.place("bigmouth",spare) and step()=="M03","other legal pad recognized")
+			var before_heal := JSON.stringify(m.state)
+			var hpick := Rules.recommend_healer(m)
+			var hhint := Rules.prep(m,"healer",seen)
+			check(hpick.pad>=0 and hpick.pad!=spare and hpick.bigmouth and m.placement_error("healer",hpick.pad).is_empty(),"legal healer pad beside bigmouth")
+			check(m.pad_position(hpick.pad).distance_to(m.pad_position(spare))<=m.guardian_stats({"actor":"healer","pad":hpick.pad}).radius,"healer reaches bigmouth")
+			check(hhint.get("id")=="heal.pad" and hhint.get("target")=="pad" and hhint.get("index")==hpick.pad and "大嘴守卫" in hhint.get("copy",""),"healer placement hint targets bigmouth neighbor")
+			check(hpick==Rules.recommend_healer(m) and JSON.stringify(m.state)==before_heal,"healer recommendation deterministic, no writes")
 			check(Rules.recommend(m,"bigmouth",queue).pad!=spare,"no occupied pad")
 			check(m.recall(b.guardians[0].id) and step()=="M01","recall last attacker")
 			b.food=0
@@ -57,7 +64,13 @@ func _initialize() -> void:
 			check(step()!="lanes","stop when covered")
 			b.guardians[0].hp-=1
 			b.food=6
-			check(step()=="heal","actual injury and available healer")
+			check(step()=="heal" and step("healer")=="heal.pad","actual injury and available healer plus pad hint")
+			var g2_heal := Rules.recommend_healer(m)
+			check(g2_heal.pad>=0 and m.place("healer",g2_heal.pad),"place healer on G002")
+			done.heal=true
+			check(step()=="heal.start","start wave hint follows healer placement")
+			done["heal.start"]=true
+			check(step()!="heal.start","start wave hint retires once seen")
 		if number in [3,4]:
 			check(m.place("bigmouth",choice.pad) and m.start_wave(),"new fight "+id)
 			check(Rules.skill(m,seen).is_empty(),"no fake targets "+id)

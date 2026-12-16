@@ -38,7 +38,9 @@ var effect: Label
 var change_row: HBoxContainer
 var total: Label
 var future: Label
-var future_box: VBoxContainer
+var owned_box: PanelContainer
+var future_box: PanelContainer
+var no_gate: Label
 var current_title: Label
 var future_title: Label
 var ladder: GridContainer
@@ -62,12 +64,33 @@ func note(parent: Container, value: String, points: int, color := INK_MUTED, str
 	return line
 
 
+func _comparison_panel(parent: HBoxContainer, fill: Color, rim: Color) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.mouse_filter = MOUSE_FILTER_IGNORE
+	panel.size_flags_horizontal = SIZE_EXPAND_FILL
+	var skin := Kit.paper(fill, rim, 8, 1)
+	skin.set_content_margin_all(5)
+	skin.content_margin_left = 8
+	skin.content_margin_right = 8
+	panel.add_theme_stylebox_override("panel", skin)
+	parent.add_child(panel)
+	return panel
+
+
+func _column(panel: PanelContainer) -> VBoxContainer:
+	var column := VBoxContainer.new()
+	column.mouse_filter = MOUSE_FILTER_IGNORE
+	column.add_theme_constant_override("separation", 1)
+	panel.add_child(column)
+	return column
+
+
 func setup(controller: Node) -> void:
 	model = controller.model
 	large = model.state.settings.large_text
 	mouse_filter = MOUSE_FILTER_IGNORE
-	var surface := Kit.paper(Color("fff9ebf6"), Color("bda888"), 12, 1)
-	surface.set_content_margin_all(12)
+	var surface := Kit.paper(Color("fffaf0fb"), Color("bc986a"), 13, 1, 3)
+	surface.set_content_margin_all(10)
 	add_theme_stylebox_override("panel", surface)
 	var body := VBoxContainer.new()
 	body.mouse_filter = MOUSE_FILTER_IGNORE
@@ -76,28 +99,27 @@ func setup(controller: Node) -> void:
 	var heading := HBoxContainer.new()
 	heading.mouse_filter = MOUSE_FILTER_IGNORE
 	body.add_child(heading)
-	title = note(heading, "", 17, Color("513c2a"), true)
+	title = note(heading, "", 17, Kit.INK, true)
+	title.add_theme_font_override("font", Kit.font(controller.ui_theme.default_font, .5))
 	progress_title = note(heading, "", 14, MET)
 	progress_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	progress_title.size_flags_vertical = SIZE_SHRINK_CENTER
+	progress_title.add_theme_stylebox_override("normal", Kit.pill(Kit.LEAF_SOFT))
 
 	var compare := HBoxContainer.new()
 	compare.mouse_filter = MOUSE_FILTER_IGNORE
-	compare.add_theme_constant_override("separation", 10)
+	compare.add_theme_constant_override("separation", 4)
 	body.add_child(compare)
-	var owned := VBoxContainer.new()
-	owned.mouse_filter = MOUSE_FILTER_IGNORE
-	owned.size_flags_horizontal = SIZE_EXPAND_FILL
-	compare.add_child(owned)
-	current_title = note(owned, "", 13)
+	owned_box = _comparison_panel(compare, Color("f8efde"), Color("e4d3b8"))
+	var owned := _column(owned_box)
+	current_title = note(owned, "", 13, Kit.INK_SOFT)
 	total = note(owned, "", 15, Color("5d4936"), true)
 	arrow = note(compare, "→", 20, Color("98733f"))
 	arrow.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	future_box = VBoxContainer.new()
-	future_box.mouse_filter = MOUSE_FILTER_IGNORE
-	future_box.size_flags_horizontal = SIZE_EXPAND_FILL
-	compare.add_child(future_box)
-	future_title = note(future_box, "", 13, MET)
-	future = note(future_box, "", 15, MET, true)
+	future_box = _comparison_panel(compare, Color("edf4dc"), Color("c2d7a5"))
+	var next_column := _column(future_box)
+	future_title = note(next_column, "", 13, MET)
+	future = note(next_column, "", 15, Color("2b623a"), true)
 	future.name = "GrowthNextTotal"
 
 	current = VBoxContainer.new()
@@ -109,15 +131,32 @@ func setup(controller: Node) -> void:
 	current.add_child(change_row)
 	note(change_row, "本级新增  ", 14, Color("885d30"))
 	effect = note(change_row, "", 17, Color("513c2a"), true)
+
+	# 条件只在左区换行，右端固定显示花费与缺口，不再和效果对比共用一行。
+	var rule := ColorRect.new()
+	rule.mouse_filter = MOUSE_FILTER_IGNORE
+	rule.custom_minimum_size.y = 1
+	rule.color = Kit.BORDER
+	current.add_child(rule)
+	var footer := HBoxContainer.new()
+	footer.mouse_filter = MOUSE_FILTER_IGNORE
+	footer.add_theme_constant_override("separation", 8)
+	current.add_child(footer)
 	var conditions := HFlowContainer.new()
 	conditions.mouse_filter = MOUSE_FILTER_IGNORE
-	conditions.add_theme_constant_override("h_separation", 14)
-	conditions.add_theme_constant_override("v_separation", 2)
-	current.add_child(conditions)
+	conditions.size_flags_horizontal = SIZE_EXPAND_FILL
+	conditions.size_flags_vertical = SIZE_SHRINK_CENTER
+	conditions.add_theme_constant_override("h_separation", 10)
+	conditions.add_theme_constant_override("v_separation", 1)
+	footer.add_child(conditions)
 	gate = note(conditions, "", 13)
 	prerequisite = note(conditions, "", 13)
 	next_rank = note(conditions, "", 13)
-	price = note(conditions, "", 13)
+	no_gate = note(conditions, "无前置要求", 13)
+	price = note(footer, "", 14, Kit.COIN_INK)
+	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	price.size_flags_vertical = SIZE_SHRINK_CENTER
+	price.add_theme_stylebox_override("normal", Kit.pill(Color("ffedbf"), Color("ebcd8b")))
 
 	ladder_caption = note(body, "", 13, Color("885d30"), true)
 	ladder = GridContainer.new()
@@ -143,6 +182,8 @@ func show_talent(id: String, heading: String, offer: Dictionary, wallet: int, pi
 	progress_title.text = "%d/%d %s%s" % [offer.rank, offer.maximum, unit, " · 已满级" if offer.maxed else ""]
 	current_title.text = "当前累计" if offer.active else "当前"
 	total.text = unlocked_text(id, offer.rank)
+	# 未解锁时只占左侧一小栏，把说明空间留给右侧的效果。
+	owned_box.size_flags_stretch_ratio = 1.0 if offer.active else .65
 	current.visible = not offer.maxed
 	future_box.visible = not offer.maxed
 	arrow.visible = not offer.maxed
@@ -158,10 +199,11 @@ func show_talent(id: String, heading: String, offer: Dictionary, wallet: int, pi
 			parent_text = "前置「%s」" % Growth.items()[item.parent].name
 		set_requirement(prerequisite, parent_text, offer.has_parent)
 		set_requirement(next_rank, "上一级 %d %s" % [offer.rank, unit] if offer.active else "", offer.active)
+		no_gate.visible = not (gate.visible or prerequisite.visible or next_rank.visible)
 		price.text = "%s 金币" % Growth.Economy.format(offer.price)
 		if not offer.can_afford:
-			price.text += " · 还差 %s" % Growth.Economy.format(offer.price - wallet)
-		price.add_theme_color_override("font_color", MET if offer.can_afford else Color("9c4a32"))
+			price.text += "\n还差 %s" % Growth.Economy.format(offer.price - wallet)
+		price.add_theme_color_override("font_color", Kit.COIN_INK if offer.can_afford else Color("9c4a32"))
 	ladder.visible = pinned and (item.kind == "partners" or offer.rank + 1 < offer.maximum)
 	ladder_caption.visible = ladder.visible
 	if ladder.visible:

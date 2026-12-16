@@ -9,10 +9,10 @@ const Tuning = preload("res://scripts/garden_guard/sky_tuning.gd")
 const CANVAS := Progress.CANVAS
 const CREAM := Color("fff0cd")
 const GOLD := Color("f7c97e")
-const MINT := Color("b4e7bb")
 const PAGE_SIZE := 5
 const PanelUI := preload("res://scripts/garden_guard/sky_choice_panel.gd")
-const SKIP := Rect2(307, 587, 54, 22)
+const Cockpit := preload("res://scripts/garden_guard/sky_cockpit_ui.gd")
+const SKIP := Cockpit.SKIP
 const LESSONS := {"S01": "移动鼠标或按方向键，飞机自动开火", "S02": "飞过去，接住强化！",
 	"S03": "空格或右键放脉冲，蓄力后清弹", "S05": "看到预警，先移到安全处"}
 var lesson_id := ""
@@ -25,6 +25,8 @@ var owner_view: Control
 var controls: Control
 var pause_button: Button
 var super_button: Button
+var pause_resume: Button
+var cockpit: Cockpit
 var art: Art
 var cues := Audio.new()
 var pointer := Vector2.INF
@@ -35,16 +37,15 @@ var preview_clock := 0.0
 var input_ready := false
 var menu_level := 0
 var menu_config := {}
-var card_style := StyleBoxFlat.new()
+
+
 var music_a: AudioStreamPlayer
 var music_b: AudioStreamPlayer
 var music_kind := ""
 var music_mix := 0.0
 var duck := 0.0
 var boss_display := 1.0
-var hull_display := 3.0
 var energy_display := 0.0
-var energy_glow := 0.0
 
 func setup(controller: Node, companion: Control) -> void:
 	app = controller
@@ -56,13 +57,8 @@ func setup(controller: Node, companion: Control) -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	art = Art.new(self, app.ui_theme.default_font)
 	art.reduced = app.model.state.settings.reduced_motion
-	card_style.bg_color = Color("28252bef")
-	card_style.border_color = Color("bd925c")
-	card_style.set_corner_radius_all(16)
-	card_style.set_border_width_all(1)
-	card_style.shadow_color = Color(.02, .03, .06, .55)
-	card_style.shadow_size = 12
-	card_style.shadow_offset = Vector2(0, 5)
+	cockpit = Cockpit.new(self, art.font)
+
 	selected = int(activity().stage)
 	@warning_ignore("integer_division")
 	page = int((selected - 1) / PAGE_SIZE)
@@ -108,56 +104,59 @@ func build_controls() -> void:
 	add_child(controls)
 	pause_button = null
 	super_button = null
+	pause_resume = null
 	var active := activity()
 	match active.phase:
 		"select":
 			for index in range(PAGE_SIZE):
 				var number := page * PAGE_SIZE + index + 1
 				var title: String = Battle.Routes.TITLES[number - 1] if number <= 5 else ("大型目标" if number % 5 == 0 else "巡航航线")
-				var caption := "%02d   %s" % [number, title]
-				if number < checkpoint():
-					caption += "   ·   已通关"
-				elif number > checkpoint():
-					caption += "   ·   未解锁"
-				var button := action("SkyStage%d" % number, caption, Rect2(42, 218 + index * 47, 316, 39),
-					choose.bind(number), number == selected)
+				var r := Rect2(48, 210 + index * 47, 304, 38)
+				var button := action("SkyStage%d" % number, "", r, choose.bind(number), number == selected)
 				button.disabled = number > checkpoint()
-				button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			var previous := action("SkyPreviousPage", "‹", Rect2(42, 459, 42, 34), turn_page.bind(-1))
-			var next := action("SkyNextPage", "›", Rect2(316, 459, 42, 34), turn_page.bind(1))
+				button.tooltip_text = title + (" · 航线未解锁" if button.disabled else "")
+				button.accessibility_name = "%d 航关 %s" % [number, title]
+				button.draw.connect(draw_route_row.bind(button, Cockpit.new(button, art.font), number, title))
+
+			var previous := action("SkyPreviousPage", "‹", Rect2(48, 453, 46, 34), turn_page.bind(-1))
+			var next := action("SkyNextPage", "›", Rect2(306, 453, 46, 34), turn_page.bind(1))
 			previous.disabled = page == 0
 			next.disabled = (page + 1) * PAGE_SIZE >= checkpoint()
-			action("SkyLaunch", "出发", Rect2(42, 509, 316, 43), launch.bind(selected, {}), true)
+			action("SkyLaunch", "开始巡航", Rect2(48, 505, 304, 43), launch.bind(selected, {}), true)
 		"flight":
 			if app.model.camp_goals.sky_run == null:
-				action("SkyLaunch", "出发", Rect2(92, 385, 216, 44), launch.bind(int(active.stage), active.loadout), true)
-				action("SkySelect", "重选关卡", Rect2(92, 441, 216, 36), show_selection)
+				action("SkyLaunch", "恢复出航", Rect2(92, 379, 216, 42), launch.bind(int(active.stage), active.loadout), true)
+				action("SkySelect", "重选关卡", Rect2(92, 433, 216, 36), show_selection)
 			else:
 				pause_button = action("SkyPause", "Ⅱ", Rect2(227, 17, 36, 29), toggle_pause)
 				pause_button.tooltip_text = "暂停 / 继续（P）"
 				dress_sky_dark_key(pause_button)
-				super_button = action("SkySuper", "脉冲", Rect2(282, 553, 80, 30), fire_super, true)
+				super_button = action("SkySuper", "脉冲 · 空格", Cockpit.PULSE, fire_super, true)
 				super_button.tooltip_text = "丰收脉冲（空格 / 右键）"
 				dress_sky_cta(super_button)
+				super_button.size = Cockpit.PULSE.size
 				var b: Battle = app.model.camp_goals.sky_run
 				super_button.disabled = b.energy < 100 or b.blocked()
+				pause_resume = action("SkyResume", "继续飞行", Cockpit.RESUME, toggle_pause, true)
+				pause_resume.visible = active.paused
 		"clear", "lost":
 			var run: Battle = app.model.camp_goals.sky_run
 			if run != null and run.phase == "death":
 				return
 			var won: bool = active.phase == "clear"
 			build_report(active, won)
-			action("SkyContinue", "下一关" if won else "重新出发", Rect2(59, 399, 282, 46),
-				launch.bind(int(active.stage) + int(won), active.next_loadout if won else {}), true)
-			var back := action("SkySelect", "返回选关", Rect2(59, 459, 282, 38), show_selection)
-			dress_sky_dark_key(back)
+			var again := action("SkyContinue", "下一关" if won else "重新出发", Rect2(52, 428, 296, 42),
+				launch.bind(int(active.stage) + int(won), {}), true)
+			again.tooltip_text = "主炮回到 1 档，副武器和脉冲能量清空；成绩与金币保留" if won else "本关从基础装备重新出发"
+			var back := action("SkySelect", "返回选关", Rect2(52, 479, 296, 32), show_selection)
+			back.tooltip_text = "回到航线图，不额外结算"
 
 func action(id: String, label: String, rect: Rect2, pressed: Callable, primary := false) -> Button:
 	var button: Button = app.button(controls, label, rect, pressed)
 	button.name = id
 	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_font_size_override("font_size", 17 if rect.size.y >= 35 else 13)
-	if primary and id in ["SkyLaunch", "SkyContinue"]:
+	button.add_theme_font_size_override("font_size", (19 if is_large() else 16) if rect.size.y >= 33 else (16 if is_large() else 13))
+	if primary and id in ["SkyLaunch", "SkyContinue", "SkyResume"]:
 		var ok := false
 		for state in Kit.Journal.STATES:
 			var base := Kit.Journal.style("btn_accent_" + state)
@@ -173,6 +172,7 @@ func action(id: String, label: String, rect: Rect2, pressed: Callable, primary :
 			for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 				button.add_theme_color_override(slot, Color("3c2414"))
 			button.add_theme_color_override("font_disabled_color", Color("8f7d68"))
+			button.size = rect.size
 			return button
 	for state in ["normal", "hover", "pressed", "disabled"]:
 		var style := StyleBoxFlat.new()
@@ -180,19 +180,20 @@ func action(id: String, label: String, rect: Rect2, pressed: Callable, primary :
 		style.set_border_width_all(1)
 		style.content_margin_left = 14
 		style.content_margin_right = 14
-		style.bg_color = Color("e5a958") if primary else Color("344544")
-		style.border_color = Color("ffd18a") if primary else Color("8b9b7e")
+		style.bg_color = Color("e5a958") if primary else Color("efdab4")
+		style.border_color = Color("ffd18a") if primary else Color("b48b62")
 		if state == "hover":
 			style.bg_color = style.bg_color.lightened(.19)
 		elif state == "pressed":
 			style.bg_color = style.bg_color.darkened(.17)
 		elif state == "disabled":
-			style.bg_color = Color("313637")
-			style.border_color = Color("555b52")
+			style.bg_color = Color("e9d5b4")
+			style.border_color = Color("cab08c")
 		button.add_theme_stylebox_override(state, style)
 	for state in ["font_color", "font_hover_color", "font_pressed_color"]:
-		button.add_theme_color_override(state, Color("30242b") if primary else CREAM)
-	button.add_theme_color_override("font_disabled_color", Color("a2a597"))
+		button.add_theme_color_override(state, Color("4d3326"))
+	button.add_theme_color_override("font_disabled_color", Color("816b55"))
+	button.size = rect.size
 	return button
 
 func dress_sky_toolbar() -> void:
@@ -209,16 +210,16 @@ func dress_sky_dark_key(control: Button) -> void:
 		var style := StyleBoxFlat.new()
 		style.set_corner_radius_all(8)
 		style.set_border_width_all(1)
-		style.bg_color = Color("2d2632")
+		style.bg_color = Color("4b372d")
 		style.border_color = Color("c8a05c")
 		if state == "hover":
-			style.bg_color = Color("3d3444")
+			style.bg_color = Color("654837")
 			style.border_color = Color("e8c47e")
 		elif state == "pressed" or state == "hover_pressed":
-			style.bg_color = Color("201b24")
+			style.bg_color = Color("362720")
 			style.border_color = Color("b28a46")
 		elif state == "disabled":
-			style.bg_color = Color("28242b")
+			style.bg_color = Color("3a2e28")
 			style.border_color = Color("6b5d49")
 		control.add_theme_stylebox_override(state, style)
 	for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -226,28 +227,37 @@ func dress_sky_dark_key(control: Button) -> void:
 	control.add_theme_color_override("font_disabled_color", Color("8f816a"))
 
 func dress_sky_cta(control: Button) -> void:
-	for state in ["normal", "hover", "pressed"]:
-		var base := Kit.Journal.style("btn_cta_" + state)
-		if base != null:
-			var copy := base.duplicate() as StyleBoxTexture
-			copy.content_margin_left = 10
-			copy.content_margin_right = 10
-			copy.content_margin_top = 2
-			copy.content_margin_bottom = 4
-			control.add_theme_stylebox_override(state, copy)
-	var dis := StyleBoxFlat.new()
-	dis.bg_color = Color("352e3a")
-	dis.border_color = Color("736352")
-	dis.set_border_width_all(1)
-	dis.set_corner_radius_all(12)
-	dis.content_margin_left = 10
-	dis.content_margin_right = 10
-	control.add_theme_stylebox_override("disabled", dis)
-	if control.has_theme_stylebox_override("pressed"):
-		control.add_theme_stylebox_override("hover_pressed", control.get_theme_stylebox("pressed"))
+	for state in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
+		var warm := Color("d9a261")
+		if state == "hover": warm = Color("f0bf78")
+		elif state in ["pressed","hover_pressed"]: warm = Color("bf8954")
+		elif state == "disabled": warm = Color("4b372f")
+		var border := Color("f3c990") if state != "disabled" else Color("977453")
+		var style := Kit.paper(warm, border, 6, 1)
+		style.content_margin_left = 5
+		style.content_margin_right = 5
+		control.add_theme_stylebox_override(state, style)
 	for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		control.add_theme_color_override(slot, Color("fffaf0"))
-	control.add_theme_color_override("font_disabled_color", Color("a89c92"))
+		control.add_theme_color_override(slot, Color("35251a"))
+	control.add_theme_color_override("font_disabled_color", Color("e1bea0"))
+
+func is_large() -> bool:
+	return app.model.state.settings.large_text
+
+func draw_route_row(button: Button, skin: Cockpit, number: int, title: String) -> void:
+	var large := is_large()
+	var chosen := number == selected
+	var shut := button.disabled
+	var ink := Color("7b6452") if shut else Cockpit.INK
+	var n := button.get_rect().size.x
+	var tick := Rect2(12, 7, 32, 24)
+	button.draw_style_box(skin.recessed if chosen else skin.block, tick)
+	skin.label("%02d" % number,tick, 15 if large else 13, Cockpit.WARM_WHITE if chosen else Cockpit.INK,
+		HORIZONTAL_ALIGNMENT_CENTER, true)
+	skin.label(title,Rect2(53, 2, n - 137, 34), 18 if large else 16, ink, HORIZONTAL_ALIGNMENT_LEFT, true)
+	var status := "未解锁" if shut else ("已通关" if number < checkpoint() else "可出发")
+	skin.label(status,Rect2(n - 76, 2, 64, 34), 14 if large else 12, Color("526135") if not shut else ink,
+		HORIZONTAL_ALIGNMENT_RIGHT)
 
 func choose(stage: int) -> void:
 	selected = stage
@@ -279,9 +289,11 @@ func launch(stage: int, gear: Dictionary) -> void:
 	var active := activity()
 	if app.save_failure or app.store.blocked or (active.phase == "flight" and app.model.camp_goals.sky_run != null):
 		return
-	if not Progress.select_stage(active, stage, checkpoint(), gear):
+	# 存档中断后恢复同一航关时保留旧起装；重飞与跨关一律用新起装。
+	var start_gear := Progress.launch_gear(active, stage, gear)
+	if not Progress.select_stage(active, stage, checkpoint(), start_gear):
 		return
-	var run := Battle.new(stage, world_seed(), gear)
+	var run := Battle.new(stage, world_seed(), start_gear)
 	# 新手在真实编队中练两次；之后第一张在机库选，只打断一次飞行。
 	var introductory := stage == 1 and int(Progress.record(app.model.state.camp).cleared) == 0
 	run.begin_cards(active.id, active.economy_attempt, introductory, true)
@@ -301,7 +313,6 @@ func launch(stage: int, gear: Dictionary) -> void:
 	held.clear()
 	input_ready = true
 	boss_display = 1.0
-	hull_display = float(Tuning.HULL_MAX)
 	energy_display = 0.0
 	build_controls()
 	app.commit("", "")
@@ -315,6 +326,13 @@ func on_focus_left() -> void:
 	var active := activity()
 	if active.get("phase") == "flight" and app.model.camp_goals.sky_run != null:
 		active.paused = true
+		sync_pause(true)
+
+func sync_pause(paused: bool) -> void:
+	if is_instance_valid(pause_button):
+		pause_button.text = "▶" if paused else "Ⅱ"
+	if is_instance_valid(pause_resume):
+		pause_resume.visible = paused
 
 func toggle_pause() -> void:
 	var active := activity()
@@ -323,6 +341,7 @@ func toggle_pause() -> void:
 	active.paused = not active.paused
 	input_ready = not active.paused
 	clear_flight_input()
+	sync_pause(active.paused)
 
 func fire_super() -> void:
 	var active := activity()
@@ -371,10 +390,7 @@ func pick_input(event: InputEvent, run: Battle) -> bool:
 		if event is InputEventMouseMotion and i >= 0:
 			chooser.focus = i
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-			if c.resume_left > 0:
-				if event.pressed and not event.double_click and c.resume_left < .48:
-					c.preview(1)
-			elif event.pressed:
+			if event.pressed:
 				chooser.down = i
 				if i >= 0:
 					chooser.focus = i
@@ -389,8 +405,6 @@ func pick_input(event: InputEvent, run: Battle) -> bool:
 	var code: Key = event.keycode
 	if code == KEY_ESCAPE or code == KEY_P:
 		toggle_pause()
-	elif c.resume_left > 0:
-		if code == KEY_ENTER or code == KEY_KP_ENTER: c.preview(1)
 	else:
 		var i := -1
 		if code in [KEY_UP, KEY_DOWN]:
@@ -442,7 +456,7 @@ func _input(event: InputEvent) -> void:
 			if event.button_index == MOUSE_BUTTON_RIGHT and Battle.FIELD.has_point(point):
 				fire_super()
 				get_viewport().set_input_as_handled()
-			elif event.button_index == MOUSE_BUTTON_LEFT and not lesson_id.is_empty() and SKIP.has_point(point):
+			elif event.button_index == MOUSE_BUTTON_LEFT and SKIP.has_point(point) and flight_context(run, false).get("skip", false):
 				app.guide_skip("sky")
 				lesson_id = ""
 				get_viewport().set_input_as_handled()
@@ -515,7 +529,6 @@ func lesson(run: Battle, frozen: bool) -> void:
 	if not c.offer.is_empty():
 		if not app.guide_seen("S04"): lesson_id = "S04"
 		return
-	if c.resume_left > 0: return
 	if run.phase == "boss" and run.pending_skill >= 0:
 		if not app.guide_seen("S05"):
 			lesson_id = "S05"
@@ -530,45 +543,22 @@ func lesson(run: Battle, frozen: bool) -> void:
 	elif run.phase == "waves" and not app.guide_seen("S01") and run.clock < 12:
 		lesson_id = "S01"
 
-func draw_course(run: Battle) -> void:
-	var c := run.cards
-	var show_guide: bool = app.guide_enabled("sky")
-	var large: bool = app.model.state.settings.large_text
-	if not c.offer.is_empty():
-		chooser.draw(c, large, show_guide and lesson_id == "S04")
-		return
-	if c.resume_left > 0:
-		var p := run.player
-		var y := 120.0 if p.y > 270 else 442.0
-		draw_arc(p, 31.0, -.5 * PI, -.5 * PI + TAU * c.resume_left / c.RETURN_TIME, 54, MINT, 2.4, true)
-		var opacity := 1.0 if art.reduced else clampf(c.resume_left / .16, 0, 1)
-		var heading := "准备起飞" if run.clock <= 0 else "准备继续"
-		art.title(heading + "   ·   " + c.combo_name(), Vector2(200,y), 18 if large else 16, Color(CREAM, opacity), true)
-		art.title("点击或按 Enter 继续", Vector2(200,y+24), 14, Color(MINT, opacity), true)
-		return
-	var note := ""
-	var teaching: bool = show_guide and LESSONS.has(lesson_id)
-	var collision_notice := run.notice_left > 0 and run.notice.begins_with("机体相撞")
-	if collision_notice and run.pending_skill < 0 and run.lasers.is_empty():
-		note = run.notice
-		teaching = false
-	elif teaching:
-		note = LESSONS[lesson_id]
-	elif run.phase == "waves" and run.lasers.is_empty():
-		note = c.goal(run.clock)
-		if not note.is_empty():
-			var icon := {"squad": "◇", "elite": "⌖", "dodge": "↝"}
-			note = str(icon.get(c.event_kind, "◇")) + "  " + note
-	if note.is_empty() and run.notice_left > 0 and run.pending_skill < 0:
-		note = run.notice
-	if note.is_empty() and not c.picks.is_empty() and run.phase in ["waves", "boss"]:
-		note = "本关 · " + c.combo_name()
-	if not note.is_empty():
-		draw_rect(Rect2(10,587,355,22),Color("152732"))
-		chooser.text(note, Vector2(158 if teaching else 187,597), 15 if large else 13, CREAM if teaching else MINT, true)
-		if teaching:
-			draw_style_box(chooser.keycap, SKIP)
-			chooser.text("跳过",SKIP.get_center(),13,GOLD,true)
+# 常规飞行没有帮助横条。危险 > 受击 > 当前教学 > 实时支线 > 掉落提示。
+func flight_context(run: Battle, frozen: bool) -> Dictionary:
+	if frozen or run.blocked() or run.phase not in ["waves","entry","boss","crash","death"]: return {}
+	var can_teach: bool = run.cards != null and app.guide_enabled("sky") and LESSONS.has(lesson_id)
+	if run.pending_skill >= 0 and run.warning > 0:
+		return {"kind":"danger", "text":"首领蓄力 · 避开预警区域", "skip":can_teach and lesson_id == "S05"}
+	if not run.lasers.is_empty(): return {"kind":"danger", "text":"危险射线 · 离开照亮的航道"}
+	if run.notice_left > 0 and run.notice.begins_with("机体相撞"):
+		return {"kind":"impact", "text":run.notice}
+	if run.banner_left > 0 and not run.banner.is_empty(): return {"kind":"danger", "text":run.banner}
+	if can_teach: return {"kind":"lesson","text":LESSONS[lesson_id],"skip":true}
+	if run.phase == "waves" and run.cards != null:
+		var goal := run.cards.goal(run.clock)
+		if not goal.is_empty(): return {"kind":"event","text":"支线 · " + goal}
+	if run.notice_left > 0: return {"kind":"supply","text":run.notice}
+	return {}
 
 func _process(dt: float) -> void:
 	if not is_instance_valid(app) or not app.small_mode() or app.minimized_to_tray or not is_visible_in_tree():
@@ -581,9 +571,7 @@ func _process(dt: float) -> void:
 	if active.phase == "flight" and run != null:
 		var frozen := gated(active)
 		if frozen: clear_flight_input()
-		if run.blocked():
-			if not frozen and run.cards.resume_left > 0: run.cards.preview(minf(dt,.1))
-		elif run.phase not in ["won", "lost"] and not frozen:
+		if not run.blocked() and run.phase not in ["won", "lost"] and not frozen:
 			var rate := 1.0
 			if run.phase == "crash":
 				rate = .62
@@ -605,8 +593,7 @@ func _process(dt: float) -> void:
 				# Only this just-settled sortie has its own persistent coin readout.
 				if int(active.coins) > 0:
 					app.dismiss_resource_floats()
-		if is_instance_valid(pause_button):
-			pause_button.text = "▶" if active.paused else "Ⅱ"
+		sync_pause(active.paused)
 		if is_instance_valid(super_button):
 			super_button.disabled = run.energy < 100 or frozen or run.blocked() or run.phase not in ["waves", "boss", "entry"]
 	elif active.phase == "clear" and run != null and run.phase == "death":
@@ -632,13 +619,8 @@ func _process(dt: float) -> void:
 		set_music("stage")
 	step_music(dt, active.paused or app.modal_open)
 	if run != null:
-		hull_display = move_toward(hull_display, float(run.hull), dt * 8.0)
 		energy_display = move_toward(energy_display, float(run.energy), dt * 140.0)
 		boss_display = move_toward(boss_display, run.boss_hp / maxf(1.0, run.boss_max), dt * 3.6)
-		if run.energy >= 100:
-			energy_glow = minf(1.0, energy_glow + dt * 2.4)
-		else:
-			energy_glow = maxf(0.0, energy_glow - dt * 4.0)
 	var shaking: bool = (run != null and (active.phase == "flight" or run.phase in ["death", "crash"])
 		and not art.reduced and not active.paused and not run.blocked())
 	rotation = sin(preview_clock * 69) * run.shake * .0012 if shaking else 0.0
@@ -663,33 +645,34 @@ func _draw() -> void:
 		draw_flight(run, active.paused)
 	else:
 		draw_menu(active, config)
-	draw_header(number, run.score if live else 0, live)
-
-func draw_header(number: int, score: int, live: bool) -> void:
-	draw_rect(Rect2(6, 6, 388, 64), Color("251f26"))
-	draw_rect(Rect2(6, 67, 388, 2), Color("a88357"))
-	art.title(Progress.TITLE, Vector2(20, 36), 24, CREAM)
-	art.title("第 %d 关  ·  %06d" % [number, score] if live else "田园航线", Vector2(21, 56), 12, GOLD)
+	if live:
+		cockpit.flight_header(number, app.model.Economy.format(run.score), flight_context(run, gated(active)), is_large())
+	else:
+		var page_name := "航线图" if active.phase == "select" else ("航行战报" if active.phase in ["clear","lost"] else "待出航")
+		cockpit.land_header(Progress.TITLE, page_name)
 
 func draw_menu(active: Dictionary, config: Dictionary) -> void:
-	draw_rect(Battle.FIELD, Color(.10, .12, .14, .43))
+	draw_rect(Battle.FIELD, Color(.12, .08, .07, .36))
+	var large := is_large()
+	var centered := HORIZONTAL_ALIGNMENT_CENTER
 	if active.phase == "select":
-		var shape := Rect2(27, 120, 346, 449)
-		card(shape)
-		art.title("选择航线", Vector2(200, 153), 27, CREAM, true)
+		cockpit.shell(Cockpit.SELECT)
+		cockpit.propeller(Vector2(200,127), .85)
+		cockpit.label("田园航线图", Rect2(58,141,284,36), 29 if large else 26, Cockpit.INK, centered, true)
 		var record := Progress.record(app.model.state.camp)
-		art.title("最高 %06d   ·   已通关 %d" % [int(record.best_score), int(record.cleared)], Vector2(200, 182), 13, MINT, true)
-		art.title("鼠标移动 / 方向键   ·   空格释放脉冲", Vector2(200, 204), 11, CREAM, true)
-		art.title("%d / %d" % [page + 1, ceili(float(checkpoint()) / PAGE_SIZE)], Vector2(200, 481), 13, GOLD, true)
+		var numbers := "已通关 %d     ·     最高分 %s" % [int(record.cleared),app.model.Economy.format(int(record.best_score))]
+		cockpit.label(numbers, Rect2(52,180,296,22), 16 if large else 14, Cockpit.QUIET, centered)
+		cockpit.rule(205,49,351)
+		var span := maxi(1, ceili(float(checkpoint()) / PAGE_SIZE))
+		cockpit.label("%d  /  %d" % [page + 1,span], Rect2(112,454,176,32), 17 if large else 15, Cockpit.INK, centered, true)
 		return
-	if active.phase in ["clear", "lost"]:
-		return
+	if active.phase in ["clear","lost"]: return
 	var title: String = Battle.Routes.TITLES[int(active.stage) - 1] if active.stage <= 5 else Battle.Routes.TITLES[config.theme]
-	card(Rect2(39, 194, 322, 310))
-	art.ship("ship_00", Vector2(200, 253), Vector2(64, 68), 0.0)
-	art.title(title, Vector2(200, 316), 30, CREAM, true)
-	art.title("方向键 / WASD / 鼠标移动", Vector2(200, 345), 15, CREAM, true)
-	art.title("自动射击   ·   3 点耐久   ·   空格释放脉冲", Vector2(200, 367), 12, MINT, true)
+	cockpit.shell(Cockpit.RESUME_FLIGHT)
+	art.ship("ship_00", Vector2(200,242), Vector2(82,84), -.09)
+	cockpit.label(title, Rect2(60,285,280,38), 27 if large else 24, Cockpit.INK, centered, true)
+	cockpit.label("上次从这里离开", Rect2(60,324,280,24), 16 if large else 14, Cockpit.QUIET, centered)
+	cockpit.label("恢复后从本航关起点出发", Rect2(60,348,280,22), 15 if large else 13, Cockpit.QUIET, centered)
 
 # One static instrument face per result. No draw callback changes the activity or wallet.
 func build_report(active: Dictionary, won: bool) -> void:
@@ -698,7 +681,8 @@ func build_report(active: Dictionary, won: bool) -> void:
 	plate.size = Vector2(CANVAS)
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	controls.add_child(plate)
-	plate.draw.connect(draw_report_face.bind(plate, won))
+	var skin := Cockpit.new(plate, art.font)
+	plate.draw.connect(draw_report_face.bind(plate, skin, won))
 
 	var stage := int(active.stage)
 	var major := stage % 5 == 0
@@ -707,23 +691,26 @@ func build_report(active: Dictionary, won: bool) -> void:
 		route = Battle.Routes.TITLES[stage - 1]
 	if won and major:
 		route = "大型目标已击毁"
-	var note := "下一关保留武器强化" if won else "重新出发时，武器将恢复初始状态"
+	var note := "下一航关重新拾取武器强化" if won else "重新出发时，武器将恢复初始状态"
 	var run: Battle = app.model.camp_goals.sky_run
 	if run != null and run.cards != null and not run.cards.picks.is_empty() and is_same(active, activity()):
 		var brief := run.cards.report_line(run)
 		if not brief.is_empty():
 			note = "本关 · " + brief
 	var coins: int = app.model.Economy.presented_amount(active, "coins")
-	report_text(plate, "Outcome", "航线已守住" if won else "航线失守", Rect2(98, 178, 204, 46),
-		29, Color("422619") if won else Color("712d26"))
-	report_text(plate, "Stage", "第 %d 关   ·   %s" % [stage, route], Rect2(52, 230, 296, 26), 16, CREAM)
-	report_text(plate, "ScoreTitle", "本关得分", Rect2(94, 266, 72, 40), 16, Color("c1d5ce"))
-	report_text(plate, "Score", app.model.Economy.format(int(active.score)), Rect2(170, 266, 158, 40),
-		27, Color("e4fcf5"), HORIZONTAL_ALIGNMENT_RIGHT)
-	report_text(plate, "CoinsTitle", "获得金币", Rect2(94, 311, 72, 40), 16, Color("f1d4a7"))
-	report_text(plate, "Coins", "+" + app.model.Economy.format(coins), Rect2(170, 311, 158, 40),
-		27, Kit.COIN_LIGHT, HORIZONTAL_ALIGNMENT_RIGHT)
-	report_text(plate, "Equipment", note, Rect2(51, 360, 298, 30), 15, MINT if won else Color("f2c5b4"))
+	var shift := 2 if is_large() else 0
+	report_text(plate, "Outcome", "航线已守住" if won else "航线失守", Rect2(56, 187, 288, 45),
+		28 + shift, Color("4f6339") if won else Color("8a4938"))
+	report_text(plate, "Stage", "第 %d 关   ·   %s" % [stage, route], Rect2(54, 239, 292, 31), 16 + shift, Cockpit.INK)
+	report_text(plate, "ScoreTitle", "本关得分", Rect2(61, 281, 122, 25), 14 + shift, Cockpit.QUIET)
+	report_text(plate, "Score", app.model.Economy.format(int(active.score)), Rect2(53, 308, 141, 39),
+		27 + shift, Cockpit.INK)
+	report_text(plate, "CoinsTitle", "获得金币", Rect2(215, 281, 122, 25), 14 + shift, Color("795123"))
+	report_text(plate, "Coins", "+" + app.model.Economy.format(coins), Rect2(206, 308, 141, 39),
+		27 + shift, Color("83531a"))
+	report_text(plate, "Equipment", note, Rect2(51, 365, 298, 25), 15 + shift, Cockpit.INK)
+	report_text(plate, "GearReset", "本关强化不带入下一航关" if won else "重飞从基础装备开始", Rect2(51,390,298,23),
+		13 + shift, Cockpit.QUIET)
 
 func report_text(parent: Control, id: String, text: String, bounds: Rect2, px: int, ink: Color,
 		align := HORIZONTAL_ALIGNMENT_CENTER) -> void:
@@ -743,161 +730,63 @@ func report_text(parent: Control, id: String, text: String, bounds: Rect2, px: i
 	label.size = bounds.size
 	parent.add_child(label)
 
-func draw_report_face(plate: Control, won: bool) -> void:
-	var center := Vector2(200, 136)
-	var accent := Color("88dcc0") if won else Color("e5a087")
-	var rim := Color("d9aa6c")
-	var plane := Art.new(plate, art.font)
-	plate.draw_style_box(Kit.paper(Color("664736"), Color("322322"), 20, 2, 12), Rect2(31, 115, 338, 412))
-	plate.draw_style_box(Kit.paper(Color("1f2e39"), rim, 16, 2), Rect2(35, 118, 330, 404))
-	plate.draw_style_box(Kit.outline(Color("755844"), 12, 1), Rect2(40, 123, 320, 394))
-	for at in [Vector2(51, 134), Vector2(349, 134), Vector2(51, 506), Vector2(349, 506)]:
-		plate.draw_circle(at, 3.5, Color("956944"), true, -1, true)
-		plate.draw_circle(at + Vector2(0, -1), 2.5, rim, true, -1, true)
-		plate.draw_line(at - Vector2(1, 1), at + Vector2(1, 1), Color("654331"), 1, true)
-	# Wing bars converge on the same dial, brass on clear, muted steel on return.
-	plane.glow(center, 100, Color(accent, .22))
-	for side in [-1, 1]:
-		for i in range(3):
-			var start := center + Vector2(side * 39, i * 9 - 5)
-			var end := center + Vector2(side * (103 - 15 * i), i * 9 - 5)
-			var edge := end - Vector2(side * 7, -6)
-			plate.draw_colored_polygon(PackedVector2Array([start, end, edge, start + Vector2(0, 6)]),
-				Color("bd8651") if won else Color("78888c"))
-			plate.draw_line(start, end, GOLD if won else Color("b8c6ca"), 1.5, true)
-	plate.draw_circle(center, 48, Color("241f26"), true, -1, true)
-	plate.draw_circle(center, 44, Color("163e43") if won else Color("49353a"), true, -1, true)
-	plate.draw_arc(center, 45, 0, TAU, 80, rim, 2, true)
-	plate.draw_arc(center, 31, 0, TAU, 64, Color(accent, .45), 1, true)
-	for i in range(32):
-		var ray := Vector2.from_angle(i * TAU / 32.0)
-		plate.draw_line(center + ray * (34 if i % 4 == 0 else 39), center + ray * 42, accent, 1, true)
-	plane.glow(center, 47, Color(accent, .52))
-	plane.ship("ship_00", center, Vector2(72, 76), .08 if won else -.18)
-	plate.draw_style_box(Kit.Journal.style("plaque_wood"), Rect2(83, 178, 234, 46))
-	plate.draw_style_box(Kit.paper(Color("14232e"), Color("4a6264"), 10), Rect2(55, 262, 290, 93))
-	plate.draw_line(Vector2(71, 308), Vector2(329, 308), Color("364852"))
-	plate.draw_texture_rect(Kit.coin_icon(), Rect2(68, 320, 22, 22), false)
-	var star := PackedVector2Array()
-	for i in range(10):
-		star.append(Vector2(79, 286) + Vector2.from_angle(i * TAU / 10.0 - PI / 2) * (11 if i % 2 == 0 else 5.5))
-	plate.draw_colored_polygon(star, Color("8dd4c6"))
-
-func card(rect: Rect2) -> void:
-	draw_style_box(card_style, rect)
+func draw_report_face(plate: Control, skin: Cockpit, won: bool) -> void:
+	skin.shell(Cockpit.REPORT)
+	var center := Vector2(200, 159)
+	var painter := Art.new(plate, art.font)
+	var accent := Color("7a884f") if won else Color("997553")
+	plate.draw_circle(center,30,Color("e6c998"),true,-1,true)
+	plate.draw_arc(center,33,0,TAU,56,accent,1.3,true)
+	for side in [-1,1]:
+		for row in 3:
+			var start := center + Vector2(side * 38, row * 7 - 7)
+			plate.draw_line(start, start + Vector2(side * (32 - 7 * row), 0),accent,1.4,true)
+	painter.ship("ship_00", center, Vector2(58,62), -.11 if won else -.22)
+	skin.rule(275,49,351)
+	plate.draw_style_box(skin.block,Rect2(52,278,296,72))
+	plate.draw_line(Vector2(199,283),Vector2(199,345), Color("c09c72"),1,true)
+	var coin := Kit.coin_icon()
+	if coin != null: plate.draw_texture_rect(coin, Rect2(224,287,13,13), false)
+	skin.rule(358,52,348)
+	skin.rule(416,52,348)
 
 func draw_flight(run: Battle, paused: bool) -> void:
 	draw_hud(run)
-	if run.phase in ["boss", "death"]:
-		draw_boss_bar(run)
-	if run.banner_left > 0 and not run.banner.is_empty():
-		draw_banner(run)
-	if run.cards != null and not paused and run.phase in ["waves", "boss"]:
-		draw_course(run)
-
 	if paused:
-		draw_rect(Battle.FIELD, Color(.11, .10, .15, .62))
-		card(Rect2(66, 253, 268, 108))
-		art.title("飞行暂停", Vector2(200, 302), 27, CREAM, true)
-		art.title("按 P 或窗口右上角继续", Vector2(200, 331), 14, MINT, true)
-
-func draw_boss_bar(run: Battle) -> void:
-	var box := Rect2(44, 87, 312, 8)
-	draw_rect(Rect2(36, 71, 328, 31), Color(.09, .07, .09, .52))
-	draw_rect(Rect2(36, 100, 328, 1), Color(1, .78, .5, .25))
-	art.title("%s" % Battle.Routes.BOSSES[run.config.boss], Vector2(44, 81), 11, Color("ffe6b6"))
-	var pips := 3 if run.config.major else 2
-	for index in range(pips):
-		var at := Vector2(378 - float(pips - 1 - index) * 11.0, 79)
-		draw_circle(at, 3.2, Color("ffd074") if index < run.boss_phase else Color("5d4a52"), true, -1, true)
-	draw_rect(box, Color("3a2630"))
-	var ratio := clampf(boss_display, 0.0, 1.0)
-	var fill := box
-	fill.size.x *= ratio
-	var heat: Color = [Color("f2a35f"), Color("f0824f"), Color("e8624b")][run.boss_phase - 1]
-	draw_rect(fill, heat)
-	draw_rect(Rect2(box.position, Vector2(box.size.x * ratio, 2)), Color("ffd9a2"))
-	for threshold in Tuning.boss_thresholds(bool(run.config.major)):
-		var x := box.position.x + box.size.x * (1.0 - float(threshold))
-		draw_line(Vector2(x, box.position.y - 1), Vector2(x, box.end.y + 1), Color("2a1c22"), 2)
-	if run.boss_lock > 0:
-		var t := 1.0 - run.boss_lock / Tuning.BOSS_PHASE_LOCK
-		draw_rect(Rect2(box.position.x, box.position.y - 2, box.size.x * t, 1.6), Color(1, .9, .7, .8))
-
-func draw_banner(run: Battle) -> void:
-	var t := clampf(run.banner_left / maxf(.001, run.banner_max), 0.0, 1.0)
-	var show := minf(1.0, (1.0 - t) * 6.0) * minf(1.0, t * 4.5)
-	var y := 220 + (1.0 - show) * 10.0
-	draw_rect(Rect2(14, y - 32, 372, 58), Color(.12, .07, .10, .84 * show))
-	draw_rect(Rect2(14, y - 32, 372, 2), Color(1, .75, .42, .8 * show))
-	draw_rect(Rect2(14, y + 24, 372, 2), Color(1, .75, .42, .8 * show))
-	art.title(run.banner, Vector2(200, y + 6), 23, Color(1, .92, .72, show), true)
+		draw_rect(Battle.FIELD, Color(.13, .08, .06, .43))
+		cockpit.shell(Cockpit.PAUSED)
+		cockpit.propeller(Vector2(200,235),.88)
+		cockpit.label("飞行暂停", Rect2(81,247,238,31), 24 if is_large() else 22, Cockpit.INK, HORIZONTAL_ALIGNMENT_CENTER, true)
+		cockpit.label("移动：鼠标 / 方向键 / WASD", Rect2(81,281,238,21),15 if is_large() else 13, Cockpit.QUIET, HORIZONTAL_ALIGNMENT_CENTER)
+		cockpit.label("脉冲：空格 / 右键      继续：P", Rect2(81,303,238,21),15 if is_large() else 13, Cockpit.QUIET, HORIZONTAL_ALIGNMENT_CENTER)
+	elif run.cards != null and run.blocked():
+		chooser.draw(run.cards, is_large(), app.guide_enabled("sky") and lesson_id == "S04")
 
 static func energy_pips(energy_value: float) -> int:
 	return clampi(int(floor(energy_value / 20.0)), 0, 5)
 
 func pulse_hud_state(run: Battle) -> Dictionary:
-	return {
-		"pips": energy_pips(float(run.energy)),
-		"ready": run.energy >= 100,
-		"bar_units": clampf(energy_display / 20.0, 0.0, 5.0),
-	}
+	var steps := energy_pips(float(run.energy))
+	var ready := run.energy >= 100
+	var easing := clampf(energy_display / 20.0, 0.0, 5.0)
+	var bars := clampf(easing, float(steps), float(steps + 1))
+	if ready: bars = 5.0
+	elif steps == 0 and run.energy <= 0: bars = 0.0
+	return {"pips":steps, "ready":ready, "bar_units":bars, "easing_units":easing}
 
 func draw_hud(run: Battle) -> void:
-	var bar := StyleBoxFlat.new()
-	bar.bg_color = Color("28212be8")
-	bar.border_color = Color("9c7c4c")
-	bar.set_border_width_all(1)
-	bar.set_corner_radius_all(11)
-	bar.anti_aliasing = true
-	draw_style_box(bar, Rect2(8, 549, 384, 38))
-	for index in range(Tuning.HULL_MAX):
-		var at := Vector2(30 + index * 22, 563)
-		var alive: bool = float(index) < hull_display
-		var pop: float = 1.0
-		if index < run.hull and float(index) + 1.0 > hull_display:
-			pop = 1.0 + (float(index) + 1.0 - hull_display) * .5
-		var ink: Color = Color("f2a89c") if alive else Color("544752")
-		if run.hurt_flash > .18 and index == run.hull:
-			ink = Color("ff7f64")
-		draw_set_transform(at, 0.0, Vector2(pop, pop))
-		if alive:
-			draw_colored_polygon(PackedVector2Array([Vector2(0, -7.5), Vector2(6.5, 0), Vector2(0, 7.5), Vector2(-6.5, 0)]),
-				Color("ffdfd6"))
-			draw_colored_polygon(PackedVector2Array([Vector2(0, -6.2), Vector2(5.4, 0), Vector2(0, 6.2), Vector2(-5.4, 0)]), ink)
-		else:
-			draw_polyline(PackedVector2Array([Vector2(0, -6.5), Vector2(5.6, 0), Vector2(0, 6.5), Vector2(-5.6, 0), Vector2(0, -6.5)]),
-				ink, 1.5, true)
-		draw_set_transform(Vector2.ZERO)
-	art.title("耐久", Vector2(22, 583), 10, Color(.90, .86, .80, .85))
-	var seg_x := 112.0
-	var seg_y := 559.0
-	var seg_w := 23.0
-	var seg_gap := 4.0
-	var seg_h := 9.0
-	var filled_units := clampf(energy_display / 20.0, 0.0, 5.0)
-	var ready_all := run.energy >= 100
-	for index in range(5):
-		var rect := Rect2(seg_x + index * (seg_w + seg_gap), seg_y, seg_w, seg_h)
-		var frac := clampf(filled_units - float(index), 0.0, 1.0)
-		var slot := StyleBoxFlat.new()
-		slot.bg_color = Color("362f3e")
-		slot.border_color = Color("998a7c") if frac <= 0.0 else (Color("f5cd82") if ready_all else Color("cbe4ed"))
-		slot.set_border_width_all(1)
-		slot.set_corner_radius_all(4)
-		slot.anti_aliasing = true
-		draw_style_box(slot, rect)
-		if frac > 0.02:
-			var fill_box := StyleBoxFlat.new()
-			fill_box.bg_color = GOLD if ready_all else Color("98cde0")
-			fill_box.set_corner_radius_all(3)
-			fill_box.anti_aliasing = true
-			draw_style_box(fill_box, Rect2(rect.position + Vector2(1, 1), Vector2((rect.size.x - 2.0) * frac, rect.size.y - 2.0)))
-	var pips := energy_pips(float(run.energy))
-	art.title("%d/5" % pips, Vector2(seg_x + 5.0 * (seg_w + seg_gap) + 2.0, 568), 11,
-		GOLD if ready_all else Color(.88, .86, .84, .92))
-	art.title("脉冲", Vector2(seg_x, 583), 10, Color(.90, .86, .80, .85))
-	if ready_all:
-		art.title("就绪", Vector2(seg_x + 36, 583), 10, GOLD)
-	if is_instance_valid(super_button) and ready_all:
-		draw_rect(Rect2(280, 551, 84, 34), Color(1, .84, .46, .35), false, 2)
+	var large := is_large()
+	cockpit.console()
+	cockpit.airframe(run.hull, run.hurt_flash > .18, large)
+	if run.phase in ["boss","death"]:
+		var opening := 0.0
+		if run.boss_lock > 0: opening = 1.0 - run.boss_lock / Tuning.BOSS_PHASE_LOCK
+		cockpit.boss(Battle.Routes.BOSSES[run.config.boss], run.boss_phase, 3 if run.config.major else 2,
+			clampf(boss_display,0,1), Tuning.boss_thresholds(bool(run.config.major)), opening, large)
+	else:
+		var equipment := run.cards.combo_name() if run.cards != null else ""
+		if equipment.is_empty() and not run.weapons.is_empty():
+			equipment = "副武器 %d 种" % run.weapons.size()
+		cockpit.flight_loadout(run.power, equipment, large)
+	var hud := pulse_hud_state(run)
+	cockpit.pulse(hud.bar_units, hud.pips)

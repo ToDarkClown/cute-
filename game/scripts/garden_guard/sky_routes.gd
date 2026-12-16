@@ -67,9 +67,17 @@ const CAMPAIGN := [
 		[25.2, 11, [2, 6]], [30.2, 6, [8, 7]], [35.2, 9, [4, 7, 2]], [40.2, 12, [3, 4]],
 		[45.2, 15, [6, 7]], [50.2, 4, [7, 2]], [55.2, 6, [9, 11]]],
 ]
+# 加的是实际可交战的收尾编队，而不是停船等计时，也不改变首领原始 HP。
+const ENCORE := [
+	[[17, [0, 2]], [11, [1, 2]], [3, [4, 0]], [9, [0, 1]]],
+	[[16, [1, 2]], [2, [1, 2]], [12, [4, 2]], [7, [2, 1]]],
+	[[5, [2, 1]], [1, [4, 1]], [4, [4, 2]], [13, [1, 2]]],
+	[[7, [7, 2]], [5, [7, 4]], [6, [6, 2]], [3, [4, 7]]],
+	[[17, [2, 7]], [10, [7, 4]], [12, [3, 4]], [8, [4, 7, 2]]],
+]
 const HAND_SKILLS := [[0, 9, 1, 6], [7, 4, 2, 11], [8, 3, 5, 13], [10, 12, 4, 14], [3, 6, 5, 13, 14, 2]]
-const DROPS := [[9, "power"], [17, "missile"], [24, "power"], [31, "laser"], [38, "power"],
-	[44, "chain"], [49, "power"], [54, "wing"], [58, "super"]]
+const DROPS := [[8, "power"], [15, "missile"], [26, "power"], [34, "laser"], [43, "power"],
+	[51, "chain"], [59, "wing"], [66, "power"], [74, "super"]]
 
 static func stage(number: int, seed_value: int, budget: int = -1, enemy_pool: Array = [],
 		formation_pool: Array = [], background_pool: Array = [], skill_pool: Array = [],
@@ -83,6 +91,10 @@ static func stage(number: int, seed_value: int, budget: int = -1, enemy_pool: Ar
 		config.boss = index
 		for wave in CAMPAIGN[index]:
 			config.flights.append(flight(wave[0], wave[1], wave[2]))
+		var beat: float = config.flights.back()[0]
+		for wave in ENCORE[index]:
+			beat += 5.3
+			config.flights.append(flight(beat, wave[0], wave[1]))
 		config.skills = HAND_SKILLS[index].duplicate()
 		config.gate = config.flights.back()[0] + 5.0
 		return config
@@ -128,6 +140,18 @@ static func generated(config: Dictionary, number: int, seed_value: int, budget: 
 		config.flights.append(flight(clock, formation, group))
 		var breath := 6.8 if index % 4 == 2 else 5.4
 		clock += maxf(4.6, breath - .03 * float(mini(threat, 24)))
+	# 延伸段使用独立随机流，不改变原生成关主题、首领技能、前半段编队。
+	var finale := RandomNumberGenerator.new()
+	finale.seed = hash([seed_value, number, "sky-finale-v31"])
+	for i in 3:
+		var form := int(formation_pool[finale.randi_range(0, formation_pool.size() - 1)])
+		if form == previous and formation_pool.size() > 1:
+			form = int(formation_pool[(formation_pool.find(form) + 1) % formation_pool.size()])
+		var group := [lights[finale.randi_range(0,lights.size() - 1)], lights[finale.randi_range(0,lights.size() - 1)]]
+		if i == 1 and not mids.is_empty(): group.append(mids[finale.randi_range(0,mids.size() - 1)])
+		config.flights.append(flight(clock, form, group))
+		clock += 5.5
+		previous = form
 	config.gate = clock + 2.6
 	var pool := skill_pool.duplicate()
 	var skills := mini(pool.size(), 6 if config.major else (5 if threat >= 35 else 4))

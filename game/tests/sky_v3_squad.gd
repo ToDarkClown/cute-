@@ -41,7 +41,6 @@ func intercept(n: int, route: String, level: int, armed: bool) -> Dictionary:
 	for i in 36 * 60:
 		if not c.offer.is_empty():
 			if not b.choose_card(13,1,1,route): failures.append("unexpected offer")
-			c.preview(1)
 		if i % 6 == 0:
 			aim = Driver.choose(b, aim) if c.event_state != "active" else pursuit(b, aim)
 		b.advance(1.0/60.0, Vector2.ZERO, aim)

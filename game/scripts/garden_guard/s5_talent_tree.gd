@@ -93,6 +93,8 @@ var map: Control
 var garden: Branches
 var tip: Tip
 var balance: Label
+var debit: Label
+var debit_timer: Timer
 var zoom_label: Label
 var buttons := {}
 var captions := {}
@@ -172,8 +174,19 @@ func setup(controller: Node, initial: String = "", preview_only := false) -> voi
 	plus.accessibility_name = "放大地图"
 	zoom_label = app.label(controls, "", Vector2.ZERO, 14)
 	zoom_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	zoom_label.size_flags_horizontal = SIZE_EXPAND_FILL
+	# 留在工具行，不在树上飘字。连续购买只显示最近一次实际扣款。
+	debit = app.label(controls, "", Vector2.ZERO, 14)
+	debit.name = "TalentDebit"
+	debit.size_flags_vertical = SIZE_SHRINK_CENTER
+	debit.add_theme_color_override("font_color", Kit.CLAY_DARK)
+	debit.add_theme_stylebox_override("normal", Kit.pill(Color("ffeddb"), Color("e7c6a7")))
+	debit.hide()
+	debit_timer = Timer.new()
+	debit_timer.one_shot = true
+	debit_timer.timeout.connect(debit.hide)
+	add_child(debit_timer)
 	balance = app.label(controls, "", Vector2.ZERO, 15)
-	balance.size_flags_horizontal = SIZE_EXPAND_FILL
 	balance.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	balance.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	balance.add_theme_color_override("font_color", Kit.COIN_INK)
@@ -500,6 +513,7 @@ func purchase(id: String) -> void:
 	if not offer.ready:
 		update_selection()
 		return
+	var before: int = app.model.state.profile.coins
 	if not app.model.buy_growth(id, offer.rank + 1):
 		app.notify(app.model.last_error)
 		update_selection()
@@ -507,6 +521,11 @@ func purchase(id: String) -> void:
 	app.main_view.rebuild()
 	app.commit()
 	refresh_nodes()
+	var spent: int = before - app.model.state.profile.coins
+	if spent > 0:
+		debit.text = "−%s 金币" % app.model.Economy.format(spent)
+		debit.show()
+		debit_timer.start(2.0)
 
 func queue_tip_layout() -> void:
 	if not tip_layout_queued and is_instance_valid(tip):

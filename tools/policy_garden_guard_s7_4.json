@@ -3355,6 +3355,246 @@
         480,
         250
       ]
+    },
+    {
+      "id": "s74_g250_snowy_pine",
+      "source": "research/garden-guard/snow-sample-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/s74_g250_snowy_pine.png",
+      "source_sha256": "4165e91d10333c1a647b2805f6cc8f34de7b2c6e007edd2075d19f802cfa07cc",
+      "sha256": "d28e11a2156f1ab21328bf581f6a7bedc572b258b5403417df1475357d729702",
+      "canvas": [
+        216,
+        228
+      ],
+      "art_source": "host_image",
+      "crop": "540:570:84:103",
+      "scope": "G201-G250",
+      "license": "Original project art · generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_g250_star_fir",
+      "source": "research/garden-guard/snow-sample-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/s74_g250_star_fir.png",
+      "source_sha256": "4165e91d10333c1a647b2805f6cc8f34de7b2c6e007edd2075d19f802cfa07cc",
+      "sha256": "d4b6440df47572c23d951b4aab586dfd804052d668539616f564b2f7f8a08269",
+      "canvas": [
+        208,
+        268
+      ],
+      "art_source": "host_image",
+      "crop": "520:670:826:35",
+      "scope": "G201-G250",
+      "license": "Original project art · generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_g250_red_squirrel",
+      "source": "research/garden-guard/snow-sample-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/s74_g250_red_squirrel.png",
+      "source_sha256": "4165e91d10333c1a647b2805f6cc8f34de7b2c6e007edd2075d19f802cfa07cc",
+      "sha256": "1611e36aeff61aab3c770da2439b1e2467583866c09d3e2edd485ef9bef2c7e2",
+      "canvas": [
+        93,
+        71
+      ],
+      "art_source": "host_image",
+      "crop": "572:438:1530:190",
+      "scope": "G201-G250",
+      "license": "Original project art · generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_autumn_harvest_wain",
+      "source": "research/garden-guard/vista-autumn-ancient-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_harvest_wain.png",
+      "source_sha256": "8b1fdf1d5c1c51f26112fdc45e6cfad0970e52a50af5c0c3e3a47e1452c3b05b",
+      "sha256": "12b52963b8b0bbc05b98aac82d2c7badff9ee6870468c019d350a16114445060",
+      "canvas": [
+        252,
+        195
+      ],
+      "art_source": "host_image",
+      "crop": "379:293:21:49",
+      "scope": "G101-G150",
+      "license": "Original project art · generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_autumn_bound_wheat",
+      "source": "research/garden-guard/vista-autumn-ancient-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_bound_wheat.png",
+      "source_sha256": "8b1fdf1d5c1c51f26112fdc45e6cfad0970e52a50af5c0c3e3a47e1452c3b05b",
+      "sha256": "fb01eb08f025d4bd4e650dc42c72088e2c1f952eae737edd77fb6b4115a8a46c",
+      "canvas": [
+        110,
+        112
+      ],
+      "art_source": "host_image",
+      "crop": "335:340:455:21",
+      "scope": "G101-G150",
+      "license": "Original project art · generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_autumn_pumpkin_patch",
+      "source": "research/garden-guard/vista-autumn-ancient-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_pumpkin_patch.png",
+      "source_sha256": "8b1fdf1d5c1c51f26112fdc45e6cfad0970e52a50af5c0c3e3a47e1452c3b05b",
+      "sha256": "4da30e2459ec56843c4934e2c535377b5c35e37fad91701052afd00e3e5baed5",
+      "canvas": [
+        110,
+        78
+      ],
+      "art_source": "host_image",
+      "crop": "373:263:855:81",
+      "scope": "G101-G150",
+      "license": "Original project art · generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_autumn_cider_press",
+      "source": "research/garden-guard/vista-autumn-ancient-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_cider_press.png",
+      "source_sha256": "8b1fdf1d5c1c51f26112fdc45e6cfad0970e52a50af5c0c3e3a47e1452c3b05b",
+      "sha256": "41b4654f0ff675342007ec0ab670a3983e453071e4d974c25e0aeefbb387a391",
+      "canvas": [
+        202,
+        216
+      ],
+      "art_source": "host_image",
+      "crop": "354:379:27:425",
+      "scope": "G101-G150",
+      "license": "Original project art · generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_ancient_sprout_gate",
+      "source": "research/garden-guard/vista-autumn-ancient-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprout_gate.png",
+      "source_sha256": "8b1fdf1d5c1c51f26112fdc45e6cfad0970e52a50af5c0c3e3a47e1452c3b05b",
+      "sha256": "3a3c7605f56a0e425bba7c602111f2a03c276e0ccda875937f5df6b1beb0994c",
+      "canvas": [
+        244,
+        216
+      ],
+      "art_source": "host_image",
+      "crop": "381:337:435:445",
+      "scope": "G251-G300",
+      "license": "Original project art · generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_ancient_ritual_basin",
+      "source": "research/garden-guard/vista-autumn-ancient-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_ritual_basin.png",
+      "source_sha256": "8b1fdf1d5c1c51f26112fdc45e6cfad0970e52a50af5c0c3e3a47e1452c3b05b",
+      "sha256": "d496e089ef1e45a6b3d77caa55242e423b33225d8743341fe21d6bedac9e7c6c",
+      "canvas": [
+        224,
+        172
+      ],
+      "art_source": "host_image",
+      "crop": "344:264:872:512",
+      "scope": "G251-G300",
+      "license": "Original project art · generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_ancient_ivy_urns",
+      "source": "research/garden-guard/vista-autumn-ancient-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_ivy_urns.png",
+      "source_sha256": "8b1fdf1d5c1c51f26112fdc45e6cfad0970e52a50af5c0c3e3a47e1452c3b05b",
+      "sha256": "3164cf66fd847661aefeb99409b6788a5c5df8a809c0a46755da02c67a29321c",
+      "canvas": [
+        110,
+        100
+      ],
+      "art_source": "host_image",
+      "crop": "366:333:21:879",
+      "scope": "G251-G300",
+      "license": "Original project art · generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_ancient_moss_lamp",
+      "source": "research/garden-guard/vista-autumn-ancient-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_moss_lamp.png",
+      "source_sha256": "8b1fdf1d5c1c51f26112fdc45e6cfad0970e52a50af5c0c3e3a47e1452c3b05b",
+      "sha256": "67124eeb869d9723cc949c0a9f53493fb515f59dd6209ccbd1b7e122343cd409",
+      "canvas": [
+        160,
+        160
+      ],
+      "art_source": "host_image",
+      "crop": "345:344:449:870",
+      "scope": "G251-G300",
+      "license": "Original project art · generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_ancient_fern_caps",
+      "source": "research/garden-guard/vista-autumn-ancient-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_fern_caps.png",
+      "source_sha256": "8b1fdf1d5c1c51f26112fdc45e6cfad0970e52a50af5c0c3e3a47e1452c3b05b",
+      "sha256": "4c019f5978a0fcfb6a248afd21b571aaa9ca2f7c046bf944a1aa01fe6d10b567",
+      "canvas": [
+        110,
+        83
+      ],
+      "art_source": "host_image",
+      "crop": "366:277:855:912",
+      "scope": "G251-G300",
+      "license": "Original project art · generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_basket_harvest",
+      "source": "research/garden-guard/basket-terminal-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/common/props/s74_basket_harvest.png",
+      "source_sha256": "9d791c0f8a2df288637efa57e6e734ba414102f674471865e808ef2c773704e5",
+      "sha256": "e3ecfb8b12ddc384a7dcc0c1869b3c4027fd9e7e7a598725c59022a0e4d14dec",
+      "canvas": [
+        226,
+        184
+      ],
+      "art_source": "host_image",
+      "crop": "564:460:24:114",
+      "scope": "G001-G200/G251-G300 dual",
+      "license": "Original project art — generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_basket_snow",
+      "source": "research/garden-guard/basket-terminal-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/common/props/s74_basket_snow.png",
+      "source_sha256": "9d791c0f8a2df288637efa57e6e734ba414102f674471865e808ef2c773704e5",
+      "sha256": "43f1bf661fb8bba41dc770195fbd2faeae721aaeb950d33b8825e1a429d09efa",
+      "canvas": [
+        228,
+        184
+      ],
+      "art_source": "host_image",
+      "crop": "572:460:652:114",
+      "scope": "G206/G223/G226/G229 dual",
+      "license": "Original project art — generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_basket_dock",
+      "source": "research/garden-guard/basket-terminal-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/common/props/s74_basket_dock.png",
+      "source_sha256": "9d791c0f8a2df288637efa57e6e734ba414102f674471865e808ef2c773704e5",
+      "sha256": "7f40ef111facd14b71904ce88bca1b85a363c37ed252f02982700b78b74fd3d8",
+      "canvas": [
+        226,
+        104
+      ],
+      "art_source": "host_image",
+      "crop": "564:260:24:826",
+      "scope": "G001-G200/G251-G300 dual",
+      "license": "Original project art — generated with ImageGen 2026-12-16"
+    },
+    {
+      "id": "s74_basket_dock_snow",
+      "source": "research/garden-guard/basket-terminal-20261216/master.png",
+      "target": "res://assets/garden_guard_s7_4/common/props/s74_basket_dock_snow.png",
+      "source_sha256": "9d791c0f8a2df288637efa57e6e734ba414102f674471865e808ef2c773704e5",
+      "sha256": "0b5017ae4d44bcb3878e36186e9581ac39494e12d3df5391584d149d1ca63ea3",
+      "canvas": [
+        228,
+        108
+      ],
+      "art_source": "host_image",
+      "crop": "572:270:652:816",
+      "scope": "G206/G223/G226/G229 dual",
+      "license": "Original project art — generated with ImageGen 2026-12-16"
     }
   ]
 }

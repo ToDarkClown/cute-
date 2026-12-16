@@ -5,6 +5,10 @@ const GARDEN_MUSIC = "res://assets/audio/music/the_slow_art_of_becoming.mp3"
 const GARDEN_AFTERNOON = "res://assets/audio/music/dappled_afternoon.mp3"
 const PREPARATION_MUSIC = "res://assets/audio/music/margaret.mp3"
 const SUMMER_MUSIC = "res://assets/audio/music/constellation_journey.mp3"
+const AUTUMN_MUSIC = "res://assets/audio/music/sunset.mp3"
+const FOREST_MUSIC = "res://assets/audio/music/melty_night.mp3"
+const ANCIENT_MUSIC = "res://assets/audio/music/hidden_land.mp3"
+const LOBBY_MUSIC = "res://assets/audio/music/tokotoko_kids.mp3"
 const SNOW_MUSIC = "res://assets/audio/music/snow_puppet.mp3"
 const BOSS_MUSIC = "res://assets/audio/music/answer_quizman.mp3"
 const SceneTheme = preload("res://scripts/garden_guard/s5_scene_theme.gd")
@@ -29,12 +33,31 @@ var battle: AudioStreamPlayer
 var default_battle_loop: AudioStreamWAV
 var scored_battle: Dictionary = {}
 var scored_wave := -1
-var battle_trim_db := 0.0
+var scored_active := false
+var chapter_trim_db := 0.0
+var use_preparation := false
+var boss_active := false
 var main_story_music: AudioStreamPlayer
 var outcome_tracks: Array[AudioStreamPlayer] = []
 var ending_fade := false
 var duck_db := 0.0
 var main_story_active := false
+var lobby_music: AudioStreamPlayer
+var lobby_open := false:
+	set(value):
+		lobby_open = value
+		if value and lobby_music == null and ResourceLoader.exists(LOBBY_MUSIC):
+			var track := load(LOBBY_MUSIC) as AudioStreamMP3
+			if track == null:
+				return
+			track.loop = true
+			lobby_music = AudioStreamPlayer.new()
+			lobby_music.stream = track
+			lobby_music.volume_db = -80
+			lobby_music.bus = window_bus()
+			add_child(lobby_music)
+			if not arcade_active and DisplayServer.get_name() != "headless":
+				lobby_music.play()
 var arcade_active := false
 var arcade_gain := -1.0
 var arcade_muted := false
@@ -86,52 +109,56 @@ func load_main_story_music() -> void:
 		if DisplayServer.get_name() != "headless":
 			Cadence.streams(true)
 			Cadence.streams(false)
-	if not ResourceLoader.exists(MAIN_STORY_MUSIC):
-		return
-	var stream := load(MAIN_STORY_MUSIC) as AudioStreamMP3
-	if stream == null:
-		return
-	stream.loop = true
 	main_story_music = AudioStreamPlayer.new()
-	main_story_music.stream = stream
 	main_story_music.bus = window_bus()
 	main_story_music.volume_db = -80
 	add_child(main_story_music)
-	if DisplayServer.get_name() != "headless" and not arcade_active:
-		main_story_music.play()
 
 func select_campaign_music(model: RefCounted) -> void:
 	var encounter: Dictionary = model.state.battle
-	if is_same(scored_battle, encounter) and scored_wave == encounter.wave:
+	var active: bool = encounter.phase in ["prep", "battle"]
+	if is_same(scored_battle, encounter) and scored_wave == encounter.wave and scored_active == active:
 		return
-	# Read the active wave snapshot once, including restored or retried waves.
-	var restart := not is_same(scored_battle, encounter)
 	scored_battle = encounter
 	scored_wave = encounter.wave
+	scored_active = active
 	var region := SceneTheme.region_for_level(model.campaign, encounter.level)
-	var path := ""
-	if region == "region-02":
-		path = SUMMER_MUSIC
-	elif region == "region-05":
-		path = SNOW_MUSIC
-	for spawn in model.wave_queue():
-		if spawn.get("boss", false) and ResourceLoader.exists(BOSS_MUSIC):
-			path = BOSS_MUSIC
-			break
-	var next: AudioStream = default_battle_loop
-	if not path.is_empty() and ResourceLoader.exists(path):
-		var track := load(path) as AudioStreamMP3
-		if track != null:
-			# Snow Puppet has a composed ending. Replay the full tail before restarting.
-			track.loop = true
-			next = track
-	if battle.stream == next and not restart:
-		return
-	battle_trim_db = 0.0 if next == default_battle_loop else (-3.0 if path == SUMMER_MUSIC else -5.0)
-	battle.volume_db = -80
-	battle.stream = next
-	if not arcade_active and DisplayServer.get_name() != "headless":
-		battle.play()
+	# Empty chapters deliberately have no fallback. Margaret stays on non-campaign maps.
+	use_preparation = region.is_empty() and not model.campaign.entries.has(encounter.level)
+	var path: String = {
+		"region-01": MAIN_STORY_MUSIC,
+		"region-02": SUMMER_MUSIC,
+		"region-03": AUTUMN_MUSIC,
+		"region-04": FOREST_MUSIC,
+		"region-05": SNOW_MUSIC,
+		"region-06": ANCIENT_MUSIC,
+	}.get(region, "")
+	# Playback gains only. Leave the licensed originals intact.
+	chapter_trim_db = {SUMMER_MUSIC: -3.0, AUTUMN_MUSIC: -2.0, FOREST_MUSIC: -3.0, SNOW_MUSIC: -5.0}.get(path, 0.0)
+	var previous := main_story_music.stream
+	if path != (previous.resource_path if previous != null else ""):
+		main_story_music.stop()
+		main_story_music.volume_db = -80
+		main_story_music.stream = load(path) if not path.is_empty() and ResourceLoader.exists(path) else null
+		if main_story_music.stream != null:
+			main_story_music.stream.loop = true
+			if DisplayServer.get_name() != "headless":
+				main_story_music.play()
+
+	boss_active = false
+	if active and model.is_s5():
+		for spawn in model.wave_queue():
+			if spawn.get("boss", false):
+				boss_active = ResourceLoader.exists(BOSS_MUSIC)
+				break
+	if boss_active:
+		battle.stream = load(BOSS_MUSIC)
+		boss_active = battle.stream != null
+		if boss_active:
+			battle.stream.loop = true
+			battle.volume_db = -80
+			if DisplayServer.get_name() != "headless":
+				battle.play()
 
 func _process(dt: float) -> void:
 	var target = linear_to_db(maxf(.0001,volume*.4))
@@ -144,17 +171,31 @@ func _process(dt: float) -> void:
 			stop_outcome()
 	var duck := current == "result" and not ending_fade
 	duck_db = move_toward(duck_db, -11.0 if duck else 0.0, dt * (105.0 if duck else 30.0))
-	var quiet = arcade_active or (desktop and desktop_mute)
+	var quiet: bool = arcade_active or (main_story_active and lobby_open) or (desktop and desktop_mute)
 	var fade_speed := 150.0 if current == "result" else 90.0
-	var use_main_story := main_story_active and main_story_music != null and (
-		battle.stream == default_battle_loop if current in ["battle", "result"] else preparation_track == null)
-	garden.volume_db = move_toward(garden.volume_db,target if not use_main_story and not current in ["battle", "result"] and not quiet else -80,dt*fade_speed)
-	var in_combat: bool = not use_main_story and current == "battle" and not quiet
-	battle.volume_db = move_toward(battle.volume_db,target + battle_trim_db if in_combat else -80,dt*fade_speed)
+	if lobby_music != null:
+		var in_lobby := main_story_active and lobby_open and not arcade_active
+		lobby_music.volume_db = move_toward(lobby_music.volume_db, target if in_lobby else -80.0, dt * fade_speed)
+		if lobby_music.playing:
+			lobby_music.stream_paused = not in_lobby and lobby_music.volume_db <= -80
+	var boss: bool = main_story_active and not quiet and boss_active and current != "result"
+	var chapter := main_story_active and not boss and not quiet
+	var foreground: float = target + duck_db - (3.0 if current == "battle" else 0.0)
+	var garden_target := -80.0
+	if chapter and use_preparation and preparation_track != null:
+		garden_target = foreground
+	elif not main_story_active and not quiet and current == "garden":
+		garden_target = target
+	garden.volume_db = move_toward(garden.volume_db, garden_target, dt * fade_speed)
+	battle.volume_db = move_toward(battle.volume_db, target - 5.0 if boss else -80.0, dt * fade_speed)
 	if battle.playing:
-		battle.stream_paused = not in_combat and battle.volume_db <= -80
+		battle.stream_paused = not boss and battle.volume_db <= -80
 	if main_story_music != null:
-		main_story_music.volume_db = move_toward(main_story_music.volume_db, target + duck_db if use_main_story and not quiet else -80, dt * fade_speed)
+		var audible := chapter and main_story_music.stream != null
+		main_story_music.volume_db = move_toward(main_story_music.volume_db, foreground + chapter_trim_db if audible else -80.0, dt * fade_speed)
+		if main_story_music.playing:
+			main_story_music.stream_paused = not audible and main_story_music.volume_db <= -80
+
 func sound(name: String, active: bool = true, pitch: float = 1.0) -> void:
 	if DisplayServer.get_name() == "headless": return
 	if playback_muted() or (desktop and desktop_mute and not arcade_active and not active): return
@@ -203,7 +244,7 @@ func playback_muted() -> bool:
 
 func music_players() -> Array[AudioStreamPlayer]:
 	var players: Array[AudioStreamPlayer] = []
-	for music in [garden, battle, main_story_music]:
+	for music in [garden, battle, main_story_music, lobby_music]:
 		if is_instance_valid(music):
 			players.append(music)
 	return players
@@ -337,7 +378,7 @@ func companion_note(stream: AudioStream, pitch: float) -> void:
 
 func stop_all() -> void:
 	stop_outcome()
-	for player in [garden,battle,main_story_music]+effects:
+	for player in [garden,battle,main_story_music,lobby_music]+effects:
 		if is_instance_valid(player): player.stop(); player.stream = null
 
 func _exit_tree() -> void:

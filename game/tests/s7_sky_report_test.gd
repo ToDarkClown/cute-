@@ -83,7 +83,11 @@ func enter() -> bool:
 	view.set_process(false)
 	if "compact" in OS.get_cmdline_user_args():
 		check(view.art.reduced and (not native or win.size == Progress.CANVAS), "reduced motion and 1x native")
+	await before_launch()
 	return click(view.find_child("SkyLaunch", true, false))
+
+func before_launch() -> void:
+	pass
 
 func snap(tag: String) -> void:
 	if not native: return
@@ -118,6 +122,7 @@ func inspect_report(tag: String, sample := {}) -> void:
 		check(plate.get_node("Coins").text == "+" + app.model.Economy.format(app.model.Economy.presented_amount(active, "coins")), tag + " shown credit")
 		var boxes := [action.get_rect(), back.get_rect()]
 		var widths := {}
+		var rects := {}
 		for label in plate.get_children():
 			var face: Font = label.get_theme_font("font")
 			var px: int = label.get_theme_font_size("font_size")
@@ -126,10 +131,12 @@ func inspect_report(tag: String, sample := {}) -> void:
 			var fits: bool = width <= box.size.x and box.end.x <= 350.0 and box.position.x >= 50.0
 			for existing in boxes:
 				fits = fits and not box.intersects(existing)
-			check(fits and label.mouse_filter == Control.MOUSE_FILTER_IGNORE, tag + " contents fit: " + label.name)
+			check(fits and label.mouse_filter == Control.MOUSE_FILTER_IGNORE, tag + " contents fit: " + label.name + " " + str(box))
+			rects[label.name] = [box.position.x, box.position.y, box.size.x, box.size.y]
 			boxes.append(box)
 			widths[label.name] = [label.text, width, px]
 		row.labels = widths
+		row.rects = rects
 	await snap(tag)
 
 # Visual boundary cases use a detached record; never put fixture values into gameplay or saves.
@@ -161,7 +168,6 @@ func pilot(b: Battle, time: float) -> void:
 			var chosen := b.choose_card(b.cards.activity_id,b.cards.attempt,turn,choice)
 			check(chosen, "report pilot explicitly applies legal choice %d" % turn)
 			if not chosen: return
-			b.cards.preview(1.0)
 		if i % 6 == 0: target = Driver.careful(b, target) if b.cards != null else Driver.choose(b, target)
 		if b.phase == "boss": b.use_super()
 		b.advance(1.0 / 60.0, Vector2.ZERO, target)
@@ -191,7 +197,7 @@ func exercise() -> void:
 	if not click(view.find_child("SkyContinue", true, false)): return
 	b = app.model.camp_goals.sky_run
 	check(b.hull == 3 and b.power == 1 and active.phase == "flight" and active.stage == 1, "retry resets loadout")
-	pilot(b, 160)
+	pilot(b, 205)
 	check(b.phase == "death", "full campaign stage 1 flight")
 	if b.phase != "death": return
 	view._process(.017)
@@ -209,7 +215,8 @@ func exercise() -> void:
 	balance = profile.coins
 	if not click(view.find_child("SkyContinue", true, false)): return
 	b = app.model.camp_goals.sky_run
-	check(active.stage == 2 and active.phase == "flight" and b.loadout() == next_gear, "stage 2 retained equipment")
+	check(next_gear.power > 1 and active.stage == 2 and active.phase == "flight"
+		and b.loadout() == {"power":1,"weapons":[],"energy":0}, "stage 2 resets after real prior upgrades")
 	if b.cards != null:
 		check(b.cards.picks.is_empty() and b.cards.shield == 0, "stage 2 never inherits temporary perks")
 	pilot(b, 14)

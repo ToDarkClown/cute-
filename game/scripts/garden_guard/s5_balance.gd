@@ -413,6 +413,8 @@ static func install(m: RefCounted, previous: Dictionary, retry: bool) -> void:
 			if not single_block(m):
 				b.upgrades = previous.upgrades.duplicate()
 				b.form = previous.form
+				if previous.has("reward_history"):
+					b.reward_history = previous.reward_history.duplicate(true)
 			b.balance_level=previous.balance_level.duplicate(true);b.hp_multiplier=b.balance_level.hp_multiplier
 			if not b.level.begins_with("G"):
 				b.food+=b.balance_level.initial_food-m.level(b.level).initial_food

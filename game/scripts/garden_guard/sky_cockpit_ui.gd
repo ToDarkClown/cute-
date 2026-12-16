@@ -1,0 +1,152 @@
+extends RefCounted
+## 萝卜空战的机舱界面令牌。绘制框不参与战斗、发卡或写档。
+const Kit := preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const Art := preload("res://scripts/garden_guard/sky_art.gd")
+const FIELD := Art.FIELD
+const TOP := Rect2(7, 7, 386, 60)
+const TELEMETRY := Rect2(9, 557, 382, 47)
+const CONTEXT := Rect2(23, 47, 354, 18)
+const SKIP := Rect2(320, 47, 61, 18)
+const PULSE := Rect2(280, 562, 99, 24)
+const RESUME := Rect2(94, 328, 212, 39)
+const SELECT := Rect2(29, 95, 342, 471)
+const RESUME_FLIGHT := Rect2(39, 183, 322, 312)
+const PAUSED := Rect2(65, 211, 270, 171)
+const REPORT := Rect2(29, 104, 342, 420)
+const CHOICE := Rect2(24, 92, 352, 411)
+const PARCHMENT := Color("f5e7ca")
+const INK := Color("3f2e24")
+const QUIET := Color("715546")
+const BRASS := Color("d9af73")
+const WARM_WHITE := Color("fff1d4")
+const LT := Color("edd0a2")
+
+var panel: Control
+var face: Font
+var bold: Font
+var walnut := Kit.paper(Color("362922"), Color("9b744d"), 9, 1, 2)
+var framing := Kit.paper(Color("54392c"), Color("bd915d"), 13, 2, 5)
+var parchment := Kit.paper(PARCHMENT, Color("e9c48e"), 9, 1)
+var linework := Kit.outline(Color("a57a55"), 7, 1)
+var recessed := Kit.paper(Color("49362e"), Color("8c644b"), 6, 1)
+var block := Kit.paper(Color("f0dbb6"), Color("c0986d"), 8, 1)
+var skip_key := Kit.paper(Color("544035"), Color("aa8156"), 4, 1)
+var filled := Kit.borderless(Color("f4c77f"), 2)
+var heat := Kit.borderless(Color("e88956"), 2)
+var tick := Kit.borderless(Color("6c5144"), 2)
+var hull_on := Kit.paper(Color("bd7557"), Color("f5c79a"), 4, 1)
+var hull_off := Kit.paper(Color("47362f"), Color("866755"), 4, 1)
+var paper_texture: StyleBoxTexture
+
+func _init(owner: Control, font: Font) -> void:
+	panel = owner
+	face = font
+	bold = Kit.font(font, .55)
+	paper_texture = Kit.Journal.style("panel_paper")
+
+func font_for(strong: bool) -> Font:
+	return bold if strong else face
+
+func label(value: String, rect: Rect2, size: int, tint: Color,
+		align := HORIZONTAL_ALIGNMENT_LEFT, strong := false) -> void:
+	var font := font_for(strong)
+	while size > 11 and font.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > rect.size.x:
+		size -= 1
+	var width := font.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var x := rect.position.x
+	if align == HORIZONTAL_ALIGNMENT_CENTER: x += (rect.size.x - width) * .5
+	elif align == HORIZONTAL_ALIGNMENT_RIGHT: x += rect.size.x - width
+	var y := rect.get_center().y + (font.get_ascent(size) - font.get_descent(size)) * .5
+	panel.draw_string(font, Vector2(x, y).round(), value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, tint)
+
+func screw(at: Vector2, small := false) -> void:
+	panel.draw_circle(at, 2.4 if small else 3.4, Color("8a6448"), true, -1, true)
+	panel.draw_circle(at + Vector2(0, -.3), 1.7 if small else 2.5, BRASS, true, -1, true)
+	panel.draw_line(at + Vector2(-1.2, .7), at + Vector2(1.2, -.7), Color("71513b"), 1, true)
+
+func propeller(origin: Vector2, ratio := 1.0) -> void:
+	panel.draw_set_transform(origin, 0, Vector2.ONE * ratio)
+	panel.draw_circle(Vector2.ZERO, 11, Color("8b6445"), true, -1, true)
+	panel.draw_arc(Vector2.ZERO, 10.5, 0, TAU, 24, BRASS, 1, true)
+	for i in 3:
+		var axis := Vector2.from_angle(i * TAU / 3.0 - .55)
+		panel.draw_line(axis * 1.8, axis * 7.4, WARM_WHITE, 2.8, true)
+	panel.draw_circle(Vector2.ZERO, 2.2, Color("f7e1b5"), true, -1, true)
+	panel.draw_set_transform(Vector2.ZERO)
+
+func shell(rect: Rect2) -> void:
+	panel.draw_style_box(framing, rect)
+	panel.draw_style_box(parchment, rect.grow(-7))
+	if paper_texture != null: panel.draw_style_box(paper_texture, rect.grow(-9))
+	panel.draw_style_box(linework, rect.grow(-10))
+	for x in [rect.position.x + 13, rect.end.x - 13]:
+		for y in [rect.position.y + 13, rect.end.y - 13]:
+			screw(Vector2(x, y), true)
+
+func rule(y: float, left: float, right: float, muted := false) -> void:
+	panel.draw_line(Vector2(left,y), Vector2(right,y), Color("9d7855") if muted else Color("c6a47d"), 1, true)
+
+func land_header(title: String, subtitle: String) -> void:
+	panel.draw_style_box(walnut, TOP)
+	propeller(Vector2(28,26))
+	label(title, Rect2(45,11,171,28), 21, WARM_WHITE, HORIZONTAL_ALIGNMENT_LEFT, true)
+	label(subtitle, Rect2(23,43,190,18), 13, LT)
+
+func flight_header(stage: int, score: String, context: Dictionary, large: bool) -> void:
+	panel.draw_style_box(walnut, TOP)
+	propeller(Vector2(28,26), .85)
+	label("第 %d 关" % stage, Rect2(44,11,79,28), 17, WARM_WHITE, HORIZONTAL_ALIGNMENT_LEFT, true)
+	panel.draw_line(Vector2(123,19), Vector2(123,34), Color("8d674b"), 1, true)
+	label(score + " 分", Rect2(131,11,84,28), 16 if large else 15, LT, HORIZONTAL_ALIGNMENT_LEFT, true)
+	rule(44, 22, 210, true)
+	if context.is_empty(): return
+	var key: String = context.kind
+	var color := Color("f2c78b")
+	if key in ["danger", "impact"]: color = Color("ffc6a0")
+	elif key == "event": color = Color("d9e4a8")
+	elif key == "lesson": color = WARM_WHITE
+	var can_skip: bool = context.get("skip", false)
+	var box := CONTEXT
+	if can_skip: box.size.x = SKIP.position.x - box.position.x - 9
+	label(str(context.text), box, 16 if large else 14, color)
+	if can_skip:
+		panel.draw_style_box(skip_key, SKIP)
+		label("跳过引导", SKIP, 12 if large else 11, WARM_WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+
+func console() -> void:
+	panel.draw_style_box(walnut, TELEMETRY)
+	panel.draw_line(Vector2(119,565), Vector2(119,595), Color("8f674c"), 1, true)
+	panel.draw_line(Vector2(269,565), Vector2(269,595), Color("8f674c"), 1, true)
+	screw(Vector2(15,580), true)
+	screw(Vector2(385,580), true)
+
+func airframe(hp: int, flash: bool, large: bool) -> void:
+	label("耐久", Rect2(25,560,81,17), 14 if large else 12, LT)
+	for i in 3:
+		var r := Rect2(27 + i * 27, 581, 22, 11)
+		panel.draw_style_box(hull_on if i < hp else hull_off, r)
+		if i == hp and flash: panel.draw_line(r.position + Vector2(3,5), r.position + Vector2(19,5), Color("ffa477"), 1.8, true)
+
+func flight_loadout(power: int, secondary: String, large: bool) -> void:
+	label("主炮 %d 档" % power, Rect2(130,561,127,19), 16 if large else 14, WARM_WHITE, HORIZONTAL_ALIGNMENT_LEFT, true)
+	if not secondary.is_empty(): label(secondary, Rect2(130,581,127,15), 13 if large else 11, LT)
+
+func boss(name: String, phase: int, count: int, ratio: float, thresholds: Array, opening: float, large: bool) -> void:
+	label(name, Rect2(131,560,90,17), 15 if large else 13, WARM_WHITE, HORIZONTAL_ALIGNMENT_LEFT, true)
+	label("%d/%d" % [phase,count], Rect2(222,560,35,17), 14 if large else 12, LT, HORIZONTAL_ALIGNMENT_RIGHT)
+	var r := Rect2(132,582,122,9)
+	panel.draw_style_box(tick, r)
+	if ratio > .01: panel.draw_style_box(heat, Rect2(r.position, Vector2(r.size.x * ratio, r.size.y)))
+	for threshold in thresholds:
+		var x := r.position.x + r.size.x * (1.0 - float(threshold))
+		panel.draw_line(Vector2(x,r.position.y), Vector2(x,r.end.y), WARM_WHITE, 1)
+	if opening > 0: panel.draw_rect(Rect2(r.position - Vector2(0,2), Vector2(r.size.x * opening,1)), BRASS)
+
+func pulse(units: float, actual: int) -> void:
+	# 使用同一即时显示值，空槽不会用上一次蓄力的残影。
+	for i in 5:
+		var r := Rect2(282 + i * 13,592,10,5)
+		panel.draw_style_box(tick, r)
+		var end := clampf(units - float(i), 0, 1)
+		if end > .02: panel.draw_style_box(filled, Rect2(r.position,Vector2(r.size.x * end,r.size.y)))
+	label("%d/5" % actual, Rect2(346,586,19,16), 12, WARM_WHITE, HORIZONTAL_ALIGNMENT_RIGHT)

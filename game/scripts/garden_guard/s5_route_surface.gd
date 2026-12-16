@@ -22,6 +22,7 @@ const MAX_ACTOR_OFFSET := 12.0
 ## running through the map instead of a painted rectangle.
 const MOUTH_MAX_REACH := 132.0
 const TAIL_TUCK := 18.0
+const BasketTerminal = preload("res://scripts/garden_guard/s7_basket_terminal.gd")
 
 class ActorRoute:
 	var points: PackedVector2Array
@@ -109,6 +110,7 @@ var locations: Array[Vector2i] = []
 var masks := PackedInt32Array()
 var guard_pads := PackedVector2Array()
 var lanes: Array[PackedVector2Array] = []
+var basket_terminals := false
 var actor_routes: Array[ActorRoute] = []
 var road_mesh: ArrayMesh
 var road_detail_mesh: ArrayMesh
@@ -183,6 +185,7 @@ func _sync_ground_sprites() -> void:
 
 
 func setup(route: Dictionary, map_id: String, library: RefCounted, resolved_theme: Dictionary = {}) -> void:
+	basket_terminals = bool(route.get("dual", false))
 	vista_touch.clear()
 	surface_id = map_id
 	art = library
@@ -415,7 +418,7 @@ func _rounded(points: PackedVector2Array, radius: float) -> PackedVector2Array:
 func _extend_ends(points: PackedVector2Array) -> PackedVector2Array:
 	if points.size() < 2:
 		return points
-	var out := points
+	var out := points.duplicate()
 	var head := (points[1] - points[0]).normalized()
 	var tail := (points[points.size() - 1] - points[points.size() - 2]).normalized()
 	if not head.is_zero_approx():
@@ -423,7 +426,8 @@ func _extend_ends(points: PackedVector2Array) -> PackedVector2Array:
 		if reach > .5:
 			out.insert(0, points[0] - head * reach)
 	if not tail.is_zero_approx():
-		var reach2 := minf(TAIL_TUCK, maxf(0.0, _border_reach(points[points.size() - 1], tail)))
+		var tuck := BasketTerminal.TUCK if basket_terminals else TAIL_TUCK
+		var reach2 := minf(tuck, maxf(0.0, _border_reach(points[points.size() - 1], tail)))
 		if reach2 > .5:
 			out.append(points[points.size() - 1] + tail * reach2)
 	return out
@@ -472,6 +476,12 @@ func _tangent(samples: PackedVector2Array, index: int) -> Vector2:
 	return direction.normalized() if direction.length() > .001 else Vector2.RIGHT
 
 
+# Keep paint, shoulder and both edge lines together as they tuck under the ramp,
+# even when a purchased basket leaves the back corners of the dock exposed.
+func _terminal_width(remaining: float) -> float:
+	return lerpf(.49, 1.0, smoothstep(0.0, BasketTerminal.TUCK, remaining)) if basket_terminals else 1.0
+
+
 func _build_ribbon_mesh(half_width: float, shoulder: bool, uv_scale: float = UV_SCALE, global_alpha: float = 1.0) -> ArrayMesh:
 	var verts := PackedVector2Array()
 	var uvs := PackedVector2Array()
@@ -500,6 +510,8 @@ func _build_ribbon_mesh(half_width: float, shoulder: bool, uv_scale: float = UV_
 			var width := half_width
 			if not shoulder and wobble > 0.001:
 				width += wobble * (1.5 * sin(travelled * .045 + phase) + 1.0 * sin(travelled * .113 + phase * 1.7))
+			if basket_terminals:
+				width *= _terminal_width(point.distance_to(samples[-1]))
 			var organic := 1.0 + wobble * (.055 * sin(travelled * .09 + phase * 2.3) + .04 * sin(travelled * .31 + phase))
 			for ring in range(RING_FACTORS.size()):
 				var factor: float = RING_FACTORS[ring]
@@ -737,7 +749,7 @@ func _build_road_edges() -> void:
 					continue
 				var tangent := _tangent(samples, i)
 				var normal := Vector2(-tangent.y, tangent.x)
-				var pt: Vector2 = samples[i] + normal * ((ROAD_HALF - 1.2) * side)
+				var pt: Vector2 = samples[i] + normal * ((ROAD_HALF - 1.2) * side * _terminal_width(cum[-1] - s))
 				# Skip edge outline right inside road T-junctions where another lane passes over
 				var inside_other := false
 				for other_lane in range(lanes.size()):

@@ -7,14 +7,102 @@ const Expectations = preload("res://scripts/garden_guard/s7_campaign_expectation
 const Discovery = preload("res://scripts/garden_guard/s7_campaign_discovery.gd")
 
 class Thumbnail extends Control:
+	# 小小的田园地图：道路、入口、终点与草垫都按本关实际格子绘制。
+	const THEMES := {
+		"region-01": ["dceac1", "tree_round", "bush_flower"],
+		"region-02": ["c8e6d7", "tree_tall", "fern"],
+		"region-03": ["f3dfae", "tree_fruit", "prop_haystack"],
+		"region-04": ["bbd7c7", "tree_old", "bush_round"],
+		"region-05": ["d9e9ee", "tree_tall", "prop_stones"],
+		"region-06": ["d5dfc1", "tree_old", "prop_boulder"],
+	}
+	const INSET := Vector2(11, 10)
 	var level: Dictionary
+
+	func _point(cell: Vector2) -> Vector2:
+		return INSET + cell * (size - 2.0 * INSET) / Vector2(14, 7)
+
+	func _road(path: Array, occupied: Dictionary) -> PackedVector2Array:
+		var points := PackedVector2Array()
+		for i in path.size():
+			var p := Vector2(path[i][0], path[i][1])
+			var at := _point(p)
+			if i == 0:
+				points.append(at)
+				continue
+			var previous := Vector2(path[i - 1][0], path[i - 1][1])
+			var steps := maxi(1, ceili(p.distance_to(previous)))
+			for step in steps + 1:
+				occupied[Vector2i(previous.lerp(p, float(step) / steps).round())] = true
+			if i == path.size() - 1:
+				points.append(at)
+				continue
+			var after := _point(Vector2(path[i + 1][0], path[i + 1][1]))
+			var start := at.move_toward(_point(previous), 4.5)
+			var finish := at.move_toward(after, 4.5)
+			points.append(start)
+			for t in [.25, .5, .75]:
+				points.append(start.lerp(at, t).lerp(at.lerp(finish, t), t))
+			points.append(finish)
+		return points
+
+	func _stamp(id: String, center: Vector2, extent: Vector2) -> void:
+		var icon := Journal.texture(id)
+		if icon != null:
+			draw_texture_rect(icon, Rect2(center - extent * .5, extent), false)
+
+	func _landmarks(occupied: Dictionary, palette: Array) -> void:
+		# 在不含路线和草垫的 2×2 小块内点景。遍历顺序由关卡确定，不占用战斗随机数。
+		var spots: Array[Vector2i] = []
+		var seed_index := str(level.id).to_int() * 17
+		for i in 84:
+			var index := (seed_index + 37 * i) % 84
+			var cell := Vector2i(1 + index % 12, floori(index / 12.0))
+			if cell in occupied or cell + Vector2i.RIGHT in occupied or cell + Vector2i.DOWN in occupied or cell + Vector2i.ONE in occupied:
+				continue
+			if spots.any(func(other: Vector2i): return other.distance_squared_to(cell) < 16):
+				continue
+			var at := _point(Vector2(cell) + Vector2(.5, .5))
+			if spots.is_empty():
+				_stamp("scene/garden/" + palette[1], at - Vector2(2, 1), Vector2(20, 20))
+				_stamp("scene/garden/" + palette[2], at + Vector2(5, 5), Vector2(11, 9))
+			elif spots.size() == 1:
+				_stamp("scene/garden/" + palette[2], at, Vector2(16, 12))
+			else:
+				_stamp("scene/garden/flower_patch", at, Vector2(12, 8))
+				break
+			spots.append(cell)
+
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO,size),Color("e6edcf"))
+		var palette: Array = THEMES.get(level.get("region_id", ""), THEMES["region-01"])
+		var ground := Color(palette[0])
+		draw_style_box(Kit.paper(ground, ground.darkened(.15), 9, 1), Rect2(Vector2.ZERO, size))
+		var occupied := {}
+		var roads: Array[PackedVector2Array] = []
+		var goals := {}
 		for path in level.recipe.variants[0].paths:
-			var points=PackedVector2Array()
-			for p in path:points.append(Vector2(8+p[0]*(size.x-16)/14,8+p[1]*(size.y-16)/7))
-			if points.size()>1:draw_polyline(points,Color("997357"),3,true)
-		for p in level.recipe.pad_cells:draw_circle(Vector2(8+p[0]*(size.x-16)/14,8+p[1]*(size.y-16)/7),2,Color("507559"))
+			if path.size() >= 2:
+				var line := _road(path, occupied)
+				roads.append(line)
+				goals[line[-1]] = true
+		for p in level.recipe.pad_cells:
+			occupied[Vector2i(p[0], p[1])] = true
+		_landmarks(occupied, palette)
+		# 先画全部路缘，再铺浅色土路；两路汇合时没有横挡的深色接缝。
+		for road in roads:
+			draw_polyline(road, Color("af825b"), 7.0, true)
+		for road in roads:
+			draw_polyline(road, Color("ffe5b2"), 4.8, true)
+		for road in roads:
+			draw_circle(road[0], 5.3, Color("fff5df"), true, -1.0, true)
+			_stamp("color/paw", road[0], Vector2(12, 12))
+		for p in level.recipe.pad_cells:
+			var at := _point(Vector2(p[0], p[1]))
+			draw_circle(at, 4.7, Color("fff9e5"), true, -1.0, true)
+			_stamp("color/sprout", at, Vector2(11, 11))
+		for at in goals:
+			_stamp("color/house", at, Vector2(18, 18))
+
 var app: Node
 var chapter=0
 func _init(controller: Node) -> void:app=controller
@@ -73,12 +161,13 @@ func show_chapter(index: int, focus_name: String = "") -> void:
 	var next: Button = app.s4_menu.menu_button(actions, "下一章", _flip.bind(1))
 	next.name = "CampaignNext"
 	next.disabled = chapter == chapters.size() - 1
-	app.s4_menu.menu_button(actions, "地图编辑器", func():app.open_editor(levels[0].id)).disabled = levels.is_empty()
 	var replay: Button = app.s4_menu.menu_button(actions, "重玩本关",
 		app.confirm_restart.bind(show_chapter.bind(chapter, "CampaignRestart")))
 	replay.name = "CampaignRestart"
 	replay.tooltip_text = "重新开始当前守护的关卡，操作前会再次确认"
-	app.s4_menu.menu_button(actions, "高级出征", func():app.s4_menu.mission(m.state.battle.level))
+	var advanced: Button = app.s4_menu.menu_button(actions, "高级出征", func(): app.s4_menu.mission(m.state.battle.level))
+	advanced.name = "CampaignAdvanced"
+	advanced.tooltip_text = "自选条件重打当前关。可带补给换护盾，通关后可选挑战词条。"
 	app.s4_menu.menu_button(actions, "返回战场", app.close_modal)
 	if not focus_name.is_empty():
 		var fallback := "CampaignGoal_" + str(nodes[0].gate) if focus_name.begins_with("CampaignGoal_") and not nodes.is_empty() else "CampaignChapterSelector"
@@ -179,6 +268,7 @@ func _level_card(grid: GridContainer, id: String, terminal: bool) -> void:
 	label.offset_bottom = 31
 	label.add_theme_color_override("font_color", Kit.INK)
 	var thumb := Thumbnail.new()
+	thumb.name = "CampaignMap"
 	thumb.level = level
 	thumb.position = Vector2(10, 33)
 	thumb.size = Vector2(185, 96)

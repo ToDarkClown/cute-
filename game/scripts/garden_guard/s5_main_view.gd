@@ -11,6 +11,7 @@ const AuthoredVistas = preload("res://scripts/garden_guard/s7_authored_vistas.gd
 const AtmospherePilot=preload("res://scripts/garden_guard/s7_4_atmosphere_pilot.gd")
 const SummerVista=preload("res://scripts/garden_guard/s7_4_summer_vista.gd")
 const AtmosphereSnow=preload("res://scripts/garden_guard/s7_4_snow_demo.gd")
+const Snowbank = preload("res://scripts/garden_guard/s7_g250_snowbank.gd")
 const AtmosphereAncient=preload("res://scripts/garden_guard/s7_4_ancient_mist_demo.gd")
 const AtmosphereSummer=preload("res://scripts/garden_guard/s7_4_summer_demo.gd")
 const AtmosphereSummerLife=preload("res://scripts/garden_guard/s7_4_summer_life.gd")
@@ -22,6 +23,7 @@ const Actor=preload("res://scripts/garden_guard/actor_view.gd")
 const BattleFX=preload("res://scripts/garden_guard/s5_battle_fx.gd")
 const MistField=preload("res://scripts/garden_guard/s5_mist_field.gd")
 const GoalHealth=preload("res://scripts/garden_guard/s5_goal_health.gd")
+const BasketTerminal = preload("res://scripts/garden_guard/s7_basket_terminal.gd")
 const Kit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const ArcadeRegistry=preload("res://scripts/garden_guard/s5_arcade_registry.gd")
 const Expectations = preload("res://scripts/garden_guard/s7_campaign_expectations.gd")
@@ -69,6 +71,9 @@ class RecruitButton extends Button:
 		var preview=Control.new();preview.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		set_drag_preview(preview)
 		return {"actor":actor_id}
+class RouteUpgradeBadge extends Panel:
+	func _get_tooltip(_at_position: Vector2) -> String:
+		return ""
 class Board extends Control:
 	var owner_view: Control
 	func _get_tooltip(point: Vector2) -> String:
@@ -149,6 +154,7 @@ var entry_cues: Node2D
 var ambient: Node2D
 var atmosphere_pilot: Node2D
 var atmosphere_snow: Node2D
+var snowbank: Snowbank
 var atmosphere_ancient: Node2D
 var atmosphere_summer: Node2D
 var atmosphere_summer_life: Node2D
@@ -176,7 +182,6 @@ var route_surface: Node2D
 var scenery_under_clip: Control
 var scenery_under_layer: Node2D
 var ground_markers: Node2D
-var editor_return: Button
 var selected=""
 var guard_info: Label
 var selected_guard_id=-1
@@ -212,8 +217,11 @@ var granary_cheer := 0.0
 var granary_motes: Array[Dictionary] = []
 var throw_preview: Button
 var route_upgrade_icon: Panel
+var route_upgrade_hover: PanelContainer
 var shown_route_form := ""
 var shown_upgrades: Array = []
+var shown_route_history: Array = []
+var shown_route_large := false
 var throw_spawns: Array[Dictionary]=[]
 var goal_health: Dictionary={}
 var health_battle: Dictionary={}
@@ -640,7 +648,9 @@ func build_growth_strip() -> void:
 	talents.focus_mode=Control.FOCUS_ALL
 	talents.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	talents.tooltip_text="天赋树 · 用金币强化守护"
-	talents.pressed.connect(app.s4_menu.talents)
+	talents.pressed.connect(func():
+		if app.guide_enabled("main") and app.model.state.battle.level == "G002": app.guide_mark("talent.entry")
+		app.s4_menu.talents())
 	add_child(talents)
 
 func build_arcade_entry() -> void:
@@ -789,32 +799,204 @@ func build_battlefield() -> void:
 	throw_preview.toggle_mode=true
 	throw_preview.tooltip_text="显示或隐藏远投怪能瞄准的守位"
 	throw_preview.hide()
-	route_upgrade_icon = Panel.new()
+	route_upgrade_icon = RouteUpgradeBadge.new()
 	route_upgrade_icon.name = "RouteUpgradeIcon"
 	route_upgrade_icon.position = Vector2(12, 10)
 	route_upgrade_icon.size = Vector2(36, 36)
 	route_upgrade_icon.z_index = 4
 	route_upgrade_icon.mouse_filter = Control.MOUSE_FILTER_STOP
+	route_upgrade_icon.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	route_upgrade_icon.accessibility_name = "本局路线改造"
 	route_upgrade_icon.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER, Kit.BORDER, 9))
 	route_upgrade_icon.modulate.a = 0.72
 	board.add_child(route_upgrade_icon)
 	app.picture(route_upgrade_icon, "sprout_icon", Rect2(5, 5, 26, 26))
-	route_upgrade_icon.mouse_entered.connect(func(): route_upgrade_icon.modulate.a = 1.0)
-	route_upgrade_icon.mouse_exited.connect(func(): route_upgrade_icon.modulate.a = 0.72)
+	route_upgrade_hover = PanelContainer.new()
+	route_upgrade_hover.name = "RouteUpgradeHoverCard"
+	route_upgrade_hover.position = Vector2(56, 10)
+	route_upgrade_hover.z_index = 25
+	route_upgrade_hover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var hover_style := Kit.paper(Kit.PAPER, Kit.BORDER_STRONG, 11, 1, 5)
+	hover_style.content_margin_left = 14
+	hover_style.content_margin_right = 14
+	hover_style.content_margin_top = 10
+	hover_style.content_margin_bottom = 10
+	route_upgrade_hover.add_theme_stylebox_override("panel", hover_style)
+	route_upgrade_hover.hide()
+	board.add_child(route_upgrade_hover)
+	route_upgrade_icon.mouse_entered.connect(_on_route_upgrade_hover_enter)
+	route_upgrade_icon.mouse_exited.connect(_on_route_upgrade_hover_exit)
+	route_upgrade_icon.gui_input.connect(_on_route_upgrade_icon_input)
 	shown_route_form = ""
 	shown_upgrades.clear()
+	shown_route_history.clear()
+	shown_route_large = not app.model.state.settings.large_text
 	route_upgrade_icon.tooltip_text = "本局路线改造\n尚未选择改造或守护奖励。"
+	rebuild_route_upgrade_hover(app.model.state.battle)
 	stage=board
 	build_scene_tag()
 
+func hide_route_upgrade_hover() -> void:
+	if is_instance_valid(route_upgrade_hover):
+		route_upgrade_hover.hide()
+
+func _on_route_upgrade_hover_enter() -> void:
+	if not is_instance_valid(route_upgrade_icon):
+		return
+	route_upgrade_icon.modulate.a = 1.0
+	if app.modal_open or app.small_mode():
+		hide_route_upgrade_hover()
+		return
+	if is_instance_valid(app.field_guide) and app.field_guide.current == "route.info":
+		app.guide_mark("route.info")
+		app.field_guide.fold()
+	refresh_route_upgrades(app.model.state.battle)
+	if is_instance_valid(route_upgrade_hover):
+		_fit_route_upgrade_hover()
+		route_upgrade_hover.show()
+
+func _on_route_upgrade_hover_exit() -> void:
+	if is_instance_valid(route_upgrade_icon):
+		route_upgrade_icon.modulate.a = 0.72
+	hide_route_upgrade_hover()
+
+func _on_route_upgrade_icon_input(event: InputEvent) -> void:
+	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		return
+	route_upgrade_icon.accept_event()
+	hide_route_upgrade_hover()
+	if app.modal_open or app.small_mode():
+		return
+	if app.guide_enabled("main") and app.guide_seen("route.pick"):
+		app.guide_mark("route.info")
+	app.s4_menu.route_upgrades()
+
+func rebuild_route_upgrade_hover(battle: Dictionary) -> void:
+	if not is_instance_valid(route_upgrade_hover):
+		return
+	for child in route_upgrade_hover.get_children():
+		route_upgrade_hover.remove_child(child)
+		child.queue_free()
+	var large: bool = app.model.state.settings.large_text
+	var width := 356.0 if large else 318.0
+	var box := VBoxContainer.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.custom_minimum_size.x = width
+	box.add_theme_constant_override("separation", 6)
+	route_upgrade_hover.add_child(box)
+	var header := HBoxContainer.new()
+	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	header.add_theme_constant_override("separation", 8)
+	box.add_child(header)
+	var title_lbl := Label.new()
+	title_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_lbl.text = "本局路线改造"
+	title_lbl.add_theme_font_override("font", Kit.font(app.ui_theme.default_font, .55))
+	title_lbl.add_theme_font_size_override("font_size", 16 if large else 14)
+	title_lbl.add_theme_color_override("font_color", Kit.INK)
+	title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(title_lbl)
+	var tip_lbl := Label.new()
+	tip_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tip_lbl.text = "点击看各波详情"
+	tip_lbl.add_theme_font_size_override("font_size", 13 if large else 11)
+	tip_lbl.add_theme_color_override("font_color", Kit.INK_MUTED)
+	tip_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	header.add_child(tip_lbl)
+	var rule := ColorRect.new()
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rule.color = Kit.BORDER
+	rule.custom_minimum_size = Vector2(0, 1)
+	box.add_child(rule)
+	var records: Dictionary = app.s4_menu.route_upgrade_records(battle)
+	var form_entry: Dictionary = records.form_entry
+	var ordinary_entries: Array = records.ordinary_entries
+	var has_form := not form_entry.is_empty() and not str(form_entry.get("id", "")).is_empty()
+	if not has_form and ordinary_entries.is_empty():
+		var empty_lbl := Label.new()
+		empty_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		empty_lbl.custom_minimum_size.x = width
+		empty_lbl.text = "尚未选择改造或守护奖励。"
+		empty_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		empty_lbl.add_theme_font_size_override("font_size", 15 if large else 13)
+		empty_lbl.add_theme_color_override("font_color", Kit.INK_SOFT)
+		box.add_child(empty_lbl)
+		_fit_route_upgrade_hover()
+		return
+	if has_form:
+		var form_tag := Label.new()
+		form_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		form_tag.text = "核心路线改造 · 第 %d 波" % maxi(1, int(form_entry.get("wave", 1)))
+		form_tag.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		form_tag.add_theme_stylebox_override("normal", Kit.pill(Kit.LEAF_SOFT, Kit.BORDER, 7))
+		form_tag.add_theme_font_size_override("font_size", 13 if large else 11)
+		form_tag.add_theme_color_override("font_color", Kit.LEAF_DARK)
+		box.add_child(form_tag)
+		var form_body := Label.new()
+		form_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		form_body.custom_minimum_size.x = width
+		form_body.text = app.s4_menu.selected_reward_summary(str(form_entry.id), "form")
+		form_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		form_body.add_theme_font_size_override("font_size", 15 if large else 13)
+		form_body.add_theme_color_override("font_color", Kit.INK)
+		box.add_child(form_body)
+	if not ordinary_entries.is_empty():
+		if has_form:
+			var sep := ColorRect.new()
+			sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			sep.color = Kit.BORDER
+			sep.custom_minimum_size = Vector2(0, 1)
+			box.add_child(sep)
+		var ord_tag := Label.new()
+		ord_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ord_tag.text = "波次守护奖励 · %d 项" % ordinary_entries.size()
+		ord_tag.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		ord_tag.add_theme_stylebox_override("normal", Kit.pill(Kit.PAPER_DEEP, Kit.BORDER, 7))
+		ord_tag.add_theme_font_size_override("font_size", 13 if large else 11)
+		ord_tag.add_theme_color_override("font_color", Kit.INK_SOFT)
+		box.add_child(ord_tag)
+		var shown_limit := mini(ordinary_entries.size(), 4)
+		for idx in shown_limit:
+			var item: Dictionary = ordinary_entries[idx]
+			var wave_no: int = int(item.get("wave", 0))
+			var prefix := "第 %d 波 · " % wave_no if wave_no > 0 else ""
+			var line := Label.new()
+			line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			line.custom_minimum_size.x = width
+			line.text = prefix + app.s4_menu.selected_reward_summary(str(item.id), "ordinary")
+			line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			line.add_theme_font_size_override("font_size", 14 if large else 12)
+			line.add_theme_color_override("font_color", Kit.INK_SOFT)
+			box.add_child(line)
+		if ordinary_entries.size() > shown_limit:
+			var more := Label.new()
+			more.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			more.custom_minimum_size.x = width
+			more.text = "其余 %d 项可点击查看完整波次记录" % (ordinary_entries.size() - shown_limit)
+			more.add_theme_font_size_override("font_size", 13 if large else 11)
+			more.add_theme_color_override("font_color", Kit.INK_MUTED)
+			box.add_child(more)
+	_fit_route_upgrade_hover()
+
+func _fit_route_upgrade_hover() -> void:
+	if not is_instance_valid(route_upgrade_hover):
+		return
+	route_upgrade_hover.size = route_upgrade_hover.get_combined_minimum_size()
+	route_upgrade_hover.position = Vector2(56, 10)
+
 func refresh_route_upgrades(battle: Dictionary) -> void:
+	if app.modal_open or not is_visible_in_tree():
+		hide_route_upgrade_hover()
 	var form: String = battle.get("form", "")
 	var upgrades: Array = battle.get("upgrades", [])
-	if form == shown_route_form and upgrades == shown_upgrades:
+	var history: Array = battle.get("reward_history", [])
+	var large: bool = app.model.state.settings.large_text
+	if form == shown_route_form and upgrades == shown_upgrades and history == shown_route_history and large == shown_route_large:
 		return
 	shown_route_form = form
 	shown_upgrades = upgrades.duplicate()
+	shown_route_history = history.duplicate(true)
+	shown_route_large = large
 	var lines := PackedStringArray(["本局路线改造"])
 	if not form.is_empty():
 		lines.append(app.s4_menu.selected_reward_summary(form, "form"))
@@ -823,6 +1005,7 @@ func refresh_route_upgrades(battle: Dictionary) -> void:
 	if lines.size() == 1:
 		lines.append("尚未选择改造或守护奖励。")
 	route_upgrade_icon.tooltip_text = "\n".join(lines)
+	rebuild_route_upgrade_hover(battle)
 
 func build_scene_tag() -> void:
 	objective_hud = null
@@ -955,7 +1138,9 @@ func build_battle_controls() -> void:
 	guard_info = app.label(command_note, "", Vector2(0, 1), 13)
 	guard_info.size = COMMAND_NOTE_BOUNDS.size
 	guard_info.hide()
-	editor_return=app.button(controls,"结束验证 · 返回地图编辑器",COMMAND_NOTE_BOUNDS,func():app.open_editor(app.editor_current_id));editor_return.visible=not app.editor_test_backup.is_empty();hint.visible=not editor_return.visible
+	if not app.editor_test_backup.is_empty():
+		app.button(controls,"结束验证 · 返回地图编辑器",COMMAND_NOTE_BOUNDS,func():app.open_editor(app.editor_current_id))
+		hint.hide()
 	# A separate, secondary full restart. Never share the large play/pause hit target.
 	restart_button = Button.new()
 	restart_button.name = "BattleRestart"
@@ -1026,7 +1211,7 @@ func select_recruit(actor: String) -> bool:
 	refresh_recruit_cards(app.model.state.battle)
 	hint.text=placement_hint(actor)
 	guard_info.hide()
-	hint.visible=not editor_return.visible
+	hint.visible=app.editor_test_backup.is_empty()
 	queue_redraw()
 	return true
 
@@ -1115,7 +1300,7 @@ func guard_combat_description(actor: String, stats: Dictionary) -> String:
 func cancel_drag() -> void:
 	selected="";selected_guard_id=-1;dragging=false;selected_pad=-1
 	if is_instance_valid(recruit_preview):recruit_preview.hide()
-	if is_instance_valid(guard_info):guard_info.hide();hint.visible=not editor_return.visible
+	if is_instance_valid(guard_info):guard_info.hide();hint.visible=app.editor_test_backup.is_empty()
 	queue_redraw()
 
 func guard_at(point: Vector2) -> Dictionary:
@@ -1207,6 +1392,7 @@ func learning_bell(battle: Dictionary) -> bool:
 func drop_actor(actor: String, pad: int) -> void:
 	if selected_guard_id>=0:
 		if app.model.swap_guardian(selected_guard_id,pad):
+			if app.guide_enabled("main"): app.guide_mark("shift")
 			cancel_drag()
 			# The command dock should immediately show the new reach after a move.
 			var battle: Dictionary = app.model.state.battle
@@ -1373,7 +1559,9 @@ func build_sidebar() -> void:
 	forecast.focus_mode=Control.FOCUS_ALL
 	forecast.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	forecast.add_theme_font_size_override("font_size",13+(2 if m.state.settings.large_text else 0))
-	forecast.pressed.connect(app.s4_menu.wave_details)
+	forecast.pressed.connect(func():
+		if app.guide_enabled("main") and app.model.state.battle.level == "G001" and app.model.state.battle.wave == 1: app.guide_mark("wave.info")
+		app.s4_menu.wave_details())
 	overview.add_child(forecast)
 
 	var info := Button.new()
@@ -1543,6 +1731,9 @@ func build_sidebar() -> void:
 			sb.content_margin_right = 2
 			sb.content_margin_top = 2
 			sb.content_margin_bottom = 4
+		if entry[4] == "BattleLevels":
+			button.pressed.connect(func():
+				if app.guide_enabled("main") and app.model.state.battle.level == "G005": app.guide_mark("levels.entry"))
 		button.pressed.connect(entry[2])
 		actions.add_child(button)
 
@@ -1765,14 +1956,26 @@ func plot_action(index: int) -> void:
 	if m.state.battle.plots[index] >= 0 and not m.mature(index):
 		app.notify_battle_failure(m.crop_maturity_error(index))
 		return
-	if m.state.battle.plots[index]==-1:app.commit(m.farm(index,false,m.state.battle.plot_crops[index]),"sow")
+	if m.state.battle.plots[index]==-1:
+		var planted: String = m.farm(index,false,m.state.battle.plot_crops[index])
+		var follow := false
+		if m.state.battle.plots[index] >= 0 and app.guide_enabled("main"):
+			app.guide_mark("plant")
+			follow = is_instance_valid(app.field_guide) and app.field_guide.has_prep_followup()
+		if follow and app.notice_priority == 0: app.clear_notice()
+		app.commit("" if follow else planted,"sow")
 	else:
 		var sound := "harvest" if m.state.battle.plots[index]>=m.crop(m.state.battle.plot_crops[index]).main_waves else "click"
 		var harvested: int = m.state.battle.get("harvest_count", 0)
 		var message: String = m.farm(index)
+		var follow := false
 		if m.state.battle.get("harvest_count", 0) > harvested:
 			emit_battle_feedback({"kind":"crop_harvested", "plot":index})
-		if app.commit(message, sound) and was_goal and m.state.battle.phase in ["victory", "defeat"]:
+			if app.guide_enabled("main"):
+				app.guide_mark("harvest")
+				follow = not was_goal and is_instance_valid(app.field_guide) and app.field_guide.has_prep_followup()
+		if follow and app.notice_priority == 0: app.clear_notice()
+		if app.commit("" if follow else message, sound) and was_goal and m.state.battle.phase in ["victory", "defeat"]:
 			app.play_battle_result()
 
 func ship_plot(index: int) -> void:
@@ -1800,7 +2003,7 @@ func defeat_focus() -> Vector2:
 			return board.position + model.enemy_position({"lane": model.escort_lane(), "distance": goal.cart.distance}) - Vector2(0, 15)
 		"basket_lost":
 			var lane := 0 if goal.hp[0] <= 0 else 1
-			return board.position + model.enemy_position({"lane": lane, "distance": model.path_length(lane)}) - Vector2(0, 15)
+			return basket_focus(lane)
 	return board.position + _granary_entry() + Vector2(36, -24)
 
 func refresh() -> void:
@@ -1866,8 +2069,8 @@ func refresh() -> void:
 			if not focus_hint.is_empty():
 				hint.text = focus_hint
 	var inspected: Array=b.guardians.filter(func(g):return g.id==selected_guard_id and g.hp>0)
-	guard_info.visible=not inspected.is_empty() and not editor_return.visible
-	hint.visible=not guard_info.visible and not editor_return.visible
+	guard_info.visible=not inspected.is_empty() and app.editor_test_backup.is_empty()
+	hint.visible=not guard_info.visible and app.editor_test_backup.is_empty()
 	if guard_info.visible:
 		var guard: Dictionary=inspected[0]
 		var stats=m.guardian_stats(guard) if m.is_s5() else m.stats(guard.actor)
@@ -2930,6 +3133,8 @@ func _process(dt: float) -> void:
 	atmosphere_pilot.advance(dt, scenery_awake, reduced_motion, dense)
 	if atmosphere_snow.visible:
 		atmosphere_snow.advance(dt, scenery_awake, reduced_motion, dense)
+		if is_instance_valid(snowbank):
+			snowbank.advance(dt, scenery_awake, reduced_motion, dense)
 	if atmosphere_ancient.visible:
 		atmosphere_ancient.advance(dt, awake, reduced_motion, dense, app.model.state.battle.get("phase", "") == "battle")
 	if atmosphere_summer.visible:
@@ -3158,7 +3363,7 @@ func sync_scene() -> void:
 	var tier: int = app.atmosphere_weather.tier_for(b) if pilot_mode == "snow" else -1
 	if pilot_mode == "forest":
 		key += "|authored" if pilot_level == "G200" else "|regional"
-	elif pilot_mode in ["summer", "autumn"]:
+	elif pilot_mode in ["summer", "autumn", "snow"]:
 		key += "|" + pilot_level
 	if key==scene_key and (is_same(sample_route, b.route) or sample_route == b.route) and atmosphere_pilot.mode == pilot_mode and tier == atmosphere_snow_tier:
 		return
@@ -3172,6 +3377,9 @@ func sync_scene() -> void:
 			road_samples.append(m.enemy_position({"lane":lane,"distance":distance}))
 	cache_route_directions()
 	build_scene_decor()
+	if pilot_mode == "snow":
+		snowbank = Snowbank.new()
+		snowbank.install(self,pilot_level)
 	var summer_vista := pilot_mode == "summer" and SummerVista.matches(pilot_level)
 	var summer_crowns: Array[Rect2] = []
 	if summer_vista:
@@ -3278,7 +3486,7 @@ func sync_scene() -> void:
 				if pilot_level == "G100":
 					summer_keepouts.append(Rect2(0,0,316,540))
 				_install_vista_groups(pilot_level,"region-02",pilot_level=="G100",true,summer_keepouts)
-			var breeze_blocked := summer_surfaces.duplicate()
+			var breeze_blocked := _atmosphere_prop_footprints()
 			breeze_blocked.append_array(_vista_land_footprints())
 			summer_breeze.configure(pilot_level, pilot_roads, pilot_occupied, pilot_goals, wet_points, breeze_blocked, summer_crowns, atmosphere_summer, summer_light.board_plan())
 			summer_breeze.advance(0.0, false, reduced, false)
@@ -3289,7 +3497,7 @@ func sync_scene() -> void:
 		# The plate can sit well above the lane endpoint, especially on tall homes.
 		var plates: Array[Rect2] = []
 		for goal in pilot_goals:
-			var plate: Vector2 = goal + Vector2(0, -59)
+			var plate: Vector2 = goal + BasketTerminal.PLATE
 			if b.goal.kind != "dual":
 				plate = LandmarkHomes.health_bar_center(active_granary_layout().visible_rect, MAP_ORIGIN, SCENE_TAG_RECT) - MAP_ORIGIN
 			plates.append(Rect2(plate - Vector2(59, 18), Vector2(118, 36)))
@@ -3428,6 +3636,11 @@ func _vista_land_footprints() -> Array[Rect2]:
 
 func _atmosphere_prop_footprints() -> Array[Rect2]:
 	var rectangles: Array[Rect2] = []
+	# The hand-painted terminals are not Sprite2Ds. Keep grass and swaying
+	# flowers away from their HP plates as well as the wood landing.
+	if app.model.state.battle.get("goal", {}).get("kind", "") == "dual":
+		for point in _goal_points():
+			rectangles.append(Rect2(point + Vector2(-30, -108), Vector2(146, 152)))
 	for prop in decor_nodes:
 		var sprite := prop as Sprite2D
 		if is_instance_valid(sprite) and sprite.get_parent() == scenery_under_layer:
@@ -3466,6 +3679,11 @@ func _scenery_perch_points(occupied: PackedVector2Array, goals: Array[Vector2]) 
 	return points
 
 func clear_decor() -> void:
+	if is_instance_valid(snowbank):
+		if snowbank.get_parent() != null:
+			snowbank.get_parent().remove_child(snowbank)
+		snowbank.queue_free()
+	snowbank = null
 	vista_plan = {}
 	for item in vista_ground_nodes:
 		if is_instance_valid(item):
@@ -3589,6 +3807,10 @@ func _vista_board(curated: bool) -> Dictionary:
 		params.wetlands.append(Vector2(60.0 + 56.0*float(slot[0]),88.0 + 56.0*float(slot[1])))
 	if structure_rect.has_area():
 		params.protected.append(structure_rect)
+	if b.get("goal",{}).get("kind","") == "dual":
+		for goal: Vector2 in params.goals:
+			# Reserve the painted approach, grounded basket and its HP pill.
+			params.protected.append(Rect2(goal+Vector2(-30.0,-108.0),Vector2(146.0,152.0)))
 	if curated:
 		for item in decor_nodes:
 			var s := item as Sprite2D
@@ -3624,6 +3846,13 @@ func _install_vista_groups(level_id: String, region: String, curated: bool, keep
 	var fit := _vista_board(curated or keep_native)
 	fit.curated = curated
 	fit.keep_native = keep_native
+	fit.has_native_yard = false
+	if keep_native:
+		for item in decor_nodes:
+			var alias := str(item.get_meta("alias",""))
+			if alias.contains("shed") or alias.contains("lodge") or alias.contains("house") or alias.contains("barn"):
+				fit.has_native_yard = true
+				break
 	fit.protected.append_array(extra_keepouts)
 	if curated and level_id == "G050":
 		# The spring sample paints this creek into the ground texture; it is
@@ -3756,7 +3985,7 @@ func _region_rect_clear(rect: Rect2, road_margin: float, pad_margin: float, plac
 		return false
 	elif goal_points.size() > 1:
 		for gp in goal_points:
-			if _rect_point_dist_sq(rect, gp) < 66.0 * 66.0:
+			if rect.intersects(Rect2(gp+Vector2(-30.0,-108.0),Vector2(146.0,152.0))) or _rect_point_dist_sq(rect, gp) < 66.0 * 66.0:
 				return false
 	var road_lim2 := road_margin * road_margin
 	for q in road_samples:
@@ -4462,34 +4691,10 @@ func sync_goal_health() -> void:
 		if not goal_health.has(index):goal_health[index]=GoalHealth.new()
 		goal_health[index].set_value(b.goal.hp[index] if dual else b.hp,6 if dual else 10,app.model.state.settings.reduced_motion)
 
-## A purchased scene skin sits on the map with the same ground rules as the
-## built-in art: its base rests on the anchor, it gets a contact shadow, and it
-## shares the road grain of the surrounding theme.
-func draw_scene_item(profile: Dictionary, target: String, rect: Rect2, damaged: bool, feedback_key: String) -> void:
-	var id: String = app.cosmetic_visuals.scene_equipped(profile, target)
-	var image: Texture2D = app.cosmetic_visuals.scene_texture(target, id, "damaged" if damaged else "default")
-	if image == null: return
-	var seat := Rect2(Vector2(rect.position.x, rect.end.y - rect.size.y), rect.size)
-	var soft := Anchor.soft_shadow()
-	var foot := Vector2(seat.get_center().x, seat.end.y)
-	seat = SceneryBounce.anchored_rect(seat, foot, scenery_feedback.flat_scale(feedback_key))
-	scenery_feedback.register_flat(feedback_key, image, Rect2(seat.position - MAP_ORIGIN, seat.size))
-	var width := seat.size.x
-	draw_texture_rect(soft, Rect2(foot - Vector2(width * .62, width * .20), Vector2(width * 1.24, width * .40)), false, Color(.20, .19, .13, .22))
-	draw_texture_rect(soft, Rect2(foot - Vector2(width * .44, width * .11), Vector2(width * .88, width * .22)), false, Color(.20, .19, .13, .26))
-	var glow := scenery_feedback.flat_brightness(feedback_key)
-	draw_texture_rect(image, seat, false, app.cosmetic_visuals.scene_tint(id, damaged) * Color(glow, glow, glow))
-	# A whisper of the map's own grain over the flat vector art: without it the
-	# shop skins read as stickers laid on top of a painting.
-	var grain: Texture2D = app.art.texture(route_surface.theme.get("road", {}).get("texture", "s5_scene_dirt"))
-	if grain != null:
-		draw_texture_rect(grain, seat, true, Color(1, 1, 1, .10))
-	if damaged and not id.is_empty():
-		var mark = seat.position + Vector2(seat.size.x * .78, seat.size.y * .44)
-		draw_circle(mark, 7, Color("fff0ca"), true, -1, true)
-		draw_arc(mark, 7, 0, TAU, 20, Color("994d41"), 1.5, true)
-		draw_line(mark-Vector2(0,4), mark, Color("994d41"), 2, true)
-		draw_circle(mark+Vector2(0,3), 1, Color("994d41"))
+func basket_focus(lane: int) -> Vector2:
+	var model = app.model
+	var entry: Vector2 = model.enemy_position({"lane": lane, "distance": model.path_length(lane)})
+	return board.position + entry + BasketTerminal.FOCUS
 
 func draw_goal_health(center: Vector2, hp: int, maximum: int, index: int = 0) -> void:
 	if not goal_health.has(index):return
@@ -4704,8 +4909,8 @@ func _draw() -> void:
 		if b.goal.kind=="dual":
 			for lane in range(2):
 				var p=m.enemy_position({"lane":lane,"distance":m.path_length(lane)})+origin
-				draw_scene_item(m.state.profile,"scene_basket",Rect2(p-Vector2(32,64),Vector2(64,64)),b.goal.hp[lane]<=2,"basket_%d" % lane)
-				draw_goal_health(p+Vector2(0,-59), b.goal.hp[lane], 6,lane)
+				BasketTerminal.draw(self, origin, p, lane, b.goal.hp[lane] <= 2)
+				draw_goal_health(p + BasketTerminal.PLATE, b.goal.hp[lane], 6, lane)
 		else:
 			var logic_entry := _granary_entry()
 			var home_spec := active_granary_spec()

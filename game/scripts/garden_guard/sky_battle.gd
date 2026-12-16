@@ -503,7 +503,6 @@ func change_phase(next: String) -> void:
 	if cards != null and next != "waves":
 		cards.cancel_event()
 		cards.offer.clear()
-		cards.resume_left = 0
 		cards.requested = -1
 	phase_time = 0.0
 
@@ -601,6 +600,11 @@ func shot(pool: Pool, p: Vector2, v: Vector2, type: int, damage: float = 0, spli
 		slot.source = source if not source.is_empty() else ("missile" if type == 1 else ("wing" if type == 2 else "cannon"))
 	slot.merge({"p": p, "v": v, "type": type, "damage": damage, "age": 0.0, "split": split,
 		"retarget": 0.0, "aim": v.angle(), "hist": [], "mark": 0.0, "target": target_id, "lock": Vector2.INF})
+	if pool == friendly:
+		if type == Cards.SHOT_LEAF:
+			slot.merge({"origin": p, "side": signf(v.x), "returning": false, "visited": []})
+		elif type == Cards.SHOT_BANK:
+			slot.bounced = false
 
 func fan(p: Vector2, direction: float, count: int, spacing: float, speed: float, type: int) -> void:
 	for index in range(count):
@@ -840,10 +844,72 @@ func nearest(p: Vector2, excluded: Array = []) -> int:
 func boss_radius() -> float:
 	return [48.0, 60.0, 66.0, 56.0, 76.0][int(config.boss)]
 
+# 回旋弹的出去/回来两程分别去重；当前回合内出生编号与对象池下标无关。
+func step_leaf(bullet: Dictionary, dt: float) -> bool:
+	var t := minf(1.0, float(bullet.age) / Cards.LEAF_TURN_TIME)
+	if t >= 1.0: return true
+	var arc_height := sin(PI * t)
+	var origin: Vector2 = bullet.origin
+	var p := Vector2(clampf(origin.x + float(bullet.side) * 103.0 * arc_height * arc_height, FIELD.position.x + 4.0, FIELD.end.x - 4.0),
+		origin.y - 211.0 * arc_height)
+	bullet.v = (p - Vector2(bullet.p)) / dt
+	bullet.p = p
+	if t >= .5 and not bullet.returning:
+		bullet.returning = true
+		bullet.visited.clear()
+	if not FIELD.has_point(p) or bullet.visited.size() >= 4: return false
+	if phase == "boss" and boss_vulnerable and -1 not in bullet.visited and \
+			Vector2(p.x - boss_position.x, (p.y - boss_position.y) * 1.5).length_squared() < boss_radius() * boss_radius():
+		bullet.visited.append(-1)
+		spark(p)
+		hit_boss(float(bullet.damage), "leaf")
+		return false
+	for i in range(enemies.live.size() - 1, -1, -1):
+		var e := enemies.live[i]
+		if not valid_enemy(e) or e.serial in bullet.visited: continue
+		if p.distance_squared_to(e.p) >= float(e.radius_sq): continue
+		bullet.visited.append(e.serial)
+		spark(p)
+		hit_enemy(i, float(bullet.damage), "leaf")
+		if bullet.visited.size() >= 4: break
+	return false
+
+func pod_burst(p: Vector2, power_hit: float) -> void:
+	var radius := 52.0 if power_hit > 20.0 else 39.0
+	effect("pod_burst", p, .31, radius, Color("f7b46e"))
+	sounds.append("hit_heavy")
+	var targets := []
+	for e in enemies.live:
+		if not valid_enemy(e): continue
+		var d := p.distance_squared_to(e.p)
+		if d <= radius * radius: targets.append([d, e.serial])
+	targets.sort_custom(func(a, b): return a[0] < b[0])
+	for row in targets.slice(0, 5):
+		for i in enemies.live.size():
+			if enemies.live[i].serial != row[1]: continue
+			hit_enemy(i, power_hit * (1.0 - .43 * sqrt(float(row[0])) / radius), "pod")
+			break
+	if phase == "boss" and boss_vulnerable and p.distance_to(boss_position) <= radius + boss_radius() * .5:
+		hit_boss(power_hit * .72, "pod")
+
+func pod_struck(p: Vector2) -> bool:
+	if phase == "boss" and boss_vulnerable and \
+			Vector2(p.x - boss_position.x, (p.y - boss_position.y) * 1.5).length_squared() < boss_radius() * boss_radius():
+		return true
+	for e in enemies.live:
+		if valid_enemy(e) and p.distance_squared_to(e.p) < float(e.radius_sq):
+			return true
+	return false
+
 func step_shots(dt: float) -> void:
 	for index in range(friendly.live.size() - 1, -1, -1):
 		var bullet := friendly.live[index]
 		bullet.age += dt
+		if bullet.type == Cards.SHOT_LEAF:
+			var ended := step_leaf(bullet, dt)
+			if phase == "death": return # Boss 死亡已清空活跃子弹池。
+			if ended: friendly.remove(index)
+			continue
 		if bullet.type == 1:
 			bullet.retarget -= dt
 			if bullet.retarget <= 0:
@@ -861,8 +927,24 @@ func step_shots(dt: float) -> void:
 				if bullet.hist.size() > 5:
 					bullet.hist.pop_back()
 		bullet.p += bullet.v * dt
+		if bullet.type == Cards.SHOT_BANK and not bullet.bounced:
+			var limit := FIELD.position.x + 6.0 if bullet.v.x < 0 else FIELD.end.x - 6.0
+			if (bullet.v.x < 0 and bullet.p.x <= limit) or (bullet.v.x > 0 and bullet.p.x >= limit):
+				bullet.p.x = limit * 2.0 - bullet.p.x
+				bullet.v.x = -bullet.v.x
+				bullet.bounced = true
+				bullet.damage *= 1.25
+				if FIELD.has_point(Vector2(limit,bullet.p.y)): spark(Vector2(limit,bullet.p.y))
 		if not FIELD.grow(30).has_point(bullet.p) or bullet.age > 4.5:
 			friendly.remove(index)
+			continue
+		if bullet.type == Cards.SHOT_POD:
+			var p: Vector2 = bullet.p
+			if pod_struck(p) or float(bullet.age) >= float(bullet.split):
+				var strength: float = bullet.damage
+				friendly.remove(index)
+				if FIELD.has_point(p): pod_burst(p, strength)
+				if phase == "death": return
 			continue
 		if phase == "boss" and boss_vulnerable \
 				and Vector2(bullet.p.x - boss_position.x, (bullet.p.y - boss_position.y) * 1.5).length_squared() < pow(boss_radius(), 2):

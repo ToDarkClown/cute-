@@ -47,6 +47,38 @@
       "scene": "boss",
       "file": "res://assets/audio/music/answer_quizman.mp3",
       "sha256": "a43e71fe928cbbe5d8c81ff1930ddd2889dcaf1e7321a88c4bae5dbf1d10061a"
+    },
+    {
+      "id": "opentracks-sunset",
+      "source": "https://opentracks.com/bgm/detail/23634",
+      "mode": "main",
+      "scene": "autumn",
+      "file": "res://assets/audio/music/sunset.mp3",
+      "sha256": "ba33e0ef435d4526373fed5b467a0aa54cfe3d299209c7a815d0753c732e2507"
+    },
+    {
+      "id": "opentracks-melty-night",
+      "source": "https://opentracks.com/bgm/detail/22744",
+      "mode": "main",
+      "scene": "forest",
+      "file": "res://assets/audio/music/melty_night.mp3",
+      "sha256": "e092cf3e6ade24392d82c265ea094689d5a4d310b836ce47a8eb1bbf54610fc1"
+    },
+    {
+      "id": "opentracks-hidden-land",
+      "source": "https://opentracks.com/bgm/detail/21845",
+      "mode": "main",
+      "scene": "ancient",
+      "file": "res://assets/audio/music/hidden_land.mp3",
+      "sha256": "fc6a7502ec8ffb455f5b7c1c6ebf8f51beb135f76bb605d6f37a2feaf07902bc"
+    },
+    {
+      "id": "opentracks-tokotoko-kids",
+      "source": "https://opentracks.com/bgm/detail/23333",
+      "mode": "main",
+      "scene": "lobby",
+      "file": "res://assets/audio/music/tokotoko_kids.mp3",
+      "sha256": "4dc9c7931d7b3448dc74713cf5a059f583082b8d02fffc551cad4a5c9bf29532"
     }
   ]
 }

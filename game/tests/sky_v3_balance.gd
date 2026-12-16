@@ -37,7 +37,7 @@ func sortie(n: int, route: Array, retry := 0, carry := false, careful := false, 
 	m.state.camp.arcade_seed = flight_seed
 	check(m.camp_goals.start_activity(Progress.KIND), "open")
 	var a: Dictionary = m.state.camp.activity
-	var gear := {"power": 1 if n == 1 else (5 if n == 2 else 6), "weapons": [], "energy": 0}
+	var gear := {"power": 1, "weapons": [], "energy": 0}
 	if carry:
 		gear.weapons = Battle.WEAPONS.duplicate()
 	check(Progress.select_stage(a, n, Progress.next_stage(m.state.camp), gear), "select")
@@ -55,7 +55,7 @@ func sortie(n: int, route: Array, retry := 0, carry := false, careful := false, 
 	var t := Time.get_ticks_usec()
 	var rate := 120 if fixed else 60
 	var simulation_dt := 1.0 / rate
-	for frame in 170 * rate:
+	for frame in 225 * rate:
 		if b.cards != null and not b.cards.offer.is_empty():
 			var turn := b.cards.picks.size() + 1
 			var preferred: String = route[turn - 1]
@@ -69,8 +69,6 @@ func sortie(n: int, route: Array, retry := 0, carry := false, careful := false, 
 			if not b.choose_card(a.id, a.economy_attempt, turn, id):
 				check(false, "rejected %s" % id)
 				break
-			for i in 36: b.cards.preview(1.0 / 60.0)
-			menu_frames += 36
 		if frame % (12 if fixed else 6) == 0:
 			pos = Driver.careful(b, pos) if careful else Driver.choose(b, pos)
 			if careful:
@@ -123,7 +121,8 @@ func run() -> void:
 		var sectors := [4,5] if "routes_tail" in args else [1,2,3]
 		for n in sectors:
 			for path in [[], ["fan", "fan_pair"], ["beam", "beam_pair"], ["guard", "guard_pair"],
-					["rocket","rocket_pair"], ["arc","arc_pair"], ["fan","guard"], ["beam","rocket"]]:
+					["rocket","rocket_pair"], ["arc","arc_pair"], ["fan","guard"], ["beam","rocket"],
+					["bank","bank_pair"], ["leaf","leaf_pair"], ["pod","pod_pair"]]:
 				sortie(n, path, 0, false, true, true, true)
 	elif "tactical" in args:
 		for retry in [0,1]:

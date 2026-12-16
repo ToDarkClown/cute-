@@ -1185,9 +1185,13 @@ func choose_upgrade(id: String, source: String = "") -> bool:
 	if is_balance_v2():return choose_balance_upgrade(id,source)
 	var b=state.battle;var repair_dual=is_s5() and id=="repair" and b.goal.kind=="dual"
 	var before={}
+	var reward_entry: Dictionary = b.reward_queue[0] if not b.reward_queue.is_empty() else {}
 	if is_balance_v2():
 		for g in b.guardians:before[g.id]={"hp":g.hp,"max":stats(g.actor).hp}
 	if not super.choose_upgrade(id,source):return false
+	if is_s5() and not reward_entry.is_empty():
+		if not b.has("reward_history"): b.reward_history = []
+		b.reward_history.append({"wave": int(b.wave), "kind": str(reward_entry.get("kind", "ordinary")), "source": str(reward_entry.get("source", "")), "id": id})
 	if is_balance_v2():
 		for g in b.guardians:
 			var old=before[g.id]
@@ -1556,10 +1560,13 @@ func choose_balance_upgrade(id: String,source: String) -> bool:
 	elif id!="field_rations":
 		if id in b.upgrades or lookup(data.upgrades,id).is_empty():return false
 		if id=="double_block" and (not Balance.upgrade_allowed(self, id) or stats("bigmouth").block>=3):return false
+	var reward_entry: Dictionary = b.reward_queue[0]
 	var before={}
 	for g in b.guardians:before[g.id]={"hp":g.hp,"max":stats(g.actor).hp}
 	if is_form:b.form=id
 	elif id!="field_rations":b.upgrades.append(id)
+	if not b.has("reward_history"):b.reward_history=[]
+	b.reward_history.append({"wave":int(b.wave),"kind":"form" if is_form else "ordinary","source":str(reward_entry.get("source","")),"id":id})
 	if id in ["field_rations","food_bonus"]:b.food+=2
 	if id=="repair":
 		if b.goal.kind=="dual":
@@ -1581,6 +1588,9 @@ func decline_balance_reward(source: String) -> bool:
 	if not is_balance_v2() or battle.phase != "reward" or battle.reward_queue.is_empty() \
 			or battle.reward_queue[0].source != source:
 		return false
+	var reward_entry: Dictionary = battle.reward_queue[0]
+	if not battle.has("reward_history"): battle.reward_history = []
+	battle.reward_history.append({"wave": int(battle.wave), "kind": str(reward_entry.get("kind", "ordinary")), "source": str(reward_entry.get("source", "")), "id": ""})
 	battle.reward_queue.pop_front()
 	continue_after_balance_reward()
 	return true

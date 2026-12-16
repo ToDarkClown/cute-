@@ -45,23 +45,28 @@ func run() -> void:
 	var arcade_bus := AudioServer.get_bus_index(app.audio.ARCADE_BUS)
 	var output_bus := AudioServer.get_bus_index(app.audio.OUTPUT_BUS)
 	check(slider_is(main, .65, true) and bus_has_gain(window_bus, .65), "Main starts at its saved gain")
-	var main_bgm: AudioStreamPlayer = app.audio.garden
-	if ResourceLoader.exists(app.audio.PREPARATION_MUSIC):
-		check(main_bgm.stream.resource_path == app.audio.PREPARATION_MUSIC and main_bgm.stream.loop
-			and absf(main_bgm.stream.get_length() - 89.0) < 1.0, "Margaret loops during main preparation")
-		app.audio.current = "battle"
-		app.audio._process(1.0)
-		var combat: AudioStreamPlayer = app.audio.main_story_music if app.audio.main_story_music != null else app.audio.battle
-		check(main_bgm.volume_db < -79 and combat.volume_db > -20, "Combat replaces Margaret")
-		app.audio.current = "garden"
-	elif app.audio.main_story_music != null:
-		main_bgm = app.audio.main_story_music
+	app.audio.select_campaign_music(app.model)
+	var main_bgm: AudioStreamPlayer = app.audio.main_story_music
+	app.audio.current = "garden"
+	app.audio._process(1.0)
+	check(main_bgm.stream != null and main_bgm.stream.resource_path == app.audio.MAIN_STORY_MUSIC
+		and main_bgm.stream.loop, "Spring opens with its own loop")
+	var prep_gain := main_bgm.volume_db
+	app.audio.current = "battle"
+	app.audio._process(1.0)
+	check(main_bgm.volume_db > -20 and main_bgm.volume_db < prep_gain and app.audio.battle.volume_db <= -79,
+		"Ordinary combat lowers the chapter loop without switching")
+	app.audio.current = "garden"
 	app.audio._process(1.0)
 	check(main_bgm.bus == app.audio.WINDOW_BUS and main_bgm.volume_db > -20.0 and app.audio.main_story_active,
 		"Main BGM fades in on the window bus")
 	main_bgm.play()
 	app.close_modal()
 	app.open_arcade_hub()
+	app.audio._process(1.0)
+	var lobby: AudioStreamPlayer = app.audio.lobby_music
+	check(lobby != null and lobby.stream.resource_path == app.audio.LOBBY_MUSIC and lobby.stream.loop
+		and lobby.volume_db > -20 and main_bgm.volume_db <= -79, "Lobby plays its own loop")
 	var greeting: AudioStreamPlayer = app.arcade_hub.arrival
 	check(greeting.playing and greeting.bus == app.audio.WINDOW_BUS
 		and greeting.stream.loop_mode == AudioStreamWAV.LOOP_DISABLED
@@ -78,10 +83,12 @@ func run() -> void:
 	await process_frame
 	app.audio._process(1.0)
 	check(not app.audio.arcade_active and app.audio.main_story_active
-		and main_bgm.bus == app.audio.WINDOW_BUS and main_bgm.volume_db > -20.0,
-		"Exiting play_sky restores main BGM on the window bus")
+		and main_bgm.bus == app.audio.WINDOW_BUS and main_bgm.volume_db <= -79 and lobby.volume_db > -20,
+		"Lobby has no borrowed chapter music")
 	check(not greeting.playing and app.arcade_hub.visible, "Returning to the lobby does not replay the greeting")
 	app.close_arcade_hub()
+	app.audio._process(1.0)
+	check(main_bgm.volume_db > -20 and lobby.volume_db <= -79, "Closing lobby restores chapter music")
 	app.open_arcade_hub()
 	check(not greeting.playing, "Reopening the lobby immediately is quiet")
 	app.close_arcade_hub()

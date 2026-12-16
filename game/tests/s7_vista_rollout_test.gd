@@ -16,8 +16,8 @@ const BAKED_CROP_TREE := ["s74_spring_sprite_015", "s74_autumn_sprite_014"]
 const SAMPLES := ["G001", "G112", "G252"]
 const CONTROLS := ["G005", "G067", "G100", "G150", "G200", "G250", "G300"]
 const OVERLAP := ["G006","G067","G071","G100","G125","G152","G162","G221","G261"]
-const REPS := ["G001","G005","G006","G035","G050","G051","G067","G100","G101","G112","G125","G150",
-	"G151","G162","G200","G201","G221","G250","G251","G252","G261","G300","G071","G152","G257"]
+const REPS := ["G001","G002","G003","G005","G006","G035","G050","G051","G067","G100","G101","G106","G112","G125","G150",
+	"G151","G155","G162","G200","G201","G221","G250","G251","G252","G261","G300","G071","G152","G257"]
 const BOSSES := ["G050","G100","G150","G200","G250","G300"]
 const RANGES := {"roads":33.0,"pads":31.0,"facilities":36.0,"entries":52.0,"goals":66.0,"wetlands":34.0}
 const BOUNDS := Rect2(3,3,954,534)
@@ -278,10 +278,18 @@ func audit(id: String) -> Dictionary:
 
 	var expected := []
 	var ids := []
+	var infield := ""
 	for row in groups:
 		var gid := str(row.id)
 		check(not gid.is_empty() and gid not in ids, id + ": unique group " + gid)
 		ids.append(gid)
+		if row.get("infield",false):
+			check(infield.is_empty() and mode == "grouped" and view.sample_route.lanes.size() in [2,3],
+				id + ": only one extra cluster on a generated fork")
+			infield = gid
+			var box: Rect2 = row.rect
+			check(box.size.x > 75 and box.get_center().y > 220 and box.get_center().y < 360,
+				id + ": coherent mid-board infield")
 		var ground: Rect2 = row.ground_rect
 		if ground.has_area():
 			expected.append([gid, Vistas.land_alias(region), ground, true])
@@ -289,7 +297,17 @@ func audit(id: String) -> Dictionary:
 			expected.append([gid, str(part.alias), part.rect, false])
 		check(ground.has_area() or not row.props.is_empty(), id + ": real content " + gid)
 		if mode == "grouped" and not bool(row.get("ground_only",false)):
-			check(row.props.size() >= 3, id + ": coherent group " + gid)
+			var accents: int = row.props.size() + int(bool(row.get("hand_layout",false)) and ground.has_area())
+			check(accents >= 3, id + ": coherent group " + gid)
+		if row.has("room"):
+			var clearing: Rect2 = row.room
+			var hull: Rect2 = row.rect
+			check(clearing.encloses(hull) and hull.get_area() < clearing.get_area()*.88,
+				id + ": organized clearing with space alongside " + gid)
+	if active and id in ["G002","G003"]:
+		check(infield == ("spring_pear_orchard" if id == "G002" else "spring_blossom_house"),
+			id + ": distinct orchard and seedling house in the opening forks")
+		check("open_landform" in ids and groups.size() == 4, id + ": existing field and edge clusters retained")
 	var zones := protected_space(id, mode) if should_add else {}
 	if should_add and region == "region-02" and is_instance_valid(view.summer_light):
 		for pond: Rect2 in view.summer_light.board_plan().ponds:
@@ -330,8 +348,18 @@ func audit(id: String) -> Dictionary:
 	check(expected.is_empty(), id + ": unrendered " + str(expected))
 	check(nland == view.vista_ground_nodes.size() and ((nland + nprops > 0) == should_add), id + ": live additions")
 	var layer_counts := audit_layers(id,view,mode,region)
-	return {"mode":mode, "region":region, "groups":ids, "props":nprops, "landforms":nland,
-		"layer_checks":layer_counts,
+	var drawn := {}
+	var evergreen_inside := 0
+	for node in view.decor_nodes:
+		if node is Sprite2D and node.is_visible_in_tree() and node.texture != null:
+			var alias := str(node.get_meta("alias",""))
+			drawn[alias] = int(drawn.get(alias,0))+1
+			if node.has_meta("snow_holiday_tree"):
+				var foot: Vector2 = (node.transform * node.get_rect()).end
+				evergreen_inside += int(foot.y >= 115.0 and foot.y <= 465.0)
+	return {"mode":mode, "region":region, "groups":ids, "infield":infield, "props":nprops, "landforms":nland,
+		"layer_checks":layer_counts,"drawn_aliases":drawn,"evergreen_inside":evergreen_inside,
+		"clearing_layout":bool(plan.get("clearings",false) or plan.get("authored_clearing",false)),
 		"lanes":app.model.state.battle.route.lanes.size(), "goal":app.model.state.battle.goal.kind,
 		"signature":JSON.stringify(fingerprint).sha256_text()}
 
@@ -400,7 +428,7 @@ func run() -> void:
 			check(Vistas.active("region-%02d" % i), "Region rollout enabled: " + str(i))
 	var targets: Array = all_ids
 	var capture_ids: Array = REPS
-	var repeat_ids := ["G001","G005","G006","G067","G112","G150","G162","G221","G252","G300"]
+	var repeat_ids := ["G001","G002","G003","G005","G006","G067","G112","G150","G162","G221","G252","G300"]
 	match scope:
 		"samples":
 			targets = SAMPLES + CONTROLS

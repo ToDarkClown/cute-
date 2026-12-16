@@ -21,7 +21,7 @@ const ArcadeHub=preload("res://scripts/garden_guard/s5_arcade_hub.gd")
 const Main5=preload("res://scripts/garden_guard/s5_main_view.gd")
 const Companion5=preload("res://scripts/garden_guard/s5_companion_view.gd")
 const Menus5=preload("res://scripts/garden_guard/s5_menus.gd")
-const MAP_EDITOR = "res://scripts/garden_guard/s5_map_editor.gd"
+const MAP_EDITOR = "res://tests/s5_map_editor.gd"
 const CampaignView=preload("res://scripts/garden_guard/s5_campaign_view.gd")
 const ResourceFloat=preload("res://scripts/garden_guard/s5_resource_float.gd")
 const CoinCount=preload("res://scripts/garden_guard/s5_coin_count.gd")
@@ -365,11 +365,13 @@ func guide_observe() -> void:
 		if command.id in ["whistle_focus","radish_aid"]: guide_mark(command.id)
 	for g in b.guardians:
 		guide_mark("heal" if g.actor == "healer" else g.actor)
-	if b.get("harvest_count",0)>0 and model.battle_crop_open("leafy"): guide_mark("harvest")
+	if b.get("harvest_count",0)>0: guide_mark("harvest")
 	if "leafy" in b.get("plot_crops",[]): guide_mark("leafy")
+	if model.state.settings.main_speed_index > 0: guide_mark("speed")
 	if is_instance_valid(field_guide): field_guide.logged(b)
 	if b.phase == "battle":
 		if b.level=="G001" and b.wave==0: guide_mark("M04")
+		if guide_seen("heal"): guide_mark("heal.start")
 		if b.level=="G002": guide_mark("lanes")
 		if b.level=="G006" and b.wave==1: guide_mark("thrower")
 
@@ -619,7 +621,7 @@ func _ready() -> void:
 	elif model.state.battle.phase=="reward" and not small_mode():show_reward()
 	elif model.defeat_pending() and not small_mode():show_result()
 	var editor_arg := args.find("--qa-editor")
-	if preview and editor_arg >= 0 and editor_arg + 1 < args.size():
+	if preview and _editor_qa_allowed() and editor_arg >= 0 and editor_arg + 1 < args.size():
 		var level_id: String = args[editor_arg + 1]
 		if model.campaign.is_campaign(level_id):
 			open_editor(level_id)
@@ -639,7 +641,7 @@ func finish_startup() -> void:
 		for map_id in ["M01", "M02", "M03"]:
 			if map_id != model.state.battle.map:
 				main_view.warm_scene_art(map_id)
-	for path in [SHOP_VIEW, MAP_EDITOR, CARD_OPENING]:
+	for path in [SHOP_VIEW, CARD_OPENING]:
 		queue_interface(path)
 	if DisplayServer.get_name() != "headless":
 		queue_mode_art()
@@ -883,6 +885,9 @@ func show_resource_changes() -> void:
 	if coin_delta > 0 and not small_mode() and modal_open and is_instance_valid(content_body) and content_body.has_node("ResultDetails"):
 		return
 	# 结算页自己有一套金币演出，结算纸面上不再叠浮动数字。
+	# Talent purchases have an inline debit next to their live balance.
+	if coin_delta < 0 and not small_mode() and modal_open and is_instance_valid(content_body) and content_body.has_node("TalentTree"):
+		return
 	var result_page: bool = bool(desktop_view.get("result_page_open")) and not model.state.camp.get("activity_result", {}).is_empty()
 	if coin_delta!=0 and not result_page and not (small_mode() and not model.state.camp.get("activity_result", {}).is_empty()):
 		resource_badge("金币",coin_delta,animate_arcade_gain)
@@ -1929,7 +1934,8 @@ func layout_notice() -> void:
 	var padding := Vector2(9,5) if pet else Vector2(12,5) if small else Vector2(14,8) if field else Vector2(18,9)
 	var leading_space := 32.0 if field else 0.0
 	var dock := Rect2()
-	if field and not modal_open and main_view.visible and is_instance_valid(main_view.command_note) and not main_view.editor_return.visible:
+	var achievement := notice_priority == 1
+	if field and not achievement and not modal_open and main_view.visible and is_instance_valid(main_view.command_note) and editor_test_backup.is_empty():
 		dock = main_view.command_note.get_rect()
 	var docked := dock.has_area()
 	var max_width := minf(canvas.x-16, 206.0 if bubble_result else 242.0 if arcade_result else 406.0 if small else 640.0)
@@ -1947,20 +1953,21 @@ func layout_notice() -> void:
 	if docked:
 		extent = dock.size
 		position_value = dock.position
+	elif achievement and not small:
+		# The battle area, not the whole UI (and not the command dock).
+		var area := Rect2(Vector2.ZERO, canvas)
+		if field and not modal_open and main_view.is_visible_in_tree() and is_instance_valid(main_view.board):
+			area = (root.get_global_transform_with_canvas().affine_inverse() * main_view.board.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, main_view.board.size)).intersection(area)
+		position_value = Vector2(area.get_center().x - extent.x * .5, area.position.y + 12)
 	elif card_stage:
-		# Reserve the centre for the album caption, even before the last flip.
-		if notice_priority == 1:
-			extent = measure_notice(272.0, 76.0, font_size, padding)
-			position_value = Vector2(72, 168 - extent.y * .5)
-		else:
-			position_value.y = 135.0
+		position_value.y = 135.0
 	elif small:
 		# 成就沿用结算页右上角位置，避开泡泡龙第二行的警戒线与关卡说明。
 		if bubble_result and notice_priority != 1:
 			position_value = Vector2(canvas.x-24-extent.x, 38-extent.y*.5)
 		elif arcade_result:
 			position_value = Vector2(canvas.x-16-extent.x, 12)
-		elif arcade_open:
+		elif arcade_open or achievement:
 			position_value.y = 12
 		elif typing_mode():
 			position_value.y = 184
@@ -1970,7 +1977,7 @@ func layout_notice() -> void:
 			host = manage_window
 			canvas = Vector2(host.content_scale_size)
 			extent = measure_notice(410.0, 120.0, font_size, padding)
-			position_value = Vector2(canvas.x - extent.x - 24, 60)
+			position_value = Vector2(canvas.x - extent.x - 24, 12 if achievement else 60)
 		elif companion_menu.visible:
 			# Keep feedback beside the floating menu when the companion remains visible.
 			var on_screen := host.get_stretch_transform() * Rect2(companion_root.position + position_value, extent)
@@ -2105,6 +2112,7 @@ func open_arcade_hub() -> void:
 	pause_for_arcade()
 	tooltip_style.dismiss()
 	arcade_hub_open = true
+	audio.lobby_open = true
 	main_view.hide()
 	prewarm_arcade_covers()
 	poll_arcade_covers(true)
@@ -2116,6 +2124,7 @@ func close_arcade_hub() -> void:
 	close_modal()
 	arcade_hub.leave()
 	arcade_hub_open = false
+	audio.lobby_open = false
 	main_view.show()
 	main_view.refresh()
 	var launch: Control = main_view.get_node_or_null("ArcadeMenuButton")
@@ -2750,7 +2759,7 @@ func _process(dt: float) -> void:
 		clear_battle_result(true)
 		audio.stop_outcome()
 	if is_instance_valid(battle_result_effect):audio.current="result"
-	if audio.current == "battle" and model.is_s5() and not audio.arcade_active:
+	if audio.main_story_active and not model.state.battle.is_empty():
 		audio.select_campaign_music(model)
 	if dt>2:accumulator=0;battle_clock.reset()
 	else:
@@ -3268,6 +3277,7 @@ func reset_modal(host: Node) -> void:
 	if manage_open():
 		close_manage_center()
 	tooltip_style.dismiss()
+	if is_instance_valid(main_view): main_view.hide_route_upgrade_hover()
 	cancel_aim()
 	if not modal_open and notice_priority == 0:
 		clear_notice()
@@ -3290,6 +3300,9 @@ func back_or_close_modal() -> void:
 		close_modal()
 
 func clear_modal_contents() -> void:
+	# The previous surface can still own a clickable "Skip" at this moment,
+	# including when processing is paused. Release it before replacing targets.
+	if is_instance_valid(field_guide) and field_guide.visible: field_guide.clear()
 	modal_back = Callable()
 	interface_request += 1
 	clear_battle_result()
@@ -3488,6 +3501,10 @@ func show_reward() -> void:s4_menu.reward()
 func battle_result_is_available(battle: Dictionary) -> bool:
 	return battle.get("editor_preview", false) or model.campaign.sample_entries.has(battle.level) or battle.id in model.state.profile.settled
 
+func cycle_speed() -> void:
+	if guide_enabled("main"): guide_mark("speed")
+	super.cycle_speed()
+
 func start_or_resume() -> void:
 	if modal_open or arcade_hub_open or (small_mode() and desktop_view.activity_open()):return
 	if not model.is_s5():super.start_or_resume();return
@@ -3516,8 +3533,9 @@ func start_or_resume() -> void:
 		# At 3× the opening banner would cover the first boss warning in the command dock.
 		paused=false;accumulator=0
 		var explain: bool = guide_enabled("main") and b.level == "G001" and b.wave == 0 and not guide_seen("M04") and "G001" not in model.state.profile.cleared
-		if commit("" if boss_wave or explain else "第%d波开始 · %d路来敌" % [b.wave+1,active_lanes.size()],"night") and guide_enabled("main"):
-			field_guide.started(explain)
+		var offer_speed: bool = guide_enabled("main") and b.level == "G001" and "G001" not in model.state.profile.cleared and not guide_seen("speed") and (not is_instance_valid(field_guide) or not field_guide.collapsed.has("speed")) and model.state.settings.main_speed_index == 0
+		if commit("" if boss_wave or explain or offer_speed else "第%d波开始 · %d路来敌" % [b.wave+1,active_lanes.size()],"night") and guide_enabled("main"):
+			field_guide.started(explain, offer_speed)
 	elif b.phase=="battle":paused=not paused;accumulator=0;commit()
 
 # Track the live terminal snapshot, not a permanent mission ID: a wave retry can reuse its ID.
@@ -3583,7 +3601,7 @@ func outcome_targets(b: Dictionary, won: bool) -> PackedVector2Array:
 		if hp.size() == 2 and b.get("route", {}).get("paths", []).size() >= 2:
 			for lane in 2:
 				if won or hp[lane] == 0:
-					points.append(origin + model.enemy_position({"lane":lane, "distance":model.path_length(lane)}) - Vector2(0,32))
+					points.append(main_view.basket_focus(lane))
 	elif won or (b.get("hp", -1) == 0 and goal.get("kind") != "dual"):
 		var home: Rect2 = main_view.active_granary_layout().visible_rect
 		points.append(origin + home.get_center())
@@ -4227,20 +4245,6 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 		guide_btn.add_theme_stylebox_override(spec[0], sb)
 	guide_btn.pressed.connect(s4_menu.guide)
 	modal_actions.add_child(guide_btn)
-	var editor_btn := Button.new()
-	editor_btn.text = "地图编辑器"
-	editor_btn.theme_type_variation = "GhostButton"
-	editor_btn.custom_minimum_size = Vector2(106, 38)
-	editor_btn.add_theme_font_size_override("font_size", 13 + (2 if model.state.settings.large_text else 0))
-	editor_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	UiKit.Journal.attach_centered_icon(editor_btn, "color/map", 16, 5)
-	for spec in [["normal", Color.TRANSPARENT], ["disabled", Color.TRANSPARENT], ["hover", Color("f3e7d1")], ["pressed", Color("ead9ba")]]:
-		var sb := UiKit.borderless(spec[1], 8)
-		sb.content_margin_left = 24
-		sb.content_margin_right = 6
-		editor_btn.add_theme_stylebox_override(spec[0], sb)
-	editor_btn.pressed.connect(func(): open_editor())
-	modal_actions.add_child(editor_btn)
 	var footer_spacer := Control.new()
 	footer_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -4398,8 +4402,14 @@ func choose_seed(index: int=0,desktop: bool=false) -> void:
 				notify("这块田已有作物，收获后再换种子")
 				return
 			var result=model.camp_farm(crop_id) if desktop else model.farm(index,false,crop_id)
+			var follow := false
+			if not desktop and model.state.battle.plots[index] >= 0 and guide_enabled("main"):
+				guide_mark("plant")
+				if crop_id == "leafy": guide_mark("leafy")
+				follow = is_instance_valid(field_guide) and field_guide.has_prep_followup()
 			close_modal()
-			if commit(result,"sow") and desktop and model.state.camp.crop: guide_checkpoint("garden.sow"))
+			if follow and notice_priority == 0: clear_notice()
+			if commit("" if follow else result,"sow") and desktop and model.state.camp.crop: guide_checkpoint("garden.sow"))
 func next_level_id() -> String:
 	var id=model.state.battle.get("level","")
 	if model.campaign.is_campaign(id):
@@ -4414,7 +4424,13 @@ func mission_prompt(level_id: String="") -> void:
 			and content_body.has_node("ResultDetails") and level_id == next_level_id():
 		return_to = return_to_result.bind(model.state.battle, content_body.get_node("ResultDetails").visible, "ResultContinue")
 	campaign_view.enter(level_id, return_to)
+# The authoring tool lives in tests/*, outside player builds. Its only launch
+# paths are source-only, isolated QA fixtures or a QA preview command.
+func _editor_qa_allowed() -> bool:
+	return OS.has_feature("editor") and "--test-user" in OS.get_cmdline_user_args() and (preview or "--script" in OS.get_cmdline_args())
+
 func open_editor(id: String="") -> void:
+	if not _editor_qa_allowed(): return
 	if id.is_empty():
 		id = model.campaign.ids().front()
 	if arcade_hub_open or not arcade_source.is_empty() or card_cabinet_loading:
@@ -4434,6 +4450,7 @@ func close_editor() -> void:
 	if editor_layer!=null:editor_layer.queue_free();editor_layer=null
 	main_view.show();main_view.refresh();show_levels()
 func start_editor_test(draft: Dictionary) -> void:
+	if not _editor_qa_allowed() or not is_instance_valid(editor_layer): return
 	var issue=model.Campaign.validate(draft)
 	if not issue.is_empty():notify(issue);return
 	var sample: bool = model.campaign.sample_entries.has(draft.id)

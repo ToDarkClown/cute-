@@ -91,7 +91,6 @@ func choose_for_benchmark(id: String) -> float:
 	var cost := (Time.get_ticks_usec() - t) / 1000.0
 	if not run.choose_card(cards.activity_id, cards.attempt, cards.picks.size() + 1, id):
 		failures.append("benchmark could not pick " + id)
-	cards.preview(1)
 	return cost
 
 func run_all() -> void:

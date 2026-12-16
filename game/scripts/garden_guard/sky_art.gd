@@ -264,6 +264,30 @@ func draw_friendly(bullet: Dictionary, run: RefCounted) -> void:
 		return
 	var direction: Vector2 = bullet.v.normalized()
 	match int(bullet.type):
+		Battle.Cards.SHOT_LEAF:
+			var n := direction.orthogonal()
+			var ink := Color("b0e7d2") if bullet.returning else Color("d4ed9e")
+			var leaf := PackedVector2Array([p+direction*12,p+direction*3+n*5,p-direction*8,p-direction*3-n*5,p+direction*12])
+			panel.draw_colored_polygon(leaf, ink)
+			panel.draw_polyline(leaf, Color("304638"), 1.4, true)
+			panel.draw_line(p-direction*5, p+direction*9, Color("fff7d5"), 1.1, true)
+			panel.draw_arc(p-direction*9, 7, direction.angle()+1.6, direction.angle()+4.67, 9, Color(ink,.61), 1.6,true)
+		Battle.Cards.SHOT_POD:
+			var n := direction.orthogonal()
+			var pod := PackedVector2Array([p+direction*10,p+n*5,p-direction*6,p-n*5,p+direction*10])
+			panel.draw_colored_polygon(pod, Color("ffce88"))
+			panel.draw_polyline(pod, Color("613f41"), 2.2, true)
+			panel.draw_line(p-direction*3,p+direction*6,Color("fff4c9"),2.0,true)
+			panel.draw_line(p-n*3-direction*5,p+n*3-direction*5,Color("9bc8ab"),2.6,true)
+			panel.draw_line(p-direction*7,p-direction*13,Color("ffd48f77"),1.7,true)
+		Battle.Cards.SHOT_BANK:
+			var n := direction.orthogonal()
+			var ink := Color("b4f2ee") if bullet.bounced else Color("dfd9ff")
+			var prism := PackedVector2Array([p+direction*9,p+n*4,p-direction*6,p-n*4,p+direction*9])
+			panel.draw_line(p-direction*15,p-direction*3,Color(ink, .57),2.6,true)
+			panel.draw_colored_polygon(prism, Color(ink, .89))
+			panel.draw_polyline(prism, Color("50394a"), 1.3, true)
+			panel.draw_line(p,p+direction*7,Color("fff7e4"),1.5,true)
 		3:
 			var n := direction.orthogonal()
 			var tip := p + direction * 10
@@ -465,6 +489,14 @@ func draw_effect(fx: Dictionary) -> void:
 			panel.draw_line(p, tip, Color(tint, .28 * a), fx.size * 2)
 			panel.draw_line(p, tip, Color(tint, .84 * a), 4.4)
 			panel.draw_line(p, tip, Color(1,1,1,a), 1.6)
+		"pod_burst":
+			var reach: float = fx.size * smoothstep(0.0,.69,t)
+			var alpha := (1.0 - t) * .80
+			panel.draw_arc(p, maxf(3.0, reach), 0, TAU, 32, Color(tint,alpha), 2.3, true)
+			panel.draw_arc(p, maxf(2.0, reach*.77), 0, TAU, 25, Color("ffe7ac").lerp(Color(1,1,1,alpha),.62), 1.1, true)
+			for petal in 6:
+				var d := Vector2.from_angle(petal * TAU / 6 + .22)
+				panel.draw_line(p+d*reach*.73, p+d*reach*.96, Color("fff0af").lerp(Color(1,1,1,alpha),.6), 1.8, true)
 		"shock":
 			panel.draw_arc(p, maxf(3.0, fx.size * t), 0, TAU, 34, Color(tint, pow(1.0 - t, 1.5) * .8), 3.0 - t * 2.0, true)
 			panel.draw_arc(p, maxf(2.0, fx.size * t * .72), 0, TAU, 30, Color(tint, pow(1.0 - t, 2.0) * .5), 1.5, true)

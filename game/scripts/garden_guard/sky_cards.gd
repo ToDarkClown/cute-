@@ -14,6 +14,12 @@ const CATALOG := {
 	"rocket_pair": ["集束尾翼", "两枚追弹，分头拦截", "蜂群导弹"],
 	"arc": ["跳跃电火", "靠近机群，电火跳到邻机", "近群"],
 	"arc_pair": ["导电云", "最多串四架，追着密集队飞", "雷云电网"],
+	"bank": ["折光种弹", "斜射碰边后折入中路", "借边反弹"],
+	"bank_pair": ["双棱校准", "两翼同时发射，一次折射", "双棱回廊"],
+	"leaf": ["回旋叶刃", "飞到前方，回程还能打", "双程穿切"],
+	"leaf_pair": ["双叶回环", "两柄向两侧回旋切过", "双叶回环"],
+	"pod": ["爆荚榴弹", "接敌或飞到中场时爆开", "定距范围"],
+	"pod_pair": ["满荚开花", "爆开时扫到更广的机群", "丰收爆荚"],
 	"focus": ["校准器", "主炮命中首领，伤害 +8%", "通用"],
 	"cadence": ["快速供弹", "主炮开火间隔缩短 6%", "通用"],
 	"magnet": ["拾取磁场", "补给在更远处被吸过来", "通用"],
@@ -26,15 +32,20 @@ const CATALOG := {
 	"escort": ["侧翼支援", "两翼定期追加平行僚机弹", "通用"],
 }
 const OPENING := ["fan", "beam", "guard"]
-const BASICS := ["fan", "beam", "guard", "rocket", "arc"]
+const BASICS := ["fan", "beam", "guard", "rocket", "arc", "bank", "leaf", "pod"]
+const NEW_BASICS := ["bank", "pod", "leaf"]
 const GROUPS := [["arc", "fan"], ["beam", "rocket"], ["guard"]]
 const UTILITIES := ["buffer", "cadence", "cell", "escort", "focus", "magnet", "precision", "reach", "recycle", "repair"]
-const EXTRA_DAMAGE := ["fan", "beam", "arc", "rocket", "escort"]
+const EXTRA_DAMAGE := ["fan", "beam", "arc", "rocket", "escort", "bank", "leaf", "pod"]
+const SHOT_LEAF := 4
+const SHOT_POD := 5
+const SHOT_BANK := 6
+const SPECIAL_INTERVAL := {"leaf": 2.20, "pod": 2.27, "bank": 1.82}
+const LEAF_TURN_TIME := 1.42
 const BEAM_INTERVAL := 1.2
 const BEAM_HALF := 6.0
 const BEAM_OFFSET := 14.0
 const SHOCK_RADIUS := 64.0
-const RETURN_TIME := .6
 const OFFER_GAP := 2.0
 const DELAY_LIMIT := 3.0
 
@@ -51,7 +62,6 @@ var thresholds := []
 var saw_target := false
 var requested := -1.0
 var last_pick := -10.0
-var resume_left := 0.0
 var moved := false
 var collected := 0
 var volleys := 0
@@ -59,6 +69,8 @@ var beam_left := 0.0
 var rocket_left := 0.0
 var arc_left := 0.0
 var escort_left := 0.0
+var special_left := {}
+var bank_turn := -1
 var shield := 0
 var blocks := 0
 var damage := 0.0
@@ -101,17 +113,25 @@ static func candidates(owned: Array, catalog: Dictionary, seed := 0, stage := 1,
 	if owned.size() >= 2: return []
 	var items := []
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([seed, stage, owned, 3])
+	rng.seed = hash([seed, stage, owned, 4])
 	if owned.is_empty():
 		if intro:
 			for id in OPENING:
 				if catalog.has(id): items.append(id)
 		else:
-			for group in GROUPS: take_group(group, catalog, owned, items, rng)
+			# 列在正常选装里，不让新弹型只在少数种子/高层随机看到。
+			var featured: String = NEW_BASICS[posmod(stage - 2, NEW_BASICS.size())]
+			var featured_slot := 1 if featured == "pod" else 0
+			for i in GROUPS.size():
+				if i == featured_slot and catalog.has(featured):
+					items.append(featured)
+				else:
+					take_group(GROUPS[i], catalog, owned, items, rng)
 	else:
 		var pair := str(owned.front()) + "_pair"
 		if catalog.has(owned.front()) and catalog.has(pair): items.append(pair)
-		take_group(BASICS, catalog, owned, items, rng)
+		if intro: take_group(NEW_BASICS, catalog, owned, items, rng)
+		if items.size() < 2: take_group(BASICS, catalog, owned, items, rng)
 		take_group(usable, catalog, owned, items, rng)
 	for id in BASICS:
 		if items.size() == 3: break
@@ -136,12 +156,7 @@ func on_launch(b) -> void:
 	offer = options(b)
 
 func frozen() -> bool:
-	return not offer.is_empty() or resume_left > 0
-
-func preview(dt: float) -> void:
-	if resume_left > 0:
-		resume_left -= maxf(0, dt)
-		if resume_left < .000001: resume_left = 0
+	return not offer.is_empty()
 
 func select(b, id: int, number: int, turn: int, choice: String) -> bool:
 	if id != activity_id or number != attempt or turn != picks.size() + 1 or b.phase != "waves" \
@@ -152,7 +167,6 @@ func select(b, id: int, number: int, turn: int, choice: String) -> bool:
 	offer.clear()
 	picks.append(choice)
 	last_pick = b.clock
-	resume_left = RETURN_TIME
 	briefing = false
 	match choice:
 		"guard", "guard_pair":
@@ -167,6 +181,8 @@ func select(b, id: int, number: int, turn: int, choice: String) -> bool:
 			arc_left = .18
 		"escort":
 			escort_left = .15
+		"bank", "leaf", "pod", "bank_pair", "leaf_pair", "pod_pair":
+			special_left[choice.trim_suffix("_pair")] = .12
 		"repair":
 			b.hull = mini(Tuning.HULL_MAX, int(b.hull) + 1)
 			repaired = true
@@ -261,6 +277,7 @@ func fire(b, dt: float) -> void:
 			arc_left = 1.8
 			fire_arc(b)
 	if b.phase == "death": return
+	fire_specials(b, dt)
 	if "escort" in picks:
 		escort_left -= dt
 		if escort_left <= .000001:
@@ -268,6 +285,29 @@ func fire(b, dt: float) -> void:
 			for side in [-1,1]:
 				b.shot(b.friendly, b.player + Vector2(side * 26, 4), Vector2.UP * Tuning.WING_SPEED,
 					2, 5.0, 0, "escort")
+
+# 弹型的出发间隔归单一临时状态。进化替换同一发射口，而不是另外叠发。
+func fire_specials(b, dt: float) -> void:
+	for id in special_left:
+		special_left[id] = maxf(0.0, float(special_left[id]) - dt)
+		if float(special_left[id]) > .000001: continue
+		special_left[id] = SPECIAL_INTERVAL[id]
+		var paired: bool = str(id) + "_pair" in picks
+		var from: Vector2 = b.player
+		match id:
+			"bank":
+				for side in [-1, 1] if paired else [bank_turn]:
+					var v := Vector2(side * 360, -385)
+					b.shot(b.friendly, from + Vector2(side * 8, -15), v, SHOT_BANK, 12.0 if paired else 16.0, 0.0, "bank")
+				bank_turn = -bank_turn
+			"leaf":
+				for side in [-1,1] if paired else [bank_turn]:
+					b.shot(b.friendly, from + Vector2(0,-14), Vector2(side * 30, -480), SHOT_LEAF,
+						7.0 if paired else 11.0, 0.0, "leaf")
+				bank_turn = -bank_turn
+			"pod":
+				b.shot(b.friendly, from + Vector2(0,-18), Vector2(0,-397), SHOT_POD,
+					24.0 if paired else 20.0, .60 if paired else .52, "pod")
 
 func fire_beam(b) -> void:
 	var paired := "beam_pair" in picks

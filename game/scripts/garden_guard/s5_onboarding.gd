@@ -13,6 +13,7 @@ const LATER := {
 const KEYS := [
 	"new","M04","whistle_focus","radish_aid","harvest","leafy","heal","lanes","thrower","bigmouth",
 	"longneck","fog","mushroom","deepseek","claude","bell","growth","arcade","garden.sow","garden.pick","garden.pet",
+	"plant","wave.info","talent.entry","levels.entry","route.pick","route.info","speed","heal.start","shift","recall",
 	"S01","S02","S03","S04","S05","sky.done","skip.main","skip.garden","skip.sky","skip.growth","skip.arcade"
 ]
 
@@ -91,6 +92,60 @@ static func recommend(m: RefCounted, actor: String, incoming: Array) -> Dictiona
 
 	return {"pad":best, "error":"" if legal else error}
 
+static func recommend_healer(m: RefCounted) -> Dictionary:
+	var b: Dictionary = m.state.battle
+	var allies: Array = b.guardians.filter(func(g): return g.hp > 0 and g.actor != "healer")
+	if allies.is_empty(): return {"pad":-1, "bigmouth":false, "error":""}
+	var best := -1
+	var best_score := [-1, -1, -1, -1]
+	var best_dist := INF
+	var error := ""
+	var legal := false
+	for pad in m.map_data().pads.size():
+		var reason: String = m.placement_error("healer", pad)
+		if not reason.is_empty():
+			if error.is_empty() or reason != "部署位置已占用": error = reason
+			continue
+		legal = true
+		var radius: float = m.guardian_stats({"actor":"healer","pad":pad}).radius
+		var at: Vector2 = m.pad_position(pad)
+		var wounded_bm := 0
+		var bm := 0
+		var wounded := 0
+		var covered := 0
+		var nearest_wbm := INF
+		var nearest_bm := INF
+		var nearest_w := INF
+		var nearest_any := INF
+		for g in allies:
+			var dist := at.distance_to(m.pad_position(g.pad))
+			if dist > radius: continue
+			var hurt: bool = g.hp < m.guardian_stats(g).hp
+			covered += 1
+			nearest_any = minf(nearest_any, dist)
+			if hurt:
+				wounded += 1
+				nearest_w = minf(nearest_w, dist)
+			if g.actor == "bigmouth":
+				bm += 1
+				nearest_bm = minf(nearest_bm, dist)
+				if hurt:
+					wounded_bm += 1
+					nearest_wbm = minf(nearest_wbm, dist)
+		if covered == 0: continue
+		var score := [wounded_bm, bm, wounded, covered]
+		var dist := nearest_wbm if wounded_bm > 0 else nearest_bm if bm > 0 else nearest_w if wounded > 0 else nearest_any
+		var better := false
+		for i in 4:
+			if score[i] != best_score[i]:
+				better = score[i] > best_score[i]
+				break
+		if better or (score == best_score and dist < best_dist):
+			best_score = score
+			best_dist = dist
+			best = pad
+	return {"pad":best, "bigmouth":best >= 0 and best_score[1] > 0, "error":"" if legal else error}
+
 static func uncovered(m: RefCounted, incoming: Array) -> int:
 	var paths: Array = m.map_data().paths
 	for lane in incoming:
@@ -124,7 +179,6 @@ static func first_prep(m: RefCounted, selected: String) -> Dictionary:
 		if not deployable(m, "bigmouth"): return shortage(m, "bigmouth")
 		return hint("M01","bigmouth","先选大嘴，它会自动攻击。",-1,"点右边的守卫，再点路旁的草垫。")
 	if b.wave == 0: return hint("M03","start","准备好啦，点这里开始守护！",-1,"也可以按空格开波。")
-	if b.wave == 1: return hint("M05","start","看看下一波的来路，准备好就继续。")
 	return {}
 
 static func deployable(m: RefCounted, actor: String) -> bool:
@@ -149,7 +203,16 @@ static func prep(m: RefCounted, selected: String, done: Callable) -> Dictionary:
 	if b.level == FIRST:
 		var first := first_prep(m,selected)
 		if not first.is_empty(): return first
+	if selected == "healer" and not done.call("heal") and not b.guardians.any(func(g):return g.actor=="healer" and g.hp>0) and b.guardians.any(func(g):return g.hp>0 and g.actor!="healer"):
+		var pick := recommend_healer(m)
+		if pick.pad >= 0:
+			var line := "放到大嘴守卫旁的草垫上，就能给它治疗。" if pick.bigmouth else "放到受伤伙伴旁的草垫上，就能给它治疗。"
+			return hint("heal.pad","pad",line,pick.pad,"圆圈内的伙伴都会被照应，右键可取消。")
+		if not pick.error.is_empty(): return shortage(m,"healer")
+		return hint("heal.pad","board","选一块空草垫，让圆圈能覆盖到要治疗的伙伴。")
 	if not selected.is_empty(): return {}
+	if b.level == FIRST and b.wave == 1 and not done.call("wave.info"):
+		return hint("M05","forecast","点这面小旗，看看下一波从哪儿来。")
 	if b.level == "G002" and not done.call("lanes"):
 		var active := lanes(m)
 		if active.size() == 2:
@@ -160,8 +223,20 @@ static func prep(m: RefCounted, selected: String, done: Callable) -> Dictionary:
 			if spawn.enemy == "shell_thrower":
 				var can_focus: bool = "whistle_focus" in b.tools and m.tool_open("whistle_focus") and b.food >= m.ACTIVE_SKILL_FOOD_COST and b.commands_left > 0
 				return hint("thrower","entry","投手会打后排，开波后试试哨声集火。" if can_focus else "投手会打后排，留心这一路。",spawn.lane)
+	# Teach the starter harvest before the healer offer can monopolise
+	# the same preparation window. Do not wait for leafy seeds to unlock.
+	if b.level in ["G001","G002","G003","G004"] and (b.wave > 0 or b.harvest_count > 0):
+		if not done.call("harvest"):
+			var ripe := harvest(m)
+			if not ripe.is_empty(): return ripe
+		if not done.call("plant"):
+			for i in b.plots.size():
+				if b.plots[i] < 0 and m.battle_crop_open(b.plot_crops[i]):
+					return hint("plant","plot","点空田播种。每守住一波，菜就长一轮。",i)
 	if not done.call("heal") and b.guardians.any(func(g):return g.hp>0 and g.hp<m.guardian_stats(g).hp) and deployable(m,"healer") and not b.guardians.any(func(g):return g.actor=="healer" and g.hp>0):
-		return hint("heal","healer","有伙伴受伤了，看看医师能照顾到哪儿。")
+		return hint("heal","healer","有伙伴受伤了，看看医师能照顾到哪儿。",-1,"点右边招募叶帽医师，再放到大嘴守卫旁。")
+	if done.call("heal") and not done.call("heal.start") and m.can_start() and b.guardians.any(func(g):return g.actor=="healer" and g.hp>0):
+		return hint("heal.start","start","医师放好啦，点这里开始守护！",-1,"也可以按空格开始下一波。")
 	if b.level=="G006" and b.wave==0 and not done.call("longneck") and deployable(m,"longneck"):
 		return hint("longneck","longneck",LATER.longneck)
 	if not done.call("harvest") and m.battle_crop_open("leafy"):

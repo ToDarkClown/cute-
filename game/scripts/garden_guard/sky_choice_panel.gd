@@ -2,19 +2,21 @@ extends RefCounted
 # 400 × 610 窄舱仪表：铜边、定向刻度与不同轮廓的路线徽记。逻辑和显示共享同一命中框。
 const Kit := preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Cards := preload("res://scripts/garden_guard/sky_cards.gd")
+const Cockpit := preload("res://scripts/garden_guard/sky_cockpit_ui.gd")
 const ACCENTS := {"fan": Color("ffc886"), "beam": Color("97ddff"), "guard": Color("9ce6ba"),
-	"rocket": Color("ffc2b4"), "arc": Color("d1ee97"), "utility": Color("edd7bc")}
+	"rocket": Color("ffc2b4"), "arc": Color("d1ee97"), "bank": Color("ddd5fc"),
+	"leaf": Color("b8e8ae"), "pod": Color("ffd398"), "utility": Color("edd7bc")}
 const IVORY := Color("fff4d9")
-const BRASS := Color("f2c68a")
-const INK := Color("162637")
+const INK := Color("493327")
+const ACCENT_INK := {"fan":Color("86522e"),"beam":Color("315a69"),"guard":Color("426445"),
+	"rocket":Color("8f4940"),"arc":Color("5a642d"),"bank":Color("615481"),"leaf":Color("46643b"),
+	"pod":Color("8c5229"),"utility":Color("6f5237")}
 var owner: Control
 var face: Font
-var rim := Kit.paper(Color("674432"), Color("392631"), 20, 2, 9)
-var lining := Kit.paper(Color("172936"), Color("dbab70"), 16, 2)
-var hairline := Kit.outline(Color("705846"), 12, 1)
+var skin: Cockpit
 var styles: Dictionary = {}
-var keycap := Kit.paper(Color("11232e"), Color("779396"), 6, 1)
-var goldcap := Kit.paper(Color("f7d299"), Color("ffe1af"), 6, 1)
+var keycap := Kit.paper(Color("f0d7ae"), Color("bb945f"), 5, 1)
+var goldcap := Kit.paper(Color("6d4b36"), Color("a27349"), 5, 1)
 var focus := 0
 var down := -1
 var token: Array = []
@@ -22,11 +24,13 @@ var token: Array = []
 func _init(canvas: Control, font: Font) -> void:
 	owner = canvas
 	face = font
+	skin = Cockpit.new(canvas, font)
 	for category in ACCENTS:
 		var tint: Color = ACCENTS[category]
-		styles[category] = [Kit.paper(Color("263c46"), Color(tint, .49), 11, 1, 2),
-			Kit.paper(Color("203947").lerp(tint, .12), tint, 11, 2, 3),
-			Kit.paper(Color("142834"), tint, 11, 2)]
+		var edge: Color = ACCENT_INK[category]
+		styles[category] = [Kit.paper(Color("fbedd1"), Color("cdaa7f"), 9, 1),
+			Kit.paper(Color("f9ead0").lerp(tint,.25), edge, 9, 2, 2),
+			Kit.paper(Color("efdab4").lerp(tint,.15), edge, 9, 2)]
 
 func reset() -> void:
 	focus = 0
@@ -37,25 +41,19 @@ func cancel() -> void:
 	down = -1
 
 static func rect(index: int) -> Rect2:
-	return Rect2(31, 153 + 101 * index, 338, 92)
+	return Rect2(42, 177 + 84 * index, 316, 74)
 
 func hover(at: Vector2, total: int) -> int:
 	for i in total:
 		if rect(i).has_point(at): return i
 	return -1
 
-func text(value: String, at: Vector2, px: int, tint: Color, middle := false) -> void:
-	if middle:
-		at.x -= face.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x * .5
-	at.y += (face.get_ascent(px) - face.get_descent(px)) * .5
-	owner.draw_string(face, at.round(), value, HORIZONTAL_ALIGNMENT_LEFT, -1, px, tint)
-
 func line(a: Vector2, b: Vector2, ink: Color, width := 1.4) -> void:
 	owner.draw_line(a, b, ink, width, true)
 
 func badge(origin: Vector2, category: String, tint: Color, evolved: bool) -> void:
 	owner.draw_set_transform(origin)
-	owner.draw_circle(Vector2.ZERO, 22, Color("101f2c"), true, -1, true)
+	owner.draw_circle(Vector2.ZERO, 22, Color("41382e"), true, -1, true)
 	owner.draw_arc(Vector2.ZERO, 21.5, 0, TAU, 40, Color(tint, .46), 1.2, true)
 	for side in [-1, 1]:
 		owner.draw_arc(Vector2.ZERO, 24, side * PI / 2.0 - .33, side * PI / 2.0 + .33, 10, tint, 2, true)
@@ -83,6 +81,21 @@ func badge(origin: Vector2, category: String, tint: Color, evolved: bool) -> voi
 		var path := PackedVector2Array([Vector2(-10,-9), Vector2(-1,2), Vector2(3,-8), Vector2(13,9)])
 		owner.draw_polyline(path, tint, 2.8, true)
 		for point in path: owner.draw_circle(point,2.8,IVORY,true,-1,true)
+	elif category == "bank":
+		var path := PackedVector2Array([Vector2(-8,11),Vector2(12,1),Vector2(-4,-11)])
+		line(Vector2(13,-10),Vector2(13,11),Color(tint,.43),1.5)
+		owner.draw_polyline(path,tint,2.8,true)
+		owner.draw_circle(Vector2(12,1),3.0,IVORY,true,-1,true)
+	elif category == "leaf":
+		owner.draw_arc(Vector2(-3,0), 12, -1.42, 2.36, 18, tint, 2.4, true)
+		var leaf := PackedVector2Array([Vector2(-8,-12),Vector2(5,-15),Vector2(7,-5),Vector2(-8,-12)])
+		owner.draw_colored_polygon(leaf,tint)
+		owner.draw_line(Vector2(-8,-11),Vector2(5,-13),IVORY,1.6,true)
+	elif category == "pod":
+		owner.draw_circle(Vector2.ZERO,4.8,IVORY,true,-1,true)
+		for i in 6:
+			var d := Vector2.from_angle(i * TAU / 6 + .3)
+			line(d*8,d*15,tint,2.7)
 	elif category == "utility":
 		owner.draw_arc(Vector2.ZERO,10,0,TAU,24,tint,2,true)
 		for i in 6:
@@ -99,24 +112,18 @@ func badge(origin: Vector2, category: String, tint: Color, evolved: bool) -> voi
 	owner.draw_set_transform(Vector2.ZERO)
 
 func draw(cards: Cards, large: bool, teaching: bool) -> void:
-	owner.draw_rect(Rect2(0, 70, 400, 478), Color(.04,.07,.10,.60))
-	owner.draw_style_box(rim, Rect2(13, 77, 374, 448))
-	owner.draw_style_box(lining, Rect2(17, 80, 366, 440))
-	owner.draw_style_box(hairline, Rect2(22, 85, 356, 430))
-	for x in [31,369]:
-		for y in [95,505]:
-			var p := Vector2(x,y)
-			owner.draw_circle(p, 3, Color("af8052"), true, -1, true)
-			line(p + Vector2(-1,1), p + Vector2(1,-1), Color("563824"), 1)
-	for side in [-1,1]:
-		for i in 3:
-			var a := Vector2(200 + side * 114, 100 + i * 5)
-			line(a, a + Vector2(side * (30 - 7 * i), 0), BRASS, 2.3)
+	# 只在实际待选时盖住战场，普通飞行没有提示横条或选卡残留。
+	owner.draw_rect(Cockpit.FIELD, Color(.16,.10,.07,.47))
+	skin.shell(Cockpit.CHOICE)
+	skin.propeller(Vector2(55,124),.68)
 	var turn := cards.picks.size() + 1
-	var heading := "起飞前选装" if cards.briefing else "选择本关强化"
-	text(("%s   %d / %d" % [heading, turn, cards.thresholds.size()]), Vector2(200,106), 22 if large else 20, IVORY, true)
-	text("选一项，本关有效。选择时战斗暂停。" if teaching else ("选好就起飞   ·   仅本关有效" if cards.briefing else "暂停待选   ·   仅本关有效"),
-		Vector2(200,134), 16 if large else 14, Color("addacb"), true)
+	var title := "起飞前选装" if cards.briefing else "航途强化"
+	skin.label(title, Rect2(73,105,233,38), 27 if large else 24, INK, HORIZONTAL_ALIGNMENT_LEFT, true)
+	skin.label("%d / %d" % [turn, cards.thresholds.size()], Rect2(294,109,55,31), 17 if large else 15,
+		Cockpit.QUIET, HORIZONTAL_ALIGNMENT_RIGHT, true)
+	var detail := "选定即起飞，只在本航关生效" if cards.briefing else "选定即继续，只在本航关生效"
+	if teaching: detail = "战斗已暂停，挑一项本关强化"
+	skin.label(detail,Rect2(51,146,298,22), 17 if large else 15, Cockpit.QUIET)
 	for i in cards.offer.size():
 		var id: String = cards.offer[i]
 		var spec: Array = Cards.CATALOG[id]
@@ -126,25 +133,29 @@ func draw(cards: Cards, large: bool, teaching: bool) -> void:
 		var tint: Color = ACCENTS[category]
 		var r := rect(i)
 		var y := r.position.y
-		var selected := focus == i
-		owner.draw_style_box(styles[category][2 if down == i else 1 if selected else 0], r)
-		if selected:
-			line(Vector2(35,y+27), Vector2(35,y+65), tint, 3)
-		badge(Vector2(66, y + 46), category, tint, evolved)
+		var chosen := focus == i
+		owner.draw_style_box(styles[category][2 if down == i else (1 if chosen else 0)], r)
+		if chosen:
+			line(Vector2(47,y+18), Vector2(47,y+55), ACCENT_INK[category], 2)
+		badge(Vector2(73, y + 37), category, tint, evolved)
 		var name: String = spec[2] if evolved else spec[0]
-		if evolved: name = "↑ " + name
-		text(name, Vector2(100,y+29), 21 if large else 19, tint)
+		if evolved: name = "进阶 · " + name
+		skin.label(name, Rect2(109,y+8,205,26), 21 if large else 19, ACCENT_INK[category], HORIZONTAL_ALIGNMENT_LEFT, true)
 		var description: String = spec[1]
-		var px := 18 if large else 16
+		var px := 17 if large else 15
 		var split := 0
-		while split < description.length() and face.get_string_size(description.substr(0, split + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x < 249.0:
+		while split < description.length() and face.get_string_size(description.substr(0, split + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x <= 233.0:
 			split += 1
 		if split > 0 and split < description.length():
-			text(description.substr(0,split), Vector2(100,y+57), px, IVORY)
-			text(description.substr(split), Vector2(100,y+78), px, IVORY)
+			skin.label(description.substr(0,split), Rect2(109,y+34,235,17), px, INK)
+			skin.label(description.substr(split), Rect2(109,y+51,235,17), px, INK)
 		else:
-			text(description, Vector2(100,y+65), px, IVORY)
-		owner.draw_style_box(goldcap if selected else keycap, Rect2(332, y + 14, 24, 26))
-		text(str(i+1), Vector2(344,y+26), 16, INK if selected else IVORY, true)
-	text("点击卡片  ·  数字键 1～3", Vector2(200,470), 16 if large else 14, BRASS, true)
-	text("↑ ↓ 选择     Enter 确认     Esc 暂停", Vector2(200,495), 15 if large else 13, Color("a8c3c6"), true)
+			skin.label(description, Rect2(109,y+37,234,24), px, INK)
+		var key := Rect2(321,y+9,25,24)
+		owner.draw_style_box(goldcap if chosen else keycap, key)
+		skin.label(str(i+1), key, 16, IVORY if chosen else INK, HORIZONTAL_ALIGNMENT_CENTER, true)
+	skin.rule(434,46,354)
+	skin.label("点击卡片，或按  1 / 2 / 3", Rect2(47,443,306,21), 17 if large else 15,
+		INK,HORIZONTAL_ALIGNMENT_CENTER,true)
+	skin.label("↑ ↓ 选择   ·   Enter 确认   ·   Esc 暂停", Rect2(47,469,306,19), 14 if large else 12,
+		Cockpit.QUIET,HORIZONTAL_ALIGNMENT_CENTER)

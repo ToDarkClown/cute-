@@ -75,7 +75,9 @@ static func candidates(m: RefCounted, survivors: Array, rng: Array) -> Array:
 	if "healer" in actors:
 		tactics.append("route_heal")
 	for skill in SKILL_CARDS:
-		if skill in b.tools:
+		# Early campaign slots already hold the default skills while their
+		# buttons are locked. Query the same expedition snapshot as the HUD.
+		if skill in b.tools and m.tool_open(skill):
 			tactics.append(SKILL_CARDS[skill])
 	while result.size() < 2 and not tactics.is_empty():
 		var id := draw(tactics, rng)
@@ -91,7 +93,8 @@ static func candidates(m: RefCounted, survivors: Array, rng: Array) -> Array:
 		elif id == "route_speed":
 			tactics.erase("route_rainbow")
 
-	var economy: Array = ["field_rations", "route_facility"]
+	var economy: Array = ["field_rations"]
+	if m.facilities_open(): economy.append("route_facility")
 	if m.state.profile.unlocked.any(func(actor): return m.definition(actor).cost > 1):
 		economy.append("route_recruit")
 	while result.size() < 3:

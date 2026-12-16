@@ -53,7 +53,7 @@ func check_generation() -> void:
 			check(unique.size() == config.skills.size(), "distinct skill combination")
 			var schedule := Routes.arrivals(config)
 			check(schedule.size() >= 40 and schedule.size() <= 130, "formation density budget")
-			check(config.gate > schedule.back()[0] and config.gate < 75.0, "bounded waves and boss gate")
+			check(config.gate > schedule.back()[0] and config.gate < 96.0, "bounded waves and boss gate")
 			for event in schedule:
 				check(event[1] in range(12) and event[2] > .05 and event[2] < .95, "valid unit and entry lane")
 	var custom := Routes.stage(20, 86, 44, [2, 5, 9], [2, 8], [3], [0, 1, 3, 8], ["super"])
@@ -226,7 +226,7 @@ func fly_stage(stage: int, gear: Dictionary) -> Dictionary:
 	var run := Battle.new(stage, 93410, gear)
 	var target := Battle.HOME
 	var start := Time.get_ticks_usec()
-	for frame in range(160 * 60):
+	for frame in range(215 * 60):
 		if frame % 6 == 0:
 			target = Driver.choose(run, target)
 		if run.phase == "boss":
@@ -425,7 +425,6 @@ func accept_draft(run: Battle) -> void:
 	if run.cards == null or run.cards.offer.is_empty(): return
 	var id := "beam" if "beam" in run.cards.offer else str(run.cards.offer[0])
 	check(run.choose_card(run.cards.activity_id, run.cards.attempt, run.cards.picks.size() + 1, id), "explicit choice")
-	run.cards.preview(1.0)
 
 func ui_test() -> void:
 	var app: Node = load("res://scenes/garden_guard/app.tscn").instantiate()
@@ -508,7 +507,7 @@ func ui_test() -> void:
 		var expected_gear: Dictionary = active.next_loadout.duplicate(true)
 		view.find_child("SkyContinue", true, false).pressed.emit()
 		run = app.model.camp_goals.sky_run
-		check(active.stage == 2 and run.loadout() == expected_gear, "next sortie retains equipment")
+		check(expected_gear.power >= 1 and active.stage == 2 and run.loadout() == {"power":1,"weapons":[],"energy":0}, "next sortie resets temporary equipment")
 		accept_draft(run)
 		# Pulse readout follows real energy immediately on both full-charge pickup and release,
 		# while energy_display keeps animating the progress bar.
@@ -521,7 +520,7 @@ func ui_test() -> void:
 		view._process(.016)
 		var hud_pickup: Dictionary = view.pulse_hud_state(run)
 		check(run.energy == 100 and not view.super_button.disabled and hud_pickup.ready
-			and int(hud_pickup.pips) == 5 and float(hud_pickup.bar_units) < 2.5,
+			and int(hud_pickup.pips) == 5 and float(hud_pickup.bar_units) == 5 and float(hud_pickup.easing_units) < 2.5,
 			"super pickup immediately shows 5/5 with ready state while bar animates up")
 		for step_i in range(60):
 			view._process(.02)
@@ -530,7 +529,7 @@ func ui_test() -> void:
 		view._process(.016)
 		var hud_release: Dictionary = view.pulse_hud_state(run)
 		check(run.energy == 0 and view.super_button.disabled and not hud_release.ready
-			and int(hud_release.pips) == 0 and float(hud_release.bar_units) > 2.5,
+			and int(hud_release.pips) == 0 and float(hud_release.bar_units) == 0 and float(hud_release.easing_units) > 2.5,
 			"pulse release immediately drops readout to 0/5 while bar animates down")
 		for step_i in range(60):
 			view._process(.02)

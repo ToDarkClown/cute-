@@ -109,8 +109,9 @@ func pick(b: Battle, index: int, tag: String) -> bool:
 	check(not b.choose_card(active.id,active.economy_attempt,b.cards.picks.size(),str(offer[(index+1)%offer.size()])),
 		tag+": closed choice rejects a second submission")
 	evidence[tag]={"offer":offer,"pick":offer[index],"live_seconds":b.economy_seconds}
-	for i in 7: view._process(.09)
-	check(not b.blocked(),tag+": short observation returns control")
+	var stopped_at:=b.economy_seconds
+	view._process(.025)
+	check(not b.blocked() and b.economy_seconds>stopped_at,tag+": next real frame already flying")
 	return not b.blocked()
 
 func account() -> Dictionary:
@@ -185,21 +186,21 @@ func first() -> void:
 	check(not Progress.settle(app.model,true,b.score,b.loadout(),b.economy_credit,int(b.economy_seconds*1000.0)) and account()==after,"second payment rejected")
 	check(app.guide_seen("sky.done") and app.guide_enabled("main") and not app.guide_enabled("sky"),"only sky teaching retired")
 	shape(active,"clear")
-	var carried: Dictionary=active.next_loadout.duplicate(true)
+	var receipt: Dictionary=active.next_loadout.duplicate(true)
 	for i in 58:view._process(.09)
 	await inspect_report("clear")
 	if not click(view.find_child("SkyContinue",true,false)):return
 	b=app.model.camp_goals.sky_run
 	if b==null:return
 	check(account()==after and view.activity().stage==2,"continue neither pays nor alters tower")
-	check(b.loadout()==carried and b.cards.picks.is_empty() and b.cards.shield==0,"carry only legacy equipment")
+	check(receipt.power > 1 and b.loadout()=={"power":1,"weapons":[],"energy":0} and b.cards.picks.is_empty() and b.cards.shield==0,"next launch resets actual prior gear")
 	check(b.clock==0.0 and b.cards.offer.size()==3,"later sortie briefs before exposure")
 	await snap("preflight")
 	if not await pick(b,0,"stage2_brief"):return
 	check(b.economy_seconds<.2 and b.clock<.2,"planned choice completed before live enemy exposure")
 	check(view.lesson_id.is_empty() and not app.guide_enabled("sky"),"no repeat lesson")
 	shape(view.activity(),"midflight")
-	evidence["resume_contract"]={"stage":2,"account":after,"gear":carried,"attempt":int(view.activity().economy_attempt)}
+	evidence["resume_contract"]={"stage":2,"account":after,"gear":view.activity().loadout.duplicate(true),"attempt":int(view.activity().economy_attempt)}
 
 func reopened(legacy: bool, saved: Dictionary) -> void:
 	var active: Dictionary=app.model.state.camp.activity
@@ -217,21 +218,21 @@ func reopened(legacy: bool, saved: Dictionary) -> void:
 		var disk_gear: Dictionary=active.loadout
 		var prior_gear: Dictionary=saved.gear
 		evidence["disk_gear"]=disk_gear.duplicate(true)
-		check(int(active.stage)==int(saved.stage) and int(disk_gear.power)==int(prior_gear.power)
-			and int(disk_gear.energy)==int(prior_gear.energy) and disk_gear.weapons==prior_gear.weapons,
-			"restart reads stage and original equipment")
+		check(int(active.stage)==int(saved.stage) and disk_gear==prior_gear and disk_gear.is_empty(),
+			"restart reads stage and canonical stock-gear checkpoint")
 		check(prior.coins==int(saved.account.coins) and prior.rounds==int(saved.account.rounds) and prior.stamp==int(saved.account.stamp),"no payment on process restart")
 	shape(active,"disk")
 	var b:=launch()
 	if b==null or b.cards==null:return
-	check(b.loadout()==active.loadout and b.cards.picks.is_empty() and b.cards.shield==0,"start has no stale combat modifiers")
+	var expected_gear: Dictionary=OLD_GEAR if legacy else {"power":1,"energy":0,"weapons":[]}
+	check(b.loadout()==expected_gear and b.cards.picks.is_empty() and b.cards.shield==0,"start has no stale combat modifiers")
 	if not legacy: check(int(active.economy_attempt)==int(saved.attempt)+1,"fresh attempt after explicit relaunch")
 	check(b.clock==0.0 and b.cards.offer.size()==3,"regular re-launch offers before live action")
 	if b.cards.offer.size()!=3:return
 	check(not b.choose_card(active.id,active.economy_attempt-1,1,str(b.cards.offer[0])),"older attempt cannot select")
 	if not await pick(b,0,"restart_brief"):return
 	check(view.lesson_id.is_empty(),"first-flight hints not replayed")
-	await sample(b,8200)
+	await sample(b,11000)
 	check(b.cards.issued==2 and b.cards.picks.size()==1 and not b.cards.offer.is_empty()
 		and b.economy_seconds>0 and not b.cards.briefing,"one in-flight interruption after the opening plan")
 	if b.cards.offer.is_empty():return

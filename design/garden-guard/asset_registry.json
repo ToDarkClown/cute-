@@ -2,9 +2,9 @@
  "generated": "2026-12-16",
  "root": "game/assets",
  "counts": {
-  "files": 2075,
-  "assets": 2071,
-  "used": 2035,
+  "files": 2096,
+  "assets": 2092,
+  "used": 2056,
   "unused": 36,
   "non_asset": 4
  },
@@ -979,7 +979,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/audio_service.gd",
-     17
+     21
     ],
     [
      "game/scripts/garden_guard/s5_bubble_audio.gd",
@@ -1045,7 +1045,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/audio_service.gd",
-     9
+     13
     ]
    ],
    "aliases": []
@@ -1081,6 +1081,21 @@
    "aliases": []
   },
   {
+   "res": "res://assets/audio/music/hidden_land.mp3",
+   "kind": "音频",
+   "bytes": 3199224,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     10
+    ]
+   ],
+   "aliases": []
+  },
+  {
    "res": "res://assets/audio/music/margaret.mp3",
    "kind": "音频",
    "bytes": 1429059,
@@ -1096,6 +1111,21 @@
    "aliases": []
   },
   {
+   "res": "res://assets/audio/music/melty_night.mp3",
+   "kind": "音频",
+   "bytes": 8454016,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     9
+    ]
+   ],
+   "aliases": []
+  },
+  {
    "res": "res://assets/audio/music/snow_puppet.mp3",
    "kind": "音频",
    "bytes": 8044881,
@@ -1105,7 +1135,37 @@
    "refs": [
     [
      "game/scripts/garden_guard/audio_service.gd",
+     12
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/audio/music/sunset.mp3",
+   "kind": "音频",
+   "bytes": 5849536,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
      8
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3",
+   "kind": "音频",
+   "bytes": 8371353,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     3
     ]
    ],
    "aliases": []
@@ -1126,6 +1186,21 @@
    "aliases": []
   },
   {
+   "res": "res://assets/audio/music/tokotoko_kids.mp3",
+   "kind": "音频",
+   "bytes": 7950065,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     11
+    ]
+   ],
+   "aliases": []
+  },
+  {
    "res": "res://assets/audio/night.wav",
    "kind": "音频",
    "bytes": 13274,
@@ -1135,7 +1210,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/audio_service.gd",
-     18
+     22
     ]
    ],
    "aliases": []
@@ -1150,7 +1225,7 @@
    "refs": [
     [
      "game/scripts/garden_guard/audio_service.gd",
-     19
+     23
     ]
    ],
    "aliases": []
@@ -3104,7 +3179,7 @@
   {
    "res": "res://assets/fonts/OFL.txt",
    "kind": "许可/说明",
-   "bytes": 4393,
+   "bytes": 4301,
    "w": null,
    "h": null,
    "status": "非素材",
@@ -3524,7 +3599,7 @@
   {
    "res": "res://assets/garden_guard/s5_fruit_kit/layout.json",
    "kind": "数据",
-   "bytes": 9139,
+   "bytes": 9707,
    "w": null,
    "h": null,
    "status": "非素材",
@@ -23294,7 +23369,7 @@
   {
    "res": "res://assets/garden_guard_s5_sky/LICENSES.md",
    "kind": "许可/说明",
-   "bytes": 749,
+   "bytes": 742,
    "w": null,
    "h": null,
    "status": "非素材",
@@ -23629,7 +23704,7 @@
   {
    "res": "res://assets/garden_guard_s5_typing/KUROCAT-LICENSE.txt",
    "kind": "许可/说明",
-   "bytes": 1098,
+   "bytes": 1077,
    "w": null,
    "h": null,
    "status": "非素材",
@@ -24162,6 +24237,54 @@
    ]
   },
   {
+   "res": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_fern_caps.png",
+   "kind": "位图",
+   "bytes": 24931,
+   "w": 110,
+   "h": 83,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_ancient_fern_caps"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_ivy_urns.png",
+   "kind": "位图",
+   "bytes": 30175,
+   "w": 110,
+   "h": 100,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_ancient_ivy_urns"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_moss_lamp.png",
+   "kind": "位图",
+   "bytes": 60810,
+   "w": 160,
+   "h": 160,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_ancient_moss_lamp"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_ritual_basin.png",
+   "kind": "位图",
+   "bytes": 90870,
+   "w": 224,
+   "h": 172,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_ancient_ritual_basin"
+   ]
+  },
+  {
    "res": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_001.png",
    "kind": "位图",
    "bytes": 24409,
@@ -24255,6 +24378,18 @@
    "refs": [],
    "aliases": [
     "textures.s74_ancient_sprite_013"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprout_gate.png",
+   "kind": "位图",
+   "bytes": 125099,
+   "w": 244,
+   "h": 216,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_ancient_sprout_gate"
    ]
   },
   {
@@ -24696,6 +24831,54 @@
    ]
   },
   {
+   "res": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_bound_wheat.png",
+   "kind": "位图",
+   "bytes": 33838,
+   "w": 110,
+   "h": 112,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_autumn_bound_wheat"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_cider_press.png",
+   "kind": "位图",
+   "bytes": 99213,
+   "w": 202,
+   "h": 216,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_autumn_cider_press"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_harvest_wain.png",
+   "kind": "位图",
+   "bytes": 114469,
+   "w": 252,
+   "h": 195,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_autumn_harvest_wain"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_pumpkin_patch.png",
+   "kind": "位图",
+   "bytes": 21136,
+   "w": 110,
+   "h": 78,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_autumn_pumpkin_patch"
+   ]
+  },
+  {
    "res": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_007.png",
    "kind": "位图",
    "bytes": 19366,
@@ -24945,6 +25128,54 @@
    "refs": [],
    "aliases": [
     "textures.s74_g112_vista_terrain"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/common/props/s74_basket_dock.png",
+   "kind": "位图",
+   "bytes": 41420,
+   "w": 226,
+   "h": 104,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_basket_dock"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/common/props/s74_basket_dock_snow.png",
+   "kind": "位图",
+   "bytes": 41775,
+   "w": 228,
+   "h": 108,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_basket_dock_snow"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/common/props/s74_basket_harvest.png",
+   "kind": "位图",
+   "bytes": 75948,
+   "w": 226,
+   "h": 184,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_basket_harvest"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/common/props/s74_basket_snow.png",
+   "kind": "位图",
+   "bytes": 77925,
+   "w": 228,
+   "h": 184,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_basket_snow"
    ]
   },
   {
@@ -27007,6 +27238,42 @@
    "refs": [],
    "aliases": [
     "textures.s74_snow_hero_warm_porch_lamp"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/snow/props/s74_g250_red_squirrel.png",
+   "kind": "位图",
+   "bytes": 11726,
+   "w": 93,
+   "h": 71,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_g250_red_squirrel"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/snow/props/s74_g250_snowy_pine.png",
+   "kind": "位图",
+   "bytes": 71678,
+   "w": 216,
+   "h": 228,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_g250_snowy_pine"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/snow/props/s74_g250_star_fir.png",
+   "kind": "位图",
+   "bytes": 78374,
+   "w": 208,
+   "h": 268,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_g250_star_fir"
    ]
   },
   {

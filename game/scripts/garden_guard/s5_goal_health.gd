@@ -1,4 +1,5 @@
 extends RefCounted
+const DUAL_TITLE_SPACE := 54
 ## Presentation only: immediate HP, a short damage trail, no gameplay callbacks.
 var hp := -1
 var maximum := 10
@@ -52,7 +53,10 @@ func draw_bar(canvas: CanvasItem, center: Vector2, font: Font, icon: Texture2D, 
 	var font_size := 13 if large else 12
 	var baseline := center+Vector2(-32,0)
 	var status := "失守" if hp==0 else "告急" if critical else title
-	canvas.draw_string(font,baseline,status,HORIZONTAL_ALIGNMENT_LEFT,40,font_size,Color("98523d") if critical else Color("69533c"))
+	# Dual goals can have four Chinese characters. Keep the existing right
+	# edge of the numeric HP label, and leave warehouse plates unchanged.
+	var title_space := DUAL_TITLE_SPACE if maximum == 6 else 40
+	canvas.draw_string(font,baseline,status,HORIZONTAL_ALIGNMENT_LEFT,title_space,font_size,Color("98523d") if critical else Color("69533c"))
 	canvas.draw_string(font,center+Vector2(4,0),"%d/%d" % [hp,maximum],HORIZONTAL_ALIGNMENT_RIGHT,48,font_size,Color("49372d"))
 	var bar := Rect2(center+Vector2(-51,6),Vector2(102,8))
 	canvas.draw_style_box(track,bar.grow(2))

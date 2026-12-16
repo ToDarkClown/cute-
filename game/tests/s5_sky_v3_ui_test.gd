@@ -1,6 +1,7 @@
 extends "res://tests/s7_sky_report_test.gd"
 
 # 只通过应用视口推动键鼠，不使用真实键盘、全局输入或玩家存档。
+const Cockpit := preload("res://scripts/garden_guard/sky_cockpit_ui.gd")
 func key(code: Key, down := true, echo := false) -> void:
 	var event := InputEventKey.new()
 	event.keycode = code
@@ -29,7 +30,7 @@ func render(label: String) -> void:
 	await snap(label)
 
 func open_pick(b: Battle, second := false) -> bool:
-	b.next_flight = 9 if second else 3
+	b.next_flight = int(b.cards.thresholds[1 if second else 0])
 	b.cards.saw_target = true
 	b.hostile.clear()
 	b.lasers.clear()
@@ -80,7 +81,7 @@ func visuals(n: int, route: String) -> void:
 	var seen := {}
 	var guard := 0
 	Driver.salt = float(n)
-	while b.clock < 150 and b.phase not in ["crash","death","won","lost"] and guard < 9600:
+	while b.clock < 210 and b.phase not in ["crash","death","won","lost"] and guard < 12600:
 		guard += 1
 		if guard % 360 == 0: await frames(1)
 		if guard % 6 == 1: pos = Driver.careful(b, pos)
@@ -101,7 +102,6 @@ func visuals(n: int, route: String) -> void:
 			if not b.cards.offer.is_empty():
 				check(false, "pointer selection")
 				break
-			b.cards.preview(1)
 		if not tagged and b.cards.event_state == "active" and b.cards.deadline > 0:
 			tagged = true
 			await render("event_" + str(n))
@@ -115,7 +115,10 @@ func visuals(n: int, route: String) -> void:
 		if b.cards.picks.size() == 2 and not seen.has(route):
 			if (route == "fan" and b.friendly.live.any(func(bolt): return bolt.get("source") == "fan" and bolt.age > .18)) or \
 					(route == "rocket" and b.friendly.live.any(func(bolt): return bolt.get("source") == "rocket" and bolt.age > .22)) or \
-					(route == "arc" and b.effects.live.any(func(fx): return fx.kind == "chain" and fx.tint == Color("c3f69a"))) or route == "guard":
+					(route == "arc" and b.effects.live.any(func(fx): return fx.kind == "chain" and fx.tint == Color("c3f69a"))) or route == "guard" or \
+					(route == "bank" and b.friendly.live.any(func(bolt): return bolt.source == "bank" and bolt.bounced)) or \
+					(route == "pod" and b.effects.live.any(func(fx): return fx.kind == "pod_burst")) or \
+					(route == "leaf" and b.friendly.live.any(func(bolt): return bolt.source == "leaf" and bolt.returning)):
 				seen[route] = true
 				await render("evolved_" + route)
 	check(b.cards.picks == [route, route + "_pair"] and seen.has(route), "evolved route actually drawn")
@@ -129,14 +132,22 @@ func visuals(n: int, route: String) -> void:
 
 func interactions(b: Battle) -> void:
 	var active: Dictionary = view.activity()
+	var fixed_rects := [Cockpit.TOP,Cockpit.TELEMETRY,Cockpit.CONTEXT,Cockpit.SKIP,Cockpit.PULSE]
+	for rect in fixed_rects:
+		check(not rect.intersects(Battle.FIELD), "no HUD chrome inside the actual flight field")
+	check(Cockpit.TOP.encloses(Cockpit.CONTEXT) and Cockpit.TELEMETRY.encloses(Cockpit.PULSE), "context and pulse cover their real surfaces")
+	check(view.flight_context(b,false).get("kind")=="lesson" and view.flight_context(b,false).get("skip"),"new pilot sees one contextual lesson and skip")
 	check(view.lesson_id == "S01","first movement tip")
 	key(KEY_RIGHT)
 	view._process(.06)
 	key(KEY_RIGHT,false)
 	check(view.lesson_id != "S01" and app.guide_seen("S01"), "move proven")
+	check(view.flight_context(b,false).is_empty(), "no persistent note between teaching events")
+	await render("idle_flight")
 	b.drop_from("power", b.player - Vector2(0, 120))
 	view._process(.03)
 	check(view.lesson_id == "S02","actual pickup visible")
+	check(view.flight_context(b,false).get("kind")=="lesson","actual pickup earns short instruction priority")
 	await render("pickup_tip")
 	b.drops.back().p = b.player
 	view._process(.03)
@@ -144,10 +155,14 @@ func interactions(b: Battle) -> void:
 	b.energy = 100
 	view._process(.03)
 	check(view.lesson_id == "S03", "ready tip")
+	check(view.pulse_hud_state(b).bar_units==5 and Cockpit.TELEMETRY.encloses(view.super_button.get_rect()) and not view.super_button.disabled,
+		"full instantaneous charge matches the accessible pulse control")
+	evidence.pulse = [str(view.super_button.get_rect()), view.pulse_hud_state(b)]
 	await render("pulse_tip")
 	key(KEY_SPACE)
 	key(KEY_2)
 	check(b.pulse_serial == 1 and app.guide_seen("S03"), "first pulse from space")
+	check(view.pulse_hud_state(b).bar_units==0,"spent charge produces no contradictory fill")
 	if not open_pick(b): return
 	b.energy = 100
 	var offer := b.cards.offer.duplicate()
@@ -178,11 +193,13 @@ func interactions(b: Battle) -> void:
 	point_event(first, false)
 	check(not view.get_node("ArcadeVolumeSettings").visible and b.cards.picks.is_empty(), "volume close consumes choice")
 	tap(KEY_ESCAPE)
-	check(active.paused, "escape pauses")
+	check(active.paused and view.pause_resume.visible,"escape pauses and shows direct resume control")
+	await render("flight_pause")
 	tap(KEY_ENTER)
 	view._process(.1)
-	tap(KEY_P)
-	check(not active.paused and b.cards.offer == offer, "same options after pause")
+	check(active.paused and b.cards.picks.is_empty(), "pause enter cannot select a card underneath")
+	if not click(view.pause_resume): return
+	check(not active.paused and not view.pause_resume.visible and b.cards.offer == offer, "resume button restores same choices without selecting")
 	win.focus_exited.emit()
 	tap(KEY_3)
 	check(active.paused and b.cards.offer == offer, "lost focus cannot pick")
@@ -195,18 +212,18 @@ func interactions(b: Battle) -> void:
 	point_event(second, false)
 	point_event(second, true, MOUSE_BUTTON_LEFT, true)
 	point_event(second, false, MOUSE_BUTTON_LEFT, true)
-	check(app.guide_seen("S04") and b.cards.picks == ["beam"] and b.cards.resume_left > .5 and b.energy == 100, "same-card release and double-click")
-	for i in 5: view._process(.1)
-	check(before == b.economy_seconds and at == b.player, "resume buffer")
-	await render("ready")
+	check(app.guide_seen("S04") and b.cards.picks == ["beam"] and not b.blocked() and b.energy == 100, "same-card release and double-click")
+	# 下一次正常更新立即推进，无需倒计时或另按 Enter。
+	view._process(.028)
+	check(b.economy_seconds > before and at == b.player and not view.pointer.is_finite(), "first frame resumes immediately without stale pointer")
+	await render("direct_return")
 	win.focus_exited.emit()
+	var interrupted := b.economy_seconds
 	view._process(.1)
-	check(b.cards.resume_left > 0 and active.paused, "focus during preview")
+	check(active.paused and b.economy_seconds == interrupted, "focus afterward still pauses")
 	tap(KEY_P)
-	tap(KEY_ENTER)
-	check(not b.cards.frozen(), "explicit fresh resume")
-	view._process(.03)
-	check(at == b.player and not view.pointer.is_finite(), "no stale pointer")
+	view._process(.028)
+	check(not b.blocked() and b.economy_seconds > interrupted, "manual focus resume alone works")
 	for i in 30: view._process(.1)
 	if not open_pick(b, true): return
 	await render("pick2")
@@ -215,11 +232,27 @@ func interactions(b: Battle) -> void:
 	tap(KEY_UP)
 	tap(KEY_ENTER)
 	check(b.cards.picks == ["beam", "beam_pair"], "keyboard pair selection")
-	for i in 7: view._process(.1)
-	check(not b.cards.frozen(), "resume automatically after preview")
+	var at_choice := b.economy_seconds
+	view._process(.028)
+	check(not b.blocked() and b.economy_seconds > at_choice, "keyboard confirm resumes first frame")
 	b.cards.beam_left = 0
 	view._process(.016)
 	await render("paired_beam")
+	b.notice_left = 0.0
+	b.banner_left = 0.0
+	b.enemies.clear()
+	b.hostile.clear()
+	b.lasers.clear()
+	b.invincible = 0.0
+	b.hull = 3
+	b.spawn_enemy(1,.5,0,448)
+	var body: Dictionary = b.enemies.live.back()
+	body.armed = true
+	body.p = b.player
+	body.prev = body.p
+	b.step_contact(b.player,b.boss_position,false)
+	check(b.hull==2 and view.flight_context(b,false).get("kind")=="impact", "real collision owns short context and removes one armor marker")
+	await render("contact_feedback")
 	b.hull = 1
 	view._process(.05)
 	await render("low_hull")
@@ -231,6 +264,7 @@ func interactions(b: Battle) -> void:
 	view._process(.1)
 	view._process(.1)
 	check(view.lesson_id == "S05", "real boss tell wins")
+	check(view.flight_context(b,false).get("kind")=="danger" and view.flight_context(b,false).get("skip"),"boss danger takes top priority without a modal or field cover")
 	await render("fan_warning")
 	for i in 9: view._process(.09)
 	check(app.guide_seen("S05"), "warning resolved")
@@ -276,7 +310,8 @@ func interactions(b: Battle) -> void:
 	check(current.coins == balance + active.coins and carried.keys().size() == 3, "paid exactly once")
 	if not click(view.find_child("SkyContinue", true, false)): return
 	fresh = app.model.camp_goals.sky_run
-	check(fresh.loadout() == carried and fresh.cards.picks.is_empty() and active.stage == 2, "carry only original gear")
+	check(carried.power >= 1 and fresh.loadout() == {"power":1,"weapons":[],"energy":0}
+		and fresh.cards.picks.is_empty() and active.stage == 2, "next sortie resets power, secondary and charge")
 	check(fresh.clock == 0.0 and fresh.cards.briefing and fresh.cards.offer.size() == 3, "next sortie brief before flight")
 	previous = current.arcade_completed
 	var close_button: Button = view.get_node_or_null("ArcadeToolbar/Exit")
@@ -286,6 +321,38 @@ func interactions(b: Battle) -> void:
 	await frames()
 	check(fresh.cards.picks.is_empty(), "switch before release cannot select")
 	check(app.model.camp_goals.sky_run == null and current.arcade_completed == previous + 1, "exit from choice once")
+
+func before_launch() -> void:
+	if not native: return
+	if "compact" in OS.get_cmdline_user_args():
+		app.model.state.settings.large_text = true
+		app.adjust_arcade_scale(-.4)
+		await frames()
+		check(win.size == Vector2i(240,366), "picker fits the minimum portrait")
+		view.build_controls()
+	var row: Button = view.find_child("SkyStage1",true,false)
+	var locked: Button = view.find_child("SkyStage2",true,false)
+	check(row != null and not row.disabled and locked != null and locked.disabled, "airline map shows unlocked and locked routes at their original gate")
+	check(Cockpit.SELECT.encloses(row.get_rect()) and not row.get_rect().intersects(locked.get_rect()),"route list geometry")
+	await render("route_chart")
+
+func choose_skip(b: Battle) -> void:
+	var clock := b.economy_seconds
+	var stage := int(b.config.number)
+	var wallet: int = int(app.model.state.profile.coins)
+	check(view.flight_context(b,false).get("skip") and app.guide_enabled("sky"), "first flight offers skip at the contextual hint")
+	point_event(Vector2(310,Cockpit.SKIP.get_center().y),true)
+	point_event(Vector2(310,Cockpit.SKIP.get_center().y),false)
+	check(app.guide_enabled("sky"), "one press beside skip leaves tutorial enabled")
+	point_event(Cockpit.SKIP.get_center(),true)
+	point_event(Cockpit.SKIP.get_center(),false)
+	check(not app.guide_enabled("sky") and view.lesson_id.is_empty() and view.flight_context(b,false).is_empty(),
+		"top hint skip suppresses instruction without pausing")
+	check(b.config.number==stage and b.economy_seconds==clock and int(app.model.state.profile.coins)==wallet,
+		"skip does not settle, advance or change equipment")
+	if not open_pick(b): return
+	check(view.lesson_id.is_empty() and b.cards.offer.size()==3, "skipped guidance leaves real offers intact")
+	await render("offer_without_guide")
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -308,11 +375,14 @@ func run() -> void:
 		evidence.large = app.model.state.settings.large_text
 		view._process(.03)
 		await render("teaching")
-		await interactions(b)
-		if native and failures.is_empty():
-			await visuals(2, "fan")
-			await visuals(3, "arc")
-			await visuals(4, "rocket")
+		if "skip-only" in args:
+			await choose_skip(b)
+		else:
+			await interactions(b)
+		if native and failures.is_empty() and not "skip-only" in args:
+			await visuals(2, "bank")
+			await visuals(3, "pod")
+			await visuals(4, "leaf")
 			await visuals(5, "guard")
 	app.audio.stop_all()
 	check(app.flush_save() and not app.save_failure, "isolated save")

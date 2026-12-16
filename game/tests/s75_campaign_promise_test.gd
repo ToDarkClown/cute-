@@ -92,12 +92,18 @@ func snap(name: String) -> void:
 	if grid != null:
 		check(app.content_scroll.get_global_rect().grow(1).encloses(grid.get_global_rect()), name + " two complete map rows")
 		check(grid.get_child_count() == 10, name + " 10 levels")
+		check("地图编辑器" not in text_of(app.modal_actions), name + " 无玩家编辑入口")
+		var advanced := get_button("CampaignAdvanced")
+		check(advanced != null and "重打当前关" in advanced.tooltip_text and "补给" in advanced.tooltip_text, name + " 高级出征解释重开条件")
 		var text := text_of(app.content_body)
 		for internal in ["G00", "G01", "G04", "G05", "G1", "G2", "G300", "S7-", "规划", "样板", "成长旅程"]:
 			check(internal not in text, name + " no " + internal)
 		for card in grid.get_children():
 			check(card.get_global_rect().size.x > 195 and card.get_global_rect().size.y > 152, name + " thumbnail readable")
 			check(card.get_global_rect().grow(1).encloses(card.get_child(1).get_global_rect()), name + " thumbnail visible")
+			var thumb = card.get_child(1)
+			check(thumb.name == "CampaignMap" and thumb.mouse_filter == Control.MOUSE_FILTER_IGNORE
+					and card.name == "CampaignLevel_" + thumb.level.id, name + " 预览对应真实关卡且不阻挡点选")
 			var title: Label = card.get_child(0)
 			var mark: TextureRect = card.get_child(3)
 			check(title.get_rect().end.x <= mark.position.x - 3 and card.tooltip_text.begins_with(title.text), name + " title clear of marker " + title.text)
@@ -195,6 +201,9 @@ func navigation() -> void:
 	await snap("02-multi")
 	await back("CampaignGoal_G003")
 	check(snapshot() == before, "A02 multi preview no writes")
+	before = await progress(2, 0)
+	await snap("02-first-ten")
+	check(before == snapshot(), "选关预览不改变前两关的完成状态")
 	before = await progress(3, 0)
 	check(goals() == ["G005", "G006", "G007"], "A01 cleared three")
 	await hit("CampaignNext")
@@ -303,6 +312,7 @@ func chapters() -> void:
 		count += 1
 		app.campaign_view.show_chapter(app.model.campaign.chapter_index(end.id))
 		await frames(5)
+		await snap("10-map-" + str(row.region))
 		await hit("CampaignChapterEnd")
 		check(preview.title in text_of(app.content_body), end.id + " portrait heading")
 		await snap("10-boss-" + str(count))
