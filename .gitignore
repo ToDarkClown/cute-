@@ -22,8 +22,7 @@ backup/
 .workbuddy/
 
 # OpenTracks 原始音源仅用于本地开发和嵌入式发行，不入库；跨机随工作区私人同步。
-/game/assets/audio/music/*.mp3
-/game/assets/audio/music/*.mp3.import
+
 
 # Private copies of website text for internal rights verification only.
 /licenses/local-opentracks-20261215/
