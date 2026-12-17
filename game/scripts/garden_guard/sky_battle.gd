@@ -575,7 +575,10 @@ func step_boss(dt: float) -> void:
 		return
 	var skills: Array = config.skills
 	var first := mini(skills.size() - 1, (boss_phase - 1) * 2)
-	var count := mini(skills.size() - first, 2)
+	# Keep two slots per earlier phase; the final phase plays every remaining slot.
+	var count := skills.size() - first
+	if boss_phase <= Tuning.boss_thresholds(bool(config.major)).size():
+		count = mini(count, 2)
 	var next_skill := int(skills[first + boss_index % count])
 	if (next_skill == 5 and not lasers.is_empty()) or (next_skill in [3, 13] and not enemies.live.is_empty()):
 		return

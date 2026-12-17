@@ -455,13 +455,11 @@ func test_levels() -> void:
 	var other: Dictionary = Arcade.new_game("play_marble", 9, false, 12, 999)
 	check(Marble.level_config(other).get("track") != Marble.level_config(g1).get("track"),
 		"a different save seed generates a different map")
-	# Five handcrafted levels must not be the same map at a different speed.
-	var shapes := []
-	for level in range(1, 6):
+	var shapes := {}
+	for level in range(1, 11):
 		var run: Dictionary = Arcade.new_game("play_marble", 1, false, level, 424242)
-		shapes.append(str(Marble.level_config(run).get("track")).hash())
-	check(shapes.size() == 5 and shapes[0] != shapes[1] and shapes[1] != shapes[2],
-		"the five handcrafted maps are all different shapes")
+		shapes[str(Marble.level_config(run).track)] = true
+	check(shapes.size() == 10, "the ten authored routes have different geometry")
 	# A retry replays the same map, wave and colour sequence.
 	var level3: Dictionary = Arcade.new_game("play_marble", 4, false, 3, 424242)
 	level3.ready_for = 0.0

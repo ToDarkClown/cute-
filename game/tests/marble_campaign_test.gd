@@ -118,7 +118,7 @@ func test_stress() -> Dictionary:
 	var attempts := 0
 	var first_pass := 0
 	var worst := {"time": 999.0, "level": 0}
-	for level in range(6, 1006):
+	for level in range(11, 1011):
 		var cfg := MarbleLevels.config_for(level, world)
 		var verdict := MarbleLevels.validate(cfg)
 		attempts += int(cfg.get("attempts", 1))

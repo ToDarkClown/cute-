@@ -28,21 +28,21 @@ func metrics(cfg: Dictionary) -> Dictionary:
 func run() -> void:
 	var world := 20261127
 	print("--- handcrafted ---")
-	for level in range(1, 6):
+	for level in range(1, 11):
 		var cfg := MarbleLevels.config_for(level, world)
 		var m := metrics(cfg)
 		var verdict := MarbleLevels.validate(cfg)
 		print("L%d %-8s len=%.0f r=%.1f clear=%s shoot=%.0f sight=%.2f time=%.1f waves=%d box=%s %s" % [
 			level, cfg.name, m.length, m.radius, str(m.clear), m.shooter, m.sight, m.time,
 			cfg.waves.size(), str(m.box), "OK" if verdict.ok else str(verdict.reasons)])
-	print("--- generated 6..40 ---")
-	for level in range(6, 41):
+	print("--- generated 11..40 ---")
+	for level in range(11, 41):
 		var cfg := MarbleLevels.config_for(level, world)
 		var m := metrics(cfg)
 		print("L%-4d %-8s %-8s len=%.0f r=%.1f clear=%s sight=%.2f time=%.1f waves=%d try=%d %s" % [
 			level, cfg.template, cfg.challenge, m.length, m.radius, str(m.clear), m.sight, m.time,
 			cfg.waves.size(), int(cfg.get("attempts", 1)), "FALLBACK" if cfg.get("fallback", false) else ""])
-	print("--- sweep 6..1000 ---")
+	print("--- sweep 11..1010 ---")
 	var start := Time.get_ticks_msec()
 	var failures := 0
 	var fallbacks := 0
@@ -50,7 +50,7 @@ func run() -> void:
 	var tries := 0
 	var worst_time := 999.0
 	var worst_level := 0
-	for level in range(6, 1001):
+	for level in range(11, 1011):
 		var cfg := MarbleLevels.config_for(level, world)
 		var verdict := MarbleLevels.validate(cfg)
 		tries += int(cfg.get("attempts", 1))
@@ -64,8 +64,8 @@ func run() -> void:
 		if t < worst_time:
 			worst_time = t
 			worst_level = level
-	print("levels=995 failures=%d fallbacks=%d avg_try=%.2f ms=%d worst_time=%.1f@L%d reasons=%s" % [
-		failures, fallbacks, float(tries) / 995.0, Time.get_ticks_msec() - start, worst_time, worst_level,
+	print("levels=1000 failures=%d fallbacks=%d avg_try=%.2f ms=%d worst_time=%.1f@L%d reasons=%s" % [
+		failures, fallbacks, float(tries) / 1000.0, Time.get_ticks_msec() - start, worst_time, worst_level,
 		str(reasons)])
 	print("--- determinism ---")
 	var a := MarbleLevels.config_for(37, world)

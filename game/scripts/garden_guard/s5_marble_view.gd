@@ -282,6 +282,8 @@ func sync_track_line() -> void:
 
 func meadow_theme_id() -> String:
 	var cfg := Rules.level_config(activity)
+	if cfg.has("meadow"):
+		return "scene/marble/meadow_" + str(cfg.meadow)
 	var tpl := String(cfg.get("template", "s_curve"))
 	if tpl in ["moss_loop", "spiral"]:
 		return "scene/marble/meadow_moss"
@@ -486,6 +488,8 @@ func aim_direction() -> Vector2:
 	return Vector2.from_angle(aim_angle())
 
 func cradle_point() -> Vector2:
+	if int(Rules.level_config(activity).get("gen", 1)) >= 2:
+		return launcher() - aim_direction() * 28.0
 	return launcher() + CRADLE
 
 ## Analytic recoil: a 5 px kick along the barrel, back at rest in ~0.15 s with a
@@ -706,6 +710,12 @@ func draw_muzzle(canvas: CanvasItem, pivot: Vector2, direction: Vector2) -> void
 
 func draw_next(canvas: CanvasItem) -> void:
 	var shelf := cradle_point()
+	if int(Rules.level_config(activity).get("gen", 1)) >= 2:
+		canvas.draw_circle(shelf + Vector2(0, 1.5), 12.0, Color("695941"), true, -1, true)
+		canvas.draw_circle(shelf, 10.5, Color("e8d5a8"), true, -1, true)
+		if not activity.ended and not (not reduced and swap_time > 0.0):
+			draw_bead(canvas, shelf, int(activity.next), 0, 18.0)
+		return
 	var cup_back := Journal.texture("scene/marble/launcher_cup_back")
 	if cup_back != null:
 		canvas.draw_texture_rect(cup_back, Rect2(shelf - Vector2(32, 8), Vector2(52, 28)), false)
@@ -1167,6 +1177,14 @@ func draw_banner(canvas: CanvasItem) -> void:
 		box.modulate_color = Color(1, 1, 1, alpha)
 		canvas.draw_style_box(box, Rect2(240.0 - box_w * 0.5, 98.0, box_w, 56.0))
 	var at := Vector2(240.0 - width * 0.5, 130.0)
+	if banner_kind == "level":
+		var hint := str(Rules.level_config(activity).get("hint", ""))
+		if not hint.is_empty():
+			at.y -= 6
+			var hint_w := font.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+			var hint_at := Vector2(240.0 - hint_w * 0.5, 145)
+			canvas.draw_string_outline(font, hint_at, hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 3, Color(0.20,0.19,0.12,alpha))
+			canvas.draw_string(font, hint_at, hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1,0.98,0.85,alpha))
 	canvas.draw_string_outline(font, at, banner, HORIZONTAL_ALIGNMENT_LEFT, -1, px, 4, Color(0.28, 0.18, 0.10, alpha * 0.9))
 	canvas.draw_string(font, at, banner, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color("fff9e9", alpha))
 

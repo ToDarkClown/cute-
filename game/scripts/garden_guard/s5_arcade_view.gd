@@ -799,6 +799,9 @@ func _input(event: InputEvent) -> void:
 		var angle: float = Vector2.UP.angle_to(grid.direction(from))
 		angle = clampf(angle + deg_to_rad(-3.0 if event.keycode == KEY_LEFT else 3.0), -grid.MAX_AIM, grid.MAX_AIM)
 		Rules.input(a, grid.ORIGIN + Vector2.UP.rotated(angle) * 205)
+	elif event.keycode in [KEY_LEFT, KEY_RIGHT] and a.kind == "play_marble" and int(a.get("marble_cfg", {}).get("gen", 1)) >= 2:
+		var angle := float(a.get("aim_target", a.get("aim_angle", -PI * 0.5))) + deg_to_rad(-5.0 if event.keycode == KEY_LEFT else 5.0)
+		Rules.input(a, MarbleView.Rules.launcher(a) + Vector2.from_angle(angle) * 110.0)
 	elif event.keycode in [KEY_LEFT, KEY_RIGHT] and a.kind in ["play_bubble", "play_marble"]:
 		Rules.input(a, Vector2(a.aim[0] + (-17 if event.keycode == KEY_LEFT else 17), a.aim[1]))
 	else:
@@ -932,6 +935,9 @@ func refresh_hud(a: Dictionary) -> void:
 		score_label.text = "%d 分" % a.score
 		detail.text = "最高 %d 关" % best
 		var message: String = TIPS[a.kind]
+		if int(cfg.get("gen",1)) >= 2:
+			var short_hints := {"plain":"同色三连", "pairs":"先打成对珠", "screen":"从缺口打内圈", "tide":"急流" if fmod(float(m.clock),7.0)>4.5 else "缓流", "frost":"冰纹珠能冻链", "bomb":"栗纹珠会爆裂", "relay":"三段接力", "retro":"回溯珠能退链", "palette":"右键可换色", "mix":"三种机关轮换"}
+			message = "左键发射 · 右键换珠\n第 %d/%d 波 · %s" % [int(a.stage), cfg.waves.size(), short_hints.get(str(cfg.challenge), "同色三连")]
 		var loud: bool = a.feedback_for > 0.0 and not a.feedback.is_empty()
 		if a.get("level_done", false):
 			message = "第 %d 关完成" % level_num

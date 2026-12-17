@@ -21,10 +21,10 @@ const Levels = preload("res://scripts/garden_guard/s5_marble_levels.gd")
 const PITCH := 30.0
 const BEAD_RADIUS := 14.0
 const SHOT_RADIUS := 13.0
-const SHOT_SPEED := 700.0
+const SHOT_SPEED := 505.0
 ## The marble leaves the barrel mouth, not the pivot: the shot and the visible
 ## muzzle have to be the same point or the flight starts inside the launcher.
-const SHOOTER := Vector2(240, 306)
+const SHOOTER := Vector2(240, 197)
 ## Muzzle length measured from the pivot. The wooden barrel is drawn a little
 ## short of it so the marble always appears to leave the opening.
 const MUZZLE := 54.0
@@ -75,7 +75,7 @@ static func track_data(a: Dictionary) -> Dictionary:
 	var flat: Array = cfg.get("track", [])
 	if flat.is_empty():
 		return Track.build(Levels.points(LEVEL_FALLBACK), "")
-	var key := "L%d|%d" % [int(cfg.get("level", 0)), int(cfg.get("seed", 0))]
+	var key := "L%d|%d|%d" % [int(cfg.get("gen", 1)), int(cfg.get("level", 0)), int(cfg.get("seed", 0))]
 	return Track.build(Levels.points(flat), key)
 
 static func waves(a: Dictionary) -> Array:
@@ -131,9 +131,9 @@ static func start(a: Dictionary, level: int = 1) -> void:
 
 ## Rebuilds the marble state for `a.level`. Keeping this separate is what lets
 ## "next level" and "retry" share one path.
-static func build_level(a: Dictionary, opening: bool = false) -> void:
+static func build_level(a: Dictionary, opening: bool = false, retained: Dictionary = {}) -> void:
 	var world := int(a.get("world_seed", 0))
-	var cfg := Levels.config_for(int(a.level), world)
+	var cfg := retained if not retained.is_empty() else Levels.config_for(int(a.level), world)
 	a.marble_cfg = cfg
 	a.marble = {
 		"track": str(cfg.get("template", "")), "beads": [], "speed": 14.0, "colors": 4, "pending": 0,
@@ -181,7 +181,10 @@ static func retry_level(a: Dictionary) -> bool:
 	a.score = int(a.get("level_score_start", 0))
 	a.economy_attempt = int(a.get("economy_attempt", 1)) + 1
 	Registry.retry(a)
-	build_level(a)
+	# A saved gen-1 attempt must retry its own map. Winning it enters the new catalogue.
+	var saved := level_config(a)
+	var keep := int(saved.get("gen", 0)) == 1 and int(saved.get("level", 0)) == int(a.level) and Levels.valid(saved)
+	build_level(a, false, saved if keep else {})
 	return true
 
 ## Used when a save from the previous build still holds a live marble round.
@@ -218,6 +221,8 @@ static func board(a: Dictionary) -> void:
 	m.warned = false
 	m.speed = float(wave.get("speed", 14.0))
 	m.colors = int(wave.get("colors", 4))
+	m.tide = bool(wave.get("tide", false))
+	m.pair_pct = int(wave.get("pair_pct", 80))
 	m.clock = 0.0
 	m.move_speed = 0.0
 	m.retry = -1
@@ -233,10 +238,13 @@ static func board(a: Dictionary) -> void:
 	var odds: float = float(wave.get("special", 0.0))
 	# Plan the whole wave head-first so the pairing rule sees the real order.
 	var plan := []
+	var slots: Dictionary = wave.get("slots", {})
 	for i in range(total):
 		var color := pick_board_color(a, plan, m.colors)
-		var special := SPECIAL_NONE
-		if not kinds.is_empty() and odds > 0.0 and i > 5 and i % 7 == 3 \
+		var special := int(slots.get(str(i), SPECIAL_NONE))
+		if special != SPECIAL_NONE and i > 0 and (i < 2 or int(plan[i-1].color) != int(plan[i-2].color)):
+			color = int(plan[i-1].color)
+		if slots.is_empty() and not kinds.is_empty() and odds > 0.0 and i > 5 and i % 7 == 3 \
 				and random(a, 100) < int(odds * 100.0):
 			special = int(kinds[random(a, kinds.size())])
 		plan.append({"color": color, "special": special})
@@ -254,7 +262,10 @@ static func board(a: Dictionary) -> void:
 		a.color = int(plan[tail_index].color)
 		a.next = int(plan[maxi(0, tail_index - 1)].color)
 		if a.next == a.color:
-			a.next = (a.color + 1) % maxi(2, m.colors)
+			for j in range(tail_index - 1, -1, -1):
+				if int(plan[j].color) != int(a.color):
+					a.next = int(plan[j].color)
+					break
 	else:
 		a.color = pick_color(a)
 		a.next = pick_color(a)
@@ -271,7 +282,7 @@ static func pick_board_color(a: Dictionary, beads: Array, colors: int) -> int:
 	if beads.size() >= 1:
 		var last: Dictionary = beads[beads.size() - 1]
 		var before: Dictionary = beads[beads.size() - 2] if beads.size() >= 2 else {}
-		if beads.size() % 2 == 1 and last.color != before.get("color", -1) and random(a, 5) < 4:
+		if beads.size() % 2 == 1 and last.color != before.get("color", -1) and random(a, 100) < int(a.marble.get("pair_pct", 80)):
 			color = int(last.color)
 		elif beads.size() >= 2 and last.color == color and before.color == color:
 			color = (color + 1 + random(a, maxi(1, colors - 1))) % colors
@@ -331,7 +342,7 @@ static func aim_angle_at(a: Dictionary) -> float:
 	if offset.length() < AIM_DEADZONE:
 		return float(a.get("aim_angle", -PI * 0.5))
 	var direction := offset.normalized()
-	if direction.y > -0.22:
+	if int(level_config(a).get("gen", 1)) < 2 and direction.y > -0.22:
 		direction = Vector2(direction.x, -0.22).normalized()
 	return direction.angle()
 
@@ -358,8 +369,9 @@ static func input(a: Dictionary, p: Vector2, fire: bool = false, swap: bool = fa
 	a.aim_angle = target
 	var direction := Vector2.from_angle(target)
 	var origin := launcher(a) + direction * MUZZLE
-	a.shot = {"x": origin.x, "y": origin.y, "vx": direction.x * SHOT_SPEED,
-		"vy": direction.y * SHOT_SPEED, "color": a.color, "special": SPECIAL_NONE}
+	var flight_speed := 700.0 if int(level_config(a).get("gen", 1)) == 1 else SHOT_SPEED
+	a.shot = {"x": origin.x, "y": origin.y, "vx": direction.x * flight_speed,
+		"vy": direction.y * flight_speed, "color": a.color, "special": SPECIAL_NONE}
 	a.shots += 1
 	a.combo = 0
 	a.combo_score = 0
@@ -637,6 +649,9 @@ static func advance(a: Dictionary, step: float) -> void:
 	var speed: float = 0.0
 	if m.freeze <= 0.0:
 		var normal: float = float(m.speed)
+		if bool(m.get("tide", false)):
+			# A visible change of pace, with a long quiet interval for planning.
+			normal *= 1.30 if fmod(float(m.clock), 7.0) > 4.5 else 0.84
 		var entry: float = float(m.get("entry", 0.0))
 		if entry > 0.0:
 			if float(beads[0].s) >= float(m.get("entry_target", 0.0)) or m.pending <= 0:
@@ -809,21 +824,23 @@ static func danger(a: Dictionary) -> void:
 static func preview(a: Dictionary) -> Dictionary:
 	var data := track_data(a)
 	var direction := Vector2.from_angle(float(a.get("aim_angle", -PI * 0.5)))
-	var origin := launcher(a) + direction * MUZZLE * 0.5
-	var point := origin
-	var index := -1
-	for i in range(1, 90):
-		point = origin + direction * float(i) * 5.0
-		if not FIELD.grow(10.0).has_point(point):
-			index = -2
-			break
-		for b in range(a.marble.beads.size()):
-			if Track.point_at(data, a.marble.beads[b].s).distance_to(point) < BEAD_RADIUS + SHOT_RADIUS - 4.0:
-				index = b
-				break
-		if index >= 0:
-			break
-	return {"point": point, "index": index}
+	var origin := launcher(a) + direction * MUZZLE
+	var far := origin + direction * 560.0
+	var limit := 1.0
+	var bounds := FIELD.grow(8.0)
+	for axis in range(2):
+		if absf(direction[axis]) > 0.0001:
+			var edge: float = bounds.end[axis] if direction[axis] > 0.0 else bounds.position[axis]
+			limit = minf(limit, (edge - origin[axis]) / (560.0 * direction[axis]))
+	var index := -2
+	var beads: Array = a.marble.beads
+	for i in range(beads.size()):
+		var center := Track.point_at(data, float(beads[i].s))
+		var hit := sweep(origin, far, center, BEAD_RADIUS + SHOT_RADIUS - 3.0)
+		if hit >= 0.0 and hit < limit:
+			limit = hit
+			index = i
+	return {"point": origin.lerp(far, limit), "index": index}
 
 # ---------------------------------------------------------------- validation
 
