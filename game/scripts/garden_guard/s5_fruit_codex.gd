@@ -8,9 +8,9 @@ const Rules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
 const Cabinet = preload("res://scripts/garden_guard/s5_fruit_cabinet.gd")
 const SlotPanel = preload("res://scripts/garden_guard/s5_slot_panel.gd")
 
-const PANEL := Rect2(40, 32, 680, 656)
-const PAGE := Rect2(52, 44, 656, 632)
-const LIST := Rect2(64, 148, 588, 476)
+const PANEL := Rect2(40, 32, 680, 506)
+const PAGE := Rect2(52, 44, 656, 482)
+const LIST := Rect2(64, 148, 588, 364)
 const ROW_H := 64.0
 const ROW_GAP := 4.0
 const CLOSE_RECT := Rect2(660, 52, 34, 28)
@@ -30,15 +30,28 @@ var hover_scroll := false
 var dragging := false
 var drag_grab := 0.0
 var rows: Array = []
+var list_clip := Control.new()
+var list_rows := Control.new()
 
 const SCROLL_W := 12.0
 
 func setup(view: Control) -> void:
 	cabinet = view
 	position = Vector2.ZERO
-	size = Vector2(cabinet.CANVAS)
+	size = Vector2(cabinet.FRUIT_BODY)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	visible = false
+	list_clip.position = LIST.position
+	list_clip.size = LIST.size
+	list_clip.clip_contents = true
+	list_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(list_clip)
+	# 保持绘制与点击判定共用图鉴坐标。
+	list_rows.position = -LIST.position
+	list_rows.size = size
+	list_rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	list_clip.add_child(list_rows)
+	list_rows.draw.connect(_draw_rows)
 
 func open() -> void:
 	scroll = 0.0
@@ -199,10 +212,7 @@ func _draw() -> void:
 	_draw_page()
 	_draw_header()
 	_draw_tabs()
-	_draw_rows()
-	# 列表底部渐隐：被裁断的卡片边缘不会硬切在纸面上。
-	Cabinet.vgrad(self, Rect2(LIST.position.x, LIST.end.y - 26, LIST.size.x, 26),
-		Color(0.965, 0.918, 0.816, 0.0), Color(0.965, 0.918, 0.816, .98))
+	list_rows.queue_redraw()
 	_draw_scrollbar()
 
 func _draw_page() -> void:
@@ -221,7 +231,7 @@ func _draw_page() -> void:
 		var y := PAGE.position.y + 14 + i * 26.0
 		Cabinet.line(self, Vector2(spine, y), Vector2(spine, y + 12), Color(0.55, 0.42, 0.26, .32), 1.0)
 	for i in range(3):
-		Cabinet.rivet(self, Vector2(spine, PAGE.position.y + 120 + i * 190.0), 2.6)
+		Cabinet.rivet(self, Vector2(spine, PAGE.position.y + PAGE.size.y * (i + 1) * .25), 2.6)
 
 func _draw_header() -> void:
 	var center := PAGE.position.x + PAGE.size.x * .5
@@ -264,13 +274,13 @@ func _draw_tabs() -> void:
 
 func _draw_rows() -> void:
 	if rows.is_empty():
-		draw_string(cabinet.app.ui_theme.default_font, Vector2(LIST.position.x, LIST.position.y + 60),
+		list_rows.draw_string(cabinet.app.ui_theme.default_font, Vector2(LIST.position.x, LIST.position.y + 60),
 			"这个档位暂时没有奖项", HORIZONTAL_ALIGNMENT_CENTER, LIST.size.x, 14, Color("6b533a"))
 		return
 	# 列表裁切：超出窗口的条目直接跳过，不创建节点。
 	for index in range(rows.size()):
 		var rect := row_rect(index)
-		if rect.end.y < LIST.position.y - 2 or rect.position.y >= LIST.end.y - 6:
+		if not LIST.intersects(rect):
 			continue
 		_draw_row(index, rect)
 
@@ -283,14 +293,14 @@ func _draw_row(index: int, rect: Rect2) -> void:
 	var fill: Color = Color("fdf6e4") if index % 2 == 0 else Color("f8efd9")
 	if hovered:
 		fill = Color("fffdf2")
-	Cabinet.box(self, rect, fill, Color("d3bb92"), 5, 1)
+	Cabinet.box(list_rows, rect, fill, Color("d3bb92"), 5, 1)
 	# 等级色条 + 序号
-	Cabinet.box(self, Rect2(rect.position.x, rect.position.y + 1, 4, rect.size.y - 2), tone, Color.TRANSPARENT, 2, 0)
-	draw_string(cabinet.app.ui_theme.default_font, Vector2(rect.position.x + 12, rect.position.y + 18),
+	Cabinet.box(list_rows, Rect2(rect.position.x, rect.position.y + 1, 4, rect.size.y - 2), tone, Color.TRANSPARENT, 2, 0)
+	list_rows.draw_string(cabinet.app.ui_theme.default_font, Vector2(rect.position.x + 12, rect.position.y + 18),
 		"%02d" % int(entry.number), HORIZONTAL_ALIGNMENT_LEFT, 34, 9, Color("8a7358"))
 	# 名称：未发现时压暗，但仍然显示正式名称（图鉴不是抽卡迷雾）。
 	var name_color: Color = Color("3b2a1c") if seen else Color("7a6448")
-	draw_string(cabinet.app.ui_theme.default_font, Vector2(rect.position.x + 40, rect.position.y + 21),
+	list_rows.draw_string(cabinet.app.ui_theme.default_font, Vector2(rect.position.x + 40, rect.position.y + 21),
 		str(entry.name), HORIZONTAL_ALIGNMENT_LEFT, 250, 15 + cabinet.font_size_bonus, name_color)
 	# 等级徽章：跟着名称的长度走，短名字不会拖出一大段空白。
 	var name_width: float = cabinet.app.ui_theme.default_font.get_string_size(str(entry.name),
@@ -298,27 +308,27 @@ func _draw_row(index: int, rect: Rect2) -> void:
 	var star_text := "★".repeat(clampi(level, 1, 5))
 	var badge_w := maxf(28.0, cabinet.app.ui_theme.default_font.get_string_size(star_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x + 10.0)
 	var badge := Rect2(rect.position.x + 44 + minf(name_width, 150.0), rect.position.y + 8, badge_w, 16)
-	Cabinet.box(self, badge, Color(tone, .18), Color(tone, .55), 4, 1)
-	draw_string(cabinet.app.ui_theme.default_font, Vector2(badge.position.x, badge.position.y + 12),
+	Cabinet.box(list_rows, badge, Color(tone, .18), Color(tone, .55), 4, 1)
+	list_rows.draw_string(cabinet.app.ui_theme.default_font, Vector2(badge.position.x, badge.position.y + 12),
 		star_text, HORIZONTAL_ALIGNMENT_CENTER, badge.size.x, 9, tone.darkened(.35))
 	# 规则：两行，宽度固定，不让长句子把行高撑开。
-	draw_multiline_string(cabinet.app.ui_theme.default_font,
+	list_rows.draw_multiline_string(cabinet.app.ui_theme.default_font,
 		Vector2(rect.position.x + 40, rect.position.y + 38), str(entry.rule),
 		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 190, 10, 2, Color("5c4632"))
 	# 触发次数
 	var count := int(entry.trigger_count)
 	var count_text := "×%d" % count if count > 0 else "未触发"
-	draw_string(cabinet.app.ui_theme.default_font, Vector2(rect.end.x - 92, rect.position.y + 24),
+	list_rows.draw_string(cabinet.app.ui_theme.default_font, Vector2(rect.end.x - 92, rect.position.y + 24),
 		count_text, HORIZONTAL_ALIGNMENT_RIGHT, 62, 11, Color("8a5b23") if count > 0 else Color("9c8b74"))
 	# 预览键
 	var preview := preview_rect(index)
 	var hover_preview_row := hover_preview == index
-	Cabinet.plate(self, preview, 4, .55 if hover_preview_row else .22)
-	draw_string(cabinet.app.ui_theme.default_font, Vector2(preview.position.x, preview.position.y + 16),
+	Cabinet.plate(list_rows, preview, 4, .55 if hover_preview_row else .22)
+	list_rows.draw_string(cabinet.app.ui_theme.default_font, Vector2(preview.position.x, preview.position.y + 16),
 		"预览", HORIZONTAL_ALIGNMENT_CENTER, preview.size.x, 10,
 		Color("f8e8c4") if hover_preview_row else Color("c8b48c"))
 	if entry.get("central", false):
-		draw_string(cabinet.app.ui_theme.default_font, Vector2(rect.position.x + 150, rect.position.y + 21),
+		list_rows.draw_string(cabinet.app.ui_theme.default_font, Vector2(rect.position.x + 150, rect.position.y + 21),
 			"中央", HORIZONTAL_ALIGNMENT_LEFT, 40, 9, Color("a8792c"))
 
 func _draw_scrollbar() -> void:

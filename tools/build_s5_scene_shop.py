@@ -140,30 +140,126 @@ def warehouse(index, main, light, deep):
     ''', defs)
 
 
-def cart(index, main, light, deep):
+def straw_cart():
+    """Keep the two-wheel silhouette and painted straw color of scene_cart_straw."""
+    defs = '''
+    <linearGradient id="rim" x1="0%" y1="0%" x2="15%" y2="100%"><stop stop-color="#f5deb3"/><stop offset="1" stop-color="#bd8955"/></linearGradient>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="14%" y2="100%"><stop stop-color="#ddac75"/><stop offset=".49" stop-color="#c99462"/><stop offset="1" stop-color="#a47047"/></linearGradient>
+    <radialGradient id="tyre" cx="36%" cy="32%" r="75%"><stop stop-color="#b28458"/><stop offset=".7" stop-color="#8b5f40"/><stop offset="1" stop-color="#5a412e"/></radialGradient>
+    <radialGradient id="ground"><stop stop-color="#65452c" stop-opacity=".27"/><stop offset="1" stop-color="#65452c" stop-opacity="0"/></radialGradient>
+    '''
+    wheels = ''.join(f'''
+      <g transform="translate({x} {y})">
+        <circle r="{r}" fill="url(#tyre)" stroke="#705138" stroke-width="1.4"/>
+        <circle r="{r - 3.7}" fill="#c99c68" stroke="#8f653f" stroke-width="1.1"/>
+        <path d="M0-8v16m-8-8h16m-14-6 12 12m0-12-12 12" stroke="#846443" opacity=".7" stroke-width="1.7"/>
+        <path d="M-10 0q0-8 9-10" fill="none" stroke="#ecd5a2" opacity=".72" stroke-width="1.3"/>
+        <circle r="3.5" fill="#e0b26d" stroke="#815937" stroke-width="1.2"/>
+      </g>''' for x, y, r in [(36, 79, 13), (88, 76, 12)])
     return svg(132, 104, f'''
-    <ellipse cx="66" cy="86" rx="52" ry="11" fill="{SHADOW}" opacity=".20" stroke="none"/>
-    <path d="M96 63l27-12 5 8-27 16Z" fill="#b48a62"/>
-    <path d="M20 40Q22 27 37 28Q42 15 55 23Q66 14 75 25Q90 21 101 43Z" fill="#afc98a"/>
-    <path d="M12 42L105 40L97 73L25 76Z" fill="{main}"/>
-    <path d="M14 49Q56 56 102 46L100 54Q58 64 17 56Z" fill="{light}"/>
-    <path d="M29 61v9m20-7v9m21-10v9m17-13v10" stroke="{deep}"/>
-    <circle cx="39" cy="78" r="13" fill="#a37b58"/><circle cx="88" cy="77" r="13" fill="#a37b58"/>
-    <path d="M31 78h16m-8-8v16m-7-14 14 12m-1-12-12 12M80 77h16m-8-8v16m-6-14 12 12m0-12-12 12" stroke="{light}" stroke-width="1.5"/>
-    {badge(index,light,64,64)}
-    ''')
+    <ellipse cx="62" cy="101" rx="49" ry="3" fill="url(#ground)" stroke="none"/>
+    <g transform="translate(0 9)">
+    <g stroke-width="1.55" stroke="#826247">
+      <path d="M89 65L117 52Q123 48 125 53Q127 56 123 58L94 73Z" fill="#af8055"/>
+      <path d="M105 60L121 53" fill="none" stroke="#e1bc83" stroke-width="1.2"/>
+      <path d="M17 39Q45 29 99 36l4 12-80 6Z" fill="#916347"/>
+      <path d="M27 44q-4-9 1-13q5-3 9 3q-2-8 3-10q7 0 9 10l-5 9m19-4q-2-8 2-16q5-2 6 8q3-7 8-6q5 2 1 13" fill="#8ea467" stroke="#728653" stroke-width="1.3"/>
+      <path d="M40 44q-1-9 7-15q5-3 11 0q6 2 6 10q-7 8-24 5Zm26-3q-2-8 7-10q9-2 12 7q-4 8-19 3Z" fill="#ead5a9" stroke="#ae904f" stroke-width="1.15"/>
+      <path d="M76 40q0-6 4-9q5-2 9 2q4-7 10-4q3 6-2 11Z" fill="#a2af70" stroke="#7f8e5c" stroke-width="1.15"/>
+      <path d="M19 42L28 72q33 8 68-3l10-29Z" fill="url(#wood)"/>
+      <path d="M26 62Q57 71 99 58l-3 11q-37 11-68 3Z" fill="#9a6a44" opacity=".43" stroke="none"/>
+      <path d="M22 49q32 10 81 0l3-9q-49 9-87 2Z" fill="url(#rim)"/>
+      <path d="M23 45q35 9 77-2M31 58q8 3 18 3m27-3 20-5M32 68q11 3 19 2m18 0q12-1 21-4" fill="none" stroke="#f8d8a3" opacity=".69" stroke-width=".95"/>
+      <path d="M25 55Q58 64 101 52M28 65Q57 74 97 62" fill="none" stroke="#905e37" opacity=".66" stroke-width="1.1"/>
+      <path d="M30 51l4 20m56-23-4 22" fill="none" stroke="#826042" stroke-width="2.2" opacity=".58"/>
+      <path d="M48 59q11-1 20-3q5 2 6 7q-2 6-11 7q-9 0-16-3Z" fill="#ead09a" stroke="#9e774d" stroke-width="1.2"/>
+      <path d="M61 65q-7-3-5-7q2-2 5 2q5-4 6 0q0 3-6 5Z" fill="#9a7046" stroke="none"/>
+      <circle cx="32" cy="56" r="1.3" fill="#e8c48e" stroke="#9a7046" stroke-width=".7"/><circle cx="89" cy="53" r="1.3" fill="#e8c48e" stroke="#9a7046" stroke-width=".7"/>
+    </g>
+{wheels}
+    </g>
+    ''', defs)
 
 
-def basket(index, main, light, deep):
+def straw_basket():
+    """A woven counterpart, with a grounded bottom and the original arched handle."""
+    defs = '''
+    <linearGradient id="weave" x1="10%" y1="0%" x2="25%" y2="100%"><stop stop-color="#e7c184"/><stop offset=".52" stop-color="#cc9a64"/><stop offset="1" stop-color="#9b6c45"/></linearGradient>
+    <linearGradient id="wicker-rim" x1="0%" y1="0%" x2="18%" y2="100%"><stop stop-color="#f5dcb1"/><stop offset="1" stop-color="#b68a55"/></linearGradient>
+    <radialGradient id="ground"><stop stop-color="#65452c" stop-opacity=".26"/><stop offset="1" stop-color="#65452c" stop-opacity="0"/></radialGradient>
+    '''
+    strands = ''.join(f'<path d="M{x} {50 + abs(56-x) * .06:.1f}q{(56-x) * .08:.1f} 14 {(56-x) * .23:.1f} 27"/>' for x in range(28, 89, 6))
     return svg(112, 100, f'''
-    <ellipse cx="56" cy="86" rx="43" ry="9" fill="{SHADOW}" opacity=".18" stroke="none"/>
-    <path d="M23 49Q25 13 55 13Q86 13 90 48" fill="none" stroke="{deep}" stroke-width="7"/>
-    <path d="M18 50Q18 40 31 40Q33 28 48 34Q63 24 76 35Q95 36 96 50Z" fill="#a7c47f"/>
-    <path d="M11 48Q56 36 102 48L91 80Q56 96 22 80Z" fill="{main}"/>
-    <path d="M11 47Q56 43 102 47L100 55Q57 62 14 55Z" fill="{light}"/>
-    <path d="M18 64Q58 72 96 63M21 74Q58 84 92 73M32 56l5 24m13-22v25m14-26v26m15-27-5 25" stroke="{deep}" stroke-width="1.5" fill="none"/>
-    {badge(index,light,56,68)}
-    ''')
+    <ellipse cx="56" cy="89" rx="43" ry="9" fill="url(#ground)" stroke="none"/>
+    <g stroke="#836243" stroke-width="1.55">
+      <path d="M22 52C20 23 34 10 55 12Q86 10 91 50" fill="none" stroke="#886340" stroke-width="7"/>
+      <path d="M22 50C22 26 35 12 55 13Q82 12 89 47" fill="none" stroke="#c39462" stroke-width="4.3"/>
+      <path d="M23 42Q31 14 54 13Q82 13 87 40" fill="none" stroke="#efd0a0" stroke-width="1.2" opacity=".8"/>
+      <path d="m24 37 4 1m0-9 4 2m1-10 4 3m3-9 3 3m7-6 1 4m8-4-1 4m10-1-2 4m9-1-2 4m8 2-3 3m9 3-3 2" stroke="#8d704e" stroke-width="1" fill="none"/>
+      <ellipse cx="56" cy="47" rx="43" ry="14" fill="#a87c4e"/>
+      <ellipse cx="56" cy="47" rx="37" ry="10" fill="#866040" stroke-width="1.2"/>
+      <path d="M31 47q-9-1-11-7q5-3 12 3q-5-8 1-10q5 1 8 9q-1-11 6-10q4 3 0 13m19-3q0-8 7-8q5 4 1 8q5-9 13-6q3 4-6 9l-11 3" fill="#9fb478" stroke="#788951" stroke-width="1.15"/>
+      <path d="M29 52q-6-10 1-12q7-3 10 0q8-5 15 2q8-8 15-1q3-3 9 0q5 4 1 10Z" fill="#edcc97" stroke="#aa874f" stroke-width="1.15"/>
+      <path d="M12 49Q52 62 100 48L92 72Q88 84 64 87Q36 89 22 79Z" fill="url(#weave)"/>
+      <path d="M20 67q32 18 74-3l-4 12q-25 18-65 5Z" fill="#9e6844" opacity=".26" stroke="none"/>
+      <g stroke="#805839" stroke-width="1.1" fill="none" opacity=".40">{strands}</g>
+      <path d="M18 60Q54 73 96 59m-76 8q36 15 74-1m-70 8q33 14 66-2m-59 8q30 8 53-3" fill="none" stroke="#a57348" stroke-width="1.3"/>
+      <path d="M19 62q8 3 17 5m3 0 11 2m17 0 11-2m3-1 11-3m-69 6q14 6 28 7m15 0q11-1 21-5m-55 9q21 8 48-1" fill="none" stroke="#f0cf91" stroke-width=".95" opacity=".75"/>
+      <path d="M13 46Q56 59 99 45l.5 6q-36 17-85 4Z" fill="url(#wicker-rim)"/>
+      <path d="m20 50 3 5m5-2 3 5m6-3 3 5m7-4 3 5m7-4 3 4m7-5 3 4m7-5 3 4m7-6 3 4m5-7 3 4" fill="none" stroke="#a87a4c" stroke-width="1" opacity=".66"/>
+      <path d="M51 62q4-1 10-1l3 11q-7 3-15 0Z" fill="#ead1a3" stroke="#996e42" stroke-width="1.05"/>
+      <path d="M56 69q-5-2-3-4q2-2 3 0q3-3 4-1q1 3-4 5Z" fill="#a4744c" stroke="none"/>
+    </g>
+    ''', defs)
+
+
+def scene_finish(parts, index, kind):
+    """Keep painted wood and wicker construction, with original shop palette families."""
+    if index == 0:
+        return parts
+    # Body-light, half-tone, side shade, rim-light, rim-shade, wood seam, and gold cloth.
+    colors = [
+        ('#b6c482', '#94a86e', '#657954', '#ede9b9', '#a8a26d', '#708451', '#e4e6a9'),
+        ('#9fbcc4', '#7fa4b0', '#527b8a', '#e8eece', '#98b7b1', '#557d86', '#d9eac6'),
+        ('#d09b98', '#b68086', '#82566a', '#f6dec9', '#bf8a87', '#8c5e66', '#efd1b3'),
+    ][index - 1]
+    body_hi, body_mid, body_low, rim_hi, rim_low, seam, cloth = colors
+    if kind == 'cart':
+        # Face paint stays on the planks; wheel tread and shaft remain natural wood.
+        palette = dict(zip(('#ddac75', '#c99462', '#a47047', '#f5deb3', '#bd8955',
+                            '#905e37', '#ead09a', '#f8d8a3', '#9a6a44'),
+                           (body_hi, body_mid, body_low, rim_hi, rim_low,
+                            seam, cloth, rim_hi, seam)))
+        old = 'M61 65q-7-3-5-7q2-2 5 2q5-4 6 0q0 3-6 5Z'
+        new = [
+            'M57 64q-1-7 9-6q0 6-7 6l-3 2 0-1Z',
+            'M61 56q9 6 2 9q-3 1-5-2q-1-2 3-7Z',
+            'M61 61a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0Zm5 0a2 2 0 1 1-4 0a2 2 0 1 1 4 0Zm-6-3q1-4 5-3q0 3-5 3Z',
+        ][index - 1]
+        mark = '#9a7046'
+    else:
+        palette = dict(zip(('#e7c184', '#cc9a64', '#9b6c45', '#f5dcb1', '#b68a55',
+                            '#a57348', '#ead1a3', '#f0cf91', '#c39462', '#efd0a0', '#886340'),
+                           (body_hi, body_mid, body_low, rim_hi, rim_low,
+                            seam, cloth, rim_hi, rim_low, rim_hi, body_low)))
+        old = 'M56 69q-5-2-3-4q2-2 3 0q3-3 4-1q1 3-4 5Z'
+        new = [
+            'M52 68q-1-5 8-5q0 6-7 6l-2 1 0-1Z',
+            'M56 63q6 5 1 7q-3 1-4-2q0-2 3-5Z',
+            'M55.5 67a1.9 1.9 0 1 1-3.8 0a1.9 1.9 0 1 1 3.8 0Zm4.8 0a1.9 1.9 0 1 1-3.8 0a1.9 1.9 0 1 1 3.8 0Zm-5.1-2q1-3 4-3q0 3-4 3Z',
+        ][index - 1]
+        mark = '#a4744c'
+    for before, after in palette.items():
+        parts = parts.replace(before, after)
+    return parts.replace(f'd="{old}" fill="{mark}"', f'd="{new}" fill="{body_low}"')
+
+
+def cart(index, _main, _light, _deep):
+    return scene_finish(straw_cart(), index, "cart")
+
+
+def basket(index, _main, _light, _deep):
+    return scene_finish(straw_basket(), index, "basket")
 
 
 def main():

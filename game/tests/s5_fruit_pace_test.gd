@@ -56,6 +56,7 @@ func run() -> void:
 	view.preview_enabled = true
 	await frames(4)
 	check_voice_gate()
+	check_lamp_routes_and_music()
 	await check_every_award_pace()
 	await check_compound_pace()
 	await check_zero_payout()
@@ -172,6 +173,55 @@ func check_voice_gate() -> void:
 
 # ---------------------------------------------------------------- 逐格节奏
 
+func check_lamp_routes_and_music() -> void:
+	var count := Slots.TRACK.size()
+	var victory := view.sounds.clip("fruit_victory") as AudioStream
+	for stop in Slots.draw_cells():
+		for target in range(count):
+			var round := {"special": "lucky_lamp", "stop": stop, "gifts": [target]}
+			var route: Vector2i = view.award_route(round, 0)
+			var clockwise := posmod(target - int(stop), count)
+			check(route.x == stop and posmod(route.x + route.y, count) == target
+				and absi(route.y) == maxi(clockwise, count - clockwise), "long arc reaches the committed lamp")
+		var bonus := snapshot("lightning", stop, [], full_bets())
+		for paid in [1, Slots.bet_total(bonus.staked), Slots.bet_total(bonus.staked) + 1]:
+			bonus.paid = paid
+			check(view.fruit_settle_cue(bonus) == victory, "bonus music is independent of net payout")
+		bonus.staked = [10000, 0, 0, 0, 0, 0, 0, 0]
+		bonus.paid = 100
+		check(view.fruit_settle_cue(bonus) == victory, "100 paid on 10000 staked plays music")
+	var compound := {"special": "chain_award", "stop": 9, "gifts": [12, 10, 11],
+		"fruit_result": {"events": [{"id": "lucky_lamp", "cells": [{}]}, {"id": "train", "cells": [{}, {}]}]}}
+	check(view.award_route(compound, 0) == Vector2i(9, 3 - count)
+		and view.award_route(compound, 1) == Vector2i(9, 1) and view.award_route(compound, 2) == Vector2i(10, 1),
+		"compound train starts at the draw cell and proceeds one lamp at a time")
+	var bets: Array = Slots.Fruit.EMPTY_BETS.duplicate()
+	bets[0] = Slots.FRUIT_BET_STEP
+	var miss := snapshot("", 8, [], bets)
+	check(miss.special.is_empty() and miss.paid == 0 and view.fruit_settle_cue(miss) == view.sounds.clip("miss"),
+		"no award and no payout plays only miss")
+	for award in ["lucky_lamp", "lightning"]:
+		var path := [8] if award == "lucky_lamp" else [8, 5, 1]
+		var unbacked := snapshot(award, bonus_stop(), path, bets)
+		check(unbacked.paid == 0 and view.fruit_settle_cue(unbacked) == view.sounds.clip("miss"),
+			award + " plays no music when all awarded lamps are unbacked")
+		var backed := bets.duplicate()
+		backed[Slots.TRACK[8][0]] = Slots.FRUIT_BET_STEP
+		check(view.fruit_settle_cue(snapshot(award, bonus_stop(), path, backed)) == victory,
+			award + " plays music with just one backed lamp")
+	for sample in [1, 2, 3, 4]:
+		check(view.fruit_settle_cue(view.sample_round(sample)) == Sounds.FRUIT_WIN,
+			"ordinary payouts keep the win jingle regardless of stake")
+	for sample in [7, 8]:
+		var train: Dictionary = view.sample_round(sample)
+		play(train)
+		check(not view.fruit_fanfare.playing, "the fanfare waits for train settlement")
+		view.finish_motion()
+		check(view.fruit_fanfare.stream == victory and view.fruit_fanfare.playing and not view.fruit_phase.playing,
+			"both losing and profitable bonus trains start the same music at settlement")
+		view.skip_fruit_win()
+		check(not view.fruit_fanfare.playing, "skipping stops the bonus fanfare")
+
 ## 22 种奖项：格数从真实快照取，节奏按 0.60 / 0.70 s 一格，收尾统一 1.0 s。
 func check_every_award_pace() -> void:
 	var ids: Array = Slots.Fruit.catalog(Slots.Fruit.history_default()).map(func(entry): return str(entry.id))
@@ -184,9 +234,19 @@ func check_every_award_pace() -> void:
 		var stop := int(Slots.Fruit.config.center_chicken) if id == "chicken_super" else bonus_stop()
 		var path: Array = Slots.Fruit.crossing(stop, 24) if id == "chicken_super" else []
 		var round := snapshot(id, stop, path, full_bets())
+		check(view.fruit_settle_cue(round) == view.sounds.clip("fruit_victory"), id + " uses the bonus fanfare")
 		play(round)
 		var cells: int = 0
 		for entry in round.fruit_result.events:
+			for local in range(entry.path.size()):
+				var route: Vector2i = view.award_route(round, cells + local)
+				var target := int(entry.path[local])
+				var count := Slots.TRACK.size()
+				var clockwise := posmod(target - stop, count)
+				var continuous: bool = entry.id in ["train", Slots.CHICKEN_SUPER]
+				var distance := 1 if continuous else maxi(clockwise, count - clockwise)
+				check(posmod(route.x + route.y, count) == target and absi(route.y) == distance,
+					id + " takes the correct route to each committed lamp")
 			cells += entry.path.size()
 		check(view.award_times.size() == cells, id + " schedules exactly its real cells")
 		var core := 0.0
@@ -324,6 +384,7 @@ func check_zero_payout() -> void:
 		var broke := snapshot(id, bonus_stop(), [], Slots.Fruit.EMPTY_BETS.duplicate())
 		play(broke)
 		check(int(broke.paid) == 0, id + " can pay nothing at all")
+		check(view.fruit_settle_cue(broke) == view.sounds.clip("miss"), id + " has no music without a backed lamp")
 		check(is_equal_approx(view.duration, rich_total),
 			id + " plays the same full show when it pays nothing")
 		check(view.award_times.size() == rich_cells, id + " still lands every cell with a zero payout")

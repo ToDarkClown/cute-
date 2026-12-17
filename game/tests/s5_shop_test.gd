@@ -162,6 +162,14 @@ func run() -> void:
 		"main shop and talents share the top navigation row")
 	await click(main_shop_button)
 	check(await storefront_ready(), "main navigation opens the storefront")
+	if "--legacy-scene-materials" in OS.get_cmdline_user_args():
+		await verify_scene_material_batch()
+		await finish_report(report)
+		return
+	if "--straw-scene-art-only" in OS.get_cmdline_user_args():
+		await verify_straw_scene_art()
+		await finish_report(report)
+		return
 	if "--preview-only" in OS.get_cmdline_user_args():
 		app.set_process(true)
 		await verify_actor_preview(app.shop_view)
@@ -711,6 +719,89 @@ func select_scene(id: String) -> void:
 			await settle()
 			return
 	check(false, "scene category contains "+id)
+
+func verify_scene_material_batch() -> void:
+	for shade in ["straw", "moss", "river", "berry"]:
+		if not app.shop_open():
+			await click(app.main_view.get_node("CosmeticShopButton"))
+			if not await storefront_ready():
+				check(false, "storefront can reopen for " + shade)
+				return
+		await verify_straw_scene_art(shade)
+
+func low_wheel_edge(image: Image) -> int:
+	var x: int = roundi(36.0 * image.get_width() / 132.0)
+	for y in range(image.get_height() - 1, 0, -1):
+		if image.get_pixel(x, y).a > 0.70:
+			return y + 1
+	return -1
+
+func verify_straw_scene_art(shade: String = "straw") -> void:
+	var shop = app.shop_view
+	var cart_id := "scene_cart_" + shade
+	var basket_id := "scene_basket_" + shade
+	var before: Dictionary = app.model.state.battle.duplicate(true)
+	await click(shop.scope_buttons.scene)
+	for pair in [["scene_cart", cart_id], ["scene_basket", basket_id]]:
+		var category: String = pair[0]
+		var id: String = pair[1]
+		await select_scene(category)
+		var entry := product(id)
+		check(is_instance_valid(entry), "shop still lists " + id)
+		if not is_instance_valid(entry):
+			continue
+		var relevant: Texture2D = app.cosmetic_visuals.scene_texture(category, id)
+		check(relevant != null and relevant.resource_path.ends_with("/" + id + ".svg"), "stable asset path for " + id)
+		check(relevant != null and relevant.get_width() >= 336, "crisp imported preview at shop scale: " + id)
+		await click(entry)
+		check(shop.scene_preview.visible and shop.scene_preview.texture == relevant, "original art appears in trial " + id)
+		check(app.model.cosmetic_shop.outfit(app.model.state.profile, category).get("skin", "") != id, "trial does not equip " + id)
+		await capture(id + "_shop", root)
+		var old_coins: int = app.model.state.profile.coins
+		var price: int = app.model.cosmetic_shop.by_id[id].price
+		await click(shop.buy_button)
+		check(id in app.model.state.profile.cosmetics.owned and app.model.state.profile.coins == old_coins - price, "normal button purchases " + id + " at current price")
+		await click(shop.apply_button)
+		check(app.store.load_state().profile.cosmetics.equipped.get(category, {}).get("skin", "") == id, "equip keeps stable id on disk: " + id)
+	check(app.model.state.battle == before, "scene cosmetics leave battle state unchanged")
+	app.close_modal()
+	await settle()
+	for id in ["G037", "G020"]:
+		var gate: String = app.model.level(id).unlock_after
+		if not gate in app.model.state.profile.cleared:
+			app.model.state.profile.cleared.append(gate)
+	check(app.model.start_mission(false, "G037"), "load actual escort battlefield")
+	if app.model.state.battle.goal.has("cart"):
+		app.model.state.battle.goal.cart = {"spawned":true,"hp":5,"distance":100.0,"arrived":false}
+		app.main_view.rebuild()
+		await settle()
+		var cart: Node2D = app.main_view.escort_cart
+		check(is_instance_valid(cart), "escort sprite exists")
+		if is_instance_valid(cart):
+			cart.update_cart(.1, false)
+			await capture("G037_escort_alive" + ("_" + shade if shade != "straw" else ""), root)
+			check(cart.visible and cart.sprite.texture == app.cosmetic_visuals.scene_texture("scene_cart", cart_id), "escort renders the purchased cart")
+			var pixels: Image = cart.sprite.texture.get_image()
+			var edge := low_wheel_edge(pixels)
+			var contact_y: float = cart.sprite.position.y + edge * cart.sprite.scale.y
+			check(edge >= 0 and contact_y >= -4.0 and contact_y <= 1.0,
+				"front wheel reaches ground within 4 px: " + cart_id + " actual " + str(contact_y))
+			app.model.state.battle.goal.cart.hp = 0
+			cart.update_cart(.1, false)
+			await capture("G037_escort_destroyed" + ("_" + shade if shade != "straw" else ""), root)
+			check(cart.costume_damaged and cart.sprite.self_modulate != Color.WHITE, "destroyed cart keeps its existing tint")
+	check(app.model.start_mission(false, "G020"), "load real two-basket battlefield")
+	app.model.state.battle.goal.hp = [6, 0]
+	app.main_view.rebuild()
+	await settle()
+	await capture("G020_baskets" + ("_" + shade if shade != "straw" else ""), root)
+	var matches := 0
+	var zones: Dictionary = app.main_view.scenery_feedback._hits
+	for lane in [0, 1]:
+		var row: Dictionary = zones.get("basket_%d" % lane, {})
+		if row.values().has(app.cosmetic_visuals.scene_texture("scene_basket", basket_id)):
+			matches += 1
+	check(matches == 2, "both real endpoints render the basket skin, including the destroyed lane")
 
 func verify_scene_equipment() -> void:
 	app.switch_mode("main")

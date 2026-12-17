@@ -1,11 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="132" height="104" viewBox="0 0 132 104"><defs></defs><g stroke="#694a38" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="66" cy="86" rx="52" ry="11" fill="#584434" opacity=".20" stroke="none"/>
-    <path d="M96 63l27-12 5 8-27 16Z" fill="#b48a62"/>
-    <path d="M20 40Q22 27 37 28Q42 15 55 23Q66 14 75 25Q90 21 101 43Z" fill="#afc98a"/>
-    <path d="M12 42L105 40L97 73L25 76Z" fill="#b67882"/>
-    <path d="M14 49Q56 56 102 46L100 54Q58 64 17 56Z" fill="#fae3ca"/>
-    <path d="M29 61v9m20-7v9m21-10v9m17-13v10" stroke="#8f4b61"/>
-    <circle cx="39" cy="78" r="13" fill="#a37b58"/><circle cx="88" cy="77" r="13" fill="#a37b58"/>
-    <path d="M31 78h16m-8-8v16m-7-14 14 12m-1-12-12 12M80 77h16m-8-8v16m-6-14 12 12m0-12-12 12" stroke="#fae3ca" stroke-width="1.5"/>
-    <g transform="translate(64 64)" fill="#fae3ca" stroke-width="1.5"><circle cx="-4" cy="3" r="5"/><circle cx="4" cy="3" r="5"/><path d="M0-3q1-7 8-5" fill="none"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="104" viewBox="0 0 132 104"><defs>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="15%" y2="100%"><stop stop-color="#f6dec9"/><stop offset="1" stop-color="#bf8a87"/></linearGradient>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="14%" y2="100%"><stop stop-color="#d09b98"/><stop offset=".49" stop-color="#b68086"/><stop offset="1" stop-color="#82566a"/></linearGradient>
+    <radialGradient id="tyre" cx="36%" cy="32%" r="75%"><stop stop-color="#b28458"/><stop offset=".7" stop-color="#8b5f40"/><stop offset="1" stop-color="#5a412e"/></radialGradient>
+    <radialGradient id="ground"><stop stop-color="#65452c" stop-opacity=".27"/><stop offset="1" stop-color="#65452c" stop-opacity="0"/></radialGradient>
+    </defs><g stroke="#694a38" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="62" cy="101" rx="49" ry="3" fill="url(#ground)" stroke="none"/>
+    <g transform="translate(0 9)">
+    <g stroke-width="1.55" stroke="#826247">
+      <path d="M89 65L117 52Q123 48 125 53Q127 56 123 58L94 73Z" fill="#af8055"/>
+      <path d="M105 60L121 53" fill="none" stroke="#e1bc83" stroke-width="1.2"/>
+      <path d="M17 39Q45 29 99 36l4 12-80 6Z" fill="#916347"/>
+      <path d="M27 44q-4-9 1-13q5-3 9 3q-2-8 3-10q7 0 9 10l-5 9m19-4q-2-8 2-16q5-2 6 8q3-7 8-6q5 2 1 13" fill="#8ea467" stroke="#728653" stroke-width="1.3"/>
+      <path d="M40 44q-1-9 7-15q5-3 11 0q6 2 6 10q-7 8-24 5Zm26-3q-2-8 7-10q9-2 12 7q-4 8-19 3Z" fill="#ead5a9" stroke="#ae904f" stroke-width="1.15"/>
+      <path d="M76 40q0-6 4-9q5-2 9 2q4-7 10-4q3 6-2 11Z" fill="#a2af70" stroke="#7f8e5c" stroke-width="1.15"/>
+      <path d="M19 42L28 72q33 8 68-3l10-29Z" fill="url(#wood)"/>
+      <path d="M26 62Q57 71 99 58l-3 11q-37 11-68 3Z" fill="#8c5e66" opacity=".43" stroke="none"/>
+      <path d="M22 49q32 10 81 0l3-9q-49 9-87 2Z" fill="url(#rim)"/>
+      <path d="M23 45q35 9 77-2M31 58q8 3 18 3m27-3 20-5M32 68q11 3 19 2m18 0q12-1 21-4" fill="none" stroke="#f6dec9" opacity=".69" stroke-width=".95"/>
+      <path d="M25 55Q58 64 101 52M28 65Q57 74 97 62" fill="none" stroke="#8c5e66" opacity=".66" stroke-width="1.1"/>
+      <path d="M30 51l4 20m56-23-4 22" fill="none" stroke="#826042" stroke-width="2.2" opacity=".58"/>
+      <path d="M48 59q11-1 20-3q5 2 6 7q-2 6-11 7q-9 0-16-3Z" fill="#efd1b3" stroke="#9e774d" stroke-width="1.2"/>
+      <path d="M61 61a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0Zm5 0a2 2 0 1 1-4 0a2 2 0 1 1 4 0Zm-6-3q1-4 5-3q0 3-5 3Z" fill="#82566a" stroke="none"/>
+      <circle cx="32" cy="56" r="1.3" fill="#e8c48e" stroke="#9a7046" stroke-width=".7"/><circle cx="89" cy="53" r="1.3" fill="#e8c48e" stroke="#9a7046" stroke-width=".7"/>
+    </g>
+
+      <g transform="translate(36 79)">
+        <circle r="13" fill="url(#tyre)" stroke="#705138" stroke-width="1.4"/>
+        <circle r="9.3" fill="#c99c68" stroke="#8f653f" stroke-width="1.1"/>
+        <path d="M0-8v16m-8-8h16m-14-6 12 12m0-12-12 12" stroke="#846443" opacity=".7" stroke-width="1.7"/>
+        <path d="M-10 0q0-8 9-10" fill="none" stroke="#ecd5a2" opacity=".72" stroke-width="1.3"/>
+        <circle r="3.5" fill="#e0b26d" stroke="#815937" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(88 76)">
+        <circle r="12" fill="url(#tyre)" stroke="#705138" stroke-width="1.4"/>
+        <circle r="8.3" fill="#c99c68" stroke="#8f653f" stroke-width="1.1"/>
+        <path d="M0-8v16m-8-8h16m-14-6 12 12m0-12-12 12" stroke="#846443" opacity=".7" stroke-width="1.7"/>
+        <path d="M-10 0q0-8 9-10" fill="none" stroke="#ecd5a2" opacity=".72" stroke-width="1.3"/>
+        <circle r="3.5" fill="#e0b26d" stroke="#815937" stroke-width="1.2"/>
+      </g>
+    </g>
     </g></svg>

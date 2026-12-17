@@ -13,6 +13,7 @@ RETIRED_VOICE = frozenset(
  'assets/audio/s5/fruit_machine_v3/voice/' + name
  for name in ('bonus_trigger.wav', 'fruit_voice_random_big.wav')
 )
+RETIRED_SFX = frozenset({"assets/audio/s5/new_friend.wav"})
 class S5Checker(S4Checker):
  def __init__(self,root):super().__init__(root);self.stage='S5'
  def refresh_hash(self,path,previous):
@@ -1043,10 +1044,10 @@ class S5Checker(S4Checker):
   self.require(len(baseline) == 34 and len(fruit) == 9 and len(voices) == 23 and len(generated) == 25
                and len(approved) == 91,
                'audio_count', '34 baseline WAVs, 9 fruit machine effects, 22 V4 announcements, 1 retained voice and 25 prepared V4 assets')
-  for path in RETIRED_VOICE:
+  for path in RETIRED_VOICE | RETIRED_SFX:
    archived = exact_file(self.root / RUNTIME_RETIREMENT, path)
    self.require(sha(archived.read_bytes()) == approved.get(path), 'audio_hash', path)
-  expected = approved.keys() - RETIRED_VOICE
+  expected = approved.keys() - RETIRED_VOICE - RETIRED_SFX
   actual = {path.relative_to(game).as_posix() for path in (game / 'assets/audio').rglob('*.wav')}
   self.require(actual == expected, 'audio_inventory',
                f'Missing: {sorted(expected - actual)}; unregistered: {sorted(actual - expected)}')

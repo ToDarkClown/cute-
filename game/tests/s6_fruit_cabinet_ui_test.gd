@@ -221,6 +221,16 @@ func check_overlays() -> void:
 	view.codex._rebuild()
 	check(view.codex.rows.size() == 22, "the all tab keeps every award")
 	check(view.codex.max_scroll() > 0.0, "the codex list scrolls instead of squeezing rows")
+	var codex_ui = view.codex
+	check(codex_ui.size == Vector2(View.FRUIT_BODY) and Rect2(Vector2.ZERO, codex_ui.size).encloses(codex_ui.PANEL),
+		"codex fits the fruit cabinet")
+	check(codex_ui.list_clip.clip_contents and codex_ui.list_clip.get_rect() == codex_ui.LIST,
+		"partially visible rows clip to the list")
+	codex_ui.scroll_to(codex_ui.LIST.end.y + 100, 0)
+	check(codex_ui.LIST.encloses(codex_ui.row_rect(21)) and codex_ui.row_at(codex_ui.preview_rect(21).get_center()) == 21,
+		"last award and preview fully accessible at bottom")
+	codex_ui.scroll_to(0, 0)
+	check(codex_ui.scroll == 0 and codex_ui.LIST.encloses(codex_ui.row_rect(0)), "first award fully visible at top")
 	view.codex.close()
 	await frames(1)
 	check(not view.codex.visible, "codex closes without leaving the cabinet")

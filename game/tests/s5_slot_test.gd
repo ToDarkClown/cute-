@@ -433,7 +433,7 @@ func check_view() -> void:
 	check(fruit_view.motion.is_empty() and app.model.state.profile.coins == after_spin, "reduced motion does not pay again")
 	check(fruit_view.get_node_or_null("SlotResultLight") == null, "ordinary fruit win keeps its regular result")
 	if DisplayServer.get_name() != "headless":
-		check(fruit_view.fruit_fanfare.stream == fruit_view.fruit_settle_cue(fruit), "fruit settle cue follows the real net result")
+		check(fruit_view.fruit_fanfare.stream == fruit_view.fruit_settle_cue(fruit), "fruit settle cue follows the awarded result")
 	await snapshot("s5_slots_fruit", app.companion_window)
 	await click(Vector2(143, 522))
 	check(app.modal_open and app.companion_menu.title.contains("规则与结果"), "details opens the companion card menu")
@@ -1034,8 +1034,8 @@ func check_special_timeline(view: Control) -> void:
 			previous = a.gifts[i]
 		check(running == a.paid, "the final displayed amount matches the committed payout")
 		if sample == 7:
-			check(view.fruit_settle_cue(a) == view.sounds.clip("payout_short"),
-				"a losing train keeps its real type and uses the neutral close")
+			check(view.fruit_settle_cue(a) == view.sounds.clip("fruit_victory"),
+				"a bonus-cell train keeps its mechanical track and closes with victory even at a net loss")
 		view.skip_fruit_win()
 	View.SlotVoice.cache = cache
 	for kind in ["train", "small_triple", "large_triple", "grand_slam"]:

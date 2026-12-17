@@ -1621,19 +1621,49 @@ func draw_skill_ground() -> void:
 func draw_skill_reticle() -> void:
 	if not app.skill_aim_active() or not aim_point_on_field(skill_pointer): return
 	var valid := not skill_aim_sample.is_empty()
-	var ink := Color("436341") if valid else Color("975c48")
-	var radius := 16.0 if app.model.state.settings.large_text else 14.0
+	var large: bool = app.model.state.settings.large_text
+	var radius := 17.0 if large else 15.0
+	var paper := Color("fff1ce")
+	var ink := Color("3c593d") if valid else Color("81503d")
+	var accent := Color("aabe78") if valid else Color("e3ab75")
+	# The actual pointer stays empty around the dot so it doesn't hide
+	# the enemy, HP bar, or the underlying range / path preview.
 	for i in 4:
 		var angle := i*PI*.5 + PI*.25
-		var half := .39 if valid else .22
-		skill_cursor_layer.draw_arc(skill_pointer,radius,angle-half,angle+half,8,Color("fff5dc"),4.5,true)
-		skill_cursor_layer.draw_arc(skill_pointer,radius,angle-half,angle+half,8,ink,1.8,true)
-	var reach := 3.0
-	for direction: Vector2 in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
-		var from := skill_pointer+direction*reach
-		var to := skill_pointer+direction*(reach+3.0)
-		skill_cursor_layer.draw_line(from,to,Color("fff5dc"),3.6,true)
-		skill_cursor_layer.draw_line(from,to,ink,1.3,true)
+		var half := .55 if valid else .35
+		var edge := skill_pointer + Vector2.from_angle(angle)*(radius + 1.0)
+		skill_cursor_layer.draw_arc(skill_pointer+Vector2(0,1.2),radius,angle-half,angle+half,11,Color("493827",.34),5.8,true)
+		skill_cursor_layer.draw_arc(skill_pointer,radius,angle-half,angle+half,11,paper,5.4,true)
+		skill_cursor_layer.draw_arc(skill_pointer,radius,angle-half,angle+half,11,ink,2.1,true)
+		if valid:
+			skill_cursor_layer.draw_circle(edge,1.45,accent,true,-1,true)
+	# Leaf pair above the ring; turn inwards at the high edge of the board.
+	# This moves only the decoration, never the hit anchor.
+	var direction := -1.0 if skill_pointer.y > radius+12.0 else 1.0
+	var bud := skill_pointer+Vector2(0,direction*(radius-.5))
+	if valid:
+		draw_reticle_leaf(bud,Vector2(-1,direction),Color("a6b96d"),ink,paper)
+		draw_reticle_leaf(bud,Vector2(1.17,direction*1.16),Color("c4cf8b"),ink,paper)
+		skill_cursor_layer.draw_circle(skill_pointer,3.15,paper,true,-1,true)
+		skill_cursor_layer.draw_circle(skill_pointer,1.60,ink,true,-1,true)
+	else:
+		# A folded seed plus a short dash distinguish an unavailable cast even
+		# in greyscale, without adding a warning box or a large red X.
+		draw_reticle_leaf(bud+Vector2(-1,0),Vector2(.67,direction*.68),accent,ink,paper)
+		skill_cursor_layer.draw_line(skill_pointer-Vector2(2.45,0),skill_pointer+Vector2(2.45,0),paper,4.2,true)
+		skill_cursor_layer.draw_line(skill_pointer-Vector2(2.35,0),skill_pointer+Vector2(2.35,0),ink,1.42,true)
+
+func draw_reticle_leaf(at: Vector2, axis: Vector2, fill: Color, ink: Color, paper: Color) -> void:
+	var shape := PackedVector2Array()
+	for p: Vector2 in [Vector2(0,0),Vector2(2.0,4.4),Vector2(5.5,7.9),Vector2(10.9,8.7),
+			Vector2(11.5,7.2),Vector2(9.1,3.4),Vector2(6.0,.9),Vector2(2.1,-.2)]:
+		shape.append(at+p*axis)
+	var outline := shape.duplicate()
+	outline.append(shape[0])
+	skill_cursor_layer.draw_polyline(outline,paper,3.45,true)
+	skill_cursor_layer.draw_colored_polygon(shape,fill)
+	skill_cursor_layer.draw_polyline(outline,ink,1.25,true)
+	skill_cursor_layer.draw_line(at+Vector2(2.5,1.45)*axis,at+Vector2(8.2,5.6)*axis,Color(ink,.77),1.02,true)
 
 func _scenery_click(point: Vector2) -> bool:
 	if not app.model.is_s5() or not Rect2(Vector2.ZERO, board.size).has_point(point):

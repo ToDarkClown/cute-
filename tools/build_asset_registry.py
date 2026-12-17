@@ -227,9 +227,12 @@ def ref_cell(where, limit=2):
     return "、".join(shown) + extra
 
 
+# These tracks are selected by length and mode in Slotsounds.train_track.
+# A path/token search alone misses the formatted name: "train/" + "%s_%02d".
+FRUIT_TRAIN_TRACK = re.compile(r"^audio/s5/fruit_machine_v3/train/(?:super_24|train_(?:0[2-9]|1[0-9]|2[0-4]))\.wav$")
+
+
 UNUSED_HINTS = [
-    (re.compile(r"^audio/s\d?/?.*train/"), "语音训练采样，运行时不加载"),
-    (re.compile(r"^audio/s5/new_friend\.wav$"), "旧音效，音效表与代码均无引用"),
     (re.compile(r"fonts/.*\.txt$"), "字体许可原文"),
     (re.compile(r"^garden_guard/s5_fruit_kit/(?:a|b|p)\d"), "水果机原包符号/面板切片，已被 s5_reel_kit 与程序绘制取代"),
     (re.compile(r"^garden_guard/s5_fruit_kit/"), "水果机原包切片，运行时只用 s5_slot_view.gd 的 14 张外壳件"),
@@ -268,6 +271,8 @@ def main():
             f["status"] = STATUS_MAPPED
         elif used_alias:
             f["status"] = STATUS_USED_ALIAS
+        elif FRUIT_TRAIN_TRACK.fullmatch(f["rel"]) and "train_track" in code_tokens:
+            f["status"] = STATUS_USED_AUDIO
         elif f["ext"] == "wav":
             stem = Path(f["rel"]).stem
             # audio_service.gd 会按 "s5_" 前缀拼 s5/ 子目录，两种写法都要认
@@ -336,7 +341,7 @@ def main():
     add("| 素材种类 | 位图 / 矢量图 / 动画资源 / 音频 / 字体 / 着色器 / 数据 / 许可说明 |")
     add("| 使用中（直接引用） | `game/scripts`、`game/scenes`、`game/data`、`game/tests`、`game/project.godot`、`.tres` 内出现该 `res://` 路径 |")
     add("| 使用中·映射表 | 路径登记在 `game/data/art_library.json` 或 `game/data/s8_cute_ui.json`，由运行时按 ID 解析；没有静态路径调用点，可能经拼装 ID 访问 |")
-    add("| 使用中·音频名 | `audio_service.gd` 按名称拼路径加载的 wav，其名称出现在代码的音效表中 |")
+    add("| 使用中·音频名 | 按名称拼接路径的 wav，例如公用音效表及 `s5_slot_sounds.gd::train_track` 按档位加载的 24 段派奖音轨 |")
     add("| 未使用 | 三种都不成立：代码、数据、映射表、动画资源均无引用 |")
     add("| 非素材 | 许可原文、纯数据文件等，不计入素材总数与使用率 |")
     add("")
@@ -464,6 +469,8 @@ def main():
     add("- 霜扇蛾及珍珠造型的飞行图集原位替换，复用项目既有原画；源、生成命令与图集规格见 [素材调用与登记规范 §6](素材调用与登记规范.md)。")
     add("- 主线胜败演出：`s7_campaign_cadence.gd` 原创程序合成两组敲击声和短乐（内存生成，无独立资源文件）；参数、来源及样本哈希见 [素材调用与登记规范 §8](素材调用与登记规范.md)。")
     add("- 2026-12-15 移出 84 张跑灯水果机参考切片及 2 条停用语音，见 [归档及哈希](../../research/garden-guard/retired-runtime-20261215/inventory.csv)。保留的 result_blank.png 是大厅封面重制输入，已在导出预设明确排除。")
+    add("- 2026-12-17 移出已无运行时调用的 new_friend.wav 与导入旁车，见 [增量归档](../../research/garden-guard/retired-runtime-20261215/inventory-20261217.csv)；水果机火车轨由运行时拼接路径，仍在使用。")
+    add("- 稻草运菜车和粮筐的旧图与新哈希见 [独立修订](../../research/garden-guard/scene-shop-straw-revision-20261217/README.md)，两件素材的商品 ID 与装备不变。")
     add("- 新增或替换素材后重跑 `python -X utf8 tools/build_asset_registry.py`，本表与 `asset_registry.json` 一起刷新。")
     add("- `python -X utf8 tools/build_asset_registry.py --check` 在存在未使用素材时返回非零，可用于发行前巡检。")
     add("- 判定为「未使用」只代表当前代码与数据没有引用；若某素材由外部工具链在运行时按目录扫描加载，"

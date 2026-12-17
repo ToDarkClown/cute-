@@ -186,6 +186,12 @@ func overlays() -> void:
 	view.open_codex()
 	await frames(4)
 	await shoot("50_codex")
+	view.codex.scroll = 48.0
+	view.codex.queue_redraw()
+	await shoot("50_codex_partial")
+	view.codex.scroll_to(view.codex.LIST.end.y, 0)
+	view.codex.queue_redraw()
+	await shoot("50_codex_bottom")
 	if view.codex != null:
 		view.codex.close()
 	view.open_ledger()

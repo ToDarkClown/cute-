@@ -83,7 +83,24 @@ func course() -> void:
 	root.push_input(move,true)
 	app.field_guide.update_guide(.2)
 	await frames(3)
+	var view=app.main_view
+	check(not view.skill_aim_sample.is_empty() and view.skill_pointer.distance_to(destination.point)<1.0,
+		"sprout reticle keeps real G003 aiming point")
 	await shot("03-g003-bean-road-preview")
+	move=InputEventMouseMotion.new()
+	move.position=world(Vector2(825,35))
+	root.push_input(move,true)
+	await frames(3)
+	check(view.skill_aim_sample.is_empty() and view.aim_point_on_field(view.skill_pointer) and app.aim_tool=="whistle_focus" and b.food==2,
+		"unavailable reticle leaves Q armed and does not charge")
+	await shot("03b-g003-seed-no-target")
+	move=InputEventMouseMotion.new()
+	move.position=world(Vector2(987,113))
+	root.push_input(move,true)
+	await frames(3)
+	check(not view.aim_point_on_field(view.skill_pointer) and app.aim_tool=="whistle_focus",
+		"cursor art never escapes battle board")
+	await shot("03c-g003-reticle-off-field")
 	await key(KEY_ESCAPE)
 	check(app.aim_tool.is_empty() and app.field_guide.owns_skill_pause(),"Escape cancels aim but never silently exits lesson")
 	await key_aim(m,KEY_Q,"whistle_focus",destination.point,Vector2(825,35))

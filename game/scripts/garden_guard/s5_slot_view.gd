@@ -972,7 +972,7 @@ func finish_motion() -> void:
 		# 结果保持从演出一结束就建立：之后无论庆祝有没有播完，灯都不会再熄。
 		build_hold(fruit_round())
 		if fruit_audio_enabled():
-			# 音效跟着真实盈亏走：没赚到就只用中性到账声，不借庆祝旋律。
+			# 派奖曲与净赚语音独立判断。
 			fruit_fanfare.stream = fruit_settle_cue(a)
 			fruit_fanfare.volume_db = linear_to_db(float(app.audio.volume))
 			fruit_fanfare.play()
@@ -996,16 +996,14 @@ func can_skip_fruit() -> bool:
 	return fruit_win.active or (motion == "spin" and elapsed >= SPIN_TIME) or (motion.is_empty() and not fruit_preview.is_empty())
 
 func jackpot_victory(a: Dictionary) -> bool:
-	return not SlotPanel.voice_kind(a).is_empty() and FruitWinEffect.round_net(a) > 0
+	# 只看实际派彩，不扣除本局押注。直接发放的彩金也计入。
+	return int(a.paid) > 0 and not SlotPanel.voice_kind(a).is_empty()
 
 ## 大奖的胜利曲从结算开始完整播放，其余回合沿用到账音。
 func fruit_settle_cue(a: Dictionary) -> AudioStream:
-	var net := int(a.paid) - Rules.bet_total(a.staked)
-	if int(a.paid) <= 0:
-		return sounds.clip("miss")
-	if net > 0:
-		return sounds.clip("fruit_victory") if jackpot_victory(a) else Sounds.FRUIT_WIN
-	return sounds.clip("payout_even" if net == 0 else "payout_short")
+	if jackpot_victory(a):
+		return sounds.clip("fruit_victory")
+	return Sounds.FRUIT_WIN if int(a.paid) > 0 else sounds.clip("miss")
 
 ## 跳过演出：停止尚未完成的一次性表演与音频，金额直接对齐真实钱包，
 ## 然后进入最终的开奖结果保持状态——跳过不等于丢弃开奖结果。
@@ -1842,15 +1840,25 @@ func flight_index() -> int:
 	var index := revealed_gifts()
 	return index if index < award_times.size() and elapsed >= award_times[index].x else -1
 
+## 返回连续派奖段内的序号。复合奖中火车的第一节也从原始派奖格出发。
+func continuous_step(a: Dictionary, flight: int) -> int:
+	if Rules.is_continuous_award(a):
+		return flight
+	if a.has("fruit_result"):
+		for entry in a.fruit_result.events:
+			if flight < entry.cells.size():
+				return flight if entry.id in ["train", Rules.CHICKEN_SUPER] else -1
+			flight -= entry.cells.size()
+	return -1
+
 func award_route(a: Dictionary, flight: int) -> Vector2i:
-	var train := Rules.is_continuous_award(a)
-	var first: int = a.gifts[flight - 1] if train and flight > 0 else a.stop
+	var step := continuous_step(a, flight)
+	var first: int = a.gifts[flight - 1] if step > 0 else a.stop
 	var count := Rules.TRACK.size()
 	var steps := posmod(int(a.gifts[flight]) - first, count)
-	if not a.special.is_empty() and not train and steps > count / 2.0:
+	# 普通送灯一律选长弧，等距时顺时针。连续派奖严格按已提交的相邻格顺序走。
+	if step < 0 and steps < count / 2.0:
 		steps -= count
-	elif a.special.is_empty() and steps < count / 2.0:
-		steps += count
 	return Vector2i(first, steps)
 
 func award_distance(route: Vector2i, timing: Vector3, time: float) -> float:
@@ -1870,7 +1878,7 @@ func lamp_trail(index: int, head: int) -> float:
 
 func award_chase(a: Dictionary) -> Vector2i:
 	var flight := flight_index()
-	if flight < 0 or app.model.state.settings.reduced_motion or Rules.is_continuous_award(a):
+	if flight < 0 or app.model.state.settings.reduced_motion or continuous_step(a, flight) >= 0:
 		return Vector2i(-1, 0)
 	var timing := award_times[flight]
 	if elapsed < timing.y:
@@ -2175,12 +2183,7 @@ func draw_fruit() -> void:
 	draw_set_transform(shake)
 	for i in range(Rules.TRACK.size()):
 		draw_lamp(a, i, highlighted, shown_lamps, flash, chase, bets)
-	if Rules.is_continuous_award(a):
-		draw_train_couplings(a, shown_lamps)
-	elif not a.special.is_empty() and chase.x >= 0:
-		draw_special_chase_light(a)
-	# 第三阶段：22 种奖项的灯语叠加在灯格之上、中央盘之下，
-	# 所以光束永远不会盖住中央金额，也不会漏到木壳外面。
+	# 路线只通过灯格依次亮起表现。
 	director.draw_overlay(self)
 	draw_set_transform(Vector2.ZERO)
 	SlotPanel.draw_plates(self, a, false)
@@ -2370,10 +2373,6 @@ func draw_held_lamp_effect(index: int, power: float, tint: Color) -> void:
 			for petal in range(6):
 				var at := bulb + Vector2.from_angle(angle + petal * TAU / 6.0) * (5.5 + 2.8 * glow)
 				Cabinet.disc(self, at, 1.7, Color(tint.lightened(.35), .78 * glow))
-		"train", Rules.CHICKEN_SUPER, "jackpot":
-			for trail in range(1, 4):
-				var at := bulb + Vector2(-trail * 3.2, 0)
-				Cabinet.disc(self, at, 2.0, Color(tint, (.64 - trail * .12) * glow))
 		_:
 			Cabinet.disc(self, bulb, 9.0, Color(tint, .23 * glow))
 
@@ -2395,55 +2394,6 @@ func draw_multiplier_tag(inner: Rect2, value: int, backed: bool, dim: float, lig
 	draw_string(font, Vector2(left, baseline), text, HORIZONTAL_ALIGNMENT_LEFT, -1, points,
 		tag_color.lerp(Color(0.55, .50, .42), dim))
 
-## The route includes the draw cell as the starting point, including a full lap back to it.
-func draw_train_couplings(a: Dictionary, shown_lamps: Array) -> void:
-	if motion == "spin" and elapsed < awards_at:
-		return
-	var origin := lamp_center(a.stop)
-	var first := origin
-	for lamp in shown_lamps:
-		var second := lamp_center(lamp)
-		var direction := (second - first).normalized()
-		var trim := maxf(0.0, absf(direction.dot(CELL_SIZE)) * .5 - 2.0)
-		var from := first + direction * trim
-		var to := second - direction * trim
-		# 车钩：暗底 + 薄荷色导轨 + 一条白色高光，读起来是一节真正的车厢连接。
-		if first != origin and second != origin:
-			draw_line(from, to, Color("22150a"), 11.0, true)
-			draw_line(from, to, Color("6fb79d"), 5.0, true)
-			draw_line(from, to, Color("d8fff0", .70), 1.6, true)
-			var hook := first.lerp(second, .5)
-			draw_rect(Rect2(hook - Vector2(4, 2.4), Vector2(8, 4.8)), Color("2a1a0c"), true)
-			draw_rect(Rect2(hook - Vector2(3, 1.6), Vector2(6, 3.2)), Color("ffe0a2"), true)
-		first = second
-	var flight := flight_index()
-	if flight < 0:
-		return
-	var target := lamp_center(a.gifts[flight])
-	var direction := (target - first).normalized()
-	var trim := maxf(0.0, absf(direction.dot(CELL_SIZE)) * .5 - 2.0)
-	var source := first + direction * trim
-	var timing := award_times[flight]
-	var progress := clampf(inverse_lerp(timing.x, timing.z, elapsed), 0.0, 1.0)
-	var head := source.lerp(target - direction * trim, progress)
-	if first != origin and target != origin:
-		draw_line(source, head, Color("2a1a0c"), 9.0, true)
-		draw_line(source, head, Color("9ae5c5"), 4.0, true)
-	Cabinet.disc(self, head, 7.0, Color("9ae5c5", .30))
-	Cabinet.disc(self, head, 3.2, Color("f2fff8"))
-
-func draw_special_chase_light(a: Dictionary) -> void:
-	var flight := flight_index()
-	var route := award_route(a, flight)
-	var timing := award_times[flight]
-	var travel := award_distance(route, timing, elapsed)
-	var first := route.x + floori(travel) * signi(route.y)
-	var count := Rules.TRACK.size()
-	var source := lamp_center(posmod(first, count))
-	var target := lamp_center(posmod(first + signi(route.y), count))
-	var bulb := source.lerp(target, fposmod(travel, 1.0)) + Vector2(0, -CELL_SIZE.y * .5 + 6)
-	Cabinet.disc(self, bulb, 11.0, Color("ffcf6e", .22))
-	Cabinet.disc(self, bulb, 5.0, FruitWinEffect.WarmWhite)
 
 # ---------------------------------------------------------------- 底部控制台
 ## 控制台的底板、按键孔位、黄铜压条都在资源包的 shell_console 里，这里不再重画。

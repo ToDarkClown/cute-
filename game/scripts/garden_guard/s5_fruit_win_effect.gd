@@ -372,8 +372,6 @@ func draw_coins(profile: Dictionary) -> void:
 		var radius := float(profile.radius) * depth * lerpf(1.0, .33, smoothstep(.50, 1.0, phase))
 		var turn := cos(age * (17.0 + i % 5) + i)
 		var opacity := lerpf(.68, 1.0, (depth - .72) / .4)
-		if level >= 2 and phase < .54:
-			draw_line(start.lerp(point, .80), point, Color(Gold, opacity * .25), 2.0, true)
 		draw_set_transform(point, side * .17, Vector2(maxf(.18, absf(turn)), 1.0))
 		Cabinet.disc(self, Vector2(1, 1.5), radius, Color(Amber, opacity))
 		Cabinet.disc(self, Vector2.ZERO, radius, Color(Gold, opacity))

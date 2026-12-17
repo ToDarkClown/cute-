@@ -112,12 +112,18 @@ class S5ProfileTests(unittest.TestCase):
   c=S5Checker(self.root);c.check_cabinet_art({})
   self.assertEqual({e['code'] for e in c.errors},{'cabinet_art_hash','cabinet_art_retirement'})
  def test_retired_audio_tampering_and_reentry(self):
-  rel='assets/audio/s5/fruit_machine_v3/voice/bonus_trigger.wav'
-  path=self.root/RUNTIME_RETIREMENT/rel
-  path.write_bytes(path.read_bytes()+b'changed')
-  shutil.copyfile(path,self.root/'game'/rel)
-  c=S5Checker(self.root);c.check_audio(self.root/'game')
-  self.assertEqual({e['code'] for e in c.errors},{'audio_hash','audio_inventory'})
+  for rel in ('assets/audio/s5/fruit_machine_v3/voice/bonus_trigger.wav', 'assets/audio/s5/new_friend.wav'):
+   with self.subTest(rel=rel):
+    path=self.root/RUNTIME_RETIREMENT/rel
+    original=path.read_bytes()
+    path.write_bytes(original+b'changed')
+    runtime=self.root/'game'/rel
+    shutil.copyfile(path,runtime)
+    c=S5Checker(self.root);c.check_audio(self.root/'game')
+    self.assertEqual({e['code'] for e in c.errors},{'audio_hash','audio_inventory'})
+    self.assertTrue(any(rel in e['message'] for e in c.errors))
+    runtime.unlink()
+    path.write_bytes(original)
  def test_s6_typing_part_tampering(self):
   path=self.root/'game/assets/garden_guard_s6_typing/fog_body.svg'
   path.write_bytes(path.read_bytes()+b'changed')
