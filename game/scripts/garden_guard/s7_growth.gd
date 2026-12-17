@@ -149,7 +149,7 @@ static func active_text(id: String, owned: int) -> String:
 	var summary: Array[String] = []
 	for line in lines:
 		var count := lines.count(line)
-		var text := line if count == 1 else "%s，已累加 %d 级" % [line, count]
+		var text := line if count == 1 else "%s（累计 %d 级）" % [line, count]
 		if not text in summary:
 			summary.append(text)
 	return "\n".join(summary)
@@ -189,11 +189,12 @@ static func milestones(model: RefCounted) -> Array:
 			"开放主线招募。", "partners"))
 	for id in progression.crops_after:
 		list.append(milestone("crop/" + id, model.crop_name(id), progression.crops_after[id], "开放主线播种。", ""))
-	for id in progression.tools_after:
-		list.append(milestone("tool/" + id, model.lookup(model.s5.tools, id).name, progression.tools_after[id], "开放主线技能。", "talents"))
+	for id in model.CampaignSkills.ORDER:
+		var skill: Dictionary=model.CampaignSkills.CARDS[id]
+		list.append(milestone("tool/" + id, skill.name, skill.gate, skill.hint, "talents"))
 	list.append(milestone("facilities", "路线设施", progression.facilities_after, "可在道路上布置设施。", "talents"))
 	list.append(milestone("battle_plot", "主线第三块田", progression.third_plot_after, "出征时可用第三块粮田。", ""))
-	list.append(milestone("garden_plots", "小院开垦", "", "小院管理中心可扩建到四块生产田。", "garden"))
+	list.append(milestone("garden_plots", "小院开垦", "", "小院管理中心可扩建到四块菜地。", "garden"))
 	for id in config().garden:
 		var item: Dictionary = items()[id]
 		list.append(milestone("garden/" + id, item.name, level(id, 1).gate, level(id, 1).text, "garden"))

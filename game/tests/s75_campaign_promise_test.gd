@@ -197,7 +197,7 @@ func navigation() -> void:
 	await hit("CampaignGoal_G003")
 	check(app.resource_badges.get_child_count() == 0, "old float does not cover detail")
 	var detail := text_of(app.content_body)
-	check("救急萝卜" in detail and "叶菜" in detail, "A01 skill + crop")
+	check("萝卜急救" in detail and "叶菜" in detail, "A01 skill + crop")
 	await snap("02-multi")
 	await back("CampaignGoal_G003")
 	check(snapshot() == before, "A02 multi preview no writes")

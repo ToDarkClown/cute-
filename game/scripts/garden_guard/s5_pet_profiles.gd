@@ -74,7 +74,7 @@ const FURNITURE := {
 	"bowl": {"name": "食盆", "icon": "food_bowl", "price": 30, "hint": "伙伴偶尔过来吃一点免费点心"},
 	"bell_ball": {"name": "小铃球", "icon": "s5_basket_ok", "price": 0, "hint": "单击拨动，伙伴也会过来推球"},
 	"cushion": {"name": "软垫", "icon": "s5_pet_cushion", "price": 35, "action": "rest", "time": 22.0, "hint": "在软垫上安静歇一会儿"},
-	"bed": {"name": "小床", "icon": "rest_mat", "price": 35, "action": "sleep", "time": 10.0, "offset": -42.0, "hint": "依在软垫旁打盹"},
+	"bed": {"name": "小床", "icon": "rest_mat", "price": 35, "action": "sleep", "time": 10.0, "offset": -42.0, "hint": "在小床旁安稳打个盹"},
 	"plant": {"name": "盆栽", "icon": "s5_pet_plant", "price": 30, "action": "tend", "time": 5.6, "hint": "走到盆栽旁观察花叶"},
 	"basket": {"name": "玩具篮", "icon": "s5_basket_ok", "price": 45, "action": "fetch", "time": 2.3, "offset": -42.0, "hint": "伙伴会从这里找出喜欢的玩具"},
 	"music_box": {"name": "音乐盒", "icon": "s5_pet_music_box", "price": 55, "action": "listen", "time": 5.8, "hint": "点击播放或关闭一小段旋律"},
@@ -88,7 +88,7 @@ const EVENTS := {
 	"toy:bell_ball": "偏爱小铃球", "toy:bubbles": "偏爱泡泡", "toy:feather": "偏爱羽毛棒",
 	"toy:pinwheel": "偏爱纸风车", "toy:yarn": "偏爱毛线球", "toy:music_box": "偏爱音乐盒",
 	"furniture:cushion": "喜欢在软垫上休息", "furniture:bed": "偏爱小床", "furniture:plant": "偏爱盆栽", "furniture:basket": "偏爱玩具篮",
-	"furniture:music_box": "偏爱音乐盒家具", "furniture:tea": "偏爱茶桌", "furniture:chair": "偏爱摇椅",
+	"furniture:music_box": "偏爱桌面音乐盒", "furniture:tea": "偏爱茶桌", "furniture:chair": "偏爱摇椅",
 }
 const REWARDS := {"stroke": 2, "meal": 2, "favorite": 2, "toy": 2, "furniture": 1, "company": 1}
 const BOND_SPECIAL := 6

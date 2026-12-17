@@ -352,7 +352,7 @@ func run() -> void:
 		"skipping victory feedback clears the effect and preserves the single payout")
 	check(find_text(app.active_box, "到账 +" + model.Economy.format(expected_coins)) != null and app.resource_badges.get_child_count() == 0,
 		"the only result sheet shows the exact credited reward without overlapping floats")
-	check(app.modal_open and app.modal_actions.get_child_count() == 3 and app.modal_actions.get_child(0).text == "原路重试"
+	check(app.modal_open and app.modal_actions.get_child_count() == 3 and app.modal_actions.get_child(0).text == "重新挑战"
 		and app.modal_actions.get_child(1).text == "返回选关" and app.modal_actions.get_child(2).text == "下一关", "next level is the rightmost action")
 	var result_center: Vector2 = app.active_box.get_global_rect().get_center()
 	var board_center: Vector2 = view.board.get_global_rect().get_center()

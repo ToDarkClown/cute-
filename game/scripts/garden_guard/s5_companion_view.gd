@@ -640,11 +640,11 @@ func build_garden_overlay() -> void:
 	garden_quick_bar.visible = false
 	garden_quick_bar.z_index = 24
 	add_child(garden_quick_bar)
-	for entry in [["塔防主线", "sword", func() -> void: app.switch_mode("main"), "继续守护萝卜田的关卡"],
+	for entry in [["主战场", "sword", func() -> void: app.switch_mode("main"), "继续守护萝卜田的关卡"],
 			["游乐园", "gamepad", func() -> void: app.s4_menu.play_menu(), "挑选一个小游戏"],
 			["桌宠模式", "paw", func() -> void: app.switch_mode("pet"), "未锁定时可拖动。右键打开菜单，点「返回游戏」"],
 			["打字模式", "keyboard", func() -> void: app.switch_mode("typing"), "伙伴跟着敲键或点击。右键返回游戏，有多位可选时还可更换伙伴"],
-			["萝卜小铺", "shop", func() -> void: app.open_shop(), "购买或更换装扮"]]:
+			["装扮商城", "shop", func() -> void: app.open_shop(), "购买或更换装扮"]]:
 		var entry_button := garden_round_button("", Vector2.ZERO, entry[2])
 		entry_button.reparent(garden_quick_bar, false)
 		entry_button.custom_minimum_size = Vector2(31, 31)
@@ -1083,12 +1083,12 @@ func update_ambient(dt: float) -> void:
 ## 出征补给 / 徽章 / 分数档位的说明文字。规则在模型里算好，这里只负责说法。
 func supply_summary(result: Dictionary) -> String:
 	if result.full:
-		return "出征补给 +%d · 余下档位保留" % result.reward if result.reward > 0 else "补给库存已满 · 待领取档位保留"
+		return "出征补给 +%d（其余档位继续保留）" % result.reward if result.reward > 0 else "补给已满（未领档位继续保留）"
 	var used: Array=app.model.state.camp.get("play_rewards",[])
 	var goals: Array=Arcade.GOALS[result.kind]
 	if result.reward>0:return "出征补给 +%d" % result.reward
-	if goals.all(func(goal):return result.kind+"_"+str(goal) in used):return "出征补给两档均已领取"
-	return "首次达到分数档位可获出征补给"
+	if goals.all(func(goal):return result.kind+"_"+str(goal) in used):return "两档出征补给均已领完"
+	return "首次达到目标分数可领取补给"
 
 ## 五款小游戏共用的结算页。所有美术、排版和演出都在 s5_arcade_result_panel.gd，
 ## 这里只把模型算好的结果翻译成面板数据，不重算金币、不改任何奖励。
@@ -1138,14 +1138,14 @@ func arcade_result_payload(result: Dictionary) -> Dictionary:
 	return {
 		"kind": kind,
 		"mode": "page",
-		"title": {"play_ball": "田园弹球", "play_bubble": "田园泡泡龙"}.get(kind, Arcade.NAMES[kind]),
+		"title": {"play_ball": "弹球消砖", "play_bubble": "田园泡泡龙"}.get(kind, Arcade.NAMES[kind]),
 		"status": status,
 		"chip": _result_chip(result, fresh, ladder, bubble),
 		"coins": coins,
 		"coins_paid": true,
 		"coin_from": coins - amount,
 		"balance": int(app.model.state.profile.coins),
-		"zero_hint": "本局没有金币入账 · 再试一次",
+		"zero_hint": "本局没有金币入账 · 再来一局吧",
 		"stats": _result_stats(result, bubble, ladder),
 		"record": _result_record(result, score, best, ladder, bubble, fresh),
 		"rewards": _result_rewards(result, bubble, ladder),
@@ -1167,7 +1167,7 @@ func _seed_result_payload(result: Dictionary) -> Dictionary:
 	return {
 		"kind": "play_pea",
 		"mode": "page",
-		"title": "丰收果园",
+		"title": "接种子",
 		"status": "本局结束 · %s" % str(stage.name),
 		"chip": {"label": "新纪录", "tone": "record"} if fresh else {"label": grade.label, "tone": "grade", "tier": grade.tier},
 		"coins": coins,
@@ -1235,7 +1235,7 @@ func _result_record(result: Dictionary, score: int, best: int, ladder: Dictionar
 		var ladder_note := "刷新关卡纪录" if fresh else "到达最高" if stage_reached >= best_stage else "距纪录 %d 关" % (best_stage - stage_reached)
 		return {"caption": "最高关卡", "value": "第 %d 关" % best_stage, "note": ladder_note,
 			"ratio": clampf(float(stage_reached) / maxf(1.0, float(best_stage)), 0.0, 1.0), "fresh": fresh}
-	var note := "刷新纪录" if fresh else "达到最高" if score == best and best > 0 else "相差 %d 分" % (best - score) if score < best else "等待首个纪录"
+	var note := "刷新纪录" if fresh else "达到最高" if score == best and best > 0 else "相差 %d 分" % (best - score) if score < best else "尚无纪录"
 	return {"caption": "最高纪录", "value": str(best), "note": note,
 		"ratio": clampf(float(score) / maxf(1.0, float(best)), 0.0, 1.0), "fresh": fresh}
 

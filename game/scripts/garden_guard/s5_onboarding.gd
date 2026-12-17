@@ -4,8 +4,8 @@ const FIRST := "G001"
 const LATER := {
 	"longneck":"长颈打得远，看看它能照顾哪条路。",
 	"fog":"雾团能减速，让跑得快的多挨几下。",
-	"mushroom":"小怪挤在一起？蘑菇投手能打到一片。",
-	"deepseek":"鸡太美能把敌人往回推，给前排喘口气。",
+	"mushroom":"来客挤在一起？蘑菇投手能打到一片。",
+	"deepseek":"鸡太美能把来客往回推，给前排喘口气。",
 	"claude":"萝卜猫能在路上布下纸封，看看它的射程。",
 	"bell":"铃铛团子能帮身边的伙伴打得更快。"
 }
@@ -223,7 +223,7 @@ static func prep(m: RefCounted, selected: String, done: Callable) -> Dictionary:
 		for spawn in m.wave_queue():
 			if spawn.enemy == "shell_thrower":
 				var can_focus: bool = "whistle_focus" in b.tools and m.tool_open("whistle_focus") and b.food >= m.ACTIVE_SKILL_FOOD_COST and b.commands_left > 0
-				return hint("thrower","entry","投手会打后排，开波后试试哨声集火。" if can_focus else "投手会打后排，留心这一路。",spawn.lane)
+				return hint("thrower","entry",("投手会打后排，等它上路，试试顺垄豆车。" if m.new_skill_kit() else "投手会打后排，开波后试试哨声集火。") if can_focus else "投手会打后排，留心这一路。",spawn.lane)
 	# Teach the starter harvest before the healer offer can monopolise
 	# the same preparation window. Do not wait for leafy seeds to unlock.
 	if b.level in ["G001","G002","G003","G004"] and (b.wave > 0 or b.harvest_count > 0):
@@ -259,7 +259,7 @@ static func prep(m: RefCounted, selected: String, done: Callable) -> Dictionary:
 		if not deployable(m,actor): continue
 		var text: String = LATER[actor]
 		if actor == "bell" and b.form=="bell_calm": text = "铃铛团子能给身边的伙伴补上护盾。"
-		if actor == "deepseek" and b.form=="deepseek_pool": text = "鸡太美能留下球印，减慢路过的敌人。"
+		if actor == "deepseek" and b.form=="deepseek_pool": text = "鸡太美能留下球印，减慢路过的来客。"
 		return hint(actor,actor,text)
 	return {}
 
@@ -274,9 +274,9 @@ static func skill(m: RefCounted, done: Callable) -> Dictionary:
 		if done.call(id) or not id in b.tools or not m.tool_open(id): continue
 		var target: Dictionary = m.quick_tool_target(id,Vector2.INF)
 		if target.is_empty() or m.tool_preview(id,target.point,target.id).is_empty(): continue
-		var message := "点哨声瞄准，再左键点怪集火。" if id=="whistle_focus" else "点急救瞄准，再左键点受伤守卫。"
+		var message := ("点豆车瞄准，再左键点脚下的路。" if m.new_skill_kit() else "点哨声瞄准，再左键点来客集火。") if id=="whistle_focus" else "先瞄准，再左键点一名受伤守卫。"
 		if id=="whistle_focus" and b.level=="G006" and b.wave == 1 and b.enemies.any(func(e):return e.actor=="shell_thrower" and m.targetable(e)):
-			message="按 %s 瞄准，再左键点投手集火！" % ("Q" if b.tools.find(id)==0 else "W")
+			message=("按 %s 瞄准，左键点投手脚下的路。" if m.new_skill_kit() else "按 %s 瞄准，再左键点投手集火！") % ("Q" if b.tools.find(id)==0 else "W")
 		return hint(id,"tool",message,b.tools.find(id))
 	return {}
 

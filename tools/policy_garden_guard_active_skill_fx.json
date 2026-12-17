@@ -1,0 +1,290 @@
+{
+  "id": "active_skill_fx",
+  "provenance": "Original hue-harmonized cel-shaded B-tier skill sheets baked offline via MIT Anormal VFX Pix SDK, original supersampled scarecrow figurine, and original layered physical DSP audio. Zero external demo pixels or samples.",
+  "license": "Garden Guard original composition, cel-shaded art, and DSP audio; MIT offline Anormal VFX Pix SDK (licenses/Anormal-VFX-Pix-MIT.txt).",
+  "generator": "tools/bake_active_skill_fx.mjs",
+  "generator_sha256": "9efe4fd2599d4c9e2cec44a0dc563743d699c3fe40bb0e530c9f9693984bd428",
+  "assembler": "tools/build_skill_contact_atlas.py",
+  "assembler_sha256": "efee892aff8ef77a2c9fb688a555f09494b8aab10a3105c6d5cedba235458a53",
+  "sound_generator": "tools/bake_skill_cast_audio.py",
+  "sound_generator_sha256": "3845dd13fc32411b5785d817d84bb5b5630d0c390c10c6617d221c23197184d4",
+  "sdk_commit": "d71b5d9f7bd45d1310a561733ef44380be76de66",
+  "visual_revision": "cel_b_tier_seven_skills_20261217",
+  "fps": 24,
+  "skills": {
+    "whistle_focus": [
+      "cart_charge_b",
+      "cart_impact_b"
+    ],
+    "radish_aid": [
+      "soup_heal_b"
+    ],
+    "grass_hedge": [
+      "rake_gale_b"
+    ],
+    "radish_decoy": [
+      "straw_drop_b",
+      "straw_scarecrow_b",
+      "straw_hit_b"
+    ],
+    "bean_bomb": [
+      "drum_aura_b",
+      "drum_volley_b"
+    ],
+    "quiet_whistle": [
+      "quiet_snap_b"
+    ],
+    "store_bolt": [
+      "repair_mend_b"
+    ]
+  },
+  "images": [
+    {
+      "id": "cart_charge_b",
+      "skill": "whistle_focus",
+      "target": "res://assets/garden_guard/active_skill_fx/cart_charge_b.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "tile": [
+        256,
+        256
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "frames": 16,
+      "sha256": "aed9218591df7a2292795d71ca9cc6c8f6a443f08b5f96fb16b529eac2ebe910"
+    },
+    {
+      "id": "cart_impact_b",
+      "skill": "whistle_focus",
+      "target": "res://assets/garden_guard/active_skill_fx/cart_impact_b.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "tile": [
+        256,
+        256
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "frames": 16,
+      "sha256": "461f56001e121c32b84dbd4457190ec23c612196f70e675811d7ac420ffce5c4"
+    },
+    {
+      "id": "soup_heal_b",
+      "skill": "radish_aid",
+      "target": "res://assets/garden_guard/active_skill_fx/soup_heal_b.png",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "tile": [
+        256,
+        256
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "frames": 20,
+      "sha256": "99bc5816901ad3f5d42e023cecb49d8d7483fab21196f3c4a1f34a7c3de9d414"
+    },
+    {
+      "id": "rake_gale_b",
+      "skill": "grass_hedge",
+      "target": "res://assets/garden_guard/active_skill_fx/rake_gale_b.png",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "tile": [
+        256,
+        256
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "frames": 20,
+      "sha256": "640060b820f6b9c6a34303768916623d8b500c3213642e5fd9b8d1c5384dfa77"
+    },
+    {
+      "id": "straw_drop_b",
+      "skill": "radish_decoy",
+      "target": "res://assets/garden_guard/active_skill_fx/straw_drop_b.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "tile": [
+        256,
+        256
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "frames": 18,
+      "sha256": "f82cf208957410cf6144f86302b6278a71f45747f835894b75da12bf9b7d1824"
+    },
+    {
+      "id": "straw_scarecrow_b",
+      "skill": "radish_decoy",
+      "target": "res://assets/garden_guard/active_skill_fx/straw_scarecrow_b.png",
+      "canvas": [
+        128,
+        128
+      ],
+      "tile": [
+        128,
+        128
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frames": 1,
+      "sha256": "a6b32358efd567651e0a2b3d5bb114ad2987e2962152e6699fa85f262f80238a"
+    },
+    {
+      "id": "straw_hit_b",
+      "skill": "radish_decoy",
+      "target": "res://assets/garden_guard/active_skill_fx/straw_hit_b.png",
+      "canvas": [
+        1792,
+        512
+      ],
+      "tile": [
+        256,
+        256
+      ],
+      "grid": [
+        7,
+        2
+      ],
+      "frames": 14,
+      "sha256": "9832d705c1fbbe2ea7bb71b25fffcc04bbba22a5b63c2f70a502dbbade9fbbd4"
+    },
+    {
+      "id": "drum_aura_b",
+      "skill": "bean_bomb",
+      "target": "res://assets/garden_guard/active_skill_fx/drum_aura_b.png",
+      "canvas": [
+        1280,
+        1024
+      ],
+      "tile": [
+        256,
+        256
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "frames": 20,
+      "sha256": "6933e2c36d3fb8ed9157fadc9cbd8b6771321203ea1fd32285cce368fb20fd3c"
+    },
+    {
+      "id": "drum_volley_b",
+      "skill": "bean_bomb",
+      "target": "res://assets/garden_guard/active_skill_fx/drum_volley_b.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "tile": [
+        256,
+        256
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "frames": 16,
+      "sha256": "7b71e967dc9f3bb5f0cc24052c5864fdf34c5467dd5d3ed290da69ef8a08b665"
+    },
+    {
+      "id": "quiet_snap_b",
+      "skill": "quiet_whistle",
+      "target": "res://assets/garden_guard/active_skill_fx/quiet_snap_b.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "tile": [
+        256,
+        256
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "frames": 18,
+      "sha256": "b6533738da4478427b422ad96100b955032a6e73240038c8ba4352dc48f047c6"
+    },
+    {
+      "id": "repair_mend_b",
+      "skill": "store_bolt",
+      "target": "res://assets/garden_guard/active_skill_fx/repair_mend_b.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "tile": [
+        256,
+        256
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "frames": 18,
+      "sha256": "1bf6170e782e0f21be524188a5194c73af25b4fd3032573913d6f09a6d4e73fc"
+    }
+  ],
+  "audio": {
+    "whistle_focus": {
+      "target": "res://assets/garden_guard/active_skill_fx/skill_whistle_focus.tres",
+      "sha256": "98d57eba35e9ba4ac12f9d4ad0559418f2fc99f3eef08feb47f0fab93b470c8e"
+    },
+    "cart_hit": {
+      "target": "res://assets/garden_guard/active_skill_fx/skill_cart_hit.tres",
+      "sha256": "fb6a2ec3e3d2671ca582e7c0180f6e3e654577963d349b5b2d9706aa98b4165e"
+    },
+    "radish_aid": {
+      "target": "res://assets/garden_guard/active_skill_fx/skill_radish_aid.tres",
+      "sha256": "bcb2d96b274a64c0178bcf34930777148d70c46951c9094e774ec401fd2e9bd6"
+    },
+    "grass_hedge": {
+      "target": "res://assets/garden_guard/active_skill_fx/skill_grass_hedge.tres",
+      "sha256": "099000a7192fd93ee2f2957609f94ec0d960d4c11c7fe431d4632d57ac898220"
+    },
+    "radish_decoy": {
+      "target": "res://assets/garden_guard/active_skill_fx/skill_radish_decoy.tres",
+      "sha256": "1099db326a51d77de695ff253c11db655f8ed2714a4ef139a4b2abeadf63d62d"
+    },
+    "straw_shot": {
+      "target": "res://assets/garden_guard/active_skill_fx/skill_straw_shot.tres",
+      "sha256": "d29dd6de00dc1fa6adaf9cf20f1d68fad21758201674545217536d6e925c2d33"
+    },
+    "bean_bomb": {
+      "target": "res://assets/garden_guard/active_skill_fx/skill_bean_bomb.tres",
+      "sha256": "c655df7decf43de907497514692e618dde828811808428447b14d17da7369257"
+    },
+    "quiet_whistle": {
+      "target": "res://assets/garden_guard/active_skill_fx/skill_quiet_whistle.tres",
+      "sha256": "2f9b423ae5566752caa63690a56e93a29c0c67e1135717473f1d4c4587f085c0"
+    },
+    "store_bolt": {
+      "target": "res://assets/garden_guard/active_skill_fx/skill_store_bolt.tres",
+      "sha256": "31e3649b13f3e7e910c5c14f9d743fcb355aed62a2c923cce79aca284f70d533"
+    }
+  }
+}

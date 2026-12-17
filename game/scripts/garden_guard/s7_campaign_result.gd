@@ -225,9 +225,9 @@ static func field_tips(model: Object, b: Dictionary) -> PackedStringArray:
 				"charge":
 					tips.append("别把守卫全摆在前头，冲锋过后还得有人接。")
 				"shell":
-					tips.append("等它张壳，再用「哨声突击」集火。" if whistle else "把火力留到它张壳的时候。")
+					tips.append(("它张壳时物抗低，把豆车瞄到首领那条路。" if model.new_skill_kit() else "等它张壳，再用「哨声集火」集中输出。") if whistle else "把火力留到它张壳的时候。")
 				_:
-					tips.append("等首领走进射程，再用「哨声突击」。" if whistle else "终点前再留个守卫，接住漏过去的。")
+					tips.append(("首领那条路压力大，可以用豆车补一记。" if model.new_skill_kit() else "等首领走进射程，再用「哨声集火」。") if whistle else "终点前再留个守卫，接住漏过去的。")
 		_:
 			tips.append("把守卫挪近路边，让来客在圈里多走几步。")
 			tips.append("仓库前也留个守卫，拦住漏过去的。")

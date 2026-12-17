@@ -217,12 +217,12 @@ static func loose_of(board: Dictionary, direct: Dictionary, parity: int) -> Dict
 
 static func resolve(a: Dictionary, cell: Vector2i, contact: Vector2i, color: int, impact: Vector2) -> void:
 	if cell == Grid.INVALID:
-		finish(a, "没有可吸附的空位", "blocked")
+		finish(a, "没有空位可停靠", "blocked")
 		return
 	var parity: int = a.bubble.parity
 	var board := Grid.indexed(a.grid)
 	if not Grid.legal(cell, parity) or board.has(cell):
-		finish(a, "没有可吸附的空位", "blocked")
+		finish(a, "没有空位可停靠", "blocked")
 		return
 	var origin := Grid.position(cell, parity)
 	var roll := -1

@@ -44,10 +44,10 @@ func setup(controller: Node) -> void:
 	stage = Control.new(); stage.position = Vector2(18,88); stage.size = Vector2(960,540); stage.clip_contents = true; add_child(stage)
 	app.picture(stage,MAP_ART[app.model.state.battle.map][0],Rect2(0,0,960,540))
 	app.picture(stage,MAP_ART[app.model.state.battle.map][1],Rect2(0,0,960,540))
-	for entry in [["天赋",app.s4_menu.talents],["草案",app.s4_menu.presets],["战报",app.s4_menu.reports],["队列",app.s4_menu.encounter]]:
-		var index=["天赋","草案","战报","队列"].find(entry[0]);app.button(stage,entry[0],Rect2(8+index*82,5,78,32),entry[1],["s4_wish_card","s4_preset","s4_report","s4_visitor_note"][index])
+	for entry in [["天赋",app.s4_menu.talents],["预设",app.s4_menu.presets],["战报",app.s4_menu.reports],["队列",app.s4_menu.encounter]]:
+		var index=["天赋","预设","战报","队列"].find(entry[0]);app.button(stage,entry[0],Rect2(8+index*82,5,78,32),entry[1],["s4_wish_card","s4_preset","s4_report","s4_visitor_note"][index])
 	app.button(stage,"哨声集火",Rect2(344,5,132,32),func():app.s4_menu.command_targets("whistle_focus"),"s4_command_focus")
-	app.button(stage,"救急萝卜",Rect2(482,5,132,32),func():app.s4_menu.command_targets("radish_aid"),"s4_command_aid")
+	app.button(stage,"萝卜急救",Rect2(482,5,132,32),func():app.s4_menu.command_targets("radish_aid"),"s4_command_aid")
 	if app.model.is_s4() and app.model.state.battle.objective.active:
 		var point=app.model.enemy_position({"lane":0,"distance":app.model.path_length(0)*.55})
 		objective_art=app.picture(stage,"s4_seedling_healthy",Rect2(point-Vector2(28,65),Vector2(56,56)))
@@ -67,7 +67,7 @@ func setup(controller: Node) -> void:
 			var p=app.model.facility_position(lane)
 			var socket=app.picture(stage,"s3_facility_socket",Rect2(p-Vector2(48,22),Vector2(96,64)))
 			facility_nodes.append(socket)
-		app.button(stage,"草环 2粮",Rect2(420,488,126,40),func():select_trap("root_trap"),"s3_root_ready")
+		app.button(stage,"藤根 2粮",Rect2(420,488,126,40),func():select_trap("root_trap"),"s3_root_ready")
 		app.button(stage,"豆荚 3粮",Rect2(554,488,126,40),func():select_trap("pod_trap"),"s3_pod_ready")
 		app.button(stage,"移除设施",Rect2(688,488,120,40),func():select_trap("remove"),"retreat_icon")
 	var side = app.panel(self,Rect2(994,88,270,540),Color("fff7e5"))
@@ -132,7 +132,7 @@ func plot_action(index: int) -> void:
 
 func recall_selected() -> void:
 	if moving_id >= 0 and app.model.recall(moving_id):
-		cancel_drag(); app.commit("伙伴已回候补 · 粮食已返还")
+		cancel_drag(); app.commit("伙伴已回候补 · 筹备粮已返还")
 	else: app.notify("先点击场上的伙伴")
 
 func cancel_drag() -> void:

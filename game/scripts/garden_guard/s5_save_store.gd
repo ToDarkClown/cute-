@@ -26,7 +26,7 @@ func lock_profile() -> bool:
 	var port := 49152 + posmod(path.hash(), 16384)
 	if listener.listen(port, "127.0.0.1") != OK:
 		blocked = true
-		return reject("此存档正在由另一实例使用。原文件已保留。")
+		return reject("已有另一个游戏窗口正在使用此存档，原文件已保留。")
 	profile_locks[path] = listener
 	return true
 func reject(message: String) -> bool:error=message;return false
@@ -489,6 +489,18 @@ func valid_serial(value: Variant) -> bool:
 	if b.hp>10 or b.shield>1 or b.food>1000 or not b.get("tool_capacity") in [2,3] or b.commands_left>b.tool_capacity or b.wave>model.level().waves.size():return reject("战斗数值越界")
 	var tool_slots: Variant = b.get("tools")
 	if not tool_slots is Array or tool_slots.size()!=2 or not unique(tool_slots.filter(func(id):return id!=""),p.tools) or not unique(b.get("upgrades"),ids(model.data.upgrades)):return reject("战斗工具或改良无效")
+	if b.has("skill_revision"):
+		var new_kit: Variant = b.get("skill_straw")
+		# Old snapshots may contain a pending wooden latch. Keep the save valid,
+		# but combat no longer reads that field or applies damage immunity.
+		var bolt: Variant = b.get("skill_bolt",-2)
+		var valid_bolts: Array = [-2,-1] if b.goal.kind=="escort" else [-2,0,1] if b.goal.kind=="dual" else [-2,0]
+		if not balance_v2 or b.skill_revision!=model.CampaignSkills.REVISION or not unique(b.get("skill_locks"),model.CampaignSkills.ORDER) or not bolt in valid_bolts or not new_kit is Dictionary:
+			return reject("主动技能快照无效")
+		if not new_kit.is_empty() and (not number(new_kit.get("x"),22,938) or not number(new_kit.get("y"),28,514)
+				or not number(new_kit.get("lane"),0,b.route.paths.size()-1,true) or not number(new_kit.get("until"),0,b.tick+150,true)
+				or not number(new_kit.get("next"),0,b.tick+25,true)):
+			return reject("弹弓稻草人状态无效")
 	var route_ids := ["field_rations"] + ids(model.rules.forms)
 	if balance_v2:route_ids.append_array(RouteUpgrades.CARDS.keys())
 	if b.get("form") != "" and not b.get("form") in route_ids:return reject("未知改造")
@@ -525,6 +537,9 @@ func valid_serial(value: Variant) -> bool:
 	var entity_ids=[];var pads=[]
 	for g in b.guardians:
 		if not g is Dictionary or not model.can_recruit(g.get("actor", "")) or not number(g.get("pad"),0,b.route.pads.size()-1,true) or g.pad in pads or not number(g.get("hp"),0,model.stats(g.actor).hp) or not number(g.get("shield"),0,10 if balance_v2 else 6,true):return reject("守卫状态无效")
+		if b.has("skill_revision"):
+			if not number(g.get("soup_left",0),0,3,true) or not number(g.get("soup_at",0),0,b.tick+20,true) or not number(g.get("drum_until",0),0,b.tick+115,true):
+				return reject("守卫主动技能状态无效")
 		pads.append(g.pad)
 		if g.has("paid"):
 			var base_cost: int = model.Balance.definition(model,g.actor).cost if balance_v2 else model.definition(g.actor).cost
@@ -598,7 +613,7 @@ func load_serial() -> Variant:
 	if s is Dictionary and s.get("profile") is Dictionary:
 		if s.profile.has("economy") and not s.profile.has("economy_version"):
 			blocked = true
-			error = "已有钱包流水但缺少经济版本，已保留原档，未换算余额。"
+			error = "存档缺少经济版本信息，已保留原文件，未改动余额。"
 			return null
 		if number(s.profile.get("economy_version"), Wallet.Rules.VERSION + 1, 1e12, true):
 			blocked=true;error="这是更新版本的经济存档，已保留原文件。";return null
@@ -614,9 +629,9 @@ func load_serial() -> Variant:
 	var backup=read_file(folder+"/save.bak.json")
 	if valid(backup):
 		var recovered: Dictionary = migrate_economy(backup)
-		if not recovered.is_empty():error="主存档损坏，已恢复备份。"
+		if not recovered.is_empty():error="主存档已损坏，已恢复上一份备份。"
 		return recovered if not recovered.is_empty() else null
-	if FileAccess.file_exists(path) or FileAccess.file_exists(folder+"/save.bak.json"):blocked=true;error="存档与备份无法读取，已保留原文件。"
+	if FileAccess.file_exists(path) or FileAccess.file_exists(folder+"/save.bak.json"):blocked=true;error="存档和备份均无法读取，已保留原文件。"
 	else:error=""
 	return null
 func persist_migration(state: Dictionary) -> bool:
@@ -660,7 +675,7 @@ func save_serial(s: Dictionary) -> bool:
 	var dest=folder+"/save.json";var old=read_file(dest)
 	var original_valid := old is Dictionary and valid(old)
 	if original_valid and int(old.save_sequence) > int(s.save_sequence):
-		return reject("存档快照已过期，已保留较新的存档。")
+		return reject("当前存档状态已过期，已保留更新的存档。")
 	if s.profile.has("economy_version"):
 		var original: String = folder+"/save.economy-original.json"
 		if not FileAccess.file_exists(original):

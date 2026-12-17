@@ -6,6 +6,17 @@ extends RefCounted
 const CATALOG_PATH := "res://data/s7_4_landmark_homes.json"
 const SceneTheme := preload("res://scripts/garden_guard/s5_scene_theme.gd")
 const REGION_ORDER := ["region-01", "region-02", "region-03", "region-04", "region-05", "region-06"]
+const DISPLAY_DESCRIPTIONS := {
+	"s74_landmark_home_spring_pear_glass_bloom": "白玻璃配梨花横架，春苗绕着种仓抽出新芽。",
+	"s74_landmark_home_spring_mint_roof_vent": "育苗仓顶起一座透气小塔，四面都开了通风木格。",
+	"s74_landmark_home_summer_blue_moon_mill": "磨坊顶上立起望灯，檐下还挂着两盏港湾灯。",
+	"s74_landmark_home_autumn_default": "高低两座谷阁立在西门两旁，深浅铜瓦错落排开，架空转运桥下留出宽敞的入仓通道。",
+	"s74_landmark_home_forest_dew_leaf_crown": "两片宽叶翻起蓄水，豆绿色铜水管顺着树根往下延伸。",
+	"s74_landmark_home_snow_aurora_cold": "蓝绿穹顶配暖光拱门，在雪夜里静静守着路尾。",
+	"s74_landmark_home_snow_frost_vent_stack": "柔雪压着层层短檐，三只排气烟囱错落排开。",
+	"s74_landmark_home_snow_aurora_prism": "多面冰青屋顶，顶上嵌着一块剔透的棱晶。",
+	"s74_landmark_home_ancient_default": "厚重石阶层层收向玉印仓顶，细根顺着石缝攀下，宽敞的西门正对着三路汇合口。",
+}
 
 static var _catalog: Dictionary = {}
 static var _by_id: Dictionary = {}
@@ -30,6 +41,8 @@ static func _rebuild_index() -> void:
 		var sid := str(row.get("skin_id", ""))
 		if sid.is_empty():
 			continue
+		if DISPLAY_DESCRIPTIONS.has(sid):
+			row["description"] = DISPLAY_DESCRIPTIONS[sid]
 		_by_id[sid] = row
 		var reg := str(row.get("region_id", ""))
 		if not _by_region.has(reg):

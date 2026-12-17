@@ -1203,8 +1203,8 @@ const FRUIT_SAMPLES := [
 	{"name": "大满贯", "stop": 9, "special": "grand_slam", "bets": {}},
 	{"name": "大满贯 · 高额投入", "stop": 9, "special": "grand_slam", "stake": 1000, "bets": {}},
 	{"name": "开火车 24 节 · 最长", "stop": 9, "special": "train", "cars": 24, "bets": {}},
-	{"name": "左小鸡太美 · 额外大三元", "stop": 2, "special": "large_triple", "bets": {}},
-	{"name": "右小鸡太美 · 额外小三元", "stop": 4, "special": "small_triple", "bets": {}},
+	{"name": "左侧鸡太美 · 额外大三元", "stop": 2, "special": "large_triple", "bets": {}},
+	{"name": "右侧鸡太美 · 额外小三元", "stop": 4, "special": "small_triple", "bets": {}},
 	{"name": "超级大奖 · 全圈派奖", "stop": 3, "special": "chicken_super", "bets": {0: 500, 2: 0, 7: 0}},
 ]
 
@@ -2069,7 +2069,7 @@ func draw_reels() -> void:
 		draw_reel_receipt(font, reel_shown_payout(), short_stake)
 	elif not reel_win.active:
 		draw_rail(font, hint, short_stake)
-	draw_reel_sign(font, "达成 %d 条连线" % reel_lines.size() if has_result else "调整投入", settled)
+	draw_reel_sign(font, "达成 %d 条连线" % reel_lines.size() if has_result else "调整下注", settled)
 	draw_reel_keys()
 
 func reel_shown_payout() -> int:
@@ -2576,9 +2576,9 @@ func draw_art_button(target: Control, source: Rect2, id: String, enabled: bool) 
 
 ## 预览条压在控制台状态行上：这一行本来就是「本轮投入」，预览时让位给提示。
 func draw_preview_ribbon(target: Control) -> void:
-	var label := "演出预览 · 不扣款 · 不影响彩金与历史 · 空格退出"
+	var label := "效果预览 · 不扣金币也不计记录 · 空格退出"
 	if not fruit_preview.is_empty():
-		label = "演出预览 · %s · 不扣款 · 空格退出" % str(fruit_preview.get("sample_name", "上次真实回合"))
+		label = "效果预览 · %s · 不扣金币 · 空格退出" % str(fruit_preview.get("sample_name", "上次真实回合"))
 	draw_status_line(target, label, Cabinet.MINT)
 
 # ---------------------------------------------------------------- 兼容旧接口

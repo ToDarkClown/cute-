@@ -21,6 +21,7 @@ const Anchor=preload("res://scripts/garden_guard/s5_scene_anchor.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Actor=preload("res://scripts/garden_guard/actor_view.gd")
 const BattleFX=preload("res://scripts/garden_guard/s5_battle_fx.gd")
+const ActiveSkillFX=preload("res://scripts/garden_guard/s5_active_skill_fx.gd")
 const MistField=preload("res://scripts/garden_guard/s5_mist_field.gd")
 const GoalHealth=preload("res://scripts/garden_guard/s5_goal_health.gd")
 const BasketTerminal = preload("res://scripts/garden_guard/s7_basket_terminal.gd")
@@ -120,6 +121,7 @@ class Backdrop extends Control:
 	const ORIGIN := Vector2(12, 90)
 	func _draw() -> void:
 		# Warm canopy above, quiet shelf below; the battlefield keeps its own frame.
+		draw_rect(Rect2(-12, -12, 1304, 744), Color("f8efdc"))
 		draw_rect(Rect2(0, 0, 1280, 72), Color("f8efdc"))
 		draw_line(Vector2(0, 72), Vector2(1280, 72), Color("e2cfae"), 1.0)
 		draw_rect(Rect2(0, 632, 1280, 88), Color("f8efdc"))
@@ -139,6 +141,7 @@ var escort_road_mark_stamp := Vector4i(-1,-1,-1,-1)
 var objective_hud: Control
 var escort_cart: Node2D
 var battle_fx: Node2D
+var active_skill_fx: ActiveSkillFX
 var mist_field
 var mist_signature := ""
 var mist_bursts: Array[Dictionary] = []
@@ -219,6 +222,8 @@ var effects=[]
 var last_strike := ""
 var impact_stride := 0
 var granary_shake := 0.0
+var skill_shake: Dictionary = {}
+var skill_cues: Array[Dictionary] = []
 var granary_cheer := 0.0
 var granary_motes: Array[Dictionary] = []
 var throw_preview: Button
@@ -466,13 +471,13 @@ func art_paths_ready(paths: Array) -> bool:
 func build_global_navigation() -> void:
 	build_level_sign()
 	var food := build_resource_chip(FOOD_RECT, Kit.Journal.texture("color/satchel"), "筹备粮", Color("eef5df"), Color("8da35f"),
-		"筹备粮 · 战斗中布阵与施放技能消耗，由主线菜地和关卡补给获得。")
+		"筹备粮 · 用于布阵与施放技能，可从战场菜地和关卡补给获得。")
 	food_label = food
 	food.add_theme_color_override("font_color", Color("334921"))
 	var food_caption := food.get_parent().get_node("ResourceCaption") as Label
 	food_caption.add_theme_color_override("font_color", Color("4d6334"))
 	var coin := build_resource_chip(COIN_RECT, Kit.Journal.texture("color/coin"), "金币", Color("fff8e8"), Color("e2c58b"),
-		"金币 · 通关、小院收获与小游戏结算获得，用于成长和装扮。")
+		"金币 · 通过通关、小院收获和小游戏获得，用于天赋升级与装扮。")
 	coin_label = coin
 	coin_label.add_theme_color_override("font_color", Kit.COIN_INK)
 	food_label.tooltip_text = "筹备粮"
@@ -783,6 +788,9 @@ func build_battlefield() -> void:
 	skill_ground_layer.name="SkillGroundMark"
 	skill_ground_layer.draw.connect(draw_skill_ground)
 	board.add_child(skill_ground_layer)
+	var cast_ground := Node2D.new()
+	cast_ground.name = "ActiveSkillGroundInk"
+	board.add_child(cast_ground)
 	actor_layer=Node2D.new()
 	actor_layer.y_sort_enabled=true
 	board.add_child(actor_layer)
@@ -803,6 +811,11 @@ func build_battlefield() -> void:
 	battle_fx=BattleFX.new()
 	battle_fx.z_index=2
 	board.add_child(battle_fx)
+	active_skill_fx = ActiveSkillFX.new()
+	active_skill_fx.name = "ActiveSkillForeground"
+	active_skill_fx.z_index = 2
+	board.add_child(active_skill_fx)
+	active_skill_fx.setup(cast_ground)
 	entry_cues=Node2D.new()
 	entry_cues.hide()
 	entry_cues.draw.connect(draw_entry_cues)
@@ -815,7 +828,7 @@ func build_battlefield() -> void:
 	var escort: bool = app.model.state.battle.get("goal", {}).get("kind", "") == "escort"
 	throw_preview=app.button(board,"远投预告",Rect2(398 if escort else 56,10,200,34),func():entry_cues.queue_redraw())
 	throw_preview.toggle_mode=true
-	throw_preview.tooltip_text="显示或隐藏远投怪能瞄准的守位"
+	throw_preview.tooltip_text="显示或隐藏远投来客能瞄准的守位"
 	throw_preview.hide()
 	route_upgrade_icon = RouteUpgradeBadge.new()
 	route_upgrade_icon.name = "RouteUpgradeIcon"
@@ -824,7 +837,7 @@ func build_battlefield() -> void:
 	route_upgrade_icon.z_index = 4
 	route_upgrade_icon.mouse_filter = Control.MOUSE_FILTER_STOP
 	route_upgrade_icon.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	route_upgrade_icon.accessibility_name = "本局路线改造"
+	route_upgrade_icon.accessibility_name = "本局流派改造"
 	route_upgrade_icon.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER, Kit.BORDER, 9))
 	route_upgrade_icon.modulate.a = 0.72
 	board.add_child(route_upgrade_icon)
@@ -849,7 +862,7 @@ func build_battlefield() -> void:
 	shown_upgrades.clear()
 	shown_route_history.clear()
 	shown_route_large = not app.model.state.settings.large_text
-	route_upgrade_icon.tooltip_text = "本局路线改造\n尚未选择改造或守护奖励。"
+	route_upgrade_icon.tooltip_text = "本局流派改造\n尚未选择改造或守护奖励。"
 	rebuild_route_upgrade_hover(app.model.state.battle)
 	stage=board
 	build_scene_tag()
@@ -908,7 +921,7 @@ func rebuild_route_upgrade_hover(battle: Dictionary) -> void:
 	box.add_child(header)
 	var title_lbl := Label.new()
 	title_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title_lbl.text = "本局路线改造"
+	title_lbl.text = "本局流派改造"
 	title_lbl.add_theme_font_override("font", Kit.font(app.ui_theme.default_font, .55))
 	title_lbl.add_theme_font_size_override("font_size", 16 if large else 14)
 	title_lbl.add_theme_color_override("font_color", Kit.INK)
@@ -944,7 +957,7 @@ func rebuild_route_upgrade_hover(battle: Dictionary) -> void:
 	if has_form:
 		var form_tag := Label.new()
 		form_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		form_tag.text = "核心路线改造 · 第 %d 波" % maxi(1, int(form_entry.get("wave", 1)))
+		form_tag.text = "核心流派改造 · 第 %d 波" % maxi(1, int(form_entry.get("wave", 1)))
 		form_tag.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		form_tag.add_theme_stylebox_override("normal", Kit.pill(Kit.LEAF_SOFT, Kit.BORDER, 7))
 		form_tag.add_theme_font_size_override("font_size", 13 if large else 11)
@@ -1015,7 +1028,7 @@ func refresh_route_upgrades(battle: Dictionary) -> void:
 	shown_upgrades = upgrades.duplicate()
 	shown_route_history = history.duplicate(true)
 	shown_route_large = large
-	var lines := PackedStringArray(["本局路线改造"])
+	var lines := PackedStringArray(["本局流派改造"])
 	if not form.is_empty():
 		lines.append(app.s4_menu.selected_reward_summary(form, "form"))
 	for id: String in upgrades:
@@ -1219,7 +1232,7 @@ func select_recruit(actor: String) -> bool:
 		return false
 	var shortfall: int = m.definition(actor).cost - battle.food
 	if shortfall > 0:
-		app.notify_battle_failure("粮食不足，还需%d粮" % shortfall)
+		app.notify_battle_failure("筹备粮不足，还需 %d 粮" % shortfall)
 		return false
 	selected=actor;selected_guard_id=-1;selected_pad=-1
 	update_recruit_preview()
@@ -1275,29 +1288,29 @@ func update_recruit_preview() -> void:
 func paper_seal_description(shield: int, form_effect: String = "") -> String:
 	var effect := form_effect
 	if effect.is_empty():
-		effect="结界使落点周围64内最多3名敌人减速30%%，持续2秒。附近112内最近2名伙伴各得%d盾，护盾6秒到期、总上限10。" % shield
-	return "范围内有地上敌人时自动施放结界，优先拦截预计最早抵达出口的敌人。施放后冷却6秒。"+effect
+		effect="结界触发后，令周围 64 范围内最多 3 名来客减速 30%%，持续 2 秒；并为附近 112 范围内最近 2 名伙伴各加 %d 点护盾（持续 6 秒，总盾上限 10）。" % shield
+	return "范围内有地面来客时自动布下结界，优先拦截最靠近终点的目标（冷却 6 秒）。"+effect
 
 func guard_combat_description(actor: String, stats: Dictionary) -> String:
 	if app.model.state.battle.is_empty() or app.model.is_balance_v2():
 		var m=app.model;var form=m.state.battle.get("form","")
 		var effect=""
 		match actor:
-			"bigmouth":effect="阻挡最多%d名地上敌人，溢出者继续前进。接战且生命低于60%%时减伤30%%、持续2秒，冷却8秒。" % stats.block
-			"healer":effect="治疗范围内生命比例最低的伙伴；目标低于35%生命时额外回复3，急救冷却5秒。无伤员不耗冷却，不复活。"
-			"longneck":effect="优先点杀预计最早抵达出口的敌人。每第%d次有效攻击额外%d伤害，本次%d→%d，跨波保留计数。" % [stats.skill.every_attacks,stats.skill.bonus_damage,stats.damage,stats.damage+stats.skill.bonus_damage]
-			"fog":effect="范围内最多6名地上敌人常驻减速%d%%；至少3名时触发浓雾，使最多4名减速40%%、持续2秒，冷却8秒。减速取最强值。" % roundi(stats.slow*100)
-			"mushroom":effect="主目标%d物理伤害；爆心%d内最近%d名次目标各%d伤害。主目标始终受击。" % [stats.damage,stats.splash_radius,stats.max_targets-1,roundi(stats.damage*.7) + m.growth_bonus("splash_damage")]
-			"bell":effect="每3秒给最多%d名其他伙伴普通攻击／治疗间隔缩短%d%%，持续%.1f秒；至少2名可受益伙伴才触发，不加速技能。" % [stats.max_targets,roundi((1.0-stats.interval_multiplier)*100),stats.buff_ticks*.05]
-			"deepseek":effect="每7秒推退同一路最多3名未被阻挡的地上敌人%d，精英减半；优先救急出口前的目标。" % stats.push
+			"bigmouth":effect="最多阻挡 %d 名地面来客，多余来客会继续前进。接战且生命低于 60%% 时减伤 30%%，持续 2 秒（冷却 8 秒）。" % stats.block
+			"healer":effect="治疗范围内生命比例最低的伙伴；目标低于 35% 生命时额外多回 3 点（急救冷却 5 秒）。无伤员时不耗冷却，无法复活。"
+			"longneck":effect="优先点射最靠近终点的来客。每第 %d 次攻击额外造成 %d 点伤害（本次 %d→%d），计数跨波保留。" % [stats.skill.every_attacks,stats.skill.bonus_damage,stats.damage,stats.damage+stats.skill.bonus_damage]
+			"fog":effect="使范围内最多 6 名地面来客常驻减速 %d%%；满 3 名时触发浓雾，令最多 4 名来客减速 40%%，持续 2 秒（冷却 8 秒，多减速取最强）。" % roundi(stats.slow*100)
+			"mushroom":effect="对主目标造成 %d 点物理伤害，并波及半径 %d 内最近 %d 名来客，各造成 %d 点伤害。" % [stats.damage,stats.splash_radius,stats.max_targets-1,roundi(stats.damage*.7) + m.growth_bonus("splash_damage")]
+			"bell":effect="每 3 秒令最多 %d 名其他伙伴的普攻／治疗间隔缩短 %d%%，持续 %.1f 秒（至少有 2 名伙伴在范围内才触发，不加速技能）。" % [stats.max_targets,roundi((1.0-stats.interval_multiplier)*100),stats.buff_ticks*.05]
+			"deepseek":effect="每 7 秒将同路最多 3 名未被阻挡的地面来客后推 %d 像素（精英减半），优先拦截接近终点的目标。" % stats.push
 		var form_spec=m.lookup(m.rules.forms,form)
 		if actor=="bigmouth" and m.Balance.single_block(m):
-			var block_rule: String = m.Balance.block_config(m).block_rule
+			var block_rule := "每次阻挡 1 名地面来客（普通、精英与首领共用名额）。"
 			match m.Balance.regional_boss_block_mode(m.state.battle):
-				"breakthrough": block_rule = "每次拦一名。首领遇阻施技，第一次会停下，第二次冲破当前防线。"
-				"charge": block_rule = "每次阻挡一名地上敌人；首领只在冲锋时可拦。"
-				"pass": block_rule = "每次阻挡一名地上敌人；本关首领不会被拦停。"
-			effect=block_rule + " 其余敌人继续行动。接战且生命低于60%时减伤30%、持续2秒，冷却8秒。"
+				"breakthrough": block_rule = "每次阻挡 1 名地面来客。首领遇阻施技时，第一次会停下，第二次会冲破当前防线。"
+				"charge": block_rule = "每次阻挡 1 名地面来客；本关首领仅在冲锋时可被拦下。"
+				"pass": block_rule = "每次阻挡 1 名地面来客；本关首领不会被拦停。"
+			effect=block_rule + " 其余来客会继续前进。接战且生命低于 60% 时减伤 30%，持续 2 秒（冷却 8 秒）。"
 			if form=="bigmouth_counter":effect+="\n"+m.Balance.effect(m,form)
 		elif form_spec.get("actor")==actor:effect=m.Balance.effect(m,form)
 		if actor=="claude":effect=paper_seal_description(stats.seal_shield,effect)
@@ -1305,14 +1318,14 @@ func guard_combat_description(actor: String, stats: Dictionary) -> String:
 	var description=""
 	var form: String=app.model.state.battle.get("form","")
 	match actor:
-		"bigmouth":description="近战攻击范围内的一名敌人，优先迎击正在接战的敌人。"
+		"bigmouth":description="近战攻击范围内的一名来客，优先迎击正在接战的来客。"
 		"healer":description="不攻击；每次为范围内生命比例最低的守卫回复%d点生命。" % stats.heal
-		"longneck":description="远程点射一名敌人，优先攻击接近终点的目标。"
-		"fog":description="单体攻击，同时使范围内地上敌人减速%d%%。" % int(round(stats.slow*100))
-		"mushroom":description="投掷蘑菇，对目标周围%d内最多%d名敌人各造成一次伤害。" % [stats.splash_radius,stats.max_targets]
+		"longneck":description="远程点射一名来客，优先攻击接近终点的目标。"
+		"fog":description="单体攻击，同时使范围内地上来客减速%d%%。" % int(round(stats.slow*100))
+		"mushroom":description="投掷蘑菇，对目标周围%d内最多%d名来客各造成一次伤害。" % [stats.splash_radius,stats.max_targets]
 		"bell":description="不攻击；周期性为范围内伙伴补充护盾。" if form=="bell_calm" else "不攻击；周期性为范围内最多%d名攻击伙伴缩短攻击间隔。" % stats.max_targets
-		"deepseek":description="远程单体攻击；自动在目标附近留下减速球印。" if form=="deepseek_pool" else "远程单体攻击；拍球震退目标同一路上的附近敌人。"
-		"claude":description="远程单体攻击。自动在道路上布置结界，敌人进入时触发减速"+("。" if form=="claude_trap" else "，并为附近守卫提供护盾。")
+		"deepseek":description="远程单体攻击；自动在目标附近留下减速球印。" if form=="deepseek_pool" else "远程单体攻击；拍球震退目标同一路上的附近来客。"
+		"claude":description="远程单体攻击。自动在道路上布置结界，来客进入时触发减速"+("。" if form=="claude_trap" else "，并为附近守卫提供护盾。")
 	return "伤害%d / 次\n%s" % [stats.get("damage",0),description]
 
 func cancel_drag() -> void:
@@ -1520,6 +1533,7 @@ func aim_point_on_field(p: Vector2) -> bool:
 	return true
 
 func skill_actor_anchor(unit: Dictionary) -> Vector2:
+	if unit.has("skill_anchor"):return unit.skill_anchor
 	var view: Node2D = nodes.get(unit.id)
 	if is_same(fx_battle,app.model.state.battle) and is_instance_valid(view) and view.visible:
 		return view.position
@@ -1532,7 +1546,7 @@ func skill_aim_pick(p: Vector2) -> Dictionary:
 	if b.commands_left<=0 or b.food<m.ACTIVE_SKILL_FOOD_COST: return {}
 	var id: String = app.aim_tool
 	var ally := id=="radish_aid"
-	var single := ally or id=="whistle_focus"
+	var single: bool = ally or (id=="whistle_focus" and not m.new_skill_kit())
 	var best_id := -1
 	if single:
 		var best := SKILL_PICK_NEAR * SKILL_PICK_NEAR
@@ -1581,7 +1595,15 @@ func draw_skill_ground() -> void:
 	var warm := Color("aa7858")
 	var leaf := Color("5f814e")
 	var valid := not skill_aim_sample.is_empty()
-	if app.aim_tool not in ["whistle_focus","radish_aid"]:
+	var m: RefCounted = app.model
+	if m.new_skill_kit() and app.aim_tool=="whistle_focus":
+		var reach: float = 174.0+(25.0 if "whistle_duration" in m.state.battle.tree else 0.0)
+		var lane: Dictionary = m.CampaignSkills.cart_lane(m,skill_pointer,reach)
+		if lane.get("gap",INF)<=43:
+			var marks: PackedVector2Array = m.CampaignSkills.lane_span(m,lane.lane,lane.distance,reach)
+			skill_ground_layer.draw_polyline(marks,Color("fff3d5",.72),8,true)
+			skill_ground_layer.draw_polyline(marks,Color(leaf if valid else warm,.82),4,true)
+	elif app.aim_tool not in ["whistle_focus","radish_aid","store_bolt"]:
 		var radius: float = app.model.tool_radius(app.aim_tool)
 		var ink := leaf if valid else warm
 		for i in 12:
@@ -1986,7 +2008,7 @@ func build_farm(parent: Container, plot_count: int) -> void:
 				style.set_content_margin_all(1)
 				shipment.add_theme_stylebox_override(tone[0], style)
 			shipment.size = Vector2(plot_width - 8, 20)
-			shipment.tooltip_text = "把这株作物交给订单，消耗作物且不增加筹备粮"
+			shipment.tooltip_text = "把这株作物交给订单（消耗作物，不会获得筹备粮）"
 			shipment.hide()
 
 func farm_plot_styles(fill: Color, border: Color) -> Dictionary:
@@ -2164,7 +2186,7 @@ func refresh() -> void:
 		for spawn in queue:
 			if spawn.at_tick>=lower and spawn.at_tick<=lower+160:upcoming.append("第%d路 %.2f秒 %s%s" % [spawn.lane+1,(spawn.at_tick-lower)*.05,m.definition(spawn.enemy,false).name," · 精英" if spawn.get("elite",false) else ""])
 		forecast.tooltip_text="未来8秒入口预告\n"+"\n".join(upcoming)
-		forecast.set_meta(&"tooltip_summary", "未来 8 秒有 %d 条入场预告 · 点击查看完整波次和来客属性" % upcoming.size())
+		forecast.set_meta(&"tooltip_summary", "未来 8 秒内有 %d 批来客将入场 · 点击查看完整波次与来客属性" % upcoming.size())
 	var pressure: Array = b.get("mechanics", {}).get("dual", {}).get("pressure", [])
 	if b.wave < pressure.size() and not forecast.disabled:
 		forecast.tooltip_text = str(pressure[b.wave]) + "\n" + forecast.tooltip_text
@@ -2316,7 +2338,7 @@ func refresh_phase_tag(battle: Dictionary) -> void:
 		"battle":
 			if app.paused:
 				title="已暂停"
-				goal="点「继续守护」恢复时钟"
+				goal="点「继续守护」恢复战斗"
 				tone=Kit.GOLD
 				glyph="pause"
 			else:
@@ -2354,7 +2376,7 @@ func refresh_skills(battle: Dictionary) -> void:
 	for i in range(tool_buttons.size()):
 		var key: String="Q" if i==0 else "W"
 		var id: String=battle.tools[i] if m.is_s5() else ["whistle_focus","radish_aid"][i]
-		var spec: Dictionary=m.lookup(m.s5.tools,id)
+		var spec: Dictionary=m.tool_spec(id)
 		var display_name: String="哨声集火" if id=="whistle_focus" and not m.is_s5() else str(spec.get("name","未装备" if id.is_empty() else id))
 		# Focus outlasts the cast and can remain active after the final charge.
 		# Read simulation ticks so pausing and speed changes preserve the duration.
@@ -2380,7 +2402,7 @@ func refresh_skills(battle: Dictionary) -> void:
 			color=Kit.INK_MUTED
 		elif not unlocked:
 			state="off"
-			var gate: String = m.campaign.progression.tools_after.get(id, "")
+			var gate: String = spec.get("gate",m.campaign.progression.tools_after.get(id,""))
 			var target := Expectations.level_label(m, gate)
 			caption = "通关%s后开放" % target if not target.is_empty() else "暂未开放"
 			if gate in m.state.profile.cleared:
@@ -2400,7 +2422,7 @@ func refresh_skills(battle: Dictionary) -> void:
 			color=Kit.INK_MUTED
 		elif not enough:
 			state="short"
-			caption="粮食不足 · 需 %d" % cost
+			caption="筹备粮不足 · 需 %d" % cost
 			color=Kit.DANGER
 		elif m.is_s5():
 			caption="剩 %d 次 · %d 粮" % [left,cost]
@@ -2413,7 +2435,7 @@ func refresh_skills(battle: Dictionary) -> void:
 		if unlocked:
 			instruction = "按 %s 瞄准，在战场上左键释放。右键或 Esc 取消。" % key
 			if id == "whistle_focus":
-				instruction = "按 %s 瞄准，左键集火瞄准点附近最近的敌人。" % key
+				instruction = ("按 %s 瞄准，左键点道路。" if m.new_skill_kit() else "按 %s 瞄准，左键集火瞄准点附近最近的来客。") % key
 			elif id == "radish_aid":
 				instruction = "按 %s 瞄准，左键救治瞄准点附近最近的受伤守卫。" % key
 			instruction += "\n消耗 %d 粮和 1 次共享次数。" % cost
@@ -2677,7 +2699,7 @@ func refresh_recruit_cards(battle: Dictionary) -> void:
 				cost_label.add_theme_stylebox_override("normal", Kit.Journal.style(pill_id))
 				cost_label.add_theme_color_override("font_color", pill_ink)
 		btn.modulate = Color.WHITE if state != "locked" or actor == next_guard_id else Color(.94,.92,.88,1)
-		btn.accessibility_name="%s，%s" % [title.text if title!=null else actor, btn.accessibility_description if state=="locked" else "可招募" if state=="ready" else "粮食不足" if state=="short" else "已选中" if state=="selected" else "战斗中不可招募"]
+		btn.accessibility_name="%s，%s" % [title.text if title!=null else actor, btn.accessibility_description if state=="locked" else "可招募" if state=="ready" else "筹备粮不足" if state=="short" else "已选中" if state=="selected" else "战斗中不可招募"]
 
 
 func enemy_faces_right(path: Array, distance: float) -> bool:
@@ -3032,7 +3054,7 @@ func present(event: Dictionary) -> void:
 		var point=Vector2(event.position[0],event.position[1])
 		if event.kind=="facility" and event.has("slot"):
 			point=facility_visual_position(int(event.slot))
-		if event.kind in ["s5_throw_hit","s5_tool","split","burrow","facility"]:effects.append({"p":point,"age":0.0})
+		if event.kind in ["s5_throw_hit","split","burrow","facility"]:effects.append({"p":point,"age":0.0})
 		var change: int=event.get("hp_change",0)
 		if change!=0 or event.kind=="s5_throw_hit":
 			var caption: String="%+d" % change
@@ -3058,9 +3080,6 @@ func present(event: Dictionary) -> void:
 	if event.kind=="leak":
 		granary_hit(event)
 	var id={"s5_tide":"fx_tide_wave","s5_seal":"fx_paper_seal"}.get(event.kind,"")
-	if event.kind=="s5_tool":id={"whistle_focus":"fx_bean_burst","bean_bomb":"fx_bean_burst","radish_decoy":"fx_decoy_leaf","grass_hedge":"fx_hedge_grow"}.get(event.tool,"")
-	if event.kind == "s5_tool" and event.tool == "whistle_focus" and event.get("hp_change", 0) < 0:
-		id = ""
 	if not id.is_empty() and app.art.config.effects.has(id) and ResourceLoader.exists(app.art.config.effects[id]):
 		var fx=AnimatedSprite2D.new();fx.sprite_frames=app.art.effect_frames(id);fx.position=Vector2(event.position[0],event.position[1]);fx.scale=Vector2.ONE*.85;fx.z_index=2;board.add_child(fx);fx.play("play")
 		var lifetime := battle_tween(fx)
@@ -3097,6 +3116,13 @@ func battle_tween(node: CanvasItem) -> Tween:
 func clear_battle_transients() -> void:
 	effects.clear()
 	battle_fx.bursts.clear()
+	if is_instance_valid(active_skill_fx): active_skill_fx.clear()
+	skill_shake.clear()
+	skill_cues.clear()
+	position = Vector2.ZERO
+	for node in nodes.values():
+		if is_instance_valid(node) and node.has_method("clear_skill_push"):
+			node.clear_skill_push()
 	battle_fx.queue_redraw()
 	for transient in battle_tweens:
 		if is_instance_valid(transient.node):
@@ -3146,9 +3172,29 @@ func present_battle_fx(event: Dictionary) -> void:
 	if not event.has("position"):return
 	var point:=Vector2(event.position[0],event.position[1])
 	match event.kind:
-		"s5_tool":
-			if event.tool == "whistle_focus" and event.get("hp_change", 0) < 0:
-				battle_fx.cast("whistle_impact", point - Vector2(0, 22), 38.0, [], .68)
+		"s5_tool","skill_straw_shot":
+			if is_instance_valid(active_skill_fx):
+				var settings: Dictionary=app.model.state.settings
+				active_skill_fx.assets(app.ui_theme.default_font,app.art.texture("heart_icon"),settings.large_text)
+				var anchor := repair_badge_origin(point,event.repair_which) if event.has("repair_which") else point
+				var payload := event
+				if event.kind == "s5_tool" and event.get("tool", "") == "quiet_whistle":
+					var hit_boss := false
+					for ent in event.get("fx_targets", []):
+						var eid := int(ent.get("id", -1))
+						for row in app.model.state.battle.enemies:
+							if int(row.id) == eid and row.has("boss"):
+								hit_boss = true
+								break
+					if hit_boss:
+						payload = event.duplicate(true)
+						payload["boss_interrupt"] = true
+				active_skill_fx.play_cast(payload,anchor,settings.reduced_motion)
+				if event.kind == "skill_straw_shot" or event.get("skill_revision", 0) > 0:
+					trigger_skill_feel(payload, settings.reduced_motion)
+		"aid":
+			if event.get("compact_tick",false) and is_instance_valid(active_skill_fx):
+				active_skill_fx.play_cast({"kind":"soup_recovery","heal_amount":event.amount},point,app.model.state.settings.reduced_motion)
 		"bell_pulse":
 			var points=[]
 			for g in app.model.state.battle.guardians:
@@ -3173,6 +3219,173 @@ func present_battle_fx(event: Dictionary) -> void:
 			battle_fx.cast(event.effect,point,28,[],event.duration*.05,true,event.from)
 		"s5_support_cast":
 			battle_fx.cast(event.effect,point,39,event.targets)
+func trigger_skill_feel(event: Dictionary, relax: bool) -> void:
+	if not is_instance_valid(active_skill_fx):
+		return
+	var tool_id: String = event.get("tool", event.kind)
+	match tool_id:
+		"grass_hedge":
+			if relax:
+				return
+			var push_sum := Vector2.ZERO
+			for ent in event.get("fx_targets", []):
+				var from_p := Vector2(float(ent.from[0]), float(ent.from[1])) if ent.has("from") else Vector2(float(ent.point[0]), float(ent.point[1]))
+				var to_p := Vector2(float(ent.point[0]), float(ent.point[1]))
+				var delta := to_p - from_p
+				if delta.length_squared() < 4.0:
+					continue
+				push_sum += delta.normalized()
+				var actor_node = nodes.get(ent.get("id", -1))
+				if is_instance_valid(actor_node) and actor_node.has_method("trigger_skill_push"):
+					var lift := 13.0 if delta.length() > 64.0 else 6.0
+					actor_node.trigger_skill_push(from_p, to_p, lift, 0.30, true)
+			if push_sum.length_squared() > 0.01:
+				skill_shake = {"dir": push_sum.normalized(), "amp": 5.8, "duration": 0.21, "age": 0.0}
+		"whistle_focus":
+			var path: PackedVector2Array = event.get("skill_path", PackedVector2Array())
+			var hits := ActiveSkillFX.cart_hit_schedule(path, event.get("fx_targets", []))
+			for h in hits:
+				skill_cues.append({
+					"kind": "cart_hit",
+					"delay": float(h.time),
+					"rank": int(h.rank),
+					"id": int(h.id),
+					"dir": Vector2(h.dir),
+					"scale": float(h.scale),
+				})
+		"radish_aid":
+			for ent in event.get("fx_targets", []):
+				var gnode = nodes.get(ent.get("id", -1))
+				if is_instance_valid(gnode) and gnode.has_method("trigger_skill_boost"):
+					gnode.trigger_skill_boost("heal")
+		"radish_decoy":
+			if not relax:
+				skill_cues.append({"kind": "straw_land", "delay": 0.058})
+		"skill_straw_shot":
+			if not presentation_hidden() and is_instance_valid(app) and is_instance_valid(app.audio):
+				app.audio.skill_straw_shot()
+			if not relax and event.has("position") and event.has("target"):
+				var src := Vector2(float(event.position[0]), float(event.position[1]))
+				var dst := Vector2(float(event.target[0]), float(event.target[1]))
+				var best_id := -1
+				var best_d2 := 36.0 * 36.0
+				for e_row in app.model.state.battle.enemies:
+					var d2: float = app.model.enemy_position(e_row).distance_squared_to(dst)
+					if d2 < best_d2:
+						best_d2 = d2
+						best_id = int(e_row.id)
+				if best_id >= 0:
+					skill_cues.append({"kind": "straw_hit", "delay": 0.115, "id": best_id, "dir": (dst - src).normalized()})
+		"bean_bomb":
+			if relax:
+				return
+			skill_shake = {"dir": Vector2(0, 1), "amp": 4.2, "duration": 0.13, "age": 0.0}
+			skill_cues.append({"kind": "drum_beat2", "delay": 0.155})
+			var targets: Array = event.get("fx_targets", [])
+			for i in targets.size():
+				var g: Dictionary = targets[i]
+				var stagger := float(i) * 0.028
+				skill_cues.append({"kind": "guard_drum", "delay": stagger, "id": int(g.get("id", -1))})
+				var src := Vector2(float(g.from[0]), float(g.from[1]))
+				var dst := Vector2(float(g.point[0]), float(g.point[1]))
+				if dst.distance_to(src) > 6.0:
+					var best_id := -1
+					var best_d2 := 38.0 * 38.0
+					for e_row in app.model.state.battle.enemies:
+						var ep: Vector2 = app.model.enemy_position(e_row)
+						var d2 := ep.distance_squared_to(dst)
+						if d2 < best_d2:
+							best_d2 = d2
+							best_id = int(e_row.id)
+					if best_id >= 0:
+						skill_cues.append({"kind": "volley_hit", "delay": stagger + 0.19, "id": best_id, "dir": (dst - src).normalized()})
+		"quiet_whistle":
+			if relax:
+				return
+			var ids: Array[int] = []
+			for ent in event.get("fx_targets", []):
+				ids.append(int(ent.get("id", -1)))
+			if not ids.is_empty():
+				skill_cues.append({
+					"kind": "quiet_snap",
+					"delay": 0.075,
+					"ids": ids,
+					"boss": bool(event.get("boss_interrupt", false)),
+				})
+		"store_bolt":
+			if not relax:
+				skill_shake = {"dir": Vector2(0, -1), "amp": 1.8, "duration": 0.10, "age": 0.0}
+
+func advance_skill_feel(dt: float, relax: bool) -> void:
+	var ci := skill_cues.size() - 1
+	while ci >= 0:
+		var cue: Dictionary = skill_cues[ci]
+		cue.delay = float(cue.delay) - dt
+		if float(cue.delay) <= 0.0:
+			skill_cues.remove_at(ci)
+			match String(cue.kind):
+				"cart_hit":
+					if not presentation_hidden() and is_instance_valid(app) and is_instance_valid(app.audio):
+						app.audio.skill_cart_hit(int(cue.rank))
+					if not relax:
+						var enode = nodes.get(int(cue.id))
+						if is_instance_valid(enode) and enode.has_method("trigger_skill_hit"):
+							enode.trigger_skill_hit(Vector2(cue.dir), float(cue.scale) * 1.15)
+						skill_shake = {"dir": Vector2(cue.dir), "amp": 5.2 * float(cue.scale), "duration": 0.14, "age": 0.0}
+				"straw_land":
+					if not relax:
+						skill_shake = {"dir": Vector2(0, 1), "amp": 3.4, "duration": 0.12, "age": 0.0}
+				"straw_hit":
+					if not relax:
+						var snode = nodes.get(int(cue.id))
+						if is_instance_valid(snode) and snode.has_method("trigger_skill_hit"):
+							snode.trigger_skill_hit(Vector2(cue.dir), 0.68)
+				"drum_beat2":
+					if not relax:
+						skill_shake = {"dir": Vector2(0, 1), "amp": 5.6, "duration": 0.18, "age": 0.0}
+				"guard_drum":
+					if not relax:
+						var gnode = nodes.get(int(cue.id))
+						if is_instance_valid(gnode) and gnode.has_method("trigger_skill_boost"):
+							gnode.trigger_skill_boost("drum")
+				"volley_hit":
+					if not relax:
+						var vnode = nodes.get(int(cue.id))
+						if is_instance_valid(vnode) and vnode.has_method("trigger_skill_hit"):
+							vnode.trigger_skill_hit(Vector2(cue.dir), 0.78)
+				"quiet_snap":
+					if not relax:
+						var is_boss := bool(cue.get("boss", false))
+						skill_shake = {"dir": Vector2(1, 0), "amp": 6.0 if is_boss else 3.6, "duration": 0.14 if is_boss else 0.11, "age": 0.0}
+						for eid in cue.get("ids", []):
+							var qnode = nodes.get(int(eid))
+							if is_instance_valid(qnode) and qnode.has_method("trigger_skill_interrupt"):
+								qnode.trigger_skill_interrupt()
+		ci -= 1
+	for node in nodes.values():
+		if is_instance_valid(node) and node.has_method("advance_skill_push"):
+			node.advance_skill_push(dt, relax)
+	if relax or skill_shake.is_empty():
+		if not skill_shake.is_empty():
+			skill_shake.clear()
+		if position != Vector2.ZERO:
+			position = Vector2.ZERO
+		return
+	skill_shake.age = float(skill_shake.age) + dt
+	var dur: float = float(skill_shake.duration)
+	var u: float = clampf(float(skill_shake.age) / dur, 0.0, 1.0)
+	if u >= 1.0:
+		skill_shake.clear()
+		position = Vector2.ZERO
+		return
+	var decay := pow(1.0 - u, 1.8)
+	var push_dir: Vector2 = skill_shake.dir
+	var perp := push_dir.orthogonal()
+	# Directional punch along the gust + tiny crisp perpendicular snap
+	var kick := sin(u * PI * 3.0) * float(skill_shake.amp) * decay
+	var jitter := sin(u * PI * 5.0) * float(skill_shake.amp) * 0.28 * decay
+	position = (push_dir * kick + perp * jitter).round()
+
 func start_mist_burst(point: Vector2) -> void:
 	if mist_field==null:return
 	mist_bursts.append({"at":point+Vector2(0,-8),"reach":132.0,"alpha":.40,
@@ -3218,6 +3431,18 @@ func _process(dt: float) -> void:
 	freeze_hidden_actors()
 	var awake := battle_presentation_awake()
 	advance_battle_tweens(awake)
+	# Real presentation time, even if a player casts during a manual pause. A 3x
+	# battle does not turn a cast into a two-frame flash. Hidden modes never replay it.
+	if is_instance_valid(active_skill_fx):
+		if presentation_hidden():
+			if not active_skill_fx.casts.is_empty() or not active_skill_fx.straw.is_empty():active_skill_fx.clear()
+			advance_skill_feel(0.0, true)
+		elif not app.modal_open:
+			var skill_state: Dictionary=app.model.state.battle
+			var straw: Dictionary=skill_state.get("skill_straw",{}) if skill_state.get("phase")=="battle" else {}
+			active_skill_fx.set_straw(straw,skill_state.get("tick",0))
+			active_skill_fx.advance(dt,app.model.state.settings.reduced_motion)
+			advance_skill_feel(dt,app.model.state.settings.reduced_motion)
 	if not app.modal_open and not presentation_hidden() and scenery_feedback.advance(dt):
 		queue_redraw()
 		if route_surface.vista_touch.feedback != null:
@@ -3352,7 +3577,7 @@ func update_entry_light(delta: float) -> void:
 		entry_light_time=0.0
 		var times: Array[String]=[]
 		for spawn in throw_spawns:times.append("%s %.2f 秒" % [throw_lane_name(spawn.lane),spawn.at_tick*.05])
-		throw_preview.tooltip_text="%s\n显示或隐藏远投怪能瞄准的守位" % "、".join(times)
+		throw_preview.tooltip_text="%s\n显示或隐藏远投来客能瞄准的守位" % "、".join(times)
 	throw_preview.visible=battle.phase=="prep" and not throw_spawns.is_empty()
 	if throw_preview.visible:
 		var prefix:=throw_lane_name(throw_spawns[0].lane) if throw_spawns.all(func(s):return s.lane==throw_spawns[0].lane) else ""
@@ -5078,3 +5303,11 @@ func _draw() -> void:
 	for mote in granary_motes:
 		var fade: float = 1.0 - float(mote.age) / .6
 		draw_circle(origin+mote.at, 1.9, Color("8a6c48", .55*fade), true, -1, true)
+
+func repair_badge_origin(point: Vector2, which: int) -> Vector2:
+	if which==-1 and is_instance_valid(escort_cart):
+		return escort_cart.position+Vector2(0,escort_cart._badge_y()-14)
+	if app.model.state.battle.goal.kind=="dual":
+		return point+BasketTerminal.PLATE-Vector2(0,34)
+	var home := active_granary_layout()
+	return LandmarkHomes.health_bar_center(home.visible_rect,MAP_ORIGIN,SCENE_TAG_RECT)-MAP_ORIGIN-Vector2(0,34)

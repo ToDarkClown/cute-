@@ -388,7 +388,7 @@ func _ready() -> void:
 	# TypingInput.set_active(true) launches on demand. A non-typing boot
 	# needs no waiting capture worker.
 	cosmetic_visuals=CosmeticVisuals.new(art)
-	get_tree().auto_accept_quit=false;get_window().title="守住萝卜田 · S5";get_window().min_size=MAIN_MIN_SIZE
+	get_tree().auto_accept_quit=false;get_window().title="守住萝卜田";get_window().min_size=MAIN_MIN_SIZE
 	var args=OS.get_cmdline_user_args();preview="--preview" in args
 	if "--test-user" in args:store.folder="user://test_garden_guard_s5"
 	model.allow_campaign_defeat_rewards = not (preview or "--test-user" in args)
@@ -500,7 +500,7 @@ func _ready() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	root.theme=ui_theme
 	add_child(root)
-	companion_window=Window.new();companion_window.visible=false;companion_window.title="桌边团子伙伴 · S5";companion_window.force_native=true;companion_window.borderless=true;companion_window.transient=false;add_child(companion_window)
+	companion_window=Window.new();companion_window.visible=false;companion_window.title="陪伴团子桌宠";companion_window.force_native=true;companion_window.borderless=true;companion_window.transient=false;add_child(companion_window)
 	tooltip_style.setup(ui_theme)
 	add_child(tooltip_style)
 	tooltip_style.watch(get_window())
@@ -1768,10 +1768,10 @@ func _resume_independent(path: String) -> void:
 	candidate.folder = path
 	var loaded: Variant = candidate.load_state() if candidate.lock_profile() else null
 	if not loaded is Dictionary or candidate.blocked or not candidate.error.is_empty():
-		notify("独立新档无法安全读取，已保留原文件。")
+		notify("无法读取独立新档，已保留原存档文件。")
 		return
 	if not candidate.persist_migration(loaded):
-		notify("独立新档迁移未完成，已保留原文件。")
+		notify("独立新档迁移未完成，已保留原存档文件。")
 		return
 	store = candidate
 	save_failure = false
@@ -1798,7 +1798,7 @@ func _resume_independent(path: String) -> void:
 			show_reward()
 		elif model.state.battle.phase in ["defeat", "victory"]:
 			show_result()
-	notify("已继续独立新档，原存档未改动")
+	notify("已继续使用独立新档，原存档未改动")
 
 func show_storage_problem() -> void:
 	paused=true
@@ -2660,7 +2660,12 @@ func aim_click(point: Vector2) -> void:
 	var selected: Dictionary = main_view.skill_aim_pick(point)
 	if selected.is_empty():
 		var b: Dictionary = model.state.battle
-		aim_error = "粮食不足" if b.food < model.ACTIVE_SKILL_FOOD_COST else "本波次数已用完" if b.commands_left <= 0 else "附近没有受伤守卫" if aim_tool=="radish_aid" else "这里没有可用目标"
+		aim_error = "筹备粮不足" if b.food < model.ACTIVE_SKILL_FOOD_COST else "本波次数已用完" if b.commands_left <= 0 else "附近没有受伤守卫" if aim_tool=="radish_aid" else "这里没有可用目标"
+		if model.new_skill_kit() and b.food>=model.ACTIVE_SKILL_FOOD_COST and b.commands_left>0:
+			aim_error={"whistle_focus":"点有来客的那条路","radish_decoy":"点路旁空地，每次只留一个稻草人","store_bolt":"点受损的仓库、护筐或菜车","quiet_whistle":"附近没有可拦下的招式","grass_hedge":"附近没有可推回的小怪","bean_bomb":"附近没有能加速的攻击守卫"}.get(aim_tool,aim_error)
+			if aim_tool=="store_bolt":
+				var goal: Dictionary=model.CampaignSkills.aim_objective(model,point)
+				if not goal.is_empty() and goal.hp>=goal.maximum:aim_error="耐久已满，不消耗技能"
 		main_view.refresh()
 		return
 	confirm_aim(point,selected.id)
@@ -2671,10 +2676,11 @@ func confirm_aim(p: Vector2, target: int) -> void:
 		var id=aim_tool
 		cancel_aim()
 		present_events()
-		if commit("",{"whistle_focus":"s5_bean_burst","radish_aid":"aid_pop","bean_bomb":"s5_bean_burst","radish_decoy":"s5_decoy","grass_hedge":"s5_hedge"}.get(id,"click")) and is_instance_valid(field_guide):
+		var clip: String = "" if model.new_skill_kit() else {"whistle_focus":"s5_bean_burst","radish_aid":"aid_pop","bean_bomb":"s5_bean_burst","radish_decoy":"s5_decoy","grass_hedge":"s5_hedge","store_bolt":"aid_pop"}.get(id,"click")
+		if commit("",clip) and is_instance_valid(field_guide):
 			field_guide.finish_skill_practice(true)
 	else:
-		aim_error="没有有效目标 · 粮和次数保留"
+		aim_error="没有有效目标 · 筹备粮与次数未消耗"
 		main_view.refresh()
 func economy_activity_seconds() -> float:
 	return float(model.state.camp.activity.get("economy_ms", 0.0)) / 1000.0
@@ -2685,7 +2691,7 @@ func export_economy_statistics() -> void:
 		notify("经济统计目录无法写入")
 	else:
 		print("Economy report: ", path)
-		notify("经济统计已提交导出")
+		notify("经济统计已开始导出")
 
 # If a dialog or another toast interrupts this frame, keep its ID unread.
 func dispatch_growth_toast() -> void:
@@ -2939,6 +2945,8 @@ func dispatch_battle_events(wave: int = -1, tick: int = -1) -> void:
 			event["wave"] = wave
 		if tick >= 0 and not event.has("tick"):
 			event["tick"] = tick
+		if event.kind=="s5_tool" and event.get("skill_revision",0)>0 and not main_view.presentation_hidden():
+			audio.skill_contact(event.tool)
 		main_view.present(event)
 		if event.kind == "heal" and event.get("snail", false) and model.is_s5() and not main_view.presentation_hidden():
 			show_enemy_recovery(event)
@@ -2946,7 +2954,7 @@ func dispatch_battle_events(wave: int = -1, tick: int = -1) -> void:
 		if event.kind == "hit" and event.get("shield_lost",0) > 0 and event.amount == 0 and not main_view.presentation_hidden():
 			absorbed_hit = true
 			audio.sound("guard",false)
-		if event.kind == "s5_tool" and event.tool == "whistle_focus" and event.get("hp_change", 0) < 0:
+		if event.kind == "s5_tool" and event.get("skill_revision",0)==0 and event.tool == "whistle_focus" and event.get("hp_change", 0) < 0:
 			whistle_has_damage_label = true
 	if not (small_mode() or arcade_hub_open or minimized_to_tray):
 		if absorbed_hit:
@@ -2957,6 +2965,9 @@ func dispatch_battle_events(wave: int = -1, tick: int = -1) -> void:
 		# The whistle event draws the actual HP loss. Skip the legacy tool hit number.
 		if whistle_has_damage_label:
 			model.events = model.events.filter(func(event): return event.kind != "hit" or event.get("from", 0) != -99)
+		# The active skill view supplies its own compact soup effect and gain.
+		# The inherited large rescue-leaf sprite would otherwise draw on top.
+		if model.is_s5():model.events=model.events.filter(func(event):return event.kind!="aid")
 		super.present_events()
 	model.events=[]
 
@@ -3488,7 +3499,7 @@ func purchase_card_pack(style: String) -> Dictionary:
 	if profile.coins<price:
 		model.report_economy_rejection("funds")
 		return {"error":"还差 %s 金币" % model.Economy.format(price-profile.coins)}
-	if not preview and (store.blocked or save_failure or not flush_save()):return {"error":"存档不可写，先修存档"}
+	if not preview and (store.blocked or save_failure or not flush_save()):return {"error":"存档暂时无法写入，请先处理保存问题"}
 	var before: Dictionary = model.state.duplicate(true)
 	var serial := int(profile.get("card_pack_counter", 0)) + 1
 	var id := "v3_pack_%d" % serial
@@ -3549,7 +3560,7 @@ func start_or_resume() -> void:
 	if b.phase=="goal":
 		model.complete_goal()
 		if b.phase=="goal":
-			notify("请在菜地对已成熟的订单作物点击「交货」" if b.get("mechanics", {}).has("orders") else "请收获成熟作物，目标不再推进生长")
+			notify("请在菜地对已成熟的订单作物点击「交货」" if b.get("mechanics", {}).has("orders") else "请收获成熟作物（当前阶段作物不再继续生长）")
 		elif commit("", ""):
 			play_battle_result()
 		return
@@ -3571,7 +3582,7 @@ func start_or_resume() -> void:
 		paused=false;accumulator=0
 		var explain: bool = guide_enabled("main") and b.level == "G001" and b.wave == 0 and not guide_seen("M04") and "G001" not in model.state.profile.cleared
 		var offer_speed: bool = guide_enabled("main") and b.level == "G001" and "G001" not in model.state.profile.cleared and not guide_seen("speed") and (not is_instance_valid(field_guide) or not field_guide.collapsed.has("speed")) and model.state.settings.main_speed_index == 0
-		if commit("" if boss_wave or explain or offer_speed else "第%d波开始 · %d路来敌" % [b.wave+1,active_lanes.size()],"night") and guide_enabled("main"):
+		if commit("" if boss_wave or explain or offer_speed else "第%d波开始 · %d路来客" % [b.wave+1,active_lanes.size()],"night") and guide_enabled("main"):
 			field_guide.started(explain, offer_speed)
 	elif b.phase=="battle":
 		cancel_aim()
@@ -3748,7 +3759,7 @@ func build_battle_result_content(body: VBoxContainer, b: Dictionary, won: bool, 
 	var feedback: String = b.get("feedback", "")
 	if retry_number > 0:
 		var boundary := "第 %d 波结束时" % (retry_number - 1) if retry_number > 1 else "首次布阵前"
-		var hint := "重打会回到%s，不会自动开波。选择「结束本局」后无法重打本波。" % boundary
+		var hint := "重打会回到%s的准备状态，不会自动开波；选择「结束本局」后就无法再重打本波。" % boundary
 		s4_menu.text(body, hint, 15).name = "ResultRetryHint"
 	# feedback describes the last completed wave, not the wave that just failed.
 	if won and not feedback.is_empty():
@@ -3811,7 +3822,7 @@ func build_battle_result_actions(won: bool, retry_number: int) -> void:
 	var primary: Button
 	if won:
 		var next := next_level_id()
-		var replay: Button = s4_menu.menu_button(modal_actions, "原路重试", _restart_from_result)
+		var replay: Button = s4_menu.menu_button(modal_actions, "重新挑战", _restart_from_result)
 		replay.name = "ResultRestart"
 		s4_menu.menu_button(modal_actions, "返回选关", show_levels).name = "ResultLevels"
 		if not next.is_empty():
@@ -3828,11 +3839,11 @@ func build_battle_result_actions(won: bool, retry_number: int) -> void:
 		result_growth_button(modal_actions)
 		primary = s4_menu.menu_button(modal_actions, "重新开始本关", _restart_from_result)
 		primary.name = "ResultRestart"
-		primary.tooltip_text = "放弃本关进度，从第 1 波重新布阵。操作前会再次确认。"
+		primary.tooltip_text = "放弃本关当前进度，从第 1 波重新布阵（点击后会再次确认）。"
 		if retry_number > 0:
 			primary = s4_menu.menu_button(modal_actions, "重打第 %d 波" % retry_number, _retry_failed_wave)
 			primary.name = "ResultRetryWave"
-			primary.tooltip_text = "恢复本波前的守卫、粮食和目标状态，再选择何时开波"
+			primary.tooltip_text = "回到本波开战前的守卫、筹备粮和目标状态，准备好后再开波"
 	primary.theme_type_variation = "JournalPrimaryAction"
 	focus_result_action.call_deferred(primary)
 
@@ -3866,7 +3877,7 @@ func confirm_restart(back: Callable = Callable()) -> void:
 
 func confirm_campaign_change(title: String, action: Callable, back: Callable, prefix: String = "") -> void:
 	var b: Dictionary = model.state.battle
-	var message := prefix + "将丢弃本关布阵和波次进度，从第 1 波重新开始。全局成长不受影响。"
+	var message := prefix + "确认后将清空本关布阵与波次进度，从第 1 波重新开始（全局成长不受影响）。"
 	if model.defeat_pending():
 		message += "\n本局失败会记入战报，之后不能再重打这一波。"
 	if b.get("assist_used", false):
@@ -4093,7 +4104,7 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 		var display: Container = s4_menu.card_grid(windows, 2)
 		settings_toggle(display,"大字号","large_text","放大界面文字，长内容可滚动查看。")
 		settings_toggle(display,"小窗置顶","topmost","让小院与桌宠窗口保持在其他窗口上方。")
-		settings_toggle(display,"透明兼容底板","compatibility","为透明窗口显示兼容底板。")
+		settings_toggle(display,"窗口防闪烁底板","compatibility","当透明窗口显示异常时，开启防闪烁底板。")
 		var audio_settings=s4_menu.card_section(body,"声音")
 		var scope: String = model.state.mode
 		var title: String = {"main": "主线音量", "garden": "小院音量", "pet": "桌宠音量", "typing": "打字模式音量"}.get(scope, "音量")
@@ -4110,14 +4121,14 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 		var assist: VBoxContainer = s4_menu.card_section(body, "辅助与引导")
 		var options: Container = s4_menu.card_grid(assist, 2)
 		for entry in [
-			["减少动作","reduced_motion","减少装饰动作与表现。"],
-			["轻松陪玩","easy_play","新开小游戏时使用更轻松的辅助规则。"],
-			["新规则引导","tutorial","开启新规则的操作提示。"],
+			["减少动作","reduced_motion","减少装饰动画与界面动效。"],
+			["轻松模式","easy_play","新开小游戏时启用更宽松的辅助规则。"],
+			["新规则引导","tutorial","遇到新机制时弹出操作提示。"],
 		]:settings_toggle(options,entry[0],entry[1],entry[2])
 		var management=s4_menu.card_section(body,"帮助与游戏管理")
 		var help=s4_menu.info_card(management,"操作说明与工具","")
 		s4_menu.choice(help,"重看新手引导",s4_menu.guide)
-		var session=s4_menu.info_card(management,"窗口与退出","最小化后可从任务栏恢复。老板键可收进系统托盘。")
+		var session=s4_menu.info_card(management,"窗口与退出","最小化后可从任务栏恢复，按老板键可一键收进系统托盘。")
 		s4_menu.choice(session,"最小化到任务栏",func():hide_desktop.call_deferred())
 		s4_menu.choice(session,"退出并保存",quit_game)
 		return
@@ -4173,7 +4184,7 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 	size_inline.add_child(reset_size)
 	settings_toggle(windows_card, "大字号", "large_text", "放大界面文字，长内容可滚动查看。", "mono/textsize", "tile_wheat", true)
 	settings_toggle(windows_card, "小窗置顶", "topmost", "让小院与桌宠窗口保持在其他窗口上方。", "mono/pin", "tile_rose", true)
-	settings_toggle(windows_card, "透明兼容底板", "compatibility", "为透明窗口显示兼容底板。", "color/eye", "tile_leaf", false)
+	settings_toggle(windows_card, "窗口防闪烁底板", "compatibility", "当透明窗口显示异常时，开启防闪烁底板。", "color/eye", "tile_leaf", false)
 
 	var audio_settings: VBoxContainer = s4_menu.card_section(left_col, "声音")
 	var audio_card := UiKit.Journal.card_panel(audio_settings, 12, 6)
@@ -4197,7 +4208,7 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 	bind_volume_slider(volume, volume_label, scope, "")
 	UiKit.Journal.dress_slider(volume)
 	if scope == "main":
-		settings_toggle(audio_card, "全局静音", "global_mute", "所有窗口声音立即归零。", "mono/mute", "tile_rose", false)
+		settings_toggle(audio_card, "全局静音", "global_mute", "静音所有游戏窗口的声音。", "mono/mute", "tile_rose", false)
 	elif WINDOW_MUTE_KEYS.has(scope):
 		settings_toggle(audio_card, "静音", WINDOW_MUTE_KEYS[scope], "关闭当前模式的声音。", "mono/mute", "tile_rose", false)
 
@@ -4237,8 +4248,8 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 
 	var assist: VBoxContainer = s4_menu.card_section(right_col, "辅助与引导")
 	var assist_card := UiKit.Journal.card_panel(assist, 12, 8)
-	settings_toggle(assist_card, "减少动作", "reduced_motion", "减少装饰动作与镜头表现。", "mono/motion", "tile_sky", true)
-	settings_toggle(assist_card, "轻松陪玩", "easy_play", "小游戏使用更轻松的辅助规则。", "mono/gamepad", "tile_rose", true)
+	settings_toggle(assist_card, "减少动作", "reduced_motion", "减少装饰动画与镜头晃动。", "mono/motion", "tile_sky", true)
+	settings_toggle(assist_card, "轻松模式", "easy_play", "小游戏启用更宽松的辅助规则。", "mono/gamepad", "tile_rose", true)
 	settings_toggle(assist_card, "新规则引导", "tutorial", "遇到新机制时弹出操作提示。", "mono/help", "tile_wheat", false)
 
 	var tip_card := UiKit.Journal.card_panel(right_col, 12, 10)
@@ -4262,7 +4273,7 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 	tip_title.theme_type_variation = "SectionTitle"
 	tip_copy.add_child(tip_title)
 	var tip_body := Label.new()
-	tip_body.text = "窗口太小时可以在这里放大；小院和桌宠各自有独立大小。"
+	tip_body.text = "觉得窗口太小可以在这里调整，小院和桌宠各自保存独立大小。"
 	tip_body.theme_type_variation = "Meta"
 	tip_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tip_copy.add_child(tip_body)
@@ -4328,7 +4339,7 @@ func build_codex_content(body: VBoxContainer) -> void:
 		var detail="%d粮 · 生命%d · 范围%d" % [stats.cost,stats.hp,stats.radius]
 		var role=definition.get("role",g.get("role",""))
 		if state_v2_codex():
-			role+="\n"+(main_view.paper_seal_description(definition.skill.shield) if g.id=="claude" else definition.skill.trigger)
+			role+="\n"+(main_view.paper_seal_description(definition.skill.shield) if g.id=="claude" else model.Balance.codex_guardian_skill(g.id, definition, stats))
 		if not model.can_recruit(g.id):role+=" · "+model.guard_unlock_hint(g.id)
 		var card: VBoxContainer = s4_menu.info_card(guard_cards,g.name,detail+"\n"+role,art.portrait(g.id),Color("fff9eb"),12,Color("665447"),"panel_card")
 		s4_menu.PartnerStars.new().add_detail(card, model, actor, not garden_idle(), 15 if model.state.settings.large_text else 13)
@@ -4336,10 +4347,10 @@ func build_codex_content(body: VBoxContainer) -> void:
 	for original in model.data.enemies:
 		var enemy=model.definition(original.id,false) if state_v2_codex() else original
 		var detail=enemy.get("rule",enemy.get("role","沿所在线路向基地行进"))
-		if state_v2_codex():detail="生命%d · 移速%d · %d物理伤害 / %.2f秒\n物抗%d%% / 术抗%d%% · 漏怪%d\n%s\n应对：%s" % [enemy.hp,enemy.speed,enemy.damage,enemy.interval_ticks*.05,enemy.physical_resist_pct,enemy.arcane_resist_pct,enemy.leak,enemy.skill,enemy.counter]
+		if state_v2_codex():detail="生命%d · 移速%d · %d物理伤害 / %.2f秒\n物抗%d%% / 术抗%d%% · 漏防%d\n%s\n应对：%s" % [enemy.hp,enemy.speed,enemy.damage,enemy.interval_ticks*.05,enemy.physical_resist_pct,enemy.arcane_resist_pct,enemy.leak,model.Balance.codex_enemy_skill(original.id, enemy.skill),model.Balance.codex_enemy_counter(original.id, enemy.counter)]
 		s4_menu.info_card(enemy_cards,enemy.name,detail,art.portrait(enemy.get("actor",enemy.id)),Color("fff9eb"),12,Color("665447"),"panel_card")
 	var thrower: Dictionary=model.Balance.shell_thrower().enemy
-	s4_menu.info_card(enemy_cards,thrower.name,"G011、G032 · 远程投掷\n"+thrower.skill+"\n"+thrower.counter,art.portrait(thrower.actor),Color("fff9eb"),12,Color("665447"),"panel_card")
+	s4_menu.info_card(enemy_cards,thrower.name,"远程投掷\n"+thrower.skill+"\n应对："+thrower.counter,art.portrait(thrower.actor),Color("fff9eb"),12,Color("665447"),"panel_card")
 
 func refresh_text_size() -> void:
 	ui_theme.default_font_size=20 if model.state.settings.large_text else 18;main_view.rebuild();desktop_view.refresh()
@@ -4430,9 +4441,9 @@ func _input(event: InputEvent) -> void:
 func show_levels() -> void:campaign_view.show_levels()
 func choose_seed(index: int=0,desktop: bool=false) -> void:
 	if (desktop and model.state.camp.crop) or (not desktop and model.state.battle.plots[index]>=0):notify("这块田已有作物，收获后再换种子");return
-	var body=s4_menu.page("换种并播种 · 之后左键沿用此种子",false,true,760)
+	var body=s4_menu.page("更换种子 · 之后左键默认种这一种",false,true,760)
 	var current: String=model.state.camp.crop_id if desktop else model.state.battle.plot_crops[index]
-	s4_menu.info_card(body,"选择作物","点卡片内的按钮立即播种；之后左键空田会沿用所选种子。"+("小院可见在线时才会生长。" if desktop else "每守住一波推进生长。"),art.texture("sprout_icon"))
+	s4_menu.info_card(body,"选择作物","点下方按钮即可播种，之后左键空田会自动沿用这种种子。"+("小院可见在线时才会生长。" if desktop else "每守住一波推进生长。"),art.texture("sprout_icon"))
 	var seeds=s4_menu.card_grid(body,3)
 	for id in model.state.profile.crops:
 		if not desktop and not model.battle_crop_open(id):continue
@@ -4680,7 +4691,7 @@ func open_shop() -> void:
 		open_manage_center("shop")
 		return
 	if not cosmetic_visuals.ready():
-		notify("商城素材正在制作，当前未开放购买。")
+		notify("商城正在筹备中，暂未开放购买。")
 		return
 	if not model.state.camp.activity.is_empty():return
 	var script: Script = await request_interface(SHOP_VIEW)
@@ -4694,7 +4705,7 @@ func build_shop_modal(script: Script) -> void:
 	if small_mode():
 		# 桌宠浮层可能是紧凑宽度；整间小铺要恢复 548 的设计宽度。
 		menu_width=548;compact_menu=false
-		menu_height=760;menu_fitted_height=0;menu_dismissible=true;companion_menu.title="萝卜小铺";place_companion_menu();companion_menu.show()
+		menu_height=760;menu_fitted_height=0;menu_dismissible=true;companion_menu.title="装扮商城";place_companion_menu();companion_menu.show()
 	else:
 		var dim=ColorRect.new();dim.color=Color(.2,.12,.07,.3);dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);modal.add_child(dim)
 	shop_view=script.new();shop_view.theme=ui_theme;modal.add_child(shop_view);shop_view.setup(self)

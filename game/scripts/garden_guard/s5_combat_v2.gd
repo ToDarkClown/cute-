@@ -125,6 +125,7 @@ func tick() -> void:
 	for pending in b.pending.duplicate():
 		if pending.at_tick<=b.tick:spawn(pending);b.pending.erase(pending)
 	var attacks=[];var heals=[]
+	if m.new_skill_kit():m.CampaignSkills.tick_effects(self)
 	for g in b.guardians:
 		if g.get("attack_slow_until",0)==b.tick and g.has("attack_slow_until"):
 			g.cooldown=roundi(g.cooldown/Balance.attack_slow_multiplier(m))
@@ -261,7 +262,7 @@ func tick_cart(b: Dictionary, config: Dictionary) -> void:
 		cart.segment_done = true
 		if cart.stop_index == config.stops.size():
 			m.mark_escort_delivered(b.tick + 1)
-		notice(b, ("运输完成 · 清理剩余来敌" if cart.arrived else "装卸完成 · 继续守住路线"),
+		notice(b, ("运输完成 · 清理剩余来客" if cart.arrived else "装卸完成 · 继续守住路线"),
 			{"kind": "cart_delivery" if cart.arrived else "cart_stage", "station": stop.name, "hp": cart.hp})
 
 func cart_engaged(enemy: Dictionary, cart: Dictionary, tick_index: int) -> bool:
@@ -375,7 +376,7 @@ func lock_throws() -> void:
 	for e in b.enemies:
 		if not e.has("throw_damage") or e.hp<=0 or e.target!=-1 or Balance.frozen(e,b.tick):continue
 		var shell_thrower: bool=e.actor==Balance.SHELL_THROWER
-		if shell_thrower and e.control_until>b.tick:continue
+		if shell_thrower and (e.control_until>b.tick or e.get("quiet_until",0)>b.tick):continue
 		if shell_thrower and e.throw_at in [Balance.THROW_INTERRUPTED,-2] and e.get("throw_ready",e.pose_until)<=b.tick:
 			e.throw_at=-1
 			e.throw_target=-1
@@ -739,7 +740,8 @@ func objectives() -> void:
 		cart.distance=minf(m.path_length(lane),cart.distance+24*m.STEP)
 		for e in b.enemies:
 			if e.hp>0 and e.lane==lane and e.target==-1 and e.burrow_state!="underground" and not e.cart_contact and absf(e.distance-cart.distance)<=28:
-				e.cart_contact=true;cart.hp=maxi(0,cart.hp-1);b.report.contacts.append({"enemy":e.id,"wave":b.wave,"tick":b.tick})
+				e.cart_contact=true
+				cart.hp=maxi(0,cart.hp-1);b.report.contacts.append({"enemy":e.id,"wave":b.wave,"tick":b.tick})
 				if cart.hp == 0:
 					b.goal.result = "cart_lost"
 					b.hp = 0
@@ -750,7 +752,7 @@ func objectives() -> void:
 func snails(heals: Array) -> void:
 	var b=m.state.battle
 	for e in b.enemies:
-		if e.hp<=0 or e.actor!="herb_snail" or Balance.frozen(e,b.tick):continue
+		if e.hp<=0 or e.actor!="herb_snail" or Balance.frozen(e,b.tick) or e.get("quiet_until",0)>b.tick:continue
 		if e.heal_warning>0:
 			e.heal_warning-=1
 			if e.heal_warning==0:
@@ -772,7 +774,7 @@ func support_casts(heals: Array) -> void:
 	for e in b.enemies:
 		if e.hp<=0 or not e.actor in Balance.SUPPORT_ENEMIES:continue
 		var cast: Dictionary=m.definition(e.actor,false).cast
-		if e.control_until>b.tick or Balance.frozen(e,b.tick):
+		if e.control_until>b.tick or Balance.frozen(e,b.tick) or e.get("quiet_until",0)>b.tick:
 			interrupt_support(e)
 			continue
 		if e.cast_at>=0 and e.cast_at>b.tick:continue
@@ -1140,7 +1142,10 @@ func departures() -> void:
 				notice(b, "首领突破防线", {"kind": "boss_escaped", "boss": e.boss.id})
 				b.enemies.remove_at(i)
 				continue
-			var amount=m.definition(e.actor,false).leak+(1 if e.elite else 0);var absorbed=mini(amount,b.shield);b.shield-=absorbed;var lost=amount-absorbed
+			var amount=m.definition(e.actor,false).leak+(1 if e.elite else 0)
+			var absorbed: int = mini(amount,b.shield)
+			b.shield-=absorbed
+			var lost: int = amount-absorbed
 			if b.goal.kind=="dual":
 				var basket=int(e.lane)%2;lost=mini(b.goal.hp[basket],lost);b.goal.hp[basket]-=lost
 				b.report.basket_damage.append({"basket":basket,"amount":lost,"enemy":e.id,"wave":b.wave})
@@ -1166,6 +1171,7 @@ func reserve_control(e: Dictionary,push: bool) -> void:
 
 func tool_preview(id: String,point: Vector2,target_id: int) -> Array:
 	var b=m.state.battle
+	if m.new_skill_kit():return m.CampaignSkills.preview(self,id,point,target_id)
 	if b.phase!="battle" or not id in b.tools or not m.tool_open(id) or b.commands_left<=0 or b.food<m.ACTIVE_SKILL_FOOD_COST:return []
 	if id=="whistle_focus":return b.enemies.filter(func(e):return e.id==target_id and m.targetable(e))
 	if id=="radish_aid":return b.guardians.filter(func(g):return g.id==target_id and g.hp>0 and g.hp<m.stats(g.actor).hp)
@@ -1177,10 +1183,11 @@ func tool_preview(id: String,point: Vector2,target_id: int) -> Array:
 	return nearby.slice(0,m.ACTIVE_SKILLS[id].max_targets)
 
 func use_tool(id: String,point: Vector2,target_id: int) -> bool:
+	if m.new_skill_kit():return m.CampaignSkills.cast(self,id,point,target_id)
 	var targets=tool_preview(id,point,target_id)
 	if targets.is_empty():return false
 	var b=m.state.battle
-	var before: int=targets[0].hp
+	var before: Array = targets.map(func(target): return target.hp)
 	m.record_tool_cast(id,targets)
 	for target in targets:
 		if id=="radish_aid":
@@ -1194,6 +1201,5 @@ func use_tool(id: String,point: Vector2,target_id: int) -> bool:
 	var impact=point
 	if id=="whistle_focus":impact=pos(targets[0])
 	if id=="radish_aid":impact=pad(targets[0])
-	var change: int=targets[0].hp-before if id in ["whistle_focus","radish_aid"] else 0
-	m.events.append({"kind":"s5_tool","tool":id,"position":[impact.x,impact.y],"hp_change":change})
+	m.publish_skill_feedback(id, impact, targets, before)
 	return true

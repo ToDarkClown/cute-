@@ -432,7 +432,7 @@ func play_cabinet_round(activity_id: int, revision: int) -> bool:
 		m.last_error = ""
 	var book: Dictionary = fruit_book() if fruit else {}
 	if fruit and int(profile.coins) - stake + rules.Fruit.max_payout(active.repeat_bets, int(book.pool)) > Wallet.MAX_BALANCE:
-		m.last_error = "金币钱包余量不足，无法保证完整派彩"
+		m.last_error = "金币即将达到上限，当前无法完整发放本轮派彩"
 		return false
 	var before: Dictionary = m.state.duplicate(true)
 	var watermarks: Dictionary = profile.economy.watermarks

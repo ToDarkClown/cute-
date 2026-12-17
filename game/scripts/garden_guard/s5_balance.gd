@@ -479,19 +479,88 @@ static func shield(g: Dictionary, amount: int, tick: int, source: String) -> int
 	return maxi(0,g.shield-mini(10,old))
 
 static func effect(m: RefCounted,id: String) -> String:
-	if id=="harvest_guard":return "准备期收获后，每名存活伙伴下一次普通行动后的冷却缩短0.5秒；不叠加，不加速独立技能。"
+	if id=="harvest_guard":return "准备期收获后，所有存活伙伴下次普通行动冷却缩短 0.5 秒（不叠加，不加速技能）。"
+	if id=="last_basket":return "每波仓库首次扣血时，为所有存活守卫各加 3 点护盾（护盾抵挡或运菜车等目标受损不触发）。"
+	if id=="tidal_push":return "后推距离 +16（最高 80，缓冲球印形态不适用）。"
+	if id=="paper_range":return "萝卜猫的攻击与结界施放范围 +30。"
 	if single_block(m):
 		match id:
-			"bigmouth_counter":return block_config(m).counter_effect
-			"bigmouth_bastion", "double_block":return "旧战局专用。单目标阻挡规则下不会出现。"
+			"bigmouth_counter":return "阻挡上限仍为 1，生命上限 +8；自身扣血时会反击 5 点物理伤害（每秒最多 1 次）。"
+			"bigmouth_bastion", "double_block":return "旧战局专用，单目标阻挡规则下不会出现。"
+	match id:
+		"bigmouth_bastion":return "阻挡 2→3，普攻伤害 8→6（护田架势不变，阻挡上限 3）。"
+		"bigmouth_counter":return "阻挡 2→1，生命 72→80；自身扣血时会反击 5 点物理伤害（每秒最多 1 次）。"
+		"mushroom_chain":return "普攻伤害 10→9（溅射仍为 70%）；赶跑主目标时，会对半径 54 内最多 3 名来客追加 4 点物理伤害（不会连续触发）。"
+		"mushroom_mycelium":return "普攻伤害 10→8（溅射仍为 70%）；命中后留下半径 60 的 20% 减速菌毯，持续 2 秒（每位只留最新一块，多减速取最强）。"
+		"bell_resonance":return "攻速增益提高至 30%（持续 2 秒，每 3 秒触发），同时生效人数由 3 人减为 2 人。"
+		"bell_calm":return "改为护盾支援：每 4 秒为最多 3 名其他伙伴加 4 点护盾（持续 6 秒，总盾上限 10，优先缺盾伙伴）。"
+		"deepseek_fan":return "拍球震退目标上限 3→5，后推距离 48→32（精英 16，触发间隔不变）。"
+		"deepseek_pool":return "拍球改为在地面留下半径 88 的减速区（减速 30%，持续 3 秒，冷却 7 秒，每位只留最新一处，不再后推）。"
+		"claude_fold":return "结界护盾 5→7、保护人数 2→1、护盾范围 112→128，触发半径 64→48（普攻不变）。"
+		"claude_trap":return "结界不再提供护盾；改为影响最多 4 名来客，减速提升至 40%（精英上限 35%）、持续 3 秒，触发半径扩大至 80。"
 	for form in spec(m).forms:
 		if form.id==id:return form.effect
 	var upgrade=m.lookup(m.data.upgrades,id)
 	match upgrade.get("stat",""):
-		"damage":return "基础普通伤害 +15%（四舍五入）；定心叶刃附加伤害不加成。"
-		"hp":return "大嘴生命上限与当前生命 +16。"
-		"heal":return "普通治疗 +2；急救附加3不变。"
-		"block":return "阻挡 +1，总上限3；已满则不出现。"
-		"slow":return "常驻减速25% → 30%，不改变浓雾脉冲。"
-		"seal_shield":return "结界授盾 +1，总盾上限10；同名护盾取较高值，6秒失效。"
+		"damage":return "基础普攻伤害 +15%（四舍五入，不加成定心叶刃的额外伤害）。"
+		"hp":return "大嘴生命上限 +16，并立即回复 16 点生命。"
+		"heal":return "普通治疗 +2（急救额外回复的 3 点不变）。"
+		"block":return "阻挡上限 +1（最高 3 名）。"
+		"slow":return "常驻减速 25% → 30%（不影响浓雾脉冲）。"
+		"seal_shield":return "结界护盾 +1（总盾上限 10，同类护盾取高值，持续 6 秒）。"
 	return upgrade.get("description",upgrade.get("effect",""))
+
+static func codex_guardian_skill(id: String, definition: Dictionary, stats: Dictionary) -> String:
+	match id:
+		"bigmouth":
+			return "阻挡来客且生命低于 60% 时自动触发减伤（开波即就绪）。"
+		"healer":
+			return "治疗生命低于 35% 的伙伴时，本次治疗额外 +3（无伤员时不耗冷却，不能治疗基地或复活）。"
+		"longneck":
+			var bonus: int = int(definition.get("skill", {}).get("bonus_damage", 4))
+			return "每第 4 次有效普攻附带 %d 点额外物理伤害，计数跨波保留。" % bonus
+		"fog":
+			return "范围内至少有 3 名地面来客时自动触发强力减速，优先覆盖最靠近终点的来客（与常驻减速取最强值，不叠加）。"
+		"mushroom":
+			var radius: int = int(stats.get("splash_radius", definition.get("splash_radius", 76)))
+			var extras: int = maxi(1, int(stats.get("max_targets", definition.get("max_targets", 4))) - 1)
+			return "普攻命中主目标，同时波及周围半径 %d 内最近 %d 名来客。" % [radius, extras]
+		"bell":
+			return "范围内至少有 2 名其他伙伴时自动奏响，为最多 3 名伙伴缩短 20% 普攻／治疗间隔（不加速技能）。"
+		"deepseek":
+			return "以射程内最靠近终点的来客为中心，将同路附近最多 3 名未被阻挡的地面来客向后震退（精英距离减半，无目标时不耗冷却）。"
+	return str(definition.get("skill", {}).get("trigger", ""))
+
+static func codex_enemy_skill(id: String, fallback: String) -> String:
+	match id:
+		"slime":
+			return "没有特殊技能，沿路线慢步前进。"
+		"armadillo":
+			return "天生移速快，被阻挡时攻击频率也很高。"
+		"shell_slime":
+			if "不再给所有物种" in fallback:
+				return "拥有高额物理抗性，但会受到完整术式伤害。"
+			return fallback
+		"roller":
+			return "连续 3 秒未被阻挡后会先警示 0.75 秒，随后高速冲锋；首次撞上大嘴会追加 6 点伤害（每只仅触发一次，被成功拦下后不再蓄势）。"
+		"sprout_slime":
+			return "被赶跑后会在原地分裂出 2 只小花苞团子（小团子不再分裂，漏进基地也不会分裂）。"
+		"herb_snail":
+			return "每 4 秒蓄力 1 秒，为同路附近最多 2 名受伤同伴各回 5 点生命（不治疗自己、其他蜗牛及地下目标）。"
+		"burrow_mole":
+			return "行至路线 35% 处会警示 1 秒，若未被阻挡则钻入地下，至 60% 处钻出（每只仅钻地一次；潜行时免疫攻击、治疗与控制）。"
+		"slimelet":
+			return "由花苞史莱姆分裂而成，不会再次分裂，也不会产出筹备粮。"
+	return fallback
+
+static func codex_enemy_counter(id: String, fallback: String) -> String:
+	match id:
+		"slime":
+			return "任意输出都能应对：零散时用单体，成团时用群攻。"
+		"shell_slime":
+			return "先用前排拦住，再集中鸡太美、萝卜猫等术式火力赶跑。"
+		"roller":
+			return "提前阻挡、范围减速或后推；大嘴需留够生命迎接冲撞。"
+		"wind_hare":
+			return "布置雾阵或藤根陷阱减速，避免同路来客快速冲过火力区。"
+	return fallback

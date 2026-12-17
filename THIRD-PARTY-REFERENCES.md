@@ -109,3 +109,10 @@
 2. 一旦复制代码、着色器、常量表、素材或插件，立即从本文件移到 `licenses/manifest.json`，补完整许可文本，并更新 `THIRD-PARTY-NOTICES.txt`。
 3. 不要用“AI 改写”作为规避许可的理由。改写后的代码仍可能构成衍生作品；许可判断看实际表达，不看是否换过语言或变量名。
 4. 许可不明确的项目不得升级为实际依赖；必须保持独立实现，或先取得书面授权。
+
+## 主动技能接触反馈参考（2026-12-17）
+
+- [Anormal VFX Pix 动态作例](https://github.com/AlanUncommon/anormal-vfx-pix#showcase)：分离蓄势、峰值和裂解的动画结构。实际离线 SDK 的 MIT 使用独立记录在主许可；演示动画、声音、字体及纹样不进入项目。
+- [Supergiant Games《Hades II》](https://www.supergiantgames.com/games/hades-ii/) / [开发商 Steam 演示](https://store.steampowered.com/app/1145350/Hades_II/)：接触处重音强于余韵，画幅大的人物或地图不靠全屏长时间闪动维持打击感。
+- [Studio MDHR《Cuphead》原版预告](https://store.steampowered.com/app/268910/Cuphead/)：角色姿势、物体挤压及着点碎屑不同节奏，把硬冲击留给一拍。项目不复制其形状、动画或声音。
+- [Riot VFX 更新开发文章](https://www.leagueoflegends.com/en-us/news/dev/dev-behind-the-scenes-of-vfx-updates/)：强度、辨识度及真实命中优先，弱化背景上持续很久的次要细节。

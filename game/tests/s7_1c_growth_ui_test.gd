@@ -234,7 +234,7 @@ func run() -> void:
 	app.s4_menu.open_growth_garden()
 	await frames(16)
 	check(app.manage_open() and app.manage_center.page_id == "planting", "成长入口仍进入小院管理中心")
-	check(find_label(app.manage_center, "生产设施") != null, "小院建设信息可见")
+	check(find_label(app.manage_center, "田间设施") != null, "小院建设信息可见")
 	if app.manage_open():
 		app.manage_center.scroll.scroll_vertical = ceili(app.manage_center.scroll.get_v_scroll_bar().max_value)
 		await frames(8)

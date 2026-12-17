@@ -175,7 +175,7 @@ func wave_details() -> void:
 				elif spawn.get("cart_hunter",false):subtype+=" · 追车"
 				times.append("%.2fs %s%s" % [spawn.at_tick*.05, enemy_name, subtype])
 				if spawn.enemy=="sprout_slime":children+=2
-		var hint="首怪 %.2f秒 · 分裂后额外最多%d只\n%s" % [first,children,"\n".join(times)] if total>0 else "本波无来客"
+		var hint="首只来客 %.2f 秒后入场 · 含分裂最多额外 +%d 只\n%s" % [first,children,"\n".join(times)] if total>0 else "本波无来客"
 		info_card(section,title+"　%d 只" % total,hint if m.is_balance_v2() else "",null,Color("e9ecd5"))
 		for group in lanes[lane].values():
 			var enemy: Dictionary=m.definition(group.enemy,false).duplicate(true)
@@ -197,9 +197,9 @@ func wave_details() -> void:
 			if group.cart_hunter:
 				text(card,"会攻击近处的运菜车，先用沿路守卫阻挡。",14)
 			if group.enemy==m.Balance.SHELL_THROWER:
-				app.s4_menu.text(card,"蓄力 1.2 秒 · 飞行 0.5 秒 · 投出后走动冷却 2 秒",14)
+				app.s4_menu.text(card,"蓄力 1.2 秒 · 种子飞行 0.5 秒 · 投出后行进 2 秒再蓄力",14)
 			elif group.throw_damage>0:
-				app.s4_menu.text(card,"入口两格内锁定最近的后排，蓄力 1.2 秒。拦截或击倒可打断。",14)
+				app.s4_menu.text(card,"进入战场前两格内锁定最近的后排，蓄力 1.2 秒（拦截或赶跑可打断）。",14)
 
 func throw_label(damage: int) -> String:
 	return " · 远投 %d 物理" % damage if damage>0 else ""
@@ -209,12 +209,12 @@ func wave_stats(card: VBoxContainer, enemy: Dictionary, elite: bool) -> void:
 		var m=app.model;var hp=ceili(enemy.hp*m.state.battle.hp_multiplier*(1.6 if elite else 1.0))
 		var stats: Label
 		if enemy.id==m.Balance.SHELL_THROWER:
-			stats=text(card,"生命 %d · 物抗%d%% / 术抗%d%%\n移速 %d · 漏怪 %d" % [hp,enemy.physical_resist_pct,enemy.arcane_resist_pct,enemy.speed,enemy.leak],14)
+			stats=text(card,"生命 %d · 物抗%d%% / 术抗%d%%\n移速 %d · 漏防 %d" % [hp,enemy.physical_resist_pct,enemy.arcane_resist_pct,enemy.speed,enemy.leak],14)
 		else:
-			stats=text(card,"生命 %d · 物抗%d%% / 术抗%d%%\n攻击%d物理 / %.2f秒 · 移速%d · 漏怪%d" % [hp,enemy.physical_resist_pct,enemy.arcane_resist_pct,ceili(enemy.damage*(1.2 if elite else 1.0)),enemy.interval_ticks*.05,enemy.speed,enemy.leak+(1 if elite else 0)],14)
+			stats=text(card,"生命 %d · 物抗%d%% / 术抗%d%%\n攻击%d物理 / %.2f秒 · 移速%d · 漏防%d" % [hp,enemy.physical_resist_pct,enemy.arcane_resist_pct,ceili(enemy.damage*(1.2 if elite else 1.0)),enemy.interval_ticks*.05,enemy.speed,enemy.leak+(1 if elite else 0)],14)
 		stats.name = "WaveCombatStats"
-		text(card,enemy.skill,14)
-		text(card,"应对："+enemy.counter,14)
+		text(card,m.Balance.codex_enemy_skill(enemy.id, enemy.skill),14)
+		text(card,"应对："+m.Balance.codex_enemy_counter(enemy.id, enemy.counter),14)
 		return
 	var m=app.model
 	var row := HBoxContainer.new()
@@ -226,7 +226,7 @@ func wave_stats(card: VBoxContainer, enemy: Dictionary, elite: bool) -> void:
 	var armor: int=enemy.get("armor",0)
 	wave_stat(row,"armor_icon",str(armor),"护甲 %d：每次受到伤害减少 %d 点，至少受到 1 点伤害。" % [armor,armor])
 	if enemy.get("can_split",false):
-		wave_stat(row,"sprout_icon","×2","被击退后分裂成 2 只小花苞团子")
+		wave_stat(row,"sprout_icon","×2","被赶跑后分裂成 2 只小花苞团子")
 	elif enemy.has("heal"):
 		wave_stat(row,"heal_icon","+%d" % enemy.heal,"每次治疗最多 %d 名同伴，每名回复 %d 点生命" % [enemy.heal_targets,enemy.heal])
 	elif enemy.has("burrow_speed"):
@@ -299,17 +299,17 @@ func mission(level_id: String, scroll_offset: int = 0) -> void:
 	if pending_modifier=="dual":pending_modifier=""
 	var level: Dictionary=m.level(level_id)
 	var campaign: bool=m.campaign.is_campaign(level_id)
-	var body=page("高级出征 · 自选条件重打「"+level.name+"」",false,false,1010)
+	var body=page("挑战重打 · 自选条件重打「"+level.name+"」",false,false,1010)
 	var row=app.modal_actions
 	var scroll: ScrollContainer=app.content_scroll
 	var recipes: Array=[level.recipe.name] if campaign else level.route_pool.map(func(id):return m.lookup(m.s5.routes,id).name)
 	var lanes: int=level.recipe.variants[0].paths.size() if campaign else 2
-	var goal: String={"survive":"守住仓库","harvest":"收获2株并守住末波","escort":"护送6血运菜车","dual":"守住两个6血粮筐"}[level.goal]
+	var goal: String={"survive":"守住仓库","harvest":"收获2株并守住末波","escort":"护送 6 耐久运菜车","dual":"守住两个 6 耐久粮筐"}[level.goal]
 	if MechanismUI.active(level.get("mechanics", {})):
 		goal="出征配置"
 	var modifier: Dictionary=m.lookup(m.rules.modifiers,pending_modifier)
 	var food: int=level.initial_food+modifier.get("initial_food_delta",0)+m.starting_food_bonus(m.state.profile.tree)
-	var entrances := "%d个入口 · 分段错峰" % lanes
+	var entrances := "%d 个入口 · 分批错峰进攻" % lanes
 	info_card(body,goal,"%s · %d波 · 最多%d位守卫 · 开局%d粮 · 出征补给 %d/3（1份换1点基地护盾）\n路线：%s。确认出征后记录路线，同种子重试保留布局。" % [entrances,level.waves.size(),level.team_cap,food,m.state.profile.supply,"、".join(recipes)],app.art.texture("play_button"),FEATURE_TINT)
 	if MechanismUI.active(level.get("mechanics", {})):
 		MechanismUI.add_briefing(self, body, m, level)
@@ -329,7 +329,7 @@ func mission(level_id: String, scroll_offset: int = 0) -> void:
 
 	var options=card_grid(card_section(body,"额外挑战与战斗加成"),2)
 	var elite_locked: bool=not "L03" in m.state.profile.cleared or level_id in ["L01","L02"]
-	var elite_hint := "第 2 波追加 1 只明示精英犰狳，击败后可额外获得改良。"
+	var elite_hint := "第 2 波追加 1 只精英犰狳，击败并守住该波可多领一次改良。"
 	if elite_locked:
 		elite_hint+="\n本关不可开启。" if level_id in ["L01","L02"] else "\n通关 L03 后可开启。"
 	var elite=info_card(options,"精英来访",elite_hint,app.art.texture("s4_elite_badge"))
@@ -346,7 +346,7 @@ func mission(level_id: String, scroll_offset: int = 0) -> void:
 func preview(id: String, kind: String) -> Dictionary:
 	var m=app.model;var b=m.state.battle;var spec=m.lookup(m.rules.forms,id) if kind=="form" else m.lookup(m.data.upgrades,id)
 	if kind == "form" and m.RouteUpgrades.CARDS.has(id):
-		var route_card: Dictionary = m.RouteUpgrades.CARDS[id]
+		var route_card: Dictionary = m.RouteUpgrades.display(m,id)
 		return {"title":route_card.title,"change":route_card.change,"limit":"","tip":"","actor":"","icon":route_card.icon}
 	if id=="field_rations":return {"title":"田间口粮","change":"立即获得 2 粮（%d → %d）。" % [b.food,b.food+2],"limit":"","tip":"","actor":"","icon":"supply_satchel"}
 	var actor=spec.get("actor",spec.get("target",""));var changes=[];var before=m.stats(actor) if actor in m.s5.companions else {};var old=m.state
@@ -357,7 +357,7 @@ func preview(id: String, kind: String) -> Dictionary:
 	var names={"damage":"伤害","hp":"生命","heal":"回复","block":"阻挡","radius":"范围","interval_ticks":"攻击间隔(帧)","slow":"减速","splash_radius":"爆散范围","max_targets":"目标上限","interval_multiplier":"节拍间隔倍率","buff_ticks":"节拍持续帧","push":"后推距离"}
 	for stat in names:
 		if before.has(stat) and after.get(stat)!=before[stat]:changes.append("%s %s → %s" % [names[stat],str(before[stat]),str(after[stat])])
-	if id=="repair":changes=["立即修补2点生命 · 最多10" if not m.is_s5() or b.goal.kind!="dual" else "最低血量粮筐 +2 · 最多6"]
+	if id=="repair":changes=["立即修补 2 点耐久 · 最多 10" if not m.is_s5() or b.goal.kind!="dual" else "最低耐久粮筐 +2 · 最多 6"]
 	if id=="food_bonus":changes=["筹备粮 %d → %d" % [b.food,b.food+2]]
 	if id=="harvest_bonus":changes=["每次主田收获 +1粮；叶菜按半粮累计" if m.half_leafy_bonus("leafy") else "每次主田收获 +1粮"]
 	if id=="paper_shield":changes=["结界授盾 %d → %d" % [4 if b.form=="claude_fold" else 3,5 if b.form=="claude_fold" else 4]]
@@ -366,14 +366,14 @@ func preview(id: String, kind: String) -> Dictionary:
 	if id=="deepseek_fan":changes=["震退目标 3 → 5","后推 48 → 32"]
 	if id=="deepseek_pool":changes=["后推 → 地面减速30%","范围96 · 持续60帧"]
 	if id=="claude_fold":changes=["授盾 3 → 4 · 伙伴3 → 2","触发半径 64 → 48"]
-	if id=="claude_trap":changes=["授盾 → 不授盾","敌人3 → 4 · 减速30% → 40%","半径64 → 80 · 持续40 → 60帧"]
+	if id=="claude_trap":changes=["授盾 → 不授盾","来客 3 → 4 · 减速30% → 40%","半径64 → 80 · 持续40 → 60帧"]
 	if id=="bigmouth_bastion":changes=["接战 1 → 2","伤害 %d → %d" % [before.damage,after.damage]]
-	if id=="mushroom_chain":changes=["击退主目标 → 追加爆散","最多3敌 · 各2伤害"]
+	if id=="mushroom_chain":changes=["赶跑主目标 → 追加爆散","最多 3 名来客 · 各 2 伤害"]
 	if id=="mushroom_mycelium":changes=["伤害 %d → %d" % [before.damage,after.damage],"命中留下20%减速菌毯"]
 	if id=="bell_resonance":changes=["间隔倍率 0.8 → 0.7","目标3 → 2 · 持续60 → 40帧"]
 	if id=="bell_calm":changes=["攻速加成 → 每60帧授盾3","目标上限3 · 盾总上限6"]
 	var limit=spec.get("effect",reward_description(id,kind))
-	var limits={"bigmouth_bastion":"少1伤害，可同时接战两位","bigmouth_counter":"受普通攻击才反击，冷却20帧","mushroom_chain":"最早下一帧追加；不递归连锁","mushroom_mycelium":"半径60、持续40帧；减速取最大","bell_resonance":"节拍更强，覆盖人数和时长减少","bell_calm":"不再加速；缺盾伙伴优先","deepseek_fan":"推得更近，覆盖更多来客","deepseek_pool":"取消后推；每位只留最新一处","claude_fold":"护盾更厚，覆盖人数与范围变小","claude_trap":"不授盾；敌人减速持续60帧","harvest_guard":"仅普通攻击、治疗、节拍冷却","last_basket":"每波一次；护盾吸收不触发","paper_shield":"最终盾总上限6","tidal_push":"最多80；缓冲球印形态无效"}
+	var limits={"bigmouth_bastion":"攻击 -1，可同时阻挡 2 名来客","bigmouth_counter":"受普通攻击才反击，冷却 1 秒","mushroom_chain":"赶跑主目标后追加爆散，不会继续连锁","mushroom_mycelium":"半径 60、持续 2 秒；多减速取最强","bell_resonance":"节拍更强，覆盖人数和时长减少","bell_calm":"不再加速；优先给缺盾伙伴加盾","deepseek_fan":"后推变短，但能波及更多来客","deepseek_pool":"取消后推；每位只留最新一处","claude_fold":"护盾更厚，覆盖人数与范围变小","claude_trap":"不加盾；来客减速延长至 3 秒","harvest_guard":"只缩短普攻、治疗和节拍冷却","last_basket":"每波一次；护盾抵挡不触发","paper_shield":"总盾上限 6","tidal_push":"最高 80；缓冲球印形态不适用"}
 	limit=limits.get(id,limit)
 	if m.is_balance_v2():
 		var revised=m.Balance.effect(m,id)
@@ -393,7 +393,7 @@ func preview(id: String, kind: String) -> Dictionary:
 func selected_reward_summary(id: String, kind: String) -> String:
 	var m = app.model
 	if kind == "form" and m.RouteUpgrades.CARDS.has(id):
-		var card: Dictionary = m.RouteUpgrades.CARDS[id]
+		var card: Dictionary = m.RouteUpgrades.display(m,id)
 		return "%s · %s" % [card.title, card.change]
 	if id == "field_rations":
 		return "田间口粮 · 已获得 2 粮。"
@@ -404,7 +404,7 @@ func selected_reward_summary(id: String, kind: String) -> String:
 		match id:
 			"repair":
 				if m.state.battle.get("goal", {}).get("kind", "") == "dual":
-					effect = "修补血量最低的粮筐 2 点生命，最多恢复至 6 点。"
+					effect = "修补耐久最低的粮筐 2 点耐久，最多恢复至 6 点。"
 			"harvest_bonus":
 				if m.half_leafy_bonus("leafy"):
 					effect = "每次主田收获 +1 粮，叶菜按半粮累计。"
@@ -418,10 +418,10 @@ func chosen_reward_detail(id: String, kind: String) -> Dictionary:
 	var m = app.model
 	var b: Dictionary = m.state.battle
 	if kind == "form" and m.RouteUpgrades.CARDS.has(id):
-		var route_card: Dictionary = m.RouteUpgrades.CARDS[id]
+		var route_card: Dictionary = m.RouteUpgrades.display(m,id)
 		return {"title": route_card.title, "effect": route_card.change, "tip": "", "actor": "", "icon": route_card.icon}
 	if id == "field_rations":
-		return {"title": "田间口粮", "effect": "已获得 2 筹备粮（即时补给，已入库）。", "tip": "", "actor": "", "icon": "supply_satchel"}
+		return {"title": "田间口粮", "effect": "已获得 2 筹备粮。", "tip": "", "actor": "", "icon": "supply_satchel"}
 	var spec: Dictionary = m.lookup(m.rules.forms if kind == "form" else m.active_data().upgrades, id)
 	var effect: String = m.Balance.effect(m, id) if m.is_balance_v2() else ""
 	if effect.is_empty():
@@ -429,7 +429,7 @@ func chosen_reward_detail(id: String, kind: String) -> Dictionary:
 		match id:
 			"repair":
 				if b.get("goal", {}).get("kind", "") == "dual":
-					effect = "修补血量最低的粮筐 2 点生命，最多恢复至 6 点。"
+					effect = "修补耐久最低的粮筐 2 点耐久，最多恢复至 6 点。"
 			"harvest_bonus":
 				if m.half_leafy_bonus("leafy"):
 					effect = "每次主田收获 +1 粮，叶菜按半粮累计。"
@@ -548,7 +548,7 @@ func _route_icon_plate(parent: Container, tile_id: String, icon_tex: Texture2D, 
 
 func _route_wave_role(wave_num: int, total_waves: int, battle: Dictionary) -> String:
 	if wave_num == 1:
-		return "路线改造"
+		return "流派改造"
 	if wave_num == 2 and battle.get("elite", false):
 		return "精英奖励"
 	if wave_num in [3, 5] and wave_num < total_waves:
@@ -565,7 +565,7 @@ func route_upgrades() -> void:
 	if b.is_empty():
 		return
 	var large: bool = m.state.settings.large_text
-	var body := page("本局路线改造", false, true, 880, true)
+	var body := page("本局流派改造", false, true, 880, true)
 	body.name = "RouteUpgradeModal"
 	var records := route_upgrade_records(b)
 	var form_entry: Dictionary = records.form_entry
@@ -591,7 +591,7 @@ func route_upgrades() -> void:
 	columns.add_child(right_col)
 
 	# Left Primary Block: Core Route Upgrade (Wave 1)
-	var core_section := card_section(left_col, "核心路线改造")
+	var core_section := card_section(left_col, "核心流派改造")
 	var core_card := Journal.card_panel(core_section, 14, 12)
 	core_card.name = "CoreRouteCard"
 	var form_id: String = str(form_entry.get("id", "")) if not form_entry.is_empty() else ""
@@ -664,7 +664,7 @@ func route_upgrades() -> void:
 		var empty_desc := Label.new()
 		empty_desc.theme_type_variation = "Meta"
 		empty_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		empty_desc.text = "第 1 波结束后选择了跳过本次改良。" if skipped_form else "第 1 波已守住，点击下方「前往选卡」从 3 张改造卡中选 1 张。" if pending_kind == "form" else "守住第 1 波后，可从 3 张路线改造卡中选 1 项作为本局核心强化。"
+		empty_desc.text = "第 1 波结束后选择了跳过本次改良。" if skipped_form else "第 1 波已守住，点击下方「前往选卡」从 3 张改造卡中选 1 张。" if pending_kind == "form" else "守住第 1 波后，可从 3 张流派改造卡中选 1 项作为本局核心强化。"
 		empty_col.add_child(empty_desc)
 
 	# Left Secondary Block: Wave Ordinary Rewards
@@ -688,7 +688,7 @@ func route_upgrades() -> void:
 		var none_desc := Label.new()
 		none_desc.theme_type_variation = "Meta"
 		none_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		none_desc.text = "守住第 3、5 波或击败精英后，选中的守护奖励会汇总在这里。" if total_waves > 3 or b.get("elite", false) else "本关共 %d 波，核心强化以第 1 波路线改造为主。" % total_waves
+		none_desc.text = "守住第 3、5 波或击败精英后，选中的守护奖励会汇总在这里。" if total_waves > 3 or b.get("elite", false) else "本关共 %d 波，核心强化以第 1 波流派改造为主。" % total_waves
 		none_col.add_child(none_desc)
 	else:
 		for idx in ordinary_entries.size():
@@ -753,7 +753,7 @@ func route_upgrades() -> void:
 	tip_title.theme_type_variation = "SectionTitle"
 	tip_copy.add_child(tip_title)
 	var tip_body := Label.new()
-	tip_body.text = "改造与守护奖励仅在本关生效。悬停左上角嫩芽可即时预览，点击可随时打开本页。"
+	tip_body.text = "改造与守护奖励只在本关生效。鼠标移到左上角嫩芽上可预览，点击可随时查看详情。"
 	tip_body.theme_type_variation = "Meta"
 	tip_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tip_copy.add_child(tip_body)
@@ -772,7 +772,7 @@ func route_upgrades() -> void:
 		var is_done: bool = wave_num <= current_wave and not is_pending
 		var has_choice: bool = wave_items.any(func(e): return not str(e.id).is_empty())
 		var only_skipped: bool = not wave_items.is_empty() and not has_choice
-		var tile_id := "tile_leaf" if has_choice else "tile_wheat" if is_pending or is_active else "tile_rose" if only_skipped else "tile_sky" if role in ["路线改造", "守护奖励", "精英奖励", "幼苗奖励"] else "tile_wheat"
+		var tile_id := "tile_leaf" if has_choice else "tile_wheat" if is_pending or is_active else "tile_rose" if only_skipped else "tile_sky" if role in ["流派改造", "守护奖励", "精英奖励", "幼苗奖励"] else "tile_wheat"
 		var status_text := "已选" if has_choice else "待选卡" if is_pending else "已跳过" if only_skipped else ("交战中" if b.get("phase", "") == "battle" else "备战中") if is_active else "已完成" if is_done else "未开始"
 		var status_bg := Kit.LEAF_SOFT if has_choice else Color("f8ebd1") if is_pending or is_active else Kit.PAPER_DEEP
 		var status_ink := Kit.LEAF_DARK if has_choice else Kit.CLAY_DARK if is_pending else Kit.INK_SOFT if is_active else Kit.INK_MUTED
@@ -824,8 +824,8 @@ func route_upgrades() -> void:
 			note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			if is_pending:
 				note.text = "当前待选卡（3 选 1），可点下方「前往选卡」。"
-			elif role == "路线改造":
-				note.text = "守住第 1 波后，从 3 张路线改造卡中选 1 张。"
+			elif role == "流派改造":
+				note.text = "守住第 1 波后，从 3 张流派改造卡中选 1 张。"
 			elif role == "守护奖励":
 				note.text = "守住第 %d 波后，从 3 张守护奖励中选 1 张。" % wave_num
 			elif role == "精英奖励":
@@ -877,7 +877,7 @@ func reward() -> void:
 	if b.phase!="reward":return
 	var source=b.reward_queue[0].source if not b.get("reward_queue",[]).is_empty() else b.id+"_legacy_"+str(b.wave)
 	var is_route: bool = b.get("reward_kind","") == "form"
-	var body=page("路线改造 · 本场选一项" if is_route else "守护奖励 · 选择一张",false,false,1020)
+	var body=page("流派改造 · 本场选一项" if is_route else "守护奖励 · 选择一张",false,false,1020)
 	app.audio.sound("s5_card_flip")
 	app.reward_ready_at=Time.get_ticks_msec()+150;app.reward_buttons=[];app.reward_focus=0
 	var row=HBoxContainer.new();row.name="RewardCardRow";row.add_theme_constant_override("separation",12);body.add_child(row)
@@ -958,24 +958,42 @@ func tools() -> void:
 	if not m.is_s5():
 		text(body,"新出征后可装备主动技能。")
 		return
-	text(body,"Q/W 或点击技能槽进入瞄准。左键选附近最近的有效目标，右键或 Esc 取消。命中才消耗 %d 粮和 1 次共享次数。\n剩余 %d/%d 次，每守住一波恢复 1 次。%s" % [m.ACTIVE_SKILL_FOOD_COST,b.commands_left,b.tool_capacity,"本场配置已锁定" if b.started else "先选槽位，再选技能"])
+	text(body,"Q/W 或点击技能槽进入瞄准。左键选择战场位置或有效目标，右键或 Esc 取消。成功释放才消耗 %d 粮和 1 次共享次数。\n剩余 %d/%d 次，每守住一波恢复 1 次。%s" % [m.ACTIVE_SKILL_FOOD_COST,b.commands_left,b.tool_capacity,"本场配置已锁定" if b.started else "先选槽位，再选技能"])
 	var editable: bool = b.phase=="prep" and not b.started
 	var teaching: bool = app.guide_enabled("main") and app.FieldGuide.Rules.skill_course(m)
 	var slots=card_grid(card_section(body,"施放槽位"),2,true)
 	for i in range(2):
 		var slot=i
-		var spec=m.lookup(m.s5.tools,b.tools[slot])
+		var spec=m.tool_spec(b.tools[slot])
 		var active=tool_slot_selected==slot
 		var slot_button := menu_button(slots,("Q" if i==0 else "W")+"   "+str(spec.get("name","未装备"))+("  ✓" if active and editable else ""),func():
 			tool_slot_selected=slot
 			tools(),spec.get("icon",""),not editable)
 		slot_button.name="EquipSlot_"+("Q" if i==0 else "W")
-	var cards=card_grid(card_section(body,"可装备技能"),3)
-	for t in m.s5.tools:
+	var cols: int=4 if m.new_skill_kit() and not m.state.settings.large_text else 3
+	var cards=card_grid(card_section(body,"可装备技能"),cols)
+	var later: GridContainer
+	for t in m.skill_specs():
 		var equipped=b.tools.find(t.id)
 		var unlocked=t.id in m.state.profile.tools and m.tool_open(t.id)
-		var card=info_card(cards,t.name,m.tool_effect(t.id),app.art.texture(t.icon),Color("e7edce") if equipped>=0 else Color("fff9eb"))
-		var unlock_hint="在天赋树解锁" if t.id in ["bean_bomb","grass_hedge"] else "通关 %s 解锁" % m.campaign.progression.tools_after.get(t.id,t.unlock_after)
+		if not unlocked and m.new_skill_kit() and not is_instance_valid(later):
+			later=card_grid(card_section(body,"继续守护，解锁更多"),cols)
+		var card=info_card(cards if unlocked or not m.new_skill_kit() else later,t.name,m.tool_effect(t.id),app.art.texture(t.icon),Color("e7edce") if equipped>=0 else Color("fff9eb"))
+		if m.new_skill_kit() and not m.state.settings.large_text:
+			card.add_theme_constant_override("separation",4)
+			var first_row: HBoxContainer=card.get_child(0)
+			var icon_node: TextureRect=first_row.get_child(0)
+			icon_node.custom_minimum_size=Vector2(30,30)
+			var surface: PanelContainer=card.get_parent()
+			var padding: StyleBox=surface.get_theme_stylebox("panel").duplicate()
+			padding.set_content_margin(SIDE_TOP,7)
+			padding.set_content_margin(SIDE_BOTTOM,7)
+			surface.add_theme_stylebox_override("panel",padding)
+		var unlock_hint: String
+		if m.new_skill_kit():
+			unlock_hint="通关 %s 解锁%s" % [t.gate,"（天赋可提前解锁）" if t.has("node") else ""]
+		else:
+			unlock_hint="在天赋树解锁" if t.id in ["bean_bomb","grass_hedge"] else "通关 %s 解锁" % m.campaign.progression.tools_after.get(t.id,t.unlock_after)
 		var action=unlock_hint if not unlocked else "已装备 · "+("Q" if equipped==0 else "W") if equipped>=0 else "装备"
 		if unlocked and equipped>=0 and equipped!=tool_slot_selected and not b.started:action="与 %s 槽交换" % ("Q" if equipped==0 else "W")
 		var confirm_current: bool = teaching and t.id=="whistle_focus" and equipped==tool_slot_selected and not app.guide_seen("skill.equip")
@@ -1000,18 +1018,18 @@ func tools() -> void:
 
 func presets() -> void:
 	var m = app.model
-	var body := page("布阵草案")
-	text(body, "准备阶段可应用草案。先返还现有守卫的实际费用，再按草案顺序招募；缺粮的守位可稍后补齐。田里的作物会保留。")
+	var body := page("布阵预设")
+	text(body, "准备阶段可套用布阵预设：先退回场上守卫的实际费用，再按预设依次招募；缺粮的位置会保留虚影，攒够粮可一键补齐，田里的作物不受影响。")
 	var slots := card_grid(card_section(body, "存档槽位"), 3)
 	for i in range(3):
 		var preset: Dictionary = m.state.profile.presets[i]
 		var state := "空槽位" if preset.is_empty() else "%s · %d 位守卫" % [preset.map_id, preset.units.size()]
-		var card := info_card(slots, "草案 %d" % (i + 1), state, null, QUIET_TINT if preset.is_empty() else FEATURE_TINT)
+		var card := info_card(slots, "预设 %d" % (i + 1), state, null, QUIET_TINT if preset.is_empty() else FEATURE_TINT)
 		choice(card, "保存当前布阵", func():
-			if m.save_preset(i): app.commit("草案已保存"); presets()
+			if m.save_preset(i): app.commit("预设已保存"); presets()
 			else: app.notify("准备阶段才能保存"))
-		choice(card, "应用此草案", func(): m.apply_preset(i); app.commit(m.last_error); presets(), "", preset.is_empty())
-	menu_button(app.modal_actions, "补齐当前草案", func():
+		choice(card, "应用此预设", func(): m.apply_preset(i); app.commit(m.last_error); presets(), "", preset.is_empty())
+	menu_button(app.modal_actions, "补齐当前预设", func():
 		if m.state.battle.preset_slot >= 0: m.apply_preset(m.state.battle.preset_slot, true)
 		else: m.fill_ghosts()
 		app.commit(m.last_error)
@@ -1037,7 +1055,7 @@ func facilities(selected_slot: int=-1) -> void:
 			var targets: int = m.facility_targets(f.id)
 			var seconds: float = (60.0 + m.growth_bonus("trap_ticks")) / 20.0
 			var damage: int = 18 + m.growth_bonus("pod_damage") if m.is_balance_v2() else 8
-			var detail := "%d粮 · 最多%d敌减速35%%，持续%.1f秒" % [cost, targets, seconds] if f.id=="root_trap" else "%d粮 · 对范围内最多%d敌造成%d物理伤害" % [cost, targets, damage]
+			var detail := "%d粮 · 最多 %d 名来客减速 35%%，持续 %.1f 秒" % [cost, targets, seconds] if f.id=="root_trap" else "%d粮 · 对范围内最多 %d 名来客造成 %d 点物理伤害" % [cost, targets, damage]
 			if recurring:
 				detail += "\n仅作用本路线 · 每波1次 · 下波免费恢复"
 			var facility=info_card(options,f.name,detail,app.art.texture("s3_root_ready" if f.id=="root_trap" else "s3_pod_ready"))
@@ -1089,7 +1107,7 @@ func guardian(g: Dictionary) -> void:
 	if g.get("shield", 0) > 0:
 		status.append("护盾 %d" % g.shield)
 	if d.get("block", 0) > 0:
-		status.append("可同时接战 %d 名敌人" % d.block)
+		status.append("可同时接战 %d 名来客" % d.block)
 	if not status.is_empty():
 		text(card, "  ·  ".join(status), 15)
 
@@ -1100,9 +1118,9 @@ func guardian(g: Dictionary) -> void:
 	if g.actor == "bell" and not calm_bell and not m.is_balance_v2():
 		text(detail, "攻击间隔缩短 %d%% · 持续 %.2f 秒" % [roundi((1.0 - d.interval_multiplier) * 100), d.buff_ticks * m.STEP], 15)
 	if g.actor == "claude" and m.is_s5():
-		text(detail, "结界施放范围 %d，不获得高台额外范围。" % m.stats("claude").radius, 15)
+		text(detail, "结界施放范围 %d（不受高台范围加成）。" % m.stats("claude").radius, 15)
 	if m.is_balance_v2():
-		text(detail, "物抗 %d%% · 术抗 %d%%\n波间保留伤势。首波开始后，准备期移除时扣 1 粮整备费。" % [d.physical_resist_pct, d.arcane_resist_pct], 15)
+		text(detail, "物抗 %d%% · 术抗 %d%%\n守卫伤势会保留到下一波；开战后在准备期撤回，会扣 1 粮整备费。" % [d.physical_resist_pct, d.arcane_resist_pct], 15)
 	fold.folded = true
 
 	var remove_button := menu_button(app.modal_actions,"移除守卫 · 返%d粮" % m.recall_refund(g),func():
@@ -1121,7 +1139,7 @@ func guardian_metric(parent: GridContainer, caption: String, value: String) -> v
 	text(cell, caption, 14).add_theme_color_override("font_color", Color("765b47"))
 	text(cell, value, 22)
 
-func talents(back: Callable = Callable(), back_label: String = "返回高级出征", initial: String = "", read_only: bool = false) -> void:
+func talents(back: Callable = Callable(), back_label: String = "返回挑战重打", initial: String = "", read_only: bool = false) -> void:
 	if read_only and not app.small_mode():
 		app.dismiss_resource_floats()
 	var title := "天赋预览" if read_only else "萝卜天赋树"
@@ -1211,7 +1229,7 @@ func encounter() -> void:
 	var modifier=m.lookup(m.rules.modifiers,m.state.battle.get("modifier",""))
 	info_card(body,"本波规则","词条："+modifier.get("name","无")+" · 精英："+("开启" if m.state.battle.get("elite",false) else "关闭"))
 	var queue: Array=m.wave_queue()
-	if queue.is_empty():info_card(body,"没有待来访的队列","本场所有波次已结束。")
+	if queue.is_empty():info_card(body,"本场没有更多来客","本场所有波次已结束。")
 	var grid=card_grid(body,2)
 	for spawn in queue:
 		var spec: Dictionary=m.definition(spawn.enemy,false)
@@ -1222,7 +1240,7 @@ func command_targets(id: String) -> void:
 	if not m.is_s4() or b.phase!="battle":app.notify("新规则战斗中才能使用指令");return
 	app.paused=true;app.accumulator=0
 	var body=page("选目标 · 剩余共享 %d次 · Esc取消" % b.commands_left)
-	info_card(body,"当前保持暂停","成功施放后仍暂停，点继续守护恢复。哨声仅优先攻击自身射程内的目标。")
+	info_card(body,"当前保持暂停","施放后仍保持暂停，点「继续守护」即可恢复。哨声只对守卫射程内的目标生效。")
 	var entities: Array = b.enemies if id=="whistle_focus" else b.guardians.duplicate()
 	if id != "whistle_focus":
 		var order: Array = m.guardian_ids_by_food()
@@ -1245,7 +1263,7 @@ func decor(slot: String) -> void:
 		var clear := info_card(body, "当前挂饰", decor_name(current), app.art.texture(current))
 		choice(clear, "取下挂饰", func(): set_garden_decor(slot, ""))
 	if m.state.profile.decor.is_empty():
-		info_card(body, "还没有挂饰", "完成有挂饰奖励的心愿，或在塔防主线获得摆件。")
+		info_card(body, "还没有挂饰", "完成有挂饰奖励的心愿，或在主战场获得摆件。")
 	var grid=card_grid(body,2)
 	for id in m.state.profile.decor:
 		var placed=""
@@ -1628,18 +1646,18 @@ func fruit_prizes(round: Dictionary) -> void:
 			var factor := float(schedule.payout_numerators[i]) / float(schedule.payout_denominator)
 			mean += counts[i] * factor
 			table_text.append("%d 线   %.4f%%   ×%s" % [i, 100.0 * counts[i] / denominator, str(factor)])
-		info_card(body, "九格各自等概率抽取三种符号", "横、竖、斜共八条线。每条几何线只计一次。长期理论毛返还率 %.4f%%。" % (100.0 * mean / denominator))
-		info_card(body, "连线数 · 盘面概率 · 派彩倍率", "\n".join(table_text))
+		info_card(body, "九格各自等概率抽取三种符号", "横、竖、斜共 8 条连线，每条线只计一次。长期理论返还率约 %.4f%%。" % (100.0 * mean / denominator))
+		info_card(body, "连线数 · 出现概率 · 派彩倍率", "\n".join(table_text))
 		return
 	var fruit_rules = rules.Fruit
 	var book: Dictionary = app.model.state.camp.get("fruit_v4", fruit_rules.history_default())
 	info_card(body, "幸运彩金 · %s 金币" % FruitResult.coin_text(int(book.pool)),
-		"每轮完成后彩金增加。获得幸运彩金时，完整领取本轮开出的彩金。")
+		"每玩一轮彩金都会累积；触发幸运彩金时，可一次性领走当前全部彩金。")
 	if round.spun and round.has("fruit_result"):
 		var snapshot: Dictionary = round.fruit_result
 		var primary: Dictionary = snapshot.base
 		if not primary.is_empty() and not snapshot.events.is_empty():
-			info_card(body, "小鸡太美 · 主停派彩", "%s 金币" % FruitResult.coin_text(int(primary.paid)))
+			info_card(body, "鸡太美 · 本轮主奖", "%s 金币" % FruitResult.coin_text(int(primary.paid)))
 		for entry in snapshot.events:
 			var parts := PackedStringArray()
 			for cell in entry.cells:
@@ -1651,8 +1669,8 @@ func fruit_prizes(round: Dictionary) -> void:
 			if int(entry.direct_paid) > 0:
 				parts.append("彩金到账 %s 金币" % FruitResult.coin_text(int(entry.direct_paid)))
 			info_card(body, "%s · %s 金币" % [entry.name, FruitResult.coin_text(int(entry.paid))],
-				"\n".join(parts) if not parts.is_empty() else "下方列出各段派奖。")
-	info_card(body, "24 格跑灯", "每项投入 100 金币起，最高 9,900 金币。格位派彩等于该角色投入乘盘面倍率。两侧鸡太美有机会追加花式奖。")
+				"\n".join(parts) if not parts.is_empty() else "各段派奖明细见下方。")
+	info_card(body, "24 格跑灯", "每个角色 100 金币起投，最高 9,900 金币。中奖格派彩 = 对应角色投入 × 该格倍率；停在两侧鸡太美时有机会触发花式奖。")
 	for award in fruit_rules.catalog(book):
 		var description: String = award.rule
 		var fixed := PackedStringArray()
@@ -1714,7 +1732,7 @@ func collections(section: String = "photo") -> void:
 				choice(card, "查看合照", companion_photo.bind(actor)).tooltip_text=""
 		"hanging":
 			if m.state.profile.decor.is_empty():
-				info_card(body, "还没有挂饰", "完成有挂饰奖励的心愿，或在塔防主线获得摆件。")
+				info_card(body, "还没有挂饰", "完成有挂饰奖励的心愿，或在主战场获得摆件。")
 			else:
 				for slot in DECOR_POSITIONS:
 					var current: String = c.decor_slots[slot]
@@ -1756,17 +1774,17 @@ func guide() -> void:
 	var body:=page("新手引导")
 	body.name = "GuideReview"
 	menu_button(card_section(body,"进度"),"成就",achievements.bind(guide),"s3_badge_c01")
-	info_card(body,"第一场守护","选大嘴，再点来路旁的草垫。放好后点「开始守护」。它会自己攻击，觉得慢可点「倍速」，漏过去的敌人会扣仓库耐久。",app.art.actor_frames("bunny").get_frame_texture("idle",1), FEATURE_TINT)
-	info_card(body,"看看下一波","点右上角的波次旗子，能看到每条路会来哪些敌人。地上箭头也会标出来路。")
-	info_card(body,"第 3 关 · 天赋和主动技能","天赋可以只看不买。准备时先选 Q / W 槽装备哨声突击。第二只来客登场暂停时，按槽位键进入瞄准，再左键点敌人；成功就继续，也可直接点「继续」。")
+	info_card(body,"第一场守护","选大嘴，再点来路旁的草垫。放好后点「开始守护」。它会自己攻击，觉得慢可点「倍速」，漏过去的来客会扣仓库耐久。",app.art.actor_frames("bunny").get_frame_texture("idle",1), FEATURE_TINT)
+	info_card(body,"看看下一波","点右上角的波次旗子，能看到每条路会来哪些来客。地上箭头也会标出来路。")
+	info_card(body,"第 3 关 · 天赋和主动技能","天赋树可以先只看不买。准备时先选 Q 或 W 槽装备顺垄豆车；第二只来客登场暂停时，按对应键瞄准，再左键点来客脚下的路。也能直接点「继续」。")
 	info_card(body,"种菜和收粮","点成熟的菜收粮，点空田播种。每守住一波，菜就长一轮。想换种子，右键点空田。第 4 关可试试长得快的叶菜。")
 	info_card(body,"换位和撤回","准备时点守卫，再点空草垫移位，点另一位守卫就能互换。右键查看「移除守卫」能返多少粮，不必真的移除。")
-	info_card(body,"路线改造","路线改造能强化本关守卫或补给，三张里选一张。鼠标移到战场左上角的嫩芽上，可以回看本局的改造和奖励。")
-	info_card(body,"照应后排","按哨声槽位键瞄准，再左键点投手集火。把医师放在大嘴守卫等伙伴旁的草垫上，就能治疗范围内的伤员；解锁急救后也能应急。")
+	info_card(body,"流派改造","流派改造能强化本关守卫或补给，三张里选一张。鼠标移到战场左上角的嫩芽上，可以回看本局的改造和奖励。")
+	info_card(body,"照应后排","看到投手上路，可以用豆车沿路打过去。让医师站在伙伴旁帮忙，单独受伤的守卫也可以喝萝卜汤应急。解锁收声哨后，还能让投手暂时收招。")
 	info_card(body,"守住以后","结算时可以去下一关，也可以先看战报。首通解锁新守卫或专精资格，开了专精还要在天赋树里升级。")
-	info_card(body,"选关和重打","点「战役关卡」看各关地图、解锁条件和战报。「高级出征」可自选条件重打当前关，不是下一关。")
+	info_card(body,"选关和重打","点「战役关卡」看各关地图、解锁条件和战报。「挑战重打」可自选条件重打当前关，不是下一关。")
 	info_card(body,"小院","点空田播种，右键田地选种。点幼苗能浇水，成熟再收获。摸摸伙伴，或从小屋按钮去管理中心看看。",app.art.texture("s5_mode_garden"))
-	info_card(body,"桌宠和打字","桌宠未锁定时可拖动。打字伙伴会跟着敲键或点鼠标，不需要输入指定文字。右键打开菜单，有多位可选时点「更换伙伴」，点「返回游戏」就能回到主线。",app.art.texture("s5_mode_pet"))
+	info_card(body,"桌宠和打字","桌宠未锁定时可拖动。打字伙伴会跟着敲键或点鼠标，不需要输入指定文字。右键打开菜单，有多位可选时点「更换伙伴」，点「返回游戏」就能回到主战场。",app.art.texture("s5_mode_pet"))
 	info_card(body,"游乐园","选喜欢的游戏进入。萝卜空战会自动开火；移动鼠标或按方向键躲开预警、接住强化。能量满后按空格或右键蓄力释放脉冲。",app.art.texture("s5_camp_ball"))
 const ReportSnapshot = preload("res://scripts/garden_guard/s7_report_snapshot.gd")
 
@@ -1863,7 +1881,7 @@ func battle_info(back: Callable = Callable()) -> void:
 	reference.tooltip_text = "查看守卫能力、来客属性和应对方法"
 	report_header(body, report, battle)
 	if special:
-		var rules := foldable_section(body, "目标与来敌")
+		var rules := foldable_section(body, "目标与来客")
 		rules.name = "ReportMechanics"
 		rules.focus_mode = Control.FOCUS_ALL
 		var briefing := VBoxContainer.new()
@@ -1911,7 +1929,7 @@ func report_body(body: VBoxContainer, report: Dictionary, goal: Dictionary = {},
 	report_leaks(body, report, goal.get("kind", ""))
 	var grid := card_grid(body, 2)
 	_report_metrics(grid, "守卫表现", report, {"damage":"有效伤害", "heal":"实际治疗", "shield_absorbed":"护盾吸收伤害"})
-	var support := {"tool_hits":"工具有效命中", "push_distance":"后推距离", "seal_shield":"结界提供护盾", "seal_absorbed":"结界吸收伤害", "harvest":"收获作物"}
+	var support := {"tool_hits":"技能有效命中", "push_distance":"后推距离", "seal_shield":"结界提供护盾", "seal_absorbed":"结界吸收伤害", "harvest":"收获作物"}
 	_report_metrics(grid, "战场支援", report, support)
 	var events := ReportSnapshot.boss_events(report)
 	if not events.is_empty():
@@ -1932,12 +1950,12 @@ func report_leaks(body: VBoxContainer, report: Dictionary, goal_kind: String = "
 	var count: int = report.leaks.size() if report.get("leaks") is Array else -1
 	var card := info_card(body, "漏防与损失", "", null, Color("fff0e2") if count > 0 else Color("fff9eb"))
 	if count < 0:
-		text(card, "漏防与实际损失未记录。")
+		text(card, "本局暂无漏防与损失记录。")
 	else:
 		text(card, "漏防 %d 次 · 实际损失 %s" % [count, "%d 点" % loss.total if loss.known else "未记录"], 16)
 	var other := PackedStringArray()
 	if report.get("contacts") is Array and (not report.contacts.is_empty() or goal_kind == "escort"):
-		other.append("运菜车被接触 %d 次" % report.contacts.size())
+		other.append("运菜车遇袭 %d 次" % report.contacts.size())
 	if report.get("basket_damage") is Array and (not report.basket_damage.is_empty() or goal_kind == "dual"):
 		other.append("粮筐受损 %d 次" % report.basket_damage.size())
 	if not other.is_empty():

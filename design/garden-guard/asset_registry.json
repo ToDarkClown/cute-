@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "root": "game/assets",
  "counts": {
-  "files": 2096,
-  "assets": 2092,
-  "used": 2056,
+  "files": 2116,
+  "assets": 2112,
+  "used": 2076,
   "unused": 36,
   "non_asset": 4
  },
@@ -3184,6 +3184,306 @@
    "h": null,
    "status": "非素材",
    "refs": [],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/cart_charge_b.png",
+   "kind": "位图",
+   "bytes": 148158,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s5_active_skill_fx.gd",
+     5
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/cart_impact_b.png",
+   "kind": "位图",
+   "bytes": 222729,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s5_active_skill_fx.gd",
+     6
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/drum_aura_b.png",
+   "kind": "位图",
+   "bytes": 275548,
+   "w": 1280,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s5_active_skill_fx.gd",
+     12
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/drum_volley_b.png",
+   "kind": "位图",
+   "bytes": 129026,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s5_active_skill_fx.gd",
+     13
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/quiet_snap_b.png",
+   "kind": "位图",
+   "bytes": 152776,
+   "w": 1536,
+   "h": 768,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s5_active_skill_fx.gd",
+     14
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/rake_gale_b.png",
+   "kind": "位图",
+   "bytes": 600147,
+   "w": 1280,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s5_active_skill_fx.gd",
+     8
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/repair_mend_b.png",
+   "kind": "位图",
+   "bytes": 131957,
+   "w": 1536,
+   "h": 768,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s5_active_skill_fx.gd",
+     15
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/skill_bean_bomb.tres",
+   "kind": "动画/资源",
+   "bytes": 166123,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     31
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/skill_cart_hit.tres",
+   "kind": "动画/资源",
+   "bytes": 55088,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     35
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/skill_grass_hedge.tres",
+   "kind": "动画/资源",
+   "bytes": 168583,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     29
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/skill_quiet_whistle.tres",
+   "kind": "动画/资源",
+   "bytes": 131668,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     32
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/skill_radish_aid.tres",
+   "kind": "动画/资源",
+   "bytes": 169403,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     28
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/skill_radish_decoy.tres",
+   "kind": "动画/资源",
+   "bytes": 138848,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     30
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/skill_store_bolt.tres",
+   "kind": "动画/资源",
+   "bytes": 141955,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     33
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/skill_straw_shot.tres",
+   "kind": "动画/资源",
+   "bytes": 50274,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     36
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/skill_whistle_focus.tres",
+   "kind": "动画/资源",
+   "bytes": 113403,
+   "w": null,
+   "h": null,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/audio_service.gd",
+     27
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/soup_heal_b.png",
+   "kind": "位图",
+   "bytes": 297806,
+   "w": 1280,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s5_active_skill_fx.gd",
+     7
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/straw_drop_b.png",
+   "kind": "位图",
+   "bytes": 170767,
+   "w": 1536,
+   "h": 768,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s5_active_skill_fx.gd",
+     9
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/straw_hit_b.png",
+   "kind": "位图",
+   "bytes": 97120,
+   "w": 1792,
+   "h": 512,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s5_active_skill_fx.gd",
+     11
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/active_skill_fx/straw_scarecrow_b.png",
+   "kind": "位图",
+   "bytes": 11305,
+   "w": 128,
+   "h": 128,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s5_active_skill_fx.gd",
+     10
+    ]
+   ],
    "aliases": []
   },
   {

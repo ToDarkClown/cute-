@@ -41,13 +41,13 @@ const PAPER_LINE := Color("d7c9b9")
 ## 主题：主点缀色、深色（文字/线）、浅底（按钮与徽章）。金币颜色全局统一，不随主题。
 const THEMES := {
 	"play_pea": {"accent": Color("819f3e"), "deep": Color("4c6924"), "soft": Color("edf3de"),
-		"glyph": "seed", "title": "丰收果园"},
+		"glyph": "seed", "title": "接种子"},
 	"play_bubble": {"accent": Color("4a9aba"), "deep": Color("215f78"), "soft": Color("dff2f5"),
 		"glyph": "bubble", "title": "田园泡泡龙"},
 	"play_marble": {"accent": Color("48967d"), "deep": Color("2a6550"), "soft": Color("def1e8"),
 		"glyph": "bead", "title": "连珠小径"},
 	"play_ball": {"accent": Color("c77151"), "deep": Color("984129"), "soft": Color("ffe8dc"),
-		"glyph": "brick", "title": "田园弹球"},
+		"glyph": "brick", "title": "弹球消砖"},
 	"play_pinball": {"accent": Color("9278ae"), "deep": Color("674a83"), "soft": Color("efe7f8"),
 		"glyph": "pinball", "title": "花园弹珠台"},
 }

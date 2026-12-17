@@ -87,7 +87,7 @@ func view_checks() -> void:
 	for btn in app.main_view.tool_buttons:
 		check(btn.get_rect().position.x>=0 and btn.get_rect().end.x<388,"tools fit reclaimed bottom row")
 	app.s4_menu.mission("L01");await frames()
-	check(text_contains(app.modal,"2个入口 · 分段错峰"),"mission explains simultaneous paths and player placement")
+	check(text_contains(app.modal,"2 个入口 · 分批错峰进攻"),"mission explains simultaneous paths and player placement")
 	check(not text_contains(app.modal,"两路齐来"),"redundant simultaneous modifier not offered")
 	app.close_modal();app.model.farm(0);app.model.place("bigmouth",0);app.model.place("bigmouth",1)
 	check(app.model.state.battle.guardians.size()==2,"player can defend two chosen pads")

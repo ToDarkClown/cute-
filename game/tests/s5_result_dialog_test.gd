@@ -68,7 +68,7 @@ func plate_report(label: String) -> void:
 				if child.get_combined_minimum_size().y > child.size.y + 1.5:
 					label_clipped += 1
 	check(label_clipped == 0, label + ": no text line is truncated")
-	var wanted := ["原路重试", "返回选关", "下一关"]
+	var wanted := ["重新挑战", "返回选关", "下一关"]
 	if app.model.state.battle.phase == "defeat":
 		wanted = ["结束本局", "查看成长", "重新开始本关"]
 		if app.model.state.battle.level == "G125":

@@ -142,14 +142,12 @@ static func _growth_item(model: Object, milestone: Dictionary, tiers: Dictionary
 		"tool", "crop":
 			var tool := id.begins_with("tool/")
 			var family := "tools" if tool else "crops"
-			if target in legacy.get(family, []) or (not battle.is_empty() \
-					and target not in systems.get("locked_" + family, [])):
+			if tool and battle.is_empty() and model.CampaignSkills.CARDS.get(target,{}).get("node","") in model.state.profile.get("tree",[]):
+				return {}
+			var locks: Array = battle.get("skill_locks", systems.get("locked_tools", [])) if tool else systems.get("locked_crops", [])
+			if target in legacy.get(family, []) or (not battle.is_empty() and target not in locks):
 				return {}
 			var effect: String = milestone.details
-			if target == "whistle_focus":
-				effect = "对单个目标造成伤害，让射程内的守卫优先集火。"
-			elif target == "radish_aid":
-				effect = "为一名受伤的守卫回复生命。"
 			row = _item(id, "tool" if tool else "crop", milestone.name, effect,
 				"下次出征可使用" if tool else "下次出征可播种", milestone.preview, target)
 		"facilities", "battle_plot":
@@ -263,7 +261,7 @@ static func _quote(model: Object, marker: Dictionary) -> void:
 	if quote.chapter > 0:
 		marker.kind = "chapter_reward"
 		marker.title = "第 %d 章 · 章末奖励" % marker.chapter_number
-		marker.effect = "首通基础 %s 金币，章末额外 %s 金币。" % [
+		marker.effect = "首通奖励 %s 金币，章末再加 %s 金币。" % [
 			Economy.format(quote.base), Economy.format(quote.chapter)]
 
 static func _sorted(rows: Dictionary) -> Array[Dictionary]:

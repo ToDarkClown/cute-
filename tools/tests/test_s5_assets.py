@@ -67,6 +67,10 @@ class S5ProfileTests(unittest.TestCase):
    for row in policy['images']:
     if 'source' in row:sources.add(row['source'])
     sources.update(row.get('source_records',[]))
+  fx_policy='tools/policy_garden_guard_active_skill_fx.json'
+  fx=read_json(ROOT/fx_policy)
+  sources.add(fx_policy)
+  sources.update(fx[k] for k in ('generator','assembler','sound_generator'))
   for rel in sources:
    dest=self.root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
   for path in set(extension['evidence'])|set(extension['source_masters']):
@@ -81,14 +85,20 @@ class S5ProfileTests(unittest.TestCase):
  def test_complete_frozen_baseline_plus_independent_shop(self):
   c,a=self.checker();self.assertFalse(c.errors,c.errors)
   journal=read_json(self.root/POLICY)['assets']
-  self.assertEqual(len(a)-len(journal),1490)
+  self.assertEqual(len(a)-len(journal),1517)
   self.assertEqual(c.stages['s7_2b_art']['images'],3)
-  self.assertEqual(c.stages['s7_4_battle_maps']['images'],303)
+  self.assertEqual(c.stages['s7_4_battle_maps']['images'],319)
+  self.assertEqual(c.stages['active_skill_fx']['images'],11)
+  self.assertEqual(c.stages['active_skill_fx']['sounds'],9)
   self.assertEqual(c.stages['s7_4_landmark_homes']['images'],62)
   self.assertEqual(c.stages['s7_4_atmosphere']['images'],10)
   self.assertEqual(c.stages['s7_5b_regional_boss_art']['images'],9)
   self.assertEqual(c.stages['cute_ui'],{'status':'checked','images':len(journal)})
   self.assertEqual(c.stages['cabinet_art'],{'status':'checked','fruit_images':99,'reel_images':36,'reference_images':85,'archived_reference_images':84})
+ def test_active_skill_fx_tampering(self):
+  path=self.root/'game/assets/garden_guard/active_skill_fx/rake_gale_b.png'
+  path.write_bytes(path.read_bytes()+b'changed')
+  c,_=self.checker();self.assertIn('active_skill_fx_atlas',{e['code'] for e in c.errors})
  def test_cabinet_art_tampering(self):
   path=self.root/'game/assets/garden_guard/s5_reel_kit/lever_ball.png'
   path.write_bytes(path.read_bytes()+b'changed')

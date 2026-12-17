@@ -262,7 +262,7 @@ func third_loss() -> bool:
 	if boundary.is_empty() or not await leak(3):
 		return false
 	check("第 2 波结束时" in text_on_sheet(), "UI describes end of wave two, not start of failed wave three")
-	check("这一波无人漏菜" not in text_on_sheet() and "第 3 波损失" in text_on_sheet(), "no stale no-leak tip from the previously completed wave")
+	check("这一波无人漏防" not in text_on_sheet() and "第 3 波损失" in text_on_sheet(), "no stale no-leak tip from the previously completed wave")
 	await shot("wave3-loss")
 	var before: Dictionary = m.state.battle
 	if not await press("ResultRetryWave"):

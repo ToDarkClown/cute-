@@ -131,7 +131,7 @@ func run() -> void:
 		"A06 机制首屏可读，本局数据单独折叠")
 	check(app.main_view.find_child("S72MechanismBrief", true, false) == null, "旧独立简报按钮未回流")
 	if fold != null and data != null:
-		check(find_text(fold, "白萝卜 1/2") and find_text(fold, "来敌威胁"), "A06 实际交货进度和来敌威胁")
+		check(find_text(fold, "白萝卜 1/2") and find_text(fold, "来客威胁"), "A06 实际交货进度和来客威胁")
 		await screenshot("02a-live-order.png")
 		await click_point(fold.get_global_rect().position + Vector2(58, 16))
 		await frames()

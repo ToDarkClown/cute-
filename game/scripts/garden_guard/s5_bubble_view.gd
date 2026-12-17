@@ -1042,7 +1042,7 @@ func receive(e: Dictionary, audio: Node) -> void:
 		"combo":
 			var combo := take_effect("text", free_text_at(at + Vector2(-12, 24)), Rules.GOLD, .86, e.value)
 			combo.tier = 2
-			combo.text = "COMBO ×%d" % e.value
+			combo.text = "连击 ×%d" % e.value
 		"bomb":
 			var ring := take_effect("ring", at, Rules.BOMB, .40, 4)
 			ring.tier = 4
@@ -1306,7 +1306,7 @@ func bomb_hex(center: Vector2, radius: float, color: Color) -> void:
 func end_message() -> String:
 	match end_cause:
 		"blocked":
-			return "没有可用落点"
+			return "没有空位可停靠"
 	return "泡泡触及警戒线"
 
 func danger_y() -> float:

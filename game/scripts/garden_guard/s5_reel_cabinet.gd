@@ -271,7 +271,7 @@ static func shell(view, font: Font, title_size: int) -> void:
 	var meter_pts := C.fit_points(font, "持有金币", WALLET_LABEL, 14 + maxi(0, (title_size - 28) / 2), 11, 4.0, 1.0)
 	text(view, font, "持有金币", WALLET_LABEL, meter_pts, CREAM_TEXT, HORIZONTAL_ALIGNMENT_LEFT)
 	text(view, font, "本轮派彩", PAYOUT_LABEL, meter_pts, CREAM_TEXT, HORIZONTAL_ALIGNMENT_LEFT)
-	text(view, font, "投入", WAGER_LABEL, meter_pts, CREAM_TEXT, HORIZONTAL_ALIGNMENT_LEFT)
+	text(view, font, "下注", WAGER_LABEL, meter_pts, CREAM_TEXT, HORIZONTAL_ALIGNMENT_LEFT)
 
 	# 连线派奖说明（绑定真实 Rules.LINES 8 条规则）
 	draw_paylines(view, font)

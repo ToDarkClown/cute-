@@ -220,11 +220,11 @@ func in_modal(b: Dictionary) -> Dictionary:
 	if element == null and b.level == Rules.FIRST and b.level not in app.model.state.profile.cleared and b.phase == "reward" and b.get("reward_kind", "") == "form" and not app.guide_seen("route.pick"):
 		element = app.modal.find_child("RewardCardRow", true, false)
 		if element != null:
-			h = Rules.hint("route.pick","element","路线改造能强化本关守卫或补给，选一张带走吧！",-1,"卡上写着具体效果，只在本关生效，直接点卡选定。")
+			h = Rules.hint("route.pick","element","流派改造能强化本关守卫或补给，选一张带走吧！",-1,"卡上写着具体效果，只在本关生效，直接点卡选定。")
 	if element == null and b.phase=="prep" and Rules.skill_course(app.model) and app.modal.find_child("BattleSkillConfig",true,false)!=null:
 		if not app.guide_seen("skill.equip") or "whistle_focus" not in b.tools:
 			element = app.modal.find_child("Equip_whistle_focus",true,false)
-			h = Rules.hint("skill.equip","element","选好 Q 或 W，再点这里装备哨声突击。")
+			h = Rules.hint("skill.equip","element","选好 Q 或 W，再点这里装备%s。" % app.model.tool_spec("whistle_focus").name)
 		elif is_instance_valid(app.modal_actions) and app.modal_actions.get_child_count()>0:
 			element = app.modal_actions.get_child(0)
 			h = Rules.hint("skill.ready","element","装备好了。关掉弹窗，回去布阵。")
@@ -277,7 +277,7 @@ func in_battle(b: Dictionary) -> Dictionary:
 	if owns_skill_pause() and app.guide_enabled("main"):
 		var slot := practice_slot()
 		if slot>=0:
-			var line := "按 %s 或点哨声瞄准，再左键点怪。" % ("Q" if slot==0 else "W")
+			var line := ("按 %s 瞄准豆车，再左键点来客脚下的路。" if app.model.new_skill_kit() else "按 %s 或点哨声瞄准，再左键点来客。") % ("Q" if slot==0 else "W")
 			if not app.aim_tool.is_empty(): line="左键选目标。放完就继续。"
 			return Rules.hint("skill.cast","tool",line,slot)
 
@@ -310,7 +310,7 @@ func preparation(b: Dictionary, selected: String) -> Dictionary:
 						return Rules.hint("skill.menu","skill.menu","点「主动技能」，先装一个技能试试。")
 				elif app.guide_seen("skill.equip"):
 					if app.model.can_start():
-						return Rules.hint("skill.start","start","布阵好了，开始守护。记得留 2 粮放哨声！")
+						return Rules.hint("skill.start","start","布阵好了，开始守护。留 2 粮放豆车！" if app.model.new_skill_kit() else "布阵好了，开始守护。记得留 2 粮放哨声！")
 					if Rules.deployable(app.model,"bigmouth"):
 						return Rules.hint("skill.place","bigmouth","先选大嘴，放上草垫，再开始守护。")
 		if b.level=="G004" and app.model.battle_crop_open("leafy") and not finished("leafy"):

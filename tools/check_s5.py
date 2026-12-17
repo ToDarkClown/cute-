@@ -105,9 +105,57 @@ class S5Checker(S4Checker):
   self.check_s7_4_landmark_homes(approved)
   self.check_s7_4_atmosphere(approved)
   self.check_s7_5b_boss_art(approved)
+  self.check_active_skill_art(approved)
   png=sum(path.endswith('.png') for path in approved)
   self.stages['garden_guard_profile'].update(images=len(approved),png=png,svg=len(approved)-png)
   return approved
+
+ def check_active_skill_art(self, approved):
+  path='tools/policy_garden_guard_active_skill_fx.json'
+  policy=self.load(path)
+  generator=exact_file(self.root,policy['generator'])
+  self.require(policy.get('id')=='active_skill_fx' and bool(policy.get('provenance'))
+               and sha(generator.read_bytes())==policy.get('generator_sha256')
+               and all(sha(exact_file(self.root,policy[k]).read_bytes())==policy[k+'_sha256']
+                       for k in ('assembler','sound_generator')),
+               'active_skill_fx_source',path)
+  base={row['id'] for row in self.load('game/data/s5_rules.json')['tools']}
+  rows=policy['images']
+  mapping=policy['skills']
+  expected_skills=base|{'quiet_whistle','store_bolt'}
+  self.require(set(mapping)==expected_skills and policy.get('fps')==24,
+               'active_skill_fx_coverage',path)
+  mapped_ids=[sid for ids in mapping.values() for sid in ids]
+  row_ids=[row['id'] for row in rows]
+  self.require(len(rows)==11 and len(set(row_ids))==len(rows) and set(row_ids)==set(mapped_ids),
+               'active_skill_fx_atlas_count',path)
+  total_frames=0
+  for row in rows:
+   relative='assets/garden_guard/active_skill_fx/'+row['id']+'.png'
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   tw,th=row['tile']
+   gx,gy=row['grid']
+   cw,ch=row['canvas']
+   frames=int(row['frames'])
+   total_frames+=frames
+   self.require(relative not in approved and row['target']=='res://'+relative,
+                'active_skill_fx_path',relative)
+   self.require(sha(raw)==row['sha256'] and image_metadata(raw)==(cw,ch,1)
+                and cw==tw*gx and ch==th*gy and 1<=frames<=gx*gy
+                and row.get('skill') in mapping and row['id'] in mapping[row['skill']],
+                'active_skill_fx_atlas',relative)
+   approved[relative]=row['sha256']
+  sounds=policy['audio']
+  self.require(set(sounds)==expected_skills|{'cart_hit','straw_shot'},'active_skill_fx_sound_coverage',path)
+  for id,clip in sounds.items():
+   relative='assets/garden_guard/active_skill_fx/skill_'+id+'.tres'
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(clip['target']=='res://'+relative and sha(raw)==clip['sha256']
+                and raw.startswith(b'[gd_resource type="AudioStreamWAV" format=3]')
+                and b'mix_rate = 22050' in raw and b'loop_mode' not in raw,
+                'active_skill_fx_sound',relative)
+  self.stages['active_skill_fx']={'status':'checked','images':len(rows),'frames':total_frames,'skill_effects':len(mapping),'sounds':len(sounds)}
+
 
  def check_s7_5b_boss_art(self, approved):
   path='tools/policy_garden_guard_s7_5b.json'

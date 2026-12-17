@@ -18,11 +18,20 @@ const CARDS = {
 	"route_health":{"title":"厚实防线","change":"守卫生命上限 +8，存活守卫同时恢复 8 生命。","icon":"shield_icon","rarity":"green","weight":20},
 	"route_recruit":{"title":"招募折扣","change":"此后招募守卫少花 1 粮，最低 1 粮。","icon":"supply_satchel","rarity":"blue","weight":12},
 	"route_facility":{"title":"设施折扣","change":"此后布设设施少花 1 粮，最低 1 粮。","icon":"s3_pod_ready","rarity":"green","weight":16},
-	"route_whistle":{"title":"强袭哨声","change":"主动技能「哨声突击」伤害 +8。","icon":"s4_command_focus","rarity":"blue","weight":14},
-	"route_bomb":{"title":"强效爆豆","change":"主动技能「爆豆荚」对每个命中敌人的伤害 +10。","icon":"s5_tool_bomb","rarity":"purple","weight":10},
-	"route_aid":{"title":"强化救急","change":"主动技能「救急萝卜」治疗量 +10。","icon":"s4_command_aid","rarity":"blue","weight":14},
+	"route_whistle":{"title":"强袭哨声","change":"主动技能「哨声集火」伤害 +8。","icon":"s4_command_focus","rarity":"blue","weight":14},
+	"route_bomb":{"title":"强效爆豆","change":"主动技能「爆豆荚」对每个命中来客的伤害 +10。","icon":"s5_tool_bomb","rarity":"purple","weight":10},
+	"route_aid":{"title":"强化急救","change":"主动技能「萝卜急救」治疗量 +10。","icon":"s4_command_aid","rarity":"blue","weight":14},
 	"route_rainbow":{"title":"齐力攻势","change":"攻击型守卫普通攻击力 +3，普攻攻速 +15%。","icon":"attack_icon","rarity":"rainbow","weight":3},
 }
+
+static func display(m: RefCounted, id: String) -> Dictionary:
+	var card: Dictionary = CARDS[id].duplicate()
+	if not m.new_skill_kit():return card
+	match id:
+		"route_whistle":card.merge({"title":"结实豆车","change":"主动技能「顺垄豆车」对每个命中目标的物理伤害 +8。"},true)
+		"route_bomb":card.merge({"title":"鼓声更久","change":"主动技能「开工鼓」的攻速提升多持续半秒。"},true)
+		"route_aid":card.merge({"title":"萝卜浓汤","change":"主动技能「萝卜汤」的即时治疗多回 10 点。"},true)
+	return card
 
 static func rarity(id: String) -> String:
 	return CARDS.get(id, {}).get("rarity", FORM_RARITIES.get(id, "white"))

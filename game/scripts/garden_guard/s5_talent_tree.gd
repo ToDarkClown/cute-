@@ -192,7 +192,7 @@ func setup(controller: Node, initial: String = "", preview_only := false) -> voi
 	balance.add_theme_color_override("font_color", Kit.COIN_INK)
 	var guide := "单击查看各级 · 双击或 Shift+回车激活 · 拖动平移 · 滚轮缩放"
 	if read_only:
-		guide = "只读预览 · 单击查看各级 · 购买请从主界面进入天赋树"
+		guide = "仅作预览 · 单击查看各级 · 想升级请从主界面进入天赋树"
 	var legend := "实线表示前置，虚线表示专精关联"
 	var hint: Label = app.s4_menu.text(self, guide + ("\n" if app.small_mode() else "     ") + legend, 14)
 	hint.add_theme_color_override("font_color", CAPTION_INK)
@@ -303,7 +303,7 @@ func refresh_nodes() -> void:
 		var unit := "星" if id in SPECIALTY_ANCHORS else "级"
 		var status := "满级" if offer.maxed else "可激活" if offer.ready else "已激活" if offer.active else "锁定"
 		if read_only:
-			status = "只读预览，" + status
+			status = "预览，" + status
 		var level := "%d/%d" % [offer.rank, offer.maximum]
 		rank_labels[id].text = level
 		button.accessibility_name = "%s，%s %s，%s" % [Growth.items()[id].name, level, unit, status]

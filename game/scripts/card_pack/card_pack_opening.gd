@@ -220,7 +220,7 @@ func _build_stage() -> void:
 		_set_prompt("选择一档卡包", "撕开卡包")
 	else:
 		_make_cards()
-		_set_prompt("正在送上卡包")
+		_set_prompt("正在取出卡包…")
 
 ## 选包台：三个卡包并排摆开，点哪个哪个飞到中间，其余淡出
 func _build_stand_packs() -> void:
@@ -661,10 +661,10 @@ func _show_pack_odds(item: Dictionary) -> void:
 
 	var notes := _label(15, Color("5a4432"))
 	notes.name = "PackOddsNotes"
-	notes.text = ("每包 %d 张不同角色，自然出五星 %.2f%%，含保底长期 %.2f%%。\n"
-		+ "各档独立计数。已连续 %d 包无五星，最多再开 %d 包必出。\n"
-		+ "全一星时随机升一张至 %d 星。首次收藏价值 ×%s，向上取整。\n"
-		+ "重复卡长期回收率 %.2f%%，含升星与保底。图鉴每页另得星级 × %s 金币。") % [
+	notes.text = ("每包必出 %d 张不同角色；单包自然出五星概率 %.2f%%，计入保底综合约 %.2f%%。\n"
+		+ "各档卡包独立计数：已连续 %d 包未出五星，最多再开 %d 包必出五星。\n"
+		+ "若全为一星，会随机将其中 1 张升至 %d 星；首次收录的新卡价值 ×%s（向上取整）。\n"
+		+ "重复卡综合返还率约 %.2f%%（含升星与保底）；集齐图鉴每页额外奖励星级 × %s 金币。") % [
 			item.card_count, 100.0 * item.pack_five, 100.0 * item.five_star, item.missed, item.pity - item.missed,
 			item.floor_star, str(item.first_ratio), 100.0 * item.rtp, CoinFormat.format(item.page_reward)]
 

@@ -36,7 +36,7 @@ const STAGES := [
 		"plans": [["wave", 20], ["alternate", 20], ["fork", 20], ["thorn", 18], ["stream", 12], ["goldline", 10]],
 	},
 	{
-		"name": "最后冲刺", "hint": "阵型加密 · 最后 10 秒终局丰收",
+		"name": "最后冲刺", "hint": "种子更密集 · 最后 10 秒终局丰收",
 		"from": 90.0, "to": 120.0,
 		"fall": 138.0, "gap": 1.10, "gold": 0.07, "thorn": 0.12, "wind": 24.0,
 		"plans": [["stream", 18], ["alternate", 18], ["wave", 16], ["fork", 18], ["thorn", 16], ["goldfan", 10], ["goldline", 6]],

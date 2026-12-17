@@ -205,7 +205,7 @@ func settings() -> void:
 			settings.pet_fullscreen_hide = on
 			app.commit("", "")
 			settings())
-	_toggle_row(body, "自动低功耗", bool(settings.get("pet_low_power", true)), func(on: bool) -> void:
+	_toggle_row(body, "闲时省电", bool(settings.get("pet_low_power", true)), func(on: bool) -> void:
 		settings.pet_low_power = on
 		app.commit("", "")
 		settings())
@@ -241,8 +241,8 @@ func settings() -> void:
 		var caption_level := _label(feedback_row, "反馈程度", 12, Kit.INK)
 		caption_level.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		for choice in [["simple", "简洁", "保留按键和鼠标动作，收起按键气泡和额外动作。"],
-				["standard", "标准", "保留原有打字节奏、快捷动作和待机伸展。"],
-				["rich", "丰富", "落键、点击或滚轮时轻闪一下。不会增加键位权限。"]]:
+				["standard", "标准", "保留完整的打字节奏、快捷动作和待机伸展。"],
+				["rich", "丰富", "敲键、点击或滚轮时会轻闪提示（不需要额外系统权限）。"]]:
 			var id: String = choice[0]
 			var selected: bool = settings.get("typing_feedback_level", "standard") == id
 			var button := _segment(feedback_row, choice[1], selected, func() -> void:

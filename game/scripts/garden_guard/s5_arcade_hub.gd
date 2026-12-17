@@ -189,7 +189,7 @@ func _tex(alias: String) -> Texture2D:
 func _build_header() -> void:
 	back = Button.new()
 	back.name = "ArcadeHubBack"
-	back.text = "返回主线"
+	back.text = "返回战场"
 	back.position = Vector2(MARGIN, 12)
 	back.size = Vector2(98, 36)
 	var back_normal := Journal.style("scene/lobby/lobby_back_normal")
@@ -209,7 +209,7 @@ func _build_header() -> void:
 	_size_text(back, 13)
 	back.focus_mode = Control.FOCUS_ALL
 	back.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	back.tooltip_text = "返回主线 · Esc"
+	back.tooltip_text = "返回战场 · Esc"
 	back.pressed.connect(func(): back_requested.emit())
 	board.add_child(back)
 
@@ -391,7 +391,7 @@ func _update_recent() -> void:
 		recent_name.text = "还没有记录"
 		recent_name.add_theme_color_override("font_color", Kit.INK_MUTED)
 		recent_bar_style.bg_color = Color("cbbda4")
-		recent_hit.tooltip_text = "游玩后可从这里返回最近打开的项目"
+		recent_hit.tooltip_text = "玩过之后，可以从这里快速回到最近玩的项目"
 		return
 	recent_name.add_theme_color_override("font_color", Kit.INK)
 	recent_name.text = _title_of(entry)
@@ -843,7 +843,7 @@ func _refresh_cards() -> void:
 		var title := _title_of(entry)
 		var stats := _stat_line(entry)
 		var unavailable := locked or busy
-		var hint := "通关后解锁" if locked else "请先从最近游玩返回并结束当前一局" if busy else ""
+		var hint := "通关后解锁" if locked else "请先回到最近游玩，结束正在进行的那一局" if busy else ""
 		card.action.disabled = unavailable
 		card.action.tooltip_text = hint
 		card.action.mouse_default_cursor_shape = Control.CURSOR_ARROW if unavailable else Control.CURSOR_POINTING_HAND

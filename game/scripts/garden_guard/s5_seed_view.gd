@@ -339,7 +339,7 @@ func _play(event: Dictionary) -> void:
 			_audio("harvest_warn", 0)
 		"harvest_end":
 			var extra := int(activity.get("harvest", {}).get("extra", 0))
-			_banner("丰收收获", "接住 %d 颗 · 额外 +%d 分" % [int(event.value), extra], 1.6, "reward")
+			_banner("丰收结算", "接住 %d 颗 · 额外 +%d 分" % [int(event.value), extra], 1.6, "reward")
 			_popup("+%d" % extra, Vector2(activity.pet_x, RIM_Y - 16), 21, Paint.GOLD_DEEP, true)
 			_audio("harvest_end", 0)
 		"stage":
@@ -1110,7 +1110,7 @@ func _draw_curtain() -> void:
 	if ready <= 0.0:
 		return
 	draw_rect(FIELD, Color(0.16, 0.16, 0.10, 0.34))
-	_outlined("丰收果园", Vector2(240, 150), 27, Color(Paint.CREAM), Color(0.22, 0.17, 0.10, 0.72), 2.0)
+	_outlined("接种子", Vector2(240, 150), 27, Color(Paint.CREAM), Color(0.22, 0.17, 0.10, 0.72), 2.0)
 	_outlined("接住和篮子同色的种子 · 连击蓄满丰收能量", Vector2(240, 174), 10.5,
 		Color(1.0, 0.99, 0.94, 0.98), Color(0.24, 0.18, 0.11, 0.6), 1.1)
 	_outlined("鼠标移动 · 左键切换红 / 绿", Vector2(240, 192), 9.5,

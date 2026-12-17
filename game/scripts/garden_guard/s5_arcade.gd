@@ -5,7 +5,7 @@ const SeedCatalog=preload("res://scripts/garden_guard/s5_seed_catalog.gd")
 const Slots=preload("res://scripts/garden_guard/s5_slot_rules.gd")
 ## Independent rules for the three aiming/physics games. No rewards in rendering.
 const KINDS=["play_bubble","play_marble","play_pinball"]
-const NAMES={"play_pea":"接种子","play_ball":"弹球消砖","play_bubble":"泡泡龙","play_marble":"连珠小径","play_pinball":"花园弹珠台"}
+const NAMES={"play_pea":"接种子","play_ball":"弹球消砖","play_bubble":"田园泡泡龙","play_marble":"连珠小径","play_pinball":"花园弹珠台"}
 const GOALS={"play_pea":SeedCatalog.COIN_GOALS,"play_ball":[30,60],"play_bubble":[90,180],"play_marble":[90,180],"play_pinball":[50,150]}
 const PATH=[Vector2(35,85),Vector2(435,85),Vector2(435,155),Vector2(55,155),Vector2(55,225),Vector2(390,225)]
 static func reward_rank(kind: String, score: int) -> int:

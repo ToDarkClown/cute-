@@ -2,10 +2,10 @@ extends RefCounted
 ## Versioned level rules. The selected configuration travels with the battle snapshot.
 
 const RULES := {
-	"low_fog": ["低雾", "超过 128 像素的守卫物理攻击削弱 30%，近处与术式照常。"],
-	"rain_channels": ["暴雨水渠", "标记湿地内的地面来敌减速 35%，非湿地照常。"],
-	"market_crates": ["集市补给", "非最终波结束时，田里有至少两种作物就获得 2 粮。"],
-	"quick_convoy": ["急行车队", "滚轮怪更早蓄力，预警延长至 1.4 秒。"],
+	"low_fog": ["低雾", "超过 128 像素的远程物理攻击削弱 30%，近身攻击与术式不受影响。"],
+	"rain_channels": ["暴雨水渠", "湿地内的地面来客减速 35%，其他路段照常。"],
+	"market_crates": ["集市补给", "每波结束时（末波除外），田里种有至少两种作物就多得 2 粮。"],
+	"quick_convoy": ["急行车队", "卷球来客会更早蓄力冲锋，预警延长至 1.4 秒。"],
 }
 const FORMATIONS := {
 	"patrol": "普通巡进", "swarm": "密集虫群", "rush": "高速突袭",
@@ -13,33 +13,33 @@ const FORMATIONS := {
 	"concentrated": "多路集中", "escort": "护送伏击", "elite": "精英护卫", "boss": "首领与援军",
 }
 const BOSSES := {
-	"iron_shell": {"name": "厚壳石犰", "skill": "shell", "description": "收壳额外抵挡物理伤害。张壳时借术式与集中火力进攻。半血后张壳更久。",
+	"iron_shell": {"name": "厚壳石犰", "skill": "shell", "description": "收壳时大幅抵挡物理伤害，可用术式消耗；张壳时集中火力进攻。半血后张壳时间更长。",
 		"windup": 40, "interval": 120, "threshold": 50, "armor": 24, "exposure": [65, 100]},
-	"furrow_ram": {"name": "犁沟滚团", "skill": "charge", "description": "蓄力后沿道路冲锋，命中首名阻挡者。可冻结或推退打断。半血后更频繁。",
+	"furrow_ram": {"name": "犁沟滚团", "skill": "charge", "description": "蓄力后沿道路冲锋，撞向第一位阻挡者（可用冻结或后推打断）。半血后冲锋更频繁。",
 		"windup": 44, "interval": 140, "threshold": 50, "damage": 12, "duration": 44, "speed": 2.25},
-	"bramble_caller": {"name": "荆篱召集者", "skill": "summon", "description": "预警后从身后召来小队，数量有限。半血后带来治疗支援，适合用群攻清场。",
+	"bramble_caller": {"name": "荆篱召集者", "skill": "summon", "description": "预警后从身后召来援军（总人数有限）。半血后会带出治疗同伴，适合用群攻清理。",
 		"windup": 42, "interval": 130, "threshold": 50, "budget": 8, "batches": [["slime", "slime"], ["slime", "slime", "herb_snail"]]},
-	"lantern_warden": {"name": "萤灯伏壳", "skill": "shell", "description": "生命剩六成时更早进入第二阶段，张壳时间显著延长。雾中靠近或用术式，趁张壳集中火力。",
+	"lantern_warden": {"name": "萤灯伏壳", "skill": "shell", "description": "生命降至六成时提前进入第二阶段，张壳时间大幅延长。雾中用近身或术式消耗，趁张壳集中火力。",
 		"windup": 32, "interval": 152, "threshold": 60, "armor": 34, "exposure": [42, 108]},
-	"frost_ram": {"name": "冻原碾角", "skill": "charge", "description": "蓄力明显，冲锋距离长。生命剩三成半后冲锋更频繁。先控住首领，再补上近身防线。",
+	"frost_ram": {"name": "冻原碾角", "skill": "charge", "description": "蓄力时间长、冲锋距离远，生命降至 35% 后冲锋更频繁。先用控制打断，再稳住近身防线。",
 		"windup": 62, "interval": 168, "threshold": 35, "damage": 16, "duration": 60, "speed": 2.15},
-	"root_caller": {"name": "古根召集者", "skill": "summon", "description": "先召硬壳护卫；生命剩三分之二后改召卷球来客和药篓蜗牛。先压治疗并用范围火力清理援军。",
+	"root_caller": {"name": "古根召集者", "skill": "summon", "description": "先召硬壳护卫，生命降至三分之二后改召卷球来客与药篓蜗牛。优先解决治疗，并用范围火力清理援军。",
 		"windup": 50, "interval": 144, "threshold": 66, "budget": 10, "batches": [["shell_slime", "slime"], ["roller", "herb_snail"]]},
 }
 const TACTICS_REVISION := 1
 const BOSS_TACTICS := {
 	"furrow_ram": {"damage": 15, "phase_impact_bonus": 2, "speed": 2.05,
-		"description": "蓄力后冲撞第一位阻挡者，第二阶段冲撞更重。冻结、推退和诱饵控制都能打断，拦住后及时补血。"},
+		"description": "蓄力后冲撞第一位阻挡者，第二阶段伤害更高。冻结、后推和诱饵都能打断，接住冲撞后记得及时回血。"},
 	"bramble_caller": {"interval": 115, "budget": 10,
 		"batches": [["slime", "sprout_slime"], ["roller", "slime", "herb_snail"]],
-		"description": "近处召集小队，分裂怪会抢占阻挡位，第二阶段还有滚轮怪和治疗。用群攻清场，援军数量有限。"},
+		"description": "在附近召来援军（总人数有限），花苞史莱姆会抢占阻挡位，第二阶段还会带出卷球来客和药篓蜗牛，记得用群攻清场。"},
 	"lantern_warden": {"armor": 39, "exposure": [42, 112], "shell_burst": 17, "first_ready": 52,
-		"description": "低雾压制远程物理。第二阶段张壳前会预警术式反击，只命中当前阻挡者。可用控制消除反击，张壳后集中火力。"},
+		"description": "低雾会削弱远程物理攻击。第二阶段张壳前会蓄力术式反击（只命中当前阻挡者），可用控制打断，趁张壳集中火力。"},
 	"frost_ram": {"damage": 17, "phase_impact_bonus": 4, "frost_ticks": 22, "phase_interval_cut": 42, "speed": 1.98,
-		"description": "沿路蓄力冲锋。第二阶段冲撞会短暂冻结阻挡者，并缩短下次蓄力间隔。可用冻结、推退或诱饵控制打断。"},
+		"description": "沿路蓄力冲锋。第二阶段冲撞会短暂冻住阻挡者并加快下次蓄力，可用冻结、后推或诱饵打断。"},
 	"root_caller": {"interval": 123, "budget": 13, "attack_bonus": [0, 3],
 		"batches": [["brass_beetle", "shell_slime"], ["roller", "shell_slime", "herb_snail"]],
-		"description": "先召重甲护卫，第二阶段加快召集并带来治疗援军，近身攻击也会增强。集中处理药篓蜗牛并保护前排，援军数量有限。"},
+		"description": "先召重甲护卫，第二阶段召唤更快并带来治疗援军，近身攻击也会增强。优先解决药篓蜗牛、护好前排（援军总数有限）。"},
 }
 
 static func rule_name(id: String) -> String:
@@ -55,7 +55,7 @@ static func boss_definition(id: String) -> Dictionary:
 # The G100 profile requires BOTH the formal level and a compatible snapshot.
 const G100_BREAKTHROUGH := {
 	"hp": 610, "attack_bonus": [1, 2], "speed": 1.8, "duration": 32,
-	"description": "大嘴可挡住它。第一次冲撞会停下，第二次会冲破防线，之后重新计数。空冲不算。可用冻结或推退打断冲锋。"
+	"description": "大嘴可以拦住它：第一次冲撞会停下，第二次会冲破防线，随后重新计数（空冲不算）。也可用冻结或后推打断冲锋。"
 }
 
 static func boss_spec(config: Dictionary, block_mode: String = "", level_id: String = "") -> Dictionary:
@@ -181,7 +181,41 @@ static func player_briefing(note: String) -> String:
 		"复核冲锋打断及错路补救。":
 			return "先看首领从哪条路进场。看到冲锋预警时用控场打断，后段留一个位置补防。"
 		"复核召唤上限、后援点杀和近战补位。":
-			return "让蘑菇投手清理援军。留粮等召唤预警，指向首领施放哨声突击，集火结束后再吹哨。"
+			return "让蘑菇投手清理援军，后排集中打首领和治疗怪。"
+		"比较多路线合守与两筐独守。":
+			return "兼顾多路合守与两筐分防，两边都要留足拦截火力。"
+		"低雾限制远程物理火力，利用较长的二阶段张壳。":
+			return "低雾会削弱远程物理攻击，留好火力等二阶段长时间张壳时猛攻。"
+		"按两侧压力分配防线和补修机会。":
+			return "按两侧压力分配守卫，把修补留给承压更重的一边。"
+		"用短周期作物补人，规划最后一次交货。":
+			return "用长得快的作物凑粮招人，同时算好最后一次交货时机。"
+		"订单和招募争用同一批成熟作物。":
+			return "交货和招人共用这批成熟作物，注意安排先后。"
+		"让前哨护住转运点，并保留后段补位。":
+			return "让前排守卫护住转运点，后段也留好补位火力。"
+		"看到长蓄力后再出控制，避免首排孤立。":
+			return "看到长蓄力预警再交控制，别让前排孤立无援。"
+		"清场并击败厚壳石犰。铁壳闭合可挡物理，专家术式能持续伤害；开壳时把集中火力打进去。":
+			return "清场并击败厚壳石犰。铁壳闭合时能抵挡物理攻击，用术式持续消耗；张壳时再集中火力猛攻。"
+		"交两株叶菜、一颗白萝卜、两株毛豆。毛豆至少占用六个田波，头两波留田播种；先算最后一波补位的粮。":
+			return "交两株叶菜、一颗白萝卜、两株毛豆。两株毛豆共需 6 波田地生长时间，头两波记得留田播种，并算好末波补位的筹备粮。"
+		"每波收兵时田里至少种着两种不同作物，可多领两粮。滚滚更早尝试冲锋，预警更长；护粮和预留控制都能防止失速。":
+			return "每波结束时，田里种有至少两种作物就能多领 2 粮。卷球来客会更早蓄力冲锋、预警更长，留好筹备粮和控制技能稳住节奏。"
+		"荆篱召集者会分批唤伴，预算有限。群攻清理随从，长颈或主动集火处理医师与首领；上路合流和下路突袭同时存在。":
+			return "荆篱召集者会分批召来援军（总人数有限）。用群攻清理随从，让长颈守住能同时打到药篓蜗牛和首领的位置。也要留意上路合流与下路突袭。"
+		"犁沟滚团会预告冲锋。保留下路阻挡，雾团、鸡太美和主动控制可抢断；医师给前排恢复，另派守卫看住上路。":
+			return "犁沟滚团冲锋前会有预警。留好下路拦截，用雾团、鸡太美或主动控制打断冲锋；医师照应前排，另派守卫看住上路。"
+		"两条近路先合并，另一条要单独拦截，直到靠近仓库才会会合。":
+			return "两条近路会先合并，另一条则要到仓库前才汇合，记得单独拦截。"
+		"两路较早合流。在弯道旁布置射程较大的守卫，可以覆盖来路和合流段。":
+			return "两路较早合流，在弯道旁放射程远的守卫，可以同时照顾来路与合流段。"
+		"先在两条入口路段各放一个守卫，合流后留一个守位补漏。":
+			return "先在两条入口各放一位守卫，合流后再留一位补漏。"
+		"四个入口先收成两股，再汇入回弯。可分段削弱来敌。":
+			return "四个入口先汇成两股，再并入回弯，可以分段拦截消耗来客。"
+		"前哨分守，交汇处为漏怪留后备火力。":
+			return "前路分头拦截，在交汇处留后备火力接住漏网来客。"
 	return note
 
 static func record(battle: Dictionary, event: Dictionary) -> void:

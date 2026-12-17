@@ -121,7 +121,7 @@ func draw(cards: Cards, large: bool, teaching: bool) -> void:
 	skin.label(title, Rect2(73,105,233,38), 27 if large else 24, INK, HORIZONTAL_ALIGNMENT_LEFT, true)
 	skin.label("%d / %d" % [turn, cards.thresholds.size()], Rect2(294,109,55,31), 17 if large else 15,
 		Cockpit.QUIET, HORIZONTAL_ALIGNMENT_RIGHT, true)
-	var detail := "选定即起飞，只在本航关生效" if cards.briefing else "选定即继续，只在本航关生效"
+	var detail := "选好立即起飞，仅本关生效" if cards.briefing else "选好继续飞行，仅本关生效"
 	if teaching: detail = "战斗已暂停，挑一项本关强化"
 	skin.label(detail,Rect2(51,146,298,22), 17 if large else 15, Cockpit.QUIET)
 	for i in cards.offer.size():

@@ -69,7 +69,7 @@ func audit_catalog(m: Object) -> void:
 	check(counts.get("guard") == 6 and counts.get("partner") == 24 and counts.get("region") == 5, "roster and regions")
 	check(counts.get("chapter_reward", 0) + counts.get("chapter", 0) == m.campaign.chapter_rows.size(), "all chapter ends")
 	check(ids(found.G003.items) == ["tool/radish_aid", "crop/leafy"], "tool and crop")
-	check(ids(found.G006.items) == ["battle_plot", "talents/G006"] and found.G006.items[1].levels[0].id == "bark", "plot and bark")
+	check(ids(found.G006.items) == ["battle_plot", "tool/grass_hedge", "talents/G006"] and found.G006.items[2].levels[0].id == "bark", "plot, rake and bark")
 	check(ids(found.G010.items) == ["guard/fog", "chapter/chapter-01", "garden/irrigation", "talents/G010"], "chapter garden talent")
 	check(found.G010.items[1].quote.base == 1600 and found.G010.items[1].quote.chapter == 2000, "exact chapter bonus")
 	check(ids(found.G050.items) == ["region/region-02", "chapter/chapter-05", "talents/G050"] and \
@@ -122,7 +122,9 @@ func unusual(m: Object) -> void:
 	p.campaign_legacy_systems = {"third_plot": true, "tools": ["whistle_focus", "radish_aid"], "crops": ["leafy"]}
 	p.growth_ranks.bark = 1
 	check(Goals.next_guard(m).target_id == "fog" and Goals.guard_item(m,"longneck").is_empty(), "already owns guard")
-	check(Goals.next_nodes(m)[0].gate == "G007", "grandfathered tools/crop/plots/facilities and owned bark")
+	check(Goals.next_nodes(m)[0].gate == "G006" and ids(Goals.next_nodes(m)[0].items)==["tool/grass_hedge"], "grandfathered systems hidden; genuinely new rake still announced")
+	p.tree.append("hedge")
+	check(Goals.next_nodes(m)[0].gate == "G007", "paid rake recipe not announced twice")
 	p.erase("campaign_recruits")
 	p.unlocked.append("longneck")
 	check(Goals.guard_item(m,"longneck").is_empty(), "missing modern recruit list uses legacy unlocks")
@@ -194,6 +196,8 @@ func result_cases(m: Object) -> void:
 			var no_evidence := b.duplicate(true)
 			no_evidence.erase("campaign_recruits")
 			no_evidence.erase("campaign_systems")
+			no_evidence.erase("skill_revision")
+			no_evidence.erase("skill_locks")
 			check(Goals.opened_items(m, no_evidence).all(func(i): return i.kind == "talent"), "legacy proof missing " + gate)
 		var other := b.duplicate(true)
 		other.growth_preview = true

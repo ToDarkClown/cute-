@@ -54,7 +54,7 @@ func check_order_and_failures() -> void:
 	b.plots[0] = 3
 	view.refresh()
 	await click(shipment)
-	check(has_battle_failure("不属于未完成订单") and b.food == food and b.plots[0] == 3, "Wrong crop shipment is rejected")
+	check(has_battle_failure("不需要这种作物") and b.food == food and b.plots[0] == 3, "Wrong crop shipment is rejected")
 	var gain: int = m.plot_harvest_food(0)
 	await click_point(plot.get_global_transform_with_canvas() * Vector2(plot.size.x * .5, 38))
 	check(b.food == food + gain and b.plots[0] < 0, "Harvest grants its exact displayed yield")
@@ -63,7 +63,7 @@ func check_order_and_failures() -> void:
 	view.refresh()
 	var recruit: Button = view.guard_buttons.filter(func(button): return button.actor_id == "bigmouth")[0]
 	await click(recruit)
-	check(has_battle_failure("粮食不足，还需%d粮" % m.definition("bigmouth").cost) and b.food == 0 and b.guardians.is_empty(),
+	check(has_battle_failure("筹备粮不足，还需 %d 粮" % m.definition("bigmouth").cost) and b.food == 0 and b.guardians.is_empty(),
 		"Recruit with no food shows the exact deficit on the battlefield")
 	await create_timer(.18).timeout
 	var shortage_label: Label = view.board.get_node("BattleFailureFloat/Value")

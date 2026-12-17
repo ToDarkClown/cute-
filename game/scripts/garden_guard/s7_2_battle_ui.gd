@@ -57,7 +57,7 @@ static func basket_forecast(model: RefCounted, battle: Dictionary, queue: Array)
 	var lines := PackedStringArray()
 	for i in 2:
 		var note := "各路都有火力" if missing[i].is_empty() else "第" + "、".join(missing[i]) + "路缺火力"
-		lines.append("%s %d只 · %s" % [names[i], counts[i], note] if counts[i] else names[i] + " · 本波没有来敌")
+		lines.append("%s %d只 · %s" % [names[i], counts[i], note] if counts[i] else names[i] + " · 本波没有来客")
 	return "\n".join(lines)
 
 static func bell_hint(model: RefCounted, battle: Dictionary, placing: bool) -> String:
@@ -91,6 +91,11 @@ static func boss_focus_hint(model: RefCounted, battle: Dictionary) -> String:
 		return ""
 	# Only suggest control if this slot can actually reach this boss now.
 	var point: Vector2 = model.enemy_position(boss)
+	if model.new_skill_kit():
+		var whistle: int = battle.tools.find("quiet_whistle")
+		if whistle>=0 and boss in model.tool_preview("quiet_whistle",point):
+			return "%s\n%s 瞄准首领，左键打断冲锋" % [target,"Q" if whistle==0 else "W"]
+		return target + "\n" + warning
 	if boss.boss.skill == "charge":
 		for i in battle.tools.size():
 			var id: String = battle.tools[i]
@@ -154,7 +159,7 @@ static func escort_status(battle: Dictionary) -> String:
 	if not cart.spawned:
 		return "等待出发"
 	if cart.get("segment_done", false):
-		return "本站完成" if battle.phase != "battle" else "本站完成 · 清理来敌"
+		return "本站完成" if battle.phase != "battle" else "本站完成 · 清理来客"
 	if int(cart.get("wait_left", -1)) >= 0 and battle.phase == "battle":
 		var stops: Array = battle.mechanics.escort.stops
 		var last := int(cart.stop_index) == stops.size() - 1
@@ -221,23 +226,23 @@ static func recent_mechanic(battle: Dictionary, kind: String, ticks: int) -> boo
 static func objective_text(model: RefCounted, level: Dictionary, shipped: Dictionary = {}) -> String:
 	var config: Dictionary = level.get("mechanics", {})
 	var objective: String = {
-		"survive": "赶走全部来敌，守住仓库。",
-		"escort": "守住仓库，保护有 6 点生命的运菜车，直到最后一波清场。车毁或仓库失守立即战败。",
+		"survive": "赶走全部来客，守住仓库。",
+		"escort": "守住仓库，保护有 6 点耐久的运菜车，直到最后一波清场。车毁或仓库失守立即战败。",
 		"harvest": "守住仓库并收获至少 2 株成熟作物。",
-		"dual": "两只粮筐各有 6 点生命。奇数号路线通往上筐，偶数号路线通往下筐。任一粮筐失守立即战败。",
+		"dual": "两只粮筐各有 6 点耐久。奇数号路线通往上筐，偶数号路线通往下筐。任一粮筐失守立即战败。",
 	}.get(level.goal, "")
 	if config.has("escort"):
 		var stations: PackedStringArray = []
 		for stop in config.escort.stops:
 			stations.append("%s（%.1f 秒）" % [stop.name, stop.wait_ticks / 20.0])
-		objective = "护送 %d 号道路的运菜车完成沿途站点与终点卸货，消灭余敌并守住仓库。车辆有 %d 点生命，归零立即战败。\n%s" % [
+		objective = "护送 %d 号道路的运菜车完成沿途站点与终点卸货，清空剩余来客并守住仓库。车辆有 %d 点耐久，归零立即战败。\n%s" % [
 			config.escort.lane + 1, config.escort.hp, " → ".join(stations)]
 	elif config.has("orders"):
-		objective = "守住仓库并交齐订单。成熟时可选择收粮或交货，交货消耗作物且不增加筹备粮。末波后仍可交付成熟作物，凑不齐订单即战败。\n" + cargo_counts(model, config.orders, shipped)
+		objective = "守住仓库并交齐订单。作物成熟后可收粮或交货（交货消耗作物，不加筹备粮）；末波清场后仍可补交成熟作物，交不齐即战败。\n" + cargo_counts(model, config.orders, shipped)
 	elif config.has("dual"):
-		objective = "两筐各有 6 点生命，共用筹备粮。奇数号路线通往%s，偶数号路线通往%s。任一粮筐失守立即战败。" % config.dual.names
+		objective = "两筐各有 6 点耐久，共用筹备粮。奇数号路线通往%s，偶数号路线通往%s。任一粮筐失守立即战败。" % config.dual.names
 	elif config.has("boss"):
-		objective = "击败首领、消灭余敌并守住仓库。首领突破防线或仓库生命归零时立即战败。"
+		objective = "赶跑首领、清空剩余来客并守住仓库。首领突破防线或仓库耐久归零时立即战败。"
 	return objective
 
 static func boss_block_note(mode: String, skill: String = "") -> String:
@@ -261,7 +266,7 @@ static func boss_briefing(level: Dictionary, block_mode: String = "") -> Diction
 		description = description.replace("，近身攻击也会增强。", "。")
 	var note := boss_block_note(block_mode, boss.get("skill",""))
 	if block_mode == "breakthrough" and level.id == "G100":
-		note = "只有撞到有空位的大嘴才计次。沿途只撞一名，后段可补防。"
+		note = "只有撞到仍有阻挡空位的大嘴才会计次；每次冲锋只撞一名，后段可及时补防。"
 	return {"name": boss.get("name", "区域首领"), "detail": entry + "生命降至 %d%% 进入第二阶段。\n" % boss.threshold + description + ("\n" + note if not note.is_empty() else "")}
 
 static func dual_pressure(config: Dictionary) -> String:
@@ -327,7 +332,7 @@ static func add_deployment_briefing(menu: RefCounted, body: VBoxContainer, model
 	var scouting := HBoxContainer.new()
 	scouting.add_theme_constant_override("separation", 12)
 	body.add_child(scouting)
-	menu.info_card(scouting, "来敌威胁", describe_threats(model, level), null, Color("fff9eb"), 9)
+	menu.info_card(scouting, "来客威胁", describe_threats(model, level), null, Color("fff9eb"), 9)
 	if not rules.is_empty():
 		var rule_text: PackedStringArray = []
 		for rule in rules:
@@ -345,7 +350,7 @@ static func add_briefing(menu: RefCounted, body: VBoxContainer, model: RefCounte
 	var objective := objective_text(model, level, shipped)
 	var briefing := Mechanics.player_briefing(config.get("briefing", ""))
 	menu.info_card(body, "主要目标", objective + ("\n" + briefing if not briefing.is_empty() else ""), null, Color("edf2d8"))
-	menu.info_card(body, "来敌威胁", describe_threats(model, level))
+	menu.info_card(body, "来客威胁", describe_threats(model, level))
 	if config.has("dual"):
 		menu.info_card(body, "双筐逐波压力", dual_pressure(config))
 	for rule in config.get("rules", []):
@@ -382,7 +387,7 @@ static func describe_threats(model: RefCounted, level: Dictionary) -> String:
 		names.append("%s ×%d" % [definition.get("name", id), enemy_types[id]])
 	var result := "、".join(names) if not names.is_empty() else "首领及其支援"
 	if hunters > 0:
-		result += "\n追车敌人 ×%d，沿路阻挡可切断追击。" % hunters
+		result += "\n追车来客 ×%d，沿路阻挡即可阻止追击。" % hunters
 	if not ambushes.is_empty():
 		result += "\n伏击 · " + "；".join(ambushes)
 	return result

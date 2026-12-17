@@ -91,7 +91,7 @@ func run() -> void:
 		facility_failure = {"shortfall":cost, "message":app.toast.text, "visible":app.toast.is_visible_in_tree()}
 		check(app.modal_open and deploy.is_visible_in_tree() and campaign_battle.facilities.is_empty()
 			and campaign_battle.food == 0 and cost > 0 and app.toast.is_visible_in_tree()
-			and app.toast.has_meta("battle_failure") and app.toast.text == "粮食不足，还需%d粮" % cost,
+			and app.toast.has_meta("battle_failure") and app.toast.text == "筹备粮不足，还需 %d 粮" % cost,
 			"unaffordable facility keeps the same panel open and explains the exact shortfall")
 		await capture("campaign098_facility_shortfall",root)
 		campaign_battle.food=food

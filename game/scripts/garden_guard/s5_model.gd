@@ -7,6 +7,7 @@ const S5Combat=preload("res://scripts/garden_guard/s5_combat_v2.gd")
 const TYPING_TONES := ["off", "keyboard", "paw", "bubble", "feather"]
 const TYPING_DESK_THEMES := ["wood", "cloud", "sport"]
 const TYPING_FEEDBACK_LEVELS := ["simple", "standard", "rich"]
+const CampaignSkills=preload("res://scripts/garden_guard/s5_campaign_skills.gd")
 const ACTIVE_SKILL_FOOD_COST=2
 const ACTIVE_SKILLS={
 	"whistle_focus":{"damage":24,"penetration":60,"seconds":6},
@@ -74,6 +75,7 @@ func _init() -> void:
 	s5=normalize(JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_rules.json")))
 	for actor in Balance.GUARDIAN_DISPLAY_NAMES:
 		lookup(data.guardians,actor).name=Balance.GUARDIAN_DISPLAY_NAMES[actor]
+	s5.tools.append_array(CampaignSkills.EXTRA.duplicate(true))
 	apply_feedback_balance()
 	campaign=Campaign.new();campaign.install(self)
 	rules.wishes+=s5.wishes_added;rules.forms+=s5.forms_added
@@ -84,7 +86,9 @@ func apply_feedback_balance() -> void:
 	bigmouth.damage=3
 	bigmouth.interval_ticks=32
 	bigmouth.role="近战迎击"
-	lookup(s5.tools,"whistle_focus").name="哨声突击"
+	lookup(s5.tools,"whistle_focus").name="哨声集火"
+	lookup(s5.tools,"radish_aid").name="萝卜急救"
+	lookup(data.facilities,"root_trap").name="藤根陷阱"
 
 func fresh() -> Dictionary:
 	var s = super.fresh()
@@ -271,6 +275,8 @@ func grant_s5() -> void:
 	grant_s3()
 	if not state.profile.has("coins"):grant_points()
 	for t in s5.tools:
+		if CampaignSkills.open_now(state.profile.cleared,state.profile.tree,t.id) and not t.id in state.profile.tools:
+			state.profile.tools.append(t.id)
 		if t.id in ["bean_bomb","grass_hedge"]:continue
 		if (t.unlock_after==null or t.unlock_after in state.profile.cleared) and not t.id in state.profile.tools:state.profile.tools.append(t.id)
 func report_economy_rejection(reason: String) -> void:
@@ -376,7 +382,7 @@ func placement_error(actor: String, pad: int, moving_id: int = -1) -> String:
 		return "部署位置已占用"
 	if error.begins_with("筹备粮不足") or (error.is_empty() and not fallen.is_empty()):
 		var shortfall: int = definition(actor).cost - state.battle.food
-		return "粮食不足，还需%d粮" % shortfall if shortfall > 0 else ""
+		return "筹备粮不足，还需 %d 粮" % shortfall if shortfall > 0 else ""
 	return error
 
 func guard_capacity_error() -> String:
@@ -424,14 +430,14 @@ func buy_growth(id: String, target: int) -> bool:
 	last_error = offer.get("reason", "未知成长项目")
 	if offer.is_empty() or not offer.ready or target != offer.rank + 1:
 		if last_error.is_empty():
-			last_error = "请按顺序购买当前等级"
+			last_error = "请按顺序逐级升级"
 		report_economy_rejection("purchase_blocked")
 		return false
 	var item: Dictionary = Growth.items()[id]
 	var source: String = {"talents": "talent", "partners": "specialization", "garden": "garden_building"}[item.kind]
 	var before := state.duplicate(true)
 	if not Wallet.spend(p, offer.price, source, "%s/%s/%d" % [source, id, target]).ok:
-		last_error = "这一级已经结算"
+		last_error = "这一级已经升级过了"
 		return false
 	if item.kind == "talents" and target == 1:
 		grant_tree_node(id)
@@ -548,6 +554,8 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	# Preserve manual selections for new-profile slots, and explicit edits when restarting a level.
 	if retry and previous.get("ruleset")=="S5" and previous.get("level")==level_id:
 		b.tools=previous.tools.duplicate()
+	elif custom and previous.get("skill_revision",0)==CampaignSkills.REVISION:
+		b.tools=previous.tools.duplicate()
 	elif custom and "guide1.skill.manual" in state.settings.get("s5_tutorials",[]):
 		b.tools=previous.get("tools",["",""]).duplicate() if previous.get("ruleset")=="S5" else ["",""]
 	if custom and (not retry or previous.has("campaign_systems")):
@@ -583,6 +591,13 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 		b.team_cap=b.campaign_snapshot.level.team_cap
 	Balance.install(self,previous,retry)
 	if custom and is_balance_v2():
+		b.skill_revision=CampaignSkills.REVISION
+		b.skill_straw={}
+		var migrated: Array=b.get("campaign_systems",{}).get("locked_tools",[])
+		var grandfathered_tools: Array=state.profile.get("campaign_legacy_systems",{}).get("tools",[])
+		b.skill_locks=CampaignSkills.ORDER.filter(func(id):
+			return not CampaignSkills.open_now(state.profile.cleared,b.tree,id,grandfathered_tools) or id in migrated)
+		grant_s5()
 		b.tactics_revision = int(previous.get("tactics_revision", 0)) if retry and previous.get("level") == level_id else 1
 		if b.tactics_revision == 1:
 			b.report.facility_events = []
@@ -731,7 +746,22 @@ func persistent_facilities() -> bool:
 func facility_targets(id: String) -> int:
 	return 4 if persistent_facilities() else int(lookup(data.facilities, id).get("max_targets", 8))
 
+func new_skill_kit() -> bool:
+	return state.battle.get("skill_revision",0)==CampaignSkills.REVISION
+
+func skill_specs() -> Array:
+	if not new_skill_kit():return s5.tools.filter(func(t):return not t.id in ["quiet_whistle","store_bolt"])
+	return CampaignSkills.ORDER.map(func(id):return tool_spec(id))
+
+func tool_spec(id: String) -> Dictionary:
+	var spec: Dictionary=lookup(s5.tools,id).duplicate()
+	if new_skill_kit() and CampaignSkills.CARDS.has(id):
+		spec.merge(CampaignSkills.CARDS[id],true)
+	return spec
+
 func tool_open(id: String) -> bool:
+	if new_skill_kit():return CampaignSkills.CARDS.has(id) and id not in state.battle.get("skill_locks",[])
+	if id in ["quiet_whistle","store_bolt"]:return false
 	return id not in state.battle.get("campaign_systems", {}).get("locked_tools", [])
 
 func equip_facility(slot: int,id: String) -> bool:
@@ -762,7 +792,7 @@ func equip_facility(slot: int,id: String) -> bool:
 		if persistent_facilities() and f.installed_wave != b.wave:
 			continue
 		f.paid=maxi(1,facility_cost(f.facility_id)-(1 if discount else 0));discount=false;total-=f.paid
-	if total<0:last_error="粮食不足，还需%d粮" % -total;return false
+	if total<0:last_error="筹备粮不足，还需 %d 粮" % -total;return false
 	b.food=total;b.facilities=proposed;last_error="";return true
 func facility_cost(id: String) -> int:
 	var cost: int = lookup(data.facilities,id).cost
@@ -822,7 +852,11 @@ func guardian_stats(g: Dictionary) -> Dictionary:
 	if is_s5() and "highground" in level().enabled_terrain and g.pad==state.battle.route.highground_pad and g.actor in ["longneck","mushroom","deepseek","claude"]:d.radius+=32
 	return d
 func effective_interval(g: Dictionary) -> int:
-	if is_balance_v2():return Balance.interval(self,g)
+	if is_balance_v2():
+		var interval: int=Balance.interval(self,g)
+		if g.get("drum_until",0)>state.battle.tick and g.get("buff_until",0)<=state.battle.tick:
+			return maxi(1,roundi(interval*.78))
+		return interval
 	if not is_s5():return super.effective_interval(g)
 	var base=float(definition(g.actor).get("interval_ticks",1));var multiplier=1.0
 	if g.actor=="deepseek" and "tide_speed" in state.battle.get("tree",[]):base-=2
@@ -836,7 +870,7 @@ func apply_preset(slot: int, fill: bool = false) -> bool:
 	if state.battle.has("campaign_recruits") and slot >= 0 and slot < state.profile.presets.size():
 		for unit in state.profile.presets[slot].get("units", []):
 			if not can_recruit(unit.actor):
-				last_error = "布阵草案包含尚未开放主线招募的守卫"
+				last_error = "布阵预设包含尚未开放主线招募的守卫"
 				return false
 	return super.apply_preset(slot, fill)
 
@@ -930,12 +964,12 @@ func battle_crop_open(id: String) -> bool:
 
 func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String:
 	if not is_s5():
-		if Garden.NEW_CROPS.has(crop_id):return "新作物可在后续塔防主线种植"
+		if Garden.NEW_CROPS.has(crop_id):return "这种作物会在后续主线关卡开放种植"
 		return super.farm(index,clear,crop_id)
 	var b=state.battle
 	if index<0 or index>=b.plots.size():return "田格不存在"
 	var handling=b.phase=="goal";var old_phase=b.phase
-	if handling and not mature(index):return "目标处理只允许收获成熟作物"
+	if handling and not mature(index):return "当前阶段只能收获已成熟的作物"
 	if handling:b.phase="prep"
 	var ripe = mature(index)
 	if b.plots[index] == -1 and not clear and not battle_crop_open(crop_id):
@@ -963,7 +997,7 @@ func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String
 			b.leafy_bonus_remainder = (int(b.get("leafy_bonus_remainder", 0)) + recurring_harvest_bonus()) % 2
 			result = "+%d 筹备粮" % expected
 			if b.leafy_bonus_remainder == 1:
-				result += " · 已保留半点额外收益"
+				result += " · 已攒下 0.5 粮额外收益"
 		if b.harvest_count==1 and "harvest_shield" in tree:
 			for guard in b.guardians:
 				if guard.hp>0:add_shield(guard,2)
@@ -985,12 +1019,12 @@ func order_remaining(crop_id: String) -> int:
 func crop_maturity_error(index: int) -> String:
 	var b: Dictionary = state.battle
 	var remaining: int = crop(b.plot_crops[index]).main_waves - b.plots[index]
-	return "作物未成熟，还需%d回合" % remaining
+	return "作物未成熟，还需 %d 波" % remaining
 
 func ship_order_error(index: int) -> String:
 	var b: Dictionary = state.battle
 	if index < 0 or index >= b.plots.size() or b.plots[index] < 0 or order_remaining(b.plot_crops[index]) == 0:
-		return "当前作物不属于未完成订单"
+		return "当前订单不需要这种作物"
 	if not mature(index):
 		return crop_maturity_error(index)
 	return "" if b.phase in ["prep", "reward", "goal"] else "本波结束后可以交货"
@@ -1043,7 +1077,7 @@ func tool_preview(id: String, p: Vector2, target_id: int = -1) -> Array:
 	return targets.slice(0,ACTIVE_SKILLS[id].max_targets)
 func quick_tool_target(id: String, cursor: Vector2) -> Dictionary:
 	var b=state.battle
-	var tool=lookup(s5.tools,id)
+	var tool=tool_spec(id)
 	if tool.is_empty() or b.phase!="battle" or b.commands_left<=0:return {}
 	var ally=id=="radish_aid"
 	var best: Dictionary={}
@@ -1059,7 +1093,9 @@ func quick_tool_target(id: String, cursor: Vector2) -> Dictionary:
 		var priority=float(entity.hp)/stats(entity.actor).hp if ally else 1.0-entity.distance/path_length(entity.lane)
 		var score=distance if distance<=55 else 100.0+priority
 		if score<best_score:
-			best={"point":point,"id":entity.id};best_score=score
+			best={"point":point,"id":entity.id,"lane":entity.get("lane",0),"route_at":entity.get("distance",0.0)};best_score=score
+	if new_skill_kit() and id=="whistle_focus" and not best.is_empty():
+		return {"point":enemy_position({"lane":best.lane,"distance":maxf(0.0,best.route_at-5.0)}),"id":-1}
 	if best.is_empty() or tool.target in ["enemy","guardian"]:return best
 	if cursor.is_finite():
 		var aim=road_nearest(cursor) if tool.target=="road" else cursor
@@ -1083,19 +1119,20 @@ func aid_heal() -> int:
 	return ACTIVE_SKILLS.radish_aid.heal + (10 if state.battle.get("form","") == "route_aid" else 0) + growth_bonus("aid_heal")
 
 func tool_radius(id: String) -> float:
-	var radius: float=ACTIVE_SKILLS.get(id,{}).get("radius",32)
+	var radius: float=tool_spec(id).get("radius",0) if new_skill_kit() else ACTIVE_SKILLS.get(id,{}).get("radius",32)
 	return radius+12 if id=="bean_bomb" and "bomb_reach" in state.battle.get("tree",[]) else radius
 
 func tool_effect(id: String) -> String:
+	if new_skill_kit():return tool_spec(id).get("hint","")
 	var spec: Dictionary=ACTIVE_SKILLS.get(id,{})
 	match id:
 		"whistle_focus":
-			var armor="，穿透%d个百分点物抗" % spec.penetration if is_balance_v2() else "（受护甲影响）"
-			return "单体%d物理伤害%s；集火%d秒，仍受射程限制。" % [whistle_damage(),armor,whistle_seconds()]
-		"radish_aid":return "为一名受伤守卫回复%d生命。" % aid_heal()
-		"bean_bomb":return "半径%d内最近%d名地上敌人各受%d物理伤害。" % [tool_radius(id),spec.max_targets,bomb_damage()]
+			var armor="，穿透 %d%% 物抗" % spec.penetration if is_balance_v2() else "（受护甲影响）"
+			return "对单体造成 %d 点物理伤害%s，并集火 %d 秒（仅限射程内守卫）。" % [whistle_damage(),armor,whistle_seconds()]
+		"radish_aid":return "为一名受伤守卫回复 %d 点生命。" % aid_heal()
+		"bean_bomb":return "对半径 %d 内最近 %d 名地面来客各造成 %d 点物理伤害。" % [tool_radius(id),spec.max_targets,bomb_damage()]
 		"radish_decoy","grass_hedge":
-			return "半径%d内最多%d名未被阻挡的地上敌人停留%d秒。精英持续时间减半。" % [tool_radius(id),spec.max_targets,roundi(spec.duration_ticks*STEP)]
+			return "令半径 %d 内最多 %d 名未被阻挡的地面来客停留 %d 秒（精英减半）。" % [tool_radius(id),spec.max_targets,roundi(spec.duration_ticks*STEP)]
 	return ""
 
 func record_tool_cast(id: String, targets: Array) -> void:
@@ -1117,12 +1154,27 @@ func apply_tool_aid(target: Dictionary) -> void:
 func tool_control_ticks(id: String,target: Dictionary) -> int:
 	return ACTIVE_SKILLS[id].duration_ticks/(2 if target.get("elite",false) else 1)
 
+# Presentation metadata only; used by both combat rule revisions after a successful cast.
+func publish_skill_feedback(id: String, impact: Vector2, targets: Array, previous_hp: Array) -> void:
+	var affected: Array[Dictionary] = []
+	for i in targets.size():
+		var target: Dictionary = targets[i]
+		var p: Vector2 = pad_position(target.pad) if id == "radish_aid" else enemy_position(target)
+		var change: int = target.hp - previous_hp[i]
+		var controlled := 0
+		if id in ["radish_decoy", "grass_hedge"]:
+			controlled = maxi(0, int(target.control_until) - int(state.battle.tick))
+		affected.append({"id": target.id, "point": [p.x, p.y], "hp_change": change, "control_ticks": controlled})
+	events.append({"kind":"s5_tool", "tool":id, "position":[impact.x, impact.y],
+		"hp_change":affected[0].hp_change if id in ["whistle_focus","radish_aid"] else 0,
+		"fx_radius":tool_radius(id), "fx_targets":affected})
+
 func use_tool(id: String, p: Vector2, target_id: int = -1) -> bool:
 	if is_balance_v2():return combat.use_tool(id,p,target_id)
 	var targets=tool_preview(id,p,target_id)
 	if targets.is_empty():return false
 	var b=state.battle
-	var before: int=targets[0].hp
+	var before: Array = targets.map(func(target): return target.hp)
 	record_tool_cast(id,targets)
 	var impact=p
 	for target in targets:
@@ -1141,8 +1193,7 @@ func use_tool(id: String, p: Vector2, target_id: int = -1) -> bool:
 					impact=enemy_position(target)
 					if target.hp>0:pose(target,"hurt",5)
 			_:target.control_until=b.tick+tool_control_ticks(id,target)
-	var change: int=targets[0].hp-before if id in ["whistle_focus","radish_aid"] else 0
-	events.append({"kind":"s5_tool","tool":id,"position":[impact.x,impact.y],"hp_change":change})
+	publish_skill_feedback(id, impact, targets, before)
 	return true
 func command(id: String, target_id: int) -> bool:
 	if not is_s5():return super.command(id,target_id)
@@ -1220,6 +1271,10 @@ func finish_wave() -> void:
 	if mechanics.has("escort") and (not b.goal.cart.segment_done or b.goal.cart.hp <= 0):
 		return
 	var wounds={}
+	if new_skill_kit():
+		b.skill_straw={}
+		for g in b.guardians:
+			for flag in ["soup_at","soup_left","drum_until"]:g.erase(flag)
 	if is_balance_v2():
 		for g in b.guardians:wounds[g.id]=g.hp
 		wave_end_survivors = b.guardians.filter(func(g): return g.hp > 0)
@@ -1301,7 +1356,7 @@ func growth_already_available(id: String, battle: Dictionary) -> bool:
 			return legacy.get("third_plot", false) or systems.get("third_plot", false)
 		"tool", "crop":
 			var key := "tools" if id.begins_with("tool/") else "crops"
-			var locked: Variant = systems.get("locked_" + key)
+			var locked: Variant = battle.get("skill_locks",systems.get("locked_tools")) if key=="tools" else systems.get("locked_crops")
 			return target in legacy.get(key, []) or (locked is Array and target not in locked)
 	return false
 

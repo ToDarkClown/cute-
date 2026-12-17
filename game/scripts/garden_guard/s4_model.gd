@@ -269,7 +269,7 @@ func finish_wave() -> void:
 	for g in b.guardians:g.hp=stats(g.actor).hp;g.shield=0;g.cooldown=0;g.target=-1;g.pose="idle";g.buff_until=0;g.buff_multiplier=1.0
 	b.repair_used=false;b.wave+=1
 	var leaks=b.report.leaks.filter(func(e):return e.wave==b.wave-1)
-	b.feedback="这一波无人漏菜 · 可调整后排覆盖" if leaks.is_empty() else "%d位来客抵达仓库；可尝试后段拦截或范围守卫" % leaks.size()
+	b.feedback="这一波无人漏防 · 可趁准备期调整后排站位" if leaks.is_empty() else "%d 位来客抵达仓库，可尝试后段拦截或范围守卫" % leaks.size()
 	b.report.waves.append({"wave":b.wave,"leaks":leaks.size(),"hp":b.hp,"food":b.food,"feedback":b.feedback})
 	b.after_rewards="victory" if b.wave==level().waves.size() else "prep"
 	if b.wave==1:offer(b.id+"_form","form")
@@ -316,12 +316,12 @@ func apply_preset(slot: int, fill: bool = false) -> bool:
 	var b=state.battle
 	if not is_s4() or b.phase!="prep" or slot<0 or slot>2:return false
 	var p=state.profile.presets[slot]
-	if p.is_empty():last_error="这份草案还没有保存";return false
-	if p.map_id!=b.map:last_error="草案场地不符";return false
+	if p.is_empty():last_error="这份预设还没有保存";return false
+	if p.map_id!=b.map:last_error="预设场地不符";return false
 	var pads=[]
-	if p.units.size()>team_cap():last_error="草案人数超上限";return false
+	if p.units.size()>team_cap():last_error="预设人数超上限";return false
 	for u in p.units:
-		if not u.actor in state.profile.unlocked or u.pad<0 or u.pad>=map_data().pads.size() or u.pad in pads:last_error="草案有锁定伙伴、重复或无效守位";return false
+		if not u.actor in state.profile.unlocked or u.pad<0 or u.pad>=map_data().pads.size() or u.pad in pads:last_error="预设含未解锁伙伴、重复或无效守位";return false
 		pads.append(u.pad)
 	if not fill:
 		var ids=[]
@@ -336,7 +336,7 @@ func apply_preset(slot: int, fill: bool = false) -> bool:
 		if not exists and not place(u.actor,u.pad):b.ghosts.append(u.duplicate())
 	for i in range(mini(b.plots.size(),p.crops.size())):
 		if b.plots[i]==-1 and p.crops[i] in state.profile.crops:farm(i,false,p.crops[i])
-	last_error="已按实价布阵" if b.ghosts.is_empty() else "缺粮：%d位保留为草案，攒粮后点补齐" % b.ghosts.size();return true
+	last_error="已按预设完成布阵" if b.ghosts.is_empty() else "缺粮：%d 位保留为预设，攒粮后点补齐" % b.ghosts.size();return true
 
 func fill_ghosts() -> bool:
 	var b=state.battle
@@ -344,7 +344,7 @@ func fill_ghosts() -> bool:
 	var remaining=[]
 	for unit in b.ghosts:
 		if not place(unit.actor,unit.pad):remaining.append(unit)
-	b.ghosts=remaining;last_error="草案已补齐" if remaining.is_empty() else "粮不足，剩余%d位草案" % remaining.size();return true
+	b.ghosts=remaining;last_error="预设已补齐" if remaining.is_empty() else "筹备粮不足，剩余 %d 位待补齐" % remaining.size();return true
 
 func camp_farm(crop_id: String = "daikon") -> String:return camp_goals.farm(crop_id)
 func water() -> bool:return camp_goals.water()

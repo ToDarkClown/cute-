@@ -5,7 +5,7 @@ const Balance = preload("res://scripts/garden_guard/s5_balance.gd")
 const Card = preload("res://scripts/card_pack/card_data.gd")
 const Payload = preload("res://scripts/card_pack/pack_payload.gd")
 
-const NAME = "萝卜卡包"
+const NAME = "撕卡包"
 const Random = preload("res://scripts/garden_guard/s5_slot_rules.gd")
 const COUNT_LIMIT := 1_000_000_000
 static var PACKS: Dictionary = Economy.config().packs

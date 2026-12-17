@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "project": "守住萝卜田与桌边团子兔",
   "release_target": "Steam Windows 商业发行，闭源",
   "policy": {
@@ -13,6 +13,39 @@
     "require_pck_license_when_declared": true
   },
   "components": [
+    {
+      "id": "anormal-vfx-pix-offline",
+      "name": "Anormal VFX Pix — 离线烘焙工具",
+      "category": "C",
+      "author": "anormalmath",
+      "copyright": "Copyright (c) 2026 anormalmath (SDK). Project artwork by Garden Guard.",
+      "source": "https://github.com/AlanUncommon/anormal-vfx-pix",
+      "version": "d71b5d9f7bd45d1310a561733ef44380be76de66",
+      "license": "MIT (offline SDK); original timeline design, curves, palettes and effect frame output.",
+      "license_file": "licenses/Anormal-VFX-Pix-MIT.txt",
+      "pck_path": null,
+      "scope": "Local Anormal VFX Pix offline SDK (renderClip, registry, math, PNG encoder) renders 10 hue-harmonized B-tier cel-shaded active skill animation sheets (176 frames @ 256x256, 24fps) with original bodies, curves, palettes and erosion; build_skill_contact_atlas.py applies cel ink polish and renders the original 128x128 scarecrow figurine. No SDK, editor, demo art, ready-made template or third-party audio is shipped.",
+      "local_files": [
+        "tools/bake_active_skill_fx.mjs",
+        "tools/build_skill_contact_atlas.py",
+        "tools/policy_garden_guard_active_skill_fx.json",
+        "game/assets/garden_guard/active_skill_fx/cart_charge_b.png",
+        "game/assets/garden_guard/active_skill_fx/cart_impact_b.png",
+        "game/assets/garden_guard/active_skill_fx/soup_heal_b.png",
+        "game/assets/garden_guard/active_skill_fx/rake_gale_b.png",
+        "game/assets/garden_guard/active_skill_fx/straw_drop_b.png",
+        "game/assets/garden_guard/active_skill_fx/straw_hit_b.png",
+        "game/assets/garden_guard/active_skill_fx/drum_aura_b.png",
+        "game/assets/garden_guard/active_skill_fx/drum_volley_b.png",
+        "game/assets/garden_guard/active_skill_fx/quiet_snap_b.png",
+        "game/assets/garden_guard/active_skill_fx/repair_mend_b.png"
+      ],
+      "code_markers": [],
+      "obligations": [
+        "Retain source and full upstream MIT text with tooling provenance. Do not treat upstream reference palettes, audio, demo assets or gallery samples as shipped content."
+      ],
+      "status": "cleared"
+    },
     {
       "id": "kokoro-fruit-voice-output",
       "name": "Kokoro — generated fruit cabinet speech",

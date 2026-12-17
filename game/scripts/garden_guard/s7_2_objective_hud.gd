@@ -47,12 +47,12 @@ func refresh() -> void:
 	status = MechanicsUI.escort_status(battle)
 	detail = MechanicsUI.escort_destination(battle) if config.has("escort") else "目标 · 保护运菜车直至清场"
 	if safe and not config.has("escort"):
-		detail = "目标 · 清理剩余来敌" if battle.phase == "battle" else "已抵达 · 仓库"
+		detail = "目标 · 清理剩余来客" if battle.phase == "battle" else "已抵达 · 仓库"
 	var ambush: Dictionary = {} if safe else MechanicsUI.escort_ambushes(model, battle)
 	urgent = ambush.get("urgent", false)
 	warning = str(ambush.get("text", ""))
 	if not safe and current > 0 and current * 3 <= maximum:
-		warning = "生命危急" if warning.is_empty() else "生命危急 · " + warning
+		warning = "耐久危急" if warning.is_empty() else "耐久危急 · " + warning
 	tone = GREEN
 	if not safe and current * 2 <= maximum:
 		tone = DANGER if current * 3 <= maximum else Color("985719")

@@ -17,9 +17,9 @@ const PAGES := [
 	{"id": "storage", "label": "仓库与料理", "icon": "bowl"},
 	{"id": "companions", "label": "伙伴与访客", "icon": "paw"},
 	{"id": "wishes", "label": "心愿与收藏", "icon": "heart"},
-	{"id": "shop", "label": "萝卜小铺", "icon": "shop"},
+	{"id": "shop", "label": "装扮商城", "icon": "shop"},
 	{"id": "codex", "label": "图鉴与成就", "icon": "trophy"},
-	{"id": "settings", "label": "系统设置", "icon": "settings"},
+	{"id": "settings", "label": "设置", "icon": "settings"},
 ]
 
 var app: Node
@@ -281,7 +281,7 @@ func build_footer() -> Control:
 	footer.name = "ManageFooter"
 	footer.custom_minimum_size.y = 42
 	footer.add_theme_constant_override("separation", 8)
-	for entry in [["塔防主线", "color/sword", func() -> void: app.switch_mode("main")],
+	for entry in [["主战场", "color/sword", func() -> void: app.switch_mode("main")],
 			["游乐园", "color/gamepad", func() -> void: app.close_manage_center(); app.s4_menu.play_menu()],
 			["桌宠模式", "color/paw", func() -> void: app.switch_mode("pet")],
 			["打字模式", "color/keyboard", func() -> void: app.switch_mode("typing")]]:

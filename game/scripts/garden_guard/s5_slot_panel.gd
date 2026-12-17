@@ -317,7 +317,7 @@ static func _draw_idle(view) -> void:
 		center + Vector2(0, -13), center + Vector2(12, 0), center + Vector2(0, 13), center + Vector2(-12, 0)]),
 		Color(Cabinet.BRASS, .16))
 	line(view, "等待下注", 224, 19, Color("fff0ce"))
-	line(view, "押选底部角色 · 每注 100 起", 247, 11, Color("ffd9a8"))
+	line(view, "选择下方角色下注 · 每注 100 起", 247, 11, Color("ffd9a8"))
 
 static func _draw_spinning(view, invested: int) -> void:
 	line(view, "正在跑灯", 220, 18, Color("fff0ce"))

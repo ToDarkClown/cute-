@@ -187,7 +187,7 @@ func _preview(index: int) -> void:
 	if cabinet.preview_award(id):
 		close()
 	else:
-		cabinet.app.notify("现在不能预览演出，请等本轮结束")
+		cabinet.app.notify("本轮跑灯还没结束，请稍后再预览")
 
 # ---------------------------------------------------------------- 绘制
 
@@ -236,7 +236,7 @@ func _draw_header() -> void:
 		if int(entry.trigger_count) > 0:
 			discovered += 1
 	draw_string(cabinet.app.ui_theme.default_font, Vector2(PAGE.position.x + 26, 88),
-		"已收录 %d / 22  ·  S1–S5" % discovered, HORIZONTAL_ALIGNMENT_LEFT, 190, 10, Color("6b533a"))
+		"已收录 %d / 22  ·  ★–★★★★★" % discovered, HORIZONTAL_ALIGNMENT_LEFT, 240, 10, Color("6b533a"))
 	# 关闭：一枚黄铜角标，不是网页右上角的叉。
 	Cabinet.box(self, CLOSE_RECT, Color("e9d8b6") if hover_close else Color("f3e6c9"),
 		Color("a8875a"), 6, 1)
@@ -246,7 +246,7 @@ func _draw_header() -> void:
 		Color("4a3626"), 2.0, true)
 
 func _draw_tabs() -> void:
-	var labels := ["全部", "S1", "S2", "S3", "S4", "S5"]
+	var labels := ["全部", "★", "★★", "★★★", "★★★★", "★★★★★"]
 	for index in range(labels.size()):
 		var rect := Rect2(TAB_ORIGIN + Vector2(index * TAB_STEP, 0), TAB_SIZE)
 		var active := tab == index
@@ -265,7 +265,7 @@ func _draw_tabs() -> void:
 func _draw_rows() -> void:
 	if rows.is_empty():
 		draw_string(cabinet.app.ui_theme.default_font, Vector2(LIST.position.x, LIST.position.y + 60),
-			"这一级还没有可收录的奖项", HORIZONTAL_ALIGNMENT_CENTER, LIST.size.x, 14, Color("6b533a"))
+			"这个档位暂时没有奖项", HORIZONTAL_ALIGNMENT_CENTER, LIST.size.x, 14, Color("6b533a"))
 		return
 	# 列表裁切：超出窗口的条目直接跳过，不创建节点。
 	for index in range(rows.size()):
@@ -295,10 +295,12 @@ func _draw_row(index: int, rect: Rect2) -> void:
 	# 等级徽章：跟着名称的长度走，短名字不会拖出一大段空白。
 	var name_width: float = cabinet.app.ui_theme.default_font.get_string_size(str(entry.name),
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 15 + cabinet.font_size_bonus).x
-	var badge := Rect2(rect.position.x + 44 + minf(name_width, 150.0), rect.position.y + 8, 28, 16)
+	var star_text := "★".repeat(clampi(level, 1, 5))
+	var badge_w := maxf(28.0, cabinet.app.ui_theme.default_font.get_string_size(star_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x + 10.0)
+	var badge := Rect2(rect.position.x + 44 + minf(name_width, 150.0), rect.position.y + 8, badge_w, 16)
 	Cabinet.box(self, badge, Color(tone, .18), Color(tone, .55), 4, 1)
 	draw_string(cabinet.app.ui_theme.default_font, Vector2(badge.position.x, badge.position.y + 12),
-		"S%d" % level, HORIZONTAL_ALIGNMENT_CENTER, badge.size.x, 9, tone.darkened(.35))
+		star_text, HORIZONTAL_ALIGNMENT_CENTER, badge.size.x, 9, tone.darkened(.35))
 	# 规则：两行，宽度固定，不让长句子把行高撑开。
 	draw_multiline_string(cabinet.app.ui_theme.default_font,
 		Vector2(rect.position.x + 40, rect.position.y + 38), str(entry.rule),

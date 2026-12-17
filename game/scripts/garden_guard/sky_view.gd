@@ -115,7 +115,7 @@ func build_controls() -> void:
 				var button := action("SkyStage%d" % number, "", r, choose.bind(number), number == selected)
 				button.disabled = number > checkpoint()
 				button.tooltip_text = title + (" · 航线未解锁" if button.disabled else "")
-				button.accessibility_name = "%d 航关 %s" % [number, title]
+				button.accessibility_name = "第 %d 关 %s" % [number, title]
 				button.draw.connect(draw_route_row.bind(button, Cockpit.new(button, art.font), number, title))
 
 			var previous := action("SkyPreviousPage", "‹", Rect2(48, 453, 46, 34), turn_page.bind(-1))
@@ -149,7 +149,7 @@ func build_controls() -> void:
 				launch.bind(int(active.stage) + int(won), {}), true)
 			again.tooltip_text = "主炮回到 1 档，副武器和脉冲能量清空；成绩与金币保留" if won else "本关从基础装备重新出发"
 			var back := action("SkySelect", "返回选关", Rect2(52, 479, 296, 32), show_selection)
-			back.tooltip_text = "回到航线图，不额外结算"
+			back.tooltip_text = "返回航线图（不重复结算）"
 
 func action(id: String, label: String, rect: Rect2, pressed: Callable, primary := false) -> Button:
 	var button: Button = app.button(controls, label, rect, pressed)
@@ -549,7 +549,7 @@ func flight_context(run: Battle, frozen: bool) -> Dictionary:
 	var can_teach: bool = run.cards != null and app.guide_enabled("sky") and LESSONS.has(lesson_id)
 	if run.pending_skill >= 0 and run.warning > 0:
 		return {"kind":"danger", "text":"首领蓄力 · 避开预警区域", "skip":can_teach and lesson_id == "S05"}
-	if not run.lasers.is_empty(): return {"kind":"danger", "text":"危险射线 · 离开照亮的航道"}
+	if not run.lasers.is_empty(): return {"kind":"danger", "text":"危险激光 · 快避开光束区域"}
 	if run.notice_left > 0 and run.notice.begins_with("机体相撞"):
 		return {"kind":"impact", "text":run.notice}
 	if run.banner_left > 0 and not run.banner.is_empty(): return {"kind":"danger", "text":run.banner}
@@ -672,7 +672,7 @@ func draw_menu(active: Dictionary, config: Dictionary) -> void:
 	art.ship("ship_00", Vector2(200,242), Vector2(82,84), -.09)
 	cockpit.label(title, Rect2(60,285,280,38), 27 if large else 24, Cockpit.INK, centered, true)
 	cockpit.label("上次从这里离开", Rect2(60,324,280,24), 16 if large else 14, Cockpit.QUIET, centered)
-	cockpit.label("恢复后从本航关起点出发", Rect2(60,348,280,22), 15 if large else 13, Cockpit.QUIET, centered)
+	cockpit.label("继续后将从本关起点重新出发", Rect2(60,348,280,22), 15 if large else 13, Cockpit.QUIET, centered)
 
 # One static instrument face per result. No draw callback changes the activity or wallet.
 func build_report(active: Dictionary, won: bool) -> void:
@@ -691,7 +691,7 @@ func build_report(active: Dictionary, won: bool) -> void:
 		route = Battle.Routes.TITLES[stage - 1]
 	if won and major:
 		route = "大型目标已击毁"
-	var note := "下一航关重新拾取武器强化" if won else "重新出发时，武器将恢复初始状态"
+	var note := "进入下一关后需重新拾取武器强化" if won else "重新出发时，武器将恢复初始状态"
 	var run: Battle = app.model.camp_goals.sky_run
 	if run != null and run.cards != null and not run.cards.picks.is_empty() and is_same(active, activity()):
 		var brief := run.cards.report_line(run)
@@ -709,7 +709,7 @@ func build_report(active: Dictionary, won: bool) -> void:
 	report_text(plate, "Coins", "+" + app.model.Economy.format(coins), Rect2(206, 308, 141, 39),
 		27 + shift, Color("83531a"))
 	report_text(plate, "Equipment", note, Rect2(51, 365, 298, 25), 15 + shift, Cockpit.INK)
-	report_text(plate, "GearReset", "本关强化不带入下一航关" if won else "重飞从基础装备开始", Rect2(51,390,298,23),
+	report_text(plate, "GearReset", "本关强化不带入下一关" if won else "重新出发时从基础装备开始", Rect2(51,390,298,23),
 		13 + shift, Cockpit.QUIET)
 
 func report_text(parent: Control, id: String, text: String, bounds: Rect2, px: int, ink: Color,

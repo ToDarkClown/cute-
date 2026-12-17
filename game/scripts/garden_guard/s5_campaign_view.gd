@@ -165,7 +165,7 @@ func show_chapter(index: int, focus_name: String = "") -> void:
 		app.confirm_restart.bind(show_chapter.bind(chapter, "CampaignRestart")))
 	replay.name = "CampaignRestart"
 	replay.tooltip_text = "重新开始当前守护的关卡，操作前会再次确认"
-	var advanced: Button = app.s4_menu.menu_button(actions, "高级出征", func(): app.s4_menu.mission(m.state.battle.level))
+	var advanced: Button = app.s4_menu.menu_button(actions, "挑战重打", func(): app.s4_menu.mission(m.state.battle.level))
 	advanced.name = "CampaignAdvanced"
 	advanced.tooltip_text = "自选条件重打当前关。可带补给换护盾，通关后可选挑战词条。"
 	app.s4_menu.menu_button(actions, "返回战场", app.close_modal)
@@ -321,7 +321,7 @@ func _picture(parent: Control, texture: Texture2D, side: float) -> TextureRect:
 func _promises(body: VBoxContainer, nodes: Array) -> void:
 	if nodes.is_empty():
 		if app.model.campaign.ordered_ids.all(func(id):return id in app.model.state.profile.cleared):
-			_caption(body, "主线全部守完 · 可在下方选择已过的关卡重玩", 16, Color("426c3c"), true)
+			_caption(body, "主线已全部通关 · 可在下方任选关卡重玩", 16, Color("426c3c"), true)
 		return
 	var strip := HBoxContainer.new()
 	strip.name = "CampaignGoals"
@@ -469,7 +469,7 @@ func _item_detail(body: VBoxContainer, item: Dictionary, gate: String) -> void:
 		if app.s4_menu.can_open_growth_garden():
 			_small_action(row, "前往小院", app.s4_menu.open_growth_garden, "CampaignGarden")
 		else:
-			_caption(info, "当前守护中，仅预览。返回小院后可查看建设条件。", 14, Kit.INK_SOFT, false, true)
+			_caption(info, "正在守护中，暂仅预览；回小院后可查看建设条件。", 14, Kit.INK_SOFT, false, true)
 	elif item.kind in ["chapter_reward", "chapter"]:
 		var back := _details.bind(gate, "CampaignViewChapter")
 		_small_action(row, "章末详情", _chapter_end.bind(app.model.campaign.chapter_index(gate), back, "返回目标"), "CampaignViewChapter")
@@ -499,16 +499,16 @@ func _chapter_end(index: int, back: Callable, back_title: String = "返回选关
 	_caption(body, "%s · %s     本章已守 %d / %d" % [heading, status, _cleared(section.levels), section.levels.size()], 17, Kit.INK, true)
 	var description := ""
 	if not q.cleared:
-		description = "首通基础 %s" % m.Economy.format(q.base)
+		description = "首通奖励 %s" % m.Economy.format(q.base)
 		if q.chapter > 0:
 			description += "  +  章末额外 %s" % m.Economy.format(q.chapter)
-		description += "  ·  重打报价 %s" % m.Economy.format(q.replay)
+		description += "  ·  重打奖励 %s" % m.Economy.format(q.replay)
 	else:
 		description = "首通已完成，重打不再发放首通奖励。"
-	var price := "重打报价 %s 金币" % m.Economy.format(q.replay) if q.cleared else "首通合计报价 %s 金币" % m.Economy.format(q.total)
+	var price := "重打可得 %s 金币" % m.Economy.format(q.replay) if q.cleared else "首通合计 %s 金币" % m.Economy.format(q.total)
 	var rewards: VBoxContainer = app.s4_menu.info_card(body, price, description, Kit.coin_icon(64), Color("fffbef"))
 	rewards.name = "CampaignEndQuote"
-	_caption(rewards, "实际到账以结算为准，受钱包上限限制。", 14, Kit.INK_SOFT, false, true)
+	_caption(rewards, "实际到账以结算为准（受金币上限限制）。", 14, Kit.INK_SOFT, false, true)
 	var note := Discovery.public_note(str(target.get("mechanics", {}).get("briefing", target.get("note", ""))))
 	if not note.is_empty():
 		_caption(body, "章末提示 · " + note, 16, Kit.INK, false, true)
@@ -589,7 +589,7 @@ func _region(region: String, back: Callable, back_title: String = "返回选关"
 		var entry: Button = app.s4_menu.menu_button(list, title, _select_chapter.bind(i))
 		entry.name = "CampaignRegionChapter_" + str(row.id)
 		entry.tooltip_text = "浏览章节 · " + title
-	_caption(list, "选择章节仅浏览，不会进入战斗。", 14, Kit.INK_SOFT)
+	_caption(list, "点选章节仅用于浏览，不会立刻开战。", 14, Kit.INK_SOFT)
 	_focus("CampaignRegion_" + region)
 
 func enter(id: String, return_to: Callable = Callable()) -> void:
@@ -604,7 +604,7 @@ func enter(id: String, return_to: Callable = Callable()) -> void:
 		var current: Dictionary=app.model.level()
 		if app.model.campaign.is_campaign(id) and (current.get("recipe", {}) != level.get("recipe", {})
 				or current.get("content_revision", 1) != level.get("content_revision", 1)):
-			app.confirm_campaign_change("按新版关卡重新布阵？", app.new_mission.bind(false, id), return_to, "当前守护使用旧关卡版本。")
+			app.confirm_campaign_change("按新版关卡重新布阵？", app.new_mission.bind(false, id), return_to, "当前战局使用的是旧版关卡布局。")
 		else:app.close_modal()
 		return
 	var begin := func():
@@ -618,7 +618,7 @@ func enter(id: String, return_to: Callable = Callable()) -> void:
 		begin.call()
 
 func show_mechanics(level: Dictionary, begin: Callable = Callable(), action_text: String = "进入布阵", can_return: bool = true, return_to: Callable = Callable()) -> void:
-	var body: VBoxContainer = app.s4_menu.page("出征简报", false, not begin.is_valid(), 820, true)
+	var body: VBoxContainer = app.s4_menu.page("关卡说明", false, not begin.is_valid(), 820, true)
 	MechanismUI.add_deployment_briefing(app.s4_menu, body, app.model, level)
 	if begin.is_valid():
 		app.modal_actions.alignment = BoxContainer.ALIGNMENT_END
@@ -635,7 +635,7 @@ func show_mechanics(level: Dictionary, begin: Callable = Callable(), action_text
 		button.size_flags_horizontal = Control.SIZE_SHRINK_END
 		button.custom_minimum_size = Vector2(184, 46)
 func legacy_levels() -> void:
-	var m=app.model;var body=app.s4_menu.page("经典12关 · 保留原有目标与进度",false,true,900,true)
+	var m=app.model;var body=app.s4_menu.page("经典 12 关 · 保留原有目标与进度",false,true,900,true)
 	var grid=app.s4_menu.card_grid(body,3)
 	for l in m.s5.levels:
 		var id=l.id;var available=m.available_level(id);var won=id in m.state.profile.cleared

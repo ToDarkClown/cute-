@@ -23,6 +23,18 @@ const COMMON_EFFECTS := {
 	"order": preload("res://assets/audio/order.wav"),
 }
 
+const IMPACT_CLIPS := {
+	"whistle_focus":preload("res://assets/garden_guard/active_skill_fx/skill_whistle_focus.tres"),
+	"radish_aid":preload("res://assets/garden_guard/active_skill_fx/skill_radish_aid.tres"),
+	"grass_hedge":preload("res://assets/garden_guard/active_skill_fx/skill_grass_hedge.tres"),
+	"radish_decoy":preload("res://assets/garden_guard/active_skill_fx/skill_radish_decoy.tres"),
+	"bean_bomb":preload("res://assets/garden_guard/active_skill_fx/skill_bean_bomb.tres"),
+	"quiet_whistle":preload("res://assets/garden_guard/active_skill_fx/skill_quiet_whistle.tres"),
+	"store_bolt":preload("res://assets/garden_guard/active_skill_fx/skill_store_bolt.tres"),
+}
+const CART_HIT_CLIP := preload("res://assets/garden_guard/active_skill_fx/skill_cart_hit.tres")
+const STRAW_SHOT_CLIP := preload("res://assets/garden_guard/active_skill_fx/skill_straw_shot.tres")
+
 var garden: AudioStreamPlayer
 var default_garden_loop: AudioStreamWAV
 var preparation_track: AudioStreamMP3
@@ -207,6 +219,45 @@ func sound(name: String, active: bool = true, pitch: float = 1.0) -> void:
 			var clip="res://assets/audio/"+("s5/" if name.begins_with("s5_") else "s4/" if name in s4_sounds else "s3/" if name in ["spore_pop","bell_chime","root_rustle","pod_snap"] else "")+name.trim_prefix("s5_")+".wav"
 			effect_streams[name] = load(clip)
 		play_effect(player,effect_streams[name],pitch,.55)
+
+func skill_contact(id: String) -> void:
+	if not IMPACT_CLIPS.has(id) or DisplayServer.get_name()=="headless" or playback_muted() or arcade_active or desktop:
+		return
+	var voice:=free_effect()
+	# A deliberate active cast should read even under enemy volleys; do not
+	# touch music/ambient/UI buses or create an unbounded voice stack.
+	if voice==null and not effects.is_empty():
+		voice=effects.back()
+		voice.stop()
+	if voice!=null:
+		var gain := 0.72 if id in ["whistle_focus", "radish_decoy"] else 0.84
+		play_effect(voice, IMPACT_CLIPS[id], 1.0, gain)
+		last_effect=Time.get_ticks_msec()
+
+func skill_cart_hit(hit_index: int) -> void:
+	if DisplayServer.get_name()=="headless" or playback_muted() or arcade_active or desktop:
+		return
+	var voice := free_effect()
+	if voice == null and not effects.is_empty():
+		voice = effects.back()
+		voice.stop()
+	if voice != null:
+		var idx := clampi(hit_index, 0, 2)
+		var pitch: float = [0.94, 1.07, 1.20][idx]
+		var gain: float = [0.68, 0.60, 0.52][idx]
+		play_effect(voice, CART_HIT_CLIP, pitch, gain)
+		last_effect = Time.get_ticks_msec()
+
+func skill_straw_shot() -> void:
+	if DisplayServer.get_name()=="headless" or playback_muted() or arcade_active or desktop:
+		return
+	var voice := free_effect()
+	if voice == null and not effects.is_empty():
+		voice = effects.back()
+		voice.stop()
+	if voice != null:
+		play_effect(voice, STRAW_SHOT_CLIP, 1.0, 0.58)
+		last_effect = Time.get_ticks_msec()
 
 func scenery_pop() -> void:
 	if DisplayServer.get_name() == "headless" or playback_muted() or arcade_active or desktop:

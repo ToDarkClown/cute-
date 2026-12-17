@@ -14,7 +14,7 @@ const COLORS := {
 	"dust": Color("d8c49a"), "leaf_hit": Color("b7d98a"), "spore": Color("d9b57a"),
 	"splash": Color("8fd8d2"), "seal_hit": Color("f4d79a"), "chime": Color("ffe08a"),
 	"mend": Color("c6eaa0"), "strike": Color("f2dcc0"),
-	"enemy_contact": Color("fff3d3"), "whistle_impact": Color("ffe4a4"),
+	"enemy_contact": Color("fff3d3"),
 }
 const NAMES := {
 	"attack_up": "攻速提升", "attack_down": "攻速降低",
@@ -23,9 +23,9 @@ const NAMES := {
 }
 const MAX_BURSTS := 32
 const MAX_SHOTS := 14
-const IMPACT_STYLES := ["dust", "leaf_hit", "spore", "splash", "seal_hit", "chime", "mend", "strike", "enemy_contact", "whistle_impact"]
+const IMPACT_STYLES := ["dust", "leaf_hit", "spore", "splash", "seal_hit", "chime", "mend", "strike", "enemy_contact"]
 const STYLE_BUDGET := {"shield_hit": 4, "thaw": 4, "dust": 5, "leaf_hit": 4, "spore": 4, "splash": 3,
-	"seal_hit": 3, "chime": 3, "mend": 3, "strike": 4, "enemy_contact": 4, "whistle_impact": 1}
+	"seal_hit": 3, "chime": 3, "mend": 3, "strike": 4, "enemy_contact": 4}
 const SHOT_STYLES := {
 	"longneck": "leaf", "deepseek": "water", "claude": "paper",
 	"mushroom": "spore", "healer": "mend", "fog": "mist",
@@ -176,21 +176,6 @@ func impact(point: Vector2, radius: float, style: String, time: float, opacity: 
 			for i in 3:
 				var tip := point + Vector2.from_angle(-2.66 + i * 1.04) * (edge + 5 + i)
 				Particles.glint(self,tip,(7 - i) * (1 - time * .5),Color("ffbb48"),opacity)
-		"whistle_impact":
-			# Two outward breaths focus one target. Keep the centre clear.
-			for i in range(2):
-				var beat := clampf((time - i * .18) / .72, 0, 1)
-				var edge := radius * (.42 + .76 * ease(beat, .45))
-				var alpha := (.5 + .5 * smoothstep(.0, .13, beat)) * (1.0 - smoothstep(.52, 1.0, beat))
-				if i > 0 and time < .18:
-					alpha = 0.0
-				for angle in [-2.65, .52]:
-					draw_arc(point, edge, angle, angle + 1.03, 20, Color(.22, .24, .14, alpha * opacity), 5.2 - i, true)
-					draw_arc(point, edge, angle, angle + 1.03, 20, Color(tint, alpha * opacity), 2.5 - i * .6, true)
-			for i in range(3):
-				var ray := Vector2.from_angle(-2.4 + i * .86)
-				var tip := point + ray * radius * (.7 + time * .45)
-				draw_line(tip - ray * 7, tip, Color(tint, .85 * (1.0 - time) * opacity), 2.4, true)
 		"dust":
 			for i in 5:
 				var at := point + Vector2((i - 2) * reach * .52, -time * (8 + 4 * (i % 3)))

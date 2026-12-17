@@ -579,7 +579,7 @@ func run() -> void:
 	app.close_manage_center()
 	app.model.state.profile.crops = unlocked_crops
 	app.s4_menu.garden_menu("种植");await frames()
-	for section in [["种植与托管","生产地"],["伙伴与访客","当前伙伴"],["心愿与收藏","收藏"],["系统设置","窗口与显示"]]:
+	for section in [["种植与托管","小院菜地"],["伙伴与访客","当前伙伴"],["心愿与收藏","收藏"],["设置","窗口与显示"]]:
 		var nav:=find_button(app.manage_window,section[0])
 		check(nav != null, "centre navigation lists " + str(section[0]))
 		if nav == null:continue

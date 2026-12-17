@@ -64,7 +64,7 @@ func farm(crop_id: String = "daikon", gift: bool = false) -> String:
 	if c.remaining>0:return m.crop_name(c.crop_id)+"正在慢慢长大"
 	if c.cycle in c.harvested:return "已经收下这一株"
 	var material=m.rules.camp.crop_materials[c.crop_id];var delivery=need(material)>0
-	if not gift and not delivery and c.materials[material]>=3 and m.state.profile.supply>=3:return "材料与补给已满，成熟作物留田；可明确赠送给伙伴"
+	if not gift and not delivery and c.materials[material]>=3 and m.state.profile.supply>=3:return "材料和补给都满了，成熟作物先留在田里，也可以送给伙伴"
 	c.harvested.append(c.cycle);c.crop=false
 	# Stable cycles make replayed presentation unable to award twice.
 	if c.harvested.size()>128:c.harvested=c.harvested.slice(-128)
@@ -118,11 +118,11 @@ func tick(dt: float, visible: bool = true) -> void:
 		if c.raid_in<=0:
 			c.visitor=m.rules.visitors[c.visitor_counter%6].id;c.visitor_counter+=1;c.raid_id+=1;c.raid_elapsed=0.0
 	if not c.auto_care:c.auto_status="托管已关闭";return
-	if ready():c.auto_status="心愿完成 · 等你领取，托管休息";return
+	if ready():c.auto_status="心愿已完成 · 等你领取，托管暂停中";return
 	var seed=auto_seed()
-	if seed.is_empty():c.auto_status="托管休息 · 所需材料已齐，或种子尚未解锁";return
+	if seed.is_empty():c.auto_status="托管暂停 · 所需材料已齐或种子尚未解锁";return
 	var material=m.rules.camp.crop_materials[seed]
-	if need(material)<=0 and c.materials[material]>=3:c.auto_status="材料收纳已满 · 托管休息";return
+	if need(material)<=0 and c.materials[material]>=3:c.auto_status="材料已满 · 托管暂停中";return
 	if not c.crop:farm(seed);c.auto_status="已自动播种";return
 	if not c.watered and c.remaining>0:water();c.auto_status="已浇水 · 等待成熟";return
 	if c.remaining<=0:c.auto_status=farm(c.crop_id)

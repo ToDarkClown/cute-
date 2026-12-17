@@ -303,7 +303,7 @@ func run() -> void:
 	manage_back.pressed.emit();await frames()
 	check(not app.manage_open() and app.model.state.mode == "garden", "returning from the centre keeps the garden mode")
 	app.s4_menu.garden_menu();await frames()
-	var main_mode_button := button_with_text(app.manage_window, "塔防主线") as Button
+	var main_mode_button := button_with_text(app.manage_window, "主战场") as Button
 	check(app.manage_open() and main_mode_button != null, "centre footer offers the other modes")
 	main_mode_button.pressed.emit();await frames()
 	check(app.model.state.mode == "main" and not app.manage_open(), "footer mode switch closes the centre")

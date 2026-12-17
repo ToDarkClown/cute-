@@ -112,7 +112,7 @@ func navigation() -> void:
 	check(view.selected.is_empty() and not view.recruit_preview.visible,"no carried recruit after retry")
 	view.cancel_drag()
 	app.show_levels()
-	click("高级出征")
+	click("挑战重打")
 	var changed:=false
 	for btn in app.modal.find_children("*","Button",true,false):
 		if btn.text=="选择" and btn.get_parent().find_children("*","Label",true,false).any(func(l):return l.text=="丰收忙碌"):
@@ -127,7 +127,7 @@ func navigation() -> void:
 	trace.normal={"modifier":b.modifier,"queue":m.wave_queue().size(),"food":b.food}
 	check(b.modifier=="" and m.wave_queue()==m.campaign.level("G001").waves[0].spawns,"cancelled challenge does not leak into ordinary entry")
 	app.show_levels()
-	click("高级出征")
+	click("挑战重打")
 	m.state.profile.supply=1
 	app.s4_menu.pending_modifier="rich"
 	app.s4_menu.mission("G001")
@@ -180,7 +180,7 @@ func saved_challenge() -> void:
 	app.new_mission(false,"G001")
 	check(m.state.battle.modifier=="" and not m.state.battle.elite,"ordinary mission is not advanced")
 	app.show_levels()
-	click("高级出征")
+	click("挑战重打")
 	if app.s4_menu.pending_modifier!="rich":
 		for btn in app.modal.find_children("*","Button",true,false):
 			if btn.text=="选择" and btn.get_parent().find_children("*","Label",true,false).any(func(l):return l.text=="丰收忙碌"):

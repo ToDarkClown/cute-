@@ -8,24 +8,24 @@ const MET := Color("337244")
 const BONUS_LABELS := {
 	"bigmouth_damage_pct": "大嘴基础普通伤害 +%s%%", "bigmouth_damage": "大嘴普通伤害 +%s",
 	"healer_heal": "医师每次治疗 +%s",
-	"ranged_damage_pct": "长颈、菇灵、鸡太美和萝卜猫基础普通伤害 +%s%%",
-	"ranged_damage": "长颈、菇灵、鸡太美和萝卜猫普通伤害 +%s",
-	"whistle_damage": "哨声直接伤害 +%s", "bomb_damage": "爆豆荚物理伤害 +%s",
+	"ranged_damage_pct": "长颈、蘑菇、鸡太美和萝卜猫基础普通伤害 +%s%%",
+	"ranged_damage": "长颈、蘑菇、鸡太美和萝卜猫普通伤害 +%s",
+	"whistle_damage": "豆车每次碰撞伤害 +%s", "bomb_damage": "开工鼓的普攻加速时长 +%s 秒",
 	"deepseek_damage_pct": "鸡太美基础普通伤害 +%s%%", "deepseek_damage": "鸡太美普通伤害 +%s",
 	"deepseek_hp": "鸡太美生命上限 +%s",
 	"claude_damage_pct": "萝卜猫基础普通伤害 +%s%%", "claude_damage": "萝卜猫普通伤害 +%s",
 	"claude_hp": "萝卜猫生命上限 +%s", "bigmouth_hp": "大嘴生命上限 +%s",
-	"fog_hp": "雾团生命上限 +%s", "mushroom_damage": "菇灵首个目标普通伤害 +%s",
-	"longneck_armor_damage": "长颈攻击物抗至少 30%% 的敌人时附伤 +%s", "bell_hp": "铃铛生命上限 +%s",
-	"aid_heal": "萝卜急救治疗 +%s", "pod_damage": "路线爆荚伤害 +%s",
+	"fog_hp": "雾团生命上限 +%s", "mushroom_damage": "蘑菇主目标普通伤害 +%s",
+	"longneck_armor_damage": "长颈攻击物抗 ≥30%% 的来客时最终伤害 +%s", "bell_hp": "铃铛生命上限 +%s",
+	"aid_heal": "萝卜汤即时治疗 +%s", "pod_damage": "豆荚陷阱伤害 +%s",
 	"trap_ticks": "藤根陷阱减速时长 +%s 秒", "harvest_recovery": "收获后下次普通行动冷却 −%s 秒",
-	"healer_hp": "医师生命上限 +%s", "brace_pct": "低生命架势额外减伤 %s 个百分点",
-	"triage_heal": "对低于 35%% 生命的目标急救治疗 +%s", "mist_ticks": "浓雾脉冲减速时长 +%s 秒",
-	"splash_damage": "孢子对每个次级目标的伤害 +%s", "power_bonus": "每第四次普攻定心叶刃附伤 +%s",
-	"bell_ticks": "团队攻速增益时长 +%s 秒", "tidal_pixels": "同路推退距离 +%s（上限 80）",
-	"seal_shield": "保护结界同名护盾 +%s（总盾上限 10）",
+	"healer_hp": "医师生命上限 +%s", "brace_pct": "护田架势期间额外减伤 %s%%",
+	"triage_heal": "生命低于 35%% 时急救治疗 +%s", "mist_ticks": "浓雾脉冲减速时长 +%s 秒",
+	"splash_damage": "孢子溅射伤害 +%s", "power_bonus": "每第 4 次普攻定心叶刃额外伤害 +%s",
+	"bell_ticks": "队友攻速增益时长 +%s 秒", "tidal_pixels": "同路后推距离 +%s（上限 80）",
+	"seal_shield": "纸巾结界护盾 +%s（总盾上限 10）",
 }
-const SECONDS_BONUSES := ["trap_ticks", "harvest_recovery", "mist_ticks", "bell_ticks"]
+const SECONDS_BONUSES := ["trap_ticks", "harvest_recovery", "mist_ticks", "bell_ticks", "bomb_damage"]
 
 var title: Label
 var progress_title: Label

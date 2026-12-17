@@ -2,7 +2,7 @@ extends RefCounted
 ## Cosmetic transactions are synchronous model operations. The app persists the
 ## resulting complete snapshot before acknowledging a purchase to the player.
 const ARCADE_TOKENS := {
-	"play_ball": {"name": "砖阵徽章", "game": "田园弹球", "score": 60, "item": "scene_plot_sundial", "cost": 2},
+	"play_ball": {"name": "砖阵徽章", "game": "弹球消砖", "score": 60, "item": "scene_plot_sundial", "cost": 2},
 	"play_pinball": {"name": "花灯徽章", "game": "花园弹珠台", "score": 150, "item": "scene_cart_bicycle", "cost": 2},
 }
 const TOKEN_LIMIT := 9999
@@ -183,10 +183,10 @@ func purchase(profile: Dictionary, id: String, materials: Dictionary = {}) -> St
 		return problem
 	var item = by_id[id]
 	if item.targets.all(func(target): return target in guardians and not target in profile.get("unlocked", [])):
-		return "请先解锁适用的守卫"
+		return "请先解锁对应的守卫"
 	var owned = profile.get("cosmetics", {}).get("owned", [])
 	if id in owned:
-		return "商品已拥有"
+		return "已拥有这件装扮"
 	problem = cost_problem(profile, item, materials)
 	if not problem.is_empty():
 		return problem

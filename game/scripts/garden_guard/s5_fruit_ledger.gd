@@ -194,7 +194,7 @@ func _draw_recent(y: float) -> float:
 	var row_y := y + 22.0
 	if list.is_empty():
 		draw_string(cabinet.app.ui_theme.default_font, Vector2(VIEW.position.x, row_y + 12),
-			"还没有 S3 及以上的记录", HORIZONTAL_ALIGNMENT_LEFT, VIEW.size.x, 11, Color("7a6448"))
+			"还没有 ★★★ 及以上的记录", HORIZONTAL_ALIGNMENT_LEFT, VIEW.size.x, 11, Color("7a6448"))
 		return y + 10.0 * 28.0 + 26.0
 	var entries := list.slice(-10)
 	for index in range(entries.size()):

@@ -364,8 +364,8 @@ func _draw() -> void:
 		draw_pause(a)
 
 func draw_header(a: Dictionary) -> void:
-	text_at("田园弹球", Vector2(25, 30.5), 21, Color("8a5530", 0.72), false, bold_font)
-	text_at("田园弹球", Vector2(24, 29), 21, Color("fff8e8"), false, bold_font)
+	text_at("弹球消砖", Vector2(25, 30.5), 21, Color("8a5530", 0.72), false, bold_font)
+	text_at("弹球消砖", Vector2(24, 29), 21, Color("fff8e8"), false, bold_font)
 	var step: int = int(a.stage)
 	var headline := "第 %d 关 · %s" % [step, stage_name]
 	# The board number gives a small hop when a new one opens.
@@ -452,7 +452,7 @@ func describe_tooltip(p: Vector2) -> String:
 	if HELP_BAR.has_point(p):
 		return "鼠标 / A D 移动挡板\n左键 / Enter / 空格 发球\nP 暂停 · 击碎全部目标进入下一关"
 	if COIN_PLATE.has_point(p):
-		return "当前预计 %s 金币。有效得分和清关计入奖励，徽章条件独立。" % CoinFormat.format(projected)
+		return "当前预计可得 %s 金币（按有效得分与过关数结算，徽章条件单独计算）。" % CoinFormat.format(projected)
 	if POWER_BAR.has_point(p):
 		var cell := ((p - POWER_BAR.position) / POWER_CELL).floor()
 		var index := int(cell.y) * POWER_COLUMNS + int(cell.x)
@@ -681,7 +681,7 @@ func draw_effect(fx: Dictionary) -> void:
 		"lost":
 			floating("落球  ·  余 %d 条生命" % activity.lives, Vector2(240, 275), 14, tint, opacity)
 		"assist":
-			floating("接球时轻微引导至剩余目标", p, 11, tint, opacity)
+			floating("球路微调 · 指向剩余砖块", p, 11, tint, opacity)
 
 func floating(note: String, p: Vector2, px: int, tint: Color, opacity: float) -> void:
 	p.x = clampf(p.x, 71, 409)

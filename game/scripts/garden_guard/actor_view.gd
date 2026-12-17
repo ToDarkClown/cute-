@@ -72,6 +72,21 @@ var hare_travel := 0.0
 var hare_still_seconds := 0.0
 var hare_air := 0.0
 var hare_ground_shift := Vector2.ZERO
+var base_sprite_pos := Vector2.ZERO
+var skill_push: Dictionary = {}
+var skill_hit: Dictionary = {}
+var skill_boost: Dictionary = {}
+var skill_interrupt: Dictionary = {}
+var knock_shift := Vector2.ZERO
+var knock_air := 0.0
+var knock_scale := Vector2.ONE
+var knock_rot := 0.0
+var knock_tint := 0.0
+var hit_flash := 0.0
+var interrupt_flash := 0.0
+var boost_lift := 0.0
+var boost_scale := Vector2.ONE
+var boost_tint := Color.WHITE
 
 func head_anchor() -> Vector2:
 	if is_inf(idle_head_offset):
@@ -131,10 +146,12 @@ func setup(library: RefCounted, actor_id: String, factor: float = 1.0, battle_lo
 	sprite.scale = Vector2.ONE*factor
 	# Frame canvases preserved; foot pivot calibrated from original alpha bounds.
 	sprite.position = Vector2(0,-52*factor) if actor in ["mushroom","bell"] else Vector2(0,-62*factor) if actor != "bunny" else Vector2(0,-30*factor)
+	base_sprite_pos = sprite.position
 	add_child(sprite)
 	set_pose("idle")
 	if hopping_hare:
 		sprite.position.y = 2.0 - 60.0 * sprite.scale.y
+		base_sprite_pos = sprite.position
 
 # Called after equipment changes. Never replace a palette, skin or external material.
 func finish_battle_sprite(outfit: Dictionary) -> void:
@@ -270,6 +287,8 @@ func render_guard() -> void:
 			&"attack_recovery": stretch = .02 * sin(progress * TAU)
 			&"death": stretch = -.12 * progress
 	sprite.scale = Vector2(1.0 - stretch * .5, 1.0 + stretch) * sprite_factor
+	if boost_scale != Vector2.ONE:
+		sprite.scale = Vector2(sprite.scale.x * boost_scale.x, sprite.scale.y * boost_scale.y)
 	var pivot := foot_offset
 	if actor == "fog":
 		if clip == &"attack":
@@ -277,9 +296,10 @@ func render_guard() -> void:
 		elif clip in [&"idle", &"hurt"] and sprite.frame == 1:
 			pivot = 45.0
 	current_foot_offset = pivot
-	sprite.position.y = ground_y - pivot * sprite.scale.y - result_lift
+	sprite.position.y = ground_y - pivot * sprite.scale.y - result_lift - boost_lift
 	var hurt := machine.hurt_left / GuardAnimation.HURT_SECONDS
-	sprite.modulate = Color(1.0, 1.0 - hurt * .25, 1.0 - hurt * .16)
+	var base_mod := Color(1.0, 1.0 - hurt * .25, 1.0 - hurt * .16)
+	sprite.modulate = Color(base_mod.r * boost_tint.r, base_mod.g * boost_tint.g, base_mod.b * boost_tint.b, 1.0)
 	modulate.a = 1.0 - progress if state in GuardAnimation.TERMINAL else 1.0
 	if is_instance_valid(landing):
 		landing.speed_scale = 1.0 if presentation_awake and not reduced_motion else 0.0
@@ -329,6 +349,219 @@ func _render_hare_stride(dt: float) -> void:
 	sprite.position = hare_ground_shift + Vector2(0.0,2.0 - HARE_HOP_SOLE * sprite_factor)
 
 
+func trigger_skill_push(from_world: Vector2, to_world: Vector2, lift: float, duration: float, b_tier: bool) -> void:
+	if reduced_motion or duration <= 0.01:
+		clear_skill_push()
+		return
+	var delta := from_world - to_world
+	if delta.length_squared() < 4.0:
+		clear_skill_push()
+		return
+	var push_dir := (-delta).normalized()
+	skill_push = {
+		"delta": delta,
+		"dir": push_dir,
+		"lift": lift,
+		"duration": duration,
+		"age": 0.0,
+		"b_tier": b_tier,
+	}
+	advance_skill_push(0.0, false)
+
+func trigger_skill_hit(dir_vec: Vector2, strength: float = 1.0) -> void:
+	if reduced_motion or guard_animation != null:
+		return
+	var d := dir_vec.normalized() if dir_vec.length_squared() > 0.01 else Vector2.RIGHT
+	skill_hit = {"dir": d, "strength": clampf(strength, 0.45, 1.35), "duration": 0.25, "age": 0.0}
+	advance_skill_push(0.0, false)
+
+func trigger_skill_boost(style: String) -> void:
+	if style == "heal":
+		flash_recovery()
+	if reduced_motion:
+		return
+	var dur := 0.46 if style == "drum" else 0.36
+	skill_boost = {"style": style, "duration": dur, "age": 0.0}
+	advance_skill_push(0.0, false)
+
+func trigger_skill_interrupt() -> void:
+	if reduced_motion or guard_animation != null:
+		return
+	skill_interrupt = {"duration": 0.28, "age": 0.0}
+	advance_skill_push(0.0, false)
+
+func clear_skill_push() -> void:
+	var had := not skill_push.is_empty() or not skill_hit.is_empty() or not skill_boost.is_empty() or not skill_interrupt.is_empty() or knock_shift != Vector2.ZERO or knock_rot != 0.0 or boost_lift != 0.0
+	skill_push.clear()
+	skill_hit.clear()
+	skill_boost.clear()
+	skill_interrupt.clear()
+	knock_shift = Vector2.ZERO
+	knock_air = 0.0
+	knock_scale = Vector2.ONE
+	knock_rot = 0.0
+	knock_tint = 0.0
+	hit_flash = 0.0
+	interrupt_flash = 0.0
+	boost_lift = 0.0
+	boost_scale = Vector2.ONE
+	boost_tint = Color.WHITE
+	if had and is_instance_valid(sprite):
+		if guard_animation == null and not hopping_hare:
+			sprite.position = base_sprite_pos
+			sprite.scale = Vector2.ONE * sprite_factor
+		elif guard_animation != null:
+			render_guard()
+		sprite.rotation = 0.0
+		sprite.modulate = Color.WHITE
+		queue_redraw()
+
+func advance_skill_push(dt: float, relax: bool) -> void:
+	if relax:
+		clear_skill_push()
+		return
+	var dirty := false
+	# 1. Guardian celebratory / battle-cry boost (Radish Soup & Work Drum)
+	if not skill_boost.is_empty():
+		skill_boost.age = float(skill_boost.age) + dt
+		var b_dur: float = float(skill_boost.duration)
+		var bu: float = clampf(float(skill_boost.age) / b_dur, 0.0, 1.0)
+		if bu >= 1.0:
+			skill_boost.clear()
+			boost_lift = 0.0
+			boost_scale = Vector2.ONE
+			boost_tint = Color.WHITE
+		elif skill_boost.style == "heal":
+			var hop := sin(PI * clampf(bu / 0.72, 0.0, 1.0)) if bu < 0.72 else 0.0
+			var settle := sin(PI * clampf((bu - 0.72) / 0.28, 0.0, 1.0)) if bu >= 0.72 else 0.0
+			boost_lift = 10.5 * hop
+			boost_scale = Vector2(1.0 - 0.12 * hop + 0.14 * settle, 1.0 + 0.16 * hop - 0.12 * settle)
+			var glow := maxf(0.0, 1.0 - bu / 0.52)
+			boost_tint = Color(1.0 + glow * 0.22, 1.0 + glow * 0.42, 1.0 + glow * 0.20, 1.0)
+		else:
+			# Double-beat festival war-drum bounce ("DON! DON!")
+			var b1 := sin(PI * clampf(bu / 0.34, 0.0, 1.0)) if bu < 0.34 else 0.0
+			var b2 := sin(PI * clampf((bu - 0.34) / 0.46, 0.0, 1.0)) if (bu >= 0.34 and bu < 0.80) else 0.0
+			var hop := maxf(b1 * 0.78, b2 * 1.08)
+			var land := sin(PI * clampf((bu - 0.80) / 0.20, 0.0, 1.0)) if bu >= 0.80 else 0.0
+			boost_lift = 9.5 * hop
+			boost_scale = Vector2(1.0 - 0.10 * hop + 0.13 * land, 1.0 + 0.15 * hop - 0.11 * land)
+			var fire := maxf(b1 * 0.65, b2 * 0.95)
+			boost_tint = Color(1.0 + fire * 0.45, 1.0 + fire * 0.28, 1.0 + fire * 0.06, 1.0)
+		if guard_animation != null:
+			render_guard()
+		dirty = true
+
+	# 2. Enemy knockback slide (Grass Hedge)
+	if not skill_push.is_empty():
+		skill_push.age = float(skill_push.age) + dt
+		var dur: float = float(skill_push.duration)
+		var u: float = clampf(float(skill_push.age) / dur, 0.0, 1.0)
+		if u >= 1.0:
+			skill_push.clear()
+			knock_shift = Vector2.ZERO
+			knock_air = 0.0
+			knock_scale = Vector2.ONE
+			knock_rot = 0.0
+			knock_tint = 0.0
+		else:
+			var launch_delay := 0.045
+			var slide_dur := maxf(0.10, dur * 0.68)
+			var slide_u: float = clampf((float(skill_push.age) - launch_delay) / slide_dur, 0.0, 1.0)
+			var travel: float = 1.0 - pow(1.0 - slide_u, 3.2)
+			var delta: Vector2 = skill_push.delta
+			var push_dir: Vector2 = skill_push.dir
+			var b_tier: bool = bool(skill_push.b_tier)
+			knock_shift = delta * (1.0 - travel)
+			knock_air = float(skill_push.lift) * sin(PI * slide_u) if slide_u > 0.0 and slide_u < 1.0 else 0.0
+			var tilt_sign: float = 1.0 if push_dir.x >= 0.0 else -1.0
+			if float(skill_push.age) < launch_delay:
+				var brace := clampf(float(skill_push.age) / launch_delay, 0.0, 1.0)
+				knock_rot = -tilt_sign * (0.10 if b_tier else 0.06) * brace
+				knock_scale = Vector2(1.0 - 0.12 * brace, 1.0 + 0.10 * brace)
+			elif slide_u < 1.0:
+				var air_u := sin(PI * slide_u)
+				knock_rot = tilt_sign * (0.30 if b_tier else 0.18) * air_u
+				var stretch := (0.18 if b_tier else 0.11) * air_u
+				knock_scale = Vector2(1.0 + stretch * 0.80, 1.0 - stretch * 0.65)
+			else:
+				var settle_u := clampf((float(skill_push.age) - (launch_delay + slide_dur)) / maxf(0.04, dur - launch_delay - slide_dur), 0.0, 1.0)
+				var bounce := sin(settle_u * PI) * (1.0 - settle_u * 0.35)
+				var squash := (0.24 if b_tier else 0.15) * bounce
+				knock_rot = -tilt_sign * (0.09 if b_tier else 0.05) * bounce
+				knock_scale = Vector2(1.0 + squash, 1.0 - squash * 0.85)
+			knock_tint = maxf(0.0, 1.0 - u / 0.32) * (0.34 if b_tier else 0.22)
+		dirty = true
+
+	# 3. Enemy crisp hit squash & white flash (Bean Cart ram & Work Drum volley)
+	if not skill_hit.is_empty():
+		skill_hit.age = float(skill_hit.age) + dt
+		var h_dur: float = float(skill_hit.duration)
+		var hu: float = clampf(float(skill_hit.age) / h_dur, 0.0, 1.0)
+		if hu >= 1.0:
+			skill_hit.clear()
+			hit_flash = 0.0
+			if skill_push.is_empty():
+				knock_shift = Vector2.ZERO
+				knock_air = 0.0
+				knock_scale = Vector2.ONE
+				knock_rot = 0.0
+		else:
+			var str_v: float = float(skill_hit.strength)
+			var hdir: Vector2 = skill_hit.dir
+			var punch := sin(PI * clampf(hu / 0.65, 0.0, 1.0)) * pow(1.0 - hu, 0.7)
+			if skill_push.is_empty():
+				knock_shift = hdir * (9.5 * str_v * punch)
+				knock_air = 8.0 * str_v * sin(PI * clampf(hu / 0.72, 0.0, 1.0)) if hu < 0.72 else 0.0
+				var sq := 0.28 * str_v * sin(PI * clampf(hu / 0.55, 0.0, 1.0)) if hu < 0.55 else -0.10 * str_v * sin(PI * clampf((hu - 0.55) / 0.45, 0.0, 1.0))
+				knock_scale = Vector2(1.0 + sq, 1.0 - sq * 0.82)
+				knock_rot = (1.0 if hdir.x >= 0.0 else -1.0) * 0.26 * str_v * punch
+			hit_flash = maxf(0.0, 1.0 - hu / 0.42) * str_v
+		dirty = true
+
+	# 4. Enemy snapped silence / interrupt recoil shudder (Quiet Whistle — clearly NOT damage!)
+	if not skill_interrupt.is_empty():
+		skill_interrupt.age = float(skill_interrupt.age) + dt
+		var idur: float = float(skill_interrupt.duration)
+		var iu: float = clampf(float(skill_interrupt.age) / idur, 0.0, 1.0)
+		if iu >= 1.0:
+			skill_interrupt.clear()
+			interrupt_flash = 0.0
+			if skill_push.is_empty() and skill_hit.is_empty():
+				knock_shift = Vector2.ZERO
+				knock_scale = Vector2.ONE
+				knock_rot = 0.0
+		else:
+			var damp := pow(1.0 - iu, 1.35)
+			if skill_push.is_empty() and skill_hit.is_empty():
+				# Sharp halted recoil + rapid horizontal shudder showing cancelled cast!
+				knock_shift = Vector2(sin(iu * TAU * 4.5) * 5.2 * damp, 0.0)
+				knock_scale = Vector2(1.0 - 0.14 * damp, 1.0 + 0.12 * damp)
+				knock_rot = sin(iu * TAU * 3.5) * 0.14 * damp
+			interrupt_flash = maxf(0.0, 1.0 - iu / 0.45)
+		dirty = true
+
+	if dirty:
+		_apply_skill_push_to_sprite()
+		queue_redraw()
+
+func _apply_skill_push_to_sprite() -> void:
+	if not is_instance_valid(sprite) or guard_animation != null:
+		return
+	var anchor := (hare_ground_shift + Vector2(0.0, 2.0 - HARE_HOP_SOLE * sprite_factor)) if hopping_hare else base_sprite_pos
+	sprite.position = anchor + knock_shift - Vector2(0.0, knock_air)
+	sprite.scale = Vector2(sprite_factor * knock_scale.x, sprite_factor * knock_scale.y)
+	sprite.rotation = knock_rot
+	if hit_flash > 0.005:
+		sprite.modulate = Color(1.0 + hit_flash * 0.95, 1.0 + hit_flash * 0.78, 1.0 + hit_flash * 0.45, 1.0)
+	elif interrupt_flash > 0.005:
+		sprite.modulate = Color(1.0 + interrupt_flash * 0.35, 1.0 + interrupt_flash * 0.18, 1.0 + interrupt_flash * 0.82, 1.0)
+	elif knock_tint > 0.005:
+		sprite.modulate = Color(1.0 + knock_tint * 0.22, 1.0 + knock_tint * 0.42, 1.0 + knock_tint * 0.28, 1.0)
+	else:
+		sprite.modulate = Color.WHITE
+
+
 func _process(dt: float) -> void:
 	if guard_animation != null:
 		if presentation_awake and not deferred_action.is_empty():
@@ -341,9 +574,11 @@ func _process(dt: float) -> void:
 		sprite.speed_scale = 0.0 if reduced_motion else combat_speed*animation_pace
 		if hopping_hare:
 			_render_hare_stride(dt)
+		if not skill_push.is_empty() or not skill_hit.is_empty() or not skill_interrupt.is_empty():
+			_apply_skill_push_to_sprite()
 	if status_overlay != null:
-		if hopping_hare:
-			status_overlay.position = hare_ground_shift
+		if hopping_hare or knock_shift != Vector2.ZERO:
+			status_overlay.position = (hare_ground_shift if hopping_hare else Vector2.ZERO) + knock_shift - Vector2(0.0, knock_air)
 		if not statuses.is_empty() and combat_speed>0.0 and presentation_awake:
 			if not reduced_motion: status_clock = fmod(status_clock + dt * combat_speed, TAU * 10.0)
 			status_overlay.queue_redraw()
@@ -351,7 +586,7 @@ func _process(dt: float) -> void:
 		recovery_time = maxf(0.0, recovery_time - dt * combat_speed)
 		queue_redraw()
 	var next_draw_state := [hp, show_bar, ground_y, shadow_color, shield, focused, underground,
-		hasted, slowed, armor, badge_texture, statuses.has("shield"), hare_air, hare_ground_shift]
+		hasted, slowed, armor, badge_texture, statuses.has("shield"), hare_air, hare_ground_shift, knock_shift, knock_air]
 	if next_draw_state != draw_state:
 		draw_state = next_draw_state
 		queue_redraw()
@@ -380,8 +615,9 @@ func _draw() -> void:
 		draw_set_transform(Vector2(1,2),0.0,Vector2(1,.27))
 		draw_circle(Vector2.ZERO,23,Color("564334",.26),true,-1,true)
 		draw_set_transform(Vector2.ZERO)
-	if hopping_hare:
-		draw_set_transform(hare_ground_shift)
+	var total_shift := (hare_ground_shift if hopping_hare else Vector2.ZERO) + knock_shift
+	if total_shift != Vector2.ZERO:
+		draw_set_transform(total_shift)
 	if focused and focus_texture:draw_texture_rect(focus_texture,Rect2(-38,-64,76,76),false)
 	if shield>0 and not "shield" in statuses:
 		for side in [-1.0,1.0]:
@@ -408,7 +644,7 @@ func _draw() -> void:
 				draw_style_box(bar_style(Color("fff9bb")),Rect2(-26,10,52,10))
 			draw_style_box(bar_style(Color("795247")),Rect2(-24,12,48,6))
 			draw_style_box(bar_style(Color("adc985") if hp > .35 else Color("dc967b")),Rect2(-23,13,46*clampf(hp,0,1),4))
-	if hopping_hare:
+	if total_shift != Vector2.ZERO:
 		draw_set_transform(Vector2.ZERO)
 
 func bar_style(color: Color) -> StyleBoxFlat:

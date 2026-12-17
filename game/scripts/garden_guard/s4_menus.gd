@@ -20,7 +20,7 @@ func mission(level_id: String) -> void:
 		choice(body,v.name+(" ✓" if pending_modifier==v.id else ""),func():pending_modifier=v.id;mission(level_id),"s4_modifier_"+v.id,not level_id in m.state.profile.cleared)
 		text(body,v.rule+(" · 已有印记" if level_id+"_"+v.id in m.state.profile.modifier_marks else ""),14)
 	choice(body,"精英来访："+("开启" if pending_elite else "关闭"),func():pending_elite=not pending_elite;mission(level_id),"s4_elite_badge",not "L03" in m.state.profile.cleared or level_id in ["L01","L02"])
-	text(body,"精英在第2波追加：犰狳生命×1.5、攻击与漏菜+1。击退且守住该波才多给一次普通改良。")
+	text(body,"精英在第2波追加：犰狳生命×1.5、攻击与漏防+1。赶跑且守住该波才多给一次普通改良。")
 	text(body,"下方出征按钮进入新关卡准备；收获萝卜、布阵后点开始守护。带补给可获得1点仓库盾。",14)
 	choice(body,"配置天赋 · 目前%d/2" % m.state.profile.talent_equipped.size(),talents)
 
@@ -68,7 +68,7 @@ func reward() -> void:
 	var m=app.model;var b=m.state.battle
 	if not m.is_s4() or b.phase!="reward" or b.reward_queue.is_empty():return
 	var reward_source=b.reward_queue[0].source
-	var body=page("路线改造 · 本场仅选一项" if b.reward_kind=="form" else "守住第%d波 · 选一项改良" % b.wave,false,false)
+	var body=page("流派改造 · 本场仅选一项" if b.reward_kind=="form" else "守住第%d波 · 选一项改良" % b.wave,false,false)
 	app.button(body.get_parent().get_parent(),"稍后选择",Rect2(554,365,160,40),app.close_modal,"cancel_button")
 	text(body,b.get("feedback","")+"\n"+("选择后仍可在准备阶段招募对应伙伴。" if b.reward_kind=="form" else "本次出征有效，候选已经保存。"))
 	for id in b.candidates:
@@ -87,7 +87,7 @@ func reward() -> void:
 func reward_description(id: String, kind: String) -> String:
 	if id=="field_rations":return "立即获得2筹备粮，占用本场唯一改造机会。" if kind=="form" else "立即获得2筹备粮。"
 	if kind=="form":return app.model.lookup(app.model.rules.forms,id).get("effect","")
-	var effects={"bite":"大嘴伤害 +1","herbs":"医师每次回复 +1","repair":"仓库立即回复2点生命（最多10点）","double_block":"大嘴阻挡容量 +1（最多2位）","thick_hide":"大嘴生命上限 +8，并立即回复8点","wide_heal":"医师治疗范围 +30","leaf_edge":"长颈伤害 +1","quick_leaf":"长颈攻击间隔缩短10%","thick_fog":"雾团减速增加10个百分点（最多50%）","wide_fog":"雾团作用范围 +25","harvest_bonus":"每格作物收获额外 +1筹备粮","food_bonus":"立即获得2筹备粮","s3_spore_power":"蘑菇孢子伤害 +1","s3_spore_area":"蘑菇爆散半径 +18","s3_bell_range":"铃铛作用范围 +30","s3_bell_group":"铃铛每次受益人数 +1"}
+	var effects={"bite":"大嘴伤害 +1","herbs":"医师每次回复 +1","repair":"仓库立即回复2点耐久（最多10点）","double_block":"大嘴阻挡容量 +1（最多2位）","thick_hide":"大嘴生命上限 +8，并立即回复8点","wide_heal":"医师治疗范围 +30","leaf_edge":"长颈伤害 +1","quick_leaf":"长颈攻击间隔缩短10%","thick_fog":"雾团减速增加10个百分点（最多50%）","wide_fog":"雾团作用范围 +25","harvest_bonus":"每格作物收获额外 +1筹备粮","food_bonus":"立即获得2筹备粮","s3_spore_power":"蘑菇孢子伤害 +1","s3_spore_area":"蘑菇爆散半径 +18","s3_bell_range":"铃铛作用范围 +30","s3_bell_group":"铃铛每次受益人数 +1"}
 	return effects.get(id,"本次出征有效。")
 
 func command_targets(id: String) -> void:
@@ -104,16 +104,16 @@ func command_targets(id: String) -> void:
 			else:app.notify("目标无效或次数已用完"),"",not valid or b.commands_left<=0)
 
 func presets() -> void:
-	var m=app.model;var body=page("三份布阵草案")
-	text(body,"只在准备阶段应用，先返还已有伙伴实际费用，再按顺序购买。缺粮保留幽灵草案；作物不会被自动清除。")
+	var m=app.model;var body=page("三份布阵预设")
+	text(body,"只在准备阶段应用，先返还已有伙伴实际费用，再按顺序购买。缺粮保留虚影预设；作物不会被自动清除。")
 	for i in range(3):
 		var p=m.state.profile.presets[i]
-		text(body,"草案%d · %s" % [i+1,"空" if p.is_empty() else p.map_id+" / "+str(p.units.size())+"位"])
-		choice(body,"保存当前到草案%d" % (i+1),func():
-			if m.save_preset(i):app.commit("草案已保存");presets()
+		text(body,"预设%d · %s" % [i+1,"空" if p.is_empty() else p.map_id+" / "+str(p.units.size())+"位"])
+		choice(body,"保存当前到预设%d" % (i+1),func():
+			if m.save_preset(i):app.commit("预设已保存");presets()
 			else:app.notify("准备阶段才能保存"))
-		choice(body,"应用草案%d" % (i+1),func():m.apply_preset(i);app.commit(m.last_error);presets(),"",p.is_empty())
-	choice(body,"补齐当前草案",func():
+		choice(body,"应用预设%d" % (i+1),func():m.apply_preset(i);app.commit(m.last_error);presets(),"",p.is_empty())
+	choice(body,"补齐当前预设",func():
 		if m.state.battle.preset_slot>=0:m.apply_preset(m.state.battle.preset_slot,true)
 		else:m.fill_ghosts()
 		app.commit(m.last_error);presets())
@@ -124,10 +124,10 @@ func reports() -> void:
 	if m.is_s4() and m.state.battle.has("report") and not m.state.battle.get("report_saved",false):reports.push_front(m.state.battle.report)
 	for report in reports.slice(0,3):
 		text(body,"%s · 种子%d · %s" % [report.level,report.seed,"同种子重试" if report.retry else "新局"])
-		text(body,"有效伤害%d · 有效治疗%d · 敌方治疗%d\n授盾%d · 实际吸收%d · 带增益攻击%d次\n铃铛覆盖%d位 · 减速%d个目标 · 漏菜%d位 · 指令%d次" % [report.damage,report.heal,report.snail_heal,report.shield_granted,report.shield_absorbed,report.buffed_attacks,report.buff_coverage.size(),report.slow_targets.size(),report.leaks.size(),report.commands.size()],14)
+		text(body,"有效伤害%d · 有效治疗%d · 敌方治疗%d\n授盾%d · 实际吸收%d · 带增益攻击%d次\n铃铛覆盖%d位 · 减速%d个目标 · 漏防%d位 · 指令%d次" % [report.damage,report.heal,report.snail_heal,report.shield_granted,report.shield_absorbed,report.buffed_attacks,report.buff_coverage.size(),report.slow_targets.size(),report.leaks.size(),report.commands.size()],14)
 		for wave in report.waves:text(body,"第%d波：%s" % [wave.wave,wave.feedback],14)
 		for leak in report.leaks:text(body,"%s路 · %s · 第%d波 %.2f秒 · 仓库-%d" % ["上" if leak.lane==0 else "下",m.lookup(m.data.enemies,leak.actor).name,leak.wave+1,leak.tick*.05,leak.amount],14)
-	choice(body,"查看草案",presets)
+	choice(body,"查看预设",presets)
 
 func encounter() -> void:
 	var m=app.model;var body=page("下一波 · 实际来客队列")

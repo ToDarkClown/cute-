@@ -37,7 +37,7 @@ var decor_slot="A"
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
-	get_window().title="守住萝卜田 · S4"
+	get_window().title="守住萝卜田"
 	s4_menu=Menus.new(self)
 	var args = OS.get_cmdline_user_args()
 	preview = "--preview" in args
@@ -255,7 +255,7 @@ func _process(dt: float) -> void:
 			battle_clock.accumulator=accumulator
 			battle_clock.advance(dt,speed,combat_step)
 			accumulator=battle_clock.accumulator
-			if battle_clock.interrupted:paused=true;accumulator=0;commit("持续卡顿 · 已保护暂停，请继续")
+			if battle_clock.interrupted:paused=true;accumulator=0;commit("检测到画面卡顿 · 已自动暂停，点击即可继续")
 	if hidden and model.state.mode == "main": paused = true
 	save_timer += dt; refresh_timer += dt
 	if save_timer >= 5:
@@ -288,7 +288,7 @@ func present_events() -> void:
 				var fx_pos: Vector2 = main_view.facility_visual_position(int(event.slot)) if event.has("slot") and main_view.has_method("facility_visual_position") else p
 				if event.facility=="pod_trap":play_s3_fx("fx_spore_burst",fx_pos,"",false)
 		if event.kind == "leak":
-			audio.sound("raid",false); notify("%s路漏菜 · 仓库 -%d" % ["上" if event.lane == 0 else "下",event.amount])
+			audio.sound("raid",false); notify("%s路漏防 · 仓库 -%d" % ["上" if event.lane == 0 else "下",event.amount])
 			var img = picture(main_view.stage,"bunny_shock",Rect2(850,320,35,43)); fade_node(img)
 		elif event.kind in ["hit","heal"]:
 			if event.kind=="heal" and event.get("snail",false):
@@ -380,13 +380,13 @@ func show_result() -> void:
 	if won and model.state.battle.get("first_clear",false):message+=" 首次守住，已解锁："+", ".join(model.level().get("first_clear_unlocks",[])).replace("longneck","长颈哨兵").replace("leafy","叶菜").replace("edamame","毛豆").replace("third_plot","第三田").replace("fog","雾团守护").replace("camp_decor_","桌边摆件")
 	if won and model.state.battle.level.begins_with("C"):message="营地补给 +1（最多3份）。"+(" 首通纪念章已收下，无战力加成。" if model.state.battle.get("first_clear",false) else " 已有纪念章保留，可随时重试。")
 	if final:message="三处小院，九夜守望。大家围着萝卜仓安静坐下，最后一夜也平安过去了。八件小摆件与所有关卡都可以回来看。"
-	var box = open_modal("大家都安心回家了" if final else "今夜，萝卜田守住了" if won else "换个阵型，再来一次", "仓库还剩 %d 点生命 · 赶走 %d 位来客\n%s" % [model.state.battle.hp,model.state.battle.kills,message if won else "可收回伙伴重新配队；长颈覆盖远路，雾团延缓来客，医师照顾前排。"])
+	var box = open_modal("大家都安心回家了" if final else "今夜，萝卜田守住了" if won else "换个阵型，再来一次", "仓库还剩 %d 点耐久 · 赶走 %d 位来客\n%s" % [model.state.battle.hp,model.state.battle.kills,message if won else "可收回伙伴重新配队；长颈覆盖远路，雾团延缓来客，医师照顾前排。"])
 	button(box,"同种子重试 · 复用布阵",Rect2(25,270,260,44),func():
 		var previous=model.state.battle.duplicate(true)
 		if model.start_mission(false,previous.level,previous.get("modifier",""),previous.get("elite",false),true):
 			for g in previous.guardians:
 				if not model.place(g.actor,g.pad):model.state.battle.ghosts.append({"actor":g.actor,"pad":g.pad})
-			paused=false;accumulator=0;close_modal();refresh_text_size();apply_mode();commit("同种子重试 · 缺粮的伙伴保留为草案"),"restart_button")
+			paused=false;accumulator=0;close_modal();refresh_text_size();apply_mode();commit("同种子重试 · 缺粮的伙伴保留为预设"),"restart_button")
 	picture(box,"bunny_portrait",Rect2(300,190,132,96))
 	if won and model.state.battle.level.begins_with("C"):picture(box,model.level().badge,Rect2(440,190,80,80))
 	if final:picture(box,"camp_decor_08",Rect2(440,190,100,100))
@@ -551,7 +551,7 @@ func _input(event: InputEvent) -> void:
 
 func cycle_speed() -> void:
 	model.state.settings.main_speed_index=(model.state.settings.main_speed_index+1)%4
-	commit("守护速度 %s× · 3×后回1×" % str(speed));main_view.refresh()
+	commit("当前倍速 %s×" % str(speed));main_view.refresh()
 
 func combat_step() -> bool:
 	if model.state.battle.phase!="battle":return false

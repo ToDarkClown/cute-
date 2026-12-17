@@ -459,7 +459,7 @@ func planting() -> void:
 	var m := model()
 	var goals = m.camp_goals
 	auto_planting(center.content)
-	var head := page_section(center.content, "生产地", "sickle")
+	var head := page_section(center.content, "小院菜地", "sickle")
 	var grid := page_grid(head, 2)
 	plot_widgets = []
 	var plots: Array = goals.production_plots()
@@ -679,10 +679,10 @@ func expansion(parent: Container) -> void:
 	var count: int = 1 + m.camp_goals.production_plots().size()
 	var section := page_section(parent, "小院建设 · 已开垦 %d / 4 块田" % count, "fence")
 	if price <= 0:
-		page_line(section, "四块生产地都已扩建完成。", 13, Kit.INK_MUTED)
+		page_line(section, "四块小院菜地都已扩建完成。", 13, Kit.INK_MUTED)
 		return
-	var card := page_card(section, "第 %d 块生产田" % (count + 1),
-		"可直接开垦 · 相同作物和收获节奏下，理想总产量 +%.0f%%。" % (100.0 / count), app.art.texture("scene_plot"))
+	var card := page_card(section, "第 %d 块菜地" % (count + 1),
+		"可直接开垦 · 多种一块地，同种作物的理论总产量提高 %.0f%%。" % (100.0 / count), app.art.texture("scene_plot"))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	card.add_child(row)
@@ -695,15 +695,15 @@ func expansion(parent: Container) -> void:
 func construction(parent: Container) -> void:
 	var m := model()
 	var goals = m.camp_goals
-	var section := page_section(parent, "生产设施", "tools")
+	var section := page_section(parent, "田间设施", "tools")
 	var crops: Array[String] = []
 	var count: int = 1 + goals.production_plots().size()
 	for id in m.state.profile.crops:
 		var seconds: int = goals.production_seconds(id)
 		var coins: int = goals.production_coins(id)
 		crops.append("%s · %d 秒 / 株 · %d 金币 / 株 · %.0f 金币 / 小时" % [m.crop_name(id), seconds, coins, 3600.0 / seconds * coins * count])
-	page_card(section, "当前理想产量 · %d 块田" % count,
-		"\n".join(crops) + "\n按同种作物连续种收计算，未计浇水、空田和操作间隔。", app.art.texture("sprout_icon"))
+	page_card(section, "参考产量 · %d 块田" % count,
+		"\n".join(crops) + "\n按同种作物连续种收估算，未计入浇水加速与空田间隔。", app.art.texture("sprout_icon"))
 	var grid := page_grid(section, 2)
 	for id in m.Growth.config().garden:
 		var item: Dictionary = m.Growth.items()[id]
@@ -717,7 +717,7 @@ func construction(parent: Container) -> void:
 		var text := "升至 Lv.%d" % (offer.rank + 1) if offer.ready else String(offer.reason)
 		var action := page_action(card, text, buy_construction.bind(id, offer.rank + 1), offer.ready, not offer.ready or app.store.blocked or app.save_failure)
 		action.name = "GardenBuild_" + id
-	page_line(section, "自动收种按小院实际运行时间补充额度，关闭游戏后暂停。单田额度上限为每小时补充量加 4 株。", 13, Kit.INK_MUTED)
+	page_line(section, "自动收种额度按小院在线时间补充，退出游戏会暂停；单块田上限为每小时补充量 +4 株。", 13, Kit.INK_MUTED)
 
 func buy_construction(id: String, target: int) -> void:
 	var m := model()
@@ -831,7 +831,7 @@ func stock_page(host: Container) -> void:
 		for entry in counters:
 			entry.label.text = "%d 份" % int(camp.materials.get(String(entry.material), 0)))
 	host.add_child(timer)
-	page_line(host, "作物收获后进入仓库；仓库满时成熟作物会留在田里等你处理。", 12, Kit.INK_MUTED)
+	page_line(host, "收获的作物会存入仓库；仓库满时，成熟作物会先留在田里等你处理。", 12, Kit.INK_MUTED)
 
 func cook_page(host: Container) -> void:
 	var m := model()
@@ -856,7 +856,7 @@ func cook_page(host: Container) -> void:
 			else:
 				app.notify("材料不足或成品已满 6 份")
 		page_small(card, "制作 1 份", cook, not can_cook or int(camp.meals.get(recipe_id, 0)) >= 6)
-	page_line(host, "料理不会自动消耗；喂食在伙伴页面。", 12, Kit.INK_MUTED)
+	page_line(host, "料理不会自动消耗，想喂给伙伴请前往「伙伴与访客」页。", 12, Kit.INK_MUTED)
 
 func supply_page(host: Container) -> void:
 	var m := model()
@@ -872,7 +872,7 @@ func supply_page(host: Container) -> void:
 		pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		pip.add_theme_stylebox_override("panel", Journal.style("bar_fill_gold" if i < supply else "bar_track"))
 		pips.add_child(pip)
-	page_line(card, "补给只由收获产生，不能购买。", 12, Kit.INK_MUTED)
+	page_line(card, "补给只能通过收获作物获得，无法购买。", 12, Kit.INK_MUTED)
 	page_action(host, "去主线出征", func() -> void: app.switch_mode("main"), true, false, 170.0)
 
 # ---------------------------------------------------------------- companions
@@ -936,8 +936,8 @@ func toy_page(host: Container) -> void:
 				app.desktop_view.start_leaf_play(toy_id)
 			page_small(card, "在小院陪玩", play)
 		else:
-			page_line(card, "在萝卜小铺购买 · %d 金币" % int(spec.price), 12, Kit.COIN_INK)
-	page_action(host, "去小铺看看", func() -> void: center.open_page("shop"))
+			page_line(card, "在装扮商城购买 · %d 金币" % int(spec.price), 12, Kit.COIN_INK)
+	page_action(host, "去商城看看", func() -> void: center.open_page("shop"))
 
 func visitor_page(host: Container) -> void:
 	var m := model()
@@ -1014,7 +1014,7 @@ func wishes() -> void:
 		preview.custom_minimum_size = Vector2(90, 62)
 		reward_row.add_child(preview)
 		page_line(reward_row, "奖励 · %s\n%s" % [WISH_REWARDS.get(wish.reward_kind, ""),
-			"完成后会收进收藏" if not goals.ready() else "已完成，可以领取"], 13, Kit.INK_SOFT)
+			"完成后即可收入收藏" if not goals.ready() else "已完成，可以领取"], 13, Kit.INK_SOFT)
 		var actions := HBoxContainer.new()
 		actions.add_theme_constant_override("separation", 6)
 		card.add_child(actions)
@@ -1092,7 +1092,7 @@ func decor_collection(host: Container) -> void:
 	var m := model()
 	var camp: Dictionary = m.state.camp
 	if m.state.profile.decor.is_empty():
-		page_line(host, "还没有挂饰。完成有挂饰奖励的心愿，或在塔防主线获得摆件。", 13, Kit.INK_MUTED)
+		page_line(host, "还没有挂饰。完成有挂饰奖励的心愿，或在主战场获得摆件。", 13, Kit.INK_MUTED)
 		return
 	for slot in ["A", "B", "C"]:
 		var current := String(camp.decor_slots.get(slot, ""))
@@ -1118,7 +1118,7 @@ func decor_collection(host: Container) -> void:
 				if m.set_decor(slot, "") and app.commit("已取下挂饰"):
 					center.open_page("wishes")
 			page_small(card, "取下", clear)
-	page_line(host, "挂饰会挂在小院木牌下，最多三个位置。", 12, Kit.INK_MUTED)
+	page_line(host, "挂饰会挂在小院木牌下方，最多可挂 3 件。", 12, Kit.INK_MUTED)
 
 func place_decor(slot: String, id: String) -> void:
 	var m := model()
@@ -1154,7 +1154,7 @@ func theme_collection(host: Container) -> void:
 
 func shop() -> void:
 	if not app.cosmetic_visuals.ready():
-		page_line(center.shop_slot, "商城素材正在制作，当前未开放购买。", 14, Kit.INK_MUTED)
+		page_line(center.shop_slot, "商城正在筹备中，暂未开放购买。", 14, Kit.INK_MUTED)
 		return
 	var host := PanelContainer.new()
 	host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1182,7 +1182,7 @@ func codex() -> void:
 	var entries: Array = m.Progress.ACHIEVEMENTS
 	var progress: Dictionary = m.achievement_progress()
 	var head := page_card(center.content, "成就 · %d/%d" % [profile.achievements.size(), entries.size()],
-		"战斗、小院与收藏共同记录。完成的成就会在游戏里弹出提示。", app.art.texture("s3_badge_c01"), Color("faf2e5"))
+		"战斗、小院与收藏的进度都会记在这里，达成时会在界面弹出提示。", app.art.texture("s3_badge_c01"), Color("faf2e5"))
 	var grid := page_grid(center.content, 2)
 	for item in entries:
 		var done: bool = item[0] in profile.achievements
@@ -1197,7 +1197,7 @@ func codex() -> void:
 	head.add_child(row)
 	page_small(row, "卡牌图鉴 · %d/15" % profile.card_dex.size(), app.s4_menu.card_dex.bind(app.open_manage_center.bind("codex")))
 	page_small(row, "伙伴与来客图鉴", app.show_codex)
-	page_small(row, "卡牌商店", func() -> void: app.show_card_pack_shop(""))
+	page_small(row, "撕卡包", func() -> void: app.show_card_pack_shop(""))
 
 # ------------------------------------------------------------------- settings
 
@@ -1249,7 +1249,7 @@ func settings() -> void:
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	settings_toggle(window_card, "大字号", "large_text", "放大界面文字，长内容可滚动查看。", "color/textsize", "tile_wheat", true)
 	settings_toggle(window_card, "小窗置顶", "topmost", "让小院与桌宠窗口保持在其他窗口上方。", "color/pin", "tile_rose", true)
-	settings_toggle(window_card, "透明兼容底板", "compatibility", "为透明窗口显示兼容底板。", "color/eye", "tile_leaf", true)
+	settings_toggle(window_card, "窗口防闪烁底板", "compatibility", "当透明窗口显示异常时，开启防闪烁底板。", "color/eye", "tile_leaf", true)
 
 	var cadence := Journal.settings_row(window_card, "挂机帧率", "挂机时的刷新率，兼顾电量与流畅度。", "color/speed", "tile_sky", true, false)
 	var seg := PanelContainer.new()
@@ -1316,15 +1316,15 @@ func settings() -> void:
 
 	var assist := page_section(right, "辅助与引导", "heart")
 	var assist_card := Journal.card_panel(assist, 14, 10)
-	settings_toggle(assist_card, "减少动作", "reduced_motion", "减少装饰动作与小院环境动画。", "color/motion", "tile_sky", true)
-	settings_toggle(assist_card, "轻松陪玩", "easy_play", "新开小游戏时使用更轻松的辅助规则。", "color/heart", "tile_rose", true)
-	settings_toggle(assist_card, "新规则引导", "tutorial", "开启新规则的操作提示。", "color/book", "tile_wheat", true)
+	settings_toggle(assist_card, "减少动作", "reduced_motion", "减少装饰动画与小院环境动效。", "color/motion", "tile_sky", true)
+	settings_toggle(assist_card, "轻松模式", "easy_play", "新开小游戏时启用更宽松的辅助规则。", "color/heart", "tile_rose", true)
+	settings_toggle(assist_card, "新规则引导", "tutorial", "遇到新机制时弹出操作提示。", "color/book", "tile_wheat", true)
 	settings_toggle(assist_card, "打字键位反馈", "typing_key_feedback", "打字模式显示按键反馈。", "color/keyboard", "tile_leaf", false)
 
 	var system := page_section(right, "系统", "settings")
 	var system_card := Journal.card_panel(system, 14, 10)
 	var boss_row: Container = Journal.settings_row(system_card, "老板键 · " + app.BossKey.label(app.boss_binding()),
-		"隐藏或恢复游戏窗口，可点击下方按钮重录。", "color/keyboard", "tile_leaf", true)
+		"一键隐藏或恢复游戏窗口，可点击下方按钮重新设置。", "color/keyboard", "tile_leaf", true)
 	var keys := HBoxContainer.new()
 	keys.add_theme_constant_override("separation", 4)
 	boss_row.add_child(keys)

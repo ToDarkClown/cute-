@@ -161,7 +161,7 @@ func sortie_checks() -> void:
 	for large in [false,true]:
 		m.state.settings.large_text=large
 		app.campaign_view.show_levels()
-		button_with_text(app.modal_actions,"高级出征").pressed.emit()
+		button_with_text(app.modal_actions,"挑战重打").pressed.emit()
 		await frames()
 		check(app.content_body.find_children("*","PanelContainer",true,false).size()==6,"advanced expedition has six cards")
 		check(app.active_box.get_global_rect().encloses(app.modal_actions.get_global_rect()),"advanced expedition actions fit in both text sizes")
@@ -179,7 +179,7 @@ func sortie_checks() -> void:
 	check(app.s4_menu.pending_elite,"elite card toggles")
 	button_with_text(app.content_body,"查看天赋树").pressed.emit()
 	await frames()
-	button_with_text(app.modal_actions,"返回高级出征").pressed.emit()
+	button_with_text(app.modal_actions,"返回挑战重打").pressed.emit()
 	check(app.s4_menu.pending_modifier=="rich" and app.s4_menu.pending_elite,"return from tree retains expedition options")
 	button_with_text(app.modal_actions,"不带补给 · 出征").pressed.emit()
 	check(m.state.battle.modifier=="rich" and m.state.battle.elite,"footer submits selected options")

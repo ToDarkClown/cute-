@@ -143,7 +143,7 @@ func setup(controller: Node) -> void:
 	shop.add_theme_constant_override("separation", 7 if small else 8)
 	if not embedded:
 		var heading = row(shop)
-		var title = label(heading, "萝卜小铺", 26)
+		var title = label(heading, "装扮商城", 26)
 		if small: app.enable_window_drag(title)
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var coin := TextureRect.new()
@@ -160,7 +160,7 @@ func setup(controller: Node) -> void:
 		close_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		heading.add_child(close_button)
 	var tabs = row(shop)
-	for entry in [["守卫", "guardian"], ["怪物", "monster"], ["场景装扮", "scene"], ["玩具", "toys"], ["已拥有", "owned"]]:
+	for entry in [["守卫", "guardian"], ["来客", "monster"], ["场景装扮", "scene"], ["玩具", "toys"], ["已拥有", "owned"]]:
 		var tab = button(tabs, entry[0], change_scope.bind(entry[1]))
 		tab.theme_type_variation = "JournalTab"
 		if embedded:
@@ -269,7 +269,7 @@ func setup(controller: Node) -> void:
 	default_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	default_button.flat = true
 	default_button.add_theme_font_size_override("font_size", 13)
-	default_button.tooltip_text = "卸下当前外观，恢复初始样子（免费）"
+	default_button.tooltip_text = "卸下当前装扮，恢复默认外观（免费）"
 	default_button.visible = false
 	action_button = button(transaction_row, "选择一件装扮", primary_action, true)
 	action_button.custom_minimum_size = Vector2(145 if embedded else 224, 40)
@@ -347,7 +347,7 @@ func build_fitting_controls(body: VBoxContainer) -> void:
 		comparing = compare_button.button_pressed
 		refresh())
 	compare_button.toggle_mode = true
-	compare_button.tooltip_text = "切换查看正式搭配和试穿搭配"
+	compare_button.tooltip_text = "在正式搭配与试穿效果之间切换"
 	reset_button = button(compare_row, "还原", reset_preview)
 	reset_button.tooltip_text = "撤销本次试穿，恢复正式搭配"
 	for control in [clip_picker, compare_button, reset_button]:
@@ -581,7 +581,7 @@ func refresh_fitting_controls(formal: Dictionary, owned: Array) -> void:
 		btn.tooltip_text = reg_prefix + (item_name if comparing else "移除「%s」" % item_name)
 		btn.accessibility_name = btn.tooltip_text
 	var unowned = outfit.values().filter(func(id): return not id in owned)
-	fitting_status.text = "正式搭配" if comparing or not changed else "试穿中" if unowned.is_empty() else "试穿中 · 有未购装扮"
+	fitting_status.text = "正式搭配" if comparing or not changed else "试穿中" if unowned.is_empty() else "试穿中 · 含未购装扮"
 	if small and not is_scene_target(): fitting_status.text = "桌边预览 · " + fitting_status.text
 	fitting_status.tooltip_text = fitting_status.text
 
@@ -958,7 +958,7 @@ func persist(message: String) -> bool:
 	if not app.store.save(snapshot):
 		app.save_failure = true
 		app.paused = true
-		show_transaction_notice("保存失败，请在保存错误界面重试；本次操作尚未确认。")
+		show_transaction_notice("保存失败，请先在提示界面重试保存（本次操作尚未生效）。")
 		app.if_storage_error()
 		return false
 	app.model.state.save_sequence = maxi(app.model.state.save_sequence, snapshot.save_sequence)
