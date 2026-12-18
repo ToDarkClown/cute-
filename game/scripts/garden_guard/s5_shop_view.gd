@@ -235,7 +235,9 @@ func setup(controller: Node) -> void:
 	grid.add_theme_constant_override("h_separation", 10)
 	grid.add_theme_constant_override("v_separation", 10)
 	scroll.add_child(grid)
-	shop.add_child(HSeparator.new())
+	var shop_rule := Journal.fixed_art("rule_dashed", Vector2(1, Journal.visible_size("rule_dashed").y))
+	shop_rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shop.add_child(shop_rule)
 	var transaction: Container = column(shop) if embedded else shop
 	var transaction_row := HBoxContainer.new()
 	transaction_row.add_theme_constant_override("separation", 6 if embedded else 10)
@@ -243,17 +245,19 @@ func setup(controller: Node) -> void:
 	if not embedded:
 		transaction.add_child(transaction_row)
 	shortage_help = PanelContainer.new()
-	shortage_help.custom_minimum_size = Vector2(24, 24)
+	shortage_help.custom_minimum_size = Vector2(26, 26)
 	shortage_help.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	shortage_help.mouse_default_cursor_shape = Control.CURSOR_HELP
 	var help_style = Journal.style("res_icon_ring").duplicate() as StyleBoxTexture
-	help_style.set_content_margin_all(0)
+	help_style.set_content_margin_all(4)
 	shortage_help.add_theme_stylebox_override("panel", help_style)
 	transaction_row.add_child(shortage_help)
-	var question = label(shortage_help, "?", 16)
-	question.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	question.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	question.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var help_icon := TextureRect.new()
+	help_icon.texture = Journal.texture("color/help")
+	help_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	help_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	help_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shortage_help.add_child(help_icon)
 	set_shortage_help("")
 	var message = column(transaction if embedded else transaction_row)
 	message.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -265,10 +269,18 @@ func setup(controller: Node) -> void:
 		detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		transaction.add_child(transaction_row)
 	default_button = button(transaction_row, "恢复默认", restore_default)
-	default_button.custom_minimum_size = Vector2(96, 40)
+	default_button.custom_minimum_size = Vector2(96, 38)
 	default_button.size_flags_horizontal = Control.SIZE_SHRINK_END
-	default_button.flat = true
-	default_button.add_theme_font_size_override("font_size", 13)
+	default_button.add_theme_font_size_override("font_size", 13 + (2 if app.model.state.settings.large_text else 0))
+	for state in Journal.STATES:
+		var skin := Journal.style("btn_secondary_" + state)
+		if skin != null:
+			var copy := skin.duplicate() as StyleBoxTexture
+			copy.content_margin_left = 8
+			copy.content_margin_right = 8
+			copy.content_margin_top = 4
+			copy.content_margin_bottom = 5
+			default_button.add_theme_stylebox_override(state, copy)
 	default_button.tooltip_text = "卸下当前装扮，恢复默认外观（免费）"
 	default_button.visible = false
 	action_button = button(transaction_row, "选择一件装扮", primary_action, true)
@@ -327,12 +339,14 @@ func build_fitting_controls(body: VBoxContainer) -> void:
 	fitting_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fitting_status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var tools = row(body) if not embedded else body
+	if not embedded:
+		tools.add_theme_constant_override("separation", 6)
 	clip_picker = OptionButton.new()
 	clip_picker.clip_text = true
 	clip_picker.fit_to_longest_item = false
-	clip_picker.custom_minimum_size.x = 100 if embedded else 135
+	clip_picker.custom_minimum_size.x = 100 if embedded else 148
 	clip_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	clip_picker.add_theme_font_size_override("font_size", 16 + (2 if app.model.state.settings.large_text else 0))
+	clip_picker.add_theme_font_size_override("font_size", 14 + (2 if app.model.state.settings.large_text else 0))
 	clip_picker.tooltip_text = "预览角色动作"
 	tools.add_child(clip_picker)
 	clip_picker.item_selected.connect(func(index):
@@ -353,8 +367,30 @@ func build_fitting_controls(body: VBoxContainer) -> void:
 	for control in [clip_picker, compare_button, reset_button]:
 		control.custom_minimum_size.y = 34
 	for control in [compare_button, reset_button]:
-		control.flat = true
 		control.size_flags_horizontal = Control.SIZE_EXPAND_FILL if embedded else Control.SIZE_SHRINK_BEGIN
+		control.add_theme_font_size_override("font_size", 13 + (2 if app.model.state.settings.large_text else 0))
+		for state in Journal.STATES:
+			var skin := Journal.style("btn_secondary_" + state)
+			if skin != null:
+				var copy := skin.duplicate() as StyleBoxTexture
+				copy.content_margin_left = 6
+				copy.content_margin_right = 6
+				copy.content_margin_top = 4
+				copy.content_margin_bottom = 5
+				control.add_theme_stylebox_override(state, copy)
+		if control.has_theme_stylebox_override("pressed"):
+			control.add_theme_stylebox_override("hover_pressed", control.get_theme_stylebox("pressed"))
+	var active_compare := Journal.style("btn_primary_normal")
+	if active_compare != null:
+		var pressed_copy := active_compare.duplicate() as StyleBoxTexture
+		pressed_copy.content_margin_left = 6
+		pressed_copy.content_margin_right = 6
+		pressed_copy.content_margin_top = 4
+		pressed_copy.content_margin_bottom = 5
+		compare_button.add_theme_stylebox_override("pressed", pressed_copy)
+		compare_button.add_theme_stylebox_override("hover_pressed", pressed_copy)
+		compare_button.add_theme_color_override("font_pressed_color", Color("fff9e9"))
+		compare_button.add_theme_color_override("font_hover_pressed_color", Color("fff9e9"))
 	slots = row(body)
 	slots.add_theme_constant_override("separation", 5)
 
@@ -673,9 +709,9 @@ func refresh_toy_action(profile: Dictionary, owned: Array) -> void:
 		set_shortage_help(COIN_SOURCE_HINT)
 
 func style_coin_action() -> void:
-	action_button.add_theme_color_override("font_color", Kit.COIN_LIGHT)
-	for state in ["font_hover_color", "font_pressed_color", "font_focus_color"]:
-		action_button.add_theme_color_override(state, Kit.COIN_INK)
+	action_button.add_theme_color_override("font_color", Color("fff6d2"))
+	for state in ["font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		action_button.add_theme_color_override(state, Color("fffbe8"))
 
 func set_shortage_help(hint: String) -> void:
 	shortage_help.tooltip_text = hint

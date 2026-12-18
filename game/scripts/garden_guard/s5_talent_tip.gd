@@ -89,8 +89,8 @@ func setup(controller: Node) -> void:
 	model = controller.model
 	large = model.state.settings.large_text
 	mouse_filter = MOUSE_FILTER_IGNORE
-	var surface := Kit.paper(Color("fffaf0fb"), Color("bc986a"), 13, 1, 3)
-	surface.set_content_margin_all(10)
+	var surface := Kit.paper(Color("fff9ecf5"), Color("b9905c"), 13, 2, 6)
+	surface.set_content_margin_all(11)
 	add_theme_stylebox_override("panel", surface)
 	var body := VBoxContainer.new()
 	body.mouse_filter = MOUSE_FILTER_IGNORE
@@ -133,10 +133,8 @@ func setup(controller: Node) -> void:
 	effect = note(change_row, "", 17, Color("513c2a"), true)
 
 	# 条件只在左区换行，右端固定显示花费与缺口，不再和效果对比共用一行。
-	var rule := ColorRect.new()
-	rule.mouse_filter = MOUSE_FILTER_IGNORE
-	rule.custom_minimum_size.y = 1
-	rule.color = Kit.BORDER
+	var rule := Kit.Journal.fixed_art("rule_dashed", Vector2(1, Kit.Journal.visible_size("rule_dashed").y))
+	rule.size_flags_horizontal = SIZE_EXPAND_FILL
 	current.add_child(rule)
 	var footer := HBoxContainer.new()
 	footer.mouse_filter = MOUSE_FILTER_IGNORE
@@ -153,7 +151,22 @@ func setup(controller: Node) -> void:
 	prerequisite = note(conditions, "", 13)
 	next_rank = note(conditions, "", 13)
 	no_gate = note(conditions, "无前置要求", 13)
-	price = note(footer, "", 14, Kit.COIN_INK)
+	var price_row := HBoxContainer.new()
+	price_row.mouse_filter = MOUSE_FILTER_IGNORE
+	price_row.size_flags_vertical = SIZE_SHRINK_CENTER
+	price_row.add_theme_constant_override("separation", 4)
+	footer.add_child(price_row)
+	var coin_tex := Kit.Journal.texture("color/coin")
+	if coin_tex != null:
+		var coin_glyph := TextureRect.new()
+		coin_glyph.texture = coin_tex
+		coin_glyph.custom_minimum_size = Vector2(16, 16)
+		coin_glyph.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		coin_glyph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		coin_glyph.size_flags_vertical = SIZE_SHRINK_CENTER
+		coin_glyph.mouse_filter = MOUSE_FILTER_IGNORE
+		price_row.add_child(coin_glyph)
+	price = note(price_row, "", 14, Kit.COIN_INK)
 	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	price.size_flags_vertical = SIZE_SHRINK_CENTER
 	price.add_theme_stylebox_override("normal", Kit.pill(Color("ffedbf"), Color("ebcd8b")))

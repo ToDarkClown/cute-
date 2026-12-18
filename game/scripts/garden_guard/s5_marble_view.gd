@@ -377,7 +377,9 @@ func draw_pond(canvas: CanvasItem) -> void:
 		var at := center + Vector2(-30 + i * 26, -4 + i * 7)
 		ellipse(canvas, at, 8, 4.2, Color("6f9b5e"))
 		canvas.draw_circle(at + Vector2(2, -1.4), 2.2, Color("c8dfae", 0.9), true, -1, true)
-	canvas.draw_arc(center, 57, 0.4, 2.7, 18, Color("6f8a5a", 0.5), 1.6, true)
+	canvas.draw_set_transform(center, 0.0, Vector2(1.0, 33.0 / 60.0))
+	canvas.draw_arc(Vector2.ZERO, 57.0, 0.4, 2.7, 24, Color("6f8a5a", 0.5), 1.8, true)
+	canvas.draw_set_transform(Vector2.ZERO)
 
 # ---------------------------------------------------------------- live layer
 
@@ -396,9 +398,12 @@ func draw_live() -> void:
 	var entry: float = clampf(float(marble.get("entry", 0.0)), 0.0, 1.0)
 	# Water ripple in the pond sits under the track end holes.
 	var pond := pond_center()
-	for i in range(3 if pond_fits() else 0):
-		var phase := fmod(clock * 0.32 + float(i) * 0.33, 1.0)
-		canvas.draw_arc(pond, 12.0 + phase * 30.0, 0, TAU, 22, Color(0.85, 0.95, 0.92, 0.20 * (1.0 - phase)), 1.2, true)
+	if pond_fits():
+		canvas.draw_set_transform(pond, 0.0, Vector2(1.0, 33.0 / 60.0))
+		for i in range(3):
+			var phase := fmod(clock * 0.32 + float(i) * 0.33, 1.0)
+			canvas.draw_arc(Vector2.ZERO, 12.0 + phase * 30.0, 0, TAU, 24, Color(0.85, 0.95, 0.92, 0.22 * (1.0 - phase)), 1.4, true)
+		canvas.draw_set_transform(Vector2.ZERO)
 	var burrow := Journal.texture("scene/marble/start_burrow")
 	if burrow != null:
 		canvas.draw_texture_rect(burrow, Rect2(start_at - Vector2(26, 27), Vector2(52, 52)), false)

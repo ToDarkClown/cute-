@@ -13,19 +13,21 @@ var chip := StyleBoxFlat.new()
 var shine := StyleBoxFlat.new()
 
 func _init() -> void:
-	frame.bg_color=Color("fff3db")
-	frame.border_color=Color("795b46")
+	frame.bg_color=Color("fff8ea")
+	frame.border_color=Color("9e7550")
 	frame.set_border_width_all(2)
-	frame.set_corner_radius_all(10)
-	frame.shadow_color=Color("584639",.18)
-	frame.shadow_size=3
+	frame.set_corner_radius_all(11)
+	frame.shadow_color=Color("584029",.22)
+	frame.shadow_size=4
 	frame.shadow_offset=Vector2(0,2)
-	track.bg_color=Color("d7c7a6")
-	track.set_corner_radius_all(3)
-	fill.set_corner_radius_all(2)
-	chip.bg_color=Color("dfb471")
-	chip.set_corner_radius_all(2)
-	shine.bg_color=Color("fff8dd",.24)
+	track.bg_color=Color("dfcfa9")
+	track.border_color=Color("bfa57d")
+	track.set_border_width_all(1)
+	track.set_corner_radius_all(4)
+	fill.set_corner_radius_all(3)
+	chip.bg_color=Color("e5b96f")
+	chip.set_corner_radius_all(3)
+	shine.bg_color=Color("fff9e4",.32)
 	shine.set_corner_radius_all(2)
 
 func set_value(value: int, cap: int, reduced: bool = false) -> void:
@@ -45,7 +47,7 @@ func advance(dt: float, reduced: bool) -> void:
 
 func draw_bar(canvas: CanvasItem, center: Vector2, font: Font, icon: Texture2D, title: String, large: bool = false) -> void:
 	var critical := hp*10<=maximum*3
-	frame.border_color=Color("ac6750") if critical else Color("795b46")
+	frame.border_color=Color("b65d44") if critical else Color("9e7550")
 	# A 144x44 plate covered most of the barn roof. The compact plate keeps the
 	# same information and lets the building stay the subject.
 	canvas.draw_style_box(frame,Rect2(center+Vector2(-59,-18),Vector2(118,36)))

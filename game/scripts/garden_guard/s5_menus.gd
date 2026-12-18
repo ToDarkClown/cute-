@@ -70,15 +70,32 @@ func foldable_section(body: VBoxContainer, title: String) -> FoldableContainer:
 	var fold := FoldableContainer.new()
 	fold.title = title
 	fold.add_theme_font_size_override("font_size", 16 + (2 if app.model.state.settings.large_text else 0))
-	var panel := Kit.paper(Color("fff9eb"), Color("d8b895"), 10, 1)
-	panel.set_content_margin_all(10)
-	var hover := panel.duplicate() as StyleBoxFlat
-	hover.bg_color = Color("f7e8cb")
-	for style_name in ["panel", "title_panel", "title_collapsed_panel"]:
-		fold.add_theme_stylebox_override(style_name, panel)
-	for style_name in ["title_hover_panel", "title_collapsed_hover_panel"]:
-		fold.add_theme_stylebox_override(style_name, hover)
-	fold.add_theme_stylebox_override("focus", app.ui_theme.get_stylebox("focus", "Button"))
+	var card_norm := Journal.style("panel_card")
+	var card_hover := Journal.style("panel_card_hover")
+	var body_well := Journal.style("panel_well")
+	if card_norm != null and card_hover != null and body_well != null:
+		var title_box := card_norm.duplicate() as StyleBoxTexture
+		title_box.set_content_margin_all(10)
+		var hover_box := card_hover.duplicate() as StyleBoxTexture
+		hover_box.set_content_margin_all(10)
+		var well_box := body_well.duplicate() as StyleBoxTexture
+		well_box.set_content_margin_all(10)
+		fold.add_theme_stylebox_override("panel", well_box)
+		for style_name in ["title_panel", "title_collapsed_panel"]:
+			fold.add_theme_stylebox_override(style_name, title_box)
+		for style_name in ["title_hover_panel", "title_collapsed_hover_panel"]:
+			fold.add_theme_stylebox_override(style_name, hover_box)
+		fold.add_theme_stylebox_override("focus", Journal.focus_ring(10))
+	else:
+		var panel := Kit.paper(Color("fff9eb"), Color("d8b895"), 10, 1)
+		panel.set_content_margin_all(10)
+		var hover := panel.duplicate() as StyleBoxFlat
+		hover.bg_color = Color("f7e8cb")
+		for style_name in ["panel", "title_panel", "title_collapsed_panel"]:
+			fold.add_theme_stylebox_override(style_name, panel)
+		for style_name in ["title_hover_panel", "title_collapsed_hover_panel"]:
+			fold.add_theme_stylebox_override(style_name, hover)
+		fold.add_theme_stylebox_override("focus", app.ui_theme.get_stylebox("focus", "Button"))
 	for color_name in ["font_color", "collapsed_font_color", "hover_font_color"]:
 		fold.add_theme_color_override(color_name, Color("493126"))
 	fold.add_theme_constant_override("h_separation", 6)
@@ -102,13 +119,19 @@ func info_card(parent: Container, title: String, description: String, icon: Text
 	surface.add_theme_stylebox_override("panel",style)
 	var skin_id := journal_id
 	if skin_id.is_empty() and not app.small_mode():
-		skin_id = "panel_card"
+		if tint == FEATURE_TINT or tint == Color("e7edce") or tint == Color("e9ecd5") or tint == Kit.LEAF_SOFT:
+			skin_id = "panel_card_selected"
+		elif tint == QUIET_TINT or tint == Color("f7e7cc"):
+			skin_id = "panel_card_hover"
+		else:
+			skin_id = "panel_card"
 	if not skin_id.is_empty():
 		var skin := Kit.Journal.style(skin_id)
 		if skin != null:
-			skin = skin.duplicate() as StyleBoxTexture
-			skin.modulate_color = tint
-			surface.add_theme_stylebox_override("panel", skin)
+			var copy := skin.duplicate() as StyleBoxTexture
+			copy.content_margin_top = vertical_padding
+			copy.content_margin_bottom = vertical_padding
+			surface.add_theme_stylebox_override("panel", copy)
 	parent.add_child(surface)
 	var content=VBoxContainer.new()
 	content.add_theme_constant_override("separation",7)
@@ -222,11 +245,11 @@ func wave_stats(card: VBoxContainer, enemy: Dictionary, elite: bool) -> void:
 	row.add_theme_constant_override("separation",8)
 	card.add_child(row)
 	var hp := ceili(enemy.hp*m.state.battle.get("hp_multiplier",1.0)*(1.5 if elite else 1.0))
-	wave_stat(row,"heart_icon",str(hp),"生命 %d" % hp)
+	wave_stat(row,"color/heart",str(hp),"生命 %d" % hp)
 	var armor: int=enemy.get("armor",0)
 	wave_stat(row,"armor_icon",str(armor),"护甲 %d：每次受到伤害减少 %d 点，至少受到 1 点伤害。" % [armor,armor])
 	if enemy.get("can_split",false):
-		wave_stat(row,"sprout_icon","×2","被赶跑后分裂成 2 只小花苞团子")
+		wave_stat(row,"color/sprout","×2","被赶跑后分裂成 2 只小花苞团子")
 	elif enemy.has("heal"):
 		wave_stat(row,"heal_icon","+%d" % enemy.heal,"每次治疗最多 %d 名同伴，每名回复 %d 点生命" % [enemy.heal_targets,enemy.heal])
 	elif enemy.has("burrow_speed"):
@@ -247,7 +270,7 @@ func wave_stat(row: HBoxContainer, alias: String, value: String, hint: String) -
 		glyph=BurrowGlyph.new()
 	else:
 		var icon := TextureRect.new()
-		icon.texture=app.art.texture(alias)
+		icon.texture = Journal.texture(alias) if alias.begins_with("color/") or alias.begins_with("mono/") else app.art.texture(alias)
 		icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		glyph=icon
@@ -262,7 +285,11 @@ func choice(body: VBoxContainer, title: String, action: Callable, alias: String 
 	return menu_button(body,title,action,alias,disabled)
 func menu_button(parent: Container, title: String, action: Callable, alias: String = "", disabled: bool = false) -> Button:
 	var btn=MenuChoice.new();btn.controller=app;btn.text=title;btn.custom_minimum_size.y=38;btn.size_flags_horizontal=Control.SIZE_EXPAND_FILL;btn.add_theme_font_size_override("font_size",16+(2 if app.model.state.settings.large_text else 0));btn.disabled=disabled;parent.add_child(btn);btn.pressed.connect(action)
-	if not alias.is_empty():btn.icon=app.art.texture(alias);btn.expand_icon=true;btn.add_theme_constant_override("icon_max_width",30)
+	if not alias.is_empty():
+		var is_journal := alias.begins_with("color/") or alias.begins_with("mono/") or alias.begins_with("badge_")
+		btn.icon = Journal.texture(alias) if is_journal else app.art.texture(alias)
+		btn.expand_icon = true
+		btn.add_theme_constant_override("icon_max_width", 22 if is_journal else 30)
 	btn.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	btn.tooltip_text=title
 	if title.ends_with(" 金币"):
@@ -310,7 +337,7 @@ func mission(level_id: String, scroll_offset: int = 0) -> void:
 	var modifier: Dictionary=m.lookup(m.rules.modifiers,pending_modifier)
 	var food: int=level.initial_food+modifier.get("initial_food_delta",0)+m.starting_food_bonus(m.state.profile.tree)
 	var entrances := "%d 个入口 · 分批错峰进攻" % lanes
-	info_card(body,goal,"%s · %d波 · 最多%d位守卫 · 开局%d粮 · 出征补给 %d/3（1份换1点基地护盾）\n路线：%s。确认出征后记录路线，同种子重试保留布局。" % [entrances,level.waves.size(),level.team_cap,food,m.state.profile.supply,"、".join(recipes)],app.art.texture("play_button"),FEATURE_TINT)
+	info_card(body,goal,"%s · %d波 · 最多%d位守卫 · 开局%d粮 · 出征补给 %d/3（1份换1点基地护盾）\n路线：%s。确认出征后记录路线，同种子重试保留布局。" % [entrances,level.waves.size(),level.team_cap,food,m.state.profile.supply,"、".join(recipes)],Journal.texture("color/play"),FEATURE_TINT)
 	if MechanismUI.active(level.get("mechanics", {})):
 		MechanismUI.add_briefing(self, body, m, level)
 
@@ -336,11 +363,14 @@ func mission(level_id: String, scroll_offset: int = 0) -> void:
 	choice(elite,"已开启 · 点击关闭" if pending_elite else "已关闭 · 点击开启" if not elite_locked else "未解锁",func():
 		pending_elite=not pending_elite
 		mission(level_id,scroll.scroll_vertical),"",elite_locked)
-	var tree=info_card(options,"萝卜天赋树","战斗加成从下次出征生效。",app.art.texture("sprout_icon"))
+	var tree=info_card(options,"萝卜天赋树","战斗加成从下次出征生效。",Journal.texture("color/sprout"))
 	text(tree, "持有 %s 金币" % m.Economy.format(m.state.profile.coins)).add_theme_color_override("font_color", Kit.COIN_INK)
 	choice(tree,"查看天赋树",func():var position=scroll.scroll_vertical;talents(func():mission(level_id,position)))
-	menu_button(row,"不带补给 · 出征",func():app.start_configured_mission(false, level_id, pending_modifier, pending_elite),"play_button")
-	menu_button(row,"带1份补给 · 出征",func():app.start_configured_mission(true, level_id, pending_modifier, pending_elite),"shield_icon").disabled=m.state.profile.supply<1
+	var go_plain := menu_button(row,"不带补给 · 出征",func():app.start_configured_mission(false, level_id, pending_modifier, pending_elite),"color/play")
+	go_plain.theme_type_variation = "JournalPrimaryAction"
+	var go_supply := menu_button(row,"带1份补给 · 出征",func():app.start_configured_mission(true, level_id, pending_modifier, pending_elite),"color/shield")
+	go_supply.theme_type_variation = "JournalAccent"
+	go_supply.disabled = m.state.profile.supply < 1
 	menu_button(row,"取消",app.close_modal)
 	if scroll_offset>0:scroll.set_deferred("scroll_vertical",scroll_offset)
 func preview(id: String, kind: String) -> Dictionary:
@@ -643,7 +673,7 @@ func route_upgrades() -> void:
 		empty_top.add_theme_constant_override("separation", 12)
 		core_card.add_child(empty_top)
 		var skipped_form: bool = not form_entry.is_empty() and form_id.is_empty()
-		_route_icon_plate(empty_top, "tile_rose" if skipped_form else "tile_wheat", app.art.texture("sprout_icon"), "", Vector2(46, 46))
+		_route_icon_plate(empty_top, "tile_rose" if skipped_form else "tile_wheat", Journal.texture("color/sprout"), "", Vector2(46, 46))
 		var empty_col := VBoxContainer.new()
 		empty_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		empty_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -675,7 +705,7 @@ func route_upgrades() -> void:
 		var none_row := HBoxContainer.new()
 		none_row.add_theme_constant_override("separation", 12)
 		ord_card.add_child(none_row)
-		_route_icon_plate(none_row, "tile_sky", app.art.texture("sprout_icon"), "", Vector2(38, 38))
+		_route_icon_plate(none_row, "tile_sky", Journal.texture("color/sprout"), "", Vector2(38, 38))
 		var none_col := VBoxContainer.new()
 		none_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		none_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -1191,7 +1221,7 @@ func achievements(back: Callable = Callable()) -> void:
 	for item in entries:
 		var done: bool=item[0] in p.achievements
 		var title: String=item[1]+("  ·  已完成" if done else "  ·  %d/%d" % [mini(progress[item[3]],item[4]),item[4]])
-		info_card(finished if done else active,title,item[2],app.art.texture("s3_badge_c01") if done else null,FEATURE_TINT if done else Color("fff9eb"))
+		info_card(finished if done else active,title,item[2],Journal.texture("badge_check") if done else null,FEATURE_TINT if done else Color("fff9eb"))
 
 var dex_spread := 0
 
@@ -1290,7 +1320,7 @@ func garden_plot_menu() -> void:
 	var m = app.model
 	var c: Dictionary = m.state.camp
 	var body := page("田地")
-	var plot := info_card(body, "当前作物", "", app.art.texture("sprout_icon"), FEATURE_TINT, 10)
+	var plot := info_card(body, "当前作物", "", Journal.texture("color/sprout"), FEATURE_TINT, 10)
 	var status := text(plot, "")
 	var sow := choice(plot, "选种播种", app.choose_seed.bind(0, true))
 	var water := choice(plot, "浇水", app.desktop_view.water_plot, "water_icon")
@@ -1327,7 +1357,7 @@ func plot_seed_menu(bed_index: int) -> void:
 	if plot_index < 0 or plot_index >= m.camp_goals.production_plots().size():
 		return
 	var body := page("第 %d 块田 · 选种" % (bed_index + 1), false, true, 720)
-	info_card(body, "选择作物", "播下后按真实时间生长，成熟后收获金币与库存。", app.art.texture("sprout_icon"), FEATURE_TINT)
+	info_card(body, "选择作物", "播下后按真实时间生长，成熟后收获金币与库存。", Journal.texture("color/sprout"), FEATURE_TINT)
 	var seeds := card_grid(body, 3)
 	for id in m.state.profile.crops:
 		var crop_id := String(id)
@@ -1345,7 +1375,7 @@ func garden_production_plots(body: VBoxContainer) -> void:
 	var goals = model.camp_goals
 	for index in goals.production_plots().size():
 		var plot: Dictionary = goals.production_plots()[index]
-		var card := info_card(body, "第 %d 块地" % (index + 2), "", app.art.texture("sprout_icon"))
+		var card := info_card(body, "第 %d 块地" % (index + 2), "", Journal.texture("color/sprout"))
 		var status := text(card, "")
 		var picker := OptionButton.new()
 		for seed in model.state.profile.crops:
@@ -1773,7 +1803,7 @@ func story(w: Dictionary, from_album: bool = false) -> void:
 func guide() -> void:
 	var body:=page("新手引导")
 	body.name = "GuideReview"
-	menu_button(card_section(body,"进度"),"成就",achievements.bind(guide),"s3_badge_c01")
+	menu_button(card_section(body,"进度"),"成就",achievements.bind(guide),"color/trophy")
 	info_card(body,"第一场守护","选大嘴，再点来路旁的草垫。放好后点「开始守护」。它会自己攻击，觉得慢可点「倍速」，漏过去的来客会扣仓库耐久。",app.art.actor_frames("bunny").get_frame_texture("idle",1), FEATURE_TINT)
 	info_card(body,"看看下一波","点右上角的波次旗子，能看到每条路会来哪些来客。地上箭头也会标出来路。")
 	info_card(body,"第 3 关 · 天赋和主动技能","天赋树可以先只看不买。准备时先选 Q 或 W 槽装备顺垄豆车；第二只来客登场暂停时，按对应键瞄准，再左键点来客脚下的路。也能直接点「继续」。")

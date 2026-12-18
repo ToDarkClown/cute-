@@ -205,7 +205,7 @@ var garden_scene: Control
 var garden_guide: Control
 var visitor_chip: Button
 var garden_quick_tab: Button
-var garden_quick_bar: HBoxContainer
+var garden_quick_bar: Container
 var garden_quick_hold := 0.0
 var garden_quick_tween: Tween
 var garden_decor := {}
@@ -631,10 +631,13 @@ func build_garden_overlay() -> void:
 	garden_quick_tab.accessibility_name = "模式快捷栏"
 	garden_quick_tab.icon = Kit.Journal.texture("color/gamepad")
 	garden_quick_tab.expand_icon = true
-	garden_quick_bar = HBoxContainer.new()
+	var quick_grid := GridContainer.new()
+	quick_grid.columns = 3
+	quick_grid.add_theme_constant_override("h_separation", 4)
+	quick_grid.add_theme_constant_override("v_separation", 3)
+	garden_quick_bar = quick_grid
 	garden_quick_bar.name = "GardenQuickBar"
-	garden_quick_bar.position = Vector2(303, 46)
-	garden_quick_bar.add_theme_constant_override("separation", 3)
+	garden_quick_bar.position = Vector2(369, 46)
 	garden_quick_bar.mouse_filter = Control.MOUSE_FILTER_PASS
 	garden_quick_bar.modulate.a = 0.0
 	garden_quick_bar.visible = false
@@ -647,7 +650,7 @@ func build_garden_overlay() -> void:
 			["装扮商城", "shop", func() -> void: app.open_shop(), "购买或更换装扮"]]:
 		var entry_button := garden_round_button("", Vector2.ZERO, entry[2])
 		entry_button.reparent(garden_quick_bar, false)
-		entry_button.custom_minimum_size = Vector2(31, 31)
+		entry_button.custom_minimum_size = Vector2(31, 30)
 		entry_button.tooltip_text = "%s · %s" % [entry[0], entry[3]]
 		entry_button.accessibility_name = entry[0]
 		entry_button.icon = Kit.Journal.texture("color/" + String(entry[1]))
@@ -1179,9 +1182,9 @@ func _seed_result_payload(result: Dictionary) -> Dictionary:
 		"stats": [["接取种子", "%d 颗" % int(result.get("catches", 0))],
 			["黄金种子", "%d 颗" % int(result.get("goldens", 0))],
 			["丰收时刻", "%d 次" % int(result.get("harvests", 0))],
-			["最终得分", "%d" % score]],
-		"record": {"caption": "最高纪录", "value": str(best),
-			"note": "本局刷新纪录" if fresh else "本局 %d · 差 %d 分" % [score, best - score] if score < best else "达到最高",
+			["最终得分", app.model.Economy.format(score)]],
+		"record": {"caption": "最高纪录", "value": app.model.Economy.format(best),
+			"note": "本局刷新纪录" if fresh else "本局 %s · 差 %s 分" % [app.model.Economy.format(score), app.model.Economy.format(best - score)] if score < best else "达到最高",
 			"ratio": clampf(float(score) / maxf(1.0, float(best)), 0.0, 1.0), "fresh": fresh},
 		"rewards": _result_rewards(result, {}, {}),
 		"reply": _result_reply({"actor": result.get("actor", ""), "won": true}, coins),
@@ -1213,7 +1216,7 @@ func _result_chip(result: Dictionary, fresh: bool, ladder: Dictionary, bubble: D
 	return {"label": "本局结束", "tone": "ended"}
 
 func _result_stats(result: Dictionary, bubble: Dictionary, ladder: Dictionary) -> Array:
-	var stats: Array = [["本局得分", "%d 分" % int(result.score)]]
+	var stats: Array = [["本局得分", "%s 分" % app.model.Economy.format(int(result.score))]]
 	if result.has("best_combo"):
 		stats.append(["最高连击", "×%d" % result.best_combo])
 	if not bubble.is_empty():
@@ -1235,8 +1238,8 @@ func _result_record(result: Dictionary, score: int, best: int, ladder: Dictionar
 		var ladder_note := "刷新关卡纪录" if fresh else "到达最高" if stage_reached >= best_stage else "距纪录 %d 关" % (best_stage - stage_reached)
 		return {"caption": "最高关卡", "value": "第 %d 关" % best_stage, "note": ladder_note,
 			"ratio": clampf(float(stage_reached) / maxf(1.0, float(best_stage)), 0.0, 1.0), "fresh": fresh}
-	var note := "刷新纪录" if fresh else "达到最高" if score == best and best > 0 else "相差 %d 分" % (best - score) if score < best else "尚无纪录"
-	return {"caption": "最高纪录", "value": str(best), "note": note,
+	var note := "刷新纪录" if fresh else "达到最高" if score == best and best > 0 else "相差 %s 分" % app.model.Economy.format(best - score) if score < best else "尚无纪录"
+	return {"caption": "最高纪录", "value": app.model.Economy.format(best), "note": note,
 		"ratio": clampf(float(score) / maxf(1.0, float(best)), 0.0, 1.0), "fresh": fresh}
 
 func _result_rewards(result: Dictionary, bubble: Dictionary, ladder: Dictionary) -> Dictionary:

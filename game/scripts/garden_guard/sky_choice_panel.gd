@@ -15,8 +15,8 @@ var owner: Control
 var face: Font
 var skin: Cockpit
 var styles: Dictionary = {}
-var keycap := Kit.paper(Color("f0d7ae"), Color("bb945f"), 5, 1)
-var goldcap := Kit.paper(Color("6d4b36"), Color("a27349"), 5, 1)
+var keycap: StyleBox
+var goldcap: StyleBox
 var focus := 0
 var down := -1
 var token: Array = []
@@ -25,6 +25,20 @@ func _init(canvas: Control, font: Font) -> void:
 	owner = canvas
 	face = font
 	skin = Cockpit.new(canvas, font)
+	var cap_norm := Kit.Journal.style("keycap")
+	var cap_hot := Kit.Journal.style("keycap_recording")
+	if cap_norm != null:
+		var c := cap_norm.duplicate() as StyleBoxTexture
+		c.set_content_margin_all(0)
+		keycap = c
+	else:
+		keycap = Kit.paper(Color("f0d7ae"), Color("bb945f"), 5, 1)
+	if cap_hot != null:
+		var h := cap_hot.duplicate() as StyleBoxTexture
+		h.set_content_margin_all(0)
+		goldcap = h
+	else:
+		goldcap = Kit.paper(Color("6d4b36"), Color("a27349"), 5, 1)
 	for category in ACCENTS:
 		var tint: Color = ACCENTS[category]
 		var edge: Color = ACCENT_INK[category]
@@ -153,7 +167,7 @@ func draw(cards: Cards, large: bool, teaching: bool) -> void:
 			skin.label(description, Rect2(109,y+37,234,24), px, INK)
 		var key := Rect2(321,y+9,25,24)
 		owner.draw_style_box(goldcap if chosen else keycap, key)
-		skin.label(str(i+1), key, 16, IVORY if chosen else INK, HORIZONTAL_ALIGNMENT_CENTER, true)
+		skin.label(str(i+1), key, 16, Color("9c4d20") if chosen else INK, HORIZONTAL_ALIGNMENT_CENTER, true)
 	skin.rule(434,46,354)
 	skin.label("点击卡片，或按  1 / 2 / 3", Rect2(47,443,306,21), 17 if large else 15,
 		INK,HORIZONTAL_ALIGNMENT_CENTER,true)

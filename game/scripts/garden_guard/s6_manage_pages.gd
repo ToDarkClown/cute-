@@ -577,7 +577,7 @@ func refresh_plot_card(entry: Dictionary) -> void:
 		name_label.text = String(entry.title) + " · 空田"
 		status.text = "可以播种 · 小院运行时生长"
 		meter.value = 0
-		entry.icon.texture = app.art.texture("scene_plot")
+		entry.icon.texture = Journal.texture("color/pot")
 		button.text = "播种"
 		button.theme_type_variation = "JournalPrimaryAction"
 		button.disabled = false
@@ -586,7 +586,7 @@ func refresh_plot_card(entry: Dictionary) -> void:
 		var total: float = m.camp_goals.production_seconds(crop)
 		name_label.text = String(entry.title) + " · " + m.crop_name(crop)
 		meter.value = 1.0 if remaining <= 0.0 else clampf(1.0 - remaining / total, 0.0, 1.0)
-		entry.icon.texture = app.art.texture("crop_" + crop if remaining <= 0.0 else "s5_growth_" + crop if meter.value >= 1.0 / 3.0 else "sprout_icon")
+		entry.icon.texture = app.art.texture("crop_" + crop) if remaining <= 0.0 else app.art.texture("s5_growth_" + crop) if meter.value >= 1.0 / 3.0 else Journal.texture("color/sprout")
 		if remaining <= 0.0:
 			status.text = "可收获 %d 株 · %s 金币" % [data.units, m.Economy.format(data.units * m.camp_goals.production_coins(crop))]
 			button.text = "收获"
@@ -682,7 +682,7 @@ func expansion(parent: Container) -> void:
 		page_line(section, "四块小院菜地都已扩建完成。", 13, Kit.INK_MUTED)
 		return
 	var card := page_card(section, "第 %d 块菜地" % (count + 1),
-		"可直接开垦 · 多种一块地，同种作物的理论总产量提高 %.0f%%。" % (100.0 / count), app.art.texture("scene_plot"))
+		"可直接开垦 · 多种一块地，同种作物的理论总产量提高 %.0f%%。" % (100.0 / count), Journal.texture("color/pot"))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	card.add_child(row)
@@ -703,7 +703,7 @@ func construction(parent: Container) -> void:
 		var coins: int = goals.production_coins(id)
 		crops.append("%s · %d 秒 / 株 · %d 金币 / 株 · %.0f 金币 / 小时" % [m.crop_name(id), seconds, coins, 3600.0 / seconds * coins * count])
 	page_card(section, "参考产量 · %d 块田" % count,
-		"\n".join(crops) + "\n按同种作物连续种收估算，未计入浇水加速与空田间隔。", app.art.texture("sprout_icon"))
+		"\n".join(crops) + "\n按同种作物连续种收估算，未计入浇水加速与空田间隔。", Journal.texture("color/sprout"))
 	var grid := page_grid(section, 2)
 	for id in m.Growth.config().garden:
 		var item: Dictionary = m.Growth.items()[id]
@@ -1182,13 +1182,13 @@ func codex() -> void:
 	var entries: Array = m.Progress.ACHIEVEMENTS
 	var progress: Dictionary = m.achievement_progress()
 	var head := page_card(center.content, "成就 · %d/%d" % [profile.achievements.size(), entries.size()],
-		"战斗、小院与收藏的进度都会记在这里，达成时会在界面弹出提示。", app.art.texture("s3_badge_c01"), Color("faf2e5"))
+		"战斗、小院与收藏的进度都会记在这里，达成时会在界面弹出提示。", Journal.texture("color/trophy"), Color("faf2e5"))
 	var grid := page_grid(center.content, 2)
 	for item in entries:
 		var done: bool = item[0] in profile.achievements
 		var card := page_card(grid, String(item[1]) + ("  · 已完成" if done else ""),
 			String(item[2]) if done else "%s\n%d / %d" % [item[2], mini(int(progress[item[3]]), int(item[4])), int(item[4])],
-			app.art.texture("s3_badge_c01") if done else null,
+			Journal.texture("badge_check") if done else null,
 			Color("edf1dd") if done else Color("fff9eb"))
 		if not done:
 			page_bar(card, float(progress[item[3]]), float(item[4]), Color("8fae6a"))

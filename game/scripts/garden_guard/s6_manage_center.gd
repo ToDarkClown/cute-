@@ -204,8 +204,8 @@ func build_nav() -> Control:
 		button.add_theme_stylebox_override("hover_pressed", selected_style)
 		button.add_theme_color_override("font_pressed_color", Color("fff7df"))
 		button.add_theme_color_override("font_hover_pressed_color", Color("fff7df"))
-		button.add_theme_color_override("icon_pressed_color", Color("fff7df"))
-		button.add_theme_color_override("icon_hover_pressed_color", Color("fff7df"))
+		button.add_theme_color_override("icon_pressed_color", Color.WHITE)
+		button.add_theme_color_override("icon_hover_pressed_color", Color.WHITE)
 		button.focus_mode = Control.FOCUS_NONE
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		button.pressed.connect(func() -> void: open_page(String(entry.id)))
@@ -263,6 +263,9 @@ func build_content() -> Control:
 	Journal.dress_scroll(scroll)
 	shop_slot = PanelContainer.new()
 	shop_slot.name = "ManageShopSlot"
+	shop_slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shop_slot.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	shop_slot.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	shop_slot.hide()
 	body_host.add_child(shop_slot)
 	content = VBoxContainer.new()
@@ -433,7 +436,13 @@ func card(parent: Container, title: String, detail: String = "", icon: Texture2D
 	var surface := PanelContainer.new()
 	surface.set_meta("menu_card", true)
 	surface.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	Journal.apply_surface(surface, journal_id)
+	var resolved_id := journal_id
+	if resolved_id == "panel_card":
+		if tint == Color("edf1dd") or tint == Color("e7edce") or tint == Kit.LEAF_SOFT:
+			resolved_id = "panel_card_selected"
+		elif tint == Color("faf2e5") or tint == Color("f7e7cc"):
+			resolved_id = "panel_card_hover"
+	Journal.apply_surface(surface, resolved_id)
 	var pad := MarginContainer.new()
 	for side in ["left", "right"]:
 		pad.add_theme_constant_override("margin_" + side, padding + 2)

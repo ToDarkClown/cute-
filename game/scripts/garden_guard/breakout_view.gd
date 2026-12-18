@@ -438,7 +438,9 @@ func draw_power_bar(s: Dictionary) -> void:
 			slab(bounds, Color(tint, .24 * flash), 4)
 		power_icon(kind, p + Vector2(1.0, 0.0), Color(1.0, 1.0, 1.0, pulse * (.4 + .6 * fade)))
 		var sec_ink := Color("c2704a") if left <= 3.0 else INK
-		text_at(str(ceili(left)), p + Vector2(21.0, 10.0), 9, Color(sec_ink, pulse * (.4 + .6 * fade)), true, bold_font)
+		var sec_num := ceili(left)
+		var sec_px := 8 if sec_num >= 10 else 9
+		text_at(str(sec_num), p + Vector2(20.5, 10.0), sec_px, Color(sec_ink, pulse * (.4 + .6 * fade)), true, bold_font)
 		draw_rect(Rect2(p + Vector2(15.6, 11.6), Vector2(9.2 * ratio, 1.4)), Color(tint.darkened(0.24), .92 * fade))
 		index += 1
 	if index == 0:

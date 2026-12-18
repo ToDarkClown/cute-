@@ -5,22 +5,34 @@ extends Node
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const MAX_WIDTH := 460.0
 const GAP := 8.0
-const PADDING := Vector2(20, 14)
+const PADDING := Vector2(44, 44)
 const WRAP := TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
 
 var _theme: Theme
-var _panel_style: StyleBoxFlat
+var _panel_style: StyleBox
 var _hosts: Dictionary = {}
 var _active: Dictionary = {}
 var native_host: Window
 
 func setup(theme: Theme) -> void:
 	_theme = theme
-	_panel_style = Kit.paper(Kit.PAPER, Kit.BORDER, 9, 1, 4)
-	_panel_style.content_margin_left = PADDING.x / 2
-	_panel_style.content_margin_right = PADDING.x / 2
-	_panel_style.content_margin_top = PADDING.y / 2
-	_panel_style.content_margin_bottom = PADDING.y / 2
+	var skin := Kit.Journal.style("panel_tooltip")
+	if skin != null:
+		var box := skin.duplicate() as StyleBoxTexture
+		for side in Kit.Journal.SIDES:
+			box.set_expand_margin(side, 0)
+		box.content_margin_left = 22
+		box.content_margin_right = 22
+		box.content_margin_top = 14
+		box.content_margin_bottom = 30
+		_panel_style = box
+	else:
+		var fallback := Kit.paper(Kit.PAPER, Kit.BORDER, 9, 1, 4)
+		fallback.content_margin_left = 10
+		fallback.content_margin_right = 10
+		fallback.content_margin_top = 7
+		fallback.content_margin_bottom = 7
+		_panel_style = fallback
 
 func _ready() -> void:
 	set_process(false)
@@ -77,6 +89,8 @@ func _on_node_added(node: Node) -> void:
 	if label != null:
 		style_label(label, owner)
 	var journal := owner.has_meta(&"journal_tooltip")
+	panel.transparent = true
+	panel.transparent_bg = true
 	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if journal else _panel_style)
 	_active[id] = {"panel": panel, "owner": owner, "host": host, "position": host.position}
 	set_process(true)

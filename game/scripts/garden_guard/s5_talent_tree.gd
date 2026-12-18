@@ -7,10 +7,11 @@ const Kit := preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Growth := preload("res://scripts/garden_guard/s7_growth.gd")
 const Tip := preload("res://scripts/garden_guard/s5_talent_tip.gd")
 const MAP_SIZE := Vector2(1910, 1070)
-const MAP_FILL := Color("e9edd0")
+const MAP_FILL := Color("f1ebd6")
 const INACTIVE_FILL := Color("e0dfc8")
 const ACTIVE_FILL := Color("fffaf0")
 const INACTIVE_EDGE := Color("9c906d")
+const READY_EDGE := Color("c48a24")
 const ACTIVE_EDGE := Color("337244")
 const MAXED_EDGE := Color("a96519")
 const FOCUS_EDGE := Color("615248")
@@ -97,6 +98,8 @@ var debit: Label
 var debit_timer: Timer
 var zoom_label: Label
 var buttons := {}
+var ready_badges := {}
+var lock_badges := {}
 var captions := {}
 var rank_labels := {}
 var group_labels: Array[Label] = []
@@ -136,7 +139,7 @@ func setup(controller: Node, initial: String = "", preview_only := false) -> voi
 	map.resized.connect(map_resized)
 	var background := Panel.new()
 	background.mouse_filter = MOUSE_FILTER_IGNORE
-	background.add_theme_stylebox_override("panel", Kit.paper(MAP_FILL, Color("a7aa82"), 15))
+	background.add_theme_stylebox_override("panel", Kit.paper(MAP_FILL, Color("c6ae87"), 15, 2))
 	map.add_child(background)
 	background.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	garden = Branches.new()
@@ -186,9 +189,34 @@ func setup(controller: Node, initial: String = "", preview_only := false) -> voi
 	debit_timer.one_shot = true
 	debit_timer.timeout.connect(debit.hide)
 	add_child(debit_timer)
-	balance = app.label(controls, "", Vector2.ZERO, 15)
+	var purse := PanelContainer.new()
+	purse.size_flags_vertical = SIZE_SHRINK_CENTER
+	var purse_skin := Kit.Journal.style("res_slot")
+	if purse_skin != null:
+		var pcopy := purse_skin.duplicate() as StyleBoxTexture
+		pcopy.content_margin_left = 10
+		pcopy.content_margin_right = 14
+		pcopy.content_margin_top = 3
+		pcopy.content_margin_bottom = 3
+		purse.add_theme_stylebox_override("panel", pcopy)
+	controls.add_child(purse)
+	var purse_row := HBoxContainer.new()
+	purse_row.add_theme_constant_override("separation", 6)
+	purse.add_child(purse_row)
+	var coin_tex := Kit.Journal.texture("color/coin")
+	if coin_tex != null:
+		var coin_icon := TextureRect.new()
+		coin_icon.texture = coin_tex
+		coin_icon.custom_minimum_size = Vector2(20, 20)
+		coin_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		coin_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		coin_icon.size_flags_vertical = SIZE_SHRINK_CENTER
+		coin_icon.mouse_filter = MOUSE_FILTER_IGNORE
+		purse_row.add_child(coin_icon)
+	balance = app.label(purse_row, "", Vector2.ZERO, 15)
 	balance.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	balance.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	balance.add_theme_font_override("font", Kit.font(app.ui_theme.default_font, .45))
 	balance.add_theme_color_override("font_color", Kit.COIN_INK)
 	var guide := "单击查看各级 · 双击或 Shift+回车激活 · 拖动平移 · 滚轮缩放"
 	if read_only:
@@ -256,6 +284,31 @@ func build_map() -> void:
 		button.gui_input.connect(node_key_input.bind(id))
 		buttons[id] = button
 
+		var sparkle := TextureRect.new()
+		sparkle.name = "ReadySparkle"
+		sparkle.texture = Kit.Journal.texture("sparkle_s")
+		sparkle.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		sparkle.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		sparkle.position = Vector2(button.size.x - 14.0, -5.0)
+		sparkle.size = Vector2(18, 18)
+		sparkle.mouse_filter = MOUSE_FILTER_IGNORE
+		sparkle.visible = false
+		button.add_child(sparkle)
+		ready_badges[id] = sparkle
+
+		var lock_badge := TextureRect.new()
+		lock_badge.name = "LockCue"
+		lock_badge.texture = Kit.Journal.texture("mono/lock")
+		lock_badge.modulate = Color("6b5a46", 0.85)
+		lock_badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		lock_badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		lock_badge.position = Vector2(button.size.x - 15.0, button.size.y - 15.0)
+		lock_badge.size = Vector2(14, 14)
+		lock_badge.mouse_filter = MOUSE_FILTER_IGNORE
+		lock_badge.visible = false
+		button.add_child(lock_badge)
+		lock_badges[id] = lock_badge
+
 		captions[id] = map_label(item.name, center + Vector2(0, button.size.y * 0.5 + 3.0), 16, 118)
 		rank_labels[id] = map_label("", center + Vector2(0, button.size.y * 0.5 + 26.0), 13, 120)
 	for title in GROUP_LABELS:
@@ -291,11 +344,24 @@ func refresh_nodes() -> void:
 		var offer: Dictionary = app.model.growth_offer(id)
 		var button: Button = buttons[id]
 		var fill := ACTIVE_FILL if offer.active else INACTIVE_FILL
-		var edge := MAXED_EDGE if offer.maxed else ACTIVE_EDGE if offer.active else INACTIVE_EDGE
+		var ready_unopened: bool = not offer.active and offer.ready
+		var locked_node: bool = not offer.active and (not offer.gate_open or not offer.has_parent)
+		var edge := MAXED_EDGE if offer.maxed else ACTIVE_EDGE if offer.active else READY_EDGE if ready_unopened else INACTIVE_EDGE
 		var radius := 26 if id in SPECIALTY_ANCHORS else 18
-		var normal := Kit.paper(fill, edge, radius, 2)
+		var normal := Kit.paper(fill, edge, radius, 3 if ready_unopened else 2)
 		normal.set_content_margin_all(0)
+		if ready_unopened:
+			normal.shadow_color = Color("d8a035", 0.55)
+			normal.shadow_size = 4
+			normal.shadow_offset = Vector2(0, 1)
 		normal_styles[id] = normal
+		var icon_tint := Color.WHITE if (offer.active or offer.ready) else Color(0.80, 0.78, 0.72, 0.68) if locked_node else Color(0.92, 0.90, 0.86, 0.88)
+		for icon_slot in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color"]:
+			button.add_theme_color_override(icon_slot, icon_tint)
+		if ready_badges.has(id):
+			ready_badges[id].visible = offer.ready and not offer.maxed and not read_only
+		if lock_badges.has(id):
+			lock_badges[id].visible = locked_node
 		var focus := Kit.paper(Color.TRANSPARENT, FOCUS_EDGE, radius + 4, 2)
 		focus.set_expand_margin_all(4)
 		button.add_theme_stylebox_override("focus", focus)

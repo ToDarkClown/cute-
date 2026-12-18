@@ -298,9 +298,10 @@ func _level_card(grid: GridContainer, id: String, terminal: bool) -> void:
 		stamp.name = "ChapterSeal"
 		stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		stamp.position = Vector2(9, 134)
-		stamp.add_theme_stylebox_override("panel", Kit.paper(Color("e1efd8") if won else Color("ffe0ab"), Color("c89859"), 7, 1))
+		var seal_skin := Journal.style("pill_leaf" if won else "pill_wheat")
+		stamp.add_theme_stylebox_override("panel", seal_skin if seal_skin != null else Kit.paper(Color("e1efd8") if won else Color("ffe0ab"), Color("c89859"), 7, 1))
 		card.add_child(stamp)
-		_caption(stamp, " 章末·%s " % ("待选" if pending else "已过" if won else state_text), 12, Color("5c4625"), true)
+		_caption(stamp, "章末·%s" % ("待选" if pending else "已过" if won else state_text), 12, Color("496630") if won else Color("6b4a1e"), true)
 		info.position.x = 90
 		info.size.x = 108
 		info.text = "%d路/%d波 · %s" % [lanes, level.waves.size(), goal]
@@ -340,7 +341,7 @@ func _promises(body: VBoxContainer, nodes: Array) -> void:
 		card.custom_minimum_size = Vector2(0, 67)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.size_flags_stretch_ratio = 1.24 if first else 1.0
-		card.add_theme_stylebox_override("normal", Kit.paper(Color("e0efd1") if first else Color("fffbf2"), Color("75985c") if first else Color("d5be9a"), 13, 2 if first else 1))
+		card.add_theme_stylebox_override("normal", Journal.style("panel_card_selected" if first else "panel_card"))
 		card.add_theme_stylebox_override("hover", Journal.style("panel_card_hover"))
 		card.add_theme_stylebox_override("pressed", Journal.style("panel_card_selected"))
 		card.add_theme_stylebox_override("focus", Journal.focus_ring(13))
@@ -506,7 +507,8 @@ func _chapter_end(index: int, back: Callable, back_title: String = "返回选关
 	else:
 		description = "首通已完成，重打不再发放首通奖励。"
 	var price := "重打可得 %s 金币" % m.Economy.format(q.replay) if q.cleared else "首通合计 %s 金币" % m.Economy.format(q.total)
-	var rewards: VBoxContainer = app.s4_menu.info_card(body, price, description, Kit.coin_icon(64), Color("fffbef"))
+	var coin_art := Journal.texture("color/coin")
+	var rewards: VBoxContainer = app.s4_menu.info_card(body, price, description, coin_art if coin_art != null else Kit.coin_icon(64), Color("fffbef"))
 	rewards.name = "CampaignEndQuote"
 	_caption(rewards, "实际到账以结算为准（受金币上限限制）。", 14, Kit.INK_SOFT, false, true)
 	var note := Discovery.public_note(str(target.get("mechanics", {}).get("briefing", target.get("note", ""))))
@@ -555,7 +557,7 @@ func _region(region: String, back: Callable, back_title: String = "返回选关"
 	for key in regions:
 		var mark: Button = app.s4_menu.menu_button(choices, rows[regions[key][0]].region_name, _region.bind(key, back, back_title))
 		mark.name = "CampaignRegion_" + key
-		mark.theme_type_variation = "PrimaryAction" if key == region else "JournalSecondary"
+		mark.theme_type_variation = "JournalPrimaryAction" if key == region else "JournalSecondary"
 		mark.add_theme_font_size_override("font_size", 15 + (2 if m.state.settings.large_text else 0))
 	var pages := HBoxContainer.new()
 	pages.add_theme_constant_override("separation", 15)
@@ -630,7 +632,7 @@ func show_mechanics(level: Dictionary, begin: Callable = Callable(), action_text
 			back.custom_minimum_size = Vector2(108, 46)
 		var button: Button = app.s4_menu.menu_button(app.modal_actions, action_text, begin)
 		button.name = "S72BeginDeployment"
-		button.theme_type_variation = "PrimaryAction"
+		button.theme_type_variation = "JournalPrimaryAction"
 		button.remove_theme_font_size_override("font_size")
 		button.size_flags_horizontal = Control.SIZE_SHRINK_END
 		button.custom_minimum_size = Vector2(184, 46)

@@ -573,7 +573,14 @@ func _ready() -> void:
 	toast.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	toast.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	toast.hide()
-	field_notice_icon=picture(toast_back,"sprout_icon",Rect2(13,0,24,24))
+	field_notice_icon = TextureRect.new()
+	field_notice_icon.texture = UiKit.Journal.texture("color/sprout")
+	field_notice_icon.position = Vector2(13, 0)
+	field_notice_icon.size = Vector2(22, 22)
+	field_notice_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	field_notice_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	field_notice_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	toast_back.add_child(field_notice_icon)
 	toast_back.visibility_changed.connect(func():
 		if not toast_back.visible and is_instance_valid(main_view.command_note):
 			main_view.command_note.show())
@@ -1806,7 +1813,7 @@ func show_storage_problem() -> void:
 	if minimized_to_tray:restore_from_tray()
 	if save_thread!=null:flush_save()
 	var body=s4_menu.page("存档需要处理",false,false)
-	var issue=s4_menu.info_card(body,"保存遇到问题",store.error,art.texture("settings_button"))
+	var issue=s4_menu.info_card(body,"保存遇到问题",store.error,UiKit.Journal.texture("color/warning"))
 	s4_menu.choice(issue,"重试保存",func():
 		if store.blocked:
 			show_storage_problem()
@@ -1933,9 +1940,12 @@ func layout_notice() -> void:
 	var arcade_result := arcade_achievement_slot()
 	var bubble_result: bool = arcade_result and model.state.camp.activity_result.get("kind") == "play_bubble"
 	var pet: bool = small and not arcade_open and model.state.mode == "pet"
+	var journal := uses_journal_notice(arcade_result, small, pet)
+	var show_icon := field or journal
+	var icon_px := 18.0 if small else 22.0
 	var font_size := (12 if pet else 13 if small else 17)+(2 if model.state.settings.large_text else 0)
-	var padding := Vector2(9,5) if pet else Vector2(12,5) if small else Vector2(14,8) if field else Vector2(18,9)
-	var leading_space := 32.0 if field else 0.0
+	var padding := Vector2(9,5) if pet else Vector2(12,6) if small else Vector2(14,8) if field else Vector2(16,8)
+	var leading_space := (icon_px + 8.0) if show_icon else 0.0
 	var dock := Rect2()
 	var achievement := notice_priority == 1
 	if field and not achievement and not modal_open and main_view.visible and is_instance_valid(main_view.command_note) and editor_test_backup.is_empty():
@@ -1947,6 +1957,8 @@ func layout_notice() -> void:
 		padding.y = 4
 	var extent := measure_notice(dock.size.x if docked else max_width,
 		dock.size.y if docked else canvas.y-16, font_size, padding, leading_space, docked)
+	if journal and not docked:
+		extent.y = maxf(extent.y, 40.0)
 	var center_x := canvas.x * .5
 	var bottom := canvas.y - 16
 	if field and not modal_open and not docked and main_view.visible:
@@ -1962,6 +1974,8 @@ func layout_notice() -> void:
 		if field and not modal_open and main_view.is_visible_in_tree() and is_instance_valid(main_view.board):
 			area = (root.get_global_transform_with_canvas().affine_inverse() * main_view.board.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, main_view.board.size)).intersection(area)
 		position_value = Vector2(area.get_center().x - extent.x * .5, area.position.y + 12)
+	elif arcade_hub_open and not modal_open and not small:
+		position_value = Vector2(center_x - extent.x * .5, 74.0)
 	elif card_stage:
 		position_value.y = 135.0
 	elif small:
@@ -1979,7 +1993,9 @@ func layout_notice() -> void:
 		if manage_open():
 			host = manage_window
 			canvas = Vector2(host.content_scale_size)
-			extent = measure_notice(410.0, 120.0, font_size, padding)
+			extent = measure_notice(410.0, 120.0, font_size, padding, leading_space)
+			if journal:
+				extent.y = maxf(extent.y, 40.0)
 			position_value = Vector2(canvas.x - extent.x - 24, 12 if achievement else 60)
 		elif companion_menu.visible:
 			# Keep feedback beside the floating menu when the companion remains visible.
@@ -1988,7 +2004,9 @@ func layout_notice() -> void:
 			if on_screen.intersects(Rect2(companion_menu.position,companion_menu.size)):
 				host=companion_menu
 				canvas=Vector2(host.content_scale_size)
-				extent=measure_notice(canvas.x-24,canvas.y-32,font_size,padding)
+				extent=measure_notice(canvas.x-24,canvas.y-32,font_size,padding,leading_space)
+				if journal:
+					extent.y = maxf(extent.y, 40.0)
 				position_value=Vector2(canvas.x-extent.x-12,8)
 	elif modal_open and is_instance_valid(active_box):
 		var bounds := notice_around_modal(Rect2(position_value,extent),canvas,font_size,padding,leading_space)
@@ -2000,6 +2018,10 @@ func layout_notice() -> void:
 		style = NoticeStyle.field_note(Color("ffe4ce") if failed else Color("fff0c4"),
 			Color("a65e44") if failed else Color("a77546"))
 		style.shadow_color = Color("79524732")
+	elif pet or typing_mode():
+		style = NoticeStyle.field_note(Color("ffe8dc") if failed else Color("fff8e9"),
+			Color("b85d44") if failed else Color("b68b59"))
+		style.shadow_color = Color("5e402828")
 	else:
 		var colors := [Color("172d2a"), Color("dab677")]
 		if arcade_open:
@@ -2013,12 +2035,12 @@ func layout_notice() -> void:
 		style.shadow_color = Color(0, 0, 0, .28)
 	style.shadow_size = 3
 	style.shadow_offset = Vector2(0, 2)
-	var journal := uses_journal_notice(arcade_result)
 	toast_back.add_theme_stylebox_override("panel", UiKit.Journal.style("panel_toast") if journal else style)
-	var ink := Color("493126") if field else Color("fff6e3")
+	var light_surface := journal or field or pet or typing_mode()
+	var ink := Color("9a3d28") if failed and light_surface else (UiKit.INK if light_surface else Color("fff6e3"))
 	if "获得金币 +" in toast.text or (toast.text.begins_with("还差 ") and toast.text.ends_with(" 金币")):
-		ink = UiKit.COIN_INK if field else UiKit.COIN_LIGHT
-	toast.add_theme_color_override("font_color", UiKit.INK if journal else ink)
+		ink = UiKit.COIN_INK if light_surface else UiKit.COIN_LIGHT
+	toast.add_theme_color_override("font_color", ink)
 	var layer_parent: Node = self if host==get_window() else host
 	if notice_layer.get_parent()!=layer_parent:
 		notice_layer.reparent(layer_parent,false)
@@ -2027,18 +2049,24 @@ func layout_notice() -> void:
 	toast_back.size=extent
 	toast_back.visible=toast.visible
 	toast.position=Vector2(padding.x+leading_space,(extent.y-toast.size.y)*.5).round()
-	field_notice_icon.visible=field
-	field_notice_icon.position.y=roundf((extent.y-field_notice_icon.size.y)*.5)
+	var icon_id := "color/warning" if failed else "color/trophy" if achievement else "color/coin" if "金币" in toast.text else "color/sprout" if field else "color/bell"
+	field_notice_icon.texture = UiKit.Journal.texture(icon_id)
+	field_notice_icon.size = Vector2(icon_px, icon_px)
+	field_notice_icon.position = Vector2(padding.x, roundf((extent.y - icon_px) * .5))
+	field_notice_icon.visible = show_icon and field_notice_icon.texture != null
 	if is_instance_valid(main_view.command_note):
 		main_view.command_note.visible=not docked or not toast.visible
 
-func uses_journal_notice(arcade_result: bool) -> bool:
+func uses_journal_notice(arcade_result: bool, small: bool = false, pet: bool = false) -> bool:
+	if pet or (small and typing_mode()):
+		return false
 	if is_instance_valid(active_box) and active_box.has_meta(&"journal_surface"):
 		return true
 	if arcade_result:
 		var result_panel: Node = desktop_view.get_node_or_null("ArcadeResultPanel")
-		return result_panel != null and result_panel.has_meta(&"journal_surface")
-	return false
+		if result_panel != null and result_panel.has_meta(&"journal_surface"):
+			return true
+	return UiKit.Journal.style("panel_toast") != null
 
 func measure_notice(max_width: float, max_height: float, font_size: int, padding: Vector2,
 		leading_space: float = 0.0, stretch: bool = false) -> Vector2:
@@ -3103,8 +3131,11 @@ func confirm(message: String, action: Callable, cancel: Callable = Callable()) -
 		modal_back = cancel
 	s4_menu.info_card(body,"请确认操作",message)
 	var row=modal_actions
-	s4_menu.menu_button(row,"确认",func():close_modal();action.call(),"confirm_button")
-	s4_menu.menu_button(row,"取消",back_or_close_modal,"cancel_button")
+	var ok_btn: Button = s4_menu.menu_button(row,"确认",func():close_modal();action.call(),"color/check")
+	ok_btn.theme_type_variation = "JournalPrimaryAction"
+	ok_btn.add_theme_constant_override("icon_max_width", 18)
+	var cancel_btn: Button = s4_menu.menu_button(row,"取消",back_or_close_modal,"color/close")
+	cancel_btn.add_theme_constant_override("icon_max_width", 18)
 
 func open_companion_menu(title: String, dismiss: bool, height: int, show_quit: bool = false, show_close_button: bool = true) -> VBoxContainer:
 	reset_modal(companion_menu)
@@ -3133,7 +3164,7 @@ func open_companion_menu(title: String, dismiss: bool, height: int, show_quit: b
 	var heading := label(layout,title,Vector2.ZERO,27)
 	heading.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	enable_window_drag(heading)
-	layout.add_child(HSeparator.new())
+	layout.add_child(UiKit.Journal.rule("rule_dotted"))
 	var scroll := ScrollContainer.new()
 	companion_menu_scroll=scroll
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
@@ -4073,7 +4104,7 @@ func apply_boss_key_skin(control: Button, recording: bool) -> void:
 func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 	const SHORTCUT_HELP := "随时一键收起或恢复游戏窗口"
 	if not journal:
-		var shortcut: Container = s4_menu.info_card(body, "老板键", SHORTCUT_HELP, art.texture("settings_button"), Menus5.FEATURE_TINT)
+		var shortcut: Container = s4_menu.info_card(body, "老板键", SHORTCUT_HELP, UiKit.Journal.texture("color/settings"), Menus5.FEATURE_TINT)
 		var hotkey=Button.new()
 		hotkey.name="BossKey"
 		hotkey.text="老板键 · "+BossKey.label(boss_binding())
@@ -4443,7 +4474,7 @@ func choose_seed(index: int=0,desktop: bool=false) -> void:
 	if (desktop and model.state.camp.crop) or (not desktop and model.state.battle.plots[index]>=0):notify("这块田已有作物，收获后再换种子");return
 	var body=s4_menu.page("更换种子 · 之后左键默认种这一种",false,true,760)
 	var current: String=model.state.camp.crop_id if desktop else model.state.battle.plot_crops[index]
-	s4_menu.info_card(body,"选择作物","点下方按钮即可播种，之后左键空田会自动沿用这种种子。"+("小院可见在线时才会生长。" if desktop else "每守住一波推进生长。"),art.texture("sprout_icon"))
+	s4_menu.info_card(body,"选择作物","点下方按钮即可播种，之后左键空田会自动沿用这种种子。"+("小院可见在线时才会生长。" if desktop else "每守住一波推进生长。"),UiKit.Journal.texture("color/sprout"))
 	var seeds=s4_menu.card_grid(body,3)
 	for id in model.state.profile.crops:
 		if not desktop and not model.battle_crop_open(id):continue

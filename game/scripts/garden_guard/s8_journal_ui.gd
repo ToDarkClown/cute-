@@ -134,6 +134,85 @@ static func install(theme: Theme) -> void:
 	for state in ["pressed", "hover_pressed"]:
 		theme.set_stylebox(state, "JournalKeycap", style("keycap_recording"))
 	theme.set_stylebox("focus", "JournalKeycap", focus_ring())
+	install_form_controls(theme)
+
+static func install_form_controls(theme: Theme) -> void:
+	var dd_normal := style("dropdown_normal")
+	var dd_hover := style("dropdown_hover")
+	var dd_open := style("dropdown_open")
+	if dd_normal != null and dd_hover != null and dd_open != null:
+		var make_dd := func(base: StyleBoxTexture, tint: Color = Color.WHITE) -> StyleBoxTexture:
+			var copy := base.duplicate() as StyleBoxTexture
+			copy.content_margin_left = 10
+			copy.content_margin_right = 12
+			copy.content_margin_top = 4
+			copy.content_margin_bottom = 5
+			copy.modulate_color = tint
+			return copy
+		var dd_norm_box: StyleBoxTexture = make_dd.call(dd_normal)
+		var dd_hover_box: StyleBoxTexture = make_dd.call(dd_hover)
+		var dd_open_box: StyleBoxTexture = make_dd.call(dd_open)
+		var dd_dis_box: StyleBoxTexture = make_dd.call(dd_normal, Color(0.86, 0.84, 0.80, 0.72))
+		theme.set_stylebox("normal", "OptionButton", dd_norm_box)
+		theme.set_stylebox("normal_mirrored", "OptionButton", dd_norm_box)
+		theme.set_stylebox("hover", "OptionButton", dd_hover_box)
+		theme.set_stylebox("hover_mirrored", "OptionButton", dd_hover_box)
+		theme.set_stylebox("pressed", "OptionButton", dd_open_box)
+		theme.set_stylebox("pressed_mirrored", "OptionButton", dd_open_box)
+		theme.set_stylebox("hover_pressed", "OptionButton", dd_open_box)
+		theme.set_stylebox("hover_pressed_mirrored", "OptionButton", dd_open_box)
+		theme.set_stylebox("disabled", "OptionButton", dd_dis_box)
+		theme.set_stylebox("disabled_mirrored", "OptionButton", dd_dis_box)
+		theme.set_stylebox("focus", "OptionButton", focus_ring(10))
+		var arrow := texture("dropdown_arrow")
+		if arrow != null:
+			theme.set_icon("arrow", "OptionButton", arrow)
+		theme.set_constant("arrow_margin", "OptionButton", 8)
+		for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			theme.set_color(state, "OptionButton", INK)
+		theme.set_color("font_disabled_color", "OptionButton", Color("8b7d6c"))
+		for state in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color"]:
+			theme.set_color(state, "OptionButton", Color.WHITE)
+	var popup_panel := StyleBoxFlat.new()
+	popup_panel.bg_color = Color("fff9ec")
+	popup_panel.border_color = Color("c59c6c")
+	popup_panel.set_border_width_all(2)
+	popup_panel.set_corner_radius_all(10)
+	popup_panel.set_content_margin_all(6)
+	popup_panel.anti_aliasing = true
+	theme.set_stylebox("panel", "PopupMenu", popup_panel)
+	var popup_hover := StyleBoxFlat.new()
+	popup_hover.bg_color = Color("f3e5c8")
+	popup_hover.border_color = Color("d8be94")
+	popup_hover.set_border_width_all(1)
+	popup_hover.set_corner_radius_all(7)
+	popup_hover.content_margin_left = 8
+	popup_hover.content_margin_right = 8
+	popup_hover.content_margin_top = 4
+	popup_hover.content_margin_bottom = 4
+	popup_hover.anti_aliasing = true
+	theme.set_stylebox("hover", "PopupMenu", popup_hover)
+	var in_normal := style("input_normal")
+	var in_focus := style("input_focus")
+	if in_normal != null and in_focus != null:
+		var make_in := func(base: StyleBoxTexture) -> StyleBoxTexture:
+			var copy := base.duplicate() as StyleBoxTexture
+			copy.content_margin_left = 10
+			copy.content_margin_right = 10
+			copy.content_margin_top = 5
+			copy.content_margin_bottom = 5
+			return copy
+		var in_norm_box: StyleBoxTexture = make_in.call(in_normal)
+		var in_focus_box: StyleBoxTexture = make_in.call(in_focus)
+		for type_name in ["LineEdit", "TextEdit"]:
+			theme.set_stylebox("normal", type_name, in_norm_box)
+			theme.set_stylebox("read_only", type_name, in_norm_box)
+			theme.set_stylebox("focus", type_name, in_focus_box)
+
+static func rule(id: String = "rule_dashed") -> Panel:
+	var line := fixed_art(id, Vector2(1, visible_size(id).y))
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return line
 
 static func close_button(action: Callable) -> Button:
 	var control := JournalCloseButton.new()

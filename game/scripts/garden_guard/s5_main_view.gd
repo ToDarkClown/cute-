@@ -89,9 +89,9 @@ class LevelProgress extends Control:
 	const Kit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
 	var ratio := 0.0
 	func _draw() -> void:
-		draw_style_box(Kit.borderless(Color("e1cfad"), 2), Rect2(Vector2.ZERO, size))
+		draw_style_box(Kit.borderless(Color("4a2e19", 0.55), 2), Rect2(Vector2.ZERO, size))
 		if ratio > 0.0:
-			draw_style_box(Kit.borderless(Kit.LEAF, 2), Rect2(Vector2.ZERO, Vector2(maxf(size.x * clampf(ratio, 0.0, 1.0), 3.0), size.y)))
+			draw_style_box(Kit.borderless(Color("9fd367"), 2), Rect2(Vector2.ZERO, Vector2(maxf(size.x * clampf(ratio, 0.0, 1.0), 3.0), size.y)))
 class StateGlyph extends Control:
 	const Kit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
 	var kind := ""
@@ -271,6 +271,7 @@ var level_bar: LevelProgress
 var phase_title: Label
 var phase_goal: Label
 var phase_dot: Control
+var phase_icon: TextureRect
 var roster_tag: Label
 var recruit_styles := {}
 var recruit_glyphs := {}
@@ -514,9 +515,12 @@ func build_level_sign() -> void:
 	for state in ["normal", "disabled"]:
 		sign.add_theme_stylebox_override(state, Kit.Journal.style("plaque_wood"))
 	var plaque_hover := Kit.Journal.style("plaque_wood").duplicate() as StyleBoxTexture
-	plaque_hover.modulate_color = Color(1.04, 1.04, 1.04)
+	plaque_hover.modulate_color = Color(1.08, 1.06, 1.02)
+	var plaque_pressed := Kit.Journal.style("plaque_wood").duplicate() as StyleBoxTexture
+	plaque_pressed.modulate_color = Color(0.91, 0.89, 0.85)
 	sign.add_theme_stylebox_override("hover", plaque_hover)
-	sign.add_theme_stylebox_override("pressed", plaque_hover)
+	sign.add_theme_stylebox_override("pressed", plaque_pressed)
+	sign.add_theme_stylebox_override("hover_pressed", plaque_pressed)
 	sign.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(16))
 	sign.focus_mode=Control.FOCUS_ALL
 	sign.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
@@ -531,7 +535,9 @@ func build_level_sign() -> void:
 	level_chapter.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	level_chapter.clip_text=true
 	level_chapter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-	level_chapter.add_theme_color_override("font_color",Color("59361f"))
+	level_chapter.add_theme_color_override("font_color",Color("fff1d0"))
+	level_chapter.add_theme_color_override("font_outline_color",Color("522d12"))
+	level_chapter.add_theme_constant_override("outline_size",1)
 	level_chapter.name="LevelChapter"
 	level_name=app.label(sign,"",Vector2(34,21 if tall else 19),15)
 	level_name.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
@@ -552,10 +558,12 @@ func build_level_sign() -> void:
 	level_progress.size=Vector2(86,14)
 	level_progress.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	level_progress.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
-	level_progress.add_theme_color_override("font_color",Color("59361f"))
+	level_progress.add_theme_color_override("font_color",Color("fff1d0"))
+	level_progress.add_theme_color_override("font_outline_color",Color("522d12"))
+	level_progress.add_theme_constant_override("outline_size",1)
 	level_progress.name="LevelProgress"
 
-func build_resource_chip(rect: Rect2, icon: Texture2D, caption: String, fill: Color, _edge: Color, tip: String) -> Label:
+func build_resource_chip(rect: Rect2, icon: Texture2D, caption: String, _fill: Color, _edge: Color, tip: String) -> Label:
 	var panel := Panel.new()
 	panel.name="Resource_" + caption
 	panel.position=rect.position
@@ -564,7 +572,6 @@ func build_resource_chip(rect: Rect2, icon: Texture2D, caption: String, fill: Co
 	panel.tooltip_text=tip
 	var slot_style := Kit.Journal.style("res_slot").duplicate() as StyleBoxTexture
 	slot_style.set_content_margin_all(0)
-	slot_style.modulate_color = fill
 	panel.add_theme_stylebox_override("panel", slot_style)
 	add_child(panel)
 	var ring := Kit.Journal.fixed_art("res_icon_ring", Vector2(30, 30))
@@ -617,11 +624,21 @@ func build_mode_strip() -> void:
 		button.focus_mode=Control.FOCUS_ALL
 		button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 		button.tooltip_text=entry[3]
-		for spec in [["normal", Color.TRANSPARENT], ["disabled", Color.TRANSPARENT], ["hover", Color("f6e8cd")], ["pressed", Color("ecd8b6")]]:
-			var sb := Kit.borderless(spec[1], 9)
-			sb.content_margin_left = 20
-			sb.content_margin_right = 4
-			button.add_theme_stylebox_override(spec[0], sb)
+		var seg_hover := Kit.Journal.style("seg_on").duplicate() as StyleBoxTexture
+		seg_hover.content_margin_left = 20
+		seg_hover.content_margin_right = 4
+		seg_hover.content_margin_top = 0
+		seg_hover.content_margin_bottom = 0
+		var seg_pressed := seg_hover.duplicate() as StyleBoxTexture
+		seg_pressed.modulate_color = Color(0.95, 0.92, 0.87)
+		var seg_clear := Kit.borderless(Color.TRANSPARENT, 9)
+		seg_clear.content_margin_left = 20
+		seg_clear.content_margin_right = 4
+		button.add_theme_stylebox_override("normal", seg_clear)
+		button.add_theme_stylebox_override("disabled", seg_clear)
+		button.add_theme_stylebox_override("hover", seg_hover)
+		button.add_theme_stylebox_override("pressed", seg_pressed)
+		button.add_theme_stylebox_override("hover_pressed", seg_pressed)
 		Kit.Journal.attach_centered_icon(button, ["color/house", "color/paw", "color/keyboard"][index], 15, 3)
 		button.pressed.connect(entry[2])
 		add_child(button)
@@ -704,14 +721,10 @@ func build_arcade_entry() -> void:
 	chevron.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	chevron.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	chevron.add_theme_color_override("font_color",Color(1, .96, .86, .82))
-	arcade_dot=Panel.new()
-	arcade_dot.name="ArcadePendingDot"
-	arcade_dot.position=Vector2(156, 5)
-	arcade_dot.size=Vector2(9, 9)
-	arcade_dot.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	var dot_style := Kit.paper(Color("ffe1a0"), Color("fff3d6"), 5, 1)
-	arcade_dot.add_theme_stylebox_override("panel", dot_style)
-	arcade_dot.tooltip_text="有一局小游戏尚未结束，进入游乐园可继续"
+	arcade_dot = Kit.Journal.fixed_art("badge_dot", Vector2(14, 14))
+	arcade_dot.name = "ArcadePendingDot"
+	arcade_dot.position = Vector2(153, 4)
+	arcade_dot.tooltip_text = "有一局小游戏尚未结束，进入游乐园可继续"
 	arcade_dot.hide()
 	arcade_button.add_child(arcade_dot)
 	if not app.editor_test_backup.is_empty():
@@ -827,6 +840,7 @@ func build_battlefield() -> void:
 	board.add_child(skill_cursor_layer)
 	var escort: bool = app.model.state.battle.get("goal", {}).get("kind", "") == "escort"
 	throw_preview=app.button(board,"远投预告",Rect2(398 if escort else 56,10,200,34),func():entry_cues.queue_redraw())
+	throw_preview.theme_type_variation="JournalSecondary"
 	throw_preview.toggle_mode=true
 	throw_preview.tooltip_text="显示或隐藏远投来客能瞄准的守位"
 	throw_preview.hide()
@@ -838,21 +852,43 @@ func build_battlefield() -> void:
 	route_upgrade_icon.mouse_filter = Control.MOUSE_FILTER_STOP
 	route_upgrade_icon.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	route_upgrade_icon.accessibility_name = "本局流派改造"
-	route_upgrade_icon.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER, Kit.BORDER, 9))
-	route_upgrade_icon.modulate.a = 0.72
+	var route_card := Kit.Journal.style("panel_card")
+	if route_card != null:
+		var route_skin := route_card.duplicate() as StyleBoxTexture
+		route_skin.set_content_margin_all(0)
+		route_upgrade_icon.add_theme_stylebox_override("panel", route_skin)
+	else:
+		route_upgrade_icon.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER, Kit.BORDER, 9))
+	route_upgrade_icon.modulate.a = 0.86
 	board.add_child(route_upgrade_icon)
-	app.picture(route_upgrade_icon, "sprout_icon", Rect2(5, 5, 26, 26))
+	var route_glyph := TextureRect.new()
+	route_glyph.texture = Kit.Journal.texture("color/sprout")
+	route_glyph.position = Vector2(6, 6)
+	route_glyph.size = Vector2(24, 24)
+	route_glyph.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	route_glyph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	route_glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	route_upgrade_icon.add_child(route_glyph)
 	route_upgrade_hover = PanelContainer.new()
 	route_upgrade_hover.name = "RouteUpgradeHoverCard"
 	route_upgrade_hover.position = Vector2(56, 10)
 	route_upgrade_hover.z_index = 25
 	route_upgrade_hover.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var hover_style := Kit.paper(Kit.PAPER, Kit.BORDER_STRONG, 11, 1, 5)
-	hover_style.content_margin_left = 14
-	hover_style.content_margin_right = 14
-	hover_style.content_margin_top = 10
-	hover_style.content_margin_bottom = 10
-	route_upgrade_hover.add_theme_stylebox_override("panel", hover_style)
+	var tooltip_base := Kit.Journal.style("panel_tooltip")
+	if tooltip_base != null:
+		var hover_skin := tooltip_base.duplicate() as StyleBoxTexture
+		hover_skin.content_margin_left = 14
+		hover_skin.content_margin_right = 14
+		hover_skin.content_margin_top = 10
+		hover_skin.content_margin_bottom = 10
+		route_upgrade_hover.add_theme_stylebox_override("panel", hover_skin)
+	else:
+		var hover_style := Kit.paper(Kit.PAPER, Kit.BORDER_STRONG, 11, 1, 5)
+		hover_style.content_margin_left = 14
+		hover_style.content_margin_right = 14
+		hover_style.content_margin_top = 10
+		hover_style.content_margin_bottom = 10
+		route_upgrade_hover.add_theme_stylebox_override("panel", hover_style)
 	route_upgrade_hover.hide()
 	board.add_child(route_upgrade_hover)
 	route_upgrade_icon.mouse_entered.connect(_on_route_upgrade_hover_enter)
@@ -888,7 +924,7 @@ func _on_route_upgrade_hover_enter() -> void:
 
 func _on_route_upgrade_hover_exit() -> void:
 	if is_instance_valid(route_upgrade_icon):
-		route_upgrade_icon.modulate.a = 0.72
+		route_upgrade_icon.modulate.a = 0.86
 	hide_route_upgrade_hover()
 
 func _on_route_upgrade_icon_input(event: InputEvent) -> void:
@@ -934,10 +970,8 @@ func rebuild_route_upgrade_hover(battle: Dictionary) -> void:
 	tip_lbl.add_theme_color_override("font_color", Kit.INK_MUTED)
 	tip_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	header.add_child(tip_lbl)
-	var rule := ColorRect.new()
-	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rule.color = Kit.BORDER
-	rule.custom_minimum_size = Vector2(0, 1)
+	var rule := Kit.Journal.fixed_art("rule_dashed", Vector2(1, Kit.Journal.visible_size("rule_dashed").y))
+	rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_child(rule)
 	var records: Dictionary = app.s4_menu.route_upgrade_records(battle)
 	var form_entry: Dictionary = records.form_entry
@@ -959,7 +993,7 @@ func rebuild_route_upgrade_hover(battle: Dictionary) -> void:
 		form_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		form_tag.text = "核心流派改造 · 第 %d 波" % maxi(1, int(form_entry.get("wave", 1)))
 		form_tag.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		form_tag.add_theme_stylebox_override("normal", Kit.pill(Kit.LEAF_SOFT, Kit.BORDER, 7))
+		form_tag.add_theme_stylebox_override("normal", Kit.Journal.style("pill_leaf"))
 		form_tag.add_theme_font_size_override("font_size", 13 if large else 11)
 		form_tag.add_theme_color_override("font_color", Kit.LEAF_DARK)
 		box.add_child(form_tag)
@@ -973,16 +1007,14 @@ func rebuild_route_upgrade_hover(battle: Dictionary) -> void:
 		box.add_child(form_body)
 	if not ordinary_entries.is_empty():
 		if has_form:
-			var sep := ColorRect.new()
-			sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			sep.color = Kit.BORDER
-			sep.custom_minimum_size = Vector2(0, 1)
+			var sep := Kit.Journal.fixed_art("rule_dashed", Vector2(1, Kit.Journal.visible_size("rule_dashed").y))
+			sep.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			box.add_child(sep)
 		var ord_tag := Label.new()
 		ord_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ord_tag.text = "波次守护奖励 · %d 项" % ordinary_entries.size()
 		ord_tag.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		ord_tag.add_theme_stylebox_override("normal", Kit.pill(Kit.PAPER_DEEP, Kit.BORDER, 7))
+		ord_tag.add_theme_stylebox_override("normal", Kit.Journal.style("pill_wheat"))
 		ord_tag.add_theme_font_size_override("font_size", 13 if large else 11)
 		ord_tag.add_theme_color_override("font_color", Kit.INK_SOFT)
 		box.add_child(ord_tag)
@@ -1052,15 +1084,30 @@ func build_scene_tag() -> void:
 	tag.position=SCENE_TAG_RECT.position
 	tag.size=SCENE_TAG_RECT.size
 	tag.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	var style := Kit.paper(Color(1, .97, .90, .94), Color("ddc8a6"), 10, 1, 2)
-	style.content_margin_left = 10
-	tag.add_theme_stylebox_override("panel", style)
+	var hud_skin := Kit.Journal.style("panel_hud")
+	if hud_skin != null:
+		var tag_skin := hud_skin.duplicate() as StyleBoxTexture
+		tag_skin.set_content_margin_all(0)
+		tag.add_theme_stylebox_override("panel", tag_skin)
+	else:
+		var style := Kit.paper(Color(1, .97, .90, .94), Color("ddc8a6"), 10, 1, 2)
+		style.content_margin_left = 10
+		tag.add_theme_stylebox_override("panel", style)
 	add_child(tag)
 	phase_dot=StateGlyph.new()
 	phase_dot.position=Vector2(10, 12)
 	phase_dot.size=Vector2(16, 16)
 	phase_dot.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	phase_dot.visible = false
 	tag.add_child(phase_dot)
+	phase_icon = TextureRect.new()
+	phase_icon.name = "PhaseIcon"
+	phase_icon.position = Vector2(9, 10)
+	phase_icon.size = Vector2(18, 18)
+	phase_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	phase_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	phase_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.add_child(phase_icon)
 	phase_title=app.label(tag,"",Vector2(34,3),12)
 	phase_title.size=Vector2(162,17)
 	phase_title.clip_text=true
@@ -1986,17 +2033,22 @@ func build_farm(parent: Container, plot_count: int) -> void:
 			var intro: Label = app.label(farm, "成熟作物可以收粮，也可以交货。\n完成本关订单后才能获胜。", Vector2(10, 135), 11)
 			intro.add_theme_constant_override("line_spacing", 0)
 			intro.name = "FarmOrderIntro"
-			var dismiss: Button = app.button(farm, "×", Rect2(230, 143, 25, 25), func():
+			var dismiss: Button = Kit.Journal.close_button(func():
 				farm_order_intro_battle = ""
 				intro.hide()
 				farm.get_node("DismissOrderIntro").hide()
 				farm.custom_minimum_size.y = 140)
 			dismiss.name = "DismissOrderIntro"
+			dismiss.position = Vector2(228, 141)
+			dismiss.custom_minimum_size = Vector2(26, 26)
+			dismiss.size = Vector2(26, 26)
+			dismiss.tooltip_text = "关闭订单引导"
 			dismiss.accessibility_name = "关闭订单引导"
+			farm.add_child(dismiss)
 	plot_styles = {
-		"empty": farm_plot_styles(Color("f8f1e4"), Color("d9c4a8")),
-		"growing": farm_plot_styles(Color("eef3e0"), Color("b3c294")),
-		"ripe": farm_plot_styles(Color("fbeec4"), Color("d3a45f")),
+		"empty": farm_plot_styles("panel_card", Color.WHITE),
+		"growing": farm_plot_styles("panel_card", Color("f7fbe9")),
+		"ripe": farm_plot_styles("panel_card_selected", Color("fff6db")),
 	}
 	var plot_width := floorf((246.0 - (plot_count - 1) * 6) / plot_count)
 	for index in range(plot_count):
@@ -2032,25 +2084,38 @@ func build_farm(parent: Container, plot_count: int) -> void:
 		if with_orders:
 			var shipment: Button = app.button(plot, "交货", Rect2(4, 59, plot_width - 8, 20), ship_plot.bind(index))
 			shipment.name = "ShipCrop"
+			shipment.theme_type_variation = "JournalAccent"
 			shipment.add_theme_font_size_override("font_size", 11 + (2 if app.model.state.settings.large_text else 0))
-			for tone in [["normal", "f9e7ae"], ["hover", "fff2c8"], ["pressed", "e8cb7e"]]:
-				var style := Kit.paper(Color(tone[1]), Color("ad7e44"), 6, 1)
-				style.set_content_margin_all(1)
-				shipment.add_theme_stylebox_override(tone[0], style)
+			for state in Kit.Journal.STATES:
+				var base_btn := Kit.Journal.style("btn_accent_" + state)
+				if base_btn != null:
+					var copy := base_btn.duplicate() as StyleBoxTexture
+					copy.content_margin_left = 2
+					copy.content_margin_right = 2
+					copy.content_margin_top = 0
+					copy.content_margin_bottom = 1
+					shipment.add_theme_stylebox_override(state, copy)
 			shipment.size = Vector2(plot_width - 8, 20)
 			shipment.tooltip_text = "把这株作物交给订单（消耗作物，不会获得筹备粮）"
 			shipment.hide()
 
-func farm_plot_styles(fill: Color, border: Color) -> Dictionary:
-	var styles := {
-		"normal": Kit.paper(fill, border, 9, 1),
-		"hover": Kit.paper(fill.lightened(.06), border.darkened(.10), 9, 1, 1),
-		"pressed": Kit.paper(fill.darkened(.06), border.darkened(.16), 9, 1),
-		"hover_pressed": Kit.paper(fill.darkened(.06), border.darkened(.16), 9, 1),
-		"disabled": Kit.paper(fill.darkened(.02), border.lightened(.10), 9, 1),
-		"focus": Kit.outline(Kit.LEAF, 9, 2),
+func farm_plot_styles(card_id: String, tint: Color) -> Dictionary:
+	var make_skin := func(id: String, color: Color) -> StyleBox:
+		var base := Kit.Journal.style(id)
+		if base == null:
+			return Kit.paper(color, Kit.BORDER, 9, 1)
+		var copy := base.duplicate() as StyleBoxTexture
+		copy.set_content_margin_all(0)
+		copy.modulate_color = color
+		return copy
+	return {
+		"normal": make_skin.call(card_id, tint),
+		"hover": make_skin.call("panel_card_hover", tint),
+		"pressed": make_skin.call("panel_card_selected", tint),
+		"hover_pressed": make_skin.call("panel_card_selected", tint),
+		"disabled": make_skin.call("panel_card_locked", Color.WHITE),
+		"focus": Kit.Journal.focus_ring(10),
 	}
-	return styles
 
 func refresh_farm(battle: Dictionary) -> void:
 	var model = app.model
@@ -2097,10 +2162,12 @@ func refresh_farm(battle: Dictionary) -> void:
 		if empty:
 			crop_art.texture = app.art.texture("s4_talent_early_sprout") if seed_skin.is_empty() else app.cosmetic_visuals.scene_texture("scene_seed", seed_skin, crop_id)
 		else:
-			var growing_alias := "sprout_icon"
-			if model.Garden.NEW_CROPS.has(crop_id) and battle.plots[index] > 0:
-				growing_alias = "s5_growth_" + crop_id
-			crop_art.texture = app.art.texture("crop_" + crop_id if ripe else growing_alias)
+			if ripe:
+				crop_art.texture = app.art.texture("crop_" + crop_id)
+			elif model.Garden.NEW_CROPS.has(crop_id) and battle.plots[index] > 0:
+				crop_art.texture = app.art.texture("s5_growth_" + crop_id)
+			else:
+				crop_art.texture = Kit.Journal.texture("color/sprout")
 		var title: String = "空田" if empty else model.crop_name(crop_id)
 		if model.is_fertile_plot(index):
 			title += " · 沃土"
@@ -2361,36 +2428,44 @@ func refresh_phase_tag(battle: Dictionary) -> void:
 	var goal := "目标 · " + str(GOAL_TEXT.get(battle.get("goal",{}).get("kind",""),"守住萝卜田"))
 	var tone := Kit.LEAF
 	var glyph := "check"
+	var icon_id := "color/clock"
 	match str(battle.phase):
 		"prep":
 			title="准备阶段"
 			goal="从右侧招募，点草垫布阵"
+			icon_id="color/clock"
 		"battle":
 			if app.paused:
 				title="已暂停"
 				goal="点「继续守护」恢复战斗"
 				tone=Kit.GOLD
 				glyph="pause"
+				icon_id="mono/pause"
 			else:
 				title="第 %d / %d 波 · 交战中" % [mini(battle.wave+1,waves),waves]
 				tone=Kit.CLAY
 				glyph="pause"
+				icon_id="color/sword"
 		"goal":
 			title="收获阶段"
 			goal="收下成熟作物推进目标"
 			tone=Kit.WHEAT
+			icon_id="color/sprout"
 		"reward":
 			title="选择改良"
 			goal="挑一张卡，准备下一波"
 			tone=Kit.GOLD
+			icon_id="color/star"
 		"victory":
 			title="守护成功"
 			goal="查看战果与奖励"
 			tone=Kit.LEAF
+			icon_id="color/check"
 		"defeat":
 			title="守护失败"
 			goal="查看本局详情，再试一次"
 			tone=Kit.DANGER
+			icon_id="color/warning"
 	phase_title.text=title
 	var progress := MechanismUI.progress_text(app.model, battle)
 	phase_goal.text=progress if not progress.is_empty() else goal
@@ -2400,6 +2475,12 @@ func refresh_phase_tag(battle: Dictionary) -> void:
 	phase_dot.ink=tone.darkened(.25)
 	phase_dot.face=tone.lightened(.72)
 	phase_dot.queue_redraw()
+	if is_instance_valid(phase_icon):
+		var tex := Kit.Journal.texture(icon_id)
+		phase_icon.texture = tex
+		phase_icon.modulate = tone.darkened(.2) if icon_id.begins_with("mono/") else Color.WHITE
+		phase_icon.visible = tex != null
+		phase_dot.visible = tex == null
 
 func refresh_skills(battle: Dictionary) -> void:
 	var m=app.model
@@ -2473,26 +2554,31 @@ func refresh_skills(battle: Dictionary) -> void:
 		tool_buttons[i].accessibility_name=display_name+"，"+caption
 		if tool_buttons[i].get_meta("visual_state","")==state:continue
 		tool_buttons[i].set_meta("visual_state",state)
-		var normal := Kit.paper(Kit.PAPER,Kit.BORDER,10,1)
-		var hover := Kit.paper(Color("fffdf6"),Kit.BORDER_STRONG,10,1,2)
-		var pressed := Kit.paper(Color("f2e3c6"),Kit.BORDER_STRONG,10,1)
+		var normal := Kit.Journal.style("panel_card")
+		var hover := Kit.Journal.style("panel_card_hover")
+		var pressed := Kit.Journal.style("panel_card_selected")
+		var disabled_box := Kit.Journal.style("panel_card_locked")
 		match state:
 			"aim":
-				normal=Kit.paper(Color("fff5d8"),Kit.GOLD,10,2,3)
-				hover=Kit.paper(Color("fff8e4"),Kit.GOLD,10,2,3)
-				pressed=Kit.paper(Color("f8e8bf"),Kit.GOLD,10,2,1)
+				normal = Kit.Journal.style("panel_card_selected")
+				hover = normal
+				pressed = normal
 			"short":
-				normal=Kit.paper(Color("f6ece0"),Color("d9b5a4"),10,1)
-				hover=normal
-				pressed=normal
+				var short_box := Kit.Journal.style("panel_card_locked").duplicate() as StyleBoxTexture
+				short_box.modulate_color = Color("fcebe5")
+				normal = short_box
+				hover = short_box
+				pressed = short_box
+				disabled_box = short_box
 			"off":
-				normal=Kit.paper(Color("f0ebdf"),Color("d9cfbc"),10,1)
-				hover=normal
-				pressed=normal
-		tool_buttons[i].add_theme_stylebox_override("normal",normal)
-		tool_buttons[i].add_theme_stylebox_override("hover",hover)
-		tool_buttons[i].add_theme_stylebox_override("pressed",pressed)
-		tool_buttons[i].add_theme_stylebox_override("hover_pressed",pressed)
+				normal = disabled_box
+				hover = disabled_box
+				pressed = disabled_box
+		tool_buttons[i].add_theme_stylebox_override("normal", normal)
+		tool_buttons[i].add_theme_stylebox_override("hover", hover)
+		tool_buttons[i].add_theme_stylebox_override("pressed", pressed)
+		tool_buttons[i].add_theme_stylebox_override("hover_pressed", pressed)
+		tool_buttons[i].add_theme_stylebox_override("disabled", disabled_box)
 
 # The battle snapshot is authoritative for recruitment. The profile is only used
 # for explaining why an unlocked partner must wait for the next expedition.
@@ -5088,7 +5174,9 @@ func basket_focus(lane: int) -> Vector2:
 func draw_goal_health(center: Vector2, hp: int, maximum: int, index: int = 0) -> void:
 	if not goal_health.has(index):return
 	var has_shield: bool=app.model.state.battle.shield>0
-	var icon: Texture2D=app.art.texture("shield_icon" if has_shield else "heart_icon")
+	var icon: Texture2D = Kit.Journal.texture("color/shield" if has_shield else "color/heart")
+	if icon == null:
+		icon = app.art.texture("shield_icon" if has_shield else "heart_icon")
 	var title: String=("上筐" if index==0 else "下筐") if maximum==6 else "仓库"
 	var dual: Dictionary = app.model.state.battle.get("mechanics", {}).get("dual", {})
 	if not dual.is_empty():

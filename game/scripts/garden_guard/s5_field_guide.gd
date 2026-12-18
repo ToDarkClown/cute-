@@ -3,9 +3,9 @@ extends Control
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Rules = preload("res://scripts/garden_guard/s5_onboarding.gd")
 const GREEN := Color("5a843c")
-const PAPER := Color("fff9e8")
-const INK := Color("4c3529")
-const OUTSIDE := Color("ab733f")
+const PAPER := Color("fbf4e4")
+const INK := Color("4a3221")
+const OUTSIDE := Color("b99364")
 
 var app: Node
 var close_button: Button
@@ -64,7 +64,13 @@ func setup(owner_app: Node, in_garden := false) -> void:
 	outline = Kit.paper(Color.TRANSPARENT,GREEN,13,3)
 	bubble = Panel.new()
 	bubble.mouse_filter = MOUSE_FILTER_IGNORE
-	bubble.add_theme_stylebox_override("panel", frame)
+	var tooltip_skin := Kit.Journal.style("panel_tooltip")
+	if tooltip_skin != null:
+		var bcopy := tooltip_skin.duplicate() as StyleBoxTexture
+		bcopy.set_content_margin_all(0)
+		bubble.add_theme_stylebox_override("panel", bcopy)
+	else:
+		bubble.add_theme_stylebox_override("panel", frame)
 	add_child(bubble)
 	title = line("团子兔",GREEN)
 	copy = line("",INK)
@@ -99,12 +105,23 @@ func action(value: String, key: String, callback: Callable) -> Button:
 	button.focus_mode = FOCUS_NONE
 	button.mouse_default_cursor_shape = CURSOR_POINTING_HAND
 	button.add_theme_font_override("font",app.ui_theme.default_font)
+	var styled := false
 	for state in ["normal","hover","pressed"]:
-		var shade := Color("f5e9d1") if state=="normal" else Color("e4efcc") if state=="hover" else Color("d6e3b8")
-		var style := Kit.borderless(shade,9)
-		style.set_content_margin_all(0)
-		button.add_theme_stylebox_override(state, style)
-		button.add_theme_color_override("font_color" if state=="normal" else "font_"+state+"_color", Color("6a513b"))
+		var skin := Kit.Journal.style("btn_secondary_" + state)
+		if skin != null:
+			styled = true
+			var copy := skin.duplicate() as StyleBoxTexture
+			copy.content_margin_left = 6
+			copy.content_margin_right = 6
+			copy.content_margin_top = 1
+			copy.content_margin_bottom = 2
+			button.add_theme_stylebox_override(state, copy)
+		else:
+			var shade := Color("f5e9d1") if state=="normal" else Color("e4efcc") if state=="hover" else Color("d6e3b8")
+			var style := Kit.borderless(shade,9)
+			style.set_content_margin_all(0)
+			button.add_theme_stylebox_override(state, style)
+		button.add_theme_color_override("font_color" if state=="normal" else "font_"+state+"_color", INK if styled else Color("6a513b"))
 	button.pressed.connect(callback)
 	bubble.add_child(button)
 	return button
@@ -494,12 +511,19 @@ func layout_hint(value: String, large: bool, rect: Rect2, target: String) -> voi
 	title.position = Vector2(inset,9)
 	portrait.position = Vector2(6,14)
 	portrait.size = Vector2(40,42) if garden else Vector2(58,64)
+	var btn_px := (13 if large else 12) if garden else (15 if large else 14)
 	for button in [close_button,skip_button]:
-		button.add_theme_font_size_override("font_size",15 if large else 14)
-	close_button.position = Vector2(width-64,8)
-	close_button.size = Vector2(52,27)
-	skip_button.position = Vector2(width-153,8)
-	skip_button.size = Vector2(82,27)
+		button.add_theme_font_size_override("font_size", btn_px)
+	if garden:
+		close_button.position = Vector2(width - 58, 9)
+		close_button.size = Vector2(48, 25)
+		skip_button.position = Vector2(width - 140, 9)
+		skip_button.size = Vector2(76, 25)
+	else:
+		close_button.position = Vector2(width-64,8)
+		close_button.size = Vector2(52,27)
+		skip_button.position = Vector2(width-153,8)
+		skip_button.size = Vector2(82,27)
 	bubble.size = Vector2(width,height)
 	var center := rect.get_center()
 	var x := clampf(center.x-width*.5,12,size.x-width-12)

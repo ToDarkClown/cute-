@@ -71,16 +71,31 @@ func _draw() -> void:
 		return
 	var large: bool = model.state.settings.large_text
 	var text_size := 14 if large else 12
-	draw_style_box(paper, Rect2(Vector2.ZERO, size))
-	draw_rect(Rect2(10, 10, 4, 14), tone)
-	draw_string(font, Vector2(20, 23), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 18 if large else 16, INK)
+	var hud_box := Kit.Journal.style("panel_hud")
+	draw_style_box(hud_box if hud_box != null else paper, Rect2(Vector2.ZERO, size))
+	var icon_tex := Kit.Journal.texture("color/warning" if urgent or current * 3 <= maximum else "color/shield")
+	if icon_tex != null:
+		draw_texture_rect(icon_tex, Rect2(10, 7, 18, 18), false)
+	else:
+		draw_rect(Rect2(10, 10, 4, 14), tone)
+	draw_string(font, Vector2(32 if icon_tex != null else 20, 22), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 18 if large else 16, INK)
 	draw_string(font, Vector2(150, 22), badge, HORIZONTAL_ALIGNMENT_RIGHT, size.x - 163, text_size, tone)
-	var bar := Rect2(12, 30, size.x - 24, 8)
-	draw_rect(bar, Color("d2b994"))
+	var bar := Rect2(12, 30, size.x - 24, 9)
+	var track_box := Kit.Journal.style("bar_track")
+	if track_box != null:
+		draw_style_box(track_box, bar)
+	else:
+		draw_rect(bar, Color("d2b994"))
+	var ratio := clampf(float(current) / float(maximum), 0.0, 1.0)
 	var fill := bar.grow(-1)
-	fill.size.x *= clampf(float(current) / float(maximum), 0.0, 1.0)
+	fill.size.x *= ratio
 	if fill.size.x > 0.0:
-		draw_rect(fill, tone)
+		var fill_id := "bar_fill_clay" if current * 3 <= maximum else "bar_fill_gold" if current * 2 <= maximum else "bar_fill_leaf"
+		var fill_box := Kit.Journal.style(fill_id)
+		if fill_box != null and fill.size.x >= 10.0:
+			draw_style_box(fill_box, fill)
+		else:
+			draw_rect(fill, tone)
 	draw_string(font, Vector2(12, 56), status, HORIZONTAL_ALIGNMENT_LEFT, -1, text_size, tone)
 	draw_string(font, Vector2(12, 73 if not large else 76), detail, HORIZONTAL_ALIGNMENT_LEFT, -1, text_size, INK)
 	draw_string(font, Vector2(158, 56), warning, HORIZONTAL_ALIGNMENT_RIGHT, size.x - 170, text_size, DANGER if urgent or current * 3 <= maximum else MUTED)

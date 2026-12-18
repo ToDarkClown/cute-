@@ -299,17 +299,26 @@ static func _gamepad_pixel(p: Vector2, scale: float) -> Color:
 	return color
 
 static func _coin_pixel(p: Vector2, scale: float) -> Color:
-	var disc := p.distance_to(Vector2(.5, .5)) - .43
+	# Mirrors cute_kit/icons/color/coin.svg at high resolution for large hero displays.
+	var rel := p - Vector2(.5, .5)
+	var dist := rel.length()
 	var color := Color(0, 0, 0, 0)
-	color = _over(color, Color("9a6b2c"), _cover(disc + .045, scale))
-	color = _over(color, Color("ecc368"), _cover(disc, scale))
-	color = _over(color, Color("f8dfa2"), _cover(p.distance_to(Vector2(.5, .46)) - .34, scale) * .55)
-	color = _over(color, Color("d3a03f"), _cover(absf(p.distance_to(Vector2(.5, .5)) - .30) - .028, scale) * .8)
-	var leaf := minf(
-		_sd_ellipse(p, Vector2(.44, .47), Vector2(.11, .062), -.7),
-		_sd_ellipse(p, Vector2(.57, .47), Vector2(.11, .062), .7))
-	color = _over(color, Color("6f8f4f"), _cover(leaf, scale))
-	color = _over(color, Color("54703d"), _cover(_sd_box(p, Vector2(.5, .585), Vector2(.014, .06), .012), scale))
+	var stroke := Color("5b3d27")
+	color = _over(color, stroke, _cover(dist - .425, scale))
+	color = _over(color, Color("ffd36d"), _cover(dist - .342, scale))
+	var ring := absf(dist - .204) - .031
+	color = _over(color, stroke, _cover(ring, scale) * .45)
+	var bar := _sd_box(p, Vector2(.5, .5), Vector2(.042, .133), .041)
+	color = _over(color, stroke, _cover(bar, scale))
+	var angle := atan2(rel.y, rel.x)
+	var a0 := -2.80
+	var a1 := -2.01
+	var arc_d := absf(dist - .283) if angle >= a0 and angle <= a1 else minf(
+		rel.distance_to(Vector2(cos(a0), sin(a0)) * .283),
+		rel.distance_to(Vector2(cos(a1), sin(a1)) * .283))
+	color = _over(color, Color.WHITE, _cover(arc_d - .035, scale) * .78)
+	var dot := p.distance_to(Vector2(.480, .218)) - .031
+	color = _over(color, Color.WHITE, _cover(dot, scale) * .85)
 	return color
 
 static func _sd_box(p: Vector2, center: Vector2, half: Vector2, radius: float) -> float:

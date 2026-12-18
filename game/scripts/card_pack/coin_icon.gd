@@ -1,12 +1,15 @@
 extends RefCounted
-## 程序化金币图标。工程里没有金币贴图，新加图片会触发素材登记流程，
-## 所以这里直接画一枚金圆片：外圈暗金 → 内圈亮金 → 左上一道高光 → 一圈细内环。
-## 纹理只生成一次，所有金额标签共用。
+## 统一复用小院手账金币图标；仅在资源缺失时退回程序化金圆片。
 
-static var _texture: ImageTexture
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+static var _texture: Texture2D
 
-static func texture(size: int = 64) -> ImageTexture:
+static func texture(size: int = 64) -> Texture2D:
 	if _texture != null:
+		return _texture
+	var journal_coin := Kit.Journal.texture("color/coin")
+	if journal_coin != null:
+		_texture = journal_coin
 		return _texture
 	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
 	var center := Vector2(size, size) * 0.5

@@ -169,11 +169,34 @@ func action(id: String, label: String, rect: Rect2, pressed: Callable, primary :
 		if ok:
 			if button.has_theme_stylebox_override("pressed"):
 				button.add_theme_stylebox_override("hover_pressed", button.get_theme_stylebox("pressed"))
-			for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-				button.add_theme_color_override(slot, Color("3c2414"))
-			button.add_theme_color_override("font_disabled_color", Color("8f7d68"))
+			for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+				button.add_theme_color_override(slot, Color("fff9e9"))
+			button.add_theme_color_override("font_disabled_color", Color("d8cbb8"))
+			button.add_theme_color_override("font_outline_color", Color("7a3b1c"))
+			button.add_theme_constant_override("outline_size", 2)
 			button.size = rect.size
 			return button
+	var secondary_ok := false
+	if not primary:
+		for state in Kit.Journal.STATES:
+			var base := Kit.Journal.style("btn_secondary_" + state)
+			if base != null:
+				secondary_ok = true
+				var copy := base.duplicate() as StyleBoxTexture
+				copy.content_margin_left = 14
+				copy.content_margin_right = 14
+				copy.content_margin_top = 3
+				copy.content_margin_bottom = 5
+				button.add_theme_stylebox_override(state, copy)
+	if secondary_ok:
+		if button.has_theme_stylebox_override("pressed"):
+			button.add_theme_stylebox_override("hover_pressed", button.get_theme_stylebox("pressed"))
+		button.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(10))
+		for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			button.add_theme_color_override(slot, Kit.Journal.INK)
+		button.add_theme_color_override("font_disabled_color", Color("8a7c6c"))
+		button.size = rect.size
+		return button
 	for state in ["normal", "hover", "pressed", "disabled"]:
 		var style := StyleBoxFlat.new()
 		style.set_corner_radius_all(9)
@@ -745,8 +768,10 @@ func draw_report_face(plate: Control, skin: Cockpit, won: bool) -> void:
 	skin.rule(275,49,351)
 	plate.draw_style_box(skin.block,Rect2(52,278,296,72))
 	plate.draw_line(Vector2(199,283),Vector2(199,345), Color("c09c72"),1,true)
-	var coin := Kit.coin_icon()
-	if coin != null: plate.draw_texture_rect(coin, Rect2(224,287,13,13), false)
+	var coin := Kit.Journal.texture("color/coin")
+	if coin == null:
+		coin = Kit.coin_icon()
+	if coin != null: plate.draw_texture_rect(coin, Rect2(223,286,15,15), false)
 	skin.rule(358,52,348)
 	skin.rule(416,52,348)
 

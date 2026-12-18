@@ -4,6 +4,7 @@ extends Control
 ## 只读 `camp_goals.fruit_catalog()`。翻页、滚动、预览都不写存档：
 ## 预览调用机台的只读演出接口，不扣款、不加金币、不动彩金与历史。
 
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Rules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
 const Cabinet = preload("res://scripts/garden_guard/s5_fruit_cabinet.gd")
 const SlotPanel = preload("res://scripts/garden_guard/s5_slot_panel.gd")
@@ -246,14 +247,18 @@ func _draw_header() -> void:
 		if int(entry.trigger_count) > 0:
 			discovered += 1
 	draw_string(cabinet.app.ui_theme.default_font, Vector2(PAGE.position.x + 26, 88),
-		"已收录 %d / 22  ·  ★–★★★★★" % discovered, HORIZONTAL_ALIGNMENT_LEFT, 240, 10, Color("6b533a"))
-	# 关闭：一枚黄铜角标，不是网页右上角的叉。
-	Cabinet.box(self, CLOSE_RECT, Color("e9d8b6") if hover_close else Color("f3e6c9"),
-		Color("a8875a"), 6, 1)
-	var inset := CLOSE_RECT.grow(-10)
-	draw_line(inset.position, inset.end, Color("4a3626"), 2.0, true)
-	draw_line(Vector2(inset.end.x, inset.position.y), Vector2(inset.position.x, inset.end.y),
-		Color("4a3626"), 2.0, true)
+		"已收录 %d / 22  ·  ★–★★★★★" % discovered, HORIZONTAL_ALIGNMENT_LEFT, 250, 11 + cabinet.font_size_bonus, Color("6b533a"))
+	# 关闭：复用手账圆角木纹关闭键（保持原 CLOSE_RECT 命中区）。
+	var close_skin := Kit.Journal.style("btn_close_hover" if hover_close else "btn_close_normal")
+	if close_skin != null:
+		draw_style_box(close_skin, Rect2(CLOSE_RECT.get_center() - Vector2(15, 15), Vector2(30, 30)))
+	else:
+		Cabinet.box(self, CLOSE_RECT, Color("e9d8b6") if hover_close else Color("f3e6c9"),
+			Color("a8875a"), 6, 1)
+		var inset := CLOSE_RECT.grow(-10)
+		draw_line(inset.position, inset.end, Color("4a3626"), 2.0, true)
+		draw_line(Vector2(inset.end.x, inset.position.y), Vector2(inset.position.x, inset.end.y),
+			Color("4a3626"), 2.0, true)
 
 func _draw_tabs() -> void:
 	var labels := ["全部", "★", "★★", "★★★", "★★★★", "★★★★★"]
@@ -296,8 +301,8 @@ func _draw_row(index: int, rect: Rect2) -> void:
 	Cabinet.box(list_rows, rect, fill, Color("d3bb92"), 5, 1)
 	# 等级色条 + 序号
 	Cabinet.box(list_rows, Rect2(rect.position.x, rect.position.y + 1, 4, rect.size.y - 2), tone, Color.TRANSPARENT, 2, 0)
-	list_rows.draw_string(cabinet.app.ui_theme.default_font, Vector2(rect.position.x + 12, rect.position.y + 18),
-		"%02d" % int(entry.number), HORIZONTAL_ALIGNMENT_LEFT, 34, 9, Color("8a7358"))
+	list_rows.draw_string(cabinet.app.ui_theme.default_font, Vector2(rect.position.x + 12, rect.position.y + 19),
+		"%02d" % int(entry.number), HORIZONTAL_ALIGNMENT_LEFT, 34, 11, Color("8a7358"))
 	# 名称：未发现时压暗，但仍然显示正式名称（图鉴不是抽卡迷雾）。
 	var name_color: Color = Color("3b2a1c") if seen else Color("7a6448")
 	list_rows.draw_string(cabinet.app.ui_theme.default_font, Vector2(rect.position.x + 40, rect.position.y + 21),
@@ -313,8 +318,8 @@ func _draw_row(index: int, rect: Rect2) -> void:
 		star_text, HORIZONTAL_ALIGNMENT_CENTER, badge.size.x, 9, tone.darkened(.35))
 	# 规则：两行，宽度固定，不让长句子把行高撑开。
 	list_rows.draw_multiline_string(cabinet.app.ui_theme.default_font,
-		Vector2(rect.position.x + 40, rect.position.y + 38), str(entry.rule),
-		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 190, 10, 2, Color("5c4632"))
+		Vector2(rect.position.x + 40, rect.position.y + 39), str(entry.rule),
+		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x - 190, 11 + cabinet.font_size_bonus, 2, Color("5c4632"))
 	# 触发次数
 	var count := int(entry.trigger_count)
 	var count_text := "×%d" % count if count > 0 else "未触发"
@@ -323,10 +328,10 @@ func _draw_row(index: int, rect: Rect2) -> void:
 	# 预览键
 	var preview := preview_rect(index)
 	var hover_preview_row := hover_preview == index
-	Cabinet.plate(list_rows, preview, 4, .55 if hover_preview_row else .22)
+	Cabinet.plate(list_rows, preview, 5, .58 if hover_preview_row else .26)
 	list_rows.draw_string(cabinet.app.ui_theme.default_font, Vector2(preview.position.x, preview.position.y + 16),
-		"预览", HORIZONTAL_ALIGNMENT_CENTER, preview.size.x, 10,
-		Color("f8e8c4") if hover_preview_row else Color("c8b48c"))
+		"预览", HORIZONTAL_ALIGNMENT_CENTER, preview.size.x, 11,
+		Color("fff4d8") if hover_preview_row else Color("e5d5b5"))
 	if entry.get("central", false):
 		list_rows.draw_string(cabinet.app.ui_theme.default_font, Vector2(rect.position.x + 150, rect.position.y + 21),
 			"中央", HORIZONTAL_ALIGNMENT_LEFT, 40, 9, Color("a8792c"))

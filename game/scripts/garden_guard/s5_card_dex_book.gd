@@ -3,6 +3,7 @@ extends VBoxContainer
 signal spread_changed(index: int)
 signal completed_pages_viewed(indices: Array[int])
 
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Collection = preload("res://scripts/garden_guard/s5_card_collection.gd")
 const CardData = preload("res://scripts/card_pack/card_data.gd")
 const CardView = preload("res://scripts/card_pack/card_view.gd")
@@ -19,20 +20,20 @@ const PALETTES := {
 		"binding": Color("30251b"),
 	},
 	"main": {
-		"cover": Color("895a3e"),
-		"edge": Color("cba475"),
-		"paper": Color("fff3da"),
-		"ink": Color("4d3126"),
-		"muted": Color("7b624c"),
+		"cover": Color("8c5d3c"),
+		"edge": Color("c8a06d"),
+		"paper": Color("fff8ea"),
+		"ink": Color("4a3221"),
+		"muted": Color("7d654d"),
 		"binding": Color("6c4632"),
 	},
 	"companion": {
-		"cover": Color("526447"),
-		"edge": Color("9ba671"),
-		"paper": Color("f1f3d9"),
-		"ink": Color("34452a"),
-		"muted": Color("5f6f4f"),
-		"binding": Color("425338"),
+		"cover": Color("8c5d3c"),
+		"edge": Color("c8a06d"),
+		"paper": Color("fff8ea"),
+		"ink": Color("4a3221"),
+		"muted": Color("7d654d"),
+		"binding": Color("6c4632"),
 	},
 }
 const LEAVES_PER_SPREAD := 2
@@ -325,12 +326,32 @@ func _tile(cell: Dictionary, dex: Dictionary) -> Control:
 			var offset: Vector2 = adjustment.get("offset", Vector2.ZERO)
 			CardArt.place(image, area, int(cell.star), adjustment.get("scale", 1.0),
 				offset * scale_to_tile, deg_to_rad(adjustment.get("rotation", 0.0))))
-	if not owned:
-		var mark := _label("?", 24, _colors.muted)
-		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		artwork.add_child(mark)
-		mark.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var compact := skin == "companion"
+	if not owned:
+		var slot_bg := Panel.new()
+		slot_bg.mouse_filter = MOUSE_FILTER_IGNORE
+		slot_bg.add_theme_stylebox_override("panel", _style(_colors.paper.darkened(0.08), _colors.edge.lerp(_colors.paper, 0.45), 6, 1))
+		artwork.add_child(slot_bg)
+		_fill(slot_bg, 3.0 if compact else 6.0)
+		var stack := VBoxContainer.new()
+		stack.mouse_filter = MOUSE_FILTER_IGNORE
+		stack.alignment = BoxContainer.ALIGNMENT_CENTER
+		stack.add_theme_constant_override("separation", 0 if compact else 2)
+		slot_bg.add_child(stack)
+		stack.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+		var lock_tex := Kit.Journal.texture("mono/lock")
+		if lock_tex != null:
+			var lock_icon := TextureRect.new()
+			lock_icon.texture = lock_tex
+			lock_icon.modulate = Color(_colors.muted, 0.72)
+			lock_icon.custom_minimum_size = Vector2(13, 13) if compact else Vector2(18, 18)
+			lock_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			lock_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			lock_icon.size_flags_horizontal = SIZE_SHRINK_CENTER
+			lock_icon.mouse_filter = MOUSE_FILTER_IGNORE
+			stack.add_child(lock_icon)
+		var mark := _label("?", 12 if compact else 18, Color(_colors.muted, 0.8))
+		stack.add_child(mark)
 	var title := _label(str(cell.entry.name) if owned else "未收集", 12 if compact else 14, _colors.ink if owned else _colors.muted)
 	if compact:
 		title.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
@@ -404,21 +425,41 @@ func _label(value: String, font_size: int, ink: Color) -> Label:
 func _button(value: String, handler: Callable) -> Button:
 	var button := Button.new()
 	button.text = value
-	button.custom_minimum_size.y = 36
+	button.custom_minimum_size.y = 38
 	button.add_theme_font_override("font", FontUI)
 	button.add_theme_font_size_override("font_size", 15 + (2 if large_text else 0))
-	var surface: Color = _colors.binding
-	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
-		var style := _style(surface, _colors.edge, 6)
-		style.content_margin_left = 10
-		style.content_margin_right = 10
-		match state:
-			"hover": style.bg_color = surface.lightened(0.15)
-			"pressed": style.bg_color = surface.darkened(0.12)
-			"disabled": style.bg_color = surface.lerp(_colors.paper, 0.25)
-			"focus": style.bg_color = Color.TRANSPARENT
-		button.add_theme_color_override("font_%s_color" % state if state != "normal" else "font_color", Color("fff4d9"))
-		button.add_theme_stylebox_override(state, style)
+	button.mouse_default_cursor_shape = CURSOR_POINTING_HAND
+	var styled := false
+	for state in Kit.Journal.STATES:
+		var skin := Kit.Journal.style("btn_secondary_" + state)
+		if skin != null:
+			styled = true
+			var copy := skin.duplicate() as StyleBoxTexture
+			copy.content_margin_left = 12
+			copy.content_margin_right = 12
+			copy.content_margin_top = 4
+			copy.content_margin_bottom = 6
+			button.add_theme_stylebox_override(state, copy)
+	if styled:
+		if button.has_theme_stylebox_override("pressed"):
+			button.add_theme_stylebox_override("hover_pressed", button.get_theme_stylebox("pressed"))
+		button.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(10))
+		for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			button.add_theme_color_override(slot, Kit.Journal.INK)
+		button.add_theme_color_override("font_disabled_color", Color("8a7c6c"))
+	else:
+		var surface: Color = _colors.binding
+		for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+			var style := _style(surface, _colors.edge, 6)
+			style.content_margin_left = 10
+			style.content_margin_right = 10
+			match state:
+				"hover": style.bg_color = surface.lightened(0.15)
+				"pressed": style.bg_color = surface.darkened(0.12)
+				"disabled": style.bg_color = surface.lerp(_colors.paper, 0.25)
+				"focus": style.bg_color = Color.TRANSPARENT
+			button.add_theme_color_override("font_%s_color" % state if state != "normal" else "font_color", Color("fff4d9"))
+			button.add_theme_stylebox_override(state, style)
 	button.pressed.connect(handler)
 	return button
 

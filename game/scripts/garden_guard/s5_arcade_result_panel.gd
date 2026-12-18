@@ -116,6 +116,7 @@ var layer: CanvasItem
 # ------------------------------------------------------------------ 入口
 
 func setup(controller: Node, payload: Dictionary) -> void:
+	set_meta(&"journal_surface", true)
 	app = controller
 	data = payload
 	mode = str(data.get("mode", "page"))
@@ -651,7 +652,7 @@ func _draw_paper() -> void:
 	_draw_chips()
 	_game_mark()
 	if count_total > 0:
-		layer.draw_texture_rect(Kit.coin_icon(80), coin_box, false)
+		layer.draw_texture_rect(Kit.coin_icon(96), coin_box, false)
 
 func _woodgrain(face: Rect2) -> void:
 	var grain := PackedVector2Array()

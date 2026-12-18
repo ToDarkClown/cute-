@@ -89,26 +89,28 @@ func _add_tips(tips: PackedStringArray, large: bool, below: float) -> void:
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	heading.add_child(card)
 	var paper := StyleBoxFlat.new()
-	paper.bg_color = Color("392c2bec")
+	paper.bg_color = Color("fff7e6f4")
 	paper.set_corner_radius_all(15)
-	paper.set_border_width_all(1)
-	paper.border_color = Color("e1ba8b9c")
-	paper.shadow_size = 4
-	paper.shadow_color = Color(0.10,0.05,0.04,0.18)
+	paper.set_border_width_all(2)
+	paper.border_color = Color("b68a58")
+	paper.shadow_size = 6
+	paper.shadow_color = Color(0.18,0.10,0.04,0.24)
+	paper.shadow_offset = Vector2(0, 3)
 	card.add_theme_stylebox_override("panel", paper)
 	var width := 0.0
 	var y := 11.0
 	for i in tips.size():
 		var accent := i == 2
-		var ink := Color("ffe2a0") if accent else Color("fff5e3")
-		var line := _caption(card, tips[i], Rect2(35,y,1,1), 21 if large else 19, ink, Color("412929"), 0)
+		var ink := Color("9c4d20") if accent else Color("4a3221")
+		var line := _caption(card, tips[i], Rect2(35,y,1,1), 21 if large else 19, ink, Color("fff8eb"), 0)
 		line.name = "Tip%d" % i
 		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		line.add_theme_color_override("font_shadow_color", Color(1.0, 0.98, 0.92, 0.45))
 		line.add_theme_constant_override("shadow_offset_y", 1)
 		line.size = line.get_combined_minimum_size().ceil()
 		width = maxf(width, line.size.x)
 		var leaf := ColorRect.new()
-		leaf.color = GOLD if accent else MINT
+		leaf.color = Color("c98b2e") if accent else Color("6f8f4f")
 		leaf.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		leaf.size = Vector2(7,7)
 		leaf.position = Vector2(21,roundf(y + line.size.y*.5) - 5)

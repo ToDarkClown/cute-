@@ -44,7 +44,7 @@ func _init(controller: Node) -> void:
 
 func show_pet() -> void:
 	var actor: String = app.model.state.camp.selected_companion_id
-	body = app.open_compact_menu(PET_WIDTH, 372)
+	body = app.open_compact_menu(PET_WIDTH, 372, false, true)
 	body.add_theme_constant_override("separation", 0)
 	_header(body, actor, _actor_name(actor), _pet_status())
 	_gap(body, 10)
@@ -73,12 +73,12 @@ func show_pet() -> void:
 	app.fit_compact_menu(body)
 
 func show_typing() -> void:
-	body = app.open_compact_menu(TYPING_WIDTH, 310)
+	body = app.open_compact_menu(TYPING_WIDTH, 310, false, true)
 	body.add_theme_constant_override("separation", 0)
 	var current := _typing_actor()
 	_header(body, current, _actor_name(current), _typing_status())
 	_gap(body, 10)
-	app.build_window_size_control(body, "typing", 13)
+	app.build_window_size_control(body, "typing", 13, true)
 	_gap(body, 8)
 	_toggle_row(body, "静音", bool(app.model.state.settings.get("typing_mute", true)), _set_mute)
 	_gap(body, 6)
@@ -107,7 +107,7 @@ func _typing_choices() -> Array[String]:
 
 func typing_companions() -> void:
 	var choices := _typing_choices()
-	body = app.open_compact_menu(TYPING_WIDTH, 192)
+	body = app.open_compact_menu(TYPING_WIDTH, 192, false, true)
 	_back_header(body, "更换伙伴", show_typing)
 	var grid := _grid(body, maxi(1, choices.size()), 10)
 	var current := _typing_actor()
@@ -116,7 +116,7 @@ func typing_companions() -> void:
 	app.fit_compact_menu(body)
 
 func companions() -> void:
-	body = app.open_compact_menu(COMPANION_WIDTH, 300)
+	body = app.open_compact_menu(COMPANION_WIDTH, 300, false, true)
 	body.add_theme_constant_override("separation", 0)
 	_back_header(body, "更换伙伴", show_pet_for_mode())
 	_gap(body, 10)
@@ -131,7 +131,7 @@ func companions() -> void:
 func cosmetics(slot: String) -> void:
 	if slot.is_empty():
 		slot = "skin"
-	body = app.open_compact_menu(COSMETIC_WIDTH, 430, true)
+	body = app.open_compact_menu(COSMETIC_WIDTH, 430, true, true)
 	body.add_theme_constant_override("separation", 0)
 	var actor: String = app.model.state.camp.selected_companion_id
 	_back_header(body, _actor_name(actor) + " · 装扮", show_pet_for_mode())
@@ -154,7 +154,7 @@ func furniture() -> void:
 	var pet = app.desktop_view.pet_life
 	if not is_instance_valid(pet):
 		return
-	body = app.open_compact_menu(FURNITURE_WIDTH, 360, true)
+	body = app.open_compact_menu(FURNITURE_WIDTH, 360, true, true)
 	body.add_theme_constant_override("separation", 0)
 	_back_header(body, "桌面家具", show_pet_for_mode())
 	_gap(body, 8)
@@ -169,12 +169,12 @@ func furniture() -> void:
 
 func settings() -> void:
 	var pet = app.desktop_view.pet_life
-	body = app.open_compact_menu(SETTINGS_WIDTH, 612 if app.typing_mode() else 565, true)
+	body = app.open_compact_menu(SETTINGS_WIDTH, 612 if app.typing_mode() else 565, true, true)
 	body.add_theme_constant_override("separation", 0)
 	_back_header(body, "桌宠设置", show_pet_for_mode())
 	_gap(body, 8)
 	var size_mode := "typing" if app.typing_mode() else "pet"
-	app.build_window_size_control(body, size_mode, 14)
+	app.build_window_size_control(body, size_mode, 14, true)
 	var reset := Button.new()
 	reset.text = "恢复默认大小"
 	reset.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -308,7 +308,7 @@ func settings() -> void:
 
 func focus_panel() -> void:
 	var timer = app.desktop_view.focus_session
-	body = app.open_compact_menu(SETTINGS_WIDTH, 218)
+	body = app.open_compact_menu(SETTINGS_WIDTH, 218, false, true)
 	_back_header(body, "专注计时", settings)
 	_gap(body, 6)
 	if timer.active():
@@ -516,7 +516,13 @@ func _section(parent: Container, title: String) -> void:
 
 func _empty(parent: Container, value: String) -> void:
 	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", Kit.paper(Color("f8f1e1"), Color("e6d5b8"), 10, 1))
+	var well := Kit.Journal.style("panel_well")
+	if well != null:
+		var copy := well.duplicate() as StyleBoxTexture
+		copy.set_content_margin_all(10)
+		card.add_theme_stylebox_override("panel", copy)
+	else:
+		card.add_theme_stylebox_override("panel", Kit.paper(Color("f8f1e1"), Color("e6d5b8"), 10, 1))
 	parent.add_child(card)
 	var label := _label(card, value, 12, Kit.INK_MUTED)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -598,27 +604,37 @@ func _toggle_row(parent: Container, title: String, on: bool, action: Callable) -
 	knob.add_theme_constant_override("separation", 6)
 	button.add_child(knob)
 	knob.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
-	knob.offset_left = -46
+	knob.offset_left = -62
 	knob.offset_right = -10
-	knob.offset_top = -10
-	knob.offset_bottom = 10
+	knob.offset_top = -12
+	knob.offset_bottom = 12
 	var state := _label(knob, "开" if on else "关", 11, Kit.LEAF_DARK if on else Kit.INK_MUTED)
 	state.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var track := Panel.new()
-	track.custom_minimum_size = Vector2(30, 17)
-	track.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	track.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var track_style := Kit.paper(Color("9fb584") if on else Color("e0d7c5"), Color("8fa676") if on else Color("d3c8b4"), 9, 1)
-	track.add_theme_stylebox_override("panel", track_style)
-	knob.add_child(track)
-	var dot := Panel.new()
-	dot.custom_minimum_size = Vector2(13, 13)
-	dot.position = Vector2(14, 2) if on else Vector2(2, 2)
-	dot.size = Vector2(13, 13)
-	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var dot_style := Kit.paper(Color("fffdf6"), Color("fffdf6"), 7, 0)
-	dot.add_theme_stylebox_override("panel", dot_style)
-	track.add_child(dot)
+	var toggle_id := "toggle_on" if on else "toggle_off"
+	var toggle_skin := Kit.Journal.style(toggle_id)
+	if toggle_skin != null:
+		var sw := Panel.new()
+		sw.custom_minimum_size = Vector2(36, 21)
+		sw.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		sw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sw.add_theme_stylebox_override("panel", toggle_skin)
+		knob.add_child(sw)
+	else:
+		var track := Panel.new()
+		track.custom_minimum_size = Vector2(30, 17)
+		track.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var track_style := Kit.paper(Color("9fb584") if on else Color("e0d7c5"), Color("8fa676") if on else Color("d3c8b4"), 9, 1)
+		track.add_theme_stylebox_override("panel", track_style)
+		knob.add_child(track)
+		var dot := Panel.new()
+		dot.custom_minimum_size = Vector2(13, 13)
+		dot.position = Vector2(14, 2) if on else Vector2(2, 2)
+		dot.size = Vector2(13, 13)
+		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var dot_style := Kit.paper(Color("fffdf6"), Color("fffdf6"), 7, 0)
+		dot.add_theme_stylebox_override("panel", dot_style)
+		track.add_child(dot)
 	return button
 
 func _segment(parent: Container, title: String, selected: bool, action: Callable) -> Button:
