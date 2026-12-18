@@ -24,9 +24,43 @@ func bus_has_gain(bus: int, gain: float) -> bool:
 
 func window_music_silenced(audio: Node) -> bool:
 	for music in audio.music_players():
-		if music.bus != audio.WINDOW_BUS or music.playing or music.volume_db > -79.9:
+		if music.bus != audio.WINDOW_BUS or music.has_stream_playback() or music.volume_db > -79.9:
 			return false
 	return true
+
+# Use actual audio-server playback even with the headless Dummy driver: gain
+# alone can be correct while a paused voice never consumes another sample.
+func verify_hub_round_trips(app: Node, spring: AudioStreamPlayer, lobby: AudioStreamPlayer) -> void:
+	if DisplayServer.get_name() == "headless":
+		lobby.play() # Production intentionally does not start music in headless.
+	var spring_voice := spring.get_stream_playback()
+	var lobby_voice := lobby.get_stream_playback()
+	var enter: Button = app.main_view.get_node("ArcadeMenuButton")
+	var leave: Button = app.arcade_hub.back
+	for cycle in range(3):
+		leave.pressed.emit()
+		app.audio._process(1.0)
+		check(not app.arcade_hub_open and spring.playing and not spring.stream_paused and lobby.stream_paused,
+			"Settled return to spring resumes its voice and parks the lobby, cycle %d" % cycle)
+		var spring_at := spring.get_playback_position()
+		await create_timer(0.24).timeout
+		check(spring.get_playback_position() > spring_at + 0.015 and spring.get_stream_playback() == spring_voice,
+			"Spring playback clock advances on the original voice, cycle %d" % cycle)
+		enter.pressed.emit()
+		app.audio._process(1.0)
+		check(app.arcade_hub_open and lobby.playing and not lobby.stream_paused and spring.stream_paused,
+			"Settled lobby re-entry resumes its voice and parks spring, cycle %d" % cycle)
+		var lobby_at := lobby.get_playback_position()
+		await create_timer(0.24).timeout
+		check(lobby.get_playback_position() > lobby_at + 0.015 and lobby.get_stream_playback() == lobby_voice,
+			"Lobby playback clock advances on the original voice, cycle %d" % cycle)
+	# Reverse before the fade reaches silence. Neither route may restart or stick.
+	leave.pressed.emit()
+	app.audio._process(0.04)
+	enter.pressed.emit()
+	app.audio._process(1.0)
+	check(app.arcade_hub_open and lobby.playing and spring.stream_paused
+		and lobby.get_stream_playback() == lobby_voice, "Fast reversal settles on the lobby without restarting it")
 
 func run() -> void:
 	if "--test-user" not in OS.get_cmdline_user_args():
@@ -71,6 +105,7 @@ func run() -> void:
 	check(greeting.playing and greeting.bus == app.audio.WINDOW_BUS
 		and greeting.stream.loop_mode == AudioStreamWAV.LOOP_DISABLED
 		and is_equal_approx(greeting.stream.get_length(), 1.30), "Lobby greeting plays once on the window bus")
+	await verify_hub_round_trips(app, main_bgm, lobby)
 	app.start_arcade_game("play_sky")
 	check(not greeting.playing, "Cabinet entry stops the lobby greeting immediately")
 	check(app.audio.arcade_active and not app.audio.main_story_active and window_music_silenced(app.audio),

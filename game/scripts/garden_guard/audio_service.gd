@@ -188,7 +188,8 @@ func _process(dt: float) -> void:
 	if lobby_music != null:
 		var in_lobby := main_story_active and lobby_open and not arcade_active
 		lobby_music.volume_db = move_toward(lobby_music.volume_db, target if in_lobby else -80.0, dt * fade_speed)
-		if lobby_music.playing:
+		# A paused Godot voice is not playing, but still owns its playback.
+		if lobby_music.has_stream_playback():
 			lobby_music.stream_paused = not in_lobby and lobby_music.volume_db <= -80
 	var boss: bool = main_story_active and not quiet and boss_active and current != "result"
 	var chapter := main_story_active and not boss and not quiet
@@ -200,12 +201,12 @@ func _process(dt: float) -> void:
 		garden_target = target
 	garden.volume_db = move_toward(garden.volume_db, garden_target, dt * fade_speed)
 	battle.volume_db = move_toward(battle.volume_db, target - 5.0 if boss else -80.0, dt * fade_speed)
-	if battle.playing:
+	if battle.has_stream_playback():
 		battle.stream_paused = not boss and battle.volume_db <= -80
 	if main_story_music != null:
 		var audible := chapter and main_story_music.stream != null
 		main_story_music.volume_db = move_toward(main_story_music.volume_db, foreground + chapter_trim_db if audible else -80.0, dt * fade_speed)
-		if main_story_music.playing:
+		if main_story_music.has_stream_playback():
 			main_story_music.stream_paused = not audible and main_story_music.volume_db <= -80
 
 func sound(name: String, active: bool = true, pitch: float = 1.0) -> void:
@@ -354,7 +355,7 @@ func sync_window_music() -> void:
 	for music in music_players():
 		if arcade_active:
 			music.volume_db = -80
-			if music.playing:
+			if music.has_stream_playback():
 				music.stop()
 		elif DisplayServer.get_name() != "headless" and music.stream != null and not music.playing:
 			music.volume_db = -80

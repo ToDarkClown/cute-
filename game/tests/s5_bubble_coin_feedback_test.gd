@@ -107,6 +107,9 @@ func bells() -> int:
 func live() -> int:
 	return view.coins.filter(func(c):return c.life > 0.0).size()
 
+func visible_coins() -> int:
+	return view.coins.filter(func(c): return c.life > 0.0 and c.age >= c.delay).size()
+
 func click(button: Button) -> void:
 	var point := button.get_global_rect().get_center()
 	var host := button.get_window()
@@ -166,6 +169,9 @@ func single(count: int, fps: int, quiet: bool) -> void:
 	var last := -1
 	var hud := -1
 	var peak := 0
+	var last_visible := -1
+	var gap := 0
+	var moving_peak := 0
 	var stale := 0
 	var updates := 0
 	for i in fps * 16:
@@ -184,14 +190,23 @@ func single(count: int, fps: int, quiet: bool) -> void:
 		peak = maxi(visible, peak)
 		if visible > 0:
 			last = i
+		var moving := visible_coins()
+		moving_peak = maxi(moving_peak, moving)
+		if moving > 0:
+			if last_visible >= 0:
+				gap = maxi(gap, i - last_visible - 1)
+			last_visible = i
 	var flight := 0.0 if last < 0 else float(last-start+1) / fps
 	var label := float(hud-start+1) / fps
 	check(start >= 0 and a.bubble.max_pop == count, "real shot pop count")
 	check(stale == 0 and updates > 5 and quote() == count * 15, "every estimate update reaches the HUD")
 	check(before == wallet(), "animation does not pay")
-	check(flight <= 1.0 and label > 0.0 and label <= 1.0 and bells() == 1, "one fixed burst and chime")
+	var expected := 0.0 if quiet else (.63 if count == 3 else 3.15)
+	check(absf(flight - expected) <= 1.0 / fps + .001, "flight length matches real-play target")
+	check(label > 0.0 and label <= 1.0 and bells() == 1, "short purse notice, single chime")
+	check(gap == 0 and last_visible == last and (quiet or count < 12 or moving_peak >= 2), "overlapping coins in motion, no gaps")
 	check((peak == 0 and view.coin_index == 0) if quiet else (peak > 0 and view.coin_index <= 6), "bounded coin pool and quiet mode")
-	evidence.append({"pop":count, "fps":fps, "reduced":quiet, "first_delta":gain, "updates":updates, "score":a.score, "credit":a.bubble.credit, "quote":quote(), "emissions":view.coin_index, "peak":peak, "audio":tap.calls.duplicate(), "flight":flight, "hud":label})
+	evidence.append({"pop":count, "fps":fps, "reduced":quiet, "first_delta":gain, "updates":updates, "score":a.score, "credit":a.bubble.credit, "quote":quote(), "emissions":view.coin_index, "peak":peak, "moving_peak":moving_peak, "gap_frames":gap, "audio":tap.calls.duplicate(), "flight":flight, "hud":label})
 
 func limited() -> void:
 	# Already at the current time ceiling. The next two shots add credit,
@@ -223,7 +238,9 @@ func combo() -> void:
 	for i in 240:
 		tick(1.0/60.0)
 		if i == 60:
-			check(view.coin_flight == 0.0 and live() == 0, "no tail one second after last burst")
+			check(view.coin_flight == 0.0 and visible_coins() > 0, "last burst continues without a prolonged purse notice")
+		if i == 191:
+			check(live() == 0, "no queued tail beyond the single visual window")
 	check(hits == 2 and bells() == hits and view.coin_index <= 12, "four clears merged into two fixed windows; no queue")
 	check(quote() == 840 and wallet() == before, "chain score not lost")
 	evidence.append({"chain":4, "score":a.score, "credit":a.bubble.credit, "quote":quote(), "emissions":view.coin_index, "audio":tap.calls.duplicate()})
@@ -237,7 +254,7 @@ func falling() -> void:
 	for cell in [[2, 0, 0], [2, 1, 1], [3, 1, 1], [3, 2, 2], [4, 2, 2], [5, 2, 2], [6, 2, 2], [3, 3, 2], [4, 3, 2], [5, 3, 2], [6, 3, 2], [4, 4, 2], [5, 4, 2], [6, 4, 2]]:
 		Bubble.add(a, Vector2i(cell[0], cell[1]), cell[2])
 	Bubble.resolve(a, Vector2i(1, 1), Vector2i(2, 1), 1, Vector2.ZERO)
-	for i in 65:
+	for i in 200:
 		tick(1.0/60.0)
 	check(a.bubble.max_pop == 3 and a.bubble.max_fall == 11, "suspended group detached")
 	check(bells() == 1 and int(tap.calls.get("drop_land", 0)) == 1 and live() == 0, "one bell and one landing rustle")
@@ -245,7 +262,7 @@ func falling() -> void:
 
 func run() -> void:
 	await open()
-	for setup in [[3, 60, false], [14, 60, false], [14, 15, false], [14, 60, true]]:
+	for setup in [[3, 60, false], [12, 60, false], [14, 60, false], [14, 15, false], [14, 60, true]]:
 		single(setup[0], setup[1], setup[2])
 		await settle_replay()
 		if not failures.is_empty():

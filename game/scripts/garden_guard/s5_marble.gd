@@ -27,7 +27,8 @@ const SHOT_SPEED := 505.0
 const SHOOTER := Vector2(240, 197)
 ## Muzzle length measured from the pivot. The wooden barrel is drawn a little
 ## short of it so the marble always appears to leave the opening.
-const MUZZLE := 54.0
+const LAUNCHER_SCALE := 0.8
+const MUZZLE := 54.0 * LAUNCHER_SCALE
 const AIM_TURN := 34.0
 const AIM_DEADZONE := 26.0
 const ENTRY_TIME := 1.15

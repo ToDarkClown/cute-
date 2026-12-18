@@ -151,6 +151,7 @@ func _ready() -> void:
 	add_child(bead_layer)
 	bead_layer.draw.connect(draw_beads)
 	add_child(rig)
+	rig.scale = Vector2.ONE * Rules.LAUNCHER_SCALE
 	rig.draw.connect(draw_rig)
 	add_child(front)
 	front.draw.connect(draw_front)
@@ -521,6 +522,8 @@ func draw_bead(canvas: CanvasItem, at: Vector2, color: int, special: int = 0,
 func draw_rig() -> void:
 	if activity.is_empty() or not activity.has("marble"):
 		return
+	# Keep the level's pivot fixed while scaling the entire launcher assembly.
+	rig.position = launcher() * (1.0 - Rules.LAUNCHER_SCALE)
 	draw_launcher(rig)
 
 func draw_front() -> void:

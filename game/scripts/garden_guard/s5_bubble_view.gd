@@ -56,8 +56,10 @@ const LOW_PARTICLES := 36
 const FULL_PARTICLES := 112
 const FX_LIMIT := 96
 const COIN_LIMIT := 6
-# A full flight lasts .54 + 5 * .045 = .765 s. Hits inside this fixed window
-# share the same purse and chime; no queued or extended second flight.
+# Hits inside this short window still share the purse and a single chime.
+# Visual flight length is independent: a real 12+ clear gets a 3.15 s stream.
+const BIG_CLEAR_FLIGHT := 3.15
+const BIG_CLEAR_TRAVEL := 1.05
 const COIN_WINDOW := .84
 const END_SECONDS := 1.12
 const SWAP_TIME := 0.17
@@ -557,12 +559,18 @@ func award_coins(amount: int, cleared: int = 3) -> void:
 	coin_pulse = .52
 	var origin := coin_origin if coin_origin.is_finite() else Vector2(240, 210)
 	var count := mini(COIN_LIMIT, 2 + ceili(cleared / 3.0))
+	var size_mix := smoothstep(3.0, 12.0, float(cleared))
+	var travel := lerpf(.54, BIG_CLEAR_TRAVEL, size_mix)
+	var spacing := lerpf(.045, (BIG_CLEAR_FLIGHT - BIG_CLEAR_TRAVEL) / (COIN_LIMIT - 1), size_mix)
+	# A new burst replaces any remaining animation, never a backlog of coins.
+	for old_coin in coins:
+		old_coin.life = 0.0
 	for i in range(count):
 		var coin := coins[coin_index % COIN_LIMIT]
 		coin_index += 1
 		coin.age = 0.0
-		coin.delay = i * .045
-		coin.life = .54 + coin.delay
+		coin.delay = i * spacing
+		coin.life = travel + coin.delay
 		coin.from = origin
 
 func draw_play_layer() -> void:

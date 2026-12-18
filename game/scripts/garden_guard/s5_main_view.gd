@@ -535,9 +535,9 @@ func build_level_sign() -> void:
 	level_chapter.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	level_chapter.clip_text=true
 	level_chapter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-	level_chapter.add_theme_color_override("font_color",Color("fff1d0"))
-	level_chapter.add_theme_color_override("font_outline_color",Color("522d12"))
-	level_chapter.add_theme_constant_override("outline_size",1)
+	var chapter_ink := Color("351b0b")
+	level_chapter.add_theme_color_override("font_color",chapter_ink)
+	level_chapter.add_theme_constant_override("outline_size",0)
 	level_chapter.name="LevelChapter"
 	level_name=app.label(sign,"",Vector2(34,21 if tall else 19),15)
 	level_name.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
@@ -558,9 +558,8 @@ func build_level_sign() -> void:
 	level_progress.size=Vector2(86,14)
 	level_progress.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	level_progress.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
-	level_progress.add_theme_color_override("font_color",Color("fff1d0"))
-	level_progress.add_theme_color_override("font_outline_color",Color("522d12"))
-	level_progress.add_theme_constant_override("outline_size",1)
+	level_progress.add_theme_color_override("font_color",chapter_ink)
+	level_progress.add_theme_constant_override("outline_size",0)
 	level_progress.name="LevelProgress"
 
 func build_resource_chip(rect: Rect2, icon: Texture2D, caption: String, _fill: Color, _edge: Color, tip: String) -> Label:
