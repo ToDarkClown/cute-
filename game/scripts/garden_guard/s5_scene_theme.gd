@@ -2,6 +2,7 @@ extends RefCounted
 ## Read-only scene theme table. Themes describe materials and decoration
 ## pools; they never change routes, pads or battle rules.
 
+const Journey := preload("res://scripts/garden_guard/s7_region_journey.gd")
 const PATH := "res://data/s5_scene_themes.json"
 const VISUAL_PATH := "res://data/s7_4_visual_themes.json"
 const DEFAULT_MAP := "M01"
@@ -38,7 +39,7 @@ static func registered(id: Variant) -> bool:
 static func detail_style(scene: Dictionary) -> float:
 	return DETAIL_STYLES.get(scene.get("detail", {}).get("style", "clover"), 0.0)
 
-static func visual_spec_for_level(level_id: String) -> Dictionary:
+static func visual_spec_for_level(level_id: String, region_id: String = "") -> Dictionary:
 	if level_id.is_empty():
 		return {}
 	var cfg := visual_data()
@@ -48,12 +49,20 @@ static func visual_spec_for_level(level_id: String) -> Dictionary:
 	var visual_key: String = str(cfg.get("level_map", {}).get(level_id, ""))
 	if visual_key.is_empty():
 		return {}
+	if not region_id.is_empty():
+		var regional_key := str(cfg.get("region_map", {}).get(region_id, ""))
+		if visual_key != regional_key.trim_suffix("_region"):
+			# Postcards contain baked roads, water and prop placement from the original season.
+			return {}
 	var spec: Variant = cfg.get("themes", {}).get(visual_key, {})
 	return spec if spec is Dictionary else {}
 
 static func region_for_level(campaign: RefCounted, level_id: String) -> String:
 	if campaign == null or level_id.is_empty() or not campaign.entries.has(level_id):
 		return ""
+	var visit := Journey.override_for(level_id)
+	if not visit.is_empty():
+		return visit
 	var ch_idx := int(campaign.entries[level_id].get("chapter_index", -1))
 	if ch_idx < 0 or ch_idx >= campaign.chapter_rows.size():
 		return ""
@@ -95,7 +104,7 @@ static func _collect_spec_aliases(spec: Dictionary) -> Array:
 	return aliases
 
 static func visual_aliases_for_level(level_id: String, region_id: String = "") -> Array:
-	var spec := visual_spec_for_level(level_id)
+	var spec := visual_spec_for_level(level_id, region_id)
 	if spec.is_empty() and not region_id.is_empty():
 		spec = visual_spec_for_region(region_id)
 	if spec.is_empty():
@@ -127,7 +136,8 @@ static func resolve_battle_theme(model: RefCounted, battle: Dictionary, art: Ref
 	var route: Variant = battle.get("route", {})
 	if not route is Dictionary:
 		return fallback
-	var spec := visual_spec_for_level(level_id)
+	var region_id := region_for_level(model.campaign, level_id)
+	var spec := visual_spec_for_level(level_id, region_id)
 	if not spec.is_empty() and str(battle.get("goal", {}).get("kind", "")) != "dual":
 		var layout_ok := (
 			str(route.get("variant", "")) == str(spec.get("route_variant", "A"))
@@ -137,7 +147,6 @@ static func resolve_battle_theme(model: RefCounted, battle: Dictionary, art: Ref
 		)
 		if layout_ok and _assets_ready(spec, art):
 			return spec
-	var region_id := region_for_level(model.campaign, level_id)
 	var region_spec := visual_spec_for_region(region_id)
 	if not region_spec.is_empty() and _assets_ready(region_spec, art):
 		var opening: Dictionary = region_spec.get("opening_vista", {})
@@ -153,7 +162,11 @@ static func resolve_battle_theme(model: RefCounted, battle: Dictionary, art: Ref
 			authored["opening_vista_active"] = true
 			if _assets_ready(authored, art):
 				return authored
-		var authored_sample := AuthoredVistas.sample(level_id)
+		# Layout-authored auxiliary postcards belong to the original catalogue region.
+		# In a different season only use geometry-fitted native props/landforms.
+		var chapter: int = model.campaign.chapter_index(level_id)
+		var same_region: bool = model.campaign.chapter_rows[chapter].region == region_id
+		var authored_sample := AuthoredVistas.sample(level_id) if same_region else {}
 		if not authored_sample.is_empty():
 			var recipe: Dictionary = model.campaign.level(level_id).get("recipe",{})
 			for row in recipe.get("variants",[]):

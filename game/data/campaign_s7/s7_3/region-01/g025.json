@@ -3,7 +3,7 @@
   "balance_revision": "S5-2",
   "chapter": 3,
   "chapter_name": "田埂交汇",
-  "content_revision": 4,
+  "content_revision": 5,
   "elite_offer": true,
   "enabled_terrain": [
     "highground",
@@ -340,8 +340,9 @@
         },
         {
           "at_tick": 214,
-          "enemy": "slime",
-          "lane": 0
+          "enemy": "shell_thrower",
+          "lane": 0,
+          "throw_damage": 8
         },
         {
           "at_tick": 222,
@@ -360,7 +361,7 @@
         }
       ],
       "wave": 4,
-      "resolved_threat": 17.2,
+      "resolved_threat": 18.3,
       "formation": "swarm"
     },
     {
@@ -448,7 +449,8 @@
     9.9,
     11.6,
     6.6,
-    17.2,
+    18.3,
     18.3
-  ]
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

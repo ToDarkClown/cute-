@@ -4,7 +4,7 @@
   "campaign_rules": 2,
   "chapter": 1,
   "chapter_name": "小院起步",
-  "content_revision": 4,
+  "content_revision": 6,
   "difficulty": "easy",
   "elite_offer": true,
   "enabled_terrain": [],
@@ -174,7 +174,7 @@
           "lane": 0
         },
         {
-          "at_tick": 100,
+          "at_tick": 71,
           "enemy": "slime",
           "lane": 1
         }
@@ -193,28 +193,24 @@
           "lane": 1
         },
         {
-          "at_tick": 52,
+          "at_tick": 42,
           "enemy": "slime",
           "lane": 1
         },
         {
-          "at_tick": 104,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 164,
+          "at_tick": 103,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 177,
-          "enemy": "slime",
-          "lane": 0
+          "at_tick": 135,
+          "enemy": "shell_thrower",
+          "lane": 0,
+          "throw_damage": 6
         }
       ],
       "wave": 2,
-      "resolved_threat": 5.0,
+      "resolved_threat": 5.1,
       "formation": "swarm"
     },
     {
@@ -227,18 +223,13 @@
           "lane": 0
         },
         {
-          "at_tick": 80,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 140,
+          "at_tick": 90,
           "enemy": "armadillo",
           "lane": 1
         }
       ],
       "wave": 3,
-      "resolved_threat": 3.6,
+      "resolved_threat": 2.6,
       "formation": "patrol"
     },
     {
@@ -251,48 +242,23 @@
           "lane": 1
         },
         {
-          "at_tick": 64,
+          "at_tick": 62,
           "enemy": "slime",
           "lane": 1
         },
         {
-          "at_tick": 128,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 192,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 256,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 316,
+          "at_tick": 124,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 380,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 444,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 508,
+          "at_tick": 184,
           "enemy": "slime",
           "lane": 0
         }
       ],
       "wave": 4,
-      "resolved_threat": 9.0,
+      "resolved_threat": 4.0,
       "formation": "concentrated"
     }
   ],
@@ -303,8 +269,9 @@
   "chapter_id": "chapter-01",
   "threat_budget": [
     2.0,
-    5.0,
-    3.6,
-    9.0
-  ]
+    5.1,
+    2.6,
+    4.0
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

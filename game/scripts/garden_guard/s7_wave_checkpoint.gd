@@ -7,7 +7,7 @@ const VERSION := 1
 const MAX_BYTES := 2 * 1024 * 1024
 const SHARED := ["route", "balance_level", "balance_snapshot", "campaign_snapshot", "mechanics"]
 const IDENTICAL := ["id", "level", "map", "seed", "ruleset", "balance_revision", "tactics_revision",
-		"skill_revision", "skill_locks", "modifier", "elite", "assist_used", "tree", "growth_ranks", "campaign_recruits", "campaign_systems"]
+		"skill_revision", "skill_locks", "clover_triage_revision", "modifier", "elite", "assist_used", "tree", "growth_ranks", "campaign_recruits", "campaign_systems"]
 
 
 static func revision(b: Dictionary) -> int:

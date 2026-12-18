@@ -213,18 +213,22 @@ static func _events(model: Object, battle: Dictionary = {}) -> Dictionary:
 		if not talent.is_empty():
 			talent.title = advanced[gate].name
 			talent.notice_ids.push_front(advanced[gate].id)
-	var seen_regions := {}
 	for chapter in c.chapter_rows:
 		if chapter.levels.is_empty():
 			continue
-		var first: String = chapter.levels.front().id
 		var last: String = chapter.levels.back().id
 		if only.is_empty() and _formal(c, last) and last not in p.cleared:
 			# 只为最终展示的节点取章末报价，绝不遍历加载 30 个章末场景。
 			var marker := _item("chapter/" + chapter.id, "chapter", "完成第 %d 章" % int(chapter.number),
 				chapter.name, "首次通关", "chapter", chapter.id)
+			if not Catalog.Journey.override_for(last).is_empty():
+				marker.title = "走到第 %d 关" % last.substr(1).to_int()
+				marker.effect = "完成这段旅程。"
 			marker.chapter_number = int(chapter.number)
 			_add(groups, last, marker)
+	var seen_regions := {}
+	for chapter in c.journey_pages:
+		var first: String = chapter.levels.front().id
 		if seen_regions.has(chapter.region):
 			continue
 		seen_regions[chapter.region] = true
@@ -260,8 +264,9 @@ static func _quote(model: Object, marker: Dictionary) -> void:
 	marker.quote = quote
 	if quote.chapter > 0:
 		marker.kind = "chapter_reward"
-		marker.title = "第 %d 章 · 章末奖励" % marker.chapter_number
-		marker.effect = "首通奖励 %s 金币，章末再加 %s 金币。" % [
+		var early := not Catalog.Journey.override_for(gate).is_empty()
+		marker.title = "第 %d 关 · 里程碑奖励" % gate.substr(1).to_int() if early else "第 %d 章 · 章末奖励" % marker.chapter_number
+		marker.effect = ("首通奖励 %s 金币，里程碑再加 %s 金币。" if early else "首通奖励 %s 金币，章末再加 %s 金币。") % [
 			Economy.format(quote.base), Economy.format(quote.chapter)]
 
 static func _sorted(rows: Dictionary) -> Array[Dictionary]:

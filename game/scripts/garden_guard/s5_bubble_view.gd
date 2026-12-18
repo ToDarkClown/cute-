@@ -17,6 +17,7 @@ const Special = preload("res://scripts/garden_guard/shaders/s5_bubble_special.gd
 ## 鼠标可操作的台面范围，必须与 Cabinet.RECESS 一致。
 const FIELD := Rect2(38, 52, 404, 262)
 ## 下一颗泡泡的储珠杯中心与可点击范围。
+const LOADED_RADIUS := 16.0
 const NEXT := Vector2(322, 356)
 const NEXT_HIT := Rect2(296, 326, 138, 60)
 const HEADER_CENTER := 212.0
@@ -585,9 +586,16 @@ func draw_play_layer() -> void:
 	launcher_base_v2(moving_layer)
 	var ammo := ammo_positions()
 	draw_v2_ball(moving_layer, ammo[1], activity.next, 13.0, false)
-	if activity.shot.is_empty():
-		draw_v2_ball(moving_layer, ammo[0], activity.color, 14.0, false)
 	launcher_barrel_v2(moving_layer)
+	# The loaded ball is seated in an open socket on the viewer's side of the barrel.
+	# Keep the entire disc and its color symbol visible until the actual shot departs.
+	if activity.shot.is_empty():
+		draw_v2_ball(moving_layer, ammo[0], activity.color, LOADED_RADIUS)
+	else:
+		var s: Dictionary = activity.shot
+		var compression: float = 1.0 - .24 * (1.0 - s.windup / Rules.WINDUP) \
+			if s.windup > 0.0 and not reduced else 1.0
+		draw_v2_ball(moving_layer, Vector2(s.x, s.y), s.color, 15.0, false, 1.0, compression)
 	aim_marks(moving_layer)
 
 func draw_danger_v2(canvas: CanvasItem) -> void:
@@ -648,11 +656,6 @@ func draw_v2_board(canvas: CanvasItem) -> void:
 		var opacity := 1.0 + press_offset() / Grid.ROW_HEIGHT if item.row == 0 else 1.0
 		draw_v2_ball(canvas, piece_position(item), item.color, Grid.RADIUS, bool(item.get("gold", false)),
 			opacity * fade, stretch, 0.0, dim)
-	if not activity.shot.is_empty():
-		var s: Dictionary = activity.shot
-		var compression: float = 1.0 - .24 * (1.0 - s.windup / Rules.WINDUP) \
-			if s.windup > 0.0 and not reduced else 1.0
-		draw_v2_ball(canvas, Vector2(s.x, s.y), s.color, 15.0, false, 1.0, compression)
 	for effect in effects:
 		if effect.life <= 0.0:
 			continue
@@ -884,7 +887,7 @@ func draw_bubbles(layer: Node2D, family: int) -> void:
 		draw_ball_to(layer, ammo[1], activity.next, 13.0)
 	if activity.shot.is_empty():
 		if family_of(activity.color) == family:
-			draw_ball_to(layer, ammo[0], activity.color, 14.0)
+			draw_ball_to(layer, ammo[0], activity.color, LOADED_RADIUS)
 	else:
 		var s: Dictionary = activity.shot
 		if family_of(s.color) == family:
@@ -1258,7 +1261,7 @@ func draw_foreground() -> void:
 	if not use_v2_balls():
 		mark(foreground, ammo[1], a.next, 13.0)
 		if a.shot.is_empty():
-			mark(foreground, ammo[0], a.color, 14)
+			mark(foreground, ammo[0], a.color, LOADED_RADIUS)
 		else:
 			mark(foreground, Vector2(a.shot.x, a.shot.y), a.shot.color, 15)
 	draw_particles()

@@ -2,6 +2,7 @@ extends RefCounted
 ## Editable authored maps, validation and atomic local overrides; no art registration changes.
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
+const Journey := preload("res://scripts/garden_guard/s7_region_journey.gd")
 const WORLD := "res://data/campaign_s7/world.json"
 const ORIGINAL_INDEX := "res://data/campaign100/index.json"
 const PROGRESSION := "res://data/campaign_s7/progression.json"
@@ -15,6 +16,8 @@ const ENEMIES=["slime","armadillo","shell_slime","roller","sprout_slime","herb_s
 const CLEAR_UNLOCKS=["longneck","fog","leafy","edamame","third_plot","camp_decor_01","camp_decor_02","camp_decor_03","camp_decor_04","camp_decor_05","camp_decor_06","camp_decor_07","camp_decor_08"]
 var shipped: Dictionary={}
 var chapter_rows: Array = []
+var journey_pages: Array = []
+var visit_index: Dictionary = {}
 var entries: Dictionary = {}
 var positions: Dictionary = {}
 var sample_entries: Dictionary = {}
@@ -64,6 +67,10 @@ func load_index() -> void:
 				entries[entry.id] = entry
 				chapter_rows[chapter_index].levels.append(entry)
 				entries[entry.id]["chapter_index"] = chapter_index
+	journey_pages = Journey.pages(chapter_rows)
+	for i in journey_pages.size():
+		for entry in journey_pages[i].levels:
+			visit_index[entry.id] = i
 
 static func read_json(path: String) -> Dictionary:
 	var value = norm(JSON.parse_string(FileAccess.get_file_as_string(path)))
@@ -274,14 +281,19 @@ static func validate(l: Variant) -> String:
 			for i in range(lane):
 				var other=r.facility_cells[i]
 				if Vector2(slot[0]-other[0],slot[1]-other[1]).length_squared()<9:return "设施槽之间至少相隔三格"
-	if not l.get("waves") is Array or l.waves.size()<3 or l.waves.size()>8:return "需要3至8波"
+	if l.has("intro_course") and (l.intro_course != true or number not in [1,2,3] or l.get("campaign_rules") != 2):
+		return "开场教学仅适用于第1至3关"
+	var minimum_waves := 2 if l.get("intro_course",false) else 3
+	if not l.get("waves") is Array or l.waves.size()<minimum_waves or l.waves.size()>8:return "需要%d至8波" % minimum_waves
 	for w in range(l.waves.size()):
 		var wave=l.waves[w]
 		if not wave is Dictionary or wave.get("wave")!=w+1 or not wave.get("spawns") is Array or wave.spawns.is_empty() or wave.spawns.size()>80:return "波次或来敌数量无效"
 		if l.has("formation_revision") and not Mechanics.FORMATIONS.has(wave.get("formation")):return "波次缺少有效编队类型"
 		var previous=-1
 		for s in wave.spawns:
-			if not s is Dictionary or not s.get("enemy") in ENEMIES+[Balance.SHELL_THROWER]+Balance.SUPPORT_ENEMIES or not integer(s.get("lane"),0,paths.size()-1) or not integer(s.get("at_tick"),0,3600):return "来敌类型、路线或出场时间无效"
+			if not s is Dictionary or not s.get("enemy") in ENEMIES+[Balance.SHELL_THROWER,Balance.CHESTNUT]+Balance.SUPPORT_ENEMIES or not integer(s.get("lane"),0,paths.size()-1) or not integer(s.get("at_tick"),0,3600):return "来敌类型、路线或出场时间无效"
+			if s.enemy==Balance.CHESTNUT and (number<21 or l.get("balance_revision")!=Balance.REVISION or s.get("elite",false)):
+				return "烤栗鼠只在第21关起的新主线以普通来敌出场"
 			if s.enemy in Balance.SUPPORT_ENEMIES and l.get("balance_revision")!=Balance.REVISION:return "支援来敌需要S5-2战斗规则"
 			if s.at_tick<previous:return "来敌须按出场时间排序"
 			previous=s.at_tick

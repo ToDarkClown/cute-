@@ -4,7 +4,7 @@
     "healer"
   ],
   "recruit_after": {
-    "longneck": "G005",
+    "longneck": "G003",
     "fog": "G010",
     "mushroom": "G030",
     "deepseek": "G040",
@@ -15,10 +15,10 @@
     "whistle_focus": "G002",
     "radish_aid": "G003"
   },
-  "facilities_after": "G005",
+  "facilities_after": "G002",
   "third_plot_after": "G006",
   "crops_after": {
-    "leafy": "G003",
+    "leafy": "G002",
     "edamame": "G007"
   }
 }

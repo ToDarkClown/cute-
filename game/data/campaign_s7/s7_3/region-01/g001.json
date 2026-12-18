@@ -4,14 +4,11 @@
   "campaign_rules": 2,
   "chapter": 1,
   "chapter_name": "小院起步",
-  "content_revision": 4,
+  "content_revision": 5,
   "difficulty": "easy",
   "elite_offer": false,
   "enabled_terrain": [],
-  "first_clear_unlocks": [
-    "longneck",
-    "leafy"
-  ],
+  "first_clear_unlocks": [],
   "goal": "survive",
   "granary_hp": 10,
   "hp_multiplier": 1,
@@ -116,18 +113,18 @@
           "lane": 0
         },
         {
-          "at_tick": 80,
+          "at_tick": 70,
           "enemy": "slime",
           "lane": 0
         }
       ],
       "wave": 1,
-      "resolved_threat": 2.0,
+      "resolved_threat": 2,
       "formation": "patrol"
     },
     {
-      "name": "第二批来客",
-      "profile": "probe",
+      "name": "田埂又有来客",
+      "profile": "rush",
       "spawns": [
         {
           "at_tick": 0,
@@ -135,64 +132,35 @@
           "lane": 0
         },
         {
-          "at_tick": 66,
+          "at_tick": 56,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 132,
+          "at_tick": 108,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 160,
           "enemy": "slime",
           "lane": 0
         }
       ],
       "wave": 2,
-      "resolved_threat": 3.0,
-      "formation": "patrol"
-    },
-    {
-      "name": "前后两拨",
-      "profile": "swarm",
-      "spawns": [
-        {
-          "at_tick": 0,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 49,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 98,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 190,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 232,
-          "enemy": "slime",
-          "lane": 0
-        }
-      ],
-      "wave": 3,
-      "resolved_threat": 5.0,
-      "formation": "swarm"
+      "resolved_threat": 4,
+      "formation": "rush"
     }
   ],
   "region_id": "region-01",
   "chapter_id": "chapter-01",
   "map_template": "g001",
-  "strategy_hint": "单路布防，先收成熟的萝卜。",
+  "strategy_hint": "先把大嘴放到路边。两波之间可以收菜、补粮。",
   "economy": {},
   "formation_revision": 1,
   "threat_budget": [
-    2.0,
-    3.0,
-    5.0
-  ]
+    2,
+    4
+  ],
+  "intro_course": true
 }

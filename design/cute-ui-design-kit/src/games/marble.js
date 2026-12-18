@@ -12,10 +12,10 @@
   const G = {
     FIELD: [13, 56, 454, 283], FIELD_R: 12, BODY: [2, 2, 476, 396], BODY_R: 16,
     SAFE: [30, 74, 420, 218], PIVOT: [240, 306], CRADLE: [46, 7], SEAT: 38, MUZZLE: 54, BEAD: 31, PITCH: 30,
-    // cabinet controls (s5_arcade_view.setup_marble, CONTROL_ROW = (342, 29); toolbar right edge 438)
-    BTN_SWAP: [12, 342, 92, 29], BTN_FIRE: [111, 342, 113, 29], TOOLBAR: [318, 342, 120, 29], GRIP: [446, 370, 24, 22],
+    // cabinet controls (s5_arcade_view.setup_marble, FOOTER_Y = 355; toolbar right edge 438)
+    BTN_SWAP: [12, 355, 92, 29], BTN_FIRE: [111, 355, 113, 29], TOOLBAR: [318, 355, 120, 29], GRIP: [446, 370, 24, 22],
     // redesigned HUD (visible rects)
-    PLAQUE: [16, 5, 158, 44], NOTICE: [179, 5, 160, 44], SCORE: [344, 5, 120, 44], PROGRESS: [228, 342, 86, 29],
+    PLAQUE: [16, 5, 158, 44], NOTICE: [179, 5, 160, 44], SCORE: [344, 5, 120, 44], PROGRESS: [228, 355, 86, 29],
     BANNER: [110, 98, 260, 56],
   };
 
@@ -132,7 +132,7 @@
     // shallow carved channel for the three header pieces, and a pocket for the bottom progress well
     const pocket = { top: '#9a6a3e', topA: .24, bot: '#9a6a3e', botA: .1, shadeA: .3, line: '#a97d50', lineA: .55, lipA: .5, blur: 1.2 };
     s += well(14.2, 3.6, 451.6, 48.4, 12.5, pocket);
-    s += well(225.6, 339.6, 90.8, 33.8, 11, pocket);
+    s += well(225.6, G.PROGRESS[1] - 2.4, 90.8, 33.8, 11, pocket);
     s += `</g>`;
     // raised honey bead around the window (outside part only)
     s += `<g clip-path="url(#${solid})">`;
@@ -887,14 +887,14 @@
   function assets() {
     const out = [];
     const add = (name, w, h, svg, data) => out.push({ name, w, h, svg, data: data || {} });
-    add('cabinet_frame', 480, 400, cabinet(), { id: 'MAR-UI-01', place: T(0, 0), layer: 'frame', note: '整窗机框。窗口 FIELD(13,56,454,283) r12 全透明（只有内阴影的半透明边），画在场地、珠子、发射器、特效之上，HUD 底板与文字之下。顶部有一条浅凹槽放三块 HUD 底板，底栏中间 (228,342,86,29) 有进度凹槽；右下角 GRIP(446,370,24,22) 是素面凹槽，留给缩放手柄。' });
+    add('cabinet_frame', 480, 400, cabinet(), { id: 'MAR-UI-01', place: T(0, 0), layer: 'frame', note: '整窗机框。窗口 FIELD(13,56,454,283) r12 全透明（只有内阴影的半透明边），画在场地、珠子、发射器、特效之上，HUD 底板与文字之下。顶部有一条浅凹槽放三块 HUD 底板，底栏中间 (228,355,86,29) 有进度凹槽；右下角 GRIP(446,370,24,22) 是素面凹槽，留给缩放手柄。' });
     add('hud_plaque', 162, 50, hudPlaque(), { id: 'MAR-UI-02', visible: '158,44', pad: '2,2,2,4', slice: '16,16,34,16', content: '10,4,24,4', stretch: 'stretch', place: T(16, 5), note: '关卡名牌：第一行标题「连珠小径」，第二行「第 X 关 · 地图名」。右上和纸胶带、右下三叶草都在切边内。' });
     add('hud_notice', 164, 48, hudNotice(false), { id: 'MAR-UI-02', visible: '160,44', pad: '2,2,2,2', slice: '16,16,16,16', content: '6,4,6,4', stretch: 'stretch', place: T(179, 5), note: '提示凹槽：ArcadeGuide 两行提示 / 反馈。' });
     add('hud_notice_loud', 164, 48, hudNotice(true), { id: 'MAR-UI-02', visible: '160,44', pad: '2,2,2,2', slice: '16,16,16,16', content: '6,4,6,4', stretch: 'stretch', place: T(179, 5), note: '提示凹槽高亮态（feedback / 危险提示 loud=true 时）。' });
     add('hud_score', 124, 50, hudScore(), { id: 'MAR-UI-02', visible: '120,44', pad: '2,2,2,4', slice: '34,16,16,16', content: '34,3,8,3', stretch: 'stretch', place: T(344, 5), coin: T(360, 27), note: '奶白珐琅计分窗：左侧金币杯中心 (360,27) 作为飞金币目标；分数与「最高 N 关」由引擎画。' });
-    add('hud_progress', 90, 33, hudProgress(), { id: 'MAR-UI-03', visible: '86,29', pad: '2,2,2,2', slice: '12,12,12,12', content: '6,3,5,3', stretch: 'stretch', place: T(228, 342), note: '底栏中间进度凹槽：波次圆点 + 剩余珠数。' });
-    for (const k of ['done', 'now', 'todo']) add(`wave_pip_${k}`, 12, 12, wavePip(k), { id: 'MAR-UI-03', anchor: T(6, 6), place: 'center (252 + 10.5*i - 5.25*(n-1), 356.5)', note: { done: '已清空的波次。', now: '当前波次。', todo: '未到的波次。' }[k] });
-    add('hud_count_icon', 18, 12, countIcon(), { id: 'MAR-UI-03', anchor: T(9, 6), place: 'center (283,356.5)', note: '剩余珠数图标（三颗小珠）。数字由引擎画在右侧。' });
+    add('hud_progress', 90, 33, hudProgress(), { id: 'MAR-UI-03', visible: '86,29', pad: '2,2,2,2', slice: '12,12,12,12', content: '6,3,5,3', stretch: 'stretch', place: T(228, 355), note: '底栏中间进度凹槽：波次圆点 + 剩余珠数。' });
+    for (const k of ['done', 'now', 'todo']) add(`wave_pip_${k}`, 12, 12, wavePip(k), { id: 'MAR-UI-03', anchor: T(6, 6), place: 'center (252 + 10.5*i - 5.25*(n-1), 369.5)', note: { done: '已清空的波次。', now: '当前波次。', todo: '未到的波次。' }[k] });
+    add('hud_count_icon', 18, 12, countIcon(), { id: 'MAR-UI-03', anchor: T(9, 6), place: 'center (283,369.5)', note: '剩余珠数图标（三颗小珠）。数字由引擎画在右侧。' });
     for (const k of Object.keys(BANNERS)) add(`banner_${k}`, 260, 56, banner(k), { id: 'MAR-UI-04', slice: '46,0,46,0', stretch: 'stretch', place: T(110, 98), text: T(240, 130), note: { leaf: '关卡 / 波次开始（level、stage）。', wheat: '波次清空 / 通关（clear）。', rose: '危险（warn）。', sky: '冰封（freeze）。', lilac: '回溯（retro）。' }[k] });
     add('danger_glow', 454, 283, dangerGlow(), { id: 'MAR-UI-05', place: T(13, 56), note: '危险暖光晕，透明中心。alpha = smoothstep(0.72,1,danger) × (0.75 + 0.25 × 呼吸)。' });
     for (const k of Object.keys(THEMES)) add(`meadow_${k}`, 454, 283, meadow(k), { id: 'MAR-ART-01', place: T(13, 56), note: { spring: '春日草坪：s_curve、wave 模板。', moss: '苔藓林地：moss_loop、spiral 模板。', dusk: '黄昏花坡：double_arc 模板。' }[k] });

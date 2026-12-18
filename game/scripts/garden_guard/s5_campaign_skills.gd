@@ -116,7 +116,7 @@ static func silence_eligible(c: RefCounted, e: Dictionary) -> bool:
 	if e.has("boss"):
 		return e.boss.skill=="charge" and e.boss.warning_until>=tick \
 			and e.boss.get("quiet_phase",0)!=e.boss.phase
-	return (e.actor=="shell_thrower" or e.actor=="herb_snail" or e.actor in c.m.Balance.SUPPORT_ENEMIES) \
+	return (e.actor in ["shell_thrower","chestnut_slinger","herb_snail"] or e.actor in c.m.Balance.SUPPORT_ENEMIES) \
 		and e.get("quiet_until",0)<=tick
 
 static func plan(c: RefCounted, id: String, p: Vector2, target: int) -> Dictionary:
@@ -144,7 +144,9 @@ static func plan(c: RefCounted, id: String, p: Vector2, target: int) -> Dictiona
 			if not units.is_empty():result.at=m.pad_position(units[0].pad)
 		"grass_hedge":
 			if lane_at(m,p).get("gap",INF)>54:return {}
-			units=b.enemies.filter(func(e):return not e.has("boss") and e.distance>1.0 and selectable(m,e) and c.can_control(e,true) and m.enemy_position(e).distance_to(p)<=radius)
+			units=b.enemies.filter(func(e):return not e.has("boss") and e.distance>1.0 \
+				and (selectable(m,e) or (e.actor=="burrow_mole" and e.burrow_state=="warning" and m.targetable(e))) \
+				and c.can_control(e,true) and m.enemy_position(e).distance_to(p)<=radius)
 			close_first(m,p,units,false)
 			units=units.slice(0,6)
 		"radish_decoy":
@@ -253,6 +255,13 @@ static func cast(c: RefCounted, id: String, p: Vector2, target: int) -> bool:
 				c.reserve_control(e,true)
 				var pushed: float = minf(e.distance,46.0 if e.elite else 92.0)
 				e.distance-=pushed
+				if pushed > 0.0:
+					if e.actor == "burrow_mole" and e.burrow_state == "warning":
+						c.cancel_mole_dive(e)
+					elif e.actor == c.m.Balance.CHESTNUT:
+						c.Ember.interrupt(c,e)
+					elif (e.actor == c.Clover.ID and c.Clover.active(b)) or c.HareFormation.active(b,e):
+						c.interrupt_support(e)
 				b.report.push_distance+=pushed
 				var dest: Vector2 = m.enemy_position(e)
 				fx.append({"id":e.id,"point":[dest.x,dest.y],"from":[origin.x,origin.y]})
@@ -287,11 +296,11 @@ static func cast(c: RefCounted, id: String, p: Vector2, target: int) -> bool:
 					c.notice(b,"冲锋已被打断",{"kind":"boss_interrupt","boss":e.boss.id})
 				else:
 					e.quiet_until=b.tick+90
+					if e.actor==m.Balance.CHESTNUT:
+						c.Ember.interrupt(c,e)
 					if e.get("throw_at",-1)>=0:c.interrupt_throw(e)
 					if e.get("cast_at",-1)>=0:c.interrupt_support(e)
-					if e.actor=="herb_snail":
-						e.heal_warning=0
-						e.heal_targets=[]
+					if e.actor=="herb_snail":c.interrupt_snail(e)
 				fx.append({"id":e.id,"point":[at.x,at.y]})
 		"store_bolt":
 			if picked.which==-1:b.goal.cart.hp=mini(picked.maximum,b.goal.cart.hp+1)

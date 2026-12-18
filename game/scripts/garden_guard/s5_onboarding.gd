@@ -10,11 +10,23 @@ const LATER := {
 	"bell":"铃铛团子能帮身边的伙伴打得更快。"
 }
 
+# Reload-safe discovery identifiers; regular campaign popups still explain
+# permanent talents, specialization and other rewards as they are earned.
+const SKILL_LESSONS := {
+	"radish_aid":"萝卜汤开了。可以带上它，照顾一位受伤的守卫。",
+	"grass_hedge":"扫叶大耙开了。快漏怪时，可以把小怪扫回去。",
+	"radish_decoy":"弹弓稻草人开了。它守一路，不占守卫名额。",
+	"bean_bomb":"开工鼓开了。给正在交战的守卫加把劲。",
+	"quiet_whistle":"收声哨开了。可以打断投手和支援怪施法。",
+	"store_bolt":"应急修补开了。仓库、粮筐或菜车受损时能补 1 点。"
+}
+
 const KEYS := [
 	"new","M04","whistle_focus","radish_aid","harvest","leafy","heal","lanes","thrower","bigmouth",
 	"longneck","fog","mushroom","deepseek","claude","bell","growth","arcade","garden.sow","garden.pick","garden.pet",
 	"plant","wave.info","talent.entry","levels.entry","route.pick","route.info","speed","heal.start","shift","recall",
-	"skill.manual","skill.equip","skill.cast","skill.pass",
+	"skill.manual","skill.equip","skill.cast","skill.pass","facility","plot.third","edamame",
+	"skill.radish_aid","skill.grass_hedge","skill.radish_decoy","skill.bean_bomb","skill.quiet_whistle","skill.store_bolt",
 	"S01","S02","S03","S04","S05","sky.done","skip.main","skip.garden","skip.sky","skip.growth","skip.arcade"
 ]
 
@@ -201,7 +213,10 @@ static func shortage(m: RefCounted, actor: String) -> Dictionary:
 static func prep(m: RefCounted, selected: String, done: Callable) -> Dictionary:
 	var b: Dictionary = m.state.battle
 	if b.level in m.state.profile.cleared: return {}
-	if b.level == FIRST:
+	if b.level in [FIRST,"G002"] and selected.is_empty() and not done.call("harvest") and b.wave == 0:
+		var opening_crop := harvest(m)
+		if not opening_crop.is_empty(): return opening_crop
+	if b.level == FIRST and b.wave == 0:
 		var first := first_prep(m,selected)
 		if not first.is_empty(): return first
 	if selected == "healer" and not done.call("heal") and not b.guardians.any(func(g):return g.actor=="healer" and g.hp>0) and b.guardians.any(func(g):return g.hp>0 and g.actor!="healer"):
@@ -211,14 +226,21 @@ static func prep(m: RefCounted, selected: String, done: Callable) -> Dictionary:
 			return hint("heal.pad","pad",line,pick.pad,"圆圈内的伙伴都会被照应，右键可取消。")
 		if not pick.error.is_empty(): return shortage(m,"healer")
 		return hint("heal.pad","board","选一块空草垫，让圆圈能覆盖到要治疗的伙伴。")
-	if not selected.is_empty(): return {}
+	if not selected.is_empty():
+		if b.level in [FIRST,"G002"]:
+			return first_prep(m,selected)
+		return {}
+	if b.level=="G004" and b.wave==0 and not done.call("longneck") and deployable(m,"longneck"):
+		return hint("longneck","longneck",LATER.longneck)
 	if b.level == FIRST and b.wave == 1 and not done.call("wave.info"):
 		return hint("M05","forecast","点这面小旗，看看下一波从哪儿来。")
-	if b.level == "G002" and not done.call("lanes"):
+	if b.level == "G002":
 		var active := lanes(m)
 		if active.size() == 2:
 			var open := uncovered(m,active)
-			if open >= 0: return hint("lanes","entry","这次有两条来路，看看哪边还没人守。",open)
+			if open >= 0 and not done.call("lanes"):
+				return hint("lanes","entry","这边还没人守。把大嘴放到这条路旁。",open)
+		if not m.can_start(): return first_prep(m,selected)
 	if b.level == "G006" and b.wave == 1 and not done.call("thrower"):
 		for spawn in m.wave_queue():
 			if spawn.enemy == "shell_thrower":
@@ -238,15 +260,18 @@ static func prep(m: RefCounted, selected: String, done: Callable) -> Dictionary:
 		return hint("heal","healer","有伙伴受伤了，看看医师能照顾到哪儿。",-1,"点右边招募叶帽医师，再放到大嘴守卫旁。")
 	if done.call("heal") and not done.call("heal.start") and m.can_start() and b.guardians.any(func(g):return g.actor=="healer" and g.hp>0):
 		return hint("heal.start","start","医师放好啦，点这里开始守护！",-1,"也可以按空格开始下一波。")
-	if b.level=="G006" and b.wave==0 and not done.call("longneck") and deployable(m,"longneck"):
-		return hint("longneck","longneck",LATER.longneck)
 	if not done.call("harvest") and m.battle_crop_open("leafy"):
 		var crop := harvest(m)
 		if not crop.is_empty(): return crop
-	if b.level != "G004" and not done.call("leafy") and m.battle_crop_open("leafy"):
+	if not done.call("leafy") and m.battle_crop_open("leafy"):
 		for i in b.plots.size():
 			if b.plots[i] < 0:
 				return hint("leafy","plot","叶菜长得快。右键空田能换种子。",i)
+	if b.plots.size() > 2 and not done.call("plot.third"):
+		return hint("plot.third","plot","第三块田开放啦！想种什么，右键这里换种。",2)
+	if not done.call("edamame") and m.battle_crop_open("edamame"):
+		for i in b.plots.size():
+			if b.plots[i] < 0: return hint("edamame","plot","毛豆可以种啦。右键空田就能换。",i)
 	# A newly opened partner takes precedence over earlier, untried alternatives.
 	var actors := LATER.keys()
 	var gates: Dictionary = m.campaign.progression.recruit_after
@@ -261,6 +286,8 @@ static func prep(m: RefCounted, selected: String, done: Callable) -> Dictionary:
 		if actor == "bell" and b.form=="bell_calm": text = "铃铛团子能给身边的伙伴补上护盾。"
 		if actor == "deepseek" and b.form=="deepseek_pool": text = "鸡太美能留下球印，减慢路过的来客。"
 		return hint(actor,actor,text)
+	if b.level in [FIRST,"G002"] and m.can_start():
+		return hint("prep.start","start","布置好了，点这里继续守护。" if b.wave > 0 else "准备好了，点这里开始守护。")
 	return {}
 
 static func skill_course(m: RefCounted) -> bool:

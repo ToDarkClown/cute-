@@ -6,7 +6,7 @@
   "elite_offer": true,
   "enabled_terrain": [],
   "first_clear_unlocks": [
-    "fog",
+    "longneck",
     "camp_decor_02"
   ],
   "goal": "survive",
@@ -151,18 +151,23 @@
   "teach": [],
   "team_cap": 4,
   "unlock_after": "G002",
-  "content_revision": 3,
+  "content_revision": 5,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
   "waves": [
     {
-      "name": "逐路试探",
+      "name": "路口试阵",
       "profile": "probe",
       "spawns": [
         {
           "at_tick": 0,
           "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 36,
+          "enemy": "armadillo",
           "lane": 0
         },
         {
@@ -172,102 +177,60 @@
         }
       ],
       "wave": 1,
-      "resolved_threat": 2.0,
+      "resolved_threat": 3.6,
       "formation": "patrol"
     },
     {
-      "name": "密集团",
-      "profile": "swarm",
+      "name": "顺风来客",
+      "profile": "support",
       "spawns": [
         {
           "at_tick": 0,
+          "enemy": "wind_hare",
+          "lane": 1
+        },
+        {
+          "at_tick": 18,
           "enemy": "slime",
           "lane": 1
         },
         {
-          "at_tick": 52,
+          "at_tick": 46,
           "enemy": "slime",
           "lane": 1
         },
         {
-          "at_tick": 104,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 164,
+          "at_tick": 83,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 216,
-          "enemy": "slime",
+          "at_tick": 134,
+          "enemy": "armadillo",
           "lane": 0
+        },
+        {
+          "at_tick": 176,
+          "enemy": "shell_thrower",
+          "lane": 1,
+          "throw_damage": 3
         }
       ],
       "wave": 2,
-      "resolved_threat": 5.0,
+      "resolved_threat": 8.05,
       "formation": "swarm"
-    },
-    {
-      "name": "分段总攻",
-      "profile": "finale",
-      "spawns": [
-        {
-          "at_tick": 0,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 64,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 128,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 192,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 252,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 316,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 380,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 444,
-          "enemy": "slime",
-          "lane": 1
-        }
-      ],
-      "wave": 3,
-      "resolved_threat": 8.0,
-      "formation": "concentrated"
     }
   ],
   "map_template": "g003",
   "difficulty": "easy",
-  "strategy_hint": "先在两条入口路段各放一个守卫，合流后留一个守位补漏。",
+  "strategy_hint": "顺垄豆车可沿路清敌。守住第一波后，可选路线改造并布置设施。",
   "formation_revision": 1,
   "region_id": "region-01",
   "chapter_id": "chapter-01",
   "threat_budget": [
-    2.0,
-    5.0,
-    8.0
-  ]
+    3.6,
+    8.05
+  ],
+  "intro_course": true,
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

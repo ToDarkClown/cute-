@@ -125,7 +125,8 @@ func setup(controller: Node) -> void:
 	app = controller
 	small = app.small_mode() and not embedded
 	target = app.model.state.camp.selected_companion_id
-	if not target in app.model.cosmetic_shop.targets: target = "bigmouth"
+	if not target in app.model.cosmetic_shop.targets or not app.model.cosmetic_shop.target_visible(target):
+		target = "bigmouth"
 	add_theme_color_override("font_color", Color("513c30"))
 	add_theme_color_override("font_hover_color", Color("314625"))
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -406,6 +407,7 @@ func drag_preview(event: InputEvent) -> void:
 		preview_panel.global_position = point
 
 func target_name(id: String) -> String:
+	if id==app.model.Balance.CHESTNUT:return app.model.Balance.chestnut().enemy.name
 	if id==app.model.Balance.SHELL_THROWER:return app.model.Balance.shell_thrower().enemy.name
 	if id in app.model.Balance.SUPPORT_ENEMIES:return app.model.Balance.support().enemies[id].name
 	var scenes: Dictionary = app.model.cosmetic_shop.scene_targets
@@ -478,6 +480,7 @@ func populate_targets() -> void:
 	ids.append_array(shop.targets.filter(func(id): return id not in shop.guardians))
 	ids.append_array(shop.scene_targets.keys())
 	for id in ids:
+		if not shop.target_visible(id):continue
 		var scene: bool = shop.scene_targets.has(id)
 		if scope == "guardian" and id not in shop.guardians: continue
 		if scope == "monster" and (scene or id in shop.guardians): continue
@@ -501,6 +504,10 @@ func refresh() -> void:
 	if scope == "toys":
 		refresh_toys(profile)
 		return
+	if not app.model.cosmetic_shop.target_visible(target):
+		target = "slime" if scope == "monster" else "bigmouth"
+		selected = {}
+		populate_targets()
 	var visible_items = app.model.cosmetic_shop.items.filter(func(item):
 		if not (target in item.targets): return false
 		if scope == "owned" and not (item.id in owned): return false

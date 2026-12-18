@@ -174,7 +174,7 @@
   "teach": [],
   "team_cap": 4,
   "unlock_after": "G005",
-  "content_revision": 3,
+  "content_revision": 4,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -189,7 +189,7 @@
           "lane": 1
         },
         {
-          "at_tick": 100,
+          "at_tick": 77,
           "enemy": "slime",
           "lane": 0
         }
@@ -243,18 +243,13 @@
           "lane": 1
         },
         {
-          "at_tick": 84,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 140,
+          "at_tick": 75,
           "enemy": "armadillo",
           "lane": 0
         }
       ],
       "wave": 3,
-      "resolved_threat": 3.6,
+      "resolved_threat": 2.6,
       "formation": "patrol"
     },
     {
@@ -267,49 +262,29 @@
           "lane": 0
         },
         {
-          "at_tick": 64,
+          "at_tick": 56,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 128,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 192,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 256,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 316,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 380,
+          "at_tick": 124,
           "enemy": "shell_thrower",
           "lane": 1,
           "throw_damage": 8
         },
         {
-          "at_tick": 444,
+          "at_tick": 184,
           "enemy": "slime",
           "lane": 1
         },
         {
-          "at_tick": 508,
+          "at_tick": 238,
           "enemy": "slime",
           "lane": 1
         }
       ],
       "wave": 4,
-      "resolved_threat": 10.1,
+      "resolved_threat": 6.1,
       "formation": "concentrated"
     }
   ],
@@ -322,7 +297,7 @@
   "threat_budget": [
     2.0,
     6.1,
-    3.6,
-    10.1
+    2.6,
+    6.1
   ]
 }

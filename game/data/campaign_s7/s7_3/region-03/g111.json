@@ -4,7 +4,7 @@
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 1,
+  "content_revision": 2,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -213,9 +213,10 @@
           "at_tick": 39
         },
         {
-          "enemy": "armadillo",
+          "enemy": "shell_thrower",
           "lane": 1,
-          "at_tick": 48
+          "at_tick": 48,
+          "throw_damage": 10
         },
         {
           "enemy": "burrow_mole",
@@ -228,7 +229,7 @@
           "at_tick": 87
         }
       ],
-      "resolved_threat": 9.8
+      "resolved_threat": 10.3
     },
     {
       "wave": 3,
@@ -307,7 +308,8 @@
   "formation_revision": 1,
   "threat_budget": [
     4.6,
-    9.8,
+    10.3,
     15.4
-  ]
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

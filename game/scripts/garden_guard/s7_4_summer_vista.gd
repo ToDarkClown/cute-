@@ -141,11 +141,10 @@ func setup_shade_pass() -> void:
 	_shade_pass = true
 
 
+const Journey := preload("res://scripts/garden_guard/s7_region_journey.gd")
+
 static func matches(id: String) -> bool:
-	if id.length() != 4 or not id.begins_with("G") or not id.substr(1).is_valid_int():
-		return false
-	var n := int(id.substr(1))
-	return n >= 51 and n <= 100 and id == ("G%03d" % n)
+	return Journey.override_for(id) == "region-02"
 
 
 func configure(id: String, road: Array[Vector2], pads: PackedVector2Array, goals: Array[Vector2],

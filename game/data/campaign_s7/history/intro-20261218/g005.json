@@ -1,0 +1,305 @@
+{
+  "allow_gate_switch": false,
+  "balance_revision": "S5-2",
+  "campaign_rules": 2,
+  "chapter": 1,
+  "chapter_name": "小院起步",
+  "content_revision": 4,
+  "difficulty": "advanced",
+  "elite_offer": true,
+  "enabled_terrain": [],
+  "first_clear_unlocks": [
+    "camp_decor_04"
+  ],
+  "goal": "survive",
+  "granary_hp": 10,
+  "hp_multiplier": 1,
+  "id": "G005",
+  "initial_food": 6,
+  "legacy_milestone": "L05",
+  "map": "M02",
+  "name": "005 · 错峰萝卜田",
+  "note": "先在两条入口路段各放一个守卫，合流后留一个守位补漏。",
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        7,
+        2
+      ],
+      [
+        8,
+        5
+      ]
+    ],
+    "fertile_plot": 2,
+    "highground_pad": 2,
+    "id": "G005_map",
+    "name": "双路入田",
+    "pad_cells": [
+      [
+        3,
+        2
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        9,
+        3
+      ]
+    ]
+  },
+  "route_pool": [
+    "G005_map"
+  ],
+  "schedule_revision": "authored_v2",
+  "seedling_objective": false,
+  "stage": "S5",
+  "teach": [],
+  "team_cap": 4,
+  "unlock_after": "G004",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "waves": [
+    {
+      "name": "侧路快攻",
+      "profile": "rush",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 24,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 100,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 124,
+          "enemy": "slime",
+          "lane": 1
+        }
+      ],
+      "wave": 1,
+      "resolved_threat": 4.6,
+      "formation": "rush"
+    },
+    {
+      "name": "侧路快攻",
+      "profile": "rush",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 24,
+          "enemy": "armadillo",
+          "lane": 1
+        },
+        {
+          "at_tick": 100,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 124,
+          "enemy": "slime",
+          "lane": 0
+        }
+      ],
+      "wave": 2,
+      "resolved_threat": 4.6,
+      "formation": "rush"
+    },
+    {
+      "name": "低压恢复",
+      "profile": "recovery",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 100,
+          "enemy": "armadillo",
+          "lane": 1
+        }
+      ],
+      "wave": 3,
+      "resolved_threat": 2.6,
+      "formation": "patrol"
+    },
+    {
+      "name": "分段总攻",
+      "profile": "finale",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 64,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 128,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 192,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 252,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 316,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 380,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 444,
+          "enemy": "slime",
+          "lane": 0
+        }
+      ],
+      "wave": 4,
+      "resolved_threat": 8.0,
+      "formation": "concentrated"
+    }
+  ],
+  "map_template": "g005",
+  "strategy_hint": "先在两条入口路段各放一个守卫，合流后留一个守位补漏。",
+  "formation_revision": 1,
+  "region_id": "region-01",
+  "chapter_id": "chapter-01",
+  "threat_budget": [
+    4.6,
+    4.6,
+    2.6,
+    8.0
+  ]
+}

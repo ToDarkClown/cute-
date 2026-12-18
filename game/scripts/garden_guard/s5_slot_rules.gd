@@ -40,9 +40,15 @@ static func draw_cells() -> Array:
 static func large_lamps() -> Array:
 	return Fruit.config.large.duplicate()
 
-static func valid_stake(value: Variant, allow_zero: bool = false) -> bool:
-	return (value is int or value is float) and value == int(value) \
-		and (int(value) in STAKES or (allow_zero and value == 0))
+static func valid_stake(value: Variant, allow_zero: bool = false, kind: String = REELS) -> bool:
+	if not (value is int or value is float) or value != int(value):
+		return false
+	if value == 0:
+		return allow_zero
+	if kind == REELS:
+		var n := int(value)
+		return n >= int(schedule.reels.stake_step) and n <= int(schedule.reels.stake_max) and n % int(schedule.reels.stake_step) == 0
+	return int(value) in STAKES
 
 static func is_slot(activity: Dictionary) -> bool:
 	return activity.get("kind") in NAMES
@@ -83,7 +89,7 @@ static func valid_bets(values: Variant, kind: String = FRUIT) -> bool:
 	if kind == FRUIT:
 		return Fruit.valid_bets(values)
 	return values is Array and values.size() == FRUIT_ACTORS.size() \
-		and values.all(func(value): return valid_stake(value, true))
+		and values.all(func(value): return valid_stake(value, true, FRUIT))
 
 static func reel_payout(stake: int, lines: int) -> int:
 	@warning_ignore("integer_division")
@@ -117,10 +123,8 @@ static func train_lamps(stop: int, length: int) -> Array:
 	return Fruit.crossing(stop, length)
 
 static func next_stake(current: int, direction: int, allow_zero: bool) -> int:
-	var choices: Array = STAKES.duplicate()
-	if allow_zero:
-		choices.push_front(0)
-	return int(choices[clampi(choices.find(current) + direction, 0, choices.size() - 1)])
+	var step := int(schedule.reels.stake_step)
+	return clampi(current + signi(direction) * step, 0 if allow_zero else step, int(schedule.reels.stake_max))
 
 static func adjust_bet(a: Dictionary, balance: int, index: int, amount: int) -> bool:
 	if a.kind != FRUIT or a.paused or index < 0 or index >= FRUIT_ACTORS.size() or amount not in [-1, 1]:
@@ -176,7 +180,7 @@ static func valid(a: Dictionary) -> bool:
 			return false
 	if not valid_bets(a.get("repeat_bets"), a.kind) or not valid_bets(a.get("staked"), a.kind):
 		return false
-	if not valid_stake(a.get("stake")) or not valid_stake(a.get("round_stake"), true):
+	if not valid_stake(a.get("stake"), false, a.kind) or not valid_stake(a.get("round_stake"), true, a.kind):
 		return false
 	if not a.get("grid") is Array or a.grid.size() != 9 \
 		or not a.grid.all(func(value): return ArcadeRandom.integer(value, 0, REEL_ACTORS.size() - 1)):

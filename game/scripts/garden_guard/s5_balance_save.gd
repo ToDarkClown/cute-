@@ -2,6 +2,8 @@ extends RefCounted
 ## Validate the complete v2 snapshot and clocks before publishing loaded state.
 const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
 const Mechanics=preload("res://scripts/garden_guard/s7_2_mechanics.gd")
+const Ember=preload("res://scripts/garden_guard/s7_chestnut_slinger.gd")
+const Clover=preload("res://scripts/garden_guard/s7_clover_triage.gd")
 static func number(value: Variant,lo: float,hi: float,integer: bool = true) -> bool:
 	return (value is int or value is float) and is_finite(value) and value>=lo and value<=hi and (not integer or value==floor(value))
 
@@ -13,7 +15,19 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 	var tuned: bool=level.get("tuning_revision")==Balance.TUNING_REVISION
 	if level.has("tuning_revision") and not tuned:return "v2数值版本不支持"
 	if not b.get("balance_snapshot") is Dictionary:return "v2属性快照缺失"
-	var snapshot: Dictionary = b.balance_snapshot.duplicate()
+	var snapshot: Dictionary = b.balance_snapshot.duplicate(true)
+	# New battles quote six粮. Old live battles retain their saved price and refunds.
+	if snapshot.has("mushroom_cost_revision"):
+		if snapshot.mushroom_cost_revision != 1 or not snapshot.get("guardians") is Array:
+			return "蘑菇投手费用版本无效"
+		var changed := false
+		for guard in snapshot.guardians:
+			if guard is Dictionary and guard.get("id") == "mushroom" and guard.get("cost") == 6:
+				guard.cost = 5
+				changed = true
+		if not changed:
+			return "蘑菇投手费用不符"
+		snapshot.erase("mushroom_cost_revision")
 	if snapshot.has("regional_boss_block_revision"):
 		var config_snapshot: Variant = level.get("mechanics", {})
 		if not config_snapshot is Dictionary or not config_snapshot.get("boss") is Dictionary \
@@ -39,10 +53,11 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 		var issue=m.Campaign.validate(level)
 		if not issue.is_empty():return "v2快照："+issue
 		if not b.get("campaign_snapshot") is Dictionary or not b.campaign_snapshot.get("level") is Dictionary or level.recipe!=b.campaign_snapshot.level.recipe:return "v2道路快照不同步"
-		for revision in ["stat_revision", "farm_revision", "formation_revision", "mechanics"]:
+		for revision in ["stat_revision", "farm_revision", "formation_revision", "mechanics", "intro_course"]:
 			if level.get(revision) != b.campaign_snapshot.level.get(revision):
 				return "关卡与战斗规则快照不同步"
-	if level.waves.size()<3 or level.waves.size()>8:return "v2波次数越界"
+	var minimum_waves := 2 if b.level in ["G001","G002","G003"] and level.get("intro_course",false) else 3
+	if level.waves.size()<minimum_waves or level.waves.size()>8:return "v2波次数越界"
 	if not level.get("mechanics", {}) is Dictionary:
 		return "新版机制快照无效"
 	var mechanics: Dictionary = level.get("mechanics", {})
@@ -50,6 +65,7 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 		return "新版机制与关卡快照不同步"
 	var max_warning := 28 if "quick_convoy" in mechanics.get("rules", []) else 15
 	var enemy_ids=Balance.config().enemies.map(func(e):return e.id)+Balance.SUPPORT_ENEMIES
+	if Balance.campaign_number(b.level)>=21:enemy_ids.append(Balance.CHESTNUT)
 	if tuned or level.get("campaign_rules", 1) == 2 or Balance.campaign_number(b.level)>=5:enemy_ids.append(Balance.SHELL_THROWER)
 	for wave in level.waves:
 		if not wave is Dictionary or not wave.get("spawns") is Array or wave.spawns.is_empty() or wave.spawns.size()>80:return "v2出场队列无效"
@@ -153,6 +169,9 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 		if not shell_spawns.any(func(s):return s.throw_damage==seed.get("damage")) or not number(seed.get("land"),b.tick,b.tick+Balance.THROW_FLIGHT):return "种子伤害或投掷时钟无效"
 		if not seed.get("origin") is Array or seed.origin.size()!=2 or not number(seed.origin[0],0,960,false) or not number(seed.origin[1],0,540,false):return "种子投掷起点无效"
 		launched.append(seed.from)
+	var chestnut_authored: bool = b.wave<level.waves.size() and level.waves[b.wave].spawns.any(func(s):return s.enemy==Ember.ID)
+	if not Ember.valid_state(b,chestnut_authored):return "灼烧状态或栗子投掷记录无效"
+	if not Clover.validate(b):return "三叶药果急救状态无效"
 	for child in b.pending:
 		if not child is Dictionary or child.get("enemy")!="slimelet" or not number(child.get("resolved_factor"),.6,4.8,false) or not number(child.get("at_tick"),0,1e12):return "v2分裂事件无效"
 		if not number(child.get("lane"),0,b.route.paths.size()-1) or not number(child.get("distance"),0,m.path_length(child.lane)) or not child.get("crossed") is bool or not child.get("cart_contact") is bool:return "v2分裂位置无效"

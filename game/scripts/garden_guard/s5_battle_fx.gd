@@ -358,10 +358,17 @@ static func movement_mark(canvas: Node2D, active: Array[String], time: float, gr
 		gust(canvas, base - Vector2(facing * 15, 12 + flutter), -facing, 22 + 3 * flutter, .95)
 		gust(canvas, base - Vector2(facing * 19, 4), -facing, 12 - 2 * flutter, .8)
 
-static func draw_statuses(canvas: Node2D, active: Array[String], time: float, height: float, ground: float, facing: float, running: bool) -> void:
+static func draw_statuses(canvas: Node2D, active: Array[String], time: float, height: float, ground: float, facing: float, running: bool, brass_font: Font = null) -> void:
 	for index in range(active.size()):
 		var kind: String = active[index]
 		var point := Vector2((index - (active.size() - 1) * .5) * 21.0, height)
+		if brass_font!=null and kind=="attack_down":
+			# Only the confirmed, still-live slow receives this target mark. The old HP bar below the guard is never covered.
+			canvas.draw_circle(point,9.6,Color("705241"),true,-1,true)
+			canvas.draw_circle(point,8.3,Color("ffe5aa"),true,-1,true)
+			var baseline:=point+Vector2(-5.5,(brass_font.get_ascent(11)-brass_font.get_descent(11))*.5)
+			canvas.draw_string(brass_font,baseline.round(),"慢",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("654432"))
+			continue
 		canvas.draw_circle(point + Vector2(0,1), 9.7, Color("764e37",.42),true,-1,true)
 		canvas.draw_circle(point, 9.5, Color("79563e"),true,-1,true)
 		canvas.draw_circle(point, 8.4, Color("fff6dc"),true,-1,true)

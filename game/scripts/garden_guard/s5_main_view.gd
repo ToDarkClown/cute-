@@ -20,6 +20,7 @@ const LandmarkHomes=preload("res://scripts/garden_guard/s7_4_landmark_homes.gd")
 const Anchor=preload("res://scripts/garden_guard/s5_scene_anchor.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Actor=preload("res://scripts/garden_guard/actor_view.gd")
+const CastOrigins=preload("res://scripts/garden_guard/s7_cast_origins.gd")
 const BattleFX=preload("res://scripts/garden_guard/s5_battle_fx.gd")
 const ActiveSkillFX=preload("res://scripts/garden_guard/s5_active_skill_fx.gd")
 const MistField=preload("res://scripts/garden_guard/s5_mist_field.gd")
@@ -140,6 +141,7 @@ var escort_road_mark_layer: Node2D
 var escort_road_mark_stamp := Vector4i(-1,-1,-1,-1)
 var objective_hud: Control
 var escort_cart: Node2D
+var cast_origins: Node2D
 var battle_fx: Node2D
 var active_skill_fx: ActiveSkillFX
 var mist_field
@@ -183,6 +185,9 @@ var food_label: Label
 var coin_label: Label
 var forecast: Button
 var route_surface: Node2D
+var crowd_badge: Node2D
+var crowd_badge_revision := -1
+var crowd_layout = preload("res://scripts/garden_guard/s7_enemy_crowd_layout.gd").new()
 var scenery_under_clip: Control
 var scenery_under_layer: Node2D
 var ground_markers: Node2D
@@ -233,6 +238,9 @@ var shown_route_form := ""
 var shown_upgrades: Array = []
 var shown_route_history: Array = []
 var shown_route_large := false
+const ChestnutFX=preload("res://scripts/garden_guard/s7_chestnut_fx.gd")
+var chestnut_cues: Node2D
+var chestnut_spawns: Array[Dictionary]=[]
 var throw_spawns: Array[Dictionary]=[]
 var goal_health: Dictionary={}
 var health_battle: Dictionary={}
@@ -806,6 +814,11 @@ func build_battlefield() -> void:
 	actor_layer=Node2D.new()
 	actor_layer.y_sort_enabled=true
 	board.add_child(actor_layer)
+	crowd_badge = preload("res://scripts/garden_guard/s7_enemy_crowd_badge.gd").new()
+	crowd_badge.font = app.ui_theme.default_font
+	crowd_badge.z_index = 1
+	board.add_child(crowd_badge)
+	crowd_badge_revision = -1
 	escort_cart = null
 	if app.model.state.battle.get("goal", {}).get("kind", "") == "escort":
 		escort_cart = EscortCart.new()
@@ -823,6 +836,12 @@ func build_battlefield() -> void:
 	battle_fx=BattleFX.new()
 	battle_fx.z_index=2
 	board.add_child(battle_fx)
+	cast_origins=CastOrigins.new()
+	cast_origins.font=app.ui_theme.default_font
+	cast_origins.actor_nodes=nodes
+	cast_origins.crowd_badge=crowd_badge
+	cast_origins.z_index=4
+	board.add_child(cast_origins)
 	active_skill_fx = ActiveSkillFX.new()
 	active_skill_fx.name = "ActiveSkillForeground"
 	active_skill_fx.z_index = 2
@@ -832,6 +851,12 @@ func build_battlefield() -> void:
 	entry_cues.hide()
 	entry_cues.draw.connect(draw_entry_cues)
 	board.add_child(entry_cues)
+	chestnut_cues=Node2D.new()
+	chestnut_cues.name="ChestnutThreatCues"
+	chestnut_cues.z_index=3
+	chestnut_cues.hide()
+	chestnut_cues.draw.connect(draw_chestnut_cues)
+	board.add_child(chestnut_cues)
 	skill_cursor_layer=Node2D.new()
 	skill_cursor_layer.name="SkillPointer"
 	skill_cursor_layer.z_index=4
@@ -1957,7 +1982,7 @@ func build_sidebar() -> void:
 			sb.content_margin_bottom = 4
 		if entry[4] == "BattleLevels":
 			button.pressed.connect(func():
-				if app.guide_enabled("main") and app.model.state.battle.level == "G005": app.guide_mark("levels.entry"))
+				if app.guide_enabled("main"): app.guide_mark("levels.entry"))
 		button.pressed.connect(entry[2])
 		actions.add_child(button)
 
@@ -2392,12 +2417,17 @@ func refresh_level_sign() -> void:
 			chapter_data.number=int(level.get("chapter",1))
 			chapter_data.name=str(level.get("chapter_name","主线"))
 		if m.campaign.positions.has(id) and not m.campaign.sample_entries.has(id):
-			var entries: Array = m.campaign.chapter_rows[m.campaign.chapter_index(id)].levels
+			var visit: Dictionary = m.campaign.journey_pages[int(m.campaign.visit_index[id])]
+			var entries: Array = visit.levels
+			if visit.early:
+				chapter_data.visit_title = SceneTheme.Journey.title(visit)
 			chapter_data.total = entries.size()
 			for entry in entries:
 				if entry.id in m.state.profile.cleared:
 					chapter_data.cleared += 1
 	level_chapter.text="第 %d 章 · %s" % [chapter_data.number, chapter_data.name]
+	if chapter_data.has("visit_title"):
+		level_chapter.text = str(chapter_data.visit_title)
 	if m.campaign.sample_entries.has(id) and MechanismUI.active(level.get("mechanics", {})):
 		level_chapter.text = "隔离样板 · " + id
 	var label_name: String = str(level.get("name",""))
@@ -2414,7 +2444,7 @@ func refresh_level_sign() -> void:
 	var detail := "%s\n%s · %s" % [level_chapter.text, level_name.text, level_progress.text]
 	if sign.accessibility_description != detail:
 		sign.accessibility_description=detail
-		sign.tooltip_text="%s\n查看章节与关卡" % detail
+		sign.tooltip_text="%s\n查看主线关卡" % detail
 	level_bar.ratio=ratio
 	level_bar.queue_redraw()
 
@@ -2869,6 +2899,8 @@ func sync_actors() -> void:
 		hidden_battle = {}
 		hidden_tick = -1
 	if not is_same(fx_battle,b):
+		crowd_layout.clear()
+		crowd_badge_revision = -1
 		if not fx_battle.is_empty():
 			for node in nodes.values():node.queue_free()
 			nodes.clear()
@@ -2880,6 +2912,8 @@ func sync_actors() -> void:
 		feedback_phase = b.phase
 		emit_battle_feedback({"kind":"battle_phase", "phase":b.phase, "wave":b.wave})
 	var paths: Array = m.map_data().paths if not b.enemies.is_empty() else []
+	if awake and m.is_s5():
+		crowd_layout.update(b, route_surface.actor_routes)
 	var guard_max_hp := {}
 	for e in b.guardians+b.enemies:
 		used[e.id] = true
@@ -2918,6 +2952,18 @@ func sync_actors() -> void:
 					if friend.id==e.throw_target:
 						view.sprite.flip_h=m.pad_position(friend.pad).x>m.enemy_position(e).x
 						break
+			elif e.actor==m.Balance.CHESTNUT and e.pose in ["windup","attack"]:
+				var chestnut_target: int=e.get("ember_mark",-1)
+				if chestnut_target<0:
+					for shot in b.get("ember_shots",[]):
+						if shot.from==e.id:
+							chestnut_target=shot.to
+							break
+				if chestnut_target>=0:
+					for friend in b.guardians:
+						if friend.id==chestnut_target:
+							view.sprite.flip_h=m.pad_position(friend.pad).x>m.enemy_position(e).x
+							break
 		if view.grounded:
 			var raised: bool=is_raised_pad(e.pad)
 			view.ground_y=-2.0 if raised else 3.0
@@ -2950,11 +2996,13 @@ func sync_actors() -> void:
 		if route != null and (awake or first_frame):
 			var distance: float=view.rendered_distance(e.distance,b.tick,app.accumulator/m.STEP)
 			var adjusted := route.point_at(distance)
+			adjusted += crowd_layout.sample(e.id, app.accumulator/m.STEP)
 			view.position += (adjusted - view.position).limit_length(RouteSurface.MAX_ACTOR_OFFSET)
 		var conditions:=BattleFX.statuses(e,b.tick) if m.is_s5() else [] as Array[String]
 		if view.underground:conditions.clear()
 		if "frozen" in view.statuses and not "frozen" in conditions and guardian and b.phase == "battle" and hidden_tick < 0 and not presentation_hidden() and not view.reduced_motion:
 			battle_fx.cast("thaw", view.position + Vector2(0,view.ground_y), 22, [], .38)
+		view.brass_slow_font=app.ui_theme.default_font if guardian and "attack_down" in conditions else null
 		view.set_statuses(conditions)
 		var frozen: bool="frozen" in conditions
 		view.presentation_awake = awake and not frozen
@@ -2977,7 +3025,9 @@ func sync_actors() -> void:
 		if view.support_art and e.pose=="support_windup" and e.cast_at>=b.tick:
 			var cast: Dictionary=m.definition(e.actor,false).cast
 			var progressed: int=clampi(cast.windup-(e.cast_at-b.tick),0,cast.windup)
-			if not battle_fx.has_warning(e.id):
+			if CastOrigins.support(e.actor):
+				cast_origins.restore(e,b,20 if e.actor=="clover_medic" and CastOrigins.pilot(b,e.actor) else int(cast.windup))
+			elif not battle_fx.has_warning(e.id):
 				battle_fx.cast(cast.effect,view.position,28,[],cast.windup*m.STEP,true,e.id,progressed*m.STEP)
 			if first_frame:view.sprite.set_frame_and_progress(progressed*3,0)
 	for id in nodes.keys():
@@ -2997,6 +3047,10 @@ func sync_actors() -> void:
 				continue
 		view.queue_free()
 		nodes.erase(id)
+
+	if is_instance_valid(crowd_badge) and crowd_badge_revision != crowd_layout.revision:
+		crowd_badge_revision = crowd_layout.revision
+		crowd_badge.update(crowd_layout.groups,b.enemies+b.guardians if not crowd_layout.groups.is_empty() else [],nodes)
 
 func battle_presentation_awake() -> bool:
 	return not (app.paused or app.modal_open or presentation_hidden())
@@ -3165,6 +3219,8 @@ func present(event: Dictionary) -> void:
 	present_combat_polish(event)
 	emit_battle_feedback(event)
 	present_battle_fx(event)
+	if event.kind=="ember_impact" and is_instance_valid(battle_fx):
+		battle_fx.cast("enemy_contact",Vector2(event.position[0],event.position[1]-13),17.0,[],.29)
 	if event.has("position"):
 		var point=Vector2(event.position[0],event.position[1])
 		if event.kind=="facility" and event.has("slot"):
@@ -3193,6 +3249,7 @@ func present(event: Dictionary) -> void:
 				tween.tween_property(number,"position:y",number.position.y-18,.55)
 			tween.finished.connect(number.queue_free)
 	if event.kind=="leak":
+		present_last_arrival(event)
 		granary_hit(event)
 	var id={"s5_tide":"fx_tide_wave","s5_seal":"fx_paper_seal"}.get(event.kind,"")
 	if not id.is_empty() and app.art.config.effects.has(id) and ResourceLoader.exists(app.art.config.effects[id]):
@@ -3200,6 +3257,29 @@ func present(event: Dictionary) -> void:
 		var lifetime := battle_tween(fx)
 		lifetime.tween_interval(.65)
 		lifetime.tween_callback(fx.queue_free)
+
+# On a won wave the model has already removed the last enemy. Carry its
+# existing sprite the final few pixels instead of letting sync_actors delete
+# it at its previous interpolated position. No duplicate body or gameplay ID.
+func present_last_arrival(event: Dictionary) -> void:
+	var battle: Dictionary = app.model.state.battle
+	if battle.phase not in ["reward","prep","goal","victory"] or not event.has("enemy_id") or not event.has("position"):
+		return
+	var id: int = event.enemy_id
+	var actor = nodes.get(id)
+	if not is_instance_valid(actor):
+		return
+	nodes.erase(id)
+	actor.show_bar = false
+	actor.set_process(false)
+	var point := Vector2(event.position[0],event.position[1])
+	var tween := battle_tween(actor)
+	if app.model.state.settings.reduced_motion:
+		actor.position = point
+	else:
+		tween.tween_property(actor,"position",point,0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(actor,"modulate:a",0.0,0.12)
+	tween.tween_callback(actor.queue_free)
 
 func granary_hit(event: Dictionary) -> void:
 	# Shield absorption is not structural damage: only real lost life moves the
@@ -3231,6 +3311,7 @@ func battle_tween(node: CanvasItem) -> Tween:
 func clear_battle_transients() -> void:
 	effects.clear()
 	battle_fx.bursts.clear()
+	if is_instance_valid(cast_origins):cast_origins.reset()
 	if is_instance_valid(active_skill_fx): active_skill_fx.clear()
 	skill_shake.clear()
 	skill_cues.clear()
@@ -3284,6 +3365,9 @@ func present_battle_fx(event: Dictionary) -> void:
 	if not is_instance_valid(battle_fx) or not app.model.is_s5() or app.small_mode() or app.minimized_to_tray:return
 	if event.kind in ["s5_support_interrupt","s5_support_cast","retreat"]:
 		battle_fx.end_warning(event.get("from",event.get("id",-1)))
+	if event.kind=="retreat" and is_instance_valid(cast_origins):cast_origins.clear_id(int(event.get("id",-1)))
+	if event.get("cue_deferred",false):return
+	if event.has("source_id") and is_instance_valid(cast_origins) and cast_origins.ingest(event,app.model.state.battle):return
 	if not event.has("position"):return
 	var point:=Vector2(event.position[0],event.position[1])
 	match event.kind:
@@ -3572,6 +3656,22 @@ func _process(dt: float) -> void:
 	sync_mist(awake)
 	if awake:
 		battle_fx.advance(dt * app.speed)
+		if is_instance_valid(cast_origins) and not cast_origins.cues.is_empty():
+			var battle_now: Dictionary=app.model.state.battle
+			var keep_clear: Array[Rect2]=[]
+			if battle_now.get("goal",{}).get("kind")=="dual":
+				for health_lane in range(mini(2,route_surface.actor_routes.size())):
+					var route: RouteSurface.ActorRoute=route_surface.actor_routes[health_lane]
+					if route.points.is_empty():continue
+					var terminal: Vector2=route.points[-1]+BasketTerminal.PLATE
+					keep_clear.append(Rect2(terminal-Vector2(66,20),Vector2(132,38)))
+			else:
+				var p_goal:=LandmarkHomes.health_bar_center(active_granary_layout().visible_rect,MAP_ORIGIN,SCENE_TAG_RECT)-MAP_ORIGIN
+				keep_clear.append(Rect2(p_goal-Vector2(81,23),Vector2(162,46)))
+			if is_instance_valid(escort_cart) and escort_cart.visible:
+				keep_clear.append(Rect2(escort_cart.position+Vector2(-37.,escort_cart._badge_y()-3.),Vector2(74,30)))
+			cast_origins.protected=keep_clear
+			cast_origins.advance(dt,app.model.state.settings.reduced_motion,int(battle_now.get("tick",0)))
 	if app.small_mode():return
 	if not app.aim_tool.is_empty(): update_skill_reticle()
 	if is_instance_valid(escort_cart):
@@ -3590,6 +3690,8 @@ func _process(dt: float) -> void:
 	if road_arrow_layer.visible:road_arrow_layer.queue_redraw()
 	entry_cues.visible=app.model.is_s5() and not throw_spawns.is_empty()
 	if entry_cues.visible:entry_cues.queue_redraw()
+	chestnut_cues.visible=app.model.is_s5() and not chestnut_spawns.is_empty()
+	if chestnut_cues.visible:chestnut_cues.queue_redraw()
 	var reduced_motion: bool = app.model.state.settings.reduced_motion
 	# Dense waves drop the purely decorative layers first. Guardians, enemies,
 	# shots, hit reactions, numbers and warnings are never touched.
@@ -3654,12 +3756,14 @@ func update_entry_light(delta: float) -> void:
 	if not m.is_s5():
 		throw_preview.hide()
 		throw_spawns.clear()
+		chestnut_spawns.clear()
 		return
 	var battle: Dictionary=m.state.battle
 	if battle.phase!="prep" and battle.phase!="battle":
 		throw_preview.hide()
 		entry_lanes=PackedInt32Array()
 		throw_spawns.clear()
+		chestnut_spawns.clear()
 		entry_wave=-1
 		return
 	var was_showing := not entry_lanes.is_empty()
@@ -3668,6 +3772,7 @@ func update_entry_light(delta: float) -> void:
 		entry_wave=battle.wave
 		entry_spawn_windows.clear()
 		throw_spawns.clear()
+		chestnut_spawns.clear()
 		throw_preview.set_pressed_no_signal(false)
 		var queue: Array=m.wave_queue()
 		var enemy_paths: Array = []
@@ -3679,6 +3784,7 @@ func update_entry_light(delta: float) -> void:
 			entry_spawn_windows[lane]=window
 			var spawn: Dictionary=queue[index]
 			if spawn.has("throw_damage"):throw_spawns.append(spawn)
+			if spawn.enemy==m.Balance.CHESTNUT:chestnut_spawns.append(spawn)
 			enemies[spawn.enemy] = true
 			if spawn.enemy == "sprout_slime":
 				enemies["slimelet"] = true
@@ -3731,6 +3837,11 @@ func draw_ground_arrows() -> void:
 		MechanismUI.draw_warning_ground(road_arrow_layer,row.point,22.0,row.direction)
 
 
+func draw_chestnut_cues() -> void:
+	if presentation_hidden() or not is_instance_valid(chestnut_cues):
+		return
+	ChestnutFX.paint(chestnut_cues,app.model,chestnut_spawns,app.ui_theme.default_font,app.model.state.settings.reduced_motion,cast_origins.cues if is_instance_valid(cast_origins) else {})
+
 func draw_entry_cues() -> void:
 	if not throw_spawns.is_empty():draw_throw_cues()
 
@@ -3781,6 +3892,7 @@ func draw_throw_cues() -> void:
 		entry_cues.draw_string(font,position,caption,HORIZONTAL_ALIGNMENT_LEFT,-1,15,tint)
 	for enemy in b.enemies:
 		if not enemy.has("throw_damage") or enemy.hp<=0:continue
+		if is_instance_valid(cast_origins) and cast_origins.cues.has(enemy.id):continue
 		var origin: Vector2=m.enemy_position(enemy)
 		var marker:=origin+Vector2(-15,-88 if enemy.actor==m.Balance.SHELL_THROWER else -34)
 		entry_cues.draw_string_outline(font,marker,"远程",HORIZONTAL_ALIGNMENT_LEFT,-1,15,4,Color("fff3db"))
@@ -3835,9 +3947,8 @@ func sync_scene() -> void:
 	var wetland_rule := int("wetland" in m.level().enabled_terrain) if b.route.get("version",1) == 2 else -1
 	key += "|wet:%d" % wetland_rule
 	var tier: int = app.atmosphere_weather.tier_for(b) if pilot_mode == "snow" else -1
-	if pilot_mode == "forest":
-		key += "|authored" if pilot_level == "G200" else "|regional"
-	elif pilot_mode in ["summer", "autumn", "snow"]:
+	# Even identical route recipes get level-seeded greenery, light and weather.
+	if not pilot_mode.is_empty():
 		key += "|" + pilot_level
 	if key==scene_key and (is_same(sample_route, b.route) or sample_route == b.route) and atmosphere_pilot.mode == pilot_mode and tier == atmosphere_snow_tier:
 		return

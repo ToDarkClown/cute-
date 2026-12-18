@@ -28,6 +28,7 @@ def enemy_speeds():
     speeds = {row["id"]: row["speed"] for row in read(data / "s5_balance_v2.json")["enemies"]}
     speeds.update({key: row["speed"] for key, row in read(data / "s5_battle_support.json")["enemies"].items()})
     speeds["shell_thrower"] = read(data / "s5_shell_thrower.json")["enemy"]["speed"]
+    speeds["chestnut_slinger"] = read(data / "s7_chestnut_slinger.json")["enemy"]["speed"]
     return speeds
 
 

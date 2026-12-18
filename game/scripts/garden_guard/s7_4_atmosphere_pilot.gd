@@ -1,6 +1,7 @@
 extends Node2D
 
 # World foreground: above props, roads and actors, below battle cues and HUD.
+const Journey := preload("res://scripts/garden_guard/s7_region_journey.gd")
 var insect_layer := Node2D.new()
 
 func _ready() -> void:
@@ -57,21 +58,9 @@ var petal_side: Texture2D
 var scenery_feedback: RefCounted
 
 static func mode_for(level_id: String, visual_id: String) -> String:
-	if level_id.length() != 4 or not level_id.begins_with("G") or not level_id.substr(1).is_valid_int():
-		return ""
-	if visual_id in ["s74_spring", "s74_spring_region"]:
-		return "spring"
-	if visual_id in ["s74_forest", "s74_forest_region"]:
-		return "forest"
-	var number := int(level_id.substr(1))
-	if number >= 201 and number <= 250 and visual_id in ["s74_snow", "s74_snow_region"]:
-		return "snow"
-	if number >= 251 and number <= 300 and visual_id in ["s74_ancient", "s74_ancient_region"]:
-		return "ancient"
-	if number >= 51 and number <= 100 and visual_id in ["s74_summer", "s74_summer_region"]:
-		return "summer"
-	if number >= 101 and number <= 150 and visual_id in ["s74_autumn", "s74_autumn_region"]:
-		return "autumn"
+	var expected := Journey.atmosphere_for(level_id)
+	if not expected.is_empty() and visual_id in ["s74_" + expected, "s74_" + expected + "_region"]:
+		return expected
 	return ""
 
 func configure(next_mode: String, roads: Array[Vector2], occupied: PackedVector2Array,

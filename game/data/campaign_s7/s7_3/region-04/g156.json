@@ -4,7 +4,7 @@
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 1,
+  "content_revision": 2,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -217,7 +217,8 @@
         {
           "at_tick": 195,
           "lane": 0,
-          "enemy": "slime"
+          "enemy": "shell_thrower",
+          "throw_damage": 10
         }
       ],
       "formation": "patrol"
@@ -345,5 +346,6 @@
     8,
     9,
     9
-  ]
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

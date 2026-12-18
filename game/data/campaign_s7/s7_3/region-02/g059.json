@@ -3,7 +3,7 @@
   "balance_revision": "S5-2",
   "chapter": 6,
   "chapter_name": "桥头分防",
-  "content_revision": 4,
+  "content_revision": 5,
   "elite_offer": true,
   "enabled_terrain": [
     "highground",
@@ -532,8 +532,9 @@
         },
         {
           "at_tick": 125,
-          "enemy": "slime",
-          "lane": 1
+          "enemy": "shell_thrower",
+          "lane": 1,
+          "throw_damage": 9
         },
         {
           "at_tick": 134,
@@ -607,7 +608,7 @@
         }
       ],
       "wave": 4,
-      "resolved_threat": 31.1,
+      "resolved_threat": 32.2,
       "formation": "swarm"
     },
     {
@@ -725,7 +726,8 @@
     19.4,
     22.5,
     15.4,
-    31.1,
+    32.2,
     30.0
-  ]
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

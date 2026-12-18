@@ -14,12 +14,16 @@
           "levels": [
             {
               "id": "G001",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-01/g001.json",
               "unlock_after": null,
               "difficulty": "easy",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g001.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g001.json"
@@ -36,12 +40,20 @@
             },
             {
               "id": "G002",
-              "revision": 3,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-01/g002.json",
               "unlock_after": "G001",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g002-r4.json"
+                },
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g002.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g002.json"
@@ -54,12 +66,20 @@
             },
             {
               "id": "G003",
-              "revision": 3,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-01/g003.json",
               "unlock_after": "G002",
               "difficulty": "easy",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g003-r4.json"
+                },
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g003.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g003.json"
@@ -72,12 +92,20 @@
             },
             {
               "id": "G004",
-              "revision": 4,
+              "revision": 6,
               "path": "res://data/campaign_s7/s7_3/region-01/g004.json",
               "unlock_after": "G003",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 5,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g004-r5.json"
+                },
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g004.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g004.json"
@@ -94,12 +122,20 @@
             },
             {
               "id": "G005",
-              "revision": 4,
+              "revision": 6,
               "path": "res://data/campaign_s7/s7_3/region-01/g005.json",
               "unlock_after": "G004",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 5,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g005-r5.json"
+                },
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g005.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g005.json"
@@ -116,12 +152,16 @@
             },
             {
               "id": "G006",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g006.json",
               "unlock_after": "G005",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g006.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g006.json"
@@ -134,12 +174,16 @@
             },
             {
               "id": "G007",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g007.json",
               "unlock_after": "G006",
-              "difficulty": "advanced",
+              "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g007.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g007.json"
@@ -152,12 +196,24 @@
             },
             {
               "id": "G008",
-              "revision": 4,
+              "revision": 7,
               "path": "res://data/campaign_s7/s7_3/region-01/g008.json",
               "unlock_after": "G007",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 6,
+                  "path": "res://data/campaign_s7/history/presence-20261218/g008-r6.json"
+                },
+                {
+                  "revision": 5,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g008-r5.json"
+                },
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g008.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g008.json"
@@ -174,12 +230,20 @@
             },
             {
               "id": "G009",
-              "revision": 4,
+              "revision": 6,
               "path": "res://data/campaign_s7/s7_3/region-01/g009.json",
               "unlock_after": "G008",
               "difficulty": "easy",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 5,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g009-r5.json"
+                },
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g009.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g009.json"
@@ -196,12 +260,20 @@
             },
             {
               "id": "G010",
-              "revision": 3,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-01/g010.json",
               "unlock_after": "G009",
               "difficulty": "elite",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g010-r4.json"
+                },
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g010.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g010.json"
@@ -221,12 +293,20 @@
           "levels": [
             {
               "id": "G011",
-              "revision": 4,
+              "revision": 6,
               "path": "res://data/campaign_s7/s7_3/region-01/g011.json",
               "unlock_after": "G010",
               "difficulty": "easy",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 5,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g011-r5.json"
+                },
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g011.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g011.json"
@@ -243,12 +323,20 @@
             },
             {
               "id": "G012",
-              "revision": 4,
+              "revision": 6,
               "path": "res://data/campaign_s7/s7_3/region-01/g012.json",
               "unlock_after": "G011",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 5,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g012-r5.json"
+                },
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g012.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g012.json"
@@ -265,12 +353,16 @@
             },
             {
               "id": "G013",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g013.json",
               "unlock_after": "G012",
-              "difficulty": "advanced",
+              "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g013.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g013.json"
@@ -283,12 +375,16 @@
             },
             {
               "id": "G014",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g014.json",
               "unlock_after": "G013",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g014.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g014.json"
@@ -301,12 +397,16 @@
             },
             {
               "id": "G015",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-01/g015.json",
               "unlock_after": "G014",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/intro-20261218/g015.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g015.json"
@@ -323,12 +423,16 @@
             },
             {
               "id": "G016",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g016.json",
               "unlock_after": "G015",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g016-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g016.json"
@@ -359,12 +463,16 @@
             },
             {
               "id": "G018",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g018.json",
               "unlock_after": "G017",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g018-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g018.json"
@@ -399,12 +507,16 @@
             },
             {
               "id": "G020",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g020.json",
               "unlock_after": "G019",
               "difficulty": "elite",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g020-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g020.json"
@@ -424,12 +536,16 @@
           "levels": [
             {
               "id": "G021",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g021.json",
               "unlock_after": "G020",
               "difficulty": "easy",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g021-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g021.json"
@@ -496,12 +612,16 @@
             },
             {
               "id": "G025",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-01/g025.json",
               "unlock_after": "G024",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g025-r4.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g025.json"
@@ -554,12 +674,16 @@
             },
             {
               "id": "G028",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g028.json",
               "unlock_after": "G027",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g028-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g028.json"
@@ -594,12 +718,16 @@
             },
             {
               "id": "G030",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g030.json",
               "unlock_after": "G029",
               "difficulty": "elite",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g030-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g030.json"
@@ -619,12 +747,16 @@
           "levels": [
             {
               "id": "G031",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g031.json",
               "unlock_after": "G030",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g031-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g031.json"
@@ -673,12 +805,16 @@
             },
             {
               "id": "G034",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g034.json",
               "unlock_after": "G033",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g034-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g034.json"
@@ -731,12 +867,16 @@
             },
             {
               "id": "G037",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g037.json",
               "unlock_after": "G036",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g037-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g037.json"
@@ -789,12 +929,16 @@
             },
             {
               "id": "G040",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g040.json",
               "unlock_after": "G039",
               "difficulty": "elite",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g040-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g040.json"
@@ -832,12 +976,16 @@
             },
             {
               "id": "G042",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g042.json",
               "unlock_after": "G041",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g042-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g042.json"
@@ -850,12 +998,16 @@
             },
             {
               "id": "G043",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g043.json",
               "unlock_after": "G042",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g043-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g043.json"
@@ -908,12 +1060,16 @@
             },
             {
               "id": "G046",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g046.json",
               "unlock_after": "G045",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g046-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g046.json"
@@ -944,12 +1100,16 @@
             },
             {
               "id": "G048",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-01/g048.json",
               "unlock_after": "G047",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g048-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g048.json"
@@ -962,12 +1122,16 @@
             },
             {
               "id": "G049",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-01/g049.json",
               "unlock_after": "G048",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g049-r4.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g049.json"
@@ -984,12 +1148,16 @@
             },
             {
               "id": "G050",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-01/g050.json",
               "unlock_after": "G049",
               "difficulty": "boss",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g050-r4.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g050.json"
@@ -1052,12 +1220,16 @@
             },
             {
               "id": "G053",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g053.json",
               "unlock_after": "G052",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g053-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g053.json"
@@ -1070,12 +1242,16 @@
             },
             {
               "id": "G054",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-02/g054.json",
               "unlock_after": "G053",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g054-r4.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g054.json"
@@ -1110,12 +1286,16 @@
             },
             {
               "id": "G056",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g056.json",
               "unlock_after": "G055",
               "difficulty": "easy",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g056-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g056.json"
@@ -1146,12 +1326,16 @@
             },
             {
               "id": "G058",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g058.json",
               "unlock_after": "G057",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g058-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g058.json"
@@ -1164,12 +1348,16 @@
             },
             {
               "id": "G059",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-02/g059.json",
               "unlock_after": "G058",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g059-r4.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g059.json"
@@ -1186,12 +1374,16 @@
             },
             {
               "id": "G060",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g060.json",
               "unlock_after": "G059",
               "difficulty": "elite",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g060-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g060.json"
@@ -1287,12 +1479,16 @@
             },
             {
               "id": "G065",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g065.json",
               "unlock_after": "G064",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g065-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g065.json"
@@ -1323,12 +1519,16 @@
             },
             {
               "id": "G067",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-02/g067.json",
               "unlock_after": "G066",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g067-r4.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g067.json"
@@ -1341,12 +1541,16 @@
             },
             {
               "id": "G068",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g068.json",
               "unlock_after": "G067",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g068-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g068.json"
@@ -1377,12 +1581,16 @@
             },
             {
               "id": "G070",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-02/g070.json",
               "unlock_after": "G069",
               "difficulty": "elite",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g070-r4.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g070.json"
@@ -1442,12 +1650,16 @@
             },
             {
               "id": "G073",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g073.json",
               "unlock_after": "G072",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g073-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g073.json"
@@ -1478,12 +1690,16 @@
             },
             {
               "id": "G075",
-              "revision": 5,
+              "revision": 6,
               "path": "res://data/campaign_s7/s7_3/region-02/g075.json",
               "unlock_after": "G074",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 5,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g075-r5.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g075.json"
@@ -1500,12 +1716,16 @@
             },
             {
               "id": "G076",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g076.json",
               "unlock_after": "G075",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g076-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g076.json"
@@ -1536,12 +1756,16 @@
             },
             {
               "id": "G078",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g078.json",
               "unlock_after": "G077",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g078-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g078.json"
@@ -1572,12 +1796,16 @@
             },
             {
               "id": "G080",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-02/g080.json",
               "unlock_after": "G079",
               "difficulty": "elite",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g080-r4.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g080.json"
@@ -1637,12 +1865,16 @@
             },
             {
               "id": "G083",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g083.json",
               "unlock_after": "G082",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g083-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g083.json"
@@ -1655,12 +1887,16 @@
             },
             {
               "id": "G084",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g084.json",
               "unlock_after": "G083",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g084-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g084.json"
@@ -1731,12 +1967,16 @@
             },
             {
               "id": "G088",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g088.json",
               "unlock_after": "G087",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g088-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g088.json"
@@ -1767,12 +2007,16 @@
             },
             {
               "id": "G090",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-02/g090.json",
               "unlock_after": "G089",
               "difficulty": "elite",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g090-r4.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g090.json"
@@ -1868,12 +2112,16 @@
             },
             {
               "id": "G095",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-02/g095.json",
               "unlock_after": "G094",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g095-r4.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g095.json"
@@ -1908,12 +2156,16 @@
             },
             {
               "id": "G097",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g097.json",
               "unlock_after": "G096",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g097-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g097.json"
@@ -1926,12 +2178,16 @@
             },
             {
               "id": "G098",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-02/g098.json",
               "unlock_after": "G097",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g098-r3.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g098.json"
@@ -1944,12 +2200,16 @@
             },
             {
               "id": "G099",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-02/g099.json",
               "unlock_after": "G098",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g099-r4.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g099.json"
@@ -1966,12 +2226,16 @@
             },
             {
               "id": "G100",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-02/g100.json",
               "unlock_after": "G099",
               "difficulty": "boss",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g100-r4.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign100/g100.json"
@@ -2002,36 +2266,58 @@
           "levels": [
             {
               "id": "G101",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g101.json",
               "unlock_after": "G100",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g101-r1.json"
+                }
+              ]
             },
             {
               "id": "G102",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g102.json",
               "unlock_after": "G101",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g102-r2.json"
+                }
+              ]
             },
             {
               "id": "G103",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g103.json",
               "unlock_after": "G102",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g103-r1.json"
+                }
+              ]
             },
             {
               "id": "G104",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-03/g104.json",
               "unlock_after": "G103",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g104-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/s7_3_history/region-03/g104-r2.json"
@@ -2040,51 +2326,87 @@
             },
             {
               "id": "G105",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g105.json",
               "unlock_after": "G104",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g105-r2.json"
+                }
+              ]
             },
             {
               "id": "G106",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g106.json",
               "unlock_after": "G105",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g106-r1.json"
+                }
+              ]
             },
             {
               "id": "G107",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g107.json",
               "unlock_after": "G106",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g107-r1.json"
+                }
+              ]
             },
             {
               "id": "G108",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g108.json",
               "unlock_after": "G107",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g108-r2.json"
+                }
+              ]
             },
             {
               "id": "G109",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g109.json",
               "unlock_after": "G108",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g109-r1.json"
+                }
+              ]
             },
             {
               "id": "G110",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g110.json",
               "unlock_after": "G109",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g110-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -2095,11 +2417,17 @@
           "levels": [
             {
               "id": "G111",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g111.json",
               "unlock_after": "G110",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g111-r1.json"
+                }
+              ]
             },
             {
               "id": "G112",
@@ -2117,52 +2445,86 @@
             },
             {
               "id": "G113",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g113.json",
               "unlock_after": "G112",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g113-r2.json"
+                }
+              ]
             },
             {
               "id": "G114",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g114.json",
               "unlock_after": "G113",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g114-r1.json"
+                }
+              ]
             },
             {
               "id": "G115",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g115.json",
               "unlock_after": "G114",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g115-r2.json"
+                }
+              ]
             },
             {
               "id": "G116",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g116.json",
               "unlock_after": "G115",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g116-r1.json"
+                }
+              ]
             },
             {
               "id": "G117",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g117.json",
               "unlock_after": "G116",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g117-r1.json"
+                }
+              ]
             },
             {
               "id": "G118",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-03/g118.json",
               "unlock_after": "G117",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g118-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/s7_3_history/region-03/g118-r2.json"
@@ -2171,19 +2533,31 @@
             },
             {
               "id": "G119",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g119.json",
               "unlock_after": "G118",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g119-r1.json"
+                }
+              ]
             },
             {
               "id": "G120",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g120.json",
               "unlock_after": "G119",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g120-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -2194,35 +2568,59 @@
           "levels": [
             {
               "id": "G121",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g121.json",
               "unlock_after": "G120",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g121-r2.json"
+                }
+              ]
             },
             {
               "id": "G122",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g122.json",
               "unlock_after": "G121",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g122-r1.json"
+                }
+              ]
             },
             {
               "id": "G123",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g123.json",
               "unlock_after": "G122",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g123-r1.json"
+                }
+              ]
             },
             {
               "id": "G124",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g124.json",
               "unlock_after": "G123",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g124-r2.json"
+                }
+              ]
             },
             {
               "id": "G125",
@@ -2240,27 +2638,45 @@
             },
             {
               "id": "G126",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g126.json",
               "unlock_after": "G125",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g126-r2.json"
+                }
+              ]
             },
             {
               "id": "G127",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g127.json",
               "unlock_after": "G126",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g127-r2.json"
+                }
+              ]
             },
             {
               "id": "G128",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g128.json",
               "unlock_after": "G127",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g128-r1.json"
+                }
+              ]
             },
             {
               "id": "G129",
@@ -2278,11 +2694,17 @@
             },
             {
               "id": "G130",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g130.json",
               "unlock_after": "G129",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g130-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -2293,36 +2715,58 @@
           "levels": [
             {
               "id": "G131",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g131.json",
               "unlock_after": "G130",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g131-r1.json"
+                }
+              ]
             },
             {
               "id": "G132",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g132.json",
               "unlock_after": "G131",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g132-r2.json"
+                }
+              ]
             },
             {
               "id": "G133",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g133.json",
               "unlock_after": "G132",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g133-r1.json"
+                }
+              ]
             },
             {
               "id": "G134",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-03/g134.json",
               "unlock_after": "G133",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g134-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/s7_3_history/region-03/g134-r2.json"
@@ -2331,44 +2775,72 @@
             },
             {
               "id": "G135",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g135.json",
               "unlock_after": "G134",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g135-r2.json"
+                }
+              ]
             },
             {
               "id": "G136",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g136.json",
               "unlock_after": "G135",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g136-r1.json"
+                }
+              ]
             },
             {
               "id": "G137",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g137.json",
               "unlock_after": "G136",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g137-r1.json"
+                }
+              ]
             },
             {
               "id": "G138",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g138.json",
               "unlock_after": "G137",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g138-r2.json"
+                }
+              ]
             },
             {
               "id": "G139",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g139.json",
               "unlock_after": "G138",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g139-r2.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign_s7/s7_3_history/region-03/g139-r1.json"
@@ -2377,11 +2849,17 @@
             },
             {
               "id": "G140",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g140.json",
               "unlock_after": "G139",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g140-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -2392,51 +2870,87 @@
           "levels": [
             {
               "id": "G141",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g141.json",
               "unlock_after": "G140",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g141-r1.json"
+                }
+              ]
             },
             {
               "id": "G142",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g142.json",
               "unlock_after": "G141",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g142-r2.json"
+                }
+              ]
             },
             {
               "id": "G143",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g143.json",
               "unlock_after": "G142",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g143-r2.json"
+                }
+              ]
             },
             {
               "id": "G144",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g144.json",
               "unlock_after": "G143",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g144-r2.json"
+                }
+              ]
             },
             {
               "id": "G145",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g145.json",
               "unlock_after": "G144",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g145-r2.json"
+                }
+              ]
             },
             {
               "id": "G146",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-03/g146.json",
               "unlock_after": "G145",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g146-r1.json"
+                }
+              ]
             },
             {
               "id": "G147",
@@ -2454,28 +2968,44 @@
             },
             {
               "id": "G148",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g148.json",
               "unlock_after": "G147",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g148-r2.json"
+                }
+              ]
             },
             {
               "id": "G149",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g149.json",
               "unlock_after": "G148",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g149-r2.json"
+                }
+              ]
             },
             {
               "id": "G150",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g150.json",
               "unlock_after": "G149",
               "difficulty": "boss",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g150-r2.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign_s7/s7_3_history/region-03/g150-r1.json"
@@ -2498,36 +3028,58 @@
           "levels": [
             {
               "id": "G151",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g151.json",
               "unlock_after": "G150",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g151-r1.json"
+                }
+              ]
             },
             {
               "id": "G152",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g152.json",
               "unlock_after": "G151",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g152-r2.json"
+                }
+              ]
             },
             {
               "id": "G153",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g153.json",
               "unlock_after": "G152",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g153-r1.json"
+                }
+              ]
             },
             {
               "id": "G154",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-04/g154.json",
               "unlock_after": "G153",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g154-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/s7_3_history/region-04/g154-r2.json"
@@ -2536,36 +3088,58 @@
             },
             {
               "id": "G155",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g155.json",
               "unlock_after": "G154",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g155-r2.json"
+                }
+              ]
             },
             {
               "id": "G156",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g156.json",
               "unlock_after": "G155",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g156-r1.json"
+                }
+              ]
             },
             {
               "id": "G157",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g157.json",
               "unlock_after": "G156",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g157-r2.json"
+                }
+              ]
             },
             {
               "id": "G158",
-              "revision": 5,
+              "revision": 6,
               "path": "res://data/campaign_s7/s7_3/region-04/g158.json",
               "unlock_after": "G157",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 5,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g158-r5.json"
+                },
                 {
                   "revision": 4,
                   "path": "res://data/campaign_s7/s7_3_history/region-04/g158-r4.json"
@@ -2574,19 +3148,31 @@
             },
             {
               "id": "G159",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g159.json",
               "unlock_after": "G158",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g159-r1.json"
+                }
+              ]
             },
             {
               "id": "G160",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g160.json",
               "unlock_after": "G159",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g160-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -2597,35 +3183,59 @@
           "levels": [
             {
               "id": "G161",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g161.json",
               "unlock_after": "G160",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g161-r1.json"
+                }
+              ]
             },
             {
               "id": "G162",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g162.json",
               "unlock_after": "G161",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g162-r1.json"
+                }
+              ]
             },
             {
               "id": "G163",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g163.json",
               "unlock_after": "G162",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g163-r1.json"
+                }
+              ]
             },
             {
               "id": "G164",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g164.json",
               "unlock_after": "G163",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g164-r2.json"
+                }
+              ]
             },
             {
               "id": "G165",
@@ -2643,43 +3253,73 @@
             },
             {
               "id": "G166",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g166.json",
               "unlock_after": "G165",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g166-r1.json"
+                }
+              ]
             },
             {
               "id": "G167",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g167.json",
               "unlock_after": "G166",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g167-r1.json"
+                }
+              ]
             },
             {
               "id": "G168",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g168.json",
               "unlock_after": "G167",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g168-r2.json"
+                }
+              ]
             },
             {
               "id": "G169",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g169.json",
               "unlock_after": "G168",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g169-r1.json"
+                }
+              ]
             },
             {
               "id": "G170",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g170.json",
               "unlock_after": "G169",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g170-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -2690,11 +3330,17 @@
           "levels": [
             {
               "id": "G171",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g171.json",
               "unlock_after": "G170",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g171-r1.json"
+                }
+              ]
             },
             {
               "id": "G172",
@@ -2712,67 +3358,115 @@
             },
             {
               "id": "G173",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g173.json",
               "unlock_after": "G172",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g173-r1.json"
+                }
+              ]
             },
             {
               "id": "G174",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g174.json",
               "unlock_after": "G173",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g174-r1.json"
+                }
+              ]
             },
             {
               "id": "G175",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-04/g175.json",
               "unlock_after": "G174",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g175-r4.json"
+                }
+              ]
             },
             {
               "id": "G176",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g176.json",
               "unlock_after": "G175",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g176-r1.json"
+                }
+              ]
             },
             {
               "id": "G177",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g177.json",
               "unlock_after": "G176",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g177-r2.json"
+                }
+              ]
             },
             {
               "id": "G178",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g178.json",
               "unlock_after": "G177",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g178-r2.json"
+                }
+              ]
             },
             {
               "id": "G179",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g179.json",
               "unlock_after": "G178",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g179-r1.json"
+                }
+              ]
             },
             {
               "id": "G180",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g180.json",
               "unlock_after": "G179",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g180-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -2783,12 +3477,16 @@
           "levels": [
             {
               "id": "G181",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-04/g181.json",
               "unlock_after": "G180",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g181-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/s7_3_history/region-04/g181-r2.json"
@@ -2797,44 +3495,72 @@
             },
             {
               "id": "G182",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g182.json",
               "unlock_after": "G181",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g182-r1.json"
+                }
+              ]
             },
             {
               "id": "G183",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g183.json",
               "unlock_after": "G182",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g183-r1.json"
+                }
+              ]
             },
             {
               "id": "G184",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g184.json",
               "unlock_after": "G183",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g184-r1.json"
+                }
+              ]
             },
             {
               "id": "G185",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g185.json",
               "unlock_after": "G184",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g185-r1.json"
+                }
+              ]
             },
             {
               "id": "G186",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-04/g186.json",
               "unlock_after": "G185",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g186-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/s7_3_history/region-04/g186-r2.json"
@@ -2843,36 +3569,58 @@
             },
             {
               "id": "G187",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g187.json",
               "unlock_after": "G186",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g187-r2.json"
+                }
+              ]
             },
             {
               "id": "G188",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g188.json",
               "unlock_after": "G187",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g188-r1.json"
+                }
+              ]
             },
             {
               "id": "G189",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g189.json",
               "unlock_after": "G188",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g189-r1.json"
+                }
+              ]
             },
             {
               "id": "G190",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-04/g190.json",
               "unlock_after": "G189",
               "difficulty": "elite",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g190-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/s7_3_history/region-04/g190-r2.json"
@@ -2888,75 +3636,129 @@
           "levels": [
             {
               "id": "G191",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g191.json",
               "unlock_after": "G190",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g191-r1.json"
+                }
+              ]
             },
             {
               "id": "G192",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g192.json",
               "unlock_after": "G191",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g192-r2.json"
+                }
+              ]
             },
             {
               "id": "G193",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g193.json",
               "unlock_after": "G192",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g193-r2.json"
+                }
+              ]
             },
             {
               "id": "G194",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g194.json",
               "unlock_after": "G193",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g194-r2.json"
+                }
+              ]
             },
             {
               "id": "G195",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g195.json",
               "unlock_after": "G194",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g195-r1.json"
+                }
+              ]
             },
             {
               "id": "G196",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-04/g196.json",
               "unlock_after": "G195",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g196-r4.json"
+                }
+              ]
             },
             {
               "id": "G197",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-04/g197.json",
               "unlock_after": "G196",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g197-r1.json"
+                }
+              ]
             },
             {
               "id": "G198",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g198.json",
               "unlock_after": "G197",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g198-r2.json"
+                }
+              ]
             },
             {
               "id": "G199",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-04/g199.json",
               "unlock_after": "G198",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g199-r2.json"
+                }
+              ]
             },
             {
               "id": "G200",
@@ -2988,43 +3790,73 @@
           "levels": [
             {
               "id": "G201",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g201.json",
               "unlock_after": "G200",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g201-r1.json"
+                }
+              ]
             },
             {
               "id": "G202",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g202.json",
               "unlock_after": "G201",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g202-r2.json"
+                }
+              ]
             },
             {
               "id": "G203",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-05/g203.json",
               "unlock_after": "G202",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g203-r4.json"
+                }
+              ]
             },
             {
               "id": "G204",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g204.json",
               "unlock_after": "G203",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g204-r1.json"
+                }
+              ]
             },
             {
               "id": "G205",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g205.json",
               "unlock_after": "G204",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g205-r2.json"
+                }
+              ]
             },
             {
               "id": "G206",
@@ -3042,35 +3874,59 @@
             },
             {
               "id": "G207",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g207.json",
               "unlock_after": "G206",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g207-r2.json"
+                }
+              ]
             },
             {
               "id": "G208",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g208.json",
               "unlock_after": "G207",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g208-r2.json"
+                }
+              ]
             },
             {
               "id": "G209",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g209.json",
               "unlock_after": "G208",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g209-r1.json"
+                }
+              ]
             },
             {
               "id": "G210",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g210.json",
               "unlock_after": "G209",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g210-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -3081,12 +3937,16 @@
           "levels": [
             {
               "id": "G211",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-05/g211.json",
               "unlock_after": "G210",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g211-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/s7_3_history/region-05/g211-r3.json"
@@ -3095,28 +3955,44 @@
             },
             {
               "id": "G212",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g212.json",
               "unlock_after": "G211",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g212-r1.json"
+                }
+              ]
             },
             {
               "id": "G213",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g213.json",
               "unlock_after": "G212",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g213-r1.json"
+                }
+              ]
             },
             {
               "id": "G214",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-05/g214.json",
               "unlock_after": "G213",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g214-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/s7_3_history/region-05/g214-r2.json"
@@ -3125,35 +4001,59 @@
             },
             {
               "id": "G215",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g215.json",
               "unlock_after": "G214",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g215-r1.json"
+                }
+              ]
             },
             {
               "id": "G216",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g216.json",
               "unlock_after": "G215",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g216-r2.json"
+                }
+              ]
             },
             {
               "id": "G217",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g217.json",
               "unlock_after": "G216",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g217-r1.json"
+                }
+              ]
             },
             {
               "id": "G218",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g218.json",
               "unlock_after": "G217",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g218-r1.json"
+                }
+              ]
             },
             {
               "id": "G219",
@@ -3171,11 +4071,17 @@
             },
             {
               "id": "G220",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g220.json",
               "unlock_after": "G219",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g220-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -3186,11 +4092,17 @@
           "levels": [
             {
               "id": "G221",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g221.json",
               "unlock_after": "G220",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g221-r1.json"
+                }
+              ]
             },
             {
               "id": "G222",
@@ -3208,60 +4120,100 @@
             },
             {
               "id": "G223",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g223.json",
               "unlock_after": "G222",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g223-r1.json"
+                }
+              ]
             },
             {
               "id": "G224",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g224.json",
               "unlock_after": "G223",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g224-r2.json"
+                }
+              ]
             },
             {
               "id": "G225",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g225.json",
               "unlock_after": "G224",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g225-r2.json"
+                }
+              ]
             },
             {
               "id": "G226",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g226.json",
               "unlock_after": "G225",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g226-r1.json"
+                }
+              ]
             },
             {
               "id": "G227",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g227.json",
               "unlock_after": "G226",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g227-r1.json"
+                }
+              ]
             },
             {
               "id": "G228",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g228.json",
               "unlock_after": "G227",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g228-r1.json"
+                }
+              ]
             },
             {
               "id": "G229",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g229.json",
               "unlock_after": "G228",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g229-r2.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign_s7/s7_3_history/region-05/g229-r1.json"
@@ -3270,11 +4222,17 @@
             },
             {
               "id": "G230",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g230.json",
               "unlock_after": "G229",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g230-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -3285,68 +4243,114 @@
           "levels": [
             {
               "id": "G231",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g231.json",
               "unlock_after": "G230",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g231-r1.json"
+                }
+              ]
             },
             {
               "id": "G232",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g232.json",
               "unlock_after": "G231",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g232-r2.json"
+                }
+              ]
             },
             {
               "id": "G233",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g233.json",
               "unlock_after": "G232",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g233-r2.json"
+                }
+              ]
             },
             {
               "id": "G234",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-05/g234.json",
               "unlock_after": "G233",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g234-r4.json"
+                }
+              ]
             },
             {
               "id": "G235",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g235.json",
               "unlock_after": "G234",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g235-r2.json"
+                }
+              ]
             },
             {
               "id": "G236",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g236.json",
               "unlock_after": "G235",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g236-r1.json"
+                }
+              ]
             },
             {
               "id": "G237",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g237.json",
               "unlock_after": "G236",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g237-r2.json"
+                }
+              ]
             },
             {
               "id": "G238",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-05/g238.json",
               "unlock_after": "G237",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g238-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/s7_3_history/region-05/g238-r2.json"
@@ -3355,19 +4359,31 @@
             },
             {
               "id": "G239",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g239.json",
               "unlock_after": "G238",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g239-r2.json"
+                }
+              ]
             },
             {
               "id": "G240",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g240.json",
               "unlock_after": "G239",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g240-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -3378,52 +4394,86 @@
           "levels": [
             {
               "id": "G241",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g241.json",
               "unlock_after": "G240",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g241-r2.json"
+                }
+              ]
             },
             {
               "id": "G242",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g242.json",
               "unlock_after": "G241",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g242-r1.json"
+                }
+              ]
             },
             {
               "id": "G243",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g243.json",
               "unlock_after": "G242",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g243-r1.json"
+                }
+              ]
             },
             {
               "id": "G244",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g244.json",
               "unlock_after": "G243",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g244-r2.json"
+                }
+              ]
             },
             {
               "id": "G245",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g245.json",
               "unlock_after": "G244",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g245-r1.json"
+                }
+              ]
             },
             {
               "id": "G246",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-05/g246.json",
               "unlock_after": "G245",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g246-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/s7_3_history/region-05/g246-r2.json"
@@ -3432,36 +4482,58 @@
             },
             {
               "id": "G247",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g247.json",
               "unlock_after": "G246",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g247-r2.json"
+                }
+              ]
             },
             {
               "id": "G248",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g248.json",
               "unlock_after": "G247",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g248-r1.json"
+                }
+              ]
             },
             {
               "id": "G249",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-05/g249.json",
               "unlock_after": "G248",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g249-r1.json"
+                }
+              ]
             },
             {
               "id": "G250",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-05/g250.json",
               "unlock_after": "G249",
               "difficulty": "boss",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g250-r2.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign_s7/s7_3_history/region-05/g250-r1.json"
@@ -3484,52 +4556,86 @@
           "levels": [
             {
               "id": "G251",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g251.json",
               "unlock_after": "G250",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g251-r1.json"
+                }
+              ]
             },
             {
               "id": "G252",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g252.json",
               "unlock_after": "G251",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g252-r2.json"
+                }
+              ]
             },
             {
               "id": "G253",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g253.json",
               "unlock_after": "G252",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g253-r1.json"
+                }
+              ]
             },
             {
               "id": "G254",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g254.json",
               "unlock_after": "G253",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g254-r2.json"
+                }
+              ]
             },
             {
               "id": "G255",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g255.json",
               "unlock_after": "G254",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g255-r2.json"
+                }
+              ]
             },
             {
               "id": "G256",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g256.json",
               "unlock_after": "G255",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g256-r2.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign_s7/s7_3_history/region-06/g256-r1.json"
@@ -3538,35 +4644,59 @@
             },
             {
               "id": "G257",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g257.json",
               "unlock_after": "G256",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g257-r1.json"
+                }
+              ]
             },
             {
               "id": "G258",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g258.json",
               "unlock_after": "G257",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g258-r2.json"
+                }
+              ]
             },
             {
               "id": "G259",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g259.json",
               "unlock_after": "G258",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g259-r1.json"
+                }
+              ]
             },
             {
               "id": "G260",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g260.json",
               "unlock_after": "G259",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g260-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -3577,11 +4707,17 @@
           "levels": [
             {
               "id": "G261",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g261.json",
               "unlock_after": "G260",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g261-r1.json"
+                }
+              ]
             },
             {
               "id": "G262",
@@ -3599,67 +4735,115 @@
             },
             {
               "id": "G263",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g263.json",
               "unlock_after": "G262",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g263-r2.json"
+                }
+              ]
             },
             {
               "id": "G264",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g264.json",
               "unlock_after": "G263",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g264-r1.json"
+                }
+              ]
             },
             {
               "id": "G265",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g265.json",
               "unlock_after": "G264",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g265-r2.json"
+                }
+              ]
             },
             {
               "id": "G266",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g266.json",
               "unlock_after": "G265",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g266-r1.json"
+                }
+              ]
             },
             {
               "id": "G267",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g267.json",
               "unlock_after": "G266",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g267-r2.json"
+                }
+              ]
             },
             {
               "id": "G268",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g268.json",
               "unlock_after": "G267",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g268-r2.json"
+                }
+              ]
             },
             {
               "id": "G269",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g269.json",
               "unlock_after": "G268",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g269-r1.json"
+                }
+              ]
             },
             {
               "id": "G270",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g270.json",
               "unlock_after": "G269",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g270-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -3670,12 +4854,16 @@
           "levels": [
             {
               "id": "G271",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-06/g271.json",
               "unlock_after": "G270",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g271-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/s7_3_history/region-06/g271-r2.json"
@@ -3684,36 +4872,58 @@
             },
             {
               "id": "G272",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g272.json",
               "unlock_after": "G271",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g272-r1.json"
+                }
+              ]
             },
             {
               "id": "G273",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g273.json",
               "unlock_after": "G272",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g273-r1.json"
+                }
+              ]
             },
             {
               "id": "G274",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g274.json",
               "unlock_after": "G273",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g274-r2.json"
+                }
+              ]
             },
             {
               "id": "G275",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-06/g275.json",
               "unlock_after": "G274",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g275-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/s7_3_history/region-06/g275-r2.json"
@@ -3722,43 +4932,73 @@
             },
             {
               "id": "G276",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g276.json",
               "unlock_after": "G275",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g276-r2.json"
+                }
+              ]
             },
             {
               "id": "G277",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g277.json",
               "unlock_after": "G276",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g277-r2.json"
+                }
+              ]
             },
             {
               "id": "G278",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g278.json",
               "unlock_after": "G277",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g278-r1.json"
+                }
+              ]
             },
             {
               "id": "G279",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g279.json",
               "unlock_after": "G278",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g279-r1.json"
+                }
+              ]
             },
             {
               "id": "G280",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g280.json",
               "unlock_after": "G279",
               "difficulty": "elite",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g280-r2.json"
+                }
+              ]
             }
           ]
         },
@@ -3783,27 +5023,45 @@
             },
             {
               "id": "G282",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g282.json",
               "unlock_after": "G281",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g282-r2.json"
+                }
+              ]
             },
             {
               "id": "G283",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g283.json",
               "unlock_after": "G282",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g283-r2.json"
+                }
+              ]
             },
             {
               "id": "G284",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g284.json",
               "unlock_after": "G283",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g284-r1.json"
+                }
+              ]
             },
             {
               "id": "G285",
@@ -3821,36 +5079,58 @@
             },
             {
               "id": "G286",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g286.json",
               "unlock_after": "G285",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g286-r2.json"
+                }
+              ]
             },
             {
               "id": "G287",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g287.json",
               "unlock_after": "G286",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g287-r1.json"
+                }
+              ]
             },
             {
               "id": "G288",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g288.json",
               "unlock_after": "G287",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g288-r2.json"
+                }
+              ]
             },
             {
               "id": "G289",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-06/g289.json",
               "unlock_after": "G288",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g289-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/s7_3_history/region-06/g289-r2.json"
@@ -3859,11 +5139,17 @@
             },
             {
               "id": "G290",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g290.json",
               "unlock_after": "G289",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g290-r1.json"
+                }
+              ]
             }
           ]
         },
@@ -3874,52 +5160,86 @@
           "levels": [
             {
               "id": "G291",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g291.json",
               "unlock_after": "G290",
               "difficulty": "easy",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g291-r1.json"
+                }
+              ]
             },
             {
               "id": "G292",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g292.json",
               "unlock_after": "G291",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g292-r2.json"
+                }
+              ]
             },
             {
               "id": "G293",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g293.json",
               "unlock_after": "G292",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g293-r2.json"
+                }
+              ]
             },
             {
               "id": "G294",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g294.json",
               "unlock_after": "G293",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g294-r2.json"
+                }
+              ]
             },
             {
               "id": "G295",
-              "revision": 1,
+              "revision": 2,
               "path": "res://data/campaign_s7/s7_3/region-06/g295.json",
               "unlock_after": "G294",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g295-r1.json"
+                }
+              ]
             },
             {
               "id": "G296",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g296.json",
               "unlock_after": "G295",
               "difficulty": "easy",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g296-r2.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign_s7/s7_3_history/region-06/g296-r1.json"
@@ -3928,36 +5248,58 @@
             },
             {
               "id": "G297",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g297.json",
               "unlock_after": "G296",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g297-r2.json"
+                }
+              ]
             },
             {
               "id": "G298",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g298.json",
               "unlock_after": "G297",
               "difficulty": "advanced",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g298-r2.json"
+                }
+              ]
             },
             {
               "id": "G299",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g299.json",
               "unlock_after": "G298",
               "difficulty": "standard",
-              "test_status": "待验"
+              "test_status": "待验",
+              "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g299-r2.json"
+                }
+              ]
             },
             {
               "id": "G300",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-06/g300.json",
               "unlock_after": "G299",
               "difficulty": "boss",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/ranged-20261218/g300-r2.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign_s7/s7_3_history/region-06/g300-r1.json"

@@ -105,16 +105,17 @@ func campaign_throws() -> void:
 	var front=guard(m,"bigmouth",8)
 	var back=guard(m,"healer",11)
 	check(m.start_wave(),"start G032 with the front guard entering range first")
-	var aimed_at_back=false
+	var first_aim=-1
 	var hit_targets=[]
 	for i in range(155):
 		m.tick()
 		for thrower in m.state.battle.enemies:
-			if thrower.actor==Balance.SHELL_THROWER and thrower.pose=="windup" and thrower.throw_target==back.id:
-				aimed_at_back=true
+			if first_aim<0 and thrower.actor==Balance.SHELL_THROWER and thrower.pose=="windup":
+				first_aim=thrower.throw_target
 		for event in m.events:
 			if event.kind=="s5_throw_hit":hit_targets.append(event.to)
-	check(aimed_at_back and not hit_targets.is_empty() and hit_targets[0]==back.id,"reserve the first shot for a later reachable backline (front %d, rear %d, hit %s)" % [front.id,back.id,str(hit_targets)])
+	check(first_aim==front.id and not hit_targets.is_empty() and hit_targets[0]==front.id,
+		"front enters range first: shoot without waiting for the later backline (front %d, rear %d, hit %s)" % [front.id,back.id,str(hit_targets)])
 
 	m=fresh("G032",true)
 	m.state.battle.wave=1
@@ -239,9 +240,12 @@ func run() -> void:
 	for tick in range(80):
 		var heals=[];m.combat.snails(heals);m.combat.settle_heals(heals);b.tick+=1
 	check(ally.hp==before+10,"snail exact four-second repeat")
-	# Burrow warning is interruptible by blocking; emergence is targetable.
+	# No new dive at an arbitrary fraction. A pre-update save already
+	# playing that old warning can still finish the original burrow.
 	var mole=unit(m,"burrow_mole",m.path_length(0)*.35)
-	check(m.combat.move_mole(mole) and mole.burrow_state=="warning","mole warning")
+	check(not m.combat.move_mole(mole) and mole.burrow_state=="ground","no fixed trigger without a blocker")
+	mole.burrow_state="warning"
+	mole.stage_ticks=20
 	for tick in range(20):m.combat.move_mole(mole)
 	check(not m.targetable(mole) and mole.burrow_state=="underground","underground untargetable")
 	var underground=0

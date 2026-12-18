@@ -1,0 +1,683 @@
+{
+  "id": "G215",
+  "name": "215 · 冬储小站 · 交货",
+  "map": "M03",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "harvest",
+  "region_id": "region-05",
+  "chapter": 22,
+  "chapter_id": "chapter-22",
+  "chapter_name": "冬储小站",
+  "map_template": "g092",
+  "difficulty": "advanced",
+  "strategy_hint": "预留一块田交货，其他作物用来补粮。",
+  "initial_food": 10,
+  "team_cap": 8,
+  "granary_hp": 10,
+  "hp_multiplier": 1.19,
+  "unlock_after": "G214",
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "enabled_terrain": [
+    "fertile",
+    "highground",
+    "wetland"
+  ],
+  "route_pool": [
+    "G215_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        7,
+        0
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        9,
+        6
+      ]
+    ],
+    "fertile_plot": 2,
+    "highground_pad": 4,
+    "id": "G215_map",
+    "name": "冬储小站 · 交货",
+    "pad_cells": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        10,
+        3
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              13,
+              6
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              13,
+              6
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              13,
+              6
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              13,
+              6
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        9,
+        4
+      ]
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "侦察前队",
+      "formation": "patrol",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 39
+        }
+      ],
+      "resolved_threat": 9.8
+    },
+    {
+      "wave": 2,
+      "name": "分队掩护",
+      "formation": "support",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "clover_medic",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "clover_medic",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 2,
+          "at_tick": 39
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 78
+        },
+        {
+          "enemy": "clover_medic",
+          "lane": 1,
+          "at_tick": 78
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 2,
+          "at_tick": 78
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 78
+        }
+      ],
+      "resolved_threat": 23.1
+    },
+    {
+      "wave": 3,
+      "name": "错时分路",
+      "formation": "offset",
+      "spawns": [
+        {
+          "enemy": "frost_moth",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 9
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 3,
+          "at_tick": 18
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 27
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 48
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 3,
+          "at_tick": 57
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 66
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 1,
+          "at_tick": 78
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 87
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 3,
+          "at_tick": 96
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 105
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 1,
+          "at_tick": 117
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 126
+        }
+      ],
+      "resolved_threat": 24.2
+    },
+    {
+      "wave": 4,
+      "name": "分队掩护",
+      "formation": "support",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "clover_medic",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 39
+        },
+        {
+          "enemy": "clover_medic",
+          "lane": 3,
+          "at_tick": 39
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 78
+        },
+        {
+          "enemy": "clover_medic",
+          "lane": 3,
+          "at_tick": 78
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 78
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 78
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 117
+        },
+        {
+          "enemy": "clover_medic",
+          "lane": 3,
+          "at_tick": 117
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 117
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 117
+        }
+      ],
+      "resolved_threat": 30.8
+    },
+    {
+      "wave": 5,
+      "name": "换路压线",
+      "formation": "concentrated",
+      "spawns": [
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 3,
+          "at_tick": 29
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 45
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 1,
+          "at_tick": 57
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 68
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 78
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 78
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 94
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 2,
+          "at_tick": 112
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 117
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 117
+        },
+        {
+          "enemy": "roller",
+          "lane": 3,
+          "at_tick": 146
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 156
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 162
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 185
+        }
+      ],
+      "resolved_threat": 31.8
+    }
+  ],
+  "mechanics": {
+    "version": 1,
+    "briefing": "预留一块田交货，其他作物用来补粮。",
+    "rules": [],
+    "orders": {
+      "leafy": 2,
+      "daikon": 1
+    }
+  },
+  "economy": {
+    "first": 6050,
+    "replay": 1350,
+    "chapter_end": 0
+  },
+  "note": "预留一块田交货，其他作物用来补粮。",
+  "allow_gate_switch": false,
+  "elite_offer": false,
+  "seedling_objective": true,
+  "formation_revision": 1,
+  "threat_budget": [
+    9.8,
+    23.1,
+    24.2,
+    30.8,
+    31.8
+  ]
+}

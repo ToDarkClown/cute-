@@ -369,7 +369,7 @@ func setup(controller: Node, parent_view: Control) -> void:
 		paint.material = mask
 		owner_view.add_arcade_toolbar(self, canvas_size.x - 24, 12)
 	else:
-		# 新摇杆机台外壳本身自带完整透明圆角与阴影，不再叠加程序裁切或程序外框。
+		# 摇杆机台保留透明外轮廓；立体回边由缓存背景绘制，不参与交互。
 		backdrop.position = Vector2.ZERO
 		backdrop.size = canvas_size
 		paint.position = Vector2.ZERO
@@ -737,7 +737,7 @@ func setup_reels() -> void:
 	wager.position = ReelCabinet.WAGER.position
 	wager.size = ReelCabinet.WAGER.size
 	wager.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	wager.tooltip_text = "左键加押 · 右键减押 · 支持长按"
+	wager.tooltip_text = "左键 +%d · 右键 -%d · 长按连续调节 · 封顶 %s" % [Rules.schedule.reels.stake_step, Rules.schedule.reels.stake_step, app.model.Economy.format(int(Rules.schedule.reels.stake_max))]
 	wager.gui_input.connect(bet_input.bind(0))
 	wager.mouse_exited.connect(stop_repeat)
 	add_child(wager)
@@ -953,6 +953,7 @@ func begin_fruit_round(a: Dictionary) -> void:
 
 func finish_motion() -> void:
 	var a := fruit_round() if fruit else activity()
+	var reveal_reel_payout := not fruit and motion == "spin" and preview_grid.is_empty()
 	motion = ""
 	var reduced_motion: bool = app.model.state.settings.reduced_motion
 	if fruit:
@@ -985,6 +986,9 @@ func finish_motion() -> void:
 	else:
 		var lines := Rules.winning_lines(a.grid)
 		displayed_payout = int(a.paid)
+		# The wallet has already settled. Reveal its gross credit only once, on the last stop.
+		if reveal_reel_payout and displayed_payout > 0:
+			app.resource_badge(currency(), displayed_payout, false, Rect2(), true)
 		if not reduced_motion:
 			if lines.is_empty():
 				cue("miss")

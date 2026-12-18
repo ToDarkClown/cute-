@@ -4,7 +4,7 @@
   "map": "M01",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -172,9 +172,10 @@
           "at_tick": 117
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 156
+          "at_tick": 156,
+          "throw_damage": 10
         },
         {
           "enemy": "clover_medic",
@@ -187,7 +188,7 @@
           "at_tick": 234
         }
       ],
-      "resolved_threat": 12.8
+      "resolved_threat": 13.9
     },
     {
       "wave": 3,
@@ -278,9 +279,10 @@
           "at_tick": 117
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 156
+          "at_tick": 156,
+          "throw_damage": 10
         },
         {
           "enemy": "clover_medic",
@@ -313,7 +315,7 @@
           "at_tick": 390
         }
       ],
-      "resolved_threat": 20.5
+      "resolved_threat": 21.6
     }
   ],
   "mechanics": {
@@ -333,8 +335,9 @@
   "formation_revision": 1,
   "threat_budget": [
     6.2,
-    12.8,
+    13.9,
     19.6,
-    20.5
-  ]
+    21.6
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

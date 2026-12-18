@@ -111,6 +111,9 @@ func _init(library: RefCounted = null) -> void:
 		config[section].merge(disguises[section])
 	var thrower: Dictionary=Shop.Balance.shell_thrower()
 	config.frames.merge(thrower.frames)
+	var chestnut: Dictionary=Shop.Balance.chestnut()
+	config.frames.merge(chestnut.frames)
+	config.items[chestnut.item.id]={"portrait_actor":chestnut.enemy.id}
 	config.items[thrower.item.id]={"portrait_actor":thrower.enemy.id}
 	var battle_support: Dictionary=Shop.Balance.support()
 	config.frames.merge(battle_support.get("frames", {}))
@@ -181,6 +184,8 @@ func item_texture(id: String) -> Texture2D:
 	var spec = config.items.get(id, {})
 	if spec.has("portrait_actor"):
 		var actor = spec.portrait_actor
+		if actor == Shop.Balance.CHESTNUT and not Shop.Balance.chestnut_art_ready():
+			return null
 		var context := portrait_context(spec)
 		return frames(actor, context, {"skin":id}).get_frame_texture("idle", 0)
 	return texture(spec.get("texture", ""))

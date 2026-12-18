@@ -551,6 +551,16 @@ func valid_serial(value: Variant) -> bool:
 		if not number(e.get("armor_bonus",0),0,2,true):return reject("来客护甲无效")
 		if not number(e.get("hp"),0,e.get("max_hp",0)) or not number(e.get("distance"),0,model.path_length(e.lane)+4) or not e.get("cart_contact") is bool:return reject("来客状态无效")
 		if not e.get("burrow_state") in ["ground","warning","underground","emerging"] or not number(e.get("control_until"),0,1e12,true) or not number(e.get("push_distance"),0,80):return reject("来客控制无效")
+		# New tunnels carry only their finite route exit and, during the
+		# warning, the original blocker id. Legacy saves need neither.
+		if e.has("mole_exit") or e.has("mole_guard"):
+			if e.actor != "burrow_mole" or e.get("burrow_done") != true \
+					or not number(e.get("mole_exit"),e.distance,model.path_length(e.lane)) \
+					or not number(e.get("stage_ticks"),0,20,true) \
+					or (e.burrow_state == "warning" and not number(e.get("mole_guard"),1,b.next_id-1,true)) \
+					or (e.burrow_state == "underground" and e.has("mole_guard")) \
+					or not e.burrow_state in ["warning","underground"]:
+				return reject("Invalid mole tunnel")
 	for e in b.guardians+b.enemies:
 		if not number(e.get("id"),1,b.next_id-1,true) or e.id in entity_ids or not number(e.get("cooldown"),0,1000,true) or not number(e.get("target"),-1,b.next_id-1,true):return reject("实体ID或时钟无效")
 		entity_ids.append(e.id)

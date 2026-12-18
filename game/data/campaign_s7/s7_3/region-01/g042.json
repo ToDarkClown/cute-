@@ -190,7 +190,7 @@
   "teach": [],
   "team_cap": 6,
   "unlock_after": "G041",
-  "content_revision": 3,
+  "content_revision": 4,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -527,8 +527,9 @@
         },
         {
           "at_tick": 259,
-          "enemy": "slime",
-          "lane": 2
+          "enemy": "shell_thrower",
+          "lane": 2,
+          "throw_damage": 9
         },
         {
           "at_tick": 292,
@@ -542,7 +543,7 @@
         }
       ],
       "wave": 5,
-      "resolved_threat": 24.9,
+      "resolved_threat": 26.0,
       "formation": "concentrated"
     }
   ],
@@ -557,6 +558,7 @@
     16.2,
     11.8,
     21.1,
-    24.9
-  ]
+    26.0
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

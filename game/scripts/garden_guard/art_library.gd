@@ -142,6 +142,7 @@ func life_paths(actor: String) -> Array:
 	return paths
 
 func actor_path(actor: String) -> String:
+	if actor==Balance.CHESTNUT:return Balance.chestnut().frames[actor+"/default/battle"]
 	var path: String = config.actors.get(actor, "")
 	if path.is_empty() and actor in Balance.SUPPORT_ENEMIES:
 		return Balance.support().frames[actor + "/default/battle"]
@@ -151,6 +152,8 @@ func battle_paths(actor: String) -> Array:
 	var spec: Dictionary = config.get("battle_sheets", {}).get(actor, {})
 	return [actor_path(actor), config.textures.get(spec.get("sheet", ""), "")]
 func portrait(actor: String) -> Texture2D:
+	if actor == Balance.CHESTNUT and not Balance.chestnut_art_ready():
+		return null
 	if actor in ["deepseek","claude"]:return texture("s5_portrait_"+actor)
 	if actor in ["mushroom","bell"]: return texture("s3_"+actor+"_portrait")
 	if actor in ["sprout_slime","herb_snail","burrow_mole"]:return texture("s4_"+actor+"_portrait")

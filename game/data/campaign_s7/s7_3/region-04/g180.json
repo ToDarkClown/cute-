@@ -4,7 +4,7 @@
   "map": "M03",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -314,9 +314,10 @@
           "at_tick": 28
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 28
+          "at_tick": 28,
+          "throw_damage": 10
         },
         {
           "enemy": "roller",
@@ -339,7 +340,7 @@
           "at_tick": 56
         }
       ],
-      "resolved_threat": 17.7
+      "resolved_threat": 18.8
     },
     {
       "wave": 3,
@@ -387,9 +388,10 @@
           "at_tick": 66
         },
         {
-          "enemy": "armadillo",
+          "enemy": "shell_thrower",
           "lane": 2,
-          "at_tick": 78
+          "at_tick": 78,
+          "throw_damage": 10
         },
         {
           "enemy": "burrow_mole",
@@ -417,7 +419,7 @@
           "at_tick": 126
         }
       ],
-      "resolved_threat": 24.0
+      "resolved_threat": 24.5
     },
     {
       "wave": 4,
@@ -460,9 +462,10 @@
           "at_tick": 28
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 2,
-          "at_tick": 28
+          "at_tick": 28,
+          "throw_damage": 10
         },
         {
           "enemy": "roller",
@@ -506,7 +509,7 @@
           "at_tick": 84
         }
       ],
-      "resolved_threat": 24.56
+      "resolved_threat": 25.66
     },
     {
       "wave": 5,
@@ -554,9 +557,10 @@
           "at_tick": 61
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 1,
-          "at_tick": 69
+          "at_tick": 69,
+          "throw_damage": 10
         },
         {
           "enemy": "slime",
@@ -615,7 +619,7 @@
           "at_tick": 176
         }
       ],
-      "resolved_threat": 37.26
+      "resolved_threat": 38.36
     }
   ],
   "mechanics": {
@@ -635,9 +639,10 @@
   "formation_revision": 1,
   "threat_budget": [
     9.8,
-    17.7,
-    24.0,
-    24.56,
-    37.26
-  ]
+    18.8,
+    24.5,
+    25.66,
+    38.36
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

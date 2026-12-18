@@ -35,14 +35,24 @@ func mouse(point: Vector2, button: MouseButton, down: bool) -> void:
 	app.companion_window.push_input(event, true)
 
 func click(point: Vector2, button: MouseButton = MOUSE_BUTTON_LEFT) -> void:
-	for down in [true, false]:
-		mouse(point, button, down)
+	var motion := InputEventMouseMotion.new()
+	motion.position = point + app.companion_root.position
+	if app.model.state.camp.activity.get("kind") == Slots.FRUIT:
+		motion.position.y += View.FRUIT_HEADER
+	app.companion_window.push_input(motion, true)
+	await process_frame
+	mouse(point, button, true)
+	await process_frame
+	mouse(point, button, false)
 	await frames()
 
 func press(keycode: Key) -> void:
 	var event := InputEventKey.new()
 	event.keycode = keycode
 	event.pressed = true
+	app.companion_window.push_input(event)
+	await process_frame
+	event.pressed = false
 	app.companion_window.push_input(event)
 	await frames()
 
@@ -119,6 +129,11 @@ func check_rules() -> void:
 	check(Slots.reel_distribution() == [7302, 8472, 3036, 648, 150, 48, 24, 0, 3], "all 19683 boards match the payline distribution")
 	check(Slots.reel_payout(100, 1) == 50 and Slots.reel_payout(500, 2) == 1250
 		and Slots.reel_payout(1000, 8) == 100000, "fractional multipliers use exact permanent coin amounts")
+	check(Slots.valid_stake(99900) and not Slots.valid_stake(100000) and not Slots.valid_stake(201)
+		and not Slots.valid_stake(200, false, Slots.FRUIT), "only reels accept the extended 100-coin grid")
+	check(Slots.next_stake(100, -1, false) == 100 and Slots.next_stake(99800, 1, false) == 99900
+		and Slots.next_stake(99900, 1, false) == 99900 and Slots.reel_payout(99900, 8) == 9990000,
+		"the 99,900 cap applies to the stake, not to the payout")
 	var all_bets := [100, 500, 1000, 100, 500, 1000, 100, 500]
 	var sample := Slots.new_game(Slots.FRUIT, 1)
 	sample.staked = all_bets
@@ -176,6 +191,25 @@ func check_rules() -> void:
 	high_bet.rng = seed_for_lamp(8)
 	check(m.camp_goals.play_cabinet_round(high_bet.id, 0) and Slots.valid(high_bet) and high_bet.paid == 29700
 		and m.state.profile.coins == 44600, "a 9900 coin bet settles through the normal wallet transaction")
+	var reel_model := Model.new()
+	reel_model.start_mission()
+	reel_model.state.mode = "pet"
+	check(reel_model.camp_goals.start_activity(Slots.REELS), "max-stake test starts through the reel model")
+	var capped: Dictionary = reel_model.state.camp.activity
+	capped.stake = 99900
+	capped.rng = seed_for_lines(1)
+	reel_model.state.profile.coins = 99899
+	check(not reel_model.camp_goals.play_cabinet_round(capped.id, 0) and capped.round_revision == 0 and reel_model.state.profile.coins == 99899,
+		"99,900 wager rejects an insufficient wallet without a transaction")
+	reel_model.state.profile.coins = 100000
+	check(reel_model.camp_goals.play_cabinet_round(capped.id, 0) and capped.paid == 49950 and reel_model.state.profile.coins == 50050,
+		"99,900 wager settles exactly 49,950 gross on one matching line")
+	var max_store := Store.new()
+	max_store.folder = "user://slot_test_reel_99900"
+	check(max_store.save(reel_model.state), "max reel stake and posted credit save through the normal validator: " + max_store.error)
+	var max_load: Variant = max_store.load_state()
+	check(max_load != null and max_load.camp.activity.stake == 99900 and max_load.camp.activity.round_stake == 99900 and max_load.profile.coins == 50050,
+		"reloading a high wager keeps the exact wallet and never credits a second time")
 	var bank := Sounds.new()
 	for cue in Sounds.CUES:
 		var stream := bank.clip(cue)
@@ -243,15 +277,17 @@ func check_view() -> void:
 	if reel.is_empty():
 		return
 	var reel_view: Control = app.desktop_view.get_child(0)
+	await snapshot("s5_slots_reels_idle", app.companion_window)
 	check(reel_view.find_children("*", "Button", true, false).all(
 		func(button): return not (button.text.begins_with("暂停") or button.text.begins_with("继续"))),
 		"reel cabinet omits pause and resume controls")
 	reel.rng = seed_for_lines(3)
 	await click(Vector2(207, 514))
-	check(reel.stake == 500, "left click increases the reel wager")
+	check(reel.stake == 200, "left click increases the reel wager by 100")
 	await click(Vector2(207, 514), MOUSE_BUTTON_RIGHT)
 	check(reel.stake == 100, "right click reduces the reel wager")
-	await click(Vector2(207, 514))
+	for i in range(4):
+		await click(Vector2(207, 514))
 	await click(Vector2(602, 347))
 	check(reel.spun and reel_view.motion == "spin", "pulling the lever starts reels through pointer input")
 	var reel_time: float = reel_view.elapsed
@@ -283,6 +319,9 @@ func check_view() -> void:
 	reel_view.elapsed = reel_view.duration
 	await frames()
 	check(reel_view.motion.is_empty() and app.model.state.profile.coins == after_spin and reel.paid == 2500, "three lines pay five times the wager once")
+	var credit_badge := app.resource_badges.find_child("Value", true, false) as Label
+	check(credit_badge != null and credit_badge.text == "获得金币 +2,500" and app.resource_badges.get_child_count() == 1,
+		"real three-line win shows one gross credit, not the net profit")
 	var effect: Control = reel_view.reel_win
 	reel_view.set_process(false)
 	check(effect.active and reel_view.get_node_or_null("SlotResultLight") == null,
@@ -317,6 +356,8 @@ func check_view() -> void:
 	await press(KEY_ENTER)
 	check(Slots.winning_lines(reel.grid).size() == 2 and not effect.active and reel_view.reel_lines.size() == 2,
 		"reduced motion shows the static result and the settled balance")
+	credit_badge = app.resource_badges.find_child("Value", true, false) as Label
+	check(credit_badge != null and credit_badge.text == "获得金币 +1,250", "reduced-motion result reveals the same gross prize")
 	after_spin = app.model.state.profile.coins
 	app.model.state.settings.reduced_motion = false
 	reel.rng = seed_for_lines(8)
@@ -341,7 +382,31 @@ func check_view() -> void:
 		await snapshot("s5_slots_reels_odds", app.companion_menu)
 		app.close_modal()
 		await frames()
-	after_spin = full_board_wallet
+	# The common reward float is the wallet credit, even when the player lost coins overall.
+	for _step in range(4):
+		await click(Vector2(207, 514), MOUSE_BUTTON_RIGHT)
+	app.model.state.settings.reduced_motion = true
+	reel.rng = seed_for_lines(1)
+	await press(KEY_ENTER)
+	credit_badge = app.resource_badges.find_child("Value", true, false) as Label
+	check(reel.paid == 50 and app.model.state.profile.coins == full_board_wallet - 50 and credit_badge != null
+		and credit_badge.text == "获得金币 +50", "a gross return below stake is shown as +50, not -50")
+	if native:
+		await create_timer(.22).timeout
+		app.show_resource_changes()
+		check(credit_badge.is_visible_in_tree() and credit_badge.get_parent().modulate.a > .75
+			and app.companion_root.get_global_rect().encloses(credit_badge.get_global_rect()),
+			"gross credit remains visibly inside the real cabinet after the wallet observer refresh")
+		await snapshot("s5_slots_reels_credit50", app.companion_window)
+	var entry_count: int = app.model.state.camp.activity.round_revision
+	reel.rng = seed_for_lines(0)
+	await press(KEY_ENTER)
+	check(reel.paid == 0 and reel.round_revision == entry_count + 1 and app.model.state.profile.coins == full_board_wallet - 150,
+		"no-win spin only debits its 100 stake")
+	credit_badge = app.resource_badges.find_child("Value", true, false) as Label
+	check(credit_badge == null or not credit_badge.text.contains("+"), "misses do not show a gain")
+	app.model.state.settings.reduced_motion = false
+	after_spin = app.model.state.profile.coins
 	await check_reel_effects(reel_view)
 	await click(Vector2(708, 48))
 	check(app.model.state.camp.activity.is_empty(), "return closes reel cabinet")

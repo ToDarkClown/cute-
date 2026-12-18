@@ -91,14 +91,15 @@ func snap(name: String) -> void:
 	var grid: Control = app.modal.find_child("CampaignGrid", true, false)
 	if grid != null:
 		check(app.content_scroll.get_global_rect().grow(1).encloses(grid.get_global_rect()), name + " two complete map rows")
-		check(grid.get_child_count() == 10, name + " 10 levels")
+		var cards := grid.find_children("CampaignLevel_*", "Button", true, false)
+		check(grid.get_child_count() == 2 and cards.size() == 10, name + " two five-level blocks")
 		check("地图编辑器" not in text_of(app.modal_actions), name + " 无玩家编辑入口")
 		var advanced := get_button("CampaignAdvanced")
 		check(advanced != null and "重打当前关" in advanced.tooltip_text and "补给" in advanced.tooltip_text, name + " 高级出征解释重开条件")
 		var text := text_of(app.content_body)
 		for internal in ["G00", "G01", "G04", "G05", "G1", "G2", "G300", "S7-", "规划", "样板", "成长旅程"]:
 			check(internal not in text, name + " no " + internal)
-		for card in grid.get_children():
+		for card in cards:
 			check(card.get_global_rect().size.x > 195 and card.get_global_rect().size.y > 152, name + " thumbnail readable")
 			check(card.get_global_rect().grow(1).encloses(card.get_child(1).get_global_rect()), name + " thumbnail visible")
 			var thumb = card.get_child(1)
@@ -197,7 +198,10 @@ func navigation() -> void:
 	await hit("CampaignGoal_G003")
 	check(app.resource_badges.get_child_count() == 0, "old float does not cover detail")
 	var detail := text_of(app.content_body)
-	check("萝卜急救" in detail and "叶菜" in detail, "A01 skill + crop")
+	check("萝卜汤" in detail and "长颈" in detail, "A01 skill + longneck")
+	await hit("CampaignGuard_longneck")
+	check(app.content_body.name == "GuardPreviewPage", "A02 pre-G003 longneck preview")
+	await back("CampaignGuard_longneck")
 	await snap("02-multi")
 	await back("CampaignGoal_G003")
 	check(snapshot() == before, "A02 multi preview no writes")
@@ -210,14 +214,11 @@ func navigation() -> void:
 	check(app.campaign_view.chapter == 1 and goals() == ["G005", "G006", "G007"], "A02 page independent")
 	await hit("CampaignLevel_G011", true)
 	check(app.campaign_view.chapter == 1 and snapshot() == before, "B03 locked card no transition")
-	await snap("03-chapter-two")
-	var actor := str(app.model.campaign.progression.recruit_after.find_key("G005"))
+	await snap("03-second-group")
 	await hit("CampaignGoal_G005")
-	await hit("CampaignGuard_" + actor)
-	check(app.content_body.name == "GuardPreviewPage", "A02 guard preview")
-	await back("CampaignGuard_" + actor)
+	check("盛夏溪谷" in text_of(app.content_body), "A02 summer preview after G005")
 	await back("CampaignGoal_G005")
-	check(app.campaign_view.chapter == 1 and before == snapshot(), "A02 guard restores origin")
+	check(app.campaign_view.chapter == 1 and before == snapshot(), "A02 preview restores origin")
 	await hit("CampaignGoal_G006")
 	check("第三块" in text_of(app.content_body) and "硬皮" in text_of(app.content_body), "A01 plot + talent")
 	await snap("04-plot-talent")
@@ -237,7 +238,7 @@ func navigation() -> void:
 	before = await progress(9, 0)
 	await hit("CampaignGoal_G010")
 	var text := text_of(app.content_body)
-	check("滴灌" in text and "天赋" in text and "章末" in text, "A01 chapter + garden + talent")
+	check("滴灌" in text and "天赋" in text and "里程碑" in text, "A01 milestone + garden + talent")
 	check(get_button("CampaignGarden") != null, "A02 safe garden link")
 	await snap("06-first-finale")
 	await hit("CampaignViewChapter")
@@ -248,6 +249,7 @@ func navigation() -> void:
 	await back("CampaignGoal_G010")
 	check(before == snapshot(), "B02 uncommitted chapter preview read-only")
 	before = await progress(10, 0)
+	# G010 is the milestone on the first complete ten-card sheet.
 	await hit("CampaignChapterEnd")
 	text = text_of(app.content_body)
 	check("550" in text and "2,000" not in text and "3,600" not in text, "B02 replay not first-clear")
@@ -255,14 +257,14 @@ func navigation() -> void:
 	check(before == snapshot(), "preview replay read only")
 
 func regions() -> void:
-	var before := await progress(49, 4)
-	await hit("CampaignGoal_G050")
+	var before := await progress(4, 0)
+	await hit("CampaignGoal_G005")
 	await hit("CampaignViewRegion")
-	check("盛夏溪谷" in text_of(app.content_body) and "第 50 关" in text_of(app.content_body), "B03 cross region gate")
+	check("盛夏溪谷" in text_of(app.content_body) and "第 5 关" in text_of(app.content_body), "B03 cross region gate")
 	await back("CampaignViewRegion")
-	await back("CampaignGoal_G050")
+	await back("CampaignGoal_G005")
 	await hit("CampaignRegion")
-	var rows: Array = app.model.campaign.chapter_rows
+	var rows: Array = app.model.campaign.journey_pages
 	var seen := {}
 	for row in rows:
 		if row.region in seen:
@@ -281,10 +283,10 @@ func regions() -> void:
 		await snap("08-" + row.region)
 	check(seen.size() == 6, "B03 all regions")
 	await back("CampaignRegion")
-	check(before == snapshot() and app.campaign_view.chapter == 4, "B03 returns exact chapter")
+	check(before == snapshot() and app.campaign_view.page_index == 0, "B03 returns exact visit page")
 	await hit("CampaignRegion")
 	await hit("CampaignRegion_region-06")
-	await hit("CampaignRegionChapter_chapter-30")
+	await hit("CampaignRegionChapter_visit-G296")
 	check(app.campaign_view.chapter == 29, "B03 preview chapter navigation")
 	await hit("CampaignLevel_G300", true)
 	check(before == snapshot() and app.campaign_view.chapter == 29, "B03 remote preview no entry")

@@ -4,7 +4,7 @@
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -174,9 +174,10 @@
           "at_tick": 195
         },
         {
-          "enemy": "armadillo",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 234
+          "at_tick": 234,
+          "throw_damage": 10
         },
         {
           "enemy": "burrow_mole",
@@ -189,7 +190,7 @@
           "at_tick": 312
         }
       ],
-      "resolved_threat": 14.6
+      "resolved_threat": 15.1
     },
     {
       "wave": 3,
@@ -222,9 +223,10 @@
           "at_tick": 156
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 195
+          "at_tick": 195,
+          "throw_damage": 10
         },
         {
           "enemy": "clover_medic",
@@ -252,7 +254,7 @@
           "at_tick": 390
         }
       ],
-      "resolved_threat": 21.4
+      "resolved_threat": 22.5
     },
     {
       "wave": 4,
@@ -290,9 +292,10 @@
           "at_tick": 117
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 156
+          "at_tick": 156,
+          "throw_damage": 10
         },
         {
           "enemy": "burrow_mole",
@@ -335,7 +338,7 @@
           "at_tick": 468
         }
       ],
-      "resolved_threat": 25.2
+      "resolved_threat": 26.3
     }
   ],
   "mechanics": {
@@ -357,8 +360,9 @@
   "formation_revision": 1,
   "threat_budget": [
     6.2,
-    14.6,
-    21.4,
-    25.2
-  ]
+    15.1,
+    22.5,
+    26.3
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

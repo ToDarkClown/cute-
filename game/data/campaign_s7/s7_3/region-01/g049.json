@@ -3,7 +3,7 @@
   "balance_revision": "S5-2",
   "chapter": 5,
   "chapter_name": "三路来客",
-  "content_revision": 4,
+  "content_revision": 5,
   "elite_offer": true,
   "enabled_terrain": [
     "highground",
@@ -562,8 +562,9 @@
         },
         {
           "at_tick": 134,
-          "enemy": "slime",
-          "lane": 2
+          "enemy": "shell_thrower",
+          "lane": 2,
+          "throw_damage": 9
         },
         {
           "at_tick": 150,
@@ -612,7 +613,7 @@
         }
       ],
       "wave": 5,
-      "resolved_threat": 26.0,
+      "resolved_threat": 27.1,
       "formation": "concentrated"
     }
   ],
@@ -627,6 +628,7 @@
     18.9,
     11.8,
     26.5,
-    26.0
-  ]
+    27.1
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

@@ -192,7 +192,7 @@
   "teach": [],
   "team_cap": 5,
   "unlock_after": "G030",
-  "content_revision": 3,
+  "content_revision": 4,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -277,8 +277,9 @@
         },
         {
           "at_tick": 66,
-          "enemy": "slime",
-          "lane": 1
+          "enemy": "shell_thrower",
+          "lane": 1,
+          "throw_damage": 8
         },
         {
           "at_tick": 92,
@@ -292,7 +293,7 @@
         }
       ],
       "wave": 2,
-      "resolved_threat": 10.6,
+      "resolved_threat": 11.7,
       "formation": "offset"
     },
     {
@@ -424,8 +425,9 @@
         },
         {
           "at_tick": 130,
-          "enemy": "slime",
-          "lane": 1
+          "enemy": "shell_thrower",
+          "lane": 1,
+          "throw_damage": 8
         },
         {
           "at_tick": 150,
@@ -459,7 +461,7 @@
         }
       ],
       "wave": 5,
-      "resolved_threat": 20.9,
+      "resolved_threat": 22.0,
       "formation": "concentrated"
     }
   ],
@@ -471,9 +473,10 @@
   "chapter_id": "chapter-04",
   "threat_budget": [
     11.0,
-    10.6,
+    11.7,
     7.2,
     15.7,
-    20.9
-  ]
+    22.0
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

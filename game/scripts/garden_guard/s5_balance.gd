@@ -101,6 +101,54 @@ static func install_support_enemies(level: Dictionary) -> void:
 			spawn.enemy=replacement
 			used[key]=true
 
+const CHESTNUT := "chestnut_slinger"
+static var chestnut_data: Dictionary = {}
+static var chestnut_art_confirmed := false
+
+static func chestnut() -> Dictionary:
+	if chestnut_data.is_empty():
+		chestnut_data=canonical(JSON.parse_string(FileAccess.get_file_as_string("res://data/s7_chestnut_slinger.json")))
+	return chestnut_data
+
+## An incomplete resource sync must not publish a broken shop/guide entry.
+## Remember success only; a subsequent import can make the entry available.
+static func chestnut_art_ready() -> bool:
+	if chestnut_art_confirmed:
+		return true
+	var pack := chestnut()
+	var frame_paths: Dictionary = pack.get("frames",{})
+	var skin: String = pack.get("item",{}).get("id","")
+	if skin.is_empty():
+		return false
+	for outfit in ["default",skin]:
+		var path: String = frame_paths.get(CHESTNUT + "/" + outfit + "/battle","")
+		if path.is_empty() or not ResourceLoader.exists(path,"SpriteFrames"):
+			return false
+		for dependency in ResourceLoader.get_dependencies(path):
+			# Imported resources may describe a UID plus a fallback path.
+			# Do not mistake a dependency's optional type field for a path.
+			var dependency_path := ""
+			for part in dependency.split("::",false):
+				if part.begins_with("res://"):
+					dependency_path = part
+					break
+				if part.begins_with("uid://"):
+					dependency_path = part
+			if dependency_path.is_empty() or not ResourceLoader.exists(dependency_path):
+				return false
+		var frames := ResourceLoader.load(path,"SpriteFrames") as SpriteFrames
+		if frames == null:
+			return false
+		for clip in ["idle","move","windup","attack","interrupt","hurt"]:
+			if not frames.has_animation(clip) or frames.get_frame_count(clip) == 0:
+				return false
+			for index in frames.get_frame_count(clip):
+				var frame := frames.get_frame_texture(clip,index)
+				if frame == null or (frame is AtlasTexture and frame.atlas == null):
+					return false
+	chestnut_art_confirmed = true
+	return true
+
 static func shell_thrower() -> Dictionary:
 	if thrower_data.is_empty():
 		thrower_data=canonical(JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_shell_thrower.json")))
@@ -317,6 +365,7 @@ static func definition(m: RefCounted, actor: String, guardian: bool = true) -> D
 	var values:=spec(m)
 	if not guardian:
 		if values.get("special_enemies",{}).has(actor):return values.special_enemies[actor]
+		if actor==CHESTNUT:return chestnut().enemy
 		if actor==SHELL_THROWER:return shell_thrower().enemy
 		if actor in SUPPORT_ENEMIES:return support().enemies[actor]
 	var entry: Dictionary=m.lookup(values.guardians if guardian else values.enemies,actor)
@@ -448,6 +497,12 @@ static func install(m: RefCounted, previous: Dictionary, retry: bool) -> void:
 				and not m.campaign.cached_levels.has(b.level) and not m.campaign.overrides.has(b.level) \
 				and not regional_boss_block_mode_for_level(b.level, b.get("mechanics", {}).get("boss", {}).get("id", "")).is_empty():
 			b.balance_snapshot.regional_boss_block_revision = boss_block_revision(b.level)
+	if m.campaign.positions.has(b.level):
+		for guardian in b.balance_snapshot.guardians:
+			if guardian.id == "mushroom":
+				guardian.cost = 6
+				b.balance_snapshot.mushroom_cost_revision = 1
+				break
 	b.hp_multiplier=b.balance_level.hp_multiplier
 	if authored and b.modifier != "rich" and not b.elite:
 		return
@@ -548,13 +603,17 @@ static func codex_enemy_skill(id: String, fallback: String) -> String:
 		"herb_snail":
 			return "每 4 秒蓄力 1 秒，为同路附近最多 2 名受伤同伴各回 5 点生命（不治疗自己、其他蜗牛及地下目标）。"
 		"burrow_mole":
-			return "行至路线 35% 处会警示 1 秒，若未被阻挡则钻入地下，至 60% 处钻出（每只仅钻地一次；潜行时免疫攻击、治疗与控制）。"
+			return "遇到前方能拦住它的大嘴，会刨土预警约 1 秒，再从下方绕过。每只只试一次，潜行时打不到，露头后可以再打。"
+		"shell_thrower":
+			return "只瞄当前射程内的守卫，优先打后排；够不到后排就打近处前排。投出种子后边走边等，再准备下一投。"
 		"slimelet":
 			return "由花苞史莱姆分裂而成，不会再次分裂，也不会产出筹备粮。"
 	return fallback
 
 static func codex_enemy_counter(id: String, fallback: String) -> String:
 	match id:
+		"burrow_mole":
+			return "趁它刨土时用扫叶大耙打断，或在大嘴后面另留火力，等它露头。"
 		"slime":
 			return "任意输出都能应对：零散时用单体，成团时用群攻。"
 		"shell_slime":

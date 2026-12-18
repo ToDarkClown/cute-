@@ -68,23 +68,24 @@ func audit_catalog(m: Object) -> void:
 	results.counts = counts
 	check(counts.get("guard") == 6 and counts.get("partner") == 24 and counts.get("region") == 5, "roster and regions")
 	check(counts.get("chapter_reward", 0) + counts.get("chapter", 0) == m.campaign.chapter_rows.size(), "all chapter ends")
-	check(ids(found.G003.items) == ["tool/radish_aid", "crop/leafy"], "tool and crop")
+	check(ids(found.G002.items) == ["facilities", "tool/whistle_focus", "crop/leafy"], "route facilities, skill, and leafy open together")
+	check(ids(found.G003.items) == ["guard/longneck", "tool/radish_aid"], "longneck and second skill")
 	check(ids(found.G006.items) == ["battle_plot", "tool/grass_hedge", "talents/G006"] and found.G006.items[2].levels[0].id == "bark", "plot, rake and bark")
-	check(ids(found.G010.items) == ["guard/fog", "chapter/chapter-01", "garden/irrigation", "talents/G010"], "chapter garden talent")
-	check(found.G010.items[1].quote.base == 1600 and found.G010.items[1].quote.chapter == 2000, "exact chapter bonus")
-	check(ids(found.G050.items) == ["region/region-02", "chapter/chapter-05", "talents/G050"] and \
-		found.G050.items[2].notice_ids == ["advanced", "talents/G050"] and found.G050.items[2].levels.size() == 5,
+	check(ids(found.G010.items) == ["region/region-03", "guard/fog", "chapter/chapter-01", "garden/irrigation", "talents/G010"], "chapter garden talent")
+	check(found.G010.items[2].quote.base == 1600 and found.G010.items[2].quote.chapter == 2000, "exact chapter bonus")
+	check(ids(found.G050.items) == ["chapter/chapter-05", "talents/G050"] and \
+		found.G050.items[1].notice_ids == ["advanced", "talents/G050"] and found.G050.items[1].levels.size() == 5,
 		"merge advanced marker into actual tiers")
-	check(found.G050.items[0].title == "盛夏溪谷" and found.G050.items[0].first_level == "G051", "real region")
-	check(found.G100.items[1].kind == "partner" and found.G100.items[1].target_id == "spec_longneck", "only longneck at G100")
+	check(found.G005.items[0].title == "盛夏溪谷" and found.G005.items[0].first_level == "G006", "real region")
+	check(found.G100.items[0].kind == "partner" and found.G100.items[0].target_id == "spec_longneck", "only longneck at G100")
 	for gate in ["G150", "G220", "G290"]:
 		var tiers: Array = found[gate].items.filter(func(it): return it.kind == "partner")
 		check(tiers.size() == 1 and tiers[0].target_id == "spec_bell" and tiers[0].levels.size() == 1,
 			"only bell on its own milestone " + gate)
 	check(found.G060.items[0].id == "guard/claude" and found.G080.items[0].id == "guard/bell", "late arrivals")
-	check(found.G010.items[3].timing == "开放第 1 级培养" and found.G050.items[2].timing == "开放更多等级培养",
+	check(found.G010.items[4].timing == "开放第 1 级培养" and found.G050.items[1].timing == "开放更多等级培养",
 		"mixed and same-level offers report the actual tier")
-	check(found.G100.items[1].timing == "开放 1 星专精培养", "star preview is eligibility, not acquisition")
+	check(found.G100.items[0].timing == "开放 1 星专精培养", "star preview is eligibility, not acquisition")
 	check(found.G180.items.back().timing == "开放更多等级培养", "mixed levels never promise a single tier")
 	check(found.G300.items[0].quote.chapter == 9000 and found.G300.items.size() == 1, "terminal authored bonus")
 	check(Goals.next_nodes(m, 0).is_empty() and Goals.next_nodes(m, -1).is_empty(), "limit")
@@ -115,7 +116,7 @@ func audit_catalog(m: Object) -> void:
 
 func unusual(m: Object) -> void:
 	progress(m, 0)
-	check(Goals.next_guard(m).target_id == "longneck" and Goals.guard_item(m, "longneck").remaining == 5, "nearest guard")
+	check(Goals.next_guard(m).target_id == "longneck" and Goals.guard_item(m, "longneck").remaining == 3, "nearest guard")
 	check(Goals.guard_item(m, "bigmouth").is_empty() and Goals.guard_item(m, "missing").is_empty(), "initial/unknown")
 	var p: Dictionary = m.state.profile
 	p.campaign_recruits.append("longneck")
@@ -144,10 +145,10 @@ func unusual(m: Object) -> void:
 	entry.unlock_after = "G999"
 	check(Goals.remaining_to(m, "G003") == -1, "orphan")
 	entry.unlock_after = original
-	var first: Dictionary = m.campaign.entries.G051
-	first.unlock_after = "G049"
-	check(Goals.next_nodes(m, 100).any(func(n): return n.gate == "G049" and n.items[0].kind == "region"), "region uses actual prior")
-	first.unlock_after = "G050"
+	var first: Dictionary = m.campaign.entries.G006
+	first.unlock_after = "G004"
+	check(Goals.next_nodes(m, 100).any(func(n): return n.gate == "G004" and n.items[0].kind == "region"), "region uses actual prior")
+	first.unlock_after = "G005"
 	var chapters: Array = m.campaign.chapter_rows
 	m.campaign.chapter_rows = chapters.filter(func(c): return c.number not in [13,14])
 	progress(m, 129)
@@ -183,7 +184,7 @@ func play(m: Object, gate: String) -> Dictionary:
 	return battle
 
 func result_cases(m: Object) -> void:
-	for gate in ["G003", "G005", "G006", "G010", "G030", "G040", "G050", "G060", "G080", "G090", "G100", "G125", "G195", "G265", "G290"]:
+	for gate in ["G002", "G003", "G005", "G006", "G010", "G030", "G040", "G050", "G060", "G080", "G090", "G100", "G125", "G195", "G265", "G290"]:
 		progress(m, m.campaign.positions[gate], true)
 		var expected: Array = Goals.next_nodes(m, 1)[0].items.filter(func(i): return i.kind not in ["chapter_reward","chapter"])
 		var b := play(m, gate)
@@ -192,7 +193,7 @@ func result_cases(m: Object) -> void:
 		results[gate] = ids(opened)
 		check(opened == expected, "before/after " + gate + str(ids(opened)))
 		check(Goals.opened_items(m, b) == opened and previous == m.state, "query never consumes " + gate)
-		if gate in ["G003", "G004", "G005", "G006"]:
+		if gate in ["G002", "G003", "G006"]:
 			var no_evidence := b.duplicate(true)
 			no_evidence.erase("campaign_recruits")
 			no_evidence.erase("campaign_systems")
@@ -212,6 +213,8 @@ func result_cases(m: Object) -> void:
 				"replay earlier level never moves frontier")
 	progress(m, 2, true)
 	m.state.profile.campaign_legacy_systems = {"tools":["radish_aid"], "crops":["leafy"], "third_plot":true}
+	m.state.profile.campaign_recruits.append("longneck")
+	m.state.profile.unlocked.append("longneck")
 	var legacy := play(m, "G003")
 	check(Goals.opened_items(m, legacy).is_empty(), "no false opening for preserved permissions")
 	progress(m, 2, true)
@@ -257,7 +260,7 @@ func reload_case(m: Object) -> void:
 
 func guard_schedule(m: Object) -> void:
 	const Result = preload("res://scripts/garden_guard/s7_campaign_result.gd")
-	var expected := {"longneck":5, "fog":10, "mushroom":30, "deepseek":40, "claude":60, "bell":80}
+	var expected := {"longneck":3, "fog":10, "mushroom":30, "deepseek":40, "claude":60, "bell":80}
 	progress(m, 0)
 	for i in range(301):
 		var roster: Array = m.state.profile.campaign_recruits
@@ -271,7 +274,7 @@ func guard_schedule(m: Object) -> void:
 		var gate: String = m.campaign.ordered_ids[i]
 		m.state.profile.cleared.append(gate)
 		m.unlock_clear(gate)
-	for entry in [["G005","longneck"],["G010","fog"],["G030","mushroom"],["G040","deepseek"],["G060","claude"],["G080","bell"]]:
+	for entry in [["G003","longneck"],["G010","fog"],["G030","mushroom"],["G040","deepseek"],["G060","claude"],["G080","bell"]]:
 		progress(m, m.campaign.positions[entry[0]], true)
 		var outcome := play(m, entry[0])
 		check(not m.can_recruit(entry[1]) and entry[1] in m.state.profile.campaign_recruits, "old roster pinned " + entry[0])

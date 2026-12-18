@@ -146,7 +146,7 @@
       "stretch": "fixed",
       "place": [0, 0],
       "layer": "frame",
-      "note": "整窗机框。窗口 FIELD(13,56,454,283) r12 全透明（只有内阴影的半透明边），画在场地、珠子、发射器、特效之上，HUD 底板与文字之下。顶部有一条浅凹槽放三块 HUD 底板，底栏中间 (228,342,86,29) 有进度凹槽；右下角 GRIP(446,370,24,22) 是素面凹槽，留给缩放手柄。"
+      "note": "整窗机框。窗口 FIELD(13,56,454,283) r12 全透明（只有内阴影的半透明边），画在场地、珠子、发射器、特效之上，HUD 底板与文字之下。顶部有一条浅凹槽放三块 HUD 底板，底栏中间 (228,355,86,29) 有进度凹槽；右下角 GRIP(446,370,24,22) 是素面凹槽，留给缩放手柄。"
     },
     "hud_plaque": {
       "id": "MAR-UI-02",
@@ -340,7 +340,7 @@
       "slice": null,
       "content": null,
       "stretch": "fixed",
-      "place": "center (252 + 10.5*i - 5.25*(n-1), 356.5)",
+      "place": "center (252 + 10.5*i - 5.25*(n-1), 369.5)",
       "anchor": [6, 6],
       "note": "已清空的波次。"
     },
@@ -365,7 +365,7 @@
       "slice": null,
       "content": null,
       "stretch": "fixed",
-      "place": "center (252 + 10.5*i - 5.25*(n-1), 356.5)",
+      "place": "center (252 + 10.5*i - 5.25*(n-1), 369.5)",
       "anchor": [6, 6],
       "note": "当前波次。"
     },
@@ -390,7 +390,7 @@
       "slice": null,
       "content": null,
       "stretch": "fixed",
-      "place": "center (252 + 10.5*i - 5.25*(n-1), 356.5)",
+      "place": "center (252 + 10.5*i - 5.25*(n-1), 369.5)",
       "anchor": [6, 6],
       "note": "未到的波次。"
     },
@@ -415,7 +415,7 @@
       "slice": null,
       "content": null,
       "stretch": "fixed",
-      "place": "center (283,356.5)",
+      "place": "center (283,369.5)",
       "anchor": [9, 6],
       "note": "剩余珠数图标（三颗小珠）。数字由引擎画在右侧。"
     },

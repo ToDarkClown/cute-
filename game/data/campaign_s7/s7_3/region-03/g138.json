@@ -4,7 +4,7 @@
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -318,9 +318,10 @@
           "at_tick": 44
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 3,
-          "at_tick": 78
+          "at_tick": 78,
+          "throw_damage": 10
         },
         {
           "enemy": "brass_beetle",
@@ -338,7 +339,7 @@
           "at_tick": 88
         }
       ],
-      "resolved_threat": 22.8
+      "resolved_threat": 23.9
     },
     {
       "wave": 3,
@@ -401,9 +402,10 @@
           "at_tick": 96
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 3,
-          "at_tick": 105
+          "at_tick": 105,
+          "throw_damage": 10
         },
         {
           "enemy": "frost_moth",
@@ -416,7 +418,7 @@
           "at_tick": 126
         }
       ],
-      "resolved_threat": 24.2
+      "resolved_threat": 25.3
     },
     {
       "wave": 4,
@@ -464,9 +466,10 @@
           "at_tick": 44
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 1,
-          "at_tick": 46
+          "at_tick": 46,
+          "throw_damage": 10
         },
         {
           "enemy": "burrow_mole",
@@ -514,7 +517,7 @@
           "at_tick": 132
         }
       ],
-      "resolved_threat": 32.8
+      "resolved_threat": 33.9
     }
   ],
   "mechanics": {
@@ -534,8 +537,9 @@
   "formation_revision": 1,
   "threat_budget": [
     9.8,
-    22.8,
-    24.2,
-    32.8
-  ]
+    23.9,
+    25.3,
+    33.9
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

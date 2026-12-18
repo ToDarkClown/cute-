@@ -221,6 +221,8 @@ func wave_details() -> void:
 				text(card,"会攻击近处的运菜车，先用沿路守卫阻挡。",14)
 			if group.enemy==m.Balance.SHELL_THROWER:
 				app.s4_menu.text(card,"蓄力 1.2 秒 · 种子飞行 0.5 秒 · 投出后行进 2 秒再蓄力",14)
+			elif group.enemy==m.Balance.CHESTNUT:
+				app.s4_menu.text(card,"火栗蓄力 1 秒 · 只打守卫 · 看见火苗就知道谁在灼烧。",14)
 			elif group.throw_damage>0:
 				app.s4_menu.text(card,"进入战场前两格内锁定最近的后排，蓄力 1.2 秒（拦截或赶跑可打断）。",14)
 
@@ -231,11 +233,15 @@ func wave_stats(card: VBoxContainer, enemy: Dictionary, elite: bool) -> void:
 	if app.model.is_balance_v2():
 		var m=app.model;var hp=ceili(enemy.hp*m.state.battle.hp_multiplier*(1.6 if elite else 1.0))
 		var stats: Label
-		if enemy.id==m.Balance.SHELL_THROWER:
+		if enemy.id in [m.Balance.SHELL_THROWER,m.Balance.CHESTNUT]:
 			stats=text(card,"生命 %d · 物抗%d%% / 术抗%d%%\n移速 %d · 漏防 %d" % [hp,enemy.physical_resist_pct,enemy.arcane_resist_pct,enemy.speed,enemy.leak],14)
 		else:
 			stats=text(card,"生命 %d · 物抗%d%% / 术抗%d%%\n攻击%d物理 / %.2f秒 · 移速%d · 漏防%d" % [hp,enemy.physical_resist_pct,enemy.arcane_resist_pct,ceili(enemy.damage*(1.2 if elite else 1.0)),enemy.interval_ticks*.05,enemy.speed,enemy.leak+(1 if elite else 0)],14)
 		stats.name = "WaveCombatStats"
+		if enemy.id==m.S5Combat.Clover.ID and m.S5Combat.Clover.active(m.state.battle):
+			text(card,m.S5Combat.Clover.text_for("wave"),14)
+			text(card,m.S5Combat.Clover.text_for("counter"),14)
+			return
 		text(card,m.Balance.codex_enemy_skill(enemy.id, enemy.skill),14)
 		text(card,"应对："+m.Balance.codex_enemy_counter(enemy.id, enemy.counter),14)
 		return
@@ -985,11 +991,19 @@ func tools() -> void:
 	var b=m.state.battle
 	var body=page("主动技能",false,true,930)
 	body.name="BattleSkillConfig"
+	if app.guide_enabled("main") and m.is_s5():
+		for discovered in app.FieldGuide.Rules.SKILL_LESSONS:
+			if m.tool_open(discovered) and discovered in m.state.profile.tools:
+				app.guide_mark("skill."+discovered)
+		app.request_save()
 	if not m.is_s5():
 		text(body,"新出征后可装备主动技能。")
 		return
-	text(body,"Q/W 或点击技能槽进入瞄准。左键选择战场位置或有效目标，右键或 Esc 取消。成功释放才消耗 %d 粮和 1 次共享次数。\n剩余 %d/%d 次，每守住一波恢复 1 次。%s" % [m.ACTIVE_SKILL_FOOD_COST,b.commands_left,b.tool_capacity,"本场配置已锁定" if b.started else "先选槽位，再选技能"])
-	var editable: bool = b.phase=="prep" and not b.started
+	var fill_intro: bool = m.can_fill_intro_skill()
+	var editable: bool = b.phase=="prep" and (not b.started or fill_intro)
+	var slot_note := "先选槽位，再选技能" if editable else "交战中的配装不可更改，下次出征可调整"
+	if fill_intro: slot_note = "刚才没装备？这次备战可补装顺垄豆车，不消耗粮或次数。"
+	text(body,"Q/W 或点击技能槽进入瞄准。左键选择战场位置或有效目标，右键或 Esc 取消。成功释放才消耗 %d 粮和 1 次共享次数。\n剩余 %d/%d 次，每守住一波恢复 1 次。%s" % [m.ACTIVE_SKILL_FOOD_COST,b.commands_left,b.tool_capacity,slot_note])
 	var teaching: bool = app.guide_enabled("main") and app.FieldGuide.Rules.skill_course(m)
 	var slots=card_grid(card_section(body,"施放槽位"),2,true)
 	for i in range(2):
@@ -1026,6 +1040,7 @@ func tools() -> void:
 			unlock_hint="在天赋树解锁" if t.id in ["bean_bomb","grass_hedge"] else "通关 %s 解锁" % m.campaign.progression.tools_after.get(t.id,t.unlock_after)
 		var action=unlock_hint if not unlocked else "已装备 · "+("Q" if equipped==0 else "W") if equipped>=0 else "装备"
 		if unlocked and equipped>=0 and equipped!=tool_slot_selected and not b.started:action="与 %s 槽交换" % ("Q" if equipped==0 else "W")
+		var permitted: bool = editable and (not fill_intro or t.id == "whistle_focus")
 		var confirm_current: bool = teaching and t.id=="whistle_focus" and equipped==tool_slot_selected and not app.guide_seen("skill.equip")
 		if confirm_current: action="使用本配置"
 		var equip_button=choice(card,action,func():
@@ -1035,9 +1050,9 @@ func tools() -> void:
 			if m.equip_tools(loadout):
 				if teaching and t.id=="whistle_focus": app.guide_mark("skill.equip")
 				app.commit()
-				tools(), "",not unlocked or not editable or (equipped==tool_slot_selected and not confirm_current))
+				tools(), "",not unlocked or not permitted or (equipped==tool_slot_selected and not confirm_current))
 		equip_button.name="Equip_"+t.id
-	if editable and b.tools[tool_slot_selected]!="":
+	if editable and not fill_intro and b.tools[tool_slot_selected]!="":
 		menu_button(app.modal_actions,"清空当前槽",func():
 			var loadout: Array = b.tools.duplicate()
 			loadout[tool_slot_selected]=""
@@ -1069,7 +1084,8 @@ func facilities(selected_slot: int=-1) -> void:
 	var m=app.model
 	var b=m.state.battle
 	var body=page("路线设施",false,true,690)
-	var editable=b.phase=="prep"
+	body.name = "BattleFacilityConfig"
+	var editable: bool = b.phase=="prep" and m.facilities_open()
 	for slot in range(m.map_data().paths.size()):
 		if selected_slot>=0 and selected_slot!=slot:continue
 		var current=b.get("facilities",[]).filter(func(f):return f.slot_id==slot)
@@ -1089,11 +1105,13 @@ func facilities(selected_slot: int=-1) -> void:
 			if recurring:
 				detail += "\n仅作用本路线 · 每波1次 · 下波免费恢复"
 			var facility=info_card(options,f.name,detail,app.art.texture("s3_root_ready" if f.id=="root_trap" else "s3_pod_ready"))
-			choice(facility,"再次布设" if current_id==f.id else "布设",func():
+			var place_button = choice(facility,"再次布设" if current_id==f.id else "布设",func():
 				if m.equip_facility(slot,f.id):
+					if app.guide_enabled("main"): app.guide_mark("facility")
 					app.commit("已布设"+f.name)
 					app.close_modal()
 				else:app.notify_battle_failure(m.last_error if not m.last_error.is_empty() else "检查筹备粮与现有设施"),"",not editable)
+			place_button.name = "PlaceFacility_%d_%s" % [slot, f.id]
 		if not current_id.is_empty():
 			var removal := "撤下设施"
 			if recurring:
@@ -1806,10 +1824,11 @@ func guide() -> void:
 	menu_button(card_section(body,"进度"),"成就",achievements.bind(guide),"color/trophy")
 	info_card(body,"第一场守护","选大嘴，再点来路旁的草垫。放好后点「开始守护」。它会自己攻击，觉得慢可点「倍速」，漏过去的来客会扣仓库耐久。",app.art.actor_frames("bunny").get_frame_texture("idle",1), FEATURE_TINT)
 	info_card(body,"看看下一波","点右上角的波次旗子，能看到每条路会来哪些来客。地上箭头也会标出来路。")
-	info_card(body,"第 3 关 · 天赋和主动技能","天赋树可以先只看不买。准备时先选 Q 或 W 槽装备顺垄豆车；第二只来客登场暂停时，按对应键瞄准，再左键点来客脚下的路。也能直接点「继续」。")
-	info_card(body,"种菜和收粮","点成熟的菜收粮，点空田播种。每守住一波，菜就长一轮。想换种子，右键点空田。第 4 关可试试长得快的叶菜。")
+	info_card(body,"第 3 关 · 天赋和主动技能","天赋树可以先只看不买。准备时先选 Q 或 W 槽装备顺垄豆车；第二只来客登场暂停时，按对应键瞄准，再左键点来客脚下的路。也能直接点「继续」。第一波没装，可以在第二波备战时补装。")
+	info_card(body,"种菜和收粮","点成熟的菜收粮，点空田播种。每守住一波，菜就长一轮。想换种子，右键点空田。通关第 2 关后，可以试试长得快的叶菜。")
 	info_card(body,"换位和撤回","准备时点守卫，再点空草垫移位，点另一位守卫就能互换。右键查看「移除守卫」能返多少粮，不必真的移除。")
-	info_card(body,"流派改造","流派改造能强化本关守卫或补给，三张里选一张。鼠标移到战场左上角的嫩芽上，可以回看本局的改造和奖励。")
+	info_card(body,"第 3 关 · 路线改造","第一波守住后，三张卡里选一张，只影响本关。点击左上角的嫩芽，可回看这次改造。")
+	info_card(body,"第 3 关 · 路线设施","准备时点「路线设施」，花筹备粮在选定道路上放设施。每波可触发一次，下一波会恢复。")
 	info_card(body,"照应后排","看到投手上路，可以用豆车沿路打过去。让医师站在伙伴旁帮忙，单独受伤的守卫也可以喝萝卜汤应急。解锁收声哨后，还能让投手暂时收招。")
 	info_card(body,"守住以后","结算时可以去下一关，也可以先看战报。首通解锁新守卫或专精资格，开了专精还要在天赋树里升级。")
 	info_card(body,"选关和重打","点「战役关卡」看各关地图、解锁条件和战报。「挑战重打」可自选条件重打当前关，不是下一关。")

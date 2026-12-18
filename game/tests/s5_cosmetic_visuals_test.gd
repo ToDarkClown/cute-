@@ -105,8 +105,109 @@ func verify_contact_render() -> void:
 	await process_frame
 
 
+# Test the painted comb, not just the accessory anchor. The owner can see exposed
+# crown pixels even when a generic opaque-overlap test says the brim is attached.
+# Standing/walking chicken poses have the red comb in the upper 21% of the
+# painted body. Skip particles/faces lower down, and never apply this to pins.
+func crest_source(tex: Texture2D, cache: Dictionary) -> Image:
+	if tex is AtlasTexture:
+		var page := crest_source(tex.atlas, cache)
+		return page.get_region(Rect2i(tex.region))
+	var path := tex.resource_path
+	if not cache.has(path):
+		# Read the same source pixels in a headless diagnostic; a dummy GPU
+		# texture's get_image() may not contain the imported art.
+		var im := Image.new()
+		var bytes := FileAccess.get_file_as_bytes(path)
+		var code := im.load_svg_from_buffer(bytes) if path.ends_with(".svg") else im.load_png_from_buffer(bytes)
+		if code != OK or im.is_empty():
+			push_error("Cannot decode crest source " + path)
+			return Image.create(1,1,false,Image.FORMAT_RGBA8)
+		if im.get_size() != Vector2i(tex.get_size()):
+			im.resize(int(tex.get_width()),int(tex.get_height()),Image.INTERPOLATE_LANCZOS)
+		cache[path] = im
+	return cache[path]
+
+func crest_points(tex: Texture2D, cache: Dictionary) -> PackedVector2Array:
+	var im := crest_source(tex,cache)
+	var used := im.get_used_rect()
+	var out := PackedVector2Array()
+	var step := maxi(1, im.get_width() / 190)
+	for y in range(used.position.y, used.position.y + ceili(used.size.y * .21), step):
+		for x in range(used.position.x, used.end.x, step):
+			var c := im.get_pixel(x,y)
+			if c.a > .85 and c.r > .39 and c.r > c.g * 1.72 and c.g > c.b * 1.22:
+				out.append(Vector2(x + .5,y + .5) - tex.get_size() * .5)
+	return out
+
+func measure_chicken_hats() -> Dictionary:
+	var masks := {}
+	var source := {}
+	var pieces := {}
+	var results := {}
+	var holder := Node2D.new()
+	root.add_child(holder)
+	for look in ["default","deepseek_gamini","deepseek_gqt"]:
+		for kind in ["life","battle"]:
+			for hat in ["deepseek_fieldwear","oat_bucket","orchard_cap","tulip_hat","winter_beanie"]:
+				var outfit := {"head":hat}
+				if look != "default": outfit["skin"] = look
+				var body := actor(holder, "deepseek", kind, outfit, "idle", 0, Vector2.ZERO)
+				var rig: Node2D = body.get_meta("cosmetic_rig")
+				var head: Sprite2D = rig.head
+				var tex: Texture2D = head.texture
+				if not pieces.has(hat): pieces[hat] = crest_source(tex,source)
+				var piece: Image = pieces[hat]
+				var frames := body.sprite_frames
+				for action in ["idle","walk" if kind == "life" else "move"]:
+					body.play(action)
+					body.pause()
+					for i in frames.get_frame_count(action):
+						body.frame = i
+						rig.sync_pose()
+						var cur := frames.get_frame_texture(action,i)
+						var mk := "%s/%s/%s/%d" % [look,kind,action,i]
+						if not masks.has(mk): masks[mk] = crest_points(cur,source)
+						var points: PackedVector2Array = masks[mk]
+						var n := 0
+						var inv: Transform2D = head.transform.affine_inverse()
+						var corner := head.get_rect().position
+						var bounds := Rect2i(Vector2i.ZERO, piece.get_size())
+						for pt in points:
+							var uv := Vector2i((inv * (pt + body.offset) - corner).floor())
+							if bounds.has_point(uv) and piece.get_pixelv(uv).a >= .75: n += 1
+						var fraction := float(n) / maxi(1, points.size())
+						var key := "%s/%s/%s/%s/%d" % [look,kind,hat,action,i]
+						results[key] = {"covered":n,"samples":points.size(),"fraction":snappedf(fraction,.0001)}
+				body.free()
+	holder.free()
+	return results
+
 func run() -> void:
 	var report = OS.get_cmdline_user_args()[0]
+	if "--crest-matrix" in OS.get_cmdline_user_args():
+		var checks := measure_chicken_hats()
+		# A read-only copy of the previous fit table can be supplied to compare the
+		# same frame geometry in this process. It never replaces project files.
+		var baseline := {}
+		for arg in OS.get_cmdline_user_args():
+			if arg.begins_with("--crest-reference-table="):
+				var ref := arg.trim_prefix("--crest-reference-table=")
+				if ref.is_absolute_path() and FileAccess.file_exists(ref):
+					var old_data: Variant = JSON.parse_string(FileAccess.get_file_as_string(ref))
+					if old_data is Dictionary:
+						visuals.head_fits.merge(old_data, true)
+						baseline = measure_chicken_hats()
+		check(checks.size() == 300, "5 hats x 3 looks x 20 idle / walking frames")
+		for k in checks:
+			check(int(checks[k].samples) > 2, "painted comb landmark is present: " + str(k))
+			check(float(checks[k].fraction) >= .99, "full-size hat covers the painted red crest: " + str(k))
+		var out := FileAccess.open(report, FileAccess.WRITE)
+		out.store_string(JSON.stringify({"assertions":assertions,"failures":failures,"crest":checks,"baseline":baseline},"  "))
+		out.close()
+		print("Crest matrix ", checks.size(), " standing and walking hat/pose combinations.")
+		quit(0 if failures.is_empty() else 1)
+		return
 	folder = report.get_base_dir() + "/cosmetic_pose_screenshots"
 	DirAccess.make_dir_recursive_absolute(folder)
 	check(visuals.ready(), "production art ready")

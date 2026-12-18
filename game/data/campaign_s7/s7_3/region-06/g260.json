@@ -4,7 +4,7 @@
   "map": "M01",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -156,9 +156,10 @@
           "at_tick": 39
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 1,
-          "at_tick": 39
+          "at_tick": 39,
+          "throw_damage": 10
         },
         {
           "enemy": "slime",
@@ -171,7 +172,7 @@
           "at_tick": 78
         }
       ],
-      "resolved_threat": 7.2
+      "resolved_threat": 8.3
     },
     {
       "wave": 2,
@@ -257,9 +258,10 @@
           "at_tick": 48
         },
         {
-          "enemy": "armadillo",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 78
+          "at_tick": 78,
+          "throw_damage": 10
         },
         {
           "enemy": "burrow_mole",
@@ -297,7 +299,7 @@
           "at_tick": 204
         }
       ],
-      "resolved_threat": 20.4
+      "resolved_threat": 20.9
     },
     {
       "wave": 4,
@@ -345,9 +347,10 @@
           "at_tick": 107
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 117
+          "at_tick": 117,
+          "throw_damage": 10
         },
         {
           "enemy": "shell_slime",
@@ -386,7 +389,7 @@
           "elite": true
         }
       ],
-      "resolved_threat": 33.56
+      "resolved_threat": 34.66
     },
     {
       "wave": 5,
@@ -434,9 +437,10 @@
           "at_tick": 139
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 1,
-          "at_tick": 156
+          "at_tick": 156,
+          "throw_damage": 10
         },
         {
           "enemy": "roller",
@@ -475,7 +479,7 @@
           "elite": true
         }
       ],
-      "resolved_threat": 28.46
+      "resolved_threat": 29.56
     }
   ],
   "mechanics": {
@@ -494,10 +498,11 @@
   "seedling_objective": true,
   "formation_revision": 1,
   "threat_budget": [
-    7.2,
+    8.3,
     19.5,
-    20.4,
-    33.56,
-    28.46
-  ]
+    20.9,
+    34.66,
+    29.56
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

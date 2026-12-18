@@ -1,8 +1,8 @@
 {
   "deepseek/*/life": {
     "hats": {
-      "width": 51,
-      "base_offset": [0,0],
+      "width": 58,
+      "base_offset": [0,-0.5],
       "contact": 0.27,
       "crowns": {
         "idle": [[3.0,-21.5],[0.5,-19.0],[6.5,-21.0],[2.0,-20.0]],
@@ -99,7 +99,7 @@
         "brim": [-1.5,6]
       },
       "tulip_hat": {
-        "sy": 1.1
+        "sy": 1.16
       },
       "winter_beanie": {
         "sx": 1.06,
@@ -109,8 +109,8 @@
   },
   "deepseek/*/battle": {
     "hats": {
-      "width": 51,
-      "base_offset": [0,0],
+      "width": 58,
+      "base_offset": [0,-0.5],
       "contact": 0.27,
       "crowns": {
         "idle": [[3.0,-21.5],[7.5,-21.5],[6.5,-21.0],[-0.5,-21.0]],
@@ -164,7 +164,7 @@
         "brim": [-1.5,6]
       },
       "tulip_hat": {
-        "sy": 1.1
+        "sy": 1.16
       },
       "winter_beanie": {
         "sx": 1.06,
@@ -514,8 +514,9 @@
   },
   "longneck/*/life": {
     "hats": {
-      "width": 25,
+      "width": 32,
       "base_offset": [0,0],
+      "rotation_deg": -5,
       "crowns": {
         "idle": [[0.0,-40.0],[1.0,-45.0],[1.0,-45.0],[1.0,-39.0]],
         "walk": [[0.0,-43.0],[0.0,-43.0],[0.0,-43.0],[0.0,-39.0],[0.0,-42.0],[0.0,-43.0]],
@@ -573,8 +574,9 @@
   },
   "longneck/*/battle": {
     "hats": {
-      "width": 29,
+      "width": 34,
       "base_offset": [0,0],
+      "rotation_deg": -5,
       "crowns": {
         "idle": [[1.0,-44.0],[1.0,-39.0]],
         "move": [[0.0,-44.0],[1.0,-39.0]],
@@ -606,20 +608,26 @@
   },
   "bigmouth/*/life": {
     "hats": {
-      "offset": [0,1]
+      "width": 48,
+      "rotation_deg": -5,
+      "offset": [-1,2]
     },
     "pins": {
       "base_offset": [14,12]
     },
     "slots": {
       "night_cap": {
-        "offset": [0,3]
+        "offset": [0,3],
+        "angles": {"held": [5,0]},
+        "scales": {"held": [[0.8958,0.8958],[1,1]]}
       }
     }
   },
   "bigmouth/*/battle": {
     "hats": {
-      "offset": [0,1],
+      "width": 48,
+      "rotation_deg": -5,
+      "offset": [-1,2],
       "crowns": {
         "extended": [[-16,-10],[-16,-8],[-12,-10],[-14,-5],[-14,-7],[-14,-11],[-14,-12]]
       }

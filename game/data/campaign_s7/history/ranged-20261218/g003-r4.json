@@ -1,0 +1,234 @@
+{
+  "allow_gate_switch": false,
+  "balance_revision": "S5-2",
+  "chapter": 1,
+  "chapter_name": "小院起步",
+  "elite_offer": true,
+  "enabled_terrain": [],
+  "first_clear_unlocks": [
+    "longneck",
+    "camp_decor_02"
+  ],
+  "goal": "survive",
+  "granary_hp": 10,
+  "hp_multiplier": 0.964,
+  "id": "G003",
+  "initial_food": 6,
+  "legacy_milestone": "L03",
+  "map": "M01",
+  "name": "003 · 回田萝卜田",
+  "note": "先在两条入口路段各放一个守卫，合流后留一个守位补漏。",
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        7,
+        1
+      ],
+      [
+        9,
+        4
+      ]
+    ],
+    "fertile_plot": 0,
+    "highground_pad": 2,
+    "id": "G003_map",
+    "name": "双路入田",
+    "pad_cells": [
+      [
+        2,
+        0
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        7,
+        6
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        9,
+        3
+      ]
+    ]
+  },
+  "route_pool": [
+    "G003_map"
+  ],
+  "schedule_revision": "authored_v2",
+  "seedling_objective": true,
+  "stage": "S5",
+  "teach": [],
+  "team_cap": 4,
+  "unlock_after": "G002",
+  "content_revision": 4,
+  "campaign_rules": 2,
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "waves": [
+    {
+      "name": "路口试阵",
+      "profile": "probe",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 36,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 100,
+          "enemy": "slime",
+          "lane": 1
+        }
+      ],
+      "wave": 1,
+      "resolved_threat": 3.6,
+      "formation": "patrol"
+    },
+    {
+      "name": "顺风来客",
+      "profile": "support",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "wind_hare",
+          "lane": 1
+        },
+        {
+          "at_tick": 18,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 46,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 83,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 134,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 176,
+          "enemy": "slime",
+          "lane": 1
+        }
+      ],
+      "wave": 2,
+      "resolved_threat": 6.95,
+      "formation": "swarm"
+    }
+  ],
+  "map_template": "g003",
+  "difficulty": "easy",
+  "strategy_hint": "顺垄豆车可沿路清敌。守住第一波后，可选路线改造并布置设施。",
+  "formation_revision": 1,
+  "region_id": "region-01",
+  "chapter_id": "chapter-01",
+  "threat_budget": [
+    3.6,
+    6.95
+  ],
+  "intro_course": true
+}

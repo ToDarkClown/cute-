@@ -1,6 +1,7 @@
 extends SceneTree
 ## Test-only AppScene. Only our own viewport, our generated PCM and an isolated profile.
 const Scene = preload("res://scenes/garden_guard/app.tscn")
+const BasketTerminal = preload("res://scripts/garden_guard/s7_basket_terminal.gd")
 const Cadence = preload("res://scripts/garden_guard/s7_campaign_cadence.gd")
 class NoKeys extends "res://scripts/garden_guard/s5_boss_key.gd":
 	func start(_binding: Array, _window: Window) -> void:
@@ -123,6 +124,12 @@ func last_tick(b: Dictionary, won: bool) -> void:
 		b.goal.hp = [6,1]
 		m.combat.spawn({"enemy":m.wave_queue()[0].enemy,"lane":1,"distance":m.path_length(1)})
 	app.combat_step()
+	# The genuine live victory transition now leaves the battlefield on screen
+	# before the existing result cadence. Advance only this short presentation.
+	if won and app.wave_outro_active():
+		for frame in 20:
+			app.advance_wave_outro(.10)
+			if not app.wave_outro_active():break
 	for choice in 4:
 		if b.phase != "reward":
 			break
@@ -182,7 +189,7 @@ func matrix(won: bool, index: int, shots := false) -> void:
 		check(fx.guards.size()>0 and detail.contains("守住全部"),tag+" actual survivors")
 	else:
 		check(m.defeat_pending() and b.goal.hp==[6,0] and balance==prior and not b.get("report_saved",false),tag+" real dual leak, no payout")
-		var south: Vector2 = app.main_view.board.position + m.enemy_position({"lane":1,"distance":m.path_length(1)}) - Vector2(0,32)
+		var south: Vector2 = app.main_view.board.position + m.enemy_position({"lane":1,"distance":m.path_length(1)}) + BasketTerminal.FOCUS
 		check(detail.contains("南粮筐") and fx.focus_point.distance_to(south)<.1,tag+" south only")
 	if native:
 		for i in 2:

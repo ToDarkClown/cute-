@@ -4,7 +4,7 @@
   "map": "M03",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -214,9 +214,10 @@
           "at_tick": 84
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 84
+          "at_tick": 84,
+          "throw_damage": 10
         },
         {
           "enemy": "slime",
@@ -229,7 +230,7 @@
           "at_tick": 112
         }
       ],
-      "resolved_threat": 13.6
+      "resolved_threat": 14.7
     },
     {
       "wave": 3,
@@ -257,9 +258,10 @@
           "at_tick": 48
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 78
+          "at_tick": 78,
+          "throw_damage": 10
         },
         {
           "enemy": "frost_moth",
@@ -297,7 +299,7 @@
           "at_tick": 204
         }
       ],
-      "resolved_threat": 20.4
+      "resolved_threat": 21.5
     },
     {
       "wave": 4,
@@ -365,9 +367,10 @@
           "at_tick": 132
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 140
+          "at_tick": 140,
+          "throw_damage": 10
         },
         {
           "enemy": "slime",
@@ -386,7 +389,7 @@
           "elite": true
         }
       ],
-      "resolved_threat": 25.16
+      "resolved_threat": 26.26
     },
     {
       "wave": 5,
@@ -449,9 +452,10 @@
           "at_tick": 195
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 1,
-          "at_tick": 214
+          "at_tick": 214,
+          "throw_damage": 10
         },
         {
           "enemy": "wind_hare",
@@ -475,7 +479,7 @@
           "elite": true
         }
       ],
-      "resolved_threat": 28.56
+      "resolved_threat": 29.66
     }
   ],
   "mechanics": {
@@ -495,9 +499,10 @@
   "formation_revision": 1,
   "threat_budget": [
     7.2,
-    13.6,
-    20.4,
-    25.16,
-    28.56
-  ]
+    14.7,
+    21.5,
+    26.26,
+    29.66
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

@@ -2,7 +2,19 @@ extends "res://scripts/garden_guard/s5_combat_v1.gd"
 ## Fixed 20 Hz confirmed actions. Unversioned S5 saves use the exact v1 resolver.
 const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
 const Mechanics=preload("res://scripts/garden_guard/s7_2_mechanics.gd")
+const Ember=preload("res://scripts/garden_guard/s7_chestnut_slinger.gd")
+const Clover=preload("res://scripts/garden_guard/s7_clover_triage.gd")
+const HareFormation=preload("res://scripts/garden_guard/s7_hare_formation.gd")
 const CART_REACH := 23.0
+const MOLE_STAGE_TICKS := 20
+const MOLE_BURROW_SPEED := 48.0
+const MOLE_MAX_TUNNEL := 196.0
+const MOLE_LANE_TOLERANCE := 2.0
+# Player feedback labels only; cast timing, recipients and effects remain in the resolver.
+const SUPPORT_FEEDBACK := {
+	"brass_beetle": ["摇铃", "慢一拍"], "wind_hare": ["集合", "快跑"],
+	"frost_moth": ["霜翼蓄力", "冻住"], "clover_medic": ["准备疗伤", "疗伤"]
+}
 var guardian_values: Dictionary={}
 # Diagnostic counters exist only while a balance test subscribes. They are never saved.
 var observation: Variant = null
@@ -24,6 +36,7 @@ func prepare_guardian(g: Dictionary) -> void:
 	# Farming happens in preparation; its shield starts its six-second life
 	# with the next wave, whose tick counter is reset by the parent model.
 	var harvest=g.get("shield_pools",{}).get("harvest",{}).get("amount",0)
+	Ember.clear_guard(g)
 	g.skill_in=0;g.triage_in=0;g.brace_until=0;g.shield_pools={};g.shield=0
 	g.counter_until=0;g.retreated=g.hp<=0
 	g.seal_point=[]
@@ -145,15 +158,17 @@ func tick() -> void:
 	if mechanics.has("boss"):
 		tick_bosses(b, attacks)
 	lock_throws()
+	Ember.begin(self,b)
 	support_casts(heals)
 	fog_fields();move_enemies();block_enemies();objectives()
 	facilities(attacks);snails(heals);bells();guardians(attacks,heals)
 	for e in b.enemies:
 		if e.hp<=0 or e.target==-1 or Balance.frozen(e,b.tick) or e.pose in ["support_windup","support_cast"]:continue
-		if e.actor==Balance.SHELL_THROWER:continue
+		if e.actor in [Balance.SHELL_THROWER,Ember.ID]:continue
 		if e.collision_pending > 0:
 			var impact := action(e.id, e.target, e.collision_pending, e.actor, "enemy")
 			impact.boss_impact = e.get("boss_impact_pending", false)
+			if e.actor=="roller" and not e.has("boss"):impact.roller_origin=pos(e)
 			if impact.boss_impact and e.boss.get("skill_phase", e.boss.phase) == 2:
 				impact.freeze_ticks = Mechanics.boss_spec(mechanics.boss).get("frost_ticks", 0)
 			attacks.append(impact)
@@ -183,6 +198,7 @@ func tick() -> void:
 	for attack in attacks:apply_attack(attack,chain_sources)
 	settle_throws(chain_sources)
 	settle_seed_projectiles(chain_sources)
+	Ember.settle(self,b,chain_sources)
 	if mechanics.has("escort"):
 		tick_cart(b, mechanics.escort)
 	departures()
@@ -196,8 +212,10 @@ func tick() -> void:
 		if not live.has(entity.target):entity.target=-1
 	if not live.has(b.focus_id):b.focus_id=-1
 	b.tick+=1
-	if b.hp<=0:b.phase="defeat";m.archive_report();m.events.append({"kind":"defeat"})
-	elif b.spawn_cursor==queue_cache.size() and b.enemies.is_empty() and b.pending.is_empty() and b.get("seed_projectiles",[]).is_empty() \
+	if b.hp<=0:
+		Ember.clear_wave(b)
+		b.phase="defeat";m.archive_report();m.events.append({"kind":"defeat"})
+	elif b.spawn_cursor==queue_cache.size() and b.enemies.is_empty() and b.pending.is_empty() and b.get("seed_projectiles",[]).is_empty() and b.get("ember_shots",[]).is_empty() \
 			and escort_wave_complete(b, mechanics):
 		if mechanics.has("boss") and b.wave + 1 == m.level().waves.size() and not b.goal.boss_defeated:
 			b.goal.result = "boss_escaped"
@@ -371,6 +389,37 @@ func cast_boss(b: Dictionary, enemy: Dictionary, spec: Dictionary, attacks: Arra
 func action(from: int,to: int,raw: int,actor: String,kind: String = "normal",damage_type: String = "physical",penetration: int = 0) -> Dictionary:
 	return {"from":from,"to":to,"amount":raw,"actor":actor,"kind":kind,"damage_type":damage_type,"penetration":penetration}
 
+func cue_xy(p: Vector2) -> Array:
+	return [p.x,p.y]
+
+func cue_target(entity: Dictionary, is_guard: bool) -> Dictionary:
+	return {"id":entity.id,"point":pad(entity) if is_guard else pos(entity)}
+
+func cue_meta(event: Dictionary, actor: String, source: int, label: String, nodes: Array) -> void:
+	var ids: Array=[]
+	var points: Array=[]
+	for node in nodes:
+		ids.append(node.id)
+		points.append(cue_xy(node.point))
+	event.merge({"actor":actor,"source_id":source,"target_ids":ids,"targets":points,"cast_label":label},true)
+
+func enemy_cue(actor: String, source: int, phase: String, effect: String, at: Vector2, label: String, targets: Array = [], duration: int = 0) -> Dictionary:
+	var event={"kind":"enemy_skill_cue","phase":phase,"from":source,"effect":effect,"position":cue_xy(at),"duration":duration}
+	cue_meta(event,actor,source,label,targets)
+	m.events.append(event)
+	return event
+
+func cue_warning_targets(candidates: Array, ids: Array) -> Array:
+	var nodes: Array=[]
+	for candidate in candidates:
+		if candidate.entity.id in ids:nodes.append({"id":candidate.entity.id,"point":candidate.point})
+	return nodes
+
+func cue_source_point(source: int, fallback: Array) -> Vector2:
+	for enemy in m.state.battle.enemies:
+		if enemy.hp>0 and enemy.id==source:return pos(enemy)
+	return Vector2(fallback[0],fallback[1])
+
 func lock_throws() -> void:
 	var b=m.state.battle
 	for e in b.enemies:
@@ -398,29 +447,11 @@ func lock_throws() -> void:
 				best=distance
 				best_priority=priority
 		if nearest.is_empty():continue
-		if shell_thrower and best_priority==1 and reachable_backline(e,origin,radius*radius):continue
 		e.throw_target=nearest.id
 		e.throw_at=b.tick+Balance.THROW_WINDUP
-		if shell_thrower:m.pose(e,"windup",Balance.THROW_WINDUP+1)
-
-func reachable_backline(enemy: Dictionary, origin: Vector2, radius_squared: float) -> bool:
-	var backline: Array[Vector2]=[]
-	for guard in m.state.battle.guardians:
-		if guard.hp>0 and values(guard).block==0:backline.append(pad(guard))
-	if backline.is_empty():return false
-	var path: Array=m.map_data().paths[enemy.lane]
-	var traveled:=0.0
-	for i in range(1,path.size()):
-		var start:=Vector2(path[i-1][0],path[i-1][1])
-		var end:=Vector2(path[i][0],path[i][1])
-		var next_distance:=traveled+start.distance_to(end)
-		if next_distance>enemy.distance:
-			if traveled<enemy.distance:start=origin
-			for point in backline:
-				var nearest:=Geometry2D.get_closest_point_to_segment(point,start,end)
-				if point.distance_squared_to(nearest)<=radius_squared:return true
-		traveled=next_distance
-	return false
+		if shell_thrower:
+			m.pose(e,"windup",Balance.THROW_WINDUP+1)
+			enemy_cue(e.actor,e.id,"warn","throw",origin,"瞄准",[cue_target(nearest,true)],Balance.THROW_WINDUP)
 
 func settle_throws(chain_sources: Dictionary) -> void:
 	var b=m.state.battle
@@ -446,9 +477,12 @@ func settle_throws(chain_sources: Dictionary) -> void:
 				e.throw_ready=b.tick+Balance.THROW_RELOAD
 				if not b.has("seed_projectiles"):b.seed_projectiles=[]
 				b.seed_projectiles.append({"from":e.id,"to":target.id,"damage":e.throw_damage,"origin":[origin.x,origin.y],"land":b.tick+Balance.THROW_FLIGHT})
+				enemy_cue(e.actor,e.id,"flight","throw",origin,"投掷",[cue_target(target,true)],Balance.THROW_FLIGHT)
 			else:hit_throw(e.id,e.actor,e.throw_damage,target,chain_sources)
 
 func interrupt_throw(enemy: Dictionary) -> void:
+	if enemy.actor==Balance.SHELL_THROWER and enemy.get("throw_at",-1)>=0:
+		enemy_cue(enemy.actor,enemy.id,"cancel","throw",pos(enemy),"打断")
 	if enemy.hp>0 and enemy.actor==Balance.SHELL_THROWER:
 		enemy.throw_at=Balance.THROW_INTERRUPTED
 		enemy.throw_ready=m.state.battle.tick+Balance.THROW_INTERRUPT_RECOVERY
@@ -461,16 +495,25 @@ func settle_seed_projectiles(chain_sources: Dictionary) -> void:
 	for seed in b.seed_projectiles.duplicate():
 		if seed.land>b.tick:continue
 		b.seed_projectiles.erase(seed)
+		var landed:=false
+		var origin:=cue_source_point(seed.from,seed.origin)
 		for guard in b.guardians:
 			if guard.id==seed.to and guard.hp>0:
-				hit_throw(seed.from,Balance.SHELL_THROWER,seed.damage,guard,chain_sources)
+				var shield: int=guard.shield
+				var damage:=hit_throw(seed.from,Balance.SHELL_THROWER,seed.damage,guard,chain_sources)
+				var cue:=enemy_cue(Balance.SHELL_THROWER,seed.from,"cast","throw",origin,"砸中",[cue_target(guard,true)])
+				cue.hp_lost=damage
+				cue.shield_lost=shield-guard.shield
+				landed=true
 				break
+		if not landed:enemy_cue(Balance.SHELL_THROWER,seed.from,"cancel","throw",origin,"落空")
 
-func hit_throw(source: int, actor: String, raw: int, target: Dictionary, chains: Dictionary) -> void:
+func hit_throw(source: int, actor: String, raw: int, target: Dictionary, chains: Dictionary) -> int:
 	var shield: int=target.shield
 	var damage:=apply_attack(action(source,target.id,raw,actor,"throw"),chains)
 	var point:=pad(target)
 	m.events.append({"kind":"s5_throw_hit","from":source,"to":target.id,"position":[point.x,point.y],"hp_lost":damage,"shield_lost":shield-target.shield})
+	return damage
 
 func process_followups(attacks: Array) -> void:
 	var b=m.state.battle
@@ -579,6 +622,12 @@ func block_enemies() -> void:
 			e.collision_pending = 0
 			e.erase("boss_impact_pending")
 		if e.burrow_state in ["underground","emerging"]:e.last_blocker=-1;continue
+		if e.burrow_state == "warning" and e.has("mole_guard"):
+			# The warning is on the surface and can be hit. A disabled cast
+			# or vanished blocker consumes the one attempt without a tunnel.
+			if not mole_dive_disabled(e) and blockers.any(func(g): return g.id == e.mole_guard):
+				continue
+			cancel_mole_dive(e)
 		if e.target == -1 and not blockers.is_empty():
 			var candidates=[]
 			var point := pos(e)
@@ -589,8 +638,16 @@ func block_enemies() -> void:
 				if occupied.get(g.id,0)<d.block and distance<=d.radius:candidates.append({"g":g,"distance":distance})
 			candidates.sort_custom(func(a,c):return a.distance<c.distance if a.distance!=c.distance else a.g.id<c.g.id)
 			if not candidates.is_empty():
-				e.target=candidates[0].g.id;occupied[e.target]=occupied.get(e.target,0)+1
+				var candidate: Dictionary = candidates[0].g
+				if e.actor == "burrow_mole" and e.burrow_state == "ground" and not e.burrow_done and not mole_dive_disabled(e):
+					if start_mole_dive(e, candidate):
+						continue
+				e.target=candidate.id;occupied[e.target]=occupied.get(e.target,0)+1
 		if e.target != -1:
+			# Finish pre-update warnings on a legacy mid-wave save normally,
+			# unless the old scripted attempt meets a blocker before diving.
+			if e.burrow_state == "warning" and e.actor == "burrow_mole":
+				cancel_mole_dive(e)
 			if not e.first_contact:e.cooldown=maxi(e.cooldown,m.definition(e.actor,false).interval_ticks);e.first_contact=true
 			if e.charged and not e.impact_done:e.collision_pending=6;e.impact_done=true
 			var boss: Dictionary = e.get("boss", {})
@@ -613,6 +670,8 @@ func block_enemies() -> void:
 				if not breaks:
 					boss.active_until = -1
 				Mechanics.record(b, {"kind": "boss_breakthrough" if breaks else "boss_intercepted", "boss": boss.id, "guard": e.target})
+			if e.actor=="roller" and not e.has("boss") and e.charge_warning>0:
+				enemy_cue(e.actor,e.id,"cancel","charge",pos(e),"拦住")
 			e.free_ticks=0;e.charged=false;e.charge_warning=0;e.charge_spent=true
 			if prior!=e.target:
 				m.events.append({"kind":"s5_block","from":e.target,"to":e.id})
@@ -673,6 +732,11 @@ func move_enemies() -> void:
 	for e in b.enemies:
 		if e.hp<=0:continue
 		e.slow=0.0
+		if e.actor == "burrow_mole" and e.burrow_state == "underground":
+			# Stale status timers, facilities, or a dying blocker must not
+			# strand an untargetable enemy under the road.
+			move_mole(e)
+			continue
 		if e.burrow_state!="underground":
 			if e.trap_until>b.tick:e.slow=e.trap_slow
 			for slow in e.s5_slows:e.slow=maxf(e.slow,slow.slow)
@@ -688,6 +752,7 @@ func move_enemies() -> void:
 			continue
 		if (e.target != -1 and not e.get("boss", {}).get("piercing", false)) or e.control_until > b.tick or Balance.frozen(e,b.tick):continue
 		if e.pose in ["support_windup","support_cast","support_interrupt"]:continue
+		if e.actor==Ember.ID and e.pose_until>b.tick and e.pose in ["windup","attack","interrupt"]:continue
 		if e.actor==Balance.SHELL_THROWER and e.pose_until>b.tick and e.pose in ["windup","interrupt"]:continue
 		if e.get("boss", {}).get("skill") == "charge" and e.boss.warning_until >= 0:
 			continue
@@ -700,27 +765,118 @@ func move_enemies() -> void:
 		if e.actor=="roller" and not e.charge_spent:
 			if e.charge_warning>0:
 				e.charge_warning-=1
-				if e.charge_warning==0:e.charged=true;e.charge_spent=true
+				if e.charge_warning==0:
+					e.charged=true;e.charge_spent=true
+					if not e.has("boss"):enemy_cue(e.actor,e.id,"flight","charge",pos(e),"冲线")
 			else:
 				e.free_ticks+=1
 				if e.free_ticks >= (28 if convoy else 60):
 					e.charge_warning = 28 if convoy else 15
 					m.pose(e, "curl", e.charge_warning)
 					m.events.append({"kind": "s5_charge_warning", "id": e.id})
+					if not e.has("boss"):enemy_cue(e.actor,e.id,"warn","charge",pos(e),"卷球蓄势",[],e.charge_warning)
 		e.distance=minf(m.path_length(e.lane),e.distance+speed(e)*m.STEP)
 
+func mole_dive_disabled(e: Dictionary) -> bool:
+	var tick_index: int = m.state.battle.tick
+	return Balance.frozen(e,tick_index) or e.control_until > tick_index or e.push_at == tick_index
+
+func start_mole_dive(e: Dictionary, g: Dictionary) -> bool:
+	var center := pad(g)
+	var assigned: Dictionary = m.CampaignSkills.lane_at(m,center,e.lane)
+	var closest: Dictionary = m.CampaignSkills.lane_at(m,center)
+	# Shared treads qualify in both lanes. Parallel treads do not qualify
+	# merely because one is within the perimeter of a bigmouth on another.
+	if assigned.is_empty() or assigned.gap > closest.gap + MOLE_LANE_TOLERANCE or assigned.distance < e.distance:
+		return false
+	var exit := mole_tunnel_exit(e,center,values(g).radius)
+	if exit <= e.distance + 2.0:
+		return false
+	e.burrow_done = true
+	e.burrow_state = "warning"
+	e.stage_ticks = MOLE_STAGE_TICKS
+	e.mole_guard = g.id
+	e.mole_exit = exit
+	e.last_blocker = -1
+	m.pose(e,"dive",MOLE_STAGE_TICKS+1)
+	m.events.append({"kind":"burrow","id":e.id,"guard":g.id,"exit":exit})
+	describe_mole(e,"warn","准备钻地",exit,MOLE_STAGE_TICKS)
+	return true
+
+func mole_tunnel_exit(e: Dictionary, center: Vector2, radius: float) -> float:
+	# Walk only the contiguous part of the current logical path inside this
+	# blocker circle; never jump across a hairpin or to the other lane.
+	var path: Array = m.map_data().paths[e.lane]
+	var length: float = m.path_length(e.lane)
+	var traveled := 0.0
+	var limit := minf(e.distance + MOLE_MAX_TUNNEL,length - 2.0)
+	for i in range(1,path.size()):
+		var a := Vector2(path[i-1][0],path[i-1][1])
+		var z := Vector2(path[i][0],path[i][1])
+		var span := a.distance_to(z)
+		var end := traveled + span
+		if end > e.distance and span > 0.0:
+			var direction := (z-a)/span
+			var delta := center-a
+			var projection := delta.dot(direction)
+			var lateral_squared := maxf(0.0,delta.length_squared()-projection*projection)
+			var far := projection + sqrt(maxf(0.0,radius*radius-lateral_squared))
+			if far <= span:
+				return minf(limit,traveled+far+2.0)
+		traveled = end
+		if traveled >= limit:
+			break
+	return limit
+
+func describe_mole(e: Dictionary, phase: String, label: String, exit: float, duration: int = 0) -> void:
+	var cue:=enemy_cue(e.actor,e.id,phase,"burrow",pos(e),label,[],duration)
+	var end: Vector2=m.enemy_position({"lane":e.lane,"distance":exit})
+	cue.target_points=[cue_xy(end)]
+	if phase=="cast":return
+	var knots: Array=[cue_xy(pos(e))]
+	var path: Array=m.map_data().paths[e.lane]
+	var traveled:=0.0
+	for i in range(1,path.size()):
+		traveled+=Vector2(path[i-1][0],path[i-1][1]).distance_to(Vector2(path[i][0],path[i][1]))
+		if traveled>=exit:break
+		if traveled>e.distance:knots.append(path[i].duplicate())
+	knots.append(cue_xy(end))
+	cue.cue_path=knots
+
+func cancel_mole_dive(e: Dictionary) -> void:
+	e.burrow_done = true
+	e.burrow_state = "ground"
+	e.stage_ticks = 0
+	e.erase("mole_guard")
+	e.erase("mole_exit")
+	m.pose(e,"interrupt",7)
+	m.events.append({"kind":"burrow_interrupt","id":e.id})
+	enemy_cue(e.actor,e.id,"cancel","burrow",pos(e),"未钻成")
+
 func move_mole(e: Dictionary) -> bool:
-	var length=m.path_length(e.lane)
 	match e.burrow_state:
-		"ground":
-			if not e.burrow_done and e.distance>=length*.35:e.burrow_state="warning";e.stage_ticks=20;m.pose(e,"dive",20);m.events.append({"kind":"burrow","id":e.id});return true
 		"warning":
 			e.stage_ticks-=1
-			if e.stage_ticks<=0:e.burrow_state="underground"
+			if e.stage_ticks<=0:
+				e.burrow_state="underground"
+				e.burrow_done = true
+				e.erase("mole_guard")
+				var exit: float=maxf(e.distance,e.get("mole_exit",m.path_length(e.lane)*.6))
+				describe_mole(e,"flight","钻地",exit)
 			return true
 		"underground":
-			e.distance=minf(length*.6,e.distance+48*m.STEP);e.pose="burrow"
-			if e.distance>=length*.6:e.burrow_state="emerging";e.stage_ticks=20;e.burrow_done=true;m.pose(e,"emerge",20)
+			# Finishing an in-progress old save without an explicit exit
+			# preserves its original emergence point, never moving backward.
+			var exit: float = maxf(e.distance,e.get("mole_exit",m.path_length(e.lane)*.6))
+			e.distance = minf(exit,e.distance+MOLE_BURROW_SPEED*m.STEP)
+			e.pose = "burrow"
+			if e.distance >= exit:
+				e.burrow_state="emerging"
+				e.stage_ticks=MOLE_STAGE_TICKS
+				e.burrow_done=true
+				e.erase("mole_exit")
+				m.pose(e,"emerge",MOLE_STAGE_TICKS)
+				describe_mole(e,"cast","钻出",e.distance,MOLE_STAGE_TICKS)
 			return true
 		"emerging":
 			e.stage_ticks-=1
@@ -756,29 +912,47 @@ func snails(heals: Array) -> void:
 		if e.heal_warning>0:
 			e.heal_warning-=1
 			if e.heal_warning==0:
+				var origin:=pos(e)
+				var gathered:=false
 				for target in b.enemies:
-					if target.id in e.heal_targets and snail_target(e,target):heals.append({"from":e.id,"to":target.id,"amount":5,"snail":true})
+					if target.id in e.heal_targets and snail_target(e,target):
+						heals.append({"from":e.id,"to":target.id,"amount":5,"snail":true,"cue_actor":e.actor,"cue_origin":origin})
+						gathered=true
+				if not gathered:enemy_cue(e.actor,e.id,"cancel","heal",origin,"未疗伤")
 				e.heal_in=60;e.heal_targets=[]
 			continue
 		e.heal_in=maxi(0,e.heal_in-1)
 		if e.heal_in>0:continue
 		var nearby=b.enemies.filter(func(target):return snail_target(e,target) and target.hp<target.max_hp)
 		nearby.sort_custom(func(a,c):return float(a.hp)/a.max_hp<float(c.hp)/c.max_hp if float(a.hp)/a.max_hp!=float(c.hp)/c.max_hp else a.id<c.id)
-		if not nearby.is_empty():e.heal_targets=nearby.slice(0,2).map(func(t):return t.id);e.heal_warning=20;m.pose(e,"heal",20);m.events.append({"kind":"s5_heal_warning","id":e.id})
+		if not nearby.is_empty():
+			var chosen: Array=nearby.slice(0,2)
+			e.heal_targets=chosen.map(func(t):return t.id);e.heal_warning=20
+			m.pose(e,"heal",20);m.events.append({"kind":"s5_heal_warning","id":e.id})
+			enemy_cue(e.actor,e.id,"warn","heal",pos(e),"药篓蓄力",chosen.map(func(t):return cue_target(t,false)),20)
 
 func snail_target(source: Dictionary,target: Dictionary) -> bool:
 	return target.actor!="herb_snail" and target.lane==source.lane and m.targetable(target) and absf(target.distance-source.distance)<=100
+
+func interrupt_snail(enemy: Dictionary) -> void:
+	if enemy.heal_warning>0:enemy_cue(enemy.actor,enemy.id,"cancel","heal",pos(enemy),"打断")
+	enemy.heal_warning=0
+	enemy.heal_targets=[]
 
 func support_casts(heals: Array) -> void:
 	var b=m.state.battle
 	for e in b.enemies:
 		if e.hp<=0 or not e.actor in Balance.SUPPORT_ENEMIES:continue
+		if e.actor==Clover.ID and Clover.active(b):
+			Clover.step(self,b,e,heals)
+			continue
 		var cast: Dictionary=m.definition(e.actor,false).cast
 		if e.control_until>b.tick or Balance.frozen(e,b.tick) or e.get("quiet_until",0)>b.tick:
 			interrupt_support(e)
 			continue
 		if e.cast_at>=0 and e.cast_at>b.tick:continue
 		if e.cast_at<0 and (e.cast_ready>b.tick or e.target!=-1):continue
+		var labels: Array=SUPPORT_FEEDBACK[e.actor]
 		var origin:=pos(e)
 		var allies: bool=cast.effect in ["heal","move_up"]
 		var candidates=[]
@@ -804,13 +978,15 @@ func support_casts(heals: Array) -> void:
 			e.cast_at=b.tick+cast.windup
 			m.pose(e,"support_windup",cast.windup+1)
 			m.events.append({"kind":"s5_support_warning","from":e.id,"effect":cast.effect,"duration":cast.windup,"position":[origin.x,origin.y]})
+			cue_meta(m.events.back(),e.actor,e.id,labels[0],cue_warning_targets(candidates,e.cast_targets))
 			continue
 		var impacts=[]
+		var applied=[]
 		for candidate in candidates:
 			var target: Dictionary=candidate.entity
 			if not target.id in e.cast_targets:continue
 			match cast.effect:
-				"heal":heals.append({"from":e.id,"to":target.id,"amount":cast.amount,"snail":true})
+				"heal":heals.append({"from":e.id,"to":target.id,"amount":cast.amount,"snail":true,"cue_actor":e.actor,"cue_origin":origin})
 				"move_up":target.move_up_until=b.tick+cast.duration
 				"attack_down":
 					if target.get("attack_slow_until",0)<=b.tick:target.cooldown=roundi(target.cooldown*Balance.attack_slow_multiplier(m))
@@ -819,11 +995,22 @@ func support_casts(heals: Array) -> void:
 					target.freeze_until=b.tick+cast.duration
 					target.freeze_ready=target.freeze_until+40
 			impacts.append([candidate.point.x,candidate.point.y])
+			applied.append({"id":target.id,"point":candidate.point})
 		e.cast_at=-1
 		e.cast_targets=[]
 		e.cast_ready=b.tick+cast.reload
 		m.pose(e,"support_cast",10)
 		m.events.append({"kind":"s5_support_cast","from":e.id,"effect":cast.effect,"targets":impacts,"position":[origin.x,origin.y]})
+		if cast.effect=="heal":
+			# Old raw event stays compatible; only actual settled healing gets a cue.
+			m.events.back().cue_deferred=true
+			if applied.is_empty():enemy_cue(e.actor,e.id,"cancel","heal",origin,"未疗伤")
+		elif applied.is_empty():
+			cue_meta(m.events.back(),e.actor,e.id,"落空",[])
+			m.events.back().cue_phase="cancel"
+		else:
+			cue_meta(m.events.back(),e.actor,e.id,labels[1],applied)
+			m.events.back().duration=cast.duration
 
 func interrupt_support(enemy: Dictionary) -> void:
 	if enemy.get("cast_at",-1)<0:return
@@ -832,6 +1019,9 @@ func interrupt_support(enemy: Dictionary) -> void:
 	enemy.cast_ready=m.state.battle.tick+32
 	m.pose(enemy,"support_interrupt",10)
 	m.events.append({"kind":"s5_support_interrupt","from":enemy.id})
+	if enemy.actor in SUPPORT_FEEDBACK:
+		m.events.back().merge({"effect":m.definition(enemy.actor,false).cast.effect,"position":cue_xy(pos(enemy))},true)
+		cue_meta(m.events.back(),enemy.actor,enemy.id,"打断",[])
 
 func bell_targets(bell: Dictionary, guards: Array, calm: bool) -> Array:
 	var radius: float = values(bell).radius
@@ -992,15 +1182,38 @@ func grant_shield(g: Dictionary,amount: int,source: String) -> int:
 
 func settle_heals(heals: Array) -> void:
 	var b=m.state.battle
+	var support_feedback: Dictionary={}
 	for h in heals:
+		var actor: String=h.get("cue_actor","")
+		if not actor.is_empty() and not support_feedback.has(h.from):
+			support_feedback[h.from]={"actor":actor,"origin":h.cue_origin,"targets":[],"gains":[]}
+		var triage: bool=h.get("clover_triage",false)
+		var landed := {}
+		var gained := 0
 		for target in b.enemies if h.snail else b.guardians:
 			if target.id!=h.to:continue
+			if triage and not Clover.may_land(self,h,target):break
 			var amount=mini(h.amount,(target.max_hp if h.snail else m.stats(target.actor).hp)-target.hp)
 			if amount<=0:break
 			target.hp+=amount;m.metric("snail_heal" if h.snail else "heal",amount,"" if h.snail else "healer")
 			if not h.snail:observe(h.from,"healing",amount)
 			m.events.append({"kind":"heal","from":h.from,"to":h.to,"amount":amount,"snail":h.snail})
+			if not actor.is_empty():
+				support_feedback[h.from].targets.append(cue_target(target,false))
+				support_feedback[h.from].gains.append(amount)
+			if triage:
+				landed=target
+				gained=amount
 			break
+		if triage:
+			Clover.feedback(self,h,landed,gained)
+	for source in support_feedback:
+		var cast: Dictionary=support_feedback[source]
+		if cast.targets.is_empty():
+			enemy_cue(cast.actor,source,"cancel","heal",cast.origin,"未疗伤")
+		else:
+			var cue:=enemy_cue(cast.actor,source,"cast","heal",cast.origin,"疗伤",cast.targets)
+			cue.healed_amounts=cast.gains
 
 func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 	var b=m.state.battle
@@ -1075,13 +1288,19 @@ func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 		var hit := {"kind":"hit","from":attack.from,"to":attack.to,"amount":amount}
 		if absorb > 0: hit.shield_lost = absorb
 		m.events.append(hit)
+		if attack.has("roller_origin") and before>0 and (before>entity.hp or absorb>0):
+			var cue:=enemy_cue(attack.actor,attack.from,"cast","charge",attack.roller_origin,"撞上",[cue_target(entity,true)])
+			cue.hp_lost=before-entity.hp
+			cue.shield_lost=absorb
 		var effect: String=attack.get("visual","")
 		if effect.is_empty() and attack.kind in ["chain","counter"]:effect=attack.kind
 		if not effect.is_empty() and before>0 and not entity.has("pad"):
 			var point:=pos(entity)
 			m.events.append({"kind":"s5_guard_impact","effect":effect,"position":[point.x,point.y]})
 		if entity.hp>0 and amount>0:
-			if entity.actor==Balance.SHELL_THROWER and entity.throw_at>=0 and attack.kind=="tool":
+			if entity.actor==Ember.ID and entity.get("ember_at",-1)>=0 and attack.kind=="tool":
+				Ember.interrupt(self,entity)
+			elif entity.actor==Balance.SHELL_THROWER and entity.throw_at>=0 and attack.kind=="tool":
 				interrupt_throw(entity)
 			elif entity.get("cast_at",-1)>=0 and attack.kind=="tool":
 				interrupt_support(entity)
@@ -1127,14 +1346,19 @@ func departures() -> void:
 				b.goal.boss_defeated = true
 				notice(b, "首领已击败", {"kind": "boss_defeated", "boss": e.boss.id})
 			if e.elite:b.elite_killed=true
+			var split_points: Array=[]
 			if e.actor=="sprout_slime":
 				var start := maxf(0.0, e.distance - 8.0)
 				var spread: float = 16.0 if m.level().get("formation_revision", 0) == 1 else 0.0
 				start = clampf(start - spread * 0.5, 0.0, m.path_length(e.lane) - spread)
 				for child in range(2):
-					b.pending.append({"enemy":"slimelet","lane":e.lane,"distance":start + child * spread,"crossed":e.crossed,"at_tick":b.tick+1,"resolved_factor":e.resolved_factor,"cart_contact":e.cart_contact})
+					var distance: float=start+child*spread
+					b.pending.append({"enemy":"slimelet","lane":e.lane,"distance":distance,"crossed":e.crossed,"at_tick":b.tick+1,"resolved_factor":e.resolved_factor,"cart_contact":e.cart_contact})
+					split_points.append(cue_xy(m.enemy_position({"lane":e.lane,"distance":distance})))
 				m.events.append({"kind":"split","position":[point.x,point.y]})
 			m.events.append({"kind":"retreat","id":e.id,"actor":e.actor,"elite":e.elite,"position":[point.x,point.y]});b.enemies.remove_at(i)
+			if not split_points.is_empty():
+				enemy_cue(e.actor,e.id,"cast","split",point,"分成两只").target_points=split_points
 		elif e.distance>=m.path_length(e.lane):
 			if e.has("boss"):
 				b.goal.result = "boss_escaped"
@@ -1154,7 +1378,7 @@ func departures() -> void:
 				lost=mini(b.hp,lost);b.hp-=lost
 				if lost>0 and "last_basket" in b.upgrades and not b.last_basket_used:b.last_basket_used=true;b.followups.append({"kind":"rally","at_tick":b.tick+1})
 			b.leaks+=1;b.report.leaks.append({"actor":e.actor,"lane":e.lane,"wave":b.wave,"tick":b.tick,"amount":lost})
-			m.events.append({"kind":"leak","lane":e.lane,"amount":lost,"absorbed":absorbed,
+			m.events.append({"kind":"leak","enemy_id":e.id,"lane":e.lane,"amount":lost,"absorbed":absorbed,
 				"position":[point.x,point.y]});b.enemies.remove_at(i)
 
 func can_control(e: Dictionary,push: bool = false) -> bool:

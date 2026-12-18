@@ -63,12 +63,19 @@ static func valid_random_games(value: Dictionary) -> bool:
 		if indices not in allowed:
 			return false
 		allowed.erase(indices)
+	var step: Variant = reels.get("stake_step")
+	var ceiling: Variant = reels.get("stake_max")
+	if not positive_integer(step) or not positive_integer(ceiling):
+		return false
+	if int(ceiling) % int(step) != 0 or not stakes.all(func(s): return int(s) % int(step) == 0 and int(s) <= int(ceiling)):
+		return false
 	var denominator: Variant = reels.get("payout_denominator")
 	var numerators: Variant = reels.get("payout_numerators")
 	if not positive_integer(denominator) or not numerators is Array or numerators.size() != 9:
 		return false
 	for numerator in numerators:
-		if not positive_integer(numerator, true) or int(numerator) * prior > 1_000_000_000 * int(denominator):
+		if not positive_integer(numerator, true) or int(numerator) * int(ceiling) > 1_000_000_000 * int(denominator) \
+				or int(numerator) * int(step) % int(denominator) != 0:
 			return false
 		for stake in stakes:
 			if int(numerator) * int(stake) % int(denominator) != 0:

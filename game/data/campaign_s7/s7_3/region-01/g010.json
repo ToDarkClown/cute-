@@ -14,7 +14,7 @@
   "legacy_milestone": "",
   "map": "M01",
   "name": "010 · 守望萝卜田",
-  "note": "先在两条入口路段各放一个守卫，合流后留一个守位补漏。",
+  "note": "上路的史莱姆到齐后，风兔会从下路跑出来。别把守卫全堆在一边。",
   "recipe": {
     "campaign": true,
     "facility_cells": [
@@ -172,7 +172,7 @@
   "teach": [],
   "team_cap": 4,
   "unlock_after": "G009",
-  "content_revision": 3,
+  "content_revision": 5,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -187,7 +187,7 @@
           "lane": 1
         },
         {
-          "at_tick": 100,
+          "at_tick": 70,
           "enemy": "slime",
           "lane": 0
         }
@@ -206,23 +206,24 @@
           "lane": 0
         },
         {
-          "at_tick": 64,
-          "enemy": "slime",
-          "lane": 0
+          "at_tick": 44,
+          "enemy": "shell_thrower",
+          "lane": 0,
+          "throw_damage": 6
         },
         {
-          "at_tick": 124,
+          "at_tick": 100,
           "enemy": "wind_hare",
           "lane": 1
         },
         {
-          "at_tick": 188,
+          "at_tick": 134,
           "enemy": "slime",
           "lane": 1
         }
       ],
       "wave": 2,
-      "resolved_threat": 4.7,
+      "resolved_threat": 5.8,
       "formation": "armor"
     },
     {
@@ -235,7 +236,7 @@
           "lane": 1
         },
         {
-          "at_tick": 100,
+          "at_tick": 72,
           "enemy": "armadillo",
           "lane": 0
         }
@@ -245,7 +246,7 @@
       "formation": "patrol"
     },
     {
-      "name": "分段总攻",
+      "name": "风兔换边",
       "profile": "finale",
       "spawns": [
         {
@@ -254,61 +255,63 @@
           "lane": 0
         },
         {
-          "at_tick": 64,
+          "at_tick": 40,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 128,
+          "at_tick": 76,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 192,
+          "at_tick": 114,
+          "enemy": "shell_thrower",
+          "lane": 0,
+          "throw_damage": 6
+        },
+        {
+          "at_tick": 150,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 256,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 316,
+          "at_tick": 190,
           "enemy": "wind_hare",
           "lane": 1
         },
         {
-          "at_tick": 380,
+          "at_tick": 224,
           "enemy": "slime",
           "lane": 1
         },
         {
-          "at_tick": 444,
+          "at_tick": 264,
           "enemy": "slime",
           "lane": 1
         },
         {
-          "at_tick": 508,
+          "at_tick": 302,
           "enemy": "slime",
           "lane": 1
         }
       ],
       "wave": 4,
-      "resolved_threat": 9.7,
+      "resolved_threat": 10.8,
       "formation": "concentrated"
     }
   ],
   "map_template": "g010",
   "difficulty": "elite",
-  "strategy_hint": "先在两条入口路段各放一个守卫，合流后留一个守位补漏。",
+  "strategy_hint": "上路的史莱姆到齐后，风兔会从下路跑出来。别把守卫全堆在一边。",
   "formation_revision": 1,
   "region_id": "region-01",
   "chapter_id": "chapter-01",
   "threat_budget": [
     2.0,
-    4.7,
+    5.8,
     2.6,
-    9.7
-  ]
+    10.8
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

@@ -3,7 +3,7 @@
   "balance_revision": "S5-2",
   "chapter": 7,
   "chapter_name": "环田纵深",
-  "content_revision": 4,
+  "content_revision": 5,
   "elite_offer": true,
   "enabled_terrain": [
     "highground",
@@ -653,8 +653,9 @@
         },
         {
           "at_tick": 167,
-          "enemy": "slime",
-          "lane": 0
+          "enemy": "shell_thrower",
+          "lane": 0,
+          "throw_damage": 9
         },
         {
           "at_tick": 173,
@@ -703,7 +704,7 @@
         }
       ],
       "wave": 5,
-      "resolved_threat": 34.0,
+      "resolved_threat": 35.1,
       "formation": "rush"
     },
     {
@@ -839,7 +840,8 @@
     22.6,
     16.4,
     29.5,
-    34.0,
+    35.1,
     36.28
-  ]
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

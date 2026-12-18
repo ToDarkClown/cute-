@@ -34,9 +34,10 @@ func _initialize() -> void:
 		check(choice == Rules.recommend(m,"bigmouth",queue) and JSON.stringify(m.state)==before,"deterministic, no writes "+id)
 		check(m.tool_open("whistle_focus") == (number>=3),"actual Q gate "+id)
 		check(m.tool_open("radish_aid") == (number>=4),"actual W gate "+id)
-		check(m.can_recruit("longneck") == (number==6),"actual longneck gate "+id)
+		check(m.can_recruit("longneck") == (number>=4),"actual longneck gate "+id)
 		if number == 1:
-			check(early=="M01" and queue.size()==1 and b.food==4 and m.level().waves.size()==3,"G001 first screen")
+			check(early=="harvest" and queue.size()==1 and b.food==4 and m.level().waves.size()==2,"G001 first screen")
+			done.harvest=true
 			check(step("healer")=="healer_first" and step("bigmouth")=="M02" and step()=="M01","choose or cancel")
 			check(not m.start_wave() and step()=="M01","failed start does not advance")
 			var spare := 1 if choice.pad == 0 else 0
@@ -71,6 +72,9 @@ func _initialize() -> void:
 			check(step()=="heal.start","start wave hint follows healer placement")
 			done["heal.start"]=true
 			check(step()!="heal.start","start wave hint retires once seen")
+		if number == 4:
+			check(step()=="longneck","first actual longneck")
+			done.longneck=true
 		if number in [3,4]:
 			check(m.place("bigmouth",choice.pad) and m.start_wave(),"new fight "+id)
 			check(Rules.skill(m,seen).is_empty(),"no fake targets "+id)
@@ -87,12 +91,13 @@ func _initialize() -> void:
 		if number == 6:
 			done.harvest=true
 			done.leafy=true
-			check(step()=="longneck","first actual longneck")
 			b.wave=1
 			check(step()=="thrower","actual投手")
 			b.wave=2
 			check(step()!="thrower","past投手")
 	done.heal=true
+	done["plot.third"]=true
+	done.edamame=true
 	for entry in [[11,"fog"],[31,"mushroom"],[41,"deepseek"],[61,"claude"],[81,"bell"]]:
 		var id := "G%03d" % entry[0]
 		for earlier in range(1,entry[0]):

@@ -4,7 +4,7 @@
   "map": "M03",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 3,
+  "content_revision": 4,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -271,9 +271,10 @@
           "at_tick": 48
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 78
+          "at_tick": 78,
+          "throw_damage": 10
         },
         {
           "enemy": "frost_moth",
@@ -301,7 +302,7 @@
           "at_tick": 165
         }
       ],
-      "resolved_threat": 16.8
+      "resolved_threat": 17.9
     },
     {
       "wave": 4,
@@ -400,7 +401,8 @@
   "threat_budget": [
     7.2,
     14.8,
-    16.8,
+    17.9,
     24.1
-  ]
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

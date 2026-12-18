@@ -1,5 +1,6 @@
 extends RefCounted
 ## Session-only presentation RNG. No battle/saved dictionary is ever modified.
+const Journey := preload("res://scripts/garden_guard/s7_region_journey.gd")
 const MEDIUM := 1
 var _rng := RandomNumberGenerator.new()
 var _last_by_level: Dictionary = {}
@@ -10,9 +11,7 @@ func _init() -> void:
 	_rng.randomize()
 
 static func _winter(level_id: String) -> bool:
-	if level_id.length() != 4 or not level_id.begins_with("G") or not level_id.substr(1).is_valid_int():
-		return false
-	return int(level_id.substr(1)) in range(201, 251)
+	return Journey.override_for(level_id) == "region-05"
 
 func restore(battle: Dictionary) -> void:
 	# Saves from earlier versions contain no weather. Loading a battle keeps a

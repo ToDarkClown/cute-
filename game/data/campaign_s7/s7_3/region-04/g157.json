@@ -4,7 +4,7 @@
   "map": "M03",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -264,9 +264,10 @@
           "at_tick": 28
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 28
+          "at_tick": 28,
+          "throw_damage": 10
         },
         {
           "enemy": "slime",
@@ -299,7 +300,7 @@
           "at_tick": 84
         }
       ],
-      "resolved_threat": 14.6
+      "resolved_threat": 15.7
     },
     {
       "wave": 3,
@@ -337,9 +338,10 @@
           "at_tick": 47
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 2,
-          "at_tick": 57
+          "at_tick": 57,
+          "throw_damage": 10
         },
         {
           "enemy": "armadillo",
@@ -382,7 +384,7 @@
           "at_tick": 156
         }
       ],
-      "resolved_threat": 25.8
+      "resolved_threat": 26.9
     },
     {
       "wave": 4,
@@ -415,9 +417,10 @@
           "at_tick": 28
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 28
+          "at_tick": 28,
+          "throw_damage": 10
         },
         {
           "enemy": "sprout_slime",
@@ -465,7 +468,7 @@
           "at_tick": 112
         }
       ],
-      "resolved_threat": 19.8
+      "resolved_threat": 20.9
     }
   ],
   "mechanics": {
@@ -487,8 +490,9 @@
   "formation_revision": 1,
   "threat_budget": [
     8.8,
-    14.6,
-    25.8,
-    19.8
-  ]
+    15.7,
+    26.9,
+    20.9
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

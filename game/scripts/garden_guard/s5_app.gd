@@ -126,6 +126,15 @@ var interrupted_achievement := ""
 var startup_restoring=true
 var resource_badges: Control
 var slot_stake_badge: Control
+var slot_prize_badge: Control
+# Short, unscaled field-side beat before player-facing wave decisions. Never saved.
+const WAVE_TAIL_SECONDS := 0.38
+const WAVE_NOTICE_SECONDS := 0.86
+var wave_outro_battle: Dictionary = {}
+var wave_outro_index := -1
+var wave_outro_phase := ""
+var wave_outro_age := 0.0
+var wave_outro_chip: Label
 var battle_result_effect: BattleResultEffect
 var played_ending: Dictionary = {}
 var skip_release_key := KEY_NONE
@@ -886,8 +895,8 @@ func show_resource_changes() -> void:
 	arcade_gain_pending = false
 	if is_instance_valid(card_opening):card_opening.set_coin_balance(coins)
 	var slot_open: bool = small_mode() and model.camp_goals.Arcade.Slots.is_slot(model.state.camp.activity)
-	var quiet_pet: bool = model.state.mode == "pet" and not desktop_view.activity_open() and model.state.camp.pet_life.mode != "free"
-	resource_badges.visible=not quiet_pet and not card_stage and not is_instance_valid(battle_result_effect) and (not slot_open or is_instance_valid(slot_stake_badge))
+	var quiet_pet: bool = model.state.mode == "pet" and not desktop_view.activity_open() and model.state.camp.pet_life.mode != "free" and desktop_purchase_window() == null
+	resource_badges.visible=not quiet_pet and not card_stage and not is_instance_valid(battle_result_effect) and (not slot_open or is_instance_valid(slot_stake_badge) or is_instance_valid(slot_prize_badge))
 	if not resource_badges.visible or slot_open:return
 	if not small_mode() and food_delta!=0:resource_badge("粮",food_delta)
 	# Skip can finish the animation before the first wallet observation. The campaign
@@ -910,10 +919,29 @@ func dismiss_resource_floats() -> void:
 		resource_badges.remove_child(child)
 		child.queue_free()
 	slot_stake_badge = null
+	slot_prize_badge = null
 
-func resource_badge(currency: String, amount: int, animate_gain: bool = false, slot_area: Rect2 = Rect2()) -> void:
+## Windows clips the transparent pet window to its input polygon. A shop debit
+## belongs on the native storefront, not behind it on the pet silhouette. The
+## Window survives rebuilding the wardrobe's scrollable page after purchase.
+func desktop_purchase_window() -> Window:
+	if not small_mode() or desktop_view.activity_open():
+		return null
+	if manage_open() and manage_center.page_id == "shop":
+		return manage_window
+	if not modal_open or not companion_menu.visible or modal.get_parent() != companion_menu:
+		return null
+	if shop_open() or (is_instance_valid(companion_menu_body) and companion_menu_body.has_meta("pet_wardrobe")):
+		return companion_menu
+	return null
+
+func resource_badge(currency: String, amount: int, animate_gain: bool = false, slot_area: Rect2 = Rect2(), cabinet_prize: bool = false) -> void:
 	var in_companion := small_mode()
-	var host: Control=companion_root if in_companion else root
+	var host: Node = companion_root if in_companion else root
+	if in_companion and amount < 0 and not slot_area.has_area():
+		var purchase_window := desktop_purchase_window()
+		if purchase_window != null:
+			host = purchase_window
 	if resource_badges.get_parent()!=host:
 		for child in resource_badges.get_children():
 			resource_badges.remove_child(child)
@@ -939,6 +967,8 @@ func resource_badge(currency: String, amount: int, animate_gain: bool = false, s
 	resource_badges.add_child(value)
 	if slot_area.has_area():
 		slot_stake_badge = value
+	elif cabinet_prize:
+		slot_prize_badge = value
 	value.setup(ui_theme.default_font,currency,amount,in_companion,model.state.settings.large_text,reduced_motion,slot_area.has_area())
 	if currency == "粮" and not in_companion and bounds.has_area():
 		var chip := main_view.food_label.get_parent() as Control
@@ -1363,6 +1393,7 @@ func adjust_arcade_scale(amount: float) -> void:
 	var next := snappedf(clampf(current + amount, .6, 2.5), .05)
 	if is_equal_approx(next, current):return
 	model.state.settings.arcade_scale=next
+	model.state.settings.arcade_scale_manual=true
 	model.state.settings.arcade_window_sizes={}
 	apply_mode()
 	commit()
@@ -1376,7 +1407,14 @@ func arcade_extent(logical: Vector2i, factor: float, screen_size: Vector2i) -> V
 
 # 目标窗口尺寸：优先沿用上次拖动结果，比例对不上时退回等比尺寸。
 func arcade_target_extent(logical: Vector2i, area: Vector2i) -> Vector2i:
-	var extent := arcade_extent(logical, arcade_scale(), area)
+	var factor := arcade_scale()
+	# Only the five small, landscape cabinets need an enlarged first launch.
+	# Honor custom scales (including a manually chosen 1.5), then exact saved dimensions.
+	if logical == ArcadeRegistry.ACTIVITY_CANVAS and is_equal_approx(factor, 1.5) and not bool(model.state.settings.get("arcade_scale_manual", false)):
+		factor = 2.0
+		if area.x > 0 and area.y > 0:
+			factor = clampf(arcade_scale_for(area - Vector2i(32, 32), logical), 1.5, 2.0)
+	var extent := arcade_extent(logical, factor, area)
 	var saved_extent: Array = model.state.settings.get("arcade_window_sizes", {}).get(str(logical), [])
 	# 存档里若留了 0×0 / 极小尺寸（比如窗口最小化时被记下），直接忽略，避免把窗口缩没。
 	if saved_extent.size() == 2 and int(saved_extent[0]) > 100 and int(saved_extent[1]) > 100:
@@ -2645,6 +2683,12 @@ func on_focus_exited() -> void:
 func use_tool_slot(slot: int) -> void:
 	var slots: Array = model.state.battle.get("tools",[])
 	if slot >= 0 and slot < slots.size():
+		if slots == ["",""] and model.is_balance_v2() and model.state.battle.level == "G003" and not modal_open and not small_mode():
+			if model.state.battle.phase == "battle" and model.state.battle.wave == 0:
+				notify("这个槽还没装技能。守住本波后，可补装顺垄豆车。")
+			elif model.state.battle.phase == "prep":
+				s4_menu.tools()
+			return
 		begin_aim(slots[slot])
 
 func skill_aim_available(id: String) -> bool:
@@ -2770,6 +2814,7 @@ func dispatch_result_notices() -> void:
 func _process(dt: float) -> void:
 	if main_view==null:return
 	update_garden_presentation()
+	advance_wave_outro(dt)
 	economy_production_frame = 0.0
 	if interface_loader != null or not interface_queue.is_empty():poll_interfaces()
 	poll_mode_art()
@@ -2902,7 +2947,7 @@ func _process(dt: float) -> void:
 	if window_check_timer>=1:window_check_timer=0;clamp_window()
 	if refresh_timer>=.1:refresh_timer=0;refresh_active_views();update_passthrough()
 	if visible and not small_mode() and not arcade_hub_open and not card_stage:main_view.sync_actors()
-	if guide_flags.has("new") or field_guide.visible: field_guide.update_guide(dt)
+	if wave_outro_battle.is_empty() and (guide_flags.has("new") or field_guide.visible): field_guide.update_guide(dt)
 	if save_timer >= 5:
 		save_timer = 0
 		# Typing advances no persistent simulation. Mode, settings, selection and
@@ -2935,7 +2980,14 @@ func combat_step() -> bool:
 			save_failure = true
 			if_storage_error()
 			return false
-		if not commit("" if terminal else model.state.battle.get("feedback","守住了这一波"), "" if terminal else "order"):return false
+		var present_wave: bool = model.is_s5() and int(model.state.battle.wave) > previous_wave and model.state.battle.phase != "defeat" and can_present_battle_result() and not arcade_hub_open
+		if not commit("" if terminal or present_wave else model.state.battle.get("feedback","守住了这一波"), "" if terminal or present_wave else "order"):return false
+		if present_wave:
+			wave_outro_battle = model.state.battle
+			wave_outro_index = int(wave_outro_battle.wave)
+			wave_outro_phase = str(wave_outro_battle.phase)
+			wave_outro_age = 0.0
+			return true
 		if not small_mode():
 			if model.state.battle.phase=="reward":show_reward()
 			elif terminal:play_battle_result()
@@ -2965,7 +3017,9 @@ func dispatch_battle_events(wave: int = -1, tick: int = -1) -> void:
 	for event in model.events:
 		if event.kind=="s5_tide":audio.sound("s5_tide",false)
 		elif event.kind=="s5_seal":audio.sound("s5_paper_seal",false)
-		elif event.kind=="s5_support_cast" and event.effect!="heal":
+		elif event.kind=="ember_impact" and not main_view.presentation_hidden():
+			audio.sound("s5_hedge",false)
+		elif event.kind=="s5_support_cast" and event.effect!="heal" and (not event.has("target_ids") or not event.target_ids.is_empty()):
 			audio.sound({"move_up":"root_rustle","attack_down":"bell_chime","frozen":"s5_paper_seal"}[event.effect],false)
 		elif event.kind == "s7_mechanic_notice" and event.get("mechanic", "") not in ["cart_hit", "boss_warning", "boss_phase", "boss_interrupt"] and not small_mode():
 			notify(event.text)
@@ -3576,7 +3630,60 @@ func card_pack_sound(alias: String) -> void:
 	var sound: String = {"tear_start":"root_rustle","tear_done":"pod_snap","flip":"s5_card_flip","reveal_normal":"spore_pop",
 		"reveal_rare":"s5_tide","reveal_sr":"bell_chime","reveal_ssr":"s5_bean_burst","results":"s5_cook_done"}.get(alias,"")
 	if not sound.is_empty():audio.sound(sound)
-func show_reward() -> void:s4_menu.reward()
+func wave_outro_active() -> bool:
+	return not wave_outro_battle.is_empty() and is_same(wave_outro_battle,model.state.battle) and int(model.state.battle.wave) == wave_outro_index and str(model.state.battle.phase) == wave_outro_phase
+
+func clear_wave_outro() -> void:
+	if is_instance_valid(wave_outro_chip):
+		wave_outro_chip.hide()
+		wave_outro_chip.queue_free()
+		wave_outro_chip = null
+	wave_outro_battle = {}
+	wave_outro_index = -1
+	wave_outro_phase = ""
+	wave_outro_age = 0.0
+
+func advance_wave_outro(dt: float) -> void:
+	if wave_outro_battle.is_empty():
+		return
+	if not wave_outro_active() or save_failure or store.blocked or model.terminal_payment_pending:
+		clear_wave_outro()
+		return
+	if arcade_hub_open or not can_present_battle_result():
+		return
+	# Sleep, minimization or a slow first draw cannot eat an entire cue in one frame.
+	wave_outro_age += clampf(dt,0.0,0.10)
+	if wave_outro_age < WAVE_TAIL_SECONDS:
+		return
+	if wave_outro_phase == "victory":
+		clear_wave_outro()
+		play_battle_result()
+		return
+	if not is_instance_valid(wave_outro_chip):
+		var chip := Label.new()
+		wave_outro_chip = chip
+		chip.name = "WaveHeldBanner"
+		chip.text = "第 %d 波  ·  守住了" % wave_outro_index
+		chip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		chip.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chip.add_theme_color_override("font_color",Color("42592d"))
+		chip.add_theme_font_size_override("font_size",23 if model.state.settings.large_text else 20)
+		chip.add_theme_stylebox_override("normal",UiKit.paper(Color("fff6dd"),Color("ad9874"),14,2,2))
+		chip.z_index = 20
+		main_view.board.add_child(chip)
+		chip.size = Vector2(238,46) if model.state.settings.large_text else Vector2(216,40)
+		chip.position = Vector2(roundf((main_view.board.size.x-chip.size.x)*0.5),20)
+		audio.sound("order")
+	if wave_outro_age < WAVE_TAIL_SECONDS + WAVE_NOTICE_SECONDS:
+		return
+	var phase := wave_outro_phase
+	clear_wave_outro()
+	if phase == "reward":
+		show_reward()
+
+func show_reward() -> void:
+	if not wave_outro_active():s4_menu.reward()
 func battle_result_is_available(battle: Dictionary) -> bool:
 	return battle.get("editor_preview", false) or model.campaign.sample_entries.has(battle.level) or battle.id in model.state.profile.settled
 
@@ -3585,6 +3692,7 @@ func cycle_speed() -> void:
 	super.cycle_speed()
 
 func start_or_resume() -> void:
+	if wave_outro_active():return
 	if modal_open or arcade_hub_open or (small_mode() and desktop_view.activity_open()):return
 	if not model.is_s5():super.start_or_resume();return
 	var b=model.state.battle
@@ -3623,6 +3731,7 @@ func start_or_resume() -> void:
 
 # Track the live terminal snapshot, not a permanent mission ID: a wave retry can reuse its ID.
 func play_battle_result() -> void:
+	if wave_outro_active():return
 	var battle: Dictionary = model.state.battle
 	if not can_present_battle_result() or is_instance_valid(battle_result_effect) or battle.phase not in ["victory", "defeat"]:
 		return
@@ -3719,6 +3828,7 @@ func result_coins(battle: Dictionary) -> int:
 	return original if battle.get("economy_version") == model.Economy.VERSION else original * int(model.Economy.config().legacy_multiplier)
 
 func show_result() -> void:
+	if wave_outro_active():return
 	var battle: Dictionary = model.state.battle
 	if battle.get("phase") not in ["victory", "defeat"]:
 		return
@@ -4379,7 +4489,14 @@ func build_codex_content(body: VBoxContainer) -> void:
 		var enemy=model.definition(original.id,false) if state_v2_codex() else original
 		var detail=enemy.get("rule",enemy.get("role","沿所在线路向基地行进"))
 		if state_v2_codex():detail="生命%d · 移速%d · %d物理伤害 / %.2f秒\n物抗%d%% / 术抗%d%% · 漏防%d\n%s\n应对：%s" % [enemy.hp,enemy.speed,enemy.damage,enemy.interval_ticks*.05,enemy.physical_resist_pct,enemy.arcane_resist_pct,enemy.leak,model.Balance.codex_enemy_skill(original.id, enemy.skill),model.Balance.codex_enemy_counter(original.id, enemy.counter)]
+		if original.id==model.S5Combat.Clover.ID:detail=model.S5Combat.Clover.text_for("skilled")+"\n"+model.S5Combat.Clover.text_for("counter")
 		s4_menu.info_card(enemy_cards,enemy.name,detail,art.portrait(enemy.get("actor",enemy.id)),Color("fff9eb"),12,Color("665447"),"panel_card")
+	if model.lookup(model.data.enemies,model.S5Combat.Clover.ID).is_empty():
+		var clover: Dictionary=model.Balance.tuned_config().special_enemies[model.S5Combat.Clover.ID]
+		s4_menu.info_card(enemy_cards,clover.name,model.S5Combat.Clover.text_for("skilled")+"\n"+model.S5Combat.Clover.text_for("counter"),art.portrait(clover.actor),Color("fff9eb"),12,Color("665447"),"panel_card")
+	if model.Balance.chestnut_art_ready():
+		var ember: Dictionary=model.Balance.chestnut().enemy
+		s4_menu.info_card(enemy_cards,ember.name,"灼烧投手\n"+ember.skill+"\n应对："+ember.counter,art.portrait(ember.actor),Color("fff9eb"),12,Color("665447"),"panel_card")
 	var thrower: Dictionary=model.Balance.shell_thrower().enemy
 	s4_menu.info_card(enemy_cards,thrower.name,"远程投掷\n"+thrower.skill+"\n应对："+thrower.counter,art.portrait(thrower.actor),Color("fff9eb"),12,Color("665447"),"panel_card")
 

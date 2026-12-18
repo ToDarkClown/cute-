@@ -238,9 +238,31 @@ static func draw_part(view, id: String, rect: Rect2, tint: Color = Color.WHITE) 
 	if texture != null:
 		view.draw_texture_rect(texture, rect, false, tint)
 
+## The rear rim and its recessed lower ledge are static. No material runs on the rolling reels.
+static func draw_case_return(view: Control) -> void:
+	var bed := Rect2(12, 11, 739, 705)
+	C.fill_round(view, bed, 30.0, Color("743c2b"), Color("412c24"))
+	# A slim edge bead separates the outer return from the front, not a second face.
+	C.fill_round(view, bed.grow_individual(-1.5, -1, -2.0, -3.0), 29, Color("be8653"), Color("8f5e3d"))
+	C.fill_round(view, bed.grow_individual(-2, -3, -4.5, -6), 28, Color("835038"), Color("553328"))
+
+static func draw_base_moulding(view: Control) -> void:
+	# Flared wooden foot, with brass caps. Keep the hardware clear of the console.
+	var foot := Rect2(63, 701.5, 629, 9)
+	C.fill_round(view, foot, 4.5, Color("69452d"), Color("432d27"))
+	view.draw_line(Vector2(76, 703), Vector2(679, 703), Color("d2a16b"), 1, true)
+	for x in [83.0, 664.0]:
+		var cap := Rect2(x, 701.5, 9, 8)
+		C.fill_round(view, cap, 2, Color("f7d69b"), Color("9c6331"))
+		view.draw_line(Vector2(x + 2, 704), Vector2(x + 6, 704), Color("f9e6bc"), 1, true)
+
 ## 整机静态层：按严格 z 顺序铺入透明 PNG 切片与静态文字、连线点阵。
 static func shell(view, font: Font, title_size: int) -> void:
-	draw_part(view, "cabinet_shell", CANVAS_RECT)
+	# Original transparent silhouette, offset toward the light: the right and bottom
+	# reveal the dark return of the cabinet, without shifting the glass or hit targets.
+	draw_case_return(view)
+	draw_part(view, "cabinet_shell", Rect2(CANVAS_RECT.position + Vector2(-1, -2), CANVAS_RECT.size - Vector2(6, 7)))
+	draw_base_moulding(view)
 	draw_part(view, "scalloped_canopy", CANOPY)
 	draw_part(view, "wallet_meter", WALLET)
 	draw_part(view, "payout_meter", PAYOUT)

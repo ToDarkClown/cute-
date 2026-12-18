@@ -166,7 +166,7 @@
   "teach": [],
   "team_cap": 5,
   "unlock_after": "G012",
-  "content_revision": 3,
+  "content_revision": 4,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -181,33 +181,23 @@
           "lane": 0
         },
         {
-          "at_tick": 56,
+          "at_tick": 48,
           "enemy": "armadillo",
           "lane": 0
         },
         {
-          "at_tick": 112,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 172,
+          "at_tick": 105,
           "enemy": "wind_hare",
           "lane": 1
         },
         {
-          "at_tick": 228,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 284,
+          "at_tick": 157,
           "enemy": "slime",
           "lane": 1
         }
       ],
       "wave": 1,
-      "resolved_threat": 7.3,
+      "resolved_threat": 5.3,
       "formation": "patrol"
     },
     {
@@ -220,23 +210,23 @@
           "lane": 1
         },
         {
-          "at_tick": 50,
+          "at_tick": 51,
           "enemy": "shell_slime",
           "lane": 1
         },
         {
-          "at_tick": 75,
+          "at_tick": 87,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 101,
+          "at_tick": 122,
           "enemy": "shell_thrower",
           "lane": 1,
           "throw_damage": 8
         },
         {
-          "at_tick": 126,
+          "at_tick": 166,
           "enemy": "slime",
           "lane": 0
         }
@@ -255,28 +245,18 @@
           "lane": 0
         },
         {
-          "at_tick": 76,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 80,
+          "at_tick": 65,
           "enemy": "armadillo",
           "lane": 1
         },
         {
-          "at_tick": 152,
+          "at_tick": 125,
           "enemy": "armadillo",
           "lane": 0
-        },
-        {
-          "at_tick": 156,
-          "enemy": "slime",
-          "lane": 1
         }
       ],
       "wave": 3,
-      "resolved_threat": 6.2,
+      "resolved_threat": 4.2,
       "formation": "patrol"
     },
     {
@@ -289,67 +269,47 @@
           "lane": 1
         },
         {
-          "at_tick": 49,
+          "at_tick": 51,
           "enemy": "shell_thrower",
           "lane": 1,
           "throw_damage": 8
         },
         {
-          "at_tick": 75,
+          "at_tick": 93,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 99,
+          "at_tick": 158,
           "enemy": "slime",
           "lane": 1
         },
         {
-          "at_tick": 124,
+          "at_tick": 198,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 148,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 174,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 197,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 223,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 272,
+          "at_tick": 246,
           "enemy": "armadillo",
           "lane": 0
         }
       ],
       "wave": 4,
-      "resolved_threat": 13.2,
+      "resolved_threat": 9.2,
       "formation": "concentrated"
     }
   ],
   "map_template": "g013",
-  "difficulty": "advanced",
+  "difficulty": "standard",
   "strategy_hint": "两路较早合流。在弯道旁布置射程较大的守卫，可以覆盖来路和合流段。",
   "formation_revision": 1,
   "region_id": "region-01",
   "chapter_id": "chapter-02",
   "threat_budget": [
-    7.3,
+    5.3,
     9.1,
-    6.2,
-    13.2
+    4.2,
+    9.2
   ]
 }

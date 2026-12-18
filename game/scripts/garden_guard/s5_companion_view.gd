@@ -293,8 +293,10 @@ func clear_view() -> void:
 	garden_decor.clear()
 func add_button(text: String, rect: Rect2, action: Callable, alias: String = "") -> Button:
 	var btn=app.button(self,text,rect,action,alias);btn.add_theme_font_size_override("font_size",13);btn.focus_mode=Control.FOCUS_NONE;btn.z_index=20;buttons.append(btn);return btn
+const FooterSkin = preload("res://scripts/garden_guard/arcade_footer_skin.gd")
+
 func add_arcade_toolbar(parent: Control, right: float, top: float, height: float = 32,
-		extras: Array = [], include_exit: bool = true) -> void:
+		extras: Array = [], include_exit: bool = true, hd_footer: bool = false) -> void:
 	var items := extras.duplicate()
 	var kind: String = app.model.state.camp.activity.get("kind", "")
 	var audio_kind: String = app.arcade_audio_kind()
@@ -323,7 +325,11 @@ func add_arcade_toolbar(parent: Control, right: float, top: float, height: float
 		button.accessibility_name = item[1]
 		button.focus_mode = Control.FOCUS_NONE
 		button.custom_minimum_size = Vector2(36, height)
-		dress_arcade_toolbar_button(button, item[0])
+		if hd_footer:
+			FooterSkin.dress(button, "pin_tool" if kind == "play_pinball" else "tool")
+			button.draw.connect(FooterSkin.icon.bind(button, item[0]))
+		else:
+			dress_arcade_toolbar_button(button, item[0])
 
 func dress_arcade_toolbar_button(button: Button, icon: String) -> void:
 	button.add_theme_stylebox_override("normal", Kit.Journal.style("btn_round_secondary_normal"))

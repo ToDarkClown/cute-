@@ -4,7 +4,7 @@
   "campaign_rules": 2,
   "chapter": 1,
   "chapter_name": "小院起步",
-  "content_revision": 4,
+  "content_revision": 6,
   "difficulty": "standard",
   "elite_offer": true,
   "enabled_terrain": [],
@@ -181,7 +181,7 @@
   "farm_revision": "campaign_s7_1b",
   "waves": [
     {
-      "name": "逐路试探",
+      "name": "双路接力",
       "profile": "probe",
       "spawns": [
         {
@@ -190,21 +190,31 @@
           "lane": 1
         },
         {
-          "at_tick": 100,
-          "enemy": "slime",
+          "at_tick": 62,
+          "enemy": "armadillo",
           "lane": 0
+        },
+        {
+          "at_tick": 114,
+          "enemy": "slime",
+          "lane": 1
         }
       ],
       "wave": 1,
-      "resolved_threat": 2.0,
+      "resolved_threat": 3.6,
       "formation": "patrol"
     },
     {
-      "name": "重甲压线",
-      "profile": "armor",
+      "name": "哨兔带队",
+      "profile": "support",
       "spawns": [
         {
           "at_tick": 0,
+          "enemy": "wind_hare",
+          "lane": 0
+        },
+        {
+          "at_tick": 20,
           "enemy": "slime",
           "lane": 0
         },
@@ -214,27 +224,22 @@
           "lane": 0
         },
         {
-          "at_tick": 128,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 188,
+          "at_tick": 108,
           "enemy": "slime",
           "lane": 1
         },
         {
-          "at_tick": 252,
-          "enemy": "slime",
+          "at_tick": 164,
+          "enemy": "armadillo",
           "lane": 1
         }
       ],
       "wave": 2,
-      "resolved_threat": 5.0,
-      "formation": "armor"
+      "resolved_threat": 5.95,
+      "formation": "swarm"
     },
     {
-      "name": "分段总攻",
+      "name": "两边赶来",
       "profile": "finale",
       "spawns": [
         {
@@ -243,54 +248,46 @@
           "lane": 1
         },
         {
-          "at_tick": 64,
-          "enemy": "slime",
+          "at_tick": 40,
+          "enemy": "armadillo",
           "lane": 1
         },
         {
-          "at_tick": 128,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 192,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 252,
+          "at_tick": 84,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 316,
-          "enemy": "slime",
+          "at_tick": 126,
+          "enemy": "armadillo",
           "lane": 0
         },
         {
-          "at_tick": 380,
-          "enemy": "slime",
-          "lane": 0
+          "at_tick": 172,
+          "enemy": "shell_thrower",
+          "lane": 1,
+          "throw_damage": 5
         },
         {
-          "at_tick": 444,
+          "at_tick": 210,
           "enemy": "slime",
           "lane": 0
         }
       ],
       "wave": 3,
-      "resolved_threat": 8.0,
+      "resolved_threat": 8.3,
       "formation": "concentrated"
     }
   ],
   "map_template": "g004",
-  "strategy_hint": "先在两条入口路段各放一个守卫，合流后留一个守位补漏。",
+  "strategy_hint": "试试让长颈照顾前队，再留一个大嘴接住另一边。",
   "formation_revision": 1,
   "region_id": "region-01",
   "chapter_id": "chapter-01",
   "threat_budget": [
-    2.0,
-    5.0,
-    8.0
-  ]
+    3.6,
+    5.95,
+    8.3
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

@@ -49,7 +49,7 @@ func run() -> void:
 			b.wave = wave
 			var boss: bool = wave + 1 == bosses.get(id, -1)
 			waves += 1
-			var expected: String = tracks[floori((day - 1) / 50.0)]
+			var expected: String = tracks[floori((day - 1) / 5.0) % tracks.size()]
 			var label: String = "%s wave %d" % [id, wave + 1]
 			for phase in ["prep", "battle", "victory"]:
 				b.phase = phase
@@ -60,7 +60,7 @@ func run() -> void:
 				if id == "G001" and wave == 0 and phase == "prep":
 					audio.main_story_music.play()
 					spring_playback = audio.main_story_music.get_stream_playback()
-				if day <= 50:
+				if day <= 5:
 					check(spring_playback != null and audio.main_story_music.get_stream_playback() == spring_playback,
 						label + " same playback across waves and missions")
 				var playing_boss: bool = boss and phase != "victory"

@@ -4,7 +4,7 @@
   "map": "M01",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -276,9 +276,10 @@
           "at_tick": 39
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 39
+          "at_tick": 39,
+          "throw_damage": 10
         },
         {
           "enemy": "slime",
@@ -286,7 +287,7 @@
           "at_tick": 39
         }
       ],
-      "resolved_threat": 9.8
+      "resolved_threat": 10.9
     },
     {
       "wave": 2,
@@ -324,9 +325,10 @@
           "at_tick": 39
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 1,
-          "at_tick": 39
+          "at_tick": 39,
+          "throw_damage": 10
         },
         {
           "enemy": "clover_medic",
@@ -354,7 +356,7 @@
           "at_tick": 78
         }
       ],
-      "resolved_threat": 23.1
+      "resolved_threat": 24.2
     },
     {
       "wave": 3,
@@ -387,9 +389,10 @@
           "at_tick": 39
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 1,
-          "at_tick": 48
+          "at_tick": 48,
+          "throw_damage": 10
         },
         {
           "enemy": "frost_moth",
@@ -432,7 +435,7 @@
           "at_tick": 126
         }
       ],
-      "resolved_threat": 23.4
+      "resolved_threat": 24.5
     },
     {
       "wave": 4,
@@ -594,9 +597,10 @@
           "at_tick": 100
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 2,
-          "at_tick": 117
+          "at_tick": 117,
+          "throw_damage": 10
         },
         {
           "enemy": "roller",
@@ -630,7 +634,7 @@
           "at_tick": 176
         }
       ],
-      "resolved_threat": 31.86
+      "resolved_threat": 32.96
     }
   ],
   "mechanics": {
@@ -649,10 +653,11 @@
   "seedling_objective": true,
   "formation_revision": 1,
   "threat_budget": [
-    9.8,
-    23.1,
-    23.4,
+    10.9,
+    24.2,
+    24.5,
     37.36,
-    31.86
-  ]
+    32.96
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

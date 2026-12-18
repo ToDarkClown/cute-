@@ -3,7 +3,7 @@
   "balance_revision": "S5-2",
   "chapter": 10,
   "chapter_name": "百夜萝卜田",
-  "content_revision": 4,
+  "content_revision": 5,
   "elite_offer": true,
   "enabled_terrain": [
     "highground",
@@ -923,8 +923,9 @@
         },
         {
           "at_tick": 283,
-          "enemy": "slime",
-          "lane": 1
+          "enemy": "shell_thrower",
+          "lane": 1,
+          "throw_damage": 9
         },
         {
           "at_tick": 307,
@@ -953,7 +954,7 @@
         }
       ],
       "wave": 5,
-      "resolved_threat": 41.4,
+      "resolved_threat": 42.5,
       "formation": "offset"
     },
     {
@@ -1125,7 +1126,8 @@
     34.1,
     18.8,
     41.4,
-    41.4,
+    42.5,
     45.7
-  ]
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

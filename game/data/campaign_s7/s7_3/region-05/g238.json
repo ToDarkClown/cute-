@@ -4,7 +4,7 @@
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 3,
+  "content_revision": 4,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -195,9 +195,10 @@
           "at_tick": 234
         },
         {
-          "enemy": "armadillo",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 273
+          "at_tick": 273,
+          "throw_damage": 10
         },
         {
           "enemy": "burrow_mole",
@@ -205,7 +206,7 @@
           "at_tick": 312
         }
       ],
-      "resolved_threat": 15.6
+      "resolved_threat": 16.1
     },
     {
       "wave": 3,
@@ -333,9 +334,10 @@
           "at_tick": 312
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 351
+          "at_tick": 351,
+          "throw_damage": 10
         },
         {
           "enemy": "frost_moth",
@@ -353,7 +355,7 @@
           "at_tick": 468
         }
       ],
-      "resolved_threat": 22.4
+      "resolved_threat": 23.5
     }
   ],
   "mechanics": {
@@ -373,8 +375,9 @@
   "formation_revision": 1,
   "threat_budget": [
     6.2,
-    15.6,
+    16.1,
     22.1,
-    22.4
-  ]
+    23.5
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

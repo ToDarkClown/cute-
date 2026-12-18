@@ -4,7 +4,7 @@
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 1,
+  "content_revision": 2,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -232,9 +232,10 @@
           "at_tick": 234
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 273
+          "at_tick": 273,
+          "throw_damage": 10
         },
         {
           "enemy": "frost_moth",
@@ -252,7 +253,7 @@
           "at_tick": 390
         }
       ],
-      "resolved_threat": 19.4
+      "resolved_threat": 20.5
     },
     {
       "wave": 4,
@@ -310,9 +311,10 @@
           "at_tick": 351
         },
         {
-          "enemy": "armadillo",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 390
+          "at_tick": 390,
+          "throw_damage": 10
         },
         {
           "enemy": "shell_slime",
@@ -325,7 +327,7 @@
           "at_tick": 468
         }
       ],
-      "resolved_threat": 23.8
+      "resolved_threat": 24.3
     },
     {
       "wave": 5,
@@ -383,9 +385,10 @@
           "at_tick": 351
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 390
+          "at_tick": 390,
+          "throw_damage": 10
         },
         {
           "enemy": "wind_hare",
@@ -408,7 +411,7 @@
           "at_tick": 546
         }
       ],
-      "resolved_threat": 25.9
+      "resolved_threat": 27.0
     }
   ],
   "mechanics": {
@@ -433,8 +436,9 @@
   "threat_budget": [
     6.2,
     16.2,
-    19.4,
-    23.8,
-    25.9
-  ]
+    20.5,
+    24.3,
+    27.0
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

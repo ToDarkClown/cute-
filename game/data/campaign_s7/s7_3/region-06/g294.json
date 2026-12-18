@@ -4,7 +4,7 @@
   "map": "M01",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -190,9 +190,10 @@
           "at_tick": 195
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 234
+          "at_tick": 234,
+          "throw_damage": 10
         },
         {
           "enemy": "wind_hare",
@@ -205,7 +206,7 @@
           "at_tick": 312
         }
       ],
-      "resolved_threat": 16.4
+      "resolved_threat": 17.5
     },
     {
       "wave": 3,
@@ -248,9 +249,10 @@
           "at_tick": 234
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 273
+          "at_tick": 273,
+          "throw_damage": 10
         },
         {
           "enemy": "frost_moth",
@@ -268,7 +270,7 @@
           "at_tick": 390
         }
       ],
-      "resolved_threat": 19.4
+      "resolved_threat": 20.5
     },
     {
       "wave": 4,
@@ -316,9 +318,10 @@
           "at_tick": 195
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 234
+          "at_tick": 234,
+          "throw_damage": 10
         },
         {
           "enemy": "wind_hare",
@@ -351,7 +354,7 @@
           "at_tick": 468
         }
       ],
-      "resolved_threat": 28.0
+      "resolved_threat": 29.1
     }
   ],
   "mechanics": {
@@ -371,8 +374,9 @@
   "formation_revision": 1,
   "threat_budget": [
     6.2,
-    16.4,
-    19.4,
-    28.0
-  ]
+    17.5,
+    20.5,
+    29.1
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

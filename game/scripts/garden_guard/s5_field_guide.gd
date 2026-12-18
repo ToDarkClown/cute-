@@ -23,7 +23,7 @@ var tail := PackedVector2Array()
 var current := ""
 # Optional discoveries yield to the normal wave flow. Keep them short, and
 # retire them only after a real action or the next committed wave.
-const DISCOVERIES := {"M05":"wave.info","route.info":"route.info","talent.entry":"talent.entry","levels.entry":"levels.entry"}
+const DISCOVERIES := {"M05":"wave.info","route.info":"route.info","talent.entry":"talent.entry","levels.entry":"levels.entry","facility":"facility","plot.third":"plot.third","edamame":"edamame","lanes":"lanes"}
 var chapter := "main"
 var current_battle: Dictionary = {}
 var collapsed := {}
@@ -202,6 +202,7 @@ func target_rect(h: Dictionary) -> Rect2:
 		"start": return control_rect(v.start)
 		"speed": return control_rect(v.speed_button)
 		"skill.menu": return control_rect(v.find_child("ActiveSkillsButton",true,false))
+		"facility.menu": return control_rect(v.find_child("BattleFacilities",true,false))
 		"forecast": return control_rect(v.forecast)
 		"route.info": return control_rect(v.route_upgrade_icon)
 		"talent.entry": return control_rect(v.get_node_or_null("TalentButton"))
@@ -217,7 +218,7 @@ func target_rect(h: Dictionary) -> Rect2:
 func in_modal(b: Dictionary) -> Dictionary:
 	var element: Control
 	var h := {}
-	if b.level == Rules.FIRST and b.phase in ["victory","defeat"] and is_instance_valid(app.modal_actions):
+	if b.level in [Rules.FIRST,"G002"] and b.phase in ["victory","defeat"] and is_instance_valid(app.modal_actions):
 		if b.phase == "victory" and b.get("first_clear",false) and b.id in app.model.state.profile.settled:
 			var opened: Control = app.modal.find_child("ResultOpened", true, false)
 			if opened != null and opened.is_visible_in_tree() and not app.model.state.profile.growth_notices.is_empty(): return {}
@@ -234,17 +235,25 @@ func in_modal(b: Dictionary) -> Dictionary:
 			if losses >= 2 and not loss.is_empty():
 				retry = "来路没守住。把守卫挪到路旁试试。"
 			h = Rules.hint("M07","element",retry)
-	if element == null and b.level == Rules.FIRST and b.level not in app.model.state.profile.cleared and b.phase == "reward" and b.get("reward_kind", "") == "form" and not app.guide_seen("route.pick"):
+	if element == null and b.level == "G003" and b.level not in app.model.state.profile.cleared and b.phase == "reward" and b.get("reward_kind", "") == "form" and not app.guide_seen("route.pick"):
 		element = app.modal.find_child("RewardCardRow", true, false)
 		if element != null:
 			h = Rules.hint("route.pick","element","流派改造能强化本关守卫或补给，选一张带走吧！",-1,"卡上写着具体效果，只在本关生效，直接点卡选定。")
-	if element == null and b.phase=="prep" and Rules.skill_course(app.model) and app.modal.find_child("BattleSkillConfig",true,false)!=null:
+	if element == null and b.phase=="prep" and Rules.skill_course(app.model) and (not b.started or app.model.can_fill_intro_skill() or ("whistle_focus" in b.tools and app.guide_seen("skill.equip"))) and app.modal.find_child("BattleSkillConfig",true,false)!=null:
 		if not app.guide_seen("skill.equip") or "whistle_focus" not in b.tools:
 			element = app.modal.find_child("Equip_whistle_focus",true,false)
 			h = Rules.hint("skill.equip","element","选好 Q 或 W，再点这里装备%s。" % app.model.tool_spec("whistle_focus").name)
 		elif is_instance_valid(app.modal_actions) and app.modal_actions.get_child_count()>0:
 			element = app.modal_actions.get_child(0)
 			h = Rules.hint("skill.ready","element","装备好了。关掉弹窗，回去布阵。")
+	if element == null and b.phase == "prep" and b.level == "G003" and b.wave == 1 and app.model.facilities_open() and not finished("facility") and app.modal.find_child("BattleFacilityConfig",true,false) != null:
+		var incoming := Rules.lanes(app.model)
+		for lane in incoming:
+			if app.model.facility_quote(lane,"pod_trap") > b.food: continue
+			element = app.modal.find_child("PlaceFacility_%d_pod_trap" % lane, true, false)
+			if element != null:
+				h = Rules.hint("facility.place","element","放个豆荚陷阱。只挡这一路，每波会自己恢复。")
+				break
 	if element == null and b.phase == "prep" and b.level=="G002" and not app.guide_seen("recall"):
 		element = app.modal_actions.get_node_or_null("RecallGuardian") if is_instance_valid(app.modal_actions) else null
 		if element != null:
@@ -269,7 +278,7 @@ func practice_slot() -> int:
 
 func try_skill_practice(previous_spawn: int) -> bool:
 	var b: Dictionary = app.model.state.battle
-	if b.phase!="battle" or b.wave!=0 or previous_spawn>=2 or b.spawn_cursor<2 or not Rules.skill_course(app.model): return false
+	if b.phase!="battle" or b.wave not in [0,1] or previous_spawn>=2 or b.spawn_cursor<2 or not Rules.skill_course(app.model): return false
 	if app.paused or app.modal_open or app.small_mode() or app.arcade_hub_open or app.card_stage or app.minimized_to_tray or app.store.blocked or app.save_failure or not app.guide_enabled("main") or not app.editor_test_backup.is_empty(): return false
 	if app.guide_seen("skill.cast") or app.guide_seen("skill.pass") or not app.guide_seen("skill.equip") or practice_slot()<0: return false
 	practice_battle = b
@@ -312,30 +321,33 @@ func in_battle(b: Dictionary) -> Dictionary:
 	return Rules.skill(app.model,app.guide_seen)
 
 func finished(key: String) -> bool:
-	return app.guide_seen(key) or (key in DISCOVERIES.values() and collapsed.has("M05" if key == "wave.info" else key))
+	return app.guide_seen(key) or collapsed.has("M05" if key == "wave.info" else key)
 
 func preparation(b: Dictionary, selected: String) -> Dictionary:
 	if b.level not in app.model.state.profile.cleared and selected.is_empty():
 		if not b.get("form","").is_empty() and app.guide_seen("route.pick") and not finished("route.info"):
 			return Rules.hint("route.info","route.info","改造选好啦！移到嫩芽可预览，点开看各波详情。")
-		if Rules.skill_course(app.model) and b.wave==0:
-			if app.guide_enabled("growth") and not app.guide_seen("growth") and not finished("talent.entry"):
+		if Rules.skill_course(app.model) and (b.wave == 0 or b.wave == 1):
+			if b.wave == 0 and app.guide_enabled("growth") and not app.guide_seen("growth") and not finished("talent.entry"):
 				return Rules.hint("talent.entry","talent.entry","点开天赋树，看看金币能帮伙伴学些什么。")
 			if not app.guide_seen("skill.cast") and not app.guide_seen("skill.pass"):
-				if (not app.guide_seen("skill.equip") or "whistle_focus" not in b.tools) and app.model.tool_open("whistle_focus"):
+				if (not app.guide_seen("skill.equip") or "whistle_focus" not in b.tools) and app.model.tool_open("whistle_focus") and (not b.started or app.model.can_fill_intro_skill()):
 					if not collapsed.has("skill.menu"):
-						return Rules.hint("skill.menu","skill.menu","点「主动技能」，先装一个技能试试。")
-				elif app.guide_seen("skill.equip"):
+						return Rules.hint("skill.menu","skill.menu","上波漏装了？现在可以补装，再打下一波。" if b.started else "点「主动技能」，先装一个技能试试。")
+				elif b.wave == 0 and app.guide_seen("skill.equip"):
 					if app.model.can_start():
 						return Rules.hint("skill.start","start","布阵好了，开始守护。留 2 粮放豆车！" if app.model.new_skill_kit() else "布阵好了，开始守护。记得留 2 粮放哨声！")
 					if Rules.deployable(app.model,"bigmouth"):
 						return Rules.hint("skill.place","bigmouth","先选大嘴，放上草垫，再开始守护。")
-		if b.level=="G004" and app.model.battle_crop_open("leafy") and not finished("leafy"):
-			for i in b.plots.size():
-				if b.plots[i]<0:
-					return Rules.hint("leafy","plot","右键空田换成叶菜，长得更快。",i)
-		if b.level=="G005" and b.wave==0 and b.guardians.is_empty() and not finished("levels.entry"):
-			return Rules.hint("levels.entry","levels.entry","点战役关卡，看看后面的地图和解锁条件。")
+		if b.level=="G003" and b.wave==1 and app.model.facilities_open() and not finished("facility"):
+			var reserve: int = app.model.ACTIVE_SKILL_FOOD_COST if not app.guide_seen("skill.cast") and "whistle_focus" in b.tools else 0
+			var facility_affordable := Rules.lanes(app.model).any(func(lane): return app.model.facility_quote(lane,"pod_trap") + reserve <= b.food)
+			if facility_affordable:
+				return Rules.hint("facility","facility.menu","这波路上可以布陷阱。点路线设施看看。")
+			var ripe := Rules.harvest(app.model)
+			if not ripe.is_empty() and not collapsed.has("harvest"): return ripe
+		if b.level=="G002" and b.wave==0 and b.guardians.is_empty() and not finished("levels.entry"):
+			return Rules.hint("levels.entry","levels.entry","点战役关卡，可以回看打过的地图。")
 		if b.level=="G002" and not b.guardians.is_empty():
 			for guard in b.guardians:
 				if guard.hp <= 0: continue
@@ -347,7 +359,17 @@ func preparation(b: Dictionary, selected: String) -> Dictionary:
 		var pick := Rules.recommend(app.model,selected,Rules.lanes(app.model))
 		if pick.pad>=0:
 			return Rules.hint("skill.pad","pad","把它放在来路旁的草垫上。",pick.pad)
-	return Rules.prep(app.model,selected,finished)
+	var ordinary := Rules.prep(app.model,selected,finished)
+	if not ordinary.is_empty():
+		return ordinary
+	if b.level not in ["G001","G002","G003"] and selected.is_empty() and not b.started:
+		var ids := Rules.SKILL_LESSONS.keys()
+		ids.reverse()
+		for id in ids:
+			var key: String = "skill."+id
+			if not finished(key) and id not in b.tools and app.model.tool_open(id) and id in app.model.state.profile.tools:
+				return Rules.hint(key,"skill.menu",Rules.SKILL_LESSONS[id])
+	return {}
 
 func has_prep_followup() -> bool:
 	var b: Dictionary = app.model.state.battle
@@ -381,7 +403,7 @@ func select_hint(b: Dictionary) -> Dictionary:
 		# Placement eligibility is static between transactions. Always re-read
 		# visible geometry; never recompute six cards' ranges on an idle frame.
 		var stamp := hash([b.wave,b.food,b.guardians,b.plots,b.get("plot_crops",[]),b.commands_left,v.selected,
-			b.get("form",""), b.harvest_count, app.guide_flags, app.model.state.profile.cleared.size()])
+			b.get("form",""), b.harvest_count,b.tools,b.facilities,app.guide_flags, app.model.state.profile.cleared.size()])
 		if last_prep_frame < 0 or prep_key != stamp:
 			cached_prep = preparation(b,v.selected)
 			last_prep_frame = Engine.get_process_frames()
@@ -455,10 +477,10 @@ func present(h: Dictionary,dt: float) -> void:
 	if active:
 		hint_time += minf(dt,.1)
 	if hint_time >= .45:
-		if current in Rules.LATER: offered[current] = true
+		if current in Rules.LATER or current.begins_with("skill.") and Rules.SKILL_LESSONS.has(current.trim_prefix("skill.")): offered[current] = true
 		elif current in DISCOVERIES: offered[DISCOVERIES[current]] = true
 		elif current == "refund": offered["recall"] = true
-	if current in DISCOVERIES and hint_time >= 5.0 and not bubble.get_rect().has_point(get_local_mouse_position()):
+	if (current in DISCOVERIES or (current.begins_with("skill.") and Rules.SKILL_LESSONS.has(current.trim_prefix("skill.")))) and hint_time >= 5.0 and not bubble.get_rect().has_point(get_local_mouse_position()):
 		fold()
 		return
 	if hint_time >= 6 and hint_time < 6.6 and not reduced:

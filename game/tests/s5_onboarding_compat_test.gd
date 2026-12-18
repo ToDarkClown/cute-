@@ -143,11 +143,11 @@ func reopen() -> void:
 
 func conflicts() -> void:
 	var m: RefCounted=app.model
-	m.state.profile.cleared.append_array(["G001","G002","G003","G004"])
-	app.new_mission(false,"G005")
+	m.state.profile.cleared.append_array(["G001","G002"])
+	app.new_mission(false,"G003")
 	var b: Dictionary=m.state.battle
 	b.phase="victory"
-	check(m.settle(),"controlled G005 result paid")
+	check(m.settle(),"controlled G003 result paid; genuine longneck and skill unlock")
 	var before: int=m.state.profile.coins
 	app.show_result()
 	var row: Label=app.modal.find_child("ResultOpened",true,false)
@@ -157,7 +157,7 @@ func conflicts() -> void:
 	check(before==m.state.profile.coins and not m.settle() and before==m.state.profile.coins,"re-entry cannot pay twice")
 	await capture("unlock")
 	app.close_modal()
-	for i in range(6,75): m.state.profile.cleared.append("G%03d"%i)
+	for i in range(4,75): m.state.profile.cleared.append("G%03d"%i)
 	app.new_mission(false,"G075")
 	app.clear_notice()
 	await frames()

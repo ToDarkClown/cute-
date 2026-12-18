@@ -93,8 +93,21 @@ func open_reports() -> bool:
 	var selector := app.modal.find_child("CampaignChapterSelector", true, false) as OptionButton
 	if selector == null:
 		return false
-	selector.select(4)
-	selector.item_selected.emit(4)
+	var catalog = app.model.campaign
+	var fifth: int = catalog.visit_index.G041
+	var target: Dictionary = catalog.journey_pages[fifth]
+	for i in selector.item_count:
+		if selector.get_item_metadata(i) == target.region:
+			selector.select(i)
+			selector.item_selected.emit(i)
+			break
+	await frames()
+	var visits := app.modal.find_child("CampaignVisitSelector", true, false) as OptionButton
+	if visits == null or visits.get_item_index(fifth) < 0:
+		return false
+	var index := visits.get_item_index(fifth)
+	visits.select(index)
+	visits.item_selected.emit(index)
 	await frames()
 	var recent := app.modal.find_child("CampaignRecentReports", true, false) as Button
 	if recent == null or not recent.is_visible_in_tree():

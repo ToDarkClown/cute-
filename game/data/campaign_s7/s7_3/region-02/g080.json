@@ -3,7 +3,7 @@
   "balance_revision": "S5-2",
   "chapter": 8,
   "chapter_name": "四口守望",
-  "content_revision": 4,
+  "content_revision": 5,
   "elite_offer": true,
   "enabled_terrain": [
     "highground",
@@ -668,8 +668,9 @@
         },
         {
           "at_tick": 111,
-          "enemy": "slime",
-          "lane": 0
+          "enemy": "shell_thrower",
+          "lane": 0,
+          "throw_damage": 9
         },
         {
           "at_tick": 133,
@@ -743,7 +744,7 @@
         }
       ],
       "wave": 5,
-      "resolved_threat": 28.8,
+      "resolved_threat": 29.9,
       "formation": "rush"
     },
     {
@@ -938,8 +939,9 @@
     27.8,
     14.2,
     32.5,
-    28.8,
+    29.9,
     9.2,
     41.1
-  ]
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

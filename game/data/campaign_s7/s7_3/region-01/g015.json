@@ -3,7 +3,7 @@
   "balance_revision": "S5-2",
   "chapter": 2,
   "chapter_name": "竹间转角",
-  "content_revision": 4,
+  "content_revision": 5,
   "elite_offer": true,
   "enabled_terrain": [
     "highground"
@@ -17,7 +17,7 @@
   "legacy_milestone": "",
   "map": "M02",
   "name": "015 · 双畦收获课",
-  "note": "留下成熟作物交单，另一块田用于补粮。",
+  "note": "订单要两份叶菜、一份白萝卜。菜熟了点「交货」，不是收粮。",
   "recipe": {
     "campaign": true,
     "facility_cells": [
@@ -189,33 +189,28 @@
           "lane": 0
         },
         {
-          "at_tick": 24,
+          "at_tick": 42,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 48,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 80,
+          "at_tick": 83,
           "enemy": "wind_hare",
           "lane": 1
         },
         {
-          "at_tick": 104,
+          "at_tick": 129,
           "enemy": "roller",
           "lane": 1
         },
         {
-          "at_tick": 128,
+          "at_tick": 177,
           "enemy": "slime",
           "lane": 1
         }
       ],
       "wave": 1,
-      "resolved_threat": 7.3,
+      "resolved_threat": 6.3,
       "formation": "rush"
     },
     {
@@ -228,49 +223,34 @@
           "lane": 1
         },
         {
-          "at_tick": 39,
+          "at_tick": 47,
           "enemy": "shell_thrower",
           "lane": 1,
           "throw_damage": 8
         },
         {
-          "at_tick": 75,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 77,
+          "at_tick": 93,
           "enemy": "sprout_slime",
           "lane": 1
         },
         {
-          "at_tick": 114,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 116,
+          "at_tick": 142,
           "enemy": "armadillo",
           "lane": 1
         },
         {
-          "at_tick": 153,
+          "at_tick": 186,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 155,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 191,
+          "at_tick": 228,
           "enemy": "slime",
           "lane": 0
         }
       ],
       "wave": 2,
-      "resolved_threat": 12.0,
+      "resolved_threat": 9.0,
       "formation": "swarm"
     },
     {
@@ -283,37 +263,27 @@
           "lane": 0
         },
         {
-          "at_tick": 76,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 80,
+          "at_tick": 57,
           "enemy": "armadillo",
           "lane": 1
         },
         {
-          "at_tick": 152,
+          "at_tick": 114,
           "enemy": "armadillo",
           "lane": 0
         },
         {
-          "at_tick": 156,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 232,
+          "at_tick": 177,
           "enemy": "slime",
           "lane": 1
         }
       ],
       "wave": 3,
-      "resolved_threat": 7.2,
+      "resolved_threat": 5.2,
       "formation": "patrol"
     },
     {
-      "name": "分段总攻",
+      "name": "采收入仓",
       "profile": "finale",
       "spawns": [
         {
@@ -322,54 +292,39 @@
           "lane": 1
         },
         {
-          "at_tick": 49,
+          "at_tick": 47,
           "enemy": "shell_thrower",
           "lane": 1,
           "throw_damage": 8
         },
         {
-          "at_tick": 75,
+          "at_tick": 92,
           "enemy": "slime",
           "lane": 0
         },
         {
-          "at_tick": 99,
+          "at_tick": 136,
           "enemy": "roller",
           "lane": 1
         },
         {
-          "at_tick": 124,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 148,
+          "at_tick": 188,
           "enemy": "slime",
           "lane": 1
         },
         {
-          "at_tick": 174,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 197,
+          "at_tick": 233,
           "enemy": "slime",
           "lane": 1
         },
         {
-          "at_tick": 223,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 272,
+          "at_tick": 281,
           "enemy": "armadillo",
           "lane": 0
         }
       ],
       "wave": 4,
-      "resolved_threat": 13.8,
+      "resolved_threat": 10.8,
       "formation": "concentrated"
     }
   ],
@@ -377,7 +332,7 @@
   "chapter_id": "chapter-02",
   "map_template": "g015",
   "difficulty": "standard",
-  "strategy_hint": "留下成熟作物交单，另一块田用于补粮。",
+  "strategy_hint": "订单要两份叶菜、一份白萝卜。菜熟了点「交货」，不是收粮。",
   "economy": {},
   "mechanics": {
     "version": 1,
@@ -390,9 +345,9 @@
   },
   "formation_revision": 1,
   "threat_budget": [
-    7.3,
-    12.0,
-    7.2,
-    13.8
+    6.3,
+    9.0,
+    5.2,
+    10.8
   ]
 }

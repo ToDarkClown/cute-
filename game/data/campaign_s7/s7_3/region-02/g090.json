@@ -3,7 +3,7 @@
   "balance_revision": "S5-2",
   "chapter": 9,
   "chapter_name": "交叉火线",
-  "content_revision": 4,
+  "content_revision": 5,
   "elite_offer": true,
   "enabled_terrain": [
     "highground",
@@ -421,8 +421,9 @@
         },
         {
           "at_tick": 172,
-          "enemy": "slime",
-          "lane": 0
+          "enemy": "shell_thrower",
+          "lane": 0,
+          "throw_damage": 9
         },
         {
           "at_tick": 178,
@@ -456,7 +457,7 @@
         }
       ],
       "wave": 2,
-      "resolved_threat": 31.3,
+      "resolved_threat": 32.4,
       "formation": "support"
     },
     {
@@ -753,8 +754,9 @@
         },
         {
           "at_tick": 138,
-          "enemy": "slime",
-          "lane": 2
+          "enemy": "shell_thrower",
+          "lane": 2,
+          "throw_damage": 9
         },
         {
           "at_tick": 145,
@@ -858,7 +860,7 @@
         }
       ],
       "wave": 5,
-      "resolved_threat": 42.2,
+      "resolved_threat": 43.3,
       "formation": "rush"
     },
     {
@@ -1016,10 +1018,11 @@
   "chapter_id": "chapter-09",
   "threat_budget": [
     28.1,
-    31.3,
+    32.4,
     17.8,
     37.6,
-    42.2,
+    43.3,
     45.4
-  ]
+  ],
+  "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

@@ -141,7 +141,7 @@ func restart_safety() -> bool:
 	if not await press("BattleRestart"):
 		return false
 	check(selected >= 0 and button("RestartCancel") != null and button("RestartCancel").has_focus(), "preparation restart defaults to Cancel")
-	check("丢弃本关布阵和波次进度" in text_on_sheet() and "全局成长不受影响" in text_on_sheet(), "explicit cost and preserved global progress")
+	check("清空本关布阵与波次进度" in text_on_sheet() and "全局成长不受影响" in text_on_sheet(), "explicit cost and preserved global progress")
 	await key(KEY_ESCAPE)
 	check(not app.modal_open and selected == view.selected_guard_id and b == snapshot and view.restart_button.has_focus(), "Escape restores selection, focus and deployment")
 	if not await start_wave():
@@ -194,7 +194,7 @@ func leak(expected: int) -> bool:
 		return false
 	var summary := text_on_sheet()
 	check("萝卜仓失守" in summary and "金币" not in summary and "不会自动开波" in summary, "reason and preparation explained without any defeat money")
-	check("「结束本局」后无法重打本波" in summary, "finish consequence visible without hovering")
+	check("「结束本局」后就无法再重打本波" in summary, "finish consequence visible without hovering")
 	fits(app.modal_actions.get_children(), "defeat wave %d" % expected)
 	return true
 
@@ -254,6 +254,13 @@ func next_boundary(wave: int) -> Dictionary:
 
 func third_loss() -> bool:
 	var m: RefCounted = app.model
+	# Exercise the same third-wave rollback on the first standard three-wave map.
+	for id in ["G001","G002","G003"]:
+		if id not in m.state.profile.cleared: m.state.profile.cleared.append(id)
+		m.unlock_clear(id)
+	app.new_mission(false, "G004")
+	app.clear_notice()
+	await frames()
 	if not m.place("bigmouth", 0):
 		return false
 	if (await next_boundary(1)).is_empty():
@@ -295,6 +302,9 @@ func third_loss() -> bool:
 
 func destinations() -> void:
 	var m: RefCounted = app.model
+	app.new_mission(false, "G001")
+	app.clear_notice()
+	await frames()
 	if not m.place("bigmouth", 0) or not await leak(1):
 		check(false, "campaign selector fixture")
 		return

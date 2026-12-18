@@ -1,8 +1,14 @@
-extends "res://tests/s7_2_mechanics_test.gd"
+extends "res://tests/s7_ranged_catalog_history_test.gd"
 ## Protect the prior revision of each changed level, including old active battles.
 const CHANGED := [104,112,118,125,129,134,139,147,154,165,172,181,186,190,206,214,219,222,229,238,246,256,262,271,275,281,285,289,296]
 
 func run() -> void:
+	# Keep the earlier 112-stage acceptance intact when its pre-pressure catalog is mounted.
+	# On today's catalog use the replacement contract for all 300 stages, with archive loads.
+	var probe := Model.new()
+	if probe.campaign.level("G005").get("ranged_schedule_revision", "") == PRESSURE_TAG:
+		run_pressure_schedule_catalog()
+		return
 	var args := OS.get_cmdline_user_args()
 	if args.size()<2 or not "--test-user" in args:
 		quit(2)

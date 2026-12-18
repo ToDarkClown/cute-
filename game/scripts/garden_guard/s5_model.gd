@@ -626,6 +626,9 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 		b.team_cap=b.campaign_snapshot.level.team_cap
 	Balance.install(self,previous,retry)
 	if custom and is_balance_v2():
+		if level_id==S5Combat.Clover.LEVEL and b.balance_level.get("content_revision",0)>=3 \
+				and not campaign.overrides.has(level_id) and (not retry or previous.get("clover_triage_revision",0)==S5Combat.Clover.REVISION):
+			b.clover_triage_revision=S5Combat.Clover.REVISION
 		b.skill_revision=CampaignSkills.REVISION
 		b.skill_straw={}
 		var migrated: Array=b.get("campaign_systems",{}).get("locked_tools",[])
@@ -759,9 +762,19 @@ func enemy_armor(enemy: Dictionary) -> int:
 	if is_balance_v2():return int(definition(enemy.actor,false).physical_resist_pct)+int(enemy.get("throw_armor",0))
 	return int(definition(enemy.actor,false).get("armor",0))+int(enemy.get("armor_bonus",0))
 
+# Missing the tutorial's opening is recoverable at the second preparation.
+# Do not unlock swaps, new commands, or a reusable between-wave loadout.
+func can_fill_intro_skill() -> bool:
+	var b: Dictionary = state.battle
+	return is_s5() and b.level == "G003" and b.phase == "prep" and b.wave == 1 and b.started \
+		and "G003" not in state.profile.cleared and "guide1.skill.manual" in state.settings.get("s5_tutorials",[]) \
+		and b.tools == ["",""] and tool_open("whistle_focus") and "whistle_focus" in state.profile.tools
+
 func equip_tools(tools: Array) -> bool:
 	var b=state.battle
-	if not is_s5() or b.started or b.phase!="prep" or tools.size()!=2 or (tools[0]!="" and tools[0]==tools[1]):return false
+	if not is_s5() or b.phase!="prep" or tools.size()!=2 or (tools[0]!="" and tools[0]==tools[1]):return false
+	if b.started and (not can_fill_intro_skill() or tools not in [["whistle_focus",""],["","whistle_focus"]]):
+		return false
 	for id in tools:
 		if not id is String or (id!="" and (id not in state.profile.tools or (id not in b.tools and not tool_open(id)))):return false
 	b.tools=tools.duplicate();return true
@@ -1259,6 +1272,9 @@ func reward_candidates() -> Array:
 func offer(source: String, kind: String = "ordinary") -> void:
 	if not is_s5():super.offer(source,kind);return
 	var b=state.battle;var options=[]
+	# Versioned level opt-in preserves in-flight old wave and reward snapshots.
+	if kind == "form" and b.level in ["G001","G002"] and level().get("intro_course", false):
+		return
 	if kind=="form" and is_balance_v2():
 		var rng = [b.reward_rng]
 		var survivors: Array = wave_end_survivors if wave_end_survivors != null else b.guardians.filter(func(g): return g.hp > 0)
@@ -1306,6 +1322,8 @@ func finish_wave() -> void:
 	if mechanics.has("escort") and (not b.goal.cart.segment_done or b.goal.cart.hp <= 0):
 		return
 	var wounds={}
+	if is_balance_v2():
+		S5Combat.Ember.clear_wave(b)
 	if new_skill_kit():
 		b.skill_straw={}
 		for g in b.guardians:

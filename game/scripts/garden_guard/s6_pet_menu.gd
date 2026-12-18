@@ -132,6 +132,7 @@ func cosmetics(slot: String) -> void:
 	if slot.is_empty():
 		slot = "skin"
 	body = app.open_compact_menu(COSMETIC_WIDTH, 430, true, true)
+	body.set_meta("pet_wardrobe", true)
 	body.add_theme_constant_override("separation", 0)
 	var actor: String = app.model.state.camp.selected_companion_id
 	_back_header(body, _actor_name(actor) + " · 装扮", show_pet_for_mode())

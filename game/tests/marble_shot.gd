@@ -86,7 +86,7 @@ func labels() -> void:
 	detail.add_theme_font_size_override("font_size", 12)
 	detail.add_theme_color_override("font_color", Color("6b5a45"))
 	chrome.add_child(detail)
-	var specs := [["换珠 X", Rect2(12, 342, 92, 29)], ["发射 Enter", Rect2(111, 342, 113, 29)]]
+	var specs := [["换珠 X", Rect2(12, MarbleView.FOOTER_Y, 92, 29)], ["发射 Enter", Rect2(111, MarbleView.FOOTER_Y, 113, 29)]]
 	for spec in specs:
 		var node := Button.new()
 		node.text = spec[0]

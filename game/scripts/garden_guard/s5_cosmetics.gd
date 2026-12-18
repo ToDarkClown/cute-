@@ -60,6 +60,8 @@ func _init() -> void:
 	items.append_array(disguises().items)
 	items.append(Balance.shell_thrower().item.duplicate(true))
 	targets.append(Balance.SHELL_THROWER)
+	targets.append(Balance.CHESTNUT)
+	items.append(Balance.chestnut().item.duplicate(true))
 	items.append_array(Balance.support().items.duplicate(true))
 	targets.append_array(Balance.SUPPORT_ENEMIES)
 	var scene_catalog = scenes()
@@ -109,6 +111,11 @@ static func grant_arcade_token(profile: Dictionary, kind: String, score: int) ->
 static func token_source(kind: String) -> String:
 	var reward: Dictionary = ARCADE_TOKENS[kind]
 	return "%s单局达到 %d 分获得 1 枚%s" % [reward.game, reward.score, reward.name]
+
+func target_visible(target: String) -> bool:
+	# Keep stable IDs registered so a synced profile retains purchases and
+	# equips even on a computer that has not imported the new art yet.
+	return target != Balance.CHESTNUT or Balance.chestnut_art_ready()
 
 func validate(profile: Dictionary) -> String:
 	if not valid_tokens(profile):
@@ -182,6 +189,8 @@ func purchase(profile: Dictionary, id: String, materials: Dictionary = {}) -> St
 	if not problem.is_empty():
 		return problem
 	var item = by_id[id]
+	if item.targets == [Balance.CHESTNUT] and not target_visible(Balance.CHESTNUT):
+		return "这件装扮的素材还未就绪"
 	if item.targets.all(func(target): return target in guardians and not target in profile.get("unlocked", [])):
 		return "请先解锁对应的守卫"
 	var owned = profile.get("cosmetics", {}).get("owned", [])

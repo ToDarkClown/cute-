@@ -1,4 +1,5 @@
 extends RefCounted
+const Journey := preload("res://scripts/garden_guard/s7_region_journey.gd")
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Journal = Kit.Journal
 const MechanismUI = preload("res://scripts/garden_guard/s7_2_battle_ui.gd")
@@ -104,65 +105,122 @@ class Thumbnail extends Control:
 			_stamp("color/house", at, Vector2(18, 18))
 
 var app: Node
-var chapter=0
+var chapter=0 # Canonical chapter for save/reward APIs.
+# Selection is a five-level visit, while chapter is the enclosing ten-level sheet.
+# Keep this purely in the open modal: browsing must never write player progress.
+var page_index := 0
+const REGION_MARKS := {
+	"region-01":"scene/garden/bush_flower", "region-02":"scene/garden/fern",
+	"region-03":"scene/garden/prop_haystack", "region-04":"color/moon",
+	"region-05":"scene/garden/tree_tall", "region-06":"scene/garden/tree_old",
+}
+
+func _range_label(row: Dictionary) -> String:
+	return "第 %d–%d 关" % [str(row.levels.front().id).substr(1).to_int(), str(row.levels.back().id).substr(1).to_int()]
+
+func _picker(row: Container, key: String, width: int, tip: String) -> OptionButton:
+	var box := OptionButton.new()
+	box.name = key
+	box.custom_minimum_size = Vector2(width, 39)
+	box.fit_to_longest_item = false
+	box.clip_text = true
+	box.tooltip_text = tip
+	box.accessibility_name = tip
+	box.add_theme_font_size_override("font_size", 17 if app.model.state.settings.large_text else 15)
+	box.get_popup().add_theme_font_size_override("font_size", 19 if app.model.state.settings.large_text else 17)
+	row.add_child(box)
+	return box
+
+func _pickers(header: Container, visits: Array, section: Dictionary) -> void:
+	# Group actual visits by id; never infer an unbroken range from min/max.
+	var groups := {}
+	for i in visits.size():
+		var group_id: String = visits[i].region
+		groups.get_or_add(group_id, []).append(i)
+	var regions := _picker(header, "CampaignChapterSelector", 164, "选择区域")
+	var ranges := _picker(header, "CampaignVisitSelector", 150, "选择该区域的关卡段")
+	var current_group: Array = groups[section.region]
+	var occurrence := current_group.find(page_index)
+	var index := 0
+	for region in groups:
+		var first: Dictionary = visits[groups[region][0]]
+		regions.add_item(first.region_name)
+		regions.set_item_metadata(index, region)
+		if region == section.region:
+			regions.select(index)
+		index += 1
+	for visit in current_group:
+		ranges.add_item(_range_label(visits[visit]), int(visit))
+	ranges.select(occurrence)
+	# Keep the equivalent tour when a player switches season late in the game.
+	regions.item_selected.connect(func(n: int):
+		var matches: Array = groups[regions.get_item_metadata(n)]
+		_select_chapter(matches[clampi(occurrence, 0, matches.size()-1)]))
+	ranges.item_selected.connect(func(n: int): _select_chapter(ranges.get_item_id(n)))
+
 func _init(controller: Node) -> void:app=controller
 func show_levels() -> void:
-	chapter = app.model.campaign.chapter_index(app.model.state.battle.get("level", ""))
-	show_chapter(chapter)
+	_show_page(int(app.model.campaign.visit_index.get(app.model.state.battle.get("level", ""), 0)))
+
+# Compatibility entry point for callers holding an original chapter index.
 func show_chapter(index: int, focus_name: String = "") -> void:
+	var rows: Array = app.model.campaign.chapter_rows
+	if not rows.is_empty():
+		var first: String = rows[clampi(index, 0, rows.size()-1)].levels.front().id
+		_show_page(int(app.model.campaign.visit_index[first]), focus_name)
+
+func _show_page(index: int, focus_name: String = "") -> void:
 	var m = app.model
-	var chapters: Array = m.campaign.chapter_rows
+	var chapters: Array = m.campaign.journey_pages
 	if chapters.is_empty():
 		return
-	chapter = clampi(index, 0, chapters.size() - 1)
+	page_index = clampi(index, 0, chapters.size() - 1)
 	app.dismiss_resource_floats()
-	var section: Dictionary = chapters[chapter]
-	var levels: Array = section.levels
+	var section: Dictionary = chapters[page_index]
+	chapter = int(section.chapter_index)
+	var sheet: Dictionary = m.campaign.chapter_rows[chapter]
+	var levels: Array = sheet.levels
 	var body: VBoxContainer = app.s4_menu.page("百夜守田 · %d关" % m.campaign.ordered_ids.size(), false, false, 1152, true)
 	body.add_theme_constant_override("separation", 8)
 	# 选章只切换这一页；期待始终以整个档案为准，不以当前战斗或浏览页推算。
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 9)
 	body.add_child(header)
-	var selector := OptionButton.new()
-	selector.name = "CampaignChapterSelector"
-	selector.custom_minimum_size = Vector2(392, 41)
-	selector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	selector.fit_to_longest_item = false
-	selector.clip_text = true
-	header.add_child(selector)
-	for row in chapters:
-		selector.add_item("%s · 第 %d 章 · %s" % [row.region_name, row.number, row.name])
-	selector.select(chapter)
-	selector.item_selected.connect(_select_chapter)
+	_pickers(header, chapters, section)
 	var cleared: Array = m.state.profile.cleared
 	var complete := _cleared(levels)
 	_caption(header, "%d / %d 已守" % [complete, levels.size()], 14, Kit.INK_SOFT)
-	var region_back := show_chapter.bind(chapter, "CampaignRegion")
+	var region_back := _show_page.bind(page_index, "CampaignRegion")
 	_small_action(header, "区域画册", _region.bind(section.region, region_back), "CampaignRegion", "map")
 	if not levels.is_empty():
 		var gate := str(levels.back().id)
 		var preview := Discovery.quote(m, gate)
-		var title := "章末 · 已首通" if gate in cleared else "章末 · 额外 %s" % m.Economy.format(preview.chapter) if preview.chapter > 0 else "章末挑战"
-		var back := show_chapter.bind(chapter, "CampaignChapterEnd")
+		var end_label := "第 %d 关奖励" % gate.substr(1).to_int()
+		var title := end_label + (" · 已首通" if gate in cleared else " · 额外 %s" % m.Economy.format(preview.chapter) if preview.chapter > 0 else "挑战")
+		var back := _show_page.bind(page_index, "CampaignChapterEnd")
 		_small_action(header, title, _chapter_end.bind(chapter, back), "CampaignChapterEnd", "check" if gate in cleared else "flag")
-	_small_action(header, "最近战报", _reports.bind(chapter), "CampaignRecentReports", "report")
+	_small_action(header, "最近战报", _reports.bind(page_index), "CampaignRecentReports", "report")
 	var nodes := Expectations.next_nodes(m, 3)
 	_promises(body, nodes)
-	var grid: GridContainer = app.s4_menu.card_grid(body, 5)
-	grid.name = "CampaignGrid"
-	grid.add_theme_constant_override("v_separation", 8)
+	var blocks := VBoxContainer.new()
+	blocks.name = "CampaignGrid"
+	blocks.add_theme_constant_override("separation", 6)
+	body.add_child(blocks)
+	var shown := {}
 	for entry in levels:
-		_level_card(grid, entry.id, entry == levels.back())
+		var visit: int = m.campaign.visit_index[entry.id]
+		if visit not in shown:
+			shown[visit] = true
+			_block(blocks, chapters[visit], visit, str(levels.back().id))
 	var actions: Container = app.modal_actions
-	var prev: Button = app.s4_menu.menu_button(actions, "上一章", _flip.bind(-1))
+	var prev: Button = app.s4_menu.menu_button(actions, "上一页", _flip.bind(-1))
 	prev.name = "CampaignPrevious"
 	prev.disabled = chapter == 0
-	var next: Button = app.s4_menu.menu_button(actions, "下一章", _flip.bind(1))
+	var next: Button = app.s4_menu.menu_button(actions, "下一页", _flip.bind(1))
 	next.name = "CampaignNext"
-	next.disabled = chapter == chapters.size() - 1
+	next.disabled = chapter == m.campaign.chapter_rows.size() - 1
 	var replay: Button = app.s4_menu.menu_button(actions, "重玩本关",
-		app.confirm_restart.bind(show_chapter.bind(chapter, "CampaignRestart")))
+		app.confirm_restart.bind(_show_page.bind(page_index, "CampaignRestart")))
 	replay.name = "CampaignRestart"
 	replay.tooltip_text = "重新开始当前守护的关卡，操作前会再次确认"
 	var advanced: Button = app.s4_menu.menu_button(actions, "挑战重打", func(): app.s4_menu.mission(m.state.battle.level))
@@ -173,14 +231,52 @@ func show_chapter(index: int, focus_name: String = "") -> void:
 		var fallback := "CampaignGoal_" + str(nodes[0].gate) if focus_name.begins_with("CampaignGoal_") and not nodes.is_empty() else "CampaignChapterSelector"
 		_focus(focus_name, fallback)
 
+func _block(host: VBoxContainer, group: Dictionary, visit: int, gate: String) -> void:
+	var chosen := visit == page_index
+	var column := VBoxContainer.new()
+	column.name = "CampaignBlock_" + str(group.levels.front().id)
+	column.set_meta("region", group.region)
+	column.set_meta("selected", chosen)
+	column.add_theme_constant_override("separation", 2)
+	host.add_child(column)
+	var band := HBoxContainer.new()
+	band.add_theme_constant_override("separation", 8)
+	column.add_child(band)
+	var tab := Button.new()
+	tab.name = "CampaignTab_" + str(group.levels.front().id)
+	tab.text = "  %s   ·   %s  " % [group.region_name, _range_label(group)]
+	tab.icon = Journal.texture(REGION_MARKS.get(group.region, "color/map"))
+	tab.add_theme_constant_override("icon_max_width", 22)
+	tab.add_theme_font_size_override("font_size", 16 if app.model.state.settings.large_text else 14)
+	tab.add_theme_color_override("font_color", Color("395333") if chosen else Color("6a5640"))
+	var tone := Color(Thumbnail.THEMES.get(group.region, Thumbnail.THEMES["region-01"])[0])
+	for state in ["normal", "hover", "pressed"]:
+		var skin := Kit.paper(tone if chosen else tone.lightened(.45), Color("728759") if chosen else tone.darkened(.2), 8, 2 if chosen else 1)
+		for side in [SIDE_TOP, SIDE_BOTTOM]:
+			skin.set_content_margin(side, 1)
+		tab.add_theme_stylebox_override(state, skin)
+	tab.add_theme_stylebox_override("focus", Journal.focus_ring(8))
+	band.add_child(tab)
+	tab.accessibility_name = tab.text + ("，当前浏览" if chosen else "，切换到这段")
+	tab.pressed.connect(_select_chapter.bind(visit))
+	var rule := HSeparator.new()
+	rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	band.add_child(rule)
+	_caption(band, "已守 %d / %d" % [_cleared(group.levels), group.levels.size()], 13, Kit.INK_SOFT)
+	var grid: GridContainer = app.s4_menu.card_grid(column, 5)
+	for entry in group.levels:
+		_level_card(grid, entry.id, entry.id == gate)
+
 func _select_chapter(index: int) -> void:
-	show_chapter(index, "CampaignChapterSelector")
+	var row: Dictionary = app.model.campaign.journey_pages[index]
+	_show_page(index, "CampaignTab_" + str(row.levels.front().id))
 
 func _flip(direction: int) -> void:
 	show_chapter(chapter + direction, "CampaignPrevious" if direction < 0 else "CampaignNext")
 
 func _reports(index: int) -> void:
-	app.s4_menu.reports(show_chapter.bind(index, "CampaignRecentReports"))
+	app.s4_menu.reports(_show_page.bind(index, "CampaignRecentReports"))
 
 func _focus(key: String, fallback: String = "CampaignBack") -> void:
 	var node := app.modal.find_child(key, true, false) as BaseButton
@@ -232,11 +328,12 @@ func _small_action(parent: Container, label: String, callback: Callable, key: St
 func _level_card(grid: GridContainer, id: String, terminal: bool) -> void:
 	var m = app.model
 	var level: Dictionary = m.campaign.level(id)
+	var page: Dictionary = m.campaign.journey_pages[int(m.campaign.visit_index[id])]
 	var available: bool = m.available_level(id)
 	var won: bool = id in m.state.profile.cleared
 	var card := Button.new()
 	card.name = "CampaignLevel_" + id
-	card.custom_minimum_size = Vector2(202, 167)
+	card.custom_minimum_size = Vector2(202, 154)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.disabled = not available
 	for state in ["normal", "disabled"]:
@@ -269,7 +366,8 @@ func _level_card(grid: GridContainer, id: String, terminal: bool) -> void:
 	label.add_theme_color_override("font_color", Kit.INK)
 	var thumb := Thumbnail.new()
 	thumb.name = "CampaignMap"
-	thumb.level = level
+	thumb.level = level.duplicate()
+	thumb.level.region_id = page.region
 	thumb.position = Vector2(10, 33)
 	thumb.size = Vector2(185, 96)
 	thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -278,12 +376,12 @@ func _level_card(grid: GridContainer, id: String, terminal: bool) -> void:
 	thumb.offset_left = 10
 	thumb.offset_right = -10
 	thumb.offset_top = 33
-	thumb.offset_bottom = 129
+	thumb.offset_bottom = 119
 	if not available:
 		thumb.modulate.a = .55
 	var goal: String = {"survive":"守仓","harvest":"收获","escort":"护送","dual":"双筐"}.get(level.goal, "守护")
 	var state_text := "待复盘" if pending else "已通关" if won else "布阵" if available else "锁定"
-	var info: Label = app.label(card, "%s · %d路 / %d波 · %s" % [state_text, lanes, level.waves.size(), goal], Vector2(11, 134), 13)
+	var info: Label = app.label(card, "%s · %d路 / %d波 · %s" % [state_text, lanes, level.waves.size(), goal], Vector2(11, 121), 13)
 	info.size = Vector2(181, 25)
 	info.add_theme_color_override("font_color", Kit.INK_SOFT)
 	var mark := _picture(card, Journal.texture("color/check" if won else "color/lock" if not available else "color/flag"), 20)
@@ -293,19 +391,21 @@ func _level_card(grid: GridContainer, id: String, terminal: bool) -> void:
 	mark.offset_right = -12
 	mark.offset_bottom = 29
 	if terminal:
-		card.tooltip_text += "\n本章终点 · 从上方章末按钮查看详情"
+		card.tooltip_text += "\n里程碑奖励 · 从上方查看详情" if page.early else "\n本章终点 · 从上方章末按钮查看详情"
 		var stamp := PanelContainer.new()
 		stamp.name = "ChapterSeal"
 		stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		stamp.position = Vector2(9, 134)
+		stamp.position = Vector2(9, 121)
 		var seal_skin := Journal.style("pill_leaf" if won else "pill_wheat")
 		stamp.add_theme_stylebox_override("panel", seal_skin if seal_skin != null else Kit.paper(Color("e1efd8") if won else Color("ffe0ab"), Color("c89859"), 7, 1))
 		card.add_child(stamp)
-		_caption(stamp, "章末·%s" % ("待选" if pending else "已过" if won else state_text), 12, Color("496630") if won else Color("6b4a1e"), true)
-		info.position.x = 90
-		info.size.x = 108
+		_caption(stamp, ("奖励·%s" if page.early else "章末·%s") % ("待选" if pending else "已过" if won else state_text), 12, Color("496630") if won else Color("6b4a1e"), true)
+		info.set_anchors_preset(Control.PRESET_TOP_WIDE)
+		info.offset_left = stamp.position.x + stamp.get_combined_minimum_size().x + 5
+		info.offset_right = -7
+		info.clip_text = true
 		info.text = "%d路/%d波 · %s" % [lanes, level.waves.size(), goal]
-	card.pressed.connect(enter.bind(id, show_chapter.bind(chapter, str(card.name))))
+	card.pressed.connect(enter.bind(id, _show_page.bind(int(m.campaign.visit_index[id]), str(card.name))))
 	if available:
 		app.main_view.warm_scene_art(level.map, true, id)
 
@@ -416,10 +516,10 @@ func _details(gate: String, restore: String = "") -> void:
 	var index := choices.find_custom(func(node):return node.gate == gate)
 	var origin := "CampaignGoal_" + gate
 	if index < 0:
-		show_chapter(chapter, origin)
+		_show_page(page_index, origin)
 		return
 	var node: Dictionary = choices[index]
-	var back := show_chapter.bind(chapter, origin)
+	var back := _show_page.bind(page_index, origin)
 	var body := _sheet(Expectations.level_label(app.model, gate) + " · 首通之后", 844, back)
 	body.name = "CampaignGoalDetail"
 	_caption(body, _distance(node) + " · 本关首通后开放以下内容", 16, Color("45613b"), true)
@@ -443,7 +543,8 @@ func _item_detail(body: VBoxContainer, item: Dictionary, gate: String) -> void:
 	var effect := str(item.effect)
 	var details := PackedStringArray()
 	if item.kind in ["chapter_reward", "chapter"]:
-		timing = "第 %d 章 · %s" % [int(item.chapter_number), timing]
+		if Journey.override_for(gate).is_empty():
+			timing = "第 %d 章 · %s" % [int(item.chapter_number), timing]
 	if not timing.is_empty() and not timing in effect:
 		details.append(timing)
 	if not effect.is_empty() and (item.levels.is_empty() or item.kind == "garden"):
@@ -473,7 +574,7 @@ func _item_detail(body: VBoxContainer, item: Dictionary, gate: String) -> void:
 			_caption(info, "正在守护中，暂仅预览；回小院后可查看建设条件。", 14, Kit.INK_SOFT, false, true)
 	elif item.kind in ["chapter_reward", "chapter"]:
 		var back := _details.bind(gate, "CampaignViewChapter")
-		_small_action(row, "章末详情", _chapter_end.bind(app.model.campaign.chapter_index(gate), back, "返回目标"), "CampaignViewChapter")
+		_small_action(row, "里程碑详情" if not Journey.override_for(gate).is_empty() else "章末详情", _chapter_end.bind(app.model.campaign.chapter_index(gate), back, "返回目标"), "CampaignViewChapter")
 	elif item.kind == "region":
 		var back := _details.bind(gate, "CampaignViewRegion")
 		_small_action(row, "看看风景", _region.bind(item.target_id, back, "返回目标"), "CampaignViewRegion")
@@ -492,17 +593,18 @@ func _chapter_end(index: int, back: Callable, back_title: String = "返回选关
 	if q.is_empty():
 		back.call()
 		return
-	var body := _sheet("第 %d 章 · %s" % [int(section.number), section.name], 800, back, back_title)
+	var early := not Journey.override_for(gate).is_empty()
+	var body := _sheet("第 %d 关 · 里程碑" % int(gate.substr(1)) if early else "第 %d 章 · %s" % [int(section.number), section.name], 800, back, back_title)
 	body.name = "CampaignEndDetail"
 	var heading := Expectations.level_label(m, gate)
 	var target: Dictionary = m.campaign.level(gate)
-	var status := "章末已首通" if q.cleared else "可出征" if m.available_level(gate) else "尚未开放"
-	_caption(body, "%s · %s     本章已守 %d / %d" % [heading, status, _cleared(section.levels), section.levels.size()], 17, Kit.INK, true)
+	var status := "已首通" if q.cleared else "可出征" if m.available_level(gate) else "尚未开放"
+	_caption(body, "%s · %s" % [heading, status] if early else "%s · %s     本章已守 %d / %d" % [heading, status, _cleared(section.levels), section.levels.size()], 17, Kit.INK, true)
 	var description := ""
 	if not q.cleared:
 		description = "首通奖励 %s" % m.Economy.format(q.base)
 		if q.chapter > 0:
-			description += "  +  章末额外 %s" % m.Economy.format(q.chapter)
+			description += ("  +  里程碑额外 %s" if early else "  +  章末额外 %s") % m.Economy.format(q.chapter)
 		description += "  ·  重打奖励 %s" % m.Economy.format(q.replay)
 	else:
 		description = "首通已完成，重打不再发放首通奖励。"
@@ -513,7 +615,7 @@ func _chapter_end(index: int, back: Callable, back_title: String = "返回选关
 	_caption(rewards, "实际到账以结算为准（受金币上限限制）。", 14, Kit.INK_SOFT, false, true)
 	var note := Discovery.public_note(str(target.get("mechanics", {}).get("briefing", target.get("note", ""))))
 	if not note.is_empty():
-		_caption(body, "章末提示 · " + note, 16, Kit.INK, false, true)
+		_caption(body, ("本关提示 · " if early else "章末提示 · ") + note, 16, Kit.INK, false, true)
 	var row := Discovery.chapter_visitor(m, section.levels)
 	if not row.is_empty():
 		var card := PanelContainer.new()
@@ -536,7 +638,7 @@ func _chapter_end(index: int, back: Callable, back_title: String = "返回选关
 func _region(region: String, back: Callable, back_title: String = "返回选关") -> void:
 	var m = app.model
 	var regions := {}
-	var rows: Array = m.campaign.chapter_rows
+	var rows: Array = m.campaign.journey_pages
 	for i in rows.size():
 		var section: Dictionary = rows[i]
 		if not section.levels.is_empty():
@@ -570,7 +672,7 @@ func _region(region: String, back: Callable, back_title: String = "返回选关"
 	pane.add_child(view)
 	var far := not opened
 	if far and prerequisite in m.campaign.positions:
-		var previous: int = m.campaign.chapter_index(prerequisite)
+		var previous: int = m.campaign.visit_index[prerequisite]
 		var prior: Array = regions.get(rows[previous].region, [])
 		far = prior.is_empty() or not m.available_level(rows[prior[0]].levels[0].id)
 	view.setup(app.art, region, far)
@@ -587,11 +689,11 @@ func _region(region: String, back: Callable, back_title: String = "返回选关"
 	for i in group:
 		var row: Dictionary = rows[i]
 		var count := _cleared(row.levels)
-		var title := "第 %d 章 · %s    %d / %d" % [int(row.number), row.name, count, row.levels.size()]
+		var title := "%s    %d / %d" % [_range_label(row), count, row.levels.size()]
 		var entry: Button = app.s4_menu.menu_button(list, title, _select_chapter.bind(i))
 		entry.name = "CampaignRegionChapter_" + str(row.id)
-		entry.tooltip_text = "浏览章节 · " + title
-	_caption(list, "点选章节仅用于浏览，不会立刻开战。", 14, Kit.INK_SOFT)
+		entry.tooltip_text = "浏览关卡 · " + title
+	_caption(list, "点选仅用于浏览，不会立刻开战。", 14, Kit.INK_SOFT)
 	_focus("CampaignRegion_" + region)
 
 func enter(id: String, return_to: Callable = Callable()) -> void:

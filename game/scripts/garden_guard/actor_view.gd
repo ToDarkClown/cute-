@@ -57,6 +57,7 @@ var focused=false
 var underground=false
 var focus_texture: Texture2D
 var statuses: Array[String] = []
+var brass_slow_font: Font # Only set for G022 W2 guards; status itself is untouched.
 var status_overlay: Node2D
 var status_clock := 0.0
 var recovery_time := 0.0
@@ -129,7 +130,7 @@ func set_statuses(active: Array[String]) -> void:
 	status_overlay.z_index = 3
 	status_overlay.draw.connect(func():
 		BattleFX.draw_statuses(status_overlay,statuses,status_clock,badge_height(),ground_y if grounded else 0.0,
-			1.0 if sprite.flip_h else -1.0, current_pose == "move"))
+			1.0 if sprite.flip_h else -1.0, current_pose == "move",brass_slow_font))
 	add_child(status_overlay)
 
 func setup(library: RefCounted, actor_id: String, factor: float = 1.0, battle_look: bool = false) -> void:

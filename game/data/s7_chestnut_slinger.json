@@ -1,0 +1,33 @@
+{
+  "enemy": {
+    "id": "chestnut_slinger",
+    "actor": "chestnut_slinger",
+    "name": "烤栗鼠",
+    "hp": 48,
+    "speed": 34,
+    "damage": 0,
+    "interval_ticks": 60,
+    "damage_type": "physical",
+    "leak": 1,
+    "physical_resist_pct": 0,
+    "arcane_resist_pct": 0,
+    "badge": "",
+    "skill": "举起火栗蓄力 1 秒，瞄准最近的守卫。命中后灼烧 3 秒，每秒 2 点；重复命中只续时，不叠加。",
+    "counter": "大嘴截住就投不出来；抛投前也能用扫叶大耙或收声哨打断。护盾优先抵伤，医师和萝卜汤能补血。"
+  },
+  "item": {
+    "id": "chestnut_slinger_tea",
+    "name": "青瓷栗铺",
+    "kind": "skin",
+    "slot": "skin",
+    "targets": [
+      "chestnut_slinger"
+    ],
+    "price": 60,
+    "description": "烤栗鼠换上青瓷围裙，衣角绣着茶叶，仍旧只往守卫身上抛栗子。"
+  },
+  "frames": {
+    "chestnut_slinger/default/battle": "res://assets/animations/garden_guard/s5/chestnut_slinger.tres",
+    "chestnut_slinger/chestnut_slinger_tea/battle": "res://assets/animations/garden_guard/s5/chestnut_slinger_tea.tres"
+  }
+}

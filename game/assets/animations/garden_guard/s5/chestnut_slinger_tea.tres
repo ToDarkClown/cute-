@@ -1,0 +1,74 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/garden_guard_s5/chestnut_slinger/chestnut_slinger_tea_battle.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="frame_00"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_01"]
+atlas = ExtResource("sheet")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_02"]
+atlas = ExtResource("sheet")
+region = Rect2(256, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_03"]
+atlas = ExtResource("sheet")
+region = Rect2(384, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_04"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 128, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_05"]
+atlas = ExtResource("sheet")
+region = Rect2(128, 128, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_06"]
+atlas = ExtResource("sheet")
+region = Rect2(256, 128, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_07"]
+atlas = ExtResource("sheet")
+region = Rect2(384, 128, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_08"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 256, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_09"]
+atlas = ExtResource("sheet")
+region = Rect2(128, 256, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_10"]
+atlas = ExtResource("sheet")
+region = Rect2(256, 256, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_11"]
+atlas = ExtResource("sheet")
+region = Rect2(384, 256, 128, 128)
+filter_clip = true
+
+[resource]
+animations = [
+{"frames": [{"duration": 1.0, "texture": SubResource("frame_00")}, {"duration": 1.0, "texture": SubResource("frame_01")}], "loop": true, "name": &"idle", "speed": 1.6},
+{"frames": [{"duration": 1.0, "texture": SubResource("frame_02")}, {"duration": 1.0, "texture": SubResource("frame_03")}], "loop": true, "name": &"move", "speed": 6.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("frame_04")}, {"duration": 1.0, "texture": SubResource("frame_05")}], "loop": false, "name": &"windup", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("frame_06")}, {"duration": 1.0, "texture": SubResource("frame_07")}], "loop": false, "name": &"attack", "speed": 7.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("frame_08")}], "loop": false, "name": &"hurt", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("frame_09")}, {"duration": 1.0, "texture": SubResource("frame_08")}], "loop": false, "name": &"interrupt", "speed": 5.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("frame_10")}, {"duration": 1.0, "texture": SubResource("frame_11")}], "loop": false, "name": &"retreat", "speed": 5.0}
+]

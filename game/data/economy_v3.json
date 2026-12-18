@@ -916,6 +916,8 @@
 				"super_factor": 2
 			},
 			"reels": {
+				"stake_step": 100,
+				"stake_max": 99900,
 				"actors": [
 					"bigmouth",
 					"shell_thrower",

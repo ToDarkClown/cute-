@@ -8,7 +8,7 @@ func _ready() -> void:
 	insect_layer.z_index = 1
 	insect_layer.draw.connect(_draw_insects)
 	add_child(insect_layer)
-## G051–G100 board-local scenery only. No battle state, input or gameplay RNG.
+## Summer board-local scenery only. No battle state, input or gameplay RNG.
 const BOARD := Rect2(0.0, 0.0, 960.0, 540.0)
 const PLANT_CAP := 6
 const INSECT_CAP := 3
@@ -60,6 +60,8 @@ var _reduced := false
 var _dense := false
 
 
+const Journey := preload("res://scripts/garden_guard/s7_region_journey.gd")
+
 func configure(roads: Array[Vector2], occupied: PackedVector2Array, goals: Array[Vector2], fixtures: PackedVector2Array, theme: Dictionary) -> void:
 	_plants.clear()
 	_flights.clear()
@@ -80,7 +82,7 @@ func configure(roads: Array[Vector2], occupied: PackedVector2Array, goals: Array
 	for box in theme.get("summer_life_prop_rects", []):
 		if box is Rect2 and box.size.x > 0.0 and box.size.y > 0.0:
 			_prop_bounds.append(box)
-	if _level < 51 or _level > 100:
+	if Journey.override_for("G%03d" % _level) != "region-02":
 		queue_redraw()
 		insect_layer.queue_redraw()
 		return

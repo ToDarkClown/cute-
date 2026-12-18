@@ -111,6 +111,11 @@ func play_t1(large: bool) -> void:
 	var guide=app.field_guide
 	var b: Dictionary=m.state.battle
 	check(b.tools==["",""],"fresh player enters G001 with no equipped skills")
+	await expected("harvest","01_pick")
+	check(guide.anchor==guide.control_rect(v.plot_buttons[0]),"first ripe plot highlighted")
+	var grain: int=b.food
+	await click(screen(v.plot_buttons[0]))
+	check(b.food>grain and b.plots[0]<0 and app.guide_seen("harvest"),"first actual harvest, then recruit")
 	await expected("M01","01_select")
 	var focus: bool=app.focused
 	app.focused=false
@@ -187,26 +192,7 @@ func play_t1(large: bool) -> void:
 		check(not guide.bubble.is_visible_in_tree(),"kill without a second bubble")
 		if large: check(not guide.nod_badge.visible,"reduced motion no nod")
 	while b.phase=="battle" and b.tick<3500: m.tick()
-	if b.phase=="reward":
-		app.show_reward()
-		await expected("route.pick", "route_choice")
-		var cards_row := app.modal.find_child("RewardCardRow", true, false) as Control
-		check(cards_row != null and guide.anchor == guide.control_rect(cards_row), "G001 route guide uses FieldGuide on card row")
-		for card_btn in app.reward_buttons:
-			check(not guide.bubble.get_rect().intersects(guide.control_rect(card_btn)), "Route guide does not cover reward cards")
-		for act_btn in app.modal_actions.get_children():
-			if act_btn is Button:
-				check(not guide.bubble.get_rect().intersects(guide.control_rect(act_btn)), "Route guide keeps modal actions clear")
-		check("强化" in guide.raw_copy or "改造" in guide.raw_copy, "Route guide explains what route upgrades do")
-		check(not b.candidates.any(func(id):return id in ["route_whistle","route_aid","route_facility","route_bomb"]),"actual G001 offer does not propose unavailable systems")
-		var option: String = b.candidates[0]
-		while Time.get_ticks_msec() < app.reward_ready_at: await process_frame
-		await click(screen(app.reward_buttons[0]))
-		check(b.form==option and b.phase=="prep" and app.guide_seen("route.pick"),"take first improvement via card")
-		app.clear_notice()
-		await expected("route.info", "route_review")
-		check(guide.anchor==guide.control_rect(v.route_upgrade_icon) and not "尚未选择" in v.route_upgrade_icon.tooltip_text,"actual choice in sprout")
-		await click(screen(guide.close_button))
+	check(b.phase=="prep" and b.wave==1 and b.reward_queue.is_empty(),"G001 holds the wave without early route choice")
 	app.refresh_active_views()
 	await expected("M05","05_next")
 	check(guide.anchor==guide.control_rect(v.forecast),"M05 aims at the flag")
@@ -221,12 +207,6 @@ func play_t1(large: bool) -> void:
 	await click(screen(v.forecast))
 	check(app.modal_open and app.guide_seen("wave.info") and not guide.visible,"open wave details")
 	app.close_modal()
-	await expected("harvest","pick")
-	check(guide.anchor==guide.control_rect(v.plot_buttons[0]),"ripe plot targeted before leafy unlock")
-	var food: int = b.food
-	await click(screen(v.plot_buttons[0]))
-	check(b.food>food and b.plots[0]<0 and app.guide_seen("harvest"),"harvested through field button")
-	check(app.toast_time<=0 and guide.current=="plant","plant guide appears immediately after harvest without toast delay")
 	await expected("plant","plant")
 	check(guide.anchor==guide.control_rect(v.plot_buttons[0]),"open plot targeted")
 	await click(screen(v.plot_buttons[0]))
@@ -285,6 +265,10 @@ func play_t1(large: bool) -> void:
 	app.close_modal()
 	app.new_mission(false,"G002")
 	app.clear_notice()
+	await expected("levels.entry","G002_levels_intro")
+	await click(screen(v.find_child("BattleLevels",true,false)))
+	check(app.modal_open and app.guide_seen("levels.entry"),"second level teaches actual selector")
+	app.close_modal()
 	await expected("lanes","G002")
 	check(not app.guide_seen("talent.entry"),"second level never teaches the talent tree")
 	for id in ["G002","G003","G004","G005"]:
@@ -464,8 +448,15 @@ func practice_course(kind: String) -> void:
 	app.new_mission(false,"G004")
 	app.clear_notice()
 	check(m.state.battle.tools[slot]=="whistle_focus","equipped choice carries")
-	await expected("leafy","G004_01_switch_seed")
-	var seed: Vector2=g.get_global_transform_with_canvas()*g.anchor.get_center()
+	await expected("longneck","G004_intro_longneck")
+	var empty_plot := -1
+	for i in m.state.battle.plots.size():
+		if m.state.battle.plots[i] < 0:
+			empty_plot = i
+			break
+	check(empty_plot>=0,"empty plot available for the previously unlocked leafy seed")
+	if empty_plot < 0: return
+	var seed: Vector2=screen(v.plot_buttons[empty_plot])
 	await click(seed,MOUSE_BUTTON_RIGHT)
 	check(app.modal_open,"right click empty field opens real seed sheet")
 	var choices: Array = app.modal.find_children("*","Button",true,false)
@@ -702,18 +693,16 @@ func refresh_walk(large: bool) -> void:
 	sell=app.modal_actions.get_node_or_null("RecallGuardian")
 	await click(screen(sell))
 	check(b.guardians.is_empty() and b.food==cost+refund,"explicit release refunds exactly once")
-	for id in ["G002","G003","G004"]: m.state.profile.cleared.append(id)
-	app.new_mission(false,"G005")
 	app.clear_notice()
-	await expected("levels.entry","G005_intro")
+	await expected("levels.entry","G002_intro")
 	var entry := v.find_child("BattleLevels",true,false) as Button
 	check(g.anchor==g.control_rect(entry),"real levels button")
 	await click(screen(entry))
 	await frames()
-	check(app.modal_open and app.guide_seen("levels.entry") and app.modal.find_child("CampaignLevel_G005",true,false)!=null,"entry opens chapter grid")
+	check(app.modal_open and app.guide_seen("levels.entry") and app.modal.find_child("CampaignLevel_G002",true,false)!=null,"entry opens chapter grid")
 	for control in app.modal_actions.get_children():
 		if control is Button: check(control.text!="地图编辑器","no player editor in campaign")
-	await capture("G005_levels")
+	await capture("G002_levels")
 	app.close_modal()
 	await frames()
 	check(g.current!="levels.entry","does not loop when returning from grid")
@@ -762,7 +751,7 @@ func failed_restart() -> void:
 		app.clear_notice()
 		await frames()
 		check(m.state.battle.phase=="prep" and m.state.battle.guardians.is_empty(),"restored deployment")
-		check(guide.current=="M01","retry derives current state")
+		check(guide.current==("harvest" if m.mature(0) else "M01"),"retry derives current state")
 	await click(screen(guide.skip_button))
 	check(not guide.visible and app.guide_seen("skip.main"),"skip chapter persists for attempt")
 

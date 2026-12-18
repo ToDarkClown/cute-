@@ -8,6 +8,7 @@ const MarbleLevels = preload("res://scripts/garden_guard/s5_marble_levels.gd")
 const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 const Track = Rules.Track
 
+const FOOTER_Y := 355
 const FIELD := Rect2(13, 56, 454, 283)
 const INK := Color("4a3221")
 const MUTED := Color("6b5a45")
@@ -550,7 +551,7 @@ func draw_frame_layer() -> void:
 		frame_layer.draw_style_box(score_box, Rect2(344, 5, 120, 44))
 	var progress_box := Journal.style("scene/marble/hud_progress")
 	if progress_box != null:
-		frame_layer.draw_style_box(progress_box, Rect2(228, 342, 86, 29))
+		frame_layer.draw_style_box(progress_box, Rect2(228, FOOTER_Y, 86, 29))
 	if not activity.is_empty():
 		var total := wave_count()
 		var wave := clampi(int(activity.get("stage", 1)), 1, total)
@@ -564,16 +565,16 @@ func draw_frame_layer() -> void:
 			var pip_tex := pip_done if (done or i < wave - 1) else (pip_now if i == wave - 1 else pip_todo)
 			if pip_tex != null:
 				var cx := center_x + step_x * float(i) - step_x * 0.5 * float(total - 1)
-				frame_layer.draw_texture_rect(pip_tex, Rect2(cx - 6.0, 350.5, 12.0, 12.0), false)
+				frame_layer.draw_texture_rect(pip_tex, Rect2(cx - 6.0, FOOTER_Y + 8.5, 12.0, 12.0), false)
 		var count_icon := Journal.texture("scene/marble/hud_count_icon")
 		if count_icon != null:
-			frame_layer.draw_texture_rect(count_icon, Rect2(274.0, 350.5, 18.0, 12.0), false)
+			frame_layer.draw_texture_rect(count_icon, Rect2(274.0, FOOTER_Y + 8.5, 18.0, 12.0), false)
 		var m: Dictionary = activity.get("marble", {})
 		var left: int = (m.get("beads", []) as Array).size() + int(m.get("pending", 0))
 		if font != null:
 			var text := str(left)
 			var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
-			frame_layer.draw_string(font, Vector2(309.0 - w, 361.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, INK)
+			frame_layer.draw_string(font, Vector2(309.0 - w, FOOTER_Y + 19.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, INK)
 	draw_coins(frame_layer)
 	for effect in effects:
 		if effect.life > 0.0 and effect.kind == "fly":

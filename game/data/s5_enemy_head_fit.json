@@ -62,7 +62,11 @@
         "sy": 0.94
       }
     },
-    "width": 33
+    "hats": {
+      "width": 36,
+      "base_offset": [0, 2],
+      "rotation_deg": -5
+    }
   },
   "armadillo/armadillo_garden/battle": {
     "base_offset": [0, 0],
@@ -91,9 +95,18 @@
         "sy": 0.94
       }
     },
-    "width": 33
+    "hats": {
+      "width": 36,
+      "base_offset": [0, 2],
+      "rotation_deg": -5
+    }
   },
   "shell_slime/default/battle": {
+    "hats": {
+      "width": 38,
+      "offset": [-1, 2],
+      "rotation_deg": -5
+    },
     "pins": {
       "crowns": {
         "attack": [[8, 26], [10, 37]]
@@ -133,12 +146,17 @@
         "sy": 0.94
       }
     },
-    "width": 33
+    "hats": {
+      "width": 36,
+      "base_offset": [0, 2],
+      "rotation_deg": -5
+    }
   },
   "sprout_slime/default/battle": {
     "hats": {
-      "base_offset": [2, 4],
-      "rotation_deg": -15,
+      "width": 42,
+      "base_offset": [-3, 10],
+      "rotation_deg": -17,
       "angles": {
         "idle": [0, 3, 0, 2],
         "move": [-1, -1, 2, 1],
@@ -197,7 +215,8 @@
       "burrow": ["hidden", "hidden", "hidden", "hidden"]
     },
     "hats": {
-      "base_offset": [2, 4],
+      "width": 37,
+      "base_offset": [0, 7],
       "rotation_deg": -17,
       "angles": {
         "attack": [0, 7, -1, 2],
@@ -225,8 +244,9 @@
   },
   "slimelet/default/battle": {
     "hats": {
-      "base_offset": [1, 5],
-      "rotation_deg": -15,
+      "width": 42,
+      "base_offset": [-3, 10],
+      "rotation_deg": -17,
       "angles": {
         "idle": [0, 3, 0, 2],
         "move": [-1, -1, 2, 1],
