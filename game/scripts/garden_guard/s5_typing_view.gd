@@ -233,6 +233,8 @@ class Layer extends Control:
 
 var key_map: Dictionary = {}
 var keycaps: Dictionary = {}
+var ordered_caps: Array = []
+var had_bubble_content := false
 var held: Dictionary = {}
 var held_keycaps: Dictionary = {}
 var flashes: Dictionary = {}
@@ -402,6 +404,9 @@ func setup(art: RefCounted, feedback: bool, reduced: bool, font: Font, actor := 
 		keycaps[key.id] = key
 		for scan: int in key.scans:
 			key_map[scan] = key
+	ordered_caps = keycaps.values()
+	refresh_key_metrics()
+	label_font.changed.connect(refresh_key_metrics)
 	board_style.set_corner_radius_all(8)
 	board_style.set_border_width_all(1)
 	board_style.border_color = desk.case_rim
@@ -413,6 +418,17 @@ func setup(art: RefCounted, feedback: bool, reduced: bool, font: Font, actor := 
 	bubble_style.border_color = Color("78472e")
 	bubble_style.bg_color = Color("fff3d9")
 	set_actor(art, actor)
+
+# Only the glyph metrics are static. Motion, key travel, highlights, themes and
+# draw order continue to use live state. A font settings change invalidates all
+# offsets; the font signal is automatically disconnected when this view dies.
+func refresh_key_metrics() -> void:
+	for key: Dictionary in ordered_caps:
+		var fs := 4 if key.label.length() > 2 else 5
+		var width := label_font.get_string_size(key.label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		key.caption_size = fs
+		key.caption_offset = Vector2(-width * .5, (label_font.get_ascent(fs) - label_font.get_descent(fs)) * .5)
+	queue_redraw()
 
 func set_actor(art: RefCounted, desired: String, allow_fallback := true) -> bool:
 	var pose := Actors.spec(desired)
@@ -491,7 +507,10 @@ func invalidate() -> void:
 	if is_instance_valid(front_layer):
 		front_layer.queue_redraw()
 	if is_instance_valid(bubble_layer):
-		bubble_layer.queue_redraw()
+		var has_content := focus_done > 0.0 or (not art_layers.is_empty() and not reduced_motion and cloud_fold <= .53 and (not bubbles.is_empty() or (accent_at >= 0.0 and clock - accent_at < ACCENT_TIME)))
+		if has_content or had_bubble_content:
+			bubble_layer.queue_redraw()
+		had_bubble_content = has_content
 
 func set_feedback_level(level: String) -> void:
 	if feedback_level == level:
@@ -1729,7 +1748,7 @@ func draw_board() -> void:
 	draw_style_box(board_style, BOARD)
 	board_style.bg_color = desk.case_top
 	draw_style_box(board_style, Rect2(BOARD.position, BOARD.size - Vector2(0, 4)))
-	for key: Dictionary in keycaps.values():
+	for key: Dictionary in ordered_caps:
 		var rect: Rect2 = key.rect
 		draw_style_box(cap_shadow, Rect2(rect.position + Vector2(0, 1), rect.size))
 		rect.position.y += cap_depth(key.id)
@@ -1740,16 +1759,9 @@ func draw_board() -> void:
 		elif not active and key.accent == "orange":
 			cap_face.bg_color = desk.accent
 		draw_style_box(cap_face, rect)
-		var font_size := 4 if key.label.length() > 2 else 5
 		draw_set_transform(rect.get_center(), PI)
-		draw_caption(key.label, Vector2.ZERO, font_size, desk.ink)
+		draw_string(label_font, key.caption_offset, key.label, HORIZONTAL_ALIGNMENT_LEFT, -1, key.caption_size, desk.ink)
 		draw_set_transform_matrix(Transform2D.IDENTITY)
-
-func draw_caption(text: String, center: Vector2, font_size: int, color: Color) -> void:
-	var width := label_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	var baseline := (label_font.get_ascent(font_size) - label_font.get_descent(font_size)) * .5
-	draw_string(label_font, center + Vector2(-width * .5, baseline), text,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 
 func draw_mouse() -> void:
 	var active := maxf(mouse_button_strength(0), mouse_button_strength(1))

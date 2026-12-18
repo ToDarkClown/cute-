@@ -77,7 +77,7 @@ func sample(label: String, n := 180) -> Dictionary:
 	samples.sort()
 	processing.sort()
 	var stats := {"label": label, "p50": samples[int(samples.size() * .5)], "p95": samples[int(samples.size() * .95)],
-		"worst": samples.back(), "p95_process_ms": processing[int(processing.size() * .95)], "draw_calls": Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+		"p99": samples[int(samples.size() * .99)], "worst": samples.back(), "p95_process_ms": processing[int(processing.size() * .95)], "draw_calls": Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 		"objects": Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME),
 		"enemies": run.enemies.live.size(), "hostile": run.hostile.live.size(), "friendly": run.friendly.live.size()}
 	return stats
@@ -92,6 +92,48 @@ func choose_for_benchmark(id: String) -> float:
 	if not run.choose_card(cards.activity_id, cards.attempt, cards.picks.size() + 1, id):
 		failures.append("benchmark could not pick " + id)
 	return cost
+
+# Deterministic per-tick state for before/after equivalence, independent of monitor timing.
+# Includes overlapping enemies, a swap-removal, an unarmed target, and different shot kinds.
+func collision_trace() -> Array:
+	var r := Battle.new(29, 93410)
+	r.change_phase("boss")
+	r.boss_vulnerable = true
+	r.boss_position = Vector2(200, 148)
+	r.boss_hp = r.boss_max
+	r.boss_lock = 100.0
+	r.invincible = 100.0
+	r.cannon = 100.0
+	r.begin_cards(71, 1)
+	var trace := []
+	for tick in 180:
+		if tick % 30 == 0:
+			for i in 16:
+				r.spawn_enemy(i % 9, .5, .0, tick + i)
+				if r.enemies.live.size() == Battle.ENEMY_CAP and r.enemies.missed > 0: break
+				var e: Dictionary = r.enemies.live.back()
+				e.p = Vector2(95 + (i % 4) * 43, 235 + (i / 4) * 32)
+				if i < 3: e.p = Vector2(95.0, 235.0)
+				e.armed = i % 7 != 0
+				e.hp = 4.0 + i % 4
+		if tick % 5 == 0:
+			for j in 18:
+				var at := Vector2(95 + (j % 4) * 43, 227 + (j / 4) * 32)
+				if j == 15: at = Vector2(200, 148)
+				if j == 16: at.y = 521
+				if j == 17: at.y = 75
+				var kind := [0,1,2,Battle.Cards.SHOT_LEAF,Battle.Cards.SHOT_BANK,Battle.Cards.SHOT_POD][j % 6] as int
+				r.shot(r.friendly, at, Vector2(-56,-120), kind, 5.5, .22)
+		r.step_shots(Battle.STEP)
+		r.step_effects(Battle.STEP)
+		var snapshot := [r.phase,r.enemies.live,r.friendly.live,r.hostile.live,r.effects.live,r.drops,r.lasers,
+			r.boss_hp,r.boss_phase,r.score,r.economy_credit,r.hull,r.energy,r.combo,r.damage_by,r.sounds]
+		var digest := HashingContext.new()
+		digest.start(HashingContext.HASH_SHA256)
+		digest.update(var_to_bytes(snapshot))
+		trace.append(digest.finish().hex_encode())
+		r.sounds.clear()
+	return trace
 
 func run_all() -> void:
 	if not "--test-user" in OS.get_cmdline_user_args() or DisplayServer.get_name() == "headless":
@@ -178,8 +220,36 @@ func run_all() -> void:
 				"stress": await sample("stress_no_vsync",120)}
 			DisplayServer.window_set_vsync_mode(old, id)
 			diagnostic.present_control["restored_mode"] = DisplayServer.window_get_vsync_mode(id)
+	var trace := []
+	if "compare" in OS.get_cmdline_user_args():
+		trace = collision_trace()
+		run.cards = null
+		run.enemies.clear()
+		run.hostile.clear()
+		run.friendly.clear()
+		run.effects.clear()
+		run.drops.clear()
+		run.lasers.clear()
+		run.change_phase("boss")
+		run.boss_vulnerable = true
+		run.boss_position = Vector2(200,164)
+		run.boss_lock = 9999.0
+		run.cannon = 9999.0
+		run.invincible = 9999.0
+		rows.append(await sample("solo_boss", 120))
+		run.change_phase("waves")
+		run.next_flight = run.flights.size()
+		run.pending.clear()
+		# Keep the empty sky live. Use a distant wave end; don't hide the viewport or pause.
+		var last_time: float = run.stage_time
+		run.stage_time = -9999.0
+		run.empty_clock = -9999.0
+		rows.append(await sample("empty_visible", 120))
+		if run.phase != "waves" or not run.enemies.live.is_empty() or not run.hostile.live.is_empty() or not run.friendly.live.is_empty():
+			failures.append("empty fixture drift")
+		run.stage_time = last_time
 	var file := FileAccess.open(report_path, FileAccess.WRITE)
-	file.store_string(JSON.stringify({"size": size, "dpi": dpi, "pick_frame_ms": [first, second], "missed": missed, "rows": rows, "environment": diagnostic, "failures": failures}, "\t"))
+	file.store_string(JSON.stringify({"size": size, "dpi": dpi, "pick_frame_ms": [first, second], "missed": missed, "collision_trace": trace, "rows": rows, "environment": diagnostic, "failures": failures}, "\t"))
 	file.close()
 	print(JSON.stringify(rows))
 	app.queue_free()

@@ -1370,10 +1370,12 @@ func advance_disembark(dt: float) -> void:
 
 func update_furniture_render() -> void:
 	var contact := 0.0
-	motion.z_index = 0
+	# Resolve final depth before touching the renderer. The intermediate stack
+	# (zero -> floor -> seat) was never visible between these assignments.
+	var next_z := 0
 	if is_instance_valid(furniture):
 		# Furniture layers share a local stack. Grounded pets sort by depth.
-		motion.z_index = 3 if foot().y >= furniture.ground_anchor().y or state_is_disembarking() else -1
+		next_z = 3 if foot().y >= furniture.ground_anchor().y or state_is_disembarking() else -1
 		if seat_layers:
 			# Cross the front lip only after lifting clear of it. Keep one
 			# depth switch on each path, including the wide front approach.
@@ -1383,7 +1385,7 @@ func update_furniture_render() -> void:
 				above_lip = remaining <= float(fit.arc.x) * (1.0 - clear_at)
 			elif state == "leave_furniture":
 				above_lip = remaining > float(fit.exit.x) * .55
-			motion.z_index = 1 if above_lip else 3
+			next_z = 1 if above_lip else 3
 			var surface: Vector2 = furniture.seat_anchor()
 			var shadow_point := surface + Vector2(0, 1)
 			if state == "rest":
@@ -1391,6 +1393,8 @@ func update_furniture_render() -> void:
 			contact = (1.0 - smoothstep(1.0, 14.0, absf(foot().y - surface.y))) * (1.0 - smoothstep(16.0, 42.0, absf(foot().x - surface.x)))
 			motion.contact_offset = Vector2(0.0, shadow_point.y - foot().y)
 			motion.contact_width = fit.shadow
+	if motion.z_index != next_z:
+		motion.z_index = next_z
 	if interaction_id == "bed" and desk_napping():
 		# Flat mat: use a contact shadow, never a rim sampled from the cushion.
 		contact = 1.0

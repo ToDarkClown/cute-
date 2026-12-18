@@ -36,6 +36,37 @@ var _starts := PackedVector2Array()
 var _traits := PackedVector4Array()
 var _far_texture: Texture2D
 var _near_texture: Texture2D
+# Reserve one canvas item per flake in original paint order. The circular
+# flakes retain their anti-aliased geometry; textured flakes keep the former
+# absolute rectangle so their screen-space samples stay on the same pixels.
+var _flakes: Array[RID] = []
+var _visible_flakes := PackedByteArray()
+var _read_epoch := 0
+var _epochs := PackedInt64Array()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		for item in _flakes:RenderingServer.free_rid(item)
+
+func _setup_flakes() -> void:
+	for item in _flakes:RenderingServer.free_rid(item)
+	_flakes.clear()
+	_visible_flakes.resize(FAR_POOL + NEAR_POOL)
+	_visible_flakes.fill(0)
+	_epochs.resize(FAR_POOL + NEAR_POOL)
+	_epochs.fill(0)
+	for i in range(FAR_POOL + NEAR_POOL):
+		var close := i >= FAR_POOL
+		var item := RenderingServer.canvas_item_create()
+		_flakes.append(item)
+		RenderingServer.canvas_item_set_parent(item,get_canvas_item())
+		RenderingServer.canvas_item_set_draw_index(item,i)
+		RenderingServer.canvas_item_set_visible(item,false)
+		var v := _traits[i]
+		var tex := _near_texture if close else _far_texture
+		if tex == null or not (close or i % 3 == 0):
+			RenderingServer.canvas_item_add_circle(item,Vector2.ZERO,v.y*(0.79 if close else 0.68),Color.WHITE,true)
+
 
 
 func configure(tier: int, occupied: PackedVector2Array, goals: Array[Vector2]) -> void:
@@ -70,6 +101,7 @@ func configure(tier: int, occupied: PackedVector2Array, goals: Array[Vector2]) -
 			lerpf(0.68, 0.91, _u(i, 4)) if close else lerpf(0.66, 0.93, _u(i, 4)),
 			_u(i, 5) * TAU
 		)
+	_setup_flakes()
 	queue_redraw()
 
 
@@ -120,6 +152,9 @@ func _draw() -> void:
 	if _tier < 0:
 		return
 	var t := 0.0 if _reduced else _clock
+	# Reuse geometry until the next normal redraw; visibility follows the
+	# original masks, positions, alpha, weather budgets and timing below.
+	_read_epoch+=1
 	var counts := debug_counts()
 	# Normal crowd transitions fade budget tails; newly busy frames hide near flakes instantly.
 	if _dense and not _reduced:
@@ -134,6 +169,10 @@ func _draw() -> void:
 		_draw_flake(i, t, weight, false)
 	for i in range(counts.y):
 		_draw_flake(FAR_POOL + i, t, 1.0 - _traffic, true)
+	for i in range(_flakes.size()):
+		if _visible_flakes[i] != 0 and _epochs[i] != _read_epoch:
+			_visible_flakes[i]=0
+			RenderingServer.canvas_item_set_visible(_flakes[i],false)
 
 
 func _draw_flake(i: int, t: float, weight: float, close: bool) -> void:
@@ -164,13 +203,19 @@ func _draw_flake(i: int, t: float, weight: float, close: bool) -> void:
 			return
 	# Density does the work. No dark ring, shadow, or contrasting outline.
 	var white := Color(1.0, 1.0, 1.0, alpha)
+	var item:=_flakes[i]
+	_epochs[i]=_read_epoch
+	if _visible_flakes[i] == 0:
+		_visible_flakes[i]=1
+		RenderingServer.canvas_item_set_visible(item,true)
 	var tex := _near_texture if close else _far_texture
 	if tex != null and (close or i % 3 == 0):
 		var span := Vector2.ONE * (v.y * (2.55 if close else 2.25))
-		draw_texture_rect(tex, Rect2(p - span * 0.5, span), false, white)
+		RenderingServer.canvas_item_clear(item)
+		RenderingServer.canvas_item_add_texture_rect(item,Rect2(p-span*.5,span),tex.get_rid(),false,white)
 	else:
-		# One draw per flake keeps the intentionally dense tiers lightweight.
-		draw_circle(p, v.y * (0.79 if close else 0.68), white, true, -1.0, true)
+		RenderingServer.canvas_item_set_transform(item,Transform2D(0.0,p))
+		RenderingServer.canvas_item_set_self_modulate(item,white)
 
 
 func _grid_prepare() -> void:

@@ -47,6 +47,10 @@ var legacy_combat: RefCounted
 var geometry_route: Dictionary = {}
 var geometry_map: Dictionary = {}
 var lane_lengths=[]
+# Exact logical positions for the immutable normalized route; not render bezier points.
+var logical_lanes: Array[PackedVector2Array] = []
+var logical_lengths: Array[PackedFloat64Array] = []
+var logical_pads := PackedVector2Array()
 var balance_stats_cache={}
 var balance_stats_key=""
 var balance_stats_ranks: Dictionary = {}
@@ -166,12 +170,43 @@ func map_data() -> Dictionary:
 			geometry_map = (lookup(data.maps, "M01") if map_spec.is_empty() else map_spec).duplicate(true)
 			geometry_map.paths=geometry_route.lanes;geometry_map.pads=geometry_route.pads;geometry_map.facility_path_fraction=[.4,.6]
 			lane_lengths=[]
+			logical_lanes.clear()
+			logical_lengths.clear()
+			logical_pads.clear()
+			for xy in geometry_map.pads:logical_pads.append(Vector2(xy[0],xy[1]))
 			for path in geometry_map.paths:
 				var length=0.0
-				for i in range(1,path.size()):length+=Vector2(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]).length()
+				var points:=PackedVector2Array()
+				var lengths:=PackedFloat64Array()
+				for xy in path:points.append(Vector2(xy[0],xy[1]))
+				for i in range(1,path.size()):
+					length+=Vector2(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]).length()
+					lengths.append(points[i-1].distance_to(points[i]))
 				lane_lengths.append(length)
+				logical_lanes.append(points)
+				logical_lengths.append(lengths)
 		return geometry_map
 	return lookup(active_data().maps,state.battle.get("map","M01"))
+func enemy_position(e: Dictionary) -> Vector2:
+	if not is_s5() or not state.battle.has("route"):return super.enemy_position(e)
+	if not is_same(geometry_route,state.battle.route):map_data()
+	var lane:=int(e.lane)
+	var points:PackedVector2Array=logical_lanes[lane]
+	var lengths:PackedFloat64Array=logical_lengths[lane]
+	var left:float=e.distance
+	# Subtract in the same order as the legacy model; cumulative lengths or a
+	# distance-to-fraction approximation could move a target at a corner.
+	for i in range(lengths.size()):
+		var span:=lengths[i]
+		if left<=span:return points[i].lerp(points[i+1],left/span)
+		left-=span
+	return points[-1]
+
+func pad_position(pad: int) -> Vector2:
+	if not is_s5() or not state.battle.has("route"):return super.pad_position(pad)
+	if not is_same(geometry_route,state.battle.route):map_data()
+	return logical_pads[pad]
+
 func path_length(lane: int) -> float:
 	if not is_s5():return super.path_length(lane)
 	map_data();return lane_lengths[lane]

@@ -905,6 +905,21 @@ func pod_struck(p: Vector2) -> bool:
 	return false
 
 func step_shots(dt: float) -> void:
+	# Broad phase only: for crowded volleys, reject rows that cannot pass even
+	# one existing vertical test. Enemies have already moved this tick. Impacts
+	# can remove or swap pool members, never add/move them inside step_shots.
+	# Keep the old live-array order and exact circle test for every candidate.
+	var min_enemy_y := -INF
+	var max_enemy_y := INF
+	if friendly.live.size() >= 12 and enemies.live.size() >= 4:
+		min_enemy_y = INF
+		max_enemy_y = -INF
+		for unit in enemies.live:
+			if not unit.armed: continue
+			var center_y: float = unit.p.y
+			var reach: float = unit.radius + 8.0
+			min_enemy_y = minf(min_enemy_y, center_y - reach)
+			max_enemy_y = maxf(max_enemy_y, center_y + reach)
 	for index in range(friendly.live.size() - 1, -1, -1):
 		var bullet := friendly.live[index]
 		bullet.age += dt
@@ -965,14 +980,16 @@ func step_shots(dt: float) -> void:
 			if phase == "death":
 				return
 			continue
+		var shot_position: Vector2 = bullet.p
+		if shot_position.y < min_enemy_y or shot_position.y > max_enemy_y: continue
 		var hit := false
 		for target in range(enemies.live.size()):
 			var enemy := enemies.live[target]
 			if not enemy.armed:
 				continue
-			if absf(bullet.p.y - enemy.p.y) > enemy.radius + 8.0:
+			if absf(shot_position.y - enemy.p.y) > enemy.radius + 8.0:
 				continue
-			if bullet.p.distance_squared_to(enemy.p) < enemy.radius_sq:
+			if shot_position.distance_squared_to(enemy.p) < enemy.radius_sq:
 				spark(bullet.p, bullet.type == 1)
 				hit_enemy(target, bullet.damage, bullet.source)
 				friendly.remove(index)
