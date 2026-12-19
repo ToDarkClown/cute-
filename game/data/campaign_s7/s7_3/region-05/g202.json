@@ -4,7 +4,7 @@
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 3,
+  "content_revision": 4,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -16,7 +16,7 @@
   "chapter_name": "山口接力",
   "map_template": "s7m11",
   "difficulty": "standard",
-  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "strategy_hint": "雪埂反攻：第 4 波前选拆一窝，原有阵地照常守。用前排拖住来敌，留下第二道输出防线。",
   "initial_food": 8,
   "team_cap": 9,
   "granary_hp": 10,
@@ -313,12 +313,14 @@
         {
           "enemy": "wind_hare",
           "lane": 0,
-          "at_tick": 28
+          "at_tick": 28,
+          "counterraid_group": "north"
         },
         {
-          "enemy": "armadillo",
+          "enemy": "clover_medic",
           "lane": 1,
-          "at_tick": 56
+          "at_tick": 56,
+          "counterraid_group": "south"
         },
         {
           "enemy": "slime",
@@ -333,12 +335,14 @@
         {
           "enemy": "wind_hare",
           "lane": 0,
-          "at_tick": 84
+          "at_tick": 84,
+          "counterraid_group": "north"
         },
         {
-          "enemy": "armadillo",
+          "enemy": "clover_medic",
           "lane": 1,
-          "at_tick": 112
+          "at_tick": 112,
+          "counterraid_group": "south"
         },
         {
           "enemy": "slime",
@@ -356,7 +360,7 @@
           "at_tick": 140
         }
       ],
-      "resolved_threat": 17.7
+      "resolved_threat": 19.3
     }
   ],
   "mechanics": {
@@ -378,7 +382,33 @@
     7.2,
     12.3,
     19.0,
-    17.7
+    19.3
   ],
-  "ranged_schedule_revision": "ranged_guard_pressure_v1"
+  "ranged_schedule_revision": "ranged_guard_pressure_v1",
+  "counterraid": {
+    "version": 1,
+    "wave": 4,
+    "look": "winter",
+    "onboard": false,
+    "targets": [
+      {
+        "id": "north",
+        "lane": 0,
+        "name": "北窝",
+        "route": "北路",
+        "enemy": "wind_hare",
+        "threat": "为同路小怪提速",
+        "count": 2
+      },
+      {
+        "id": "south",
+        "lane": 1,
+        "name": "南窝",
+        "route": "南路",
+        "enemy": "clover_medic",
+        "threat": "给同路伤员回血",
+        "count": 2
+      }
+    ]
+  }
 }

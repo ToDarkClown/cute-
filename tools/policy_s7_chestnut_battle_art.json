@@ -1,0 +1,39 @@
+{
+  "id": "chestnut_slinger_battle_art_20261218",
+  "provenance": "Owner project original OpenAI image-generation work. See local reference and original hashes; AI terms remain manual review.",
+  "source_note": "research/garden-guard/s7-chestnut-slinger/SOURCE.md",
+  "sheets": [
+    {
+      "slug": "chestnut_slinger",
+      "master": "research/garden-guard/s7-chestnut-slinger/chestnut_slinger_master.png",
+      "master_sha256": "8fea48522111969e1fbf42313ea3516c90066d825f37f2fed0c6bc3e3da3a884",
+      "target": "res://assets/garden_guard_s5/chestnut_slinger/chestnut_slinger_battle.png",
+      "sha256": "a7abb4411ab76f23fe961d1452b6022966da46ed3832b9e336d0ce3b6b276f89",
+      "resource": "res://assets/animations/garden_guard/s5/chestnut_slinger.tres",
+      "canvas": [
+        512,
+        384
+      ],
+      "cell": [
+        128,
+        128
+      ]
+    },
+    {
+      "slug": "chestnut_slinger_tea",
+      "master": "research/garden-guard/s7-chestnut-slinger/chestnut_slinger_tea_master.png",
+      "master_sha256": "fb70d686c5e5370acf2a41872c2561d6c10bbda5e6fbbd57abb11fc2daa4e54a",
+      "target": "res://assets/garden_guard_s5/chestnut_slinger/chestnut_slinger_tea_battle.png",
+      "sha256": "8ef71bddc4b7aff7cb13f0c5ce2346fee09f057f72c451af542d6709df43b518",
+      "resource": "res://assets/animations/garden_guard/s5/chestnut_slinger_tea.tres",
+      "canvas": [
+        512,
+        384
+      ],
+      "cell": [
+        128,
+        128
+      ]
+    }
+  ]
+}

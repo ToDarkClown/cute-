@@ -1,6 +1,7 @@
 extends SceneTree
 const Origin=preload("res://scripts/garden_guard/s7_cast_origins.gd")
 const App=preload("res://scenes/garden_guard/app.tscn")
+const AppView=preload("res://scripts/garden_guard/s5_main_view.gd")
 var checks:=0
 var failures: Array=[]
 func _initialize() -> void: call_deferred("run")
@@ -35,11 +36,28 @@ func run() -> void:
 	ck(layer.ingest({"kind":"enemy_skill_cue","actor":"burrow_mole","phase":"flight","source_id":11,"target_points":[[100,92]],"cue_path":[[70,80],[82,80],[82,92],[100,92]],"position":[55,80]},b),"burrow preview knows real route")
 	ck(layer.cues[11].points.size()==1 and layer.cues[11].path.size()==4,"corner path is retained rather than straight line")
 	var reserved: Array[Rect2]=[Origin.CORNER, Origin.PHASE_HUD, Rect2(Vector2(31,35),Vector2(54,68)),Rect2(Vector2(91,96),Vector2(38,18))]
-	for candidate: Vector2 in [Vector2(50,32),Vector2(80,509),Vector2(918,106),Vector2(50,509),Vector2(438,442)]:
-		var r:=layer._safe_tag(candidate,62.,reserved)
-		ck(r.has_area() and Origin.FRAME.encloses(r),"clamps to battlefield: "+str(candidate))
-		for avoid in reserved:ck(not r.intersects(avoid),"clear of actor/status/controls at "+str(candidate))
+	# A blocked corner may hide a badge, never teleport it to another actor.
+	ck(not layer._safe_tag(Vector2(38,28),46.,reserved).has_area(),"do not relocate corner label")
+	for head: Vector2 in [Vector2(183,99),Vector2(918,106),Vector2(89,509),Vector2(438,442),Vector2(440,442),Vector2(442,443)]:
+		var r:=layer._safe_tag(head,46.,reserved)
+		ck(r.has_area() and Origin.FRAME.encloses(r),"within battlefield "+str(head))
+		ck(absf(r.get_center().x-head.x)<=8 and head.y-r.end.y>=0 and head.y-r.end.y<=42,"each label belongs visibly to same head")
+		for avoid in reserved:ck(not r.intersects(avoid),"clear of actual other badges and HUD")
 		reserved.append(r)
+	for actor in Origin.ROLES:
+		layer.sync_role({"id":31,"actor":actor,"hp":10},11)
+		ck(layer.roles.get(31,{}).get("actor")==actor,"role only for special "+actor)
+	layer.sync_role({"id":31,"actor":"slime","hp":10},11);ck(not layer.roles.has(31),"plain slime has no badge")
+	layer.sync_role({"id":31,"actor":"slime","throw_damage":7,"throw_at":20,"throw_target":1,"hp":1},11)
+	ck(layer.roles[31].state=="瞄准","legacy ranged affix with a real target")
+	layer.sync_role({"id":31,"actor":"roller","hp":14,"boss":true},11);ck(not layer.roles.has(31),"boss has no ordinary badge")
+	var rows: Array=[{"index":6,"tick":180,"lane":1}]
+	var battle: Dictionary={"spawn_cursor":5,"tick":80,"phase":"battle"}
+	ck(AppView.boss_entry_countdown(battle,rows)=={"lane":1,"seconds":5},"real unspawned boss only")
+	battle.tick=179;ck(AppView.boss_entry_countdown(battle,rows).seconds==1,"ceil positive game-time")
+	battle.spawn_cursor=7;ck(AppView.boss_entry_countdown(battle,rows).is_empty(),"already spawned")
+	battle.spawn_cursor=5;battle.phase="prep";ck(AppView.boss_entry_countdown(battle,rows).is_empty(),"no prep timer")
+	battle.phase="battle";ck(AppView.boss_entry_countdown(battle,[]).is_empty(),"ordinary waves not warned")
 	for i in 40:
 		layer.ingest({"kind":"enemy_skill_cue","actor":"brass_beetle","phase":"cast","source_id":100+i,"target_ids":[31],"position":[55,80]},b)
 	ck(layer.cues.size()==Origin.MAX_CUES,"bounded effects under a crowd")

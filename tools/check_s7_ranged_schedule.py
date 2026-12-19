@@ -53,7 +53,28 @@ def audit_installed(ordinary_only=False):
         if release is not e:
             def ranged_rows(stage):
                 return [(w['wave'],i,spawn) for w in stage['waves'] for i,spawn in enumerate(w['spawns']) if spawn['enemy'] in author.RANGED]
-            assert ranged_rows(author.load(p))==ranged_rows(author.load(released)),r['level']+' changed ranged slots'
+            expected = ranged_rows(author.load(released))
+            # 2026-12-19 authored formation pilots: retain exact thrower stats/count;
+            # only these specific route/time slots changed. Other levels keep the exact release.
+            if r['level'] == 'G018':
+                expected = [(wave, i, dict(spawn, lane=(wave-1) % 2)) for wave, i, spawn in expected]
+            if r['level'] == 'G048':
+                expected = [(wave, 12, dict(spawn, lane=2, at_tick=262))
+                            if (wave, i, spawn['lane'], spawn['at_tick']) == (5, 4, 1, 101)
+                            else (wave, i, spawn) for wave, i, spawn in expected]
+            if r['level'] == 'G276':
+                expected = [(3, 3, dict(spawn, lane=2, at_tick=39))
+                            if (wave, i, spawn['lane'], spawn['at_tick']) == (3, 5, 1, 57)
+                            else (wave, i, spawn) for wave, i, spawn in expected]
+            trim_survivors = {
+                'G024': (1, 2, 4, 5), 'G026': (1, 2, 4, 5), 'G031': (1, 2, 4, 5),
+                'G073': (1, 2, 4, 6), 'G093': (1, 2, 4, 6),
+            }
+            if r['level'] in trim_survivors:
+                # Entire surviving spawn records retain their original ticks, lanes and stats.
+                keep_wave = {old: new for new, old in enumerate(trim_survivors[r['level']], 1)}
+                expected = [(keep_wave[wave], i, spawn) for wave, i, spawn in expected if wave in keep_wave]
+            assert ranged_rows(author.load(p)) == expected, r['level']+' changed ranged slots'
         assert len(revs)==len(set(revs)) and e['revision'] not in revs,r['level']
         for ref in refs:
             path=author.disk(ref['path'])

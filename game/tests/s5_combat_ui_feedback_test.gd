@@ -90,24 +90,8 @@ func check_sidebar(view: Control) -> void:
 
 func open_reports() -> bool:
 	await click(app.main_view.find_child("BattleLevels", true, false).get_global_rect().get_center())
-	var selector := app.modal.find_child("CampaignChapterSelector", true, false) as OptionButton
-	if selector == null:
+	if not preload("res://tests/s7_range_picker_driver.gd").select_for(app,"G041"):
 		return false
-	var catalog = app.model.campaign
-	var fifth: int = catalog.visit_index.G041
-	var target: Dictionary = catalog.journey_pages[fifth]
-	for i in selector.item_count:
-		if selector.get_item_metadata(i) == target.region:
-			selector.select(i)
-			selector.item_selected.emit(i)
-			break
-	await frames()
-	var visits := app.modal.find_child("CampaignVisitSelector", true, false) as OptionButton
-	if visits == null or visits.get_item_index(fifth) < 0:
-		return false
-	var index := visits.get_item_index(fifth)
-	visits.select(index)
-	visits.item_selected.emit(index)
 	await frames()
 	var recent := app.modal.find_child("CampaignRecentReports", true, false) as Button
 	if recent == null or not recent.is_visible_in_tree():

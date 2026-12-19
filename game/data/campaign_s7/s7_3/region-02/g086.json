@@ -190,7 +190,7 @@
   "teach": [],
   "team_cap": 10,
   "unlock_after": "G085",
-  "content_revision": 4,
+  "content_revision": 5,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -533,8 +533,9 @@
         },
         {
           "at_tick": 41,
-          "enemy": "armadillo",
-          "lane": 0
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "counterraid_group": "north"
         },
         {
           "at_tick": 55,
@@ -549,7 +550,8 @@
         {
           "at_tick": 76,
           "enemy": "frost_moth",
-          "lane": 1
+          "lane": 1,
+          "counterraid_group": "south"
         },
         {
           "at_tick": 83,
@@ -558,13 +560,15 @@
         },
         {
           "at_tick": 97,
-          "enemy": "slime",
-          "lane": 1
+          "enemy": "frost_moth",
+          "lane": 1,
+          "counterraid_group": "south"
         },
         {
           "at_tick": 104,
-          "enemy": "armadillo",
-          "lane": 0
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "counterraid_group": "north"
         },
         {
           "at_tick": 110,
@@ -668,7 +672,7 @@
         }
       ],
       "wave": 4,
-      "resolved_threat": 36.0,
+      "resolved_threat": 38.0,
       "formation": "rush"
     },
     {
@@ -939,7 +943,7 @@
   ],
   "map_template": "g042",
   "difficulty": "easy",
-  "strategy_hint": "两股来路的防区相距较远，先看哪一侧更缺火力。",
+  "strategy_hint": "古森反攻：第 4 波前选拆一窝，原有阵地照常守。两股来路的防区相距较远，先看哪一侧更缺火力。",
   "formation_revision": 1,
   "region_id": "region-02",
   "chapter_id": "chapter-09",
@@ -947,8 +951,34 @@
     25.1,
     31.1,
     15.2,
-    36.0,
+    38.0,
     39.9,
     42.2
-  ]
+  ],
+  "counterraid": {
+    "version": 1,
+    "wave": 4,
+    "look": "spring",
+    "onboard": false,
+    "targets": [
+      {
+        "id": "north",
+        "lane": 0,
+        "name": "北窝",
+        "route": "北路",
+        "enemy": "burrow_mole",
+        "threat": "一次遁地绕过拦截",
+        "count": 2
+      },
+      {
+        "id": "south",
+        "lane": 1,
+        "name": "中窝",
+        "route": "中路",
+        "enemy": "frost_moth",
+        "threat": "冻结近处关键守卫",
+        "count": 2
+      }
+    ]
+  }
 }

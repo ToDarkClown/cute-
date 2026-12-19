@@ -131,6 +131,7 @@ var wetland_cells: Array[Vector2] = []
 var wetland_ripple_draw := Callable()
 ## -1 keeps the old authored/preview renderer; formal campaigns use 0 or 1.
 var campaign_wetland := -1
+var external_wet_art := false
 var wet_road_marks := PackedVector2Array()
 var board_ready := false
 var ground_sprite: Sprite2D
@@ -855,7 +856,7 @@ func _draw() -> void:
 		draw_mesh(road_mesh, art.texture(road_alias))
 	if road_detail_mesh:
 		draw_mesh(road_detail_mesh, art.texture(road_alias))
-	if campaign_wetland == 1:
+	if campaign_wetland == 1 and not external_wet_art:
 		_draw_wet_road()
 	var edge_alpha := float(road_cfg.get("edge_alpha", 0.0))
 	if edge_alpha > 0.001 and not road_edge_lines.is_empty():

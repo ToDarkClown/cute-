@@ -168,7 +168,7 @@
   "teach": [],
   "team_cap": 5,
   "unlock_after": "G025",
-  "content_revision": 3,
+  "content_revision": 4,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -278,45 +278,6 @@
       "formation": "rush"
     },
     {
-      "name": "低压恢复",
-      "profile": "recovery",
-      "spawns": [
-        {
-          "at_tick": 0,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 68,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 70,
-          "enemy": "armadillo",
-          "lane": 0
-        },
-        {
-          "at_tick": 138,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 200,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 206,
-          "enemy": "slime",
-          "lane": 0
-        }
-      ],
-      "wave": 3,
-      "resolved_threat": 6.6,
-      "formation": "patrol"
-    },
-    {
       "name": "重甲压线",
       "profile": "armor",
       "spawns": [
@@ -366,7 +327,7 @@
           "lane": 1
         }
       ],
-      "wave": 4,
+      "wave": 3,
       "resolved_threat": 16.7,
       "formation": "armor"
     },
@@ -441,7 +402,7 @@
           "lane": 0
         }
       ],
-      "wave": 5,
+      "wave": 4,
       "resolved_threat": 18.3,
       "formation": "concentrated"
     }
@@ -455,7 +416,6 @@
   "threat_budget": [
     9.7,
     12.5,
-    6.6,
     16.7,
     18.3
   ]

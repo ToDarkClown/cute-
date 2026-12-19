@@ -238,7 +238,7 @@
   "teach": [],
   "team_cap": 7,
   "unlock_after": "G051",
-  "content_revision": 3,
+  "content_revision": 4,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -324,13 +324,13 @@
       "formation": "patrol"
     },
     {
-      "name": "前后穿插",
+      "name": "上路来得急",
       "profile": "burrow",
       "spawns": [
         {
           "at_tick": 0,
           "enemy": "slime",
-          "lane": 1
+          "lane": 0
         },
         {
           "at_tick": 34,
@@ -345,7 +345,7 @@
         {
           "at_tick": 68,
           "enemy": "slime",
-          "lane": 1
+          "lane": 0
         },
         {
           "at_tick": 94,
@@ -390,10 +390,14 @@
       ],
       "wave": 2,
       "resolved_threat": 18.5,
-      "formation": "offset"
+      "formation": "offset",
+      "pressure_focus": {
+        "lane": 0,
+        "window": "whole"
+      }
     },
     {
-      "name": "低压恢复",
+      "name": "下路来得急",
       "profile": "recovery",
       "spawns": [
         {
@@ -429,7 +433,7 @@
         {
           "at_tick": 222,
           "enemy": "slime",
-          "lane": 1
+          "lane": 2
         },
         {
           "at_tick": 240,
@@ -449,7 +453,11 @@
       ],
       "wave": 3,
       "resolved_threat": 11.8,
-      "formation": "patrol"
+      "formation": "patrol",
+      "pressure_focus": {
+        "lane": 2,
+        "window": "whole"
+      }
     },
     {
       "name": "分路交叉施压",
@@ -628,7 +636,7 @@
   ],
   "map_template": "g052",
   "difficulty": "standard",
-  "strategy_hint": "前沿守位适合拖慢来敌，合流后可在长回弯里集中输出。",
+  "strategy_hint": "第 2 波重点守上路前阵，第 3 波换到下路；其他路也保留来敌。",
   "formation_revision": 1,
   "region_id": "region-02",
   "chapter_id": "chapter-06",

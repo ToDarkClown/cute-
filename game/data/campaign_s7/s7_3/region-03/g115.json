@@ -4,7 +4,7 @@
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 3,
+  "content_revision": 4,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -16,7 +16,7 @@
   "chapter_name": "谷仓换班",
   "map_template": "g062",
   "difficulty": "standard",
-  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "strategy_hint": "雪埂反攻：第 4 波前选拆一窝，原有阵地照常守。用前排拖住来敌，留下第二道输出防线。",
   "initial_food": 10,
   "team_cap": 8,
   "granary_hp": 10,
@@ -384,14 +384,16 @@
           "at_tick": 78
         },
         {
-          "enemy": "armadillo",
+          "enemy": "frost_moth",
           "lane": 2,
-          "at_tick": 87
+          "at_tick": 87,
+          "counterraid_group": "south"
         },
         {
           "enemy": "burrow_mole",
           "lane": 0,
-          "at_tick": 96
+          "at_tick": 96,
+          "counterraid_group": "north"
         },
         {
           "enemy": "slime",
@@ -401,12 +403,14 @@
         {
           "enemy": "frost_moth",
           "lane": 2,
-          "at_tick": 126
+          "at_tick": 126,
+          "counterraid_group": "south"
         },
         {
-          "enemy": "armadillo",
+          "enemy": "burrow_mole",
           "lane": 0,
-          "at_tick": 135
+          "at_tick": 135,
+          "counterraid_group": "north"
         },
         {
           "enemy": "burrow_mole",
@@ -414,7 +418,7 @@
           "at_tick": 156
         }
       ],
-      "resolved_threat": 22.4
+      "resolved_threat": 23.4
     }
   ],
   "mechanics": {
@@ -436,7 +440,33 @@
     8.8,
     15.6,
     22.3,
-    22.4
+    23.4
   ],
-  "ranged_schedule_revision": "ranged_guard_pressure_v1"
+  "ranged_schedule_revision": "ranged_guard_pressure_v1",
+  "counterraid": {
+    "version": 1,
+    "wave": 4,
+    "look": "winter",
+    "onboard": false,
+    "targets": [
+      {
+        "id": "north",
+        "lane": 0,
+        "name": "北窝",
+        "route": "北路",
+        "enemy": "burrow_mole",
+        "threat": "一次遁地绕过拦截",
+        "count": 2
+      },
+      {
+        "id": "south",
+        "lane": 2,
+        "name": "南窝",
+        "route": "南路",
+        "enemy": "frost_moth",
+        "threat": "冻结近处关键守卫",
+        "count": 2
+      }
+    ]
+  }
 }

@@ -3969,7 +3969,7 @@
       "provenance": "Project-owner supplied Claude design kit v2, archived 2026-12-08.",
       "revision": false,
       "scale": "2x",
-      "sha256": "ac7329269513b2761f1b4fa852fff160f43a4bdcbd557e6147e29550a9695ff7",
+      "sha256": "5f0edec2a8a9e9817e6e2c1f2f36b1187cbacadc012e56b089527504a9384505",
       "source": "design/cute-ui-design-kit/07-art/marble/png/@2x/cabinet_frame.png",
       "target": "res://assets/garden_guard/ui/cute_kit/scene/marble/cabinet_frame.png",
       "token": "scene/marble/cabinet_frame"
@@ -4875,168 +4875,168 @@
         44,
         30
       ],
-      "consumer": "game/scripts/garden_guard/s5_arcade_view.gd",
+      "consumer": "game/scripts/garden_guard/arcade_footer_skin.gd",
       "provenance": "Project-owner supplied Claude design kit v2, archived 2026-12-08.",
       "revision": false,
       "scale": "1x",
       "sha256": "56ad98ce77c09e013dc559ff3cd9c0eeadd18ce3c62c2f4eea03ead25aa4010c",
       "source": "design/cute-ui-design-kit/07-art/pinball/png/@1x/pin_key_gold_disabled.png",
       "target": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_key_gold_disabled.png",
-      "token": "scene/pinball/pin_key_gold_"
+      "token": "scene/pinball/pin_key_"
     },
     "scene/pinball/pin_key_gold_hover": {
       "canvas": [
         44,
         30
       ],
-      "consumer": "game/scripts/garden_guard/s5_arcade_view.gd",
+      "consumer": "game/scripts/garden_guard/arcade_footer_skin.gd",
       "provenance": "Project-owner supplied Claude design kit v2, archived 2026-12-08.",
       "revision": false,
       "scale": "1x",
       "sha256": "6d8b0fa8a340668954c5de7e6e90cb71dc629781c5138a082e17dae408846249",
       "source": "design/cute-ui-design-kit/07-art/pinball/png/@1x/pin_key_gold_hover.png",
       "target": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_key_gold_hover.png",
-      "token": "scene/pinball/pin_key_gold_"
+      "token": "scene/pinball/pin_key_"
     },
     "scene/pinball/pin_key_gold_normal": {
       "canvas": [
         44,
         30
       ],
-      "consumer": "game/scripts/garden_guard/s5_arcade_view.gd",
+      "consumer": "game/scripts/garden_guard/arcade_footer_skin.gd",
       "provenance": "Project-owner supplied Claude design kit v2, archived 2026-12-08.",
       "revision": false,
       "scale": "1x",
       "sha256": "3eae76b73885655d25ded6df9cee48f817cdbb0d29ad4f897f1c3fab87e329bd",
       "source": "design/cute-ui-design-kit/07-art/pinball/png/@1x/pin_key_gold_normal.png",
       "target": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_key_gold_normal.png",
-      "token": "scene/pinball/pin_key_gold_"
+      "token": "scene/pinball/pin_key_"
     },
     "scene/pinball/pin_key_gold_pressed": {
       "canvas": [
         44,
         30
       ],
-      "consumer": "game/scripts/garden_guard/s5_arcade_view.gd",
+      "consumer": "game/scripts/garden_guard/arcade_footer_skin.gd",
       "provenance": "Project-owner supplied Claude design kit v2, archived 2026-12-08.",
       "revision": false,
       "scale": "1x",
       "sha256": "c61baa90ae0774b6f112cac3393a0431eaac2a15734e3daa165bddcffaaae9b5",
       "source": "design/cute-ui-design-kit/07-art/pinball/png/@1x/pin_key_gold_pressed.png",
       "target": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_key_gold_pressed.png",
-      "token": "scene/pinball/pin_key_gold_"
+      "token": "scene/pinball/pin_key_"
     },
     "scene/pinball/pin_key_ivory_disabled": {
       "canvas": [
         44,
         30
       ],
-      "consumer": "game/scripts/garden_guard/s5_arcade_view.gd",
+      "consumer": "game/scripts/garden_guard/arcade_footer_skin.gd",
       "provenance": "Project-owner supplied Claude design kit v2, archived 2026-12-08.",
       "revision": false,
       "scale": "1x",
       "sha256": "1c5cad8435fdda95eee1622ab84f1d232c83baa21ad1b8f2eee109f6a7d205bc",
       "source": "design/cute-ui-design-kit/07-art/pinball/png/@1x/pin_key_ivory_disabled.png",
       "target": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_key_ivory_disabled.png",
-      "token": "scene/pinball/pin_key_ivory_"
+      "token": "scene/pinball/pin_key_"
     },
     "scene/pinball/pin_key_ivory_hover": {
       "canvas": [
         44,
         30
       ],
-      "consumer": "game/scripts/garden_guard/s5_arcade_view.gd",
+      "consumer": "game/scripts/garden_guard/arcade_footer_skin.gd",
       "provenance": "Project-owner supplied Claude design kit v2, archived 2026-12-08.",
       "revision": false,
       "scale": "1x",
       "sha256": "fea841f4bfef4ce0f2fc8dab5161c701161fc5de35d3ae0f720f4a3961bf23d1",
       "source": "design/cute-ui-design-kit/07-art/pinball/png/@1x/pin_key_ivory_hover.png",
       "target": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_key_ivory_hover.png",
-      "token": "scene/pinball/pin_key_ivory_"
+      "token": "scene/pinball/pin_key_"
     },
     "scene/pinball/pin_key_ivory_normal": {
       "canvas": [
         44,
         30
       ],
-      "consumer": "game/scripts/garden_guard/s5_arcade_view.gd",
+      "consumer": "game/scripts/garden_guard/arcade_footer_skin.gd",
       "provenance": "Project-owner supplied Claude design kit v2, archived 2026-12-08.",
       "revision": false,
       "scale": "1x",
       "sha256": "7912bf512d15a5e7ef146335d050edf226bafded1315f2f399d5758b3e30417f",
       "source": "design/cute-ui-design-kit/07-art/pinball/png/@1x/pin_key_ivory_normal.png",
       "target": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_key_ivory_normal.png",
-      "token": "scene/pinball/pin_key_ivory_"
+      "token": "scene/pinball/pin_key_"
     },
     "scene/pinball/pin_key_ivory_pressed": {
       "canvas": [
         44,
         30
       ],
-      "consumer": "game/scripts/garden_guard/s5_arcade_view.gd",
+      "consumer": "game/scripts/garden_guard/arcade_footer_skin.gd",
       "provenance": "Project-owner supplied Claude design kit v2, archived 2026-12-08.",
       "revision": false,
       "scale": "1x",
       "sha256": "c1f324d5847278a5620ee0864a073bf339670288564414dd7118032a141daff4",
       "source": "design/cute-ui-design-kit/07-art/pinball/png/@1x/pin_key_ivory_pressed.png",
       "target": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_key_ivory_pressed.png",
-      "token": "scene/pinball/pin_key_ivory_"
+      "token": "scene/pinball/pin_key_"
     },
     "scene/pinball/pin_key_tool_disabled": {
       "canvas": [
         40,
         30
       ],
-      "consumer": "game/scripts/garden_guard/s5_arcade_view.gd",
+      "consumer": "game/scripts/garden_guard/arcade_footer_skin.gd",
       "provenance": "Project-owner supplied Claude design kit v2, archived 2026-12-08.",
       "revision": false,
       "scale": "1x",
       "sha256": "2ab5a5a083d23e342cb4dcaedeeef665a8420de8c54f2af05f4fe2295a0394d7",
       "source": "design/cute-ui-design-kit/07-art/pinball/png/@1x/pin_key_tool_disabled.png",
       "target": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_key_tool_disabled.png",
-      "token": "scene/pinball/pin_key_tool_"
+      "token": "scene/pinball/pin_key_"
     },
     "scene/pinball/pin_key_tool_hover": {
       "canvas": [
         40,
         30
       ],
-      "consumer": "game/scripts/garden_guard/s5_arcade_view.gd",
+      "consumer": "game/scripts/garden_guard/arcade_footer_skin.gd",
       "provenance": "Project-owner supplied Claude design kit v2, archived 2026-12-08.",
       "revision": false,
       "scale": "1x",
       "sha256": "914fb16dfd967b1b78f10ac444bfa77267e63d26d8fc6dda34ed9c939cfbaff5",
       "source": "design/cute-ui-design-kit/07-art/pinball/png/@1x/pin_key_tool_hover.png",
       "target": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_key_tool_hover.png",
-      "token": "scene/pinball/pin_key_tool_"
+      "token": "scene/pinball/pin_key_"
     },
     "scene/pinball/pin_key_tool_normal": {
       "canvas": [
         40,
         30
       ],
-      "consumer": "game/scripts/garden_guard/s5_arcade_view.gd",
+      "consumer": "game/scripts/garden_guard/arcade_footer_skin.gd",
       "provenance": "Project-owner supplied Claude design kit v2, archived 2026-12-08.",
       "revision": false,
       "scale": "1x",
       "sha256": "bd4dd804f2c401325d898027ba8d53278500c5852b8aa868a5a3c278547d3f2d",
       "source": "design/cute-ui-design-kit/07-art/pinball/png/@1x/pin_key_tool_normal.png",
       "target": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_key_tool_normal.png",
-      "token": "scene/pinball/pin_key_tool_"
+      "token": "scene/pinball/pin_key_"
     },
     "scene/pinball/pin_key_tool_pressed": {
       "canvas": [
         40,
         30
       ],
-      "consumer": "game/scripts/garden_guard/s5_arcade_view.gd",
+      "consumer": "game/scripts/garden_guard/arcade_footer_skin.gd",
       "provenance": "Project-owner supplied Claude design kit v2, archived 2026-12-08.",
       "revision": false,
       "scale": "1x",
       "sha256": "85562eb09f708f78134f2fee49b1f7cc7cace25370054ae88389489fbe3a6781",
       "source": "design/cute-ui-design-kit/07-art/pinball/png/@1x/pin_key_tool_pressed.png",
       "target": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_key_tool_pressed.png",
-      "token": "scene/pinball/pin_key_tool_"
+      "token": "scene/pinball/pin_key_"
     },
     "scene/pinball/pin_lane_arrow_0": {
       "canvas": [

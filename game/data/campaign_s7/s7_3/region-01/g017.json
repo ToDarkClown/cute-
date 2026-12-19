@@ -174,7 +174,7 @@
   "teach": [],
   "team_cap": 5,
   "unlock_after": "G016",
-  "content_revision": 3,
+  "content_revision": 4,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -379,5 +379,8 @@
     10.3,
     7.2,
     13.8
+  ],
+  "grain_pad_ids": [
+    2
   ]
 }

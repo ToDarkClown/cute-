@@ -134,7 +134,22 @@ def validate_geometry(recipe, goal):
     paths = recipe["variants"][0]["paths"]
     require((2 if goal == "dual" else 1) <= len(paths) <= 4, "路线数量与目标不兼容")
     cells = [list(expanded(path)) for path in paths]
-    require(len({path[0] for path in cells}) == len(cells), "各路线须使用独立入口")
+    # The G038 pilot has one inlet and a physical gate, not simultaneous entrances.
+    shared_sluice = (recipe.get("id") == "G038_map" and goal == "survive" and len(paths) == 2
+                     and all(len(p) >= 3 for p in paths) and paths[0][:2] == paths[1][:2]
+                     and paths[0][1] == recipe.get("sluice_fork") and paths[0][2] != paths[1][2])
+    auto_sluice = False
+    if goal == "survive" and len(paths) == 4 and recipe.get("sluice_fork") is not None:
+        manifest = read(GAME / "data/campaign_s7/auto_sluice_rollout.json")
+        declared_ids = set(manifest["official_revisions"]) | set(manifest["historical_revisions"])
+        require(recipe.get("id") in {f"{name}_map" for name in declared_ids}, "自动分流未列入已批准范围")
+        pivot = recipe.get("sluice_fork")
+        if all(pivot in p and 0 < p.index(pivot) < len(p)-1 for p in paths):
+            a, b, c, d = (p.index(pivot) for p in paths)
+            auto_sluice = (paths[0][0] != paths[1][0] and paths[0][:a+1] == paths[2][:c+1]
+                           and paths[1][:b+1] == paths[3][:d+1] and paths[0][a:] == paths[1][b:]
+                           and paths[2][c:] == paths[3][d:] and paths[0][a+1] != paths[2][c+1])
+    require(shared_sluice or auto_sluice or len({path[0] for path in cells}) == len(cells), "各路线须使用独立入口")
     roads = set()
     for lane, path in enumerate(cells):
         require(path[0][0] == 0 and path[-1][0] == 14, "入口和基地必须分别在左右边界")

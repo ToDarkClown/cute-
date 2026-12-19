@@ -1,14 +1,18 @@
 extends RefCounted
 ## Editable authored maps, validation and atomic local overrides; no art registration changes.
+const CounterRaid = preload("res://scripts/garden_guard/s7_counterraid.gd")
+const Sluice = preload("res://scripts/garden_guard/s7_sluice.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
 const Journey := preload("res://scripts/garden_guard/s7_region_journey.gd")
+const GrainPads := preload("res://scripts/garden_guard/s7_grain_pads.gd")
 const WORLD := "res://data/campaign_s7/world.json"
 const ORIGINAL_INDEX := "res://data/campaign100/index.json"
 const PROGRESSION := "res://data/campaign_s7/progression.json"
 const SAMPLE_DIR := "res://data/campaign_s7/samples/"
 const S7_2_SAMPLE_DIR := "res://data/campaign_s7/s7_2/"
 const Mechanics := preload("res://scripts/garden_guard/s7_2_mechanics.gd")
+const FrontlineOutpost := preload("res://scripts/garden_guard/s7_frontline_outpost.gd")
 const SceneTheme := preload("res://scripts/garden_guard/s5_scene_theme.gd")
 const CACHE_LIMIT := 24
 const OVERRIDES="user://garden_guard_campaign/maps.json"
@@ -249,6 +253,8 @@ static func validate(l: Variant) -> String:
 	var paths=r.variants[0].get("paths")
 	if not paths is Array or paths.is_empty() or paths.size()>4:return "需要1至4条路线"
 	if l.goal == "dual" and paths.size() < 2:return "双筐至少需要两条路线"
+	var auto_sluice: bool = l.get("sluice_revision",0)==2 and Sluice.valid_level(l, paths)
+	if l.get("sluice_revision",0)==2 and not auto_sluice:return "双入口自动开闸路线或波表无效"
 	var entries=[]
 	for lane in range(paths.size()):
 		var path=paths[lane]
@@ -257,12 +263,15 @@ static func validate(l: Variant) -> String:
 			if not cell(p):return "道路坐标超出15×8网格"
 		for i in range(1,path.size()):
 			if path[i]==path[i-1] or (path[i][0]!=path[i-1][0] and path[i][1]!=path[i-1][1]):return "道路须沿横向或纵向连接，不可重复折点"
-		if path[0][0]!=0 or path[-1][0]!=14 or path[0] in entries:return "路线须从左侧独立入口到右侧基地"
+		# Only the authored twin sluice shares inlet -> fork; normal stages still require independent entrances.
+		var sluice_fork: bool = l.id == "G038" and l.get("sluice_revision",0)==1 and l.get("content_revision",0)>=4 and l.goal=="survive" and paths.size()==2 and lane==1 and paths[0].size()>=3 and path.size()>=3 and path[0]==paths[0][0] and path[1]==paths[0][1] and path[1]==r.get("sluice_fork",[]) and path[2]!=paths[0][2]
+		if path[0][0]!=0 or path[-1][0]!=14 or (path[0] in entries and not sluice_fork and not auto_sluice):return "路线须从左侧独立入口到右侧基地"
 		entries.append(path[0])
 		if l.goal=="dual" and path[-1]!=[14,2 if lane%2==0 else 5]:return "双筐路线须交替通向右侧第3/6行粮筐"
 		if l.goal!="dual" and path[-1]!=paths[0][-1]:return "同仓路线须到达同一个基地"
 	if not r.get("pad_cells") is Array or r.pad_cells.size()<4 or r.pad_cells.size()>16:return "需要4至16个守位"
 	if l.team_cap>r.pad_cells.size():return "上场人数不能超过实际守位"
+	if not GrainPads.valid_level(l):return "封禁守位须为1至3个有效索引，不能减少免费阵容人数"
 	var pads=[]
 	for p in r.pad_cells:
 		if not cell(p) or p in pads:return "守位越界或重复"
@@ -295,6 +304,7 @@ static func validate(l: Variant) -> String:
 			if s.enemy==Balance.CHESTNUT and (number<21 or l.get("balance_revision")!=Balance.REVISION or s.get("elite",false)):
 				return "烤栗鼠只在第21关起的新主线以普通来敌出场"
 			if s.enemy in Balance.SUPPORT_ENEMIES and l.get("balance_revision")!=Balance.REVISION:return "支援来敌需要S5-2战斗规则"
+			if s.has("counterraid_group") and not l.has("counterraid"):return "反攻增援缺少窝点配置"
 			if s.at_tick<previous:return "来敌须按出场时间排序"
 			previous=s.at_tick
 			if s.has("elite") and (not s.elite is bool or (s.elite and s.enemy in ["herb_snail","burrow_mole"]+Balance.SUPPORT_ENEMIES)):return "精英标志或类型无效"
@@ -304,6 +314,11 @@ static func validate(l: Variant) -> String:
 		if l.get("balance_revision","")=="S5-2":
 			if wave.spawns.size()+2*wave.spawns.filter(func(s):return s.enemy=="sprout_slime").size()>56:return "含分裂子体的潜在实体超过56，请分散为多个波次"
 			if wave.spawns.filter(func(s):return s.get("elite",false)).size()>1:return "每波最多一名精英"
+	var raid_error:=CounterRaid.check_level(l)
+	if not raid_error.is_empty():return raid_error
+	if not FrontlineOutpost.authored_valid(l):return "前哨配置无效"
+	if not preload("res://scripts/garden_guard/s7_wave_pressure.gd").valid_level(l, paths.size()):
+		return "轮路提示与实际入场队列不匹配"
 	return Mechanics.validate(l)
 func save_override(level: Dictionary) -> bool:
 	error=validate(level)

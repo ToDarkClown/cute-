@@ -1,0 +1,681 @@
+{
+  "allow_gate_switch": false,
+  "balance_revision": "S5-2",
+  "chapter": 4,
+  "chapter_name": "回折菜园",
+  "elite_offer": true,
+  "enabled_terrain": [
+    "highground",
+    "wetland",
+    "fertile"
+  ],
+  "first_clear_unlocks": [],
+  "goal": "survive",
+  "granary_hp": 10,
+  "hp_multiplier": 1.041,
+  "id": "G038",
+  "initial_food": 7,
+  "legacy_milestone": "",
+  "map": "M02",
+  "name": "038 · 溪谷双闸",
+  "note": "南北两门同时进怪，抵达中央水坝后随开闸方向改道。第4波期间会自动转向蓄洪池。",
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        10,
+        0
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        11,
+        4
+      ]
+    ],
+    "fertile_plot": 2,
+    "highground_pad": 2,
+    "id": "G038_map",
+    "name": "双门入坝",
+    "pad_cells": [
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        13,
+        4
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        9,
+        4
+      ],
+      [
+        10,
+        4
+      ]
+    ],
+    "sluice_fork": [
+      7,
+      3
+    ]
+  },
+  "route_pool": [
+    "G038_map"
+  ],
+  "schedule_revision": "authored_v2",
+  "seedling_objective": true,
+  "stage": "S5",
+  "teach": [],
+  "team_cap": 5,
+  "unlock_after": "G037",
+  "content_revision": 5,
+  "campaign_rules": 2,
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "waves": [
+    {
+      "name": "北岸初试",
+      "profile": "probe",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 8,
+          "enemy": "brass_beetle",
+          "lane": 1
+        },
+        {
+          "at_tick": 84,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 126,
+          "enemy": "armadillo",
+          "lane": 1
+        },
+        {
+          "at_tick": 168,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 228,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 270,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 312,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 354,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 396,
+          "enemy": "slime",
+          "lane": 1
+        }
+      ],
+      "wave": 1,
+      "resolved_threat": 11.7,
+      "formation": "patrol"
+    },
+    {
+      "name": "汛水成簇",
+      "profile": "rush",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 5,
+          "enemy": "armadillo",
+          "lane": 1
+        },
+        {
+          "at_tick": 10,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 55,
+          "enemy": "roller",
+          "lane": 1
+        },
+        {
+          "at_tick": 60,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 65,
+          "enemy": "shell_thrower",
+          "lane": 1,
+          "throw_damage": 9
+        },
+        {
+          "at_tick": 97,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 102,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 107,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 128,
+          "enemy": "roller",
+          "lane": 1
+        },
+        {
+          "at_tick": 133,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 138,
+          "enemy": "slime",
+          "lane": 1
+        }
+      ],
+      "wave": 2,
+      "resolved_threat": 15.5,
+      "formation": "rush"
+    },
+    {
+      "name": "长弯回防",
+      "profile": "recovery",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 8,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 123,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 182,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 185,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 244,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 247,
+          "enemy": "armadillo",
+          "lane": 0
+        }
+      ],
+      "wave": 3,
+      "resolved_threat": 7.6,
+      "formation": "patrol"
+    },
+    {
+      "name": "坝中换向",
+      "profile": "swarm",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 8,
+          "enemy": "sprout_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 55,
+          "enemy": "brass_beetle",
+          "lane": 0
+        },
+        {
+          "at_tick": 56,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 83,
+          "enemy": "sprout_slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 84,
+          "enemy": "armadillo",
+          "lane": 1
+        },
+        {
+          "at_tick": 111,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 112,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 139,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 140,
+          "enemy": "sprout_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 168,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 168,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 196,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 197,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 224,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 252,
+          "enemy": "slime",
+          "lane": 1
+        }
+      ],
+      "wave": 4,
+      "resolved_threat": 22.2,
+      "formation": "swarm"
+    },
+    {
+      "name": "蓄洪池来潮",
+      "profile": "finale",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "shell_slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 5,
+          "enemy": "sprout_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 10,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 75,
+          "enemy": "shell_thrower",
+          "lane": 1,
+          "throw_damage": 9
+        },
+        {
+          "at_tick": 80,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 85,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 130,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 135,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 140,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 187,
+          "enemy": "shell_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 192,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 197,
+          "enemy": "sprout_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 242,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 247,
+          "enemy": "roller",
+          "lane": 1
+        },
+        {
+          "at_tick": 252,
+          "enemy": "slime",
+          "lane": 0
+        }
+      ],
+      "wave": 5,
+      "resolved_threat": 22.9,
+      "formation": "concentrated"
+    }
+  ],
+  "map_template": "g038",
+  "difficulty": "standard",
+  "strategy_hint": "长弯沿北岸暴露久，长颈能多打几轮；蓄洪池离仓近，怪群过水变慢，蘑菇可以打成片。",
+  "formation_revision": 1,
+  "region_id": "region-01",
+  "chapter_id": "chapter-04",
+  "threat_budget": [
+    11.7,
+    15.5,
+    7.6,
+    22.2,
+    22.9
+  ],
+  "sluice_revision": 2,
+  "sluice_waves": [
+    {
+      "open": 0
+    },
+    {
+      "open": 1
+    },
+    {
+      "open": 0
+    },
+    {
+      "open": 0,
+      "switch_tick": 430,
+      "then": 1
+    },
+    {
+      "open": 1
+    }
+  ]
+}

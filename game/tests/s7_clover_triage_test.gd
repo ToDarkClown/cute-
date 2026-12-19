@@ -103,6 +103,17 @@ func direct_cases() -> void:
 	z.hp=2
 	cast(m)
 	check(z.hp==2 and e.cast_at==-1,"no repeating sustain, even when ally becomes critically wounded again")
+	var own:=alone()
+	var caster: Dictionary=own.medic
+	own.a.hp=own.a.max_hp
+	own.z.hp=own.z.max_hp
+	caster.hp=2
+	caster.target=own.b.guardians[2].id
+	cast(own.m)
+	check(caster.cast_targets==[caster.id] and caster.clover_spent,"blocked G041 triage can lock itself, still spends one attempt")
+	own.b.tick=caster.cast_at
+	cast(own.m)
+	check(caster.hp==12 and caster.target==own.b.guardians[2].id and own.m.events.any(func(ev):return ev.kind=="clover_triage_applied" and ev.from==caster.id and ev.to==caster.id and ev.amount==10),"G041 emergency restores 10 to its own real HP under the same hold")
 	var malformed:=m.state.duplicate(true) as Dictionary
 	malformed.battle.enemies[0].clover_spent="yes"
 	check(not store.valid(malformed),"reject malformed spent state")

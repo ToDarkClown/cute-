@@ -1908,7 +1908,7 @@ func show_storage_problem() -> void:
 		apply_mode())
 func if_storage_error() -> void:
 	if not autosave_error:autosave_error=true;call_deferred("show_storage_problem")
-func notify_battle_failure(message: String) -> void:
+func notify_battle_failure(message: String, screen_center: bool = false) -> void:
 	if message.is_empty():
 		return
 	if not modal_open and is_instance_valid(main_view) and main_view.is_visible_in_tree() and is_instance_valid(main_view.board):
@@ -1920,7 +1920,11 @@ func notify_battle_failure(message: String) -> void:
 			previous.queue_free()
 		var feedback := ResourceFloat.new()
 		main_view.board.add_child(feedback)
-		feedback.setup_battle_failure(ui_theme.default_font, message, model.state.settings.large_text, model.state.settings.reduced_motion)
+		var anchor := Vector2(.5, .67)
+		if screen_center:
+			var field: Control = main_view.board
+			anchor = (field.get_global_transform_with_canvas().affine_inverse() * field.get_viewport_rect().get_center()) / field.size
+		feedback.setup_battle_failure(ui_theme.default_font, message, model.state.settings.large_text, model.state.settings.reduced_motion, anchor, screen_center)
 		return
 	if toast == null or (toast_time > 0 and notice_priority == 2):
 		return
@@ -2914,6 +2918,7 @@ func _process(dt: float) -> void:
 				desktop_view.pending_arcade_coins = maxi(0, int(camp.activity_result.get("coins", 0)) - paid_before)
 		var activity_window_open: bool = small_mode() and desktop_view.activity_open()
 		var editor_open: bool = is_instance_valid(editor_layer) and editor_layer.visible
+		if is_instance_valid(field_guide):field_guide.check_encounter()
 		if model.state.battle.phase == "battle" and not (paused or arcade_hub_open or modal_open or activity_window_open or editor_open):
 			battle_clock.accumulator = accumulator
 			battle_clock.advance(dt, speed, combat_step)
@@ -2947,7 +2952,7 @@ func _process(dt: float) -> void:
 	if window_check_timer>=1:window_check_timer=0;clamp_window()
 	if refresh_timer>=.1:refresh_timer=0;refresh_active_views();update_passthrough()
 	if visible and not small_mode() and not arcade_hub_open and not card_stage:main_view.sync_actors()
-	if wave_outro_battle.is_empty() and (guide_flags.has("new") or field_guide.visible): field_guide.update_guide(dt)
+	if wave_outro_battle.is_empty() and (guide_flags.has("new") or field_guide.visible or field_guide.owns_encounter_pause() or field_guide.encounter_blocker.visible or field_guide.wants_mechanic_hint()): field_guide.update_guide(dt)
 	if save_timer >= 5:
 		save_timer = 0
 		# Typing advances no persistent simulation. Mode, settings, selection and
@@ -2955,15 +2960,20 @@ func _process(dt: float) -> void:
 		if not typing_mode():
 			request_save()
 func combat_step() -> bool:
-	if model.state.battle.phase!="battle":return false
+	if model.state.battle.phase!="battle" or (is_instance_valid(field_guide) and field_guide.owns_encounter_pause()):return false
 	if not small_mode() and not minimized_to_tray:
 		main_view.capture_enemy_distances()
 	var previous_wave: int = model.state.battle.wave
 	var dispatched_tick: int = model.state.battle.tick
 	var previous_spawn: int = model.state.battle.spawn_cursor
+	var watch_encounters: bool=is_instance_valid(field_guide) and field_guide.wants_encounter_spawn()
+	if watch_encounters:model.combat.spawn_observer=field_guide.encounter_spawn
 	model.tick()
+	if watch_encounters:model.combat.spawn_observer=Callable()
 	dispatch_battle_events(previous_wave, dispatched_tick)
-	if is_instance_valid(field_guide) and field_guide.try_skill_practice(previous_spawn): return false
+	if is_instance_valid(field_guide):
+		if field_guide.try_skill_practice(previous_spawn):return false
+		if watch_encounters and field_guide.check_encounter():return false
 	if model.state.battle.phase!="battle":
 		cancel_aim()
 		var terminal: bool = model.state.battle.phase in ["victory", "defeat"]
@@ -3692,7 +3702,7 @@ func cycle_speed() -> void:
 	super.cycle_speed()
 
 func start_or_resume() -> void:
-	if wave_outro_active():return
+	if wave_outro_active() or (is_instance_valid(field_guide) and field_guide.owns_encounter_pause()):return
 	if modal_open or arcade_hub_open or (small_mode() and desktop_view.activity_open()):return
 	if not model.is_s5():super.start_or_resume();return
 	var b=model.state.battle
@@ -3710,6 +3720,9 @@ func start_or_resume() -> void:
 		show_result()
 		return
 	if b.phase=="prep":
+		if model.CounterRaid.awaiting(b):
+			notify("萝卜队正沿路反攻，马上回来" if b.has("counterraid_order") else "先选一座窝，派萝卜队反攻")
+			return
 		if not model.start_wave():notify_battle_failure("先在草垫上放置至少一位能攻击的伙伴，再开始守护");return
 		var active_lanes := {}
 		var boss_wave := false
@@ -4016,7 +4029,7 @@ func confirm_restart(back: Callable = Callable()) -> void:
 		prefix = "重开后将使用新版首领破阵规则。\n"
 	confirm_campaign_change("重新开始本关？", retry_current_mission, back if back.is_valid() else cancel, prefix)
 
-func confirm_campaign_change(title: String, action: Callable, back: Callable, prefix: String = "") -> void:
+func confirm_campaign_change(title: String, action: Callable, back: Callable, prefix: String = "", switching_level: bool = false) -> void:
 	var b: Dictionary = model.state.battle
 	var message := prefix + "确认后将清空本关布阵与波次进度，从第 1 波重新开始（全局成长不受影响）。"
 	if model.defeat_pending():
@@ -4030,8 +4043,13 @@ func confirm_campaign_change(title: String, action: Callable, back: Callable, pr
 	yes.name = "RestartConfirm"
 	var no: Button = s4_menu.menu_button(modal_actions, "取消", back_or_close_modal)
 	no.name = "RestartCancel"
-	no.theme_type_variation = "JournalPrimaryAction"
-	focus_result_action.call_deferred(no)
+	if switching_level:
+		modal_actions.move_child(yes, -1)
+		yes.theme_type_variation = "JournalPrimaryAction"
+		no.theme_type_variation = "JournalSecondary"
+	else:
+		no.theme_type_variation = "JournalPrimaryAction"
+	focus_result_action.call_deferred(yes if switching_level else no)
 
 func _finish_defeat() -> void:
 	if model.state.battle.phase != "defeat":
@@ -4085,7 +4103,7 @@ func start_configured_mission(assist: bool, level_id: String, modifier: String, 
 		var back := func():
 			s4_menu.mission(level_id, scroll)
 			focus_result_action.call_deferred(modal_actions.get_child(1 if assist else 0))
-		confirm_campaign_change("确认重新出征？", _enter_mission.bind(assist, level_id, modifier, elite), back)
+		confirm_campaign_change("确认重新出征？", _enter_mission.bind(assist, level_id, modifier, elite), back, "", level_id != model.state.battle.level)
 		return
 	_enter_mission(assist, level_id, modifier, elite)
 
@@ -4488,17 +4506,17 @@ func build_codex_content(body: VBoxContainer) -> void:
 	for original in model.data.enemies:
 		var enemy=model.definition(original.id,false) if state_v2_codex() else original
 		var detail=enemy.get("rule",enemy.get("role","沿所在线路向基地行进"))
-		if state_v2_codex():detail="生命%d · 移速%d · %d物理伤害 / %.2f秒\n物抗%d%% / 术抗%d%% · 漏防%d\n%s\n应对：%s" % [enemy.hp,enemy.speed,enemy.damage,enemy.interval_ticks*.05,enemy.physical_resist_pct,enemy.arcane_resist_pct,enemy.leak,model.Balance.codex_enemy_skill(original.id, enemy.skill),model.Balance.codex_enemy_counter(original.id, enemy.counter)]
-		if original.id==model.S5Combat.Clover.ID:detail=model.S5Combat.Clover.text_for("skilled")+"\n"+model.S5Combat.Clover.text_for("counter")
+		if state_v2_codex():detail="生命%d · 移速%d · %d物理伤害 / %.2f秒\n物抗%d%% / 术抗%d%% · 漏防%d\n%s\n应对：%s" % [enemy.hp,enemy.speed,enemy.damage,enemy.interval_ticks*.05,enemy.physical_resist_pct,enemy.arcane_resist_pct,enemy.leak,model.Balance.codex_enemy_skill(original.id, enemy.skill),model.Balance.codex_enemy_counter(original.id, enemy.counter,model)]
+		if original.id==model.S5Combat.Clover.ID:detail=model.S5Combat.Clover.text_for("skilled")+"\n"+model.Balance.codex_enemy_counter(original.id, enemy.counter,model)
 		s4_menu.info_card(enemy_cards,enemy.name,detail,art.portrait(enemy.get("actor",enemy.id)),Color("fff9eb"),12,Color("665447"),"panel_card")
 	if model.lookup(model.data.enemies,model.S5Combat.Clover.ID).is_empty():
 		var clover: Dictionary=model.Balance.tuned_config().special_enemies[model.S5Combat.Clover.ID]
-		s4_menu.info_card(enemy_cards,clover.name,model.S5Combat.Clover.text_for("skilled")+"\n"+model.S5Combat.Clover.text_for("counter"),art.portrait(clover.actor),Color("fff9eb"),12,Color("665447"),"panel_card")
+		s4_menu.info_card(enemy_cards,clover.name,model.S5Combat.Clover.text_for("skilled")+"\n"+model.Balance.codex_enemy_counter(clover.id,clover.counter,model),art.portrait(clover.actor),Color("fff9eb"),12,Color("665447"),"panel_card")
 	if model.Balance.chestnut_art_ready():
 		var ember: Dictionary=model.Balance.chestnut().enemy
-		s4_menu.info_card(enemy_cards,ember.name,"灼烧投手\n"+ember.skill+"\n应对："+ember.counter,art.portrait(ember.actor),Color("fff9eb"),12,Color("665447"),"panel_card")
+		s4_menu.info_card(enemy_cards,ember.name,"灼烧投手\n"+ember.skill+"\n应对："+model.Balance.codex_enemy_counter(ember.id,ember.counter,model),art.portrait(ember.actor),Color("fff9eb"),12,Color("665447"),"panel_card")
 	var thrower: Dictionary=model.Balance.shell_thrower().enemy
-	s4_menu.info_card(enemy_cards,thrower.name,"远程投掷\n"+thrower.skill+"\n应对："+thrower.counter,art.portrait(thrower.actor),Color("fff9eb"),12,Color("665447"),"panel_card")
+	s4_menu.info_card(enemy_cards,thrower.name,"远程投掷\n"+model.Balance.codex_enemy_skill(thrower.id,thrower.skill)+"\n应对："+model.Balance.codex_enemy_counter(thrower.id,thrower.counter,model),art.portrait(thrower.actor),Color("fff9eb"),12,Color("665447"),"panel_card")
 
 func refresh_text_size() -> void:
 	ui_theme.default_font_size=20 if model.state.settings.large_text else 18;main_view.rebuild();desktop_view.refresh()
@@ -4517,6 +4535,9 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey and handle_boss_key(event):
+		get_viewport().set_input_as_handled()
+		return
+	if is_instance_valid(field_guide) and field_guide.encounter_input(event):
 		get_viewport().set_input_as_handled()
 		return
 	# A held key or mouse release which ends the animation must not press a sheet action.

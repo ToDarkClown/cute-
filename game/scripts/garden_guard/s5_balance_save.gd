@@ -53,7 +53,7 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 		var issue=m.Campaign.validate(level)
 		if not issue.is_empty():return "v2快照："+issue
 		if not b.get("campaign_snapshot") is Dictionary or not b.campaign_snapshot.get("level") is Dictionary or level.recipe!=b.campaign_snapshot.level.recipe:return "v2道路快照不同步"
-		for revision in ["stat_revision", "farm_revision", "formation_revision", "mechanics", "intro_course"]:
+		for revision in ["stat_revision", "farm_revision", "formation_revision", "mechanics", "intro_course", "sluice_revision", "sluice_waves", "sluice_labels", "counterraid"]:
 			if level.get(revision) != b.campaign_snapshot.level.get(revision):
 				return "关卡与战斗规则快照不同步"
 	var minimum_waves := 2 if b.level in ["G001","G002","G003"] and level.get("intro_course",false) else 3
@@ -100,7 +100,7 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 		if not e is Dictionary:return "v2怪物无效"
 		if e.has("throw_damage") or e.has("throw_armor") or e.has("throw_target") or e.has("throw_at") or e.get("actor")==Balance.SHELL_THROWER:
 			if b.wave>=level.waves.size() or not e.get("actor") in ["slime",Balance.SHELL_THROWER]:return "远投怪不在对应波次"
-			if not level.waves[b.wave].spawns.any(func(s):return s.enemy==e.actor and s.lane==e.get("lane") and s.has("throw_damage") and s.throw_damage==e.get("throw_damage") and s.get("throw_armor",0)==e.get("throw_armor",0)):return "远投怪缺少队列配置"
+			if not level.waves[b.wave].spawns.any(func(s):return s.enemy==e.actor and s.lane==(int(e.get("lane",0))%2 if b.has("sluice_auto") else e.get("lane")) and s.has("throw_damage") and s.throw_damage==e.get("throw_damage") and s.get("throw_armor",0)==e.get("throw_armor",0)):return "远投怪缺少队列配置"
 			var earliest: int=Balance.THROW_INTERRUPTED if e.actor==Balance.SHELL_THROWER else -2
 			if not number(e.get("throw_at"),earliest,b.tick+Balance.THROW_WINDUP) or not number(e.get("throw_target"),-1,b.get("next_id",0)):return "远投目标或时钟无效"
 			if (e.throw_at==-1 and e.throw_target!=-1) or (e.throw_at!=-1 and e.throw_target<0):return "远投目标与时钟不同步"

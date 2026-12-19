@@ -1,0 +1,95 @@
+{
+  "id": "scarecrow_art_20261219",
+  "provenance": "Original project art. Two distinct AI-assisted design concepts: the skill icon is a 48px project-authored SVG, using a warm woven hat, face patch and wooden slingshot; the new guardian uses AI-generated poses, alpha-edge filtering, fixed anchors and original timing. No downloaded or third-party sprite sheets. The summoned field actor and FX are unchanged.",
+  "ui": {
+    "id": "s5_tool_decoy",
+    "target": "res://assets/garden_guard_s5/ui/tool_decoy.svg",
+    "previous_sha256": "db3caccf16f926305176d481f0c4f5bb05ed44840de3884040f71b087ef1c606",
+    "sha256": "e0f4c5f77c1eea1740d1bbe3bcf14852d687fe814b8ad1ade5f240d3bea88678",
+    "lf_sha256": "5bdd16fc32a8c4aa5ad567750c01e4dfd71bb5cd9020f12e61520ebc1b61527d"
+  },
+  "atlas": [
+    {
+      "clip": "attack",
+      "target": "res://assets/garden_guard/frontline_scarecrow/attack.png",
+      "sha256": "b44619c6b89e61bdef540ffb605105e632d703771553bce6811061840097b89d",
+      "canvas": [
+        960,
+        160
+      ],
+      "cell": [
+        160,
+        160
+      ],
+      "frames": 6,
+      "feet": [
+        80,
+        140
+      ],
+      "contact_or_rest": 3
+    },
+    {
+      "clip": "death",
+      "target": "res://assets/garden_guard/frontline_scarecrow/death.png",
+      "sha256": "246a87886568d3756b23bf52df99f37bbaa72cd1eb434ae9681ebd0c6a425ae8",
+      "canvas": [
+        960,
+        160
+      ],
+      "cell": [
+        160,
+        160
+      ],
+      "frames": 6,
+      "feet": [
+        80,
+        140
+      ],
+      "contact_or_rest": 5
+    },
+    {
+      "clip": "dusk_attack",
+      "target": "res://assets/garden_guard/frontline_scarecrow/dusk_attack.png",
+      "sha256": "c37bd467c825b06fa23f27c17db23f89d338d01a5cd8b21d48e46173883cb4b0",
+      "canvas": [
+        960,
+        160
+      ],
+      "cell": [
+        160,
+        160
+      ],
+      "frames": 6,
+      "feet": [
+        80,
+        140
+      ],
+      "contact_or_rest": 3
+    },
+    {
+      "clip": "dusk_death",
+      "target": "res://assets/garden_guard/frontline_scarecrow/dusk_death.png",
+      "sha256": "6e71f548d8ec62be037c9f70c5b704e284bbe7c3f91fe0ae8a486c343b36346b",
+      "canvas": [
+        960,
+        160
+      ],
+      "cell": [
+        160,
+        160
+      ],
+      "frames": 6,
+      "feet": [
+        80,
+        140
+      ],
+      "contact_or_rest": 5
+    }
+  ],
+  "selected_update": {
+    "design": "C Dusk Watch, hand-picked by owner",
+    "master": "Approved concept C, unchanged in neutral silhouette",
+    "provenance": "Original AI-assisted four key poses per action, selected from same approved master reference; transparent contour cleanup, consistent ground anchor, one recovery/recoil from master or a contiguous generated pose. No stock or third-party sprite frames.",
+    "legacy_mode": "The two original source sheets remain in place as a user-requested visual alternative. Not loaded by default."
+  }
+}

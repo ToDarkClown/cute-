@@ -284,7 +284,7 @@
   "teach": [],
   "team_cap": 9,
   "unlock_after": "G070",
-  "content_revision": 3,
+  "content_revision": 4,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -612,8 +612,9 @@
         },
         {
           "at_tick": 136,
-          "enemy": "armadillo",
-          "lane": 3
+          "enemy": "frost_moth",
+          "lane": 3,
+          "counterraid_group": "south"
         },
         {
           "at_tick": 154,
@@ -623,7 +624,8 @@
         {
           "at_tick": 158,
           "enemy": "frost_moth",
-          "lane": 3
+          "lane": 3,
+          "counterraid_group": "south"
         },
         {
           "at_tick": 176,
@@ -642,8 +644,9 @@
         },
         {
           "at_tick": 204,
-          "enemy": "slime",
-          "lane": 0
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "counterraid_group": "north"
         },
         {
           "at_tick": 222,
@@ -662,8 +665,9 @@
         },
         {
           "at_tick": 247,
-          "enemy": "slime",
-          "lane": 0
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "counterraid_group": "north"
         },
         {
           "at_tick": 269,
@@ -682,7 +686,7 @@
         }
       ],
       "wave": 4,
-      "resolved_threat": 29.8,
+      "resolved_threat": 32.4,
       "formation": "rush"
     },
     {
@@ -903,7 +907,7 @@
   ],
   "map_template": "g071",
   "difficulty": "easy",
-  "strategy_hint": "四个入口先收成两股，再汇入回弯。可分段削弱来敌。",
+  "strategy_hint": "秋垄反攻：第 4 波前选拆一窝，原有阵地照常守。四个入口先收成两股，再汇入回弯。可分段削弱来敌。",
   "formation_revision": 1,
   "region_id": "region-02",
   "chapter_id": "chapter-08",
@@ -911,8 +915,34 @@
     21.1,
     25.5,
     13.8,
-    29.8,
+    32.4,
     30.9,
     32.8
-  ]
+  ],
+  "counterraid": {
+    "version": 1,
+    "wave": 4,
+    "look": "spring",
+    "onboard": false,
+    "targets": [
+      {
+        "id": "north",
+        "lane": 0,
+        "name": "北窝",
+        "route": "北路",
+        "enemy": "burrow_mole",
+        "threat": "一次遁地绕过拦截",
+        "count": 2
+      },
+      {
+        "id": "south",
+        "lane": 3,
+        "name": "南窝",
+        "route": "南路",
+        "enemy": "frost_moth",
+        "threat": "冻结近处关键守卫",
+        "count": 2
+      }
+    ]
+  }
 }

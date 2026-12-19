@@ -17,7 +17,7 @@
   "initial_food": 9,
   "legacy_milestone": "",
   "map": "M02",
-  "name": "051 · 双弯萝卜田",
+  "name": "051 · 雪埂反攻",
   "note": "前沿守位适合拖慢来敌，合流后可在长回弯里集中输出。",
   "recipe": {
     "campaign": true,
@@ -238,7 +238,7 @@
   "teach": [],
   "team_cap": 7,
   "unlock_after": "G050",
-  "content_revision": 3,
+  "content_revision": 4,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -323,7 +323,7 @@
       "formation": "patrol"
     },
     {
-      "name": "密集团",
+      "name": "雪埂来援",
       "profile": "swarm",
       "spawns": [
         {
@@ -338,13 +338,16 @@
         },
         {
           "at_tick": 41,
-          "enemy": "armadillo",
-          "lane": 0
+          "enemy": "shell_thrower",
+          "lane": 0,
+          "throw_damage": 9,
+          "counterraid_group": "north"
         },
         {
           "at_tick": 60,
-          "enemy": "slime",
-          "lane": 1
+          "enemy": "wind_hare",
+          "lane": 1,
+          "counterraid_group": "south"
         },
         {
           "at_tick": 61,
@@ -359,13 +362,16 @@
         },
         {
           "at_tick": 81,
-          "enemy": "slime",
-          "lane": 0
+          "enemy": "shell_thrower",
+          "lane": 0,
+          "throw_damage": 9,
+          "counterraid_group": "north"
         },
         {
           "at_tick": 100,
-          "enemy": "slime",
-          "lane": 1
+          "enemy": "wind_hare",
+          "lane": 1,
+          "counterraid_group": "south"
         },
         {
           "at_tick": 120,
@@ -404,7 +410,7 @@
         }
       ],
       "wave": 2,
-      "resolved_threat": 21.2,
+      "resolved_threat": 24.2,
       "formation": "swarm"
     },
     {
@@ -673,15 +679,41 @@
   ],
   "map_template": "g051",
   "difficulty": "easy",
-  "strategy_hint": "前沿守位适合拖慢来敌，合流后可在长回弯里集中输出。",
+  "strategy_hint": "守完第一波，派萝卜队拆北窝或中窝，只取消对应援军。南路没有窝点，小怪照常来。",
   "formation_revision": 1,
   "region_id": "region-02",
   "chapter_id": "chapter-06",
   "threat_budget": [
     16.8,
-    21.2,
+    24.2,
     12.8,
     25.3,
     26.7
-  ]
+  ],
+  "counterraid": {
+    "version": 1,
+    "wave": 2,
+    "look": "winter",
+    "onboard": true,
+    "targets": [
+      {
+        "id": "north",
+        "lane": 0,
+        "name": "北窝",
+        "route": "北路",
+        "enemy": "shell_thrower",
+        "threat": "向守卫投掷果壳",
+        "count": 2
+      },
+      {
+        "id": "south",
+        "lane": 1,
+        "name": "中窝",
+        "route": "中路",
+        "enemy": "wind_hare",
+        "threat": "为同路小怪提速",
+        "count": 2
+      }
+    ]
+  }
 }

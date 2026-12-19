@@ -4,7 +4,7 @@
   "map": "M01",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 3,
+  "content_revision": 4,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -16,7 +16,7 @@
   "chapter_name": "满车赶集",
   "map_template": "g019",
   "difficulty": "advanced",
-  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "strategy_hint": "溪谷反攻：第 2 波前选拆一窝，原有阵地照常守。用前排拖住来敌，留下第二道输出防线。",
   "initial_food": 7,
   "team_cap": 8,
   "granary_hp": 10,
@@ -241,13 +241,15 @@
         {
           "enemy": "wind_hare",
           "lane": 1,
-          "at_tick": 28
+          "at_tick": 28,
+          "counterraid_group": "south"
         },
         {
           "enemy": "shell_thrower",
           "lane": 0,
           "at_tick": 56,
-          "throw_damage": 10
+          "throw_damage": 10,
+          "counterraid_group": "north"
         },
         {
           "enemy": "slime",
@@ -262,12 +264,15 @@
         {
           "enemy": "wind_hare",
           "lane": 1,
-          "at_tick": 84
+          "at_tick": 84,
+          "counterraid_group": "south"
         },
         {
-          "enemy": "armadillo",
+          "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 112
+          "at_tick": 112,
+          "counterraid_group": "north",
+          "throw_damage": 9
         },
         {
           "enemy": "slime",
@@ -275,7 +280,7 @@
           "at_tick": 112
         }
       ],
-      "resolved_threat": 14.9
+      "resolved_threat": 15.4
     },
     {
       "wave": 3,
@@ -453,9 +458,35 @@
   "formation_revision": 1,
   "threat_budget": [
     7.2,
-    14.9,
+    15.4,
     23.1,
     20.8
   ],
-  "ranged_schedule_revision": "ranged_guard_pressure_v1"
+  "ranged_schedule_revision": "ranged_guard_pressure_v1",
+  "counterraid": {
+    "version": 1,
+    "wave": 2,
+    "look": "spring",
+    "onboard": false,
+    "targets": [
+      {
+        "id": "north",
+        "lane": 0,
+        "name": "北窝",
+        "route": "北路",
+        "enemy": "shell_thrower",
+        "threat": "向守卫投掷果壳",
+        "count": 2
+      },
+      {
+        "id": "south",
+        "lane": 1,
+        "name": "南窝",
+        "route": "南路",
+        "enemy": "wind_hare",
+        "threat": "为同路小怪提速",
+        "count": 2
+      }
+    ]
+  }
 }

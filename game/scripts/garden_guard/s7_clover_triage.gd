@@ -14,7 +14,7 @@ static func active(b: Dictionary) -> bool:
 	return revision is int and revision==REVISION and b.level==LEVEL and b.wave==WAVE
 
 static func can_help(c, e: Dictionary, candidate: Dictionary) -> bool:
-	return candidate.id!=e.id and candidate.actor not in [ID,"slimelet"] and candidate.lane==e.lane \
+	return (candidate.id==e.id or candidate.actor not in [ID,"slimelet"]) and candidate.lane==e.lane \
 		and c.m.targetable(candidate) and c.pos(candidate).distance_squared_to(c.pos(e))<=RADIUS*RADIUS
 
 static func priority(a: Dictionary, z: Dictionary) -> bool:
@@ -27,7 +27,7 @@ static func priority(a: Dictionary, z: Dictionary) -> bool:
 	return a.distance>z.distance if a.distance!=z.distance else a.id<z.id
 
 static func step(c, b: Dictionary, e: Dictionary, heals: Array) -> void:
-	if e.target>=0 or c.Balance.frozen(e,b.tick) or e.control_until>b.tick \
+	if c.Balance.frozen(e,b.tick) or e.control_until>b.tick \
 			or e.get("quiet_until",0)>b.tick or e.push_at==b.tick:
 		c.interrupt_support(e)
 		return
@@ -90,9 +90,9 @@ static func feedback(c, h: Dictionary, landed: Dictionary, amount: int) -> void:
 
 static func text_for(what: String) -> String:
 	match what:
-		"skilled":return "第 41 关第 2 波：会对一名快倒下的同路来客急救，最多恢复 10 点生命，每只只试一次。其他关卡仍是两名受伤同伴各回 4 点。"
-		"wave":return "只会急救一个快倒下的同路来客，前摇 1 秒，最多回 10 点血。"
-		"counter":return "看到三叶连向受伤来客时，可打断药果，也可先击退它想救的目标。"
+		"skilled":return "第 41 关第 2 波：会对一名快倒下的同路来客急救，可救自己，最多回 10 点，每只只试一次。其他关卡为最多两个目标各回 4 点。"
+		"wave":return "只急救一个快倒下的目标，也能救自己，前摇 1 秒，最多回 10 点血。"
+		"counter":return "看到药果头上的「急救准备」就盯住它。若它要救的来客先被赶跑，这次急救也会落空。"
 		"cast":return "急救"
 		_:return "急救准备"
 

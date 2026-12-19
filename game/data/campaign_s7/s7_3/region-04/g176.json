@@ -1,10 +1,10 @@
 {
   "id": "G176",
-  "name": "176 · 木桥换车 · 守仓",
+  "name": "176 · 古木分汊",
   "map": "M03",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -16,7 +16,7 @@
   "chapter_name": "木桥换车",
   "map_template": "s7m11",
   "difficulty": "easy",
-  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "strategy_hint": "长颈铺北岸火线，蘑菇清浅水近仓的怪群，留心本关一次波中换闸。",
   "initial_food": 16,
   "team_cap": 9,
   "granary_hp": 10,
@@ -26,7 +26,8 @@
   "first_clear_unlocks": [],
   "enabled_terrain": [
     "fertile",
-    "highground"
+    "highground",
+    "wetland"
   ],
   "route_pool": [
     "G176_map"
@@ -39,17 +40,25 @@
         1
       ],
       [
+        3,
+        5
+      ],
+      [
+        2,
+        0
+      ],
+      [
         7,
-        6
+        4
       ]
     ],
     "fertile_plot": 1,
     "highground_pad": 0,
     "id": "G176_map",
-    "name": "木桥换车 · 守仓",
+    "name": "古木分汊",
     "pad_cells": [
       [
-        3,
+        2,
         2
       ],
       [
@@ -96,14 +105,46 @@
           [
             [
               0,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
               1
             ],
             [
-              10,
+              7,
               1
             ],
             [
-              10,
+              7,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
               3
             ],
             [
@@ -114,11 +155,111 @@
           [
             [
               0,
-              6
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
             ],
             [
               11,
-              6
+              4
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              11,
+              4
             ],
             [
               11,
@@ -132,7 +273,20 @@
         ]
       }
     ],
-    "wetland_cells": []
+    "wetland_cells": [
+      [
+        9,
+        4
+      ],
+      [
+        10,
+        4
+      ]
+    ],
+    "sluice_fork": [
+      4,
+      3
+    ]
   },
   "waves": [
     {
@@ -218,7 +372,7 @@
           "at_tick": 9
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "wind_hare",
           "lane": 0,
           "at_tick": 39
         },
@@ -239,7 +393,7 @@
           "at_tick": 87
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "frost_moth",
           "lane": 0,
           "at_tick": 117
         },
@@ -249,12 +403,12 @@
           "at_tick": 126
         }
       ],
-      "resolved_threat": 14.7
+      "resolved_threat": 14.6
     }
   ],
   "mechanics": {
     "version": 1,
-    "briefing": "用前排拖住来敌，留下第二道输出防线。",
+    "briefing": "北、南两门的怪会先汇到坝口。看闸牌提前布阵；过坝的怪不会被切回另一条路。",
     "rules": []
   },
   "economy": {
@@ -262,7 +416,7 @@
     "replay": 1165,
     "chapter_end": 0
   },
-  "note": "用前排拖住来敌，留下第二道输出防线。",
+  "note": "北、南两门的怪会先汇到坝口。看闸牌提前布阵；过坝的怪不会被切回另一条路。",
   "allow_gate_switch": false,
   "elite_offer": false,
   "seedling_objective": true,
@@ -270,7 +424,25 @@
   "threat_budget": [
     4.6,
     9.0,
-    14.7
+    14.6
   ],
-  "ranged_schedule_revision": "ranged_guard_pressure_v1"
+  "ranged_schedule_revision": "ranged_guard_pressure_v1",
+  "sluice_revision": 2,
+  "sluice_labels": [
+    "古根外弯",
+    "树下浅汊"
+  ],
+  "sluice_waves": [
+    {
+      "open": 0
+    },
+    {
+      "open": 1
+    },
+    {
+      "open": 0,
+      "switch_tick": 233,
+      "then": 1
+    }
+  ]
 }

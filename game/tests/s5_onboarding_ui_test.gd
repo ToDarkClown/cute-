@@ -4,6 +4,7 @@ const Rules = preload("res://scripts/garden_guard/s5_onboarding.gd")
 const Scene = preload("res://scenes/garden_guard/app.tscn")
 const Store = preload("res://scripts/garden_guard/s5_save_store.gd")
 const Model = preload("res://scripts/garden_guard/s5_model.gd")
+const Encounter = preload("res://scripts/garden_guard/s7_enemy_encounter_guide.gd")
 const PROFILE := "user://test_garden_guard_s5"
 
 class NoKeys extends "res://scripts/garden_guard/s5_boss_key.gd":
@@ -48,6 +49,10 @@ func boot() -> void:
 	app.typing_input = NoTyping.new()
 	root.add_child(app)
 	await frames(12)
+	# This suite isolates the older interaction-step walkthrough. The real
+	# first-spawn pauses and G003 hand-off are owned by the Phase3 joint probe.
+	for family in Encounter.COPY:Encounter.acknowledge(app.model.state.settings,family)
+	for family in Encounter.BOSS_COPY:Encounter.acknowledge(app.model.state.settings,"boss."+family)
 
 func prepare_old(kind: String) -> void:
 	var old := Model.new()

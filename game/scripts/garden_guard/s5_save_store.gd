@@ -137,10 +137,17 @@ func valid_serial(value: Variant) -> bool:
 		validation_defaults.settings.erase("typing_desk_theme")
 		validation_defaults.settings.erase("typing_tone")
 		validation_defaults.settings.erase("s5_tutorials")
+		validation_defaults.settings.erase("s5_enemy_encounters")
 	if not preload("res://scripts/garden_guard/s5_onboarding.gd").valid_list(s.settings.get("s5_tutorials",[])):
 		return reject("新手引导记录无效")
+	if not preload("res://scripts/garden_guard/s7_enemy_encounter_guide.gd").valid_list(s.settings.get("s5_enemy_encounters",[])):
+		return reject("来客初见记录无效")
+	if not preload("res://scripts/garden_guard/s7_mechanic_guide.gd").valid_list(s.settings.get("s5_mechanic_tutorials",[])):
+		return reject("关卡机制引导记录无效")
 	var model=validation_model;model.state=s;var defaults=validation_defaults
 	var p=s.profile;var c=s.camp
+	if not Model5.HarvestWater.valid(p, s.battle):return reject("浇水道具记录无效")
+	if not Model5.GrainPads.valid(s.battle):return reject("守位封禁记录无效")
 	for key in ["settled","point_events"]:
 		if not p.get(key) is Array:return reject("进度列表类型错误："+key)
 	if not c.get("harvested") is Array or not c.get("activity_done") is Array:return reject("生活记录无效")
@@ -429,6 +436,9 @@ func valid_serial(value: Variant) -> bool:
 		for gain in s.settings.arcade_volumes.values():
 			if not number(gain, 0.0, 1.0):
 				return reject("小游戏音量越界")
+	if not Model5.Sluice.valid_auto(s.battle):return reject("自动开闸记录或来客路线无效")
+	if not Model5.Sluice.valid(s.battle):return reject("双闸记录无效")
+	if not Model5.S5Combat.Outpost.valid(s.battle,p):return reject("前哨守田记录无效")
 	var old=Store4.new()
 	if not old.valid(project4(s)):return reject("继承状态："+old.error)
 	var b=s.battle
@@ -471,6 +481,7 @@ func valid_serial(value: Variant) -> bool:
 	if balance_v2:
 		var balance_issue=BalanceSave.validate(model,b)
 		if not balance_issue.is_empty():return reject(balance_issue)
+	if not Model5.CounterRaid.valid(b):return reject("萝卜队反攻记录无效")
 	if not b.get("balance_revision") in ["S5-1","S5-2"] or model.level().is_empty() or b.get("map")!=model.level().map or not b.get("phase") in ["prep","battle","reward","goal","victory","defeat"]:return reject("S5战斗版本无效")
 	if b.has("lane_rules") and b.lane_rules!=("authored_v2" if balance_v2 else "simultaneous_v1"):return reject("出怪规则版本无效")
 	if b.has("armor_revision") and not number(b.armor_revision,2 if balance_v2 else 1,2 if balance_v2 else 1,true):return reject("护甲规则版本无效")
@@ -544,6 +555,11 @@ func valid_serial(value: Variant) -> bool:
 		if g.has("paid"):
 			var base_cost: int = model.Balance.definition(model,g.actor).cost if balance_v2 else model.definition(g.actor).cost
 			var minimum: int = model.definition(g.actor).cost
+			# Old in-progress campaign snapshots can contain a purchase at either side
+			# of the price change. Keep its actual paid amount (and refund) intact.
+			if balance_v2 and g.actor == "mushroom" and model.campaign.positions.has(b.level) and base_cost < model.Balance.CAMPAIGN_MUSHROOM_COST:
+				minimum = mini(minimum,maxi(1,base_cost - (1 if b.get("form","") == "route_recruit" else 0)))
+				base_cost = model.Balance.CAMPAIGN_MUSHROOM_COST
 			if not number(g.paid,minimum,3 if g.actor=="bigmouth" else base_cost,true):return reject("守卫招募费用无效")
 		if not number(g.get("skill_in"),0,160 if balance_v2 else 120,true) or not g.get("seal_point") is Array or not g.seal_point.size() in [0,2]:return reject("技能状态无效")
 	for e in b.enemies:

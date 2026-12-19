@@ -4,7 +4,7 @@
   "map": "M03",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 3,
+  "content_revision": 4,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -445,5 +445,14 @@
     22.7,
     22.4
   ],
-  "ranged_schedule_revision": "ranged_guard_pressure_v1"
+  "ranged_schedule_revision": "ranged_guard_pressure_v1",
+  "frontline_outpost": {
+    "block": 2,
+    "bonus": 210,
+    "hp": 141,
+    "lane": 1,
+    "period_ticks": 26,
+    "position_ratio": 0.18,
+    "power": 8
+  }
 }

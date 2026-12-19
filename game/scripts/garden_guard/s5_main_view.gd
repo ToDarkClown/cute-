@@ -80,12 +80,17 @@ class Board extends Control:
 	var owner_view: Control
 	func _get_tooltip(point: Vector2) -> String:
 		if not owner_view.app.aim_tool.is_empty(): return ""
+		if owner_view.sealed_pad_at(point) >= 0:
+			return "封禁守位 · 备战时双击，花 %d 筹备粮解锁" % owner_view.app.model.GrainPads.COST
 		if owner_view.facility_target_at(point)>=0:return "路线设施"
 		return owner_view.status_tooltip(point)
 	func _can_drop_data(_point: Vector2, data: Variant) -> bool:
 		# Let drop_actor validate the placement and explain a rejected drop.
 		return data is Dictionary and data.has("actor") and owner_view.selected==data.actor and owner_view.selected_guard_id<0 and not owner_view.app.modal_open
-	func _drop_data(p: Vector2, data: Variant) -> void:owner_view.drop_actor(data.actor,owner_view.nearest_pad(p))
+	func _drop_data(p: Vector2, data: Variant) -> void:
+		# Dropping a recruit never spends grain to unseal a pad.
+		var sealed: int = owner_view.sealed_pad_at(p)
+		owner_view.drop_actor(data.actor,sealed if sealed >= 0 else owner_view.nearest_pad(p))
 class LevelProgress extends Control:
 	const Kit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
 	var ratio := 0.0
@@ -133,6 +138,8 @@ class Backdrop extends Control:
 
 var app: Node
 var nodes={}
+const RaidOverlay=preload("res://scripts/garden_guard/s7_counterraid_overlay.gd")
+var raid_overlay: Control
 var board: Control
 var actor_layer: Node2D
 var road_arrow_layer: Node2D
@@ -179,6 +186,8 @@ var hint: Label
 var recruit_form := ""
 var command_note: Control
 var start: Button
+var sluice_buttons: Array[Button] = []
+var sluice_status: Label
 var restart_button: Button
 var speed_button: Button
 var food_label: Label
@@ -218,6 +227,12 @@ var facility_hover_strength := 0.0
 var hovered_pad := -1
 var pad_highlight_slot := -1
 var pad_hover_strength := 0.0
+var seal_click_pad := -1
+var seal_click_mission := ""
+var seal_click_wave := -1
+var seal_open_pad := -1
+var seal_open_mission := ""
+var seal_deploy_after := 0
 var entry_battle: Dictionary={}
 var entry_wave := -1
 var entry_spawn_windows: Dictionary={}
@@ -241,6 +256,13 @@ var shown_route_large := false
 const ChestnutFX=preload("res://scripts/garden_guard/s7_chestnut_fx.gd")
 var chestnut_cues: Node2D
 var chestnut_spawns: Array[Dictionary]=[]
+var boss_arrivals: Array[Dictionary]=[]
+var boss_arrival_plate: StyleBoxFlat
+var boss_arrival_time: StyleBoxFlat
+const SluiceThreat=preload("res://scripts/garden_guard/s7_sluice_threat_preview.gd")
+var sluice_threat_rows:Array=[]
+var sluice_threat_stamp:=""
+var sluice_threat:Dictionary={}
 var throw_spawns: Array[Dictionary]=[]
 var goal_health: Dictionary={}
 var health_battle: Dictionary={}
@@ -304,6 +326,8 @@ func setup(controller: Node) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if not app.small_mode():rebuild()
 func rebuild() -> void:
+	sluice_buttons.clear()
+	sluice_status=null
 	scenery_feedback.clear()
 	for child in get_children():remove_child(child);child.queue_free()
 	battle_tweens.clear()
@@ -396,6 +420,7 @@ func rebuild() -> void:
 	build_global_navigation()
 	build_battlefield()
 	controls=Control.new();controls.mouse_filter=Control.MOUSE_FILTER_IGNORE;add_child(controls)
+	if app.model.state.battle.has("sluice_lane") or app.model.state.battle.has("sluice_auto"):controls.draw.connect(draw_sluice_plaque)
 	build_sidebar()
 	build_battle_controls()
 	recruit_preview=Control.new()
@@ -819,6 +844,10 @@ func build_battlefield() -> void:
 	crowd_badge.z_index = 1
 	board.add_child(crowd_badge)
 	crowd_badge_revision = -1
+	if app.model.state.battle.has("outpost"):
+		var outpost_view:=preload("res://scripts/garden_guard/s7_frontline_outpost_view.gd").new()
+		actor_layer.add_child(outpost_view)
+		outpost_view.setup(app)
 	escort_cart = null
 	if app.model.state.battle.get("goal", {}).get("kind", "") == "escort":
 		escort_cart = EscortCart.new()
@@ -836,6 +865,7 @@ func build_battlefield() -> void:
 	battle_fx=BattleFX.new()
 	battle_fx.z_index=2
 	board.add_child(battle_fx)
+	battle_fx.setup_spore_floor(actor_layer)
 	cast_origins=CastOrigins.new()
 	cast_origins.font=app.ui_theme.default_font
 	cast_origins.actor_nodes=nodes
@@ -1417,6 +1447,10 @@ func guard_at(point: Vector2) -> Dictionary:
 
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():return
+	if seal_click_pad >= 0 and event is InputEventMouseButton and event.pressed:
+		var seal_point: Vector2 = board.get_global_transform_with_canvas().affine_inverse() * event.position
+		if app.modal_open or not Rect2(Vector2.ZERO,board.size).has_point(seal_point):
+			seal_click_pad = -1
 	if event is InputEventMouse:
 		recruit_pointer=get_global_transform_with_canvas().affine_inverse()*event.position
 		update_recruit_preview()
@@ -1441,9 +1475,56 @@ func _input(event: InputEvent) -> void:
 func nearest_pad(p: Vector2) -> int:
 	var result=-1;var distance=34.0
 	for i in range(app.model.map_data().pads.size()):
+		if app.model.GrainPads.blocked(app.model.state.battle, i):continue
 		var d=p.distance_to(app.model.pad_position(i))
 		if d<distance:distance=d;result=i
 	return result
+func sealed_pad_at(p: Vector2) -> int:
+	var m = app.model
+	var best := 29.0 * 29.0
+	var result := -1
+	for pad in m.GrainPads.sealed(m.state.battle):
+		var d: float = p.distance_squared_to(m.pad_position(pad))
+		if d < best:
+			best = d
+			result = pad
+	return result
+
+func click_grain_pad(pad: int, double_click: bool) -> void:
+	var m = app.model
+	var b: Dictionary = m.state.battle
+	var same: bool = seal_click_pad == pad and seal_click_mission == b.id and seal_click_wave == b.wave
+	seal_click_pad = pad
+	seal_click_mission = b.id
+	seal_click_wave = b.wave
+	if app.save_failure or app.store.blocked:
+		seal_click_pad = -1
+		app.notify("请先处理存档问题")
+		return
+	if b.phase != "prep":
+		seal_click_pad = -1
+		app.notify("备战时才能解锁守位")
+		return
+	# Match the OS double-click event AND its first press, not two arbitrary
+	# clicks or a second press landing on a neighboring sealed pad.
+	if not (double_click and same):
+		app.notify_battle_failure("双击花 %d 筹备粮解锁守位" % m.GrainPads.COST, true)
+		return
+	seal_click_pad = -1
+	var problem: String = m.GrainPads.buy(m, pad)
+	if problem.is_empty():
+		seal_open_pad = pad
+		seal_open_mission = b.id
+		# Absorb an accidental third press without undoing the player's recruit
+		# selection. A later intentional press uses the usual placement path.
+		seal_deploy_after = Time.get_ticks_msec() + 240
+		var instruction := board.get_node_or_null("BattleFailureFloat") as Control
+		if instruction != null and instruction.get_node("Value").text.begins_with("双击花"):
+			board.remove_child(instruction)
+			instruction.queue_free()
+		app.commit("守位已开放")
+	else:app.notify_battle_failure(problem, true)
+
 func facility_visual_position(slot: int) -> Vector2:
 	var logical: Vector2 = app.model.facility_position(slot)
 	if route_surface != null and app.model.is_s5():
@@ -1469,7 +1550,8 @@ func facility_target_at(point: Vector2) -> int:
 func pad_target_at(point: Vector2) -> int:
 	if app.modal_open or not app.aim_tool.is_empty() or selected_guard_id >= 0:return -1
 	if not Rect2(Vector2.ZERO, board.size).has_point(point):return -1
-	return nearest_pad(point)
+	var sealed := sealed_pad_at(point)
+	return sealed if sealed >= 0 else nearest_pad(point)
 
 func set_pad_hover(slot: int) -> void:
 	if hovered_pad == slot:return
@@ -1543,6 +1625,7 @@ func board_input(event: InputEvent) -> void:
 	if app.modal_open:return
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index==MOUSE_BUTTON_RIGHT:
+			seal_click_pad = -1
 			if not app.aim_tool.is_empty():
 				app.cancel_aim()
 				board.accept_event()
@@ -1558,13 +1641,24 @@ func board_input(event: InputEvent) -> void:
 		if event.button_index!=MOUSE_BUTTON_LEFT:return
 		var p=event.position;var m=app.model
 		if not app.aim_tool.is_empty():
+			seal_click_pad = -1
 			skill_pointer=p
 			app.aim_consumed_left=true
 			board.accept_event()
 			app.aim_click(p)
 			update_skill_reticle()
 			return
+		var sealed_pad := sealed_pad_at(p)
+		if sealed_pad >= 0:
+			click_grain_pad(sealed_pad, event.double_click)
+			board.accept_event()
+			return
+		seal_click_pad = -1
 		var pad := nearest_pad(p)
+		if pad >= 0 and pad == seal_open_pad and m.state.battle.id == seal_open_mission and Time.get_ticks_msec() < seal_deploy_after:
+			board.accept_event()
+			return
+		seal_open_pad = -1
 		if pad >= 0 and not selected.is_empty() and selected_guard_id < 0:
 			drop_actor(selected, pad)
 			return
@@ -2143,6 +2237,11 @@ func farm_plot_styles(card_id: String, tint: Color) -> Dictionary:
 
 func refresh_farm(battle: Dictionary) -> void:
 	var model = app.model
+	var sealed: Array = model.GrainPads.sealed(battle)
+	if ground_markers != null and ground_markers.get_meta("grain_sealed_pads", []) != sealed:
+		ground_markers.set_meta("grain_sealed_pads", sealed.duplicate())
+		ground_markers.queue_redraw()
+		queue_redraw()
 	var goal: Dictionary = battle.get("goal", {})
 	var orders: Dictionary = battle.get("mechanics", {}).get("orders", {})
 	var order_pending: bool = not orders.is_empty() and not model.orders_complete()
@@ -2205,9 +2304,23 @@ func refresh_farm(battle: Dictionary) -> void:
 			action = "还 %d 波" % (model.crop(crop_id).main_waves - battle.plots[index])
 		plot.get_node("PlotAction").text = action
 		plot.get_node("SeedHint").visible = empty and can_plant
-		plot.disabled = not ((empty and can_plant) or (not empty and (can_harvest or not ripe and battle.phase == "battle")))
+		var growing_field: bool = not empty and not ripe and model.is_s5() and model.campaign.entries.has(battle.level)
+		plot.disabled = not (can_plant or (ripe and can_harvest) or (growing_field and battle.phase == "battle"))
+		if growing_field and can_plant:
+			var count: int = model.HarvestWater.stock(profile)
+			plot.get_node("SeedHint").visible = true
+			plot.get_node("SeedHint").text = "浇水 ×%d" % count if count > 0 else "点击查看"
+		elif growing_field and battle.phase == "battle":
+			plot.get_node("SeedHint").visible = true
+			plot.get_node("SeedHint").text = "备战可浇水"
+		else:
+			plot.get_node("SeedHint").text = "右键换种"
 		plot.accessibility_name = title + "，" + action
 		plot.tooltip_text = "左键播种%s，右键换种" % model.crop_name(crop_id) if empty and can_plant else title + " · " + action
+		if growing_field and not can_plant:
+			plot.tooltip_text += " · " + model.HarvestWater.PREP_ONLY
+		elif growing_field:
+			plot.tooltip_text += " · 点击使用 1 份浇水壶，推进一波生长" if model.HarvestWater.stock(profile) > 0 else " · 自然生长无需道具"
 		if model.half_leafy_bonus(crop_id):
 			plot.tooltip_text += "\n「实穗」与「多装一点」各计半粮，凑满 1 粮时发放。"
 			if battle.get("leafy_bonus_remainder", 0) == 1:
@@ -2219,11 +2332,23 @@ func refresh_farm(battle: Dictionary) -> void:
 			shipment.accessibility_name = "交货 · " + title
 
 func plot_action(index: int) -> void:
+	# A wave may already be logically in prep beneath the outro or another modal.
+	if app.modal_open or app.wave_outro_active() or is_instance_valid(app.battle_result_effect):return
 	if selected_guard_id>=0:cancel_drag()
 	var m=app.model
 	var was_goal: bool = m.state.battle.phase == "goal"
 	if m.state.battle.plots[index] >= 0 and not m.mature(index):
-		app.notify_battle_failure(m.crop_maturity_error(index))
+		if not m.is_s5() or not m.campaign.entries.has(m.state.battle.level):
+			app.notify_battle_failure(m.crop_maturity_error(index))
+			return
+		var reason: String = m.HarvestWater.use(m, index)
+		if not reason.is_empty():
+			app.notify_battle_failure(reason, true)
+			return
+		app.audio.sound("water")
+		refresh_farm(m.state.battle)
+		preload("res://scripts/garden_guard/s7_water_drops.gd").new().show_on(plot_buttons[index], m.state.settings.reduced_motion)
+		app.notify("浇好啦，已经成熟，可以收获" if m.mature(index) else "浇好啦，提前一波 · " + m.crop_maturity_error(index))
 		return
 	if m.state.battle.plots[index]==-1:
 		var planted: String = m.farm(index,false,m.state.battle.plot_crops[index])
@@ -2275,9 +2400,26 @@ func defeat_focus() -> Vector2:
 			return basket_focus(lane)
 	return board.position + _granary_entry() + Vector2(36, -24)
 
+func on_sluice_selected(lane: int) -> void:
+	if app.modal_open or app.model.state.battle.phase != "prep":return
+	if app.model.Sluice.choose(app.model, lane):
+		entry_wave = -1
+		ground_markers.queue_redraw()
+		update_entry_light(0.0)
+		road_arrow_layer.queue_redraw()
+		refresh()
+	else:app.notify_battle_failure(app.model.last_error)
+
 func refresh() -> void:
 	if app==null or hud==null:return
 	var m=app.model;var b=m.state.battle
+	m.Sluice.refresh(self, b)
+	if b.has("sluice_auto"):
+		if not is_instance_valid(sluice_status):sluice_status=m.Sluice.make_auto_label(self)
+		sluice_status.get_parent().show()
+		m.Sluice.label_auto(sluice_status,b)
+	elif is_instance_valid(sluice_status):sluice_status.get_parent().hide()
+
 	refresh_route_upgrades(b)
 	sync_goal_health()
 	if selected_guard_id>=0 and not b.guardians.any(func(g):return g.id==selected_guard_id and g.pad==selected_pad):
@@ -2315,6 +2457,11 @@ func refresh() -> void:
 	if speed_note!=null:speed_note.text=str(app.speed)+"×"
 	refresh_start(b)
 	refresh_farm(b)
+	if b.has("counterraid_choice"):
+		if not is_instance_valid(raid_overlay) or raid_overlay.get_parent()!=board:
+			raid_overlay=RaidOverlay.new();board.add_child(raid_overlay);raid_overlay.setup(self)
+		raid_overlay.sync(b)
+	elif is_instance_valid(raid_overlay):raid_overlay.hide()
 	refresh_skills(b)
 	refresh_recruit_cards(b)
 	refresh_phase_tag(b)
@@ -2332,6 +2479,8 @@ func refresh() -> void:
 		if b.phase == "prep":
 			if b.goal.kind == "dual" and not queue.is_empty():
 				hint.text = MechanismUI.basket_forecast(m, b, queue)
+			elif b.level == m.GrainPads.LEGACY_LEVEL and b.wave == 0 and not m.GrainPads.sealed(b).is_empty() 					and b.get("campaign_snapshot", {}).get("level", {}).has(m.GrainPads.FIELD):
+				hint.text = "叶芽木签 · 双击花 %d 粮开守位\n蓝色草垫可以直接布阵" % m.GrainPads.COST
 			elif learning_bell(b):
 				hint.text = MechanismUI.bell_hint(m, b, false) + "\n点守卫，再点草垫就能换位"
 		elif b.phase == "battle" and b.get("mechanics", {}).has("boss"):
@@ -2363,6 +2512,9 @@ func refresh_start(battle: Dictionary) -> void:
 	start.text={"prep":"开始守护","battle":"继续守护" if app.paused else "暂停","reward":"待领奖 · 选卡","victory":"下一关 / 结算","defeat":"查看失败复盘","goal":"收获成熟作物"}.get(battle.phase,"继续")
 	var key: String = "%s:%s" % [battle.phase, str(app.paused and battle.phase == "battle")]
 	start.tooltip_text={"prep":"开始本波守护 · 空格","battle":"恢复守护 · 空格" if app.paused else "暂停守护 · 空格","reward":"选择一张改良卡继续","victory":"继续下一关或结算","defeat":"查看失败原因与本局详情，选择如何重打","goal":"收获成熟作物推进目标"}.get(battle.phase,"继续守护")
+	if app.model.CounterRaid.awaiting(battle):
+		start.text="反攻途中" if battle.has("counterraid_order") else "先派萝卜队"
+		start.tooltip_text="队伍抵达窝点后就能开战" if battle.has("counterraid_order") else "在战场上方选择一座窝点"
 	if battle.phase == "goal" and battle.get("mechanics", {}).has("orders"):
 		start.text = "交付剩余订单"
 		start.tooltip_text = "在右侧菜地点击已成熟作物的「交货」"
@@ -2775,7 +2927,8 @@ func refresh_recruit_cards(battle: Dictionary) -> void:
 		var definition: Dictionary = m.definition(actor)
 		var cost: int = definition.get("cost", 0)
 		var locked_now: bool = not m.can_recruit(actor) or definition.is_empty()
-		if changed or btn.disabled != locked_now or not btn.has_meta("visual_state"):
+		if changed or btn.disabled != locked_now or not btn.has_meta("visual_state") or btn.get_meta("recruit_price", -1) != cost:
+			btn.set_meta("recruit_price", cost)
 			btn.disabled = locked_now
 			_sync_guard_card(btn, definition, permissions)
 		var state := "ready"
@@ -2982,6 +3135,7 @@ func sync_actors() -> void:
 		if is_instance_valid(rig):
 			rig.presentation_paused = not awake
 		view.visible=e.hp>0
+		if not guardian and m.is_s5():cast_origins.sync_role(e,int(b.tick),b.has("sluice_auto") and e.get("slow",0.0)>0.0 and e.get("burrow_state","")!="underground")
 		var max_hp: float
 		if guardian:
 			view.position = m.pad_position(e.pad)
@@ -3047,6 +3201,7 @@ func sync_actors() -> void:
 				continue
 		view.queue_free()
 		nodes.erase(id)
+		cast_origins.roles.erase(id);cast_origins.queue_redraw()
 
 	if is_instance_valid(crowd_badge) and crowd_badge_revision != crowd_layout.revision:
 		crowd_badge_revision = crowd_layout.revision
@@ -3165,7 +3320,13 @@ func present_combat_polish(event: Dictionary) -> void:
 	var target = nodes.get(event.get("to", -1))
 	var reduced: bool = app.model.state.settings.reduced_motion
 	match event.kind:
+		"mushroom_attack":
+			if event.has("splash_tick"):
+				var ground := Vector2(event.position[0],event.position[1])
+				battle_fx.launch_spore(source.position+Vector2(0,-27), ground,
+					source.guard_animation.profile.windup+.04, event.splash_radius, event.from, event.splash_tick)
 		"s5_guard_action":
+			if source.actor=="mushroom" and app.model.is_balance_v2():return
 			var shot: String = BattleFX.SHOT_STYLES.get(source.actor, "")
 			if shot.is_empty() or target == null:
 				return
@@ -3173,6 +3334,9 @@ func present_combat_polish(event: Dictionary) -> void:
 			battle_fx.launch(shot, source.position + Vector2(0, -27),
 				target.position + Vector2(0, -21), travel)
 		"hit":
+			if event.has("splash_tick"):
+				if event.splash_landed:battle_fx.confirm_spore(event.from,event.splash_tick)
+				return
 			if target == null:
 				return
 			var style: String = GUARD_IMPACT.get(source.actor, "")
@@ -3311,6 +3475,8 @@ func battle_tween(node: CanvasItem) -> Tween:
 func clear_battle_transients() -> void:
 	effects.clear()
 	battle_fx.bursts.clear()
+	battle_fx.redraw_spore_ground()
+	battle_fx.shots = battle_fx.shots.filter(func(s):return not s.has("splash_tick"))
 	if is_instance_valid(cast_origins):cast_origins.reset()
 	if is_instance_valid(active_skill_fx): active_skill_fx.clear()
 	skill_shake.clear()
@@ -3656,7 +3822,7 @@ func _process(dt: float) -> void:
 	sync_mist(awake)
 	if awake:
 		battle_fx.advance(dt * app.speed)
-		if is_instance_valid(cast_origins) and not cast_origins.cues.is_empty():
+		if is_instance_valid(cast_origins) and (not cast_origins.cues.is_empty() or not cast_origins.roles.is_empty()):
 			var battle_now: Dictionary=app.model.state.battle
 			var keep_clear: Array[Rect2]=[]
 			if battle_now.get("goal",{}).get("kind")=="dual":
@@ -3686,9 +3852,10 @@ func _process(dt: float) -> void:
 			escort_road_mark_stamp = stamp
 			escort_road_mark_layer.queue_redraw()
 	update_entry_light(dt)
+	if is_instance_valid(sluice_status) and app.model.state.battle.has("sluice_auto"):app.model.Sluice.label_auto(sluice_status,app.model.state.battle)
 	road_arrow_layer.visible=app.model.is_s5()
 	if road_arrow_layer.visible:road_arrow_layer.queue_redraw()
-	entry_cues.visible=app.model.is_s5() and not throw_spawns.is_empty()
+	entry_cues.visible=app.model.is_s5() and (not throw_spawns.is_empty() or (not sluice_threat_rows.is_empty() and not chestnut_spawns.is_empty()))
 	if entry_cues.visible:entry_cues.queue_redraw()
 	chestnut_cues.visible=app.model.is_s5() and not chestnut_spawns.is_empty()
 	if chestnut_cues.visible:chestnut_cues.queue_redraw()
@@ -3757,6 +3924,7 @@ func update_entry_light(delta: float) -> void:
 		throw_preview.hide()
 		throw_spawns.clear()
 		chestnut_spawns.clear()
+		boss_arrivals.clear()
 		return
 	var battle: Dictionary=m.state.battle
 	if battle.phase!="prep" and battle.phase!="battle":
@@ -3764,6 +3932,7 @@ func update_entry_light(delta: float) -> void:
 		entry_lanes=PackedInt32Array()
 		throw_spawns.clear()
 		chestnut_spawns.clear()
+		boss_arrivals.clear()
 		entry_wave=-1
 		return
 	var was_showing := not entry_lanes.is_empty()
@@ -3773,8 +3942,17 @@ func update_entry_light(delta: float) -> void:
 		entry_spawn_windows.clear()
 		throw_spawns.clear()
 		chestnut_spawns.clear()
+		boss_arrivals.clear()
 		throw_preview.set_pressed_no_signal(false)
+		sluice_threat_stamp=""
+		if throw_preview.has_meta("sluice_key"):throw_preview.remove_meta("sluice_key")
 		var queue: Array=m.wave_queue()
+		var gate_forecast:bool=m.Sluice.automatic(battle)
+		sluice_threat_rows=queue if gate_forecast else []
+		# The left inlet markers start at y=38. Keep the gate forecast away from
+		# those markers, the center gate-status tag and the upper-right phase tag.
+		var escort:bool=battle.get("goal",{}).get("kind","")=="escort"
+		throw_preview.position=Vector2(628,32) if gate_forecast else Vector2(398 if escort else 56,10)
 		var enemy_paths: Array = []
 		var enemies := {}
 		for index in range(queue.size()):
@@ -3783,6 +3961,7 @@ func update_entry_light(delta: float) -> void:
 			window.y=index
 			entry_spawn_windows[lane]=window
 			var spawn: Dictionary=queue[index]
+			if spawn.get("boss",false):boss_arrivals.append({"index":index,"tick":int(spawn.at_tick),"lane":lane})
 			if spawn.has("throw_damage"):throw_spawns.append(spawn)
 			if spawn.enemy==m.Balance.CHESTNUT:chestnut_spawns.append(spawn)
 			enemies[spawn.enemy] = true
@@ -3799,10 +3978,25 @@ func update_entry_light(delta: float) -> void:
 		var times: Array[String]=[]
 		for spawn in throw_spawns:times.append("%s %.2f 秒" % [throw_lane_name(spawn.lane),spawn.at_tick*.05])
 		throw_preview.tooltip_text="%s\n显示或隐藏远投来客能瞄准的守位" % "、".join(times)
-	throw_preview.visible=battle.phase=="prep" and not throw_spawns.is_empty()
-	if throw_preview.visible:
-		var prefix:=throw_lane_name(throw_spawns[0].lane) if throw_spawns.all(func(s):return s.lane==throw_spawns[0].lane) else ""
-		throw_preview.text="%s远投 ×%d · %d 物理" % [prefix,throw_spawns.size(),throw_spawns[0].throw_damage]
+	if sluice_threat_rows.is_empty():
+		throw_preview.visible=battle.phase=="prep" and not throw_spawns.is_empty()
+		if throw_preview.visible:
+			var prefix:=throw_lane_name(throw_spawns[0].lane) if throw_spawns.all(func(s):return s.lane==throw_spawns[0].lane) else ""
+			throw_preview.text="%s远投 ×%d · %d 物理" % [prefix,throw_spawns.size(),throw_spawns[0].throw_damage]
+	else:
+		throw_preview.visible=not throw_spawns.is_empty() or not chestnut_spawns.is_empty()
+		if throw_preview.visible:
+			var next:int=m.Sluice.next_destination(battle)
+			var stamp:=Vector3i(entry_wave,next,int(throw_preview.button_pressed))
+			if not throw_preview.has_meta("sluice_key") or throw_preview.get_meta("sluice_key")!=stamp:
+				throw_preview.set_meta("sluice_key",stamp)
+				throw_preview.text="远投预览 ×%d"%(throw_spawns.size()+chestnut_spawns.size())
+				if throw_preview.button_pressed:throw_preview.text="实线当前 · 虚线换闸后" if next>=0 else "实线 · 当前威胁守位"
+				var roster:PackedStringArray=[]
+				for s in throw_spawns:roster.append("%s %.2f秒 · %d物理"%[throw_lane_name(s.lane),s.at_tick*.05,s.throw_damage])
+				for s in chestnut_spawns:roster.append("%s %.2f秒 · 烤栗鼠"%[throw_lane_name(s.lane),s.at_tick*.05])
+				throw_preview.tooltip_text="、".join(roster)+"\n"+m.Sluice.route_description(battle)+"\n暖色实线提示当前可能受击的守位。"
+				if next>=0:throw_preview.tooltip_text+="蓝色虚线提示换闸后的威胁。"
 	entry_lanes=PackedInt32Array()
 	for lane in entry_spawn_windows:
 		var window: Vector2i=entry_spawn_windows[lane]
@@ -3821,6 +4015,15 @@ func draw_ground_arrows() -> void:
 		var ram := MechanismUI.lived_boss(battle)
 		if FrostRam.matches(battle,ram):
 			FrostRam.paint_path(road_arrow_layer,m,battle,ram)
+	if battle.has("sluice_auto"):
+		var water_time: float = 0.0 if m.state.settings.reduced_motion else ambient_clock
+		m.Sluice.paint_auto_water(road_arrow_layer,m,battle,water_time)
+		var warning: bool=m.Sluice.upcoming(battle)
+		var visual_t: float=m.Sluice.dam_motion_age(battle, m.state.settings.reduced_motion)
+		m.Sluice.paint_auto_dam(road_arrow_layer,battle,warning,visual_t)
+		m.Sluice.paint_auto_cues(road_arrow_layer,m,app.ui_theme.default_font,0.0 if m.state.settings.reduced_motion else entry_light_time/ENTRY_CUE_PERIOD)
+		return
+	if battle.has("sluice_lane"):m.Sluice.paint_gate(road_arrow_layer, battle, 0.0 if m.state.settings.reduced_motion else ambient_clock)
 	var progress := 0.0 if m.state.settings.reduced_motion else entry_light_time/ENTRY_CUE_PERIOD
 	var drawn_points: Array[Vector2]=[]
 	for lane in entry_lanes:
@@ -3843,9 +4046,43 @@ func draw_chestnut_cues() -> void:
 	ChestnutFX.paint(chestnut_cues,app.model,chestnut_spawns,app.ui_theme.default_font,app.model.state.settings.reduced_motion,cast_origins.cues if is_instance_valid(cast_origins) else {})
 
 func draw_entry_cues() -> void:
-	if not throw_spawns.is_empty():draw_throw_cues()
+	if not throw_spawns.is_empty() or (not sluice_threat_rows.is_empty() and not chestnut_spawns.is_empty()):draw_throw_cues()
+
+func draw_boss_arrival(b: Dictionary,font: Font) -> void:
+	var arrival:=boss_entry_countdown(b,boss_arrivals)
+	if arrival.is_empty():return
+	if not boss_arrival_plate:
+		boss_arrival_plate=StyleBoxFlat.new()
+		boss_arrival_plate.bg_color=Color("654437");boss_arrival_plate.border_color=Color("e7c28b")
+		boss_arrival_plate.set_border_width_all(1);boss_arrival_plate.set_corner_radius_all(7)
+		boss_arrival_plate.shadow_color=Color("492b2650");boss_arrival_plate.shadow_size=2
+		boss_arrival_time=StyleBoxFlat.new();boss_arrival_time.bg_color=Color("ffebbf");boss_arrival_time.set_corner_radius_all(5)
+	var entry: Vector2=app.model.enemy_position({"lane":arrival.lane,"distance":0})
+	# Keep the notice near the actual lane but above silhouettes (HP, bodies,
+	# entrance arrows). No extra line, floating text or overlay at spawn.
+	var point:=Vector2(clampf(entry.x+7.,14.,801.),clampf(entry.y-105.,50.,455.)).round()
+	var rect:=Rect2(point,Vector2(130,26))
+	mechanism_cues.draw_style_box(boss_arrival_plate,rect)
+	var crown:=point+Vector2(13,13)
+	mechanism_cues.draw_colored_polygon(PackedVector2Array([crown+Vector2(-6,-4),crown+Vector2(-2,-1),crown+Vector2(0,-6),crown+Vector2(3,-1),crown+Vector2(6,-4),crown+Vector2(4,4),crown+Vector2(-4,4)]),Color("f4ca80"))
+	mechanism_cues.draw_line(crown+Vector2(-4,6),crown+Vector2(4,6),Color("ffdb9e"),1.2,true)
+	var baseline:=roundf(rect.get_center().y+(font.get_ascent(14)-font.get_descent(14))*.5)
+	mechanism_cues.draw_string(font,Vector2(point.x+25,baseline),"首领将至",HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("fff3de"))
+	var clock_rect:=Rect2(point+Vector2(88,3),Vector2(38,20))
+	mechanism_cues.draw_style_box(boss_arrival_time,clock_rect)
+	mechanism_cues.draw_string(font,Vector2(clock_rect.position.x,baseline),"%d秒" % arrival.seconds,HORIZONTAL_ALIGNMENT_CENTER,38,14,Color("70422f"))
+
+static func boss_entry_countdown(b: Dictionary,rows: Array) -> Dictionary:
+	if b.get("phase","")!="battle":return {}
+	for row in rows:
+		if int(row.index)<int(b.get("spawn_cursor",0)):continue
+		var remaining:=int(row.tick)-int(b.tick)
+		if remaining>0 and remaining<=100:
+			return {"lane":int(row.lane),"seconds":ceili(remaining*.05)}
+	return {}
 
 func throw_lane_name(lane: int) -> String:
+	if app.model.state.battle.has("sluice_auto"):return ["北门","南门"][lane%2]
 	return ["上路","下路"][lane] if app.model.map_data().paths.size()==2 else "第%d路" % (lane+1)
 
 
@@ -3855,8 +4092,21 @@ func draw_throw_cues() -> void:
 	var m=app.model
 	var b: Dictionary=m.state.battle
 	var tint:=Color("a04a33")
-	var font: Font=app.ui_theme.default_font
-	if b.phase=="prep" and throw_preview.button_pressed:
+	if not sluice_threat_rows.is_empty() and throw_preview.button_pressed:
+		var stamp:="%s:%d:%s:%d"%[b.id,b.wave,b.phase,b.tick]
+		if sluice_threat_stamp!=stamp:
+			sluice_threat_stamp=stamp
+			sluice_threat=SluiceThreat.build(b,sluice_threat_rows,m.map_data().pads)
+		for row in sluice_threat.now:entry_cues.draw_polyline(row.points,Color(tint,.48),5,true)
+		var next_tint:=Color("436f88")
+		for row in sluice_threat.next:
+			for i in range(1,row.points.size()):
+				entry_cues.draw_dashed_line(row.points[i-1],row.points[i],Color(next_tint,.74),3,7,true)
+		for slot in sluice_threat.now_pads:
+			entry_cues.draw_arc(m.pad_position(slot),24,0,TAU,36,Color(tint,.85),2,true)
+		for slot in sluice_threat.next_pads:
+			for j in 8:entry_cues.draw_arc(m.pad_position(slot),28,j*TAU/8,(j+.62)*TAU/8,5,next_tint,2,true)
+	elif b.phase=="prep" and throw_preview.button_pressed:
 		var previewed_lanes: Array[int]=[]
 		var previewed_pads: Array[Vector2]=[]
 		for spawn in throw_spawns:
@@ -3880,32 +4130,15 @@ func draw_throw_cues() -> void:
 						previewed_pads.append(point)
 						break
 	if b.phase!="battle":return
-	var warned_lanes: Array[int]=[]
-	for spawn in throw_spawns:
-		var remaining: int=spawn.at_tick-b.tick
-		if remaining<0 or remaining>160 or spawn.lane in warned_lanes:continue
-		warned_lanes.append(spawn.lane)
-		var entry: Vector2=m.enemy_position({"lane":spawn.lane,"distance":0})
-		var position:=entry+Vector2(-35,-27)
-		var caption:="远投 %.1f秒 · %d" % [remaining*.05,spawn.throw_damage]
-		entry_cues.draw_string_outline(font,position,caption,HORIZONTAL_ALIGNMENT_LEFT,-1,15,4,Color("fff3db"))
-		entry_cues.draw_string(font,position,caption,HORIZONTAL_ALIGNMENT_LEFT,-1,15,tint)
 	for enemy in b.enemies:
 		if not enemy.has("throw_damage") or enemy.hp<=0:continue
 		if is_instance_valid(cast_origins) and cast_origins.cues.has(enemy.id):continue
 		var origin: Vector2=m.enemy_position(enemy)
-		var marker:=origin+Vector2(-15,-88 if enemy.actor==m.Balance.SHELL_THROWER else -34)
-		entry_cues.draw_string_outline(font,marker,"远程",HORIZONTAL_ALIGNMENT_LEFT,-1,15,4,Color("fff3db"))
-		entry_cues.draw_string(font,marker,"远程",HORIZONTAL_ALIGNMENT_LEFT,-1,15,tint)
 		if enemy.throw_at<0:continue
 		for guard in b.guardians:
 			if guard.id!=enemy.throw_target or guard.hp<=0:continue
 			var point: Vector2=m.pad_position(guard.pad)
-			var seconds: float=maxi(0,enemy.throw_at-b.tick)*.05
 			entry_cues.draw_dashed_line(origin,point,Color(tint,.7),2,6)
-			var caption:="远投 %.1f秒" % seconds
-			entry_cues.draw_string_outline(font,point+Vector2(-32,-42),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,15,4,Color("fff3db"))
-			entry_cues.draw_string(font,point+Vector2(-32,-42),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,15,tint)
 			break
 	for seed in b.get("seed_projectiles",[]):
 		for guard in b.guardians:
@@ -3956,6 +4189,8 @@ func sync_scene() -> void:
 	sample_route=b.route
 	sample_map=b.map
 	road_samples.clear()
+	# G038 auto sluice composites its grouped wetland texture instead of generic marks.
+	route_surface.external_wet_art = b.has("sluice_auto")
 	route_surface.setup(b.route,b.map,app.art,resolved_theme,wetland_rule)
 	for lane in range(b.route.paths.size()):
 		for distance in range(0,int(m.path_length(lane))+1,10):
@@ -5281,7 +5516,13 @@ func basket_focus(lane: int) -> Vector2:
 	var entry: Vector2 = model.enemy_position({"lane": lane, "distance": model.path_length(lane)})
 	return board.position + entry + BasketTerminal.FOCUS
 
-func draw_goal_health(center: Vector2, hp: int, maximum: int, index: int = 0) -> void:
+func draw_sluice_plaque() -> void:
+	var b: Dictionary = app.model.state.battle
+	if not b.has("sluice_lane") and not b.has("sluice_auto"):return
+	var center := LandmarkHomes.health_bar_center(active_granary_layout().visible_rect, MAP_ORIGIN, SCENE_TAG_RECT)
+	draw_goal_health(center, b.hp, 10, 0, controls)
+
+func draw_goal_health(center: Vector2, hp: int, maximum: int, index: int = 0, canvas: CanvasItem = null) -> void:
 	if not goal_health.has(index):return
 	var has_shield: bool=app.model.state.battle.shield>0
 	var icon: Texture2D = Kit.Journal.texture("color/shield" if has_shield else "color/heart")
@@ -5291,7 +5532,7 @@ func draw_goal_health(center: Vector2, hp: int, maximum: int, index: int = 0) ->
 	var dual: Dictionary = app.model.state.battle.get("mechanics", {}).get("dual", {})
 	if not dual.is_empty():
 		title = dual.names[index]
-	goal_health[index].draw_bar(self,center,app.ui_theme.default_font,icon,title,app.model.state.settings.large_text)
+	goal_health[index].draw_bar(self if canvas == null else canvas,center,app.ui_theme.default_font,icon,title,app.model.state.settings.large_text)
 
 func _escort_road_mark_position(lane: int, distance: float, placed: Array[Rect2], ambush: bool) -> Vector2:
 	var model: RefCounted = app.model
@@ -5395,6 +5636,7 @@ func draw_mechanism_cues() -> void:
 		MechanismUI.draw_warning_label(mechanism_cues,row.point,font,row.caption,22.0)
 	if not config.has("boss"):
 		return
+	draw_boss_arrival(battle,font)
 	var enemy := MechanismUI.lived_boss(battle)
 	if not enemy.is_empty():
 		var actor_view: Actor = nodes.get(enemy.id)
@@ -5407,9 +5649,15 @@ func draw_ground_markers() -> void:
 	if not m.is_s5():
 		return
 	draw_decor_shadows(ground_markers)
+	if m.state.battle.has("sluice_lane"):m.Sluice.paint_ground(ground_markers, m, MAP_ORIGIN)
+	if m.state.battle.has("sluice_auto"):m.Sluice.paint_pool(ground_markers,m.state.battle,MAP_ORIGIN)
 	var material: Dictionary = route_surface.theme.get("pad", {})
 	for index in range(m.map_data().pads.size()):
-		GroundArt.pad_ground(ground_markers, MAP_ORIGIN + m.pad_position(index), is_raised_pad(index), material)
+		var point: Vector2 = MAP_ORIGIN + m.pad_position(index)
+		if m.GrainPads.blocked(m.state.battle,index):
+			GroundArt.sealed_pad_floor(ground_markers,point,is_raised_pad(index))
+		else:
+			GroundArt.pad_ground(ground_markers,point,is_raised_pad(index),material)
 
 func _draw() -> void:
 	if route_surface==null:return
@@ -5430,7 +5678,7 @@ func _draw() -> void:
 	elif hovered_pad < 0 and pad_hover_strength <= 0.001 and board != null:
 		var local := board.get_local_mouse_position()
 		if Rect2(Vector2.ZERO, board.size).has_point(local):
-			fallback_pad = nearest_pad(local)
+			fallback_pad = pad_target_at(local)
 			pointed_pad = fallback_pad
 	var deployable := true
 	if not selected.is_empty() and selected_guard_id < 0:
@@ -5445,8 +5693,13 @@ func _draw() -> void:
 		if int(guardian.hp) > 0:
 			taken.append(int(guardian.pad))
 	for i in range(m.map_data().pads.size()):
-		var p=origin+m.pad_position(i)
+		var p: Vector2=origin+m.pad_position(i)
 		var hover := (1.0 if reduced_pads or fallback_pad >= 0 else pad_hover_strength) if i == pointed_pad else 0.0
+		if m.GrainPads.blocked(b,i):
+			if hover > .001 and b.phase == "prep":
+				GroundArt.sealed_pad_hover(self, p, hover)
+			GroundArt.sealed_pad_sign(self,p)
+			continue
 		var pulse := -1.0 if reduced_pads else fposmod(facility_light_time/FACILITY_PULSE_PERIOD+float(i)*.13,1.0)
 		var can_show: bool = not crowded and String(b.phase) == "prep" and not i in taken
 		if not m.is_s5():
@@ -5521,7 +5774,8 @@ func _draw() -> void:
 			scenery_feedback.register_flat("granary", home_tex, Rect2(body.position + wobble, body.size))
 			GroundArt.granary_landmark(self, origin, painted, home_tex, damage, wobble, granary_cheer, scenery_feedback.flat_brightness("granary"))
 			var bar_center := LandmarkHomes.health_bar_center(home_layout.visible_rect, origin, SCENE_TAG_RECT)
-			draw_goal_health(bar_center, b.hp, 10)
+			if b.has("sluice_lane") or b.has("sluice_auto"):controls.queue_redraw()
+			else:draw_goal_health(bar_center, b.hp, 10)
 	for effect in effects:
 		var size := 14.0+float(effect.age)*70.0
 		var alpha := clampf(1.0-float(effect.age)*2.0,0.0,1.0)

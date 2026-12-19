@@ -14,7 +14,7 @@
   "granary_hp": 10,
   "hp_multiplier": 1.215,
   "id": "G093",
-  "initial_food": 11,
+  "initial_food": 12,
   "legacy_milestone": "",
   "map": "M03",
   "name": "093 · 回田萝卜田",
@@ -284,7 +284,7 @@
   "teach": [],
   "team_cap": 11,
   "unlock_after": "G092",
-  "content_revision": 3,
+  "content_revision": 4,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -538,85 +538,6 @@
       "formation": "rush"
     },
     {
-      "name": "低压恢复",
-      "profile": "recovery",
-      "spawns": [
-        {
-          "at_tick": 0,
-          "enemy": "slime",
-          "lane": 2
-        },
-        {
-          "at_tick": 100,
-          "enemy": "slime",
-          "lane": 2
-        },
-        {
-          "at_tick": 108,
-          "enemy": "slime",
-          "lane": 3
-        },
-        {
-          "at_tick": 120,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 152,
-          "enemy": "slime",
-          "lane": 2
-        },
-        {
-          "at_tick": 160,
-          "enemy": "slime",
-          "lane": 3
-        },
-        {
-          "at_tick": 172,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 204,
-          "enemy": "armadillo",
-          "lane": 2
-        },
-        {
-          "at_tick": 212,
-          "enemy": "armadillo",
-          "lane": 3
-        },
-        {
-          "at_tick": 252,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 264,
-          "enemy": "slime",
-          "lane": 3
-        },
-        {
-          "at_tick": 272,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 352,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 404,
-          "enemy": "slime",
-          "lane": 1
-        }
-      ],
-      "wave": 3,
-      "resolved_threat": 15.2,
-      "formation": "patrol"
-    },
-    {
       "name": "重甲护送",
       "profile": "support",
       "spawns": [
@@ -726,173 +647,9 @@
           "lane": 2
         }
       ],
-      "wave": 4,
+      "wave": 3,
       "resolved_threat": 34.3,
       "formation": "support"
-    },
-    {
-      "name": "密集团",
-      "profile": "swarm",
-      "spawns": [
-        {
-          "at_tick": 0,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 23,
-          "enemy": "sprout_slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 47,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 51,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 70,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 74,
-          "enemy": "brass_beetle",
-          "lane": 1
-        },
-        {
-          "at_tick": 94,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 98,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 102,
-          "enemy": "slime",
-          "lane": 2
-        },
-        {
-          "at_tick": 117,
-          "enemy": "armadillo",
-          "lane": 0
-        },
-        {
-          "at_tick": 121,
-          "enemy": "armadillo",
-          "lane": 1
-        },
-        {
-          "at_tick": 125,
-          "enemy": "armadillo",
-          "lane": 2
-        },
-        {
-          "at_tick": 140,
-          "enemy": "sprout_slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 145,
-          "enemy": "sprout_slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 149,
-          "enemy": "sprout_slime",
-          "lane": 2
-        },
-        {
-          "at_tick": 164,
-          "enemy": "slime",
-          "lane": 0
-        },
-        {
-          "at_tick": 168,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 172,
-          "enemy": "slime",
-          "lane": 2
-        },
-        {
-          "at_tick": 191,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 194,
-          "enemy": "sprout_slime",
-          "lane": 3
-        },
-        {
-          "at_tick": 196,
-          "enemy": "slime",
-          "lane": 2
-        },
-        {
-          "at_tick": 215,
-          "enemy": "slime",
-          "lane": 1
-        },
-        {
-          "at_tick": 217,
-          "enemy": "slime",
-          "lane": 3
-        },
-        {
-          "at_tick": 219,
-          "enemy": "slime",
-          "lane": 2
-        },
-        {
-          "at_tick": 241,
-          "enemy": "slime",
-          "lane": 3
-        },
-        {
-          "at_tick": 242,
-          "enemy": "slime",
-          "lane": 2
-        },
-        {
-          "at_tick": 264,
-          "enemy": "slime",
-          "lane": 3
-        },
-        {
-          "at_tick": 266,
-          "enemy": "slime",
-          "lane": 2
-        },
-        {
-          "at_tick": 287,
-          "enemy": "slime",
-          "lane": 3
-        },
-        {
-          "at_tick": 311,
-          "enemy": "slime",
-          "lane": 3
-        },
-        {
-          "at_tick": 334,
-          "enemy": "armadillo",
-          "lane": 3
-        }
-      ],
-      "wave": 5,
-      "resolved_threat": 41.0,
-      "formation": "swarm"
     },
     {
       "name": "分段总攻",
@@ -1031,7 +788,7 @@
           "lane": 0
         }
       ],
-      "wave": 6,
+      "wave": 4,
       "resolved_threat": 41.8,
       "formation": "concentrated"
     }
@@ -1045,9 +802,7 @@
   "threat_budget": [
     26.0,
     29.8,
-    15.2,
     34.3,
-    41.0,
     41.8
   ]
 }

@@ -214,7 +214,16 @@
   "teach": [],
   "team_cap": 6,
   "unlock_after": "G040",
-  "content_revision": 3,
+  "content_revision": 4,
+  "frontline_outpost": {
+    "block": 1,
+    "bonus": 160,
+    "hp": 55,
+    "lane": 1,
+    "period_ticks": 26,
+    "position_ratio": 0.16,
+    "power": 5
+  },
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",

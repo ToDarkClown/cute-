@@ -4,7 +4,7 @@
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 3,
+  "content_revision": 4,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -341,5 +341,14 @@
     12.0,
     17.9,
     18.8
-  ]
+  ],
+  "frontline_outpost": {
+    "block": 2,
+    "bonus": 178,
+    "hp": 35,
+    "lane": 0,
+    "period_ticks": 26,
+    "position_ratio": 0.24,
+    "power": 7
+  }
 }

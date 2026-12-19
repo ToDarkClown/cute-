@@ -20,11 +20,17 @@ const PROFILES := {
 	"sprout_slime":["split",Color("b1ce9d"),"裂芽","分出小芽"],
 }
 const SUPPORTS:=["brass_beetle","wind_hare","clover_medic","herb_snail","frost_moth"]
-const LABEL_SHIFTS: Array[Vector2]=[
-	Vector2(28,-35),Vector2(-28,-35),Vector2(49,-53),Vector2(-49,-53),Vector2(0,-72),
-	Vector2(61,-15),Vector2(-61,-15),Vector2(67,21),Vector2(-67,21),
-	Vector2(44,61),Vector2(-44,61),Vector2(0,68),
-]
+# The quiet badge names the role. The larger, brighter state reuses real events.
+const ROLES := {
+	"brass_beetle":"缓攻", "wind_hare":"加速", "clover_medic":"急救", "herb_snail":"治疗",
+	"frost_moth":"冰冻", "shell_thrower":"远投", "chestnut_slinger":"火投",
+	"burrow_mole":"掘地", "roller":"冲撞", "sprout_slime":"分裂",
+}
+var roles: Dictionary={}
+var badge_rows: Array[Dictionary]=[]
+var head_offsets: Dictionary={}
+var quiet_plate:=StyleBoxFlat.new()
+var active_plates: Dictionary={}
 var cues: Dictionary={}
 var actor_nodes: Dictionary={}
 var crowd_badge: Node2D
@@ -47,9 +53,20 @@ static func support(actor: String) -> bool:
 func _init() -> void:
 	plate.bg_color=PAPER;plate.border_color=INK;plate.set_border_width_all(1);plate.set_corner_radius_all(8)
 	plate.shadow_size=1;plate.shadow_color=Color("654b3a55")
+	quiet_plate.bg_color=Color("faf2dfeb");quiet_plate.border_color=Color("947e61")
+	quiet_plate.set_border_width_all(1);quiet_plate.set_corner_radius_all(8)
+	for profile: Array in PROFILES.values():
+		var tinted: StyleBoxFlat=plate.duplicate()
+		var pigment: Color=profile[1]
+		tinted.bg_color=PAPER.lerp(pigment,.23)
+		tinted.border_color=INK.lerp(pigment.darkened(.45),.72)
+		active_plates[profile[0]]=tinted
+	var water: StyleBoxFlat=plate.duplicate()
+	water.bg_color=Color("e0f4ea");water.border_color=Color("58877f")
+	active_plates["water"]=water
 
 func reset() -> void:
-	if not cues.is_empty():cues.clear();queue_redraw()
+	cues.clear();roles.clear();badge_rows.clear();landed.clear();queue_redraw()
 
 func clear_id(id: int) -> void:
 	if cues.erase(id):queue_redraw()
@@ -106,7 +123,9 @@ func restore(actor: Dictionary, b: Dictionary, windup: int) -> void:
 
 func advance(dt: float,relax: bool, tick: int=-1) -> void:
 	reduced=relax
-	if cues.is_empty():return
+	if cues.is_empty():
+		if not roles.is_empty():queue_redraw()
+		return
 	for id in cues.keys():
 		var c: Dictionary=cues[id]
 		c.age+=dt
@@ -131,8 +150,39 @@ func _actor_pos(id: int, fallback: Vector2) -> Vector2:
 	if not _live(id):return fallback
 	return actor_nodes[id].position
 
+func sync_role(enemy: Dictionary,tick: int, show_move_slow: bool=false) -> void:
+	var id: int=enemy.id
+	var actor: String=enemy.get("actor","")
+	if enemy.get("hp",0)<=0 or enemy.has("pad") or enemy.has("boss") or (not ROLES.has(actor) and not enemy.has("throw_damage") and not show_move_slow):
+		if roles.erase(id):queue_redraw()
+		return
+	if not ROLES.has(actor) and enemy.has("throw_damage"):actor="shell_thrower" # old expedition with an actual ranged affix
+	var state: String=""
+	if enemy.get("throw_at",-1)>=tick and enemy.get("throw_target",-1)>=0:state="瞄准"
+	elif enemy.get("ember_at",-1)>=tick and enemy.get("ember_mark",-1)>=0:state="瞄准"
+	elif enemy.get("burrow_state","")=="underground":state="潜行"
+	elif enemy.get("pose","")=="attack" and enemy.get("target",-1)>=0:state="攻击"
+	var previous: Dictionary=roles.get(id,{})
+	if previous.get("actor")!=actor or previous.get("state")!=state or bool(previous.get("move_slow",false))!=show_move_slow:
+		roles[id]={"actor":actor,"state":state,"move_slow":show_move_slow};queue_redraw()
+
+func _head(node: Node2D) -> Vector2:
+	# Use sprite silhouette, not the actor's feet. Share alpha-bound measurement
+	# for clones of the same idle frame, avoiding repeated GPU readbacks.
+	var frames: SpriteFrames=node.sprite.sprite_frames
+	if is_inf(node.idle_head_offset) and frames and frames.has_animation(&"idle") and frames.get_frame_count(&"idle")>0:
+		var tex:=frames.get_frame_texture(&"idle",0)
+		if tex:
+			var key:=tex.get_instance_id()
+			if head_offsets.has(key):node.idle_head_offset=head_offsets[key]
+			var anchor: Vector2=node.head_anchor()
+			head_offsets[key]=node.idle_head_offset
+			return anchor
+	return node.head_anchor()
+
 func _draw() -> void:
-	if font==null or cues.is_empty():return
+	landed.clear();badge_rows.clear()
+	if font==null or (cues.is_empty() and roles.is_empty()):return
 	var occupied: Array[Rect2]=[CORNER,PHASE_HUD]
 	occupied.append_array(protected)
 	var bars: Array[Rect2]=[]
@@ -160,12 +210,6 @@ func _draw() -> void:
 		var pigment: Color=PROFILES[c.actor][1]
 		var crown:=src+Vector2(0,-44)
 		if style=="earth":crown=src+Vector2(0,2)
-		var w:=maxf(39.,font.get_string_size(c.label,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+23.)
-		var rect:=_safe_tag(crown,w,occupied)
-		if not rect.has_area():rect=_safe_tag(crown,19.,occupied)
-		if rect.has_area():
-			occupied.append(rect.grow(3));landed.append(rect)
-			an.append({"c":c,"rect":rect,"crown":crown,"style":style,"pigment":pigment})
 		# IDs always win over static points. Only a confirmed impact family can show
 		# the final impact position when its target died in the damage tick.
 		for i in c.ids.size():
@@ -186,19 +230,54 @@ func _draw() -> void:
 				var d:=_vector(point)
 				if d.is_finite():_cue(crown,d,style,pigment,c,bars)
 		if c.local and c.phase=="cast" and _spot(crown,bars):_motif(crown,Vector2.RIGHT,style,pigment,1.,true)
+	# Anchor to the interpolated sprite (including crowd offsets), never the lane
+	# centre. Reserve active states first, then use a smaller seal for busy crowds.
+	for active in [true,false]:
+		for id in roles:
+			if not _live(id):continue
+			var node=actor_nodes[id]
+			var role: Dictionary=roles[id]
+			var actor: String=role.actor
+			var c: Dictionary=cues.get(id,{})
+			var state: String=c.get("label",role.state)
+			var slow: bool=role.get("move_slow",false)
+			var water_only: bool=slow and state.is_empty()
+			if slow:state="减速" if water_only else state+"·慢"
+			if bool(active)==state.is_empty():continue
+			var label: String=state if active else ROLES[actor]
+			var style: String="water" if water_only or not PROFILES.has(actor) else PROFILES[actor][0]
+			var pigment: Color=Color("83bcba") if style=="water" else PROFILES[actor][1]
+			var head: Vector2=_head(node) if not node.underground else node.position-Vector2(0,8)
+			var w:=maxf(34.,ceilf(font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,14 if active else 13).x)+21.)
+			var rect:=_safe_tag(head,w,occupied)
+			if rect.has_area() and rect.size.x>=21:
+				occupied.append(rect.grow(1))
+			elif not rect.has_area():
+				# At a tight crowd preserve a compact coloured seal, constrained
+				# to this same head and never covering health or objective panels.
+				var fixed: Array[Rect2]=[CORNER,PHASE_HUD]
+				fixed.append_array(bars)
+				var compact:=_safe_tag(head+Vector2(0 if id%2==0 else 6,-4),18.,fixed)
+				if compact.has_area():
+					rect=compact
+			if not rect.has_area():
+				# If the whole head is behind the phase/goal HUD do not move its name
+				# to an unrelated actor. Reappears on the first clear frame.
+				continue
+			elif rect.size.x<21.:occupied.append(rect)
+			an.append({"c":c,"id":id,"label":label,"active":active,"rect":rect,"head":head,"style":style,"pigment":pigment})
+			landed.append(rect)
+	badge_rows=an
 	for item in an:
-		_tag(item,bars)
+		_tag(item)
 
-func _safe_tag(crown: Vector2,w: float, occupied: Array[Rect2]) -> Rect2:
-	for delta in LABEL_SHIFTS:
-		var p:=crown+delta
-		p.x=clampf(p.x,FRAME.position.x+w*.5,FRAME.end.x-w*.5)
-		p.y=clampf(p.y,FRAME.position.y+9.,FRAME.end.y-9.)
-		var rect:=Rect2((p-Vector2(w*.5,9)).round(),Vector2(w,18))
-		var safe:=true
-		for obstacle in occupied:
-			if rect.grow(1).intersects(obstacle):safe=false;break
-		if safe:return rect
+func _safe_tag(head: Vector2,w: float,occupied: Array[Rect2]) -> Rect2:
+	for width in [w,18.]:
+		for lift in [0.,19.,36.]:
+			for dx in [0.,-7.,7.]:
+				var rect:=Rect2(Vector2(clampf(head.x+dx-width*.5,FRAME.position.x,FRAME.end.x-width),
+					clampf(head.y-21.-lift,FRAME.position.y,FRAME.end.y-18.)).round(),Vector2(width,18))
+				if not occupied.any(func(zone: Rect2):return rect.intersects(zone)):return rect
 	return Rect2()
 
 static func _spot(point: Vector2, bars: Array[Rect2]) -> bool:
@@ -258,19 +337,20 @@ func _cue(a: Vector2,b: Vector2,style: String,pig: Color,c: Dictionary,bars: Arr
 			# Thrown objects already have a projectile of their own; show only real contact.
 			if _spot(b,bars):_motif(b,dir,style,pig,alpha,true)
 
-func _tag(item: Dictionary,bars: Array[Rect2]) -> void:
+func _tag(item: Dictionary) -> void:
 	var c: Dictionary=item.c
 	var rect: Rect2=item.rect
-	var root: Vector2=item.crown
-	var dest:=rect.get_center();dest.y+=9. if dest.y<root.y else -9.
-	_thread(root,dest,PAPER,1.,bars,1.)
-	if _spot(root,bars):
-		draw_circle(root,2.5,INK,true,-1,true);draw_circle(root,1.3,PAPER,true,-1,true)
-	draw_style_box(plate,rect)
-	var p:=rect.position+Vector2(10,9)
-	if c.phase=="cancel":
+	draw_style_box(active_plates[item.style] if item.active else quiet_plate,rect)
+	var p:=rect.position+Vector2(9,9)
+	if c.get("phase","")=="cancel":
 		draw_line(p-Vector2(3,3),p+Vector2(3,3),INK,1.7,true)
 		draw_line(p-Vector2(3,-3),p+Vector2(3,-3),INK,1.7,true)
+	elif item.style=="water":
+		var bead:=PackedVector2Array([p+Vector2(0,-5),p+Vector2(3.5,0),p+Vector2(3.2,2.5),p+Vector2(1.1,4),p+Vector2(-1.5,4),p+Vector2(-3.5,2.1),p+Vector2(-3.4,0)])
+		draw_colored_polygon(bead,item.pigment)
+		var rim:=bead.duplicate();rim.append(bead[0])
+		draw_polyline(rim,Color("426e69"),1.1,true)
+		draw_line(p+Vector2(-1.4,1),p+Vector2(-.8,-.4),PAPER,1.2,true)
 	elif item.style=="ring":
 		var bell:=PackedVector2Array([p+Vector2(-5,3),p+Vector2(-3,-1),p+Vector2(-2,-4),p+Vector2(1,-5),p+Vector2(3,-2),p+Vector2(3,0),p+Vector2(5,3)])
 		var outline:=bell.duplicate();outline.append(bell[0])
@@ -278,9 +358,10 @@ func _tag(item: Dictionary,bars: Array[Rect2]) -> void:
 		draw_circle(p+Vector2(0,4),1.3,INK,true,-1,true)
 	else:
 		_motif(p,Vector2.RIGHT,item.style,item.pigment,1.,false)
-	if rect.size.x<21.:return # In the tightest formation the distinct icon still points to the caster.
-	var base:=rect.get_center().y+(font.get_ascent(12)-font.get_descent(12))*.5
-	draw_string(font,Vector2(roundf(rect.position.x+19.),roundf(base)),c.label,HORIZONTAL_ALIGNMENT_LEFT,-1,12,INK)
+	if rect.size.x<21.:return
+	var size_px:=14 if item.active else 13
+	var base:=rect.get_center().y+(font.get_ascent(size_px)-font.get_descent(size_px))*.5
+	draw_string(font,Vector2(roundf(rect.position.x+17.),roundf(base)),item.label,HORIZONTAL_ALIGNMENT_LEFT,-1,size_px,INK)
 
 func _motif(p: Vector2,d: Vector2,style: String,pig: Color,alpha: float,full: bool) -> void:
 	var n:=d.orthogonal()

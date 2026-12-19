@@ -3,7 +3,7 @@
   "balance_revision": "S5-2",
   "chapter": 7,
   "chapter_name": "环田纵深",
-  "content_revision": 4,
+  "content_revision": 5,
   "elite_offer": true,
   "enabled_terrain": [
     "highground",
@@ -284,8 +284,9 @@
         },
         {
           "at_tick": 51,
-          "enemy": "slime",
-          "lane": 2
+          "enemy": "wind_hare",
+          "lane": 2,
+          "counterraid_group": "south"
         },
         {
           "at_tick": 56,
@@ -294,8 +295,9 @@
         },
         {
           "at_tick": 79,
-          "enemy": "slime",
-          "lane": 2
+          "enemy": "wind_hare",
+          "lane": 2,
+          "counterraid_group": "south"
         },
         {
           "at_tick": 84,
@@ -321,7 +323,8 @@
           "at_tick": 130,
           "enemy": "shell_thrower",
           "lane": 0,
-          "throw_damage": 9
+          "throw_damage": 9,
+          "counterraid_group": "north"
         },
         {
           "at_tick": 140,
@@ -330,8 +333,10 @@
         },
         {
           "at_tick": 158,
-          "enemy": "slime",
-          "lane": 0
+          "enemy": "shell_thrower",
+          "lane": 0,
+          "counterraid_group": "north",
+          "throw_damage": 9
         },
         {
           "at_tick": 186,
@@ -340,7 +345,7 @@
         }
       ],
       "wave": 2,
-      "resolved_threat": 21.5,
+      "resolved_threat": 24.0,
       "formation": "offset"
     },
     {
@@ -744,10 +749,36 @@
   "chapter_id": "chapter-07",
   "threat_budget": [
     19.4,
-    21.5,
+    24.0,
     13.8,
     29.1,
     28.7,
     29.8
-  ]
+  ],
+  "counterraid": {
+    "version": 1,
+    "wave": 2,
+    "look": "spring",
+    "onboard": false,
+    "targets": [
+      {
+        "id": "north",
+        "lane": 0,
+        "name": "北窝",
+        "route": "北路",
+        "enemy": "shell_thrower",
+        "threat": "向守卫投掷果壳",
+        "count": 2
+      },
+      {
+        "id": "south",
+        "lane": 2,
+        "name": "南窝",
+        "route": "南路",
+        "enemy": "wind_hare",
+        "threat": "为同路小怪提速",
+        "count": 2
+      }
+    ]
+  }
 }

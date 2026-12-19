@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "status": "design_candidates_not_runtime_gate",
+  "source": "game/data/campaign_s7/world.json",
+  "families": {
+    "frontline_outpost": {
+      "first": "G010",
+      "revisit": "G028",
+      "peak": [
+        40,
+        79
+      ],
+      "candidates": [
+        "G010",
+        "G028",
+        "G033",
+        "G036",
+        "G041",
+        "G046",
+        "G053",
+        "G058",
+        "G062",
+        "G068",
+        "G074",
+        "G079",
+        "G088",
+        "G094",
+        "G107",
+        "G112",
+        "G118",
+        "G135",
+        "G141",
+        "G154",
+        "G161",
+        "G170",
+        "G198",
+        "G205",
+        "G219",
+        "G224",
+        "G241",
+        "G252",
+        "G274",
+        "G289"
+      ]
+    },
+    "counterraid": {
+      "first": "G051",
+      "revisit": "G064",
+      "peak": [
+        80,
+        119
+      ],
+      "candidates": [
+        "G051",
+        "G064",
+        "G071",
+        "G081",
+        "G086",
+        "G091",
+        "G098",
+        "G104",
+        "G110",
+        "G115",
+        "G120",
+        "G127",
+        "G129",
+        "G145",
+        "G186",
+        "G192",
+        "G194",
+        "G202",
+        "G216",
+        "G232",
+        "G239",
+        "G244",
+        "G255",
+        "G270",
+        "G285"
+      ]
+    },
+    "auto_sluice": {
+      "first": "G101",
+      "revisit": "G124",
+      "peak": [
+        120,
+        159
+      ],
+      "candidates": [
+        "G101",
+        "G124",
+        "G132",
+        "G138",
+        "G143",
+        "G148",
+        "G152",
+        "G159",
+        "G165",
+        "G172",
+        "G176",
+        "G181",
+        "G190",
+        "G211",
+        "G222",
+        "G235",
+        "G246",
+        "G260",
+        "G279",
+        "G292"
+      ]
+    }
+  },
+  "windows": [
+    {
+      "from": 10,
+      "to": 39,
+      "quota": {
+        "frontline_outpost": 4,
+        "counterraid": 0,
+        "auto_sluice": 0
+      }
+    },
+    {
+      "from": 40,
+      "to": 79,
+      "quota": {
+        "frontline_outpost": 8,
+        "counterraid": 3,
+        "auto_sluice": 0
+      }
+    },
+    {
+      "from": 80,
+      "to": 119,
+      "quota": {
+        "frontline_outpost": 5,
+        "counterraid": 7,
+        "auto_sluice": 1
+      }
+    },
+    {
+      "from": 120,
+      "to": 159,
+      "quota": {
+        "frontline_outpost": 3,
+        "counterraid": 4,
+        "auto_sluice": 7
+      }
+    },
+    {
+      "from": 160,
+      "to": 199,
+      "quota": {
+        "frontline_outpost": 3,
+        "counterraid": 3,
+        "auto_sluice": 5
+      }
+    },
+    {
+      "from": 200,
+      "to": 249,
+      "quota": {
+        "frontline_outpost": 4,
+        "counterraid": 5,
+        "auto_sluice": 4
+      }
+    },
+    {
+      "from": 250,
+      "to": 299,
+      "quota": {
+        "frontline_outpost": 3,
+        "counterraid": 3,
+        "auto_sluice": 3
+      }
+    }
+  ],
+  "spacing": {
+    "min_stage_delta_any": 2,
+    "max_per_10": 4,
+    "tail_from": 250,
+    "tail_stage_delta": [
+      11,
+      22
+    ]
+  },
+  "immutable": {
+    "goal_counts": {
+      "survive": 220,
+      "harvest": 28,
+      "escort": 27,
+      "dual": 25
+    },
+    "boss_ids": [
+      "G050",
+      "G100",
+      "G150",
+      "G156",
+      "G200",
+      "G250",
+      "G266",
+      "G300"
+    ],
+    "escort_first": "G037",
+    "old_rule_stages": 43
+  },
+  "phase1": {
+    "catalog_before_sha256": "192bf11e5407d7c612453adc13901d543ae8cc39e12d1067533343a5767c4359",
+    "design_scope": "first encounters and two short-wave pilots only",
+    "old_demo_releases_no_longer_trigger_as_new_runs": [
+      "G032",
+      "G038"
+    ],
+    "legacy_frontline_revisit": "G028",
+    "wave_total_before": 1320,
+    "wave_total_after": 1316,
+    "patches": [
+      {
+        "id": "G010",
+        "before": 5,
+        "after": 6,
+        "archive": "res://data/campaign_s7/history/special-20261219/g010-r5.json",
+        "archive_sha256": "1c7baccda77a2fe947f7a8596b49fc571d0be8d8c318548624355727b24cd6d7",
+        "waves_before": 4,
+        "waves_after": 4
+      },
+      {
+        "id": "G032",
+        "before": 4,
+        "after": 5,
+        "archive": "res://data/campaign_s7/history/counterraid-20261219/g032-r4-pilot.json",
+        "archive_sha256": "8d09dac4dc96945c4d16756d9c0278393e8427a51fc2fa12714cbbb82c15feb4",
+        "waves_before": 5,
+        "waves_after": 5
+      },
+      {
+        "id": "G038",
+        "before": 5,
+        "after": 6,
+        "archive": "res://data/campaign_s7/history/special-native-20261219/g038-r5.json",
+        "archive_sha256": "3d76d66ab591faff2a1bac9aa0f8ca24b69e8adb28e224c586c86c1c3dd7b545",
+        "waves_before": 5,
+        "waves_after": 5
+      },
+      {
+        "id": "G051",
+        "before": 3,
+        "after": 4,
+        "archive": "res://data/campaign_s7/history/counterraid-20261219/g051-r3.json",
+        "archive_sha256": "14d914a6a0107dd85fb31093c70cdaa31a92b2b9556c3c5a5244dac504b0a421",
+        "waves_before": 5,
+        "waves_after": 5
+      },
+      {
+        "id": "G073",
+        "before": 4,
+        "after": 5,
+        "archive": "res://data/campaign_s7/history/wave-trim-20261219/g073-r4.json",
+        "archive_sha256": "ed7d486fc338edda846478dc43104d2fecef7314fcf9ff0986d5d165e2a71e6f",
+        "waves_before": 6,
+        "waves_after": 4
+      },
+      {
+        "id": "G093",
+        "before": 3,
+        "after": 4,
+        "archive": "res://data/campaign_s7/history/wave-trim-20261219/g093-r3.json",
+        "archive_sha256": "11936a188a5008381a3d5dee96ba1bc193be8a65fa1323ccf24208c89edac572",
+        "waves_before": 6,
+        "waves_after": 4,
+        "local_battle_metadata_delta": {
+          "initial_food": [
+            11,
+            12
+          ]
+        }
+      },
+      {
+        "id": "G101",
+        "before": 2,
+        "after": 3,
+        "archive": "res://data/campaign_s7/history/special-rollout-20261219/g101-r2.json",
+        "archive_sha256": "07049626f6863086f164b551920dcc914ad6201d037eb6b499e8af93c511cb5b",
+        "waves_before": 3,
+        "waves_after": 3
+      }
+    ]
+  },
+  "qualified_role_swaps": [
+    {
+      "frontline_outpost": {
+        "from": "G126",
+        "to": "G141"
+      },
+      "counterraid": {
+        "from": "G141",
+        "to": "G127"
+      },
+      "prior_plan_sha256": "915897e4659348d1b458d17344286b686c30a2026aa27f52f34d9d5722ff2699",
+      "evidence": [
+        "tmp/checks/frontline-rollout-bounds-20261219/calibrated-critical/result.json",
+        "tmp/checks/g051-counterraid-live-20261219/replacements-final/s7_counterraid_phase2_demo.json"
+      ]
+    },
+    {
+      "counterraid": [
+        {
+          "from": "G146",
+          "to": "G145"
+        },
+        {
+          "from": "G176",
+          "to": "G194"
+        }
+      ],
+      "auto_sluice": {
+        "from": "G194",
+        "to": "G176"
+      },
+      "prior_plan_sha256": "32dd9948145d223d472c4448ccfcdb71a773fafb8adc291e028db01699d73498",
+      "evidence": [
+        "tmp/checks/g051-counterraid-live-20261219/replacements-B-south/s7_counterraid_balanced_replacements.json",
+        "tmp/checks/sluice-phase2/draft-v1/s7_sluice_phase2_model.json"
+      ]
+    },
+    {
+      "frontline_outpost": {
+        "from": "G230",
+        "to": "G224"
+      },
+      "prior_plan_sha256": "91c654f510fa95d61c0d15636c1b64f133002737d95d58475eb4493543666f16",
+      "evidence": [
+        "tmp/checks/g224-frontline-design-20261219/run-1797682744316740100/report.json"
+      ]
+    }
+  ]
+}

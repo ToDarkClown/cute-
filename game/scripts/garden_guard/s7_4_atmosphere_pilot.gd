@@ -25,6 +25,7 @@ const FLAME := Vector2(64, 65)
 const CELL := Vector2(128, 192)
 const TORCH_SCALE := 0.32
 const TORCH_LIMIT := 7
+const LOCALIZED_TORCHLIGHT_PILOT := "G290"
 const FIREFLIES := 12
 const FAR_PETALS := 22
 const NEAR_PETALS := 7
@@ -122,6 +123,7 @@ func configure(next_mode: String, roads: Array[Vector2], occupied: PackedVector2
 		_firefly_lum.resize(flies.size())
 		night_material = ShaderMaterial.new()
 		night_material.shader = SHADE_SHADER
+		night_material.set_shader_parameter("localized_torchlight", level_id == LOCALIZED_TORCHLIGHT_PILOT)
 		night_material.set_shader_parameter("readability", _readability_mask(roads, occupied, goals))
 		shade.material = night_material
 		shade.show()

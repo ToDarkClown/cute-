@@ -118,28 +118,10 @@ func run() -> void:
 		var sign: Button = app.main_view.find_child("LevelPlaque",true,false)
 		sign.pressed.emit()
 		await frames()
-		var selector := app.modal.find_child("CampaignChapterSelector",true,false) as OptionButton
-		if selector == null:
-			ck(false, id+" missing level browser")
-			break
 		var page: int = cat.visit_index[id]
-		var chosen := -1
-		for row in selector.item_count:
-			if selector.get_item_metadata(row) == cat.journey_pages[page].region:
-				chosen = row
-		if chosen < 0:
-			ck(false, id+" regional picker")
+		if not preload("res://tests/s7_range_picker_driver.gd").select_for(app,id):
+			ck(false,id+" missing level range")
 			break
-		selector.select(chosen)
-		selector.item_selected.emit(chosen)
-		await frames()
-		var visit := app.modal.find_child("CampaignVisitSelector",true,false) as OptionButton
-		var visit_row := visit.get_item_index(page) if visit!=null else -1
-		if visit_row < 0:
-			ck(false, id+" scheduled regional visit picker")
-			break
-		visit.select(visit_row)
-		visit.item_selected.emit(visit_row)
 		await frames()
 		var card: Button = app.modal.find_child("CampaignLevel_"+id,true,false)
 		ck(card!=null and not card.disabled,id+" available actual card")

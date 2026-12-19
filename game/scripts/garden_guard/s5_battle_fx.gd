@@ -23,8 +23,13 @@ const NAMES := {
 }
 const MAX_BURSTS := 32
 const MAX_SHOTS := 14
+# One landed burst owns all three wavefronts (seconds in the combat clock).
+const SPORE_DURATION := .52
+const SPORE_PULSE_DELAYS := [0.0, .083, .166]
+const SPORE_PULSE_SPAN := .315
+const SPORE_PULSE_WEIGHT := [1.0, .89, .75]
 const IMPACT_STYLES := ["dust", "leaf_hit", "spore", "splash", "seal_hit", "chime", "mend", "strike", "enemy_contact"]
-const STYLE_BUDGET := {"shield_hit": 4, "thaw": 4, "dust": 5, "leaf_hit": 4, "spore": 4, "splash": 3,
+const STYLE_BUDGET := {"shield_hit": 4, "thaw": 4, "dust": 5, "leaf_hit": 4, "spore": 4, "spore_footprint": 4, "splash": 3,
 	"seal_hit": 3, "chime": 3, "mend": 3, "strike": 4, "enemy_contact": 4}
 const SHOT_STYLES := {
 	"longneck": "leaf", "deepseek": "water", "claude": "paper",
@@ -33,6 +38,29 @@ const SHOT_STYLES := {
 var bursts: Array[Dictionary] = []
 var shots: Array[Dictionary] = []
 var reduced_motion := false
+var spore_floor:Node2D
+static var spore_feather:GradientTexture2D
+
+func setup_spore_floor(actor_layer:Node2D) -> void:
+	# One dormant underlay per board. Only the landing rim goes behind real
+	# sprites/health bars; the projectile and all prior effects keep their layer.
+	spore_floor=Node2D.new()
+	spore_floor.name="MushroomLandingSoil"
+	var board:=actor_layer.get_parent()
+	board.add_child(spore_floor)
+	board.move_child(spore_floor,actor_layer.get_index())
+	spore_floor.draw.connect(draw_spore_ground)
+
+func redraw_spore_ground() -> void:
+	if is_instance_valid(spore_floor):spore_floor.queue_redraw()
+
+func draw_spore_ground() -> void:
+	for burst in bursts:
+		if burst.style!="spore_footprint":continue
+		var p:float=burst.time/burst.seconds
+		var opacity:=1.0-smoothstep(.52,1.0,p)
+		if opacity>=.025:spore_footprint(spore_floor,burst.point,burst.radius,p,opacity)
+
 
 static func statuses(entity: Dictionary, tick: int) -> Array[String]:
 	var result: Array[String] = []
@@ -60,9 +88,11 @@ func cast(style: String, at: Vector2, radius: float, targets: Array = [], second
 		var index := bursts.find_custom(func(burst): return not burst.warning)
 		if index < 0:
 			return
+		if bursts[index].style=="spore_footprint":redraw_spore_ground()
 		bursts.remove_at(index)
 	bursts.append({"style": style, "point": at, "radius": radius, "targets": targets,
 		"time": elapsed, "seconds": seconds, "warning": warning, "source": source})
+	if style=="spore_footprint":redraw_spore_ground()
 	queue_redraw()
 
 func has_warning(source: int) -> bool:
@@ -84,6 +114,21 @@ func launch(style: String, from: Vector2, to: Vector2, seconds: float = .2, arc:
 		"seconds": maxf(.09, seconds), "arc": lift * (.45 if reduced_motion else 1.0)})
 	queue_redraw()
 
+func launch_spore(from:Vector2, ground:Vector2, seconds:float, radius:float, actor:int, tick:int) -> void:
+	launch("spore",from,ground,seconds)
+	var shot:Dictionary=shots[-1]
+	shot.splash_radius=radius
+	shot.splash_source=actor
+	shot.splash_tick=tick
+	shot.splash_landed=false
+
+func confirm_spore(actor:int, tick:int) -> void:
+	for i in range(shots.size()-1,-1,-1):
+		var shot:=shots[i]
+		if shot.get("splash_source",-2)==actor and shot.get("splash_tick",-2)==tick:
+			shot.splash_landed=true
+			return
+
 func shot_point(shot: Dictionary, progress: float) -> Vector2:
 	var from: Vector2 = shot.from
 	var to: Vector2 = shot.to
@@ -94,20 +139,26 @@ func shot_point(shot: Dictionary, progress: float) -> Vector2:
 func advance(delta: float) -> void:
 	# In-place expiry: this runs every frame during a wave, so no temporary
 	# arrays are built and nothing is allocated per frame.
-	var index := shots.size() - 1
+	if shots.is_empty() and bursts.is_empty():return
+	var floor_dirty:=false
+	var index := bursts.size() - 1
 	while index >= 0:
-		shots[index].time += delta
-		if shots[index].time >= shots[index].seconds:
-			shots.remove_at(index)
-		index -= 1
-	if bursts.is_empty():
-		return
-	index = bursts.size() - 1
-	while index >= 0:
+		if bursts[index].style=="spore_footprint":floor_dirty=true
 		bursts[index].time += delta
 		if bursts[index].time >= bursts[index].seconds:
 			bursts.remove_at(index)
 		index -= 1
+	index=shots.size()-1
+	while index>=0:
+		var s:=shots[index]
+		s.time+=delta
+		if s.time>=s.seconds:
+			if s.get("splash_landed",false):
+				var age:float=s.time-s.seconds
+				if age<SPORE_DURATION:cast("spore_footprint",s.to,s.splash_radius,[],SPORE_DURATION,false,s.splash_source,age)
+			shots.remove_at(index)
+		index-=1
+	if floor_dirty:redraw_spore_ground()
 	queue_redraw()
 
 func _draw() -> void:
@@ -116,6 +167,9 @@ func _draw() -> void:
 		var motion: float = .66 if reduced_motion else progress
 		var opacity: float = 1.0 - smoothstep(.52, 1.0, progress)
 		if opacity<.025:continue
+		if burst.style=="spore_footprint":
+			if not is_instance_valid(spore_floor):spore_footprint(self,burst.point,burst.radius,progress,opacity)
+			continue
 		if burst.style in ["thaw", "shield_hit"]:
 			Particles.release(self,burst.style,burst.point,motion,opacity)
 			continue
@@ -164,6 +218,66 @@ func _draw() -> void:
 		if shot.time >= shot.seconds:
 			continue
 		draw_shot(shot)
+
+# A reusable radial alpha ramp: transparent interior and perimeter, never a
+# wash on the board. Its absolute feather grows with the expanding ring.
+static func spore_ink() -> GradientTexture2D:
+	if spore_feather==null:
+		var ink:=Gradient.new()
+		ink.offsets=PackedFloat32Array([0.0,.80,.857,.892,.922,.953,.977,1.0])
+		ink.colors=PackedColorArray([
+			Color("c59864",0.0),Color("c59864",0.0),Color("c59864",.16),Color("b17a50",.60),
+			Color("fff0c5",.85),Color("f0cc96",.38),Color("f0cc96",.10),Color("f0cc96",0.0)
+		])
+		spore_feather=GradientTexture2D.new()
+		spore_feather.width=192
+		spore_feather.height=192
+		spore_feather.fill=GradientTexture2D.FILL_RADIAL
+		spore_feather.fill_from=Vector2(.5,.5)
+		spore_feather.fill_to=Vector2(1.0,.5)
+		spore_feather.gradient=ink
+	return spore_feather
+
+static func spore_wave_phase(elapsed:float, wave:int) -> float:
+	return (elapsed-float(SPORE_PULSE_DELAYS[wave]))/SPORE_PULSE_SPAN
+
+static func spore_wave_radius(phase:float) -> float:
+	var t:=clampf(phase,0,1)
+	return lerpf(.10,1.0,t*(1.75-.75*t))
+
+static func spore_wave_alpha(phase:float) -> float:
+	return smoothstep(0.0,.12,phase) * (1.0-smoothstep(.14,1.0,phase))
+
+func spore_footprint(surface:Node2D, at: Vector2, radius:float, progress:float, opacity:float) -> void:
+	var ramp:=spore_ink()
+	if reduced_motion:
+		# One stationary feather, not three flashing wavefronts.
+		var size:=Vector2.ONE*radius
+		surface.draw_texture_rect(ramp,Rect2(at-size,size*2),false,Color(1,1,1,.72*opacity))
+		return
+	var elapsed:=progress*SPORE_DURATION
+	for wave in SPORE_PULSE_DELAYS.size():
+		var p:=spore_wave_phase(elapsed,wave)
+		if p<=0.0 or p>=1.0:continue
+		var fraction:=spore_wave_radius(p)
+		var reach:=radius*fraction
+		var alpha:=spore_wave_alpha(p)*float(SPORE_PULSE_WEIGHT[wave])*opacity
+		if alpha<.025:continue
+		var size:=Vector2.ONE*reach
+		surface.draw_texture_rect(ramp,Rect2(at-size,size*2),false,Color(1,1,1,alpha))
+		# A narrow stroke at takeoff reads like pressure on soil. Let it
+		# disappear first, leaving only the broad soft edge at the perimeter.
+		var core:=alpha*(1.0-smoothstep(.24,.69,fraction))
+		if core>.03:
+			surface.draw_arc(at,reach*.918,0,TAU,34,Color("a96e46",.64*core),2.0,true)
+	for j in 3:
+		var mote_phase:=elapsed/.25
+		if mote_phase>=1.0:break
+		var dir:=Vector2.from_angle(j*2.09+.35+sin(j*3.2+.8)*.31)
+		var mote:=at+dir*radius*(.11+(.28+.08*(j%2))*mote_phase)-Vector2(0,(4+2*j)*sin(mote_phase*PI))
+		var mote_alpha:=.87*(1.0-smoothstep(.15,1.0,mote_phase))
+		surface.draw_circle(mote,2.25,Color("b88050",mote_alpha),true,-1,true)
+		surface.draw_circle(mote-Vector2(.4,.5),1.05,Color("fff0c5",mote_alpha),true,-1,true)
 
 func impact(point: Vector2, radius: float, style: String, time: float, opacity: float) -> void:
 	var tint: Color = COLORS[style]

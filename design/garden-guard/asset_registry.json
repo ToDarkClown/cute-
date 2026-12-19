@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "root": "game/assets",
  "counts": {
-  "files": 2135,
-  "assets": 2131,
-  "used": 2120,
+  "files": 2145,
+  "assets": 2141,
+  "used": 2130,
   "unused": 11,
   "non_asset": 4
  },
@@ -495,7 +495,7 @@
   {
    "res": "res://assets/animations/garden_guard/s5/chestnut_slinger.tres",
    "kind": "动画/资源",
-   "bytes": 2997,
+   "bytes": 2923,
    "w": null,
    "h": null,
    "status": "使用中",
@@ -510,7 +510,7 @@
   {
    "res": "res://assets/animations/garden_guard/s5/chestnut_slinger_tea.tres",
    "kind": "动画/资源",
-   "bytes": 3001,
+   "bytes": 2927,
    "w": null,
    "h": null,
    "status": "使用中",
@@ -3199,7 +3199,7 @@
   {
    "res": "res://assets/fonts/OFL.txt",
    "kind": "许可/说明",
-   "bytes": 4393,
+   "bytes": 4301,
    "w": null,
    "h": null,
    "status": "非素材",
@@ -3651,6 +3651,66 @@
    ]
   },
   {
+   "res": "res://assets/garden_guard/frontline_scarecrow/attack.png",
+   "kind": "位图",
+   "bytes": 43810,
+   "w": 960,
+   "h": 160,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_frontline_outpost_view.gd",
+     24
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/frontline_scarecrow/death.png",
+   "kind": "位图",
+   "bytes": 40283,
+   "w": 960,
+   "h": 160,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_frontline_outpost_view.gd",
+     25
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/frontline_scarecrow/dusk_attack.png",
+   "kind": "位图",
+   "bytes": 37301,
+   "w": 960,
+   "h": 160,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_frontline_outpost_view.gd",
+     5
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard/frontline_scarecrow/dusk_death.png",
+   "kind": "位图",
+   "bytes": 35397,
+   "w": 960,
+   "h": 160,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_frontline_outpost_view.gd",
+     6
+    ]
+   ],
+   "aliases": []
+  },
+  {
    "res": "res://assets/garden_guard/granary.svg",
    "kind": "矢量图",
    "bytes": 683,
@@ -3919,7 +3979,7 @@
   {
    "res": "res://assets/garden_guard/s5_fruit_kit/layout.json",
    "kind": "数据",
-   "bytes": 9139,
+   "bytes": 9707,
    "w": null,
    "h": null,
    "status": "非素材",
@@ -9728,8 +9788,13 @@
    "bytes": 2314,
    "w": 32,
    "h": 48,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_counterraid_overlay.gd",
+     81
+    ]
+   ],
    "aliases": [
     "scene/pinball/pin_radish_0"
    ]
@@ -15576,6 +15641,10 @@
     [
      "game/assets/animations/garden_guard/s5/shell_thrower.tres",
      3
+    ],
+    [
+     "game/scripts/garden_guard/s7_counterraid_overlay.gd",
+     82
     ]
    ],
    "aliases": []
@@ -15904,7 +15973,7 @@
   {
    "res": "res://assets/garden_guard_s5/ui/tool_decoy.svg",
    "kind": "矢量图",
-   "bytes": 507,
+   "bytes": 2001,
    "w": null,
    "h": null,
    "status": "使用中·映射表",
@@ -16896,6 +16965,10 @@
     [
      "game/assets/animations/garden_guard/s5/battle_support/wind_hare.tres",
      3
+    ],
+    [
+     "game/scripts/garden_guard/s7_counterraid_overlay.gd",
+     83
     ]
    ],
    "aliases": []
@@ -23914,7 +23987,7 @@
   {
    "res": "res://assets/garden_guard_s5_sky/LICENSES.md",
    "kind": "许可/说明",
-   "bytes": 749,
+   "bytes": 742,
    "w": null,
    "h": null,
    "status": "非素材",
@@ -24249,7 +24322,7 @@
   {
    "res": "res://assets/garden_guard_s5_typing/KUROCAT-LICENSE.txt",
    "kind": "许可/说明",
-   "bytes": 1098,
+   "bytes": 1077,
    "w": null,
    "h": null,
    "status": "非素材",
@@ -25765,8 +25838,13 @@
    "bytes": 112977,
    "w": 246,
    "h": 211,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_counterraid_overlay.gd",
+     15
+    ]
+   ],
    "aliases": [
     "textures.s74_forest_hero_acorn_workshop"
    ]
@@ -25777,8 +25855,13 @@
    "bytes": 66518,
    "w": 169,
    "h": 178,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_counterraid_overlay.gd",
+     16
+    ]
+   ],
    "aliases": [
     "textures.s74_forest_hero_leaf_tile_hut"
    ]
@@ -28324,6 +28407,96 @@
    "aliases": [
     "textures.s74_snow_vista_landform"
    ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/special_pilots/counterraid_acorn_den.png",
+   "kind": "位图",
+   "bytes": 38148,
+   "w": 148,
+   "h": 130,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_counterraid_overlay.gd",
+     11
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/special_pilots/counterraid_leaf_den.png",
+   "kind": "位图",
+   "bytes": 31664,
+   "w": 148,
+   "h": 123,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_counterraid_overlay.gd",
+     12
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/special_pilots/g152_inset_gate.png",
+   "kind": "位图",
+   "bytes": 20396,
+   "w": 200,
+   "h": 44,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_sluice_inset_art.gd",
+     3
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/special_pilots/g152_road_film.png",
+   "kind": "位图",
+   "bytes": 13965,
+   "w": 220,
+   "h": 44,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_sluice_inset_art.gd",
+     4
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/special_pilots/sluice_gear_base.png",
+   "kind": "位图",
+   "bytes": 85379,
+   "w": 174,
+   "h": 206,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_sluice_dam_art.gd",
+     7
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/special_pilots/sluice_shallow_water.png",
+   "kind": "位图",
+   "bytes": 49160,
+   "w": 308,
+   "h": 74,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_sluice_water_art.gd",
+     5
+    ]
+   ],
+   "aliases": []
   },
   {
    "res": "res://assets/garden_guard_s7_4/spring/g001/g001_intro_terrain.png",

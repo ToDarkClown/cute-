@@ -161,7 +161,7 @@ func setup(controller: Node) -> void:
 		close_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		heading.add_child(close_button)
 	var tabs = row(shop)
-	for entry in [["守卫", "guardian"], ["来客", "monster"], ["场景装扮", "scene"], ["玩具", "toys"], ["已拥有", "owned"]]:
+	for entry in [["守卫", "guardian"], ["来客", "monster"], ["场景装扮", "scene"], ["玩具道具", "toys"], ["已拥有", "owned"]]:
 		var tab = button(tabs, entry[0], change_scope.bind(entry[1]))
 		tab.theme_type_variation = "JournalTab"
 		if embedded:
@@ -537,8 +537,10 @@ func refresh() -> void:
 func refresh_toys(profile: Dictionary) -> void:
 	var goals = app.model.camp_goals
 	var owned: Array = app.model.state.camp.companion_affection.toys
-	for id in goals.TOYS:
-		var item: Dictionary = goals.TOYS[id].merged({"price":app.model.Economy.shop_price(goals.TOYS[id].price)}, true)
+	var water = app.model.HarvestWater
+	for id in [water.ID] + goals.TOYS.keys():
+		var is_water: bool = id == water.ID
+		var item: Dictionary = {"name":"田园浇水壶", "price":water.PRICE, "description":"备战时点一块生长中的主线菜田，生长进度提前一波。"} if is_water else goals.TOYS[id].merged({"price":app.model.Economy.shop_price(goals.TOYS[id].price)}, true)
 		var tile := Button.new()
 		tile.name = "Product_" + id
 		tile.custom_minimum_size = Vector2(150, 225 if small else 238)
@@ -553,21 +555,35 @@ func refresh_toys(profile: Dictionary) -> void:
 		content.offset_right = -10
 		content.offset_top = 8
 		content.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var icon := CompanionToy.new()
-		icon.kind = id
-		icon.custom_minimum_size.y = 70
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		content.add_child(icon)
+		if is_water:
+			var icon := preload("res://scripts/garden_guard/s7_water_can_icon.gd").new()
+			icon.custom_minimum_size.y = 70
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			content.add_child(icon)
+		else:
+			var icon := CompanionToy.new()
+			icon.kind = id
+			icon.custom_minimum_size.y = 70
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			content.add_child(icon)
 		label(content, item.name, 18).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var description := label(content, item.description, 15)
 		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		description.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var price := label(content, "已拥有 · 永久" if id in owned else "%s 金币 · 永久" % app.model.Economy.format(item.price), 15)
+		if is_water:
+			price.text = "6,000 金币 · 单次"
+			label(content, "持有 %d 份" % water.stock(profile), 14).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if id not in owned:
 			price.add_theme_color_override("font_color", Kit.COIN_INK)
 		price.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tile.pressed.connect(select_toy.bind(id))
-	detail.text = "所有守卫都能玩。永久拥有，在桌宠或小院的「陪玩」中使用。"
+		if is_water:
+			tile.pressed.connect(func():
+				selected = {"id":water.ID, "name":item.name, "price":water.PRICE}
+				clear_transaction_notice()
+				refresh())
+		else:tile.pressed.connect(select_toy.bind(id))
+	detail.text = "仅限备战时使用。每次浇一块田，成熟后手动收获。" if selected.get("id") == water.ID else "选购主线浇水道具，或永久的陪玩玩具。"
 	set_shortage_help("")
 	refresh_toy_action(profile, owned)
 
@@ -1013,11 +1029,13 @@ func buy_selected() -> void:
 	if not app.flush_save(): show_transaction_notice("保存尚未完成，请先处理保存问题。"); return
 	var problem: String
 	if scope == "toys":
-		problem = app.model.camp_goals.buy_toy(selected.id)
+		problem = app.model.HarvestWater.buy(app.model) if selected.id == app.model.HarvestWater.ID else app.model.camp_goals.buy_toy(selected.id)
 	else:
 		problem = app.model.buy_cosmetic(selected.id)
 	if not problem.is_empty(): show_transaction_notice(problem); return
 	show_transaction_notice(("已兑换 " if selected.has("exchange") or selected.has("token") else "已购买 ") + selected.name)
+	if selected.id == app.model.HarvestWater.ID:
+		selected = {} # A double-click cannot buy a second consumable.
 	refresh()
 
 ## One button for the whole flow: buy-and-wear, wear, or nothing when the item

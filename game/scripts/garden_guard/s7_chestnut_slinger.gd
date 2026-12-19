@@ -30,7 +30,7 @@ static func nearest(c, e: Dictionary) -> Dictionary:
 	return best
 
 static func disabled(c, b: Dictionary, e: Dictionary) -> bool:
-	return e.target >= 0 or c.Balance.frozen(e,b.tick) or e.get("control_until",0)>b.tick \
+	return c.Balance.frozen(e,b.tick) or e.get("control_until",0)>b.tick \
 		or e.get("quiet_until",0)>b.tick or e.get("push_at",-1)==b.tick
 
 static func interrupt(c, e: Dictionary) -> void:

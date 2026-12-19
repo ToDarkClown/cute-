@@ -3,7 +3,9 @@ extends "res://scripts/garden_guard/s5_combat_v1.gd"
 const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
 const Mechanics=preload("res://scripts/garden_guard/s7_2_mechanics.gd")
 const Ember=preload("res://scripts/garden_guard/s7_chestnut_slinger.gd")
+const Outpost=preload("res://scripts/garden_guard/s7_frontline_outpost.gd")
 const Clover=preload("res://scripts/garden_guard/s7_clover_triage.gd")
+const RoadScope=preload("res://scripts/garden_guard/s7_sluice_road_scope.gd")
 const HareFormation=preload("res://scripts/garden_guard/s7_hare_formation.gd")
 const CART_REACH := 23.0
 const MOLE_STAGE_TICKS := 20
@@ -18,6 +20,8 @@ const SUPPORT_FEEDBACK := {
 var guardian_values: Dictionary={}
 # Diagnostic counters exist only while a balance test subscribes. They are never saved.
 var observation: Variant = null
+# Opt-in presentation observer, installed only around an eligible App combat tick.
+var spawn_observer: Callable
 
 func observe(source: int, metric_name: String, amount: int) -> void:
 	if observation == null or source < 0 or amount <= 0:
@@ -59,6 +63,7 @@ func spawn(s: Dictionary) -> void:
 	if not m.is_balance_v2():super.spawn(s);return
 	super.spawn(s)
 	var b=m.state.battle;var e=b.enemies[-1];var d=m.definition(s.enemy,false)
+	if b.has("sluice_auto"):m.Sluice.spawn_auto(b,e,s)
 	var factor=s.get("resolved_factor",b.hp_multiplier*(1.6 if s.get("elite",false) else 1.0))
 	e.hp=ceili(d.hp*factor);e.max_hp=e.hp;e.resolved_factor=factor
 	e.armor_bonus=0;e.cooldown=0;e.heal_in=60;e.heal_warning=0;e.heal_targets=[]
@@ -95,6 +100,7 @@ func spawn(s: Dictionary) -> void:
 		e.throw_target=-1
 		e.throw_at=-1
 		if e.actor==Balance.SHELL_THROWER:e.throw_ready=0
+	if spawn_observer.is_valid():spawn_observer.call(b,e)
 
 func speed(e: Dictionary) -> float:
 	var d=m.definition(e.actor,false)
@@ -161,10 +167,11 @@ func tick() -> void:
 	Ember.begin(self,b)
 	support_casts(heals)
 	fog_fields();move_enemies();block_enemies();objectives()
+	if b.has("outpost"):Outpost.step(self,b,attacks)
 	facilities(attacks);snails(heals);bells();guardians(attacks,heals)
 	for e in b.enemies:
 		if e.hp<=0 or e.target==-1 or Balance.frozen(e,b.tick) or e.pose in ["support_windup","support_cast"]:continue
-		if e.actor in [Balance.SHELL_THROWER,Ember.ID]:continue
+		if e.actor in [Balance.SHELL_THROWER,Ember.ID] or e.get("throw_at",-1)>=0:continue
 		if e.collision_pending > 0:
 			var impact := action(e.id, e.target, e.collision_pending, e.actor, "enemy")
 			impact.boss_impact = e.get("boss_impact_pending", false)
@@ -199,6 +206,7 @@ func tick() -> void:
 	settle_throws(chain_sources)
 	settle_seed_projectiles(chain_sources)
 	Ember.settle(self,b,chain_sources)
+	if b.has("outpost"):Outpost.receive(self,b)
 	if mechanics.has("escort"):
 		tick_cart(b, mechanics.escort)
 	departures()
@@ -423,7 +431,7 @@ func cue_source_point(source: int, fallback: Array) -> Vector2:
 func lock_throws() -> void:
 	var b=m.state.battle
 	for e in b.enemies:
-		if not e.has("throw_damage") or e.hp<=0 or e.target!=-1 or Balance.frozen(e,b.tick):continue
+		if not e.has("throw_damage") or e.hp<=0 or e.get("outpost_held",false) or Balance.frozen(e,b.tick):continue
 		var shell_thrower: bool=e.actor==Balance.SHELL_THROWER
 		if shell_thrower and (e.control_until>b.tick or e.get("quiet_until",0)>b.tick):continue
 		if shell_thrower and e.throw_at in [Balance.THROW_INTERRUPTED,-2] and e.get("throw_ready",e.pose_until)<=b.tick:
@@ -457,17 +465,13 @@ func settle_throws(chain_sources: Dictionary) -> void:
 	var b=m.state.battle
 	for e in b.enemies:
 		var shell_thrower: bool=e.actor==Balance.SHELL_THROWER
-		if shell_thrower and e.hp>0 and e.target!=-1 and e.throw_at==-1:
-			e.throw_target=e.target
-			interrupt_throw(e)
-			continue
 		if e.get("throw_at",-1)<0:continue
 		var target={}
 		for g in b.guardians:
 			if g.id==e.throw_target and g.hp>0:
 				target=g
 				break
-		if e.hp<=0 or e.target!=-1 or target.is_empty() or Balance.frozen(e,b.tick) or (shell_thrower and e.control_until>b.tick):
+		if e.hp<=0 or target.is_empty() or Balance.frozen(e,b.tick) or (shell_thrower and (e.control_until>b.tick or e.get("quiet_until",0)>b.tick)):
 			interrupt_throw(e)
 		elif e.throw_at<=b.tick:
 			e.throw_at=-2
@@ -750,6 +754,7 @@ func move_enemies() -> void:
 		if e.push_at==b.tick:
 			var pushed=minf(e.distance,e.push_distance);e.distance-=pushed;b.report.push_distance+=pushed;e.push_distance=0;e.push_at=-1
 			continue
+		if e.get("outpost_held",false) and Outpost.held(e,b):continue
 		if (e.target != -1 and not e.get("boss", {}).get("piercing", false)) or e.control_until > b.tick or Balance.frozen(e,b.tick):continue
 		if e.pose in ["support_windup","support_cast","support_interrupt"]:continue
 		if e.actor==Ember.ID and e.pose_until>b.tick and e.pose in ["windup","attack","interrupt"]:continue
@@ -775,7 +780,9 @@ func move_enemies() -> void:
 					m.pose(e, "curl", e.charge_warning)
 					m.events.append({"kind": "s5_charge_warning", "id": e.id})
 					if not e.has("boss"):enemy_cue(e.actor,e.id,"warn","charge",pos(e),"卷球蓄势",[],e.charge_warning)
-		e.distance=minf(m.path_length(e.lane),e.distance+speed(e)*m.STEP)
+		var proposed: float=e.distance+speed(e)*m.STEP
+		if b.has("sluice_auto"):m.Sluice.advance_auto(b,e,proposed)
+		e.distance=minf(m.path_length(e.lane),proposed)
 
 func mole_dive_disabled(e: Dictionary) -> bool:
 	var tick_index: int = m.state.battle.tick
@@ -932,7 +939,9 @@ func snails(heals: Array) -> void:
 			enemy_cue(e.actor,e.id,"warn","heal",pos(e),"药篓蓄力",chosen.map(func(t):return cue_target(t,false)),20)
 
 func snail_target(source: Dictionary,target: Dictionary) -> bool:
-	return target.actor!="herb_snail" and target.lane==source.lane and m.targetable(target) and absf(target.distance-source.distance)<=100
+	if target.actor=="herb_snail":return false
+	if target.lane==source.lane:return absf(target.distance-source.distance)<=100 and m.targetable(target)
+	return m.state.battle.has("sluice_auto") and m.targetable(target) and absf(RoadScope.delta(m.state.battle,source.lane,source.distance,target.lane,target.distance))<=100
 
 func interrupt_snail(enemy: Dictionary) -> void:
 	if enemy.heal_warning>0:enemy_cue(enemy.actor,enemy.id,"cancel","heal",pos(enemy),"打断")
@@ -951,14 +960,17 @@ func support_casts(heals: Array) -> void:
 			interrupt_support(e)
 			continue
 		if e.cast_at>=0 and e.cast_at>b.tick:continue
-		if e.cast_at<0 and (e.cast_ready>b.tick or e.target!=-1):continue
+		if e.cast_at<0 and e.cast_ready>b.tick:continue
 		var labels: Array=SUPPORT_FEEDBACK[e.actor]
 		var origin:=pos(e)
 		var allies: bool=cast.effect in ["heal","move_up"]
 		var candidates=[]
 		for target in b.enemies if allies else b.guardians:
 			if target.hp<=0:continue
-			if allies and (target.id==e.id or target.actor==e.actor or target.lane!=e.lane or not m.targetable(target)):continue
+			if allies and target.lane!=e.lane and (not b.has("sluice_auto") or not is_finite(RoadScope.delta(b,e.lane,e.distance,target.lane,target.distance))):continue
+			if allies and not m.targetable(target):continue
+			# Triage can include its caster, but two medics cannot sustain each other.
+			if allies and target.actor==e.actor and not (cast.effect=="heal" and target.id==e.id):continue
 			if cast.effect=="heal" and target.hp>=target.max_hp:continue
 			if cast.effect=="move_up" and target.get("move_up_until",0)>b.tick:continue
 			if cast.effect=="frozen" and target.get("freeze_ready",0)>b.tick:continue
@@ -1068,7 +1080,7 @@ func guardians(attacks: Array,heals: Array) -> void:
 		if g.actor=="bell":continue
 		var candidates=[]
 		if g.actor=="healer":
-			candidates=b.guardians.filter(func(f):return f.hp>0 and f.hp<m.stats(f.actor).hp and pad(f).distance_to(pad(g))<=d.radius)
+			candidates=b.guardians.filter(func(f):return f.id!=g.id and f.hp>0 and f.hp<m.stats(f.actor).hp and pad(f).distance_to(pad(g))<=d.radius)
 			candidates.sort_custom(func(a,c):return float(a.hp)/m.stats(a.actor).hp<float(c.hp)/m.stats(c.actor).hp if float(a.hp)/m.stats(a.actor).hp!=float(c.hp)/m.stats(c.actor).hp else a.id<c.id)
 		else:candidates=valid_enemies(g)
 		if candidates.is_empty():continue
@@ -1093,7 +1105,8 @@ func guardians(attacks: Array,heals: Array) -> void:
 				if observation != null:
 					observe(g.id,"mushroom_attacks",1)
 					observe(g.id,"splash_targets",targets.size()-1)
-				m.events.append({"kind":"mushroom_attack","from":g.id,"position":[pos(target).x,pos(target).y]})
+				m.events.append({"kind":"mushroom_attack","from":g.id,"position":[pos(target).x,pos(target).y],
+					"splash_tick":b.tick,"splash_radius":float(d.splash_radius)})
 				if b.form=="mushroom_mycelium":b.zones=b.zones.filter(func(z):return z.owner!=g.id);b.zones.append({"owner":g.id,"x":pos(target).x,"y":pos(target).y,"radius":60,"slow":.2,"until":b.tick+40,"kind":"mycelium"})
 			for e in targets:
 				var amount=raw if e.id==target.id else roundi(d.damage * .7) + m.growth_bonus("splash_damage")
@@ -1110,7 +1123,10 @@ func tidal(g: Dictionary) -> void:
 	if pool:
 		b.zones=b.zones.filter(func(z):return z.owner!=g.id);b.zones.append({"owner":g.id,"x":point.x,"y":point.y,"radius":88,"slow":.3,"until":b.tick+60,"kind":"tide"})
 	else:
-		var targets=b.enemies.filter(func(e):return m.targetable(e) and e.lane==target.lane and e.target==-1 and absf(e.distance-target.distance)<=88 and can_control(e,true))
+		var targets=b.enemies.filter(func(e):
+			if e.target!=-1 or not m.targetable(e):return false
+			if e.lane==target.lane:return absf(e.distance-target.distance)<=88 and can_control(e,true)
+			return b.has("sluice_auto") and absf(RoadScope.delta(b,target.lane,target.distance,e.lane,e.distance))<=88 and can_control(e,true))
 		targets.sort_custom(urgent)
 		for e in targets.slice(0,5 if b.form=="deepseek_fan" else 3):
 			reserve_control(e,true)
@@ -1286,6 +1302,10 @@ func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 					pressure.hits = pressure.get("hits", 0) + 1
 				break
 		var hit := {"kind":"hit","from":attack.from,"to":attack.to,"amount":amount}
+		# Transient presentation data only: arm the matching lob on actual HP loss.
+		if attack.actor=="mushroom" and attack.kind=="normal":
+			hit.splash_tick=b.tick
+			hit.splash_landed=before>entity.hp
 		if absorb > 0: hit.shield_lost = absorb
 		m.events.append(hit)
 		if attack.has("roller_origin") and before>0 and (before>entity.hp or absorb>0):
@@ -1319,7 +1339,7 @@ func facilities(attacks: Array) -> void:
 		var is_root: bool = f.facility_id == "root_trap"
 		var nearby: Array = b.enemies.filter(func(e):
 			return m.targetable(e) and pos(e).distance_to(point) <= d.radius and (
-				not persistent or (e.lane == f.slot_id and (not is_root or e.trap_until <= b.tick))))
+				not persistent or ((e.lane == f.slot_id or b.has("sluice_auto")) and (not is_root or e.trap_until <= b.tick))))
 		nearby.sort_custom(func(a,c):return pos(a).distance_to(point)<pos(c).distance_to(point) if pos(a).distance_to(point)!=pos(c).distance_to(point) else a.id<c.id)
 		if nearby.is_empty():continue
 		f.state="used";f.trigger_event=b.id+"_w%d_f%d" % [b.wave,f.slot_id]
@@ -1354,6 +1374,7 @@ func departures() -> void:
 				for child in range(2):
 					var distance: float=start+child*spread
 					b.pending.append({"enemy":"slimelet","lane":e.lane,"distance":distance,"crossed":e.crossed,"at_tick":b.tick+1,"resolved_factor":e.resolved_factor,"cart_contact":e.cart_contact})
+					if b.has("sluice_auto"):b.pending[-1].sluice_committed=e.sluice_committed
 					split_points.append(cue_xy(m.enemy_position({"lane":e.lane,"distance":distance})))
 				m.events.append({"kind":"split","position":[point.x,point.y]})
 			m.events.append({"kind":"retreat","id":e.id,"actor":e.actor,"elite":e.elite,"position":[point.x,point.y]});b.enemies.remove_at(i)

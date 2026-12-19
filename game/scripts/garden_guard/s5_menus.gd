@@ -162,7 +162,9 @@ func wave_details() -> void:
 	if queue.is_empty():return
 	var boss_config: Dictionary = m.state.battle.get("mechanics", {}).get("boss", {})
 	var boss: Dictionary = MechanismUI.Mechanics.boss_spec(boss_config, m.Balance.regional_boss_block_mode(m.state.battle), m.state.battle.level)
-	var lane_count: int=m.map_data().paths.size()
+	var battle:Dictionary=m.state.battle
+	var auto_gate:bool=m.Sluice.automatic(battle)
+	var lane_count: int=2 if auto_gate else m.map_data().paths.size()
 	var lanes: Array[Dictionary]=[]
 	for i in range(lane_count):lanes.append({})
 	for spawn in queue:
@@ -173,10 +175,17 @@ func wave_details() -> void:
 		if spawn.get("cart_hunter", false):key+="|hunter"
 		var throw_armor: int=spawn.get("throw_armor",0)
 		if spawn.has("throw_damage"):key+="|throw%d:%d" % [spawn.throw_damage,throw_armor]
-		var groups: Dictionary=lanes[spawn.lane]
+		var groups: Dictionary=lanes[int(spawn.lane)%2 if auto_gate else int(spawn.lane)]
 		if not groups.has(key):groups[key]={"enemy":spawn.enemy,"elite":elite,"count":0,"armor_bonus":bonus,"throw_damage":spawn.get("throw_damage",0),"throw_armor":throw_armor,"boss":spawn.get("boss", false),"cart_hunter":spawn.get("cart_hunter", false)}
 		groups[key].count+=1
 	var body=page("第 %d/%d 波 · %d 只" % [m.state.battle.wave+1,m.level().waves.size(),queue.size()],false,true,1080 if lane_count>3 else 940 if lane_count==3 else 750)
+	if auto_gate:
+		text(body,m.Sluice.route_description(battle),15).name="SluiceRouteForecast"
+	if battle.has("counterraid_choice") and int(battle.wave)<=m.CounterRaid.wave_index(battle):
+		text(body,m.CounterRaid.forecast(battle),15).name="CounterRaidForecast"
+	var pressure := preload("res://scripts/garden_guard/s7_wave_pressure.gd").forecast(m.level(), int(battle.wave), queue, lane_count)
+	if not pressure.is_empty():
+		text(body, pressure, 15).name = "WavePressureForecast"
 	# The timeline and enemy labels impose a minimum column width at large sizes.
 	var grid=card_grid(body,2)
 	for lane in range(lane_count):
@@ -188,9 +197,10 @@ func wave_details() -> void:
 		var total:=0
 		for group in lanes[lane].values():total+=group.count
 		var title: String=["上路入口","下路入口"][lane] if lane_count==2 else "入口 %d" % (lane+1)
+		if auto_gate:title=["北门入口","南门入口"][lane]
 		var first=INF;var times=[];var children=0
 		for spawn in queue:
-			if spawn.lane==lane:
+			if (int(spawn.lane)%2 if auto_gate else int(spawn.lane))==lane:
 				first=minf(first,spawn.at_tick*.05)
 				var enemy_name: String = boss.name if spawn.get("boss", false) else m.definition(spawn.enemy,false).name
 				var subtype: String = throw_label(spawn.get("throw_damage",0)) if spawn.has("throw_damage") else " · 精英" if spawn.get("elite",false) else ""
@@ -224,7 +234,7 @@ func wave_details() -> void:
 			elif group.enemy==m.Balance.CHESTNUT:
 				app.s4_menu.text(card,"火栗蓄力 1 秒 · 只打守卫 · 看见火苗就知道谁在灼烧。",14)
 			elif group.throw_damage>0:
-				app.s4_menu.text(card,"进入战场前两格内锁定最近的后排，蓄力 1.2 秒（拦截或赶跑可打断）。",14)
+				app.s4_menu.text(card,"进入战场前两格内锁定最近的后排，蓄力 1.2 秒（大嘴挡住它也能投，赶跑可打断）。",14)
 
 func throw_label(damage: int) -> String:
 	return " · 远投 %d 物理" % damage if damage>0 else ""
@@ -243,7 +253,7 @@ func wave_stats(card: VBoxContainer, enemy: Dictionary, elite: bool) -> void:
 			text(card,m.S5Combat.Clover.text_for("counter"),14)
 			return
 		text(card,m.Balance.codex_enemy_skill(enemy.id, enemy.skill),14)
-		text(card,"应对："+m.Balance.codex_enemy_counter(enemy.id, enemy.counter),14)
+		text(card,"应对："+m.Balance.codex_enemy_counter(enemy.id, enemy.counter,m),14)
 		return
 	var m=app.model
 	var row := HBoxContainer.new()
@@ -1103,7 +1113,7 @@ func facilities(selected_slot: int=-1) -> void:
 			var damage: int = 18 + m.growth_bonus("pod_damage") if m.is_balance_v2() else 8
 			var detail := "%d粮 · 最多 %d 名来客减速 35%%，持续 %.1f 秒" % [cost, targets, seconds] if f.id=="root_trap" else "%d粮 · 对范围内最多 %d 名来客造成 %d 点物理伤害" % [cost, targets, damage]
 			if recurring:
-				detail += "\n仅作用本路线 · 每波1次 · 下波免费恢复"
+				detail += ("\n半径 %d 内的来客都可触发，不分来路" % int(f.radius) if m.Sluice.automatic(b) else "\n仅作用本路线")+" · 每波1次 · 下波免费恢复"
 			var facility=info_card(options,f.name,detail,app.art.texture("s3_root_ready" if f.id=="root_trap" else "s3_pod_ready"))
 			var place_button = choice(facility,"再次布设" if current_id==f.id else "布设",func():
 				if m.equip_facility(slot,f.id):
@@ -1829,7 +1839,7 @@ func guide() -> void:
 	info_card(body,"换位和撤回","准备时点守卫，再点空草垫移位，点另一位守卫就能互换。右键查看「移除守卫」能返多少粮，不必真的移除。")
 	info_card(body,"第 3 关 · 路线改造","第一波守住后，三张卡里选一张，只影响本关。点击左上角的嫩芽，可回看这次改造。")
 	info_card(body,"第 3 关 · 路线设施","准备时点「路线设施」，花筹备粮在选定道路上放设施。每波可触发一次，下一波会恢复。")
-	info_card(body,"照应后排","看到投手上路，可以用豆车沿路打过去。让医师站在伙伴旁帮忙，单独受伤的守卫也可以喝萝卜汤应急。解锁收声哨后，还能让投手暂时收招。")
+	info_card(body,"照应后排",app.model.Balance.codex_enemy_counter("shell_thrower","",app.model))
 	info_card(body,"守住以后","结算时可以去下一关，也可以先看战报。首通解锁新守卫或专精资格，开了专精还要在天赋树里升级。")
 	info_card(body,"选关和重打","点「战役关卡」看各关地图、解锁条件和战报。「挑战重打」可自选条件重打当前关，不是下一关。")
 	info_card(body,"小院","点空田播种，右键田地选种。点幼苗能浇水，成熟再收获。摸摸伙伴，或从小屋按钮去管理中心看看。",app.art.texture("s5_mode_garden"))
@@ -1929,6 +1939,11 @@ func battle_info(back: Callable = Callable()) -> void:
 	reference.name = "BattleReference"
 	reference.tooltip_text = "查看守卫能力、来客属性和应对方法"
 	report_header(body, report, battle)
+	if battle.has("outpost"):
+		var detail: String = "每波守完，前哨若还站着，就自己回 %d 点血。医师和萝卜汤都治不了它。" % app.model.S5Combat.Outpost.REST_HP
+		if battle.outpost.hp<=0:detail+="\n前哨已经倒下，守住仓库仍能通关。"
+		elif battle.phase=="prep":detail+="\n想保住前哨？在它前面的草垫放大嘴，后侧留给长颈。"
+		info_card(body,"前哨休整",detail,null,Color("edf3dc"))
 	if special:
 		var rules := foldable_section(body, "目标与来客")
 		rules.name = "ReportMechanics"

@@ -26,16 +26,14 @@ static func paint(layer: Node2D,m: RefCounted,wave_entries: Array,font: Font,red
 		return
 	var hinted := {}
 	for entry in wave_entries:
-		var time_left: int=entry.at_tick-b.tick
-		if b.phase=="battle" and (time_left<0 or time_left>110):
-			continue
+		if b.phase!="prep":break
 		if hinted.has(entry.lane):
 			continue
 		hinted[entry.lane]=true
 		var a: Vector2=m.enemy_position({"lane":entry.lane,"distance":0.0})
 		var p:=Vector2(clampf(a.x+16.0,28.0,845.0),clampf(a.y-35.0,45.0,507.0))
 		heat(layer,p)
-		caption(layer,font,p+Vector2(14,4),"烤栗鼠来袭" if b.phase=="prep" else "烤栗鼠 %.1f 秒" % (time_left*.05))
+		caption(layer,font,p+Vector2(14,4),"烤栗鼠来袭")
 	if b.phase!="battle":
 		return
 	for e in b.enemies:

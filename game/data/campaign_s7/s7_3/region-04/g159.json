@@ -1,10 +1,10 @@
 {
   "id": "G159",
-  "name": "159 · 萤灯守夜 · 守仓",
+  "name": "159 · 夏溪回流",
   "map": "M03",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -16,7 +16,7 @@
   "chapter_name": "萤灯守夜",
   "map_template": "g086",
   "difficulty": "easy",
-  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "strategy_hint": "长颈铺北岸火线，蘑菇清浅水近仓的怪群，留心本关一次波中换闸。",
   "initial_food": 16,
   "team_cap": 8,
   "granary_hp": 10,
@@ -40,22 +40,22 @@
         0
       ],
       [
-        7,
-        1
-      ],
-      [
-        7,
+        3,
         5
       ],
       [
-        4,
-        7
+        3,
+        2
+      ],
+      [
+        6,
+        5
       ]
     ],
     "fertile_plot": 2,
     "highground_pad": 4,
     "id": "G159_map",
-    "name": "萤灯守夜 · 守仓",
+    "name": "夏溪回流",
     "pad_cells": [
       [
         2,
@@ -113,19 +113,93 @@
           [
             [
               0,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
               0
             ],
             [
-              12,
+              11,
               0
             ],
             [
-              12,
-              3
+              11,
+              1
             ],
             [
               13,
-              3
+              1
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              13,
+              1
             ],
             [
               13,
@@ -142,61 +216,27 @@
               2
             ],
             [
-              7,
+              3,
               2
             ],
             [
-              7,
-              0
-            ],
-            [
-              12,
-              0
-            ],
-            [
-              12,
-              3
-            ],
-            [
-              13,
-              3
-            ],
-            [
-              13,
+              3,
               4
             ],
             [
-              14,
+              4,
               4
-            ]
-          ],
-          [
+            ],
             [
-              0,
+              4,
               5
             ],
             [
-              7,
+              10,
               5
             ],
             [
-              7,
-              7
-            ],
-            [
-              12,
-              7
-            ],
-            [
-              12,
-              3
-            ],
-            [
-              13,
-              3
-            ],
-            [
-              13,
+              10,
               4
             ],
             [
@@ -210,19 +250,27 @@
               7
             ],
             [
-              12,
+              3,
               7
             ],
             [
-              12,
-              3
+              3,
+              4
             ],
             [
-              13,
-              3
+              4,
+              4
             ],
             [
-              13,
+              4,
+              5
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              10,
               4
             ],
             [
@@ -235,9 +283,17 @@
     ],
     "wetland_cells": [
       [
-        10,
-        7
+        8,
+        5
+      ],
+      [
+        9,
+        5
       ]
+    ],
+    "sluice_fork": [
+      4,
+      4
     ]
   },
   "waves": [
@@ -248,33 +304,33 @@
       "spawns": [
         {
           "enemy": "slime",
-          "lane": 3,
-          "at_tick": 0
-        },
-        {
-          "enemy": "armadillo",
-          "lane": 0,
-          "at_tick": 0
-        },
-        {
-          "enemy": "slime",
           "lane": 1,
           "at_tick": 0
         },
         {
           "enemy": "armadillo",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 0
         },
         {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 13
+        },
+        {
           "enemy": "slime",
-          "lane": 3,
-          "at_tick": 39
+          "lane": 1,
+          "at_tick": 20
         },
         {
           "enemy": "slime",
           "lane": 0,
           "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 40
         }
       ],
       "resolved_threat": 7.2
@@ -296,13 +352,13 @@
         },
         {
           "enemy": "sprout_slime",
-          "lane": 2,
-          "at_tick": 0
+          "lane": 0,
+          "at_tick": 13
         },
         {
           "enemy": "slime",
-          "lane": 3,
-          "at_tick": 0
+          "lane": 1,
+          "at_tick": 13
         },
         {
           "enemy": "slime",
@@ -317,13 +373,13 @@
         },
         {
           "enemy": "sprout_slime",
-          "lane": 2,
-          "at_tick": 28
+          "lane": 0,
+          "at_tick": 41
         },
         {
           "enemy": "slime",
-          "lane": 3,
-          "at_tick": 28
+          "lane": 1,
+          "at_tick": 43
         }
       ],
       "resolved_threat": 11.5
@@ -334,62 +390,62 @@
       "formation": "offset",
       "spawns": [
         {
-          "enemy": "burrow_mole",
+          "enemy": "wind_hare",
           "lane": 1,
           "at_tick": 0
         },
         {
           "enemy": "slime",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 9
         },
         {
           "enemy": "frost_moth",
-          "lane": 3,
+          "lane": 1,
           "at_tick": 18
         },
         {
           "enemy": "armadillo",
           "lane": 0,
-          "at_tick": 27
+          "at_tick": 29
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "frost_moth",
           "lane": 1,
           "at_tick": 39
         },
         {
           "enemy": "slime",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 48
         },
         {
           "enemy": "frost_moth",
-          "lane": 3,
-          "at_tick": 57
+          "lane": 1,
+          "at_tick": 59
         },
         {
           "enemy": "armadillo",
           "lane": 0,
-          "at_tick": 66
+          "at_tick": 68
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "wind_hare",
           "lane": 1,
-          "at_tick": 78
+          "at_tick": 79
         },
         {
           "enemy": "slime",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 87
         }
       ],
-      "resolved_threat": 16.6
+      "resolved_threat": 16.2
     }
   ],
   "mechanics": {
     "version": 1,
-    "briefing": "用前排拖住来敌，留下第二道输出防线。",
+    "briefing": "北、南两门的怪会先汇到坝口。看闸牌提前布阵；过坝的怪不会被切回另一条路。",
     "rules": []
   },
   "economy": {
@@ -397,7 +453,7 @@
     "replay": 1165,
     "chapter_end": 0
   },
-  "note": "用前排拖住来敌，留下第二道输出防线。",
+  "note": "北、南两门的怪会先汇到坝口。看闸牌提前布阵；过坝的怪不会被切回另一条路。",
   "allow_gate_switch": false,
   "elite_offer": false,
   "seedling_objective": true,
@@ -405,7 +461,25 @@
   "threat_budget": [
     7.2,
     11.5,
-    16.6
+    16.2
   ],
-  "ranged_schedule_revision": "ranged_guard_pressure_v1"
+  "ranged_schedule_revision": "ranged_guard_pressure_v1",
+  "sluice_revision": 2,
+  "sluice_labels": [
+    "溪畔长绕",
+    "近仓薄水"
+  ],
+  "sluice_waves": [
+    {
+      "open": 0
+    },
+    {
+      "open": 1
+    },
+    {
+      "open": 0,
+      "switch_tick": 236,
+      "then": 1
+    }
+  ]
 }

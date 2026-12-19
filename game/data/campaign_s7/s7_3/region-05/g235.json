@@ -1,10 +1,10 @@
 {
   "id": "G235",
-  "name": "235 · 冻溪通道 · 守仓",
+  "name": "235 · 融雪回仓",
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 3,
+  "content_revision": 4,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -16,7 +16,7 @@
   "chapter_name": "冻溪通道",
   "map_template": "g012",
   "difficulty": "standard",
-  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "strategy_hint": "长颈铺北岸火线，蘑菇清浅水近仓的怪群，留心本关一次波中换闸。",
   "initial_food": 8,
   "team_cap": 8,
   "granary_hp": 10,
@@ -40,14 +40,22 @@
         1
       ],
       [
-        8,
+        3,
         6
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        8,
+        4
       ]
     ],
     "fertile_plot": 0,
     "highground_pad": 2,
     "id": "G235_map",
-    "name": "冻溪通道 · 守仓",
+    "name": "融雪回仓",
     "pad_cells": [
       [
         2,
@@ -113,14 +121,30 @@
             ],
             [
               3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
               1
             ],
             [
-              8,
+              7,
               1
             ],
             [
-              8,
+              12,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
               4
             ],
             [
@@ -134,11 +158,95 @@
               6
             ],
             [
-              8,
+              3,
               6
             ],
             [
-              8,
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              10,
               4
             ],
             [
@@ -151,9 +259,17 @@
     ],
     "wetland_cells": [
       [
-        8,
+        5,
+        4
+      ],
+      [
+        6,
         4
       ]
+    ],
+    "sluice_fork": [
+      4,
+      3
     ]
   },
   "waves": [
@@ -201,7 +317,7 @@
       "formation": "offset",
       "spawns": [
         {
-          "enemy": "burrow_mole",
+          "enemy": "wind_hare",
           "lane": 0,
           "at_tick": 0
         },
@@ -221,7 +337,7 @@
           "at_tick": 48
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "frost_moth",
           "lane": 0,
           "at_tick": 78
         },
@@ -241,7 +357,7 @@
           "at_tick": 126
         }
       ],
-      "resolved_threat": 13.6
+      "resolved_threat": 13.5
     },
     {
       "wave": 3,
@@ -317,7 +433,7 @@
       "formation": "offset",
       "spawns": [
         {
-          "enemy": "burrow_mole",
+          "enemy": "wind_hare",
           "lane": 0,
           "at_tick": 0
         },
@@ -337,7 +453,7 @@
           "at_tick": 48
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "frost_moth",
           "lane": 0,
           "at_tick": 78
         },
@@ -358,7 +474,7 @@
           "at_tick": 126
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "wind_hare",
           "lane": 0,
           "at_tick": 156
         },
@@ -378,12 +494,12 @@
           "at_tick": 204
         }
       ],
-      "resolved_threat": 21.5
+      "resolved_threat": 21.1
     }
   ],
   "mechanics": {
     "version": 1,
-    "briefing": "用前排拖住来敌，留下第二道输出防线。",
+    "briefing": "北、南两门的怪会先汇到坝口。看闸牌提前布阵；过坝的怪不会被切回另一条路。",
     "rules": []
   },
   "economy": {
@@ -391,16 +507,37 @@
     "replay": 1300,
     "chapter_end": 0
   },
-  "note": "用前排拖住来敌，留下第二道输出防线。",
+  "note": "北、南两门的怪会先汇到坝口。看闸牌提前布阵；过坝的怪不会被切回另一条路。",
   "allow_gate_switch": false,
   "elite_offer": false,
   "seedling_objective": true,
   "formation_revision": 1,
   "threat_budget": [
     7.2,
-    13.6,
+    13.5,
     21.1,
-    21.5
+    21.1
   ],
-  "ranged_schedule_revision": "ranged_guard_pressure_v1"
+  "ranged_schedule_revision": "ranged_guard_pressure_v1",
+  "sluice_revision": 2,
+  "sluice_labels": [
+    "北雪回堤",
+    "雪融浅浜"
+  ],
+  "sluice_waves": [
+    {
+      "open": 0
+    },
+    {
+      "open": 1
+    },
+    {
+      "open": 0,
+      "switch_tick": 265,
+      "then": 1
+    },
+    {
+      "open": 1
+    }
+  ]
 }

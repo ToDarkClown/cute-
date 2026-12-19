@@ -3,7 +3,7 @@
   "balance_revision": "S5-2",
   "chapter": 4,
   "chapter_name": "回折菜园",
-  "content_revision": 4,
+  "content_revision": 5,
   "elite_offer": true,
   "enabled_terrain": [
     "highground",
@@ -504,5 +504,8 @@
     6.6,
     20.2,
     23.1
+  ],
+  "grain_pad_ids": [
+    3
   ]
 }

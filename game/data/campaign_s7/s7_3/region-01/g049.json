@@ -3,7 +3,7 @@
   "balance_revision": "S5-2",
   "chapter": 5,
   "chapter_name": "三路来客",
-  "content_revision": 5,
+  "content_revision": 6,
   "elite_offer": true,
   "enabled_terrain": [
     "highground",
@@ -630,5 +630,8 @@
     26.5,
     27.1
   ],
-  "ranged_schedule_revision": "ranged_guard_pressure_v1"
+  "ranged_schedule_revision": "ranged_guard_pressure_v1",
+  "grain_pad_ids": [
+    11
+  ]
 }

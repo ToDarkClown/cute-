@@ -1,10 +1,10 @@
 {
   "id": "G211",
-  "name": "211 · 冬储小站 · 守仓",
+  "name": "211 · 芽田过水",
   "map": "M03",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 5,
+  "content_revision": 6,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -16,7 +16,7 @@
   "chapter_name": "冬储小站",
   "map_template": "g033",
   "difficulty": "standard",
-  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "strategy_hint": "先守坝口和两路汇流处。北路绕得远，南路水浅，留一名投手能照顾两边。",
   "initial_food": 5,
   "team_cap": 8,
   "granary_hp": 10,
@@ -36,30 +36,38 @@
     "campaign": true,
     "facility_cells": [
       [
-        6,
+        7,
         1
       ],
       [
-        8,
-        6
+        5,
+        5
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        10,
+        4
       ]
     ],
     "fertile_plot": 0,
     "highground_pad": 2,
     "id": "G211_map",
-    "name": "冬储小站 · 守仓",
+    "name": "芽田过水",
     "pad_cells": [
       [
-        2,
-        0
+        8,
+        3
       ],
       [
-        5,
-        6
+        9,
+        2
       ],
       [
         8,
-        7
+        5
       ],
       [
         12,
@@ -70,32 +78,32 @@
         2
       ],
       [
-        2,
-        6
+        10,
+        3
       ],
       [
-        7,
-        5
+        10,
+        2
       ],
       [
         10,
         5
       ],
       [
-        3,
+        12,
         2
       ],
       [
-        8,
-        0
-      ],
-      [
         12,
-        7
+        1
       ],
       [
-        5,
-        0
+        13,
+        4
+      ],
+      [
+        13,
+        2
       ]
     ],
     "variants": [
@@ -108,27 +116,35 @@
               1
             ],
             [
-              8,
+              5,
               1
             ],
             [
-              8,
+              5,
               3
             ],
             [
-              9,
+              7,
               3
             ],
             [
+              7,
+              1
+            ],
+            [
               9,
-              6
+              1
             ],
             [
-              13,
-              6
+              9,
+              0
             ],
             [
-              13,
+              11,
+              0
+            ],
+            [
+              11,
               3
             ],
             [
@@ -139,38 +155,106 @@
           [
             [
               0,
-              7
+              5
             ],
             [
-              7,
-              7
+              5,
+              5
             ],
             [
-              7,
-              6
-            ],
-            [
-              8,
-              6
-            ],
-            [
-              8,
+              5,
               3
             ],
             [
-              9,
+              7,
               3
             ],
             [
+              7,
+              1
+            ],
+            [
               9,
-              6
+              1
             ],
             [
-              13,
-              6
+              9,
+              0
             ],
             [
-              13,
+              11,
+              0
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              11,
               3
             ],
             [
@@ -184,8 +268,16 @@
     "wetland_cells": [
       [
         8,
-        3
+        4
+      ],
+      [
+        9,
+        4
       ]
+    ],
+    "sluice_fork": [
+      7,
+      3
     ]
   },
   "waves": [
@@ -296,19 +388,19 @@
           "at_tick": 30
         },
         {
-          "enemy": "burrow_mole",
-          "lane": 1,
+          "enemy": "wind_hare",
+          "lane": 0,
           "at_tick": 44
         },
         {
           "enemy": "armadillo",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 47
         },
         {
           "enemy": "armadillo",
           "lane": 0,
-          "at_tick": 61
+          "at_tick": 62
         },
         {
           "enemy": "frost_moth",
@@ -321,7 +413,7 @@
           "at_tick": 87
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "frost_moth",
           "lane": 1,
           "at_tick": 117
         },
@@ -342,7 +434,7 @@
           "at_tick": 165
         }
       ],
-      "resolved_threat": 22.3
+      "resolved_threat": 22.2
     },
     {
       "wave": 4,
@@ -397,19 +489,14 @@
           "at_tick": 124
         },
         {
-          "enemy": "brass_beetle",
-          "lane": 0,
-          "at_tick": 144
-        },
-        {
           "enemy": "wind_hare",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 148
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "brass_beetle",
           "lane": 1,
-          "at_tick": 165
+          "at_tick": 152
         },
         {
           "enemy": "slime",
@@ -417,9 +504,14 @@
           "at_tick": 166
         },
         {
+          "enemy": "wind_hare",
+          "lane": 1,
+          "at_tick": 174
+        },
+        {
           "enemy": "clover_medic",
           "lane": 1,
-          "at_tick": 183
+          "at_tick": 191
         },
         {
           "enemy": "wind_hare",
@@ -429,15 +521,15 @@
         {
           "enemy": "shell_slime",
           "lane": 1,
-          "at_tick": 212
+          "at_tick": 220
         }
       ],
-      "resolved_threat": 31.2
+      "resolved_threat": 30.9
     }
   ],
   "mechanics": {
     "version": 1,
-    "briefing": "用前排拖住来敌，留下第二道输出防线。",
+    "briefing": "北、南两门的怪会先汇到坝口。看闸牌提前布阵；过坝的怪不会被切回另一条路。",
     "rules": []
   },
   "economy": {
@@ -445,7 +537,7 @@
     "replay": 1300,
     "chapter_end": 0
   },
-  "note": "用前排拖住来敌，留下第二道输出防线。",
+  "note": "北、南两门的怪会先汇到坝口。看闸牌提前布阵；过坝的怪不会被切回另一条路。",
   "allow_gate_switch": false,
   "elite_offer": false,
   "seedling_objective": true,
@@ -453,8 +545,29 @@
   "threat_budget": [
     7.2,
     15.4,
-    22.3,
-    31.2
+    22.2,
+    30.9
   ],
-  "ranged_schedule_revision": "ranged_guard_pressure_v1"
+  "ranged_schedule_revision": "ranged_guard_pressure_v1",
+  "sluice_revision": 2,
+  "sluice_labels": [
+    "草埂长弯",
+    "幼田短渠"
+  ],
+  "sluice_waves": [
+    {
+      "open": 0
+    },
+    {
+      "open": 1
+    },
+    {
+      "open": 0,
+      "switch_tick": 285,
+      "then": 1
+    },
+    {
+      "open": 1
+    }
+  ]
 }

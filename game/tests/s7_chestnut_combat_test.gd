@@ -131,8 +131,12 @@ func counters_and_refresh() -> void:
 	e.distance=f.contact
 	m.tick()
 	check(e.target==g.id,"fixture is actually blocked by bigmouth")
-	ticks(m,96)
-	check(e.target==g.id and not e.has("ember_at") and b.get("ember_shots",[]).is_empty(),"same hold prevents aiming throughout contact")
+	var burning_while_held:=false
+	var held_hp:=int(g.hp)
+	for i in 96:
+		m.tick()
+		if e.target==g.id and g.get("ember_source",-1)==e.id and g.hp<held_hp:burning_while_held=true
+	check(e.target==g.id and e.distance==f.contact and burning_while_held,"held chestnut completes aim, flight and damaging burn without moving")
 
 	for id in ["grass_hedge","quiet_whistle","whistle_focus"]:
 		f=fixture()

@@ -1,10 +1,10 @@
 {
   "id": "G260",
-  "name": "260 · 林缘货栈 · 精英前锋",
+  "name": "260 · 夜灯疏水",
   "map": "M01",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 3,
+  "content_revision": 4,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -16,7 +16,7 @@
   "chapter_name": "林缘货栈",
   "map_template": "s7m11",
   "difficulty": "elite",
-  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "strategy_hint": "长颈铺北岸火线，蘑菇清浅水近仓的怪群，留心本关一次波中换闸。",
   "initial_food": 8,
   "team_cap": 9,
   "granary_hp": 10,
@@ -26,7 +26,8 @@
   "first_clear_unlocks": [],
   "enabled_terrain": [
     "fertile",
-    "highground"
+    "highground",
+    "wetland"
   ],
   "route_pool": [
     "G260_map"
@@ -39,18 +40,26 @@
         1
       ],
       [
-        7,
+        3,
         6
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        4
       ]
     ],
     "fertile_plot": 1,
     "highground_pad": 0,
     "id": "G260_map",
-    "name": "林缘货栈 · 精英前锋",
+    "name": "夜灯疏水",
     "pad_cells": [
       [
         3,
-        2
+        1
       ],
       [
         4,
@@ -96,11 +105,127 @@
           [
             [
               0,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
               1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              10,
+              0
             ],
             [
               10,
               1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              10,
+              4
             ],
             [
               10,
@@ -117,11 +242,27 @@
               6
             ],
             [
-              11,
+              3,
               6
             ],
             [
-              11,
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              10,
               3
             ],
             [
@@ -132,7 +273,20 @@
         ]
       }
     ],
-    "wetland_cells": []
+    "wetland_cells": [
+      [
+        8,
+        4
+      ],
+      [
+        9,
+        4
+      ]
+    ],
+    "sluice_fork": [
+      4,
+      3
+    ]
   },
   "waves": [
     {
@@ -243,7 +397,7 @@
           "at_tick": 0
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "wind_hare",
           "lane": 1,
           "at_tick": 9
         },
@@ -264,7 +418,7 @@
           "throw_damage": 10
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "frost_moth",
           "lane": 1,
           "at_tick": 87
         },
@@ -284,7 +438,7 @@
           "at_tick": 156
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "wind_hare",
           "lane": 1,
           "at_tick": 165
         },
@@ -299,7 +453,7 @@
           "at_tick": 204
         }
       ],
-      "resolved_threat": 20.9
+      "resolved_threat": 20.5
     },
     {
       "wave": 4,
@@ -328,63 +482,63 @@
         },
         {
           "enemy": "armadillo",
-          "lane": 0,
-          "at_tick": 58
+          "lane": 1,
+          "at_tick": 67
         },
         {
           "enemy": "shell_slime",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 72
         },
         {
           "enemy": "roller",
-          "lane": 0,
-          "at_tick": 78
+          "lane": 1,
+          "at_tick": 82
         },
         {
           "enemy": "clover_medic",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 107
         },
         {
           "enemy": "shell_thrower",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 117,
           "throw_damage": 10
         },
         {
           "enemy": "shell_slime",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 139
         },
         {
           "enemy": "wind_hare",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 156
         },
         {
           "enemy": "clover_medic",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 174
         },
         {
           "enemy": "slime",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 195
         },
         {
           "enemy": "shell_slime",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 206
         },
         {
           "enemy": "wind_hare",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 234
         },
         {
           "enemy": "shell_slime",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 246,
           "elite": true
         }
@@ -403,22 +557,22 @@
         },
         {
           "enemy": "slime",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 19
         },
         {
           "enemy": "shell_slime",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 39
         },
         {
           "enemy": "wind_hare",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 41
         },
         {
           "enemy": "roller",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 78
         },
         {
@@ -433,23 +587,23 @@
         },
         {
           "enemy": "shell_slime",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 139
         },
         {
           "enemy": "shell_thrower",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 156,
           "throw_damage": 10
         },
         {
           "enemy": "roller",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 174
         },
         {
           "enemy": "wind_hare",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 195
         },
         {
@@ -464,17 +618,17 @@
         },
         {
           "enemy": "slime",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 253
         },
         {
           "enemy": "shell_slime",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 273
         },
         {
           "enemy": "roller",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 276,
           "elite": true
         }
@@ -484,7 +638,7 @@
   ],
   "mechanics": {
     "version": 1,
-    "briefing": "用前排拖住来敌，留下第二道输出防线。",
+    "briefing": "北、南两门的怪会先汇到坝口。看闸牌提前布阵；过坝的怪不会被切回另一条路。",
     "rules": []
   },
   "economy": {
@@ -492,7 +646,7 @@
     "replay": 1475,
     "chapter_end": 9000
   },
-  "note": "用前排拖住来敌，留下第二道输出防线。",
+  "note": "北、南两门的怪会先汇到坝口。看闸牌提前布阵；过坝的怪不会被切回另一条路。",
   "allow_gate_switch": false,
   "elite_offer": true,
   "seedling_objective": true,
@@ -500,9 +654,33 @@
   "threat_budget": [
     8.3,
     19.5,
-    20.9,
+    20.5,
     34.66,
     29.56
   ],
-  "ranged_schedule_revision": "ranged_guard_pressure_v1"
+  "ranged_schedule_revision": "ranged_guard_pressure_v1",
+  "sluice_revision": 2,
+  "sluice_labels": [
+    "灯下长埂",
+    "林仓浅涧"
+  ],
+  "sluice_waves": [
+    {
+      "open": 0
+    },
+    {
+      "open": 1
+    },
+    {
+      "open": 0
+    },
+    {
+      "open": 0,
+      "switch_tick": 335,
+      "then": 1
+    },
+    {
+      "open": 0
+    }
+  ]
 }

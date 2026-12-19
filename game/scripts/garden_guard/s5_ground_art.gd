@@ -14,6 +14,7 @@ static var entry_chevron: Texture2D
 static var facility_glow: GradientTexture2D
 static var pad_cache: Texture2D
 static var stone_cache: Texture2D
+static var leaf_sign_cache: Texture2D
 
 static func tex(alias: String) -> Texture2D:
 	return art.texture(alias) if art != null else null
@@ -33,9 +34,53 @@ static func spot_noise(p: Vector2, index: int) -> float:
 	var value := sin(p.x * 12.9898 + p.y * 78.233 + float(index) * 37.719) * 43758.5453
 	return fposmod(value, 1.0)
 
+static func sealed_pad_floor(canvas: CanvasItem, p: Vector2, raised: bool) -> void:
+	# The B concept keeps the regular footprint. Quiet olive earth replaces
+	# the blue glow and supports the wood sign without looking disabled.
+	var soft := Anchor.soft_shadow()
+	var contact := Anchor.contact_shadow()
+	_soft_disc(canvas, p + Vector2(.5,3), Vector2(29,20.5), Color("#4d4b3a"), .38, soft)
+	oval(canvas, p + Vector2(0,1), Vector2(PAD_RIM_RX,18), Color("#898467",.83))
+	_soft_disc(canvas, p + Vector2(-2,-2), Vector2(19.5,13.5), Color("#ada77b"), .56, contact)
+	canvas.draw_set_transform(p + Vector2(0,1), 0.0, Vector2(1,PAD_ELLIPSE_Y))
+	canvas.draw_arc(Vector2.ZERO, PAD_RIM_RX, 0.0, TAU, 44, Color("#6d6c52",.64), 1.0,true)
+	canvas.draw_arc(Vector2.ZERO, PAD_RIM_RX - .9, PI * 1.05, PI * 1.84, 22, Color("#c2bb8c",.42), 1.0,true)
+	canvas.draw_set_transform(Vector2.ZERO)
+	var count := 7 if raised else 5
+	var ring := Vector2(20.5,14.2) if raised else Vector2(21.5,14.8)
+	for i in range(count):
+		var angle := TAU * float(i) / float(count) + .42 + (spot_noise(p, i) - .5) * .36
+		var reach := 1.0 + (spot_noise(p,i + 7) - .5) * .12
+		var at := p + Vector2(cos(angle) * ring.x, sin(angle) * ring.y) * reach
+		var stone := (3.5 if raised else 2.9) * (.85 + spot_noise(p,i + 13) * .35)
+		var points:=PackedVector2Array([at+Vector2(-stone,0),at+Vector2(-stone*.52,-stone*.62),at+Vector2(stone*.33,-stone*.71),at+Vector2(stone,0),at+Vector2(stone*.42,stone*.41),at+Vector2(-stone*.53,stone*.48)])
+		canvas.draw_colored_polygon(points, Color("#777052",.91))
+		canvas.draw_polyline(PackedVector2Array([points[0],points[1],points[2],points[3]]),Color("#aaa17b",.79),1.0,true)
+	for i in range(22):
+		var angle := spot_noise(p, i+70) * TAU
+		var reach := sqrt(spot_noise(p,i+100))
+		var point := p + Vector2(cos(angle)*20.0,sin(angle)*13.0) * reach
+		canvas.draw_circle(point,.55 + spot_noise(p,i+130) * .46,Color("#d1c599",.12 + reach*.12),true,-1.0,true)
+
+## Hover only: a quiet slate-blue rim, no deployable sparks or motion.
+static func sealed_pad_hover(canvas: CanvasItem, p: Vector2, strength: float) -> void:
+	canvas.draw_set_transform(p, 0.0, Vector2(1, PAD_ELLIPSE_Y))
+	canvas.draw_arc(Vector2.ZERO, 28.0, 0, TAU, 56, Color("536b78", .49 * strength), 3.2, true)
+	canvas.draw_arc(Vector2.ZERO, 27.8, 0, TAU, 56, Color("92b4c9", .77 * strength), 1.6, true)
+	canvas.draw_set_transform(Vector2.ZERO)
+
+static func sealed_pad_sign(canvas: CanvasItem, p: Vector2) -> void:
+	# Approved B concept vector: a slanted wood face with a leaf stamp, a
+	# stake touching the pad and a short contact shade. Cached at 3x.
+	if leaf_sign_cache == null:
+		var leaf_sign := Image.new()
+		var svg := '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -30 52 53" width="156" height="159"><defs><linearGradient id="wood" x1="0%" y1="0%" x2="18%" y2="100%"><stop stop-color="#ead0a0"/><stop offset="1" stop-color="#b98f5d"/></linearGradient></defs><ellipse cx="7" cy="6" rx="16" ry="5" fill="#383c30" opacity=".35" transform="rotate(-11)"/><path d="M5-8 4 13 1 16-.5 11 0-9Z" fill="#927250" stroke="#5b4c3c" stroke-width="1.5"/><path d="M-11-17Q-12-21-6-22H10Q16-22 17-17l-1 13q0 2-4 3L-7 1q-4 0-4-4Z" fill="url(#wood)" stroke="#594a36" stroke-width="1.8" transform="rotate(-10)"/><path d="m-8-16 20-3m-9 15 8-2" stroke="#9e7d52" stroke-width="1.1" opacity=".55" stroke-linecap="round"/><path d="M2-6q1-6 4-10m-3 5q-7 1-8-5 7-1 8 5m.5-.9q.6-5.5 6.4-6-1 6-6.4 6" fill="#879b6c" stroke="#58654e" stroke-width="1.05" stroke-linecap="round"/><path d="M-15 7l3-1m-6 4 3-1" fill="none" stroke="#ded0a4" stroke-width="1.5" stroke-linecap="round"/></svg>'''
+		if leaf_sign.load_svg_from_string(svg) != OK:return
+		leaf_sign_cache = ImageTexture.create_from_image(leaf_sign)
+	canvas.draw_texture_rect(leaf_sign_cache,Rect2(p+Vector2(-19.2,-24),Vector2(41.6,42.4)),false)
+
 ## Trodden ground where a guardian can stand. Built from overlapping soft discs
-## instead of one textured circle: the round patch edge was the reason a pad
-## read as a mud pit sitting on the meadow.
+## instead of one textured circle; lives unchanged beneath all available pads.
 static func pad_ground(canvas: CanvasItem, p: Vector2, raised: bool, material: Dictionary = {}) -> void:
 	var soft := Anchor.soft_shadow()
 	var contact := Anchor.contact_shadow()

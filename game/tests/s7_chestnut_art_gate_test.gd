@@ -88,7 +88,9 @@ func run() -> void:
 	var actual_path: String=frames[default_key]
 	# Simulate a partially synced machine in this process only; neither the
 	# real resource files nor any player save is renamed or overwritten.
-	frames[default_key]="res://unavailable-chestnut-frame-set.tres"
+	var unavailable := actual_path.get_basename() + ".unavailable-test-fixture.tres"
+	check(not ResourceLoader.exists(unavailable), "still a missing frame-set fixture")
+	frames[default_key]=unavailable
 	Balance.chestnut_art_confirmed=false
 	var app: Node=Scene.instantiate()
 	app.boss_key=NoKeys.new()

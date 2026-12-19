@@ -4,7 +4,7 @@
   "map": "M01",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 4,
+  "content_revision": 5,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -16,7 +16,7 @@
   "chapter_name": "树根双守",
   "map_template": "g081",
   "difficulty": "standard",
-  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "strategy_hint": "前两波分上下路来：先看上路，下一波先看下路。第三波留意钻地的小鼹鼠。",
   "initial_food": 9,
   "team_cap": 8,
   "granary_hp": 10,
@@ -231,11 +231,6 @@
       "formation": "patrol",
       "spawns": [
         {
-          "enemy": "slime",
-          "lane": 3,
-          "at_tick": 0
-        },
-        {
           "enemy": "armadillo",
           "lane": 0,
           "at_tick": 0
@@ -246,48 +241,33 @@
           "at_tick": 0
         },
         {
-          "enemy": "armadillo",
-          "lane": 2,
-          "at_tick": 0
-        },
-        {
-          "enemy": "slime",
-          "lane": 3,
-          "at_tick": 39
-        },
-        {
-          "enemy": "slime",
-          "lane": 0,
-          "at_tick": 39
-        },
-        {
           "enemy": "slime",
           "lane": 1,
           "at_tick": 39
         },
         {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 65
+        },
+        {
           "enemy": "armadillo",
           "lane": 2,
-          "at_tick": 39
+          "at_tick": 65
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 104
         }
       ],
-      "resolved_threat": 9.8
+      "resolved_threat": 7.2
     },
     {
       "wave": 2,
       "name": "重甲前卫",
       "formation": "armor",
       "spawns": [
-        {
-          "enemy": "armadillo",
-          "lane": 0,
-          "at_tick": 0
-        },
-        {
-          "enemy": "shell_slime",
-          "lane": 1,
-          "at_tick": 0
-        },
         {
           "enemy": "slime",
           "lane": 2,
@@ -297,11 +277,6 @@
           "enemy": "brass_beetle",
           "lane": 3,
           "at_tick": 0
-        },
-        {
-          "enemy": "armadillo",
-          "lane": 0,
-          "at_tick": 39
         },
         {
           "enemy": "shell_thrower",
@@ -311,27 +286,32 @@
           "throw_armor": 8
         },
         {
-          "enemy": "brass_beetle",
-          "lane": 3,
-          "at_tick": 39
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 55
         },
         {
           "enemy": "shell_slime",
           "lane": 1,
-          "at_tick": 44
+          "at_tick": 55
         },
         {
           "enemy": "armadillo",
           "lane": 0,
-          "at_tick": 78
+          "at_tick": 94
         },
         {
           "enemy": "shell_slime",
           "lane": 1,
-          "at_tick": 88
+          "at_tick": 99
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 133
         }
       ],
-      "resolved_threat": 20.4
+      "resolved_threat": 15.4
     },
     {
       "wave": 3,
@@ -349,11 +329,6 @@
           "at_tick": 9
         },
         {
-          "enemy": "frost_moth",
-          "lane": 3,
-          "at_tick": 18
-        },
-        {
           "enemy": "armadillo",
           "lane": 0,
           "at_tick": 27
@@ -364,19 +339,14 @@
           "at_tick": 30
         },
         {
-          "enemy": "burrow_mole",
-          "lane": 1,
-          "at_tick": 44
+          "enemy": "frost_moth",
+          "lane": 3,
+          "at_tick": 46
         },
         {
           "enemy": "armadillo",
           "lane": 2,
           "at_tick": 47
-        },
-        {
-          "enemy": "frost_moth",
-          "lane": 3,
-          "at_tick": 57
         },
         {
           "enemy": "armadillo",
@@ -399,33 +369,23 @@
           "at_tick": 87
         },
         {
-          "enemy": "frost_moth",
-          "lane": 3,
-          "at_tick": 96
-        },
-        {
           "enemy": "armadillo",
           "lane": 0,
           "at_tick": 105
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 3,
+          "at_tick": 124
         }
       ],
-      "resolved_threat": 24.8
+      "resolved_threat": 20.6
     },
     {
       "wave": 4,
       "name": "重甲前卫",
       "formation": "armor",
       "spawns": [
-        {
-          "enemy": "armadillo",
-          "lane": 2,
-          "at_tick": 0
-        },
-        {
-          "enemy": "shell_slime",
-          "lane": 3,
-          "at_tick": 0
-        },
         {
           "enemy": "slime",
           "lane": 0,
@@ -435,11 +395,6 @@
           "enemy": "brass_beetle",
           "lane": 1,
           "at_tick": 0
-        },
-        {
-          "enemy": "armadillo",
-          "lane": 2,
-          "at_tick": 39
         },
         {
           "enemy": "shell_thrower",
@@ -448,19 +403,14 @@
           "throw_damage": 10
         },
         {
-          "enemy": "brass_beetle",
-          "lane": 1,
-          "at_tick": 39
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 55
         },
         {
           "enemy": "shell_slime",
           "lane": 3,
-          "at_tick": 44
-        },
-        {
-          "enemy": "armadillo",
-          "lane": 2,
-          "at_tick": 78
+          "at_tick": 55
         },
         {
           "enemy": "slime",
@@ -468,27 +418,27 @@
           "at_tick": 78
         },
         {
-          "enemy": "brass_beetle",
-          "lane": 1,
-          "at_tick": 78
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 94
         },
         {
           "enemy": "shell_slime",
           "lane": 3,
-          "at_tick": 88
+          "at_tick": 99
         },
         {
           "enemy": "armadillo",
           "lane": 2,
-          "at_tick": 117
+          "at_tick": 133
         },
         {
           "enemy": "shell_slime",
           "lane": 3,
-          "at_tick": 132
+          "at_tick": 187
         }
       ],
-      "resolved_threat": 28.1
+      "resolved_threat": 19.1
     }
   ],
   "mechanics": {
@@ -507,10 +457,10 @@
   "seedling_objective": true,
   "formation_revision": 1,
   "threat_budget": [
-    9.8,
-    20.4,
-    24.8,
-    28.1
+    7.2,
+    15.4,
+    20.6,
+    19.1
   ],
   "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

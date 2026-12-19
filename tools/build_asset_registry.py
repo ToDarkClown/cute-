@@ -233,6 +233,7 @@ FRUIT_TRAIN_TRACK = re.compile(r"^audio/s5/fruit_machine_v3/train/(?:super_24|tr
 
 
 UNUSED_HINTS = [
+    (re.compile(r"^garden_guard/frontline_scarecrow/(attack|death)\.png$"), "用户指定保留的初版前哨序列帧；不默认加载，不视为待删资源"),
     (re.compile(r"fonts/.*\.txt$"), "字体许可原文"),
     (re.compile(r"^garden_guard/s5_fruit_kit/(?:a|b|p)\d"), "水果机原包符号/面板切片，已被 s5_reel_kit 与程序绘制取代"),
     (re.compile(r"^garden_guard/s5_fruit_kit/"), "水果机原包切片，运行时只用 s5_slot_view.gd 的 14 张外壳件"),
@@ -466,6 +467,7 @@ def main():
     add("")
     add("## 八、维护")
     add("")
+    add("- G028 前哨默认使用 C 款暮色巡守；attack.png / death.png 保留初版、仅在新版未导入时成对回退，不是待删资源。")
     add("- 霜扇蛾及珍珠造型的飞行图集原位替换，复用项目既有原画；源、生成命令与图集规格见 [素材调用与登记规范 §6](素材调用与登记规范.md)。")
     add("- 主线胜败演出：`s7_campaign_cadence.gd` 原创程序合成两组敲击声和短乐（内存生成，无独立资源文件）；参数、来源及样本哈希见 [素材调用与登记规范 §8](素材调用与登记规范.md)。")
     add("- 2026-12-15 移出 84 张跑灯水果机参考切片及 2 条停用语音，见 [归档及哈希](../../research/garden-guard/retired-runtime-20261215/inventory.csv)。保留的 result_blank.png 是大厅封面重制输入，已在导出预设明确排除。")

@@ -184,7 +184,7 @@
   "teach": [],
   "team_cap": 9,
   "unlock_after": "G080",
-  "content_revision": 4,
+  "content_revision": 5,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -626,8 +626,9 @@
         },
         {
           "at_tick": 33,
-          "enemy": "slime",
-          "lane": 0
+          "enemy": "wind_hare",
+          "lane": 0,
+          "counterraid_group": "south"
         },
         {
           "at_tick": 55,
@@ -643,7 +644,8 @@
           "at_tick": 82,
           "enemy": "shell_thrower",
           "lane": 1,
-          "throw_damage": 10
+          "throw_damage": 10,
+          "counterraid_group": "north"
         },
         {
           "at_tick": 94,
@@ -677,8 +679,10 @@
         },
         {
           "at_tick": 161,
-          "enemy": "armadillo",
-          "lane": 1
+          "enemy": "shell_thrower",
+          "lane": 1,
+          "counterraid_group": "north",
+          "throw_damage": 9
         },
         {
           "at_tick": 178,
@@ -692,8 +696,9 @@
         },
         {
           "at_tick": 198,
-          "enemy": "armadillo",
-          "lane": 0
+          "enemy": "wind_hare",
+          "lane": 0,
+          "counterraid_group": "south"
         },
         {
           "at_tick": 214,
@@ -727,7 +732,7 @@
         }
       ],
       "wave": 5,
-      "resolved_threat": 33.5,
+      "resolved_threat": 34.8,
       "formation": "offset"
     },
     {
@@ -853,7 +858,7 @@
   ],
   "map_template": "g033",
   "difficulty": "easy",
-  "strategy_hint": "两股来路的防区相距较远，先看哪一侧更缺火力。",
+  "strategy_hint": "雪埂反攻：第 5 波前选拆一窝，原有阵地照常守。两股来路的防区相距较远，先看哪一侧更缺火力。",
   "formation_revision": 1,
   "region_id": "region-02",
   "chapter_id": "chapter-09",
@@ -862,7 +867,33 @@
     26.9,
     12.6,
     32.4,
-    33.5,
+    34.8,
     36.3
-  ]
+  ],
+  "counterraid": {
+    "version": 1,
+    "wave": 5,
+    "look": "winter",
+    "onboard": false,
+    "targets": [
+      {
+        "id": "north",
+        "lane": 1,
+        "name": "南窝",
+        "route": "南路",
+        "enemy": "shell_thrower",
+        "threat": "向守卫投掷果壳",
+        "count": 2
+      },
+      {
+        "id": "south",
+        "lane": 0,
+        "name": "北窝",
+        "route": "北路",
+        "enemy": "wind_hare",
+        "threat": "为同路小怪提速",
+        "count": 2
+      }
+    ]
+  }
 }

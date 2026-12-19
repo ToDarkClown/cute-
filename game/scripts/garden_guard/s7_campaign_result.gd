@@ -14,6 +14,8 @@ static func stats(model: Object, battle: Dictionary) -> String:
 		fields.append("第 %d 波" % mini(size, int(battle.wave) + 1))
 	if battle.has("kills"):
 		fields.append("击败 %d 位" % battle.kills)
+	if battle.has("outpost"):
+		fields.append("前哨守住" if battle.outpost.hp>0 else "前哨退场")
 	var leaks: Variant = battle.get("report", {}).get("leaks")
 	if leaks is Array:
 		fields.append("漏防 %d 次" % leaks.size())
@@ -31,6 +33,9 @@ static func funds(model: Object, battle: Dictionary, actual: int) -> Dictionary:
 			if value > 0:
 				quoted += value
 				parts.append({"base":"首通 ", "chapter":"章末 ", "replay":"重打 "}[key] + model.Economy.format(value))
+		if quote.get("outpost",0)>0:
+			quoted+=int(quote.outpost)
+			parts.append("前哨谢礼 " + model.Economy.format(quote.outpost))
 	else:
 		quoted = int(battle.get("defeat_reward", 0))
 	var capped := actual < quoted

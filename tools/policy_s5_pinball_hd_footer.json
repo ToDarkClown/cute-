@@ -1,0 +1,158 @@
+{
+  "id": "pinball_footer_hd_20261218",
+  "provenance": "Straight-alpha 2x compilation of the 12 original supplied kit keys; no resampling. Existing media remains untouched.",
+  "generator": "tools/build_pinball_footer_atlas.ps1",
+  "consumer": "game/scripts/garden_guard/arcade_footer_skin.gd",
+  "target": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_footer_keys_hd.png",
+  "sha256": "f68190a11e83ed3f59930b19730865ac89e61e1fb92f02b411973069ca0bf378",
+  "canvas": [
+    352,
+    180
+  ],
+  "tiles": [
+    {
+      "family": "ivory",
+      "state": "normal",
+      "source": "design/cute-ui-design-kit/07-art/pinball/png/@2x/pin_key_ivory_normal.png",
+      "sha256": "7ad8d2654e524ee327aaf8585f2927310f0de58707105004579823709e99487b",
+      "source_rect": [
+        0,
+        0,
+        88,
+        60
+      ]
+    },
+    {
+      "family": "ivory",
+      "state": "hover",
+      "source": "design/cute-ui-design-kit/07-art/pinball/png/@2x/pin_key_ivory_hover.png",
+      "sha256": "022a9b68163462df2ab48fa68e33c46bab13828a4691f7a90c0098293376517c",
+      "source_rect": [
+        88,
+        0,
+        88,
+        60
+      ]
+    },
+    {
+      "family": "ivory",
+      "state": "pressed",
+      "source": "design/cute-ui-design-kit/07-art/pinball/png/@2x/pin_key_ivory_pressed.png",
+      "sha256": "9f655d8579c04ba0cac384cef1dfda435ef40bea54eeb04db447245ef29b5823",
+      "source_rect": [
+        176,
+        0,
+        88,
+        60
+      ]
+    },
+    {
+      "family": "ivory",
+      "state": "disabled",
+      "source": "design/cute-ui-design-kit/07-art/pinball/png/@2x/pin_key_ivory_disabled.png",
+      "sha256": "0031b30b976971dabd4594d3b0f2689bbe96a14f2bdb1e1f2d5ba343d035c3e6",
+      "source_rect": [
+        264,
+        0,
+        88,
+        60
+      ]
+    },
+    {
+      "family": "gold",
+      "state": "normal",
+      "source": "design/cute-ui-design-kit/07-art/pinball/png/@2x/pin_key_gold_normal.png",
+      "sha256": "3588adb0d0a15dcc77de99ba6f97a3bc44d42c6afa3c429533ff3c3b398101bc",
+      "source_rect": [
+        0,
+        60,
+        88,
+        60
+      ]
+    },
+    {
+      "family": "gold",
+      "state": "hover",
+      "source": "design/cute-ui-design-kit/07-art/pinball/png/@2x/pin_key_gold_hover.png",
+      "sha256": "7b64c9e0d8f85c3a084c388b74de2df4108f3e039dda4bc64b04267e57729a49",
+      "source_rect": [
+        88,
+        60,
+        88,
+        60
+      ]
+    },
+    {
+      "family": "gold",
+      "state": "pressed",
+      "source": "design/cute-ui-design-kit/07-art/pinball/png/@2x/pin_key_gold_pressed.png",
+      "sha256": "27b70a3a2b380b8db467a9cb54d8df7a166940ac476449a4434c03b009f33466",
+      "source_rect": [
+        176,
+        60,
+        88,
+        60
+      ]
+    },
+    {
+      "family": "gold",
+      "state": "disabled",
+      "source": "design/cute-ui-design-kit/07-art/pinball/png/@2x/pin_key_gold_disabled.png",
+      "sha256": "212a5cda2b5c9be7c4b04870c8c6f14b6989edf0913cc0a5978102079a524432",
+      "source_rect": [
+        264,
+        60,
+        88,
+        60
+      ]
+    },
+    {
+      "family": "tool",
+      "state": "normal",
+      "source": "design/cute-ui-design-kit/07-art/pinball/png/@2x/pin_key_tool_normal.png",
+      "sha256": "a2eafeb1897e319df0b21b02911212a307164233dc95a2e95b4b0e5b49017d53",
+      "source_rect": [
+        0,
+        120,
+        80,
+        60
+      ]
+    },
+    {
+      "family": "tool",
+      "state": "hover",
+      "source": "design/cute-ui-design-kit/07-art/pinball/png/@2x/pin_key_tool_hover.png",
+      "sha256": "46de2c8f38408e352f6bc9106b43c0121d09de4e761bf13be3b3cca4abba631c",
+      "source_rect": [
+        88,
+        120,
+        80,
+        60
+      ]
+    },
+    {
+      "family": "tool",
+      "state": "pressed",
+      "source": "design/cute-ui-design-kit/07-art/pinball/png/@2x/pin_key_tool_pressed.png",
+      "sha256": "04f3a97aef6689b9fc0abc86e0710064bd48bfc9eb4537b6f085bf4c8be7ae9f",
+      "source_rect": [
+        176,
+        120,
+        80,
+        60
+      ]
+    },
+    {
+      "family": "tool",
+      "state": "disabled",
+      "source": "design/cute-ui-design-kit/07-art/pinball/png/@2x/pin_key_tool_disabled.png",
+      "sha256": "fcabb4e5e21fb4c5af08d34fa07fafbe89c07f1a7b965cf55ca2258391cf4739",
+      "source_rect": [
+        264,
+        120,
+        80,
+        60
+      ]
+    }
+  ]
+}

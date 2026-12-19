@@ -2,6 +2,7 @@ extends RefCounted
 const RouteUpgrades = preload("res://scripts/garden_guard/s5_route_upgrades.gd")
 ## Versioned combat values. Old S5 battles never enter these methods.
 const REVISION="S5-2"
+const CAMPAIGN_MUSHROOM_COST := 6
 const SINGLE_BLOCK := "S7-3C"
 const MULTI_BLOCK := "S7-3B"
 # Independent of the single-slot ruleset: old S7-3C saves must not opt in on resume.
@@ -500,7 +501,7 @@ static func install(m: RefCounted, previous: Dictionary, retry: bool) -> void:
 	if m.campaign.positions.has(b.level):
 		for guardian in b.balance_snapshot.guardians:
 			if guardian.id == "mushroom":
-				guardian.cost = 6
+				guardian.cost = CAMPAIGN_MUSHROOM_COST
 				b.balance_snapshot.mushroom_cost_revision = 1
 				break
 	b.hp_multiplier=b.balance_level.hp_multiplier
@@ -570,7 +571,7 @@ static func codex_guardian_skill(id: String, definition: Dictionary, stats: Dict
 		"bigmouth":
 			return "阻挡来客且生命低于 60% 时自动触发减伤（开波即就绪）。"
 		"healer":
-			return "治疗生命低于 35% 的伙伴时，本次治疗额外 +3（无伤员时不耗冷却，不能治疗基地或复活）。"
+			return "治疗生命低于 35% 的伙伴时，本次治疗额外 +3（不能给自己或基地回血，不能复活；没有其他伤员不耗冷却）。"
 		"longneck":
 			var bonus: int = int(definition.get("skill", {}).get("bonus_damage", 4))
 			return "每第 4 次有效普攻附带 %d 点额外物理伤害，计数跨波保留。" % bonus
@@ -588,6 +589,9 @@ static func codex_guardian_skill(id: String, definition: Dictionary, stats: Dict
 
 static func codex_enemy_skill(id: String, fallback: String) -> String:
 	match id:
+		"clover_medic":
+			# The original dose comes from this battle snapshot. Only its display text changes.
+			return fallback.replace("受伤同伴","受伤目标").replace("最低的同伴","最低的目标")+" 被拦住也能施法，包括救自己。"
 		"slime":
 			return "没有特殊技能，沿路线慢步前进。"
 		"armadillo":
@@ -605,21 +609,29 @@ static func codex_enemy_skill(id: String, fallback: String) -> String:
 		"burrow_mole":
 			return "遇到前方能拦住它的大嘴，会刨土预警约 1 秒，再从下方绕过。每只只试一次，潜行时打不到，露头后可以再打。"
 		"shell_thrower":
-			return "只瞄当前射程内的守卫，优先打后排；够不到后排就打近处前排。投出种子后边走边等，再准备下一投。"
+			return "只瞄当前射程内的守卫，优先打后排；够不到后排就打近处前排。投出种子后会重新装填，被拦住也能再投。"
 		"slimelet":
 			return "由花苞史莱姆分裂而成，不会再次分裂，也不会产出筹备粮。"
 	return fallback
 
-static func codex_enemy_counter(id: String, fallback: String) -> String:
+static func codex_enemy_counter(id: String, fallback: String, model: Variant = null) -> String:
+	# Historical AI/combat snapshots retain their original text; never suggest a
+	# skill a player cannot equip on this expedition, or tell them to cast an empty slot.
+	var whistle := ""
+	if id in ["shell_thrower","chestnut_slinger","clover_medic"] and model != null and model.new_skill_kit() and model.tool_open("quiet_whistle"):
+		whistle = " 蓄力时用收声哨打断。" if "quiet_whistle" in model.state.battle.get("tools",[]) else " 准备时可装备收声哨，打断蓄力。"
 	match id:
+		"shell_thrower":return "大嘴能挡路，挡不住它投种子。让医师离来路远些，留在能奶到前排的位置。"+whistle
+		"chestnut_slinger":return "大嘴拦住它也会挨热栗。医师照看前排，别让同一名守卫一直吃灼烧。"+whistle
+		"clover_medic":return "叶帽发亮是在备药，拦住也照样能救自己。让两名守卫的火力盖住它经过的那段路。"+whistle
 		"burrow_mole":
-			return "趁它刨土时用扫叶大耙打断，或在大嘴后面另留火力，等它露头。"
+			return "在大嘴后面另留火力，等它露头。"
 		"slime":
 			return "任意输出都能应对：零散时用单体，成团时用群攻。"
 		"shell_slime":
-			return "先用前排拦住，再集中鸡太美、萝卜猫等术式火力赶跑。"
+			return "让大嘴拦住，给其他守卫多留几次出手的时间。术式伤害不吃它的物抗。"
 		"roller":
 			return "提前阻挡、范围减速或后推；大嘴需留够生命迎接冲撞。"
 		"wind_hare":
-			return "布置雾阵或藤根陷阱减速，避免同路来客快速冲过火力区。"
+			return "哨兔会催同一路的来客快跑，把两处火力叠在拐角，别让它们一口气冲过去。"
 	return fallback

@@ -1,4 +1,8 @@
 extends "res://scripts/garden_guard/s4_frozen/s4_model.gd"
+const CounterRaid=preload("res://scripts/garden_guard/s7_counterraid.gd")
+const HarvestWater=preload("res://scripts/garden_guard/s7_harvest_water.gd")
+const GrainPads=preload("res://scripts/garden_guard/s7_grain_pads.gd")
+const Sluice=preload("res://scripts/garden_guard/s7_sluice.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Companion=preload("res://scripts/garden_guard/s5_companion.gd")
 const BossKey=preload("res://scripts/garden_guard/s5_boss_key.gd")
@@ -41,6 +45,7 @@ const TrialSetup=preload("res://scripts/garden_guard/s7_trial_setup.gd")
 var campaign: RefCounted
 var classic_levels: Dictionary={}
 var starting_snapshot: Dictionary={}
+var preview_sluice_prototype := false
 var s5: Dictionary
 var s4_data: Dictionary
 var legacy_combat: RefCounted
@@ -130,6 +135,11 @@ func is_balance_v2() -> bool:return Balance.active(self)
 func definition(actor: String, guardian: bool = true) -> Dictionary:
 	if state.battle.is_empty() or is_balance_v2():
 		var entry := Balance.definition(self,actor,guardian)
+		# A quote is for the next purchase, not a rewrite of an already-paid guardian.
+		if guardian and actor == "mushroom" and not entry.is_empty() and (state.battle.is_empty() or campaign.positions.has(state.battle.get("level",""))):
+			if entry.cost != Balance.CAMPAIGN_MUSHROOM_COST:
+				entry = entry.duplicate()
+				entry.cost = Balance.CAMPAIGN_MUSHROOM_COST
 		if guardian and state.battle.get("form","") == "route_recruit" and not entry.is_empty():
 			entry = entry.duplicate()
 			entry.cost = maxi(1, entry.cost - 1)
@@ -281,6 +291,7 @@ func migrate(old: Dictionary) -> Dictionary:
 	return s
 func migrate_settings(settings: Dictionary) -> void:
 	if not settings.has("s5_tutorials"): settings.s5_tutorials = []
+	if not settings.has("s5_enemy_encounters"):settings.s5_enemy_encounters=[]
 	for key in ["garden_volume", "pet_volume", "typing_volume"]:
 		if not settings.has(key):
 			settings[key] = settings.volume
@@ -406,6 +417,7 @@ func can_recruit(actor: String) -> bool:
 	return actor in state.battle.get("campaign_recruits", state.profile.unlocked)
 
 func placement_error(actor: String, pad: int, moving_id: int = -1) -> String:
+	if GrainPads.blocked(state.battle, pad):return "守位封禁 · 花 %d 筹备粮解锁" % GrainPads.COST
 	if not can_recruit(actor):
 		return "守卫尚未解锁 · " + guard_unlock_hint(actor)
 	var fallen := fallen_guard_on_pad(pad) if moving_id < 0 else {}
@@ -561,6 +573,11 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 		and previous.get("balance_revision") == Balance.REVISION \
 		and not previous.get("balance_snapshot", {}).has("single_block_rules")
 	starting_snapshot=previous.get("campaign_snapshot",{}) if retry and previous.get("level")==level_id else {}
+	if preview_sluice_prototype:
+		preview_sluice_prototype=false
+		if not retry and level_id==Sluice.LEVEL:
+			var prototype: Dictionary = campaign.base_level(level_id,5)
+			if not prototype.is_empty():starting_snapshot={"level":prototype}
 	if not super.start_mission(assist,level_id,modifier,elite,retry):starting_snapshot={};return false
 	var b=state.battle;b.ruleset="S5";b.economy_version=Economy.VERSION;b.balance_revision="S5-1";b.seed=((state.mission_counter*2654435761)^0x53a7b19d)&0xffffffff
 	b.armor_revision=1
@@ -609,6 +626,8 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	b.tool_capacity=3 if "commands" in b.tree else 2
 	b.commands_left=b.tool_capacity
 	b.food+=starting_food_bonus(b.tree)
+	GrainPads.install(b, level(), previous, retry, custom and not campaign.overrides.has(level_id) and not b.get("growth_preview",false) and not b.get("editor_preview",false))
+	Sluice.install(self, b, previous, retry, custom and not campaign.overrides.has(level_id))
 	b.harvest_count=0;b.goal={"kind":level().goal,"hp":[6,6] if level().goal=="dual" else [],"cart":{"spawned":false,"hp":6,"distance":0.0,"arrived":false},"result":"pending"}
 	b.seals=[];b.tool_events=[];b.reward_rng=Routes.stream(b.seed,b.level,"reward");b.report.route=recipe_id;b.report.variant=variant;b.report.tool_hits=0;b.report.push_distance=0.0;b.report.seal_shield=0;b.report.contacts=[];b.report.harvest=0;b.report.basket_damage=[];b.last_basket_used=false
 	if level().has("mechanics"):
@@ -626,6 +645,8 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 		b.team_cap=b.campaign_snapshot.level.team_cap
 	Balance.install(self,previous,retry)
 	if custom and is_balance_v2():
+		S5Combat.Outpost.install(self,previous,retry)
+		CounterRaid.install(self,previous,retry)
 		if level_id==S5Combat.Clover.LEVEL and b.balance_level.get("content_revision",0)>=3 \
 				and not campaign.overrides.has(level_id) and (not retry or previous.get("clover_triage_revision",0)==S5Combat.Clover.REVISION):
 			b.clover_triage_revision=S5Combat.Clover.REVISION
@@ -658,6 +679,12 @@ func start_campaign_sample(id: String) -> bool:
 	return start_campaign_preview(id)
 
 func start_campaign_preview(id: String, all_recruits: bool = false, full_tree: bool = false, growth_profile: String = "", trial: Dictionary = {}) -> bool:
+	var prototype_requested: bool = trial.get("sluice_prototype",false)==true
+	if prototype_requested:
+		var arguments := OS.get_cmdline_user_args()
+		if id!=Sluice.LEVEL or "--preview" not in arguments or "--test-user" not in arguments:
+			last_error="样板只在隔离试炼中开放"
+			return false
 	if not trial.is_empty():
 		last_error = TrialSetup.validate(trial)
 		if not last_error.is_empty():
@@ -703,7 +730,9 @@ func start_campaign_preview(id: String, all_recruits: bool = false, full_tree: b
 	if not trial.is_empty():
 		preview_growth_after = future_after
 		TrialSetup.apply_growth(self, trial)
+	preview_sluice_prototype=prototype_requested
 	var started := start_mission(false, id)
+	preview_sluice_prototype=false
 	if started:
 		state.battle.growth_preview = true
 	return started
@@ -721,6 +750,8 @@ func starting_food_bonus(tree: Array) -> int:
 func wave_queue() -> Array:
 	if is_balance_v2():
 		var b=state.battle
+		if b.has("counterraid_choice") and b.wave==CounterRaid.wave_index(b):return CounterRaid.queue(b)
+		if b.has("sluice_lane"):return Sluice.queue(b)
 		return b.balance_level.waves[b.wave].spawns.duplicate(true) if b.wave<b.balance_level.waves.size() else []
 	var queue=super.wave_queue()
 	apply_progressive_armor(queue)
@@ -962,6 +993,7 @@ func can_start() -> bool:
 		return guard.hp > 0 and stats(guard.actor).get("damage", 0) > 0)
 
 func start_wave() -> bool:
+	if CounterRaid.awaiting(state.battle):return false
 	if not is_s5():return super.start_wave()
 	if not super.start_wave():return false
 	if not is_balance_v2():
@@ -1321,6 +1353,7 @@ func finish_wave() -> void:
 	var mechanics: Dictionary = b.get("mechanics", {})
 	if mechanics.has("escort") and (not b.goal.cart.segment_done or b.goal.cart.hp <= 0):
 		return
+	var cleared_wave: int=b.wave
 	var wounds={}
 	if is_balance_v2():
 		S5Combat.Ember.clear_wave(b)
@@ -1369,6 +1402,8 @@ func finish_wave() -> void:
 	wave_end_survivors = null
 	if is_balance_v2():
 		for g in b.guardians:g.hp=wounds[g.id];g.shield_pools={};g.shield=0
+	if b.wave==cleared_wave+1 and b.has("outpost"):
+		S5Combat.Outpost.recover_after_wave(b)
 	if b.get("goal_deferred",false):
 		b.after_rewards="goal"
 		if b.phase=="victory":b.phase="goal"
@@ -1429,11 +1464,14 @@ func settle() -> bool:
 	var quote := Economy.battle_quote(battle.level, battle.first_clear, level().get("economy", {}))
 	if battle.get("economy_version", 0) != Economy.VERSION:
 		quote = {"base": Progress.CLEAR_COINS * int(Economy.config().legacy_multiplier), "chapter": 0, "replay": 0}
-	var earned := Wallet.credit(state.profile, int(quote.base + quote.chapter + quote.replay),
+	var outpost_award: int = S5Combat.Outpost.award(battle,state.profile)
+	if outpost_award>0:quote.outpost=outpost_award
+	var earned := Wallet.credit(state.profile, int(quote.base + quote.chapter + quote.replay) + outpost_award,
 		"campaign", battle.id, "campaign", int(state.mission_counter))
 	if not earned.ok:
 		rollback_economy(before)
 		return false
+	if outpost_award>0:state.profile[S5Combat.Outpost.claim_key(battle)]=true
 	state.profile.last_coin_mission=battle.id
 	battle.economy_version = Economy.VERSION
 	battle.economy_quote = quote
@@ -1527,7 +1565,11 @@ func retry_wave() -> bool:
 	var original: Dictionary = state
 	state = original.duplicate()
 	state.battle = restored
-	return _commit_campaign_change(original, false)
+	var water_refund := HarvestWater.refund_rolled_back(original.battle, restored)
+	if water_refund > 0:
+		state.profile = original.profile.duplicate(true)
+		state.profile.field_water_stock = HarvestWater.stock(original.profile) + water_refund
+	return _commit_campaign_change(original, water_refund > 0)
 
 
 func finish_defeat() -> bool:
@@ -1729,6 +1771,7 @@ func recall_refund(g: Dictionary) -> int:
 
 func swap_guardian(id: int,to_pad: int) -> bool:
 	if not is_balance_v2() or state.battle.phase!="prep" or to_pad<0 or to_pad>=map_data().pads.size():return false
+	if GrainPads.blocked(state.battle, to_pad):return false
 	var source={};var destination={}
 	for g in state.battle.guardians:
 		if g.id==id:source=g

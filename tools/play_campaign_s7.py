@@ -265,6 +265,7 @@ def main():
     parser.add_argument("--review", action="store_true", help="试玩隔离的 300 关评审目录")
     parser.add_argument("--calibrated", action="store_true", help="试玩隔离的 S7-3A 校准目录")
     parser.add_argument("--tactics", action="store_true", help="试玩隔离的 S7-3B 校准目录")
+    parser.add_argument("--sluice-prototype", action="store_true", help="仅以隔离试炼体验 G038 双闸 r5 样板")
     args = parser.parse_args()
     try:
         if sum((args.candidate, args.review, args.calibrated, args.tactics)) > 1:
@@ -279,6 +280,8 @@ def main():
         if args.preset and args.trial_config:
             parser.error("--preset 与 --trial-config 请选择一种")
         settings = read_json(args.trial_config) if args.trial_config else {}
+        if args.sluice_prototype and (args.level != "G038" or prefix or args.editor or args.target not in (None,"battle")):
+            parser.error("--sluice-prototype 仅适用于 G038 隔离战场")
         if args.preset:
             settings = read_json(RUNS.parent / "campaign_trial_presets.json").get(args.preset)
             if not isinstance(settings, dict):
@@ -293,6 +296,8 @@ def main():
             settings["recruits"] = args.recruits
         if args.block_rules or any((args.candidate, args.review, args.calibrated, args.tactics)):
             settings["block_rules"] = args.block_rules or "S7-3B"
+        if args.sluice_prototype:
+            settings["sluice_prototype"] = True
         options = trial_options(catalog[key], settings, target="editor" if args.editor else args.target)
         options.pop("headless", None)
         with game_slot(GODOT):

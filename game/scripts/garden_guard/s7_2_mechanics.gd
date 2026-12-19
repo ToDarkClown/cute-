@@ -29,14 +29,14 @@ const BOSSES := {
 const TACTICS_REVISION := 1
 const BOSS_TACTICS := {
 	"furrow_ram": {"damage": 15, "phase_impact_bonus": 2, "speed": 2.05,
-		"description": "蓄力后冲撞第一位阻挡者，第二阶段伤害更高。冻结、后推和诱饵都能打断，接住冲撞后记得及时回血。"},
+		"description": "蓄力后冲撞第一位阻挡者，第二阶段伤害更高。若带了收声哨，可在冲撞前打断蓄力；接住冲撞后记得给前排回血。"},
 	"bramble_caller": {"interval": 115, "budget": 10,
 		"batches": [["slime", "sprout_slime"], ["roller", "slime", "herb_snail"]],
 		"description": "在附近召来援军（总人数有限），花苞史莱姆会抢占阻挡位，第二阶段还会带出卷球来客和药篓蜗牛，记得用群攻清场。"},
 	"lantern_warden": {"armor": 39, "exposure": [42, 112], "shell_burst": 17, "first_ready": 52,
 		"description": "低雾会削弱远程物理攻击。第二阶段张壳前会蓄力术式反击（只命中当前阻挡者），可用控制打断，趁张壳集中火力。"},
 	"frost_ram": {"damage": 17, "phase_impact_bonus": 4, "frost_ticks": 22, "phase_interval_cut": 42, "speed": 1.98,
-		"description": "沿路蓄力冲锋。第二阶段冲撞会短暂冻住阻挡者并加快下次蓄力，可用冻结、后推或诱饵打断。"},
+		"description": "沿路蓄力冲锋。第二阶段冲撞会短暂冻住阻挡者并加快下次蓄力，若带了收声哨，趁它蓄力时打断；同一阶段只能拦一次冲锋。"},
 	"root_caller": {"interval": 123, "budget": 13, "attack_bonus": [0, 3],
 		"batches": [["brass_beetle", "shell_slime"], ["roller", "shell_slime", "herb_snail"]],
 		"description": "先召重甲护卫，第二阶段召唤更快并带来治疗援军，近身攻击也会增强。优先解决药篓蜗牛、护好前排（援军总数有限）。"},

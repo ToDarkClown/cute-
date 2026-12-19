@@ -261,9 +261,14 @@ func edge_cases() -> void:
 	tank=guard(m,"bigmouth",0)
 	start_sandbox(m)
 	enemy=custom_spawn(m,"shell_thrower",120)
-	for i in 60: m.tick()
-	check(enemy.target == tank.id and enemy.throw_at == m.Balance.THROW_INTERRUPTED,"already caught thrower remains unable to fire")
-	check(tank.hp == m.stats("bigmouth").hp,"no phantom damage during interruption")
+	var held_at := float(enemy.distance)
+	var hit_held := false
+	for i in 60:
+		m.tick()
+		if m.events.any(func(ev):return ev.kind=="s5_throw_hit" and ev.from==enemy.id and ev.to==tank.id and ev.hp_lost>0):
+			hit_held=enemy.target==tank.id
+	check(hit_held and enemy.distance==held_at,"caught thrower fires and hits the blocker without advancing")
+	check(tank.hp < m.stats("bigmouth").hp,"damage from a real held throw is applied")
 
 	m=sandbox()
 	guard(m,"bigmouth",2)
@@ -415,6 +420,46 @@ func player_case() -> void:
 	app.queue_free()
 	await settle_ui()
 
+func blocked_support_and_medic() -> void:
+	for species in ["clover_medic","wind_hare","brass_beetle","frost_moth"]:
+		var m:=sandbox()
+		var tank:=guard(m,"bigmouth",0)
+		start_sandbox(m)
+		var e:=custom_spawn(m,species,120)
+		var ally:=custom_spawn(m,"slime",61) if species=="wind_hare" else {}
+		e.cast_ready=0
+		tank.cooldown=200
+		e.hp-=8 if species=="clover_medic" else 0
+		var hp_before:=int(e.hp)
+		var started:=false
+		var healed:=0
+		var changed:=false
+		for i in 28:
+			m.tick()
+			if e.cast_at>=0 and e.target==tank.id:started=true
+			for ev in m.events:
+				if ev.kind=="heal" and ev.from==e.id and ev.to==e.id:healed+=int(ev.amount)
+			match species:
+				"clover_medic": changed=changed or (e.target==tank.id and e.hp>hp_before and m.events.any(func(ev):return ev.kind=="heal" and ev.from==e.id and ev.to==e.id))
+				"wind_hare": changed=changed or (e.target==tank.id and ally.get("move_up_until",0)>m.state.battle.tick)
+				"brass_beetle": changed=changed or (e.target==tank.id and tank.get("attack_slow_until",0)>m.state.battle.tick)
+				"frost_moth": changed=changed or (e.target==tank.id and tank.get("freeze_until",0)>m.state.battle.tick)
+		cases["held "+species]={"started":started,"effect":changed,"self_heal":healed,"foe":e.id,"pre":hp_before,"post":e.hp,"position":e.distance,"caught_by":e.target,"guard":tank.id,"pose":e.pose}
+		check(started and changed and e.distance==120.0,"stationary "+species+" starts and lands its actual skill while intercepted")
+	var m:=sandbox()
+	var medic:=guard(m,"healer",0)
+	var tank:=guard(m,"bigmouth",3)
+	start_sandbox(m)
+	custom_spawn(m,"slime",1)
+	medic.hp=4
+	medic.cooldown=0
+	m.tick()
+	check(medic.hp==4 and medic.cooldown==0 and medic.target==-1,"guard medic alone wounded: no self-cast and cooldown not spent")
+	tank.hp-=10
+	var wounded:=int(tank.hp)
+	m.tick()
+	check(medic.hp==4 and tank.hp>wounded and m.events.any(func(ev):return ev.kind=="heal" and ev.from==medic.id and ev.to==tank.id),"wounded medic prioritizes real ally over its own lower health")
+
 func run() -> void:
 	if "--test-user" not in OS.get_cmdline_user_args() or OS.get_cmdline_user_args().size() < 2:
 		quit(2)
@@ -425,6 +470,7 @@ func run() -> void:
 	mole_case()
 	if not baseline:
 		edge_cases()
+		blocked_support_and_medic()
 		if OS.get_cmdline_user_args().has("with-player"):
 			await player_case()
 	var report := {"complete":true,"assertions":assertions,"failures":failures,"baseline":baseline,"cases":cases}

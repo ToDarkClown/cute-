@@ -72,7 +72,7 @@ func guardians(attacks: Array, heals: Array) -> void:
 		if g.hp<=0 or g.actor=="bell":continue
 		g.cooldown=maxi(0,g.cooldown-1);var d=m.guardian_stats(g);var candidates=[]
 		if g.actor=="healer":
-			candidates=b.guardians.filter(func(f):return f.hp>0 and (f.hp<m.stats(f.actor).hp or (m.talent("overflow_shield") and f.shield<6)) and pad(f).distance_to(pad(g))<=d.radius)
+			candidates=b.guardians.filter(func(f):return f.id!=g.id and f.hp>0 and (f.hp<m.stats(f.actor).hp or (m.talent("overflow_shield") and f.shield<6)) and pad(f).distance_to(pad(g))<=d.radius)
 			candidates.sort_custom(func(a,c):return float(a.hp)/m.stats(a.actor).hp<float(c.hp)/m.stats(c.actor).hp if not is_equal_approx(float(a.hp)/m.stats(a.actor).hp,float(c.hp)/m.stats(c.actor).hp) else a.id<c.id)
 		else:
 			candidates=b.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(pad(g))<=d.radius)

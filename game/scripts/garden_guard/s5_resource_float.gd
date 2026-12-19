@@ -99,12 +99,12 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 		return
 	animate_float(-38.0 if compact else -84.0, reduced_motion)
 
-func setup_battle_failure(base_font: Font, message: String, large_text: bool, reduced_motion: bool) -> void:
+func setup_battle_failure(base_font: Font, message: String, large_text: bool, reduced_motion: bool, anchor := Vector2(.5,.67), reading_hint := false) -> void:
 	name = "BattleFailureFloat"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	z_index = 40
 	# Leave room for balance numbers, which start at the center and rise.
-	anchor_ratio = Vector2(.5, .67)
+	anchor_ratio = anchor
 	var settings := LabelSettings.new()
 	settings.font = Kit.font(base_font, .65)
 	settings.font_size = 28 if large_text else 24
@@ -125,7 +125,7 @@ func setup_battle_failure(base_font: Font, message: String, large_text: bool, re
 	modulate.a = 0.0
 	scale = Vector2.ONE if reduced_motion else Vector2.ONE * .94
 	position = get_parent_control().size * anchor_ratio
-	animate_float(-30.0, reduced_motion)
+	animate_float(-30.0, reduced_motion, 2.65 if reading_hint and message.length() > 20 else 1.36)
 
 func add_value(value: Label, settings: LabelSettings) -> void:
 	value.label_settings = settings
@@ -137,10 +137,10 @@ func add_value(value: Label, settings: LabelSettings) -> void:
 	value.size = text_extent
 	value.position = -text_extent * .5
 
-func animate_float(travel: float, reduced_motion: bool) -> void:
+func animate_float(travel: float, reduced_motion: bool, hold_seconds := 1.36) -> void:
 	var visibility := create_tween()
 	visibility.tween_property(self,"modulate:a",1.0,.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	visibility.tween_interval(1.36)
+	visibility.tween_interval(hold_seconds)
 	visibility.tween_property(self,"modulate:a",0.0,.48).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	visibility.tween_callback(queue_free)
 	if not reduced_motion:

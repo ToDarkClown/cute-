@@ -1,10 +1,10 @@
 {
   "id": "G143",
-  "name": "143 · 荆篱外环 · 守仓",
+  "name": "143 · 雪桥暖渠",
   "map": "M01",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 3,
+  "content_revision": 4,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -16,7 +16,7 @@
   "chapter_name": "荆篱外环",
   "map_template": "g048",
   "difficulty": "standard",
-  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "strategy_hint": "长颈铺北岸火线，蘑菇清浅水近仓的怪群，留心本关一次波中换闸。",
   "initial_food": 10,
   "team_cap": 8,
   "granary_hp": 10,
@@ -26,7 +26,8 @@
   "first_clear_unlocks": [],
   "enabled_terrain": [
     "fertile",
-    "highground"
+    "highground",
+    "wetland"
   ],
   "route_pool": [
     "G143_map"
@@ -39,18 +40,22 @@
         1
       ],
       [
-        8,
+        3,
+        5
+      ],
+      [
+        2,
         2
       ],
       [
-        5,
-        7
+        8,
+        5
       ]
     ],
     "fertile_plot": 0,
     "highground_pad": 3,
     "id": "G143_map",
-    "name": "荆篱外环 · 守仓",
+    "name": "雪桥暖渠",
     "pad_cells": [
       [
         2,
@@ -108,48 +113,42 @@
           [
             [
               0,
-              0
+              2
             ],
             [
-              5,
-              0
+              3,
+              2
             ],
             [
-              5,
-              1
-            ],
-            [
-              8,
-              1
-            ],
-            [
-              8,
+              3,
               4
             ],
             [
-              14,
+              4,
               4
-            ]
-          ],
-          [
+            ],
             [
-              0,
+              4,
               3
             ],
             [
-              6,
+              5,
               3
             ],
             [
-              6,
+              5,
               1
             ],
             [
-              8,
+              11,
               1
             ],
             [
-              8,
+              13,
+              1
+            ],
+            [
+              13,
               4
             ],
             [
@@ -163,19 +162,107 @@
               7
             ],
             [
-              6,
+              3,
               7
             ],
             [
-              6,
-              6
+              3,
+              4
             ],
             [
-              8,
-              6
+              4,
+              4
             ],
             [
-              8,
+              4,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              10,
               4
             ],
             [
@@ -188,9 +275,17 @@
     ],
     "wetland_cells": [
       [
-        8,
-        4
+        6,
+        5
+      ],
+      [
+        7,
+        5
       ]
+    ],
+    "sluice_fork": [
+      4,
+      4
     ]
   },
   "waves": [
@@ -201,7 +296,7 @@
       "spawns": [
         {
           "enemy": "slime",
-          "lane": 2,
+          "lane": 1,
           "at_tick": 0
         },
         {
@@ -212,27 +307,27 @@
         {
           "enemy": "slime",
           "lane": 1,
-          "at_tick": 0
+          "at_tick": 20
         },
         {
           "enemy": "armadillo",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 39
         },
         {
           "enemy": "shell_thrower",
-          "lane": 0,
-          "at_tick": 39,
+          "lane": 1,
+          "at_tick": 43,
           "throw_damage": 10
         },
         {
           "enemy": "armadillo",
-          "lane": 1,
-          "at_tick": 39
+          "lane": 0,
+          "at_tick": 52
         },
         {
           "enemy": "slime",
-          "lane": 2,
+          "lane": 1,
           "at_tick": 78
         }
       ],
@@ -250,7 +345,7 @@
         },
         {
           "enemy": "slime",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 16
         },
         {
@@ -265,27 +360,27 @@
         },
         {
           "enemy": "roller",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 68
         },
         {
           "enemy": "wind_hare",
-          "lane": 2,
+          "lane": 1,
           "at_tick": 78
         },
         {
           "enemy": "slime",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 84
         },
         {
           "enemy": "shell_slime",
-          "lane": 2,
+          "lane": 1,
           "at_tick": 97
         },
         {
           "enemy": "roller",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 126
         }
       ],
@@ -303,17 +398,17 @@
         },
         {
           "enemy": "roller",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 9
         },
         {
           "enemy": "slime",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 18
         },
         {
           "enemy": "roller",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 30
         },
         {
@@ -323,42 +418,42 @@
         },
         {
           "enemy": "roller",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 48
         },
         {
-          "enemy": "burrow_mole",
-          "lane": 0,
-          "at_tick": 57
+          "enemy": "wind_hare",
+          "lane": 1,
+          "at_tick": 68
         },
         {
           "enemy": "shell_thrower",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 78,
           "throw_damage": 10
         },
         {
           "enemy": "frost_moth",
-          "lane": 2,
+          "lane": 1,
           "at_tick": 87
         },
         {
           "enemy": "armadillo",
           "lane": 0,
-          "at_tick": 96
+          "at_tick": 102
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "frost_moth",
           "lane": 1,
           "at_tick": 117
         },
         {
           "enemy": "slime",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 126
         }
       ],
-      "resolved_threat": 20.5
+      "resolved_threat": 20.4
     },
     {
       "wave": 4,
@@ -367,22 +462,22 @@
       "spawns": [
         {
           "enemy": "roller",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 0
         },
         {
           "enemy": "slime",
-          "lane": 2,
+          "lane": 1,
           "at_tick": 16
         },
         {
           "enemy": "wind_hare",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 34
         },
         {
           "enemy": "shell_slime",
-          "lane": 0,
+          "lane": 1,
           "at_tick": 39
         },
         {
@@ -407,7 +502,7 @@
         },
         {
           "enemy": "slime",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 117
         },
         {
@@ -417,12 +512,12 @@
         },
         {
           "enemy": "wind_hare",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 135
         },
         {
           "enemy": "shell_slime",
-          "lane": 2,
+          "lane": 1,
           "at_tick": 154
         },
         {
@@ -436,7 +531,7 @@
   ],
   "mechanics": {
     "version": 1,
-    "briefing": "用前排拖住来敌，留下第二道输出防线。",
+    "briefing": "北、南两门的怪会先汇到坝口。看闸牌提前布阵；过坝的怪不会被切回另一条路。",
     "rules": []
   },
   "economy": {
@@ -444,7 +539,7 @@
     "replay": 1100,
     "chapter_end": 0
   },
-  "note": "用前排拖住来敌，留下第二道输出防线。",
+  "note": "北、南两门的怪会先汇到坝口。看闸牌提前布阵；过坝的怪不会被切回另一条路。",
   "allow_gate_switch": false,
   "elite_offer": false,
   "seedling_objective": true,
@@ -452,8 +547,29 @@
   "threat_budget": [
     9.9,
     15.4,
-    20.5,
+    20.4,
     22.3
   ],
-  "ranged_schedule_revision": "ranged_guard_pressure_v1"
+  "ranged_schedule_revision": "ranged_guard_pressure_v1",
+  "sluice_revision": 2,
+  "sluice_labels": [
+    "雪埂长弯",
+    "融雪浅沟"
+  ],
+  "sluice_waves": [
+    {
+      "open": 0
+    },
+    {
+      "open": 1
+    },
+    {
+      "open": 0
+    },
+    {
+      "open": 0,
+      "switch_tick": 285,
+      "then": 1
+    }
+  ]
 }

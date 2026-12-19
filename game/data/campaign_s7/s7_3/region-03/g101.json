@@ -1,10 +1,10 @@
 {
   "id": "G101",
-  "name": "101 · 早市双畦 · 守仓",
+  "name": "101 · 秋畦引水",
   "map": "M01",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -16,7 +16,7 @@
   "chapter_name": "早市双畦",
   "map_template": "s7m12",
   "difficulty": "easy",
-  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "strategy_hint": "长颈守北岸多打一轮；蘑菇守近仓水渠。看到换闸预告，别只守一边。",
   "initial_food": 16,
   "team_cap": 8,
   "granary_hp": 10,
@@ -26,7 +26,8 @@
   "first_clear_unlocks": [],
   "enabled_terrain": [
     "fertile",
-    "highground"
+    "highground",
+    "wetland"
   ],
   "route_pool": [
     "G101_map"
@@ -35,42 +36,66 @@
     "campaign": true,
     "facility_cells": [
       [
-        8,
+        10,
         0
       ],
       [
-        6,
-        3
+        2,
+        6
       ],
-      [
-        8,
-        7
-      ]
-    ],
-    "fertile_plot": 1,
-    "highground_pad": 3,
-    "id": "G101_map",
-    "name": "早市双畦 · 守仓",
-    "pad_cells": [
       [
         2,
         1
       ],
       [
-        5,
+        10,
+        4
+      ]
+    ],
+    "fertile_plot": 1,
+    "highground_pad": 3,
+    "id": "G101_map",
+    "name": "双畦引水",
+    "pad_cells": [
+      [
+        2,
+        0
+      ],
+      [
+        2,
         5
       ],
       [
-        1,
-        6
+        7,
+        0
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        7,
+        5
       ],
       [
         9,
         5
       ],
       [
-        12,
-        3
+        11,
+        5
+      ],
+      [
+        13,
+        4
       ],
       [
         5,
@@ -78,27 +103,7 @@
       ],
       [
         3,
-        3
-      ],
-      [
-        8,
-        1
-      ],
-      [
-        11,
-        6
-      ],
-      [
-        3,
-        5
-      ],
-      [
-        7,
-        6
-      ],
-      [
-        11,
-        1
+        2
       ]
     ],
     "variants": [
@@ -108,63 +113,169 @@
           [
             [
               0,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              8,
               0
             ],
             [
-              10,
+              11,
               0
             ],
             [
-              10,
-              4
+              11,
+              2
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              13,
+              3
             ],
             [
               14,
-              4
+              3
             ]
           ],
           [
             [
               0,
-              4
+              6
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              6,
+              3
             ],
             [
               6,
               4
             ],
             [
-              6,
-              0
-            ],
-            [
-              10,
-              0
-            ],
-            [
-              10,
+              11,
               4
+            ],
+            [
+              11,
+              3
             ],
             [
               14,
-              4
+              3
             ]
           ],
           [
             [
               0,
-              7
+              6
             ],
             [
-              10,
-              7
+              4,
+              6
             ],
             [
-              10,
+              4,
+              3
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
               4
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              11,
+              3
             ],
             [
               14,
-              4
+              3
             ]
           ]
         ]
@@ -172,35 +283,43 @@
     ],
     "wetland_cells": [
       [
-        10,
+        8,
+        4
+      ],
+      [
+        9,
         4
       ]
+    ],
+    "sluice_fork": [
+      6,
+      3
     ]
   },
   "waves": [
     {
       "wave": 1,
-      "name": "侦察前队",
+      "name": "北岸初试",
       "formation": "patrol",
       "spawns": [
         {
           "enemy": "slime",
-          "lane": 2,
-          "at_tick": 0
-        },
-        {
-          "enemy": "armadillo",
           "lane": 0,
           "at_tick": 0
         },
         {
-          "enemy": "slime",
+          "enemy": "armadillo",
           "lane": 1,
           "at_tick": 0
         },
         {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
           "enemy": "armadillo",
-          "lane": 2,
+          "lane": 1,
           "at_tick": 39
         },
         {
@@ -213,7 +332,7 @@
     },
     {
       "wave": 2,
-      "name": "分队掩护",
+      "name": "池边来潮",
       "formation": "support",
       "spawns": [
         {
@@ -228,22 +347,22 @@
         },
         {
           "enemy": "shell_slime",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 0
         },
         {
           "enemy": "slime",
-          "lane": 0,
-          "at_tick": 39
-        },
-        {
-          "enemy": "clover_medic",
           "lane": 1,
           "at_tick": 39
         },
         {
+          "enemy": "clover_medic",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
           "enemy": "wind_hare",
-          "lane": 2,
+          "lane": 1,
           "at_tick": 39
         },
         {
@@ -256,17 +375,17 @@
     },
     {
       "wave": 3,
-      "name": "错时分路",
+      "name": "坝中换向",
       "formation": "offset",
       "spawns": [
         {
           "enemy": "armadillo",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 0
         },
         {
-          "enemy": "burrow_mole",
-          "lane": 2,
+          "enemy": "wind_hare",
+          "lane": 1,
           "at_tick": 9
         },
         {
@@ -281,37 +400,37 @@
         },
         {
           "enemy": "armadillo",
-          "lane": 2,
+          "lane": 0,
           "at_tick": 48
         },
         {
-          "enemy": "burrow_mole",
-          "lane": 0,
+          "enemy": "frost_moth",
+          "lane": 1,
           "at_tick": 57
         },
         {
           "enemy": "shell_thrower",
-          "lane": 1,
+          "lane": 0,
           "at_tick": 78,
           "throw_damage": 10
         },
         {
           "enemy": "frost_moth",
-          "lane": 2,
+          "lane": 1,
           "at_tick": 87
         },
         {
           "enemy": "armadillo",
           "lane": 0,
-          "at_tick": 96
+          "at_tick": 138
         }
       ],
-      "resolved_threat": 16.3
+      "resolved_threat": 16.2
     }
   ],
   "mechanics": {
     "version": 1,
-    "briefing": "用前排拖住来敌，留下第二道输出防线。",
+    "briefing": "南北两股来敌会在田间水坝汇合。先看闸牌：北岸路长，近仓水渠会拖慢并聚拢怪群。第3波途中改道。",
     "rules": []
   },
   "economy": {
@@ -319,7 +438,7 @@
     "replay": 1065,
     "chapter_end": 0
   },
-  "note": "用前排拖住来敌，留下第二道输出防线。",
+  "note": "南北两股来敌会在田间水坝汇合。先看闸牌：北岸路长，近仓水渠会拖慢并聚拢怪群。第3波途中改道。",
   "allow_gate_switch": false,
   "elite_offer": false,
   "seedling_objective": true,
@@ -327,7 +446,25 @@
   "threat_budget": [
     6.2,
     14.4,
-    16.3
+    16.2
   ],
-  "ranged_schedule_revision": "ranged_guard_pressure_v1"
+  "ranged_schedule_revision": "ranged_guard_pressure_v1",
+  "sluice_revision": 2,
+  "sluice_waves": [
+    {
+      "open": 0
+    },
+    {
+      "open": 1
+    },
+    {
+      "open": 0,
+      "switch_tick": 295,
+      "then": 1
+    }
+  ],
+  "sluice_labels": [
+    "北岸长弯",
+    "近仓灌渠"
+  ]
 }

@@ -190,7 +190,7 @@
   "teach": [],
   "team_cap": 6,
   "unlock_after": "G047",
-  "content_revision": 4,
+  "content_revision": 5,
   "campaign_rules": 2,
   "stat_revision": "campaign_s7_1b",
   "farm_revision": "campaign_s7_1b",
@@ -489,7 +489,7 @@
       "formation": "support"
     },
     {
-      "name": "分段总攻",
+      "name": "下路钻地与远投",
       "profile": "finale",
       "spawns": [
         {
@@ -514,9 +514,8 @@
         },
         {
           "at_tick": 101,
-          "enemy": "shell_thrower",
-          "lane": 1,
-          "throw_damage": 9
+          "enemy": "slime",
+          "lane": 1
         },
         {
           "at_tick": 112,
@@ -550,22 +549,23 @@
         },
         {
           "at_tick": 230,
-          "enemy": "sprout_slime",
-          "lane": 2
-        },
-        {
-          "at_tick": 262,
-          "enemy": "wind_hare",
-          "lane": 2
-        },
-        {
-          "at_tick": 295,
           "enemy": "burrow_mole",
           "lane": 2
         },
         {
+          "at_tick": 262,
+          "enemy": "shell_thrower",
+          "throw_damage": 9,
+          "lane": 2
+        },
+        {
+          "at_tick": 295,
+          "enemy": "sprout_slime",
+          "lane": 2
+        },
+        {
           "at_tick": 328,
-          "enemy": "slime",
+          "enemy": "wind_hare",
           "lane": 2
         },
         {
@@ -581,7 +581,7 @@
   ],
   "map_template": "g048",
   "difficulty": "advanced",
-  "strategy_hint": "两条近路先合并，另一条要单独拦截，直到靠近仓库才会会合。",
+  "strategy_hint": "末波留心下路：鼹鼠先钻，果壳投手随后。守在下路前段能打断掘地，或留一个守位接它出土。",
   "formation_revision": 1,
   "region_id": "region-01",
   "chapter_id": "chapter-05",

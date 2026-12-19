@@ -131,32 +131,17 @@ func _picker(row: Container, key: String, width: int, tip: String) -> OptionButt
 	row.add_child(box)
 	return box
 
-func _pickers(header: Container, visits: Array, section: Dictionary) -> void:
-	# Group actual visits by id; never infer an unbroken range from min/max.
-	var groups := {}
-	for i in visits.size():
-		var group_id: String = visits[i].region
-		groups.get_or_add(group_id, []).append(i)
-	var regions := _picker(header, "CampaignChapterSelector", 164, "选择区域")
-	var ranges := _picker(header, "CampaignVisitSelector", 150, "选择该区域的关卡段")
-	var current_group: Array = groups[section.region]
-	var occurrence := current_group.find(page_index)
-	var index := 0
-	for region in groups:
-		var first: Dictionary = visits[groups[region][0]]
-		regions.add_item(first.region_name)
-		regions.set_item_metadata(index, region)
-		if region == section.region:
-			regions.select(index)
-		index += 1
-	for visit in current_group:
-		ranges.add_item(_range_label(visits[visit]), int(visit))
-	ranges.select(occurrence)
-	# Keep the equivalent tour when a player switches season late in the game.
-	regions.item_selected.connect(func(n: int):
-		var matches: Array = groups[regions.get_item_metadata(n)]
-		_select_chapter(matches[clampi(occurrence, 0, matches.size()-1)]))
-	ranges.item_selected.connect(func(n: int): _select_chapter(ranges.get_item_id(n)))
+func _range_picker(header: Container, sheets: Array) -> void:
+	var ranges := _picker(header, "CampaignChapterSelector", 174, "选择关卡范围")
+	# Thirty rows must scroll beneath the opener; an unconstrained popup can
+	# overlap its own opening click at 960x540 and select a different row.
+	ranges.get_popup().max_size = Vector2i(680, 290)
+	for index in sheets.size():
+		ranges.add_item(_range_label(sheets[index]), index)
+	ranges.select(chapter)
+	# Browsing a sheet never starts a mission. Seasons remain in its two five-level bands.
+	ranges.item_selected.connect(func(index: int):
+		show_chapter(ranges.get_item_id(index), "CampaignChapterSelector"))
 
 func _init(controller: Node) -> void:app=controller
 func show_levels() -> void:
@@ -186,7 +171,7 @@ func _show_page(index: int, focus_name: String = "") -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 9)
 	body.add_child(header)
-	_pickers(header, chapters, section)
+	_range_picker(header, m.campaign.chapter_rows)
 	var cleared: Array = m.state.profile.cleared
 	var complete := _cleared(levels)
 	_caption(header, "%d / %d 已守" % [complete, levels.size()], 14, Kit.INK_SOFT)
@@ -713,7 +698,7 @@ func enter(id: String, return_to: Callable = Callable()) -> void:
 		return
 	var begin := func():
 		if app.campaign_change_needs_confirmation():
-			app.confirm_campaign_change("进入新关卡布阵？", app.new_mission.bind(false, id), return_to)
+			app.confirm_campaign_change("进入新关卡布阵？", app.new_mission.bind(false, id), return_to, "", true)
 		else:
 			app.new_mission(false, id)
 	if level.goal != "survive" or MechanismUI.active(level.get("mechanics", {})):

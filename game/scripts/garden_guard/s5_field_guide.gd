@@ -2,6 +2,9 @@ extends Control
 ## One reusable surface. All coordinates originate in this viewport, never screen pixels.
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Rules = preload("res://scripts/garden_guard/s5_onboarding.gd")
+const MechanicGuide=preload("res://scripts/garden_guard/s7_mechanic_guide.gd")
+const Encounters=preload("res://scripts/garden_guard/s7_enemy_encounter_guide.gd")
+const EncounterBossArt=preload("res://scripts/garden_guard/s7_5b_regional_boss.gd")
 const GREEN := Color("5a843c")
 const PAPER := Color("fbf4e4")
 const INK := Color("4a3221")
@@ -33,6 +36,23 @@ var nod_time := 0.0
 var first_opening := false
 var speed_prompt := false
 var practice_battle: Dictionary = {}
+var deferred_practice: Dictionary = {}
+var deferred_practice_wave := -1
+
+var mechanic_stamp: Array=[]
+var mechanic_hint: Dictionary={}
+var encounters:=Encounters.new()
+var encounter_hold: Dictionary={}
+var encounter_blocker: Control
+var encounter_card: Panel
+var encounter_anchor:=Rect2()
+var encounter_art: TextureRect
+var encounter_title: Label
+var encounter_copy: Label
+var encounter_count: Label
+var encounter_ok: Button
+var encounter_render_key := ""
+var encounter_draw_stamp: Array=[]
 
 var route_failed := ""
 var losses := 0
@@ -86,6 +106,7 @@ func setup(owner_app: Node, in_garden := false) -> void:
 		add_child(nod_badge)
 	close_button = action("收起","FoldHint",fold)
 	skip_button = action("跳过本段","SkipChapter",skip)
+	if not garden:build_encounter_controls()
 	hide()
 
 func line(value: String, tint: Color) -> Label:
@@ -127,6 +148,10 @@ func action(value: String, key: String, callback: Callable) -> Button:
 	return button
 
 func fold() -> void:
+	if current.begins_with("mechanic."):
+		if wants_mechanic_hint() and MechanicGuide.acknowledge(app.model.state.settings,current):app.request_save()
+		clear()
+		return
 	if current=="skill.cast" and owns_skill_pause():
 		finish_skill_practice(false)
 		return
@@ -194,6 +219,9 @@ func target_rect(h: Dictionary) -> Rect2:
 	var v: Control = app.main_view
 	var m: RefCounted = app.model
 	match h.target:
+		"world_point": return point_rect(h.position,Vector2(42,51))
+		"raid_note": return control_rect(v.raid_overlay.paper) if is_instance_valid(v.raid_overlay) else Rect2()
+		"sluice_status": return control_rect(v.sluice_status) if is_instance_valid(v.sluice_status) else Rect2()
 		"pad": return point_rect(m.pad_position(h.index),Vector2(31,23))
 		"entry":
 			var point: Vector2 = m.enemy_position({"lane":h.index,"distance":0})
@@ -265,6 +293,170 @@ func in_modal(b: Dictionary) -> Dictionary:
 	h.element = element
 	return h
 
+
+func encounter_allowed(b: Dictionary) -> bool:
+	return not garden and app.model.state.settings.tutorial and not app.guide_seen("skip.main") \
+		and app.model.is_balance_v2() and app.model.campaign.positions.has(b.get("level","")) \
+		and not app.preview and app.economy_dev==null and not app.save_failure and not app.store.blocked \
+		and app.editor_test_backup.is_empty() and not app.model.terminal_payment_pending
+
+func encounter_surface() -> bool:
+	return not (app.modal_open or app.card_stage or app.arcade_hub_open or app.small_mode() or app.minimized_to_tray \
+		or app.wave_outro_active() or is_instance_valid(app.battle_result_effect) \
+		or (is_instance_valid(app.editor_layer) and app.editor_layer.visible)) and app.focused and app.main_view.is_visible_in_tree()
+
+func wants_encounter_spawn() -> bool:
+	var b: Dictionary=app.model.state.battle
+	if b.get("phase")!="battle" or not encounter_allowed(b):return false
+	if not encounter_surface():
+		encounters.restored=false
+		return false
+	return true
+
+func encounter_spawn(b: Dictionary,enemy: Dictionary) -> void:
+	encounters.record(b,enemy,app.model.enemy_position(enemy),app.model.state.settings)
+
+func owns_encounter_pause() -> bool:
+	return not encounter_hold.is_empty() and is_same(encounter_hold,app.model.state.battle) and app.model.state.battle.phase=="battle"
+
+func check_encounter() -> bool:
+	var b: Dictionary=app.model.state.battle
+	if encounters.sync(b):encounter_hold={}
+	if not deferred_practice.is_empty() and (not is_same(b,deferred_practice) or b.get("wave",-1)!=deferred_practice_wave or b.get("phase")!="battle"):
+		deferred_practice={}
+	if not encounter_allowed(b) or b.get("phase")!="battle":
+		if owns_encounter_pause() and not app.modal_open and not app.save_failure and not app.store.blocked:
+			app.paused=false
+			app.accumulator=0.0
+		encounter_hold={}
+		encounters.pending.clear()
+		if b.get("phase")!="battle":encounters.restored=false
+		return false
+	if not encounter_surface():
+		encounters.restored=false
+		return false
+	if owns_skill_pause():return false
+	if not deferred_practice.is_empty() and not app.paused and app.aim_tool.is_empty():
+		deferred_practice={}
+		if try_skill_practice(1):return false
+	# After an unseen interval, recover only live arrivals before the next tick.
+	# While continuously visible, the resolver notifies inline with no repeated scan.
+	encounters.recover_live(b,app.model)
+	if encounters.pending.is_empty():return false
+	if owns_encounter_pause():return true
+	if app.paused or not app.aim_tool.is_empty():return false
+	encounter_hold=b
+	encounter_render_key=""
+	app.paused=true
+	app.accumulator=0.0
+	return true
+
+func accept_encounter() -> void:
+	if not owns_encounter_pause() or not encounter_surface() or encounters.pending.is_empty():return
+	if not encounter_allowed(encounter_hold):return
+	var tip: String=encounters.pending[0].key
+	if tip!=encounter_render_key:return
+	encounter_render_key=""
+	if Encounters.acknowledge(app.model.state.settings,tip):app.request_save()
+	encounters.consume()
+	if encounters.pending.is_empty():
+		encounter_hold={}
+		if not (app.modal_open or app.save_failure or app.store.blocked):
+			app.paused=false
+			app.accumulator=0.0
+		clear()
+		app.refresh_active_views()
+
+func encounter_input(event: InputEvent) -> bool:
+	if not owns_encounter_pause() or not encounter_surface() or not event is InputEventKey:return false
+	# Space/Enter acknowledge once, never repeat-click into the next entry.
+	if event.pressed and not event.echo and event.keycode in [KEY_SPACE,KEY_ENTER,KEY_KP_ENTER]:accept_encounter()
+	return true
+
+func build_encounter_controls() -> void:
+	encounter_blocker=Control.new()
+	encounter_blocker.name="EnemyEncounterPause"
+	encounter_blocker.mouse_filter=MOUSE_FILTER_STOP
+	add_child(encounter_blocker)
+	encounter_blocker.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	encounter_card=Panel.new()
+	encounter_card.mouse_filter=MOUSE_FILTER_IGNORE
+	encounter_card.add_theme_stylebox_override("panel",frame)
+	encounter_blocker.add_child(encounter_card)
+	encounter_art=portrait.duplicate() as TextureRect
+	encounter_card.add_child(encounter_art)
+	encounter_title=line("",GREEN);encounter_title.reparent(encounter_card,false)
+	encounter_copy=line("",INK);encounter_copy.reparent(encounter_card,false)
+	encounter_copy.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	encounter_count=line("",Color("8c6e4b"));encounter_count.reparent(encounter_card,false)
+	encounter_ok=action("继续守护","EncounterOk",accept_encounter);encounter_ok.reparent(encounter_card,false)
+	encounter_blocker.hide()
+
+func present_encounter() -> void:
+	bubble.hide()
+	nod_badge.hide()
+	var row: Dictionary=encounters.pending[0]
+	var key: String=row.key
+	var boss:=key.begins_with("boss.")
+	var b: Dictionary=app.model.state.battle
+	var m: RefCounted=app.model
+	var definition: Dictionary=m.definition(row.actor,false)
+	var art_key: String=definition.get("actor",row.actor)
+	var actor=app.main_view.nodes.get(row.id)
+	var where: Vector2=row.at
+	if is_instance_valid(actor):where=actor.position
+	var ground:=control_rect(app.main_view.board)
+	var stamp: Array=[b.get("id",""),key,row.id,where,ground,m.state.settings.large_text,encounters.pending.size()]
+	if encounter_render_key==key and encounter_draw_stamp==stamp and encounter_blocker.visible and visible:return
+	encounter_render_key=key
+	encounter_draw_stamp=stamp
+	encounter_anchor=point_rect(where-Vector2(0,37),Vector2(36,49))
+	var loc:=encounter_anchor.get_center() if encounter_anchor.has_area() else ground.get_center()
+	var large: bool=m.state.settings.large_text
+	var width:=minf(ground.size.x-14,438.0 if large else 394.0)
+	var height:=170.0 if large else 145.0
+	encounter_card.size=Vector2(width,height)
+	encounter_card.position=Vector2(clampf(loc.x-width*.26,ground.position.x+7,ground.end.x-width-7),
+		clampf(loc.y+66.0 if loc.y<ground.get_center().y else loc.y-height-60.0,ground.position.y+5,ground.end.y-height-5)).round()
+	var name_text: String=definition.get("name",row.actor)
+	var tip: String=Encounters.COPY.get(key,"")
+	if boss:
+		var spec: Dictionary=m.Mechanics.boss_spec(b.mechanics.boss,m.Balance.regional_boss_block_mode(b),b.level)
+		name_text=spec.get("name","首领")
+		tip=Encounters.BOSS_COPY[key.trim_prefix("boss.")]
+		var mode: String=m.Balance.regional_boss_block_mode(b)
+		if mode=="hold":tip+=" 大嘴能稳稳拦住它。"
+		elif mode=="breakthrough":tip+=" 大嘴能拦住第一下，之后可能破阵。"
+	# Regional bosses paint their own non-SpriteFrames body. Never show the
+	# slime/roller fallback frame as a portrait for a visually unique leader.
+	if boss:
+		var boss_art: Texture2D=EncounterBossArt.art(EncounterBossArt.art_profile(b),"idle")
+		encounter_art.texture=boss_art if boss_art else Kit.Journal.texture("color/trophy")
+	else:
+		var frames: SpriteFrames=actor.sprite.sprite_frames if is_instance_valid(actor) else app.art.actor_frames(art_key)
+		if frames and frames.has_animation(&"idle") and frames.get_frame_count(&"idle")>0:
+			encounter_art.texture=frames.get_frame_texture(&"idle",0)
+		else:encounter_art.texture=portrait.texture
+	encounter_art.position=Vector2(9,21)
+	encounter_art.size=Vector2(63,66)
+	encounter_title.text=("首领 · " if boss else "初见 · ")+name_text
+	encounter_title.position=Vector2(79,12)
+	encounter_title.add_theme_font_size_override("font_size",19 if large else 17)
+	encounter_copy.position=Vector2(79,43)
+	encounter_copy.size=Vector2(width-91,height-83)
+	encounter_copy.add_theme_font_size_override("font_size",17 if large else 16)
+	encounter_copy.text=tip
+	encounter_count.position=Vector2(17,height-33)
+	encounter_count.add_theme_font_size_override("font_size",14 if large else 13)
+	encounter_count.text="战斗暂停" if encounters.pending.size()==1 else "战斗暂停 · %d位来客" % encounters.pending.size()
+	encounter_ok.position=Vector2(width-111,height-37)
+	encounter_ok.size=Vector2(97,27)
+	encounter_ok.add_theme_font_size_override("font_size",15)
+	modulate.a=1.0
+	encounter_blocker.show()
+	show()
+	queue_redraw()
+
 func owns_skill_pause() -> bool:
 	return not practice_battle.is_empty() and is_same(practice_battle,app.model.state.battle) and app.model.state.battle.phase=="battle" and app.paused
 
@@ -279,6 +471,10 @@ func practice_slot() -> int:
 func try_skill_practice(previous_spawn: int) -> bool:
 	var b: Dictionary = app.model.state.battle
 	if b.phase!="battle" or b.wave not in [0,1] or previous_spawn>=2 or b.spawn_cursor<2 or not Rules.skill_course(app.model): return false
+	if not encounter_surface():
+		deferred_practice=b
+		deferred_practice_wave=b.wave
+		return false
 	if app.paused or app.modal_open or app.small_mode() or app.arcade_hub_open or app.card_stage or app.minimized_to_tray or app.store.blocked or app.save_failure or not app.guide_enabled("main") or not app.editor_test_backup.is_empty(): return false
 	if app.guide_seen("skill.cast") or app.guide_seen("skill.pass") or not app.guide_seen("skill.equip") or practice_slot()<0: return false
 	practice_battle = b
@@ -379,6 +575,19 @@ func has_prep_followup() -> bool:
 	var h := preparation(b, app.main_view.selected)
 	return not h.is_empty() and not collapsed.has(h.id)
 
+func wants_mechanic_hint() -> bool:
+	var b: Dictionary=app.model.state.battle
+	return MechanicGuide.can_show(b) and encounter_allowed(b) and not app.model.campaign.overrides.has(b.get("level",""))
+
+func select_mechanic_hint(b: Dictionary) -> Dictionary:
+	if not wants_mechanic_hint() or not encounter_surface() or app.main_view.dragging or get_viewport().gui_is_dragging() or not app.aim_tool.is_empty():return {}
+	var fresh_stamp:=MechanicGuide.cache_stamp(b)
+	fresh_stamp.append_array(app.model.state.settings.get(MechanicGuide.SETTING,[]))
+	if fresh_stamp!=mechanic_stamp:
+		mechanic_stamp=fresh_stamp
+		mechanic_hint=MechanicGuide.select(app.model,func(key:String)->bool:return MechanicGuide.acknowledged(app.model.state.settings,key))
+	return mechanic_hint
+
 func select_hint(b: Dictionary) -> Dictionary:
 	var v: Control = app.main_view
 	if app.arcade_hub_open and not app.small_mode() and not app.card_stage and not app.card_cabinet_loading and app.arcade_hub.is_visible_in_tree():
@@ -386,7 +595,8 @@ func select_hint(b: Dictionary) -> Dictionary:
 		var entry := Rules.hint("arcade","element","")
 		entry.element = app.arcade_hub.cta
 		return entry
-	if not app.guide_enabled("main") or not app.model.is_balance_v2() or b.level not in app.model.campaign.positions: return {}
+	if not app.guide_enabled("main"):return select_mechanic_hint(b)
+	if not app.model.is_balance_v2() or b.level not in app.model.campaign.positions: return {}
 	if app.card_stage or app.arcade_hub_open or not v.is_visible_in_tree() or app.small_mode() or app.minimized_to_tray: return {}
 	if app.save_failure or app.store.blocked or app.model.terminal_payment_pending or is_instance_valid(app.battle_result_effect): return {}
 	if owns_skill_pause() and not app.modal_open: return in_battle(b)
@@ -408,11 +618,17 @@ func select_hint(b: Dictionary) -> Dictionary:
 			cached_prep = preparation(b,v.selected)
 			last_prep_frame = Engine.get_process_frames()
 			prep_key = stamp
-		return cached_prep
+		return select_mechanic_hint(b) if cached_prep.is_empty() else cached_prep
 	if b.phase == "battle": return in_battle(b)
 	return {}
 
 func update_guide(dt: float) -> void:
+	if owns_encounter_pause() and encounter_surface() and not encounters.pending.is_empty():
+		present_encounter()
+		return
+	if is_instance_valid(encounter_blocker) and encounter_blocker.visible:
+		encounter_blocker.hide()
+		clear()
 	var b: Dictionary = app.model.state.battle
 	if not practice_battle.is_empty() and (not owns_skill_pause() or not app.guide_enabled("main")):
 		practice_battle = {}
@@ -465,7 +681,8 @@ func present(h: Dictionary,dt: float) -> void:
 		raw_copy = ""
 		chapter = "garden" if garden else "arcade" if current=="arcade" else "main"
 		bubble.visible = current != "arcade"
-		close_button.text = "继续" if current=="skill.cast" else "收起"
+		close_button.text = "知道了" if current.begins_with("mechanic.") else ("继续" if current=="skill.cast" else "收起")
+		skip_button.visible=not current.begins_with("mechanic.")
 		show()
 		pulse_time = 0.0
 	if current in ["M01","M02","M03","healer_first","shortage"]:
@@ -513,6 +730,7 @@ func layout_hint(value: String, large: bool, rect: Rect2, target: String) -> voi
 	last_large = large
 	var px := (16 if large else 14) if garden else (20 if large else 18)
 	var width := (266.0 if large else 246.0) if garden else (346.0 if large else 316.0)
+	if current.begins_with("mechanic."):width=454.0 if large else 411.0
 	var height := 70.0 if garden else (106.0 if large else 98.0)
 	var inset := 48.0 if garden else 68.0
 	var limit := width-inset-12.0
@@ -598,6 +816,13 @@ func layout_hint(value: String, large: bool, rect: Rect2, target: String) -> voi
 	queue_redraw()
 
 func _draw() -> void:
+	if is_instance_valid(encounter_blocker) and encounter_blocker.visible:
+		var field:=control_rect(app.main_view.board)
+		draw_rect(field,Color(.18,.12,.06,.12))
+		if encounter_anchor.has_area():
+			outline.border_color=Color("ffe5a5")
+			draw_style_box(outline,encounter_anchor.grow(1).intersection(field))
+		return
 	if not anchor.has_area(): return
 	if current!="M04":
 		outline.border_color = Color("ffed9c")

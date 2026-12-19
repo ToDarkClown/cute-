@@ -5,6 +5,7 @@ extends RefCounted
 ## This checksum detects damage; it is not an anti-cheat/security boundary.
 const VERSION := 1
 const MAX_BYTES := 2 * 1024 * 1024
+const GrainPads := preload("res://scripts/garden_guard/s7_grain_pads.gd")
 const SHARED := ["route", "balance_level", "balance_snapshot", "campaign_snapshot", "mechanics"]
 const IDENTICAL := ["id", "level", "map", "seed", "ruleset", "balance_revision", "tactics_revision",
 		"skill_revision", "skill_locks", "clover_triage_revision", "modifier", "elite", "assist_used", "tree", "growth_ranks", "campaign_recruits", "campaign_systems"]
@@ -49,6 +50,7 @@ static func decode(model: RefCounted, b: Dictionary) -> Dictionary:
 			return {}
 		if b.has(field):
 			restored[field] = b[field]
+	if not GrainPads.valid(restored):return {}
 	if restored.has("wave_checkpoint") or restored.has("defeat_reward") or restored.has("coins_earned") \
 			or restored.has("report_saved") or restored.has("editor_preview") or restored.has("growth_preview"):
 		return {}

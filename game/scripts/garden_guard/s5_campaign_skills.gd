@@ -1,6 +1,7 @@
 extends RefCounted
 ## Campaign-only active skill revision. Existing IDs keep equipped slots, paid recipes and
 ## old in-flight snapshots intact. All counters are simulation ticks in the battle record.
+const RoadScope=preload("res://scripts/garden_guard/s7_sluice_road_scope.gd")
 const REVISION := 1
 const EXTRA := [{"id":"quiet_whistle","name":"收声哨","icon":"s4_command_focus","target":"ground","unlock_after":"G018"},
 	{"id":"store_bolt","name":"应急修补","icon":"heart_icon","target":"objective","unlock_after":"G025"}]
@@ -46,6 +47,7 @@ static func lane_at(m: RefCounted, p: Vector2, only_lane: int=-1) -> Dictionary:
 static func cart_lane(m: RefCounted, p: Vector2, reach: float) -> Dictionary:
 	var base := lane_at(m,p)
 	var b: Dictionary = m.state.battle
+	var sluice:=b.has("sluice_auto")
 	var winner := base
 	var nearest := INF
 	# Exact road merges look like one lane. Prefer the nearest eligible group
@@ -53,9 +55,10 @@ static func cart_lane(m: RefCounted, p: Vector2, reach: float) -> Dictionary:
 	for index in m.map_data().paths.size():
 		var candidate := lane_at(m,p,index)
 		if candidate.is_empty() or absf(candidate.gap-base.gap)>1.5:continue
+		if sluice and (not candidate.point.is_equal_approx(base.point) or not is_finite(RoadScope.delta(b,base.lane,base.distance,index,candidate.distance))):continue
 		for e in b.enemies:
-			if e.lane!=index or not selectable(m,e):continue
-			var along: float = e.distance-candidate.distance
+			if (e.lane!=index and not sluice) or not selectable(m,e):continue
+			var along:float=e.distance-candidate.distance if e.lane==index else RoadScope.swept_delta(b,index,candidate.distance,e.lane,e.distance)
 			if along < -20.0 or along > reach:continue
 			var delta := absf(along)
 			if delta < nearest:
@@ -134,8 +137,20 @@ static func plan(c: RefCounted, id: String, p: Vector2, target: int) -> Dictiona
 			var reach: float = CART_LENGTH + (25.0 if "whistle_duration" in b.tree else 0.0)
 			var lane := cart_lane(m,p,reach)
 			if lane.is_empty() or lane.gap>43:return {}
-			units=b.enemies.filter(func(e):return e.lane==lane.lane and e.distance>=lane.distance-20.0 and e.distance<=lane.distance+reach and selectable(m,e))
-			units.sort_custom(func(a,z):return a.distance<z.distance if a.distance!=z.distance else a.id<z.id)
+			# Cart follows one selected trace. Map co-located enemies onto the
+			# same longitudinal axis (different entrances have different lengths).
+			if not b.has("sluice_auto"):
+				units=b.enemies.filter(func(e):return e.lane==lane.lane and e.distance>=lane.distance-20.0 and e.distance<=lane.distance+reach and selectable(m,e))
+				units.sort_custom(func(a,z):return a.distance<z.distance if a.distance!=z.distance else a.id<z.id)
+			else:
+				var offsets: Dictionary={}
+				for e in b.enemies:
+					if not selectable(m,e):continue
+					var along:=RoadScope.swept_delta(b,lane.lane,lane.distance,e.lane,e.distance)
+					if along < -20.0 or along > reach:continue
+					units.append(e)
+					offsets[e.id]=along
+				units.sort_custom(func(a,z):return offsets[a.id]<offsets[z.id] if offsets[a.id]!=offsets[z.id] else a.id<z.id)
 			result.path=lane_span(m,lane.lane,lane.distance,reach)
 			result.at=lane.point
 			units=units.slice(0,3)
@@ -202,7 +217,17 @@ static func hit_straw(c: RefCounted) -> void:
 	var straw: Dictionary = b.get("skill_straw",{})
 	if straw.is_empty() or straw.next>b.tick:return
 	var at := Vector2(straw.x,straw.y)
-	var eligible: Array = b.enemies.filter(func(e):return e.lane==straw.lane and selectable(m,e) and m.enemy_position(e).distance_to(at)<=STRAW_RANGE)
+	var foot:float=-1.0
+	var sluice:=b.has("sluice_auto")
+	var eligible:Array=[]
+	for candidate in b.enemies:
+		if candidate.lane!=straw.lane and not sluice:continue
+		if not selectable(m,candidate) or m.enemy_position(candidate).distance_squared_to(at)>STRAW_RANGE*STRAW_RANGE:continue
+		if candidate.lane!=straw.lane:
+			# A ready but idle decoy needn't project onto the route every tick.
+			if foot<0.0:foot=lane_at(m,at,straw.lane).distance
+			if not is_finite(RoadScope.delta(b,straw.lane,foot,candidate.lane,candidate.distance)):continue
+		eligible.append(candidate)
 	if eligible.is_empty():return
 	eligible.sort_custom(c.urgent)
 	var e: Dictionary = eligible[0]

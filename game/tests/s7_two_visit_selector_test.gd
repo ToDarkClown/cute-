@@ -7,24 +7,35 @@ func dropdown(key: String, wanted: int) -> bool:
 		check(false, key + " missing")
 		return false
 	await press(box)
+	if not is_instance_valid(box):
+		check(false, key + " opening click unexpectedly chose a row")
+		return false
 	var popup := box.get_popup()
 	check(popup.visible, key + " click opened")
 	if not popup.visible:
 		return false
 	var old: int = box.selected
 	var count: int = box.item_count
+	popup.scroll_to_item(wanted)
+	await frames(4)
 	# Uniform item rows; inset the actual popup panel padding before computing row centres.
 	# Local-only coordinates are scaled by the root window's actual content transform,
 	# not the current monitor DPI or an assumed 1280-wide rendering size.
 	var style := popup.get_theme_stylebox("panel")
 	var pad_top := style.get_margin(SIDE_TOP)
 	var pad_bottom := style.get_margin(SIDE_BOTTOM)
-	var mid := Vector2(popup.size.x*.45, pad_top+(popup.size.y-pad_top-pad_bottom)*(wanted+.5)/count)
+	var font := popup.get_theme_font("font")
+	var row_height := font.get_height(popup.get_theme_font_size("font_size")) + popup.get_theme_constant("v_separation")
+	var y := pad_top + (popup.size.y - pad_top - pad_bottom) * (wanted + .5) / count
+	if wanted == count - 1:
+		y = popup.size.y - pad_bottom - row_height * .5
+	var mid := Vector2(popup.size.x*.45, y)
 	var client: Vector2 = root.get_final_transform() * (Vector2(popup.position)+mid) if popup.is_embedded() else mid
 	var win_id := root.get_window_id() if popup.is_embedded() else popup.get_window_id()
 	var hwnd:=DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE,win_id)
 	var output: Array = []
-	var helper := ProjectSettings.globalize_path("res://../tools/playtest_popup_click.py")
+	var workspace := ProjectSettings.globalize_path("res://project.godot").get_base_dir().get_base_dir()
+	var helper := workspace.path_join("tools/playtest_popup_click.py")
 	var extent := Vector2(popup.size)
 	if render:
 		await RenderingServer.frame_post_draw
@@ -75,14 +86,14 @@ func verify_sheet(from_level: int, selected: int) -> void:
 			check(c.size.x>=196 and c.size.y>=153 and c.get_rect().encloses(Rect2(c.position+thumb.position, thumb.size)),id+" map size")
 		if j == 1:
 			check(groups[0].get_global_rect().end.y <= block.global_position.y, "both blocks disjoint")
-	var region := get_button("CampaignChapterSelector") as OptionButton
-	var visit := get_button("CampaignVisitSelector") as OptionButton
-	var chosen: Dictionary = cat.journey_pages[cat.visit_index["G%03d" % selected]]
-	check(region.item_count==6 and region.get_item_metadata(region.selected)==chosen.region, "actual region selected")
-	check(visit.item_count==10 and visit.get_selected_id()==cat.visit_index["G%03d" % selected], "actual visit selected")
-	for i in visit.item_count:
-		check(cat.journey_pages[visit.get_item_id(i)].region==chosen.region,"only real visits in dropdown")
-	check(region.get_global_rect().end.x < visit.global_position.x,"two selectors disjoint")
+	var range_box := get_button("CampaignChapterSelector") as OptionButton
+	check(get_button("CampaignVisitSelector") == null, "no separate seasonal filter in header")
+	check(range_box!=null and range_box.item_count==cat.chapter_rows.size() and range_box.get_selected_id()==cat.journey_pages[cat.visit_index["G%03d" % selected]].chapter_index, "current numbered sheet selected")
+	if range_box != null:
+		for i in range_box.item_count:
+			var rows: Array=cat.chapter_rows[i].levels
+			var expected := "第 %d–%d 关" % [str(rows.front().id).substr(1).to_int(),str(rows.back().id).substr(1).to_int()]
+			check(range_box.get_item_text(i)==expected and range_box.get_item_id(i)==i,"range "+str(i)+" has only official level numbers")
 	check(app.content_scroll.get_global_rect().grow(1).encloses(host.get_global_rect()),"ten visible cards fit scroll viewport %s vs %s" % [app.content_scroll.get_global_rect(),host.get_global_rect()])
 
 func run() -> void:
@@ -108,12 +119,9 @@ func run() -> void:
 	await frames(6)
 	verify_sheet(1,1)
 	await snap("selector_first")
-	var ok:=await dropdown("CampaignChapterSelector",5)
+	var ok:=await dropdown("CampaignChapterSelector",29)
 	if ok:
-		verify_sheet(21,26)
-		ok=await dropdown("CampaignVisitSelector",9)
-	if ok:
-		verify_sheet(291,296)
+		verify_sheet(291,291)
 		await snap("selector_last")
 		check(get_button("CampaignNext").disabled,"last page doesn't wrap")
 		await hit("CampaignLevel_G300",true)

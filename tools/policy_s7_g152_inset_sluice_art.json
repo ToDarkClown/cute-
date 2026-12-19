@@ -1,0 +1,28 @@
+{
+  "id": "g152_inset_sluice_art_20261219",
+  "art_source": "host_image",
+  "review": "ai-generated-art-terms",
+  "reference": "Original local G152 battlefield style, camera angle, paper texture and spring palette reference only. No third-party inputs.",
+  "art": [
+    {
+      "target": "res://assets/garden_guard_s7_4/special_pilots/g152_inset_gate.png",
+      "canvas": [
+        336,
+        76
+      ],
+      "sha256": "dc854b7cb9f7054538277b211c5376b93ebbb541143b17d9faef02767c47d0c5",
+      "provenance": "From-scratch ImageGen steep top-down farmland stone culvert sluice with twin mitre timber leaves and right-bank celadon handwheel; paired closed/open states with pixel-locked base and premultiplied alpha downsample.",
+      "source_concept": "culvert_mitre_v2"
+    },
+    {
+      "target": "res://assets/garden_guard_s7_4/special_pilots/g152_road_film.png",
+      "canvas": [
+        296,
+        78
+      ],
+      "sha256": "684ca3abb2ab971e21558c79dce0885f28b7f7cb3e6af3fcb653ca92aff417ac",
+      "provenance": "From-scratch ImageGen flat shallow rainwater puddle painted on exact G152 road tone; true color-to-alpha separation preserving underlying road visibility, irregular warm damp edges and crisp daylight sky reflections.",
+      "source_concept": "shallow_rainwater_v2"
+    }
+  ]
+}

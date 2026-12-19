@@ -42,6 +42,10 @@ class S5Checker(S4Checker):
    self.require(all(item[k]==planned[item['id']][k] for k in ['target','canvas']),'approval_fact',item['id'])
    f=exact_file(self.root/'game',item['target'][6:]);raw=f.read_bytes()
    digest=self.refresh_hash('game/'+item['target'][6:],item['sha256'])
+   if item['id']=='s5_tool_decoy':
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+    self.require(revision['id']==item['id'] and revision['target']==item['target'] and revision['previous_sha256']==digest,'scarecrow_ui_source',item['id'])
+    digest=revision['sha256'] if b'\r\n' in raw else revision['lf_sha256']
    self.require(sha(raw)==digest,'generated_hash',item['id'])
    if f.suffix=='.svg':
     tree=ET.fromstring(raw);size=[int(tree.attrib['width']),int(tree.attrib['height'])];self.require(not any(e.tag.endswith('text') for e in tree.iter()),'art_placeholder',item['id'])
@@ -107,9 +111,70 @@ class S5Checker(S4Checker):
   self.check_s7_4_atmosphere(approved)
   self.check_s7_5b_boss_art(approved)
   self.check_active_skill_art(approved)
+  scarecrows=self.load('tools/policy_s7_frontline_scarecrow.json')
+  self.require(scarecrows['id']=='scarecrow_art_20261219' and bool(scarecrows['provenance']) and [r['clip'] for r in scarecrows['atlas']]==['attack','death','dusk_attack','dusk_death'],'frontline_scarecrow_source','retained original and selected dusk battle clips')
+  for r in scarecrows['atlas']:
+   rel='assets/garden_guard/frontline_scarecrow/'+r['clip']+'.png'
+   raw=exact_file(self.root/'game',rel).read_bytes()
+   self.require(r['target']=='res://'+rel and sha(raw)==r['sha256'] and image_metadata(raw)==(960,160,1) and r['cell']==[160,160] and r['frames']==6 and r['feet']==[80,140],'frontline_scarecrow_sheet',rel)
+   approved[rel]=r['sha256']
+  counterraid=self.load('tools/policy_s7_counterraid_props.json')
+  self.require(counterraid['id']=='counterraid_props_20261219' and bool(counterraid['provenance']) and [r['slug'] for r in counterraid['assets']]==['acorn','leaf'],'counterraid_art_source','two original G032 props')
+  for r in counterraid['assets']:
+   rel='assets/garden_guard_s7_4/special_pilots/counterraid_'+r['slug']+'_den.png'
+   raw=exact_file(self.root/'game',rel).read_bytes()
+   self.require(r['target']=='res://'+rel and sha(raw)==r['sha256'] and image_metadata(raw)==tuple(r['canvas'])+(1,),'counterraid_art_image',rel)
+   approved[rel]=r['sha256']
+  sluice=self.load('tools/policy_s7_sluice_art.json')
+  rel='assets/garden_guard_s7_4/special_pilots/sluice_gear_base.png'
+  raw=exact_file(self.root/'game',rel).read_bytes()
+  self.require(sluice['id']=='sluice_gear_base_g038' and sluice['target']=='res://'+rel and bool(sluice['provenance']) and sha(raw)==sluice['sha256'] and image_metadata(raw)==(174,206,1),'sluice_art_image',rel)
+  approved[rel]=sluice['sha256']
+  shallow=self.load('tools/policy_s7_sluice_water_art.json')
+  rel='assets/garden_guard_s7_4/special_pilots/sluice_shallow_water.png'
+  raw=exact_file(self.root/'game',rel).read_bytes()
+  self.require(shallow['id']=='sluice_shallow_water_g038' and shallow['target']=='res://'+rel and bool(shallow['provenance']) and sha(raw)==shallow['sha256'] and image_metadata(raw)==(308,74,1),'sluice_shallow_art_image',rel)
+  approved[rel]=shallow['sha256']
+  g152=self.load('tools/policy_s7_g152_inset_sluice_art.json')
+  expected={'g152_inset_gate.png':(336,76), 'g152_road_film.png':(296,78)}
+  self.require(g152['id']=='g152_inset_sluice_art_20261219' and g152['art_source']=='host_image' and [a['target'].rsplit('/',1)[-1] for a in g152['art']]==list(expected),'g152_inset_art_source_gate','two approved G152 originals')
+  for asset in g152['art']:
+   name=asset['target'].rsplit('/',1)[-1]
+   rel='assets/garden_guard_s7_4/special_pilots/'+name
+   raw=exact_file(self.root/'game',rel).read_bytes()
+   self.require(asset['target']=='res://'+rel and bool(asset['provenance']) and sha(raw)==asset['sha256'] and tuple(asset['canvas'])==expected[name] and image_metadata(raw)==(*expected[name],1),'g152_inset_art_image',rel)
+   approved[rel]=asset['sha256']
+  self.check_footer_and_chestnut_art(approved)
   png=sum(path.endswith('.png') for path in approved)
   self.stages['garden_guard_profile'].update(images=len(approved),png=png,svg=len(approved)-png)
   return approved
+
+ def check_footer_and_chestnut_art(self,approved):
+  footer=self.load('tools/policy_s5_pinball_hd_footer.json')
+  rel='assets/garden_guard/ui/cute_kit/scene/pinball/pin_footer_keys_hd.png'
+  raw=exact_file(self.root/'game',rel).read_bytes()
+  consumer=exact_file(self.root,footer['consumer']).read_text('utf8')
+  self.require(footer['id']=='pinball_footer_hd_20261218' and bool(footer['provenance']) and footer['target']=='res://'+rel and sha(raw)==footer['sha256'] and image_metadata(raw)==(352,180,1) and footer['target'] in consumer and exact_file(self.root,footer['generator']).is_file(),'pinball_footer_art',rel)
+  expected=[(f,s) for f in ('ivory','gold','tool') for s in ('normal','hover','pressed','disabled')]
+  self.require([(r['family'],r['state']) for r in footer['tiles']]==expected,'pinball_footer_tiles',rel)
+  for i,r in enumerate(footer['tiles']):
+   name='pin_key_'+r['family']+'_'+r['state']
+   width=80 if r['family']=='tool' else 88
+   source='design/cute-ui-design-kit/07-art/pinball/png/@2x/'+name+'.png'
+   data=exact_file(self.root,source).read_bytes()
+   self.require(r['source']==source and r['source_rect']==[88*(i%4),60*(i//4),width,60] and sha(data)==r['sha256'] and image_metadata(data)==(width,60,1),'pinball_footer_tile',name)
+  approved[rel]=footer['sha256']
+  chestnut=self.load('tools/policy_s7_chestnut_battle_art.json')
+  source=exact_file(self.root,chestnut['source_note']).read_text('utf8')
+  frames=set(self.load('game/data/s7_chestnut_slinger.json')['frames'].values())
+  self.require(chestnut['id']=='chestnut_slinger_battle_art_20261218' and bool(chestnut['provenance']) and [r['slug'] for r in chestnut['sheets']]==['chestnut_slinger','chestnut_slinger_tea'],'chestnut_art_source','two original battle sheets')
+  for r in chestnut['sheets']:
+   rel='assets/garden_guard_s5/chestnut_slinger/'+r['slug']+'_battle.png'
+   raw=exact_file(self.root/'game',rel).read_bytes()
+   master=exact_file(self.root,r['master']).read_bytes()
+   resource=exact_file(self.root/'game',r['resource'][6:]).read_text('utf8')
+   self.require(r['target']=='res://'+rel and sha(raw)==r['sha256'] and image_metadata(raw)==(512,384,1) and r['cell']==[128,128] and sha(master)==r['master_sha256'] and r['master_sha256'] in source and image_metadata(master)==(1448,1086,1) and r['resource'] in frames and r['target'] in resource,'chestnut_battle_art',rel)
+   approved[rel]=r['sha256']
 
  def check_active_skill_art(self, approved):
   path='tools/policy_garden_guard_active_skill_fx.json'
