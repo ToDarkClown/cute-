@@ -10,6 +10,10 @@
 
 | 项目 | 作者 | 版本 | 许可 | 参考内容 | 本项目实现 | 结论 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [王国保卫战南港实机](https://www.bilibili.com/video/BV1154y1Z7dd/) | 纯爱推土机（上传者） | 初代南港，战役 | 仅观看 | 在拐点把阻挡与集中火力组合 | 主线试玩讨论，未实施 | D 类，未复制内容 |
+| [气球塔防 6 猴子草甸](https://www.bilibili.com/video/BV1YK411w7WT/) | 氵氵龙（上传者） | 简单标准，第一分集 | 仅观看 | 把新增资源集中投给已有单位 | 主线试玩讨论，未实施 | D 类，未复制内容 |
+| [植物大战僵尸原版实况](https://www.bilibili.com/video/BV1tA411Y7ny/?p=8) | 渣渣乐color（上传者） | 白天 1-8 和 1-5 | 仅观看 | 用临时防御换发展时间，同地图改变操作 | 主线试玩讨论，未实施 | D 类，未复制内容 |
+| 《保卫萝卜》用户提供的实机录像 | 录像作者未核实 | 139528173-1-192.mp4，游戏版本未核实 | 未取得素材使用许可 | 战斗中分配火力、收益即时再投入、暂停决策 | 仅用于讨论田地开垦和守卫协作原型，尚未实施 | D 类。未引入录像、画面、声音、代码或关卡。 |
 | [Mindustry](https://github.com/Anuken/Mindustry) `SpawnGroup.java`、`Waves.java` | Anuken | `19a0f40d44514f4802a8b79770456e7e32e34da0` | GPL-3.0 | 出怪组把物种、起止波、跨波间距、数量增长与上限分开；波次配置分段引入单位并单列首领波 | 本项目用 `game/data/` 的怪物模板、波次组、路线时序和 20Hz 固定步长自行实现；字段命名、数值和生成器均不同。逐项对照见 `design/garden-guard/balance_v2/sources.json` | D 类。未复制代码或数据表。GPL 义务不触发；若未来移植任何生成器代码，必须先取得 GPL 兼容方案或重写。 |
 | [tower-defense-unity](https://github.com/davda54/tower-defense-unity) `EnemySpawner.cs` | davda54 | `83e353efedd3815c276a7c94f7a01fd3ef8a0d5e` | 仓库未找到根许可证 | 把数量、物种、出生间隔和休息时长拆成独立字段 | 本项目扩展为每波多路线组、组内秒数与清场准备期；未使用 Unity 代码或帧率驱动计时 | D 类。许可不明确，只保留字段拆分这一通用设计；未复制表达。 |
 | [Kingdom Rush Battles 护甲指南](https://support.ironhidegames.com/support/solutions/articles/4000223666-armor-types-breakdown-kingdom-rush-battles-guide)、[入门指南](https://support.ironhidegames.com/support/solutions/articles/4000223620-kingdom-rush-battles-beginners-guide) | Ironhide Game Studio | 2025-11-03 页面 | 官方公开说明，非开源许可 | 物理护甲与术式抗性分工；远程位放在兵营后方 | 8 名守卫的物理/术式分工、图鉴抗性与布阵协同由本项目数值表实现 | D 类。只参考公开规则说明，未使用游戏素材或代码。 |
