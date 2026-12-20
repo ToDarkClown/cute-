@@ -4,7 +4,7 @@
   "map": "M02",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 4,
+  "content_revision": 5,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -175,28 +175,48 @@
     },
     {
       "wave": 2,
-      "name": "成群来客",
+      "name": "南路冻阵",
       "formation": "swarm",
       "spawns": [
-        {
-          "enemy": "slime",
-          "lane": 1,
-          "at_tick": 0
-        },
         {
           "enemy": "sprout_slime",
           "lane": 0,
           "at_tick": 0
         },
         {
-          "enemy": "slime",
+          "enemy": "shell_slime",
           "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 14
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 1,
+          "at_tick": 17
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
           "at_tick": 28
         },
         {
-          "enemy": "slime",
+          "enemy": "chestnut_slinger",
+          "lane": 1,
+          "at_tick": 35
+        },
+        {
+          "enemy": "shell_slime",
           "lane": 0,
-          "at_tick": 28
+          "at_tick": 43
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 0,
+          "at_tick": 56
         },
         {
           "enemy": "shell_thrower",
@@ -205,32 +225,37 @@
           "throw_damage": 10
         },
         {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 73
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 1,
+          "at_tick": 74
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 91
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 1,
+          "at_tick": 93
+        },
+        {
           "enemy": "sprout_slime",
           "lane": 0,
-          "at_tick": 56
-        },
-        {
-          "enemy": "slime",
-          "lane": 1,
-          "at_tick": 84
-        },
-        {
-          "enemy": "slime",
-          "lane": 0,
-          "at_tick": 84
-        },
-        {
-          "enemy": "slime",
-          "lane": 1,
           "at_tick": 112
         },
         {
-          "enemy": "sprout_slime",
-          "lane": 0,
+          "enemy": "armadillo",
+          "lane": 1,
           "at_tick": 112
         }
       ],
-      "resolved_threat": 14.7
+      "resolved_threat": 30.9
     },
     {
       "wave": 3,
@@ -245,71 +270,66 @@
         {
           "enemy": "armadillo",
           "lane": 1,
-          "at_tick": 9
+          "at_tick": 4
         },
         {
           "enemy": "armadillo",
           "lane": 0,
-          "at_tick": 30
+          "at_tick": 13
         },
         {
           "enemy": "armadillo",
           "lane": 0,
-          "at_tick": 44
+          "at_tick": 26
         },
         {
           "enemy": "armadillo",
           "lane": 1,
-          "at_tick": 47
-        },
-        {
-          "enemy": "armadillo",
-          "lane": 1,
-          "at_tick": 61
+          "at_tick": 26
         },
         {
           "enemy": "slime",
           "lane": 0,
-          "at_tick": 78
+          "at_tick": 39
         },
         {
           "enemy": "armadillo",
           "lane": 1,
-          "at_tick": 87
+          "at_tick": 39
         },
         {
           "enemy": "armadillo",
           "lane": 0,
-          "at_tick": 117
+          "at_tick": 52
         },
         {
           "enemy": "burrow_mole",
           "lane": 1,
-          "at_tick": 126
+          "at_tick": 54
         },
         {
           "enemy": "shell_thrower",
           "lane": 0,
-          "at_tick": 156,
+          "at_tick": 67,
           "throw_damage": 10
         },
         {
           "enemy": "frost_moth",
           "lane": 1,
-          "at_tick": 165
+          "at_tick": 71
         },
         {
           "enemy": "armadillo",
           "lane": 0,
-          "at_tick": 195
+          "at_tick": 84
         },
         {
           "enemy": "burrow_mole",
           "lane": 1,
-          "at_tick": 204
+          "at_tick": 88
         }
       ],
-      "resolved_threat": 23.1
+      "resolved_threat": 21.5
     },
     {
       "wave": 4,
@@ -327,68 +347,48 @@
           "at_tick": 0
         },
         {
-          "enemy": "slime",
-          "lane": 1,
-          "at_tick": 28
-        },
-        {
-          "enemy": "slime",
-          "lane": 0,
-          "at_tick": 28
-        },
-        {
-          "enemy": "slime",
-          "lane": 1,
-          "at_tick": 56
-        },
-        {
           "enemy": "sprout_slime",
           "lane": 0,
-          "at_tick": 56
-        },
-        {
-          "enemy": "slime",
-          "lane": 1,
-          "at_tick": 84
+          "at_tick": 24
         },
         {
           "enemy": "slime",
           "lane": 0,
-          "at_tick": 84
+          "at_tick": 37
         },
         {
           "enemy": "shell_thrower",
           "lane": 1,
-          "at_tick": 112,
+          "at_tick": 48,
           "throw_damage": 10
         },
         {
           "enemy": "sprout_slime",
           "lane": 0,
-          "at_tick": 112
+          "at_tick": 50
         },
         {
           "enemy": "slime",
           "lane": 1,
-          "at_tick": 140
+          "at_tick": 61
         },
         {
           "enemy": "slime",
           "lane": 0,
-          "at_tick": 140
+          "at_tick": 63
         },
         {
           "enemy": "slime",
           "lane": 1,
-          "at_tick": 168
+          "at_tick": 74
         },
         {
           "enemy": "sprout_slime",
           "lane": 0,
-          "at_tick": 168
+          "at_tick": 76
         }
       ],
-      "resolved_threat": 19.9
+      "resolved_threat": 15.9
     }
   ],
   "mechanics": {
@@ -408,9 +408,9 @@
   "formation_revision": 1,
   "threat_budget": [
     7.2,
-    14.7,
-    23.1,
-    19.9
+    30.9,
+    21.5,
+    15.9
   ],
   "ranged_schedule_revision": "ranged_guard_pressure_v1",
   "grain_pad_ids": [

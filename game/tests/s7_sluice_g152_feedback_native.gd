@@ -20,12 +20,12 @@ func run() -> void:
 	if not b.has("sluice_auto"):ck(false,"G152 is an actual sluice");finish();return
 	var center:Vector2=m.Sluice._pool_center(b)
 	ck(center.is_equal_approx(Vector2(424,368)),"paint center coincides with actual wet cells")
-	ck(InsetPaint.FILM_EXTENT.y*.5<18,"flat rain film stays clear of both road lips")
+	ck(is_instance_valid(view.sluice_river) and view.sluice_river.south.bank_min>center.y-24. and view.sluice_river.south.bank_max<center.y+24.,"continuous water stays clear of road lips")
 	ck(m.Sluice.uses_inset_art(b) and InsetPaint.gates.get_size()==Vector2(336,76),"native G152 inset open/closed art imported")
-	ck(InsetPaint.film!=null and InsetPaint.film.get_size()==Vector2(296,78),"native G152 semi-clear road-water-mask imported")
+	ck(InsetPaint.film==null,"old water film not imported by formal scene")
 	var other:Dictionary=b.duplicate(true)
-	other.level="G124"
-	ck(not m.Sluice.uses_inset_art(other),"new composition is scoped to G152 only")
+	other.erase("sluice_auto")
+	ck(not m.Sluice.uses_inset_art(other),"ordinary battles do not use inset sluice art")
 	ck(m.Sluice.destination(b)==0,"W1 keeps actual north branch")
 	await capture("G152-00-north-open")
 	b.wave=1;b.grown_waves=[0];m._remember_wave_start()
@@ -100,7 +100,7 @@ func verify_other_sluice() -> void:
 	if not await enter("G124"):ck(false,"real comparison entrance G124");return
 	var m=app.model
 	var b:Dictionary=m.state.battle
-	ck(b.has("sluice_auto") and not m.Sluice.uses_inset_art(b),"G124 still uses both legacy assets")
+	ck(b.has("sluice_auto") and m.Sluice.uses_inset_art(b),"G124 uses approved G152 gate atlas")
 	var views:Array[SubViewport]=[]
 	for use_current in [false,true]:
 		var cell:=SubViewport.new()
@@ -115,18 +115,11 @@ func verify_other_sluice() -> void:
 				m.Sluice.paint_auto_water(map,m,b,0.0)
 				m.Sluice.paint_auto_dam(map,b,false,-1.0)
 			else:
-				const LegacyWater=preload("res://scripts/garden_guard/s7_sluice_water_art.gd")
-				const LegacyGate=preload("res://scripts/garden_guard/s7_sluice_dam_art.gd")
-				var pivot:Vector2=m.Sluice.fork_point(b)
-				var side:int=m.Sluice.destination(b)
-				var center:Vector2=m.Sluice._pool_center(b)
-				LegacyWater.surface(map,center)
-				LegacyWater.current(map,b.route.lanes[side*2],pivot,center,side,0.0)
-				LegacyGate.paint(map,pivot,side,false,-1.0))
+				InsetPaint.paint_gates(map,m.Sluice.fork_point(b),m.Sluice.destination(b),false,-1.0))
 	await frames(5);await RenderingServer.frame_post_draw
 	var old:Image=views[0].get_texture().get_image()
 	var current:Image=views[1].get_texture().get_image()
-	ck(old.get_used_rect().has_area(),"nonblank legacy overlay frame")
-	ck(current.get_data()==old.get_data(),"G124 actual legacy vs current sluice rendering is pixel-identical")
-	evidence["unaffected_g124"]={"pixels":current.get_width()*current.get_height(),"unchanged":current.get_data()==old.get_data()}
+	ck(old.get_used_rect().has_area(),"nonblank reference overlay frame")
+	ck(current.get_data()==old.get_data(),"old ground-film/ribbon draw hooks contribute zero pixels on G124; unchanged gate atlas")
+	evidence["shared_g124"]={"pixels":current.get_width()*current.get_height(),"match":current.get_data()==old.get_data()}
 	for v in views:v.queue_free()

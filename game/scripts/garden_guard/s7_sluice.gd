@@ -351,8 +351,13 @@ static func make_auto_label(view) -> Label:
 	pad.add_child(tag)
 	return tag
 
+static func uses_contiguous_water(b: Dictionary) -> bool:
+	if not automatic(b):return false
+	if _rollout_data.is_empty():allowed_auto(b.get("balance_level",{}))
+	return _rollout_data.get("official_revisions",{}).has(b.get("level",""))
+
 static func uses_inset_art(b: Dictionary) -> bool:
-	return b.get("level")=="G152" and automatic(b) and InsetArt.ready()
+	return uses_contiguous_water(b) and InsetArt.ready()
 
 static func paint_auto_dam(canvas: Node2D, b: Dictionary, warning: bool, visual_t: float) -> void:
 	if uses_inset_art(b):
@@ -361,7 +366,8 @@ static func paint_auto_dam(canvas: Node2D, b: Dictionary, warning: bool, visual_
 		DamArt.paint(canvas,fork_point(b),destination(b),warning,visual_t)
 
 static func paint_auto_water(canvas: Node2D, _m, b: Dictionary, t: float) -> void:
-	if uses_inset_art(b):return # No decorative bright stream covering the road.
+	# Historical G038 retains its original decoration; the formal river owns both widths.
+	if uses_contiguous_water(b):return
 	var side := destination(b)
 	var lane := side*2
 	WaterArt.current(canvas,b.route.lanes[lane],fork_point(b),_pool_center(b),side,t)
@@ -409,7 +415,7 @@ static func _pool_center(b: Dictionary) -> Vector2:
 	return Vector2((a[0]+z[0])*.5,(a[1]+z[1])*.5) # actual wet-cell axis, not the raised road lip
 
 static func paint_pool(canvas: Node2D, b: Dictionary, origin: Vector2) -> void:
+	if uses_contiguous_water(b):return
 	var center := _pool_center(b)
 	if center.x < 0.0:return
-	if uses_inset_art(b):InsetArt.paint_water(canvas,origin+center)
-	else:WaterArt.surface(canvas,origin+center)
+	WaterArt.surface(canvas,origin+center)

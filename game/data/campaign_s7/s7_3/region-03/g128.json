@@ -4,7 +4,7 @@
   "map": "M01",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 2,
+  "content_revision": 3,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -248,7 +248,8 @@
           "enemy": "wind_hare",
           "lane": 0,
           "at_tick": 84,
-          "cart_hunter": true
+          "cart_hunter": true,
+          "ambush_progress": 0.437
         }
       ],
       "resolved_threat": 11.8
@@ -358,7 +359,8 @@
           "enemy": "wind_hare",
           "lane": 0,
           "at_tick": 84,
-          "cart_hunter": true
+          "cart_hunter": true,
+          "ambush_progress": 0.9
         },
         {
           "enemy": "shell_thrower",

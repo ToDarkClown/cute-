@@ -2,6 +2,7 @@ extends "res://tests/s5_balance_v2_test.gd"
 const Skills=preload("res://scripts/garden_guard/s5_campaign_skills.gd")
 const Scope=preload("res://scripts/garden_guard/s7_sluice_road_scope.gd")
 const AT:=Vector2(732,316)
+const STRAW_AT:=Vector2(700,316) # Same shared strip, outside the new rear pad clearance.
 var evidence:Dictionary={}
 
 func stage(id:String, wave:int, spells:Array):
@@ -29,7 +30,7 @@ func live_g222()->void:
 	var victims:Array=[]
 	while steps<2600 and b.phase=="battle":
 		m.tick();steps+=1
-		victims=b.enemies.filter(func(e):return e.lane in [2,3] and m.targetable(e) and m.enemy_position(e).distance_to(AT)<135 and m.enemy_position(e).x>=630)
+		victims=b.enemies.filter(func(e):return e.lane in [2,3] and m.targetable(e) and m.enemy_position(e).distance_to(STRAW_AT)<135 and m.enemy_position(e).x>=630)
 		if not victims.is_empty():break
 	check(not victims.is_empty(),"real short-side wave reaches shared warehouse road")
 	if victims.is_empty():return
@@ -37,11 +38,15 @@ func live_g222()->void:
 	for e in b.enemies:before[e.id]=e.hp
 	var receipt:=[b.food,b.commands_left]
 	check(Skills.lane_at(m,AT).lane==0 and absf(Skills.lane_at(m,AT).gap-60.0)<.01,"6.3A original location: projects to internal 0, gap 60")
-	check(not m.tool_preview("radish_decoy",AT).is_empty() and m.use_tool("radish_decoy",AT),"public target/charge/cast")
+	check(m.pad_position(11).distance_to(AT)<29 and m.tool_preview("radish_decoy",AT).is_empty() and not m.use_tool("radish_decoy",AT),"original aim is now a blocked deployment spot, not a cross-lane targeting failure")
+	check(b.food==receipt[0] and b.commands_left==receipt[1],"blocked pad is free")
+	var cast_foot:=Skills.lane_at(m,STRAW_AT)
+	check(cast_foot.lane==0 and absf(cast_foot.gap-60.0)<.01 and m.pad_position(11).distance_to(STRAW_AT)>29,"legal spot left of new rear pad preserves shared-road cast")
+	check(not m.tool_preview("radish_decoy",STRAW_AT).is_empty() and m.use_tool("radish_decoy",STRAW_AT),"public target/charge/cast")
 	check(b.food==receipt[0]-2 and b.commands_left==receipt[1]-1,"exactly one use and 2 food")
 	var hit: Array=b.enemies.filter(func(e):return e.lane in [2,3] and e.hp<before[e.id])
 	check(not hit.is_empty(),"real short-trace enemy loses HP instantly")
-	if not hit.is_empty():evidence.actual={"tick":b.tick,"lane":hit[0].lane,"actor":hit[0].actor,"enemy_id":hit[0].id,"before":before[hit[0].id],"after":hit[0].hp}
+	if not hit.is_empty():evidence.actual={"old_click":[AT.x,AT.y],"cast_click":[STRAW_AT.x,STRAW_AT.y],"tick":b.tick,"lane":hit[0].lane,"actor":hit[0].actor,"enemy_id":hit[0].id,"before":before[hit[0].id],"after":hit[0].hp}
 
 func scope_fixtures()->void:
 	var m=stage("G222",3,["whistle_focus","radish_decoy"])
@@ -56,7 +61,7 @@ func scope_fixtures()->void:
 	var e=on(m,"slime",3,Vector2(734,256))
 	var z=on(m,"slime",2,Vector2(752,256))
 	var far=on(m,"slime",2,Vector2(844,256))
-	var separate=on(m,"slime",2,Vector2(550,368))
+	var separate=on(m,"slime",2,Vector2(564,292)) # Still on the exclusive south arm, 36px before merge.
 	check(e.sluice_committed and z.sluice_committed,"committed short traces survive switch")
 	check(absf(Scope.delta(b,a.lane,a.distance,e.lane,e.distance)-34)<.01,"different origin lengths remap to +34")
 	# The authoritative cell array is stable across battle ticks. Repeated
@@ -81,6 +86,7 @@ func scope_fixtures()->void:
 	var aim:=Skills.lane_at(m,origin)
 	check(is_finite(Scope.swept_delta(b,aim.lane,aim.distance,emerged.lane,emerged.distance)) and absf(Scope.swept_delta(b,aim.lane,aim.distance,emerged.lane,emerged.distance)-66)<.01,"cart crosses merge 66px along visible stroke")
 	check(not is_finite(Scope.delta(b,aim.lane,aim.distance,emerged.lane,emerged.distance)),"stationary rules not loosened by moving cart")
+	check(origin.distance_to(m.enemy_position(approaching))<Skills.CART_LENGTH and m.enemy_position(approaching).distance_to(m.enemy_position(emerged))<48.0,"wrong branch inside nominal cart reach and next to hit; reject by road, not radius")
 	var hp_before:=[emerged.hp,approaching.hp]
 	var crossing:=Skills.plan(c,"whistle_focus",origin,-1)
 	check(not crossing.is_empty() and crossing.units.map(func(x):return x.id)==[emerged.id],"pre-merge cast hits only target on its visible path")

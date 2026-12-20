@@ -6,6 +6,7 @@ const GroundArt=preload("res://scripts/garden_guard/s5_ground_art.gd")
 const SceneryBounce=preload("res://scripts/garden_guard/s7_4_scenery_bounce.gd")
 const RouteSurface=preload("res://scripts/garden_guard/s5_route_surface.gd")
 const SceneTheme=preload("res://scripts/garden_guard/s5_scene_theme.gd")
+const SluiceRiver=preload("res://scripts/garden_guard/s7_sluice_river.gd")
 const OpeningMotion = preload("res://scripts/garden_guard/g001_opening_motion.gd")
 const AuthoredVistas = preload("res://scripts/garden_guard/s7_authored_vistas.gd")
 const AtmospherePilot=preload("res://scripts/garden_guard/s7_4_atmosphere_pilot.gd")
@@ -143,6 +144,7 @@ var raid_overlay: Control
 var board: Control
 var actor_layer: Node2D
 var road_arrow_layer: Node2D
+var sluice_river: SluiceRiver
 var mechanism_cues: Node2D
 var escort_road_mark_layer: Node2D
 var escort_road_mark_stamp := Vector4i(-1,-1,-1,-1)
@@ -247,6 +249,7 @@ var skill_cues: Array[Dictionary] = []
 var granary_cheer := 0.0
 var granary_motes: Array[Dictionary] = []
 var throw_preview: Button
+var sluice_hud_route: Dictionary = {}
 var route_upgrade_icon: Panel
 var route_upgrade_hover: PanelContainer
 var shown_route_form := ""
@@ -326,6 +329,7 @@ func setup(controller: Node) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if not app.small_mode():rebuild()
 func rebuild() -> void:
+	sluice_hud_route = {}
 	sluice_buttons.clear()
 	sluice_status=null
 	scenery_feedback.clear()
@@ -823,7 +827,17 @@ func build_battlefield() -> void:
 		escort_road_mark_layer.material = MechanismUI.road_paint_material()
 		escort_road_mark_layer.draw.connect(draw_escort_road_marks)
 		board.add_child(escort_road_mark_layer)
-	# Road paint and hazard chevrons must stay under the wagon and units.
+	# Water and road paint sit under gates, chevrons, the wagon and units.
+	sluice_river=null
+	var model=app.model
+	var river_battle: Dictionary=model.state.battle
+	if model.Sluice.uses_contiguous_water(river_battle):
+		sluice_river=SluiceRiver.new()
+		sluice_river.name="ContinuousSluiceWater"
+		var biome:=SceneTheme.region_for_level(model.campaign,river_battle.level)
+		sluice_river.prepare(river_battle.route.lanes,model.Sluice.fork_point(river_battle),model.Sluice._pool_center(river_battle),biome)
+		board.add_child(sluice_river)
+		refresh_sluice_river()
 	road_arrow_layer = Node2D.new()
 	road_arrow_layer.name = "RoadArrowsUnderActors"
 	road_arrow_layer.hide()
@@ -2415,6 +2429,7 @@ func refresh() -> void:
 	var m=app.model;var b=m.state.battle
 	m.Sluice.refresh(self, b)
 	if b.has("sluice_auto"):
+		refresh_sluice_river()
 		if not is_instance_valid(sluice_status):sluice_status=m.Sluice.make_auto_label(self)
 		sluice_status.get_parent().show()
 		m.Sluice.label_auto(sluice_status,b)
@@ -2465,6 +2480,7 @@ func refresh() -> void:
 	refresh_skills(b)
 	refresh_recruit_cards(b)
 	refresh_phase_tag(b)
+	fit_automatic_sluice_hud(b)
 	var skill_keys := PackedStringArray()
 	var equipped_tools: Array = b.get("tools", ["whistle_focus", "radish_aid"])
 	for i in range(equipped_tools.size()):
@@ -3852,6 +3868,7 @@ func _process(dt: float) -> void:
 			escort_road_mark_stamp = stamp
 			escort_road_mark_layer.queue_redraw()
 	update_entry_light(dt)
+	refresh_sluice_river()
 	if is_instance_valid(sluice_status) and app.model.state.battle.has("sluice_auto"):app.model.Sluice.label_auto(sluice_status,app.model.state.battle)
 	road_arrow_layer.visible=app.model.is_s5()
 	if road_arrow_layer.visible:road_arrow_layer.queue_redraw()
@@ -3918,6 +3935,73 @@ func _process(dt: float) -> void:
 	granary_cheer = minf(1.0, granary_cheer + dt * 2.0) if cheering and awake else (0.0 if not cheering else granary_cheer)
 	queue_redraw()
 
+func fit_automatic_sluice_hud(battle: Dictionary) -> void:
+	if not battle.has("sluice_auto"):
+		if not sluice_hud_route.is_empty() and is_instance_valid(phase_title):
+			phase_title.get_parent().position = SCENE_TAG_RECT.position
+			sluice_hud_route = {}
+		return
+	if not is_instance_valid(sluice_status) or not is_instance_valid(phase_title):return
+	if is_same(sluice_hud_route, battle.route):return
+	sluice_hud_route = battle.route
+	var phase_panel := phase_title.get_parent() as Control
+	var phase_box := Rect2(SCENE_TAG_RECT.position-board.position, SCENE_TAG_RECT.size)
+	var preview_box := Rect2(628,32,200,44)
+	if battle.level == "G292" and int(battle.get("balance_level",{}).get("content_revision",0))>=5:
+		preview_box.position = Vector2(430,345)
+	var defenders: Array[Rect2] = []
+	for i in battle.route.pads.size():
+		var anchor: Vector2 = app.model.pad_position(i)
+		# Reserve face, body, and life bar even before that pad is occupied.
+		defenders.append(Rect2(anchor-Vector2(37,82),Vector2(74,102)))
+	var move_phase := hud_rect_blocked(phase_box,defenders)
+	var move_preview := hud_rect_blocked(preview_box,defenders)
+	if move_phase or move_preview:
+		var reserved := defenders.duplicate()
+		reserved.append(Rect2(sluice_status.get_parent().position-board.position,Vector2(352,34)).grow(5))
+		reserved.append(route_upgrade_icon.get_rect().grow(4))
+		var home: Rect2 = active_granary_layout().visible_rect
+		var home_hp := LandmarkHomes.health_bar_center(home,MAP_ORIGIN,SCENE_TAG_RECT)-MAP_ORIGIN
+		reserved.append(home.grow(6))
+		reserved.append(Rect2(home_hp-Vector2(64,21),Vector2(128,42)))
+		var fork: Vector2 = app.model.Sluice.fork_point(battle)
+		reserved.append(Rect2(fork-Vector2(50,38),Vector2(108,76)))
+		for index in battle.route.lanes.size():
+			var lane: Array = battle.route.lanes[index]
+			for i in range(1,lane.size()):
+				var a:=Vector2(lane[i-1][0],lane[i-1][1])
+				var b:=Vector2(lane[i][0],lane[i][1])
+				reserved.append(Rect2(a,(b-a)).abs().grow(33))
+			if index<2:
+				var entry:=Vector2(lane[0][0],lane[0][1])
+				reserved.append(Rect2(entry+Vector2(15 if entry.y<=90 else -25,-50),Vector2(47,24)).grow(4))
+		if not move_preview:reserved.append(preview_box.grow(6))
+		if move_phase:phase_box.position = free_sluice_hud_position(phase_box, reserved, -16)
+		if move_preview:
+			reserved.append(phase_box.grow(6))
+			preview_box.position = free_sluice_hud_position(preview_box, reserved, 8)
+	phase_panel.position = board.position+phase_box.position
+	throw_preview.position = preview_box.position
+
+func hud_rect_blocked(box: Rect2, blockers: Array[Rect2]) -> bool:
+	for other in blockers:
+		if box.intersects(other):return true
+	return false
+
+func free_sluice_hud_position(box: Rect2, blockers: Array[Rect2], top: int) -> Vector2:
+	var best := box.position
+	var best_score := INF
+	# Fixed logical coordinates give the same safe result at every window size.
+	# Prefer the closest open spot; never use the board title/sidebar as spillover.
+	for y in range(top,int(board.size.y-box.size.y),12):
+		for x in range(8,int(board.size.x-box.size.x),12):
+			var point := Vector2(x,y)
+			var score := point.distance_squared_to(box.position)
+			if score < best_score and not hud_rect_blocked(Rect2(point,box.size),blockers):
+				best = point
+				best_score = score
+	return best
+
 func update_entry_light(delta: float) -> void:
 	var m=app.model
 	if not m.is_s5():
@@ -3952,7 +4036,8 @@ func update_entry_light(delta: float) -> void:
 		# The left inlet markers start at y=38. Keep the gate forecast away from
 		# those markers, the center gate-status tag and the upper-right phase tag.
 		var escort:bool=battle.get("goal",{}).get("kind","")=="escort"
-		throw_preview.position=Vector2(628,32) if gate_forecast else Vector2(398 if escort else 56,10)
+		if not gate_forecast:throw_preview.position=Vector2(398 if escort else 56,10)
+		else:fit_automatic_sluice_hud(battle)
 		var enemy_paths: Array = []
 		var enemies := {}
 		for index in range(queue.size()):
@@ -4007,6 +4092,14 @@ func update_entry_light(delta: float) -> void:
 		if not was_showing:entry_light_time=0.0
 		var pace: float=app.speed if battle.phase=="battle" else 1.0
 		entry_light_time=fmod(entry_light_time+delta*pace,ENTRY_CUE_PERIOD)
+
+func refresh_sluice_river() -> void:
+	if not is_instance_valid(sluice_river):return
+	var model=app.model
+	var b: Dictionary=model.state.battle
+	if model.Sluice.uses_contiguous_water(b):
+		var clock := 0.0 if model.state.settings.reduced_motion else ambient_clock
+		sluice_river.present(model.Sluice.destination(b),clock)
 
 func draw_ground_arrows() -> void:
 	var m=app.model

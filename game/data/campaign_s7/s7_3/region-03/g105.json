@@ -4,7 +4,7 @@
   "map": "M01",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 4,
+  "content_revision": 5,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -115,28 +115,48 @@
   "waves": [
     {
       "wave": 1,
-      "name": "侦察前队",
-      "formation": "patrol",
+      "name": "药果随重壳",
+      "formation": "support",
       "spawns": [
         {
-          "enemy": "slime",
+          "enemy": "shell_slime",
           "lane": 0,
           "at_tick": 0
         },
         {
           "enemy": "armadillo",
           "lane": 0,
-          "at_tick": 39
+          "at_tick": 14
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 27
+        },
+        {
+          "enemy": "clover_medic",
+          "lane": 0,
+          "at_tick": 43
         },
         {
           "enemy": "slime",
           "lane": 0,
-          "at_tick": 78
+          "at_tick": 59
         },
         {
-          "enemy": "armadillo",
+          "enemy": "shell_slime",
           "lane": 0,
-          "at_tick": 117
+          "at_tick": 83
+        },
+        {
+          "enemy": "clover_medic",
+          "lane": 0,
+          "at_tick": 101
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 124
         },
         {
           "enemy": "slime",
@@ -144,50 +164,70 @@
           "at_tick": 156
         }
       ],
-      "resolved_threat": 6.2
+      "resolved_threat": 17.9
     },
     {
       "wave": 2,
-      "name": "分队掩护",
-      "formation": "support",
+      "name": "两拨抢线",
+      "formation": "offset",
       "spawns": [
         {
-          "enemy": "clover_medic",
+          "enemy": "wind_hare",
           "lane": 0,
           "at_tick": 0
         },
         {
-          "enemy": "wind_hare",
+          "enemy": "armadillo",
           "lane": 0,
-          "at_tick": 39
+          "at_tick": 17
         },
         {
-          "enemy": "shell_slime",
+          "enemy": "burrow_mole",
           "lane": 0,
-          "at_tick": 78
+          "at_tick": 31
         },
         {
           "enemy": "slime",
           "lane": 0,
-          "at_tick": 117
+          "at_tick": 47
         },
         {
-          "enemy": "clover_medic",
+          "enemy": "shell_slime",
           "lane": 0,
-          "at_tick": 156
+          "at_tick": 62
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 84
         },
         {
           "enemy": "wind_hare",
           "lane": 0,
-          "at_tick": 195
+          "at_tick": 115
         },
         {
-          "enemy": "shell_slime",
+          "enemy": "clover_medic",
+          "lane": 0,
+          "at_tick": 129
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "at_tick": 149
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 170
+        },
+        {
+          "enemy": "slime",
           "lane": 0,
           "at_tick": 234
         }
       ],
-      "resolved_threat": 14.4
+      "resolved_threat": 18.6
     },
     {
       "wave": 3,
@@ -200,29 +240,9 @@
           "at_tick": 0
         },
         {
-          "enemy": "burrow_mole",
-          "lane": 0,
-          "at_tick": 39
-        },
-        {
-          "enemy": "slime",
-          "lane": 0,
-          "at_tick": 78
-        },
-        {
           "enemy": "frost_moth",
           "lane": 0,
           "at_tick": 117
-        },
-        {
-          "enemy": "armadillo",
-          "lane": 0,
-          "at_tick": 156
-        },
-        {
-          "enemy": "burrow_mole",
-          "lane": 0,
-          "at_tick": 195
         },
         {
           "enemy": "shell_thrower",
@@ -241,7 +261,7 @@
           "at_tick": 312
         }
       ],
-      "resolved_threat": 16.3
+      "resolved_threat": 9.7
     },
     {
       "wave": 4,
@@ -264,29 +284,9 @@
           "at_tick": 43
         },
         {
-          "enemy": "shell_slime",
-          "lane": 0,
-          "at_tick": 78
-        },
-        {
           "enemy": "burrow_mole",
           "lane": 0,
           "at_tick": 117
-        },
-        {
-          "enemy": "clover_medic",
-          "lane": 0,
-          "at_tick": 156
-        },
-        {
-          "enemy": "wind_hare",
-          "lane": 0,
-          "at_tick": 195
-        },
-        {
-          "enemy": "shell_slime",
-          "lane": 0,
-          "at_tick": 234
         },
         {
           "enemy": "slime",
@@ -309,7 +309,7 @@
           "at_tick": 390
         }
       ],
-      "resolved_threat": 25.4
+      "resolved_threat": 16.1
     }
   ],
   "mechanics": {
@@ -328,10 +328,10 @@
   "seedling_objective": true,
   "formation_revision": 1,
   "threat_budget": [
-    6.2,
-    14.4,
-    16.3,
-    25.4
+    17.9,
+    18.6,
+    9.7,
+    16.1
   ],
   "ranged_schedule_revision": "ranged_guard_pressure_v1",
   "grain_pad_ids": [

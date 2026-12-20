@@ -30,7 +30,7 @@ static func surface(canvas: Node2D, center: Vector2) -> void:
 		canvas.draw_polygon(PackedVector2Array([center,outer[i],outer[j]]),
 				PackedColorArray([Color(0.49,0.68,0.60,0.65),edge,edge]))
 
-static func current(canvas: Node2D, path: Array, fork: Vector2, center: Vector2, lane: int, t: float) -> void:
+static func current(canvas: Node2D, path: Array, fork: Vector2, center: Vector2, lane: int, t: float, paint_legacy_pool_sparkles: bool = true) -> void:
 	var saved: Dictionary = _canals.get(lane,{})
 	if saved.is_empty() or (not is_same(saved.path,path) and saved.path != path) or saved.center != center or saved.fork != fork:
 		saved = {"path":path,"center":center,"fork":fork,"data":_channel(path,fork,center,lane)}
@@ -61,7 +61,7 @@ static func current(canvas: Node2D, path: Array, fork: Vector2, center: Vector2,
 		var alpha := (0.29 + 0.06 * sin(float(i)*1.63)) * sin(drift*PI)
 		canvas.draw_polyline(PackedVector2Array([top-flow*L-bank*0.64,top-flow*L*0.19-bank*0.9,top+flow*L*0.43,top+flow*L+bank*0.47]),
 				Color(0.87,0.94,0.74,alpha),1.15,true)
-	if center.x >= 0.0:
+	if paint_legacy_pool_sparkles and center.x >= 0.0:
 		_shallows(canvas,center,lane,t)
 
 static func _channel(path: Array, fork: Vector2, center: Vector2, lane: int) -> Dictionary:

@@ -4,7 +4,7 @@
   "map": "M03",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 3,
+  "content_revision": 4,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -339,7 +339,8 @@
           "enemy": "slime",
           "lane": 2,
           "at_tick": 78,
-          "cart_hunter": true
+          "cart_hunter": true,
+          "ambush_progress": 0.68
         },
         {
           "enemy": "clover_medic",
@@ -355,7 +356,8 @@
           "enemy": "shell_slime",
           "lane": 2,
           "at_tick": 117,
-          "cart_hunter": true
+          "cart_hunter": true,
+          "ambush_progress": 0.705
         }
       ],
       "resolved_threat": 23.2

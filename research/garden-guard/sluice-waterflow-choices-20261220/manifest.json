@@ -1,0 +1,51 @@
+{
+  "status": "Preview only. No production references to these art choices.",
+  "method": "Five distinct original generated horizontal alpha materials; native branch mesh follows actual open lane after fork. G152 atlas and road film are references only; untouched.",
+  "test_scene": "game/tests/s7_sluice_five_flow_visual.gd",
+  "references": {
+    "game/assets/garden_guard_s7_4/special_pilots/g152_inset_gate.png": "dc854b7cb9f7054538277b211c5376b93ebbb541143b17d9faef02767c47d0c5",
+    "game/assets/garden_guard_s7_4/special_pilots/g152_road_film.png": "684ca3abb2ab971e21558c79dce0885f28b7f7cb3e6af3fcb653ca92aff417ac"
+  },
+  "styles": [
+    {
+      "id": 1,
+      "name": "浅沙细流",
+      "native_material_files": {
+        "water-1.png": "72abfe76b3bce032c203f1bf5d5ff1634d8f37c6cf04a7ffebe5b6ac1ed0becc",
+        "water-1-snow.png": "95d8401a2f37ca72c5ea7c14369b4560916d55af0ecb48b73b3df72991e291dd"
+      }
+    },
+    {
+      "id": 2,
+      "name": "卵石绕流",
+      "native_material_files": {
+        "water-2.png": "7b63b39b41a523c897ecf333dfe70d548329af0406156719fcf4b8ffb5fbcbe5",
+        "water-2-snow.png": "190f021b45e1c53c673567066a71c3de1706df320d0ab13457a4ba9b1b71fca9"
+      }
+    },
+    {
+      "id": 3,
+      "name": "苔石旧渠",
+      "native_material_files": {
+        "water-3.png": "501418973f51a074829641c0751511e9caecfbf3c878a63d822e286641d91182",
+        "water-3-snow.png": "4a5b5fc38243ba65d93e8e24e915453728580bafb768b84aa5e1c4f893bbc666"
+      }
+    },
+    {
+      "id": 4,
+      "name": "浮萍叶影",
+      "native_material_files": {
+        "water-4.png": "43228ca270d7137524e2334c15522debfe0e56a1aca622b36be41341cd58b8ee",
+        "water-4-snow.png": "411ebaa9da7ea5219d56b5cad42ba9af4ead77dcfa82b4b74bcd270d51f7a0f7"
+      }
+    },
+    {
+      "id": 5,
+      "name": "碎银涟纹",
+      "native_material_files": {
+        "water-5.png": "10271295071574e066f5dd9e06afbc092cdb988ea073ed1c1a27d2fc63a05e8a",
+        "water-5-snow.png": "afc7adf91b81a06115de25b3e7113e47e69134e680a0ba3e6dab25bd790a566f"
+      }
+    }
+  ]
+}

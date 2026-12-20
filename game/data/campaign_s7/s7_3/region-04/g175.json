@@ -4,7 +4,7 @@
   "map": "M03",
   "stage": "S5",
   "campaign_rules": 2,
-  "content_revision": 5,
+  "content_revision": 6,
   "balance_revision": "S5-2",
   "schedule_revision": "authored_v2",
   "stat_revision": "campaign_s7_1b",
@@ -198,7 +198,7 @@
     },
     {
       "wave": 2,
-      "name": "湿地停滞",
+      "name": "南岸护送投手",
       "spawns": [
         {
           "at_tick": 0,
@@ -206,9 +206,35 @@
           "enemy": "armadillo"
         },
         {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 16,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 22
+        },
+        {
           "at_tick": 30,
           "lane": 0,
           "enemy": "brass_beetle"
+        },
+        {
+          "at_tick": 45,
+          "lane": 1,
+          "enemy": "shell_thrower",
+          "throw_damage": 10
+        },
+        {
+          "at_tick": 45,
+          "lane": 0,
+          "enemy": "armadillo"
         },
         {
           "at_tick": 56,
@@ -221,6 +247,11 @@
           "enemy": "clover_medic"
         },
         {
+          "at_tick": 70,
+          "lane": 1,
+          "enemy": "shell_slime"
+        },
+        {
           "at_tick": 85,
           "lane": 1,
           "enemy": "roller"
@@ -231,10 +262,19 @@
           "enemy": "shell_slime"
         },
         {
-          "at_tick": 114,
+          "at_tick": 107,
           "lane": 1,
-          "enemy": "shell_thrower",
-          "throw_damage": 10
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 109,
+          "lane": 0,
+          "enemy": "wind_hare"
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 130
         },
         {
           "at_tick": 143,
@@ -254,16 +294,6 @@
           "enemy": "roller"
         },
         {
-          "at_tick": 25,
-          "lane": 1,
-          "enemy": "armadillo"
-        },
-        {
-          "enemy": "armadillo",
-          "lane": 1,
-          "at_tick": 38
-        },
-        {
           "enemy": "armadillo",
           "lane": 0,
           "at_tick": 47
@@ -280,23 +310,13 @@
           "throw_damage": 10
         },
         {
-          "at_tick": 112,
-          "lane": 0,
-          "enemy": "shell_slime"
-        },
-        {
-          "at_tick": 149,
-          "lane": 0,
-          "enemy": "armadillo"
-        },
-        {
           "at_tick": 181,
           "lane": 0,
           "enemy": "herb_snail"
         }
       ],
       "formation": "patrol",
-      "resolved_threat": 15.7
+      "resolved_threat": 8.3
     },
     {
       "wave": 4,
@@ -311,11 +331,6 @@
           "at_tick": 29,
           "lane": 0,
           "enemy": "sprout_slime"
-        },
-        {
-          "at_tick": 56,
-          "lane": 1,
-          "enemy": "wind_hare"
         },
         {
           "at_tick": 58,
@@ -335,24 +350,9 @@
           "enemy": "frost_moth"
         },
         {
-          "at_tick": 103,
-          "lane": 1,
-          "enemy": "roller"
-        },
-        {
-          "at_tick": 116,
-          "lane": 0,
-          "enemy": "shell_slime"
-        },
-        {
           "at_tick": 126,
           "lane": 1,
           "enemy": "armadillo"
-        },
-        {
-          "enemy": "armadillo",
-          "lane": 0,
-          "at_tick": 148
         },
         {
           "at_tick": 161,
@@ -366,7 +366,7 @@
         }
       ],
       "formation": "patrol",
-      "resolved_threat": 24.1
+      "resolved_threat": 16.6
     }
   ],
   "note": "把近战与术式布在湿地附近。",
@@ -383,9 +383,9 @@
   "formation_revision": 1,
   "threat_budget": [
     6,
-    8,
-    15.7,
-    24.1
+    22.9,
+    8.3,
+    16.6
   ],
   "ranged_schedule_revision": "ranged_guard_pressure_v1"
 }

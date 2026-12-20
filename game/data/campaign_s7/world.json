@@ -379,12 +379,16 @@
             },
             {
               "id": "G014",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-01/g014.json",
               "unlock_after": "G013",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/curve-20261220/g014-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/intro-20261218/g014.json"
@@ -993,12 +997,16 @@
             },
             {
               "id": "G040",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-01/g040.json",
               "unlock_after": "G039",
               "difficulty": "elite",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/curve-20261220/g040-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/ranged-20261218/g040-r3.json"
@@ -2430,12 +2438,16 @@
           "levels": [
             {
               "id": "G101",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-03/g101.json",
               "unlock_after": "G100",
               "difficulty": "easy",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g101-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/history/special-rollout-20261219/g101-r2.json"
@@ -2498,12 +2510,16 @@
             },
             {
               "id": "G105",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-03/g105.json",
               "unlock_after": "G104",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/curve-20261220/g105-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/grain-pads-phase2-20261219/g105-r3.json"
@@ -2826,12 +2842,16 @@
             },
             {
               "id": "G124",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-03/g124.json",
               "unlock_after": "G123",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g124-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g124-r3.json"
@@ -2890,12 +2910,16 @@
             },
             {
               "id": "G128",
-              "revision": 2,
+              "revision": 3,
               "path": "res://data/campaign_s7/s7_3/region-03/g128.json",
               "unlock_after": "G127",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/history/curve-20261220/g128-r2.json"
+                },
                 {
                   "revision": 1,
                   "path": "res://data/campaign_s7/history/ranged-20261218/g128-r1.json"
@@ -2961,12 +2985,16 @@
             },
             {
               "id": "G132",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-03/g132.json",
               "unlock_after": "G131",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g132-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g132-r3.json"
@@ -2993,12 +3021,16 @@
             },
             {
               "id": "G134",
-              "revision": 5,
+              "revision": 6,
               "path": "res://data/campaign_s7/s7_3/region-03/g134.json",
               "unlock_after": "G133",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 5,
+                  "path": "res://data/campaign_s7/history/curve-20261220/g134-r5.json"
+                },
                 {
                   "revision": 4,
                   "path": "res://data/campaign_s7/history/grain-pads-phase2-20261219/g134-r4.json"
@@ -3061,12 +3093,16 @@
             },
             {
               "id": "G138",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-03/g138.json",
               "unlock_after": "G137",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g138-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g138-r3.json"
@@ -3154,12 +3190,16 @@
             },
             {
               "id": "G143",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-03/g143.json",
               "unlock_after": "G142",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g143-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g143-r3.json"
@@ -3232,12 +3272,16 @@
             },
             {
               "id": "G148",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-03/g148.json",
               "unlock_after": "G147",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g148-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g148-r3.json"
@@ -3314,12 +3358,16 @@
             },
             {
               "id": "G152",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-04/g152.json",
               "unlock_after": "G151",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g152-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g152-r3.json"
@@ -3432,12 +3480,16 @@
             },
             {
               "id": "G159",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-04/g159.json",
               "unlock_after": "G158",
               "difficulty": "easy",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g159-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g159-r2.json"
@@ -3539,12 +3591,16 @@
             },
             {
               "id": "G165",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-04/g165.json",
               "unlock_after": "G164",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g165-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g165-r3.json"
@@ -3652,12 +3708,16 @@
             },
             {
               "id": "G172",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-04/g172.json",
               "unlock_after": "G171",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g172-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g172-r3.json"
@@ -3698,12 +3758,16 @@
             },
             {
               "id": "G175",
-              "revision": 5,
+              "revision": 6,
               "path": "res://data/campaign_s7/s7_3/region-04/g175.json",
               "unlock_after": "G174",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 5,
+                  "path": "res://data/campaign_s7/history/curve-20261220/g175-r5.json"
+                },
                 {
                   "revision": 4,
                   "path": "res://data/campaign_s7/history/ranged-20261218/g175-r4.json"
@@ -3712,12 +3776,16 @@
             },
             {
               "id": "G176",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-04/g176.json",
               "unlock_after": "G175",
               "difficulty": "easy",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g176-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g176-r2.json"
@@ -3793,12 +3861,16 @@
           "levels": [
             {
               "id": "G181",
-              "revision": 5,
+              "revision": 6,
               "path": "res://data/campaign_s7/s7_3/region-04/g181.json",
               "unlock_after": "G180",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 5,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g181-r5.json"
+                },
                 {
                   "revision": 4,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g181-r4.json"
@@ -3939,12 +4011,16 @@
             },
             {
               "id": "G190",
-              "revision": 5,
+              "revision": 6,
               "path": "res://data/campaign_s7/s7_3/region-04/g190.json",
               "unlock_after": "G189",
               "difficulty": "elite",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 5,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g190-r5.json"
+                },
                 {
                   "revision": 4,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g190-r4.json"
@@ -4325,12 +4401,16 @@
           "levels": [
             {
               "id": "G211",
-              "revision": 6,
+              "revision": 7,
               "path": "res://data/campaign_s7/s7_3/region-05/g211.json",
               "unlock_after": "G210",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 6,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g211-r6.json"
+                },
                 {
                   "revision": 5,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g211-r5.json"
@@ -4530,12 +4610,16 @@
             },
             {
               "id": "G222",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-05/g222.json",
               "unlock_after": "G221",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g222-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g222-r3.json"
@@ -4771,12 +4855,16 @@
             },
             {
               "id": "G235",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-05/g235.json",
               "unlock_after": "G234",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g235-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g235-r3.json"
@@ -4908,12 +4996,16 @@
             },
             {
               "id": "G242",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-05/g242.json",
               "unlock_after": "G241",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/curve-20261220/g242-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/history/grain-pads-phase2-20261219/g242-r2.json"
@@ -4980,12 +5072,16 @@
             },
             {
               "id": "G246",
-              "revision": 5,
+              "revision": 6,
               "path": "res://data/campaign_s7/s7_3/region-05/g246.json",
               "unlock_after": "G245",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 5,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g246-r5.json"
+                },
                 {
                   "revision": 4,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g246-r4.json"
@@ -5214,12 +5310,16 @@
             },
             {
               "id": "G258",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-06/g258.json",
               "unlock_after": "G257",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/curve-20261220/g258-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/grain-pads-phase2-20261219/g258-r3.json"
@@ -5246,12 +5346,16 @@
             },
             {
               "id": "G260",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-06/g260.json",
               "unlock_after": "G259",
               "difficulty": "elite",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g260-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g260-r3.json"
@@ -5307,12 +5411,16 @@
             },
             {
               "id": "G263",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-06/g263.json",
               "unlock_after": "G262",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/curve-20261220/g263-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/grain-pads-phase2-20261219/g263-r3.json"
@@ -5411,12 +5519,16 @@
             },
             {
               "id": "G269",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-06/g269.json",
               "unlock_after": "G268",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/curve-20261220/g269-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/history/grain-pads-phase2-20261219/g269-r2.json"
@@ -5602,12 +5714,16 @@
             },
             {
               "id": "G279",
-              "revision": 3,
+              "revision": 4,
               "path": "res://data/campaign_s7/s7_3/region-06/g279.json",
               "unlock_after": "G278",
               "difficulty": "easy",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 3,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g279-r3.json"
+                },
                 {
                   "revision": 2,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g279-r2.json"
@@ -5723,12 +5839,16 @@
             },
             {
               "id": "G286",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-06/g286.json",
               "unlock_after": "G285",
               "difficulty": "advanced",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/curve-20261220/g286-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/grain-pads-phase2-20261219/g286-r3.json"
@@ -5838,12 +5958,16 @@
             },
             {
               "id": "G292",
-              "revision": 4,
+              "revision": 5,
               "path": "res://data/campaign_s7/s7_3/region-06/g292.json",
               "unlock_after": "G291",
               "difficulty": "standard",
               "test_status": "待验",
               "history": [
+                {
+                  "revision": 4,
+                  "path": "res://data/campaign_s7/history/sluice-two-bank-20261220/g292-r4.json"
+                },
                 {
                   "revision": 3,
                   "path": "res://data/campaign_s7/history/special-auto-phase2-20261219/g292-r3.json"
