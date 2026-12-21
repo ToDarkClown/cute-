@@ -436,30 +436,6 @@ func preview(id: String, kind: String) -> Dictionary:
 	var change: String = "\n".join(changes) if not changes.is_empty() else limit
 	return {"title":spec.name,"change":change,"limit":"" if change==limit else limit,"tip":actor_tip,"actor":actor if actor in m.s5.companions else "","icon":icon}
 
-func selected_reward_summary(id: String, kind: String) -> String:
-	var m = app.model
-	if kind == "form" and m.RouteUpgrades.CARDS.has(id):
-		var card: Dictionary = m.RouteUpgrades.display(m,id)
-		return "%s · %s" % [card.title, card.change]
-	if id == "field_rations":
-		return "田间口粮 · 已获得 2 粮。"
-	var spec: Dictionary = m.lookup(m.rules.forms if kind == "form" else m.active_data().upgrades, id)
-	var effect: String = m.Balance.effect(m, id) if m.is_balance_v2() else ""
-	if effect.is_empty():
-		effect = spec.get("effect", reward_description(id, kind))
-		match id:
-			"repair":
-				if m.state.battle.get("goal", {}).get("kind", "") == "dual":
-					effect = "修补耐久最低的粮筐 2 点耐久，最多恢复至 6 点。"
-			"harvest_bonus":
-				if m.half_leafy_bonus("leafy"):
-					effect = "每次主田收获 +1 粮，叶菜按半粮累计。"
-	var actor: String = spec.get("actor", spec.get("target", ""))
-	var title: String = spec.get("name", id)
-	if actor in m.s5.companions:
-		title += "（%s）" % m.definition(actor).name
-	return "%s · %s" % [title, effect]
-
 func chosen_reward_detail(id: String, kind: String) -> Dictionary:
 	var m = app.model
 	var b: Dictionary = m.state.battle
@@ -490,422 +466,42 @@ func chosen_reward_detail(id: String, kind: String) -> Dictionary:
 		icon = ("s5_form_" if kind == "form" else "s5_upgrade_") + id
 	return {"title": spec.get("name", id), "effect": effect, "tip": tip, "actor": valid_actor, "icon": icon}
 
-func route_upgrade_records(battle: Dictionary) -> Dictionary:
-	var entries: Array = []
+func selected_form(battle: Dictionary) -> String:
+	return battle.get("form", "")
+
+func route_choices(battle: Dictionary) -> Array:
+	var entries := []
 	for item in battle.get("reward_history", []):
-		if item is Dictionary:
-			entries.append({
-				"wave": int(item.get("wave", 0)),
-				"kind": str(item.get("kind", "ordinary")),
-				"source": str(item.get("source", "")),
-				"id": str(item.get("id", "")),
-			})
-	var form_id: String = str(battle.get("form", ""))
-	if not form_id.is_empty() and not entries.any(func(e): return e.kind == "form" and e.id == form_id):
-		entries.push_front({"wave": 1, "kind": "form", "source": str(battle.get("id", "")) + "_form", "id": form_id})
-	var fallback_waves := [3, 5]
-	var fallback_idx := 0
-	for uid in battle.get("upgrades", []):
-		var sid := str(uid)
-		if not entries.any(func(e): return e.kind == "ordinary" and e.id == sid):
-			var inferred: int = fallback_waves[fallback_idx] if fallback_idx < fallback_waves.size() else 0
-			fallback_idx += 1
-			entries.append({"wave": inferred, "kind": "ordinary", "source": "", "id": sid})
-	var form_entry: Dictionary = {}
-	var ordinary_entries: Array = []
-	var by_wave: Dictionary = {}
-	var active_count := 0
-	for entry in entries:
-		var display_wave: int = maxi(1, int(entry.wave)) if int(entry.wave) > 0 or entry.kind == "form" else 0
-		if entry.kind == "form" and form_entry.is_empty():
-			form_entry = entry
-		elif entry.kind == "ordinary" and not entry.id.is_empty():
-			ordinary_entries.append(entry)
-		if not entry.id.is_empty():
-			active_count += 1
-		if display_wave > 0:
-			if not by_wave.has(display_wave):
-				by_wave[display_wave] = []
-			by_wave[display_wave].append(entry)
-	return {
-		"entries": entries,
-		"form_entry": form_entry,
-		"ordinary_entries": ordinary_entries,
-		"by_wave": by_wave,
-		"active_count": active_count,
-	}
+		if item is Dictionary and not str(item.get("id", "")).is_empty():
+			entries.append(item)
+	# Older saves may only have the chosen ids. Never turn skipped nodes into cards.
+	var form := selected_form(battle)
+	if not form.is_empty() and not entries.any(func(e): return e.kind == "form" and e.id == form):
+		entries.push_front({"wave":1, "kind":"form", "id":form})
+	for id in battle.get("upgrades", []):
+		if not entries.any(func(e): return e.kind == "ordinary" and e.id == id):
+			entries.append({"wave":0, "kind":"ordinary", "id":id})
+	return entries
 
-func route_rarity_meta(id: String, kind: String) -> Dictionary:
-	var m = app.model
-	var rarity: String = m.RouteUpgrades.rarity(id) if kind == "form" else str(m.s5.rarity_by_upgrade.get(id, "common"))
-	return {
-		"white": {"label": "普通 · 白", "bg": Color("f4ebdb"), "ink": Color("765b47"), "tile": "tile_wheat"},
-		"green": {"label": "精良 · 绿", "bg": Color("e5efd4"), "ink": Color("4f6b39"), "tile": "tile_leaf"},
-		"blue": {"label": "稀有 · 蓝", "bg": Color("deedf7"), "ink": Color("3b6582"), "tile": "tile_sky"},
-		"purple": {"label": "史诗 · 紫", "bg": Color("eee2f8"), "ink": Color("6c4d8c"), "tile": "tile_rose"},
-		"rainbow": {"label": "传说 · 彩", "bg": Color("f5e0a3"), "ink": Color("8f5c1e"), "tile": "tile_wheat"},
-		"common": {"label": "普通 ◇", "bg": Color("f4ebdb"), "ink": Color("765b47"), "tile": "tile_wheat"},
-		"uncommon": {"label": "精良 ◆", "bg": Color("deedf7"), "ink": Color("3b6582"), "tile": "tile_sky"},
-		"rare": {"label": "稀有 ✦", "bg": Color("eee2f8"), "ink": Color("6c4d8c"), "tile": "tile_rose"},
-		"epic": {"label": "史诗 ✧", "bg": Color("f5e0a3"), "ink": Color("8f5c1e"), "tile": "tile_wheat"},
-	}.get(rarity, {"label": "改良", "bg": Kit.PAPER_DEEP, "ink": Kit.INK_SOFT, "tile": "tile_wheat"})
-
-func _route_pill(parent: Container, caption: String, fill: Color, ink: Color, border: Color = Color.TRANSPARENT) -> Label:
-	var large: bool = app.model.state.settings.large_text
-	var pill := Label.new()
-	pill.text = caption
-	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	pill.add_theme_stylebox_override("normal", Kit.pill(fill, border, 8))
-	pill.add_theme_font_size_override("font_size", 13 if large else 11)
-	pill.add_theme_color_override("font_color", ink)
-	parent.add_child(pill)
-	return pill
-
-func _route_icon_plate(parent: Container, tile_id: String, icon_tex: Texture2D, number_text: String = "", extent: Vector2 = Vector2(38, 38)) -> Panel:
-	var plate := Journal.fixed_art(tile_id, extent)
-	plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	parent.add_child(plate)
-	if not number_text.is_empty():
-		var large: bool = app.model.state.settings.large_text
-		var num := Label.new()
-		num.text = number_text
-		num.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		num.add_theme_font_override("font", Kit.font(app.ui_theme.default_font, .55))
-		num.add_theme_font_size_override("font_size", 17 if large else 15)
-		num.add_theme_color_override("font_color", Kit.INK)
-		plate.add_child(num)
-		num.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	elif icon_tex != null:
-		var glyph := TextureRect.new()
-		glyph.texture = icon_tex
-		glyph.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		glyph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		plate.add_child(glyph)
-		glyph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		glyph.offset_left = 5
-		glyph.offset_right = -5
-		glyph.offset_top = 5
-		glyph.offset_bottom = -5
-	return plate
-
-func _route_wave_role(wave_num: int, total_waves: int, battle: Dictionary) -> String:
-	if wave_num == 1:
-		return "流派改造"
-	if wave_num == 2 and battle.get("elite", false):
-		return "精英奖励"
-	if wave_num in [3, 5] and wave_num < total_waves:
-		return "守护奖励"
-	if wave_num == 3 and battle.get("objective", {}).get("active", false):
-		return "幼苗奖励"
-	if wave_num == total_waves:
-		return "最终波"
-	return "常规波次"
+func result_texture(info: Dictionary) -> Texture2D:
+	return app.art.portrait(info.actor) if not info.actor.is_empty() else app.art.texture(info.icon)
 
 func route_upgrades() -> void:
-	var m = app.model
-	var b: Dictionary = m.state.battle
-	if b.is_empty():
-		return
-	var large: bool = m.state.settings.large_text
-	var body := page("本局流派改造", false, true, 880, true)
+	var b: Dictionary = app.model.state.battle
+	if b.is_empty():return
+	var body := page("本局已选", false, true, 560)
 	body.name = "RouteUpgradeModal"
-	var records := route_upgrade_records(b)
-	var form_entry: Dictionary = records.form_entry
-	var ordinary_entries: Array = records.ordinary_entries
-	var by_wave: Dictionary = records.by_wave
-	var total_waves: int = maxi(1, m.level().waves.size())
-	var current_wave: int = int(b.get("wave", 0))
-	var pending_kind: String = str(b.get("reward_kind", "")) if b.get("phase", "") == "reward" else ""
-
-	var columns := HBoxContainer.new()
-	columns.add_theme_constant_override("separation", 16)
-	columns.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_child(columns)
-
-	var left_col := VBoxContainer.new()
-	left_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	left_col.add_theme_constant_override("separation", 10)
-	columns.add_child(left_col)
-
-	var right_col := VBoxContainer.new()
-	right_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right_col.add_theme_constant_override("separation", 10)
-	columns.add_child(right_col)
-
-	# Left Primary Block: Core Route Upgrade (Wave 1)
-	var core_section := card_section(left_col, "核心流派改造")
-	var core_card := Journal.card_panel(core_section, 14, 12)
-	core_card.name = "CoreRouteCard"
-	var form_id: String = str(form_entry.get("id", "")) if not form_entry.is_empty() else ""
-	if not form_id.is_empty():
-		var info := chosen_reward_detail(form_id, "form")
-		var rmeta := route_rarity_meta(form_id, "form")
-		var icon_tex: Texture2D = app.art.portrait(info.actor) if not info.actor.is_empty() else app.art.texture(info.icon)
-		var top_row := HBoxContainer.new()
-		top_row.add_theme_constant_override("separation", 12)
-		core_card.add_child(top_row)
-		_route_icon_plate(top_row, rmeta.tile, icon_tex, "", Vector2(46, 46))
-		var title_col := VBoxContainer.new()
-		title_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		title_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		title_col.add_theme_constant_override("separation", 3)
-		top_row.add_child(title_col)
-		var heading_row := HBoxContainer.new()
-		heading_row.add_theme_constant_override("separation", 6)
-		title_col.add_child(heading_row)
-		var name_lbl := Label.new()
-		name_lbl.text = info.title
-		name_lbl.theme_type_variation = "SectionTitle"
-		name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		heading_row.add_child(name_lbl)
-		_route_pill(heading_row, rmeta.label, rmeta.bg, rmeta.ink)
-		_route_pill(heading_row, "已领取" if form_id == "field_rations" else "生效中", Kit.LEAF_SOFT, Kit.LEAF_DARK)
-		var sub_lbl := Label.new()
-		sub_lbl.text = "第 %d 波选定 · 本局核心强化" % maxi(1, int(form_entry.get("wave", 1)))
-		sub_lbl.theme_type_variation = "Meta"
-		title_col.add_child(sub_lbl)
-		var core_rail := Journal.fixed_art("rule_dashed", Vector2(1, Journal.visible_size("rule_dashed").y))
-		core_rail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		core_card.add_child(core_rail)
-		var effect_lbl := Label.new()
-		effect_lbl.text = info.effect
-		effect_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		effect_lbl.add_theme_font_size_override("font_size", 17 if large else 15)
-		effect_lbl.add_theme_color_override("font_color", Kit.INK)
-		core_card.add_child(effect_lbl)
-		if not str(info.tip).is_empty():
-			var extra_lbl := Label.new()
-			extra_lbl.text = str(info.tip)
-			extra_lbl.theme_type_variation = "Meta"
-			extra_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			core_card.add_child(extra_lbl)
-	else:
-		var empty_top := HBoxContainer.new()
-		empty_top.add_theme_constant_override("separation", 12)
-		core_card.add_child(empty_top)
-		var skipped_form: bool = not form_entry.is_empty() and form_id.is_empty()
-		_route_icon_plate(empty_top, "tile_rose" if skipped_form else "tile_wheat", Journal.texture("color/sprout"), "", Vector2(46, 46))
-		var empty_col := VBoxContainer.new()
-		empty_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		empty_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		empty_col.add_theme_constant_override("separation", 3)
-		empty_top.add_child(empty_col)
-		var empty_head := HBoxContainer.new()
-		empty_head.add_theme_constant_override("separation", 6)
-		empty_col.add_child(empty_head)
-		var empty_title := Label.new()
-		empty_title.theme_type_variation = "SectionTitle"
-		empty_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		empty_title.text = "已跳过核心改造" if skipped_form else "核心改造待选卡" if pending_kind == "form" else "尚未选择核心改造"
-		empty_head.add_child(empty_title)
-		_route_pill(empty_head,
-			"已跳过" if skipped_form else "待选卡" if pending_kind == "form" else "第 1 波后",
-			Kit.PAPER_DEEP if skipped_form else Color("f8ebd1") if pending_kind == "form" else Kit.PAPER_DEEP,
-			Kit.INK_MUTED if skipped_form else Kit.CLAY_DARK if pending_kind == "form" else Kit.INK_SOFT)
-		var empty_desc := Label.new()
-		empty_desc.theme_type_variation = "Meta"
-		empty_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		empty_desc.text = "第 1 波结束后选择了跳过本次改良。" if skipped_form else "第 1 波已守住，点击下方「前往选卡」从 3 张改造卡中选 1 张。" if pending_kind == "form" else "守住第 1 波后，可从 3 张流派改造卡中选 1 项作为本局核心强化。"
-		empty_col.add_child(empty_desc)
-
-	# Left Secondary Block: Wave Ordinary Rewards
-	var ord_section := card_section(left_col, "波次守护奖励")
-	var ord_card := Journal.card_panel(ord_section, 14, 10)
-	ord_card.name = "OrdinaryRewardsCard"
-	if ordinary_entries.is_empty():
-		var none_row := HBoxContainer.new()
-		none_row.add_theme_constant_override("separation", 12)
-		ord_card.add_child(none_row)
-		_route_icon_plate(none_row, "tile_sky", Journal.texture("color/sprout"), "", Vector2(38, 38))
-		var none_col := VBoxContainer.new()
-		none_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		none_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		none_col.add_theme_constant_override("separation", 2)
-		none_row.add_child(none_col)
-		var none_title := Label.new()
-		none_title.text = "暂未获得波次守护奖励"
-		none_title.theme_type_variation = "SectionTitle"
-		none_col.add_child(none_title)
-		var none_desc := Label.new()
-		none_desc.theme_type_variation = "Meta"
-		none_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		none_desc.text = "守住第 3、5 波或击败精英后，选中的守护奖励会汇总在这里。" if total_waves > 3 or b.get("elite", false) else "本关共 %d 波，核心强化以第 1 波流派改造为主。" % total_waves
-		none_col.add_child(none_desc)
-	else:
-		for idx in ordinary_entries.size():
-			var item: Dictionary = ordinary_entries[idx]
-			var info := chosen_reward_detail(str(item.id), "ordinary")
-			var rmeta := route_rarity_meta(str(item.id), "ordinary")
-			var icon_tex: Texture2D = app.art.portrait(info.actor) if not info.actor.is_empty() else app.art.texture(info.icon)
-			var block := VBoxContainer.new()
-			block.add_theme_constant_override("separation", 6)
-			ord_card.add_child(block)
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 12)
-			block.add_child(row)
-			_route_icon_plate(row, rmeta.tile, icon_tex, "", Vector2(38, 38))
-			var col := VBoxContainer.new()
-			col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			col.add_theme_constant_override("separation", 2)
-			row.add_child(col)
-			var head := HBoxContainer.new()
-			head.add_theme_constant_override("separation", 6)
-			col.add_child(head)
-			var t_lbl := Label.new()
-			t_lbl.text = info.title
-			t_lbl.theme_type_variation = "SectionTitle"
-			t_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			t_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			head.add_child(t_lbl)
-			if int(item.wave) > 0:
-				_route_pill(head, "第 %d 波" % int(item.wave), Kit.PAPER_DEEP, Kit.INK_SOFT)
-			_route_pill(head, rmeta.label, rmeta.bg, rmeta.ink)
-			var desc := Label.new()
-			desc.text = (info.tip + " · " if not str(info.tip).is_empty() else "") + info.effect
-			desc.theme_type_variation = "Meta"
-			desc.add_theme_color_override("font_color", Kit.INK_SOFT)
-			desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			col.add_child(desc)
-			if idx < ordinary_entries.size() - 1:
-				var rail := Journal.fixed_art("rule_dashed", Vector2(1, Journal.visible_size("rule_dashed").y))
-				rail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-				block.add_child(rail)
-
-	# Left Bottom Companion Tip Card (matching mainline Settings)
-	var tip_card := Journal.card_panel(left_col, 12, 10)
-	var tip_row := HBoxContainer.new()
-	tip_row.add_theme_constant_override("separation", 10)
-	tip_card.add_child(tip_row)
-	var mascot := TextureRect.new()
-	mascot.texture = app.art.portrait(m.state.camp.selected_companion_id)
-	mascot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	mascot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	mascot.custom_minimum_size = Vector2(44, 44)
-	mascot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	mascot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tip_row.add_child(mascot)
-	var tip_copy := VBoxContainer.new()
-	tip_copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tip_copy.add_theme_constant_override("separation", 2)
-	tip_row.add_child(tip_copy)
-	var tip_title := Label.new()
-	tip_title.text = "小提示"
-	tip_title.theme_type_variation = "SectionTitle"
-	tip_copy.add_child(tip_title)
-	var tip_body := Label.new()
-	tip_body.text = "改造与守护奖励只在本关生效。鼠标移到左上角嫩芽上可预览，点击可随时查看详情。"
-	tip_body.theme_type_variation = "Meta"
-	tip_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	tip_copy.add_child(tip_body)
-
-	# Right Column: Per-Wave Breakdown Timeline
-	var wave_section := card_section(right_col, "各波次改造记录")
-	var wave_card := Journal.card_panel(wave_section, 14, 10)
-	wave_card.name = "WaveTimelineCard"
-	var pending_wave: int = maxi(1, current_wave) if b.get("phase", "") == "reward" else -1
-	var active_wave: int = current_wave + 1 if b.get("phase", "") in ["prep", "battle"] and current_wave < total_waves else -1
-	for wave_num in range(1, total_waves + 1):
-		var wave_items: Array = by_wave.get(wave_num, [])
-		var role := _route_wave_role(wave_num, total_waves, b)
-		var is_pending: bool = wave_num == pending_wave
-		var is_active: bool = wave_num == active_wave
-		var is_done: bool = wave_num <= current_wave and not is_pending
-		var has_choice: bool = wave_items.any(func(e): return not str(e.id).is_empty())
-		var only_skipped: bool = not wave_items.is_empty() and not has_choice
-		var tile_id := "tile_leaf" if has_choice else "tile_wheat" if is_pending or is_active else "tile_rose" if only_skipped else "tile_sky" if role in ["流派改造", "守护奖励", "精英奖励", "幼苗奖励"] else "tile_wheat"
-		var status_text := "已选" if has_choice else "待选卡" if is_pending else "已跳过" if only_skipped else ("交战中" if b.get("phase", "") == "battle" else "备战中") if is_active else "已完成" if is_done else "未开始"
-		var status_bg := Kit.LEAF_SOFT if has_choice else Color("f8ebd1") if is_pending or is_active else Kit.PAPER_DEEP
-		var status_ink := Kit.LEAF_DARK if has_choice else Kit.CLAY_DARK if is_pending else Kit.INK_SOFT if is_active else Kit.INK_MUTED
-
-		var block := VBoxContainer.new()
-		block.name = "WaveBlock_%d" % wave_num
-		block.add_theme_constant_override("separation", 6)
-		wave_card.add_child(block)
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 12)
-		block.add_child(row)
-		_route_icon_plate(row, tile_id, null, str(wave_num), Vector2(36, 36))
-		var col := VBoxContainer.new()
-		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		col.add_theme_constant_override("separation", 3)
-		row.add_child(col)
-		var head := HBoxContainer.new()
-		head.add_theme_constant_override("separation", 6)
-		col.add_child(head)
-		var w_title := Label.new()
-		w_title.text = "第 %d 波 · %s" % [wave_num, role]
-		w_title.theme_type_variation = "SectionTitle"
-		w_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		w_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		head.add_child(w_title)
-		_route_pill(head, status_text, status_bg, status_ink)
-
-		if not wave_items.is_empty():
-			for entry in wave_items:
-				var eid := str(entry.id)
-				var line := Label.new()
-				line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-				if eid.is_empty():
-					line.text = "已跳过本次改良"
-					line.theme_type_variation = "Meta"
-				else:
-					var kind := str(entry.kind)
-					var info := chosen_reward_detail(eid, kind)
-					var rmeta := route_rarity_meta(eid, kind)
-					var effect_text: String = info.effect.replace("\n", " ")
-					line.text = "%s（%s）· %s" % [info.title, rmeta.label, effect_text]
-					line.add_theme_font_size_override("font_size", 14 if large else 12)
-					line.add_theme_color_override("font_color", Kit.INK if kind == "form" else Kit.INK_SOFT)
-				col.add_child(line)
-		else:
-			var note := Label.new()
-			note.theme_type_variation = "Meta"
-			note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			if is_pending:
-				note.text = "当前待选卡（3 选 1），可点下方「前往选卡」。"
-			elif role == "流派改造":
-				note.text = "守住第 1 波后，从 3 张流派改造卡中选 1 张。"
-			elif role == "守护奖励":
-				note.text = "守住第 %d 波后，从 3 张守护奖励中选 1 张。" % wave_num
-			elif role == "精英奖励":
-				note.text = "击败精英后可额外获得 1 次改良。"
-			elif role == "幼苗奖励":
-				note.text = "护住幼苗可额外获得 1 次改良。"
-			elif role == "最终波":
-				note.text = "最终波次，守住即可通关。"
-			else:
-				note.text = "本波无改造节点。"
-			col.add_child(note)
-		if wave_num < total_waves:
-			var rail := Journal.fixed_art("rule_dashed", Vector2(1, Journal.visible_size("rule_dashed").y))
-			rail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			block.add_child(rail)
-
-	# Footer matching mainline Settings
-	var actions: HBoxContainer = app.modal_actions
-	actions.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var existing_close: Control = actions.get_child(0) if actions.get_child_count() > 0 else null
-	var footer_info := Label.new()
-	footer_info.text = "%s · 第 %d/%d 波 · 已生效 %d 项" % [m.level().name, mini(current_wave + 1, total_waves), total_waves, int(records.active_count)]
-	footer_info.theme_type_variation = "Meta"
-	footer_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	footer_info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	actions.add_child(footer_info)
-	if b.get("phase", "") == "reward":
-		var pick_btn := menu_button(actions, "前往选卡", func(): app.show_reward())
-		pick_btn.name = "RouteUpgradePickNow"
-		pick_btn.theme_type_variation = "JournalPrimaryAction"
-		pick_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
-		pick_btn.custom_minimum_size = Vector2(124, 42)
-	if existing_close != null:
-		actions.move_child(existing_close, actions.get_child_count() - 1)
+	var entries := route_choices(b)
+	if entries.is_empty():text(body,"还没有选择强化。")
+	for i in entries.size():
+		var item: Dictionary = entries[i]
+		var info := chosen_reward_detail(item.id, item.kind)
+		var wave := int(item.get("wave",0))
+		var heading := ("第 %d 波  ·  " % wave if wave>0 else "") + str(info.title)
+		var card := info_card(body, heading, info.effect, result_texture(info), FEATURE_TINT if item.kind=="form" else Color("fff9eb"))
+		card.name = "ChosenCard%d" % i
+	if b.get("phase")=="reward":
+		menu_button(app.modal_actions,"前往选卡",app.show_reward)
 
 func add_route_rainbow_border(card: Button) -> void:
 	var border := ColorRect.new()
@@ -1132,70 +728,84 @@ func facilities(selected_slot: int=-1) -> void:
 					facilities(selected_slot),"",not editable)
 
 func guardian(g: Dictionary) -> void:
+	var view = app.main_view
+	view.close_guard_tip()
 	var m = app.model
 	var b: Dictionary = m.state.battle
-	var d: Dictionary = m.guardian_stats(g) if m.is_s5() else m.stats(g.actor)
-	var editable: bool = b.phase == "prep"
-	var phase := "准备期" if editable else "战斗中 · 仅可查看" if b.phase == "battle" else "本波已结束"
-	var body := page("守卫属性", false, true, 620)
-	var card := info_card(body, m.definition(g.actor).name, "守位 %d · %s" % [g.pad + 1, phase], app.art.portrait(g.actor), FEATURE_TINT)
-	PartnerStars.new().add_detail(card, m, g.actor, true, 16 if m.state.settings.large_text else 14)
-	var metrics := card_grid(card, 4, true)
-	var calm_bell: bool = g.actor == "bell" and b.get("form", "") == "bell_calm"
-	var interval: int = m.effective_interval(g)
-	if g.actor == "bell":
-		interval = (80 if m.is_balance_v2() else 60) if calm_bell else d.pulse_ticks
-	var action_label := "伤害"
-	var action_value := "%d / 次" % d.get("damage", 0)
-	match g.actor:
-		"healer":
-			action_label = "治疗量"
-			action_value = "%d / 次" % d.heal
-		"bell":
-			action_label = "支援效果"
-			action_value = "补护盾" if calm_bell else "加快行动"
-		_:
-			if m.is_balance_v2():
-				action_label = "物理伤害" if d.damage_type == "physical" else "术式伤害"
-	guardian_metric(metrics, "生命", "%d / %d" % [g.hp, d.hp])
-	guardian_metric(metrics, action_label, action_value)
-	guardian_metric(metrics, "范围", "%d" % d.radius)
-	guardian_metric(metrics, "行动间隔", "%.2f 秒" % (interval * m.STEP))
-	var status: Array[String] = []
-	if g.get("shield", 0) > 0:
-		status.append("护盾 %d" % g.shield)
-	if d.get("block", 0) > 0:
-		status.append("可同时接战 %d 名来客" % d.block)
-	if not status.is_empty():
-		text(card, "  ·  ".join(status), 15)
+	var tip := PanelContainer.new()
+	tip.name = "GuardTip"
+	tip.z_index = 32
+	tip.mouse_filter = Control.MOUSE_FILTER_STOP
+	tip.custom_minimum_size.x = 324 if m.state.settings.large_text else 296
+	var skin := Journal.style("panel_tooltip").duplicate() as StyleBoxTexture
+	skin.content_margin_left=14
+	skin.content_margin_right=14
+	skin.content_margin_top=12
+	skin.content_margin_bottom=12
+	tip.add_theme_stylebox_override("panel",skin)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation",6)
+	tip.add_child(box)
+	view.board.add_child(tip)
+	view.guard_tip=tip
+	var title := text(box,m.definition(g.actor).name,19)
+	title.add_theme_color_override("font_color",Kit.LEAF_DARK)
+	var stats := text(box,"",15)
+	var actions := HBoxContainer.new()
+	guard_tip_extra(g,box,actions)
+	box.add_child(actions)
+	actions.visible=b.phase=="prep"
+	if b.phase=="prep":
+		menu_button(actions,"撤回 +%d粮" % m.recall_refund(g),func():
+			if not is_same(b,m.state.battle) or b.phase!="prep":return
+			if m.recall(g.id):
+				if app.guide_enabled("main"):app.guide_mark("recall")
+				view.close_guard_tip()
+				view.cancel_drag()
+				app.commit("已撤回守卫"))
+	var phase: String = b.phase
+	var anchor: Vector2 = m.pad_position(g.pad)
+	var update := func():
+		if not is_same(b,m.state.battle) or b.phase!=phase or app.modal_open or not view.is_visible_in_tree() or g.hp<=0 or g not in b.guardians:
+			view.close_guard_tip()
+			return
+		var d: Dictionary = m.guardian_stats(g) if m.is_s5() else m.stats(g.actor)
+		var action := "攻击 %d" % d.get("damage",0)
+		var ticks: int = m.effective_interval(g)
+		if g.actor=="healer":action="治疗 %d" % d.heal
+		if g.actor=="bell":
+			action="群体辅助"
+			ticks=(80 if m.is_balance_v2() else 60) if b.get("form")=="bell_calm" else d.pulse_ticks
+		var hp := "生命 %d/%d" % [g.hp,d.hp]
+		if g.get("shield",0)>0:hp+="  护盾 %d" % g.shield
+		stats.text="%s    %s\n范围 %d    每 %.2f 秒" % [hp,action,d.radius,ticks*m.STEP]
+		var minimum := tip.get_combined_minimum_size()
+		if tip.size==minimum and tip.position!=Vector2.ZERO:return
+		tip.size=minimum
+		var limit: Vector2 = view.board.size-tip.size-Vector2(4,4)
+		var positions := [
+			anchor+Vector2(42,-tip.size.y*.6),
+			anchor-Vector2(tip.size.x+42,tip.size.y*.6),
+			anchor-Vector2(tip.size.x*.5,tip.size.y+76),
+			anchor+Vector2(-tip.size.x*.5,28)]
+		var best := INF
+		for candidate: Vector2 in positions:
+			var pos := candidate.clamp(Vector2(4,4),limit)
+			var bounds := Rect2(pos,tip.size)
+			var cost := candidate.distance_to(pos)*.01
+			for other in b.guardians:
+				if other.hp<=0:continue
+				var face := Rect2(m.pad_position(other.pad)-Vector2(32,64),Vector2(64,76))
+				cost+=bounds.intersection(face).get_area()*(4 if other.id==g.id else 1)
+			if cost<best:
+				best=cost
+				tip.position=pos
+				if best==0:break
+	view.guard_tip_update=update
+	update.call()
 
-	var fold := foldable_section(body, "技能与战斗细节")
-	var detail := VBoxContainer.new()
-	fold.add_child(detail)
-	text(detail, app.main_view.guard_combat_description(g.actor, d).get_slice("\n", 1), 15)
-	if g.actor == "bell" and not calm_bell and not m.is_balance_v2():
-		text(detail, "攻击间隔缩短 %d%% · 持续 %.2f 秒" % [roundi((1.0 - d.interval_multiplier) * 100), d.buff_ticks * m.STEP], 15)
-	if g.actor == "claude" and m.is_s5():
-		text(detail, "结界施放范围 %d（不受高台范围加成）。" % m.stats("claude").radius, 15)
-	if m.is_balance_v2():
-		text(detail, "物抗 %d%% · 术抗 %d%%\n守卫伤势会保留到下一波；开战后在准备期撤回，会扣 1 粮整备费。" % [d.physical_resist_pct, d.arcane_resist_pct], 15)
-	fold.folded = true
-
-	var remove_button := menu_button(app.modal_actions,"移除守卫 · 返%d粮" % m.recall_refund(g),func():
-		if m.recall(g.id):
-			if app.guide_enabled("main"): app.guide_mark("recall")
-			app.main_view.cancel_drag();app.close_modal();app.commit("守卫已移除 · 返粮已入库")
-		else:app.notify("准备期才能移除场上守卫"),"retreat_icon",not editable)
-	remove_button.name = "RecallGuardian"
-	app.modal_actions.move_child(remove_button, 0)
-
-func guardian_metric(parent: GridContainer, caption: String, value: String) -> void:
-	var cell := VBoxContainer.new()
-	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cell.add_theme_constant_override("separation", 1)
-	parent.add_child(cell)
-	text(cell, caption, 14).add_theme_color_override("font_color", Color("765b47"))
-	text(cell, value, 22)
+func guard_tip_extra(_g: Dictionary,_box: VBoxContainer,_actions: HBoxContainer) -> void:
+	pass
 
 func talents(back: Callable = Callable(), back_label: String = "返回挑战重打", initial: String = "", read_only: bool = false) -> void:
 	if read_only and not app.small_mode():

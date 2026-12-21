@@ -146,6 +146,20 @@ func check_pet_menu(large: bool) -> void:
 		"pet settings exposes the real toggles")
 	app.close_modal()
 
+func check_guard_tip() -> void:
+	app.new_mission(false,"G001")
+	await frames()
+	var battle: Dictionary=app.model.state.battle
+	battle.food=30
+	check(app.model.place("bigmouth",0),"place guardian for card actions")
+	app.s4_menu.guardian(battle.guardians[0])
+	await frames()
+	check(not app.modal_open and is_instance_valid(app.main_view.guard_tip),"nonmodal guardian tip")
+	var paid: int=battle.guardians[0].paid
+	var food: int=battle.food
+	await click_control(find_text(app.main_view.guard_tip,"撤回 +%d粮" % paid))
+	check(battle.guardians.is_empty() and battle.food==food+paid,"guardian card recalls with exact refund")
+
 func check_actions() -> void:
 	app.switch_mode("main")
 	app.model.state.settings.large_text=false
@@ -236,16 +250,7 @@ func check_actions() -> void:
 	await frames()
 	await click_control(find_text(app.modal_actions,"确认"))
 	check(confirmed==1 and not app.modal_open,"confirmation runs callback once")
-	app.model.state.profile.unlocked.append("claude")
-	battle.food=30
-	check(app.model.place("claude",0),"place guardian for card actions")
-	app.s4_menu.guardian(battle.guardians[0])
-	await frames()
-	await page_check("guardian")
-	var paid: int=battle.guardians[0].paid
-	food=battle.food
-	await click_control(find_text(app.modal_actions,"移除守卫 · 返%d粮" % paid))
-	check(battle.guardians.is_empty() and battle.food==food+paid,"guardian card recalls with exact refund")
+	await check_guard_tip()
 	app.model.state.profile.cleared.append("L07")
 	app.new_mission(false,"L08")
 	await frames()
@@ -341,10 +346,13 @@ func run() -> void:
 	app.new_mission(false,"G001")
 	app.model.state.profile.crops=["leafy","daikon","edamame"]
 	await frames()
-	await check_screens()
-	await check_actions()
-	await check_other_dialogs()
-	await check_seed_terrain()
+	if "--guard" in OS.get_cmdline_user_args():
+		await check_guard_tip()
+	else:
+		await check_screens()
+		await check_actions()
+		await check_other_dialogs()
+		await check_seed_terrain()
 	app.audio.stop_all()
 	var result={"assertions":assertions,"failures":failures}
 	var report=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE)

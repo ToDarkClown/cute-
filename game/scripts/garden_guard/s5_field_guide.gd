@@ -522,7 +522,7 @@ func finished(key: String) -> bool:
 func preparation(b: Dictionary, selected: String) -> Dictionary:
 	if b.level not in app.model.state.profile.cleared and selected.is_empty():
 		if not b.get("form","").is_empty() and app.guide_seen("route.pick") and not finished("route.info"):
-			return Rules.hint("route.info","route.info","改造选好啦！移到嫩芽可预览，点开看各波详情。")
+			return Rules.hint("route.info","route.info","改造选好啦！移到左上角图标看效果，点击查看已选卡片。")
 		if Rules.skill_course(app.model) and (b.wave == 0 or b.wave == 1):
 			if b.wave == 0 and app.guide_enabled("growth") and not app.guide_seen("growth") and not finished("talent.entry"):
 				return Rules.hint("talent.entry","talent.entry","点开天赋树，看看金币能帮伙伴学些什么。")

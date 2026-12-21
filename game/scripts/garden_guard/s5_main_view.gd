@@ -1,5 +1,5 @@
 extends Control
-const PartnerStars := preload("res://scripts/garden_guard/s7_partner_stars.gd")
+
 const FrostRam = preload("res://scripts/garden_guard/s7_5a_frost_ram.gd")
 const RegionalBoss = preload("res://scripts/garden_guard/s7_5b_regional_boss.gd")
 const GroundArt=preload("res://scripts/garden_guard/s5_ground_art.gd")
@@ -250,6 +250,7 @@ var granary_cheer := 0.0
 var granary_motes: Array[Dictionary] = []
 var throw_preview: Button
 var sluice_hud_route: Dictionary = {}
+var route_icons: Array[Panel] = []
 var route_upgrade_icon: Panel
 var route_upgrade_hover: PanelContainer
 var shown_route_form := ""
@@ -324,11 +325,15 @@ var chapter_key := ""
 var chapter_data := {"number": 1, "name": "主线", "cleared": 0, "total": 0, "wave": 0}
 var arcade_dot: Control
 var backdrop: Control
+func create_route_surface() -> Node2D:
+	return RouteSurface.new()
+
 func setup(controller: Node) -> void:
 	app=controller
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if not app.small_mode():rebuild()
 func rebuild() -> void:
+	close_guard_tip()
 	sluice_hud_route = {}
 	sluice_buttons.clear()
 	sluice_status=null
@@ -374,7 +379,7 @@ func rebuild() -> void:
 	backdrop.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	backdrop.z_index=-1
 	add_child(backdrop)
-	route_surface=RouteSurface.new()
+	route_surface=create_route_surface()
 	route_surface.position=MAP_ORIGIN
 	route_surface.show_behind_parent=true
 	add_child(route_surface)
@@ -912,31 +917,9 @@ func build_battlefield() -> void:
 	throw_preview.toggle_mode=true
 	throw_preview.tooltip_text="显示或隐藏远投来客能瞄准的守位"
 	throw_preview.hide()
-	route_upgrade_icon = RouteUpgradeBadge.new()
-	route_upgrade_icon.name = "RouteUpgradeIcon"
-	route_upgrade_icon.position = Vector2(12, 10)
-	route_upgrade_icon.size = Vector2(36, 36)
-	route_upgrade_icon.z_index = 4
-	route_upgrade_icon.mouse_filter = Control.MOUSE_FILTER_STOP
-	route_upgrade_icon.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	route_upgrade_icon.accessibility_name = "本局流派改造"
-	var route_card := Kit.Journal.style("panel_card")
-	if route_card != null:
-		var route_skin := route_card.duplicate() as StyleBoxTexture
-		route_skin.set_content_margin_all(0)
-		route_upgrade_icon.add_theme_stylebox_override("panel", route_skin)
-	else:
-		route_upgrade_icon.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER, Kit.BORDER, 9))
-	route_upgrade_icon.modulate.a = 0.86
-	board.add_child(route_upgrade_icon)
-	var route_glyph := TextureRect.new()
-	route_glyph.texture = Kit.Journal.texture("color/sprout")
-	route_glyph.position = Vector2(6, 6)
-	route_glyph.size = Vector2(24, 24)
-	route_glyph.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	route_glyph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	route_glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	route_upgrade_icon.add_child(route_glyph)
+	route_icons.clear()
+	route_upgrade_icon = make_route_icon()
+	route_upgrade_icon.hide()
 	route_upgrade_hover = PanelContainer.new()
 	route_upgrade_hover.name = "RouteUpgradeHoverCard"
 	route_upgrade_hover.position = Vector2(56, 10)
@@ -959,15 +942,11 @@ func build_battlefield() -> void:
 		route_upgrade_hover.add_theme_stylebox_override("panel", hover_style)
 	route_upgrade_hover.hide()
 	board.add_child(route_upgrade_hover)
-	route_upgrade_icon.mouse_entered.connect(_on_route_upgrade_hover_enter)
-	route_upgrade_icon.mouse_exited.connect(_on_route_upgrade_hover_exit)
-	route_upgrade_icon.gui_input.connect(_on_route_upgrade_icon_input)
 	shown_route_form = ""
 	shown_upgrades.clear()
 	shown_route_history.clear()
 	shown_route_large = not app.model.state.settings.large_text
-	route_upgrade_icon.tooltip_text = "本局流派改造\n尚未选择改造或守护奖励。"
-	rebuild_route_upgrade_hover(app.model.state.battle)
+	refresh_route_upgrades(app.model.state.battle)
 	stage=board
 	build_scene_tag()
 
@@ -975,168 +954,82 @@ func hide_route_upgrade_hover() -> void:
 	if is_instance_valid(route_upgrade_hover):
 		route_upgrade_hover.hide()
 
-func _on_route_upgrade_hover_enter() -> void:
-	if not is_instance_valid(route_upgrade_icon):
-		return
-	route_upgrade_icon.modulate.a = 1.0
-	if app.modal_open or app.small_mode():
-		hide_route_upgrade_hover()
-		return
-	if is_instance_valid(app.field_guide) and app.field_guide.current == "route.info":
+func make_route_icon() -> Panel:
+	var icon := RouteUpgradeBadge.new()
+	icon.name="RouteUpgradeIcon" + (str(route_icons.size()) if not route_icons.is_empty() else "")
+	icon.size=Vector2(36,36)
+	icon.position=Vector2(12,10+40*route_icons.size())
+	icon.z_index=4
+	icon.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	icon.modulate.a=.9
+	var skin := Kit.Journal.style("panel_card").duplicate() as StyleBoxTexture
+	skin.set_content_margin_all(0)
+	icon.add_theme_stylebox_override("panel",skin)
+	board.add_child(icon)
+	var glyph := TextureRect.new()
+	glyph.position=Vector2(5,5)
+	glyph.size=Vector2(26,26)
+	glyph.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	glyph.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	glyph.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	icon.add_child(glyph)
+	route_icons.append(icon)
+	icon.mouse_entered.connect(_show_route_choice.bind(icon))
+	icon.mouse_exited.connect(func():
+		icon.modulate.a=.9
+		hide_route_upgrade_hover())
+	icon.gui_input.connect(func(event):
+		if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
+			icon.accept_event()
+			hide_route_upgrade_hover()
+			if app.modal_open or app.small_mode():return
+			if app.guide_enabled("main") and app.guide_seen("route.pick"):app.guide_mark("route.info")
+			app.s4_menu.route_upgrades())
+	return icon
+
+func _show_route_choice(icon: Panel) -> void:
+	if app.modal_open or app.small_mode():return
+	if is_instance_valid(app.field_guide) and app.field_guide.current=="route.info":
 		app.guide_mark("route.info")
 		app.field_guide.fold()
-	refresh_route_upgrades(app.model.state.battle)
-	if is_instance_valid(route_upgrade_hover):
-		_fit_route_upgrade_hover()
-		route_upgrade_hover.show()
-
-func _on_route_upgrade_hover_exit() -> void:
-	if is_instance_valid(route_upgrade_icon):
-		route_upgrade_icon.modulate.a = 0.86
-	hide_route_upgrade_hover()
-
-func _on_route_upgrade_icon_input(event: InputEvent) -> void:
-	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
-		return
-	route_upgrade_icon.accept_event()
-	hide_route_upgrade_hover()
-	if app.modal_open or app.small_mode():
-		return
-	if app.guide_enabled("main") and app.guide_seen("route.pick"):
-		app.guide_mark("route.info")
-	app.s4_menu.route_upgrades()
-
-func rebuild_route_upgrade_hover(battle: Dictionary) -> void:
-	if not is_instance_valid(route_upgrade_hover):
-		return
-	for child in route_upgrade_hover.get_children():
-		route_upgrade_hover.remove_child(child)
-		child.queue_free()
-	var large: bool = app.model.state.settings.large_text
-	var width := 356.0 if large else 318.0
-	var box := VBoxContainer.new()
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.custom_minimum_size.x = width
-	box.add_theme_constant_override("separation", 6)
-	route_upgrade_hover.add_child(box)
-	var header := HBoxContainer.new()
-	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	header.add_theme_constant_override("separation", 8)
-	box.add_child(header)
-	var title_lbl := Label.new()
-	title_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title_lbl.text = "本局流派改造"
-	title_lbl.add_theme_font_override("font", Kit.font(app.ui_theme.default_font, .55))
-	title_lbl.add_theme_font_size_override("font_size", 16 if large else 14)
-	title_lbl.add_theme_color_override("font_color", Kit.INK)
-	title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(title_lbl)
-	var tip_lbl := Label.new()
-	tip_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tip_lbl.text = "点击看各波详情"
-	tip_lbl.add_theme_font_size_override("font_size", 13 if large else 11)
-	tip_lbl.add_theme_color_override("font_color", Kit.INK_MUTED)
-	tip_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	header.add_child(tip_lbl)
-	var rule := Kit.Journal.fixed_art("rule_dashed", Vector2(1, Kit.Journal.visible_size("rule_dashed").y))
-	rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_child(rule)
-	var records: Dictionary = app.s4_menu.route_upgrade_records(battle)
-	var form_entry: Dictionary = records.form_entry
-	var ordinary_entries: Array = records.ordinary_entries
-	var has_form := not form_entry.is_empty() and not str(form_entry.get("id", "")).is_empty()
-	if not has_form and ordinary_entries.is_empty():
-		var empty_lbl := Label.new()
-		empty_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		empty_lbl.custom_minimum_size.x = width
-		empty_lbl.text = "尚未选择改造或守护奖励。"
-		empty_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		empty_lbl.add_theme_font_size_override("font_size", 15 if large else 13)
-		empty_lbl.add_theme_color_override("font_color", Kit.INK_SOFT)
-		box.add_child(empty_lbl)
-		_fit_route_upgrade_hover()
-		return
-	if has_form:
-		var form_tag := Label.new()
-		form_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		form_tag.text = "核心流派改造 · 第 %d 波" % maxi(1, int(form_entry.get("wave", 1)))
-		form_tag.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		form_tag.add_theme_stylebox_override("normal", Kit.Journal.style("pill_leaf"))
-		form_tag.add_theme_font_size_override("font_size", 13 if large else 11)
-		form_tag.add_theme_color_override("font_color", Kit.LEAF_DARK)
-		box.add_child(form_tag)
-		var form_body := Label.new()
-		form_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		form_body.custom_minimum_size.x = width
-		form_body.text = app.s4_menu.selected_reward_summary(str(form_entry.id), "form")
-		form_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		form_body.add_theme_font_size_override("font_size", 15 if large else 13)
-		form_body.add_theme_color_override("font_color", Kit.INK)
-		box.add_child(form_body)
-	if not ordinary_entries.is_empty():
-		if has_form:
-			var sep := Kit.Journal.fixed_art("rule_dashed", Vector2(1, Kit.Journal.visible_size("rule_dashed").y))
-			sep.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			box.add_child(sep)
-		var ord_tag := Label.new()
-		ord_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		ord_tag.text = "波次守护奖励 · %d 项" % ordinary_entries.size()
-		ord_tag.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		ord_tag.add_theme_stylebox_override("normal", Kit.Journal.style("pill_wheat"))
-		ord_tag.add_theme_font_size_override("font_size", 13 if large else 11)
-		ord_tag.add_theme_color_override("font_color", Kit.INK_SOFT)
-		box.add_child(ord_tag)
-		var shown_limit := mini(ordinary_entries.size(), 4)
-		for idx in shown_limit:
-			var item: Dictionary = ordinary_entries[idx]
-			var wave_no: int = int(item.get("wave", 0))
-			var prefix := "第 %d 波 · " % wave_no if wave_no > 0 else ""
-			var line := Label.new()
-			line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			line.custom_minimum_size.x = width
-			line.text = prefix + app.s4_menu.selected_reward_summary(str(item.id), "ordinary")
-			line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			line.add_theme_font_size_override("font_size", 14 if large else 12)
-			line.add_theme_color_override("font_color", Kit.INK_SOFT)
-			box.add_child(line)
-		if ordinary_entries.size() > shown_limit:
-			var more := Label.new()
-			more.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			more.custom_minimum_size.x = width
-			more.text = "其余 %d 项可点击查看完整波次记录" % (ordinary_entries.size() - shown_limit)
-			more.add_theme_font_size_override("font_size", 13 if large else 11)
-			more.add_theme_color_override("font_color", Kit.INK_MUTED)
-			box.add_child(more)
-	_fit_route_upgrade_hover()
-
-func _fit_route_upgrade_hover() -> void:
-	if not is_instance_valid(route_upgrade_hover):
-		return
-	route_upgrade_hover.size = route_upgrade_hover.get_combined_minimum_size()
-	route_upgrade_hover.position = Vector2(56, 10)
+	icon.modulate.a=1
+	var label := route_upgrade_hover.get_child(0) as Label if route_upgrade_hover.get_child_count() else null
+	if label==null:
+		label=Label.new()
+		label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		route_upgrade_hover.add_child(label)
+	label.custom_minimum_size.x=280
+	label.add_theme_font_size_override("font_size",18 if shown_route_large else 16)
+	label.text=icon.tooltip_text
+	route_upgrade_hover.position=Vector2(56,icon.position.y)
+	route_upgrade_hover.show()
+	route_upgrade_hover.reset_size()
 
 func refresh_route_upgrades(battle: Dictionary) -> void:
-	if app.modal_open or not is_visible_in_tree():
-		hide_route_upgrade_hover()
-	var form: String = battle.get("form", "")
+	if app.modal_open or not is_visible_in_tree():hide_route_upgrade_hover()
+	var form: String = app.s4_menu.selected_form(battle)
 	var upgrades: Array = battle.get("upgrades", [])
 	var history: Array = battle.get("reward_history", [])
 	var large: bool = app.model.state.settings.large_text
-	if form == shown_route_form and upgrades == shown_upgrades and history == shown_route_history and large == shown_route_large:
-		return
-	shown_route_form = form
-	shown_upgrades = upgrades.duplicate()
-	shown_route_history = history.duplicate(true)
-	shown_route_large = large
-	var lines := PackedStringArray(["本局流派改造"])
-	if not form.is_empty():
-		lines.append(app.s4_menu.selected_reward_summary(form, "form"))
-	for id: String in upgrades:
-		lines.append(app.s4_menu.selected_reward_summary(id, "ordinary"))
-	if lines.size() == 1:
-		lines.append("尚未选择改造或守护奖励。")
-	route_upgrade_icon.tooltip_text = "\n".join(lines)
-	rebuild_route_upgrade_hover(battle)
+	if form==shown_route_form and upgrades==shown_upgrades and history==shown_route_history and large==shown_route_large:return
+	shown_route_form=form
+	shown_upgrades=upgrades.duplicate()
+	shown_route_history=history.duplicate(true)
+	shown_route_large=large
+	hide_route_upgrade_hover()
+	var entries: Array = app.s4_menu.route_choices(battle)
+	while route_icons.size()<entries.size():make_route_icon()
+	for i in route_icons.size():
+		var icon := route_icons[i]
+		icon.visible=i<entries.size()
+		icon.tooltip_text=""
+		if not icon.visible:continue
+		var item: Dictionary=entries[i]
+		var info: Dictionary=app.s4_menu.chosen_reward_detail(item.id,item.kind)
+		icon.get_child(0).texture=app.s4_menu.result_texture(info)
+		icon.tooltip_text=info.title+"\n"+info.effect
+		icon.accessibility_name=icon.tooltip_text
 
 func build_scene_tag() -> void:
 	objective_hud = null
@@ -1459,7 +1352,20 @@ func guard_at(point: Vector2) -> Dictionary:
 		if guard.hp>0 and absf(offset.x)<33 and offset.y>=-75 and offset.y<6:return guard
 	return {}
 
+var guard_tip: PanelContainer
+var guard_tip_update: Callable
+
+func close_guard_tip() -> void:
+	guard_tip_update=Callable()
+	if is_instance_valid(guard_tip):
+		guard_tip.hide()
+		guard_tip.queue_free()
+	guard_tip=null
+
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(guard_tip) and event is InputEventMouseButton and event.pressed:
+		var local: Vector2 = guard_tip.get_global_transform_with_canvas().affine_inverse()*event.position
+		if not Rect2(Vector2.ZERO,guard_tip.size).has_point(local):close_guard_tip()
 	if not is_visible_in_tree():return
 	if seal_click_pad >= 0 and event is InputEventMouseButton and event.pressed:
 		var seal_point: Vector2 = board.get_global_transform_with_canvas().affine_inverse() * event.position
@@ -1627,6 +1533,13 @@ func play_recruit_landing(guard_id: int) -> void:
 		view.sprite.hide()
 		landing.animation_finished.connect(func():view.sprite.show();landing.queue_free())
 		landing.play("land")
+## Optional test fixture, after game interactions and before decorative scenery.
+var trial_click: Callable
+# Optional read-only presenter installed only by an isolated trial. No test dependency.
+var trial_guard_fx: Callable
+var trial_guard_legacy: Callable
+var trial_guard_reset: Callable
+
 func board_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		if not app.aim_tool.is_empty():
@@ -1647,7 +1560,6 @@ func board_input(event: InputEvent) -> void:
 			var guard=guard_at(event.position)
 			cancel_drag()
 			if not guard.is_empty():
-				selected_pad=guard.pad;selected=guard.actor;selected_guard_id=guard.id
 				refresh()
 				app.s4_menu.guardian(guard)
 			board.accept_event()
@@ -1700,6 +1612,9 @@ func board_input(event: InputEvent) -> void:
 			return
 		if selected_guard_id>=0:
 			cancel_drag()
+		elif pad < 0 and trial_click.is_valid() and trial_click.call(p, event.double_click):
+			board.accept_event()
+			return
 		elif pad < 0 and _scenery_click(p):
 			board.accept_event()
 			return
@@ -1707,7 +1622,7 @@ func board_input(event: InputEvent) -> void:
 
 func aim_point_on_field(p: Vector2) -> bool:
 	if not p.is_finite() or not is_instance_valid(board) or not Rect2(Vector2.ZERO,board.size).has_point(p): return false
-	for control in [route_upgrade_icon,throw_preview,route_upgrade_hover]:
+	for control in [throw_preview,route_upgrade_hover,guard_tip]+route_icons:
 		if is_instance_valid(control) and control.is_visible_in_tree() and control.get_rect().has_point(p): return false
 	return true
 
@@ -2030,11 +1945,6 @@ func build_sidebar() -> void:
 		portrait.size=Vector2(portrait_size - 4, portrait_size - 4)
 		portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		frame.add_child(portrait)
-		var stars := PartnerStars.new()
-		stars.name = "SpecialtyStars"
-		stars.size = Vector2(39, 12)
-		stars.position = Vector2(4, portrait_size + 4)
-		btn.add_child(stars)
 		var glyph:=StateGlyph.new()
 		glyph.position=Vector2(30, 3)
 		glyph.size=Vector2(15, 15)
@@ -2824,18 +2734,14 @@ func _sync_guard_card(card: RecruitButton, definition: Dictionary, permissions: 
 	var portrait := frame.get_node("Portrait") as TextureRect
 	var cost := card.get_node("RecruitCost") as Label
 	var preview: Button = guard_previews.get(actor)
-	var stars := card.get_node("SpecialtyStars") as PartnerStars
-	stars.visible = not card.disabled
 	if not card.disabled:
 		if preview != null:
 			preview.hide()
 		portrait.modulate = Color.WHITE
-		frame.position.y = 3
+		frame.position.y = roundf((card.size.y-frame.size.y)*.5)
 		cost.text = "%d粮" % definition.cost
 		card.tooltip_text = "%s\n%s · %s\n%s" % [spec.name, cost.text, GUARD_OUTPUT_TYPES[actor], guard_combat_description(actor, m.stats(actor))]
-		var progress := stars.bind(m, actor, true)
-		card.tooltip_text += "\n" + progress
-		card.accessibility_description = card.tooltip_text + "（%d 星）" % stars.filled
+		card.accessibility_description = card.tooltip_text
 		return
 	var condition := _guard_condition(actor, permissions)
 	var pending := condition == "下次出征可用"
@@ -2914,7 +2820,7 @@ func show_guard_preview(actor: String, back: Callable = Callable()) -> void:
 	var gate: Label = app.s4_menu.text(copy, condition, 16)
 	gate.name = "GuardPreviewCondition"
 	gate.add_theme_color_override("font_color", Kit.LEAF_DARK)
-	PartnerStars.new().add_detail(copy, m, actor, false, 15 if m.state.settings.large_text else 14)
+
 	var close: Button = app.s4_menu.menu_button(app.modal_actions, "返回" if back.is_valid() else "关闭预览", app.back_or_close_modal)
 	close.name = "GuardPreviewBack"
 	close.focus_mode = Control.FOCUS_ALL
@@ -3182,7 +3088,12 @@ func sync_actors() -> void:
 		if view.guard_animation != null:
 			sync_guard_animation(view, e, b, first_frame)
 		elif not frozen or first_frame:
-			view.set_pose(e.get("pose","idle"))
+			var shown_pose:String=e.get("pose","idle")
+			# Only isolated R2 targets carry this marker. Do not anticipate a projectile's arrival.
+			if view.has_meta("r2_contact_pose") and shown_pose in ["hurt","move","idle"]:
+				if view.get_meta("r2_contact_pose")==1:shown_pose="hurt"
+				elif shown_pose=="hurt":shown_pose="move"
+			view.set_pose(shown_pose)
 		if view is FrostRam:
 			view.sample(b,e)
 			view.clearance = 0.0
@@ -3315,6 +3226,9 @@ const GUARD_VOICE := {
 }
 
 func play_guard_voice(actor: String, action: StringName) -> void:
+	if actor=="mushroom" and action==&"attack" and trial_guard_fx.is_valid():
+		app.audio.sound("root_rustle",false,1.17) # pouch rustle here; impact voice at committed landing
+		return
 	var row: Array = GUARD_VOICE.get(actor, [])
 	if row.is_empty():
 		return
@@ -3396,9 +3310,10 @@ func present(event: Dictionary) -> void:
 	if not is_same(fx_battle, app.model.state.battle):
 		sync_actors()
 	present_guard_event(event)
-	present_combat_polish(event)
+	var replaced=trial_guard_fx.is_valid() and bool(trial_guard_fx.call(event))
+	if not replaced:present_combat_polish(event)
 	emit_battle_feedback(event)
-	present_battle_fx(event)
+	if not replaced:present_battle_fx(event)
 	if event.kind=="ember_impact" and is_instance_valid(battle_fx):
 		battle_fx.cast("enemy_contact",Vector2(event.position[0],event.position[1]-13),17.0,[],.29)
 	if event.has("position"):
@@ -3432,7 +3347,7 @@ func present(event: Dictionary) -> void:
 		present_last_arrival(event)
 		granary_hit(event)
 	var id={"s5_tide":"fx_tide_wave","s5_seal":"fx_paper_seal"}.get(event.kind,"")
-	if not id.is_empty() and app.art.config.effects.has(id) and ResourceLoader.exists(app.art.config.effects[id]):
+	if not replaced and not id.is_empty() and app.art.config.effects.has(id) and ResourceLoader.exists(app.art.config.effects[id]):
 		var fx=AnimatedSprite2D.new();fx.sprite_frames=app.art.effect_frames(id);fx.position=Vector2(event.position[0],event.position[1]);fx.scale=Vector2.ONE*.85;fx.z_index=2;board.add_child(fx);fx.play("play")
 		var lifetime := battle_tween(fx)
 		lifetime.tween_interval(.65)
@@ -3489,6 +3404,7 @@ func battle_tween(node: CanvasItem) -> Tween:
 	return tween
 
 func clear_battle_transients() -> void:
+	if trial_guard_reset.is_valid():trial_guard_reset.call()
 	effects.clear()
 	battle_fx.bursts.clear()
 	battle_fx.redraw_spore_ground()
@@ -3808,6 +3724,7 @@ func sync_mist(awake: bool) -> void:
 		mist_field.set_sources(sources)
 
 func _process(dt: float) -> void:
+	if is_instance_valid(guard_tip) and guard_tip_update.is_valid():guard_tip_update.call()
 	if hud==null:return
 	freeze_hidden_actors()
 	var awake := battle_presentation_awake()
@@ -3959,7 +3876,8 @@ func fit_automatic_sluice_hud(battle: Dictionary) -> void:
 	if move_phase or move_preview:
 		var reserved := defenders.duplicate()
 		reserved.append(Rect2(sluice_status.get_parent().position-board.position,Vector2(352,34)).grow(5))
-		reserved.append(route_upgrade_icon.get_rect().grow(4))
+		for icon in route_icons:
+			if icon.visible:reserved.append(icon.get_rect().grow(4))
 		var home: Rect2 = active_granary_layout().visible_rect
 		var home_hp := LandmarkHomes.health_bar_center(home,MAP_ORIGIN,SCENE_TAG_RECT)-MAP_ORIGIN
 		reserved.append(home.grow(6))
@@ -5752,6 +5670,10 @@ func draw_ground_markers() -> void:
 		else:
 			GroundArt.pad_ground(ground_markers,point,is_raised_pad(index),material)
 
+## Isolated deployment views can replace pad hints without replacing roads or objectives.
+func fixed_pad_art() -> bool:
+	return true
+
 func _draw() -> void:
 	if route_surface==null:return
 	var m=app.model;var b=m.state.battle;var origin: Vector2=MAP_ORIGIN
@@ -5785,7 +5707,7 @@ func _draw() -> void:
 	for guardian in b.get("guardians", []):
 		if int(guardian.hp) > 0:
 			taken.append(int(guardian.pad))
-	for i in range(m.map_data().pads.size()):
+	for i in range(m.map_data().pads.size() if fixed_pad_art() else 0):
 		var p: Vector2=origin+m.pad_position(i)
 		var hover := (1.0 if reduced_pads or fallback_pad >= 0 else pad_hover_strength) if i == pointed_pad else 0.0
 		if m.GrainPads.blocked(b,i):
@@ -5817,7 +5739,7 @@ func _draw() -> void:
 	if not selected.is_empty() and selected_guard_id<0 and board!=null:
 		var hover_pad=nearest_pad(board.get_local_mouse_position())
 		if hover_pad>=0:preview_pad=hover_pad
-	if not selected.is_empty() and preview_pad>=0:
+	if fixed_pad_art() and not selected.is_empty() and preview_pad>=0:
 		var d=m.stats(selected)
 		if m.is_s5():d=m.guardian_stats({"actor":selected,"pad":preview_pad})
 		var p=origin+m.pad_position(preview_pad)

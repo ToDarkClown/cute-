@@ -10,6 +10,9 @@
 
 | 项目 | 作者 | 版本 | 许可 | 参考内容 | 本项目实现 | 结论 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [保卫萝卜4 卧兔藏龙第四关攻略](https://www.18183.com/gonglue/202206/4008535.html) | 18183 整合 | 2022-06-22 攻略 | 仅阅读 | 清障时机和拐角布防的取舍 | M0 地图讨论，未实施 | D 类，未复制图文、关卡或素材 |
+| [Bloons TD 6 多路策略讨论](https://www.reddit.com/r/btd6/comments/1dcdf25/) | r/btd6 社区 | 玩家经验，版本未固定 | 仅阅读 | 轮路与终点交汇处的价值 | M0 地图讨论，未实施 | D 类，仅用于提出对照问题 |
+| [明日方舟地形条目](https://wiki.biligame.com/arknights/%E5%9C%B0%E5%BD%A2) | PRTS / BWiki 社区条目 | 网页，未固定版本 | 仅阅读 | 地形的通行和部署属性分离 | M0 地图讨论，未实施 | D 类，未复制地图、数据或素材 |
 | [王国保卫战南港实机](https://www.bilibili.com/video/BV1154y1Z7dd/) | 纯爱推土机（上传者） | 初代南港，战役 | 仅观看 | 在拐点把阻挡与集中火力组合 | 主线试玩讨论，未实施 | D 类，未复制内容 |
 | [气球塔防 6 猴子草甸](https://www.bilibili.com/video/BV1YK411w7WT/) | 氵氵龙（上传者） | 简单标准，第一分集 | 仅观看 | 把新增资源集中投给已有单位 | 主线试玩讨论，未实施 | D 类，未复制内容 |
 | [植物大战僵尸原版实况](https://www.bilibili.com/video/BV1tA411Y7ny/?p=8) | 渣渣乐color（上传者） | 白天 1-8 和 1-5 | 仅观看 | 用临时防御换发展时间，同地图改变操作 | 主线试玩讨论，未实施 | D 类，未复制内容 |
@@ -120,3 +123,14 @@
 - [Supergiant Games《Hades II》](https://www.supergiantgames.com/games/hades-ii/) / [开发商 Steam 演示](https://store.steampowered.com/app/1145350/Hades_II/)：接触处重音强于余韵，画幅大的人物或地图不靠全屏长时间闪动维持打击感。
 - [Studio MDHR《Cuphead》原版预告](https://store.steampowered.com/app/268910/Cuphead/)：角色姿势、物体挤压及着点碎屑不同节奏，把硬冲击留给一拍。项目不复制其形状、动画或声音。
 - [Riot VFX 更新开发文章](https://www.leagueoflegends.com/en-us/news/dev/dev-behind-the-scenes-of-vfx-updates/)：强度、辨识度及真实命中优先，弱化背景上持续很久的次要细节。
+
+## G134 M2 · 密集布阵可读性参考（2026-12-21）
+
+- [Age of Empires II: Definitive Edition · Update 35584](https://www.ageofempires.com/news/aoe2de-update-35584/)：Graphics 条目说明被攻城塔遮挡的单位显示轮廓。参考「保留场景且让遮挡后的单位仍可辨认」这一结果。
+- [FINAL FANTASY XIV · Patch 7.0 Notes](https://na.finalfantasyxiv.com/lodestone/topics/detail/d7db61f938f9cea65e4c5cd261918edb036b3004)：与任务目标交互时可临时隐藏其附近其他玩家。G134 不隐藏角色，只借鉴优先保护当前操作对象的原则。
+- [World of Warcraft · Midnight / Nameplate Improvements](https://worldofwarcraft.blizzard.com/en-us/news/24244455/)：重叠时改善姓名板的排列，并保持信息与单位的空间对应。借鉴单位归属和前后信息层级，不假定其内部算法。
+- [Godot · CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html)：核对 y-sort、z_index 和 modulate 的职责。美术显示层与脚点命中分开；不以 z_index 更改交互规则。
+
+- [Age of Empires IV · Season One Update](https://www.ageofempires.com/news/age-of-empires-iv-season-one-update-release-notes/)：在建筑与攻城器械重叠时优先选取器械。参考「绘制前后关系与输入优先级分开」；本作仍按脚底所属格选择，不移植其优先级。
+
+以上为交互与引擎文档参考。未使用原作代码、素材或界面截图制作游戏内容。

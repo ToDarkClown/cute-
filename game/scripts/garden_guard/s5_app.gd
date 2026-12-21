@@ -545,7 +545,8 @@ func _ready() -> void:
 	audio=Audio.new();add_child(audio);s4_menu=Menus5.new(self)
 	audio.load_main_story_music()
 	campaign_view=CampaignView.new(self)
-	main_view=Main5.new();root.add_child(main_view);main_view.setup(self)
+	main_view=model.m1_create_main_view() if model.has_method("m1_create_main_view") else Main5.new()
+	root.add_child(main_view);main_view.setup(self)
 	arcade_hub = ArcadeHub.new()
 	arcade_hub.name = "ArcadeHub"
 	arcade_hub.hide()
@@ -3049,6 +3050,9 @@ func dispatch_battle_events(wave: int = -1, tick: int = -1) -> void:
 		if event.kind == "s5_tool" and event.get("skill_revision",0)==0 and event.tool == "whistle_focus" and event.get("hp_change", 0) < 0:
 			whistle_has_damage_label = true
 	if not (small_mode() or arcade_hub_open or minimized_to_tray):
+		# Keep all gameplay/feedback receipts. Only the inherited duplicate presentation batch is filtered.
+		if main_view.trial_guard_legacy.is_valid():
+			model.events=model.events.filter(func(event):return not main_view.trial_guard_legacy.call(event))
 		if absorbed_hit:
 			model.events = model.events.filter(func(event): return event.kind != "hit" or event.get("shield_lost",0) == 0 or event.amount > 0)
 		# S5 has already shown the actual gain. Skip the legacy full-size leaf and beam.
@@ -4501,7 +4505,7 @@ func build_codex_content(body: VBoxContainer) -> void:
 			role+="\n"+(main_view.paper_seal_description(definition.skill.shield) if g.id=="claude" else model.Balance.codex_guardian_skill(g.id, definition, stats))
 		if not model.can_recruit(g.id):role+=" · "+model.guard_unlock_hint(g.id)
 		var card: VBoxContainer = s4_menu.info_card(guard_cards,g.name,detail+"\n"+role,art.portrait(g.id),Color("fff9eb"),12,Color("665447"),"panel_card")
-		s4_menu.PartnerStars.new().add_detail(card, model, actor, not garden_idle(), 15 if model.state.settings.large_text else 13)
+		if garden_idle():s4_menu.PartnerStars.new().add_detail(card, model, actor, false, 15 if model.state.settings.large_text else 13)
 	var enemy_cards=s4_menu.card_grid(s4_menu.card_section(body,"来客"),2)
 	for original in model.data.enemies:
 		var enemy=model.definition(original.id,false) if state_v2_codex() else original

@@ -713,6 +713,17 @@ func observe_blocks(blockers: Array, enemies: Array, occupied: Dictionary) -> vo
 			trace.vacated = false
 		trace.held = held
 
+# Overridable read-only decisions; normal games always use the authored form and pulse.
+func guardian_form(_g: Dictionary) -> String:
+	return m.state.battle.form
+
+func group_mist_allowed(_g: Dictionary) -> bool:
+	return true
+
+# Optional transient metadata. Original/T9 models emit their original event schema.
+func t10_paint() -> bool:
+	return "t10_fx" in m and bool(m.t10_fx)
+
 func fog_fields() -> void:
 	var b=m.state.battle
 	for e in b.enemies:e.s5_slows=e.s5_slows.filter(func(s):return s.until>b.tick)
@@ -721,11 +732,13 @@ func fog_fields() -> void:
 		var candidates=valid_enemies(g);var d=values(g)
 		for e in candidates.slice(0,6):e.s5_slows.append({"slow":d.slow,"until":b.tick+1})
 		observe(g.id,"passive_slow_target_ticks",mini(6,candidates.size()))
-		if candidates.size()>=3 and g.skill_in==0:
+		if candidates.size()>=3 and g.skill_in==0 and group_mist_allowed(g):
 			g.skill_in=160
 			for e in candidates.slice(0,4):e.s5_slows.append({"slow":.4,"until":b.tick+40+m.growth_bonus("mist_ticks")})
 			observe(g.id,"pulse_slow_targets",mini(4,candidates.size()))
 			m.pose(g,"aura",12);skill_event(g,"thick_mist")
+			if t10_paint():
+				m.events.back()["t10_points"]=candidates.slice(0,4).map(func(e):return pos(e))
 
 func move_enemies() -> void:
 	if not m.is_balance_v2():super.move_enemies();return
@@ -1046,7 +1059,7 @@ func bells() -> void:
 	var b=m.state.battle
 	for g in b.guardians:
 		if g.hp<=0 or g.actor!="bell" or g.cooldown>0 or Balance.frozen(g,b.tick):continue
-		var d=values(g);var calm=b.form=="bell_calm"
+		var d=values(g);var calm=guardian_form(g)=="bell_calm"
 		var nearby = bell_targets(g, b.guardians, calm)
 		if nearby.size()<(1 if calm else 2):continue
 		nearby.sort_custom(func(a,c):
@@ -1055,8 +1068,12 @@ func bells() -> void:
 			var va=float(da.get("heal",da.damage))/da.interval_ticks;var vc=float(dc.get("heal",dc.damage))/dc.interval_ticks
 			return va>vc if va!=vc else a.id<c.id)
 		var targets=[]
+		var shield_ids:Array=[]
+		var shield_receipt:bool=calm and t10_paint() and "t10_r2_fx" in m and m.t10_r2_fx
 		for other in nearby.slice(0,3 if calm else d.max_targets):
-			if calm:grant_shield(other,4,"calm")
+			if calm:
+				var granted=grant_shield(other,4,"calm")
+				if shield_receipt and granted>0:shield_ids.append(other.id)
 			else:
 				other.buff_multiplier=minf(other.buff_multiplier if other.buff_until>b.tick else 1.0,d.interval_multiplier)
 				other.buff_until=maxi(other.buff_until,b.tick+d.buff_ticks+m.growth_bonus("bell_ticks"))
@@ -1064,6 +1081,8 @@ func bells() -> void:
 			if not other.id in b.report.buff_coverage:b.report.buff_coverage.append(other.id)
 		observe(g.id,"buff_applications",targets.size())
 		g.cooldown=recovery_interval(g,roundi((80 if calm else 60)*Balance.attack_slow(m,g,b.tick)));m.pose(g,"attack",8);m.events.append({"kind":"bell_pulse","from":g.id,"targets":targets,"effect":"shield" if calm else "attack_up","position":[pad(g).x,pad(g).y]})
+
+		if shield_receipt:m.events.back().t10_shield_ids=shield_ids
 
 func guardians(attacks: Array,heals: Array) -> void:
 	if not m.is_balance_v2():super.guardians(attacks,heals);return
@@ -1107,7 +1126,7 @@ func guardians(attacks: Array,heals: Array) -> void:
 					observe(g.id,"splash_targets",targets.size()-1)
 				m.events.append({"kind":"mushroom_attack","from":g.id,"position":[pos(target).x,pos(target).y],
 					"splash_tick":b.tick,"splash_radius":float(d.splash_radius)})
-				if b.form=="mushroom_mycelium":b.zones=b.zones.filter(func(z):return z.owner!=g.id);b.zones.append({"owner":g.id,"x":pos(target).x,"y":pos(target).y,"radius":60,"slow":.2,"until":b.tick+40,"kind":"mycelium"})
+				if guardian_form(g)=="mushroom_mycelium":b.zones=b.zones.filter(func(z):return z.owner!=g.id);b.zones.append({"owner":g.id,"x":pos(target).x,"y":pos(target).y,"radius":60,"slow":.2,"until":b.tick+40,"kind":"mycelium"})
 			for e in targets:
 				var amount=raw if e.id==target.id else roundi(d.damage * .7) + m.growth_bonus("splash_damage")
 				var attack=action(g.id,e.id,amount,g.actor,"normal",d.damage_type)
@@ -1116,7 +1135,7 @@ func guardians(attacks: Array,heals: Array) -> void:
 
 func tidal(g: Dictionary) -> void:
 	if not m.is_balance_v2():super.tidal(g);return
-	var b=m.state.battle;var d=values(g);var pool=b.form=="deepseek_pool"
+	var b=m.state.battle;var d=values(g);var pool=guardian_form(g)=="deepseek_pool"
 	var nearby=valid_enemies(g).filter(func(e):return pool or (e.target==-1 and can_control(e,true)))
 	if nearby.is_empty():return
 	var target=nearby[0];var point=pos(target)
@@ -1128,12 +1147,15 @@ func tidal(g: Dictionary) -> void:
 			if e.lane==target.lane:return absf(e.distance-target.distance)<=88 and can_control(e,true)
 			return b.has("sluice_auto") and absf(RoadScope.delta(b,target.lane,target.distance,e.lane,e.distance))<=88 and can_control(e,true))
 		targets.sort_custom(urgent)
-		for e in targets.slice(0,5 if b.form=="deepseek_fan" else 3):
+		for e in targets.slice(0,5 if guardian_form(g)=="deepseek_fan" else 3):
 			reserve_control(e,true)
 			var distance=values(g).push
 			e.push_at=b.tick+1;e.push_distance=distance*.5 if e.elite else float(distance)
 			observe(g.id,"push_targets",1)
-	g.skill_in=140;m.pose(g,"skill",15);m.events.append({"kind":"s5_tide","position":[point.x,point.y]});skill_event(g,"tidal")
+	g.skill_in=140;m.pose(g,"skill",15)
+	var tide_event={"kind":"s5_tide","position":[point.x,point.y]}
+	if t10_paint():tide_event["t10_source"]=g.id
+	m.events.append(tide_event);skill_event(g,"tidal")
 
 func paper(g: Dictionary) -> void:
 	var b=m.state.battle
@@ -1157,7 +1179,7 @@ func paper(g: Dictionary) -> void:
 				target=e
 		if target.is_empty():return
 		point=pos(target)
-	var trap=b.form=="claude_trap";var fold=b.form=="claude_fold"
+	var form=guardian_form(g);var trap=form=="claude_trap";var fold=form=="claude_fold"
 	var radius=80 if trap else 48 if fold else 64
 	var enemies=b.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(point)<=radius)
 	if enemies.is_empty():return
@@ -1171,7 +1193,12 @@ func paper(g: Dictionary) -> void:
 			var granted=grant_shield(friend,values(g).seal_shield,"seal");b.report.seal_shield+=granted
 			observe(g.id,"shield_granted",granted)
 	if seal_index>=0:b.seals.remove_at(seal_index)
-	g.skill_in=120;m.pose(g,"skill",15);m.events.append({"kind":"s5_seal","radius":radius,"position":[point.x,point.y]});skill_event(g,"seal")
+	g.skill_in=120;m.pose(g,"skill",15)
+	var seal_event={"kind":"s5_seal","radius":radius,"position":[point.x,point.y]}
+	if t10_paint():
+		seal_event["t10_source"]=g.id
+		seal_event["t10_points"]=enemies.slice(0,4 if trap else 3).map(func(e):return pos(e))
+	m.events.append(seal_event);skill_event(g,"seal")
 
 func skill_event(g: Dictionary,skill: String) -> void:
 	var b=m.state.battle
@@ -1306,6 +1333,11 @@ func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 		if attack.actor=="mushroom" and attack.kind=="normal":
 			hit.splash_tick=b.tick
 			hit.splash_landed=before>entity.hp
+		if t10_paint() and "t10_r2_fx" in m and m.t10_r2_fx:
+			# Receipt, not input: never replace raw damage used by old consumers or combat.
+			hit.t10_receipt={"hp":before-entity.hp,"shield":absorb if before>0 else 0,"actor":attack.actor,
+				"point":pad(entity) if entity.has("pad") else pos(entity),"action":attack.kind,
+				"leg":attack.get("t10_leg",""),"guardian_target":entity.has("pad"),"lethal":before>0 and entity.hp==0}
 		if absorb > 0: hit.shield_lost = absorb
 		m.events.append(hit)
 		if attack.has("roller_origin") and before>0 and (before>entity.hp or absorb>0):
@@ -1317,6 +1349,7 @@ func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 		if not effect.is_empty() and before>0 and not entity.has("pad"):
 			var point:=pos(entity)
 			m.events.append({"kind":"s5_guard_impact","effect":effect,"position":[point.x,point.y]})
+			if hit.has("t10_receipt"):m.events.back().t10_impact_actor=attack.actor
 		if entity.hp>0 and amount>0:
 			if entity.actor==Ember.ID and entity.get("ember_at",-1)>=0 and attack.kind=="tool":
 				Ember.interrupt(self,entity)
