@@ -99,6 +99,17 @@ func run() -> void:
 	await frames(4)
 	await shoot("07_recent_chip")
 
+	# 挑战与专属收藏弹窗。
+	app.model.state.camp.sky_progress = {"cleared": 3, "best_score": 6800}
+	app.model.state.camp.slot_stats = {"spins": 12, "wins": 5, "best_lines": 3}
+	app.model.update_achievements()
+	app.arcade_hub._update_collection_chip()
+	app.arcade_hub.open_collection()
+	await frames(6)
+	await shoot("11_collection_modal")
+	app.arcade_hub.close_collection()
+	await frames(4)
+
 	# 不同窗口比例：只改原生窗口，大厅始终是 1280×720 逻辑画布。
 	for size in [Vector2i(960, 540), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(960, 720)]:
 		root.size = size

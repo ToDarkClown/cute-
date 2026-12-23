@@ -1185,10 +1185,10 @@ func _seed_result_payload(result: Dictionary) -> Dictionary:
 		"balance": int(app.model.state.profile.coins),
 		"zero_hint": "第一档需要 %d 分 · 再来一局" % int(SeedCatalog.COIN_GOALS[0]),
 		"grade": {"label": grade.label, "note": grade.note, "tier": grade.tier},
-		"stats": [["接取种子", "%d 颗" % int(result.get("catches", 0))],
+		"stats": [["最终得分", app.model.Economy.format(score)],
+			["最高连击", "×%d" % int(result.get("best_combo", 0))],
 			["黄金种子", "%d 颗" % int(result.get("goldens", 0))],
-			["丰收时刻", "%d 次" % int(result.get("harvests", 0))],
-			["最终得分", app.model.Economy.format(score)]],
+			["丰收时刻", "%d 次" % int(result.get("harvests", 0))]],
 		"record": {"caption": "最高纪录", "value": app.model.Economy.format(best),
 			"note": "本局刷新纪录" if fresh else "本局 %s · 差 %s 分" % [app.model.Economy.format(score), app.model.Economy.format(best - score)] if score < best else "达到最高",
 			"ratio": clampf(float(score) / maxf(1.0, float(best)), 0.0, 1.0), "fresh": fresh},
@@ -1281,8 +1281,8 @@ func _result_reply(result: Dictionary, coins: int) -> Dictionary:
 func _result_actions(kind: String) -> Array:
 	var actions: Array = [{"label": "再玩一局", "primary": true,
 		"callback": func() -> void: replay_from_result(kind)}]
-	if kind == "play_ball":
-		var checkpoint: int = app.model.camp_goals.breakout_checkpoint()
+	if kind in ["play_ball", "play_bubble"]:
+		var checkpoint: int = app.model.camp_goals.checkpoint_for(kind)
 		if checkpoint > 1:
 			actions.append({"label": "续玩第 %d 关" % checkpoint, "primary": false,
 				"callback": func() -> void: replay_from_result(kind, checkpoint)})

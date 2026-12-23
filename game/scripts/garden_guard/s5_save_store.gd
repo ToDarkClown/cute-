@@ -315,6 +315,12 @@ func valid_serial(value: Variant) -> bool:
 				or not number(peak.get("cleared", 0), 0, Arcade.Limits.STAGE, true):return reject("弹球最高纪录无效")
 	if c.has("fruit_v4") and not Arcade.Slots.Fruit.valid_history(c.fruit_v4):
 		return reject("跑灯水果机记录无效")
+	if c.has("slot_stats"):
+		var ss: Variant = c.slot_stats
+		if not ss is Dictionary or not number(ss.get("spins"), 0, 1_000_000_000, true) \
+				or not number(ss.get("wins"), 0, int(ss.get("spins", 0)), true) \
+				or not number(ss.get("best_lines"), 0, Arcade.Slots.LINES.size(), true):
+			return reject("摇杆老虎机统计无效")
 	if c.activity.get("kind") == SkyProgress.KIND:
 		if not SkyProgress.valid(c.activity,c,p.unlocked,progress_rules.ARCADE_COINS):return reject("萝卜空战存档无效")
 	elif not c.activity.is_empty() and Arcade.Slots.is_slot(c.activity):

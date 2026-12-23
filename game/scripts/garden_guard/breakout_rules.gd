@@ -488,7 +488,9 @@ static func damage(a: Dictionary, b: Dictionary, force: int, direction: Vector2,
 	s.assist = false
 	a.combo += 1
 	a.best_combo = maxi(a.best_combo, a.combo)
-	var points: int = Data.BRICKS[b.type][1]
+	@warning_ignore("integer_division")
+	var combo_bonus: int = mini(15, int(a.combo / 4) * 3)
+	var points: int = Data.BRICKS[b.type][1] + combo_bonus
 	if ball_id > 0 and active(a, "gold"):
 		points *= int(Data.POWERS.gold[2])
 	EconomyScore.note_credit(a, points)

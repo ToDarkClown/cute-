@@ -1,15 +1,33 @@
 extends RefCounted
 
 # 脚本试飞：用于自动化验收与平衡测量的共同驾驶逻辑。
-# 只读战斗状态，不修改模拟。策略接近街机玩家：小幅点移、贴着弹幕缝隙、尽量保持射界。
+# 只读战斗状态，不修改模拟。在躲避弹幕的同时，会主动抢吃同系升级/辅助/勋章掉落。
 
 const Battle = preload("res://scripts/garden_guard/sky_battle.gd")
 
-# 每次重试给一个固定的微小扰动，用来模拟玩家手感的差异；同一局内保持确定。
 static var salt := 0.0
 
+static func desired_drop(run, current: Vector2) -> Vector2:
+	var best := Vector2.INF
+	var best_score := INF
+	for item in run.drops:
+		var p: Vector2 = item.p
+		if p.y < 425.0 or p.y > 535.0:
+			continue
+		var kind := str(item.kind)
+		var wanted: bool = kind == str(run.weapon) or kind in ["wing", "shield", "repair", "super", "medal"]
+		if not wanted and run.power <= 1 and kind in ["laser", "plasma", "missile"]:
+			wanted = true
+		if not wanted:
+			continue
+		var d := p.distance_to(current)
+		if d < 140.0 and d < best_score:
+			best_score = d
+			best = p
+	return best
+
 static func choose(run, current: Vector2) -> Vector2:
-	if run.phase in ["death", "won", "lost", "crash"]:
+	if run.phase in ["death", "exit_fly", "enter_fly", "won", "lost", "crash"]:
 		return current
 	var aim := 200.0 + sin(run.clock * 1.1) * 95.0
 	if run.phase == "boss":
@@ -18,16 +36,23 @@ static func choose(run, current: Vector2) -> Vector2:
 		var target: int = run.nearest(run.player)
 		if target >= 0:
 			aim = clampf(run.enemies.live[target].p.x, 40.0, 360.0)
+	var drop_goal := desired_drop(run, current)
 	var bullets: Array = run.hostile.live
 	var lanes := [aim, current.x, current.x - 26.0, current.x + 26.0, current.x - 52.0, current.x + 52.0,
 		aim - 22.0, aim + 22.0, 60.0, 130.0, 200.0, 270.0, 340.0]
+	var ys := [498.0, 520.0]
+	if drop_goal.is_finite():
+		lanes.append(drop_goal.x)
+		ys.append(clampf(drop_goal.y, 445.0, 520.0))
 	var best := current
 	var best_score := INF
 	for lane in lanes:
 		var x := clampf(lane, 46.0, 354.0)
-		for y in [498.0, 520.0]:
+		for y in ys:
 			var destination := Vector2(x, y)
 			var score := absf(x - aim) * .12 + destination.distance_to(current) * .42
+			if drop_goal.is_finite():
+				score += destination.distance_to(drop_goal) * .12
 			if run.pending_skill in [3, 13]:
 				if absf(x - run.warning_x) < 30.0:
 					score += 300.0
@@ -65,16 +90,15 @@ static func choose(run, current: Vector2) -> Vector2:
 				best_score = score
 	return best
 
-# 稳健对照驾驶。以预计运动轨迹避开将要交叉的子弹和扫描边界，
-# 不是免伤；仅提供与真人相同的指针座标。保留 choose 给历史轨迹。
 static func careful(run, current: Vector2) -> Vector2:
 	var wanted := choose(run, current)
-	if run.phase not in ["waves", "boss", "entry"]: return wanted
+	if run.phase not in ["waves", "finale", "boss", "entry"]:
+		return wanted
 	var p: Vector2 = run.player
 	var y := wanted.y
-	var samples := [wanted, Vector2(p.x,y), Vector2(p.x,466), Vector2(wanted.x,463),
-		Vector2(p.x,y - 26), Vector2(wanted.x,y - 32)]
-	for dx in [-112.0,-70.0,-38.0,-18.0,18.0,38.0,70.0,112.0]:
+	var samples := [wanted, Vector2(p.x, y), Vector2(p.x, 466), Vector2(wanted.x, 463),
+		Vector2(p.x, y - 26), Vector2(wanted.x, y - 32)]
+	for dx in [-112.0, -70.0, -38.0, -18.0, 18.0, 38.0, 70.0, 112.0]:
 		samples.append(Vector2(clampf(p.x + dx, 39, 361), y))
 	var hazards: Array = run.hostile.live.filter(func(b): return b.p.y > 345 and b.p.y < 570)
 	var best := wanted
@@ -82,19 +106,24 @@ static func careful(run, current: Vector2) -> Vector2:
 	for requested in samples:
 		var goal := Vector2(clampf(requested.x, 39, 361), clampf(requested.y, 414, 522))
 		var price := goal.distance_to(wanted) * .30 + goal.distance_to(p) * .14
-		for horizon in [.035,.080,.14,.26,.41]:
+		for horizon in [.035, .080, .14, .26, .41]:
 			var at := p.move_toward(goal, horizon * Battle.Tuning.POINTER_SPEED)
 			for shot in hazards:
 				var dist := at.distance_squared_to(shot.p + shot.v * horizon)
-				if dist < 22.0 * 22.0: price += (484.0 - dist) * (.31 if horizon < .15 else .14)
+				if dist < 22.0 * 22.0:
+					price += (484.0 - dist) * (.31 if horizon < .15 else .14)
 			for laser in run.lasers:
-				if laser.age + horizon < laser.warmup or laser.age + horizon > laser.warmup + .34 or at.y < laser.top: continue
+				if laser.age + horizon < laser.warmup or laser.age + horizon > laser.warmup + .34 or at.y < laser.top:
+					continue
 				var lx := clampf(float(laser.x) + float(laser.drift) * horizon, 30.0, 370.0)
-				if absf(at.x - lx) < float(laser.width) * .5 + 11.0: price += 320
+				if absf(at.x - lx) < float(laser.width) * .5 + 11.0:
+					price += 320
 			for enemy in run.enemies.live:
-				if not enemy.armed or enemy.p.y < 354: continue
+				if not enemy.armed or enemy.p.y < 354:
+					continue
 				var reach := float(enemy.radius) * .65 + 20
-				if at.distance_squared_to(enemy.p + Vector2(0, enemy.speed * horizon)) < reach * reach: price += 48
+				if at.distance_squared_to(enemy.p + Vector2(0, enemy.speed * horizon)) < reach * reach:
+					price += 48
 		if price < score:
 			score = price
 			best = goal

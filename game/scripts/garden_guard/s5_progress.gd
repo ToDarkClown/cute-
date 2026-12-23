@@ -52,6 +52,12 @@ static var ACHIEVEMENTS := [
 	["first_talent","新枝","解锁 1 项天赋","talents",1],
 	["all_talents","枝繁叶茂","解锁 11 项天赋","talents",11],
 	["full_tree","满树新芽","解锁全部基础天赋","legacy_talents",NODES.size()],
+	["sky_ace","空战王牌","萝卜空战通过第 3 关首领航线","sky_cleared",3],
+	["bubble_climber","彩泡远航","泡泡龙累计通关 8 关","bubble_cleared",8],
+	["marble_climber","连珠行者","连珠小径累计通关 9 关","marble_cleared",9],
+	["fruit_collector","灯阵藏家","跑灯水果机点亮 5 种奖项图鉴","fruit_awards",5],
+	["pack_collector","闪卡藏家","撕卡包累计收集 35 格星级图鉴","card_dex_cells",35],
+	["arcade_collector","游乐园全星","九款小游戏挑战星级累计达到 15 颗","milestone_stars",15],
 ]
 
 static func install(state: Dictionary) -> void:

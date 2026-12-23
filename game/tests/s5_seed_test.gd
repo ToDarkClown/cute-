@@ -70,6 +70,26 @@ func basics() -> void:
 	Rules.input(a, Vector2(240, 300), true)
 	drop(a, C.Kind.GREEN)
 	check(a.score == 1 and a.combo == 2, "绿种子接对也 +1")
+	# 连击加分：10 / 25 / 50 连击分档加 +1 / +2 / +3，断连击后清零。
+	var streak_run := fresh()
+	streak_run.color = 0
+	streak_run.combo = 10
+	drop(streak_run, C.Kind.RED)
+	check(streak_run.score == 2 and streak_run.combo == 11, "10 连击后普通种子 +2 分")
+	streak_run.combo = 25
+	streak_run.energy = 0.0
+	drop(streak_run, C.Kind.RED)
+	check(streak_run.score == 5 and streak_run.combo == 26, "25 连击后普通种子 +3 分")
+	streak_run.combo = 50
+	streak_run.energy = 0.0
+	drop(streak_run, C.Kind.RED)
+	check(streak_run.score == 9 and streak_run.combo == 51, "50 连击后普通种子 +4 分")
+	# 局内暂停冻结倒计时与下落。
+	streak_run.paused = true
+	var paused_elapsed := float(streak_run.elapsed)
+	pump(streak_run, 0.5)
+	check(is_equal_approx(float(streak_run.elapsed), paused_elapsed), "暂停冻结接种子计时")
+	streak_run.paused = false
 	var before: int = int(a.score)
 	a.seeds.clear()
 	drop(a, C.Kind.RED, 40.0, 320.0)
@@ -475,11 +495,10 @@ func _batch(skill: float, easy: bool, count: int, teleport: bool) -> Dictionary:
 func report_checks(report: Dictionary) -> void:
 	var good: Dictionary = report.good
 	check(int(good.max) - int(good.min) > 20, "不同种子会打出不同结果，不是保底脚本")
-	# 上一版（8 关）同一套机器玩家的基线是 346 分，这里守住 ±25% 的经济区间。
-	# V2.2 起丰收改为「首次 9 颗、之后门槛逐轮抬高、持续 7 秒」，丰收时长占整局约 1/3，
-	# 中位数比 V2.1 的 369 高约 20%，上限相应放宽到 460。
-	check(int(good.median) >= 280 and int(good.median) <= 460,
-		"熟练玩家中位数落在 280~460（%d 分，V2.1 基线 369）" % int(good.median))
+	# V2.3 接入真实连击分档加分（10/25/50 连击 +1/+2/+3）及分流左道 4 颗连珠，
+	# 熟练玩家中位数从 V2.2 的 458 提升至约 500，守住合理区间。
+	check(int(good.median) >= 280 and int(good.median) <= 580,
+		"熟练玩家中位数落在 280~580（%d 分，V2.2 无连击基线 458）" % int(good.median))
 	var tiers: Array = good.tiers
 	var scores: Array = good.scores
 	check(int(tiers[2]) <= 12, "满档不是每局白送（%d/%d）" % [int(tiers[2]), scores.size()])

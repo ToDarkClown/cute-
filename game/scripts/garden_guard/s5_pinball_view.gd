@@ -268,7 +268,23 @@ func _draw() -> void:
 		if item.mode == "bridge":
 			draw_ball(item)
 	drain_lip()
+	if bool(activity.get("paused", false)) and not bool(activity.get("ended", false)):
+		draw_pause()
 	draw_cost_usec = Time.get_ticks_usec() - started
+
+func draw_pause() -> void:
+	draw_rect(Rect2(92, 54, 294, 294), Color(0.14, 0.11, 0.07, 0.44))
+	var card := Rect2(124, 152, 230, 92)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("fff8e9")
+	style.border_color = Color("b59066")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(12)
+	draw_style_box(style, card)
+	Art.centered(self, font, 239.0, 184.0, "暂停", fs(20), Color("31422a"))
+	Art.centered(self, font, 239.0, 207.0, "按 P 或点击暂停键继续", fs(10.5), Color("6d5b36"))
+	var mission_name: String = Pinball.MISSION_NAMES[clampi(int(table.mission), 0, Pinball.MISSION_NAMES.size() - 1)]
+	Art.centered(self, font, 239.0, 228.0, "当前任务 · %s · ×%d" % [mission_name, int(activity.multiplier)], fs(10.5), Color("5f7c3b"))
 
 func lane_arrows() -> void:
 	var off_tex := Journal.texture("scene/pinball/pin_lane_arrow_0")

@@ -462,8 +462,10 @@ static func _collect(a: Dictionary, seed: Dictionary, p: Vector2) -> void:
 		_break_combo(a)
 		_emit(a, "hurt", p, kind, C.WRONG_COLOR_PENALTY, extra)
 		return
+	var streak := int(a.combo)
 	var multiplier: int = C.HARVEST_MULTIPLIER if hunting else 1
-	var points: int = C.base_score(kind) * multiplier
+	var bonus: int = C.combo_bonus(streak)
+	var points: int = C.base_score(kind) * multiplier + bonus
 	a.score = mini(10000, int(a.score) + points)
 	a.catches = int(a.catches) + 1
 	if kind == C.Kind.GOLD:
@@ -471,7 +473,7 @@ static func _collect(a: Dictionary, seed: Dictionary, p: Vector2) -> void:
 		_emit(a, "gold", p, kind, points, extra)
 	else:
 		_emit(a, "catch", p, kind, points, extra)
-	a.combo = int(a.combo) + 1
+	a.combo = streak + 1
 	a.best_combo = maxi(int(a.best_combo), int(a.combo))
 	if C.COMBO_STEPS.has(int(a.combo)):
 		_emit(a, "combo", p, kind, int(a.combo))
@@ -487,6 +489,8 @@ static func _gain_energy(a: Dictionary, kind: int) -> void:
 	var gain: float = C.ENERGY_GAIN
 	if kind == C.Kind.GOLD:
 		gain = C.ENERGY_GOLD
+	if int(a.combo) >= 10:
+		gain += C.ENERGY_COMBO_BONUS
 	var need := C.energy_need(int(a.harvests))
 	a.energy = minf(need, float(a.energy) + gain)
 	_emit(a, "energy", Vector2(24, 352), kind, int(round(float(a.energy) / maxf(1.0, need) * 100.0)))

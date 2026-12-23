@@ -386,6 +386,8 @@ class Feature extends Base:
 	var stat_label: Label
 	var action_label: Label
 	var cta: Button
+	var resume_button: Button
+	var checkpoint := 1
 	var base_sizes: Array = [11, 34, 12, 11, 12]
 	static var _frame_normal: StyleBoxTexture
 	static var _frame_hover: StyleBoxTexture

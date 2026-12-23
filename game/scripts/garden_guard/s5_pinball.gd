@@ -6,6 +6,7 @@ const Layout = preload("res://scripts/garden_guard/s5_pinball_layout.gd")
 const STEP := 1.0 / 120.0
 const SUBSTEPS := 3
 const MAX_SPEED := 690.0
+const MAX_MULTIPLIER := 5
 const PRECISE_MIN := .55
 const PRECISE_MAX := .71
 const MISSION_NAMES := ["播种", "灌溉", "开花", "丰收", "风车挑战", "轨道挑战"]
@@ -69,7 +70,7 @@ static func prepare(a: Dictionary) -> void:
 	a.left_for = 0.0
 	a.right_for = 0.0
 	a.combo = 0
-	a.multiplier = clampi(a.get("multiplier", 1), 1, 3)
+	a.multiplier = clampi(a.get("multiplier", 1), 1, MAX_MULTIPLIER)
 	a.await_launch = not a.ended
 	sync_primary(a)
 
@@ -160,6 +161,7 @@ static func step_table(a: Dictionary) -> void:
 			recover(a, current)
 	if table.multiball and table.balls.size() <= 1:
 		table.multiball = false
+		table.crops = 0
 		publish(a, "single_ball", Layout.CAVE)
 	if not table.balls.is_empty():
 		return
@@ -271,11 +273,21 @@ static func check_sensors(a: Dictionary, current: Dictionary, m: Motion, before:
 		if m.p.distance_squared_to(p) > 12 * 12:
 			continue
 		mask |= flag
+		if int(current.inside) & flag:
+			continue
+		if int(table.seeds) == 15 and int(table.mission) != 0:
+			table.seeds = 0
 		if int(table.seeds) & flag:
 			continue
 		table.seeds = int(table.seeds) | flag
 		scoring(a, "seed_lamp", i, p, 3)
-		progress(a, 0, 1, p)
+		if int(table.mission) == 0:
+			progress(a, 0, 1, p)
+		elif int(table.seeds) == 15:
+			var bonus := 12 * int(a.multiplier)
+			score(a, bonus, p)
+			notice(a, "种灯齐亮 · +%d" % bonus)
+			table.seeds = 0
 	if m.p.distance_squared_to(Layout.WIND) < 14 * 14:
 		mask |= 16
 		if not (int(current.inside) & 16) and m.v.length_squared() > 58 * 58 and ready(table, WIND_SLOT, .24):
@@ -430,8 +442,8 @@ static func progress(a: Dictionary, mission: int, amount: int, p: Vector2) -> vo
 		table.crops = 0
 	if table.mission == 4:
 		table.wind_turn = 0.0
-	a.multiplier = mini(3, a.multiplier + 1)
-	score(a, 6, p)
+	a.multiplier = mini(MAX_MULTIPLIER, a.multiplier + 1)
+	score(a, 10 * int(a.multiplier), p)
 	notice(a, MISSION_NAMES[mission] + "完成 · ×%d" % a.multiplier)
 	publish(a, "mission", p, 0, mission)
 
@@ -532,4 +544,4 @@ static func valid(a: Dictionary) -> bool:
 				return false
 		if not in_range(item.get("inside"), 0, 31, true) or not in_range(item.get("rescues"), 0, 100, true):
 			return false
-	return a.multiplier in [1, 2, 3] and in_range(a.get("left_for"), 0, .2) and in_range(a.get("right_for"), 0, .2)
+	return a.multiplier in [1, 2, 3, 4, 5] and in_range(a.get("left_for"), 0, .2) and in_range(a.get("right_for"), 0, .2)

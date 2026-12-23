@@ -91,12 +91,14 @@ func test_chain() -> void:
 	var a := board([0, 0, 1, 1, 0, 0])
 	Marble.insert(a, 2, 1)
 	pump(a, 1.2)
-	check(a.score == 70 and a.marble.beads.is_empty(), "blue break absorbs into a red four")
+	# Chain 1: 3*10=30; Chain 2 (1.5x): 4*15=60 -> total 90.
+	check(a.score == 90 and a.marble.beads.is_empty(), "blue break absorbs into a red four with 1.5x chain bonus")
 	check(a.combo == 2 and a.best_combo == 2, "two-stage reaction counts as a two-chain")
 	var b := board([0, 0, 1, 1, 2, 2, 1, 1, 0, 0])
 	Marble.insert(b, 4, 2)
 	pump(b, 1.0)
-	check(b.score == 110 and b.marble.beads.is_empty(), "nested break clears eleven beads")
+	# Chain 1: 3*10=30; Chain 2 (1.5x): 4*15=60; Chain 3 (2.0x): 4*20=80 -> total 170.
+	check(b.score == 170 and b.marble.beads.is_empty(), "nested break clears eleven beads with escalating chain bonus")
 	check(b.best_combo == 3 and b.stage_wait > 0.0, "nested break reaches a three-chain")
 	pump(b, 1.4)
 	check(b.stage == 2 and b.combo == 0, "the three-chain hands over to the next wave")

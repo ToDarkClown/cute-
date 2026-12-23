@@ -469,7 +469,7 @@ func describe_tooltip(p: Vector2) -> String:
 	for drop in a.breakout.drops:
 		if p.distance_squared_to(Vector2(drop.x, drop.y)) <= 15.0 * 15.0:
 			return "%s\n%s" % [Data.POWERS[drop.type][0], Data.POWER_HELP.get(drop.type, "")]
-	if Rules.FIELD.has_point(p) and a.await_launch:
+	if Rules.FIELD.has_point(p) and a.await_launch and a.stage_wait <= 0.0 and not a.paused and not a.ended:
 		return "点击场地发球，弹球会沿虚线弹出"
 	return ""
 
@@ -667,10 +667,10 @@ func draw_effect(fx: Dictionary) -> void:
 		"power", "split":
 			crumbs(p, tint, Vector2.UP, 10 if fx.kind == "split" else 6, t, 28)
 		"clear":
-			floating("第 %d 关 完成" % fx.value, Vector2(240, 214 - 7 * drift), 18, GOLD, opacity)
+			floating("第 %d 关 完成" % fx.value, Vector2(240, 148 - 7 * drift), 18, GOLD, opacity)
 			if not reduced:
 				for i in range(6):
-					var q := Vector2(240, 200) + Vector2.from_angle(i * TAU / 6) * 42
+					var q := Vector2(240, 138) + Vector2.from_angle(i * TAU / 6) * 42
 					crumbs(q, GOLD, Vector2.UP, 4, t, 36)
 		"finish":
 			floating("收成结算", Vector2(240, 211 - 7 * drift), 20, GOLD, opacity)

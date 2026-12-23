@@ -1,14 +1,19 @@
 extends RefCounted
 
-# 萝卜空战战斗模拟：120 Hz 定步长、对象池、编队导演、Boss 阶段与丰收脉冲。
-# 表现层只读本对象的状态，业务结算在 sky_progress.gd。
+# 萝卜空战 V4（经典雷电系）战斗模拟：120 Hz 定步长、对象池、六系互斥武器、
+# 非吸附物理掉落、补给运输艇、每 3 关首领 / 关底精英编队、擦弹与勋章连拾。
 
 const Cards = preload("res://scripts/garden_guard/sky_cards.gd")
 const Tuning = preload("res://scripts/garden_guard/sky_tuning.gd")
 const Routes = preload("res://scripts/garden_guard/sky_routes.gd")
+const Progress = preload("res://scripts/garden_guard/sky_progress.gd")
 const FIELD := Rect2(14, 70, 372, 485)
 const HOME := Vector2(200, 521)
-const WEAPONS := ["missile", "laser", "chain", "wing"]
+const PRIMARY_WEAPONS := Progress.PRIMARY_WEAPONS
+const WEAPONS := ["spread", "laser", "plasma", "missile", "blade", "prism", "wing"]
+const SHOT_BLADE := 7
+const SHOT_PRISM := 8
+const SHOT_LANCE := 9
 const ENEMY_CAP := 30
 const HOSTILE_CAP := 260
 const FRIENDLY_CAP := 180
@@ -53,6 +58,8 @@ var friendly := Pool.new(FRIENDLY_CAP)
 var effects := Pool.new(EFFECT_CAP)
 var drops: Array[Dictionary] = []
 var lasers: Array[Dictionary] = []
+var laser_rails: Array[Dictionary] = []
+var plasma_arcs: Array[Dictionary] = []
 var config: Dictionary
 var flights: Array
 var next_flight := 0
@@ -60,6 +67,7 @@ var pending: Array = []
 var spawn_serial := 0
 var body_serial := 0
 var drop_index := 0
+var carrier_index := 0
 var stage_time := 0.0
 var clock := 0.0
 var balance := 0.0
@@ -67,8 +75,12 @@ var player := HOME
 var bank := 0.0
 var hull := Tuning.HULL_MAX
 var invincible := 0.0
+var weapon := "spread"
 var power := 1
-var weapons: Array = []
+var wing_count := 0
+var shield := 0
+var overdrive := 0.0
+var weapons: Array = ["spread"]
 var energy := 0
 var score := 0
 var economy_credit := 0
@@ -76,11 +88,15 @@ var economy_seconds := 0.0
 var combo := 0
 var chain_left := 0.0
 var cannon := .12
+var wing_cd := .30
 var secondary := [1.0, 1.8, 2.5, .4]
 var shake := 0.0
 var hurt_flash := 0.0
 var phase := "waves"
 var phase_time := 0.0
+var exit_origin := HOME
+var exit_speed := 0.0
+var finale_total_hp := 0.0
 var boss_position := Vector2(200, -90)
 var boss_hp := 0.0
 var boss_max := 0.0
@@ -119,6 +135,12 @@ var alive_time := 0.0
 var boss_seconds := 0.0
 var damage_by := {}
 var combo_peak := 0
+var weapon_switches := 0
+var overdrive_count := 0
+var medals_collected := 0
+var medal_chain := 0
+var medal_peak := 0
+var graze_count := 0
 var hits: Array[String] = []
 var boss_contact := false
 var collision_serial := 0
@@ -126,20 +148,39 @@ var contact_hits := 0
 var tier_kills := [0, 0, 0, 0]
 var tier_age := [0.0, 0.0, 0.0, 0.0]
 
-func _init(stage: int, seed_value: int, loadout: Dictionary = {}) -> void:
+func _init(stage: int, seed_value: int, loadout_data: Dictionary = {}, animate_entry: bool = false) -> void:
 	route_seed = seed_value
 	config = Routes.stage(stage, seed_value)
 	flights = config.flights
-	power = clampi(int(loadout.get("power", 1)), 1, 6)
-	weapons = loadout.get("weapons", []).duplicate()
-	energy = clampi(int(loadout.get("energy", 0)), 0, 100)
+	weapon = Progress.primary_of(loadout_data)
+	power = clampi(int(loadout_data.get("power", 1)), 1, Tuning.POWER_MAX)
+	wing_count = Progress.wings_of(loadout_data)
+	energy = clampi(int(loadout_data.get("energy", 0)), 0, 100)
+	sync_weapons()
 	boss_max = Tuning.boss_hp(stage, int(config.boss))
 	hull = Tuning.HULL_MAX
+	if animate_entry:
+		phase = "enter_fly"
+		phase_time = 0.0
+		player = Vector2(HOME.x, FIELD.end.y + 52.0)
+		invincible = Tuning.ENTER_FLY_TIME + 0.6
+		announce("第 %d 关 · %s" % [stage, Routes.stage_title(stage, int(config.theme))], 1.5)
+	else:
+		phase = "waves"
+		player = HOME
+
+func sync_weapons() -> void:
+	weapons = [weapon]
+	if wing_count >= 2:
+		weapons.append("wing2")
+	elif wing_count == 1:
+		weapons.append("wing")
 
 func begin_cards(activity_id: int, attempt: int, intro := false, briefing := false) -> void:
 	if cards == null:
 		cards = Cards.new(activity_id, attempt, route_seed, flights.size(), int(config.number), intro)
-		if briefing: cards.on_launch(self)
+		if briefing:
+			cards.on_launch(self)
 
 func choose_card(activity_id: int, attempt: int, turn: int, id: String) -> bool:
 	return cards != null and cards.select(self, activity_id, attempt, turn, id)
@@ -148,6 +189,7 @@ func blocked() -> bool:
 	return cards != null and cards.frozen()
 
 func loadout() -> Dictionary:
+	sync_weapons()
 	return {"power": power, "weapons": weapons.duplicate(), "energy": energy}
 
 func advance(dt: float, direction: Vector2, pointer: Vector2) -> void:
@@ -162,7 +204,7 @@ func advance(dt: float, direction: Vector2, pointer: Vector2) -> void:
 			break
 
 func use_super() -> bool:
-	if blocked() or energy < 100 or pulse_age >= 0.0 or phase not in ["waves", "entry", "boss"]:
+	if blocked() or energy < 100 or pulse_age >= 0.0 or phase not in ["waves", "finale", "entry", "boss"]:
 		return false
 	energy = 0
 	pulse_age = 0.0
@@ -173,7 +215,7 @@ func use_super() -> bool:
 
 func tell(message: String) -> void:
 	notice = message
-	notice_left = 1.1
+	notice_left = 1.25
 
 func announce(message: String, seconds: float = 1.6) -> void:
 	banner = message
@@ -187,8 +229,25 @@ func effect(kind: String, position: Vector2, duration: float, size: float, tint:
 	var slot := effects.add()
 	slot.merge({"kind": kind, "p": position, "age": 0.0, "time": duration, "size": size, "tint": tint})
 
+func finale_status() -> Dictionary:
+	var hp_now := 0.0
+	var remaining := 0
+	for enemy in enemies.live:
+		if enemy.get("finale_ace", false):
+			hp_now += maxf(0.0, float(enemy.hp))
+			remaining += 1
+	for item in pending:
+		if item.size() >= 6 and bool(item[5]):
+			remaining += 1
+	return {
+		"remaining": remaining,
+		"total_enemies": enemies.live.size() + pending.size(),
+		"ratio": clampf(hp_now / maxf(1.0, finale_total_hp), 0.0, 1.0),
+	}
+
 func step(dt: float, direction: Vector2, pointer: Vector2) -> void:
-	if blocked(): return
+	if blocked():
+		return
 	clock += dt
 	phase_time += dt
 	notice_left = maxf(0, notice_left - dt)
@@ -196,18 +255,30 @@ func step(dt: float, direction: Vector2, pointer: Vector2) -> void:
 	shake = maxf(0, shake - 16 * dt)
 	hurt_flash = maxf(0, hurt_flash - dt)
 	step_effects(dt)
-	if phase == "won":
+	step_plasma_arcs(dt)
+	if phase == "won" or phase == "lost":
+		laser_rails.clear()
+		beam_on = false
+		return
+	if phase == "enter_fly":
+		step_enter_fly(dt)
+		return
+	if phase == "exit_fly":
+		step_exit_fly(dt)
 		return
 	if phase == "death":
+		laser_rails.clear()
+		beam_on = false
 		step_boss_death(dt)
 		step_drops(dt)
 		return
-	if phase == "lost":
-		return
 	if phase == "crash":
+		laser_rails.clear()
+		beam_on = false
 		step_crash(dt)
 		return
 	economy_seconds += dt
+	overdrive = maxf(0.0, overdrive - dt)
 	var player_before := player
 	var boss_before := boss_position
 	var boss_present := phase == "boss" and boss_vulnerable
@@ -216,15 +287,59 @@ func step(dt: float, direction: Vector2, pointer: Vector2) -> void:
 	step_drops(dt)
 	if phase == "waves":
 		step_waves(dt)
+	elif phase == "finale":
+		step_finale(dt)
 	step_enemies(dt)
 	step_boss(dt)
 	step_guns(dt)
-	if phase in ["waves", "entry", "boss"]:
+	if phase in ["waves", "finale", "entry", "boss"]:
 		step_shots(dt)
 	step_lasers(dt)
 	step_contact(player_before, boss_before, boss_present)
 	if cards != null and phase == "waves":
 		cards.after_step(self)
+
+func step_enter_fly(dt: float) -> void:
+	laser_rails.clear()
+	beam_on = false
+	var t := clampf(phase_time / Tuning.ENTER_FLY_TIME, 0.0, 1.0)
+	var eased := 1.0 - pow(1.0 - t, 3.0)
+	player = Vector2(HOME.x, lerpf(FIELD.end.y + 52.0, HOME.y, eased))
+	bank = lerpf(bank, 0.0, minf(1.0, dt * 12.0))
+	invincible = maxf(invincible - dt, 0.45)
+	if phase_time >= Tuning.ENTER_FLY_TIME:
+		player = HOME
+		change_phase("waves")
+		invincible = 0.8
+
+func begin_exit_fly() -> void:
+	enemies.clear()
+	pending.clear()
+	hostile.clear()
+	friendly.clear()
+	lasers.clear()
+	drops.clear()
+	laser_rails.clear()
+	plasma_arcs.clear()
+	beam_on = false
+	exit_origin = player
+	exit_speed = 190.0
+	invincible = 2.0
+	change_phase("exit_fly")
+	sounds.append("boost")
+	sounds.append("win")
+	announce("航线肃清", 1.2)
+
+func step_exit_fly(dt: float) -> void:
+	laser_rails.clear()
+	beam_on = false
+	exit_speed = minf(exit_speed + 1320.0 * dt, 1020.0)
+	player.y -= exit_speed * dt
+	bank = lerpf(bank, 0.0, minf(1.0, dt * 16.0))
+	if fposmod(phase_time, .055) < STEP and player.y >= FIELD.position.y - 10.0:
+		effect("spark", player + Vector2(0, 26), .16, 15, Color("b8f6ff"))
+	if player.y <= FIELD.position.y - 54.0 or phase_time >= Tuning.EXIT_FLY_MAX:
+		change_phase("won")
 
 func step_effects(dt: float) -> void:
 	for index in range(effects.live.size() - 1, -1, -1):
@@ -236,6 +351,13 @@ func step_effects(dt: float) -> void:
 			effects.remove(index)
 			if follow_up:
 				effect("blast", p, .34, 24, Color("ffcf82"))
+
+func step_plasma_arcs(dt: float) -> void:
+	for i in range(plasma_arcs.size() - 1, -1, -1):
+		var arc := plasma_arcs[i]
+		arc.age += dt
+		if float(arc.age) >= float(arc.time):
+			plasma_arcs.remove_at(i)
 
 func step_player(dt: float, direction: Vector2, pointer: Vector2) -> void:
 	var before := player
@@ -259,6 +381,10 @@ func step_waves(dt: float) -> void:
 	while next_flight < flights.size() and stage_time >= float(flights[next_flight][0]):
 		push_flight(float(flights[next_flight][0]), 1.0)
 		next_flight += 1
+	var carriers: Array = config.get("carriers", [])
+	while next_flight < flights.size() and carrier_index < carriers.size() and stage_time >= float(carriers[carrier_index].time):
+		spawn_carrier(carriers[carrier_index])
+		carrier_index += 1
 	var alive := visible_count()
 	if alive > 0:
 		empty_clock = 0.0
@@ -278,25 +404,60 @@ func step_waves(dt: float) -> void:
 	alive_time += dt
 	if stage_time >= float(config.gate) and next_flight >= flights.size() \
 			and pending.is_empty() and enemies.live.is_empty():
-		if cards != null and cards.due(self): return
-		change_phase("entry")
+		if cards != null and cards.due(self):
+			return
 		hostile.clear()
 		lasers.clear()
-		boss_position = Vector2(BOSS_HOME.x, FIELD.position.y - 130.0)
-		sounds.append("warning")
-		announce("前方巨型目标", 1.5)
+		if bool(config.get("has_boss", true)):
+			change_phase("entry")
+			boss_position = Vector2(BOSS_HOME.x, FIELD.position.y - 130.0)
+			sounds.append("warning")
+			announce("前方巨型目标", 1.5)
+		else:
+			start_finale()
+
+func start_finale() -> void:
+	change_phase("finale")
+	finale_total_hp = 0.0
+	var squad: Array = config.get("finale_elites", [])
+	if squad.is_empty():
+		begin_exit_fly()
+		return
+	for member in squad:
+		var t: int = int(member.type)
+		var x: float = float(member.x)
+		var delay: float = float(member.delay)
+		var is_ace: bool = bool(member.get("ace", false))
+		pending.append([stage_time + delay, t, x, (x - .5) * 1.4, -1, is_ace])
+		if is_ace:
+			finale_total_hp += Routes.enemy_hp(t, int(config.number)) * 0.65
+	pending.sort_custom(func(a, b): return a[0] < b[0])
+	sounds.append("warning")
+	announce("决胜精英编队来袭", 1.6)
+
+func step_finale(dt: float) -> void:
+	stage_time += dt
+	spawn_pending()
+	if pending.is_empty() and enemies.live.is_empty():
+		score += 650
+		economy_credit += 95
+		combo += 5
+		begin_exit_fly()
 
 func push_flight(start: float, compress: float) -> void:
 	var members: Array = flights[mini(next_flight, flights.size() - 1)][2]
-	if cards != null: cards.watch_batch(self, next_flight, members)
+	if cards != null:
+		cards.watch_batch(self, next_flight, members)
 	var first := start + .02
 	for member in members:
-		pending.append([first + float(member[2]) * compress, member[0], member[1], member[3], next_flight])
+		pending.append([first + float(member[2]) * compress, member[0], member[1], member[3], next_flight, false])
 	pending.sort_custom(func(a, b): return a[0] < b[0])
+
 func spawn_pending() -> void:
 	while not pending.is_empty() and float(pending[0][0]) <= stage_time:
 		var entry: Array = pending.pop_front()
-		spawn_enemy(int(entry[1]), float(entry[2]), float(entry[3]), spawn_serial, int(entry[4]))
+		var ace: bool = entry.size() >= 6 and bool(entry[5])
+		spawn_enemy(int(entry[1]), float(entry[2]), float(entry[3]), spawn_serial, int(entry[4]), ace)
 		spawn_serial += 1
 
 func visible_count() -> int:
@@ -306,27 +467,55 @@ func visible_count() -> int:
 			total += 1
 	return total
 
-func spawn_enemy(type: int, fraction: float, bias: float, sequence: int, batch: int = -1) -> void:
+func spawn_carrier(spec: Dictionary) -> void:
 	if enemies.spare.is_empty():
 		enemies.missed += 1
-		if cards != null and batch == cards.flight_id and batch >= 0: cards.cancel_event()
+		return
+	var dir: float = float(spec.get("dir", 1.0))
+	var start_x: float = FIELD.position.x + 14.0 if dir > 0.0 else FIELD.end.x - 14.0
+	var y: float = float(spec.get("y", 148.0))
+	var hp := 180.0 * Tuning.hp_scale(int(config.number), false)
+	body_serial += 1
+	var slot := enemies.add()
+	slot.merge({
+		"serial": body_serial, "type": 5, "p": Vector2(start_x, y), "x": start_x,
+		"hp": hp, "max_hp": hp, "age": 0.0, "bias": dir, "seed": float(body_serial) * .7,
+		"fire": 999.0, "flash": 0.0, "turn": 0.0, "radius": 18.0, "radius_sq": 400.0,
+		"armed": true, "path": "carrier", "prev": Vector2(start_x, y), "touching": false,
+		"speed": 64.0, "elite": false, "carrier": true, "finale_ace": false,
+		"carrier_drop": str(spec.get("drop", "spread")),
+		"carrier_bonus": str(spec.get("bonus", "medal")),
+		"skill": 0, "pulse": -1, "trail": 0.0, "shooter": false,
+	})
+	tell("补给运输艇出现 · 击落夺取补给")
+
+func spawn_enemy(type: int, fraction: float, bias: float, sequence: int, batch: int = -1, ace: bool = false) -> void:
+	if enemies.spare.is_empty():
+		enemies.missed += 1
+		if cards != null and batch == cards.flight_id and batch >= 0:
+			cards.cancel_event()
 		return
 	type = clampi(type, 0, Routes.SHIPS.size() - 1)
 	var spec: Array = Routes.SHIPS[type]
 	var radius := float(spec[1])
 	var slot := enemies.add()
-	# 保留原 sequence 的飞行花样，但首领重召与对象池复用不能共用目标 ID。
 	body_serial += 1
-	if cards != null: cards.spawned(batch, body_serial, type >= Routes.ELITE_FROM)
-	slot.merge({"serial": body_serial, "type": type, "p": Vector2(clampf(28 + fraction * 344, 24, 376),
-			FIELD.position.y - radius + 3.0), "x": clampf(28 + fraction * 344, 24, 376),
-		"hp": Routes.enemy_hp(type, int(config.number)), "max_hp": Routes.enemy_hp(type, int(config.number)),
+	var base_hp := Routes.enemy_hp(type, int(config.number)) * (0.65 if ace else 1.0)
+	if cards != null:
+		cards.spawned(batch, body_serial, type >= Routes.ELITE_FROM)
+	slot.merge({
+		"serial": body_serial, "type": type,
+		"p": Vector2(clampf(28 + fraction * 344, 24, 376), FIELD.position.y - radius + 3.0),
+		"x": clampf(28 + fraction * 344, 24, 376),
+		"hp": base_hp, "max_hp": base_hp,
 		"age": 0.0, "bias": bias, "seed": float(sequence) * .93, "fire": .8 + float(sequence % 5) * .29,
 		"flash": 0.0, "turn": 0.0, "radius": radius, "radius_sq": pow(radius + 2.0, 2),
-		"armed": false, "path": spec[5], "prev": Vector2.ZERO, "touching": false,
+		"armed": false, "path": "finale_ace" if ace else spec[5], "prev": Vector2.ZERO, "touching": false,
 		"speed": Routes.enemy_speed(type, int(config.number)) * (.62 if type >= Routes.ELITE_FROM else 1.0),
-		"elite": type >= Routes.ELITE_FROM, "skill": int(spec[3]), "pulse": -1, "trail": 0.0,
-		"shooter": type >= Routes.ELITE_FROM or sequence % Tuning.SHOOTER_RATIO != 2})
+		"elite": type >= Routes.ELITE_FROM, "carrier": false, "finale_ace": ace,
+		"skill": int(spec[3]), "pulse": -1, "trail": 0.0,
+		"shooter": ace or type >= Routes.ELITE_FROM or sequence % Tuning.SHOOTER_RATIO != 2,
+	})
 
 func step_enemies(dt: float) -> void:
 	var fire_scale: float = Tuning.fire_scale(int(config.number))
@@ -341,6 +530,19 @@ func step_enemies(dt: float) -> void:
 		var speed: float = enemy.speed
 		var ramp := smoothstep(0.0, .42, age)
 		match enemy.path:
+			"carrier":
+				p.x += float(enemy.bias) * speed * dt
+				p.y += sin(age * 2.8) * 14.0 * dt
+				enemy.p = p
+				enemy.prev = old
+				enemy.turn = clampf(float(enemy.bias) * .18, -.3, .3)
+				if p.x < FIELD.position.x - 28.0 or p.x > FIELD.end.x + 28.0:
+					enemies.remove(index)
+				continue
+			"finale_ace":
+				var park := 138.0 + fposmod(enemy.seed * 17.0, 56.0)
+				p.x = enemy.x + sin(age * 1.45 + enemy.seed) * 58.0
+				p.y = move_toward(p.y, park + sin(age * 2.1 + enemy.seed) * 18.0, speed * dt * 1.65)
 			"line":
 				p.x = enemy.x + enemy.bias * age * 9.0
 				p.y += dt * speed * ramp
@@ -387,26 +589,29 @@ func step_enemies(dt: float) -> void:
 		enemy.turn = lerpf(enemy.turn, clampf((p.x - old.x) * .12, -.42, .42), dt * 10)
 		if not enemy.armed and p.y >= FIELD.position.y + enemy.radius * .45 + 4.0:
 			enemy.armed = true
-			if cards != null: cards.armed(self, enemy)
-		if p.y > FIELD.end.y + 44.0 or (age > 4.4 and p.y < 40.0) or age > (11.0 if enemy.elite else 13.0):
-			if cards != null: cards.removed(self, enemy, false)
+			if cards != null:
+				cards.armed(self, enemy)
+		var expired := p.y > FIELD.end.y + 44.0 or (age > 4.4 and p.y < 40.0)
+		if not enemy.get("finale_ace", false):
+			expired = expired or age > (11.0 if enemy.elite else 13.0)
+		if expired:
+			if cards != null:
+				cards.removed(self, enemy, false)
 			enemies.remove(index)
 			continue
 		if enemy.armed and enemy.shooter and age >= enemy.fire and p.y > FIELD.position.y + 22.0 and p.y < player.y - 132.0:
 			if hostile.live.size() < (112 if enemy.elite else Tuning.HOSTILE_BUDGET):
-				# 扫描通道不重叠；让先出现的激光完整读完再开下一条。
 				if int(enemy.skill) in [3, 13] and (not lasers.is_empty() or pending_skill in [3, 13]):
 					enemy.fire = age + .26
 				else:
-					enemy.fire = age + (2.9 if enemy.elite else 3.8) * fire_scale
+					var base_cd := 2.45 if enemy.get("finale_ace", false) else (2.9 if enemy.elite else 3.8)
+					enemy.fire = age + base_cd * fire_scale
 					var bullets_before := hostile.live.size()
 					var lasers_before := lasers.size()
 					enemy_attack(enemy)
 					if cards != null and (hostile.live.size() > bullets_before or lasers.size() > lasers_before):
 						cards.enemy_fired(self, enemy)
 
-# 使用两机相对位移，按机腹椭圆而非整张有透明边缘的贴图。
-# 越过同一敌机后才能再次撞它；接触恰逢脉冲/无敌也不补扣，不交换敌我的 HP。
 static func swept_hull(relative_from: Vector2, relative_to: Vector2, reach: float, squash: float) -> bool:
 	if absf(relative_to.x) > reach + absf(relative_to.x - relative_from.x) or \
 			absf(relative_to.y) > reach / squash + absf(relative_to.y - relative_from.y):
@@ -419,7 +624,8 @@ static func swept_hull(relative_from: Vector2, relative_to: Vector2, reach: floa
 	return closest.length_squared() < reach * reach
 
 func step_contact(before: Vector2, boss_before: Vector2, boss_present: bool) -> void:
-	if phase not in ["waves", "boss", "entry"]: return
+	if phase not in ["waves", "finale", "boss", "entry"]:
+		return
 	var was_hit := collision_serial
 	for enemy in enemies.live:
 		var p: Vector2 = enemy.p
@@ -431,7 +637,8 @@ func step_contact(before: Vector2, boss_before: Vector2, boss_present: bool) -> 
 		var overlaps := Vector2(delta.x, delta.y * 1.26).length_squared() < reach * reach
 		var held_contact: bool = enemy.touching
 		enemy.touching = overlaps
-		if held_contact or invincible > 0.0 or collision_serial != was_hit: continue
+		if held_contact or invincible > 0.0 or collision_serial != was_hit:
+			continue
 		if swept_hull(before - Vector2(enemy.prev), delta, reach, 1.26):
 			hit_contact(p, "contact")
 	if phase == "boss" and boss_vulnerable and boss_hp > 0.0:
@@ -453,7 +660,8 @@ func hit_contact(point: Vector2, cause: String) -> void:
 	if collision_serial != previous:
 		contact_hits += 1
 		effect("contact", player.lerp(point, .40), .32, 37, Color("ffe2b0"))
-		if hull < hull_before and phase != "crash": tell("机体相撞 · 耐久 -1")
+		if hull < hull_before and phase != "crash":
+			tell("机体相撞 · 耐久 -1")
 
 func enemy_attack(enemy: Dictionary) -> void:
 	var origin: Vector2 = enemy.p + Vector2(0, 12)
@@ -516,8 +724,10 @@ func telegraph_origin() -> Vector2:
 	return boss_at(phase_time + maxf(warning, 0)) + Vector2(0, 20)
 
 func warning_lanes(skill := -1, x := -1.0) -> Array:
-	if skill == -1: skill = pending_skill
-	if x < 0: x = warning_x
+	if skill == -1:
+		skill = pending_skill
+	if x < 0:
+		x = warning_x
 	var rows := []
 	if skill == 3:
 		rows.append({"x": x, "width": 26.0, "warmup": .12, "drift": 26.0 if boss_phase >= 2 else 0.0})
@@ -529,8 +739,9 @@ func warning_lanes(skill := -1, x := -1.0) -> Array:
 	return rows
 
 func fan_sources(skill: int, p: Vector2, direction: float) -> Array:
-	if skill == 0: return [[p, direction, 7, .17]]
-	return [[p + Vector2(-32,0), direction - .16, 4, .11], [p + Vector2(32,0), direction + .16, 4, .11]]
+	if skill == 0:
+		return [[p, direction, 7, .17]]
+	return [[p + Vector2(-32, 0), direction - .16, 4, .11], [p + Vector2(32, 0), direction + .16, 4, .11]]
 
 func step_boss(dt: float) -> void:
 	if phase == "entry":
@@ -566,7 +777,6 @@ func step_boss(dt: float) -> void:
 		if warning <= 0:
 			pattern(boss_position + Vector2(0, 20), pending_skill, aim, warning_x, true)
 			if pending_skill in [0, 3, 13]:
-				# 扫描结束或首轮裂扇后留一个可读的反击窗口。
 				boss_delay = maxf(boss_delay, 2.22)
 			pending_skill = -1
 		return
@@ -575,7 +785,6 @@ func step_boss(dt: float) -> void:
 		return
 	var skills: Array = config.skills
 	var first := mini(skills.size() - 1, (boss_phase - 1) * 2)
-	# Keep two slots per earlier phase; the final phase plays every remaining slot.
 	var count := skills.size() - first
 	if boss_phase <= Tuning.boss_thresholds(bool(config.major)).size():
 		count = mini(count, 2)
@@ -594,20 +803,30 @@ func laser(x: float, width: float, warmup: float, top: float, drift: float = 0.0
 	if lasers.size() < 8:
 		lasers.append({"x": x, "width": width, "age": 0.0, "warmup": warmup, "top": top, "drift": drift})
 
-func shot(pool: Pool, p: Vector2, v: Vector2, type: int, damage: float = 0, split: float = 0, source: String = "", target_id := -1) -> void:
+func shot(pool: Pool, p: Vector2, v: Vector2, type: int, damage: float = 0, split: float = 0,
+		source: String = "", target_id := -1) -> void:
 	if pool.spare.is_empty():
 		pool.missed += 1
 		return
 	var slot := pool.add()
 	if pool == friendly:
-		slot.source = source if not source.is_empty() else ("missile" if type == 1 else ("wing" if type == 2 else "cannon"))
+		slot.source = source if not source.is_empty() else ("missile" if type == 1 else ("wing" if type == 2 else weapon))
 	slot.merge({"p": p, "v": v, "type": type, "damage": damage, "age": 0.0, "split": split,
-		"retarget": 0.0, "aim": v.angle(), "hist": [], "mark": 0.0, "target": target_id, "lock": Vector2.INF})
+		"retarget": 0.0, "aim": v.angle(), "hist": [], "mark": 0.0, "target": target_id,
+		"lock": Vector2.INF, "grazed": false, "splash": 0.0, "bounces_left": 0, "bounced": false})
 	if pool == friendly:
 		if type == Cards.SHOT_LEAF:
 			slot.merge({"origin": p, "side": signf(v.x), "returning": false, "visited": []})
 		elif type == Cards.SHOT_BANK:
 			slot.bounced = false
+		elif type == SHOT_BLADE:
+			slot.merge({"origin": p, "side": signf(v.x) if absf(v.x) > 0.1 else 1.0,
+				"arc_w": clampf(absf(v.x), 36.0, 128.0), "arc_h": clampf(absf(v.y), 340.0, 440.0),
+				"returning": false, "visited": [], "spin": 0.0})
+		elif type == SHOT_PRISM:
+			slot.bounces_left = int(split)
+		elif type == SHOT_LANCE:
+			slot.visited = []
 
 func fan(p: Vector2, direction: float, count: int, spacing: float, speed: float, type: int) -> void:
 	for index in range(count):
@@ -676,138 +895,367 @@ func emit_burst() -> void:
 	burst_count -= 1
 	burst = .18
 
+# 经典雷电物理掉落：无自动向玩家吸附！水平缓漂碰壁反弹，底边轻弹一次后离屏，玩家主动抢吃或闪避。
 func step_drops(dt: float) -> void:
 	while drop_index < config.drops.size() and clock >= float(config.drops[drop_index][0]):
 		var entry: Array = config.drops[drop_index]
-		var offset := 62.0 * sin(float(drop_index) * 2.1)
-		drops.append({"p": Vector2(clampf(player.x + offset, 50, 350), maxf(112, player.y - 150)),
-			"age": 0.0, "kind": entry[1], "born": clock})
+		var slot_x := 64.0 + fposmod(float(drop_index) * 97.0 + float(route_seed % 53), 272.0)
+		if absf(slot_x - player.x) < 58.0:
+			slot_x = clampf(slot_x + (76.0 if slot_x < 200.0 else -76.0), 48.0, 352.0)
+		var dir := 1.0 if drop_index % 2 == 0 else -1.0
+		var kind_str := str(entry[1])
+		if kind_str == "same":
+			kind_str = weapon
+		spawn_drop(kind_str, Vector2(slot_x, FIELD.position.y + 20.0), Vector2(dir * Tuning.DROP_DRIFT, Tuning.DROP_FALL))
 		drop_index += 1
+	var left_wall := FIELD.position.x + 18.0
+	var right_wall := FIELD.end.x - 18.0
+	var floor_wall := FIELD.end.y - 20.0
 	for index in range(drops.size() - 1, -1, -1):
 		var item := drops[index]
 		item.age += dt
-		var pickup_range := 24.0 if cards != null and "magnet" in cards.picks else 0.0
-		if item.age > .7 or (item.age > .13 and pickup_range > 0.0 and item.p.distance_squared_to(player) <= pow(50.0 + pickup_range, 2)):
-			item.p = item.p.move_toward(player, (230.0 + item.age * 90.0) * dt)
+		var v: Vector2 = item.get("v", Vector2(0.0, Tuning.DROP_FALL))
+		if item.kind == "medal":
+			v.x = move_toward(v.x, 0.0, 42.0 * dt)
+			v.y = move_toward(v.y, Tuning.MEDAL_FALL, 60.0 * dt)
+			item.p += v * dt
+			item.p.x = clampf(item.p.x, left_wall, right_wall)
+			item.v = v
+			if item.p.y > FIELD.end.y + 22.0:
+				drops.remove_at(index)
+				medal_chain = 0
+				continue
 		else:
-			item.p.y += dt * 74.0
-		if item.p.distance_squared_to(player) > 26.0 * 26.0:
+			if int(item.get("bounces", 0)) > 0:
+				v.y = minf(v.y + Tuning.DROP_GRAVITY * dt, Tuning.DROP_FALL)
+			item.p += v * dt
+			if item.p.x <= left_wall:
+				item.p.x = left_wall
+				v.x = absf(v.x)
+			elif item.p.x >= right_wall:
+				item.p.x = right_wall
+				v.x = -absf(v.x)
+			if item.p.y >= floor_wall and int(item.get("bounces", 0)) < 1:
+				item.p.y = floor_wall
+				v.y = Tuning.DROP_BOUNCE_VY
+				item.bounces = int(item.get("bounces", 0)) + 1
+			item.v = v
+			if item.p.y > FIELD.end.y + 26.0:
+				drops.remove_at(index)
+				continue
+		if item.p.distance_squared_to(player) > Tuning.DROP_PICKUP_SQ:
 			continue
 		collect(item)
 		drops.remove_at(index)
-		effect("ring", player, .42, 82, Color("bff5ae"))
-		sounds.append("pickup")
+		effect("ring", player, .38, 72, Color("ffe79e") if item.kind == "medal" else Color("bff5ae"))
+		if item.kind != "medal":
+			sounds.append("pickup")
+
+func spawn_drop(kind: String, at: Vector2, velocity: Vector2) -> void:
+	if drops.size() >= 10:
+		return
+	var clamped := Vector2(clampf(at.x, FIELD.position.x + 20.0, FIELD.end.x - 20.0),
+		clampf(at.y, FIELD.position.y + 18.0, FIELD.end.y - 30.0))
+	drops.append({"p": clamped, "v": velocity, "age": 0.0, "kind": kind, "born": clock, "bounces": 0})
 
 func collect(item: Dictionary) -> void:
-	if cards != null: cards.collected += 1
-	match item.kind:
-		"power":
-			if power < 6:
+	if cards != null:
+		cards.collected += 1
+	var kind := str(item.kind)
+	if kind == "power":
+		kind = weapon
+	elif kind == "chain":
+		kind = "plasma"
+	if kind in PRIMARY_WEAPONS:
+		if kind == weapon:
+			if power < Tuning.POWER_MAX:
 				power += 1
-				tell("主炮强化 · %d" % power)
+				tell("%s 强化 · Lv%d" % [Progress.weapon_label(weapon), power])
 				sounds.append("upgrade")
 			else:
-				energy = mini(100, energy + 14)
-				tell("脉冲充能")
+				overdrive = Tuning.OVERDRIVE_TIME
+				overdrive_count += 1
+				score += Tuning.OVERDRIVE_SCORE
+				economy_credit += Tuning.OVERDRIVE_CREDIT
+				energy = mini(100, energy + Tuning.OVERDRIVE_ENERGY)
+				tell("%s 满级过载！" % Progress.weapon_label(weapon))
+				sounds.append("ready")
+		else:
+			# 经典《雷电》：保留当前等级，仅切换武器系，原武器立即消失。
+			weapon = kind
+			weapon_switches += 1
+			sync_weapons()
+			tell("切换 %s · Lv%d" % [Progress.weapon_label(weapon), power])
+			sounds.append("upgrade")
+		return
+	match kind:
+		"wing":
+			if wing_count < 2:
+				wing_count += 1
+				sync_weapons()
+				tell("护航僚机 ×%d" % wing_count)
+				sounds.append("upgrade")
+			else:
+				score += 250
+				energy = mini(100, energy + 25)
+				tell("僚机满编 · 脉冲充能")
+		"shield":
+			if shield < Tuning.SHIELD_MAX:
+				shield += 1
+				tell("能量护盾 ×%d" % shield)
+				sounds.append("upgrade")
+			else:
+				score += 250
+				energy = mini(100, energy + 25)
+				tell("护盾已满 · 脉冲充能")
+		"repair":
+			if hull < Tuning.HULL_MAX:
+				hull += 1
+				tell("机体修复 · 耐久 %d/%d" % [hull, Tuning.HULL_MAX])
+				sounds.append("upgrade")
+			else:
+				score += 300
+				energy = mini(100, energy + 25)
+				tell("满耐久奖励 +300")
 		"super":
 			energy = 100
 			tell("丰收脉冲就绪")
 			sounds.append("ready")
-		_:
-			if item.kind in weapons:
-				energy = mini(100, energy + 14)
-				tell("脉冲充能")
-			else:
-				weapons.append(item.kind)
-				tell(["追踪导弹", "贯穿激光", "闪电链", "护航僚机"][WEAPONS.find(item.kind)])
-				sounds.append("upgrade")
+		"medal":
+			medals_collected += 1
+			medal_chain = mini(Tuning.MEDAL_SCORES.size(), medal_chain + 1)
+			medal_peak = maxi(medal_peak, medal_chain)
+			var bonus: int = Tuning.MEDAL_SCORES[medal_chain - 1]
+			score += bonus
+			economy_credit += 8
+			energy = mini(100, energy + Tuning.MEDAL_ENERGY)
+			chain_left = maxf(chain_left, Tuning.COMBO_HOLD * 0.7)
+			tell("黄金勋章 ×%d · +%d" % [medal_chain, bonus])
+			sounds.append("medal")
 
 func step_guns(dt: float) -> void:
+	var rate := Tuning.OVERDRIVE_RATE if overdrive > 0.0 else 1.0
+	if cards != null and "cadence" in cards.picks:
+		rate *= .94
+	var tier := clampi(power, 1, Tuning.POWER_MAX) - 1
+	beam_on = weapon == "laser" and phase in ["waves", "finale", "entry", "boss"]
+	if not beam_on:
+		laser_rails.clear()
+	else:
+		update_laser_rails(tier)
 	cannon -= dt
-	if cannon <= 0:
-		cannon += Tuning.CANNON_INTERVAL[power - 1] * (.94 if cards != null and "cadence" in cards.picks else 1.0)
-		var speed: float = Tuning.CANNON_SPEED * (1.12 if cards != null and "precision" in cards.picks else 1.0)
-		for gun in Tuning.GUNS[power - 1]:
-			shot(friendly, player + Vector2(gun[0], -16), Vector2.UP.rotated(gun[1]) * speed, 0,
-				Tuning.CANNON_DAMAGE[power - 1])
-		if cards != null: cards.on_volley(self)
-		effect("muzzle", player + Vector2(0, -21), .07, Tuning.MUZZLE_SIZE[power - 1],
-			Color("d9f7a6") if power < 4 else Color("ffe6a4"))
-		sounds.append("shot" if power < 4 else "shot_heavy")
+	if cannon <= 0.0:
+		match weapon:
+			"spread":
+				cannon += Tuning.SPREAD_INTERVAL[tier] * rate
+				fire_spread(tier)
+			"laser":
+				cannon += Tuning.LASER_TICK * rate
+				fire_laser_weapon(tier)
+			"plasma":
+				cannon += Tuning.PLASMA_TICK * rate
+				fire_plasma_weapon(tier)
+			"missile":
+				cannon += Tuning.MISSILE_INTERVAL_TIER[tier] * rate
+				fire_missile_weapon(tier)
+			"blade":
+				cannon += Tuning.BLADE_INTERVAL[tier] * rate
+				fire_blade_weapon(tier)
+			"prism":
+				cannon += Tuning.PRISM_INTERVAL[tier] * rate
+				fire_prism_weapon(tier)
+		if phase in ["death", "exit_fly"]:
+			return
 	if cards != null:
 		cards.fire(self, dt)
-		if phase == "death": return
-	beam_on = "laser" in weapons and phase in ["waves", "entry", "boss"]
-	if beam_on:
-		secondary[1] -= dt
-		if secondary[1] <= 0:
-			secondary[1] += Tuning.LASER_TICK
-			fire_laser()
-	for index in range(WEAPONS.size()):
-		if index == 1 or WEAPONS[index] not in weapons:
-			continue
-		secondary[index] -= dt
-		if secondary[index] > 0:
-			continue
-		if index == 0:
-			secondary[index] += Tuning.MISSILE_INTERVAL
-			for side in [-1, 1]:
-				shot(friendly, player + Vector2(side * 17, -2), Vector2(side * 118, -320), 1,
-					Tuning.MISSILE_DAMAGE)
-			sounds.append("missile")
-		elif index == 2:
-			secondary[index] += Tuning.CHAIN_INTERVAL
-			fire_chain()
-		else:
-			secondary[index] += Tuning.WING_INTERVAL
-			for side in [-1, 1]:
-				shot(friendly, player + Vector2(side * 34, 8), Vector2(side * 30, -Tuning.WING_SPEED), 2,
-					Tuning.WING_DAMAGE)
-
-func fire_laser() -> void:
-	var half: float = Tuning.LASER_WIDTH * .5
-	var any := false
-	for index in range(enemies.live.size() - 1, -1, -1):
-		var enemy := enemies.live[index]
-		if not enemy.armed:
-			continue
-		if enemy.p.y > player.y or absf(enemy.p.x - player.x) > half + enemy.radius * .55:
-			continue
-		hit_enemy(index, Tuning.LASER_DAMAGE, "laser")
-		any = true
-		if phase == "death":
+		if phase in ["death", "exit_fly"]:
 			return
-	if phase == "boss" and boss_vulnerable and boss_position.y < player.y \
-			and absf(boss_position.x - player.x) < half + boss_radius() * .55:
-		hit_boss(Tuning.LASER_BOSS, "laser")
-		any = true
+	if wing_count > 0:
+		wing_cd -= dt
+		if wing_cd <= 0.0:
+			wing_cd += Tuning.WING_INTERVAL * rate
+			var offsets: Array = [-30.0] if wing_count == 1 else [-34.0, 34.0]
+			for ox in offsets:
+				shot(friendly, player + Vector2(float(ox), 8.0), Vector2(0.0, -Tuning.WING_SPEED), 2,
+					Tuning.WING_DAMAGE, 0.0, "wing")
+
+func fire_spread(tier: int) -> void:
+	var speed: float = Tuning.CANNON_SPEED * (1.12 if cards != null and "precision" in cards.picks else 1.0)
+	for gun in Tuning.SPREAD_VOLLEYS[tier]:
+		shot(friendly, player + Vector2(float(gun[0]), -16.0), Vector2.UP.rotated(float(gun[1])) * speed,
+			0, Tuning.SPREAD_DAMAGE[tier], 0.0, "spread")
+	if cards != null:
+		cards.on_volley(self)
+	effect("muzzle", player + Vector2(0, -21), .07, Tuning.MUZZLE_SIZE[tier],
+		Color("ffc49a") if overdrive <= 0.0 else Color("fff0a8"))
+	sounds.append("shot" if tier < 3 else "shot_heavy")
+
+func update_laser_rails(tier: int) -> void:
+	laser_rails.clear()
+	for spec in Tuning.LASER_RAILS[tier]:
+		var rx := clampf(player.x + float(spec[0]), FIELD.position.x + 4.0, FIELD.end.x - 4.0)
+		laser_rails.append({
+			"x": rx, "width": float(spec[1]), "damage": float(spec[2]),
+			"core": is_zero_approx(float(spec[0])), "top": FIELD.position.y,
+		})
+
+func fire_laser_weapon(tier: int) -> void:
+	update_laser_rails(tier)
+	var any := false
+	for rail in laser_rails:
+		var rx: float = rail.x
+		var half: float = float(rail.width) * .5
+		var dmg: float = float(rail.damage)
+		for index in range(enemies.live.size() - 1, -1, -1):
+			var enemy := enemies.live[index]
+			if not enemy.armed:
+				continue
+			if enemy.p.y > player.y or absf(enemy.p.x - rx) > half + float(enemy.radius) * .55:
+				continue
+			spark(Vector2(rx, enemy.p.y + float(enemy.radius) * .4))
+			hit_enemy(index, dmg, "laser")
+			any = true
+			if phase in ["death", "exit_fly"]:
+				return
+		if phase == "boss" and boss_vulnerable and boss_position.y < player.y \
+				and absf(boss_position.x - rx) < half + boss_radius() * .55:
+			spark(Vector2(rx, boss_position.y + 18.0))
+			hit_boss(dmg, "laser")
+			any = true
+			if phase in ["death", "exit_fly"]:
+				return
 	if any:
 		sounds.append("laser")
 
-func fire_chain() -> void:
-	var origin := player
-	var previous: Array = []
+func fire_plasma_weapon(tier: int) -> void:
+	var count: int = Tuning.PLASMA_BEAMS[tier]
+	var dmg: float = Tuning.PLASMA_DAMAGE[tier]
+	var jumps: int = Tuning.PLASMA_JUMPS[tier]
+	var candidates := []
+	for i in range(enemies.live.size()):
+		var enemy := enemies.live[i]
+		if not valid_enemy(enemy):
+			continue
+		var d := player.distance_squared_to(enemy.p)
+		if d <= Tuning.PLASMA_RANGE * Tuning.PLASMA_RANGE:
+			candidates.append([d - (140000.0 if enemy.elite else 0.0), enemy.serial])
+	candidates.sort_custom(func(a, b): return a[0] < b[0])
+	var locked_serials: Array = []
 	var fired := false
-	for link in range(Tuning.CHAIN_LINKS):
-		var target_index := nearest(origin, previous)
-		if target_index < 0:
-			if phase == "boss" and boss_vulnerable and origin.distance_to(boss_position) < 340.0:
-				electric(origin, boss_position)
-				hit_boss(Tuning.CHAIN_DAMAGE[link] * .7, "chain")
+	var boss_locks := 0
+	for slot_idx in range(count):
+		var origin := player + Vector2((float(slot_idx) - float(count - 1) * .5) * 9.0, -14.0)
+		var target_serial := -1
+		if slot_idx < candidates.size():
+			target_serial = int(candidates[slot_idx][1])
+		elif not candidates.is_empty():
+			target_serial = int(candidates[slot_idx % candidates.size()][1])
+		if target_serial >= 0:
+			var idx := find_enemy_serial(target_serial)
+			if idx >= 0:
+				var target := enemies.live[idx]
+				var hit_pos: Vector2 = target.p
+				var repeat_scale := 0.72 if target_serial in locked_serials else 1.0
+				locked_serials.append(target_serial)
+				add_plasma_arc(origin, hit_pos, 3.6 + float(tier) * 0.4)
+				hit_enemy(idx, dmg * repeat_scale, "plasma")
 				fired = true
-			break
-		var target := enemies.live[target_index]
-		if origin.distance_squared_to(target.p) > Tuning.CHAIN_RANGE * Tuning.CHAIN_RANGE:
-			break
-		electric(origin, target.p)
-		origin = target.p
-		hit_enemy(target_index, Tuning.CHAIN_DAMAGE[link], "chain")
-		previous.append(target)
-		fired = true
-		if phase == "death":
-			return
+				if phase in ["death", "exit_fly"]:
+					return
+				if jumps > 0 and repeat_scale == 1.0:
+					var jump_from := hit_pos
+					var visited := [target_serial]
+					for _j in range(jumps):
+						var next_idx := nearest_unvisited(jump_from, visited, Tuning.PLASMA_JUMP_RANGE)
+						if next_idx < 0:
+							break
+						var next_e := enemies.live[next_idx]
+						visited.append(next_e.serial)
+						add_plasma_arc(jump_from, next_e.p, 2.4)
+						jump_from = next_e.p
+						hit_enemy(next_idx, dmg * 0.58, "plasma")
+						if phase in ["death", "exit_fly"]:
+							return
+				continue
+		if phase == "boss" and boss_vulnerable and player.distance_to(boss_position) <= Tuning.PLASMA_RANGE + 70.0:
+			var factor: float = Tuning.PLASMA_BOSS_FACTORS[mini(boss_locks, Tuning.PLASMA_BOSS_FACTORS.size() - 1)]
+			var boss_spot := boss_position + Vector2((float(boss_locks) - float(count - 1) * .5) * 18.0, 12.0)
+			boss_locks += 1
+			add_plasma_arc(origin, boss_spot, 3.8 + float(tier) * 0.4)
+			hit_boss(dmg * factor, "plasma")
+			fired = true
+			if phase in ["death", "exit_fly"]:
+				return
+		else:
+			# 无敌机时前方释放电浆探测弧，保持经典雷电紫电光鞭手感。
+			var idle_tip := Vector2(clampf(origin.x + sin(clock * 8.0 + float(slot_idx)) * 28.0,
+				FIELD.position.x + 12.0, FIELD.end.x - 12.0), maxf(FIELD.position.y + 10.0, player.y - 210.0))
+			add_plasma_arc(origin, idle_tip, 2.2)
 	if fired:
 		sounds.append("chain")
+
+func add_plasma_arc(from: Vector2, to: Vector2, width: float) -> void:
+	if plasma_arcs.size() >= 24:
+		plasma_arcs.pop_front()
+	plasma_arcs.append({"from": from, "to": to, "age": 0.0, "time": .16, "width": width})
+
+func find_enemy_serial(serial: int) -> int:
+	for i in range(enemies.live.size()):
+		if int(enemies.live[i].serial) == serial:
+			return i
+	return -1
+
+func nearest_unvisited(from: Vector2, visited: Array, max_range: float) -> int:
+	var best := -1
+	var best_sq := max_range * max_range
+	for i in range(enemies.live.size()):
+		var enemy := enemies.live[i]
+		if not valid_enemy(enemy) or int(enemy.serial) in visited:
+			continue
+		var d := from.distance_squared_to(enemy.p)
+		if d < best_sq:
+			best_sq = d
+			best = i
+	return best
+
+func fire_missile_weapon(tier: int) -> void:
+	var count: int = Tuning.MISSILE_COUNT[tier]
+	var dmg: float = Tuning.MISSILE_DAMAGE_TIER[tier]
+	var splash: float = Tuning.MISSILE_SPLASH[tier]
+	for i in range(count):
+		var spread_f := float(i) - float(count - 1) * .5
+		var offset := Vector2(spread_f * 10.0, -4.0 + absf(spread_f) * 2.0)
+		var launch_v := Vector2(spread_f * 84.0, -340.0)
+		shot(friendly, player + offset, launch_v, 1, dmg, 0.0, "missile")
+		if not friendly.live.is_empty():
+			friendly.live.back().splash = splash
+	sounds.append("missile")
+
+func fire_blade_weapon(tier: int) -> void:
+	var count: int = Tuning.BLADE_COUNT[tier]
+	var dmg: float = Tuning.BLADE_DAMAGE[tier]
+	for i in range(count):
+		var spread_f := float(i) - float(count - 1) * .5
+		var side := -1.0 if spread_f < 0.0 else (1.0 if spread_f > 0.0 else (1.0 if int(clock * 10) % 2 == 0 else -1.0))
+		var arc_w := 36.0 + absf(spread_f) * 30.0
+		var arc_h := 385.0 + (32.0 if absf(spread_f) < 0.6 else 0.0)
+		shot(friendly, player + Vector2(spread_f * 8.0, -14.0), Vector2(side * arc_w, -arc_h),
+			SHOT_BLADE, dmg, 0.0, "blade")
+	sounds.append("blade")
+
+func fire_prism_weapon(tier: int) -> void:
+	var angles: Array = Tuning.PRISM_ANGLES[tier]
+	var dmg: float = Tuning.PRISM_DAMAGE[tier]
+	var bounces: int = Tuning.PRISM_BOUNCES[tier]
+	for a in angles:
+		var angle := float(a)
+		shot(friendly, player + Vector2(sin(angle) * 14.0, -16.0),
+			Vector2.UP.rotated(angle) * Tuning.PRISM_SPEED, SHOT_PRISM, dmg, float(bounces), "prism")
+	if tier >= 4:
+		shot(friendly, player + Vector2(0.0, -18.0), Vector2(0.0, -960.0), SHOT_LANCE,
+			Tuning.PRISM_LANCE_DAMAGE, 0.0, "prism")
+	effect("muzzle", player + Vector2(0, -21), .06, 15.0 + float(tier) * 2.0, Color("c4f4ff"))
+	sounds.append("prism")
 
 func electric(from: Vector2, to: Vector2, tint := Color("c8beff")) -> void:
 	var count := effects.live.size()
@@ -823,12 +1271,14 @@ func rocket_target(p: Vector2, exclude := -1, prefer := -1) -> int:
 	var best := INF
 	for i in enemies.live.size():
 		var enemy := enemies.live[i]
-		if not valid_enemy(enemy) or enemy.serial == exclude: continue
-		if prefer >= 0 and enemy.serial == prefer: return i
-		var score := p.distance_squared_to(enemy.p) - (1000000.0 if enemy.elite else 0.0)
-		if score < best:
+		if not valid_enemy(enemy) or enemy.serial == exclude:
+			continue
+		if prefer >= 0 and enemy.serial == prefer:
+			return i
+		var score_val := p.distance_squared_to(enemy.p) - (1000000.0 if enemy.elite else 0.0)
+		if score_val < best:
 			target = i
-			best = score
+			best = score_val
 	return target
 
 func nearest(p: Vector2, excluded: Array = []) -> int:
@@ -847,10 +1297,47 @@ func nearest(p: Vector2, excluded: Array = []) -> int:
 func boss_radius() -> float:
 	return [48.0, 60.0, 66.0, 56.0, 76.0][int(config.boss)]
 
-# 回旋弹的出去/回来两程分别去重；当前回合内出生编号与对象池下标无关。
+func step_blade(bullet: Dictionary, dt: float) -> bool:
+	var t := minf(1.0, float(bullet.age) / Tuning.BLADE_TURN_TIME)
+	if t >= 1.0:
+		return true
+	var arc_height := sin(PI * t)
+	var origin: Vector2 = bullet.origin
+	var p := Vector2(
+		clampf(origin.x + float(bullet.side) * float(bullet.arc_w) * arc_height * arc_height,
+			FIELD.position.x + 6.0, FIELD.end.x - 6.0),
+		origin.y - float(bullet.arc_h) * arc_height)
+	bullet.v = (p - Vector2(bullet.p)) / dt
+	bullet.p = p
+	bullet.spin = float(bullet.spin) + dt * 18.0
+	if t >= .5 and not bullet.returning:
+		bullet.returning = true
+		bullet.visited.clear()
+	if not FIELD.has_point(p) or bullet.visited.size() >= 5:
+		return false
+	if phase == "boss" and boss_vulnerable and -1 not in bullet.visited and \
+			Vector2(p.x - boss_position.x, (p.y - boss_position.y) * 1.5).length_squared() < boss_radius() * boss_radius():
+		bullet.visited.append(-1)
+		spark(p)
+		hit_boss(float(bullet.damage), "blade")
+		return false
+	for i in range(enemies.live.size() - 1, -1, -1):
+		var e := enemies.live[i]
+		if not valid_enemy(e) or e.serial in bullet.visited:
+			continue
+		if p.distance_squared_to(e.p) >= float(e.radius_sq) + 220.0:
+			continue
+		bullet.visited.append(e.serial)
+		spark(p)
+		hit_enemy(i, float(bullet.damage), "blade")
+		if phase in ["death", "exit_fly"] or bullet.visited.size() >= 5:
+			break
+	return false
+
 func step_leaf(bullet: Dictionary, dt: float) -> bool:
 	var t := minf(1.0, float(bullet.age) / Cards.LEAF_TURN_TIME)
-	if t >= 1.0: return true
+	if t >= 1.0:
+		return true
 	var arc_height := sin(PI * t)
 	var origin: Vector2 = bullet.origin
 	var p := Vector2(clampf(origin.x + float(bullet.side) * 103.0 * arc_height * arc_height, FIELD.position.x + 4.0, FIELD.end.x - 4.0),
@@ -860,7 +1347,8 @@ func step_leaf(bullet: Dictionary, dt: float) -> bool:
 	if t >= .5 and not bullet.returning:
 		bullet.returning = true
 		bullet.visited.clear()
-	if not FIELD.has_point(p) or bullet.visited.size() >= 4: return false
+	if not FIELD.has_point(p) or bullet.visited.size() >= 4:
+		return false
 	if phase == "boss" and boss_vulnerable and -1 not in bullet.visited and \
 			Vector2(p.x - boss_position.x, (p.y - boss_position.y) * 1.5).length_squared() < boss_radius() * boss_radius():
 		bullet.visited.append(-1)
@@ -869,13 +1357,27 @@ func step_leaf(bullet: Dictionary, dt: float) -> bool:
 		return false
 	for i in range(enemies.live.size() - 1, -1, -1):
 		var e := enemies.live[i]
-		if not valid_enemy(e) or e.serial in bullet.visited: continue
-		if p.distance_squared_to(e.p) >= float(e.radius_sq): continue
+		if not valid_enemy(e) or e.serial in bullet.visited:
+			continue
+		if p.distance_squared_to(e.p) >= float(e.radius_sq):
+			continue
 		bullet.visited.append(e.serial)
 		spark(p)
 		hit_enemy(i, float(bullet.damage), "leaf")
-		if bullet.visited.size() >= 4: break
+		if bullet.visited.size() >= 4:
+			break
 	return false
+
+func missile_splash(at: Vector2, radius: float, splash_damage: float, exclude_serial := -1) -> void:
+	effect("pod_burst", at, .26, radius, Color("ffb56e"))
+	for i in range(enemies.live.size() - 1, -1, -1):
+		var e := enemies.live[i]
+		if not valid_enemy(e) or int(e.serial) == exclude_serial:
+			continue
+		if at.distance_squared_to(e.p) <= radius * radius:
+			hit_enemy(i, splash_damage, "missile")
+			if phase in ["death", "exit_fly"]:
+				return
 
 func pod_burst(p: Vector2, power_hit: float) -> void:
 	var radius := 52.0 if power_hit > 20.0 else 39.0
@@ -883,13 +1385,16 @@ func pod_burst(p: Vector2, power_hit: float) -> void:
 	sounds.append("hit_heavy")
 	var targets := []
 	for e in enemies.live:
-		if not valid_enemy(e): continue
+		if not valid_enemy(e):
+			continue
 		var d := p.distance_squared_to(e.p)
-		if d <= radius * radius: targets.append([d, e.serial])
+		if d <= radius * radius:
+			targets.append([d, e.serial])
 	targets.sort_custom(func(a, b): return a[0] < b[0])
 	for row in targets.slice(0, 5):
 		for i in enemies.live.size():
-			if enemies.live[i].serial != row[1]: continue
+			if enemies.live[i].serial != row[1]:
+				continue
 			hit_enemy(i, power_hit * (1.0 - .43 * sqrt(float(row[0])) / radius), "pod")
 			break
 	if phase == "boss" and boss_vulnerable and p.distance_to(boss_position) <= radius + boss_radius() * .5:
@@ -905,17 +1410,14 @@ func pod_struck(p: Vector2) -> bool:
 	return false
 
 func step_shots(dt: float) -> void:
-	# Broad phase only: for crowded volleys, reject rows that cannot pass even
-	# one existing vertical test. Enemies have already moved this tick. Impacts
-	# can remove or swap pool members, never add/move them inside step_shots.
-	# Keep the old live-array order and exact circle test for every candidate.
 	var min_enemy_y := -INF
 	var max_enemy_y := INF
 	if friendly.live.size() >= 12 and enemies.live.size() >= 4:
 		min_enemy_y = INF
 		max_enemy_y = -INF
 		for unit in enemies.live:
-			if not unit.armed: continue
+			if not unit.armed:
+				continue
 			var center_y: float = unit.p.y
 			var reach: float = unit.radius + 8.0
 			min_enemy_y = minf(min_enemy_y, center_y - reach)
@@ -923,21 +1425,31 @@ func step_shots(dt: float) -> void:
 	for index in range(friendly.live.size() - 1, -1, -1):
 		var bullet := friendly.live[index]
 		bullet.age += dt
+		if bullet.type == SHOT_BLADE:
+			var ended_blade := step_blade(bullet, dt)
+			if phase in ["death", "exit_fly"]:
+				return
+			if ended_blade:
+				friendly.remove(index)
+			continue
 		if bullet.type == Cards.SHOT_LEAF:
 			var ended := step_leaf(bullet, dt)
-			if phase == "death": return # Boss 死亡已清空活跃子弹池。
-			if ended: friendly.remove(index)
+			if phase in ["death", "exit_fly"]:
+				return
+			if ended:
+				friendly.remove(index)
 			continue
 		if bullet.type == 1:
 			bullet.retarget -= dt
 			if bullet.retarget <= 0:
 				var target := rocket_target(bullet.p, -1, bullet.target) if bullet.source == "rocket" else nearest(bullet.p)
-				if bullet.source == "rocket" and target >= 0: bullet.target = enemies.live[target].serial
+				if bullet.source == "rocket" and target >= 0:
+					bullet.target = enemies.live[target].serial
 				var destination: Vector2 = enemies.live[target].p if target >= 0 else (
 					boss_position if phase == "boss" and boss_vulnerable else bullet.p + Vector2.UP * 160)
 				bullet.aim = bullet.p.angle_to_point(destination)
 				bullet.retarget = .07
-			bullet.v = Vector2.from_angle(rotate_toward(bullet.v.angle(), bullet.aim, 5.6 * dt)) * Tuning.MISSILE_SPEED
+			bullet.v = Vector2.from_angle(rotate_toward(bullet.v.angle(), bullet.aim, 6.2 * dt)) * Tuning.MISSILE_SPEED
 			bullet.mark -= dt
 			if bullet.mark <= 0:
 				bullet.mark = .035
@@ -945,14 +1457,34 @@ func step_shots(dt: float) -> void:
 				if bullet.hist.size() > 5:
 					bullet.hist.pop_back()
 		bullet.p += bullet.v * dt
-		if bullet.type == Cards.SHOT_BANK and not bullet.bounced:
+		if bullet.type == SHOT_PRISM and int(bullet.bounces_left) > 0:
+			var limit_l := FIELD.position.x + 6.0
+			var limit_r := FIELD.end.x - 6.0
+			if bullet.v.x < 0.0 and bullet.p.x <= limit_l:
+				bullet.p.x = limit_l * 2.0 - bullet.p.x
+				bullet.v.x = -bullet.v.x
+				bullet.bounces_left = int(bullet.bounces_left) - 1
+				bullet.bounced = true
+				bullet.damage *= 1.25
+				if FIELD.has_point(Vector2(limit_l, bullet.p.y)):
+					spark(Vector2(limit_l, bullet.p.y))
+			elif bullet.v.x > 0.0 and bullet.p.x >= limit_r:
+				bullet.p.x = limit_r * 2.0 - bullet.p.x
+				bullet.v.x = -bullet.v.x
+				bullet.bounces_left = int(bullet.bounces_left) - 1
+				bullet.bounced = true
+				bullet.damage *= 1.25
+				if FIELD.has_point(Vector2(limit_r, bullet.p.y)):
+					spark(Vector2(limit_r, bullet.p.y))
+		elif bullet.type == Cards.SHOT_BANK and not bullet.bounced:
 			var limit := FIELD.position.x + 6.0 if bullet.v.x < 0 else FIELD.end.x - 6.0
 			if (bullet.v.x < 0 and bullet.p.x <= limit) or (bullet.v.x > 0 and bullet.p.x >= limit):
 				bullet.p.x = limit * 2.0 - bullet.p.x
 				bullet.v.x = -bullet.v.x
 				bullet.bounced = true
 				bullet.damage *= 1.25
-				if FIELD.has_point(Vector2(limit,bullet.p.y)): spark(Vector2(limit,bullet.p.y))
+				if FIELD.has_point(Vector2(limit, bullet.p.y)):
+					spark(Vector2(limit, bullet.p.y))
 		if not FIELD.grow(30).has_point(bullet.p) or bullet.age > 4.5:
 			friendly.remove(index)
 			continue
@@ -961,27 +1493,52 @@ func step_shots(dt: float) -> void:
 			if pod_struck(p) or float(bullet.age) >= float(bullet.split):
 				var strength: float = bullet.damage
 				friendly.remove(index)
-				if FIELD.has_point(p): pod_burst(p, strength)
-				if phase == "death": return
+				if FIELD.has_point(p):
+					pod_burst(p, strength)
+				if phase in ["death", "exit_fly"]:
+					return
+			continue
+		if bullet.type == SHOT_LANCE:
+			if phase == "boss" and boss_vulnerable and -1 not in bullet.visited \
+					and Vector2(bullet.p.x - boss_position.x, (bullet.p.y - boss_position.y) * 1.5).length_squared() < pow(boss_radius(), 2):
+				bullet.visited.append(-1)
+				hit_boss(float(bullet.damage), "prism")
+				spark(bullet.p)
+				if phase in ["death", "exit_fly"]:
+					return
+			for target in range(enemies.live.size() - 1, -1, -1):
+				var enemy := enemies.live[target]
+				if not enemy.armed or enemy.serial in bullet.visited:
+					continue
+				if bullet.p.distance_squared_to(enemy.p) < enemy.radius_sq:
+					bullet.visited.append(enemy.serial)
+					spark(bullet.p)
+					hit_enemy(target, float(bullet.damage), "prism")
+					if phase in ["death", "exit_fly"]:
+						return
 			continue
 		if phase == "boss" and boss_vulnerable \
 				and Vector2(bullet.p.x - boss_position.x, (bullet.p.y - boss_position.y) * 1.5).length_squared() < pow(boss_radius(), 2):
 			var impact: Vector2 = bullet.p
 			var damage: float = bullet.damage
 			var missile: bool = int(bullet.type) == 1
+			var splash: float = float(bullet.splash)
 			var source: String = bullet.source
 			friendly.remove(index)
 			if source == "cannon" and cards != null and "focus" in cards.picks:
 				cards.damage += maxf(0.0, minf(boss_hp - damage, damage * .08))
 				damage *= 1.08
 			hit_boss(damage, source)
+			if missile and splash > 0.0:
+				effect("pod_burst", impact, .24, splash * .7, Color("ffb56e"))
 			spark(impact, missile)
 			sounds.append("hit_heavy" if missile else "hit")
-			if phase == "death":
+			if phase in ["death", "exit_fly"]:
 				return
 			continue
 		var shot_position: Vector2 = bullet.p
-		if shot_position.y < min_enemy_y or shot_position.y > max_enemy_y: continue
+		if shot_position.y < min_enemy_y or shot_position.y > max_enemy_y:
+			continue
 		var hit := false
 		for target in range(enemies.live.size()):
 			var enemy := enemies.live[target]
@@ -990,9 +1547,21 @@ func step_shots(dt: float) -> void:
 			if absf(shot_position.y - enemy.p.y) > enemy.radius + 8.0:
 				continue
 			if shot_position.distance_squared_to(enemy.p) < enemy.radius_sq:
-				spark(bullet.p, bullet.type == 1)
-				hit_enemy(target, bullet.damage, bullet.source)
+				var impact_p: Vector2 = bullet.p
+				var splash_r: float = float(bullet.splash)
+				var dmg_val: float = float(bullet.damage)
+				var is_missile: bool = int(bullet.type) == 1
+				var src_name: String = bullet.source
+				var target_serial: int = int(enemy.serial)
+				spark(impact_p, is_missile)
 				friendly.remove(index)
+				hit_enemy(target, dmg_val, src_name)
+				if phase in ["death", "exit_fly"]:
+					return
+				if is_missile and splash_r > 0.0:
+					missile_splash(impact_p, splash_r, dmg_val * 0.45, target_serial)
+					if phase in ["death", "exit_fly"]:
+						return
 				hit = true
 				break
 		if hit:
@@ -1006,7 +1575,8 @@ func step_shots(dt: float) -> void:
 			elif bullet.age - dt < 1.5 and absf(bullet.v.y) > 20.0:
 				var lead := clampf((player.y - float(bullet.p.y)) / float(bullet.v.y), 0.0, 1.1)
 				var endpoint: Vector2 = bullet.p + bullet.v * lead
-				if lead > .08 and FIELD.has_point(endpoint): bullet.lock = endpoint
+				if lead > .08 and FIELD.has_point(endpoint):
+					bullet.lock = endpoint
 		bullet.p += bullet.v * dt
 		if bullet.split > 0.0 and bullet.age >= bullet.split:
 			var p: Vector2 = bullet.p
@@ -1016,10 +1586,20 @@ func step_shots(dt: float) -> void:
 			continue
 		if not FIELD.grow(30).has_point(bullet.p) or bullet.age > 6.5:
 			hostile.remove(index)
-		elif bullet.p.distance_squared_to(player) < pow(Tuning.HIT_RADIUS + (3.6 if bullet.type >= 2 else 3.0), 2):
+			continue
+		var dist_sq: float = Vector2(bullet.p).distance_squared_to(player)
+		var hit_sq: float = pow(Tuning.HIT_RADIUS + (3.6 if bullet.type >= 2 else 3.0), 2)
+		if dist_sq < hit_sq:
 			if invincible <= 0:
 				hostile.remove(index)
 				damage_player("bullet")
+		elif not bullet.grazed and invincible <= 0.0 and dist_sq < Tuning.GRAZE_RADIUS_SQ:
+			bullet.grazed = true
+			graze_count += 1
+			score += Tuning.GRAZE_SCORE
+			energy = mini(100, energy + Tuning.GRAZE_ENERGY)
+			effect("graze", player.lerp(bullet.p, 0.5), .18, 12, Color("b8fff4"))
+			sounds.append("graze")
 
 func step_lasers(dt: float) -> void:
 	if clear_burst > 0.0:
@@ -1034,8 +1614,7 @@ func step_lasers(dt: float) -> void:
 		elif beam.age >= beam.warmup and player.y > beam.top \
 				and absf(player.x - beam.x) < beam.width * .5 + Tuning.HIT_RADIUS:
 			damage_player("laser")
-	# 激光命中的破盾在本步即生效，不等下一帧敌弹移动后再清。
-	if cards != null and clear_burst == Cards.SHOCK_RADIUS:
+	if clear_burst > 0.0:
 		clear_bullets(clear_burst)
 		clear_burst = 0.0
 
@@ -1051,7 +1630,7 @@ func step_pulse(dt: float) -> void:
 		effect("ring", player, .34, 120, Color("e8ffae"))
 		shake = maxf(shake, 2.2)
 		sounds.append("super")
-		clear_bullets(Tuning.PULSE_CORE_CLEAR)
+		clear_bullets(Tuning.PULSE_CORE_CLEAR, true)
 	var sweep_end: float = sweep_at + Tuning.PULSE_SWEEP
 	if pulse_age >= sweep_at:
 		var t := clampf((pulse_age - sweep_at) / Tuning.PULSE_SWEEP, 0.0, 1.0)
@@ -1061,14 +1640,17 @@ func step_pulse(dt: float) -> void:
 	if pulse_age >= sweep_end + Tuning.PULSE_FADE:
 		pulse_age = -1.0
 		pulse_radius = 0.0
-		if cards != null: cards.end_pulse(self)
+		if cards != null:
+			cards.end_pulse(self)
 
-func clear_bullets(radius: float) -> void:
+func clear_bullets(radius: float, award_score: bool = false) -> void:
 	for index in range(hostile.live.size() - 1, -1, -1):
 		var bullet := hostile.live[index]
 		if bullet.p.distance_squared_to(player) <= radius * radius:
 			effect("fade", bullet.p, .3, 12, Color("d8f2b0"))
 			hostile.remove(index)
+			if award_score:
+				score += Tuning.PULSE_BULLET_SCORE
 
 func apply_pulse() -> void:
 	for index in range(hostile.live.size() - 1, -1, -1):
@@ -1077,6 +1659,7 @@ func apply_pulse() -> void:
 			continue
 		effect("fade", bullet.p, .28, 11, Color("e6ffc0"))
 		hostile.remove(index)
+		score += Tuning.PULSE_BULLET_SCORE
 	for index in range(enemies.live.size() - 1, -1, -1):
 		var enemy := enemies.live[index]
 		if not enemy.armed or enemy.pulse == pulse_serial:
@@ -1085,7 +1668,7 @@ func apply_pulse() -> void:
 			continue
 		enemy.pulse = pulse_serial
 		hit_enemy(index, Tuning.PULSE_ELITE_DAMAGE if enemy.elite else Tuning.PULSE_DAMAGE, "pulse")
-		if phase == "death":
+		if phase in ["death", "exit_fly"]:
 			return
 	if phase == "boss" and boss_vulnerable and pulse_boss_hit != pulse_serial:
 		if boss_position.distance_to(player) <= pulse_radius:
@@ -1119,28 +1702,44 @@ func hit_enemy(index: int, damage: float, source: String = "other") -> void:
 	if not enemy.armed:
 		enemies.remove(index)
 		return
-	if cards != null: cards.removed(self, enemy, true)
+	if cards != null:
+		cards.removed(self, enemy, true)
 	combo += 1
 	combo_peak = maxi(combo_peak, combo)
 	chain_left = Tuning.COMBO_HOLD
 	var spec: Array = Routes.SHIPS[enemy.type]
 	var had_energy := energy
-	economy_credit += int(spec[4])
-	score += int(spec[4]) * (1 + mini(4, int(combo / 3)))
-	energy = mini(100, energy + (12 if enemy.elite else 6 if enemy.type >= 4 else 3))
-	explode(enemy.p, 2 if enemy.elite else 1 if enemy.type >= 4 else 0)
-	sounds.append("elite" if enemy.elite else "pop" if enemy.type < 4 else "pop_mid")
+	var is_carrier: bool = bool(enemy.get("carrier", false))
+	var credit_val := 40 if is_carrier else int(spec[4])
+	economy_credit += credit_val
+	score += credit_val * (1 + mini(4, int(combo / 3)))
+	energy = mini(100, energy + (14 if enemy.elite or is_carrier else 6 if enemy.type >= 4 else 3))
+	explode(enemy.p, 2 if enemy.elite or is_carrier else 1 if enemy.type >= 4 else 0)
+	sounds.append("elite" if enemy.elite or is_carrier else "pop" if enemy.type < 4 else "pop_mid")
 	var tier := tier_of(int(enemy.type))
 	tier_kills[tier] += 1
 	tier_age[tier] += float(enemy.age)
-	if enemy.elite:
-		drop_from(elite_drop(enemy.type), enemy.p)
+	var drop_pos: Vector2 = enemy.p
+	var e_type: int = int(enemy.type)
+	var e_serial: int = int(enemy.serial)
+	var is_elite: bool = bool(enemy.elite)
+	var c_drop: String = str(enemy.get("carrier_drop", ""))
+	var c_bonus: String = str(enemy.get("carrier_bonus", "medal"))
+	enemies.remove(index)
+	if is_carrier:
+		drop_from(weapon, drop_pos + Vector2(-22.0, 0.0), -1.0)
+		drop_from(c_drop if c_drop != weapon else c_bonus, drop_pos + Vector2(22.0, 0.0), 1.0)
+		drop_from("medal", drop_pos + Vector2(0.0, -10.0), 0.0)
+	elif is_elite:
+		drop_from(elite_drop(e_type, e_serial), drop_pos + Vector2(-14.0, 0.0), -1.0)
+		drop_from("medal", drop_pos + Vector2(16.0, -6.0), 1.0)
+	elif e_type == 3:
+		drop_from("medal", drop_pos, 0.0)
 	if had_energy < 100 and energy >= 100:
 		sounds.append("ready")
 		tell("丰收脉冲就绪")
 	elif combo in Tuning.COMBO_TIERS:
 		sounds.append("combo")
-	enemies.remove(index)
 
 static func tier_of(type: int) -> int:
 	if type >= Routes.ELITE_FROM:
@@ -1151,22 +1750,21 @@ static func tier_of(type: int) -> int:
 		return 1
 	return 0
 
-func elite_drop(type: int) -> String:
-	if power < 6:
-		return "power"
-	var missing := ""
-	for index in range(WEAPONS.size()):
-		if WEAPONS[index] not in weapons:
-			missing = WEAPONS[index]
-			break
-	if not missing.is_empty():
-		return missing
-	return "super" if type % 2 == 0 else "power"
+func elite_drop(type: int, serial: int) -> String:
+	var roll := posmod(type * 3 + serial + int(config.number), 10)
+	if roll < 6:
+		return weapon
+	if roll < 8:
+		return PRIMARY_WEAPONS[posmod(PRIMARY_WEAPONS.find(weapon) + 1 + (serial % 5), PRIMARY_WEAPONS.size())]
+	return "wing" if wing_count < 2 else ("shield" if shield < Tuning.SHIELD_MAX else "super")
 
-func drop_from(kind: String, at: Vector2) -> void:
-	if drops.size() >= 6:
+func drop_from(kind: String, at: Vector2, drift_sign: float = 0.0) -> void:
+	if kind.is_empty():
 		return
-	drops.append({"p": at, "age": .0, "kind": kind, "born": clock})
+	var dir := drift_sign if drift_sign != 0.0 else (1.0 if drops.size() % 2 == 0 else -1.0)
+	var vx := 0.0 if kind == "medal" else dir * (Tuning.DROP_DRIFT * 0.85)
+	var vy := Tuning.MEDAL_FALL if kind == "medal" else Tuning.DROP_FALL
+	spawn_drop(kind, at, Vector2(vx, vy))
 
 func hit_boss(damage: float, source: String = "other") -> void:
 	if phase != "boss" or not boss_vulnerable:
@@ -1216,6 +1814,9 @@ func begin_phase(next: int) -> void:
 	shake = maxf(shake, 2.6)
 	announce("装甲破裂 · 阶段 %d" % boss_phase, 1.3)
 	sounds.append("phase")
+	# 经典雷电破甲爆出黄金勋章奖励。
+	drop_from("medal", boss_position + Vector2(-24.0, 22.0), -1.0)
+	drop_from("medal", boss_position + Vector2(24.0, 22.0), 1.0)
 
 func step_boss_death(dt: float) -> void:
 	var beat := int(phase_time * 7.0)
@@ -1232,19 +1833,30 @@ func step_boss_death(dt: float) -> void:
 		shake = maxf(shake, 5.4)
 		sounds.append("final")
 	if phase_time >= Tuning.BOSS_DEATH:
-		change_phase("won")
-		sounds.append("win")
+		begin_exit_fly()
 
 func damage_player(cause: String = "shot") -> void:
-	if invincible > 0 or phase not in ["waves", "entry", "boss"]:
+	if invincible > 0 or phase not in ["waves", "finale", "entry", "boss"]:
 		return
 	collision_serial += 1
-	if cards != null and cards.absorb(self): return
+	if shield > 0:
+		shield -= 1
+		invincible = Tuning.SHIELD_INVULN
+		hurt_flash = .25
+		shake = maxf(shake, 2.0)
+		effect("shock", player, .36, Tuning.SHIELD_SHOCK_RADIUS, Color("9ef5df"))
+		sounds.append("shield_break")
+		clear_burst = Tuning.SHIELD_SHOCK_RADIUS
+		tell("能量护盾抵挡冲击")
+		return
+	if cards != null and cards.absorb(self):
+		return
 	hits.append("%s@%.1f" % [cause, clock])
 	hull -= 1
 	invincible = Tuning.INVULN + (.25 if cards != null and "buffer" in cards.picks else 0.0)
 	combo = 0
 	chain_left = 0
+	medal_chain = 0
 	hurt_flash = .45
 	shake = maxf(shake, 3.2)
 	effect("hurt", player, .5, 92, Color("ffb27a"))

@@ -452,6 +452,15 @@ func play_cabinet_round(activity_id: int, revision: int) -> bool:
 		active.fruit_result.balance = int(profile.coins)
 		rules.Fruit.record(book, active.fruit_result)
 		m.state.camp.fruit_v4 = book
+	else:
+		var slot_stats: Dictionary = m.state.camp.get("slot_stats", {"spins": 0, "wins": 0, "best_lines": 0}).duplicate()
+		var hit_lines := rules.winning_lines(active.grid).size()
+		slot_stats.spins = mini(1_000_000_000, int(slot_stats.get("spins", 0)) + 1)
+		if hit_lines > 0:
+			slot_stats.wins = mini(1_000_000_000, int(slot_stats.get("wins", 0)) + 1)
+		slot_stats.best_lines = maxi(int(slot_stats.get("best_lines", 0)), hit_lines)
+		m.state.camp.slot_stats = slot_stats
+	m.update_achievements()
 	# The debit, result and credit are one save. There is no persisted
 	# debit-only state for exit or process recovery to settle a second time.
 	return m.commit_economy(before)
@@ -477,8 +486,21 @@ func bubble_stage_record() -> Dictionary:
 	if not entry is Dictionary:
 		return {"reached": 0, "cleared": 0}
 	return {"reached": int(entry.get("reached", 0)), "cleared": int(entry.get("cleared", 0))}
+func bubble_checkpoint() -> int:
+	var record := bubble_stage_record()
+	var reached := int(record.reached)
+	var cleared := int(record.cleared)
+	if reached <= 0 and cleared <= 0:
+		return 1
+	return clampi(maxi(reached, cleared + 1), 1, Arcade.Deluxe.Bubble.MAX_STAGE)
 func breakout_checkpoint() -> int:
 	return m.state.camp.get("breakout_checkpoint", 1)
+func checkpoint_for(kind: String) -> int:
+	if kind == "play_ball":
+		return breakout_checkpoint()
+	if kind == "play_bubble":
+		return bubble_checkpoint()
+	return 1
 func breakout_best() -> Dictionary:
 	var entry: Variant = m.state.camp.get("breakout_best", {})
 	if not entry is Dictionary:

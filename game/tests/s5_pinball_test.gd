@@ -110,10 +110,16 @@ func test_missions() -> void:
 	pool[1].y = 352.0
 	pool[2].y = 352.0
 	Rules.tick(a, Pinball.STEP)
-	check(not a.pinball.multiball and a.lives == 3, "draining the two added balls ends multiball without consuming a life")
+	check(not a.pinball.multiball and a.lives == 3 and a.pinball.crops == 0, "draining the two added balls ends multiball without consuming a life and resets crops")
+	# Seed lamps cycle again during later missions instead of staying dead.
+	var score_before_lamps: int = a.score
+	for p in Layout.SEEDS:
+		put(a, p, Vector2.DOWN * 70)
+		Rules.tick(a, Pinball.STEP)
+	check(a.pinball.seeds == 0 and a.score > score_before_lamps + 40, "lighting all four seed lamps outside Mission 0 grants full-bank bonus and resets")
 	put(a, Layout.WIND + Vector2(0, 13), Vector2.UP * 550)
 	run_for(a, 1.15)
-	check(a.pinball.mission == 5, "windmill counts two physical revolutions")
+	check(a.pinball.mission == 5 and a.multiplier == 5, "windmill counts two physical revolutions and multiplier climbs to 5x")
 	for i in range(2):
 		put(a, Layout.BRIDGE_MOUTH + Vector2(0, 2), Vector2.UP * 340)
 		run_for(a, .1)

@@ -1,6 +1,7 @@
 extends RefCounted
 
-# 萝卜空战 V2 表现层：全部使用程序化几何与既有 24 张贴图，不新增美术资源。
+# 萝卜空战 V4 表现层：全部使用程序化几何与既有 24 张贴图，不新增美术资源。
+# 新增六系主武器弹道/光束、雷电非吸附胶囊、黄金勋章、运输艇、升空加速与入场过场渲染。
 
 const Battle = preload("res://scripts/garden_guard/sky_battle.gd")
 const Routes = preload("res://scripts/garden_guard/sky_routes.gd")
@@ -32,11 +33,23 @@ const PATHS := {
 	"terrain_4": "res://assets/garden_guard_s5_sky/terrain_4.png"
 }
 const FIELD := Battle.FIELD
-# 敌方弹幕：暖色，带暗边；玩家火力：冷色与金色。
 const BULLETS := [Color("ff8a3c"), Color("ff6fa8"), Color("ffc061"), Color("c08bff")]
-const ITEMS := {"power": ["强化", Color("ffdb72")], "missile": ["导弹", Color("ffb892")],
-	"laser": ["激光", Color("9af7ed")], "chain": ["闪电", Color("d0b6ff")],
-	"wing": ["僚机", Color("abedaa")], "super": ["脉冲", Color("ffd998")]}
+# [标签, 主题色, 是否主武器胶囊]
+const ITEMS := {
+	"spread": ["散射", Color("ff7a66"), true],
+	"laser": ["激光", Color("7ef6ff"), true],
+	"plasma": ["电浆", Color("d29cff"), true],
+	"missile": ["飞弹", Color("ffb46e"), true],
+	"blade": ["回刃", Color("8cf2a8"), true],
+	"prism": ["棱镜", Color("c8ecff"), true],
+	"wing": ["僚机", Color("abedaa"), false],
+	"shield": ["护盾", Color("8fe3d0"), false],
+	"repair": ["修复", Color("ff9fb2"), false],
+	"super": ["脉冲", Color("ffe07d"), false],
+	"medal": ["勋章", Color("ffe866"), false],
+	"power": ["强化", Color("ffdb72"), false],
+	"chain": ["电浆", Color("d29cff"), true],
+}
 static var textures := {}
 static var pellets: Array[ImageTexture] = []
 static var radial: Array[ImageTexture] = []
@@ -96,6 +109,10 @@ static func texture(id: String) -> Texture2D:
 		textures[id] = load(PATHS[id])
 	return textures[id]
 
+static func weapon_color(id: String) -> Color:
+	var row: Array = ITEMS.get(id, ITEMS.spread)
+	return row[1]
+
 func glow(at: Vector2, extent: float, tint: Color, soft: bool = false) -> void:
 	panel.draw_texture_rect(radial[1 if soft else 0],
 		Rect2(at - Vector2(extent, extent), Vector2(extent, extent) * 2.0), false, tint)
@@ -109,7 +126,6 @@ func scene(theme: int, time: float) -> void:
 	patch(backdrop, Rect2(FIELD.position.x, top - FIELD.size.y, FIELD.size.x, FIELD.size.y), offset < FIELD.size.y)
 	patch(backdrop, Rect2(FIELD.position.x, top, FIELD.size.x, FIELD.size.y), offset >= FIELD.size.y)
 	panel.draw_rect(FIELD, Color(.09, .12, .15, .30 if theme != 3 else .18))
-	# 中层云：低透明度漂移，速度低于地面图。
 	for index in range(7):
 		var x := 16.0 + fposmod(float(index) * 61.7 + time * (13.0 + float(index % 3) * 5.0), 372.0)
 		var y := 84.0 + fposmod(float(index) * 79.3 + time * (26.0 if index % 2 == 0 else 38.0), FIELD.size.y - 20)
@@ -122,7 +138,6 @@ func scene(theme: int, time: float) -> void:
 			panel.draw_texture_rect_region(cloud, clipped,
 				Rect2((clipped.position - bounds.position) * scale_to_image, clipped.size * scale_to_image),
 				Color(.88, .95, 1.0, .16 if theme == 3 else .10))
-	# 前景速度线：最快的层。
 	for index in range(26):
 		var speed := 120.0 + float(index % 9) * 22.0
 		var p := Vector2(18.0 + fposmod(float(index) * 163.27 + time * 9.0, 363.0),
@@ -160,43 +175,20 @@ func combat(run: RefCounted) -> void:
 	detail = 1.0 if run.effects.live.size() < 64 else .55
 	load = run.hostile.live.size() + run.friendly.live.size()
 	for item in run.drops:
-		var style: Array = ITEMS[item.kind]
-		var p: Vector2 = item.p
-		glow(p, 30, Color(style[1], .22))
-		panel.draw_circle(p, 13, Color(.08, .14, .15, .9), true, -1, true)
-		panel.draw_arc(p, 13, 0, TAU, 22, style[1], 2, true)
-		panel.draw_arc(p, 19, run.clock * 2, run.clock * 2 + 2.8, 14, Color(style[1], .5), 1, true)
-		title(str(style[0]), p + Vector2(0, 29), 11, style[1], true)
-		panel.draw_circle(p, 4, style[1], true, -1, true)
+		draw_drop(run, item)
 	for enemy in run.enemies.live:
 		draw_enemy(run, enemy)
 	if run.cards != null and run.cards.event_state == "active":
-		var previous := Vector2.INF
-		for enemy in run.enemies.live:
-			if not run.cards.marked(enemy): continue
-			var center: Vector2 = enemy.p
-			if not FIELD.has_point(center): continue
-			var anchor := center + Vector2(0, -enemy.radius - 7)
-			if anchor.y < FIELD.position.y + 7:
-				anchor = center + Vector2(0, enemy.radius + 5)
-			if previous.is_finite() and previous.distance_to(anchor) < 145:
-				panel.draw_dashed_line(previous, anchor, Color("ffdf9190"), 1.3, 5)
-			previous = anchor
-			if run.cards.event_kind == "elite":
-				var diamond := PackedVector2Array([anchor+Vector2(0,-7),anchor+Vector2(7,0),anchor+Vector2(0,7),
-					anchor+Vector2(-7,0),anchor+Vector2(0,-7)])
-				panel.draw_polyline(diamond, Color("351b31"), 5, true)
-				panel.draw_polyline(diamond, Color("ffc49c"), 2.4, true)
-			elif run.cards.event_kind == "squad":
-				var mark := PackedVector2Array([anchor + Vector2(-6,-3), anchor + Vector2(0,1), anchor + Vector2(6,-3)])
-				panel.draw_polyline(mark, Color("482530"), 4.2, true)
-				panel.draw_polyline(mark, Color("ffec95"), 2.3, true)
+		draw_card_marks(run)
 	draw_boss(run)
+	draw_player_lasers(run)
+	draw_plasma_arcs(run)
 	for bullet in run.friendly.live:
 		draw_friendly(bullet, run)
 	draw_pulse(run)
 	for fx in run.effects.live:
-		if fx.kind != "contact": draw_effect(fx)
+		if fx.kind != "contact":
+			draw_effect(fx)
 	for laser in run.lasers:
 		draw_laser(laser, run)
 	draw_telegraph(run)
@@ -204,28 +196,177 @@ func combat(run: RefCounted) -> void:
 		draw_hostile(bullet)
 	draw_player(run)
 	for fx in run.effects.live:
-		if fx.kind == "contact": draw_effect(fx)
+		if fx.kind == "contact":
+			draw_effect(fx)
 	draw_combo(run)
+
+func draw_drop(run: RefCounted, item: Dictionary) -> void:
+	var p: Vector2 = item.p
+	if not FIELD.grow(4).has_point(p):
+		return
+	var kind := str(item.kind)
+	if kind == "medal":
+		var spin := maxf(.22, absf(cos(run.clock * 5.8 + float(item.born))))
+		glow(p, 20, Color("ffe866", .24))
+		panel.draw_set_transform(p, 0.0, Vector2(spin, 1.0))
+		panel.draw_circle(Vector2.ZERO, 9.5, Color("6c4314"), true, -1, true)
+		panel.draw_circle(Vector2.ZERO, 8.0, Color("f6c33c"), true, -1, true)
+		panel.draw_arc(Vector2.ZERO, 8.0, 0, TAU, 18, Color("fff7c2"), 1.6, true)
+		panel.draw_circle(Vector2.ZERO, 3.2, Color("fff8cf"), true, -1, true)
+		panel.draw_set_transform(Vector2.ZERO)
+		return
+	var style: Array = ITEMS.get(kind, ITEMS.spread)
+	var color: Color = style[1]
+	var is_primary: bool = bool(style[2])
+	var leaving: bool = int(item.get("bounces", 0)) >= 1 and p.y > FIELD.end.y - 105.0
+	var blink := .55 + .45 * sin(run.clock * 16.0) if leaving and not reduced else 1.0
+	var tint := Color(color.r, color.g, color.b, color.a * blink)
+	glow(p, 26, Color(color, .20 * blink))
+	if is_primary:
+		# 六边形主武器胶囊：高亮辨识，与圆形辅助道具一眼区分。
+		var hex := PackedVector2Array()
+		for i in range(6):
+			var a := float(i) * TAU / 6.0 - PI * .5
+			hex.append(p + Vector2.from_angle(a) * 14.0)
+		panel.draw_colored_polygon(hex, Color(.09, .12, .16, .92 * blink))
+		hex.append(hex[0])
+		panel.draw_polyline(hex, tint, 2.2, true)
+		var is_same: bool = kind == run.weapon
+		if is_same:
+			panel.draw_arc(p, 18.0, run.clock * 3.0, run.clock * 3.0 + 4.0, 18, Color("fff7cc", .72 * blink), 1.6, true)
+		draw_weapon_glyph(kind, p, tint)
+	else:
+		panel.draw_circle(p, 12.5, Color(.08, .14, .15, .90 * blink), true, -1, true)
+		panel.draw_arc(p, 12.5, 0, TAU, 22, tint, 2.0, true)
+		panel.draw_arc(p, 17.5, run.clock * 2.2, run.clock * 2.2 + 2.8, 14, Color(color, .48 * blink), 1.1, true)
+		panel.draw_circle(p, 4.0, tint, true, -1, true)
+	title(str(style[0]), p + Vector2(0, 27), 11, tint, true)
+
+func draw_weapon_glyph(kind: String, p: Vector2, color: Color) -> void:
+	match kind:
+		"spread":
+			for a in [-.55, 0.0, .55]:
+				var dir := Vector2.UP.rotated(a)
+				panel.draw_line(p + dir * 2.0, p + dir * 8.0, color, 2.0, true)
+		"laser":
+			panel.draw_line(p + Vector2(0, -8), p + Vector2(0, 8), Color.WHITE, 2.2, true)
+			panel.draw_line(p + Vector2(-4, -6), p + Vector2(-4, 6), color, 1.4, true)
+			panel.draw_line(p + Vector2(4, -6), p + Vector2(4, 6), color, 1.4, true)
+		"plasma":
+			panel.draw_polyline(PackedVector2Array([p + Vector2(-3, 7), p + Vector2(2, 1),
+				p + Vector2(-2, -2), p + Vector2(3, -8)]), color, 2.0, true)
+		"missile":
+			var tip := p + Vector2(0, -7)
+			panel.draw_polyline(PackedVector2Array([p + Vector2(-4, 5), tip, p + Vector2(4, 5)]), color, 2.0, true)
+			panel.draw_line(p + Vector2(0, -5), p + Vector2(0, 7), Color.WHITE, 1.5, true)
+		"blade":
+			panel.draw_arc(p, 6.2, -2.3, .8, 12, color, 2.4, true)
+		"prism":
+			var dia := PackedVector2Array([p + Vector2(0, -7), p + Vector2(6, 0),
+				p + Vector2(0, 7), p + Vector2(-6, 0), p + Vector2(0, -7)])
+			panel.draw_polyline(dia, color, 1.8, true)
+
+func draw_player_lasers(run: RefCounted) -> void:
+	if not run.beam_on or run.laser_rails.is_empty():
+		return
+	var shimmer := .88 + .12 * sin(run.clock * 48.0) if not reduced else 1.0
+	var boost := 1.18 if run.overdrive > 0.0 else 1.0
+	var bottom: float = run.player.y - 16.0
+	for rail in run.laser_rails:
+		var rx: float = float(rail.x)
+		var w: float = float(rail.width) * boost
+		var top: float = FIELD.position.y + 2.0
+		if bottom <= top:
+			continue
+		var rect := Rect2(rx - w * .5, top, w, bottom - top)
+		panel.draw_rect(rect, Color("43d8ff", .24 * shimmer))
+		panel.draw_rect(Rect2(rx - w * .30, top, w * .60, bottom - top), Color("8ff9ff", .66 * shimmer))
+		panel.draw_line(Vector2(rx, top), Vector2(rx, bottom), Color("ffffff", .94), maxf(2.0, w * .18), true)
+		glow(Vector2(rx, bottom), w * .9, Color("9efcff", .52 * shimmer))
+		if not reduced and bool(rail.core):
+			for i in range(4):
+				var y := bottom - fposmod(run.clock * 380.0 + float(i) * 110.0, maxf(20.0, bottom - top))
+				panel.draw_line(Vector2(rx - w * .45, y), Vector2(rx + w * .45, y), Color("e4ffff", .55), 1.6, true)
+
+func draw_plasma_arcs(run: RefCounted) -> void:
+	if run.plasma_arcs.is_empty():
+		return
+	for arc in run.plasma_arcs:
+		var from: Vector2 = arc.from
+		var to: Vector2 = arc.to
+		var t := clampf(float(arc.age) / maxf(.01, float(arc.time)), 0.0, 1.0)
+		var alpha := (1.0 - t) * (.75 if reduced else 1.0)
+		var w: float = float(arc.width)
+		var axis := to - from
+		var dist := axis.length()
+		if dist < 4.0:
+			continue
+		var normal := axis.normalized().orthogonal()
+		var pts := PackedVector2Array([from])
+		var segs := 8
+		for i in range(1, segs):
+			var u := float(i) / float(segs)
+			var bend := sin(u * PI) * 14.0 * sin(run.clock * 26.0 + u * 9.0 + from.x * .1)
+			pts.append(from.lerp(to, u) + normal * bend)
+		pts.append(to)
+		panel.draw_polyline(pts, Color("a964ff", .46 * alpha), w * 2.1, true)
+		panel.draw_polyline(pts, Color("e3b8ff", .88 * alpha), w, true)
+		panel.draw_polyline(pts, Color("ffffff", .94 * alpha), maxf(1.2, w * .38), true)
+		glow(to, 12.0 * (1.0 - t * .5), Color("d59cff", .45 * alpha), true)
+
+func draw_card_marks(run: RefCounted) -> void:
+	var previous := Vector2.INF
+	for enemy in run.enemies.live:
+		if not run.cards.marked(enemy):
+			continue
+		var center: Vector2 = enemy.p
+		if not FIELD.has_point(center):
+			continue
+		var anchor := center + Vector2(0, -enemy.radius - 7)
+		if anchor.y < FIELD.position.y + 7:
+			anchor = center + Vector2(0, enemy.radius + 5)
+		if previous.is_finite() and previous.distance_to(anchor) < 145:
+			panel.draw_dashed_line(previous, anchor, Color("ffdf9190"), 1.3, 5)
+		previous = anchor
+		if run.cards.event_kind == "elite":
+			var diamond := PackedVector2Array([anchor + Vector2(0, -7), anchor + Vector2(7, 0),
+				anchor + Vector2(0, 7), anchor + Vector2(-7, 0), anchor + Vector2(0, -7)])
+			panel.draw_polyline(diamond, Color("351b31"), 5, true)
+			panel.draw_polyline(diamond, Color("ffc49c"), 2.4, true)
+		elif run.cards.event_kind == "squad":
+			var mark := PackedVector2Array([anchor + Vector2(-6, -3), anchor + Vector2(0, 1), anchor + Vector2(6, -3)])
+			panel.draw_polyline(mark, Color("482530"), 4.2, true)
+			panel.draw_polyline(mark, Color("ffec95"), 2.3, true)
 
 func draw_enemy(run: RefCounted, enemy: Dictionary) -> void:
 	var p: Vector2 = enemy.p
 	var radius: float = enemy.radius
 	var elite: bool = enemy.elite
+	var is_carrier: bool = bool(enemy.get("carrier", false))
+	var is_ace: bool = bool(enemy.get("finale_ace", false))
 	var fade := 1.0
 	if not enemy.armed:
 		fade = clampf((p.y - FIELD.position.y + radius) / (radius * 1.6), .25, 1.0)
 	var flame := Vector2(0, -radius - 4.0 - sin(run.clock * 42 + enemy.seed) * 3.0)
 	panel.draw_line(p + Vector2(0, -radius * .5), p + flame, Color(.74, .92, 1.0, .30 * fade), 5, false)
-	if elite:
+	if is_carrier:
+		panel.draw_arc(p, radius + 7, 0, TAU, 28, Color("ffe278", .72), 2.2, true)
+		glow(p, radius * 2.2, Color("ffdd72", .16), true)
+	elif is_ace:
+		panel.draw_arc(p, radius + 8, 0, TAU, 28, Color("ff7a59", .58 * fade), 2.4, true)
+		glow(p, radius * 2.5, Color("ff7849", .14 * fade), true)
+	elif elite:
 		panel.draw_arc(p, radius + 6, 0, TAU, 26, Color(1, .58, .18, .22 * fade), 2, true)
 		glow(p, radius * 2.2, Color(1, .55, .2, .10 * fade), true)
-	var tint := Color(1.7, 1.55, 1.36) if enemy.flash > 0 else Color(1, 1, 1, fade)
+	var tint := Color(1.7, 1.55, 1.36) if enemy.flash > 0 else (Color("ffe8a6") if is_carrier else Color(1, 1, 1, fade))
 	ship("ship_%02d" % (int(enemy.type) + 1), p, Vector2.ONE * (radius * 2.6), PI + enemy.turn, tint)
-	if elite and enemy.hp < enemy.max_hp:
+	if is_carrier:
+		title("补给艇", p + Vector2(0, -radius - 11), 10, Color("ffe98a"), true)
+	if (elite or is_carrier or is_ace) and enemy.hp < enemy.max_hp:
 		var box := Rect2(p.x - 19, p.y - radius - 10, 38, 3)
 		panel.draw_rect(box, Color("281918"))
-		box.size.x *= float(enemy.hp) / float(enemy.max_hp)
-		panel.draw_rect(box, Color("f4ac62"))
+		box.size.x *= clampf(float(enemy.hp) / maxf(1.0, float(enemy.max_hp)), 0.0, 1.0)
+		panel.draw_rect(box, Color("ff8360") if is_ace else (Color("ffe078") if is_carrier else Color("f4ac62")))
 
 func draw_boss(run: RefCounted) -> void:
 	if not run.phase in ["entry", "boss", "death"]:
@@ -244,7 +385,6 @@ func draw_boss(run: RefCounted) -> void:
 	ship("boss_%d" % boss, p, extent, sin(run.clock * 1.6) * .03,
 		Color(1 + charge, 1 - charge * .55, 1 - charge, fade))
 	if run.boss_vulnerable or run.boss_lock > 0:
-		# 核心：随阶段变色，阶段切换时向外溢出。
 		var core: Color = [Color("9ff2c0"), Color("ffd274"), Color("ff8a5f")][run.boss_phase - 1]
 		var pulse := 1.0 + .12 * sin(run.clock * 6.0)
 		glow(p + Vector2(0, 6), 20 * pulse, Color(core, .55))
@@ -260,34 +400,49 @@ func draw_boss(run: RefCounted) -> void:
 
 func draw_friendly(bullet: Dictionary, run: RefCounted) -> void:
 	var p: Vector2 = bullet.p
-	if not FIELD.grow(6).has_point(p):
+	if not FIELD.grow(-2).has_point(p):
 		return
-	var direction: Vector2 = bullet.v.normalized()
+	var direction: Vector2 = bullet.v.normalized() if bullet.v.length_squared() > .001 else Vector2.UP
 	match int(bullet.type):
+		Battle.SHOT_BLADE:
+			var spin: float = float(bullet.get("spin", run.clock * 16.0))
+			var ink := Color("7ef2a6") if not bullet.returning else Color("b8ffcf")
+			glow(p, 11.0, Color(ink, .28), true)
+			panel.draw_arc(p, 9.0, spin, spin + PI * 1.35, 14, Color("204731"), 5.0, true)
+			panel.draw_arc(p, 9.0, spin, spin + PI * 1.35, 14, ink, 2.8, true)
+			panel.draw_arc(p, 7.6, spin + .2, spin + PI * 1.15, 12, Color("f6fff4"), 1.2, true)
+		Battle.SHOT_PRISM:
+			var n := direction.orthogonal()
+			var ink := Color("7ef8f4") if bullet.bounced else Color("cfeaff")
+			var prism := PackedVector2Array([p + direction * 10, p + n * 4.5, p - direction * 6, p - n * 4.5, p + direction * 10])
+			panel.draw_line(p - direction * 15, p - direction * 3, Color(ink, .55), 2.8, true)
+			panel.draw_colored_polygon(prism, Color(ink, .92))
+			panel.draw_polyline(prism, Color("3c5a74"), 1.3, true)
+			panel.draw_line(p - direction * 2, p + direction * 8, Color("ffffff"), 1.5, true)
+		Battle.SHOT_LANCE:
+			panel.draw_line(p + direction * 18, p - direction * 12, Color("56d8ff", .45), 6.0, true)
+			panel.draw_line(p + direction * 18, p - direction * 10, Color("c8f6ff", .95), 3.0, true)
+			panel.draw_line(p + direction * 16, p - direction * 4, Color("ffffff"), 1.4, true)
 		Battle.Cards.SHOT_LEAF:
 			var n := direction.orthogonal()
 			var ink := Color("b0e7d2") if bullet.returning else Color("d4ed9e")
-			var leaf := PackedVector2Array([p+direction*12,p+direction*3+n*5,p-direction*8,p-direction*3-n*5,p+direction*12])
+			var leaf := PackedVector2Array([p + direction * 12, p + direction * 3 + n * 5, p - direction * 8, p - direction * 3 - n * 5, p + direction * 12])
 			panel.draw_colored_polygon(leaf, ink)
 			panel.draw_polyline(leaf, Color("304638"), 1.4, true)
-			panel.draw_line(p-direction*5, p+direction*9, Color("fff7d5"), 1.1, true)
-			panel.draw_arc(p-direction*9, 7, direction.angle()+1.6, direction.angle()+4.67, 9, Color(ink,.61), 1.6,true)
+			panel.draw_line(p - direction * 5, p + direction * 9, Color("fff7d5"), 1.1, true)
 		Battle.Cards.SHOT_POD:
 			var n := direction.orthogonal()
-			var pod := PackedVector2Array([p+direction*10,p+n*5,p-direction*6,p-n*5,p+direction*10])
+			var pod := PackedVector2Array([p + direction * 10, p + n * 5, p - direction * 6, p - n * 5, p + direction * 10])
 			panel.draw_colored_polygon(pod, Color("ffce88"))
 			panel.draw_polyline(pod, Color("613f41"), 2.2, true)
-			panel.draw_line(p-direction*3,p+direction*6,Color("fff4c9"),2.0,true)
-			panel.draw_line(p-n*3-direction*5,p+n*3-direction*5,Color("9bc8ab"),2.6,true)
-			panel.draw_line(p-direction*7,p-direction*13,Color("ffd48f77"),1.7,true)
+			panel.draw_line(p - direction * 3, p + direction * 6, Color("fff4c9"), 2.0, true)
 		Battle.Cards.SHOT_BANK:
 			var n := direction.orthogonal()
 			var ink := Color("b4f2ee") if bullet.bounced else Color("dfd9ff")
-			var prism := PackedVector2Array([p+direction*9,p+n*4,p-direction*6,p-n*4,p+direction*9])
-			panel.draw_line(p-direction*15,p-direction*3,Color(ink, .57),2.6,true)
+			var prism := PackedVector2Array([p + direction * 9, p + n * 4, p - direction * 6, p - n * 4, p + direction * 9])
+			panel.draw_line(p - direction * 15, p - direction * 3, Color(ink, .57), 2.6, true)
 			panel.draw_colored_polygon(prism, Color(ink, .89))
 			panel.draw_polyline(prism, Color("50394a"), 1.3, true)
-			panel.draw_line(p,p+direction*7,Color("fff7e4"),1.5,true)
 		3:
 			var n := direction.orthogonal()
 			var tip := p + direction * 10
@@ -301,17 +456,15 @@ func draw_friendly(bullet: Dictionary, run: RefCounted) -> void:
 				var points := PackedVector2Array()
 				points.append(p)
 				for point in hist.slice(0, 2):
-					points.append(point)
-				panel.draw_polyline(points, Color(.07, .10, .12, .30), 4.4, true)
-				panel.draw_polyline(points, Color(1, .66, .30, .48), 2.2, true)
-				panel.draw_polyline(points, Color(1, .93, .72, .80), 1.0, true)
+					if FIELD.has_point(point):
+						points.append(point)
+				if points.size() > 1:
+					panel.draw_polyline(points, Color(.07, .10, .12, .30), 4.4, true)
+					panel.draw_polyline(points, Color(1, .66, .30, .48), 2.2, true)
+					panel.draw_polyline(points, Color(1, .93, .72, .80), 1.0, true)
 			glow(p, 8.0, Color(1, .72, .38, .45), true)
 			panel.draw_line(p - direction * 7.0, p + direction * 5.0, Color(.14, .10, .09, .55), 4.6, true)
 			panel.draw_line(p - direction * 6.0, p + direction * 4.0, accent, 2.6, true)
-			if bullet.source == "rocket":
-				var n := direction.orthogonal()
-				panel.draw_line(p - direction * 4 + n * 4, p + direction * 2, accent, 1.75, true)
-				panel.draw_line(p - direction * 4 - n * 4, p + direction * 2, accent, 1.75, true)
 			panel.draw_line(p - direction * 3.0, p + direction * 2.0, Color("fffdf2"), 1.2, true)
 			panel.draw_circle(p - direction * 8.0, 1.6, Color(1, .82, .5, .9), true, -1, true)
 		2:
@@ -320,21 +473,19 @@ func draw_friendly(bullet: Dictionary, run: RefCounted) -> void:
 			panel.draw_line(p + direction * dart, p - direction * 4.0, Color(.62, 1, .96, .92), 2.6, true)
 			panel.draw_line(p + direction * (dart * .6), p - direction * 2.0, Color(1, 1, 1, .9), 1.2, true)
 		_:
-			var tier: int = clampi(run.power, 1, 6)
-			var length := 11.0 + float(tier) * 2.6
-			var width := 2.6 + float(tier) * .42
-			var hot := Color("9bfbd0") if tier < 4 else Color("b4f6ff")
-			panel.draw_line(p + direction * length, p - direction * 6.0, Color(.03, .09, .10, .42), width * 2.2, false)
+			var tier: int = clampi(run.power, 1, 5)
+			var length := 10.0 + float(tier) * 2.2
+			var width := 2.6 + float(tier) * .36
+			var hot := Color("ff8b6b") if run.overdrive <= 0.0 else Color("ffe078")
+			panel.draw_line(p + direction * length, p - direction * 5.0, Color(.18, .05, .06, .52), width * 2.1, false)
 			if load < 240:
-				glow(p, 7.0 + float(tier) * 1.2, Color(hot, .30), true)
+				glow(p, 6.5 + float(tier) * 1.1, Color(hot, .30), true)
 			panel.draw_line(p + direction * length, p - direction * 4.0, Color(hot, .95), width, false)
-			panel.draw_line(p + direction * (length * .82), p, Color(1, 1, 1, .96), width * .42, false)
-			if load < 240:
-				panel.draw_circle(p + direction * length * .55, 2.0 + float(tier) * .14, Color(1, 1, 1, .9), true, -1, true)
+			panel.draw_line(p + direction * (length * .82), p, Color("fffbe0", .96), width * .45, false)
 
 func draw_hostile(bullet: Dictionary) -> void:
 	var p: Vector2 = bullet.p
-	if not FIELD.grow(6).has_point(p):
+	if not FIELD.grow(4).has_point(p):
 		return
 	var tint: Color = BULLETS[clampi(int(bullet.type), 0, 3)]
 	var radius := 4.4 if bullet.type < 2 else 5.8
@@ -345,7 +496,7 @@ func draw_hostile(bullet: Dictionary) -> void:
 		panel.draw_dashed_line(p, aim_at, Color("ffd8b7d9"), 1.5, 8)
 		panel.draw_arc(aim_at, 10, 0, TAU, 18, Color("491c2c"), 4, true)
 		panel.draw_arc(aim_at, 10, 0, TAU, 18, Color("ffdab5"), 1.8, true)
-		for offset in [Vector2(13,0),Vector2(-13,0),Vector2(0,13),Vector2(0,-13)]:
+		for offset in [Vector2(13, 0), Vector2(-13, 0), Vector2(0, 13), Vector2(0, -13)]:
 			panel.draw_line(aim_at + offset, aim_at + offset * .62, Color("ffdab5"), 2, true)
 	if load < 240:
 		var tail := direction * radius * 2.4
@@ -381,50 +532,65 @@ func draw_laser(laser: Dictionary, run: RefCounted) -> void:
 
 func draw_player(run: RefCounted) -> void:
 	var p: Vector2 = run.player
-	if run.phase in ["lost", "crash"]:
+	if run.phase in ["lost", "crash", "won"]:
 		return
-	# 地面阴影：与机体分离，体现高度。
-	var shadow := p + Vector2(9.0 + run.bank * 24.0, 27)
-	panel.draw_set_transform(shadow, 0.0, Vector2(1.15, .46))
-	panel.draw_texture_rect(radial[0], Rect2(-19, -19, 38, 38), false, Color(.05, .06, .08, .30))
-	panel.draw_set_transform(Vector2.ZERO)
+	var transit: bool = run.phase in ["enter_fly", "exit_fly"]
+	if not FIELD.grow(56).has_point(p):
+		return
+	# 地面阴影（在战区内部显示）。
+	if FIELD.has_point(p):
+		var shadow := p + Vector2(9.0 + run.bank * 24.0, 27)
+		panel.draw_set_transform(shadow, 0.0, Vector2(1.15, .46))
+		panel.draw_texture_rect(radial[0], Rect2(-19, -19, 38, 38), false, Color(.05, .06, .08, .30))
+		panel.draw_set_transform(Vector2.ZERO)
+	# 喷口火焰（通关加速升空时拉长高亮喷焰）。
+	var boost_extra := 32.0 if run.phase == "exit_fly" else (14.0 if run.phase == "enter_fly" else 0.0)
 	for side in [-1, 1]:
 		var offset := p + Vector2(float(side) * 7.0, 13)
 		var extra := sin(run.clock * 82 + float(side) * 2.1) * 4.0 if not reduced else 0.0
-		var length := 12.0 + float(run.power) * 2.0 + extra
-		glow(offset + Vector2(0, length * .35), 13, Color(.56, 1, .74, .22), true)
-		var outer := PackedVector2Array([offset + Vector2(-4.0, 0), offset + Vector2(4.0, 0),
+		var length := 12.0 + float(run.power) * 2.2 + extra + boost_extra
+		var flame_tint := Color(.54, .94, 1.0, .32) if run.phase == "exit_fly" else Color(.56, 1, .74, .22)
+		glow(offset + Vector2(0, length * .35), 14 + boost_extra * .3, flame_tint, true)
+		var outer := PackedVector2Array([offset + Vector2(-4.2, 0), offset + Vector2(4.2, 0),
 			offset + Vector2(1.4, length), offset + Vector2(-1.4, length)])
-		panel.draw_colored_polygon(outer, Color(.46, .92, .70, .40))
+		panel.draw_colored_polygon(outer, Color(.46, .92, 1.0, .55) if run.phase == "exit_fly" else Color(.46, .92, .70, .40))
 		var inner := PackedVector2Array([offset + Vector2(-2.2, 0), offset + Vector2(2.2, 0),
 			offset + Vector2(.8, length * .62), offset + Vector2(-.8, length * .62)])
-		panel.draw_colored_polygon(inner, Color(1, .96, .76, .82))
-		panel.draw_line(offset + Vector2(0, 1), offset + Vector2(0, length * .34),
+		panel.draw_colored_polygon(inner, Color(1, .98, .82, .88))
+		panel.draw_line(offset + Vector2(0, 1), offset + Vector2(0, length * .38),
 			Color(1, 1, 1, .95), 2.0, true)
-	if "wing" in run.weapons:
-		for side in [-1, 1]:
-			var wing := p + Vector2(float(side) * 34.0, 8 + sin(run.clock * 4.0 + float(side)) * 3.0)
-			var burst := .55 + .45 * sin(run.clock * 38 + float(side))
+	if run.wing_count > 0:
+		var offsets: Array = [-30.0] if run.wing_count == 1 else [-34.0, 34.0]
+		for ox in offsets:
+			var side_f := signf(float(ox))
+			var wing := p + Vector2(float(ox), 8 + sin(run.clock * 4.0 + side_f) * 3.0)
+			var burst := .55 + .45 * sin(run.clock * 38 + side_f)
 			panel.draw_line(wing + Vector2(0, 10), wing + Vector2(0, 22 + burst * 8),
 				Color(.6, .95, .92, .3), 4, true)
 			ship("ship_02", wing, Vector2(22, 23), run.bank * .55, Color(.86, 1.06, 1.02))
 	var alpha := 1.0
-	if run.invincible > 0 and not reduced:
+	if run.invincible > 0 and not transit and not reduced:
 		alpha = .38 if int(run.clock * 16) % 2 == 0 else 1.0
 	var tint := Color(1, 1, 1, alpha)
 	if run.hurt_flash > 0:
 		tint = Color(1.5, .82, .78, alpha)
+	elif run.overdrive > 0.0:
+		tint = Color(1.16, 1.10, .92, alpha)
 	ship("ship_00", p, Vector2(46, 51), run.bank, tint)
-	panel.draw_circle(p + Vector2(0, 2), 5.0, Color("173a35"), true, -1, true)
-	panel.draw_circle(p + Vector2(0, 2), 2.4, Color("fbfff2"), true, -1, true)
-	if run.cards != null and run.cards.shield > 0:
+	if not transit:
+		panel.draw_circle(p + Vector2(0, 2), 5.0, Color("173a35"), true, -1, true)
+		panel.draw_circle(p + Vector2(0, 2), 2.4, Color("fbfff2"), true, -1, true)
+	if run.overdrive > 0.0 and not transit:
+		var aura := .45 + .25 * sin(run.clock * 14.0)
+		panel.draw_arc(p, 32, run.clock * 3.0, run.clock * 3.0 + TAU * .75, 30, Color("ffe37c", aura), 2.4, true)
+	if run.shield > 0 or (run.cards != null and run.cards.shield > 0):
 		for i in 6:
 			var start := i * TAU / 6.0
 			panel.draw_arc(p, 26, start + .07, start + .98, 9, Color("285047"), 4, true)
 			panel.draw_arc(p, 26, start + .07, start + .98, 9, Color("acecc5"), 1.9, true)
-		if "guard_pair" in run.cards.picks:
-			panel.draw_arc(p, 31, .6, 2.54, 20, Color("fef3bf"), 1.5, true)
-	elif run.invincible > 0 or run.pulse_age >= 0.0:
+		if run.shield >= 2 or (run.cards != null and "guard_pair" in run.cards.picks):
+			panel.draw_arc(p, 31, .4, 2.74, 22, Color("fef3bf"), 1.7, true)
+	elif (run.invincible > 0 and not transit) or run.pulse_age >= 0.0:
 		var breathe := .45 + .2 * sin(run.clock * 9.0)
 		panel.draw_arc(p, 29, 0, TAU, 34, Color(.66, 1, .9, breathe), 1.6, true)
 	if run.hurt_flash > .1:
@@ -460,7 +626,6 @@ func draw_pulse(run: RefCounted) -> void:
 	var sweep_end: float = sweep_at + Tuning.PULSE_SWEEP
 	if age < sweep_end:
 		var fade := 1.0 - clampf((age - sweep_at - Tuning.PULSE_SWEEP * .52) / (Tuning.PULSE_SWEEP * .48), 0.0, 1.0)
-		# 外层柔和辉光 → 中层能量环 → 内层白亮边缘。
 		panel.draw_arc(p, maxf(2.0, radius), 0, TAU, 52, Color(.72, 1, .86, .16 * fade), 13.0, true)
 		panel.draw_arc(p, maxf(2.0, radius * .95), 0, TAU, 48, Color(.82, 1, .90, .52 * fade), 6.0, true)
 		panel.draw_arc(p, maxf(2.0, radius * .89), 0, TAU, 44, Color(1, 1, .96, .92 * fade), 2.6, true)
@@ -483,20 +648,24 @@ func draw_effect(fx: Dictionary) -> void:
 	var tint: Color = fx.tint
 	var fragments := int(round(11.0 * detail))
 	match fx.kind:
+		"graze":
+			var r: float = fx.size * (.4 + t * .9)
+			panel.draw_arc(p, r, 0, TAU, 12, Color(tint, (1.0 - t) * .85), 1.6, true)
+			panel.draw_circle(p, maxf(1.0, 2.6 * (1.0 - t)), Color(1, 1, 1, 1.0 - t), true, -1, true)
 		"short_beam":
 			var tip := Vector2(p.x, FIELD.position.y)
 			var a := (1.0 - t) * (.65 if reduced else 1.0)
 			panel.draw_line(p, tip, Color(tint, .28 * a), fx.size * 2)
 			panel.draw_line(p, tip, Color(tint, .84 * a), 4.4)
-			panel.draw_line(p, tip, Color(1,1,1,a), 1.6)
+			panel.draw_line(p, tip, Color(1, 1, 1, a), 1.6)
 		"pod_burst":
-			var reach: float = fx.size * smoothstep(0.0,.69,t)
+			var reach: float = fx.size * smoothstep(0.0, .69, t)
 			var alpha := (1.0 - t) * .80
-			panel.draw_arc(p, maxf(3.0, reach), 0, TAU, 32, Color(tint,alpha), 2.3, true)
-			panel.draw_arc(p, maxf(2.0, reach*.77), 0, TAU, 25, Color("ffe7ac").lerp(Color(1,1,1,alpha),.62), 1.1, true)
+			panel.draw_arc(p, maxf(3.0, reach), 0, TAU, 32, Color(tint, alpha), 2.3, true)
+			panel.draw_arc(p, maxf(2.0, reach * .77), 0, TAU, 25, Color("ffe7ac").lerp(Color(1, 1, 1, alpha), .62), 1.1, true)
 			for petal in 6:
 				var d := Vector2.from_angle(petal * TAU / 6 + .22)
-				panel.draw_line(p+d*reach*.73, p+d*reach*.96, Color("fff0af").lerp(Color(1,1,1,alpha),.6), 1.8, true)
+				panel.draw_line(p + d * reach * .73, p + d * reach * .96, Color("fff0af").lerp(Color(1, 1, 1, alpha), .6), 1.8, true)
 		"shock":
 			panel.draw_arc(p, maxf(3.0, fx.size * t), 0, TAU, 34, Color(tint, pow(1.0 - t, 1.5) * .8), 3.0 - t * 2.0, true)
 			panel.draw_arc(p, maxf(2.0, fx.size * t * .72), 0, TAU, 30, Color(tint, pow(1.0 - t, 2.0) * .5), 1.5, true)
@@ -532,10 +701,6 @@ func draw_effect(fx: Dictionary) -> void:
 			points.append(fx.end)
 			panel.draw_polyline(points, Color(tint, (1.0 - t) * .55), 6, true)
 			panel.draw_polyline(points, Color(1, 1, 1, 1.0 - t), 1.6, true)
-			for index in range(2):
-				var at: Vector2 = points[2 + index * 3]
-				panel.draw_line(at, at + normal * (7.0 - float(index) * 4.0 + sin(t * 20) * 3.0), Color(tint, .7 * (1.0 - t)), 1.4, true)
-				panel.draw_line(at, at - normal * (6.0 + float(index) * 3.0), Color(tint, .6 * (1.0 - t)), 1.4, true)
 		"contact":
 			var spread: float = fx.size * (.64 + t * .36)
 			for i in 6:
@@ -574,7 +739,7 @@ func draw_telegraph(run: RefCounted) -> void:
 				var y: float = run.telegraph_origin().y
 				var first: float = clampf(lane.x + lane.drift * lane.warmup, 30, 370)
 				warn_lane(first, y, lane.width, run.clock, lane.drift * .34)
-		elif skill in [0,7]:
+		elif skill in [0, 7]:
 			var source: Vector2 = run.telegraph_origin()
 			for data in run.fan_sources(skill, source, run.aim):
 				var start: Vector2 = data[0]
@@ -582,9 +747,9 @@ func draw_telegraph(run: RefCounted) -> void:
 					var angle: float = data[1] + (i - (data[2] - 1) * .5) * data[3]
 					var direction := Vector2.from_angle(angle)
 					var length := minf(180, maxf(60, (FIELD.end.y - start.y) / maxf(.1, direction.y)))
-					panel.draw_dashed_line(start, start + direction * length, Color(1,.75,.44,.60), 1.6, 6)
+					panel.draw_dashed_line(start, start + direction * length, Color(1, .75, .44, .60), 1.6, 6)
 					panel.draw_circle(start + direction * 40, 2.2, Color("ffe4a1"))
-		elif skill in [2,10]:
+		elif skill in [2, 10]:
 			var sign_rotation := -1 if skill == 2 else 1
 			var p: Vector2 = run.telegraph_origin()
 			var spin: float = 0.0 if reduced else run.warning * -3.0
@@ -593,8 +758,8 @@ func draw_telegraph(run: RefCounted) -> void:
 				var dir := Vector2.from_angle(angle)
 				var head := p + dir * 49
 				var tangent := dir.rotated(PI / 2 * sign_rotation)
-				panel.draw_arc(p,49,angle-sign_rotation*.96, angle,18,Color("ffe29c"),2.1,true)
-				panel.draw_colored_polygon(PackedVector2Array([head + tangent*7, head-dir*4, head+dir*4]), Color("ffdc8e"))
+				panel.draw_arc(p, 49, angle - sign_rotation * .96, angle, 18, Color("ffe29c"), 2.1, true)
+				panel.draw_colored_polygon(PackedVector2Array([head + tangent * 7, head - dir * 4, head + dir * 4]), Color("ffdc8e"))
 		else:
 			var source: Vector2 = run.boss_position + Vector2(0, 22)
 			var tight: float = 34.0 - run.warning * 15.0
@@ -607,38 +772,41 @@ func draw_telegraph(run: RefCounted) -> void:
 			warn_lane(first, laser.top, laser.width, run.clock, laser.drift * .34)
 
 func warn_lane(x: float, top: float, width: float, time: float, drift := 0.0) -> void:
-	# 显示从预热结束到收束的扫过范围，碰撞仍由原判定点半径计算。双侧深描边在机械地景和最小窗口下也可辨。
 	var end_x := clampf(x + drift, 30, 370)
 	var left := minf(x, end_x) - width * .5
 	var right := maxf(x, end_x) + width * .5
 	var bottom: float = FIELD.end.y
-	panel.draw_rect(Rect2(left, top, right-left, bottom-top), Color("ef4c3760"))
+	panel.draw_rect(Rect2(left, top, right - left, bottom - top), Color("ef4c3760"))
 	for border in [left, right]:
-		panel.draw_line(Vector2(border,top),Vector2(border,bottom),Color("402536cd"),3.5,true)
-		panel.draw_line(Vector2(border,top),Vector2(border,bottom),Color("ffd177e0"),1.6,true)
+		panel.draw_line(Vector2(border, top), Vector2(border, bottom), Color("402536cd"), 3.5, true)
+		panel.draw_line(Vector2(border, top), Vector2(border, bottom), Color("ffd177e0"), 1.6, true)
 	var middle := (left + right) * .5
 	var radius := minf((right - left) * .38, 7.5)
 	var offset := 0.0 if reduced else fposmod(time * 31, 44)
 	for i in 9:
 		var tip := Vector2(middle, top + 12 + offset + 44 * i)
-		if tip.y >= bottom - 5: break
-		var chevron := PackedVector2Array([tip + Vector2(-radius,-5),tip,tip + Vector2(radius,-5)])
-		panel.draw_polyline(chevron,Color("642938d9"),4,true)
-		panel.draw_polyline(chevron,Color("ffeca4"),2.1,true)
+		if tip.y >= bottom - 5:
+			break
+		var chevron := PackedVector2Array([tip + Vector2(-radius, -5), tip, tip + Vector2(radius, -5)])
+		panel.draw_polyline(chevron, Color("642938d9"), 4, true)
+		panel.draw_polyline(chevron, Color("ffeca4"), 2.1, true)
 
 func draw_combo(run: RefCounted) -> void:
-	if run.combo < 5:
-		return
-	var tier := 0
-	for step in Tuning.COMBO_TIERS:
-		if run.combo >= step:
-			tier += 1
-	var size := 15 + tier * 4
-	var color: Color = [Color("ffe9a8"), Color("ffd274"), Color("ffb05f"), Color("ff8a52")][clampi(tier - 1, 0, 3)]
-	var pop := clampf(run.chain_left / Tuning.COMBO_HOLD, 0.0, 1.0)
-	var at := Vector2(28, 150 - (1.0 - pop) * 4.0)
-	panel.draw_circle(at + Vector2(6, -size * .32), 2.0 + float(tier), Color(color, .85), true, -1, true)
-	title("%d" % run.combo, at + Vector2(14, 0), size, color)
-	title("连击", at + Vector2(15 + float(size) * .62 * float(len(str(run.combo))), 0), 10, Color(color, .8))
-	if tier >= 3:
-		panel.draw_arc(at + Vector2(6, -size * .32), 26 + 14 * (1.0 - pop), 0, TAU, 20, Color(color, pop * .4), 1.6, true)
+	var y_next := 150.0
+	if run.combo >= 5:
+		var tier := 0
+		for step in Tuning.COMBO_TIERS:
+			if run.combo >= step:
+				tier += 1
+		var size := 15 + tier * 4
+		var color: Color = [Color("ffe9a8"), Color("ffd274"), Color("ffb05f"), Color("ff8a52")][clampi(tier - 1, 0, 3)]
+		var pop := clampf(run.chain_left / Tuning.COMBO_HOLD, 0.0, 1.0)
+		var at := Vector2(28, y_next - (1.0 - pop) * 4.0)
+		panel.draw_circle(at + Vector2(6, -size * .32), 2.0 + float(tier), Color(color, .85), true, -1, true)
+		title("%d" % run.combo, at + Vector2(14, 0), size, color)
+		title("连击", at + Vector2(15 + float(size) * .62 * float(len(str(run.combo))), 0), 10, Color(color, .8))
+		if tier >= 3:
+			panel.draw_arc(at + Vector2(6, -size * .32), 26 + 14 * (1.0 - pop), 0, TAU, 20, Color(color, pop * .4), 1.6, true)
+		y_next += 24.0
+	if run.medal_chain >= 2 and run.phase in ["waves", "finale", "boss"]:
+		title("勋章 ×%d" % run.medal_chain, Vector2(28, y_next), 12, Color("ffe866"))

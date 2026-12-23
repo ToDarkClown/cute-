@@ -28,7 +28,7 @@ func run() -> void:
 			if win.is_embedded(): win.position = Vector2i(16,16)
 			var bar: HBoxContainer = host.get_node("ArcadeToolbar")
 			var prev := -1.0
-			for icon_name in (["Pause", "Minimize", "Volume", "Exit"] if id == "play_ball" else ["Minimize", "Volume", "Exit"]):
+			for icon_name in ["Pause", "Minimize", "Volume", "Exit"]:
 				var b := bar.get_node(icon_name) as Button
 				var r := b.get_global_rect()
 				check(b.visible and r.size.x >= 24 and r.size.y >= 22 and r.position.x > prev, icon_name+" visible, separate")

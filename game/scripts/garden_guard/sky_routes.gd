@@ -1,10 +1,10 @@
 extends RefCounted
 
-# 航线、编队与关卡计划。手工前五关固定，第六关起按档案种子生成。
+# 航线、编队、补给运输艇与每 3 关首领计划。前六关手工编排，第七关起按档案种子生成。
 
 const Tuning = preload("res://scripts/garden_guard/sky_tuning.gd")
 
-const TITLES := ["田野巡航", "森林突袭", "河谷防线", "暴风空域", "机械要塞"]
+const TITLES := ["田野巡航", "森林突袭", "河谷防线", "暴风空域", "铁壁外围", "天空要塞"]
 const BOSSES := ["麦穗侦察机", "双翼猎隼", "铆钉空艇", "雷暴战机", "天空机械母舰"]
 const SKILLS := ["裂扇齐射", "花环弹幕", "旋翼回环", "扫描激光", "锁定飞弹", "护航编队",
 	"分裂火种", "侧翼交叉", "双列弹栅", "三连点射", "逆向螺旋", "散开的羽翼",
@@ -26,6 +26,8 @@ const SHIPS := [
 	[1450, 24, 62, 13, 84, "turret"],
 ]
 const ELITE_FROM := 8
+const PRIMARY_POOL := ["spread", "laser", "plasma", "missile", "blade", "prism"]
+const UTILITY_POOL := ["wing", "shield", "repair", "super"]
 
 # 编队：xs 为入场横向占比，step 为队内间隔，bias 为整体横向偏置。
 const FORMATIONS := [
@@ -49,54 +51,159 @@ const FORMATIONS := [
 	{"xs": [.34, .50, .66], "step": .150, "bias": 0.0},                                   # 17 三机
 ]
 
-# 手工前五关：[时间, 编队, 机种]。节奏为清扫 → 密集 → 中型 → 缓冲 → 精英 → 大批。
+# 手工前六关（每关拉长至 18–20 波，约 98–112 秒战斗节奏，穿插中段精英与运输艇）：
 const CAMPAIGN := [
-	[[1.0, 17, [0]], [5.6, 0, [0]], [10.2, 1, [0, 1]], [15.0, 4, [0, 1]], [19.8, 9, [0, 1]],
-		[24.8, 13, [1]], [29.6, 14, [0, 2]], [34.6, 3, [2, 1]], [39.6, 8, [0, 1, 2]],
-		[44.6, 15, [0, 2]], [49.6, 0, [4, 0]], [54.6, 6, [8, 0]]],
-	[[1.0, 16, [1]], [5.4, 2, [1]], [10.0, 1, [2, 1]], [14.8, 4, [2, 1]], [19.6, 7, [2, 1]],
-		[24.4, 9, [1, 2]], [29.4, 11, [1, 2]], [34.4, 8, [2, 4]], [39.4, 3, [1, 2]],
-		[44.4, 15, [4, 2]], [49.4, 6, [8, 2]], [54.4, 13, [2, 4]]],
-	[[1.0, 17, [2]], [5.2, 1, [2]], [9.8, 2, [1, 2]], [14.6, 11, [2, 4]], [19.4, 10, [2, 1]],
-		[24.2, 4, [4, 2]], [29.2, 9, [2, 4]], [34.2, 6, [8, 4]], [39.2, 3, [2, 4]],
-		[44.2, 8, [4, 2]], [49.2, 12, [4, 2]], [54.2, 12, [9, 2]]],
-	[[1.0, 16, [7]], [5.0, 5, [7, 2]], [9.6, 2, [7, 2]], [14.4, 12, [4, 7]], [19.2, 7, [7, 4]],
-		[24.0, 10, [2, 7]], [29.0, 6, [8, 7]], [34.0, 3, [7, 4]], [39.0, 12, [6, 2]],
-		[44.0, 9, [4, 7, 2]], [49.0, 15, [7, 4]], [54.0, 6, [9, 6]]],
-	[[1.0, 17, [2]], [5.4, 7, [7, 2]], [10.6, 1, [2]], [15.4, 12, [4, 7]], [20.2, 15, [7, 2]],
-		[25.2, 11, [2, 6]], [30.2, 6, [8, 7]], [35.2, 9, [4, 7, 2]], [40.2, 12, [3, 4]],
-		[45.2, 15, [6, 7]], [50.2, 4, [7, 2]], [55.2, 6, [9, 11]]],
+	# 第 1 关：田野巡航（关底：双精锐先遣中队）
+	[[1.0, 17, [0]], [5.8, 0, [0]], [10.6, 1, [0, 1]], [15.8, 4, [0, 1]], [21.0, 9, [0, 1]],
+		[26.4, 13, [1]], [31.8, 14, [0, 2]], [37.2, 3, [2, 1]], [42.6, 6, [8, 0]],
+		[49.0, 8, [0, 1, 2]], [54.6, 15, [0, 2]], [60.2, 0, [4, 0]], [65.8, 11, [1, 2]],
+		[71.4, 12, [3, 0]], [77.2, 7, [2, 1]], [82.8, 6, [9, 1]], [89.0, 9, [4, 0]], [94.8, 3, [2, 1]]],
+	# 第 2 关：森林突袭（关底：重甲护航精英队）
+	[[1.0, 16, [1]], [5.8, 2, [1]], [10.8, 1, [2, 1]], [16.0, 4, [2, 1]], [21.2, 7, [2, 1]],
+		[26.4, 9, [1, 2]], [31.8, 11, [1, 2]], [37.2, 8, [2, 4]], [42.8, 6, [8, 2]],
+		[49.2, 3, [1, 2]], [54.8, 15, [4, 2]], [60.4, 12, [5, 1]], [66.0, 13, [2, 4]],
+		[71.6, 10, [1, 2]], [77.2, 12, [3, 2]], [83.0, 6, [10, 2]], [89.2, 4, [4, 2]], [95.0, 14, [2, 5]]],
+	# 第 3 关：河谷防线（每 3 关首领 #1：麦穗侦察机）
+	[[1.0, 17, [2]], [5.8, 1, [2]], [10.8, 2, [1, 2]], [16.0, 11, [2, 4]], [21.2, 10, [2, 1]],
+		[26.4, 4, [4, 2]], [31.8, 9, [2, 4]], [37.4, 6, [8, 4]], [43.8, 3, [2, 4]],
+		[49.4, 8, [4, 2]], [55.0, 12, [4, 2]], [60.6, 5, [2, 1]], [66.2, 15, [5, 2]],
+		[71.8, 12, [9, 2]], [78.0, 13, [4, 2]], [83.6, 10, [3, 2]], [89.4, 7, [5, 2]], [95.0, 9, [4, 2]]],
+	# 第 4 关：暴风空域（关底：雷翼精英中队）
+	[[1.0, 16, [7]], [5.6, 5, [7, 2]], [10.6, 2, [7, 2]], [15.8, 12, [4, 7]], [21.0, 7, [7, 4]],
+		[26.2, 10, [2, 7]], [31.6, 6, [8, 7]], [38.0, 3, [7, 4]], [43.6, 12, [6, 2]],
+		[49.2, 9, [4, 7, 2]], [54.8, 15, [7, 4]], [60.4, 14, [5, 7]], [66.0, 6, [9, 6]],
+		[72.4, 8, [7, 4]], [78.0, 12, [3, 7]], [83.8, 6, [10, 4]], [90.0, 11, [6, 7]], [95.8, 3, [4, 7]]],
+	# 第 5 关：铁壁外围（关底：双铁甲精锐舰队）
+	[[1.0, 17, [2]], [5.8, 7, [7, 2]], [11.0, 1, [2, 7]], [16.2, 12, [4, 7]], [21.4, 15, [7, 2]],
+		[26.6, 11, [2, 6]], [32.0, 6, [8, 7]], [38.4, 9, [4, 7, 2]], [44.0, 12, [3, 4]],
+		[49.6, 15, [6, 7]], [55.2, 4, [7, 2]], [60.8, 10, [5, 7]], [66.4, 6, [9, 11]],
+		[72.8, 3, [7, 4]], [78.4, 12, [3, 6]], [84.2, 6, [11, 7]], [90.4, 8, [4, 7, 2]], [96.2, 14, [6, 7]]],
+	# 第 6 关：天空要塞（每 3 关首领 #2：双翼猎隼）
+	[[1.0, 16, [7]], [5.6, 4, [2, 7]], [10.6, 11, [4, 7]], [15.8, 3, [7, 5]], [21.0, 10, [2, 6]],
+		[26.4, 6, [8, 4]], [32.8, 9, [7, 2]], [38.4, 12, [3, 5]], [44.0, 15, [6, 7]],
+		[49.6, 6, [10, 2]], [56.0, 8, [4, 7, 5]], [61.6, 14, [6, 2]], [67.2, 12, [9, 4]],
+		[73.6, 5, [7, 2]], [79.2, 11, [3, 6]], [85.0, 6, [11, 4]], [91.2, 7, [5, 7]], [96.8, 9, [6, 4]]],
 ]
-# 加的是实际可交战的收尾编队，而不是停船等计时，也不改变首领原始 HP。
-const ENCORE := [
-	[[17, [0, 2]], [11, [1, 2]], [3, [4, 0]], [9, [0, 1]]],
-	[[16, [1, 2]], [2, [1, 2]], [12, [4, 2]], [7, [2, 1]]],
-	[[5, [2, 1]], [1, [4, 1]], [4, [4, 2]], [13, [1, 2]]],
-	[[7, [7, 2]], [5, [7, 4]], [6, [6, 2]], [3, [4, 7]]],
-	[[17, [2, 7]], [10, [7, 4]], [12, [3, 4]], [8, [4, 7, 2]]],
+
+const HAND_SKILLS := [
+	[0, 9, 1, 6],
+	[7, 4, 2, 11],
+	[8, 3, 5, 13],
+	[10, 12, 4, 14],
+	[3, 6, 5, 13, 14, 2],
 ]
-const HAND_SKILLS := [[0, 9, 1, 6], [7, 4, 2, 11], [8, 3, 5, 13], [10, 12, 4, 14], [3, 6, 5, 13, 14, 2]]
-const DROPS := [[8, "power"], [15, "missile"], [26, "power"], [34, "laser"], [43, "power"],
-	[51, "chain"], [59, "wing"], [66, "power"], [74, "super"]]
+
+# 固定类型补给胶囊日程（无自动吸附；"same" 在生成瞬间定型为玩家当前主武器胶囊，飞行中不变）
+const HAND_DROPS := [
+	[[8.0, "same"], [17.0, "laser"], [27.0, "wing"], [36.0, "same"], [46.0, "plasma"],
+		[55.0, "shield"], [65.0, "same"], [74.0, "missile"], [83.0, "repair"], [91.0, "super"]],
+	[[8.0, "same"], [17.0, "blade"], [27.0, "shield"], [36.0, "same"], [46.0, "prism"],
+		[55.0, "wing"], [65.0, "same"], [74.0, "laser"], [83.0, "repair"], [91.0, "super"]],
+	[[8.0, "same"], [17.0, "plasma"], [27.0, "wing"], [36.0, "same"], [46.0, "missile"],
+		[55.0, "shield"], [65.0, "same"], [74.0, "blade"], [83.0, "repair"], [91.0, "super"]],
+	[[8.0, "same"], [17.0, "missile"], [27.0, "wing"], [36.0, "same"], [46.0, "prism"],
+		[55.0, "shield"], [65.0, "same"], [74.0, "laser"], [83.0, "repair"], [91.0, "super"]],
+	[[8.0, "same"], [17.0, "blade"], [27.0, "wing"], [36.0, "same"], [46.0, "spread"],
+		[55.0, "shield"], [65.0, "same"], [74.0, "plasma"], [83.0, "repair"], [91.0, "super"]],
+	[[8.0, "same"], [17.0, "prism"], [27.0, "wing"], [36.0, "same"], [46.0, "laser"],
+		[55.0, "shield"], [65.0, "same"], [74.0, "missile"], [83.0, "repair"], [91.0, "super"]],
+]
+
+static func has_boss_stage(number: int) -> bool:
+	return number > 0 and number % 3 == 0
+
+static func boss_for_stage(number: int, rng: RandomNumberGenerator = null) -> int:
+	if has_boss_stage(number):
+		@warning_ignore("integer_division")
+		var ordinal := (number / 3) - 1
+		if ordinal < BOSSES.size():
+			return ordinal
+		return posmod(ordinal, BOSSES.size())
+	if rng != null:
+		return rng.randi_range(0, BOSSES.size() - 1)
+	return posmod(number - 1, BOSSES.size())
+
+static func stage_title(number: int, theme: int) -> String:
+	if number <= TITLES.size():
+		return TITLES[number - 1]
+	if has_boss_stage(number):
+		return "首领要塞" if number % 9 == 0 else "重防航线"
+	return TITLES[clampi(theme, 0, TITLES.size() - 1)]
+
+static func stage_drops(number: int, seed_value: int, gate: float, reward_pool: Array) -> Array:
+	if number <= HAND_DROPS.size() and reward_pool.is_empty():
+		return HAND_DROPS[number - 1].duplicate(true)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed_value, number, "sky-raiden-drops-v4"])
+	var schedule := []
+	var featured: String = PRIMARY_POOL[posmod(number - 1 + rng.randi_range(0, 2), PRIMARY_POOL.size())]
+	var alt_a: String = PRIMARY_POOL[posmod(PRIMARY_POOL.find(featured) + 1 + rng.randi_range(0, 1), PRIMARY_POOL.size())]
+	var alt_b: String = PRIMARY_POOL[posmod(PRIMARY_POOL.find(alt_a) + 1 + rng.randi_range(0, 2), PRIMARY_POOL.size())]
+	var times := [8.0, 17.0, 27.0, 36.0, 46.0, 56.0, 66.0, 75.0, 84.0, maxf(90.0, gate - 9.0)]
+	var kinds := ["same", alt_a, "wing", "same", alt_b, "shield", "same", featured, "repair", "super"]
+	for i in range(times.size()):
+		if times[i] < gate - 3.0:
+			schedule.append([times[i], kinds[i]])
+	if not reward_pool.is_empty():
+		schedule.append([maxf(6.0, gate - 12.0), reward_pool[rng.randi_range(0, reward_pool.size() - 1)]])
+		schedule.sort_custom(func(a, b): return a[0] < b[0])
+	return schedule
+
+static func stage_carriers(number: int, seed_value: int, gate: float) -> Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed_value, number, "sky-carriers-v4"])
+	var first_w: String = PRIMARY_POOL[posmod(number + rng.randi_range(0, 2), PRIMARY_POOL.size())]
+	var second_w: String = PRIMARY_POOL[posmod(PRIMARY_POOL.find(first_w) + 2, PRIMARY_POOL.size())]
+	var out := [
+		{"time": 24.5, "dir": 1.0 if number % 2 == 1 else -1.0, "y": 144.0, "drop": first_w, "bonus": "medal"},
+		{"time": minf(68.0, gate - 18.0), "dir": -1.0 if number % 2 == 1 else 1.0, "y": 158.0,
+			"drop": second_w, "bonus": "wing" if number % 2 == 1 else "shield"},
+	]
+	return out
+
+static func finale_squad(number: int, seed_value: int, enemy_pool: Array) -> Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed_value, number, "sky-finale-squad-v4"])
+	var elites := enemy_pool.filter(func(id): return id >= ELITE_FROM)
+	var escorts := enemy_pool.filter(func(id): return id < ELITE_FROM and int(SHIPS[id][0]) <= 260)
+	if elites.is_empty():
+		elites = [8, 9, 10, 11]
+	if escorts.is_empty():
+		escorts = [2, 4, 7]
+	var ace_count := 2 if number <= 2 else 3
+	var members := []
+	var ace_xs := [.32, .68] if ace_count == 2 else [.24, .50, .76]
+	for i in range(ace_count):
+		var ace_type: int = elites[posmod(number + i + rng.randi_range(0, elites.size() - 1), elites.size())]
+		members.append({"type": ace_type, "x": ace_xs[i], "delay": float(i) * 0.25, "ace": true})
+	var escort_xs := [.15, .40, .60, .85]
+	for i in range(escort_xs.size()):
+		var esc_type: int = escorts[posmod(number + i, escorts.size())]
+		members.append({"type": esc_type, "x": escort_xs[i], "delay": 0.45 + float(i) * 0.14, "ace": false})
+	return members
 
 static func stage(number: int, seed_value: int, budget: int = -1, enemy_pool: Array = [],
 		formation_pool: Array = [], background_pool: Array = [], skill_pool: Array = [],
 		reward_pool: Array = []) -> Dictionary:
-	var major := number % 5 == 0
-	var config := {"number": number, "theme": 0, "boss": 0, "major": major, "flights": [],
-		"skills": [], "drops": DROPS.duplicate(true), "gate": 52.0}
+	var has_boss := has_boss_stage(number)
+	var boss_id := boss_for_stage(number)
+	var major := (number % 9 == 0) or (has_boss and boss_id == 4)
+	var config := {
+		"number": number, "theme": 0, "boss": boss_id, "has_boss": has_boss, "major": major,
+		"flights": [], "skills": [], "drops": [], "carriers": [], "finale_elites": [], "gate": 96.0,
+	}
 	if number <= CAMPAIGN.size():
 		var index := number - 1
-		config.theme = index
-		config.boss = index
+		config.theme = mini(index, 4)
 		for wave in CAMPAIGN[index]:
 			config.flights.append(flight(wave[0], wave[1], wave[2]))
-		var beat: float = config.flights.back()[0]
-		for wave in ENCORE[index]:
-			beat += 5.3
-			config.flights.append(flight(beat, wave[0], wave[1]))
-		config.skills = HAND_SKILLS[index].duplicate()
-		config.gate = config.flights.back()[0] + 5.0
+		var base_skills: Array = HAND_SKILLS[clampi(boss_id, 0, HAND_SKILLS.size() - 1)].duplicate()
+		config.skills = base_skills if major else base_skills.slice(0, 4)
+		config.gate = float(config.flights.back()[0]) + 4.8
+		config.drops = stage_drops(number, seed_value, float(config.gate), reward_pool)
+		config.carriers = stage_carriers(number, seed_value, float(config.gate))
+		if not has_boss:
+			config.finale_elites = finale_squad(number, seed_value, range(SHIPS.size()))
 		return config
 	return generated(config, number, seed_value, budget, enemy_pool, formation_pool,
 		background_pool, skill_pool, reward_pool)
@@ -105,25 +212,25 @@ static func generated(config: Dictionary, number: int, seed_value: int, budget: 
 		enemy_pool: Array, formation_pool: Array, background_pool: Array, skill_pool: Array,
 		reward_pool: Array) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([seed_value, number, "sky-routes-v2"])
-	var threat := clampi(budget if budget >= 0 else 15 + int(log(float(number)) * 6.0), 12, 45)
+	rng.seed = hash([seed_value, number, "sky-routes-v4"])
+	var threat := clampi(budget if budget >= 0 else 16 + int(log(float(number)) * 6.0), 12, 45)
 	if enemy_pool.is_empty():
 		enemy_pool = range(SHIPS.size())
 	if formation_pool.is_empty():
 		formation_pool = range(FORMATIONS.size())
 	if background_pool.is_empty():
-		background_pool = range(TITLES.size())
+		background_pool = range(5)
 	if skill_pool.is_empty():
 		skill_pool = range(SKILLS.size())
 	config.theme = background_pool[rng.randi_range(0, background_pool.size() - 1)]
-	config.boss = 4 if config.major else rng.randi_range(0, 4)
+	config.boss = boss_for_stage(number, rng)
 	var lights := enemy_pool.filter(func(id): return id < ELITE_FROM and int(SHIPS[id][0]) <= 100)
 	var mids := enemy_pool.filter(func(id): return id < ELITE_FROM and int(SHIPS[id][0]) > 100)
 	var elites := enemy_pool.filter(func(id): return id >= ELITE_FROM)
 	if lights.is_empty():
 		lights = [0, 1, 2]
 	var previous := -1
-	var count := 10 + int(config.major)
+	var count := 18 + int(config.major)
 	var clock := 1.0
 	for index in range(count):
 		var formation: int = formation_pool[rng.randi_range(0, formation_pool.size() - 1)]
@@ -135,31 +242,20 @@ static func generated(config: Dictionary, number: int, seed_value: int, budget: 
 			group.append(lights[rng.randi_range(0, lights.size() - 1)])
 		if index > 2 and not mids.is_empty() and (index % 3 == 2 or threat >= 26):
 			group.append(mids[rng.randi_range(0, mids.size() - 1)])
-		if not elites.is_empty() and (index == count - 2 or (threat >= 24 and index % 4 == 3)):
+		if not elites.is_empty() and (index in [6, 12, count - 2] or (threat >= 28 and index % 5 == 4)):
 			group.append(elites[rng.randi_range(0, elites.size() - 1)])
 		config.flights.append(flight(clock, formation, group))
-		var breath := 6.8 if index % 4 == 2 else 5.4
-		clock += maxf(4.6, breath - .03 * float(mini(threat, 24)))
-	# 延伸段使用独立随机流，不改变原生成关主题、首领技能、前半段编队。
-	var finale := RandomNumberGenerator.new()
-	finale.seed = hash([seed_value, number, "sky-finale-v31"])
-	for i in 3:
-		var form := int(formation_pool[finale.randi_range(0, formation_pool.size() - 1)])
-		if form == previous and formation_pool.size() > 1:
-			form = int(formation_pool[(formation_pool.find(form) + 1) % formation_pool.size()])
-		var group := [lights[finale.randi_range(0,lights.size() - 1)], lights[finale.randi_range(0,lights.size() - 1)]]
-		if i == 1 and not mids.is_empty(): group.append(mids[finale.randi_range(0,mids.size() - 1)])
-		config.flights.append(flight(clock, form, group))
-		clock += 5.5
-		previous = form
-	config.gate = clock + 2.6
+		var breath := 6.4 if index % 4 == 2 else 5.3
+		clock += maxf(4.6, breath - .025 * float(mini(threat, 24)))
+	config.gate = clock + 3.2
 	var pool := skill_pool.duplicate()
-	var skills := mini(pool.size(), 6 if config.major else (5 if threat >= 35 else 4))
+	var skills := mini(pool.size(), 6 if config.major else (5 if threat >= 34 else 4))
 	for index in range(skills):
 		config.skills.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
-	if not reward_pool.is_empty():
-		config.drops.append([maxf(6.0, config.gate - 12.0), reward_pool[rng.randi_range(0, reward_pool.size() - 1)]])
-		config.drops.sort_custom(func(a, b): return a[0] < b[0])
+	config.drops = stage_drops(number, seed_value, float(config.gate), reward_pool)
+	config.carriers = stage_carriers(number, seed_value, float(config.gate))
+	if not config.has_boss:
+		config.finale_elites = finale_squad(number, seed_value, enemy_pool)
 	return config
 
 static func flight(start: float, formation: int, types: Array) -> Array:

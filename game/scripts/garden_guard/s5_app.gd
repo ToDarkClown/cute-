@@ -3624,6 +3624,7 @@ func settle_card_pack(payload: Resource) -> int:
 		"card_return", String(pending.id))
 	if not earned.ok:return -1
 	profile.erase("card_pack_pending")
+	model.update_achievements()
 	if not model.commit_economy(before):
 		return -1
 	main_view.refresh()
@@ -4591,7 +4592,8 @@ func _input(event: InputEvent) -> void:
 			return
 		if arcade_hub_open and not small_mode() and not modal_open:
 			if event.keycode == KEY_ESCAPE:
-				close_arcade_hub()
+				if arcade_hub == null or not arcade_hub.consume_escape():
+					close_arcade_hub()
 				get_viewport().set_input_as_handled()
 			return
 		if event.keycode==KEY_ESCAPE:

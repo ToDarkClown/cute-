@@ -57,19 +57,20 @@ static var _cache: Dictionary = {}
 #
 # Row widths follow the hex grid: 11, 10, 11, 10, 11, 10.
 const HANDMADE := [
-	{ # 1 · clean triples in wide bands; every colour is reachable head-on
+	{ # 1 · clean triples in balanced patches; teaches aiming & dropping without 3-shot wipe
 		"name": "初入花园", "shape": "honeycomb", "colors": 3, "aim": [240.0, 168.0],
-		"blob": 17.0,
+		"blob": 4.8,
 		"rows": [
 			"###########",
 			"##########",
 			"###########",
-			".########.",
+			"##########",
+			".#########.",
 		],
 	},
 	{ # 2 · the whole lower cone hangs from three bubbles on row 1
 		"name": "花园倒影", "shape": "hanging", "colors": 4, "aim": [240.0, 150.0],
-		"blob": 9.0,
+		"blob": 4.2,
 		"rows": [
 			"###########",
 			"....###...",
@@ -81,7 +82,7 @@ const HANDMADE := [
 	},
 	{ # 3 · two islands; the inner faces only answer to a bank shot
 		"name": "双生花岛", "shape": "twin", "colors": 4, "aim": [240.0, 176.0],
-		"blob": 8.0,
+		"blob": 3.8,
 		"rows": [
 			"#####.#####",
 			"####..####",
@@ -93,7 +94,7 @@ const HANDMADE := [
 	},
 	{ # 4 · a ring: open a lane, then choose which side collapses first
 		"name": "藤蔓拱门", "shape": "arch", "colors": 5, "aim": [240.0, 186.0],
-		"blob": 7.0,
+		"blob": 3.6,
 		"rows": [
 			"###########",
 			"##########",
@@ -105,7 +106,7 @@ const HANDMADE := [
 	},
 	{ # 5 · a fat middle column on five thin links, flanked by bank-only wings
 		"name": "丰收花园", "shape": "asymmetric", "colors": 5, "aim": [240.0, 158.0],
-		"blob": 8.0,
+		"blob": 3.5,
 		"rows": [
 			"###########",
 			"##.#####.#",
@@ -186,21 +187,19 @@ static func design(level: int) -> Dictionary:
 	var c := Levels.curve(level)
 	var wobble := sin(float(level) * 0.83)
 	var harvest := level >= 6 and level % 6 == 0
-	var rows := 4
-	if level >= 9:
-		rows = 5
-	if level >= 26:
+	var rows := 5
+	if level >= 14:
 		rows = 6
-	if wobble > 0.72 and rows < 5:
+	if wobble > 0.72 and rows < 6:
 		rows += 1
 	var colors := 4
-	if level >= 16:
+	if level >= 8:
 		colors = 5
-	if level >= 34:
+	if level >= 18:
 		colors = 6
-	if wobble > 0.55 and colors < 6 and level >= 12:
+	if wobble > 0.55 and colors < 6 and level >= 7:
 		colors += 1
-	elif wobble < -0.78 and colors > 4 and level >= 17:
+	elif wobble < -0.78 and colors > 4 and level >= 12:
 		colors -= 1
 	return {
 		"level": level,
@@ -208,10 +207,10 @@ static func design(level: int) -> Dictionary:
 		"curve": c,
 		"rows": clampi(rows, 3, SAFE_ROWS),
 		"colors": clampi(colors, 3, 6),
-		"blob": lerpf(11.0, 4.6, c) * (1.32 if harvest else 1.0),
+		"blob": lerpf(4.6, 2.8, c) * (1.18 if harvest else 1.0),
 		"holes": maxi(0, int(c * 3.0)) - int(harvest),
 		"harvest": harvest,
-		"density": clampf(0.84 + c * 0.15 + wobble * 0.03, 0.8, 1.0),
+		"density": clampf(0.86 + c * 0.13 + wobble * 0.03, 0.82, 1.0),
 		"fill": 0,
 	}
 

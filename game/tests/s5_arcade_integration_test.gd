@@ -218,7 +218,7 @@ func sky_checks() -> void:
 	for level: int in LEVELS:
 		var flight := Flight.new(level, 332)
 		check(flight.config == Flight.Routes.stage(level, 332), "high route generation is deterministic")
-		check(flight.config.flights.size() <= 14 and flight.config.skills.size() >= 4, "high route budgets stay bounded")
+		check(flight.config.flights.size() <= 24 and flight.config.skills.size() >= 4, "high route budgets stay bounded")
 		var model := Model.new()
 		model.state.camp.sky_progress = {"cleared": level - 1, "best_score": 0}
 		model.camp_goals.start_activity(SkyProgress.KIND)
@@ -232,10 +232,15 @@ func sky_checks() -> void:
 		var disk := Store.new()
 		disk.folder = "user://arcade_integration/sky_%d" % level
 		check(disk.save(model.state) and disk.load_state().camp.activity.stage == level, "save and resume high route")
+		flight.weapon = "laser"
+		flight.power = 5
+		flight.wing_count = 2
 		check(SkyProgress.settle(model, true, 12345, flight.loadout(), 300, 60000), "credit one high-route clear")
 		check(not SkyProgress.settle(model, true, 12345, flight.loadout(), 300, 60000), "repeat flight settlement rejected")
 		var next := SkyProgress.launch_gear(a, level + 1, a.next_loadout)
-		check(next.is_empty() and SkyProgress.select_stage(a, level + 1, SkyProgress.next_stage(model.state.camp), next), "next route starts stock")
+		check(next == {"power": 3, "weapons": ["laser", "wing"], "energy": 0}
+			and SkyProgress.select_stage(a, level + 1, SkyProgress.next_stage(model.state.camp), next),
+			"next route carries primary weapon with Raiden level decay")
 
 func run() -> void:
 	var started := Time.get_ticks_usec()

@@ -37,6 +37,8 @@ const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 const Cards = preload("res://scripts/garden_guard/s7_lobby_cards.gd")
 const Lobby = preload("res://scripts/garden_guard/s7_arcade_lobby.gd")
+const Milestones = preload("res://scripts/garden_guard/s5_arcade_milestones.gd")
+const CollectionModal = preload("res://scripts/garden_guard/s7_collection_modal.gd")
 const WindowAudio = preload("res://scripts/garden_guard/audio_service.gd")
 
 const ALL := "全部游戏"
@@ -97,6 +99,10 @@ var recent_chevron: Label
 var recent_bar: Panel
 var recent_bar_style: StyleBoxFlat
 var recent_hit: Button
+var collection_chip: Panel
+var collection_text: Label
+var collection_hit: Button
+var collection_modal: Control
 var peek: TextureRect
 var hero_awning: Panel
 var greeter: TextureRect
@@ -245,6 +251,7 @@ func _build_header() -> void:
 
 	_build_wallet()
 	_build_recent()
+	_build_collection_entry()
 
 func _paint_sign(node: Control) -> void:
 	var tex := Journal.texture("scene/lobby/lobby_sign")
@@ -368,7 +375,7 @@ func _open_recent() -> void:
 	# A suspended session always resumes its exact board, even when a higher
 	# checkpoint exists. A stage > 1 means starting a new round instead.
 	if entry.get("resume", "") == "checkpoint" and Registry.session_kind(model.state.camp).is_empty():
-		stage = maxi(1, int(model.camp_goals.breakout_checkpoint()))
+		stage = maxi(1, int(model.camp_goals.checkpoint_for(id)))
 	_launch(id, stage)
 
 func refresh_header(coins: String, _easy_mode: bool = false) -> void:
@@ -376,6 +383,112 @@ func refresh_header(coins: String, _easy_mode: bool = false) -> void:
 		return
 	wallet.text = coins
 	_update_recent()
+	_update_collection_chip()
+
+func _build_collection_entry() -> void:
+	collection_chip = Panel.new()
+	collection_chip.name = "ArcadeCollection"
+	collection_chip.position = Vector2(640, 12)
+	collection_chip.size = Vector2(228, 46)
+	var chip_skin := Journal.style("scene/lobby/lobby_chip_recent")
+	collection_chip.add_theme_stylebox_override("panel", chip_skin if chip_skin != null else Kit.paper(Color("fdf6e6"), Color("dccbaa"), 12, 1, 2))
+	collection_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board.add_child(collection_chip)
+	var star := Label.new()
+	star.text = "★"
+	star.position = Vector2(10, 9)
+	star.size = Vector2(24, 28)
+	star.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	star.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_size_text(star, 17)
+	star.add_theme_color_override("font_color", Color("d28e1e"))
+	star.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	collection_chip.add_child(star)
+	var caption := Label.new()
+	caption.text = "挑战与收藏"
+	caption.position = Vector2(36, 5)
+	caption.size = Vector2(160, 13)
+	_size_text(caption, 9)
+	caption.add_theme_color_override("font_color", Kit.INK_MUTED)
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	collection_chip.add_child(caption)
+	collection_text = Label.new()
+	collection_text.name = "ArcadeCollectionProgress"
+	collection_text.text = "0/27 星 · 0/9 藏品"
+	collection_text.position = Vector2(36, 20)
+	collection_text.size = Vector2(166, 20)
+	_size_text(collection_text, 12)
+	collection_text.add_theme_color_override("font_color", Journal.INK)
+	collection_text.clip_text = true
+	collection_text.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	collection_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	collection_chip.add_child(collection_text)
+	var chevron := Label.new()
+	chevron.text = "›"
+	chevron.position = Vector2(204, 11)
+	chevron.size = Vector2(16, 24)
+	chevron.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_size_text(chevron, 16)
+	chevron.add_theme_color_override("font_color", Kit.INK_MUTED)
+	chevron.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	collection_chip.add_child(chevron)
+	collection_hit = Button.new()
+	collection_hit.name = "ArcadeCollectionHit"
+	collection_hit.text = ""
+	collection_hit.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	collection_hit.focus_mode = Control.FOCUS_ALL
+	collection_hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	collection_hit.tooltip_text = "查看 9 款小游戏的专属挑战、藏品与游乐园成就"
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		collection_hit.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	collection_hit.add_theme_stylebox_override("focus", Journal.focus_ring(12))
+	collection_hit.mouse_entered.connect(_set_collection_hover.bind(true))
+	collection_hit.mouse_exited.connect(_set_collection_hover.bind(false))
+	collection_hit.focus_entered.connect(_set_collection_hover.bind(true))
+	collection_hit.focus_exited.connect(_set_collection_hover.bind(false))
+	collection_hit.pressed.connect(open_collection)
+	collection_chip.add_child(collection_hit)
+
+	collection_modal = CollectionModal.new()
+	collection_modal.close_requested.connect(close_collection)
+	collection_modal.play_requested.connect(_launch)
+	add_child(collection_modal)
+
+func _set_collection_hover(on: bool) -> void:
+	if collection_chip == null:
+		return
+	var skin := Journal.style("scene/lobby/lobby_chip_recent_hover" if on else "scene/lobby/lobby_chip_recent")
+	if skin != null:
+		collection_chip.add_theme_stylebox_override("panel", skin)
+
+func _update_collection_chip() -> void:
+	if collection_text == null or model == null:
+		return
+	var data := Milestones.summary(model.state)
+	collection_text.text = "%d/%d 星 · %d/%d 藏品" % [int(data.earned), int(data.total), int(data.crests), int(data.games)]
+	if collection_modal != null and collection_modal.visible:
+		collection_modal.refresh()
+
+func open_collection() -> void:
+	if model == null or collection_modal == null:
+		return
+	collection_modal.open_for(model, large_text)
+
+func close_collection() -> void:
+	if collection_modal != null and collection_modal.visible:
+		collection_modal.hide()
+		if is_instance_valid(collection_hit):
+			collection_hit.grab_focus()
+
+func consume_escape() -> bool:
+	if collection_modal != null and collection_modal.visible:
+		close_collection()
+		return true
+	return false
+
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and consume_escape():
+		get_viewport().set_input_as_handled()
 
 func _update_recent() -> void:
 	if recent_chip == null:
@@ -592,6 +705,8 @@ func _build_featured() -> void:
 		_bind_hover(card, hit)
 		if is_hero:
 			_build_hero_cta(card, id)
+		if entry.get("resume", "") == "checkpoint":
+			_build_resume(card, id)
 
 func _build_hero_cta(card, id: String) -> void:
 	cta = Button.new()
@@ -689,9 +804,13 @@ func _build_resume(card, id: String) -> void:
 	resume.add_theme_stylebox_override("focus", Journal.focus_ring(8))
 	for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		resume.add_theme_color_override(slot, Color("8a6414"))
-	_size_text(resume, 10)
-	resume.position = Vector2(card.size.x - 100, 10)
-	resume.size = Vector2(88, 22)
+	_size_text(resume, 11 if card.kind == "feature" else 10)
+	if card.kind == "feature":
+		resume.position = Vector2(card.size.x - 114, 14)
+		resume.size = Vector2(98, 26)
+	else:
+		resume.position = Vector2(card.size.x - 100, 10)
+		resume.size = Vector2(88, 22)
 	resume.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	resume.hide()
 	card.add_child(resume)
@@ -780,6 +899,8 @@ func enter(source: Object, art_source: Object, resume_scroll: bool = false) -> v
 		_remember(active)
 	var first_open := not built
 	rebuild_body()
+	if model != null:
+		model.update_achievements()
 	if first_open:
 		# 静态场景只画一次；之后重进不再整页重绘。
 		board.queue_redraw()
@@ -802,6 +923,7 @@ func enter(source: Object, art_source: Object, resume_scroll: bool = false) -> v
 		arrival.play()
 
 func leave(opened_id: String = "") -> void:
+	close_collection()
 	# Only the app can confirm the transition (e.g. pack assets load asynchronously).
 	if not opened_id.is_empty():
 		_remember(opened_id)
@@ -831,10 +953,10 @@ func _size_text(control: Control, point_size: int) -> void:
 func _refresh_cards() -> void:
 	var active := Registry.session_kind(model.state.camp)
 	var pending_pack: bool = not model.state.profile.get("card_pack_pending", {}).is_empty()
-	var checkpoint: int = model.camp_goals.breakout_checkpoint() if active.is_empty() else 0
 	for id in stalls:
 		var entry := Registry.game(id)
 		var card = stalls[id]
+		var checkpoint: int = model.camp_goals.checkpoint_for(str(id)) if active.is_empty() and entry.get("resume", "") == "checkpoint" else 0
 		var locked := not Registry.enabled(entry, model)
 		var resuming: bool = active == id and not str(entry.get("resume", "")).is_empty()
 		var pending: bool = id == "play_pack" and pending_pack
@@ -864,12 +986,12 @@ func _refresh_cards() -> void:
 				card.meta_text = meta
 				card.refresh_text()
 			card.update_text(title, state, locked, large_text)
-			if card.get("resume_button") != null:
-				card.checkpoint = checkpoint
-				card.resume_button.visible = not locked and checkpoint > 1
-				if card.resume_button.visible:
-					card.resume_button.text = "续玩 %d 关" % checkpoint
-					card.resume_button.tooltip_text = "从第 %d 关继续，保留已通过的关卡" % checkpoint
+		if card.get("resume_button") != null:
+			card.checkpoint = checkpoint
+			card.resume_button.visible = not locked and not busy and checkpoint > 1
+			if card.resume_button.visible:
+				card.resume_button.text = "续玩 %d 关" % checkpoint
+				card.resume_button.tooltip_text = "从第 %d 关继续，保留已通过的关卡" % checkpoint
 		if card.hovered_now and model.state.settings.reduced_motion:
 			card.set_hover(false, true)
 

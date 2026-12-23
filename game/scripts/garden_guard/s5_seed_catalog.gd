@@ -72,6 +72,7 @@ const SAVE_PET_MAX := 426.0
 const ENERGY_MAX := 108.0
 const ENERGY_GAIN := 12.0
 const ENERGY_GOLD := 14.0
+const ENERGY_COMBO_BONUS := 2.0
 const ENERGY_STEP := 36.0
 const ENERGY_NEED_CAP := 240.0
 ## 能量条格数：一格 ≈ 一颗，玩家能直接数出"还差几颗"。
@@ -106,7 +107,7 @@ const PLANS := {
 	"stream": {"builder": "lane", "count": 4, "gap": 0.24, "step": 26.0, "sway": 0.0, "vx": 0.0, "color": "current"},
 	"alternate": {"builder": "lane", "count": 4, "gap": 0.46, "step": 6.0, "sway": 0.0, "vx": 0.0, "color": "alternate"},
 	"wave": {"builder": "lane", "count": 5, "gap": 0.26, "step": -14.0, "sway": 46.0, "vx": 0.0, "color": "current"},
-	"fork": {"builder": "fork", "count": 3, "gap": 0.26, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "current"},
+	"fork": {"builder": "fork", "count": 4, "gap": 0.24, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "current"},
 	"thorn": {"builder": "thorn", "count": 2, "gap": 0.32, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "current"},
 	"goldline": {"builder": "goldline", "count": 2, "gap": 0.50, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "gold"},
 	"goldfan": {"builder": "fan", "count": 3, "gap": 0.24, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "gold"},
@@ -191,6 +192,16 @@ static func plan(plan_id: String) -> Dictionary:
 
 static func base_score(kind: int) -> int:
 	return SCORE[clampi(kind, 0, SCORE.size() - 1)]
+
+## 连击加分：进入 10 / 25 / 50 连击后，每颗正确接取额外加 +1 / +2 / +3 分。
+static func combo_bonus(streak: int) -> int:
+	if streak >= 50:
+		return 3
+	if streak >= 25:
+		return 2
+	if streak >= 10:
+		return 1
+	return 0
 
 ## 该种子需要的篮子颜色；-1 表示任意颜色都能接。
 static func required_color(kind: int) -> int:

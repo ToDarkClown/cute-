@@ -538,6 +538,24 @@ func draw_front() -> void:
 			draw_effect(front, effect)
 	draw_status(front)
 	draw_banner(front)
+	if bool(activity.get("paused", false)) and not bool(activity.get("ended", false)) and not bool(activity.get("level_done", false)):
+		draw_pause(front)
+
+func draw_pause(canvas: CanvasItem) -> void:
+	canvas.draw_rect(FIELD, Color(0.14, 0.11, 0.07, 0.42))
+	var card := Rect2(120, 152, 240, 92)
+	panel(canvas, card, Color("fff8e9"), Color("b59066"), 12, 2)
+	if font == null:
+		return
+	var title := "暂停"
+	var tw := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+	canvas.draw_string(font, Vector2(240.0 - tw * 0.5, 184.0), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, INK)
+	var sub := "按 P 或点击暂停键继续"
+	var sw := font.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+	canvas.draw_string(font, Vector2(240.0 - sw * 0.5, 207.0), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, MUTED)
+	var info := "第 %d 关 · 第 %d/%d 波" % [int(activity.get("level", 1)), clampi(int(activity.get("stage", 1)), 1, wave_count()), wave_count()]
+	var iw := font.get_string_size(info, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+	canvas.draw_string(font, Vector2(240.0 - iw * 0.5, 228.0), info, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("48967d"))
 
 func draw_frame_layer() -> void:
 	var frame_tex := Journal.texture("scene/marble/cabinet_frame")
@@ -551,7 +569,7 @@ func draw_frame_layer() -> void:
 		frame_layer.draw_style_box(score_box, Rect2(344, 5, 120, 44))
 	var progress_box := Journal.style("scene/marble/hud_progress")
 	if progress_box != null:
-		frame_layer.draw_style_box(progress_box, Rect2(228, FOOTER_Y, 86, 29))
+		frame_layer.draw_style_box(progress_box, Rect2(192, FOOTER_Y, 78, 29))
 	if not activity.is_empty():
 		var total := wave_count()
 		var wave := clampi(int(activity.get("stage", 1)), 1, total)
@@ -559,8 +577,8 @@ func draw_frame_layer() -> void:
 		var pip_done := Journal.texture("scene/marble/wave_pip_done")
 		var pip_now := Journal.texture("scene/marble/wave_pip_now")
 		var pip_todo := Journal.texture("scene/marble/wave_pip_todo")
-		var step_x := 9.5 if total >= 4 else 10.5
-		var center_x := 249.5 if total >= 4 else 252.0
+		var step_x := 8.5 if total >= 4 else 9.5
+		var center_x := 213.5 if total >= 4 else 215.5
 		for i in range(total):
 			var pip_tex := pip_done if (done or i < wave - 1) else (pip_now if i == wave - 1 else pip_todo)
 			if pip_tex != null:
@@ -568,13 +586,13 @@ func draw_frame_layer() -> void:
 				frame_layer.draw_texture_rect(pip_tex, Rect2(cx - 6.0, FOOTER_Y + 8.5, 12.0, 12.0), false)
 		var count_icon := Journal.texture("scene/marble/hud_count_icon")
 		if count_icon != null:
-			frame_layer.draw_texture_rect(count_icon, Rect2(274.0, FOOTER_Y + 8.5, 18.0, 12.0), false)
+			frame_layer.draw_texture_rect(count_icon, Rect2(236.0, FOOTER_Y + 8.5, 16.0, 12.0), false)
 		var m: Dictionary = activity.get("marble", {})
 		var left: int = (m.get("beads", []) as Array).size() + int(m.get("pending", 0))
 		if font != null:
 			var text := str(left)
 			var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
-			frame_layer.draw_string(font, Vector2(309.0 - w, FOOTER_Y + 19.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, INK)
+			frame_layer.draw_string(font, Vector2(265.0 - w, FOOTER_Y + 19.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, INK)
 	draw_coins(frame_layer)
 	for effect in effects:
 		if effect.life > 0.0 and effect.kind == "fly":

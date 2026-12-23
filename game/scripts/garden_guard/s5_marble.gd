@@ -755,7 +755,8 @@ static func clear_run(a: Dictionary, lo: int, hi: int) -> void:
 	var depth: int = a.combo + 1
 	a.combo = depth
 	a.best_combo = maxi(a.best_combo, depth)
-	a.combo_score = int(a.get("combo_score", 0)) + count * 10
+	var points := int(round(float(count * 10) * (1.0 + 0.5 * float(mini(depth - 1, 6)))))
+	a.combo_score = int(a.get("combo_score", 0)) + points
 	emit(a, "pop", center, color, count, balls)
 	if depth >= 2:
 		emit(a, "chain", center, color, depth)
@@ -763,9 +764,9 @@ static func clear_run(a: Dictionary, lo: int, hi: int) -> void:
 		emit(a, "bomb", center, color, count)
 	for i in range(count):
 		beads.remove_at(lo)
-	Registry.note_credit(a, count * 10)
-	a.score = mini(Limits.SCORE, a.score + count * 10)
-	emit(a, "score", center, color, count * 10)
+	Registry.note_credit(a, points)
+	a.score = mini(Limits.SCORE, a.score + points)
+	emit(a, "score", center, color, points)
 	mirror(a)
 	match special:
 		SPECIAL_FREEZE:

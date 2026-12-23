@@ -5,7 +5,16 @@ const KIND := "play_sky"
 const TITLE := "萝卜空战"
 const VERSION := 1
 const CANVAS := Vector2i(400, 610)
-const WEAPONS := ["missile", "laser", "chain", "wing"]
+const PRIMARY_WEAPONS := ["spread", "laser", "plasma", "missile", "blade", "prism"]
+const WEAPONS := ["spread", "laser", "plasma", "missile", "blade", "prism", "chain", "wing", "wing2"]
+const WEAPON_NAMES := {
+	"spread": "宽幅散射",
+	"laser": "贯穿激光",
+	"plasma": "锁敌电浆",
+	"missile": "齐射飞弹",
+	"blade": "旋风回刃",
+	"prism": "折射棱镜",
+}
 const FIRST_CLEAR_RANK := 0
 const SAVE_LIMIT := 999999999999
 
@@ -22,6 +31,51 @@ static func next_stage(camp: Dictionary) -> int:
 
 static func reward(won: bool, stage: int, cleared: int, ranks: Array) -> int:
 	return int(ranks[FIRST_CLEAR_RANK]) if won and stage == cleared + 1 else 0
+
+static func primary_of(gear: Dictionary) -> String:
+	var list: Array = gear.get("weapons", [])
+	for item in list:
+		var id := str(item)
+		if id == "chain":
+			return "plasma"
+		if id in PRIMARY_WEAPONS:
+			return id
+	return "spread"
+
+static func wings_of(gear: Dictionary) -> int:
+	var list: Array = gear.get("weapons", [])
+	if "wing2" in list:
+		return 2
+	if "wing" in list:
+		return 1
+	return 0
+
+static func decay_power(power: int) -> int:
+	var level := clampi(power, 1, 5)
+	if level >= 4:
+		return level - 2
+	return maxi(1, level - 1)
+
+## 通关带入下一关：保留当前主武器系并降档（Lv5→3、Lv4→2、Lv3→2、Lv2→1），僚机减 1，脉冲归零。
+static func carry_gear(gear: Dictionary) -> Dictionary:
+	var primary := primary_of(gear)
+	var next_power := decay_power(int(gear.get("power", 1)))
+	var next_weapons := [primary]
+	if wings_of(gear) >= 2:
+		next_weapons.append("wing")
+	return {"power": next_power, "weapons": next_weapons, "energy": 0}
+
+static func weapon_label(id: String) -> String:
+	return str(WEAPON_NAMES.get("plasma" if id == "chain" else id, "宽幅散射"))
+
+static func gear_label(gear: Dictionary) -> String:
+	if gear.is_empty():
+		return "宽幅散射 Lv1"
+	var text := "%s Lv%d" % [weapon_label(primary_of(gear)), clampi(int(gear.get("power", 1)), 1, 5)]
+	var wings := wings_of(gear)
+	if wings > 0:
+		text += " · 僚机 ×%d" % wings
+	return text
 
 static func settle(model: Variant, won: bool, score: int, gear: Dictionary, credit: int = 0, active_ms: int = 0) -> bool:
 	var camp: Dictionary = model.state.camp
@@ -41,7 +95,7 @@ static func settle(model: Variant, won: bool, score: int, gear: Dictionary, cred
 	camp.sky_progress = {"cleared": maxi(int(old.cleared), stage) if won else int(old.cleared),
 		"best_score": maxi(int(old.best_score), score)}
 	active.phase = "clear" if won else "lost"
-	active.next_loadout = gear.duplicate(true) if won else {}
+	active.next_loadout = carry_gear(gear) if won else {}
 	active.score = score
 	active.coins = earned.applied
 	active.economy_version = Registry.Wallet.Rules.VERSION
@@ -50,9 +104,13 @@ static func settle(model: Variant, won: bool, score: int, gear: Dictionary, cred
 	model.update_achievements()
 	return model.commit_economy(before)
 
-# 历史在途档保留自己的起装，从同一关重新起飞；不改读取结构和旧结算回执。
+## 历史在途档保留起装；通关进入下一关继承降档后的武器系；战败重飞或重选关卡从初始装开始。
 static func launch_gear(active: Dictionary, stage: int, archived: Dictionary) -> Dictionary:
-	return archived if active.get("phase") == "flight" and int(active.get("stage", 0)) == stage else {}
+	if active.get("phase") == "flight" and int(active.get("stage", 0)) == stage:
+		return archived
+	if active.get("phase") == "clear" and stage == int(active.get("stage", 0)) + 1 and not archived.is_empty():
+		return archived
+	return {}
 
 static func select_stage(active: Dictionary, stage: int, checkpoint: int, carried: Dictionary = {}) -> bool:
 	if stage < 1 or stage > checkpoint or active.get("kind") != KIND:

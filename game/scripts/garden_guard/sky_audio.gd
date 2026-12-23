@@ -1,12 +1,14 @@
 extends RefCounted
 
-# 萝卜空战 V2 音频：全部由本项目合成，无外部音源。
+# 萝卜空战 V4 音频：全部由本项目合成，无外部音源。
 # 音效走既有 6 路播放池，音乐由空战视图自带的两个播放器交叉淡入。
 
 const RATE := 16000
 const CUES := {
 	"shot": [520.0, .050, -.30, .06, .10],
 	"shot_heavy": [336.0, .065, -.34, .18, .13],
+	"blade": [460.0, .085, .38, .14, .12],
+	"prism": [760.0, .065, .22, .08, .11],
 	"hit": [300.0, .048, -.40, .10, .20],
 	"hit_heavy": [178.0, .080, -.30, .28, .24],
 	"pop": [140.0, .180, -.55, .38, .30],
@@ -18,8 +20,12 @@ const CUES := {
 	"laser": [520.0, .120, -.10, .22, .10],
 	"chain": [360.0, .140, .55, .30, .20],
 	"hurt": [120.0, .300, -.40, .45, .26],
+	"shield_break": [390.0, .240, -.48, .30, .24],
 	"upgrade": [523.25, .300, .00, .20, .20],
 	"pickup": [660.0, .160, .35, .10, .16],
+	"medal": [880.0, .180, .42, .05, .18],
+	"graze": [1120.0, .045, .30, .08, .08],
+	"boost": [260.0, .480, .85, .26, .22],
 	"combo": [440.0, .160, .25, .05, .12],
 	"charge": [200.0, .340, .90, .22, .16],
 	"super": [70.0, .600, -.30, .50, .34],
@@ -32,10 +38,11 @@ const CUES := {
 	"lose": [220.0, .900, -.55, .25, .26],
 	"ui": [600.0, .050, .00, .05, .08],
 }
-const PRIORITY := ["final", "boss_boom", "super", "win", "lose", "warning", "boss_ready", "hurt",
-	"phase", "ready", "upgrade", "pickup", "elite", "combo", "charge", "laser", "chain",
-	"missile", "pop_mid", "pop", "tell", "hit_heavy", "hit", "shot_heavy", "shot", "ui"]
-const FREQUENT := ["shot", "shot_heavy", "hit", "hit_heavy", "pop", "pop_mid", "laser", "chain"]
+const PRIORITY := ["final", "boss_boom", "super", "win", "lose", "boost", "warning", "boss_ready", "hurt",
+	"shield_break", "phase", "ready", "upgrade", "medal", "pickup", "elite", "combo", "charge", "laser",
+	"chain", "missile", "blade", "prism", "pop_mid", "pop", "tell", "hit_heavy", "hit", "graze",
+	"shot_heavy", "shot", "ui"]
+const FREQUENT := ["shot", "shot_heavy", "blade", "prism", "graze", "hit", "hit_heavy", "pop", "pop_mid", "laser", "chain"]
 const MUSIC_BPM := {"stage": 132.0, "boss": 152.0}
 
 var cooldowns := {}
@@ -106,7 +113,7 @@ static func synth(cue: String) -> AudioStreamWAV:
 	for index in range(count):
 		var t := float(index) / count
 		var frequency: float = spec[0] * (1.0 + float(spec[2]) * t)
-		if cue in ["upgrade", "pickup", "ready", "combo", "win"]:
+		if cue in ["upgrade", "pickup", "medal", "ready", "combo", "win"]:
 			frequency *= [1.0, 1.25, 1.5, 2.0][mini(3, int(t * 4))]
 		phase = fposmod(phase + frequency / RATE, 1.0)
 		noise = lerpf(noise, rng.randf_range(-1, 1), .24)
@@ -143,27 +150,22 @@ static func bake_music(kind: String) -> AudioStreamWAV:
 		var chord: Array = chords[bar]
 		var root: int = roots[bar]
 		var base := int(beat * 4.0 * float(bar) * RATE)
-		# 低音：八分音符推进，后半拍跳八度。
 		for step in range(8):
 			var at := base + int(beat * .5 * float(step) * RATE)
 			var note: int = root + (12 if step % 4 == 3 else 0)
 			add_tone(buffer, at, int(beat * .48 * RATE), midi(note), 0, .16, 1.4)
-		# 琶音：十六分音符。
 		for step in range(16):
 			var at := base + int(beat * .25 * float(step) * RATE)
 			var tone: int = chord[step % 3] + (12 if step >= 12 else 0)
 			add_tone(buffer, at, int(beat * .21 * RATE), midi(tone), 1, .12, 1.8)
-		# 底鼓与军鼓。
 		for step in [0, 2]:
 			add_tone(buffer, base + int(beat * float(step) * RATE), int(beat * .18 * RATE), 55.0, 2, .34, 2.6)
 		if boss:
 			for step in [1, 3]:
 				add_noise(buffer, base + int(beat * float(step) * RATE), int(beat * .16 * RATE), .20, 2.2)
-		# 踩镲。
 		for step in range(8):
 			var at := base + int(beat * .5 * float(step) * RATE)
 			add_noise(buffer, at, int(beat * .09 * RATE), .07 if step % 2 == 0 else .11, 3.0)
-		# 主旋律：两小节一句。
 		if (not boss and bar % 2 == 0) or (boss and bar >= 2):
 			var phrase: Array = LEAD[bar]
 			for step in range(8):

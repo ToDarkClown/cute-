@@ -224,6 +224,50 @@ func run() -> void:
 	hub.select_filter("最近游玩")
 	check(hub.filter == hub.ALL and hub.stalls["play_pea"].visible, "obsolete category filters are inert")
 
+	# 九款小游戏专属收藏与三档挑战：顶栏不重叠、弹窗展示 9 项收藏与 9 项成就、Esc 仅关收藏窗、新成就落盘可校验。
+	var col_rect: Rect2 = hub.collection_chip.get_global_rect()
+	var recent_rect: Rect2 = hub.recent_chip.get_global_rect()
+	var peek_rect: Rect2 = hub.peek.get_global_rect() if hub.peek != null else Rect2()
+	check(not col_rect.intersects(recent_rect, false) and not col_rect.intersects(peek_rect, false),
+		"collection chip sits cleanly between peek and recent without overlap")
+	check(hub.collection_text.text.contains("/27 星"), "collection chip shows live star progress")
+	hub.collection_hit.pressed.emit()
+	await frames(3)
+	check(hub.collection_modal.visible and hub.collection_modal.grid.get_child_count() == 9
+		and hub.collection_modal.ach_grid.get_child_count() == 9,
+		"collection modal displays all 9 minigame milestones and 9 arcade achievements")
+	var esc := InputEventKey.new()
+	esc.keycode = KEY_ESCAPE
+	esc.pressed = true
+	root.push_input(esc, true)
+	await frames(2)
+	check(not hub.collection_modal.visible and app.arcade_hub_open, "Esc closes collection modal without exiting lobby")
+
+	# 验证 6 项新增小游戏成就与老虎机统计通过存档校验器。
+	app.model.state.camp.sky_progress = {"cleared": 9, "best_score": 18000}
+	app.model.state.camp.bubble_stage = {"reached": 16, "cleared": 15}
+	app.model.camp_goals.Levels.note(app.model.state.camp, "play_marble", 17, true)
+	app.model.state.camp.arcade_best = {"play_pea": 600, "play_pinball": 620, "play_ball": 9000, "play_marble": 9000}
+	app.model.state.camp.breakout_best = {"stage": 15, "combo": 25, "cleared": 15}
+	var fruit_book: Dictionary = app.model.camp_goals.fruit_book().duplicate(true)
+	fruit_book.rounds = 20
+	fruit_book.counts = {"small_triple": 1, "large_triple": 1, "train": 1, "grand_slam": 1, "chicken_super": 1}
+	app.model.state.camp.fruit_v4 = fruit_book
+	for card_idx in range(8):
+		app.model.state.profile.card_dex["card_%d" % card_idx] = {"count": 5, "best_star": 5, "stars": [1, 2, 3, 4, 5]}
+	app.model.state.camp.slot_stats = {"spins": 40, "wins": 30, "best_lines": 5}
+	app.model.update_achievements()
+	var unlocked: Array = app.model.state.profile.achievements
+	for ach_id in ["sky_ace", "bubble_climber", "marble_climber", "fruit_collector", "pack_collector", "arcade_collector"]:
+		check(ach_id in unlocked, "new arcade achievement unlocks: " + ach_id)
+	hub._update_collection_chip()
+	check(hub.collection_text.text.begins_with("25/27 星") or hub.collection_text.text.begins_with("24/27 星") or hub.collection_text.text.begins_with("26/27 星") or hub.collection_text.text.begins_with("27/27 星"),
+		"collection chip reflects high star count: " + hub.collection_text.text)
+	app.model.state.profile.card_dex.clear()
+	app.model.state.camp.erase("fruit_v4")
+	var valid_store := preload("res://scripts/garden_guard/s5_save_store.gd").new()
+	check(valid_store.valid(app.model.state), "save store validates new arcade achievements and slot_stats: " + valid_store.error)
+
 	app.close_arcade_hub()
 	var before_slots: Array = Lobby.featured()
 	Lobby.data()["featured"] = [{"id": "play_pinball", "slot": "hero"},

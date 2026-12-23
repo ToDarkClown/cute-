@@ -533,6 +533,8 @@ func achievement_progress() -> Dictionary:
 		var score: int=best.get(kind,0)
 		if score>=Companion.Arcade.GOALS[kind][0]:arcade_kinds+=1
 		if score>=Companion.Arcade.GOALS[kind][1]:arcade_high+=1
+	var milestones = preload("res://scripts/garden_guard/s5_arcade_milestones.gd")
+	var m := milestones.metrics(state)
 	return {
 		"wins":p.settled.size(),
 		"campaign":p.cleared.filter(func(id):return campaign.positions.has(id)).size(),
@@ -542,6 +544,12 @@ func achievement_progress() -> Dictionary:
 		"legacy_talents":p.tree.filter(func(id): return Progress.NODES.has(id)).size(),
 		"arcade_kinds":arcade_kinds,
 		"arcade_high":arcade_high,
+		"sky_cleared":int(m.sky_cleared),
+		"bubble_cleared":int(m.bubble_cleared),
+		"marble_cleared":int(m.marble_cleared),
+		"fruit_awards":int(m.fruit_awards),
+		"card_dex_cells":int(m.card_dex_cells),
+		"milestone_stars":milestones.total_stars(state),
 	}
 
 func update_achievements() -> void:

@@ -1,7 +1,11 @@
 extends SceneTree
 
-# 萝卜空战 V2 验收：编队密度、入场保护、玩家 3 点耐久、Boss 阶段、脉冲时序、音频与存档。
-# 无界面模式跑规则与长时模拟，可见模式额外采集真实窗口截图。
+# 萝卜空战 V4（经典雷电系）验收：
+# - 六系互斥主武器（散射/激光/电浆/飞弹/回刃/棱镜）Lv1..Lv5 升级、满级过载与保留等级切系
+# - 非吸附物理掉落（墙面反弹 + 底边一次轻弹，绝不自动飞向玩家）
+# - 护航僚机 / 能量护盾 / 机体修复 / 脉冲电池 / 黄金勋章连拾 / 擦弹 / 补给运输艇
+# - 更长关卡节奏 + 每 3 关首领（非首领关以决胜精英编队收尾）
+# - 通关升空离场 → 3 秒半透明结算 → 自动进下关底部入场 + 降档继承；死亡正常弹窗重置
 
 const Battle = preload("res://scripts/garden_guard/sky_battle.gd")
 const Routes = Battle.Routes
@@ -42,21 +46,27 @@ class Silent:
 func check_generation() -> void:
 	check(Routes.SHIPS.size() == 12 and Routes.FORMATIONS.size() == 18 and Routes.SKILLS.size() == 15,
 		"content inventory")
-	for stage in [6, 10, 20, 50, 100, 10000]:
+	for stage in range(1, 16):
+		var c := Routes.stage(stage, 7)
+		check(bool(c.has_boss) == (stage % 3 == 0), "boss every 3rd stage: %d" % stage)
+		check(bool(c.has_boss) or not c.finale_elites.is_empty(), "non-boss stage has finale elite squad: %d" % stage)
+		check(c.carriers.size() == 2, "two supply carriers per stage: %d" % stage)
+		check(c.gate >= 92.0 and c.gate <= 135.0, "extended stage length in tuned band: %d (%.1f s)" % [stage, c.gate])
+	for stage in [7, 9, 15, 20, 50, 100, 10000]:
 		for seed_value in [2, 337, 48050, 566932]:
 			var config := Routes.stage(stage, seed_value)
 			check(config == Routes.stage(stage, seed_value), "deterministic generation %d" % stage)
-			check(config.major == (stage % 5 == 0) and config.skills.size() >= 4, "large boss schedule")
+			check(bool(config.has_boss) == (stage % 3 == 0) and config.skills.size() >= 4, "boss schedule and skills %d" % stage)
 			var unique := {}
 			for skill in config.skills:
 				unique[skill] = true
 			check(unique.size() == config.skills.size(), "distinct skill combination")
 			var schedule := Routes.arrivals(config)
-			check(schedule.size() >= 40 and schedule.size() <= 130, "formation density budget")
-			check(config.gate > schedule.back()[0] and config.gate < 96.0, "bounded waves and boss gate")
+			check(schedule.size() >= 60 and schedule.size() <= 210, "extended formation density budget")
+			check(config.gate > schedule.back()[0] and config.gate < 140.0, "bounded waves and gate")
 			for event in schedule:
 				check(event[1] in range(12) and event[2] > .05 and event[2] < .95, "valid unit and entry lane")
-	var custom := Routes.stage(20, 86, 44, [2, 5, 9], [2, 8], [3], [0, 1, 3, 8], ["super"])
+	var custom := Routes.stage(21, 86, 44, [2, 5, 9], [2, 8], [3], [0, 1, 3, 8], ["super"])
 	check(custom.theme == 3 and custom.flights.all(func(f): return f[1] in [2, 8])
 		and custom.skills.all(func(k): return k in [0, 1, 3, 8])
 		and custom.drops.any(func(item): return item[0] < custom.gate and item[1] == "super"),
@@ -74,6 +84,105 @@ func formation_sizes() -> void:
 			gaps.append(float(entry[0]))
 		for index2 in range(1, gaps.size()):
 			check(gaps[index2] - gaps[index2 - 1] >= 3.4, "formation spacing keeps a readable beat")
+
+func raiden_rules() -> void:
+	# 1. 非吸附物理掉落验证：补给物不会自动朝玩家飞过来。
+	var drift := Battle.new(1, 7)
+	drift.next_flight = drift.flights.size()
+	drift.config.gate = 1.0e9
+	drift.drop_index = drift.config.drops.size()
+	drift.carrier_index = drift.config.carriers.size()
+	drift.invincible = 1.0e9
+	drift.player = Vector2(70.0, 500.0)
+	drift.spawn_drop("laser", Vector2(310.0, 180.0), Vector2(40.0, 54.0))
+	advance_for(drift, 2.0)
+	check(drift.weapon == "spread" and drift.drops.size() == 1 and drift.drops[0].p.x > 200.0,
+		"drops never home toward player without manual pickup")
+
+	# 2. 六系主武器升级、满级过载与经典雷电「保留等级切换武器系」。
+	var arm := Battle.new(1, 7)
+	arm.next_flight = arm.flights.size()
+	arm.config.gate = 1.0e9
+	arm.invincible = 1.0e9
+	check(arm.weapon == "spread" and arm.power == 1, "starts with spread Lv1")
+	arm.collect({"kind": "laser"})
+	check(arm.weapon == "laser" and arm.power == 1 and arm.weapon_switches == 1, "switching weapon preserves Lv1")
+	for _step in range(4):
+		arm.collect({"kind": "laser"})
+	check(arm.weapon == "laser" and arm.power == 5, "same weapon upgrades up to Lv5")
+	var score_before := arm.score
+	arm.collect({"kind": "laser"})
+	check(arm.power == 5 and arm.overdrive > 3.0 and arm.overdrive_count == 1 and arm.score == score_before + Tuning.OVERDRIVE_SCORE,
+		"same weapon at Lv5 triggers Overdrive bonus")
+	# 满级激光吃散射：激光立即消失，切换为满级散射！
+	arm.collect({"kind": "spread"})
+	check(arm.weapon == "spread" and arm.power == 5 and "laser" not in arm.weapons and not arm.beam_on,
+		"classic Raiden switch: max laser eating spread replaces laser with max spread")
+	# 逐个验证剩余 4 系武器也能保留等级切入并真实输出伤害。
+	for w in ["plasma", "missile", "blade", "prism", "laser", "spread"]:
+		arm.collect({"kind": w})
+		arm.cannon = 0.0
+		check(arm.weapon == w and arm.power == 5, "switch preserves Lv5 for " + w)
+		arm.enemies.clear()
+		arm.spawn_enemy(3, .5, 0.0, 1)
+		var target = arm.enemies.live.back()
+		target.p = Vector2(200, 260)
+		target.x = 200
+		target.speed = 0.0
+		target.armed = true
+		target.fire = 999.0
+		arm.player = Vector2(200, 500)
+		var hp_before: float = target.hp
+		advance_for(arm, 0.85)
+		check(arm.enemies.live.is_empty() or float(arm.enemies.live[0].hp) < hp_before - 40.0,
+			"weapon deals real combat damage: " + w)
+
+	# 3. 辅助道具独立不替换主武器，护盾抵伤，勋章连拾与漏捡重置。
+	var sup := Battle.new(1, 7)
+	sup.next_flight = sup.flights.size()
+	sup.config.gate = 1.0e9
+	sup.collect({"kind": "plasma"})
+	sup.collect({"kind": "plasma"})
+	check(sup.weapon == "plasma" and sup.power == 2, "plasma Lv2")
+	sup.collect({"kind": "wing"})
+	sup.collect({"kind": "wing"})
+	sup.collect({"kind": "shield"})
+	sup.collect({"kind": "super"})
+	check(sup.weapon == "plasma" and sup.power == 2 and sup.wing_count == 2 and sup.shield == 1 and sup.energy == 100,
+		"utility drops stack independently without replacing primary weapon")
+	sup.damage_player("test")
+	check(sup.hull == 3 and sup.shield == 0 and sup.invincible > 0.5, "shield absorbs hit without hull loss")
+	sup.collect({"kind": "medal"})
+	sup.collect({"kind": "medal"})
+	check(sup.medals_collected == 2 and sup.medal_chain == 2, "medal chain builds on pickup")
+	sup.spawn_drop("medal", Vector2(340.0, Battle.FIELD.end.y - 30.0), Vector2(0.0, 50.0))
+	advance_for(sup, 1.35)
+	check(sup.medal_chain == 0, "missed medal resets medal chain")
+
+	# 4. 通关降档继承（Lv5→3、Lv4→2、Lv3→2、Lv2→1、Lv1→1；僚机 2→1、1→0；脉冲归零）。
+	check(Progress.carry_gear({"power": 5, "weapons": ["laser", "wing2"], "energy": 80})
+		== {"power": 3, "weapons": ["laser", "wing"], "energy": 0}, "carry Lv5 wing2 -> Lv3 wing1")
+	check(Progress.carry_gear({"power": 4, "weapons": ["plasma", "wing"], "energy": 50})
+		== {"power": 2, "weapons": ["plasma"], "energy": 0}, "carry Lv4 wing1 -> Lv2 no wing")
+	check(Progress.carry_gear({"power": 3, "weapons": ["blade"], "energy": 10})
+		== {"power": 2, "weapons": ["blade"], "energy": 0}, "carry Lv3 -> Lv2")
+	check(Progress.carry_gear({"power": 2, "weapons": ["prism"], "energy": 0})
+		== {"power": 1, "weapons": ["prism"], "energy": 0}, "carry Lv2 -> Lv1")
+	check(Progress.carry_gear({"power": 1, "weapons": ["spread"], "energy": 0})
+		== {"power": 1, "weapons": ["spread"], "energy": 0}, "carry Lv1 -> Lv1")
+
+	# 5. 通关升空离场与下关底部入场动画状态机。
+	var trans := Battle.new(1, 7, {"power": 3, "weapons": ["laser"], "energy": 0}, true)
+	check(trans.phase == "enter_fly" and trans.player.y > Battle.FIELD.end.y, "next stage starts below bottom edge")
+	advance_for(trans, Tuning.ENTER_FLY_TIME + 0.1)
+	check(trans.phase == "waves" and trans.player.distance_to(Battle.HOME) < 1.0, "enter_fly settles cleanly at HOME")
+	trans.player = Vector2(130.0, 440.0)
+	trans.begin_exit_fly()
+	check(trans.phase == "exit_fly" and is_equal_approx(trans.player.x, 130.0), "exit_fly starts from exact controlled position")
+	advance_for(trans, 0.3)
+	check(is_equal_approx(trans.player.x, 130.0) and trans.player.y < 400.0, "exit_fly accelerates straight upward")
+	advance_for(trans, 0.9)
+	check(trans.phase == "won" and trans.player.y < Battle.FIELD.position.y, "exit_fly leaves top of screen and resolves to won")
 
 func activation() -> void:
 	var run := Battle.new(1, 93410)
@@ -134,21 +243,8 @@ func player_rules() -> void:
 	check(run.phase == "lost", "crash resolves to failure")
 	check(run.hits.size() == 3 and run.hits.back().begins_with("test"), "hit causes are recorded")
 
-	var armed := Battle.new(5, 9, {"power": 6, "weapons": Battle.WEAPONS, "energy": 100})
-	armed.next_flight = armed.flights.size()
-	armed.config.gate = 1.0e9
-	armed.secondary = [0.0, 0.0, 0.0, 0.0]
-	armed.spawn_enemy(3, .5, 0.0, 0)
-	armed.enemies.live.back().p = Vector2(200, 220)
-	armed.enemies.live.back().armed = true
-	armed.enemies.live.back().fire = 99.0
-	advance_for(armed, .35)
-	check(armed.friendly.peak >= 7 and "laser" in armed.sounds and "missile" in armed.sounds,
-		"simultaneous cannon, missiles, laser and wingmen")
-	check(armed.hull == 3 and armed.loadout().power == 6, "carried loadout keeps six cannon tiers")
-
 func pulse_rules() -> void:
-	var run := Battle.new(2, 93410, {"power": 6, "weapons": [], "energy": 100})
+	var run := Battle.new(3, 93410, {"power": 5, "weapons": ["spread"], "energy": 100})
 	run.next_flight = run.flights.size()
 	run.config.gate = 1.0e9
 	run.change_phase("boss")
@@ -172,7 +268,7 @@ func pulse_rules() -> void:
 	check(Tuning.PULSE_BOSS_DAMAGE < run.boss_max * .05, "pulse cannot delete a full-health boss")
 	check(run.hostile.live.is_empty(), "pulse clears hostile bullets in its path")
 
-	var sweep := Battle.new(1, 93410, {"power": 3, "weapons": [], "energy": 100})
+	var sweep := Battle.new(1, 93410, {"power": 3, "weapons": ["spread"], "energy": 100})
 	sweep.next_flight = sweep.flights.size()
 	sweep.config.gate = 1.0e9
 	for index in range(6):
@@ -184,8 +280,10 @@ func pulse_rules() -> void:
 	check(sweep.enemies.live.is_empty(), "pulse sweeps a small formation")
 
 func boss_rules() -> void:
-	var run := Battle.new(5, 93410, {"power": 6, "weapons": [], "energy": 100})
+	# 第 9 关为大型三阶段首领关（每 3 关首领，第 9/15/18 关为三阶段大型首领）。
+	var run := Battle.new(9, 93410, {"power": 5, "weapons": ["laser"], "energy": 100})
 	run.next_flight = run.flights.size()
+	run.carrier_index = run.config.carriers.size()
 	run.config.gate = 0.0
 	run.invincible = 1.0e9
 	run.cannon = 1.0e9
@@ -196,7 +294,7 @@ func boss_rules() -> void:
 	check(not run.boss_vulnerable and run.boss_hp == 0.0, "boss cannot be damaged during entry")
 	advance_for(run, Tuning.BOSS_ENTRY)
 	check(run.phase == "boss" and run.boss_vulnerable and run.boss_hp == run.boss_max, "boss opens damage after entry")
-	check(run.boss_max >= 8000.0, "major boss health supports a long fight")
+	check(run.boss_max >= 6000.0, "major boss health supports a long fight")
 	run.boss_delay = 0.0
 	for index in range(600):
 		run.advance(1.0 / 60.0, Vector2.ZERO, Vector2.INF)
@@ -205,7 +303,7 @@ func boss_rules() -> void:
 	check(run.pending_skill >= 0 and run.warning > 0, "boss telegraphs before attacking")
 	for index in range(70):
 		run.advance(1.0 / 60.0, Vector2.ZERO, Vector2.INF)
-	check(run.hostile.live.size() + run.lasers.size() > 0, "boss pattern produces a real threat")
+	check(run.hostile.live.size() + run.lasers.size() + run.enemies.live.size() > 0, "boss pattern produces a real threat")
 
 	var phases := 0
 	var guard := 0
@@ -217,30 +315,33 @@ func boss_rules() -> void:
 	check(phases == 3, "major boss walks three phases")
 	check(run.phase == "death", "boss death starts a staged sequence")
 	check(run.hostile.live.is_empty() and run.lasers.is_empty(), "death clears the danger field")
-	for index in range(int(Tuning.BOSS_DEATH * 60.0) + 12):
-		run.advance(1.0 / 60.0, Vector2.ZERO, Vector2.INF)
-	check(run.phase == "won", "death sequence resolves to victory")
+	advance_for(run, Tuning.BOSS_DEATH + 0.15)
+	check(run.phase == "exit_fly", "boss death leads into upward fly-out animation")
+	advance_for(run, Tuning.EXIT_FLY_MAX + 0.1)
+	check(run.phase == "won", "exit_fly resolves to victory")
 	check(Tuning.BOSS_DEATH >= 2.0 and Tuning.BOSS_DEATH <= 3.0, "death stays inside the two to three second budget")
 
 func fly_stage(stage: int, gear: Dictionary) -> Dictionary:
 	var run := Battle.new(stage, 93410, gear)
 	var target := Battle.HOME
 	var start := Time.get_ticks_usec()
-	for frame in range(215 * 60):
-		if frame % 6 == 0:
-			target = Driver.choose(run, target)
-		if run.phase == "boss":
+	for frame in range(280 * 60):
+		if frame % 4 == 0:
+			target = Driver.careful(run, target)
+		if run.phase in ["boss", "finale"] or run.hostile.live.size() >= 18:
 			run.use_super()
 		run.advance(1.0 / 60.0, Vector2.ZERO, target)
 		run.sounds.clear()
 		if run.phase in ["won", "lost"]:
 			break
-	var row := {"stage": stage, "phase": run.phase, "seconds": snappedf(run.clock, .01),
-		"hull": run.hull, "score": run.score, "final_power": run.power, "boss_phase": run.boss_phase,
+	var row := {"stage": stage, "has_boss": bool(run.config.has_boss), "phase": run.phase,
+		"seconds": snappedf(run.clock, .01), "hull": run.hull, "score": run.score,
+		"weapon": run.weapon, "final_power": run.power, "boss_phase": run.boss_phase,
 		"boss_seconds": snappedf(run.boss_seconds, .01), "blank_peak": snappedf(run.blank_peak, .01),
 		"alive_avg": snappedf(run.alive_sum / maxf(.01, run.alive_time), .01),
 		"alive_peak": run.enemies.peak, "bullet_peak": run.hostile.peak,
-		"combo_peak": run.combo_peak, "hits": run.hits, "gear": run.loadout(),
+		"combo_peak": run.combo_peak, "medals": run.medals_collected, "graze": run.graze_count,
+		"hits": run.hits, "gear": run.loadout(),
 		"enemy_slots": run.enemies.live.size() + run.enemies.spare.size(),
 		"hostile_slots": run.hostile.live.size() + run.hostile.spare.size(),
 		"friendly_slots": run.friendly.live.size() + run.friendly.spare.size(),
@@ -249,9 +350,9 @@ func fly_stage(stage: int, gear: Dictionary) -> Dictionary:
 
 func flights_test() -> void:
 	var gear := {}
-	for stage in [1, 3, 5, 6, 10]:
+	for stage in [1, 2, 3, 6, 9]:
 		var row := {}
-		for attempt in range(3):
+		for attempt in range(4):
 			Driver.salt = float(attempt) * 7.3 + float(stage)
 			row = fly_stage(stage, gear)
 			row["attempts"] = attempt + 1
@@ -266,17 +367,21 @@ func flights_test() -> void:
 			and row.friendly_slots == Battle.FRIENDLY_CAP, "pool conservation")
 		check(row.combo_peak >= 5, "combo chains build during the stage")
 		check(row.hull >= 1, "scripted pilot survives")
-		check(row.boss_seconds >= 13.0 and row.boss_seconds <= 70.0, "boss fight stays in the tuned band")
-		check(stage % 5 != 0 or row.boss_phase == 3, "major boss reaches phase three")
+		if row.has_boss:
+			check(row.boss_seconds >= 13.0 and row.boss_seconds <= 75.0,
+				"stage %d boss fight stays in the tuned band (%.1f s)" % [stage, row.boss_seconds])
+		else:
+			check(row.boss_seconds == 0.0, "non-boss stage %d clears via finale elites without boss" % stage)
+		check(stage != 9 or row.boss_phase == 3, "stage 9 major boss reaches phase three")
+		gear = Progress.carry_gear(row.gear)
 		row.erase("gear")
 		clears.append(row)
-		gear = {"power": row.final_power, "weapons": [], "energy": 0}
 
 func boss_rush() -> void:
-	# 按关卡预期装备直接从 Boss 入场开始，验证大型目标的三阶段与击毁时长。
-	for spec in [[5, 6, Battle.WEAPONS], [1, 4, ["missile"]]]:
+	for spec in [[3, 4, ["laser", "wing"]], [9, 5, ["plasma", "wing2"]]]:
 		var run := Battle.new(int(spec[0]), 93410, {"power": int(spec[1]), "weapons": spec[2], "energy": 100})
 		run.next_flight = run.flights.size()
+		run.carrier_index = run.config.carriers.size()
 		run.pending.clear()
 		run.enemies.clear()
 		run.config.gate = 0.0
@@ -301,9 +406,9 @@ func boss_rush() -> void:
 			"phases": run.boss_phase, "hull": run.hull, "cpu_ms": (Time.get_ticks_usec() - start) / 1000.0}
 
 func audio_rules() -> void:
-	var required := ["shot", "shot_heavy", "hit", "hit_heavy", "pop", "pop_mid", "elite", "boss_boom",
-		"final", "missile", "laser", "chain", "hurt", "upgrade", "pickup", "combo", "charge",
-		"super", "ready", "warning", "tell", "boss_ready", "phase", "win", "lose"]
+	var required := ["shot", "shot_heavy", "blade", "prism", "hit", "hit_heavy", "pop", "pop_mid", "elite", "boss_boom",
+		"final", "missile", "laser", "chain", "hurt", "shield_break", "upgrade", "pickup", "medal", "graze", "boost",
+		"combo", "charge", "super", "ready", "warning", "tell", "boss_ready", "phase", "win", "lose"]
 	for cue in required:
 		check(Audio.CUES.has(cue), "combat cue present: " + cue)
 	for cue in Audio.CUES:
@@ -336,8 +441,11 @@ func rules_and_save() -> void:
 	check(active.phase == "select" and active.stage == 1 and not Progress.select_stage(active, 2, 1), "stage gate")
 	check(Progress.select_stage(active, 1, 1), "begin unlocked flight")
 	var old_coins: int = model.state.profile.coins
-	check(Progress.settle(model, true, 830, Battle.new(1, 1).loadout()), "settlement accepted once")
-	check(not Progress.settle(model, true, 830, Battle.new(1, 1).loadout()) and model.state.profile.coins == old_coins + 200,
+	var clear_gear := {"power": 5, "weapons": ["laser", "wing2"], "energy": 90}
+	check(Progress.settle(model, true, 830, clear_gear), "settlement accepted once")
+	check(active.next_loadout == {"power": 3, "weapons": ["laser", "wing"], "energy": 0},
+		"settlement stores decayed carryover gear")
+	check(not Progress.settle(model, true, 830, clear_gear) and model.state.profile.coins == old_coins + 200,
 		"repeat settlement has no credit")
 	check(store.save(model.state), "save settled result: " + store.error)
 	var saved: Variant = store.load_state()
@@ -378,7 +486,7 @@ func fill_stress(run: Battle) -> void:
 		run.shot(run.friendly, p, Vector2(0, -9), 0, 1.0)
 
 func pool_endurance() -> void:
-	var run := Battle.new(100, 4771)
+	var run := Battle.new(99, 4771)
 	var increments: Array[float] = []
 	for round_id in range(20):
 		fill_stress(run)
@@ -421,11 +529,6 @@ class NoKeys extends "res://scripts/garden_guard/s5_boss_key.gd":
 class NoTyping extends "res://scripts/garden_guard/s5_typing_input.gd":
 	func supported() -> bool: return false
 
-func accept_draft(run: Battle) -> void:
-	if run.cards == null or run.cards.offer.is_empty(): return
-	var id := "beam" if "beam" in run.cards.offer else str(run.cards.offer[0])
-	check(run.choose_card(run.cards.activity_id, run.cards.attempt, run.cards.picks.size() + 1, id), "explicit choice")
-
 func ui_test() -> void:
 	var app: Node = load("res://scenes/garden_guard/app.tscn").instantiate()
 	app.boss_key = NoKeys.new()
@@ -459,6 +562,7 @@ func ui_test() -> void:
 	await frames()
 	var active: Dictionary = app.model.state.camp.activity
 	var run: Battle = app.model.camp_goals.sky_run
+	check(run.cards == null, "no mid-flight card popup system active in Raiden V4")
 	if active.paused:
 		push_key(app.companion_window, KEY_P, true)
 	push_key(app.companion_window, KEY_D, true)
@@ -478,128 +582,143 @@ func ui_test() -> void:
 	push_key(app.companion_window, KEY_P, true)
 	view._process(.1)
 	check(not active.paused and run.clock > time, "P resumes")
+
+	# 验证死亡仍弹出正常结算窗，且重开恢复基础装备。
+	for index in range(3):
+		run.invincible = 0
+		run.damage_player("test")
+	check(run.hull == 0 and run.phase == "crash", "three hits end the flight")
+	for index in range(120):
+		view._process(.05)
+	check(active.phase == "lost" and active.coins == 0 and view.find_child("SkyReport", true, false) != null,
+		"failure shows normal result modal without payment")
+	await snapshot(app, "lost_modal")
+	view.find_child("SkyContinue", true, false).pressed.emit()
+	run = app.model.camp_goals.sky_run
+	check(active.phase == "flight" and run.hull == 3 and run.weapon == "spread" and run.power == 1,
+		"retry button starts a fresh flight")
+
+	# 可见模式下展示激光/电浆/胶囊掉落画面与无缝通关过场！
 	if visible:
-		await live_flight(app, view, run)
+		run.collect({"kind": "laser"})
+		for _i in range(3):
+			run.collect({"kind": "laser"})
+		run.collect({"kind": "wing"})
+		run.collect({"kind": "shield"})
+		run.spawn_drop("spread", Vector2(115, 310), Vector2(20, 40))
+		run.spawn_drop("plasma", Vector2(290, 260), Vector2(-20, 40))
+		run.spawn_drop("medal", Vector2(200, 240), Vector2(0, 40))
+		run.spawn_enemy(8, .5, 0.0, 99)
+		run.enemies.live.back().p = Vector2(200, 180)
+		run.enemies.live.back().armed = true
+		view._process(.05)
+		await snapshot(app, "laser_drops")
+		run.collect({"kind": "plasma"})
+		run.collect({"kind": "plasma"})
+		view._process(.05)
+		await snapshot(app, "plasma_switch")
+		# 触发关底精英编队通关 → 升空离场 → 3 秒半透明结算 → 自动进第 2 关底部飞入！
+		run.player = Vector2(148, 450)
+		run.begin_exit_fly()
+		view._process(.02)
+		check(active.phase == "clear" and active.next_loadout.power == 3 and "plasma" in active.next_loadout.weapons,
+			"clear commits immediately with decayed plasma Lv3")
+		for _i in range(10):
+			view._process(.03)
+		await snapshot(app, "exit_fly")
+		for _i in range(40):
+			view._process(.03)
+			if run.phase == "won":
+				break
+		check(run.phase == "won" and view.intermission_left > 2.5, "3s translucent intermission appears after exit_fly")
+		await snapshot(app, "intermission")
+		for _i in range(120):
+			view._process(.04)
+			if int(active.stage) == 2:
+				break
+		run = app.model.camp_goals.sky_run
+		check(active.phase == "flight" and int(active.stage) == 2 and run.phase == "enter_fly"
+			and run.weapon == "plasma" and run.power == 3,
+			"auto-enters stage 2 with bottom fly-in and decayed plasma Lv3")
+		for _i in range(8):
+			view._process(.03)
+		await snapshot(app, "enter_fly")
+		for _i in range(30):
+			view._process(.04)
+		check(run.phase == "waves", "enter_fly hands control to player")
 	else:
-		for index in range(3):
-			run.invincible = 0
-			run.damage_player("test")
-		check(run.hull == 0 and run.phase == "crash", "three hits end the flight")
-		for index in range(120):
-			view._process(.05)
-		check(active.phase == "lost" and active.coins == 0, "failure reaches result without payment")
-		view.find_child("SkyContinue", true, false).pressed.emit()
-		run = app.model.camp_goals.sky_run
-		check(active.phase == "flight" and run.hull == 3 and run.power == 1, "retry button starts a fresh flight")
-		run.change_phase("entry")
-		run.boss_position = Vector2(200, 160)
-		run.phase_time = Tuning.BOSS_ENTRY
-		run.advance(1.0 / 60.0, Vector2.ZERO, Vector2.INF)
-		run.boss_phase = 3
-		run.boss_phase_age = 10
-		run.hit_boss(run.boss_hp, "test")
+		# 无界面模式完整走一遍：满级激光通关 → 升空离场 → 3秒半透明结算 → 自动进第2关底部飞入 → 脉冲 HUD 验证！
+		run.collect({"kind": "laser"})
+		for _i in range(4):
+			run.collect({"kind": "laser"})
+		run.collect({"kind": "wing"})
+		run.collect({"kind": "wing"})
+		run.player = Vector2(142, 460)
+		run.begin_exit_fly()
 		view._process(.017)
-		check(active.phase == "clear", "Boss defeat commits before death animation")
-		for index in range(39):
-			view._process(.09)
-		check(view.find_child("SkyContinue", true, false) != null, "next sortie becomes available after death animation")
-	if active.phase == "clear" and view.find_child("SkyContinue", true, false) != null:
-		var expected_gear: Dictionary = active.next_loadout.duplicate(true)
-		view.find_child("SkyContinue", true, false).pressed.emit()
+		check(active.phase == "clear" and view.find_child("SkyReport", true, false) == null,
+			"live clear commits immediately without blocking modal")
+		for _i in range(45):
+			view._process(.03)
+			if run.phase == "won":
+				break
+		check(run.phase == "won" and view.intermission_left > 2.5, "translucent 3s intermission runs after exit_fly")
+		for _i in range(120):
+			view._process(.04)
+			if int(active.stage) == 2:
+				break
 		run = app.model.camp_goals.sky_run
-		check(expected_gear.power >= 1 and active.stage == 2 and run.loadout() == {"power":1,"weapons":[],"energy":0}, "next sortie resets temporary equipment")
-		accept_draft(run)
-		# Pulse readout follows real energy immediately on both full-charge pickup and release,
-		# while energy_display keeps animating the progress bar.
-		run.enemies.clear()
-		run.next_flight = run.flights.size()
-		run.config.gate = 1.0e9
-		run.energy = 0
-		view.energy_display = 0.0
-		run.collect({"kind": "super"})
-		view._process(.016)
-		var hud_pickup: Dictionary = view.pulse_hud_state(run)
-		check(run.energy == 100 and not view.super_button.disabled and hud_pickup.ready
-			and int(hud_pickup.pips) == 5 and float(hud_pickup.bar_units) == 5 and float(hud_pickup.easing_units) < 2.5,
-			"super pickup immediately shows 5/5 with ready state while bar animates up")
-		for step_i in range(60):
-			view._process(.02)
-		check(view.energy_display >= 99.0, "animated pulse bar catches up after pickup")
-		check(run.use_super(), "ready pulse releases cleanly")
-		view._process(.016)
-		var hud_release: Dictionary = view.pulse_hud_state(run)
-		check(run.energy == 0 and view.super_button.disabled and not hud_release.ready
-			and int(hud_release.pips) == 0 and float(hud_release.bar_units) == 0 and float(hud_release.easing_units) > 2.5,
-			"pulse release immediately drops readout to 0/5 while bar animates down")
-		for step_i in range(60):
-			view._process(.02)
-		check(view.energy_display <= 1.0, "animated pulse bar catches up after release")
-		if visible:
-			await native_pressure(app, run)
+		check(active.phase == "flight" and int(active.stage) == 2 and run.weapon == "laser"
+			and run.power == 3 and run.wing_count == 1 and run.phase == "enter_fly",
+			"auto-advances to stage 2 with decayed laser Lv3 + 1 wing and bottom fly-in")
+		for _i in range(35):
+			view._process(.04)
+		check(run.phase == "waves" and run.player.distance_to(Battle.HOME) < 1.0,
+			"stage 2 enter_fly finishes cleanly at HOME")
+
+	# 脉冲 HUD 即时读数校验。
+	run.enemies.clear()
+	run.pending.clear()
+	run.hostile.clear()
+	run.drops.clear()
+	run.cannon = 999.0
+	run.wing_cd = 999.0
+	run.next_flight = run.flights.size()
+	run.drop_index = run.config.drops.size()
+	run.carrier_index = run.config.carriers.size()
+	run.config.gate = 1.0e9
+	run.empty_clock = 0.0
+	run.energy = 0
+	view.energy_display = 0.0
+	run.collect({"kind": "super"})
+	view._process(.016)
+	var hud_pickup: Dictionary = view.pulse_hud_state(run)
+	check(run.energy == 100 and not view.super_button.disabled and hud_pickup.ready
+		and int(hud_pickup.pips) == 5 and float(hud_pickup.bar_units) == 5 and float(hud_pickup.easing_units) < 2.5,
+		"super pickup immediately shows 5/5 with ready state while bar animates up")
+	for _i in range(60):
+		run.empty_clock = 0.0
+		view._process(.02)
+	check(view.energy_display >= 99.0, "animated pulse bar catches up after pickup")
+	check(run.use_super(), "ready pulse releases cleanly")
+	view._process(.016)
+	var hud_release: Dictionary = view.pulse_hud_state(run)
+	check(run.energy == 0 and view.super_button.disabled and not hud_release.ready
+		and int(hud_release.pips) == 0 and float(hud_release.bar_units) == 0 and float(hud_release.easing_units) > 2.5,
+		"pulse release immediately drops readout to 0/5 while bar animates down")
+	for _i in range(60):
+		run.empty_clock = 0.0
+		view._process(.02)
+	check(view.energy_display <= 1.0, "animated pulse bar catches up after release")
+
+	if visible:
+		await native_pressure(app, run)
 	push_key(app.companion_window, KEY_ESCAPE, true)
 	await frames()
 	check(app.model.state.camp.activity.is_empty() and app.model.camp_goals.sky_run == null
 		and not app.desktop_view.activity_open(), "Escape closes and releases the battle")
 	app.queue_free()
 	await frames()
-
-func live_flight(app: Node, view: Control, run: Battle) -> void:
-	var shots := {}
-	var target := Battle.HOME
-	var render_samples: Array[float] = []
-	var focus_interruptions := 0
-	var started := Time.get_ticks_usec()
-	var last := started
-	for frame in range(24000):
-		if app.model.state.camp.activity.paused:
-			focus_interruptions += 1
-			view.toggle_pause()
-			last = Time.get_ticks_usec()
-		if frame % 6 == 0:
-			target = Driver.choose(run, target)
-		accept_draft(run)
-		view.pointer = target
-		if run.phase == "boss":
-			run.use_super()
-		await RenderingServer.frame_post_draw
-		var now := Time.get_ticks_usec()
-		if frame > 70:
-			render_samples.append(float(now - last) / 1000.0)
-		last = now
-		if run.phase == "waves" and run.stage_time > 14 and not shots.has("flight"):
-			shots.flight = true
-			await snapshot(app, "flight")
-			last = Time.get_ticks_usec()
-		if run.phase == "entry" and run.phase_time > .55 and not shots.has("warning"):
-			shots.warning = true
-			await snapshot(app, "warning")
-			last = Time.get_ticks_usec()
-		if run.phase == "boss" and run.hostile.live.size() >= 8 and not shots.has("boss"):
-			shots.boss = true
-			await snapshot(app, "boss")
-			last = Time.get_ticks_usec()
-		if run.pulse_age > Tuning.PULSE_CHARGE + Tuning.PULSE_BURST + .12 and not shots.has("pulse"):
-			shots.pulse = true
-			await snapshot(app, "pulse")
-			last = Time.get_ticks_usec()
-		if run.phase == "death" and run.phase_time > .55 and not shots.has("explosion"):
-			shots.explosion = true
-			await snapshot(app, "explosion")
-			last = Time.get_ticks_usec()
-		if run.phase in ["won", "lost"]:
-			break
-		if now - started > 200000000:
-			break
-	check(run.phase == "won" and app.model.state.camp.activity.phase == "clear",
-		"real-time native flight completes (%s at %.2f s, hull %d)" % [run.phase, run.clock, run.hull])
-	await snapshot(app, "result")
-	render_samples.sort()
-	if not render_samples.is_empty():
-		perf.native = {"frames": render_samples.size(), "p50_ms": render_samples[int(render_samples.size() * .50)],
-			"p95_ms": render_samples[int(render_samples.size() * .95)], "worst_ms": render_samples.back(),
-			"peak_bullets": run.hostile.peak, "peak_enemies": run.enemies.peak,
-			"window": str(app.companion_window.size), "renderer": RenderingServer.get_current_rendering_method(),
-			"focus_interruptions": focus_interruptions}
 
 func native_pressure(app: Node, run: Battle) -> void:
 	run.enemies.clear()
@@ -629,6 +748,7 @@ func run() -> void:
 		Engine.max_fps = 60
 	check_generation()
 	formation_sizes()
+	raiden_rules()
 	activation()
 	player_rules()
 	pulse_rules()

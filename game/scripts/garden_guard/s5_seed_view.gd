@@ -266,6 +266,7 @@ func _draw() -> void:
 	_draw_hud()
 	_draw_bar()
 	_draw_curtain()
+	_draw_pause()
 
 func _rank(a: Dictionary) -> int:
 	var rank := 0
@@ -1064,7 +1065,7 @@ func _draw_bar() -> void:
 	elif state == 1:
 		title = "绿色种子"
 	draw_string(_bold(), Vector2(66, 370), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 12.5, INK)
-	copy("左键换色" if not hunting else "丰收中", Vector2(66, 383), 8.5, Color(0.40, 0.33, 0.24, 0.85))
+	copy("左键 / 空格" if not hunting else "丰收中", Vector2(66, 383), 8.5, Color(0.40, 0.33, 0.24, 0.85))
 	_energy_meter(a, hunting)
 
 ## 丰收能量：九枚芽苞贴在 seed_bar 烘焙好的藤蔓上；满格时末格点亮光晕贴图。
@@ -1074,7 +1075,7 @@ func _energy_meter(a: Dictionary, hunting: bool) -> void:
 	if hunting:
 		ratio = clampf(Rules.harvest_left(a) / maxf(0.1, Rules.harvest_duration(a)), 0.0, 1.0)
 	var x0 := 150.0
-	var x1 := 330.0
+	var x1 := 304.0
 	var y := 374.0
 	copy("丰收能量" if not hunting else "丰收倒计时", Vector2(x0, 361), 8.5, Color(0.40, 0.33, 0.24, 0.85))
 	var hint := "还需 %d 颗" % C.catches_left(energy_shown, int(a.harvests))
@@ -1113,7 +1114,7 @@ func _draw_curtain() -> void:
 	_outlined("接种子", Vector2(240, 150), 27, Color(Paint.CREAM), Color(0.22, 0.17, 0.10, 0.72), 2.0)
 	_outlined("接住和篮子同色的种子 · 连击蓄满丰收能量", Vector2(240, 174), 10.5,
 		Color(1.0, 0.99, 0.94, 0.98), Color(0.24, 0.18, 0.11, 0.6), 1.1)
-	_outlined("鼠标移动 · 左键切换红 / 绿", Vector2(240, 192), 9.5,
+	_outlined("鼠标 / A D 移动 · 左键 / 空格换色 · P 暂停", Vector2(240, 192), 9.5,
 		Color(1.0, 0.97, 0.90, 0.92), Color(0.24, 0.18, 0.11, 0.5), 1.0)
 	var count := int(ceil(ready))
 	var pulse := 1.0
@@ -1121,6 +1122,18 @@ func _draw_curtain() -> void:
 		pulse = 1.0 + 0.06 * sin(clock * 8.0)
 	_outlined(str(count), Vector2(240, 252), int(42 * pulse), Color("8a5312"),
 		Color(1.0, 0.99, 0.94, 0.95), 2.2)
+
+func _draw_pause() -> void:
+	var a := activity
+	if a.is_empty() or not bool(a.get("paused", false)) or bool(a.get("ended", false)):
+		return
+	draw_rect(Rect2(12, 55, 456, 286), Color(0.14, 0.11, 0.07, 0.42))
+	var card := Rect2(120, 152, 240, 92)
+	Paint.card(self, card, 12, Color("fff8e9"), Paint.BORDER, 5, 1)
+	draw_string(_bold(), Vector2(240 - _text_width("暂停", 20, true) * 0.5, 184), "暂停", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, INK)
+	copy_centered("按 P 或点击暂停键继续", Vector2(240, 208), 11, INK_SOFT)
+	var left_sec := int(ceil(maxf(0.0, float(a.get("duration", C.DURATION)) - float(a.get("elapsed", 0.0)))))
+	copy_centered("剩余 %d 秒 · 最高连击 ×%d" % [left_sec, int(a.get("best_combo", 0))], Vector2(240, 229), 11, Color("6f8f4f"))
 
 # ---------------------------------------------------------------- text
 

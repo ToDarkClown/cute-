@@ -72,6 +72,8 @@ var marble_audio: MarbleAudio
 var seed_view: SeedView
 var seed_audio: SeedAudio
 var breakout_keys := {}
+var seed_keys := {}
+var field_flipper := -1
 var shown_score := 0.0
 var charge_input := ""
 
@@ -150,15 +152,15 @@ func setup(controller: Node, parent_view: Control) -> void:
 	var row := BUBBLE_CONTROL_ROW if a.kind == "play_bubble" else CONTROL_ROW
 	if a.kind == "play_pinball":
 		row = Vector2(358, 26)
-		var left := button("左挡 A", 12, 84, func(): pass, row)
-		var right := button("右挡 D", 101, 84, func(): pass, row)
+		var left := button("左挡 A", 12, 74, func(): pass, row)
+		var right := button("右挡 D", 91, 74, func(): pass, row)
 		left.name = "LeftFlipper"
 		right.name = "RightFlipper"
 		left.button_down.connect(func(): left_held = true; tap_flipper(true))
 		left.button_up.connect(func(): left_held = false; release_flipper(true))
 		right.button_down.connect(func(): right_held = true; tap_flipper(false))
 		right.button_up.connect(func(): right_held = false; release_flipper(false))
-		action = button("按住蓄力", 190, 98, func(): pass, row)
+		action = button("按住蓄力", 170, 90, func(): pass, row)
 		action.name = "Plunger"
 		action.tooltip_text = "按住按钮或 Enter，松手发球"
 		action.button_down.connect(charge_start.bind("button"))
@@ -172,10 +174,12 @@ func setup(controller: Node, parent_view: Control) -> void:
 		button("发射 Enter", 111, 113, activate, row)
 	# 弹珠台的右下角要让给缩放手柄：功能键组整体左移，与手柄留出明确间距。
 	var toolbar_right := 432.0 if a.kind == "play_pinball" else (440.0 if a.kind == "play_bubble" else 468.0)
-	owner_view.add_arcade_toolbar(self, toolbar_right, row.x, row.y, [], true, a.kind == "play_pinball")
+	var toolbar_extras: Array = [["Pause", "暂停或继续（P）", toggle_pause]] if a.kind == "play_pinball" else []
+	owner_view.add_arcade_toolbar(self, toolbar_right, row.x, row.y, toolbar_extras, true, a.kind == "play_pinball")
 	get_window().focus_exited.connect(func():
 		left_held = false
 		right_held = false
+		field_flipper = -1
 		release_flipper(true)
 		release_flipper(false)
 		cancel_charge())
@@ -220,11 +224,12 @@ func setup_marble(a: Dictionary) -> void:
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	detail.add_theme_color_override("font_color", Color("6b5a45"))
 	var row := Vector2(MarbleView.FOOTER_Y, 29)
-	var swap_btn := button("换珠 X", 12, 92, swap_color, row)
+	var swap_btn := button("换珠 X", 12, 78, swap_color, row)
 	dress_marble_button(swap_btn, false)
-	action = button("发射 Enter", 111, 113, activate, row)
+	action = button("发射 Enter", 95, 92, activate, row)
 	dress_marble_button(action, true)
-	owner_view.add_arcade_toolbar(self, TOOLBAR_RIGHT_WITH_RESIZE_GAP, row.x, row.y, [], true, true)
+	owner_view.add_arcade_toolbar(self, TOOLBAR_RIGHT_WITH_RESIZE_GAP, row.x, row.y,
+		[["Pause", "暂停或继续（P）", toggle_pause]], true, true)
 	setup_guide(Rect2(179, 5, 160, 44))
 	guide.add_theme_constant_override("line_spacing", 0)
 	refresh_hud(a)
@@ -262,7 +267,9 @@ func setup_seed(a: Dictionary) -> void:
 	seed_audio.service = app.audio
 	add_child(seed_audio)
 	# 底部面板右侧给退出按钮留了凹槽，右缘收齐至 438 避开缩放手柄。
-	owner_view.add_arcade_toolbar(self, TOOLBAR_RIGHT_WITH_RESIZE_GAP, 350, 32, [], true, true)
+	owner_view.add_arcade_toolbar(self, TOOLBAR_RIGHT_WITH_RESIZE_GAP, 350, 32,
+		[["Pause", "暂停或继续（P）", toggle_pause]], true, true)
+	get_window().focus_exited.connect(clear_seed_keys)
 	refresh_hud(a)
 
 func seed_quote(a: Dictionary) -> int:
@@ -278,10 +285,10 @@ func setup_garden_bubble(a: Dictionary) -> void:
 	garden_bubble_audio = GardenBubbleAudio.new()
 	garden_bubble_audio.service = app.audio
 	add_child(garden_bubble_audio)
-	# 底部不再有任何按钮栏：设置与窗口控制统一放在顶栏右侧。
-	# 发射、换色、暂停等原有操作全部保留在鼠标与键盘输入里。
+	# 底部不再有任何按钮栏：暂停、设置与窗口控制统一放在顶栏右侧。
 	owner_view.add_arcade_toolbar(self, 470, 9, 26,
-		[["Settings", "小游戏设置（色弱符号 · 轻量特效）", toggle_settings]])
+		[["Pause", "暂停或继续（P）", toggle_pause],
+		["Settings", "小游戏设置（色弱符号 · 轻量特效）", toggle_settings]])
 	dress_bubble_toolbar()
 	var volume_button: Button = get_node_or_null("ArcadeToolbar/Volume")
 	if volume_button != null:
@@ -300,12 +307,15 @@ func setup_garden_bubble(a: Dictionary) -> void:
 
 ## 泡泡龙的窗口控制键：浅木底 + 细边，按下时厚度换到上沿。
 func dress_bubble_toolbar() -> void:
-	var row := get_node_or_null("ArcadeToolbar")
+	var row := get_node_or_null("ArcadeToolbar") as HBoxContainer
 	if row == null:
 		return
+	var count := 0
 	for child in row.get_children():
 		if not child is Button:
 			continue
+		count += 1
+		child.custom_minimum_size = Vector2(30, 26)
 		for kind in ["normal", "hover", "pressed", "focus", "disabled"]:
 			var style := StyleBoxFlat.new()
 			style.bg_color = Color("f8f0dc")
@@ -323,6 +333,9 @@ func dress_bubble_toolbar() -> void:
 			style.content_margin_left = 4
 			style.content_margin_right = 4
 			child.add_theme_stylebox_override(kind, style)
+	row.add_theme_constant_override("separation", 4)
+	if count > 0:
+		row.position.x = 470.0 - (30.0 * float(count) + 4.0 * float(count - 1))
 
 ## Accessibility and comfort live behind one small gear, never removed.
 func build_settings_panel() -> void:
@@ -505,12 +518,27 @@ func activate() -> void:
 	else:
 		fire(Vector2(a.aim[0], a.aim[1]))
 
-func toggle_breakout_pause() -> void:
+func toggle_pause() -> void:
 	var a := activity()
-	if a.is_empty() or breakout_view == null or a.ended:
+	if a.is_empty() or a.ended or bool(a.get("level_done", false)):
+		return
+	if breakout_view == null and seed_view == null and garden_bubble_view == null and marble_view == null and pinball_view == null:
 		return
 	a.paused = not a.paused
 	clear_breakout_keys()
+	clear_seed_keys()
+	if a.paused:
+		left_held = false
+		right_held = false
+		field_flipper = -1
+		release_flipper(true)
+		release_flipper(false)
+		cancel_charge()
+		close_settings()
+
+func toggle_breakout_pause() -> void:
+	if breakout_view != null:
+		toggle_pause()
 
 func fire(p: Vector2) -> void:
 	var a := activity()
@@ -597,8 +625,14 @@ func _gui_input(event: InputEvent) -> void:
 				if a.await_launch:
 					charge_start("field")
 				else:
-					fire(event.position)
+					field_flipper = 0 if event.position.x < 222.0 else 1
+					tap_flipper(field_flipper == 0)
 			elif not event.pressed:
+				if field_flipper >= 0:
+					var was_left := field_flipper == 0
+					field_flipper = -1
+					if not (left_held if was_left else right_held):
+						release_flipper(was_left)
 				charge_release("field")
 		return
 	if event is InputEventMouseMotion:
@@ -606,6 +640,8 @@ func _gui_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.pressed and Rect2(12, 57, 456, 280).has_point(event.position):
 		if event.button_index == MOUSE_BUTTON_RIGHT and a.kind in ["play_bubble", "play_marble"]:
 			swap_color()
+		elif event.button_index == MOUSE_BUTTON_RIGHT and seed_view != null:
+			fire(event.position)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			fire(event.position)
 
@@ -620,13 +656,26 @@ func _input(event: InputEvent) -> void:
 		if not app.modal_open:
 			get_viewport().set_input_as_handled()
 		return
+	if seed_view != null and event.keycode in [KEY_A, KEY_D, KEY_LEFT, KEY_RIGHT]:
+		if event.pressed and not app.modal_open:
+			seed_keys[event.keycode] = true
+		else:
+			seed_keys.erase(event.keycode)
+		if not app.modal_open:
+			get_viewport().set_input_as_handled()
+		return
 	if app.modal_open:
 		return
 	var a := activity()
 	if a.is_empty():
 		return
-	if breakout_view != null and event.keycode == KEY_P and event.pressed and not event.echo:
-		toggle_breakout_pause()
+	if event.keycode == KEY_P and event.pressed and not event.echo and (breakout_view != null or seed_view != null or garden_bubble_view != null or marble_view != null or pinball_view != null):
+		toggle_pause()
+		get_viewport().set_input_as_handled()
+		return
+	if seed_view != null and event.pressed and not event.echo and event.keycode in [KEY_SPACE, KEY_X, KEY_ENTER, KEY_Z]:
+		if not a.paused and not a.ended:
+			Rules.input(a, Vector2(a.pet_x, 300.0), true)
 		get_viewport().set_input_as_handled()
 		return
 	if garden_bubble_view != null and (not app.small_mode() or not is_visible_in_tree()):
@@ -686,16 +735,25 @@ func _input(event: InputEvent) -> void:
 func clear_breakout_keys() -> void:
 	breakout_keys.clear()
 
+func clear_seed_keys() -> void:
+	seed_keys.clear()
+
 func _physics_process(dt: float) -> void:
-	if breakout_keys.is_empty() or app.modal_open or not app.small_mode():
+	if app.modal_open or not app.small_mode():
 		return
 	var a := activity()
-	if a.is_empty():
+	if a.is_empty() or a.paused or a.ended:
 		return
-	var axis := int(breakout_keys.has(KEY_RIGHT) or breakout_keys.has(KEY_D)) \
-		- int(breakout_keys.has(KEY_LEFT) or breakout_keys.has(KEY_A))
-	if axis != 0:
-		Rules.input(a, Vector2(a.pet_x + axis * dt * 380.0, Rules.Breakout.PADDLE_Y))
+	if not breakout_keys.is_empty():
+		var axis := int(breakout_keys.has(KEY_RIGHT) or breakout_keys.has(KEY_D)) \
+			- int(breakout_keys.has(KEY_LEFT) or breakout_keys.has(KEY_A))
+		if axis != 0:
+			Rules.input(a, Vector2(a.pet_x + axis * dt * 380.0, Rules.Breakout.PADDLE_Y))
+	elif seed_view != null and not seed_keys.is_empty():
+		var axis := int(seed_keys.has(KEY_RIGHT) or seed_keys.has(KEY_D)) \
+			- int(seed_keys.has(KEY_LEFT) or seed_keys.has(KEY_A))
+		if axis != 0:
+			Rules.input(a, Vector2(a.pet_x + axis * dt * 380.0, 300.0))
 
 func _get_tooltip(at_position: Vector2) -> String:
 	return breakout_view.describe_tooltip(at_position) if breakout_view != null else ""
@@ -738,11 +796,12 @@ func _process(dt: float) -> void:
 		return
 	if pinball_view != null:
 		if a.paused or app.modal_open:
+			field_flipper = -1
 			cancel_charge()
 		elif app.small_mode() and not a.ended:
-			if left_held or Input.is_physical_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_A):
+			if left_held or field_flipper == 0 or Input.is_physical_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_A):
 				tap_flipper(true)
-			if right_held or Input.is_physical_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D):
+			if right_held or field_flipper == 1 or Input.is_physical_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D):
 				tap_flipper(false)
 		pinball_audio.update(dt, a.pinball.multiball and not a.ended, a.paused or app.modal_open)
 		if not a.paused:

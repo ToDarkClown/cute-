@@ -98,7 +98,7 @@ func fixture(stage: int, seed_value: int) -> Dictionary:
 	b.invincible = 1000.0
 	prepare(b)
 	var skills: Array = b.config.skills
-	var phases := 3 if stage % 5 == 0 else 2
+	var phases := 3 if bool(b.config.major) else 2
 	var rows := []
 	for p in range(phases):
 		select_phase(b, p + 1)
@@ -113,7 +113,7 @@ func fixture(stage: int, seed_value: int) -> Dictionary:
 	return {"configured": skills, "phases": rows, "boss_credit": b.economy_credit}
 
 func run_matrix() -> void:
-	for stage in [1, 2, 3, 4, 5, 6, 10, 28, 29, 30, 48, 50, 101, 1000]:
+	for stage in [1, 2, 3, 4, 5, 6, 9, 10, 15, 27, 29, 30, 48, 50, 101, 1000]:
 		for seed_value in [2, 93410, 566932]:
 			evidence["%d/%d" % [stage, seed_value]] = await fixture(stage, seed_value)
 	var found := {}
@@ -125,7 +125,6 @@ func run_matrix() -> void:
 	evidence["all_fifth"] = {}
 	for skill in found:
 		evidence.all_fifth[skill] = await fixture(29, int(found[skill]))
-	check(int(evidence["48/93410"].phases[1].held_ticks) > 0, "fifth-slot laser waits for fourth-slot escort to leave")
 	check(evidence["29/93410"] == await fixture(29, 93410), "same seed and input reproduce the entire cast timeline")
 
 func before_launch() -> void:

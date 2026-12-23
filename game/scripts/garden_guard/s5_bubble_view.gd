@@ -1115,20 +1115,25 @@ func maxed() -> bool:
 	return Rules.rank(activity.bubble.credit) >= Rules.COIN_GOALS.size()
 
 func free_text_at(at: Vector2) -> Vector2:
-	# Keep one line per spot: a fresh label never lands on a live one.
-	var pos := at
-	for attempt in range(3):
+	# Keep one line per spot: clamp inside field before testing clashes, and step
+	# downward near the ceiling so top-row bursts never stack on y = 74.
+	var pos := Vector2(clampf(at.x, FIELD.position.x + 48.0, FIELD.end.x - 48.0),
+		clampf(at.y, FIELD.position.y + 30.0, FIELD.end.y - 36.0))
+	var step_y := 27.0 if pos.y < FIELD.position.y + 92.0 else -27.0
+	for attempt in range(5):
 		var clash := false
 		for effect in effects:
 			if effect.life <= 0.0 or effect.kind != "text":
 				continue
 			if effect.age > effect.life - .16:
 				continue
-			if absf(effect.at.x - pos.x) < 92.0 and absf(effect.at.y - pos.y) < 26.0:
+			var drawn_y: float = effect.at.y - (0.0 if reduced else maxf(0.0, effect.age - effect.delay) * (18.0 if effect.tier <= 1 else 24.0))
+			if absf(effect.at.x - pos.x) < 116.0 and (absf(effect.at.y - pos.y) < 28.0 or absf(drawn_y - pos.y) < 28.0):
 				clash = true
+				break
 		if not clash:
 			break
-		pos.y -= 27.0
+		pos.y = clampf(pos.y + step_y, FIELD.position.y + 30.0, FIELD.end.y - 36.0)
 	return pos
 
 func small_text(at: Vector2, message: String, text_tier: int) -> void:
@@ -1606,8 +1611,24 @@ func draw_hud() -> void:
 	draw_gauges(a, warning)
 	draw_slot(a)
 	draw_plate(a)
-	if big_notice():
+	if big_notice() and not a.paused:
 		draw_banner()
+	if a.paused and not a.ended:
+		draw_pause(a)
+
+func draw_pause(a: Dictionary) -> void:
+	foreground.draw_rect(FIELD, Color(Color("241c13"), .42))
+	var card := Rect2(120, 142, 240, 92)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("fff8e9")
+	style.border_color = Color("b59066")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(12)
+	foreground.draw_style_box(style, card)
+	copy(foreground, "暂停", Vector2(240, 174), px(20), INK, true)
+	copy(foreground, "按 P 或点击暂停键继续", Vector2(240, 198), px(11), MUTED, true)
+	copy(foreground, "第 %d 关 · %s" % [int(a.stage), Rules.Levels.level_name(Rules.Levels.config_for(int(a.stage), int(a.world_seed)))],
+		Vector2(240, 220), px(11), Color("6f8f4f"), true)
 
 ## 下压与能量：下压是离散木块，能量是连续进度条，两者形状与配色都不同。
 func draw_gauges(a: Dictionary, warning: bool) -> void:
