@@ -1,0 +1,449 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>六区造景室 · 守住萝卜田</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3e9;color:#1b4039;font:15px/1.55 "Microsoft YaHei",sans-serif}main{max-width:1450px;margin:auto;padding:21px 3vw}header,nav,.row,footer,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}header,nav,.row,footer{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:2px}h2{font-size:19px}small,.meta,footer{font-size:13px;color:#536f67}.label{font-size:12px;letter-spacing:2px;color:#a14e2e;font-weight:bold}button,input,select{cursor:pointer;font:inherit;color:inherit;padding:7px 11px;border:1px solid #c5d2c7;border-radius:10px;background:#fffef8}button:hover,select:hover{border-color:#20755f}input{width:115px}button.on,.main{background:#145844;color:#fff;border-color:#145844}#shuffle{background:#ffdb87;color:#533a19;border-color:#eac678;font-weight:bold}nav{margin:15px 0 12px;gap:7px}nav button{flex:1;white-space:nowrap;padding:10px 6px}nav i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;box-shadow:0 0 0 1px #0002}#routes{padding-top:13px;margin-top:14px;border-top:1px solid #d7ddce}#routes select{max-width:195px}#layout{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:15px}section,aside,details{background:#fffef8;border:1px solid #d5decf;border-radius:18px;padding:14px;min-width:0}canvas{display:block;width:100%;border-radius:10px;background:#dbe5ca}#map{cursor:crosshair;margin:11px 0}#layers button{font-size:13px;padding:5px 9px}#compare{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:9px}#compare button{padding:6px;font-size:13px;text-align:left}#compare canvas{margin-bottom:4px}hr{border:0;border-top:1px dashed #c1d1c3;margin:13px 0}aside p{margin:9px 0}#info{padding:10px;border-radius:10px;background:#edf1e4;font-size:14px;overflow-wrap:anywhere}#info img{max-height:57px;max-width:90px;float:right;margin-left:6px}#info:after{content:"";display:block;clear:both}aside .row{margin:4px 0}#stat b{font-size:17px}.pill{font-size:13px;padding:3px 8px;border-radius:6px;background:#e9eedf}#marks{margin:8px 0}#marks button{font-size:13px;padding:4px 7px}#marks .stop{background:#ffe2cd;color:#8b452a}#warning{color:#ae3e22;font-weight:bold}details{margin:14px 0}summary{cursor:pointer}#inventory{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:8px;margin-top:12px}#inventory div{padding:9px;background:#eff1e6;border-radius:10px;overflow-wrap:anywhere;font-size:13px}#inventory img{width:100%;height:70px;object-fit:contain}footer{margin-bottom:22px}a{color:#145844}#legend{min-height:22px}#regionList{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}#regionList button{padding:6px}#regionList canvas{margin-bottom:5px} @media(max-width:1000px){#layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}aside hr{display:none}nav button{font-size:13px}}@media(max-width:700px){main{padding:12px}aside{display:block}nav button{flex:1 0 30%}button,input,select{font-size:13px;padding:5px 8px}input{width:96px}h1{font-size:23px}#regionList{grid-template-columns:1fr 1fr}#compare{gap:4px}#compare button{font-size:11px;padding:3px}section{padding:8px}#routes select{max-width:151px}}
+</style></head><body><main>
+<header><div><div class="label">守住萝卜田　 /　 M3-B　 景观预演</div><h1>六区造景室</h1></div><div class="tools"><label>景物种子 <input id="seed" type="number" value="68"></label><button id="go">应用</button><button id="shuffle">只换景物 ↻</button><button id="save" class="main">导出方案</button></div></header>
+<div class="row" id="routes"><div class="tools"><b>道路</b><select id="family"></select><label id="routeField">路种子 <input id="rs" type="number" value="13402"></label><button id="reroll">用此种子</button><select id="candidate"></select><button id="random">随机换路</button></div><div class="tools"><label>难度 <select id="level"><option value="0">舒展 · 强位免费</option><option value="1" selected>进阶 · 花粮解封</option><option value="2">挑战 · 实体占位</option></select></label><button id="load">载入 A4.1</button><input id="file" type="file" accept=".json" hidden></div></div>
+<nav id="zones"></nav><p id="warning"></p>
+<div id="layout"><section><div class="row"><h2 id="title"></h2><div id="layers" class="tools"></div></div>
+<canvas id="map" width="1920" height="1080"></canvas>
+<div class="meta" id="legend"></div><hr><div class="row"><b>同路换景</b><small>点选缩略图对比 · 道路与难度保持不变</small></div><div id="compare"></div></section>
+<aside><div><div class="row"><b>占地核对</b><span class="pill" id="check"></span></div><div id="stat"></div><hr><b>优势位置</b><div class="tools" id="marks"></div><small id="remark"></small></div><hr><div><div class="row"><b>查看格子</b><button id="reset">还原交互</button></div><p id="info"></p><small>点实景看素材与原棋盘尺寸。点箱子模拟击破，点封条解锁，点免费格试放或移除守卫。只影响当前预览。</small><hr><div id="diagnostic" class="meta"></div></div></aside></div>
+<details id="atlas"><summary>同一条路看六区　·　展开比较</summary><div id="regionList"></div></details>
+<details id="shapes"><summary>奇物与趣味路线库　·　32 种原型，含变体共 60 张（新增轮廓待选）</summary><div id="pool" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:8px;margin-top:12px"></div></details>
+<details><summary>本图素材清单　·　查看原文件、固定尺寸和占格</summary><div id="inventory"></div></details>
+<footer><span>读本仓库游戏 PNG　·　路与景独立复现　·　不写入游戏存档</span><div class="tools"><a href="M3B-六区素材填充规范.md">填充规范</a><a href="M3A-随机道路生成室.html">上轮道路生成室</a></div></footer>
+</main><script>
+"use strict"
+
+const V='A4.1',bank=[{"id":"01","name":"回旋入仓","desc":"由外到内绕行。同一格能先摸到外圈，再照顾内圈。","P":[[[0,1],[12,1],[12,7],[2,7],[2,3],[8,3],[8,5],[6,5]]]},{"id":"02","name":"同岸折返","desc":"去程和回程在同一侧，早拦和补漏可以共用一片火力。","P":[[[0,6],[13,6],[13,1],[5,1],[5,4],[2,4],[2,1],[0,1]]]},{"id":"04","name":"四面合围","desc":"四条短路同时向仓库逼近，提前截击或围仓守住。","P":[[[0,2],[3,2],[3,4],[7,4]],[[14,6],[11,6],[11,4],[7,4]],[[9,0],[9,2],[6,2],[6,4],[7,4]],[[3,7],[3,6],[8,6],[8,4],[7,4]]]},{"id":"A","name":"三座半岛","desc":"一条路围出三块伸进怪群的草地。先养中间一座，还是让三座各有一名主力？","P":[[[0,1],[1,1],[1,6],[4,6],[4,1],[6,1],[6,6],[9,6],[9,1],[11,1],[11,6],[13,6],[13,1],[14,1]]]},{"id":"B","name":"葫芦腰","desc":"左边一圈负责削血，右边一圈兜底。中间细腰只经过一次，却能照顾两个弯。","P":[[[5,2],[5,1],[1,1],[1,6],[5,6],[5,4],[9,4],[9,6],[13,6],[13,1],[9,1],[9,2]]]},{"id":"C","name":"双钳抱月","desc":"两翼各自向内卷，最后在中心相对。守卫越往外放，越难照顾另一边。","P":[[[0,1],[5,1],[5,3],[2,3],[2,6],[7,6],[7,4]],[[14,6],[9,6],[9,4],[12,4],[12,1],[7,1],[7,4]]]},{"id":"D","name":"斜穿梯田","desc":"从高处逐阶落到另一角。阶梯内拐能早打，外沿适合沿长直段连续输出。","P":[[[0,1],[4,1],[4,2],[8,2],[8,4],[11,4],[11,6],[14,6]]]},{"id":"E","name":"鱼腹分水","desc":"从上下两条支渠入闸。北渠绕出大肚子，南渠沿下沿直奔终点。切换两条渠看看哪一块值得提前守。","P":[[[0,1],[3,1],[3,4],[5,4],[5,1],[12,1],[12,5],[14,5]],[[0,6],[3,6],[3,4],[5,4],[5,1],[12,1],[12,5],[14,5]],[[0,1],[3,1],[3,4],[5,4],[5,6],[10,6],[10,5],[12,5],[14,5]],[[0,6],[3,6],[3,4],[5,4],[5,6],[10,6],[10,5],[12,5],[14,5]]]},{"id":"F","name":"风车三叶","desc":"三条路从不同方向绕出三个叶片，拐向中间。看清下一个发力方向，再决定把粮花在哪个叶尖。","P":[[[0,3],[2,3],[2,1],[7,1],[7,4]],[[11,0],[11,2],[13,2],[13,4],[7,4]],[[11,7],[11,6],[4,6],[4,4],[7,4]]]},{"id":"G","name":"大笑一场","desc":"沿嘴角下滑，再从另一边扬起来。让成群小怪顺着笑弧跑过中央火力。","P":[[[1,2],[1,4],[3,4],[3,5],[5,5],[5,6],[9,6],[9,5],[11,5],[11,4],[13,4],[13,2]]]},{"id":"H","name":"猫猫探头","desc":"从左耳旁绕着脸颊跑到右耳。把喜欢的伙伴放在脸里，看弹道从内向外开花。","P":[[[6,2],[5,2],[5,1],[4,1],[4,0],[3,0],[3,2],[2,2],[2,5],[3,5],[3,6],[5,6],[5,7],[9,7],[9,6],[11,6],[11,5],[12,5],[12,2],[11,2],[11,0],[10,0],[10,1],[9,1],[9,2],[8,2]]]},{"id":"I","name":"垂耳小狗","desc":"两只长耳朵各来一队，沿脸颊跑到下巴碰头。尝试左右对称地摆一对伙伴。","P":[[[6,1],[3,1],[3,2],[1,2],[1,5],[3,5],[3,3],[4,3],[4,6],[6,6],[6,7],[7,7]],[[8,1],[11,1],[11,2],[13,2],[13,5],[11,5],[11,3],[10,3],[10,6],[8,6],[8,7],[7,7]]]},{"id":"J","name":"双卷云","desc":"从左边的卷心钻出来，横掠谷底，再一头扎进右边的卷心。","P":[[[4,3],[2,3],[2,1],[6,1],[6,5],[0,5],[0,7],[14,7],[14,5],[8,5],[8,1],[12,1],[12,3],[10,3]]]},{"id":"K","name":"四渡长堤","desc":"连续四次横穿整片田，转到另一岸，原来的后排又变前排。","P":[[[0,0],[13,0],[13,2],[2,2],[2,5],[12,5],[12,7],[0,7]]]},{"id":"L","name":"咬尾大回环","desc":"先贴外圈兜一整圈，再沿内墙折回来，终点几乎贴住起点。","P":[[[0,2],[0,7],[14,7],[14,0],[2,0],[2,5],[12,5],[12,2],[4,2]]]},{"id":"M","name":"连环山口","desc":"两头都是回头弯，中间却突然拔高，一路翻过三座山。","P":[[[0,6],[4,6],[4,3],[1,3],[1,1],[6,1],[6,6],[8,6],[8,1],[13,1],[13,3],[10,3],[10,6],[14,6]]]},{"id":"N","name":"阴阳双潮","desc":"一股潮水从左上压下来，另一股从右下卷上去，沿着同一条中线相遇。","P":[[[0,0],[14,0],[14,5],[9,5],[9,3],[7,3]],[[14,7],[0,7],[0,2],[5,2],[5,3],[7,3]]]},{"id":"O","name":"三重围城","desc":"三条路套在一起，外城绕远，内城直冲。哪一道城墙先响起警报？","P":[[[0,0],[14,0],[14,7],[0,7],[0,4],[7,4]],[[0,2],[12,2],[12,5],[7,5],[7,4]],[[2,6],[10,6],[10,5],[7,5],[7,4]]]},{"id":"P","name":"王冠之巅","desc":"左右两路爬过冠尖，在最高点会合。先守两侧宝石，还是直奔王冠中心？","P":[[[6,7],[2,7],[2,5],[1,5],[1,1],[2,1],[2,2],[3,2],[3,3],[5,3],[5,2],[6,2],[6,0],[7,0]],[[8,7],[12,7],[12,5],[13,5],[13,1],[12,1],[12,2],[11,2],[11,3],[9,3],[9,2],[8,2],[8,0],[7,0]]]},{"id":"Q","name":"古堡攻防","desc":"越过两座城楼和中央高塔，再折进城门。怪群依次点亮城垛。","P":[[[6,7],[1,7],[1,1],[3,1],[3,3],[5,3],[5,0],[9,0],[9,3],[11,3],[11,1],[13,1],[13,7],[8,7],[8,5],[6,5]]]},{"id":"R","name":"黄金钥匙","desc":"绕过钥匙环再伸进钥匙齿，长直道之后突然连拐四次。","P":[[[6,4],[6,6],[2,6],[2,5],[1,5],[1,2],[2,2],[2,1],[6,1],[6,2],[14,2],[14,6],[12,6],[12,4],[10,4],[10,5],[8,5],[8,4]]]},{"id":"S","name":"鲸鱼喷水","desc":"从喷水口出发，绕过两片尾鳍，再沿肚皮游回大脑袋。","P":[[[10,1],[6,1],[6,2],[4,2],[4,3],[3,3],[3,2],[1,2],[1,4],[2,4],[2,5],[1,5],[1,7],[3,7],[3,6],[4,6],[4,5],[5,5],[5,6],[7,6],[7,7],[12,7],[12,6],[14,6],[14,3],[13,3],[13,2],[12,2],[12,1]]]},{"id":"T","name":"兔耳巡游","desc":"从额头往两侧出发，爬过长耳朵，再沿着圆脸跑到下巴。","P":[[[6,3],[6,0],[4,0],[4,3],[3,3],[3,4],[2,4],[2,6],[4,6],[4,7],[7,7]],[[8,3],[8,0],[10,0],[10,3],[11,3],[11,4],[12,4],[12,6],[10,6],[10,7],[7,7]]]},{"id":"U","name":"怦然心动","desc":"从心尖的两边出发，沿心形轮廓绕一圈，最后在上方的凹口碰头。","P":[[[6,7],[6,6],[4,6],[4,5],[3,5],[3,4],[2,4],[2,3],[1,3],[1,1],[2,1],[2,0],[5,0],[5,1],[6,1],[6,2],[7,2]],[[8,7],[8,6],[10,6],[10,5],[11,5],[11,4],[12,4],[12,3],[13,3],[13,1],[12,1],[12,0],[9,0],[9,1],[8,1],[8,2],[7,2]]]},{"id":"V","name":"螃蟹横着走","desc":"左右两只大钳子各夹来一队，绕到蟹壳下方，再横着跑到一起。","P":[[[4,0],[4,2],[2,2],[2,0],[0,0],[0,3],[1,3],[1,4],[3,4],[3,6],[5,6],[5,7],[7,7]],[[10,0],[10,2],[12,2],[12,0],[14,0],[14,3],[13,3],[13,4],[11,4],[11,6],[9,6],[9,7],[7,7]]]},{"id":"W","name":"蝴蝶扇翅","desc":"两路先沿上翅往外飞，再从下翅绕回来，最后停在蝶身。","P":[[[6,2],[5,2],[5,1],[3,1],[3,0],[1,0],[1,3],[3,3],[3,4],[2,4],[2,7],[5,7],[5,6],[6,6],[6,4],[7,4]],[[8,2],[9,2],[9,1],[11,1],[11,0],[13,0],[13,3],[11,3],[11,4],[12,4],[12,7],[9,7],[9,6],[8,6],[8,4],[7,4]]]},{"id":"X","name":"幽灵夜游","desc":"从幽灵的裙摆出发，沿一边往上飘，再沿另一边抖着小碎步回来。","P":[[[6,6],[6,7],[4,7],[4,5],[2,5],[2,7],[1,7],[1,3],[2,3],[2,2],[3,2],[3,1],[5,1],[5,0],[9,0],[9,1],[11,1],[11,2],[12,2],[12,3],[13,3],[13,7],[12,7],[12,5],[10,5],[10,7],[8,7],[8,6]]]}]
+const shape=t=>(t.startsWith('Z')||'GHIPQRSTUVWX'.includes(t)),fun=t=>'GHISTUVWX'.includes(t),sym=t=>((t.startsWith('Z')&&!['Z06','Z10','Z11','Z14'].includes(t))||'GHIPQTUVWX'.includes(t))
+const key=([x,y])=>15*y+x,point=k=>[k%15,Math.floor(k/15)],md=([x,y],[a,b])=>Math.abs(x-a)+Math.abs(y-b),around=([x,y])=>[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].filter(([a,b])=>a>=0&&a<15&&b>=0&&b<8)
+function random(seed){let n=seed>>>0;return m=>{n=n+0x6D2B79F5|0;let x=Math.imul(n^n>>>15,n|1);x^=x+Math.imul(x^x>>>7,x|61);return Math.floor(((x^x>>>14)>>>0)/4294967296*m)}}
+function expand(path){
+ let arr=[path[0]]
+ for(let [a,b] of path.slice(1)){let [x,y]=arr.at(-1);if((a===x)===(b===y))return []
+ while(a!==x||b!==y){x+=Math.sign(a-x);y+=Math.sign(b-y);arr.push([x,y])}}
+ return arr
+}
+const fingerprint=P=>[0,1,2,3].map(i=>{let pts=P.flat(),u=Math.min(...pts.map(([x])=>i&1?14-x:x)),v=Math.min(...pts.map(([,y])=>i&2?7-y:y));return P.map(p=>p.map(([x,y])=>key([(i&1?14-x:x)-u,(i&2?7-y:y)-v])).join('.')).sort().join('|')}).sort()[0]
+function roads(P){return new Set(P.flatMap(p=>expand(p).map(key)))}
+function touches(s){let count=0;for(let k of s)count+=around(point(k)).filter(p=>s.has(key(p))).length;return count/2-s.size+1}
+function tracks(id,P,n=0){return id==='E'?P.slice(n*2,n*2+2):P}
+function probe(paths,[x,y],r){
+ let hits=new Set(),runs=paths.map(path=>{let n=0,inside=false;for(let p of path){let yes=(p[0]-x)**2+(p[1]-y)**2<=r*r;if(yes){hits.add(key(p));if(!inside)n++}inside=yes}return n})
+ return {hits,runs}
+}
+function facts(P){
+ let lanes=P.map(expand),s=roads(P),goal=lanes[0].at(-1)
+ return {lanes,s,goal,len:lanes.map(l=>l.length-1),loops:touches(s)}
+}
+for(let b of bank){b.ref=facts(b.P);b.hash=fingerprint(b.P)}
+function vary(b,r){
+ let id=b.id,P=b.P.map(l=>l.map(p=>p.slice())),pretty=shape(id),changes=0,target=1+r(pretty?4:7)
+ for(let a=0;a<(pretty?12:18);a++){
+ let dim=r(2),lim=dim?7:14,l=r(P.length),j=r(P[l].length),c=P[l][j][dim],v=(r(2)?1:-1)
+ let both=sym(id)&&!dim
+ if(both&&c===7)continue
+ let group=pretty||['04','O','E'].includes(id)||!r(3)
+ let Q=P.map((path,i)=>path.map((p,k)=>{
+ let q=p.slice();if((group||l===i)&&(q[dim]===c||(both&&q[dim]===14-c)))q[dim]+=q[dim]===c?v:-v;return q}))
+ if(pretty&&dim===1&&(['H','I','T','U','V','W','X','P','S'].includes(id))&&c===0)continue
+ if(Q.some((path,i)=>path.some((p,k)=>{
+ let ref=b.P[i][k],x=p[dim],y=ref[dim]
+ if(x<0||x>lim||Math.abs(x-y)>(pretty?1:2))return true
+ if(!pretty&&(k===0||k===path.length-1)&&((y===0||y===lim)?x!==y:x===0||x===lim))return true
+ if(!k)return false
+ let d=x-path[k-1][dim],old=y-b.P[i][k-1][dim]
+ return Math.sign(d)!==Math.sign(old)||Math.abs(d)<Math.min(Math.abs(old),pretty?1:2)
+ })))continue
+ P=Q;changes++;if(changes>=target)break
+ }
+ if(['01','02','B','D','J','K','L','M','N'].includes(id)&&r(3)===0){
+ let path=P[r(P.length)],opts=[]
+ for(let i=1;i<path.length;i++)if(md(path[i-1],path[i])>=6)opts.push(i)
+ if(opts.length){let i=opts[r(opts.length)],a=path[i-1],z=path[i],x=Math.sign(z[0]-a[0]),y=Math.sign(z[1]-a[1]),off=r(2)?2:-2
+ path.splice(i,0,[a[0]+2*x,a[1]+2*y],[a[0]+2*x+y*off,a[1]+2*y+x*off],[z[0]-2*x+y*off,z[1]-2*y+x*off],[z[0]-2*x,z[1]-2*y])}
+ }
+ let fx=!shape(id)&&id!=='E'&&r(2),fy=!shape(id)&&id!=='E'&&r(2)
+ return P.map(path=>path.map(([x,y])=>[fx?14-x:x,fy?7-y:y]))
+}
+function validate(b,P){
+ let id=b.id
+ if(P.flat().some(([x,y])=>x<0||x>14||y<0||y>7))return '越界'
+ let d=facts(P),{lanes,s,goal,len}=d
+ if(lanes.some((l,i)=>l.length<2||new Set(l.map(key)).size!==l.length||key(l.at(-1))!==key(goal)))return '自交或终点'
+ if(len.some((n,i)=>n<8||n>70||Math.abs(n-b.ref.len[i])>Math.max(3,Math.floor(b.ref.len[i]*(shape(id)?.16:.25)))))return '路程超窗'
+ if(d.loops>b.ref.loops+(shape(id)?1:2))return '邻路过密'
+ if(id==='O'&&!(len[0]>len[1]&&len[1]>len[2]))return '次序改变'
+ if(id==='E'){
+ let fork=P[0][3],top=P[0].slice(3),bottom=P[2].slice(3),a=new Set(expand(top).map(key)),q=expand(bottom)
+ if(top[1][1]>=fork[1]||bottom[1][1]<=fork[1]||len[0]-len[2]<3||len[1]-len[3]<3||!q.some(([x,y],i)=>i&&y===q[i-1][1]&&!a.has(key([x,y]))&&!a.has(key(q[i-1]))))return '水闸分流'
+ }
+ let reserve=around(goal).find(p=>!s.has(key(p)))
+ if(!reserve)return '仓位冲突'
+ let free=Array.from({length:120},(_,k)=>k).filter(k=>!s.has(k)&&k!==key(reserve)).map(point)
+ if(lanes.some(l=>!l.some(q=>around(q).some(p=>!s.has(key(p))&&key(p)!==key(reserve)))))return '无接敌格'
+ for(let i=0;i<(id==='E'?2:1);i++){
+ let group=tracks(id,lanes,i),next=new Map()
+ if(new Set(group.map(l=>key(l[0]))).size!==group.length)return '入口重叠'
+ for(let l of group)for(let j=1;j<l.length;j++){
+ let x=key(l[j-1]),y=key(l[j]);if(next.has(x)&&next.get(x)!==y)return '合后再分';next.set(x,y)}
+ let first=null,far=false
+ for(let p of free){if(probe(group,p,2.2).hits.size>=5){if(!first)first=p;else if(md(first,p)>=5){far=true;break}}}
+ if(!far)return '防区过近'
+ }
+ return {...d,free,reserve,P,b}
+}
+function batch(b,seed){
+ let r=random((seed^Math.imul(bank.indexOf(b)+1,0x9e3779b9))>>>0),seen=new Set([b.hash]),good=[],fail={}
+ for(let j=1;j<=72||(j<=216&&((j-1)%72!==0||good.length<6));j++){
+ let P=vary(b,r),hash=fingerprint(P),d=seen.has(hash)?'原样或重复':validate(b,P)
+ if(typeof d==='string'){fail[d]=(fail[d]||0)+1;continue}
+ seen.add(hash);good.push({...d,j,seed,hash})
+ }
+ return {good,fail}
+}
+
+function sample(seed,filter){
+ let r=random(seed),pool=bank.filter(b=>!shape(b.id)),objects=bank.filter(b=>shape(b.id)&&!fun(b.id)),toys=bank.filter(b=>fun(b.id))
+ function take(a,n){let out=[];while(a.length&&out.length<n)out.push(a.splice(r(a.length),1)[0]);return out}
+ let groups=filter==='mix'?[...take(pool,4),...take(objects,1),...take(toys,1)]:filter==='bends'?take(pool,6):filter==='toy'?take(toys,6):filter==='objects'?objects:bank.filter(b=>b.id===filter)
+ let results=[],log=[]
+ for(let b of groups){
+ let {good,fail}=batch(b,seed),tries=Object.values(fail).reduce((a,v)=>a+v,good.length)
+ log.push({id:b.id,tries,pass:good.length,fail})
+ results.push(...good.slice(0,groups.length===1?6:filter==='objects'?2:1))
+ }
+ return {results,log}
+}
+bank.push(...[{"id":"Z01","name":"小熊圆耳","P":[[[6,2],[5,2],[5,1],[4,1],[4,0],[2,0],[2,2],[3,2],[3,3],[2,3],[2,5],[3,5],[3,6],[5,6],[5,7],[7,7]],[[8,2],[9,2],[9,1],[10,1],[10,0],[12,0],[12,2],[11,2],[11,3],[12,3],[12,5],[11,5],[11,6],[9,6],[9,7],[7,7]]]},{"id":"Z02","name":"小鹿双角","P":[[[4,0],[4,2],[2,2],[2,1],[1,1],[1,3],[4,3],[4,4],[3,4],[3,6],[5,6],[5,7],[7,7]],[[10,0],[10,2],[12,2],[12,1],[13,1],[13,3],[10,3],[10,4],[11,4],[11,6],[9,6],[9,7],[7,7]]]},{"id":"Z03","name":"尖顶帐篷","P":[[[6,7],[1,7],[1,6],[2,6],[2,5],[3,5],[3,4],[4,4],[4,3],[5,3],[5,2],[6,2],[6,0],[7,0]],[[8,7],[13,7],[13,6],[12,6],[12,5],[11,5],[11,4],[10,4],[10,3],[9,3],[9,2],[8,2],[8,0],[7,0]]]},{"id":"Z04","name":"雨伞","P":[[[6,5],[5,5],[5,4],[1,4],[1,3],[2,3],[2,2],[4,2],[4,1],[6,1],[6,0],[7,0]],[[8,5],[9,5],[9,4],[13,4],[13,3],[12,3],[12,2],[10,2],[10,1],[8,1],[8,0],[7,0]]]},{"id":"Z05","name":"带翼奖杯","P":[[[6,7],[4,7],[4,6],[6,6],[6,4],[4,4],[4,3],[2,3],[2,1],[4,1],[4,0],[7,0]],[[8,7],[10,7],[10,6],[8,6],[8,4],[10,4],[10,3],[12,3],[12,1],[10,1],[10,0],[7,0]]]},{"id":"Z06","name":"小火车头","P":[[[1,2],[4,2],[4,0],[6,0],[6,2],[8,2],[8,0],[12,0],[12,2],[13,2],[13,5],[14,5],[14,6],[12,6],[12,7],[10,7],[10,6],[6,6],[6,7],[4,7],[4,6],[1,6],[1,4],[3,4]]]},{"id":"Z07","name":"糖果蝴蝶结","P":[[[6,2],[4,2],[4,3],[3,3],[3,1],[1,1],[1,6],[3,6],[3,4],[4,4],[4,5],[6,5],[6,4],[7,4]],[[8,2],[10,2],[10,3],[11,3],[11,1],[13,1],[13,6],[11,6],[11,4],[10,4],[10,5],[8,5],[8,4],[7,4]]]},{"id":"Z08","name":"双帆船","P":[[[6,0],[6,1],[5,1],[5,2],[4,2],[4,3],[3,3],[3,4],[6,4],[6,5],[1,5],[1,6],[3,6],[3,7],[7,7]],[[8,0],[8,1],[9,1],[9,2],[10,2],[10,3],[11,3],[11,4],[8,4],[8,5],[13,5],[13,6],[11,6],[11,7],[7,7]]]},{"id":"Z09","name":"双层蛋糕","P":[[[6,0],[6,2],[4,2],[4,4],[2,4],[2,6],[1,6],[1,7],[7,7]],[[8,0],[8,2],[10,2],[10,4],[12,4],[12,6],[13,6],[13,7],[7,7]]]},{"id":"Z10","name":"茶杯","P":[[[7,1],[11,1],[11,2],[14,2],[14,4],[11,4],[11,5],[10,5],[10,6],[4,6],[4,5],[3,5],[3,1],[5,1]]]},{"id":"Z11","name":"音乐符","P":[[[1,7],[4,7],[4,1],[12,1],[12,6],[9,6],[9,4],[10,4],[10,3],[6,3],[6,6],[5,6]]]},{"id":"Z12","name":"小松树","P":[[[6,7],[5,7],[5,6],[2,6],[2,5],[3,5],[3,4],[4,4],[4,3],[3,3],[3,2],[5,2],[5,1],[6,1],[6,0],[7,0]],[[8,7],[9,7],[9,6],[12,6],[12,5],[11,5],[11,4],[10,4],[10,3],[11,3],[11,2],[9,2],[9,1],[8,1],[8,0],[7,0]]]},{"id":"Z13","name":"蘑菇伞","P":[[[6,7],[4,7],[4,4],[1,4],[1,3],[2,3],[2,2],[3,2],[3,1],[5,1],[5,0],[7,0]],[[8,7],[10,7],[10,4],[13,4],[13,3],[12,3],[12,2],[11,2],[11,1],[9,1],[9,0],[7,0]]]},{"id":"Z14","name":"骨头棒","P":[[[2,2],[2,1],[4,1],[4,3],[10,3],[10,1],[12,1],[12,2],[14,2],[14,4],[12,4],[12,6],[10,6],[10,5],[4,5],[4,6],[2,6],[2,4],[0,4],[0,2],[1,2]]]},{"id":"Z15","name":"招财元宝","P":[[[6,1],[4,1],[4,3],[2,3],[2,2],[0,2],[0,4],[1,4],[1,5],[2,5],[2,6],[4,6],[4,7],[7,7]],[[8,1],[10,1],[10,3],[12,3],[12,2],[14,2],[14,4],[13,4],[13,5],[12,5],[12,6],[10,6],[10,7],[7,7]]]},{"id":"Z16","name":"小山羊","P":[[[6,1],[5,1],[5,2],[3,2],[3,0],[1,0],[1,4],[4,4],[4,6],[5,6],[5,7],[7,7]],[[8,1],[9,1],[9,2],[11,2],[11,0],[13,0],[13,4],[10,4],[10,6],[9,6],[9,7],[7,7]]]},{"id":"Z17","name":"像素飞船","P":[[[6,7],[6,5],[5,5],[5,6],[3,6],[3,7],[1,7],[1,5],[2,5],[2,4],[4,4],[4,2],[5,2],[5,1],[6,1],[6,0],[7,0]],[[8,7],[8,5],[9,5],[9,6],[11,6],[11,7],[13,7],[13,5],[12,5],[12,4],[10,4],[10,2],[9,2],[9,1],[8,1],[8,0],[7,0]]]},{"id":"Z18","name":"蘑菇屋","P":[[[6,7],[3,7],[3,4],[1,4],[1,3],[2,3],[2,2],[4,2],[4,1],[6,1],[6,0],[7,0]],[[8,7],[11,7],[11,4],[13,4],[13,3],[12,3],[12,2],[10,2],[10,1],[8,1],[8,0],[7,0]]]},{"id":"Z19","name":"大南瓜","P":[[[6,0],[6,2],[4,2],[4,1],[3,1],[3,2],[2,2],[2,3],[1,3],[1,5],[2,5],[2,6],[4,6],[4,7],[7,7]],[[8,0],[8,2],[10,2],[10,1],[11,1],[11,2],[12,2],[12,3],[13,3],[13,5],[12,5],[12,6],[10,6],[10,7],[7,7]]]},{"id":"Z20","name":"高脚花瓶","P":[[[6,0],[4,0],[4,1],[5,1],[5,3],[3,3],[3,4],[2,4],[2,6],[4,6],[4,7],[7,7]],[[8,0],[10,0],[10,1],[9,1],[9,3],[11,3],[11,4],[12,4],[12,6],[10,6],[10,7],[7,7]]]}]);for(let b of bank.slice(27)){b.ref=facts(b.P);b.hash=fingerprint(b.P)}
+
+const regions=[{"name":"春芽萝卜田","theme":"s74_spring","bg":"game/assets/garden_guard_s7_4/spring/ground.png","road":"game/assets/garden_guard_s7_4/spring/road_tile.png","edge":"game/assets/garden_guard_s7_4/spring/road_shoulder_tile.png","home":"game/assets/garden_guard_s7_4/landmark_homes/assets/spring/default.png","groups":[["玻璃温室与育苗畦",["s74_spring_hero_propagation_house","s74_spring_hero_nursery_bed","s74_spring_hero_pale_boundary","s5_scene_prop_bucket","s74_spring_hero_garden_flower"]],["白篱萝卜坡",["s74_spring_sprite_018","s74_spring_sprite_007","s74_spring_hero_pale_boundary","s5_scene_prop_crate"]],["梨树花篱",["s74_spring_hero_spring_pear","s74_spring_hero_pear_blossom","s74_spring_hero_pale_boundary","s74_spring_hero_garden_flower","s5_scene_bush_round"]],["梨树下的菜园",["s74_spring_hero_nursery_bed","s74_spring_hero_spring_pear","s5_scene_prop_barrel","s74_spring_hero_pale_boundary","s74_spring_hero_garden_flower"]],["花荫种苗坊",["s74_spring_sprite_005","s5_scene_prop_crate","s5_scene_prop_bucket","s74_spring_hero_garden_flower"]],["花树小憩处",["s74_spring_sprite_031","s5_scene_prop_stump","s74_spring_hero_garden_flower"]]],"items":{"s74_spring_hero_propagation_house":["game/assets/garden_guard_s7_4/spring/props/hero_propagation_house.png",194,119.333,"main","表"],"s74_spring_hero_nursery_bed":["game/assets/garden_guard_s7_4/spring/props/hero_nursery_bed.png",144.667,73.333,"main","表"],"s74_spring_hero_pear_blossom":["game/assets/garden_guard_s7_4/spring/props/hero_pear_blossom.png",106.667,114,"tree","表"],"s74_spring_hero_spring_pear":["game/assets/garden_guard_s7_4/spring/props/hero_spring_pear.png",97.333,104,"tree","表"],"s74_spring_sprite_004":["game/assets/garden_guard_s7_4/spring/props/s74_spring_sprite_004.png",76,80,"tree","表"],"s74_spring_sprite_031":["game/assets/garden_guard_s7_4/spring/props/s74_spring_sprite_031.png",122,112.667,"tree","表"],"s74_spring_sprite_033":["game/assets/garden_guard_s7_4/spring/props/s74_spring_sprite_033.png",84,87.333,"tree","表"],"s74_spring_hero_garden_flower":["game/assets/garden_guard_s7_4/spring/props/hero_garden_flower.png",44.667,30.667,"low","表"],"s74_spring_hero_pale_boundary":["game/assets/garden_guard_s7_4/spring/props/hero_pale_boundary.png",97.333,16.667,"low","表"],"s5_scene_prop_bucket":["game/assets/garden_guard_s5_scene/prop_bucket.png",20,20,"low","群"],"s74_spring_sprite_018":["game/assets/garden_guard_s7_4/spring/props/s74_spring_sprite_018.png",137.13,76,"main","群"],"s74_spring_sprite_007":["game/assets/garden_guard_s7_4/spring/props/s74_spring_sprite_007.png",120.667,54,"main","样"],"s5_scene_prop_crate":["game/assets/garden_guard_s5_scene/prop_crate.png",24,24,"low","群"],"s5_scene_bush_round":["game/assets/garden_guard_s5_scene/bush_round.png",29,29,"small","群"],"s5_scene_prop_barrel":["game/assets/garden_guard_s5_scene/prop_barrel.png",24,24,"low","群"],"s74_spring_sprite_005":["game/assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_005.png",282,142.667,"main","样"],"s5_scene_prop_stump":["game/assets/garden_guard_s5_scene/prop_stump.png",27,27,"small","群"]},"tint":"#967953"},{"name":"盛夏溪谷","theme":"s74_summer","bg":"game/assets/garden_guard_s7_4/summer/ground.png","road":"game/assets/garden_guard_s7_4/summer/road_tile.png","edge":"game/assets/garden_guard_s7_4/summer/road_shoulder_tile.png","home":"game/assets/garden_guard_s7_4/landmark_homes/assets/summer/default.png","groups":[["柳荫蓝瓦小屋",["s74_summer_hero_riverside_willow","s74_summer_hero_blue_roof_shed","s5_scene_prop_bucket","s74_summer_sprite_016"]],["白花卵石滩",["s74_summer_hero_smooth_stone","s74_summer_sprite_019","s74_summer_sprite_054","s74_summer_sprite_018"]],["三柳拂风坡",["s74_summer_sprite_026","s74_summer_hero_riverside_willow","s74_summer_sprite_039","s74_summer_sprite_053"]],["蓝棚备水院",["s74_summer_sprite_028","s5_scene_prop_barrel","s5_scene_prop_bucket","s74_summer_sprite_054"]],["荫下木栅",["s74_summer_sprite_006","s74_summer_sprite_012","s5_scene_prop_fence","s5_scene_bush_round","s74_summer_sprite_018"]],["卧石小花丘",["s74_summer_sprite_053","s74_summer_sprite_019","s74_summer_sprite_016"]]],"items":{"s74_summer_hero_blue_roof_shed":["game/assets/garden_guard_s7_4/summer/props/hero_blue_roof_shed.png",94,90,"main","表"],"s74_summer_sprite_010":["game/assets/garden_guard_s7_4/summer/props/s74_summer_sprite_010.png",138.667,93.333,"main","表"],"s74_summer_hero_riverside_willow":["game/assets/garden_guard_s7_4/summer/props/hero_riverside_willow.png",110,110,"tree","表"],"s74_summer_sprite_006":["game/assets/garden_guard_s7_4/summer/props/s74_summer_sprite_006.png",80.667,81.333,"tree","表"],"s74_summer_sprite_007":["game/assets/garden_guard_s7_4/summer/props/s74_summer_sprite_007.png",80,80.667,"tree","表"],"s74_summer_sprite_026":["game/assets/garden_guard_s7_4/summer/props/s74_summer_sprite_026.png",86,86.667,"tree","表"],"s74_summer_sprite_048":["game/assets/garden_guard_s7_4/summer/props/s74_summer_sprite_048.png",91.333,91.333,"tree","表"],"s74_summer_sprite_052":["game/assets/garden_guard_s7_4/summer/props/s74_summer_sprite_052.png",81.333,82,"tree","表"],"s74_summer_hero_smooth_stone":["game/assets/garden_guard_s7_4/summer/props/hero_smooth_stone.png",46.667,41.333,"small","表"],"s74_summer_hero_reed_clump":["game/assets/garden_guard_s7_4/summer/props/hero_reed_clump.png",42,35.333,"low","表"],"s5_scene_prop_bucket":["game/assets/garden_guard_s5_scene/prop_bucket.png",22,22,"low","群"],"s74_summer_sprite_016":["game/assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_016.png",12,14,"low","样"],"s74_summer_sprite_019":["game/assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_019.png",29.333,22,"low","样"],"s74_summer_sprite_054":["game/assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_054.png",26,18.667,"low","样"],"s74_summer_sprite_018":["game/assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_018.png",12.667,15.333,"low","样"],"s74_summer_sprite_039":["game/assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_039.png",86,84,"small","样"],"s74_summer_sprite_053":["game/assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_053.png",30,34.667,"low","样"],"s74_summer_sprite_028":["game/assets/garden_guard_s7_4/summer/props/s74_summer_sprite_028.png",70.667,71.333,"tree","样"],"s5_scene_prop_barrel":["game/assets/garden_guard_s5_scene/prop_barrel.png",31,31,"low","群"],"s74_summer_sprite_012":["game/assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_012.png",74.667,82.667,"tree","样"],"s5_scene_prop_fence":["game/assets/garden_guard_s5_scene/prop_fence.png",56.952,46,"small","群"],"s5_scene_bush_round":["game/assets/garden_guard_s5_scene/bush_round.png",35,35,"small","群"]},"tint":"#7e7657"},{"name":"金秋丰收镇","theme":"s74_autumn","bg":"game/assets/garden_guard_s7_4/autumn/ground.png","road":"game/assets/garden_guard_s7_4/autumn/road_tile.png","edge":"game/assets/garden_guard_s7_4/autumn/road_shoulder_tile.png","home":"game/assets/garden_guard_s7_4/landmark_homes/assets/autumn/default.png","groups":[["田头晒麦场",["s74_autumn_hero_harvest_furrows","s74_autumn_bound_wheat","s74_autumn_hero_wheat_bale","s74_autumn_hero_wheat_bale"]],["果酒谷仓",["s74_autumn_hero_copper_barn","s74_autumn_hero_apple_crate","s5_scene_prop_barrel","s5_scene_prop_barrel"]],["屋檐下的果蔬摊",["s74_autumn_hero_copper_market","s74_autumn_hero_apple_crate","s74_autumn_pumpkin_patch","s5_scene_prop_crate"]],["山坳苹果园",["s74_autumn_hero_harvest_apple_tree","s74_autumn_hero_harvest_apple_tree","s74_autumn_hero_apple_crate","s5_scene_prop_bucket"]],["田垄收成",["s74_autumn_hero_harvest_furrows","s74_autumn_bound_wheat","s5_scene_prop_crate","s74_autumn_pumpkin_patch"]],["草垛旁扎麦捆",["s74_autumn_hero_wheat_bale","s74_autumn_bound_wheat","s74_autumn_hero_wheat_bale"]],["林边榨果坊",["s74_autumn_cider_press","s74_autumn_hero_apple_crate","s5_scene_prop_barrel","s5_scene_prop_bucket"]],["南瓜车装货点",["s74_autumn_harvest_wain","s74_autumn_pumpkin_patch","s5_scene_prop_crate","s74_autumn_bound_wheat"]],["桶边新果",["s74_autumn_cider_press","s5_scene_prop_barrel","s74_autumn_hero_apple_crate","s5_scene_prop_bucket"]],["田边卸车",["s74_autumn_harvest_wain","s74_autumn_pumpkin_patch","s5_scene_prop_crate"]],["树下采果",["s74_autumn_hero_harvest_apple_tree","s74_autumn_hero_apple_crate","s74_autumn_hero_apple_crate","s5_scene_prop_bucket"]]],"items":{"s74_autumn_hero_copper_market":["game/assets/garden_guard_s7_4/autumn/props/hero_copper_market.png",111.333,67.333,"main","表"],"s74_autumn_hero_copper_barn":["game/assets/garden_guard_s7_4/autumn/props/hero_copper_barn.png",113.333,78,"main","表"],"s74_autumn_hero_harvest_furrows":["game/assets/garden_guard_s7_4/autumn/props/hero_harvest_furrows.png",159.333,83.333,"main","表"],"s74_autumn_hero_harvest_apple_tree":["game/assets/garden_guard_s7_4/autumn/props/hero_harvest_apple_tree.png",94,86.667,"tree","表"],"s74_autumn_sprite_007":["game/assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_007.png",74.667,68.667,"tree","表"],"s74_autumn_sprite_008":["game/assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_008.png",70,72.667,"tree","表"],"s74_autumn_sprite_012":["game/assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_012.png",72.667,68.667,"tree","表"],"s74_autumn_sprite_034":["game/assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_034.png",74.667,68.667,"tree","表"],"s74_autumn_sprite_037":["game/assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_037.png",67.333,62,"tree","表"],"s74_autumn_hero_apple_crate":["game/assets/garden_guard_s7_4/autumn/props/hero_apple_crate.png",29.333,26.667,"low","表"],"s74_autumn_hero_wheat_bale":["game/assets/garden_guard_s7_4/autumn/props/hero_wheat_bale.png",32.667,24,"small","表"],"s74_autumn_bound_wheat":["game/assets/garden_guard_s7_4/autumn/props/s74_autumn_bound_wheat.png",51,51.927,"small","群"],"s5_scene_prop_barrel":["game/assets/garden_guard_s5_scene/prop_barrel.png",34,34,"low","群"],"s74_autumn_pumpkin_patch":["game/assets/garden_guard_s7_4/autumn/props/s74_autumn_pumpkin_patch.png",49,34.745,"small","群"],"s5_scene_prop_crate":["game/assets/garden_guard_s5_scene/prop_crate.png",29,29,"low","群"],"s5_scene_prop_bucket":["game/assets/garden_guard_s5_scene/prop_bucket.png",22,22,"low","群"],"s74_autumn_cider_press":["game/assets/garden_guard_s7_4/autumn/props/s74_autumn_cider_press.png",97,103.723,"main","群"],"s74_autumn_harvest_wain":["game/assets/garden_guard_s7_4/autumn/props/s74_autumn_harvest_wain.png",124,95.952,"main","群"]},"tint":"#8e6b48"},{"name":"萤火幽林","theme":"s74_forest","bg":"game/assets/garden_guard_s7_4/forest/ground.png","road":"game/assets/garden_guard_s7_4/forest/road_tile.png","edge":"game/assets/garden_guard_s7_4/forest/road_shoulder_tile.png","home":"game/assets/garden_guard_s7_4/landmark_homes/assets/forest/default.png","groups":[["橡果工坊灯前",["s74_forest_hero_acorn_workshop","s74_forest_hero_acorn_lantern","s5_scene_prop_stump","s5_scene_wet_mushroom"]],["阔叶菌菇屋",["s74_forest_hero_leaf_tile_hut","s5_scene_wet_log","s5_scene_wet_mushroom","s74_forest_hero_acorn_lantern"]],["连冠荫林",["s74_forest_hero_soft_forest_tree","s74_forest_sprite_059","s5_scene_bush_dark","s5_scene_wet_mushroom"]],["垂灯林隙",["s74_forest_sprite_060","s74_forest_hero_acorn_lantern","s5_scene_wet_log","s5_scene_wet_mushroom"]],["林间微光聚落",["s74_forest_sprite_051","s74_forest_hero_acorn_lantern","s5_scene_prop_stump"]],["朽木菌床",["s5_scene_wet_log","s5_scene_wet_mushroom","s5_scene_wet_mushroom"]]],"items":{"s74_forest_hero_leaf_tile_hut":["game/assets/garden_guard_s7_4/forest/props/hero_leaf_tile_hut.png",112.667,118.667,"main","表"],"s74_forest_hero_acorn_workshop":["game/assets/garden_guard_s7_4/forest/props/hero_acorn_workshop.png",164,140.667,"main","表"],"s74_forest_hero_soft_forest_tree":["game/assets/garden_guard_s7_4/forest/props/hero_soft_forest_tree.png",124.667,111.333,"tree","表"],"s74_forest_sprite_060":["game/assets/garden_guard_s7_4/forest/props/s74_forest_sprite_060.png",140.667,96,"tree","表"],"s74_forest_sprite_062":["game/assets/garden_guard_s7_4/forest/props/s74_forest_sprite_062.png",112,78,"tree","表"],"s74_forest_hero_acorn_lantern":["game/assets/garden_guard_s7_4/forest/props/hero_acorn_lantern.png",58.667,50.667,"small","表"],"s74_forest_hero_pond_reeds":["game/assets/garden_guard_s7_4/forest/props/hero_pond_reeds.png",38,31.333,"low","表"],"s74_forest_sprite_014":["game/assets/garden_guard_s7_4/forest/props/s74_forest_sprite_014.png",30.667,35.333,"low","表"],"s74_forest_sprite_023":["game/assets/garden_guard_s7_4/forest/props/s74_forest_sprite_023.png",56,56,"low","表"],"s74_forest_sprite_028":["game/assets/garden_guard_s7_4/forest/props/s74_forest_sprite_028.png",49.333,30.667,"low","表"],"s5_scene_prop_stump":["game/assets/garden_guard_s5_scene/prop_stump.png",34,34,"low","群"],"s5_scene_wet_mushroom":["game/assets/garden_guard_s5_scene/wet_mushroom.png",33,33,"small","群"],"s5_scene_wet_log":["game/assets/garden_guard_s5_scene/wet_log.png",65,65,"small","群"],"s74_forest_sprite_059":["game/assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_059.png",104,114,"tree","样"],"s5_scene_bush_dark":["game/assets/garden_guard_s5_scene/bush_dark.png",24,24,"low","群"],"s74_forest_sprite_051":["game/assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_051.png",289.333,147.333,"main","样"]},"tint":"#6f593f"},{"name":"冬雪山谷","theme":"s74_snow","bg":"game/assets/garden_guard_s7_4/snow/ground.png","road":"game/assets/garden_guard_s7_4/snow/road_tile.png","edge":"game/assets/garden_guard_s7_4/snow/road_shoulder_tile.png","home":"game/assets/garden_guard_s7_4/landmark_homes/assets/snow/default.png","groups":[["雪坡迎客栈",["s74_snow_hero_snow_spa_lodge","s74_snow_hero_bath_steps","s74_snow_hero_warm_porch_lamp","s74_snow_hero_snow_rock"]],["山脊红果丛",["s74_snow_hero_frosted_berry_tree","s74_snow_sprite_016","s74_snow_sprite_034"]],["灯下石阶",["s74_snow_hero_bath_steps","s74_snow_hero_warm_porch_lamp","s74_snow_hero_snow_rock","s74_snow_sprite_034"]],["雪梅院落",["s74_snow_sprite_005","s5_scene_wet_log","s74_snow_hero_warm_porch_lamp","s74_snow_hero_snow_rock"]],["背风积雪岩",["s74_snow_hero_snow_rock","s74_snow_sprite_034","s74_snow_hero_frosted_berry_tree","s74_snow_sprite_034"]],["岩角暖灯",["s74_snow_hero_warm_porch_lamp","s74_snow_hero_snow_rock","s74_snow_sprite_034"]]],"items":{"s74_snow_hero_snow_spa_lodge":["game/assets/garden_guard_s7_4/snow/props/hero_snow_spa_lodge.png",186,140.667,"main","表"],"s74_snow_hero_cedar_warm_tub":["game/assets/garden_guard_s7_4/snow/props/hero_cedar_warm_tub.png",96,114.667,"main","表"],"s74_snow_hero_frosted_berry_tree":["game/assets/garden_guard_s7_4/snow/props/hero_frosted_berry_tree.png",88,112,"tree","表"],"s74_snow_sprite_016":["game/assets/garden_guard_s7_4/snow/props/s74_snow_sprite_016.png",63.333,136.667,"tree","表"],"s74_snow_hero_snow_rock":["game/assets/garden_guard_s7_4/snow/props/hero_snow_rock.png",75.333,69.333,"small","表"],"s74_snow_hero_warm_porch_lamp":["game/assets/garden_guard_s7_4/snow/props/hero_warm_porch_lamp.png",50,42.667,"small","表"],"s74_snow_hero_bath_steps":["game/assets/garden_guard_s7_4/snow/props/hero_bath_steps.png",64,46.667,"low","表"],"s74_snow_sprite_007":["game/assets/garden_guard_s7_4/snow/props/s74_snow_sprite_007.png",36.667,30,"low","表"],"s74_snow_sprite_011":["game/assets/garden_guard_s7_4/snow/props/s74_snow_sprite_011.png",46.667,43.333,"low","表"],"s74_snow_sprite_034":["game/assets/garden_guard_s7_4/snow/props/s74_snow_sprite_034.png",66.667,65.333,"small","表"],"s74_snow_sprite_005":["game/assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_005.png",187.333,100.667,"main","样"],"s5_scene_wet_log":["game/assets/garden_guard_s5_scene/wet_log.png",31,31,"small","群"]},"tint":"#8f869c"},{"name":"远古萝卜之森","theme":"s74_ancient","bg":"game/assets/garden_guard_s7_4/ancient/ground.png","road":"game/assets/garden_guard_s7_4/ancient/road_tile.png","edge":"game/assets/garden_guard_s7_4/ancient/road_shoulder_tile.png","home":"game/assets/garden_guard_s7_4/landmark_homes/assets/ancient/default.png","groups":[["古根抱碑",["s74_ancient_hero_ancient_roots","s74_ancient_hero_moss_marker","s74_ancient_fern_caps","s74_ancient_hero_tiny_ground_cover"]],["倾墙残陶",["s74_ancient_sprite_016","s74_ancient_ivy_urns","s74_ancient_sprite_007","s74_ancient_hero_tiny_ground_cover"]],["青玉藏殿",["s74_ancient_hero_jade_archive","s74_ancient_moss_lamp","s74_ancient_hero_tiny_ground_cover","s74_ancient_hero_moss_stone"]],["苔石断层",["s74_ancient_hero_moss_stone","s74_ancient_sprite_007","s74_ancient_fern_caps","s74_ancient_hero_tiny_ground_cover"]],["青芽遗门",["s74_ancient_sprout_gate","s74_ancient_hero_moss_stone","s74_ancient_ivy_urns","s74_ancient_hero_tiny_ground_cover"]],["草间铭石",["s74_ancient_hero_moss_marker","s74_ancient_sprite_007","s74_ancient_hero_tiny_ground_cover","s74_ancient_fern_caps"]],["石阶汲水处",["s74_ancient_ritual_basin","s74_ancient_moss_lamp","s74_ancient_ivy_urns","s74_ancient_hero_tiny_ground_cover"]],["断墙照路灯",["s74_ancient_moss_lamp","s74_ancient_sprite_016","s74_ancient_fern_caps","s74_ancient_hero_tiny_ground_cover"]],["苔井旧陶",["s74_ancient_ritual_basin","s74_ancient_ivy_urns","s74_ancient_hero_tiny_ground_cover"]],["树根菌圃",["s74_ancient_hero_ancient_roots","s74_ancient_fern_caps","s74_ancient_hero_tiny_ground_cover"]],["苔灯与旧陶罐",["s74_ancient_moss_lamp","s74_ancient_ivy_urns","s74_ancient_hero_tiny_ground_cover"]]],"items":{"s74_ancient_hero_jade_archive":["game/assets/garden_guard_s7_4/ancient/props/hero_jade_archive.png",112,100.667,"main","表"],"s74_ancient_hero_ancient_roots":["game/assets/garden_guard_s7_4/ancient/props/hero_ancient_roots.png",131.333,102.667,"main","表"],"s74_ancient_sprite_001":["game/assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_001.png",78,74.667,"tree","表"],"s74_ancient_sprite_002":["game/assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_002.png",76,56,"tree","表"],"s74_ancient_sprite_007":["game/assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_007.png",63.333,64.667,"tree","表"],"s74_ancient_hero_moss_stone":["game/assets/garden_guard_s7_4/ancient/props/hero_moss_stone.png",86.667,70,"small","表"],"s74_ancient_hero_moss_marker":["game/assets/garden_guard_s7_4/ancient/props/hero_moss_marker.png",44,44,"small","表"],"s74_ancient_hero_tiny_ground_cover":["game/assets/garden_guard_s7_4/ancient/props/hero_tiny_ground_cover.png",42,33.333,"low","表"],"s74_ancient_sprite_003":["game/assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_003.png",41.333,31.333,"low","表"],"s74_ancient_fern_caps":["game/assets/garden_guard_s7_4/ancient/props/s74_ancient_fern_caps.png",45,33.955,"small","群"],"s74_ancient_sprite_016":["game/assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_016.png",235.333,74,"tree","样"],"s74_ancient_ivy_urns":["game/assets/garden_guard_s7_4/ancient/props/s74_ancient_ivy_urns.png",52.8,48,"small","群"],"s74_ancient_moss_lamp":["game/assets/garden_guard_s7_4/ancient/props/s74_ancient_moss_lamp.png",81,81,"tree","群"],"s74_ancient_sprout_gate":["game/assets/garden_guard_s7_4/ancient/props/s74_ancient_sprout_gate.png",122,108,"main","群"],"s74_ancient_ritual_basin":["game/assets/garden_guard_s7_4/ancient/props/s74_ancient_ritual_basin.png",128.93,99,"main","群"]},"tint":"#5c645e"}]
+const foliage=['grass_tuft','flower_patch','fern'].map(id=>'game/assets/garden_guard_s5_scene/'+id+'.png')
+const guard='game/assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_idle.png'
+const simple=b=>shape(b.id),catalog=[]
+function delta(b,d){let shared=0;for(let k of d.s)if(b.ref.s.has(k))shared++;return 1-shared/(b.ref.s.size+d.s.size-shared)}
+for(let b of bank.filter(simple)){
+ let origin=validate(b,b.P)
+ catalog.push({...origin,j:0,hash:b.hash,seed:34})
+ if(!['H','W','Z01','Z08'].includes(b.id)){
+ let variants=batch(b,34).good.sort((a,c)=>delta(b,c)-delta(b,a))
+ catalog.push(variants[0])
+ }}
+function roadsFor(id,seed){
+ let b=bank.find(o=>o.id===id)
+ return simple(b)?catalog.filter(c=>c.b===b):batch(b,seed).good.slice(0,6)
+}
+const reduceSeed=s=>Number(s)>>>0
+function lottery(seed,recent=[]){
+ let r=random(seed),pool=[]
+ for(let b of bank){
+ if(recent.includes(b.id))continue
+ let list=simple(b)?catalog.filter(o=>o.b===b):null
+ let w=list?(list.length===1?1:3):50
+ pool.push([b,w])
+ }
+ function choose(set){let n=r(set.reduce((s,o)=>s+o[1],0));return set.find(o=>(n-=o[1])<0)[0]}
+ let b=choose(pool),opts=roadsFor(b.id,seed)
+ if(!opts.length)return lottery(seed,[...recent,b.id])
+ let weight=d=>{let base=b.ref.s,shared=0;for(let fx=0;fx<4;fx++){let n=0;for(let k of d.s){let [x,y]=point(k);if(base.has(key([fx&1?14-x:x,fx&2?7-y:y])))n++}shared=Math.max(shared,n)}
+ return d.j===0?3:1-shared/(d.s.size+base.size-shared)<.20?1:5}
+ return choose(opts.map(o=>[o,weight(o)]))
+}
+const step=56,cx=k=>60+k%15*56,cy=k=>88+Math.floor(k/15)*56,dist=(a,b)=>md(point(a),point(b)),rect=(x,y,w,h)=>Array.from({length:w*h},(_,i)=>15*(y+Math.floor(i/w))+x+i%w)
+function study(d){
+ let lines=d.lanes,f=d.free.map(key),sets=lines.map(l=>new Set(l.flatMap(p=>around(p).map(key)).filter(k=>f.includes(k))))
+ let groups=[tracks(d.b.id,lines)];if(d.b.id==='E')groups.push(tracks('E',lines,1))
+ let score=f.map(k=>{
+ let scores=groups.map(g=>{let m=probe(g,point(k),2.2),s=probe(g,point(k),1.1),l=probe(g,point(k),3.3)
+ return m.hits.size*3+s.hits.size*2+l.hits.size*.6+(m.runs.filter(Boolean).length-1)*3+m.runs.reduce((n,v)=>n+Math.max(0,v-1)*4,0)})
+ return [k,scores.reduce((a,x)=>a+x,0)/scores.length]})
+ score.sort((a,b)=>b[1]-a[1]||a[0]-b[0])
+ let top=[]
+ for(let [k,s] of score)if(s>=score[0][1]*.55&&top.every(j=>dist(k,j)>=3)&&top.length<5)top.push(k)
+ let keep=new Set(top.slice(-2))
+ for(let set of sets){let t=score.find(([k])=>set.has(k)&&k!==top[0]);if(t)keep.add(t[0]);else keep.add([...set][0])}
+ let first=score.find(([k])=>keep.has(k)&&k!==top[0])
+ if(first){let far=score.find(([k])=>k!==top[0]&&dist(k,first[0])>=5&&groups.every(g=>probe(g,point(k),2.2).hits.size>=5));if(far)keep.add(far[0])}
+ return {sets,score,keep,top,f}
+}
+function fill(d,zone,seed,level){
+ let reg=regions[zone],r=random((seed^Math.imul(1277,zone+1))>>>0),{keep,top,sets,score,f}=study(d)
+ let art=Object.entries(reg.items).map(([id,[file,w,h,role]])=>({id,file,w,h,role,nx:Math.ceil((w-4)/56),ny:Math.ceil((h-4)/56)}))
+ let parts=[],seals=[],boxes=[],ground=[],solid=new Set(),hard=new Set(),taken=new Set(),soft=new Set()
+ const shuf=a=>a.map(o=>[o,r(1e6)]).sort((a,b)=>a[1]-b[1]).map(o=>o[0])
+ const add=(a,cells,why)=>{let k=cells[0],x=cx(k)+(a.nx-1)*28,y=cy(k)+(a.ny-1)*28
+ let jitter=random((seed^cells[0]^a.id.length*12449)>>>0)
+ let move=(n,w)=>Math.floor((jitter(101)/100-.5)*Math.max(0,Math.min(30,n*56-w-2)))
+ let obj={id:a.id,x:x+move(a.nx,a.w),y:y+move(a.ny,a.h),cells,why}
+ if(a.role==='low'){ground.push(obj);cells.forEach(k=>soft.add(k))}
+ else{parts.push(obj);cells.forEach(k=>{solid.add(k);taken.add(k)})}}
+ let target=top.length>=3&&!keep.has(top[0])?top[0]:null
+ let small=art.filter(a=>a.role==='small'&&a.nx*a.ny===1)
+ if(level===2&&target!=null&&small.length){add(small[random(seed^0x4a6f)(small.length)],[target],'强位实体');hard.add(target)}
+ if(level===1&&target!=null){seals.push(target);taken.add(target)}
+ if(level&&top.length>=4&& !keep.has(top[1])){seals.push(top[1]);taken.add(top[1])}
+ let allowed=new Set(f.filter(k=>!keep.has(k)&&!top.includes(k)))
+ let budget=Math.round(f.length*(.31+r(10)/100)),used=new Map()
+ function fit(a,low=false){
+ let choices=[]
+ for(let k of f){
+ let x=k%15,y=k/15|0;if(x+a.nx>15||y+a.ny>8)continue
+ let cells=rect(x,y,a.nx,a.ny)
+ if(cells.some(c=>!allowed.has(c)||taken.has(c)||soft.has(c)))continue
+ let mid=cells[cells.length>>1],near=parts.filter(o=>!hard.has(o.cells[0])).flatMap(o=>o.cells).reduce((s,c)=>Math.min(s,dist(c,mid)),99)
+ let edge=Math.min(x,y,15-x-a.nx,8-y-a.ny)
+ let relation=parts.some(o=>!hard.has(o.cells[0])&&dist(mid,o.cells[0])<5&&reg.groups.some(g=>g[1].includes(o.id)&&g[1].includes(a.id)))
+ let dup=[...ground,...parts].some(o=>!hard.has(o.cells[0])&&o.id===a.id&&dist(o.cells[0],mid)<5)
+ let val=r(85)+(edge===0?8:0)+(relation?46:0)+(low?(near<=1?75:near<=2?30:0):a.role==='main'?(near>=5?35:0):(near<=3?32:0))-(dup?100:0)
+ choices.push([val,cells])
+ }
+ return choices.sort((a,b)=>b[0]-a[0])[0]?.[1]
+ }
+ let big=art.filter(a=>a.role==='main'),trees=art.filter(a=>a.role==='tree'),minor=art.filter(a=>a.role==='small')
+ const area=a=>a.nx*a.ny
+ function install(pool,why,priority=false){
+ let order=shuf(pool).sort((a,b)=>area(b)-area(a))
+ if(priority)order.sort((a,b)=>Number(b.id.endsWith('harvest_furrows'))-Number(a.id.endsWith('harvest_furrows')))
+ for(let a of order){
+ if(zone===1&&['s74_summer_hero_blue_roof_shed','s74_summer_sprite_010','s74_summer_sprite_028'].includes(a.id)&&parts.some(o=>['s74_summer_hero_blue_roof_shed','s74_summer_sprite_010','s74_summer_sprite_028'].includes(o.id)))continue
+ if((used.get(a.id)||0)>=(a.role==='main'?1:2))continue
+ if(solid.size-hard.size+area(a)>budget+2)continue
+ let cells=fit(a);if(!cells)continue
+ add(a,cells,why);used.set(a.id,(used.get(a.id)||0)+1);return true
+ }return false}
+ for(let i=0;i<2;i++)if(!install(big,'主景',i===0))break
+ for(let i=0;i<4&&solid.size-hard.size<budget-3;i++)if(!install(trees,'配景'))break
+ for(let i=0;i<6&&solid.size-hard.size<budget;i++)if(!install(minor,'小景'))break
+ let starts=d.lanes.map(l=>key(l[0])),goal=key(d.goal)
+ const nearRoad=k=>sets.some(set=>set.has(k))
+ for(let k of shuf(f).sort((a,b)=>Number(nearRoad(b))-Number(nearRoad(a)))){
+ if(!allowed.has(k)||taken.has(k)||[goal,...starts].some(q=>dist(k,q)<2)||boxes.some(q=>dist(q,k)<3))continue
+ let tmp=[...boxes,k]
+ if(!tmp.every(q=>around(point(q)).some(p=>f.includes(key(p))&&!top.includes(key(p))&&!taken.has(key(p))&&key(p)!==k)))continue
+ boxes.push(k);taken.add(k);if(boxes.length===3)break
+ }
+ let low=art.filter(a=>a.role==='low')
+ for(let a of shuf([...low,...low,...low])){
+ if(ground.length>=6)break
+ let cells=fit(a,true);if(cells)add(a,cells,'可部署底饰')
+ }
+ let free=f.filter(k=>!taken.has(k))
+ return {zone,seed,level,top,keep:[...keep],score,parts,ground,solid:[...solid],seals,boxes,free,hard:[...hard],safe:sets.every(set=>free.some(k=>set.has(k)))}
+}
+
+
+const $=id=>document.getElementById(id),images=new Map(),errors=[],url=f=>'../../'+f
+function preload(){
+ let files=new Set([...foliage,guard,...regions.flatMap(z=>[z.bg,z.road,z.edge,z.home,...Object.values(z.items).map(x=>x[0])])])
+ return Promise.all([...files].map(f=>new Promise(ok=>{let img=new Image();img.onload=()=>{images.set(f,img);ok()};img.onerror=()=>{errors.push(f);ok()};img.src=url(f)})))
+}
+let current,choices,zone=2,seed=68,level=1,layer='实景',plans=[],idx=0,opened=new Set(),deployed=new Set(),selected=null,recent=[],painting=false
+const names={hero_propagation_house:'玻璃温室',hero_nursery_bed:'育苗畦',hero_pear_blossom:'梨花树',hero_spring_pear:'春梨树',hero_harvest_furrows:'丰收田垄',hero_harvest_apple_tree:'苹果树',hero_copper_barn:'铜顶谷仓',hero_copper_market:'集市',hero_apple_crate:'苹果筐',hero_wheat_bale:'麦捆',hero_blue_roof_shed:'蓝瓦棚',hero_riverside_willow:'溪柳',hero_smooth_stone:'卵石',hero_acorn_workshop:'橡果工坊',hero_leaf_tile_hut:'叶瓦小屋',hero_soft_forest_tree:'林木',hero_cedar_warm_tub:'雪松汤池',hero_snow_spa_lodge:'雪山温泉馆',hero_jade_archive:'青玉藏殿',hero_ancient_roots:'古根',hero_snow_rock:'雪岩',hero_moss_marker:'苔碑',cider_press:'榨果坊',harvest_wain:'丰收车',bound_wheat:'扎麦捆',pumpkin_patch:'南瓜地',sprout_gate:'青芽遗门',ritual_basin:'祭盆',hero_garden_flower:'花丛',hero_tiny_ground_cover:'地被',hero_reed_clump:'芦丛',hero_pale_boundary:'白篱',prop_barrel:'木桶',prop_bucket:'水桶',prop_crate:'木箱',bush_round:'矮灌木',prop_stump:'树桩'}
+function label(id){let name=id.split('_').slice(2).join('_');return names[name]||id}
+const tags=['实景','道路','占格','强位','遮挡','满阵'],pal=['#e898ac','#93cbb4','#f1bc64','#639673','#a3c4df','#a3aa86']
+function render(canvas,d,s,mode='实景',interact=false){
+ let c=canvas.getContext('2d'),z=regions[s.zone],ratio=canvas.width/960
+ c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,960,540)
+ c.lineJoin='round';c.lineCap='round';c.imageSmoothingQuality='high'
+ function pic(f,...args){let im=images.get(f);if(im)c.drawImage(im,...args)}
+ function circle(x,y,r,fill,line='#fffae6',n=2){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill();c.strokeStyle=line;c.lineWidth=n;c.stroke()}
+ function txt(t,x,y,col='#fff',size=15){c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.font='bold '+size+'px Microsoft YaHei, sans-serif';c.fillText(t,x,y+1)}
+ function box(x,y,w,h,col,r=5){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=col;c.fill()}
+ function tile(k,col){box(cx(k)-26,cy(k)-26,52,52,col)}
+ pic(z.bg,0,0,960,540)
+ if(mode!=='道路'){
+ let rand=random(s.seed^0x9313),herbs=regions[s.zone].items
+ let trees=Object.keys(herbs).filter(k=>!['s74_summer_sprite_028','s74_snow_sprite_016'].includes(k)&&herbs[k][3]==='tree'&&herbs[k][1]<135&&!k.includes('lamp'))
+ let mix=trees.length?trees:Object.keys(herbs).filter(k=>herbs[k][3]==='small')
+ const border=(x,y,side)=>{
+ let [file,w,h]=herbs[mix[rand(mix.length)]]
+ if(side===0)y=59-h/2-rand(30)
+ if(side===1)y=509+h/2+rand(10)
+ if(side===2)x=30-w/2-rand(10)
+ if(side===3)x=875+w/2+rand(30)
+ if(d.lanes.some(l=>Math.abs(cx(key(l[0]))-x)<w/2+38&&Math.abs(cy(key(l[0]))-y)<h/2+38))return
+ pic(file,x-w/2,y-h/2,w,h)
+ }
+ for(let side of [0,1])for(let x=rand(60);x<980;x+=69+rand(70))if(x<255||x>650||rand(3)===0)border(x,0,side)
+ for(let side of [2,3])for(let y=20;y<563;y+=44+rand(54))border(0,y,side)
+ for(let o of s.parts){
+ let [file,w,h]=herbs[o.id]
+ if(w<60)continue
+ for(let k=0;k<3;k++){
+ let size=s.zone===4?17:22
+ let xx=o.x+(k===0?-1:1)*(w*.33+rand(7)),yy=o.y+h*.32-5+rand(10)
+ let f=foliage[s.zone===3||s.zone===5?2:rand(2)]
+ if(s.zone!==4&&xx-size/2>=cx(o.cells[0])-28&&xx+size/2<=cx(o.cells.at(-1))+28&&yy+size/2<=cy(o.cells.at(-1))+28)pic(f,xx-size/2,yy-size/2,size,size)
+ }
+ }
+ if(s.zone!==4)for(let k of s.free)if(rand(3)===0){
+ let j=s.zone===3||s.zone===5?2:rand(4)===0?1:0
+ c.globalAlpha=.56;pic(foliage[j],cx(k)-24+rand(30),cy(k)+4,18,18);c.globalAlpha=1
+ }
+ }
+ let shade=c.createRadialGradient(460,270,140,460,270,560);shade.addColorStop(0,'#fff8d000');shade.addColorStop(1,'#1a372926');c.fillStyle=shade;c.fillRect(0,0,960,540)
+ const path=new Path2D()
+ for(let p of d.P){
+ let k=key(p[0]),x=cx(k),y=cy(k)
+ if(p[0][0]===0)path.moveTo(-8,y);else if(p[0][0]===14)path.moveTo(970,y);else if(p[0][1]===0)path.moveTo(x,-8);else if(p[0][1]===7)path.moveTo(x,550);else path.moveTo(x,y)
+ for(let point of p)path.lineTo(cx(key(point)),cy(key(point)))
+ }
+ let road=(w,style,alpha)=>{c.globalAlpha=alpha;c.lineWidth=w;c.strokeStyle=style;c.stroke(path);c.globalAlpha=1}
+ road(51,'#543616',.12);road(47,images.has(z.edge)?c.createPattern(images.get(z.edge),'repeat'):z.tint,.85);road(40,z.tint,.48);road(37,images.has(z.road)?c.createPattern(images.get(z.road),'repeat'):'#f1d3a0',1)
+ road(32,'#fff0bb',.14)
+ let entries=[...new Set(d.lanes.map(p=>key(p[0])))],goal=key(d.goal),depot=key(d.reserve)
+ if(mode!=='道路'){
+ for(let o of [...s.ground,...s.parts].sort((a,b)=>a.y-b.y)){
+ let [file,w,h]=z.items[o.id]
+ if(s.parts.includes(o)&&!o.id.includes('furrows')){c.fillStyle='#30291223';c.beginPath();c.ellipse(o.x,o.y+h*.32,w*.44,Math.min(10,h*.18),0,0,Math.PI*2);c.fill()}
+ pic(file,o.x-w/2,o.y-h/2,w,h)
+ }
+ pic(z.home,cx(depot)-37,cy(depot)-39,74,61.67)
+ }
+ if(mode==='道路'||mode==='占格'||mode==='遮挡'){
+ c.strokeStyle='#153c384d';c.lineWidth=1
+ for(let k=0;k<120;k++)c.strokeRect(cx(k)-28,cy(k)-28,56,56)
+ if(mode==='占格')for(let k=0;k<120;k++){
+ let col=d.s.has(k)?'#9e591549':k===depot?'#512a75aa':s.solid.includes(k)?'#993c32a6':s.seals.includes(k)&&!opened.has(k)?'#cf6d11cc':s.boxes.includes(k)&&!opened.has(k)?'#bf9612ba':'#2aad6c40'
+ tile(k,col)}
+ if(mode==='遮挡')for(let o of [...s.parts,...s.ground]){
+ let [f,w,h,kind]=z.items[o.id];c.lineWidth=2;c.strokeStyle=kind==='low'?'#1475a9':'#fff3ca';c.strokeRect(o.x-w/2,o.y-h/2,w,h)
+ if(kind!=='low'){c.strokeStyle='#9c3423';for(let k of o.cells)c.strokeRect(cx(k)-26,cy(k)-26,52,52)}
+ }
+ }
+ if(mode==='强位'){
+ for(let [k,v] of s.score)tile(k,'rgba(22,99,83,'+Math.max(.03,v/s.score[0][1]*.78)+')')
+ for(let [i,k] of s.top.entries()){circle(cx(k),cy(k),22,s.solid.includes(k)?'#8b321d':s.seals.includes(k)&&!opened.has(k)?'#c37117':'#116d50');txt(i+1,cx(k),cy(k))}
+ }
+ if(mode!=='道路'){
+ for(let k of s.boxes)if(!interact||!opened.has(k)){
+ let x=cx(k),y=cy(k);box(x-17,y-12,34,28,'#74421f');box(x-14,y-9,28,10,'#fbbd47');box(x-14,y+3,28,10,'#bc7627');box(x-5,y-3,10,10,'#ffdf75',2);txt('★',x,y+2,'#814824',9)}
+ for(let k of s.seals)if((!interact||!opened.has(k))&&mode!=='强位'){circle(cx(k),cy(k),19,'#693f29','#f1be75',3);txt('2粮',cx(k),cy(k),'#fff2cf',13)}
+ let units=interact?[...deployed]:[]
+ if(mode==='满阵')units=[...new Set([...s.free,...opened])]
+ for(let k of units.sort((a,b)=>a-b))pic(guard,14,49,99,77,cx(k)-26,cy(k)-23,52,40.45)
+ }
+ entries.forEach((k,i)=>{circle(cx(k),cy(k),14,'#ac442a');txt(i+1,cx(k),cy(k))})
+ circle(cx(goal),cy(goal),14,'#184b3e');txt('仓',cx(goal),cy(goal),'#fff5dc',13)
+ if(d.b.id==='E'){let k=key(d.P[0][3]);circle(cx(k),cy(k),15,'#356483');txt('闸',cx(k),cy(k))}
+ if(interact&&selected!==null){c.strokeStyle='#fff';c.lineWidth=4;c.strokeRect(cx(selected)-24,cy(selected)-24,48,48);c.strokeStyle='#124636';c.lineWidth=2;c.strokeRect(cx(selected)-26,cy(selected)-26,52,52)}
+}
+
+
+const row=(l,v)=>'<div class="row"><span>'+l+'</span><b>'+v+'</b></div>',fmt=n=>Math.round(n*10)/10,coord=k=>'('+point(k)+')'
+function itemText(o,z){
+ let [file,w,h]=z.items[o.id]
+ return '<img src="'+url(file)+'"><b>'+label(o.id)+'</b><br>'+fmt(w)+' × '+fmt(h)+' px<br>'+o.why+' · '+(o.why==='可部署底饰'?'0 格':o.cells.length+' 格')
+}
+function inspect(k,act){
+ let s=plans[idx],z=regions[zone],o=[...s.parts,...s.ground].find(o=>o.cells.includes(k)),locked=s.boxes.includes(k)||s.seals.includes(k)
+ selected=k
+ if(act&&layer!=='道路'){
+ if(locked&&!opened.has(k))opened.add(k)
+ else if(s.free.includes(k)||opened.has(k)){if(deployed.has(k))deployed.delete(k);else deployed.add(k)}
+ }
+ $('info').innerHTML=coord(k)+'　'+(current.s.has(k)?'道路':key(current.reserve)===k?'区域粮仓':o?itemText(o,z):locked&&!opened.has(k)?'暂时占地':opened.has(k)?'已释放，可布阵':'免费草地')+(deployed.has(k)?'<br>已试放大嘴':'')
+ paint()
+}
+function paint(){
+ let s=plans[idx],d=current,z=regions[zone]
+ render($('map'),d,s,layer,true)
+ $('title').textContent=z.name+' · '+d.b.name+'　'+d.b.id+' #'+d.j
+ $('legend').textContent=({'实景':'红色数字为入口，绿点为到仓点。金箱可击破，封条可花 2 粮解锁。','道路':'仅看原始走线。水闸两种走法取并集。','占格':'红 · 实体　绿 · 可部署　棕 · 道路　紫 · 仓　金 · 箱　橙 · 封禁','强位':'绿色越深，覆盖潜力越高。圈内数字为分散后的强位排名，红为实体，橙为封禁。','遮挡':'白框 · 主体画布　红框 · 实体占格　蓝框 · 可部署底饰。点击相邻格试放。','满阵':'全部释放格与免费格试放大嘴首帧，仅核对脚格和大致遮挡。'})[layer]
+ $('layers').innerHTML=tags.map(t=>'<button data-tag="'+t+'" class="'+(t===layer?'on':'')+'">'+t+'</button>').join('')
+ let crates=s.boxes.filter(k=>!opened.has(k)).length,seals=s.seals.filter(k=>!opened.has(k)).length,n=s.free.length+opened.size
+ $('stat').innerHTML=row('道路 / 仓体',d.s.size+' / 1')+row('景物实体',s.solid.length+' 格')+row('金币箱 / 封禁',crates+' / '+seals)+row('可布阵总格',n)+row('手动试放',deployed.size)
+ $('check').textContent=(n+s.solid.length+crates+seals+d.s.size+1===120&&s.safe)?'120 格闭合':'需检查'
+ $('marks').innerHTML=s.top.map((k,i)=>'<button data-k="'+k+'" class="'+(s.hard.includes(k)||s.seals.includes(k)&&!opened.has(k)?'stop':'')+'">'+(i+1)+' '+(s.hard.includes(k)?'实体':s.seals.includes(k)&&!opened.has(k)?'封禁':'免费')+'</button>').join('')
+ $('remark').textContent='点击编号定位。保留 '+s.top.filter(k=>s.free.includes(k)||opened.has(k)).length+' / '+s.top.length+' 处免费强位。仅作几何参考。'
+ $('diagnostic').textContent='路种子 '+d.seed+'　景种子 '+s.seed+'。'+s.parts.length+' 个实体，'+s.ground.length+' 个底饰。'+(level===2&&!s.hard.length?'本图退让，未占强位。':'')+(s.boxes.length<3?'箱位不足，按实际展示。':'')
+}
+function reset(){
+ selected=null;opened.clear();deployed.clear()
+ let s=plans[idx],z=regions[zone],first=s.parts.find(o=>o.why==='主景')||s.parts[0]
+ $('info').innerHTML=first?itemText(first,z):'本图无主景，点空地试放。'
+ $('inventory').innerHTML=[...s.parts,...s.ground].map(o=>'<div>'+itemText(o,z)+'<br>'+coord(o.cells[0])+' · <a href="'+url(z.items[o.id][0])+'">'+o.id+'</a></div>').join('')
+ $('compare').innerHTML=plans.map((p,i)=>'<button data-i="'+i+'" class="'+(idx===i?'on':'')+'"><canvas width="720" height="405"></canvas>'+['甲','乙','丙'][i]+' · '+p.seed+'　'+p.free.length+' 格</button>').join('')
+ $('compare').querySelectorAll('canvas').forEach((c,i)=>render(c,current,plans[i]))
+ paint()
+ if($('atlas').open)atlas()
+}
+function atlas(){
+ $('regionList').innerHTML=regions.map((z,i)=>'<button data-z="'+i+'"><canvas width="960" height="540"></canvas>'+z.name+'</button>').join('')
+ $('regionList').querySelectorAll('canvas').forEach((c,i)=>render(c,current,fill(current,i,plans[idx].seed,level)))
+}
+function comparisons(d,z,start,level){
+ let plans=[],seen=new Set()
+ for(let i=0;i<24&&plans.length<3;i++){
+ let sample=fill(d,z,(start+i)>>>0,level)
+ let sig=JSON.stringify(sample.parts.map(o=>[o.id,o.cells[0]]).sort())
+ if(seen.has(sig))continue;seen.add(sig);plans.push(sample)
+ }
+ return plans
+}
+function refresh(){
+ seed=reduceSeed($('seed').value);$('seed').value=seed;level=+$('level').value;idx=0
+ plans=comparisons(current,zone,seed,level)
+ $('zones').innerHTML=regions.map((z,i)=>'<button data-z="'+i+'" class="'+(zone===i?'on':'')+'"><i style="background:'+pal[i]+'"></i>'+z.name+'</button>').join('')
+ reset()
+}
+function sync(d){
+ current=d
+ $('family').value=d.b.id;$('rs').value=d.seed
+ $('routeField').hidden=simple(d.b);$('reroll').hidden=simple(d.b)
+ $('candidate').innerHTML=choices.map((o,i)=>'<option value="'+i+'">'+(o.b.id+' '+(o.j?'#'+o.j:'原型'))+' · '+o.len.join('/')+' 步</option>').join('')
+ $('candidate').value=choices.indexOf(d)
+ refresh()
+}
+function change(){
+ let id=$('family').value,rs=reduceSeed($('rs').value)
+ let options=roadsFor(id,rs)
+ if(!options.length){$('family').value=current.b.id;$('warning').textContent='该种子没有通过的道路，保留原图。';return}
+ choices=options;sync(options[0])
+}
+function boot(){
+ $('warning').textContent=errors.length?'素材读取失败，请从仓库原目录打开。'+errors.join('、'):''
+ $('family').innerHTML=['常规道路','奇物与趣味'].map((name,i)=>'<optgroup label="'+name+'">'+bank.filter(b=>Boolean(i)===simple(b)).map(b=>'<option value="'+b.id+'">'+b.id+' '+b.name+'</option>').join('')+'</optgroup>').join('')
+ $('family').value='02'
+ $('family').onchange=change;$('reroll').onclick=change;$('candidate').onchange=e=>sync(choices[+e.target.value])
+ $('random').onclick=()=>{recent=[current.b.id,...recent].slice(0,5);let d=lottery(Math.floor(Math.random()*4294967296),recent);choices=roadsFor(d.b.id,d.seed);sync(choices.find(o=>o.j===d.j))}
+ $('level').onchange=()=>{$('seed').value=plans[idx].seed;refresh()};$('go').onclick=refresh
+ $('shuffle').onclick=()=>{$('seed').value=Math.floor(Math.random()*4294967296);refresh()}
+ $('seed').onkeydown=e=>{if(e.key==='Enter')refresh()};$('rs').onkeydown=e=>{if(e.key==='Enter')change()}
+ $('zones').onclick=$('regionList').onclick=e=>{let b=e.target.closest('button');if(b){zone=+b.dataset.z;$('seed').value=plans[idx].seed;refresh()}}
+ $('layers').onclick=e=>{if(e.target.dataset.tag){layer=e.target.dataset.tag;paint()}}
+ $('compare').onclick=e=>{let b=e.target.closest('button');if(b){idx=+b.dataset.i;$('seed').value=plans[idx].seed;reset()}}
+ $('shapes').ontoggle=()=>{if(!$('shapes').open||$('pool').children.length)return
+ $('pool').innerHTML=catalog.map((d,i)=>'<button data-id="'+i+'"><canvas width="384" height="216"></canvas><small>'+d.b.id+' '+d.b.name+(d.j?' · 变':'')+'</small></button>').join('')
+ $('pool').querySelectorAll('canvas').forEach((c,i)=>render(c,catalog[i],{zone:2},'道路'))
+ }
+ $('pool').onclick=e=>{let b=e.target.closest('button');if(!b)return;let d=catalog[+b.dataset.id];choices=catalog.filter(o=>o.b===d.b);sync(d);$('routes').scrollIntoView()}
+ $('atlas').ontoggle=()=>{if($('atlas').open)atlas()}
+ $('reset').onclick=reset
+ $('marks').onclick=e=>{if(e.target.dataset.k){layer='强位';inspect(+e.target.dataset.k,false)}}
+ $('map').onclick=e=>{let t=e.target.getBoundingClientRect(),x=Math.floor(((e.clientX-t.left)*960/t.width-32)/56),y=Math.floor(((e.clientY-t.top)*540/t.height-60)/56);if(x>=0&&x<15&&y>=0&&y<8)inspect(x+15*y,true)}
+ $('save').onclick=()=>{
+ let p=plans[idx],out={version:'B1.0',route:{id:current.b.id,seed:current.seed,candidate:current.j,paths:current.P,reserve:current.reserve},region:regions[zone].theme,layout:p,preview:{opened:[...opened],deployed:[...deployed]}}
+ let a=document.createElement('a');a.download='M3B-'+current.b.id+'-'+out.region+'-'+p.seed+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+ }
+ $('load').onclick=()=>$('file').click()
+ $('file').onchange=async e=>{
+ try{
+ let f=e.target.files[0];if(!f)return;if(f.size>2000000)throw Error()
+ let raw=JSON.parse(await f.text())
+ if(raw.version!=='A4.1'||!Number.isInteger(raw.seed)||!Array.isArray(raw.records)||!raw.records.length||raw.records.length>6)throw Error()
+ let opt=raw.records.map(record=>{
+ let b=bank.slice(0,27).find(b=>b.id===record.id),d=batch(b,raw.seed).good.find(o=>o.j===record.candidate)
+ if(!d||JSON.stringify(d.P)!==JSON.stringify(record.paths))throw Error()
+ return d})
+ choices=opt;sync(opt[0]);$('warning').textContent='已核验并载入 '+choices.length+' 张 A4.1 道路。'
+ }catch{$('warning').textContent='无法复现，请选上轮生成室导出的 A4.1 JSON。'}finally{e.target.value=''}
+ }
+ change()
+ if(location.hash==='#six'){$('atlas').open=true;atlas();document.querySelector('main').prepend($('atlas'))}
+}
+$('warning').textContent='正在读取本地六区场景…'
+preload().then(boot).catch(e=>{$('warning').textContent=String(e)})
+</script></body></html>

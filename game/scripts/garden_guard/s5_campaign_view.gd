@@ -334,7 +334,8 @@ func _level_card(grid: GridContainer, id: String, terminal: bool) -> void:
 	var condition := "已通关，可重玩" if won else "点选进入布阵" if available else gate
 	if pending:
 		condition = "回到失败复盘，选择重打或结束本局"
-	card.tooltip_text = "%s\n%d个入口 · %d波 · 初粮%d · 最多%d人\n%s" % [level.name, lanes, level.waves.size(), level.initial_food, level.team_cap, condition]
+	var roster_rule:String="有空地即可扩军" if level.get("m3_free_army",false) else "最多%d人" % level.team_cap
+	card.tooltip_text = "%s\n%d个入口 · %d波 · 初粮%d · %s\n%s" % [level.name, lanes, level.waves.size(), level.initial_food, roster_rule, condition]
 	var note := Discovery.public_note(str(level.get("note", "")))
 	if not note.is_empty():
 		card.tooltip_text += "\n" + note

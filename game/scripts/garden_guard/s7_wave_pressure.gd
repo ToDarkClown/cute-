@@ -59,6 +59,8 @@ static func forecast(level: Dictionary, index: int, queue: Array, lanes: int) ->
 	if live.is_empty():
 		return ""
 	var label: String = ["上路", "下路"][live.lane] if lanes == 2 else "入口 %d" % (live.lane + 1)
+	var labels:Array=level.get("m3_lane_labels",[])
+	if int(live.lane)<labels.size():label=str(labels[live.lane])
 	if live.early:
 		return "%s 先来一拨：前段 %d / %d 只。其他入口也会来怪。" % [label, live.focus, live.total]
 	return "本波先顾 %s：%d / %d 只。其他入口也会来怪。" % [label, live.focus, live.total]

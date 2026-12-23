@@ -31,6 +31,9 @@ var _draft_seed := 0 # local to this attempt, never consumes formal combat/rewar
 var _catalog: Dictionary = {}
 var _harvest_credits := 0
 
+func rework_treasure_sites()->Dictionary:
+	return Sites.build(self)
+
 func configure_rework(enabled: bool=true, ledger: Dictionary={}, with_treasure: bool=true, carry: bool=false) -> bool:
 	var b: Dictionary = state.battle
 	if "--test-user" not in OS.get_cmdline_user_args() or not campaign.positions.has(b.get("level","")):
@@ -63,7 +66,7 @@ func configure_rework(enabled: bool=true, ledger: Dictionary={}, with_treasure: 
 	_catalog=Catalogue.all(t10_growth)
 	var can_seek:bool=(int(str(b.level).substr(1))>3 and data.guardians.any(func(spec):return can_recruit(spec.id))) if t10_r2_hunt else RouteUpgrades.RANGED.any(func(a):return can_recruit(a))
 	if with_treasure and can_seek:
-		points=Sites.build(self)
+		points=rework_treasure_sites()
 		with_hunt=points.size()==LIFE.size()
 	if with_hunt:
 		mission=b.level

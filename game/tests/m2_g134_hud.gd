@@ -1,4 +1,5 @@
 extends RefCounted
+const M32Perf=preload("res://tests/m32_perf_clock.gd")
 ## G134 presentation only. The grid is 56px wide: the short foot label never
 ## escapes its own 54px column. It belongs to an instance, not to an actor type.
 ## No gameplay flags, collision changes, artificial training, or animated layout.
@@ -46,6 +47,7 @@ func hazards(view)->Array[Rect2]:
 	return r
 
 func refresh(m,view)->bool:
+	var started:=M32Perf.clock()
 	var next:Dictionary={}
 	var keys:Array=[view.board.size,bool(m.state.settings.large_text)]
 	var b:Dictionary=m.state.battle
@@ -131,6 +133,7 @@ func refresh(m,view)->bool:
 	display=next
 	var changed:=next!=old_state
 	old_state=next
+	M32Perf.count("foot_hud",started)
 	return changed
 
 func paint(canvas,view,taken:Array)->void:

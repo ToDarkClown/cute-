@@ -134,3 +134,25 @@
 - [Age of Empires IV · Season One Update](https://www.ageofempires.com/news/age-of-empires-iv-season-one-update-release-notes/)：在建筑与攻城器械重叠时优先选取器械。参考「绘制前后关系与输入优先级分开」；本作仍按脚底所属格选择，不移植其优先级。
 
 以上为交互与引擎文档参考。未使用原作代码、素材或界面截图制作游戏内容。
+
+## 守住萝卜田 M3-A 道路设计研究
+
+- [Kingdom Rush 攻略 · Level Winner](https://www.levelwinner.com/kingdom-rush-beginners-guide-tips-tricks-strategies-to-vanquish-the-evil-forces/) 讨论弯道持续攻击、分兵和集中守瓶颈的选择。
+- [Isle of Arrows · 开发者商店说明](https://store.steampowered.com/app/1946970/Isle_of_Arrows/) 介绍随机抽取中保留一定数量的不同功能地块。
+- [Emberward · 开发者商店说明](https://store.steampowered.com/app/2459550?l=english) 介绍战前用有限墙块组织迷宫与塔位。
+
+仅参考玩法取舍。未获取、复刻关卡或引入第三方代码、贴图、截图及数据。方案与演示中的参数均为本项目设计。
+
+### M3-A 第二轮路线复选
+
+- [Bloons TD 6 · Winter Park 实机页说明](https://www.youtube.com/watch?v=Af-UCeVSIis) 提到多个回环与短射程塔的配合。只参考文字说明中的布阵问题。
+- [Axon TD · 开发者介绍](https://store.steampowered.com/app/2296550/Axon_TD_Uprising_Tower_Defense/) 提到连接岛屿与扩展布防空间。仅参考分区和连接的取舍。
+
+路线选集使用本项目自绘坐标和几何示意，未引入第三方关卡、代码和素材。
+
+### M3-B 六区景观填充
+
+- [Kingdom Rush · Ironhide](https://www.ironhidegames.com/games/kingdom-rush) 参考森林、山地、荒原等战场的地域识别和布防差异。
+- [Bloons TD 6 · Ninja Kiwi 地图编辑器说明](https://store.steampowered.com/news/posts/?appgroupname=Bloons+TD+6&appids=960090&enddate=1709170182&feed=steam_community_announcements) 参考地形、道路、道具分层及阻挡属性独立设置。
+
+仅作设计研究。没有使用第三方地图数据、截图、代码或素材。HTML 使用项目工作树已有资源，未新增依赖。

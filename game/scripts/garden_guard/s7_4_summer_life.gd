@@ -82,7 +82,7 @@ func configure(roads: Array[Vector2], occupied: PackedVector2Array, goals: Array
 	for box in theme.get("summer_life_prop_rects", []):
 		if box is Rect2 and box.size.x > 0.0 and box.size.y > 0.0:
 			_prop_bounds.append(box)
-	if Journey.override_for("G%03d" % _level) != "region-02":
+	if str(theme.get("atmosphere_region",Journey.override_for("G%03d" % _level))) != "region-02":
 		queue_redraw()
 		insect_layer.queue_redraw()
 		return

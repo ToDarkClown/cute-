@@ -1,4 +1,5 @@
 extends RefCounted
+const M32Perf=preload("res://tests/m32_perf_clock.gd")
 ## G134 M2 only. No writes to units or their animation/tint/material/foot.
 ## Coordinates here are actor_layer (board) coordinates, not screen pixels.
 const FaceWindows=preload("res://tests/m2_g134_face_window.gd")
@@ -38,7 +39,9 @@ class LatePass extends Node:
 	var controller
 	func _process(dt:float)->void:
 		if is_instance_valid(owner_view) and owner_view.m2_enabled() and owner_view.is_visible_in_tree():
+			var started:=M32Perf.clock()
 			controller.tick(owner_view,dt)
+			M32Perf.count("overlap",started)
 
 var late:Node
 func mount(view)->void:
@@ -214,12 +217,36 @@ func _contact(back:Dictionary,front:Dictionary,face:Rect2)->Dictionary:
 	if hits<2:return {}
 	return {"area":hits*9,"face":important*9,"bounds":small.grow(2.75)}
 
+func _contact_fast(back:Dictionary,front:Dictionary,face:Rect2)->Dictionary:
+	if back.is_empty() or front.is_empty():return {}
+	var overlap:Rect2=back.bounds.intersection(front.bounds)
+	if overlap.size.x<1.6 or overlap.size.y<1.6:return {}
+	last_part_test_count+=1
+	# Same world-space lattice, affine transforms, alpha bits, bounds and counts.
+	# Hoist the invariant dictionaries and avoid two scripted calls per sample.
+	var fi:Transform2D=front.inv;var bi:Transform2D=back.inv
+	var fs:Vector2=front.data["size"];var bs:Vector2=back.data["size"]
+	var fr:PackedInt32Array=front.data.rows;var br:PackedInt32Array=back.data.rows
+	var hits:=0;var important:=0;var small:=Rect2()
+	for y in range(ceili(overlap.position.y)+1,ceili(overlap.end.y),3):
+		for x in range(ceili(overlap.position.x)+1,ceili(overlap.end.x),3):
+			var p:=Vector2(x,y);var q:=fi*p
+			var ix:=floori(q.x/fs.x*Masks.N);var iy:=floori(q.y/fs.y*Masks.N)
+			if ix<0 or iy<0 or ix>=Masks.N or iy>=Masks.N or not (fr[iy]&(1<<ix)):continue
+			q=bi*p;ix=floori(q.x/bs.x*Masks.N);iy=floori(q.y/bs.y*Masks.N)
+			if ix<0 or iy<0 or ix>=Masks.N or iy>=Masks.N or not (br[iy]&(1<<ix)):continue
+			small=small.expand(p) if hits else Rect2(p,Vector2.ZERO)
+			hits+=1
+			if face.has_point(p):important+=1
+	if hits<2:return {}
+	return {"area":hits*9,"face":important*9,"bounds":small.grow(2.75)}
+
 func _collect(a:int,b:int)->void:
 	var back:Dictionary=samples[a]
 	var front:Dictionary=samples[b]
 	for rkey in ["body","hat"]:
 		for fkey in ["body","hat"]:
-			var c:=_contact(back[rkey],front[fkey],back.face)
+			var c:=_contact_fast(back[rkey],front[fkey],back.face) if M32Perf.enabled else _contact(back[rkey],front[fkey],back.face)
 			if c.is_empty():continue
 			actual_contacts+=1
 			actors[a][rkey+"_contacts"].append(c)

@@ -1,0 +1,200 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>萝卜田 · 道路生成室</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4e9;color:#1b403b;font:15px/1.55 "Microsoft YaHei",sans-serif}main{max-width:1400px;margin:auto;padding:25px 4vw}header,nav,.row,footer,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:9px}header,nav,.row,footer{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:2px}h2{font-size:21px}small,.meta,footer{font-size:13px;color:#59756c}.label{font-size:12px;letter-spacing:2px;color:#ab562f;font-weight:bold}button,input,select{cursor:pointer;font:inherit;color:inherit;padding:8px 13px;border:1px solid #c5d2c7;border-radius:10px;background:#fffef8}button:hover,select:hover{border-color:#20755f}input{width:124px}button.on,.main{background:#125744;color:#fff;border-color:#125744}#random{background:#ffdb87;color:#533a19;border-color:#eac678;font-weight:bold}nav{margin:18px 0 12px;padding:12px 0;border-block:1px solid #d7ddce}#deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0 18px}article{background:#fffef8;border:1px solid #d8dfcf;border-radius:18px;padding:10px}article .row{padding:6px 4px 1px}article b{font-size:18px}article button{font-size:13px;padding:5px 9px}.tag{font-size:13px;color:#985134;margin-right:8px;background:#faead7;border-radius:7px;padding:2px 7px}.view,svg{width:100%;display:block;border-radius:11px}.view{border:none;padding:0;overflow:hidden}.view:hover{outline:3px solid #6eaa98}.sub{font-size:13px;color:#48665e;padding:2px 4px}#audit{margin:12px 0;padding:12px 15px;border-radius:12px;background:#e9eddf}summary{cursor:pointer}#log{padding:8px 0;font-size:14px;line-height:2}a{color:#155b49}dialog{width:min(1100px,96vw);background:#fffef8;color:inherit;border:0;border-radius:18px;padding:18px}dialog::backdrop{background:#0f302dd1}.split{display:grid;grid-template-columns:minmax(0,1fr) 237px;gap:16px;align-items:start;margin:15px 0}.split .tools{margin-top:12px}aside{background:#f1f3e8;padding:13px;border-radius:13px}aside p{margin:8px 0}hr{border:none;border-top:1px dashed #bcccbc;margin:11px 0}.split button,.split select{font-size:14px;padding:7px 10px}#detail svg{touch-action:manipulation}#note{font-size:14px;color:#885228}#base svg{max-height:116px}button:disabled{opacity:.4}footer{padding-bottom:20px} @media(max-width:940px){#deck{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}#base{float:right;width:34%;margin-left:12px}}@media(max-width:600px){#deck{grid-template-columns:1fr}main{padding:14px}button,input,select{font-size:14px;padding:6px 9px}input{width:103px}h1{font-size:24px}dialog{padding:12px}}
+</style></head><body><main>
+<header><div><div class="label">守住萝卜田　 /　 M3-A　 道路设计</div><h1>道路生成室</h1><small>27 种原型　·　15 × 8 格　·　点击地图查看变形和走线</small></div>
+<div class="tools"><label>种子 <input id="seed" value="13402" type="number" min="0" max="4294967295"></label><button id="go" class="main">按种子生成</button><button id="random">换一批 ↻</button></div></header>
+<nav><div class="tools" id="tabs"></div><div class="tools"><label>指定原型 <select id="family"></select></label><button id="save">导出本批 ↓</button></div></nav>
+<div class="row"><b id="status"></b><small>橙点为入口　深绿为到仓点　◆ 水闸　·　选「同型对比」查看同一原型的多个变体</small></div>
+<div id="deck"></div><details id="audit"><summary id="summary"></summary><div id="log"></div></details>
+<footer><span>生成的是道路草图，未摆放场景和交互物。热图与走线仅用于比较几何关系。</span><div class="tools"><a href="M3A-道路生成规范-V2.md">生成规范</a><a href="M3A-道路试验田.html">首轮</a><a href="M3A-路线选集.html">第二轮</a><a href="M3A-路线选集-第三轮.html">第三轮</a></div></footer></main>
+<dialog id="modal"><header><h2 id="title"></h2><div class="tools"><button id="prev">← 上张</button><button id="next">下张 →</button><button id="single">导出本图</button><button id="close">关闭 ×</button></div></header>
+<div class="split"><div><div id="detail"></div><div class="tools" id="tools"></div><div class="tools"><label>探针半径 <select id="radius"><option>1.1</option><option selected>2.2</option><option>3.3</option></select> 格</label><span id="note"></span></div></div>
+<aside><b>原型对照</b><div id="base"></div><div id="numbers"></div><hr><div id="analysis"></div></aside></div><small>点击空地挪动探针。黄色为覆盖路格，虚线圈为试验半径。仓体只预留一格，不占道路。多路合流后独立路格只计一次。</small>
+</dialog><script>
+"use strict"
+const V='A4.1',bank=[{"id":"01","name":"回旋入仓","desc":"由外到内绕行。同一格能先摸到外圈，再照顾内圈。","P":[[[0,1],[12,1],[12,7],[2,7],[2,3],[8,3],[8,5],[6,5]]]},{"id":"02","name":"同岸折返","desc":"去程和回程在同一侧，早拦和补漏可以共用一片火力。","P":[[[0,6],[13,6],[13,1],[5,1],[5,4],[2,4],[2,1],[0,1]]]},{"id":"04","name":"四面合围","desc":"四条短路同时向仓库逼近，提前截击或围仓守住。","P":[[[0,2],[3,2],[3,4],[7,4]],[[14,6],[11,6],[11,4],[7,4]],[[9,0],[9,2],[6,2],[6,4],[7,4]],[[3,7],[3,6],[8,6],[8,4],[7,4]]]},{"id":"A","name":"三座半岛","desc":"一条路围出三块伸进怪群的草地。先养中间一座，还是让三座各有一名主力？","P":[[[0,1],[1,1],[1,6],[4,6],[4,1],[6,1],[6,6],[9,6],[9,1],[11,1],[11,6],[13,6],[13,1],[14,1]]]},{"id":"B","name":"葫芦腰","desc":"左边一圈负责削血，右边一圈兜底。中间细腰只经过一次，却能照顾两个弯。","P":[[[5,2],[5,1],[1,1],[1,6],[5,6],[5,4],[9,4],[9,6],[13,6],[13,1],[9,1],[9,2]]]},{"id":"C","name":"双钳抱月","desc":"两翼各自向内卷，最后在中心相对。守卫越往外放，越难照顾另一边。","P":[[[0,1],[5,1],[5,3],[2,3],[2,6],[7,6],[7,4]],[[14,6],[9,6],[9,4],[12,4],[12,1],[7,1],[7,4]]]},{"id":"D","name":"斜穿梯田","desc":"从高处逐阶落到另一角。阶梯内拐能早打，外沿适合沿长直段连续输出。","P":[[[0,1],[4,1],[4,2],[8,2],[8,4],[11,4],[11,6],[14,6]]]},{"id":"E","name":"鱼腹分水","desc":"从上下两条支渠入闸。北渠绕出大肚子，南渠沿下沿直奔终点。切换两条渠看看哪一块值得提前守。","P":[[[0,1],[3,1],[3,4],[5,4],[5,1],[12,1],[12,5],[14,5]],[[0,6],[3,6],[3,4],[5,4],[5,1],[12,1],[12,5],[14,5]],[[0,1],[3,1],[3,4],[5,4],[5,6],[10,6],[10,5],[12,5],[14,5]],[[0,6],[3,6],[3,4],[5,4],[5,6],[10,6],[10,5],[12,5],[14,5]]]},{"id":"F","name":"风车三叶","desc":"三条路从不同方向绕出三个叶片，拐向中间。看清下一个发力方向，再决定把粮花在哪个叶尖。","P":[[[0,3],[2,3],[2,1],[7,1],[7,4]],[[11,0],[11,2],[13,2],[13,4],[7,4]],[[11,7],[11,6],[4,6],[4,4],[7,4]]]},{"id":"G","name":"大笑一场","desc":"沿嘴角下滑，再从另一边扬起来。让成群小怪顺着笑弧跑过中央火力。","P":[[[1,2],[1,4],[3,4],[3,5],[5,5],[5,6],[9,6],[9,5],[11,5],[11,4],[13,4],[13,2]]]},{"id":"H","name":"猫猫探头","desc":"从左耳旁绕着脸颊跑到右耳。把喜欢的伙伴放在脸里，看弹道从内向外开花。","P":[[[6,2],[5,2],[5,1],[4,1],[4,0],[3,0],[3,2],[2,2],[2,5],[3,5],[3,6],[5,6],[5,7],[9,7],[9,6],[11,6],[11,5],[12,5],[12,2],[11,2],[11,0],[10,0],[10,1],[9,1],[9,2],[8,2]]]},{"id":"I","name":"垂耳小狗","desc":"两只长耳朵各来一队，沿脸颊跑到下巴碰头。尝试左右对称地摆一对伙伴。","P":[[[6,1],[3,1],[3,2],[1,2],[1,5],[3,5],[3,3],[4,3],[4,6],[6,6],[6,7],[7,7]],[[8,1],[11,1],[11,2],[13,2],[13,5],[11,5],[11,3],[10,3],[10,6],[8,6],[8,7],[7,7]]]},{"id":"J","name":"双卷云","desc":"从左边的卷心钻出来，横掠谷底，再一头扎进右边的卷心。","P":[[[4,3],[2,3],[2,1],[6,1],[6,5],[0,5],[0,7],[14,7],[14,5],[8,5],[8,1],[12,1],[12,3],[10,3]]]},{"id":"K","name":"四渡长堤","desc":"连续四次横穿整片田，转到另一岸，原来的后排又变前排。","P":[[[0,0],[13,0],[13,2],[2,2],[2,5],[12,5],[12,7],[0,7]]]},{"id":"L","name":"咬尾大回环","desc":"先贴外圈兜一整圈，再沿内墙折回来，终点几乎贴住起点。","P":[[[0,2],[0,7],[14,7],[14,0],[2,0],[2,5],[12,5],[12,2],[4,2]]]},{"id":"M","name":"连环山口","desc":"两头都是回头弯，中间却突然拔高，一路翻过三座山。","P":[[[0,6],[4,6],[4,3],[1,3],[1,1],[6,1],[6,6],[8,6],[8,1],[13,1],[13,3],[10,3],[10,6],[14,6]]]},{"id":"N","name":"阴阳双潮","desc":"一股潮水从左上压下来，另一股从右下卷上去，沿着同一条中线相遇。","P":[[[0,0],[14,0],[14,5],[9,5],[9,3],[7,3]],[[14,7],[0,7],[0,2],[5,2],[5,3],[7,3]]]},{"id":"O","name":"三重围城","desc":"三条路套在一起，外城绕远，内城直冲。哪一道城墙先响起警报？","P":[[[0,0],[14,0],[14,7],[0,7],[0,4],[7,4]],[[0,2],[12,2],[12,5],[7,5],[7,4]],[[2,6],[10,6],[10,5],[7,5],[7,4]]]},{"id":"P","name":"王冠之巅","desc":"左右两路爬过冠尖，在最高点会合。先守两侧宝石，还是直奔王冠中心？","P":[[[6,7],[2,7],[2,5],[1,5],[1,1],[2,1],[2,2],[3,2],[3,3],[5,3],[5,2],[6,2],[6,0],[7,0]],[[8,7],[12,7],[12,5],[13,5],[13,1],[12,1],[12,2],[11,2],[11,3],[9,3],[9,2],[8,2],[8,0],[7,0]]]},{"id":"Q","name":"古堡攻防","desc":"越过两座城楼和中央高塔，再折进城门。怪群依次点亮城垛。","P":[[[6,7],[1,7],[1,1],[3,1],[3,3],[5,3],[5,0],[9,0],[9,3],[11,3],[11,1],[13,1],[13,7],[8,7],[8,5],[6,5]]]},{"id":"R","name":"黄金钥匙","desc":"绕过钥匙环再伸进钥匙齿，长直道之后突然连拐四次。","P":[[[6,4],[6,6],[2,6],[2,5],[1,5],[1,2],[2,2],[2,1],[6,1],[6,2],[14,2],[14,6],[12,6],[12,4],[10,4],[10,5],[8,5],[8,4]]]},{"id":"S","name":"鲸鱼喷水","desc":"从喷水口出发，绕过两片尾鳍，再沿肚皮游回大脑袋。","P":[[[10,1],[6,1],[6,2],[4,2],[4,3],[3,3],[3,2],[1,2],[1,4],[2,4],[2,5],[1,5],[1,7],[3,7],[3,6],[4,6],[4,5],[5,5],[5,6],[7,6],[7,7],[12,7],[12,6],[14,6],[14,3],[13,3],[13,2],[12,2],[12,1]]]},{"id":"T","name":"兔耳巡游","desc":"从额头往两侧出发，爬过长耳朵，再沿着圆脸跑到下巴。","P":[[[6,3],[6,0],[4,0],[4,3],[3,3],[3,4],[2,4],[2,6],[4,6],[4,7],[7,7]],[[8,3],[8,0],[10,0],[10,3],[11,3],[11,4],[12,4],[12,6],[10,6],[10,7],[7,7]]]},{"id":"U","name":"怦然心动","desc":"从心尖的两边出发，沿心形轮廓绕一圈，最后在上方的凹口碰头。","P":[[[6,7],[6,6],[4,6],[4,5],[3,5],[3,4],[2,4],[2,3],[1,3],[1,1],[2,1],[2,0],[5,0],[5,1],[6,1],[6,2],[7,2]],[[8,7],[8,6],[10,6],[10,5],[11,5],[11,4],[12,4],[12,3],[13,3],[13,1],[12,1],[12,0],[9,0],[9,1],[8,1],[8,2],[7,2]]]},{"id":"V","name":"螃蟹横着走","desc":"左右两只大钳子各夹来一队，绕到蟹壳下方，再横着跑到一起。","P":[[[4,0],[4,2],[2,2],[2,0],[0,0],[0,3],[1,3],[1,4],[3,4],[3,6],[5,6],[5,7],[7,7]],[[10,0],[10,2],[12,2],[12,0],[14,0],[14,3],[13,3],[13,4],[11,4],[11,6],[9,6],[9,7],[7,7]]]},{"id":"W","name":"蝴蝶扇翅","desc":"两路先沿上翅往外飞，再从下翅绕回来，最后停在蝶身。","P":[[[6,2],[5,2],[5,1],[3,1],[3,0],[1,0],[1,3],[3,3],[3,4],[2,4],[2,7],[5,7],[5,6],[6,6],[6,4],[7,4]],[[8,2],[9,2],[9,1],[11,1],[11,0],[13,0],[13,3],[11,3],[11,4],[12,4],[12,7],[9,7],[9,6],[8,6],[8,4],[7,4]]]},{"id":"X","name":"幽灵夜游","desc":"从幽灵的裙摆出发，沿一边往上飘，再沿另一边抖着小碎步回来。","P":[[[6,6],[6,7],[4,7],[4,5],[2,5],[2,7],[1,7],[1,3],[2,3],[2,2],[3,2],[3,1],[5,1],[5,0],[9,0],[9,1],[11,1],[11,2],[12,2],[12,3],[13,3],[13,7],[12,7],[12,5],[10,5],[10,7],[8,7],[8,6]]]}]
+const shape=t=>'GHIPQRSTUVWX'.includes(t),fun=t=>'GHISTUVWX'.includes(t),sym=t=>'GHIPQTUVWX'.includes(t)
+const key=([x,y])=>15*y+x,point=k=>[k%15,Math.floor(k/15)],md=([x,y],[a,b])=>Math.abs(x-a)+Math.abs(y-b),around=([x,y])=>[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].filter(([a,b])=>a>=0&&a<15&&b>=0&&b<8)
+function random(seed){let n=seed>>>0;return m=>{n=n+0x6D2B79F5|0;let x=Math.imul(n^n>>>15,n|1);x^=x+Math.imul(x^x>>>7,x|61);return Math.floor(((x^x>>>14)>>>0)/4294967296*m)}}
+function expand(path){
+ let arr=[path[0]]
+ for(let [a,b] of path.slice(1)){let [x,y]=arr.at(-1);if((a===x)===(b===y))return []
+ while(a!==x||b!==y){x+=Math.sign(a-x);y+=Math.sign(b-y);arr.push([x,y])}}
+ return arr
+}
+const fingerprint=P=>[0,1,2,3].map(i=>{let pts=P.flat(),u=Math.min(...pts.map(([x])=>i&1?14-x:x)),v=Math.min(...pts.map(([,y])=>i&2?7-y:y));return P.map(p=>p.map(([x,y])=>key([(i&1?14-x:x)-u,(i&2?7-y:y)-v])).join('.')).sort().join('|')}).sort()[0]
+function roads(P){return new Set(P.flatMap(p=>expand(p).map(key)))}
+function touches(s){let count=0;for(let k of s)count+=around(point(k)).filter(p=>s.has(key(p))).length;return count/2-s.size+1}
+function tracks(id,P,n=0){return id==='E'?P.slice(n*2,n*2+2):P}
+function probe(paths,[x,y],r){
+ let hits=new Set(),runs=paths.map(path=>{let n=0,inside=false;for(let p of path){let yes=(p[0]-x)**2+(p[1]-y)**2<=r*r;if(yes){hits.add(key(p));if(!inside)n++}inside=yes}return n})
+ return {hits,runs}
+}
+function facts(P){
+ let lanes=P.map(expand),s=roads(P),goal=lanes[0].at(-1)
+ return {lanes,s,goal,len:lanes.map(l=>l.length-1),loops:touches(s)}
+}
+for(let b of bank){b.ref=facts(b.P);b.hash=fingerprint(b.P)}
+function vary(b,r){
+ let id=b.id,P=b.P.map(l=>l.map(p=>p.slice())),pretty=shape(id),changes=0,target=1+r(pretty?4:7)
+ for(let a=0;a<(pretty?12:18);a++){
+ let dim=r(2),lim=dim?7:14,l=r(P.length),j=r(P[l].length),c=P[l][j][dim],v=(r(2)?1:-1)
+ let both=sym(id)&&!dim
+ if(both&&c===7)continue
+ let group=pretty||['04','O','E'].includes(id)||!r(3)
+ let Q=P.map((path,i)=>path.map((p,k)=>{
+ let q=p.slice();if((group||l===i)&&(q[dim]===c||(both&&q[dim]===14-c)))q[dim]+=q[dim]===c?v:-v;return q}))
+ if(pretty&&dim===1&&(['H','I','T','U','V','W','X','P','S'].includes(id))&&c===0)continue
+ if(Q.some((path,i)=>path.some((p,k)=>{
+ let ref=b.P[i][k],x=p[dim],y=ref[dim]
+ if(x<0||x>lim||Math.abs(x-y)>(pretty?1:2))return true
+ if(!pretty&&(k===0||k===path.length-1)&&((y===0||y===lim)?x!==y:x===0||x===lim))return true
+ if(!k)return false
+ let d=x-path[k-1][dim],old=y-b.P[i][k-1][dim]
+ return Math.sign(d)!==Math.sign(old)||Math.abs(d)<Math.min(Math.abs(old),pretty?1:2)
+ })))continue
+ P=Q;changes++;if(changes>=target)break
+ }
+ if(['01','02','B','D','J','K','L','M','N'].includes(id)&&r(3)===0){
+ let path=P[r(P.length)],opts=[]
+ for(let i=1;i<path.length;i++)if(md(path[i-1],path[i])>=6)opts.push(i)
+ if(opts.length){let i=opts[r(opts.length)],a=path[i-1],z=path[i],x=Math.sign(z[0]-a[0]),y=Math.sign(z[1]-a[1]),off=r(2)?2:-2
+ path.splice(i,0,[a[0]+2*x,a[1]+2*y],[a[0]+2*x+y*off,a[1]+2*y+x*off],[z[0]-2*x+y*off,z[1]-2*y+x*off],[z[0]-2*x,z[1]-2*y])}
+ }
+ let fx=!shape(id)&&id!=='E'&&r(2),fy=!shape(id)&&id!=='E'&&r(2)
+ return P.map(path=>path.map(([x,y])=>[fx?14-x:x,fy?7-y:y]))
+}
+function validate(b,P){
+ let id=b.id
+ if(P.flat().some(([x,y])=>x<0||x>14||y<0||y>7))return '越界'
+ let d=facts(P),{lanes,s,goal,len}=d
+ if(lanes.some((l,i)=>l.length<2||new Set(l.map(key)).size!==l.length||key(l.at(-1))!==key(goal)))return '自交或终点'
+ if(len.some((n,i)=>n<8||n>70||Math.abs(n-b.ref.len[i])>Math.max(3,Math.floor(b.ref.len[i]*(shape(id)?.16:.25)))))return '路程超窗'
+ if(d.loops>b.ref.loops+(shape(id)?1:2))return '邻路过密'
+ if(id==='O'&&!(len[0]>len[1]&&len[1]>len[2]))return '次序改变'
+ if(id==='E'){
+ let fork=P[0][3],top=P[0].slice(3),bottom=P[2].slice(3),a=new Set(expand(top).map(key)),q=expand(bottom)
+ if(top[1][1]>=fork[1]||bottom[1][1]<=fork[1]||len[0]-len[2]<3||len[1]-len[3]<3||!q.some(([x,y],i)=>i&&y===q[i-1][1]&&!a.has(key([x,y]))&&!a.has(key(q[i-1]))))return '水闸分流'
+ }
+ let reserve=around(goal).find(p=>!s.has(key(p)))
+ if(!reserve)return '仓位冲突'
+ let free=Array.from({length:120},(_,k)=>k).filter(k=>!s.has(k)&&k!==key(reserve)).map(point)
+ if(lanes.some(l=>!l.some(q=>around(q).some(p=>!s.has(key(p))&&key(p)!==key(reserve)))))return '无接敌格'
+ for(let i=0;i<(id==='E'?2:1);i++){
+ let group=tracks(id,lanes,i),next=new Map()
+ if(new Set(group.map(l=>key(l[0]))).size!==group.length)return '入口重叠'
+ for(let l of group)for(let j=1;j<l.length;j++){
+ let x=key(l[j-1]),y=key(l[j]);if(next.has(x)&&next.get(x)!==y)return '合后再分';next.set(x,y)}
+ let first=null,far=false
+ for(let p of free){if(probe(group,p,2.2).hits.size>=5){if(!first)first=p;else if(md(first,p)>=5){far=true;break}}}
+ if(!far)return '防区过近'
+ }
+ return {...d,free,reserve,P,b}
+}
+function batch(b,seed){
+ let r=random((seed^Math.imul(bank.indexOf(b)+1,0x9e3779b9))>>>0),seen=new Set([b.hash]),good=[],fail={}
+ for(let j=1;j<=72||(j<=216&&((j-1)%72!==0||good.length<6));j++){
+ let P=vary(b,r),hash=fingerprint(P),d=seen.has(hash)?'原样或重复':validate(b,P)
+ if(typeof d==='string'){fail[d]=(fail[d]||0)+1;continue}
+ seen.add(hash);good.push({...d,j,seed,hash})
+ }
+ return {good,fail}
+}
+
+function sample(seed,filter){
+ let r=random(seed),pool=bank.filter(b=>!shape(b.id)),objects=bank.filter(b=>shape(b.id)&&!fun(b.id)),toys=bank.filter(b=>fun(b.id))
+ function take(a,n){let out=[];while(a.length&&out.length<n)out.push(a.splice(r(a.length),1)[0]);return out}
+ let groups=filter==='mix'?[...take(pool,4),...take(objects,1),...take(toys,1)]:filter==='bends'?take(pool,6):filter==='toy'?take(toys,6):filter==='objects'?objects:bank.filter(b=>b.id===filter)
+ let results=[],log=[]
+ for(let b of groups){
+ let {good,fail}=batch(b,seed),tries=Object.values(fail).reduce((a,v)=>a+v,good.length)
+ log.push({id:b.id,tries,pass:good.length,fail})
+ results.push(...good.slice(0,groups.length===1?6:filter==='objects'?2:1))
+ }
+ return {results,log}
+}
+
+const $=id=>document.getElementById(id),labels={mix:'综合抽样',bends:'常规与回旋',objects:'奇物轮廓',toy:'趣味轮廓'},colors=['#c5deb0','#b3dcd4','#c5d4eb','#d6dfaf','#ffdb9e','#efc5be']
+const xy=([x,y])=>[25+50*x,25+50*y].join(' '),line=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'
+let seed=13402,filter='mix',data,index=0,gate=0,lane=-1,play=true,grid=false,heat=false,ghost=false,probePos=null
+function svg(d,big=false,base=false){
+ let id=d.b.id,P=base?d.b.P:d.P,group=tracks(id,P,big?gate:0),active=big&&lane>=0?[group[lane]]:group
+ let shade=fun(id)?colors[5]:shape(id)?colors[4]:colors[bank.indexOf(d.b)%4]
+ let s='<svg viewBox="0 0 750 400" style="background:'+shade+'" xmlns="http://www.w3.org/2000/svg">'
+ let path=(p,c,w,dash='')=>'<path fill="none" d="M'+p.map(xy).join(' L')+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+dash+'"/>'
+ let dot=(p,c,r)=>'<circle transform="translate('+xy(p)+')" r="'+r+'" fill="'+c+'" stroke="#fffdf6" stroke-width="3"/>'
+ if(big&&grid)for(let i=0;i<=15;i++)s+='<path d="M'+i*50+' 0v400 M0 '+i*50+'h750" stroke="#194b3b29" fill="none"/>'
+ if(big&&heat)for(let p of d.free)s+='<rect x="'+p[0]*50+'" y="'+p[1]*50+'" width="49" height="49" rx="8" fill="#00785c" opacity="'+Math.min(.88,probe(active.map(expand),p,+$('radius').value).hits.size*.07)+'"/>'
+ for(let [w,c] of [[37,'#2c3a3326'],[33,'#bd8651'],[28,'#fff0bf']])for(let p of P)s+=path(p,c,w)
+ if(big&&ghost)for(let p of d.b.P)s+=path(p,'#76508f',5,'8 8')
+ if(big&&(id==='E'||lane>=0))for(let p of active)s+=path(p,'#86d1ed',20)
+ if(big){
+ let r=+$('radius').value,{hits,runs}=probe(active.map(expand),probePos,r)
+ s+='<circle transform="translate('+xy(probePos)+')" r="'+50*r+'" fill="#fff7ad40" stroke="#1c6553" stroke-width="2" stroke-dasharray="6 5"/>'
+ for(let k of hits)s+=dot(point(k),'#ffb92f',9)
+ s+=dot(probePos,'#105847',13)+dot(probePos,'#ffe097',4)
+ let [x,y]=d.reserve;s+='<rect x="'+(x*50+12)+'" y="'+(y*50+12)+'" width="26" height="26" rx="5" fill="#e5f3da" stroke="#356251" stroke-dasharray="5 3" stroke-width="3"/>'
+ $('analysis').innerHTML='<b>探针 ('+probePos+')</b>'+line('独立路格',hits.size)+line('触及路线',runs.filter(Boolean).length+' / '+runs.length)+line('各路进圈次数',runs.join(' / '))+'<small>格心采样，不等同于实际出手。虚线方块为仓体预留。</small>'
+ }
+ for(let p of active){
+ s+=dot(p[0],'#dd5b2b',16)
+ if(big)for(let j=1;j<p.length;j++){let [x,y]=p[j-1],[a,b]=p[j];s+='<path d="M-6 -6L2 0L-6 6" transform="translate('+xy([(x+a)/2,(y+b)/2])+') rotate('+Math.atan2(b-y,a-x)*180/Math.PI+')" fill="none" stroke="#a56836" stroke-width="4"/>'}
+ }
+ s+=dot(P[0].at(-1),'#14574c',17)
+ if(id==='E')s+='<path d="M0 -14L14 0L0 14L-14 0Z" fill="#266384" stroke="white" stroke-width="3" transform="translate('+xy(P[0][3])+')"/>'
+ if(big&&play)active.forEach((p,j)=>{s+='<g><circle r="10" stroke="white" stroke-width="3" fill="'+['#d44425','#205fad','#824484','#2c6754'][j]+'"/><animateMotion path="M'+p.map(xy).join(' L')+'" dur="'+(expand(p).length-1)*.17+'s" repeatCount="indefinite"/></g>'})
+ if(big)for(let p of d.free)s+='<rect data-cell="'+key(p)+'" x="'+p[0]*50+'" y="'+p[1]*50+'" width="50" height="50" fill="transparent" style="cursor:crosshair"/>'
+ return s+'</svg>'
+}
+function title(d){return '<span class="tag">'+d.b.id+' · #'+d.j+'</span>'+d.b.name}
+const lengths=d=>d.len.join('/')+' 步'
+$('family').innerHTML='<option value="">全部类型</option>'+bank.map(b=>'<option value="'+b.id+'">'+b.id+' '+b.name+'</option>').join('')
+function generate(f){
+ filter=f;seed=Number($('seed').value)>>>0;$('seed').value=seed
+ data=sample(seed,f);let {results,log}=data
+ $('tabs').innerHTML=Object.entries(labels).map(([id,t])=>'<button data-f="'+id+'" class="'+(id===f?'on':'')+'">'+t+'</button>').join('')
+ $('family').value=labels[f]?'':f
+ $('status').textContent=(labels[f]||bank.find(b=>b.id===f).name+' · 同型对比')+'　/　'+results.length+' 张　·　种子 '+seed
+ $('deck').innerHTML=results.map((d,i)=>'<article><button class="view" aria-label="查看 '+d.b.name+'" data-open="'+i+'">'+svg(d)+'</button><div class="row"><b>'+title(d)+'</b><button data-more="'+d.b.id+'">同型对比</button></div><div class="sub">'+lengths(d)+'　·　路占 '+d.s.size+' 格　·　待分配 '+d.free.length+' 格</div></article>').join('')||'这一批没有合格变体，试试换种子。'
+ let tries=log.reduce((s,o)=>s+o.tries,0),pass=log.reduce((s,o)=>s+o.pass,0)
+ $('summary').textContent='生成记录　尝试 '+tries+' 次，保留 '+pass+' 个形状，本页展示 '+results.length+' 张　·　展开查看淘汰原因'
+ $('log').innerHTML=log.map(o=>'<div><b>'+o.id+'　'+o.pass+' / '+o.tries+'</b>　'+Object.entries(o.fail).map(([k,n])=>k+' '+n).join('　')+'</div>').join('')
+}
+function show(i,reset=true){
+ index=i;let d=data.results[i],id=d.b.id
+ if(reset){
+ gate=0;lane=-1
+ let best=-1
+ for(let p of d.free){let n=probe(tracks(id,d.lanes),p,+$('radius').value).hits.size;if(n>best){best=n;probePos=p}}
+ }
+ $('title').innerHTML=title(d)+'　<small>种子 '+seed+'</small>'
+ $('base').innerHTML=svg(d,false,true)
+ $('detail').innerHTML=svg(d,true)
+ let btn=(k,t,on)=>'<button data-act="'+k+'" class="'+(on?'on':'')+'">'+t+'</button>'
+ $('tools').innerHTML=btn('play',play?'停止走线':'开始走线',play)+btn('grid','网格',grid)+btn('heat','覆盖热图',heat)+btn('ghost','原型叠图',ghost)+(id==='E'?btn('gate',gate?'南渠 ⇄':'北渠 ⇄',true):'')+(d.P.length>1?btn('lane',lane<0?'全部路线 ↻':'路线 '+(lane+1)+' ↻',lane>=0):'')
+ $('note').textContent=ghost?'紫虚线为原型，镜像时方向可能相反。':heat?'颜色越深，所选路线覆盖路格越多。':'点空地试放，按左右键切图。'
+ $('numbers').innerHTML='<small>原型 '+lengths(d.b.ref)+'</small>'+line('本图',lengths(d))+line('路线占格',d.s.size)+line('待分配',d.free.length)
+ if(!$('modal').open)$('modal').showModal()
+}
+$('tabs').onclick=e=>{if(e.target.dataset.f)generate(e.target.dataset.f)}
+$('family').onchange=e=>generate(e.target.value||'mix')
+$('go').onclick=()=>generate(filter)
+$('seed').onkeydown=e=>{if(e.key==='Enter')generate(filter)}
+$('random').onclick=()=>{$('seed').value=Math.floor(Math.random()*4294967296);generate(filter)}
+$('deck').onclick=e=>{let a=e.target.closest('button');if(!a)return;if(a.dataset.more){$('seed').value=seed;generate(a.dataset.more)}else show(+a.dataset.open)}
+$('detail').onclick=e=>{if(e.target.dataset.cell!=null){probePos=point(+e.target.dataset.cell);show(index,false)}}
+$('tools').onclick=e=>{switch(e.target.dataset.act){
+ case 'play':play=!play;break;case 'grid':grid=!grid;break;case 'heat':heat=!heat;break;case 'ghost':ghost=!ghost;break;case 'gate':gate=1-gate;break;case 'lane':{let d=data.results[index];lane=lane+1>=tracks(d.b.id,d.P).length?-1:lane+1;break}default:return}show(index,false)}
+$('radius').onchange=()=>show(index,false)
+$('close').onclick=()=>$('modal').close()
+function move(n){let l=data.results.length;show((index+n+l)%l)}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)
+$('modal').onkeydown=e=>{if(e.target.tagName!=='SELECT'){if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}}
+function output(rows){
+ let out={version:V,seed,filter,records:rows.map(d=>({id:d.b.id,name:d.b.name,candidate:d.j,paths:d.P,lengths:d.len,reserve:d.reserve,road:[...d.s].sort((a,b)=>a-b),fingerprint:d.hash,fork:d.b.id==='E'?d.P[0][3]:undefined})),diagnostics:data.log}
+ let a=document.createElement('a');a.download='M3A-'+V+'-'+seed+'-'+(rows.length===1?rows[0].b.id+'-'+rows[0].j:filter)+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+$('single').onclick=()=>output([data.results[index]])
+$('save').onclick=()=>output(data.results)
+generate('mix')
+</script></body></html>

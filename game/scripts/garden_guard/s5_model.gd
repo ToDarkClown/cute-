@@ -432,6 +432,12 @@ func placement_error(actor: String, pad: int, moving_id: int = -1) -> String:
 		return "筹备粮不足，还需 %d 粮" % shortfall if shortfall > 0 else ""
 	return error
 
+func mission_geometry_error(route: Dictionary) -> String:
+	return Routes.validate(route)
+
+func roster_limit_reached() -> bool:
+	return state.battle.guardians.size() >= team_cap()
+
 func guard_capacity_error() -> String:
 	return "守卫数量已满 %d/%d" % [state.battle.guardians.size(), team_cap()]
 
@@ -596,7 +602,7 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	if retry and previous.get("ruleset")=="S5" and previous.level==level_id:recipe_id=previous.route.recipe_id;variant=previous.route.variant
 	if not custom:recipe=lookup(s5.routes,recipe_id)
 	b.route=Routes.resolve(recipe,variant,level().goal=="dual")
-	var problem=Routes.validate(b.route)
+	var problem=mission_geometry_error(b.route)
 	if not problem.is_empty():state.battle=previous;last_error=problem;starting_snapshot={};return false
 	state.profile.route_history.append(recipe_id);state.profile.route_history=state.profile.route_history.slice(-24)
 	b.tree=previous.tree.duplicate() if legacy_balance_retry else state.profile.tree.duplicate()

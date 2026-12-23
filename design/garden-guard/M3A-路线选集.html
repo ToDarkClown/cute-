@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>萝卜田 · 路线选集 02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ea;color:#183e39;font:15px/1.6 "Microsoft YaHei",sans-serif}main{max-width:1320px;padding:24px 4vw 60px;margin:auto}header,.row,nav,footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}b{font-size:17px}small{font-size:13px;color:#557269}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:2px}h2{font-size:21px}button{cursor:pointer;font:inherit;color:inherit;border:1px solid #c8d5c9;border-radius:12px;padding:7px 13px;background:#fffef9}button:hover,button:focus-visible{border-color:#137858;box-shadow:0 2px 6px #26381418}button.on,.save{background:#155748;color:white;border-color:#155748}.label{color:#ad5636;font-weight:bold;letter-spacing:2px;font-size:12px}.tools{display:flex;gap:7px;flex-wrap:wrap}nav{margin:20px 0}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}article{background:#fffef9;border:1px solid #dedfd1;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:9px}article .row,article p{padding:0 6px}article p{color:#466156;font-size:14px;flex:1}article .row button{padding:4px 10px;font-size:14px}svg{width:100%;display:block;border-radius:12px}.view{display:block;padding:0;border:0;width:100%;overflow:hidden}.tag{font-size:13px;display:inline-block;color:#985134;margin-right:10px;background:#faead7;border-radius:7px;padding:1px 7px}footer{margin-top:22px}dialog{border:none;border-radius:19px;width:min(950px,95vw);padding:20px;color:inherit;background:#fffef9}dialog::backdrop{background:#092f32b8}dialog p,#big{margin:12px 0}#why{padding:10px 15px;background:#eef1df;border-radius:10px}#big svg{max-height:55vh}#notice{color:#a14120}a{color:#165844}@media(max-width:900px){section{grid-template-columns:1fr 1fr}}@media(max-width:580px){section{grid-template-columns:1fr}button{font-size:14px;padding:7px}main{padding-top:14px}h1{font-size:24px}}
+</style>
+<main><header><div><div class="label">守住萝卜田　 /　 M3-A　 路线选集 02</div><h1>下一张，想守哪条路？</h1><small>点图放大看走线。先凭轮廓选，再看守卫适合放在哪儿。</small></div><div class="tools"><button id="clear">隐藏提示画</button><button class="save" id="save">导出选择 ↓</button></div></header>
+<nav><div class="tools" id="tabs"></div><small id="status"></small></nav><section id="cards"></section><footer><small>橙色为入口　深绿为到仓点　菱形为水闸　·　仅评路线，未摆仓体、设施或景物</small><a href="M3A-路线复选.md">阅读设计说明</a></footer><p id="notice"></p></main>
+<dialog id="modal"><header><h2 id="title"></h2><div class="tools"><button id="prev">← 上一张</button><button id="next">下一张 →</button><button id="close">关闭 ×</button></div></header><div id="big"></div><div class="row"><div class="tools" id="controls"></div><button id="fav"></button></div><p id="desc"></p><p id="why"></p><small id="dist"></small></dialog>
+<script>
+const routes=[["A","三座半岛","一条路围出三块伸进怪群的草地。先养中间一座，还是让三座各有一名主力？","前哨可试在第一座底弯。若前哨自己就能清掉整段，直接撤掉机制。",[[[0,1],[1,1],[1,6],[4,6],[4,1],[6,1],[6,6],[9,6],[9,1],[11,1],[11,6],[13,6],[13,1],[14,1]]]],["B","葫芦腰","左边一圈负责削血，右边一圈兜底。中间细腰只经过一次，却能照顾两个弯。","先做普通图。观察玩家会把主力投到两个腹地，还是挤在腰部。",[[[5,2],[5,1],[1,1],[1,6],[5,6],[5,4],[9,4],[9,6],[13,6],[13,1],[9,1],[9,2]]]],["C","双钳抱月","两翼各自向内卷，最后在中心相对。守卫越往外放，越难照顾另一边。","反攻候选。西北窝与东南窝各走自己的长弯，拆一窝可让对应一翼少接一组增援。",[[[0,1],[5,1],[5,3],[2,3],[2,6],[7,6],[7,4]],[[14,6],[9,6],[9,4],[12,4],[12,1],[7,1],[7,4]]]],["D","斜穿梯田","从高处逐阶落到另一角。阶梯内拐能早打，外沿适合沿长直段连续输出。","普通舒展图。留出大片草地，作为密集围攻后的休息局。",[[[0,1],[4,1],[4,2],[8,2],[8,4],[11,4],[11,6],[14,6]]]],["E","鱼腹分水","从上下两条支渠入闸。北渠绕出大肚子，南渠沿下沿直奔终点。切换两条渠看看哪一块值得提前守。","流水候选。这里切换的是走线预览。游戏里自动切闸，已经过闸的怪仍走原路。",[[[0,1],[3,1],[3,4],[5,4],[5,1],[12,1],[12,5],[14,5]],[[0,6],[3,6],[3,4],[5,4],[5,1],[12,1],[12,5],[14,5]],[[0,1],[3,1],[3,4],[5,4],[5,6],[10,6],[10,5],[12,5],[14,5]],[[0,6],[3,6],[3,4],[5,4],[5,6],[10,6],[10,5],[12,5],[14,5]]]],["F","风车三叶","三条路从不同方向绕出三个叶片，拐向中间。看清下一个发力方向，再决定把粮花在哪个叶尖。","先用普通轮流进攻。有别于四面短冲，每片叶子都留一段单独输出时间。",[[[0,3],[2,3],[2,1],[7,1],[7,4]],[[11,0],[11,2],[13,2],[13,4],[7,4]],[[11,7],[11,6],[4,6],[4,4],[7,4]]]],["G","大笑一场","沿嘴角下滑，再从另一边扬起来。让成群小怪顺着笑弧跑过中央火力。","轻松局。两只眼睛用弯线提示，嘴巴完全由真实道路画出。",[[[1,2],[1,4],[3,4],[3,5],[5,5],[5,6],[9,6],[9,5],[11,5],[11,4],[13,4],[13,2]]]],["H","猫猫探头","从左耳旁绕着脸颊跑到右耳。把喜欢的伙伴放在脸里，看弹道从内向外开花。","轻松局。耳朵也是路，眼睛和胡须只是图意提示。入口和仓口很近，留意是否误读。",[[[6,2],[5,2],[5,1],[4,1],[4,0],[3,0],[3,2],[2,2],[2,5],[3,5],[3,6],[5,6],[5,7],[9,7],[9,6],[11,6],[11,5],[12,5],[12,2],[11,2],[11,0],[10,0],[10,1],[9,1],[9,2],[8,2]]]],["I","垂耳小狗","两只长耳朵各来一队，沿脸颊跑到下巴碰头。尝试左右对称地摆一对伙伴。","轻松局。先后从两边落下，同一批在下巴汇合，让群攻守卫收尾。",[[[6,1],[3,1],[3,2],[1,2],[1,5],[3,5],[3,3],[4,3],[4,6],[6,6],[6,7],[7,7]],[[8,1],[11,1],[11,2],[13,2],[13,5],[11,5],[11,3],[10,3],[10,6],[8,6],[8,7],[7,7]]]],["01","回旋入仓","由外到内绕行。同一格能先摸到外圈，再照顾内圈。","认可方向。沿用首版演示种子 13402 的第一张入围图。",[[[0,1],[12,1],[12,7],[2,7],[2,3],[8,3],[8,5],[6,5]]]],["02","同岸折返","去程和回程在同一侧，早拦和补漏可以共用一片火力。","认可方向。保留大折返。",[[[0,6],[13,6],[13,1],[5,1],[5,4],[2,4],[2,1],[0,1]]]],["04","四面合围","四条短路同时向仓库逼近，提前截击或围仓守住。","认可方向。使用首批 S3 的道路作为对照。",[[[0,2],[3,2],[3,4],[7,4]],[[14,6],[11,6],[11,4],[7,4]],[[9,0],[9,2],[6,2],[6,4],[7,4]],[[3,7],[3,6],[8,6],[8,4],[7,4]]]]]
+const $=id=>document.getElementById(id),key=([x,y])=>x+15*y,xy=([x,y])=>[25+x*50,25+y*50].join(' '),labels=['全部 12','新路线 6','趣味 3','已认可 3','我选的'],colors=['#d1e5b8','#a9d9d1','#ebd2ab','#c8dde4','#c4e2d9','#d5ddad','#ffe0ae','#f7cabc','#f6d9a4']
+let tab=0,idx=0,faces=true,gr=false,play=true,gate=0,selected=new Set
+try{selected=new Set(JSON.parse(localStorage.rrM3A2||'[]'))}catch{}
+function expand(path){let out=[path[0]];for(let [a,b] of path.slice(1)){let [x,y]=out.at(-1);if((x===a)===(y===b))throw Error('斜段或零段');while(x!=a||y!=b){x+=Math.sign(a-x);y+=Math.sign(b-y);out.push([x,y])}}return out}
+function verify(){
+ for(let [id,,, ,paths] of routes){
+ for(let p of paths){let a=expand(p);if(a.some(([x,y])=>x<0||y<0||x>14||y>7)||new Set(a.map(key)).size!==a.length||key(p.at(-1))!==key(paths[0].at(-1)))throw Error(id)}
+ for(let pair of (id==='E'?[paths.slice(0,2),paths.slice(2)]:[paths])){let edges=new Map;for(let p of pair){let a=expand(p).map(key);a.slice(1).forEach((v,i)=>{if(edges.has(a[i])&&edges.get(a[i])!==v)throw Error(id+' 分岔');edges.set(a[i],v)})}}
+ }}
+verify()
+function draw(i,big=false){
+ let [id,,,,paths]=routes[i],open=id==='E'&&big?paths.slice(2*gate,2*gate+2):paths,shape=(p,w,c)=>'<path d="M'+p.map(xy).join(' L')+'" fill="none" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w+'"/>'
+ let s='<svg viewBox="0 0 750 400" style="background:'+(colors[i]||'#d6e3c8')+'" xmlns="http://www.w3.org/2000/svg">'
+ if(big&&gr)for(let a=0;a<=15;a++)s+='<path d="M'+a*50+' 0v400 M0 '+a*50+'h750" stroke="#143a4026" fill="none"/>'
+ for(let [w,c] of [[39,'#354e4527'],[34,'#bb8757'],[29,'#fff3cb']])for(let p of paths)s+=shape(p,w,c)
+ if(id==='E'&&big)for(let p of open)s+=shape(p,24,'#8bd1eb')
+ if(faces&&i>=6&&i<=8){
+ s+='<g fill="none" stroke="#593e36" stroke-linecap="round" stroke-width="12">'
+ if(i===6)s+='<path d="M202 126q28 -58 56 0 M492 126q28 -58 56 0"/>'
+ if(i===7)s+='<path d="M266 195v14 M484 195v14 M375 225q-26 42 -50 14 M375 225q26 42 50 14 M375 224l-8 -6h16z M120 196l-55 -13 M120 222l-55 9 M630 196l55 -13 M630 222l55 9"/>'
+ if(i===8)s+='<path d="M295 189v12 M455 189v12 M375 259q-23 32 -52 9 M375 259q23 32 52 9"/><ellipse cx="375" cy="241" rx="20" ry="13" fill="#593e36"/>'
+ s+='<path stroke="#e48a75" stroke-width="14" d="'+(i===6?'M174 166h27 M549 166h27':i===7?'M223 234h25 M502 234h25':'M253 227h19 M478 227h19')+'"/></g>'}
+ let dot=(p,c,r)=>'<circle transform="translate('+xy(p)+')" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="4"/>'
+ for(let p of open){s+=dot(p[0],'#dc602e',16);if(big)for(let j=1;j<p.length;j++){let [x,y]=p[j-1],[a,b]=p[j];s+='<path d="M-6 -6L2 0L-6 6" transform="translate('+xy([(x+a)/2,(y+b)/2])+') rotate('+Math.atan2(b-y,a-x)*180/Math.PI+')" fill="none" stroke="#a56836" stroke-width="4"/>'}}
+ s+=dot(paths[0].at(-1),'#155748',18)
+ if(id==='E')s+='<path d="M275 207l18 18 -18 18 -18 -18Z" fill="#1b678e" stroke="white" stroke-width="4"/>'
+ if(big&&play)open.forEach((p,j)=>{s+='<g><circle r="11" stroke="#fff" stroke-width="3" fill="'+['#ce4725','#276ba1','#83488b','#268052'][j]+'"/><animateMotion path="M'+p.map(xy).join(' L')+'" dur="'+(expand(p).length-1)*.32+'s" repeatCount="indefinite"/></g>'})
+ return s+'</svg>'
+}
+
+const fav=i=>selected.has(routes[i][0])?'★ 已选':'☆ 想玩',title=i=>'<span class="tag">'+routes[i][0]+'</span>'+routes[i][1],list=()=>routes.map((r,i)=>i).filter(i=>[true,i<6,i>=6&&i<9,i>=9,selected.has(routes[i][0])][tab])
+function render(){
+ $('tabs').innerHTML=labels.map((x,k)=>'<button data-t="'+k+'" class="'+(tab===k?'on':'')+'">'+x+'</button>').join('')
+ $('status').textContent='已选 '+selected.size+' 张　'+[...selected].join(' · ')
+ $('cards').innerHTML=list().map(i=>'<article><button class="view" data-show="'+i+'" aria-label="放大'+routes[i][1]+'">'+draw(i)+'</button><div class="row"><b>'+title(i)+'</b><button class="'+(selected.has(routes[i][0])?'on':'')+'" data-f="'+i+'">'+fav(i)+'</button></div><p>'+routes[i][2]+'</p></article>').join('')||'点「想玩」收集喜欢的路线。'
+}
+function toggle(i){let id=routes[i][0];if(selected.has(id))selected.delete(id);else selected.add(id);try{localStorage.rrM3A2=JSON.stringify([...selected])}catch{$('notice').textContent='本地存储不可用，请在关闭前导出选择。'}render();$('fav').textContent=fav(i)}
+function show(i){
+ idx=i;let [id,name,q,why,paths]=routes[i];$('title').innerHTML=title(i);$('big').innerHTML=draw(i,true)
+ $('desc').textContent=q;$('why').textContent=why;$('fav').textContent=fav(i)
+ $('controls').innerHTML='<button data-act="run">'+(play?'关闭走线':'开始走线')+'</button><button data-act="grid">'+(gr?'隐藏':'显示')+'网格</button>'+(id==='E'?'<button data-act="gate">当前'+(gate?'南渠 · 看北渠':'北渠 · 看南渠')+'</button>':'')+(i>=6&&i<=8?'<button data-act="face">'+(faces?'隐藏':'显示')+'提示画</button>':'')
+ $('dist').textContent='各路步数 '+(id==='E'?paths.slice(2*gate,2*gate+2):paths).map(p=>expand(p).length-1).join(' / ')+'　·　等速示意，无怪潮或伤害模拟'
+ if(!$('modal').open)$('modal').showModal()
+}
+function face(){faces=!faces;$('clear').textContent=(faces?'隐藏':'显示')+'提示画';render()}
+$('clear').onclick=face;$('tabs').onclick=e=>{if(e.target.dataset.t!=null){tab=+e.target.dataset.t;render()}}
+$('cards').onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.f!=null)toggle(+b.dataset.f);else {gate=0;show(+b.dataset.show)}}
+$('controls').onclick=e=>{switch(e.target.dataset.act){case 'run':play=!play;break;case 'grid':gr=!gr;break;case 'gate':gate=1-gate;break;case 'face':face();break;default:return}show(idx)}
+$('close').onclick=()=>$('modal').close();$('fav').onclick=()=>toggle(idx)
+function move(k){let l=list();if(!l.length)return $('modal').close();gate=0;show(l[(l.indexOf(idx)+k+l.length)%l.length])}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)
+$('modal').onkeydown=e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}
+$('save').onclick=()=>{if(!selected.size){$('notice').textContent='请先选择想玩的路线。';return}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(routes.filter(r=>selected.has(r[0])).map(([id,name,,,paths])=>({id,name,paths})),null,2)],{type:'application/json'}));a.download='M3A-我的路线.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('notice').textContent='已请求导出，内容仅供路线讨论。'}
+render()
+</script></html>

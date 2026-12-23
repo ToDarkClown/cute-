@@ -186,7 +186,9 @@ static func field_evidence(b: Dictionary) -> String:
 					lanes[lane] = true
 					losses += int(entry.amount)
 			if lanes.size() == 1:
-				return prefix + "第 %d 路漏防，仓库失去最后 %d 点耐久" % [int(lanes.keys()[0])+1, losses]
+				var lane:int=int(lanes.keys()[0]);var labels:Array=b.get("campaign_snapshot",{}).get("level",{}).get("m3_lane_labels",[])
+				var lane_name:String=str(labels[lane])+"入口" if lane>=0 and lane<labels.size() else "第 %d 路" % (lane+1)
+				return prefix + "%s漏防，仓库失去最后 %d 点耐久" % [lane_name, losses]
 			if lanes.size() > 1:
 				return prefix + "多路同时漏防，仓库耐久归零"
 			return prefix + "仓库耐久归零"

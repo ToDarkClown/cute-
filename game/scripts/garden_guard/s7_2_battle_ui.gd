@@ -317,7 +317,7 @@ static func add_deployment_briefing(menu: RefCounted, body: VBoxContainer, model
 	if level.has("initial_food"):
 		menu.text(facts, "基础筹备粮  %d" % level.initial_food, 16)
 	if level.has("team_cap"):
-		menu.text(facts, "守卫上限  %d 位" % level.team_cap, 16)
+		menu.text(facts, "有空地和粮即可招募" if level.get("m3_free_army",false) else "守卫上限  %d 位" % level.team_cap, 16)
 
 	if config.has("boss"):
 		var block_mode := ""

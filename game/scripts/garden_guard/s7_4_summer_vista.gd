@@ -42,6 +42,7 @@ var _tick := 0.0
 var _reduced := false
 var _dense := false
 var _level := ""
+var _summer_region := false
 var _shade_pass := false
 var _road: Array[Vector2] = []
 var _pads := PackedVector2Array()
@@ -151,6 +152,7 @@ func configure(id: String, road: Array[Vector2], pads: PackedVector2Array, goals
 		ponds: PackedVector2Array, props: Array[Rect2], crowns: Array[Rect2], brook: Node2D,
 		shared_plan: Dictionary = {}) -> void:
 	_level = id
+	_summer_region = shared_plan.get("explicit_region", "") == "region-02" or matches(id)
 	_road = road.duplicate()
 	_pads = pads
 	_goals = goals.duplicate()
@@ -170,7 +172,7 @@ func configure(id: String, road: Array[Vector2], pads: PackedVector2Array, goals
 	_pond_stone_specs.clear()
 	_dry_glades.clear()
 	_glade_accents.clear()
-	if not matches(id):
+	if not _summer_region:
 		queue_redraw()
 		return
 	if shared_plan.get("level", "") == id:
@@ -785,7 +787,7 @@ static func gust(p: Vector2, t: float) -> float:
 
 
 func _draw() -> void:
-	if not matches(_level):
+	if not _summer_region:
 		return
 	var t := 0.0 if _reduced else _time
 	if _shade_pass:

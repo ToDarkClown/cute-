@@ -198,6 +198,8 @@ func wave_details() -> void:
 		for group in lanes[lane].values():total+=group.count
 		var title: String=["上路入口","下路入口"][lane] if lane_count==2 else "入口 %d" % (lane+1)
 		if auto_gate:title=["北门入口","南门入口"][lane]
+		var lane_labels:Array=m.level().get("m3_lane_labels",[])
+		if lane<lane_labels.size():title=str(lane_labels[lane])+" · 入口"
 		var first=INF;var times=[];var children=0
 		for spawn in queue:
 			if (int(spawn.lane)%2 if auto_gate else int(spawn.lane))==lane:
@@ -353,7 +355,8 @@ func mission(level_id: String, scroll_offset: int = 0) -> void:
 	var modifier: Dictionary=m.lookup(m.rules.modifiers,pending_modifier)
 	var food: int=level.initial_food+modifier.get("initial_food_delta",0)+m.starting_food_bonus(m.state.profile.tree)
 	var entrances := "%d 个入口 · 分批错峰进攻" % lanes
-	info_card(body,goal,"%s · %d波 · 最多%d位守卫 · 开局%d粮 · 出征补给 %d/3（1份换1点基地护盾）\n路线：%s。确认出征后记录路线，同种子重试保留布局。" % [entrances,level.waves.size(),level.team_cap,food,m.state.profile.supply,"、".join(recipes)],Journal.texture("color/play"),FEATURE_TINT)
+	var roster_rule:String="有空地即可扩军" if level.get("m3_free_army",false) else "最多%d位守卫" % level.team_cap
+	info_card(body,goal,"%s · %d波 · %s · 开局%d粮 · 出征补给 %d/3（1份换1点基地护盾）\n路线：%s。确认出征后记录路线，同种子重试保留布局。" % [entrances,level.waves.size(),roster_rule,food,m.state.profile.supply,"、".join(recipes)],Journal.texture("color/play"),FEATURE_TINT)
 	if MechanismUI.active(level.get("mechanics", {})):
 		MechanismUI.add_briefing(self, body, m, level)
 
@@ -1600,7 +1603,7 @@ func report_body(body: VBoxContainer, report: Dictionary, goal: Dictionary = {},
 	var phase: String = battle.get("phase", report.get("outcome", ""))
 	var lines := ReportSnapshot.goal_lines(app.model, goal, battle)
 	info_card(body, "目标表现　·　" + ReportSnapshot.goal_title(goal, phase), "\n".join(lines), null, Color("edf3dc"))
-	report_leaks(body, report, goal.get("kind", ""))
+	report_leaks(body, report, goal.get("kind", ""), battle.get("campaign_snapshot",{}).get("level",{}).get("m3_lane_labels",[]))
 	var grid := card_grid(body, 2)
 	_report_metrics(grid, "守卫表现", report, {"damage":"有效伤害", "heal":"实际治疗", "shield_absorbed":"护盾吸收伤害"})
 	var support := {"tool_hits":"技能有效命中", "push_distance":"后推距离", "seal_shield":"结界提供护盾", "seal_absorbed":"结界吸收伤害", "harvest":"收获作物"}
@@ -1619,7 +1622,7 @@ func _report_metrics(grid: GridContainer, title: String, report: Dictionary, met
 			lines.append("%s　%s%s" % [metrics[key], value, " 株" if key == "harvest" else ""])
 	info_card(grid, title, "\n".join(lines) if not lines.is_empty() else "未记录", null, Color("f4f1da"))
 
-func report_leaks(body: VBoxContainer, report: Dictionary, goal_kind: String = "") -> void:
+func report_leaks(body: VBoxContainer, report: Dictionary, goal_kind: String = "", lane_labels:Array=[]) -> void:
 	var loss := ReportSnapshot.leaks(report)
 	var count: int = report.leaks.size() if report.get("leaks") is Array else -1
 	var card := info_card(body, "漏防与损失", "", null, Color("fff0e2") if count > 0 else Color("fff9eb"))
@@ -1638,4 +1641,5 @@ func report_leaks(body: VBoxContainer, report: Dictionary, goal_kind: String = "
 	keys.sort()
 	for key in keys:
 		var total: Vector2i = loss.rows[key]
-		text(card, "第 %d 波 · 第 %d 路　｜　漏防 %d 次 · 损失 %d 点" % [key.x + 1, key.y + 1, total.x, total.y], 15)
+		var lane_name:String=str(lane_labels[key.y])+"入口" if key.y>=0 and key.y<lane_labels.size() else "第 %d 路" % (key.y+1)
+		text(card, "第 %d 波 · %s　｜　漏防 %d 次 · 损失 %d 点" % [key.x + 1, lane_name, total.x, total.y], 15)

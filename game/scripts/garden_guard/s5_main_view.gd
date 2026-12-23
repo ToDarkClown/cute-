@@ -839,7 +839,7 @@ func build_battlefield() -> void:
 	if model.Sluice.uses_contiguous_water(river_battle):
 		sluice_river=SluiceRiver.new()
 		sluice_river.name="ContinuousSluiceWater"
-		var biome:=SceneTheme.region_for_level(model.campaign,river_battle.level)
+		var biome:=str(model.call("m32_scene_region")) if model.has_method("m32_scene_region") else SceneTheme.region_for_level(model.campaign,river_battle.level)
 		sluice_river.prepare(river_battle.route.lanes,model.Sluice.fork_point(river_battle),model.Sluice._pool_center(river_battle),biome)
 		board.add_child(sluice_river)
 		refresh_sluice_river()
@@ -1235,7 +1235,7 @@ func select_recruit(actor: String) -> bool:
 		return false
 	if not m.can_recruit(actor) or m.definition(actor).is_empty():
 		return false
-	if battle.guardians.size() >= m.team_cap() and not battle.guardians.any(func(guard): return guard.hp <= 0 and m.is_balance_v2()):
+	if m.roster_limit_reached() and not battle.guardians.any(func(guard): return guard.hp <= 0 and m.is_balance_v2()):
 		app.notify_battle_failure(m.guard_capacity_error())
 		return false
 	var shortfall: int = m.definition(actor).cost - battle.food
@@ -3762,10 +3762,10 @@ func _process(dt: float) -> void:
 				for health_lane in range(mini(2,route_surface.actor_routes.size())):
 					var route: RouteSurface.ActorRoute=route_surface.actor_routes[health_lane]
 					if route.points.is_empty():continue
-					var terminal: Vector2=route.points[-1]+BasketTerminal.PLATE
+					var terminal: Vector2=basket_warning_plate(health_lane,route.points[-1])
 					keep_clear.append(Rect2(terminal-Vector2(66,20),Vector2(132,38)))
 			else:
-				var p_goal:=LandmarkHomes.health_bar_center(active_granary_layout().visible_rect,MAP_ORIGIN,SCENE_TAG_RECT)-MAP_ORIGIN
+				var p_goal:=granary_plate_position(active_granary_layout().visible_rect)-MAP_ORIGIN
 				keep_clear.append(Rect2(p_goal-Vector2(81,23),Vector2(162,46)))
 			if is_instance_valid(escort_cart) and escort_cart.visible:
 				keep_clear.append(Rect2(escort_cart.position+Vector2(-37.,escort_cart._badge_y()-3.),Vector2(74,30)))
@@ -5131,8 +5131,14 @@ func active_granary_spec() -> Dictionary:
 	var theme: Dictionary = route_surface.theme if route_surface != null else {}
 	return LandmarkHomes.resolve_battle_skin(m, m.state.battle, m.state.profile, app.art, theme)
 
+func granary_plate_position(visible_home: Rect2) -> Vector2:
+	return LandmarkHomes.health_bar_center(visible_home, MAP_ORIGIN, SCENE_TAG_RECT)
+
+func granary_paint_layout(spec: Dictionary, entry: Vector2) -> Dictionary:
+	return LandmarkHomes.layout_rect(spec, entry)
+
 func active_granary_layout() -> Dictionary:
-	return LandmarkHomes.layout_rect(active_granary_spec(), _granary_entry())
+	return granary_paint_layout(active_granary_spec(), _granary_entry())
 
 func _decor_height(alias: String, scale: float) -> float:
 	var texture: Texture2D=app.art.texture(alias)
@@ -5522,6 +5528,15 @@ func sync_goal_health() -> void:
 		if not goal_health.has(index):goal_health[index]=GoalHealth.new()
 		goal_health[index].set_value(b.goal.hp[index] if dual else b.hp,6 if dual else 10,app.model.state.settings.reduced_motion)
 
+# Hooks keep original right-bank baskets unchanged; experimental routes may
+# keep the terminal artwork in a separate, explicitly occupied map cell.
+func draw_basket_target(origin:Vector2, entry:Vector2, lane:int, hp:int)->void:
+	BasketTerminal.draw(self,origin,entry,lane,hp<=2)
+	draw_goal_health(entry+BasketTerminal.PLATE,hp,6,lane)
+
+func basket_warning_plate(lane:int, entry:Vector2)->Vector2:
+	return entry+BasketTerminal.PLATE
+
 func basket_focus(lane: int) -> Vector2:
 	var model = app.model
 	var entry: Vector2 = model.enemy_position({"lane": lane, "distance": model.path_length(lane)})
@@ -5764,14 +5779,13 @@ func _draw() -> void:
 		if b.goal.kind=="dual":
 			for lane in range(2):
 				var p=m.enemy_position({"lane":lane,"distance":m.path_length(lane)})+origin
-				BasketTerminal.draw(self, origin, p, lane, b.goal.hp[lane] <= 2)
-				draw_goal_health(p + BasketTerminal.PLATE, b.goal.hp[lane], 6, lane)
+				draw_basket_target(origin,p,lane,b.goal.hp[lane])
 		else:
 			var logic_entry := _granary_entry()
 			var home_spec := active_granary_spec()
-			var home_layout := LandmarkHomes.layout_rect(home_spec, logic_entry)
+			var home_layout := granary_paint_layout(home_spec, logic_entry)
 			var home_alias := str(home_spec.get("battle_alias", home_spec.get("skin_id", "")))
-			var home_tex: Texture2D = app.art.texture(home_alias)
+			var home_tex: Texture2D = home_layout.get("tex",app.art.texture(home_alias))
 			var damage := clampf(1.0 - float(b.hp) / 10.0, 0.0, 1.0)
 			var wobble := Vector2.ZERO
 			if granary_shake > 0.0 and not m.state.settings.reduced_motion:
@@ -5788,7 +5802,7 @@ func _draw() -> void:
 			var body: Rect2 = painted.draw_rect
 			scenery_feedback.register_flat("granary", home_tex, Rect2(body.position + wobble, body.size))
 			GroundArt.granary_landmark(self, origin, painted, home_tex, damage, wobble, granary_cheer, scenery_feedback.flat_brightness("granary"))
-			var bar_center := LandmarkHomes.health_bar_center(home_layout.visible_rect, origin, SCENE_TAG_RECT)
+			var bar_center := granary_plate_position(home_layout.visible_rect)
 			if b.has("sluice_lane") or b.has("sluice_auto"):controls.queue_redraw()
 			else:draw_goal_health(bar_center, b.hp, 10)
 	for effect in effects:
@@ -5807,4 +5821,4 @@ func repair_badge_origin(point: Vector2, which: int) -> Vector2:
 	if app.model.state.battle.goal.kind=="dual":
 		return point+BasketTerminal.PLATE-Vector2(0,34)
 	var home := active_granary_layout()
-	return LandmarkHomes.health_bar_center(home.visible_rect,MAP_ORIGIN,SCENE_TAG_RECT)-MAP_ORIGIN-Vector2(0,34)
+	return granary_plate_position(home.visible_rect)-MAP_ORIGIN-Vector2(0,34)

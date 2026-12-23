@@ -114,7 +114,7 @@ func recruitable_route_pad(id:String)->int:
 	var actor:String=_catalog[id].actor
 	var b:Dictionary=state.battle
 	if _present_actor(actor) or not can_recruit(actor) or actor not in state.profile.unlocked:return -1
-	if b.guardians.size()>=team_cap() or definition(actor).is_empty() or b.food<definition(actor).cost:return -1
+	if roster_limit_reached() or definition(actor).is_empty() or b.food<definition(actor).cost:return -1
 	for cell in campaign.layout.pad_to_cell:
 		if m1_cell_state(cell)!="free":continue
 		var p:int=campaign.layout.cell_to_pad[cell]

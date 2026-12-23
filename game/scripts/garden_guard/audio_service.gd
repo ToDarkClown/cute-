@@ -134,7 +134,8 @@ func select_campaign_music(model: RefCounted) -> void:
 	scored_battle = encounter
 	scored_wave = encounter.wave
 	scored_active = active
-	var region := SceneTheme.region_for_level(model.campaign, encounter.level)
+	# Isolated M3-2 maps can visit a different biome on the same source G-level.
+	var region := str(model.call("m32_scene_region")) if model.has_method("m32_scene_region") else SceneTheme.region_for_level(model.campaign, encounter.level)
 	# Empty chapters deliberately have no fallback. Margaret stays on non-campaign maps.
 	use_preparation = region.is_empty() and not model.campaign.entries.has(encounter.level)
 	var path: String = {

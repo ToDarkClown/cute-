@@ -152,6 +152,7 @@ func for_actor(m,actor:String)->Array:
 			if n==0:continue
 			useful_road=maxi(useful_road,n)
 			var name:="上路" if l==0 else "下路"
+			if l<lay.get("lane_meta",[]).size():name=str(lay.lane_meta[l].label)+"入口"
 			var suffix:=":%d"%l
 			var length:=minf(n/18.,2.);var heat:=minf(1.5,float(demand[l])/maxf(1.,float(demand.max())))
 			var base:=2.4+length+heat+.6*float(alone)/n
