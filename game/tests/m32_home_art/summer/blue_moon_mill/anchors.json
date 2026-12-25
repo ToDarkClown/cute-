@@ -1,0 +1,198 @@
+{
+  "west": {
+    "a": [
+      19.234,
+      303.731
+    ],
+    "b": [
+      6.166,
+      212.321
+    ],
+    "model_door_span": 1.223424,
+    "source_door_span": 1.223424,
+    "mesh_span_xy": [
+      3.304391,
+      3.285547
+    ],
+    "source_mesh_span_xy": [
+      3.304391,
+      3.285547
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": 0,
+    "vertical_projection_tilt_deg": 14.3777,
+    "camera_azimuth_from_south_deg": -18.054,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.40813,
+        -0.61171,
+        0.09192
+      ],
+      [
+        -0.40813,
+        0.61171,
+        0.09192
+      ]
+    ],
+    "source_reference_sha256": "57c684104978a5fd32021b728ca44fdebd3d223231a449a51701898aaddbb7e2",
+    "bound_a": [
+      16.88,
+      306.137
+    ],
+    "bound_b": [
+      3.124,
+      209.915
+    ],
+    "inset_each_fraction": 0.025,
+    "inset_depth_world": 0.028,
+    "alpha_min_41x4": 255
+  },
+  "east": {
+    "a": [
+      382.736,
+      206.416
+    ],
+    "b": [
+      369.105,
+      301.757
+    ],
+    "model_door_span": 1.223424,
+    "source_door_span": 1.223424,
+    "mesh_span_xy": [
+      3.304391,
+      3.285547
+    ],
+    "source_mesh_span_xy": [
+      3.304391,
+      3.285547
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": 180,
+    "vertical_projection_tilt_deg": -14.3777,
+    "camera_azimuth_from_south_deg": 18.054,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.40813,
+        -0.61171,
+        0.09192
+      ],
+      [
+        -0.40813,
+        0.61171,
+        0.09192
+      ]
+    ],
+    "source_reference_sha256": "57c684104978a5fd32021b728ca44fdebd3d223231a449a51701898aaddbb7e2",
+    "bound_a": [
+      386.913,
+      203.907
+    ],
+    "bound_b": [
+      372.565,
+      304.266
+    ],
+    "inset_each_fraction": 0.025,
+    "inset_depth_world": 0.038,
+    "alpha_min_41x4": 255
+  },
+  "north": {
+    "a": [
+      114.45,
+      164.587
+    ],
+    "b": [
+      230.105,
+      164.587
+    ],
+    "model_door_span": 1.223424,
+    "source_door_span": 1.223424,
+    "mesh_span_xy": [
+      3.304391,
+      3.285547
+    ],
+    "source_mesh_span_xy": [
+      3.304391,
+      3.285547
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": -90,
+    "vertical_projection_tilt_deg": 0.0,
+    "camera_azimuth_from_south_deg": 0.0,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.40813,
+        -0.61171,
+        0.09192
+      ],
+      [
+        -0.40813,
+        0.61171,
+        0.09192
+      ]
+    ],
+    "source_reference_sha256": "57c684104978a5fd32021b728ca44fdebd3d223231a449a51701898aaddbb7e2",
+    "bound_a": [
+      112.04,
+      163.038
+    ],
+    "bound_b": [
+      232.515,
+      163.038
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  },
+  "south": {
+    "a": [
+      195.874,
+      408.72
+    ],
+    "b": [
+      90.917,
+      408.72
+    ],
+    "model_door_span": 1.223424,
+    "source_door_span": 1.223424,
+    "mesh_span_xy": [
+      3.304391,
+      3.285547
+    ],
+    "source_mesh_span_xy": [
+      3.304391,
+      3.285547
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": 90,
+    "vertical_projection_tilt_deg": 0.0,
+    "camera_azimuth_from_south_deg": 0.0,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.40813,
+        -0.61171,
+        0.09192
+      ],
+      [
+        -0.40813,
+        0.61171,
+        0.09192
+      ]
+    ],
+    "source_reference_sha256": "57c684104978a5fd32021b728ca44fdebd3d223231a449a51701898aaddbb7e2",
+    "bound_a": [
+      198.061,
+      410.126
+    ],
+    "bound_b": [
+      88.73,
+      410.126
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  }
+}

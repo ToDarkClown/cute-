@@ -62,7 +62,9 @@ func rebuild_values()->void:
 		match route(g):
 			"deepseek_rebound":d.push=mini(80,32+(16 if "tidal_push" in m.state.battle.upgrades else 0)+m.growth_bonus("tidal_pixels"))
 			"deepseek_pool":d.push=0
-			"mushroom_mat":d.damage=maxi(1,d.damage-2)
+			"mushroom_mat":
+				# V5 already applies the route's base penalty before scaling per-instance damage.
+				if not (m.has_method("v5_evolution_active") and m.v5_evolution_active()): d.damage=maxi(1,d.damage-2)
 			"claude_fold":d.seal_shield=mini(10,d.seal_shield+2)
 			"bell_duet":
 				d.interval_multiplier=.7

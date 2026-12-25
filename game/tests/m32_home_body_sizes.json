@@ -1,0 +1,565 @@
+{
+  "version": 1,
+  "units": "board pixels; width and height of the previously shown whole building. Uniform fit; if needed allow <=15 percent more on one axis while never exceeding original whole-building screen area",
+  "source_report_sha256": "d5aa0ea8a9a9575ea0ccd81e7be3cc2415ff22cbb5f0651b5058031bc30efc86",
+  "skins": {
+    "s74_landmark_home_spring_default": {
+      "west": [
+        123.5413,
+        81.8461
+      ],
+      "east": [
+        108.9995,
+        76.9248
+      ],
+      "north": [
+        74.5513,
+        96.0612
+      ],
+      "south": [
+        71.6228,
+        115.9884
+      ]
+    },
+    "s74_landmark_home_spring_pear_glass_bloom": {
+      "west": [
+        116.381,
+        80.5938
+      ],
+      "east": [
+        101.8968,
+        75.4036
+      ],
+      "north": [
+        73.5767,
+        90.0799
+      ],
+      "south": [
+        71.5901,
+        109.7166
+      ]
+    },
+    "s74_landmark_home_spring_mint_roof_vent": {
+      "west": [
+        137.0539,
+        97.0656
+      ],
+      "east": [
+        119.1457,
+        84.5069
+      ],
+      "north": [
+        80.9316,
+        106.6456
+      ],
+      "south": [
+        73.2518,
+        129.4007
+      ]
+    },
+    "s74_landmark_home_spring_honey_seed_exchange": {
+      "west": [
+        123.8084,
+        77.1873
+      ],
+      "east": [
+        111.4122,
+        75.094
+      ],
+      "north": [
+        73.0684,
+        96.5284
+      ],
+      "south": [
+        72.23,
+        115.3953
+      ]
+    },
+    "s74_landmark_home_spring_blue_rain_nursery": {
+      "west": [
+        121.7605,
+        94.6688
+      ],
+      "east": [
+        106.0525,
+        81.5378
+      ],
+      "north": [
+        78.6834,
+        93.9896
+      ],
+      "south": [
+        72.2011,
+        116.7874
+      ]
+    },
+    "s74_landmark_home_summer_default": {
+      "west": [
+        106.4719,
+        85.9247
+      ],
+      "east": [
+        88.1243,
+        83.9068
+      ],
+      "north": [
+        80.7697,
+        83.2937
+      ],
+      "south": [
+        81.4404,
+        101.1682
+      ]
+    },
+    "s74_landmark_home_summer_double_blue_mill": {
+      "west": [
+        107.8075,
+        83.7602
+      ],
+      "east": [
+        92.811,
+        83.5066
+      ],
+      "north": [
+        80.4251,
+        82.9384
+      ],
+      "south": [
+        81.1703,
+        101.4629
+      ]
+    },
+    "s74_landmark_home_summer_white_sail_grain_quay": {
+      "west": [
+        100.2311,
+        83.1491
+      ],
+      "east": [
+        85.5703,
+        84.095
+      ],
+      "north": [
+        80.1816,
+        76.6786
+      ],
+      "south": [
+        80.5128,
+        93.6577
+      ]
+    },
+    "s74_landmark_home_summer_brass_lock_granary": {
+      "west": [
+        108.1468,
+        88.0895
+      ],
+      "east": [
+        89.1007,
+        86.1533
+      ],
+      "north": [
+        81.2046,
+        85.9686
+      ],
+      "south": [
+        81.8493,
+        103.8657
+      ]
+    },
+    "s74_landmark_home_summer_blue_moon_mill": {
+      "west": [
+        104.2359,
+        87.7362
+      ],
+      "east": [
+        85.9266,
+        87.2869
+      ],
+      "north": [
+        81.2632,
+        83.3684
+      ],
+      "south": [
+        82.0199,
+        100.6379
+      ]
+    },
+    "s74_landmark_home_autumn_default": {
+      "west": [
+        104.4839,
+        101.8718
+      ],
+      "east": [
+        88.216,
+        91.4239
+      ],
+      "north": [
+        92.3072,
+        78.9893
+      ],
+      "south": [
+        89.0665,
+        104.0866
+      ]
+    },
+    "s74_landmark_home_autumn_harvest_bell_gate": {
+      "west": [
+        103.4125,
+        104.1673
+      ],
+      "east": [
+        88.3702,
+        91.0081
+      ],
+      "north": [
+        92.161,
+        79.0586
+      ],
+      "south": [
+        88.5346,
+        103.0403
+      ]
+    },
+    "s74_landmark_home_autumn_orchard_fair_canopy": {
+      "west": [
+        105.5957,
+        101.9365
+      ],
+      "east": [
+        88.1243,
+        96.7502
+      ],
+      "north": [
+        93.1643,
+        79.1322
+      ],
+      "south": [
+        88.9254,
+        106.5526
+      ]
+    },
+    "s74_landmark_home_autumn_cedar_step_wagon": {
+      "west": [
+        103.5435,
+        102.2869
+      ],
+      "east": [
+        88.0395,
+        90.9008
+      ],
+      "north": [
+        92.665,
+        79.0771
+      ],
+      "south": [
+        88.9331,
+        103.7973
+      ]
+    },
+    "s74_landmark_home_autumn_cider_bakehouse": {
+      "west": [
+        106.9462,
+        105.6226
+      ],
+      "east": [
+        88.3307,
+        91.7992
+      ],
+      "north": [
+        92.625,
+        78.9969
+      ],
+      "south": [
+        88.8973,
+        108.3269
+      ]
+    },
+    "s74_landmark_home_forest_default": {
+      "west": [
+        111.5894,
+        89.2716
+      ],
+      "east": [
+        83.2001,
+        87.5335
+      ],
+      "north": [
+        77.2381,
+        74.8369
+      ],
+      "south": [
+        62.2899,
+        68.587
+      ]
+    },
+    "s74_landmark_home_forest_hanging_acorn_pods": {
+      "west": [
+        108.2065,
+        85.5268
+      ],
+      "east": [
+        84.5805,
+        82.45
+      ],
+      "north": [
+        75.2423,
+        74.8452
+      ],
+      "south": [
+        62.4109,
+        68.2086
+      ]
+    },
+    "s74_landmark_home_forest_woodcutter_hoist": {
+      "west": [
+        108.3272,
+        72.4817
+      ],
+      "east": [
+        88.6102,
+        85.4932
+      ],
+      "north": [
+        66.7741,
+        80.9193
+      ],
+      "south": [
+        62.5611,
+        67.1141
+      ]
+    },
+    "s74_landmark_home_forest_dew_leaf_crown": {
+      "west": [
+        102.4985,
+        81.4475
+      ],
+      "east": [
+        80.9637,
+        81.5786
+      ],
+      "north": [
+        70.3096,
+        72.2358
+      ],
+      "south": [
+        62.4785,
+        67.0342
+      ]
+    },
+    "s74_landmark_home_forest_boughside_loft": {
+      "west": [
+        96.7277,
+        74.2218
+      ],
+      "east": [
+        81.2516,
+        75.7117
+      ],
+      "north": [
+        66.4464,
+        72.1911
+      ],
+      "south": [
+        62.716,
+        66.4529
+      ]
+    },
+    "s74_landmark_home_snow_default": {
+      "west": [
+        95.6606,
+        75.0688
+      ],
+      "east": [
+        94.2689,
+        75.4151
+      ],
+      "north": [
+        67.6229,
+        75.0474
+      ],
+      "south": [
+        64.2331,
+        63.3483
+      ]
+    },
+    "s74_landmark_home_snow_aurora_cold": {
+      "west": [
+        95.6606,
+        75.0688
+      ],
+      "east": [
+        94.2689,
+        75.4151
+      ],
+      "north": [
+        67.6229,
+        75.0474
+      ],
+      "south": [
+        64.2331,
+        63.3483
+      ]
+    },
+    "s74_landmark_home_snow_frost_vent_stack": {
+      "west": [
+        94.4191,
+        76.308
+      ],
+      "east": [
+        94.2689,
+        75.875
+      ],
+      "north": [
+        67.6446,
+        74.7032
+      ],
+      "south": [
+        64.2514,
+        65.373
+      ]
+    },
+    "s74_landmark_home_snow_aurora_prism": {
+      "west": [
+        96.2262,
+        78.3412
+      ],
+      "east": [
+        94.2689,
+        75.875
+      ],
+      "north": [
+        69.0171,
+        74.8992
+      ],
+      "south": [
+        64.0893,
+        65.6357
+      ]
+    },
+    "s74_landmark_home_snow_alpine_beacon": {
+      "west": [
+        98.7658,
+        77.9984
+      ],
+      "east": [
+        94.2689,
+        80.4735
+      ],
+      "north": [
+        67.6446,
+        74.7032
+      ],
+      "south": [
+        64.1373,
+        67.746
+      ]
+    },
+    "s74_landmark_home_snow_berry_warming_depot": {
+      "west": [
+        102.0025,
+        76.6936
+      ],
+      "east": [
+        94.2689,
+        78.864
+      ],
+      "north": [
+        67.6446,
+        74.7032
+      ],
+      "south": [
+        64.131,
+        68.9841
+      ]
+    },
+    "s74_landmark_home_ancient_default": {
+      "west": [
+        112.8517,
+        92.6105
+      ],
+      "east": [
+        107.8353,
+        92.1647
+      ],
+      "north": [
+        83.4464,
+        98.2436
+      ],
+      "south": [
+        73.1255,
+        71.3332
+      ]
+    },
+    "s74_landmark_home_ancient_bronze_cross_ridge": {
+      "west": [
+        114.8043,
+        92.575
+      ],
+      "east": [
+        109.1235,
+        91.653
+      ],
+      "north": [
+        83.028,
+        99.1927
+      ],
+      "south": [
+        73.0131,
+        71.9288
+      ]
+    },
+    "s74_landmark_home_ancient_jade_double_stelae": {
+      "west": [
+        108.4417,
+        97.1959
+      ],
+      "east": [
+        103.4238,
+        96.7843
+      ],
+      "north": [
+        88.0574,
+        94.5975
+      ],
+      "south": [
+        78.3116,
+        69.0204
+      ]
+    },
+    "s74_landmark_home_ancient_silver_root_clamp": {
+      "west": [
+        112.1891,
+        90.245
+      ],
+      "east": [
+        107.4337,
+        90.2338
+      ],
+      "north": [
+        81.9675,
+        97.3514
+      ],
+      "south": [
+        72.543,
+        70.5823
+      ]
+    },
+    "s74_landmark_home_ancient_stone_archive_shelves": {
+      "west": [
+        113.0485,
+        92.4942
+      ],
+      "east": [
+        107.6817,
+        91.7682
+      ],
+      "north": [
+        83.036,
+        98.0454
+      ],
+      "south": [
+        73.0406,
+        72.6826
+      ]
+    }
+  }
+}

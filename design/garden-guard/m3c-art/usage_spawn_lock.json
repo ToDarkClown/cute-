@@ -1,0 +1,23 @@
+{
+  "used": [
+    "02_spawn/edge/*",
+    "02_spawn/interior/*",
+    "02_spawn/spawn_dir_marker",
+    "02_spawn/spawn_plate_*",
+    "02_spawn/spawn_state_dormant_veil",
+    "02_spawn/spawn_active_flow_sheet",
+    "02_spawn/spawn_warn_pulse_sheet",
+    "02_spawn/spawn_warn_ring",
+    "03_locked_cell/*/locked_cell_*",
+    "03_locked_cell/locked_cell_confirm_ring",
+    "03_locked_cell/locked_cell_highlight_unlockable",
+    "03_locked_cell/locked_cell_lock_badge",
+    "03_locked_cell/locked_cell_cost_plate*"
+  ],
+  "reserve": {
+    "02_spawn/spawn_shape_*": "编号牌已包含形状，叠第二枚会挡出生单位。",
+    "03_locked_cell/locked_cell_confirm_ribbon": "中央统一文字保留，避免在地块叠加三层确认标志。",
+    "03_locked_cell/locked_cell_confirm_hint_bar": "中央使用已有通用提示；不另设捕获点击的控件。"
+  },
+  "reuse": {}
+}

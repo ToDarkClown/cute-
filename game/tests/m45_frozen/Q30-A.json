@@ -1,0 +1,9847 @@
+{
+ "brief": {
+  "default_region": "ancient",
+  "exploratory": false,
+  "goal_kind": "boss",
+  "grid": [
+   15,
+   8
+  ],
+  "id": "Q30",
+  "intent": "多向守中心、W6首领及W7清尾",
+  "mouth_range": [
+   2,
+   3
+  ],
+  "reference": "Q08",
+  "region": "ancient",
+  "region_no": 6,
+  "route_budget": 24,
+  "runtime_rules": "effective-v3",
+  "scene_budget": 6,
+  "seal_count": 2,
+  "seed": 456030,
+  "source": "G200",
+  "title": "古森终局",
+  "wave_minimum": 15
+ },
+ "candidate_id": "Q30-7175d5b1fae45e8b80",
+ "goal": {
+  "box_footprints": {
+   "box": [
+    105
+   ],
+   "hay": [
+    80
+   ],
+   "vault": [
+    103,
+    104,
+    118,
+    119
+   ]
+  },
+  "boxes": {
+   "box": 105,
+   "hay": 80,
+   "vault": 103
+  },
+  "facility_cells": [
+   32,
+   41,
+   19
+  ],
+  "high_cell": 18,
+  "home_cell": 37,
+  "home_facing": "north",
+  "kind": "boss",
+  "seals": [
+   63,
+   93
+  ],
+  "special": {
+   "boss": {
+    "hp": 590,
+    "id": "lantern_warden",
+    "tactics_revision": 1
+   },
+   "boss_lane": 0,
+   "boss_wave": 6,
+   "cleanup_wave": 7,
+   "enemy": "shell_slime",
+   "events": [
+    {
+     "id": "boss-arrives-w6",
+     "label": "原版首领预警后入场",
+     "lane": 0,
+     "marker_id": "boss-arrival",
+     "state": "scheduled",
+     "tick": 94,
+     "type": "boss_entry",
+     "wave": 6
+    },
+    {
+     "id": "clean-up-w7",
+     "label": "击败首领后仍需完成第7波",
+     "marker_id": "boss-cleanup",
+     "state": "required",
+     "tick": 0,
+     "type": "cleanup_wave",
+     "wave": 7
+    }
+   ],
+   "kind": "boss",
+   "lane_lengths": [
+    25,
+    22,
+    16
+   ],
+   "markers": [
+    {
+     "cell": 113,
+     "id": "boss-arrival",
+     "label": "第6波 萤灯伏壳",
+     "lane": 0,
+     "state": "scheduled",
+     "type": "boss_entry",
+     "wave": 6
+    },
+    {
+     "cell": 22,
+     "id": "boss-cleanup",
+     "label": "第7波 清扫余敌",
+     "state": "required",
+     "type": "boss_cleanup",
+     "wave": 7
+    }
+   ],
+   "paths": [
+    {
+     "cells": [
+      113,
+      112,
+      111,
+      110,
+      109,
+      108,
+      107,
+      92,
+      77,
+      76,
+      61,
+      46,
+      31,
+      32,
+      33,
+      34,
+      49,
+      64,
+      65,
+      50,
+      35,
+      20,
+      5,
+      6,
+      7,
+      22
+     ],
+     "id": "boss-lane-0",
+     "label": "首领来路",
+     "lane": 0,
+     "type": "boss_path"
+    },
+    {
+     "cells": [
+      114,
+      115,
+      116,
+      117,
+      102,
+      87,
+      88,
+      73,
+      58,
+      43,
+      42,
+      41,
+      56,
+      71,
+      70,
+      69,
+      54,
+      39,
+      24,
+      9,
+      8,
+      7,
+      22
+     ],
+     "id": "boss-lane-1",
+     "label": "伴随怪潮",
+     "lane": 1,
+     "type": "support_path"
+    },
+    {
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      19,
+      34,
+      49,
+      64,
+      65,
+      50,
+      35,
+      20,
+      5,
+      6,
+      7,
+      22
+     ],
+     "id": "boss-lane-2",
+     "label": "伴随怪潮",
+     "lane": 2,
+     "type": "support_path"
+    }
+   ],
+   "reserved_cells": [],
+   "rules": [
+    "low_fog"
+   ],
+   "shared_tail_fraction": 0.0493,
+   "shared_tail_steps": 1,
+   "tactic": "多路夹击"
+  },
+  "terminal_cell": 22
+ },
+ "hashes": {
+  "brief": "887bffaebea31abc5fce065bc9587b173336ef3edbdaa32de1616ac72847ff91",
+  "goal": "166cda2fdfd33a3e8be8812ce8ffcbaed78de6b3e55c95f6f9d7908f8136360c",
+  "report": "bc6eecab1a8d4df31c7cad47640e771c67c301ed51f00f94c92340bc5b977d32",
+  "route": "8feca96d9ab731618663e6e11206396b449a062c3bb30ffa76228d284f29a5c6",
+  "scene": "c10177088bc9633d3e63063bf2d626b4fb81ee47b2b9b074dbd9b1871545d3f4",
+  "seeds": "64846c4a3dafc0da1c7d203ae34027e50a417effa27cf34ac1f96d194bb9f888",
+  "versions": "1ec9c7877f94ec58965fbcb25ef0c010508675aab915297ce0c09e6905d0bbbe",
+  "wave": "7f9ab4aa9d07c3be601e4ad0b06900709600dc4179d0a927b0c711e07e1138b4"
+ },
+ "id": "Q30-A",
+ "parents": [],
+ "qid": "Q30",
+ "report": {
+  "actors": {
+   "bell": {
+    "cost": 3,
+    "high_radius": 182,
+    "opening_affordable": true,
+    "radius": 182,
+    "role": "support"
+   },
+   "bigmouth": {
+    "cost": 2,
+    "high_radius": 94,
+    "opening_affordable": true,
+    "radius": 94,
+    "role": "front"
+   },
+   "claude": {
+    "cost": 4,
+    "high_radius": 198,
+    "opening_affordable": true,
+    "radius": 198,
+    "role": "ranged"
+   },
+   "deepseek": {
+    "cost": 4,
+    "high_radius": 205,
+    "opening_affordable": true,
+    "radius": 205,
+    "role": "ranged"
+   },
+   "fog": {
+    "cost": 3,
+    "high_radius": 162,
+    "opening_affordable": true,
+    "radius": 162,
+    "role": "front"
+   },
+   "healer": {
+    "cost": 2,
+    "high_radius": 184,
+    "opening_affordable": true,
+    "radius": 184,
+    "role": "support"
+   },
+   "longneck": {
+    "cost": 5,
+    "high_radius": 184,
+    "opening_affordable": true,
+    "radius": 184,
+    "role": "ranged"
+   },
+   "mushroom": {
+    "cost": 6,
+    "high_radius": 205,
+    "opening_affordable": true,
+    "radius": 205,
+    "role": "ranged"
+   }
+  },
+  "actual_first_contact": null,
+  "advantages": [
+   81,
+   53,
+   18,
+   47
+  ],
+  "coverage_scope": "Continuous segment/circle intersections using native unlocked guardian ranges at normal food. Support radii are not damage. No simulated wins.",
+  "districts": [
+   {
+    "cell": 81,
+    "potential": 0.925,
+    "role": "front",
+    "score": 57.43
+   },
+   {
+    "cell": 53,
+    "potential": 1.19,
+    "role": "back",
+    "score": 63.45
+   },
+   {
+    "cell": 18,
+    "potential": 0.994,
+    "role": "return",
+    "score": 64.68
+   },
+   {
+    "cell": 47,
+    "potential": 1.192,
+    "role": "hunt",
+    "score": 63.92
+   }
+  ],
+  "heat": [
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       554.8,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.167,
+       0.0,
+       0.193
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       652.5,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.028,
+       0.0,
+       0.084
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       538.1,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.191,
+       0.0,
+       0.212
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       530.8,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.202,
+       0.0,
+       0.22
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       576.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.137,
+       0.0,
+       0.17
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       552.7,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.17,
+       0.0,
+       0.196
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       552.7,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.17,
+       0.0,
+       0.196
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       530.8,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.202,
+       0.0,
+       0.22
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 15,
+    "contact_px": 0.0,
+    "cover": [
+     0.202,
+     0.0,
+     0.22
+    ],
+    "front": 0.414,
+    "late": 0.054,
+    "passes": 1,
+    "score": 23.89,
+    "shared": 0.0,
+    "treasure": false
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       546.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.22,
+       0.0,
+       0.391
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       634.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.081,
+       0.0,
+       0.147
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       530.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.256,
+       0.0,
+       0.429
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       523.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.27,
+       0.0,
+       0.444
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       566.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.184,
+       0.0,
+       0.232
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       544.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.225,
+       0.0,
+       0.396
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       544.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.225,
+       0.0,
+       0.396
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       523.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.27,
+       0.0,
+       0.444
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 16,
+    "contact_px": 0.0,
+    "cover": [
+     0.27,
+     0.0,
+     0.444
+    ],
+    "front": 0.418,
+    "late": 0.096,
+    "passes": 1,
+    "score": 32.86,
+    "shared": 0.0,
+    "treasure": false
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       554.8,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.36,
+       0.0,
+       0.619
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       652.5,
+       null,
+       36.5
+      ],
+      "contact_px": 36.5,
+      "cover": [
+       0.108,
+       0.0,
+       0.169
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       538.1,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.423,
+       0.0,
+       0.699
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       530.8,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.45,
+       0.0,
+       0.732
+      ],
+      "passes": 2,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       576.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.232,
+       0.0,
+       0.443
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       552.7,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.368,
+       0.0,
+       0.63
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       552.7,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.368,
+       0.0,
+       0.63
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       530.8,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.45,
+       0.0,
+       0.732
+      ],
+      "passes": 2,
+      "radius": 205.0
+     }
+    },
+    "cell": 17,
+    "contact_px": 0.0,
+    "cover": [
+     0.45,
+     0.0,
+     0.732
+    ],
+    "front": 0.414,
+    "late": 0.497,
+    "passes": 2,
+    "score": 56.25,
+    "shared": 0.0,
+    "treasure": false
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       584.5,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.459,
+       0.0,
+       0.807
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       708.5,
+       null,
+       92.5
+      ],
+      "contact_px": 92.5,
+      "cover": [
+       0.108,
+       0.0,
+       0.294
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       564.7,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.524,
+       0.0,
+       0.886
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       556.3,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.544,
+       0.0,
+       0.908
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       611.0,
+       null,
+       16.0
+      ],
+      "contact_px": 16.0,
+      "cover": [
+       0.384,
+       0.0,
+       0.702
+      ],
+      "passes": 2,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       582.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.467,
+       0.0,
+       0.817
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       582.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.467,
+       0.0,
+       0.817
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       556.3,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.544,
+       0.0,
+       0.908
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 18,
+    "contact_px": 0.0,
+    "cover": [
+     0.544,
+     0.0,
+     0.908
+    ],
+    "front": 0.402,
+    "late": 0.566,
+    "passes": 2,
+    "score": 64.68,
+    "shared": 0.0,
+    "treasure": false
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       null,
+       386.8,
+       null
+      ],
+      "contact_px": 386.8,
+      "cover": [
+       0.0,
+       0.197,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       null,
+       484.5,
+       null
+      ],
+      "contact_px": 484.5,
+      "cover": [
+       0.0,
+       0.032,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       null,
+       370.1,
+       null
+      ],
+      "contact_px": 370.1,
+      "cover": [
+       0.0,
+       0.239,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       null,
+       362.8,
+       null
+      ],
+      "contact_px": 362.8,
+      "cover": [
+       0.0,
+       0.255,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       null,
+       408.0,
+       null
+      ],
+      "contact_px": 408.0,
+      "cover": [
+       0.0,
+       0.156,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       null,
+       384.7,
+       null
+      ],
+      "contact_px": 384.7,
+      "cover": [
+       0.0,
+       0.203,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       null,
+       384.7,
+       null
+      ],
+      "contact_px": 384.7,
+      "cover": [
+       0.0,
+       0.203,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       null,
+       362.8,
+       null
+      ],
+      "contact_px": 362.8,
+      "cover": [
+       0.0,
+       0.255,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 29,
+    "contact_px": 362.8,
+    "cover": [
+     0.0,
+     0.255,
+     0.0
+    ],
+    "front": 0.137,
+    "late": 0.033,
+    "passes": 1,
+    "score": 14.43,
+    "shared": 0.0,
+    "treasure": false
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       490.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.22,
+       0.0,
+       0.16
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       596.5,
+       null,
+       null
+      ],
+      "contact_px": 596.5,
+      "cover": [
+       0.081,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       455.2,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.256,
+       0.0,
+       0.182
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       444.3,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.269,
+       0.0,
+       0.192
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       520.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.184,
+       0.0,
+       0.131
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       485.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.225,
+       0.0,
+       0.163
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       485.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.225,
+       0.0,
+       0.163
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       444.3,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.269,
+       0.0,
+       0.192
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 30,
+    "contact_px": 0.0,
+    "cover": [
+     0.269,
+     0.0,
+     0.192
+    ],
+    "front": 0.455,
+    "late": 0.058,
+    "passes": 1,
+    "score": 25.71,
+    "shared": 0.0,
+    "treasure": false
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       1386.0,
+       434.0,
+       882.0
+      ],
+      "contact_px": 434.0,
+      "cover": [
+       0.01,
+       0.594,
+       0.016
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       null,
+       578.0,
+       null
+      ],
+      "contact_px": 578.0,
+      "cover": [
+       0.0,
+       0.215,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       1351.2,
+       399.2,
+       847.2
+      ],
+      "contact_px": 399.2,
+      "cover": [
+       0.035,
+       0.666,
+       0.054
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       1340.3,
+       276.3,
+       836.3
+      ],
+      "contact_px": 276.3,
+      "cover": [
+       0.043,
+       0.694,
+       0.067
+      ],
+      "passes": 2,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       null,
+       510.0,
+       null
+      ],
+      "contact_px": 510.0,
+      "cover": [
+       0.0,
+       0.499,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       1381.0,
+       429.0,
+       877.0
+      ],
+      "contact_px": 429.0,
+      "cover": [
+       0.014,
+       0.604,
+       0.021
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       1381.0,
+       429.0,
+       877.0
+      ],
+      "contact_px": 429.0,
+      "cover": [
+       0.014,
+       0.604,
+       0.021
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       1340.3,
+       276.3,
+       836.3
+      ],
+      "contact_px": 276.3,
+      "cover": [
+       0.043,
+       0.694,
+       0.067
+      ],
+      "passes": 2,
+      "radius": 205.0
+     }
+    },
+    "cell": 40,
+    "contact_px": 276.3,
+    "cover": [
+     0.043,
+     0.694,
+     0.067
+    ],
+    "front": 0.184,
+    "late": 1.0,
+    "passes": 2,
+    "score": 49.86,
+    "shared": 0.043,
+    "treasure": false
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       null,
+       322.0,
+       null
+      ],
+      "contact_px": 322.0,
+      "cover": [
+       0.0,
+       0.295,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       null,
+       428.5,
+       null
+      ],
+      "contact_px": 428.5,
+      "cover": [
+       0.0,
+       0.092,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       null,
+       287.2,
+       null
+      ],
+      "contact_px": 287.2,
+      "cover": [
+       0.0,
+       0.352,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       null,
+       276.3,
+       null
+      ],
+      "contact_px": 276.3,
+      "cover": [
+       0.0,
+       0.37,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       null,
+       352.0,
+       null
+      ],
+      "contact_px": 352.0,
+      "cover": [
+       0.0,
+       0.209,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       null,
+       317.0,
+       null
+      ],
+      "contact_px": 317.0,
+      "cover": [
+       0.0,
+       0.304,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       null,
+       317.0,
+       null
+      ],
+      "contact_px": 317.0,
+      "cover": [
+       0.0,
+       0.304,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       null,
+       276.3,
+       null
+      ],
+      "contact_px": 276.3,
+      "cover": [
+       0.0,
+       0.37,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 44,
+    "contact_px": 276.3,
+    "cover": [
+     0.0,
+     0.37,
+     0.0
+    ],
+    "front": 0.184,
+    "late": 0.063,
+    "passes": 1,
+    "score": 18.85,
+    "shared": 0.0,
+    "treasure": false
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       416.5,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.266,
+       0.0,
+       0.078
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       540.5,
+       null,
+       null
+      ],
+      "contact_px": 540.5,
+      "cover": [
+       0.108,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       396.7,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.292,
+       0.0,
+       0.117
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       388.3,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.304,
+       0.0,
+       0.131
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       443.0,
+       null,
+       null
+      ],
+      "contact_px": 443.0,
+      "cover": [
+       0.232,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       414.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.269,
+       0.0,
+       0.084
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       414.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.269,
+       0.0,
+       0.084
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       388.3,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.304,
+       0.0,
+       0.131
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 45,
+    "contact_px": 0.0,
+    "cover": [
+     0.304,
+     0.0,
+     0.131
+    ],
+    "front": 0.482,
+    "late": 0.054,
+    "passes": 1,
+    "score": 25.34,
+    "shared": 0.0,
+    "treasure": false
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       378.0,
+       null,
+       42.0
+      ],
+      "contact_px": 42.0,
+      "cover": [
+       0.54,
+       0.0,
+       0.582
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       540.5,
+       null,
+       null
+      ],
+      "contact_px": 540.5,
+      "cover": [
+       0.188,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       362.0,
+       null,
+       7.2
+      ],
+      "contact_px": 7.2,
+      "cover": [
+       0.576,
+       0.0,
+       0.721
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       355.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.59,
+       0.0,
+       0.756
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       398.0,
+       null,
+       275.0
+      ],
+      "contact_px": 275.0,
+      "cover": [
+       0.424,
+       0.0,
+       0.238
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       376.0,
+       null,
+       37.0
+      ],
+      "contact_px": 37.0,
+      "cover": [
+       0.545,
+       0.0,
+       0.602
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       376.0,
+       null,
+       37.0
+      ],
+      "contact_px": 37.0,
+      "cover": [
+       0.545,
+       0.0,
+       0.602
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       355.0,
+       null,
+       0.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.59,
+       0.0,
+       0.756
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 47,
+    "contact_px": 0.0,
+    "cover": [
+     0.59,
+     0.0,
+     0.756
+    ],
+    "front": 0.498,
+    "late": 0.4,
+    "passes": 2,
+    "score": 63.92,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       386.8,
+       null,
+       98.0
+      ],
+      "contact_px": 98.0,
+      "cover": [
+       0.586,
+       0.0,
+       0.676
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       708.5,
+       null,
+       316.5
+      ],
+      "contact_px": 316.5,
+      "cover": [
+       0.188,
+       0.0,
+       0.169
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       370.1,
+       null,
+       63.2
+      ],
+      "contact_px": 63.2,
+      "cover": [
+       0.612,
+       0.0,
+       0.737
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       362.8,
+       null,
+       50.5
+      ],
+      "contact_px": 50.5,
+      "cover": [
+       0.625,
+       0.0,
+       0.762
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       408.0,
+       null,
+       240.0
+      ],
+      "contact_px": 240.0,
+      "cover": [
+       0.552,
+       0.0,
+       0.488
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       384.7,
+       null,
+       93.0
+      ],
+      "contact_px": 93.0,
+      "cover": [
+       0.589,
+       0.0,
+       0.684
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       384.7,
+       null,
+       93.0
+      ],
+      "contact_px": 93.0,
+      "cover": [
+       0.589,
+       0.0,
+       0.684
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       362.8,
+       null,
+       50.5
+      ],
+      "contact_px": 50.5,
+      "cover": [
+       0.625,
+       0.0,
+       0.762
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 48,
+    "contact_px": 50.5,
+    "cover": [
+     0.625,
+     0.0,
+     0.762
+    ],
+    "front": 0.456,
+    "late": 0.468,
+    "passes": 1,
+    "score": 60.87,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       1002.8,
+       610.8,
+       498.8
+      ],
+      "contact_px": 498.8,
+      "cover": [
+       0.144,
+       0.504,
+       0.225
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       null,
+       820.5,
+       null
+      ],
+      "contact_px": 820.5,
+      "cover": [
+       0.0,
+       0.123,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       986.1,
+       594.1,
+       482.1
+      ],
+      "contact_px": 482.1,
+      "cover": [
+       0.205,
+       0.518,
+       0.321
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       978.8,
+       586.8,
+       474.8
+      ],
+      "contact_px": 474.8,
+      "cover": [
+       0.229,
+       0.524,
+       0.357
+      ],
+      "passes": 2,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       1360.0,
+       744.0,
+       856.0
+      ],
+      "contact_px": 744.0,
+      "cover": [
+       0.029,
+       0.279,
+       0.045
+      ],
+      "passes": 2,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       1000.7,
+       608.7,
+       496.7
+      ],
+      "contact_px": 496.7,
+      "cover": [
+       0.152,
+       0.506,
+       0.238
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       1000.7,
+       608.7,
+       496.7
+      ],
+      "contact_px": 496.7,
+      "cover": [
+       0.152,
+       0.506,
+       0.238
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       978.8,
+       586.8,
+       474.8
+      ],
+      "contact_px": 474.8,
+      "cover": [
+       0.229,
+       0.524,
+       0.357
+      ],
+      "passes": 2,
+      "radius": 205.0
+     }
+    },
+    "cell": 53,
+    "contact_px": 474.8,
+    "cover": [
+     0.229,
+     0.524,
+     0.357
+    ],
+    "front": 0.016,
+    "late": 1.0,
+    "passes": 2,
+    "score": 63.45,
+    "shared": 0.229,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       null,
+       248.5,
+       null
+      ],
+      "contact_px": 248.5,
+      "cover": [
+       0.0,
+       0.619,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       null,
+       596.5,
+       null
+      ],
+      "contact_px": 596.5,
+      "cover": [
+       0.0,
+       0.304,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       null,
+       228.7,
+       null
+      ],
+      "contact_px": 228.7,
+      "cover": [
+       0.0,
+       0.708,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       1394.5,
+       220.3,
+       890.5
+      ],
+      "contact_px": 220.3,
+      "cover": [
+       0.004,
+       0.739,
+       0.006
+      ],
+      "passes": 2,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       null,
+       275.0,
+       null
+      ],
+      "contact_px": 275.0,
+      "cover": [
+       0.0,
+       0.437,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       null,
+       246.0,
+       null
+      ],
+      "contact_px": 246.0,
+      "cover": [
+       0.0,
+       0.632,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       null,
+       246.0,
+       null
+      ],
+      "contact_px": 246.0,
+      "cover": [
+       0.0,
+       0.632,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       1394.5,
+       220.3,
+       890.5
+      ],
+      "contact_px": 220.3,
+      "cover": [
+       0.004,
+       0.739,
+       0.006
+      ],
+      "passes": 2,
+      "radius": 205.0
+     }
+    },
+    "cell": 55,
+    "contact_px": 220.3,
+    "cover": [
+     0.004,
+     0.739,
+     0.006
+    ],
+    "front": 0.214,
+    "late": 1.0,
+    "passes": 2,
+    "score": 47.86,
+    "shared": 0.004,
+    "treasure": false
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       null,
+       210.0,
+       null
+      ],
+      "contact_px": 210.0,
+      "cover": [
+       0.0,
+       0.614,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       null,
+       372.5,
+       null
+      ],
+      "contact_px": 372.5,
+      "cover": [
+       0.0,
+       0.304,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       null,
+       194.0,
+       null
+      ],
+      "contact_px": 194.0,
+      "cover": [
+       0.0,
+       0.655,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       null,
+       187.0,
+       null
+      ],
+      "contact_px": 187.0,
+      "cover": [
+       0.0,
+       0.671,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       null,
+       230.0,
+       null
+      ],
+      "contact_px": 230.0,
+      "cover": [
+       0.0,
+       0.482,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       null,
+       208.0,
+       null
+      ],
+      "contact_px": 208.0,
+      "cover": [
+       0.0,
+       0.619,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       null,
+       208.0,
+       null
+      ],
+      "contact_px": 208.0,
+      "cover": [
+       0.0,
+       0.619,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       null,
+       187.0,
+       null
+      ],
+      "contact_px": 187.0,
+      "cover": [
+       0.0,
+       0.671,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 57,
+    "contact_px": 187.0,
+    "cover": [
+     0.0,
+     0.671,
+     0.0
+    ],
+    "front": 0.232,
+    "late": 0.215,
+    "passes": 1,
+    "score": 33.33,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       null,
+       248.5,
+       null
+      ],
+      "contact_px": 248.5,
+      "cover": [
+       0.0,
+       0.393,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       null,
+       372.5,
+       null
+      ],
+      "contact_px": 372.5,
+      "cover": [
+       0.0,
+       0.123,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       null,
+       228.7,
+       null
+      ],
+      "contact_px": 228.7,
+      "cover": [
+       0.0,
+       0.423,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       null,
+       220.3,
+       null
+      ],
+      "contact_px": 220.3,
+      "cover": [
+       0.0,
+       0.436,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       null,
+       275.0,
+       null
+      ],
+      "contact_px": 275.0,
+      "cover": [
+       0.0,
+       0.264,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       null,
+       246.0,
+       null
+      ],
+      "contact_px": 246.0,
+      "cover": [
+       0.0,
+       0.397,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       null,
+       246.0,
+       null
+      ],
+      "contact_px": 246.0,
+      "cover": [
+       0.0,
+       0.397,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       null,
+       220.3,
+       null
+      ],
+      "contact_px": 220.3,
+      "cover": [
+       0.0,
+       0.436,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 59,
+    "contact_px": 220.3,
+    "cover": [
+     0.0,
+     0.436,
+     0.0
+    ],
+    "front": 0.214,
+    "late": 0.076,
+    "passes": 1,
+    "score": 24.41,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       360.5,
+       null,
+       null
+      ],
+      "contact_px": 360.5,
+      "cover": [
+       0.285,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       484.5,
+       null,
+       null
+      ],
+      "contact_px": 484.5,
+      "cover": [
+       0.108,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       340.7,
+       null,
+       null
+      ],
+      "contact_px": 340.7,
+      "cover": [
+       0.313,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       330.5,
+       null,
+       null
+      ],
+      "contact_px": 330.5,
+      "cover": [
+       0.327,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       387.0,
+       null,
+       null
+      ],
+      "contact_px": 387.0,
+      "cover": [
+       0.247,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       358.0,
+       null,
+       null
+      ],
+      "contact_px": 358.0,
+      "cover": [
+       0.289,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       358.0,
+       null,
+       null
+      ],
+      "contact_px": 358.0,
+      "cover": [
+       0.289,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       330.5,
+       null,
+       null
+      ],
+      "contact_px": 330.5,
+      "cover": [
+       0.327,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 60,
+    "contact_px": 330.5,
+    "cover": [
+     0.327,
+     0.0,
+     0.0
+    ],
+    "front": 0.176,
+    "late": 0.042,
+    "passes": 1,
+    "score": 20.2,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       266.0,
+       null,
+       304.5
+      ],
+      "contact_px": 266.0,
+      "cover": [
+       0.58,
+       0.0,
+       0.301
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       410.0,
+       null,
+       null
+      ],
+      "contact_px": 410.0,
+      "cover": [
+       0.161,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       231.2,
+       null,
+       284.7
+      ],
+      "contact_px": 231.2,
+      "cover": [
+       0.63,
+       0.0,
+       0.362
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       218.5,
+       null,
+       276.3
+      ],
+      "contact_px": 218.5,
+      "cover": [
+       0.648,
+       0.0,
+       0.385
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       342.0,
+       null,
+       331.0
+      ],
+      "contact_px": 331.0,
+      "cover": [
+       0.471,
+       0.0,
+       0.186
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       261.0,
+       null,
+       302.0
+      ],
+      "contact_px": 261.0,
+      "cover": [
+       0.587,
+       0.0,
+       0.309
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       261.0,
+       null,
+       302.0
+      ],
+      "contact_px": 261.0,
+      "cover": [
+       0.587,
+       0.0,
+       0.309
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       218.5,
+       null,
+       276.3
+      ],
+      "contact_px": 218.5,
+      "cover": [
+       0.648,
+       0.0,
+       0.385
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 62,
+    "contact_px": 218.5,
+    "cover": [
+     0.648,
+     0.0,
+     0.385
+    ],
+    "front": 0.357,
+    "late": 0.332,
+    "passes": 1,
+    "score": 47.28,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       null,
+       98.0,
+       null
+      ],
+      "contact_px": 98.0,
+      "cover": [
+       0.0,
+       0.659,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       null,
+       242.0,
+       null
+      ],
+      "contact_px": 242.0,
+      "cover": [
+       0.0,
+       0.275,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       null,
+       63.2,
+       null
+      ],
+      "contact_px": 63.2,
+      "cover": [
+       0.0,
+       0.716,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       null,
+       50.5,
+       null
+      ],
+      "contact_px": 50.5,
+      "cover": [
+       0.0,
+       0.736,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       null,
+       174.0,
+       null
+      ],
+      "contact_px": 174.0,
+      "cover": [
+       0.0,
+       0.536,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       null,
+       93.0,
+       null
+      ],
+      "contact_px": 93.0,
+      "cover": [
+       0.0,
+       0.667,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       null,
+       93.0,
+       null
+      ],
+      "contact_px": 93.0,
+      "cover": [
+       0.0,
+       0.667,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       null,
+       50.5,
+       null
+      ],
+      "contact_px": 50.5,
+      "cover": [
+       0.0,
+       0.736,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 72,
+    "contact_px": 50.5,
+    "cover": [
+     0.0,
+     0.736,
+     0.0
+    ],
+    "front": 0.306,
+    "late": 0.185,
+    "passes": 2,
+    "score": 40.45,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       null,
+       192.5,
+       null
+      ],
+      "contact_px": 192.5,
+      "cover": [
+       0.0,
+       0.392,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       null,
+       316.5,
+       null
+      ],
+      "contact_px": 316.5,
+      "cover": [
+       0.0,
+       0.123,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       null,
+       172.7,
+       null
+      ],
+      "contact_px": 172.7,
+      "cover": [
+       0.0,
+       0.465,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       null,
+       162.5,
+       null
+      ],
+      "contact_px": 162.5,
+      "cover": [
+       0.0,
+       0.489,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       null,
+       219.0,
+       null
+      ],
+      "contact_px": 219.0,
+      "cover": [
+       0.0,
+       0.281,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       null,
+       190.0,
+       null
+      ],
+      "contact_px": 190.0,
+      "cover": [
+       0.0,
+       0.402,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       null,
+       190.0,
+       null
+      ],
+      "contact_px": 190.0,
+      "cover": [
+       0.0,
+       0.402,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       null,
+       162.5,
+       null
+      ],
+      "contact_px": 162.5,
+      "cover": [
+       0.0,
+       0.489,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 74,
+    "contact_px": 162.5,
+    "cover": [
+     0.0,
+     0.489,
+     0.0
+    ],
+    "front": 0.245,
+    "late": 0.081,
+    "passes": 2,
+    "score": 30.98,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       304.5,
+       null,
+       null
+      ],
+      "contact_px": 304.5,
+      "cover": [
+       0.272,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       466.0,
+       null,
+       null
+      ],
+      "contact_px": 466.0,
+      "cover": [
+       0.081,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       284.7,
+       null,
+       null
+      ],
+      "contact_px": 284.7,
+      "cover": [
+       0.311,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       276.3,
+       null,
+       null
+      ],
+      "contact_px": 276.3,
+      "cover": [
+       0.327,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       331.0,
+       null,
+       null
+      ],
+      "contact_px": 331.0,
+      "cover": [
+       0.232,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       302.0,
+       null,
+       null
+      ],
+      "contact_px": 302.0,
+      "cover": [
+       0.278,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       302.0,
+       null,
+       null
+      ],
+      "contact_px": 302.0,
+      "cover": [
+       0.278,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       276.3,
+       null,
+       null
+      ],
+      "contact_px": 276.3,
+      "cover": [
+       0.327,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 75,
+    "contact_px": 276.3,
+    "cover": [
+     0.327,
+     0.0,
+     0.0
+    ],
+    "front": 0.202,
+    "late": 0.016,
+    "passes": 1,
+    "score": 20.25,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       136.5,
+       null,
+       330.8
+      ],
+      "contact_px": 136.5,
+      "cover": [
+       0.637,
+       0.0,
+       0.291
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       372.5,
+       null,
+       428.5
+      ],
+      "contact_px": 372.5,
+      "cover": [
+       0.109,
+       0.0,
+       0.044
+      ],
+      "passes": 2,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       116.7,
+       null,
+       314.1
+      ],
+      "contact_px": 116.7,
+      "cover": [
+       0.705,
+       0.0,
+       0.332
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       108.3,
+       null,
+       306.8
+      ],
+      "contact_px": 108.3,
+      "cover": [
+       0.725,
+       0.0,
+       0.349
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       163.0,
+       null,
+       352.0
+      ],
+      "contact_px": 163.0,
+      "cover": [
+       0.479,
+       0.0,
+       0.238
+      ],
+      "passes": 2,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       134.0,
+       null,
+       328.7
+      ],
+      "contact_px": 134.0,
+      "cover": [
+       0.646,
+       0.0,
+       0.296
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       134.0,
+       null,
+       328.7
+      ],
+      "contact_px": 134.0,
+      "cover": [
+       0.646,
+       0.0,
+       0.296
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       108.3,
+       null,
+       306.8
+      ],
+      "contact_px": 108.3,
+      "cover": [
+       0.725,
+       0.0,
+       0.349
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 78,
+    "contact_px": 108.3,
+    "cover": [
+     0.725,
+     0.0,
+     0.349
+    ],
+    "front": 0.387,
+    "late": 0.33,
+    "passes": 2,
+    "score": 53.41,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       80.5,
+       null,
+       322.0
+      ],
+      "contact_px": 80.5,
+      "cover": [
+       0.606,
+       0.0,
+       0.334
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       914.0,
+       null,
+       410.0
+      ],
+      "contact_px": 410.0,
+      "cover": [
+       0.081,
+       0.0,
+       0.127
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       60.7,
+       null,
+       306.0
+      ],
+      "contact_px": 60.7,
+      "cover": [
+       0.682,
+       0.0,
+       0.37
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       52.3,
+       null,
+       299.0
+      ],
+      "contact_px": 52.3,
+      "cover": [
+       0.711,
+       0.0,
+       0.386
+      ],
+      "passes": 2,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       107.0,
+       null,
+       342.0
+      ],
+      "contact_px": 107.0,
+      "cover": [
+       0.464,
+       0.0,
+       0.288
+      ],
+      "passes": 2,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       78.0,
+       null,
+       320.0
+      ],
+      "contact_px": 78.0,
+      "cover": [
+       0.617,
+       0.0,
+       0.338
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       78.0,
+       null,
+       320.0
+      ],
+      "contact_px": 78.0,
+      "cover": [
+       0.617,
+       0.0,
+       0.338
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       52.3,
+       null,
+       299.0
+      ],
+      "contact_px": 52.3,
+      "cover": [
+       0.711,
+       0.0,
+       0.386
+      ],
+      "passes": 2,
+      "radius": 205.0
+     }
+    },
+    "cell": 79,
+    "contact_px": 52.3,
+    "cover": [
+     0.711,
+     0.0,
+     0.386
+    ],
+    "front": 0.419,
+    "late": 0.361,
+    "passes": 2,
+    "score": 55.03,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       0.0,
+       834.8,
+       360.5
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.369,
+       0.016,
+       0.291
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       988.5,
+       null,
+       484.5
+      ],
+      "contact_px": 484.5,
+      "cover": [
+       0.028,
+       0.0,
+       0.044
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       0.0,
+       818.1,
+       340.7
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.409,
+       0.057,
+       0.332
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       0.0,
+       0.0,
+       332.3
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.427,
+       0.077,
+       0.349
+      ],
+      "passes": 2,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       0.0,
+       null,
+       387.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.316,
+       0.0,
+       0.238
+      ],
+      "passes": 2,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       0.0,
+       832.7,
+       358.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.374,
+       0.021,
+       0.296
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       0.0,
+       832.7,
+       358.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.374,
+       0.021,
+       0.296
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       0.0,
+       0.0,
+       332.3
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.427,
+       0.077,
+       0.349
+      ],
+      "passes": 2,
+      "radius": 205.0
+     }
+    },
+    "cell": 81,
+    "contact_px": 0.0,
+    "cover": [
+     0.427,
+     0.077,
+     0.349
+    ],
+    "front": 0.753,
+    "late": 0.515,
+    "passes": 2,
+    "score": 57.43,
+    "shared": 0.077,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       null,
+       136.5,
+       null
+      ],
+      "contact_px": 136.5,
+      "cover": [
+       0.0,
+       0.325,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       null,
+       298.0,
+       null
+      ],
+      "contact_px": 298.0,
+      "cover": [
+       0.0,
+       0.092,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       null,
+       116.7,
+       null
+      ],
+      "contact_px": 116.7,
+      "cover": [
+       0.0,
+       0.411,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       null,
+       108.3,
+       null
+      ],
+      "contact_px": 108.3,
+      "cover": [
+       0.0,
+       0.445,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       null,
+       163.0,
+       null
+      ],
+      "contact_px": 163.0,
+      "cover": [
+       0.0,
+       0.264,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       null,
+       134.0,
+       null
+      ],
+      "contact_px": 134.0,
+      "cover": [
+       0.0,
+       0.337,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       null,
+       134.0,
+       null
+      ],
+      "contact_px": 134.0,
+      "cover": [
+       0.0,
+       0.337,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       null,
+       108.3,
+       null
+      ],
+      "contact_px": 108.3,
+      "cover": [
+       0.0,
+       0.445,
+       0.0
+      ],
+      "passes": 2,
+      "radius": 205.0
+     }
+    },
+    "cell": 89,
+    "contact_px": 108.3,
+    "cover": [
+     0.0,
+     0.445,
+     0.0
+    ],
+    "front": 0.275,
+    "late": 0.076,
+    "passes": 2,
+    "score": 30.13,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       274.8,
+       null,
+       null
+      ],
+      "contact_px": 274.8,
+      "cover": [
+       0.247,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       484.5,
+       null,
+       null
+      ],
+      "contact_px": 484.5,
+      "cover": [
+       0.028,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       258.1,
+       null,
+       null
+      ],
+      "contact_px": 258.1,
+      "cover": [
+       0.271,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       250.8,
+       null,
+       null
+      ],
+      "contact_px": 250.8,
+      "cover": [
+       0.282,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       296.0,
+       null,
+       null
+      ],
+      "contact_px": 296.0,
+      "cover": [
+       0.217,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       272.7,
+       null,
+       null
+      ],
+      "contact_px": 272.7,
+      "cover": [
+       0.25,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       272.7,
+       null,
+       null
+      ],
+      "contact_px": 272.7,
+      "cover": [
+       0.25,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       250.8,
+       null,
+       null
+      ],
+      "contact_px": 250.8,
+      "cover": [
+       0.282,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 90,
+    "contact_px": 250.8,
+    "cover": [
+     0.282,
+     0.0,
+     0.0
+    ],
+    "front": 0.214,
+    "late": 0.0,
+    "passes": 1,
+    "score": 18.95,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       218.8,
+       null,
+       null
+      ],
+      "contact_px": 218.8,
+      "cover": [
+       0.294,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       316.5,
+       null,
+       null
+      ],
+      "contact_px": 316.5,
+      "cover": [
+       0.161,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       202.1,
+       null,
+       null
+      ],
+      "contact_px": 202.1,
+      "cover": [
+       0.317,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       194.8,
+       null,
+       442.5
+      ],
+      "contact_px": 194.8,
+      "cover": [
+       0.334,
+       0.0,
+       0.01
+      ],
+      "passes": 2,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       240.0,
+       null,
+       null
+      ],
+      "contact_px": 240.0,
+      "cover": [
+       0.264,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       216.7,
+       null,
+       null
+      ],
+      "contact_px": 216.7,
+      "cover": [
+       0.297,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       216.7,
+       null,
+       null
+      ],
+      "contact_px": 216.7,
+      "cover": [
+       0.297,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       194.8,
+       null,
+       442.5
+      ],
+      "contact_px": 194.8,
+      "cover": [
+       0.334,
+       0.0,
+       0.01
+      ],
+      "passes": 2,
+      "radius": 205.0
+     }
+    },
+    "cell": 91,
+    "contact_px": 194.8,
+    "cover": [
+     0.334,
+     0.0,
+     0.01
+    ],
+    "front": 0.245,
+    "late": 0.125,
+    "passes": 2,
+    "score": 27.46,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       50.8,
+       null,
+       378.0
+      ],
+      "contact_px": 50.8,
+      "cover": [
+       0.467,
+       0.0,
+       0.209
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       148.5,
+       null,
+       null
+      ],
+      "contact_px": 148.5,
+      "cover": [
+       0.108,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       34.1,
+       null,
+       362.0
+      ],
+      "contact_px": 34.1,
+      "cover": [
+       0.528,
+       0.0,
+       0.245
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       26.8,
+       null,
+       355.0
+      ],
+      "contact_px": 26.8,
+      "cover": [
+       0.552,
+       0.0,
+       0.261
+      ],
+      "passes": 2,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       72.0,
+       null,
+       398.0
+      ],
+      "contact_px": 72.0,
+      "cover": [
+       0.401,
+       0.0,
+       0.163
+      ],
+      "passes": 2,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       48.7,
+       null,
+       376.0
+      ],
+      "contact_px": 48.7,
+      "cover": [
+       0.475,
+       0.0,
+       0.213
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       48.7,
+       null,
+       376.0
+      ],
+      "contact_px": 48.7,
+      "cover": [
+       0.475,
+       0.0,
+       0.213
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       26.8,
+       null,
+       355.0
+      ],
+      "contact_px": 26.8,
+      "cover": [
+       0.552,
+       0.0,
+       0.261
+      ],
+      "passes": 2,
+      "radius": 205.0
+     }
+    },
+    "cell": 94,
+    "contact_px": 26.8,
+    "cover": [
+     0.552,
+     0.0,
+     0.261
+    ],
+    "front": 0.39,
+    "late": 0.292,
+    "passes": 2,
+    "score": 45.5,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       0.0,
+       null,
+       386.8
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.457,
+       0.0,
+       0.209
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       92.5,
+       null,
+       null
+      ],
+      "contact_px": 92.5,
+      "cover": [
+       0.108,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       0.0,
+       null,
+       370.1
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.493,
+       0.0,
+       0.245
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       0.0,
+       null,
+       362.8
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.508,
+       0.0,
+       0.261
+      ],
+      "passes": 2,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       16.0,
+       null,
+       408.0
+      ],
+      "contact_px": 16.0,
+      "cover": [
+       0.321,
+       0.0,
+       0.163
+      ],
+      "passes": 2,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       0.0,
+       null,
+       384.7
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.462,
+       0.0,
+       0.213
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       0.0,
+       null,
+       384.7
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.462,
+       0.0,
+       0.213
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       0.0,
+       null,
+       362.8
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.508,
+       0.0,
+       0.261
+      ],
+      "passes": 2,
+      "radius": 205.0
+     }
+    },
+    "cell": 95,
+    "contact_px": 0.0,
+    "cover": [
+     0.508,
+     0.0,
+     0.261
+    ],
+    "front": 0.397,
+    "late": 0.302,
+    "passes": 2,
+    "score": 44.49,
+    "shared": 0.0,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       0.0,
+       0.0,
+       416.5
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.31,
+       0.004,
+       0.166
+      ],
+      "passes": 2,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       36.5,
+       null,
+       null
+      ],
+      "contact_px": 36.5,
+      "cover": [
+       0.108,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       0.0,
+       0.0,
+       396.7
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.348,
+       0.018,
+       0.207
+      ],
+      "passes": 2,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       0.0,
+       0.0,
+       388.3
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.364,
+       0.031,
+       0.224
+      ],
+      "passes": 2,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       0.0,
+       null,
+       443.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.261,
+       0.0,
+       0.113
+      ],
+      "passes": 2,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       0.0,
+       0.0,
+       414.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.315,
+       0.006,
+       0.171
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       0.0,
+       0.0,
+       414.0
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.315,
+       0.006,
+       0.171
+      ],
+      "passes": 2,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       0.0,
+       0.0,
+       388.3
+      ],
+      "contact_px": 0.0,
+      "cover": [
+       0.364,
+       0.031,
+       0.224
+      ],
+      "passes": 2,
+      "radius": 205.0
+     }
+    },
+    "cell": 96,
+    "contact_px": 0.0,
+    "cover": [
+     0.364,
+     0.031,
+     0.224
+    ],
+    "front": 0.711,
+    "late": 0.416,
+    "passes": 2,
+    "score": 47.62,
+    "shared": 0.031,
+    "treasure": true
+   },
+   {
+    "by_actor": {
+     "bell": {
+      "contact_by_lane_px": [
+       210.0,
+       null,
+       null
+      ],
+      "contact_px": 210.0,
+      "cover": [
+       0.26,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 182.0
+     },
+     "bigmouth": {
+      "contact_by_lane_px": [
+       298.0,
+       null,
+       null
+      ],
+      "contact_px": 298.0,
+      "cover": [
+       0.081,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 94.0
+     },
+     "claude": {
+      "contact_by_lane_px": [
+       194.0,
+       null,
+       null
+      ],
+      "contact_px": 194.0,
+      "cover": [
+       0.283,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 198.0
+     },
+     "deepseek": {
+      "contact_by_lane_px": [
+       187.0,
+       null,
+       null
+      ],
+      "contact_px": 187.0,
+      "cover": [
+       0.293,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     },
+     "fog": {
+      "contact_by_lane_px": [
+       230.0,
+       null,
+       null
+      ],
+      "contact_px": 230.0,
+      "cover": [
+       0.231,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 162.0
+     },
+     "healer": {
+      "contact_by_lane_px": [
+       208.0,
+       null,
+       null
+      ],
+      "contact_px": 208.0,
+      "cover": [
+       0.263,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "longneck": {
+      "contact_by_lane_px": [
+       208.0,
+       null,
+       null
+      ],
+      "contact_px": 208.0,
+      "cover": [
+       0.263,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 184.0
+     },
+     "mushroom": {
+      "contact_by_lane_px": [
+       187.0,
+       null,
+       null
+      ],
+      "contact_px": 187.0,
+      "cover": [
+       0.293,
+       0.0,
+       0.0
+      ],
+      "passes": 1,
+      "radius": 205.0
+     }
+    },
+    "cell": 106,
+    "contact_px": 187.0,
+    "cover": [
+     0.293,
+     0.0,
+     0.0
+    ],
+    "front": 0.244,
+    "late": 0.0,
+    "passes": 1,
+    "score": 19.75,
+    "shared": 0.0,
+    "treasure": true
+   }
+  ],
+  "hunt_enabled": "R2 all-guardian idle; ranged-only site minimum also required",
+  "natural_win": null,
+  "opening_actor_first_opportunity": {
+   "bell": [
+    {
+     "cell": 81,
+     "first_possible_tick": 3,
+     "role": "front"
+    },
+    {
+     "cell": 53,
+     "first_possible_tick": 201,
+     "role": "back"
+    },
+    {
+     "cell": 18,
+     "first_possible_tick": 9,
+     "role": "return"
+    },
+    {
+     "cell": 47,
+     "first_possible_tick": 26,
+     "role": "hunt"
+    }
+   ],
+   "bigmouth": [
+    {
+     "cell": 81,
+     "first_possible_tick": 196,
+     "role": "front"
+    },
+    {
+     "cell": 53,
+     "first_possible_tick": 337,
+     "role": "back"
+    },
+    {
+     "cell": 18,
+     "first_possible_tick": 45,
+     "role": "return"
+    },
+    {
+     "cell": 47,
+     "first_possible_tick": 211,
+     "role": "hunt"
+    }
+   ],
+   "claude": [
+    {
+     "cell": 81,
+     "first_possible_tick": 3,
+     "role": "front"
+    },
+    {
+     "cell": 53,
+     "first_possible_tick": 195,
+     "role": "back"
+    },
+    {
+     "cell": 18,
+     "first_possible_tick": 9,
+     "role": "return"
+    },
+    {
+     "cell": 47,
+     "first_possible_tick": 12,
+     "role": "hunt"
+    }
+   ],
+   "deepseek": [
+    {
+     "cell": 81,
+     "first_possible_tick": 3,
+     "role": "front"
+    },
+    {
+     "cell": 53,
+     "first_possible_tick": 192,
+     "role": "back"
+    },
+    {
+     "cell": 18,
+     "first_possible_tick": 9,
+     "role": "return"
+    },
+    {
+     "cell": 47,
+     "first_possible_tick": 9,
+     "role": "hunt"
+    }
+   ],
+   "fog": [
+    {
+     "cell": 81,
+     "first_possible_tick": 3,
+     "role": "front"
+    },
+    {
+     "cell": 53,
+     "first_possible_tick": 308,
+     "role": "back"
+    },
+    {
+     "cell": 18,
+     "first_possible_tick": 16,
+     "role": "return"
+    },
+    {
+     "cell": 47,
+     "first_possible_tick": 115,
+     "role": "hunt"
+    }
+   ],
+   "healer": [
+    {
+     "cell": 81,
+     "first_possible_tick": 3,
+     "role": "front"
+    },
+    {
+     "cell": 53,
+     "first_possible_tick": 201,
+     "role": "back"
+    },
+    {
+     "cell": 18,
+     "first_possible_tick": 9,
+     "role": "return"
+    },
+    {
+     "cell": 47,
+     "first_possible_tick": 24,
+     "role": "hunt"
+    }
+   ],
+   "longneck": [
+    {
+     "cell": 81,
+     "first_possible_tick": 3,
+     "role": "front"
+    },
+    {
+     "cell": 53,
+     "first_possible_tick": 201,
+     "role": "back"
+    },
+    {
+     "cell": 18,
+     "first_possible_tick": 9,
+     "role": "return"
+    },
+    {
+     "cell": 47,
+     "first_possible_tick": 24,
+     "role": "hunt"
+    }
+   ],
+   "mushroom": [
+    {
+     "cell": 81,
+     "first_possible_tick": 3,
+     "role": "front"
+    },
+    {
+     "cell": 53,
+     "first_possible_tick": 192,
+     "role": "back"
+    },
+    {
+     "cell": 18,
+     "first_possible_tick": 9,
+     "role": "return"
+    },
+    {
+     "cell": 47,
+     "first_possible_tick": 9,
+     "role": "hunt"
+    }
+   ]
+  },
+  "opening_food": 14,
+  "ranged_stop_conditions": [
+   {
+    "actor": "shell_thrower",
+    "actual_halt": "requires live target and combat recorder",
+    "deploy_sensitive": [
+     {
+      "first_lock_px": 0.0,
+      "inside_entrance": true,
+      "lane": 0,
+      "site": 81
+     },
+     {
+      "first_lock_px": 820.2,
+      "inside_entrance": false,
+      "lane": 1,
+      "site": 81
+     },
+     {
+      "first_lock_px": 343.2,
+      "inside_entrance": false,
+      "lane": 2,
+      "site": 81
+     },
+     {
+      "first_lock_px": 988.2,
+      "inside_entrance": false,
+      "lane": 0,
+      "site": 53
+     },
+     {
+      "first_lock_px": 596.2,
+      "inside_entrance": false,
+      "lane": 1,
+      "site": 53
+     },
+     {
+      "first_lock_px": 484.2,
+      "inside_entrance": false,
+      "lane": 2,
+      "site": 53
+     },
+     {
+      "first_lock_px": 567.2,
+      "inside_entrance": false,
+      "lane": 0,
+      "site": 18
+     },
+     {
+      "first_lock_px": 0.0,
+      "inside_entrance": true,
+      "lane": 2,
+      "site": 18
+     },
+     {
+      "first_lock_px": 364.0,
+      "inside_entrance": false,
+      "lane": 0,
+      "site": 47
+     },
+     {
+      "first_lock_px": 11.0,
+      "inside_entrance": true,
+      "lane": 2,
+      "site": 47
+     }
+    ],
+    "radius": 196,
+    "windup_ticks": 24
+   },
+   {
+    "actor": "chestnut_slinger",
+    "actual_halt": "requires live target and combat recorder",
+    "deploy_sensitive": [
+     {
+      "first_lock_px": 3.4,
+      "inside_entrance": true,
+      "lane": 0,
+      "site": 81
+     },
+     {
+      "first_lock_px": 395.4,
+      "inside_entrance": false,
+      "lane": 2,
+      "site": 81
+     },
+     {
+      "first_lock_px": 1366.4,
+      "inside_entrance": false,
+      "lane": 0,
+      "site": 53
+     },
+     {
+      "first_lock_px": 750.4,
+      "inside_entrance": false,
+      "lane": 1,
+      "site": 53
+     },
+     {
+      "first_lock_px": 862.4,
+      "inside_entrance": false,
+      "lane": 2,
+      "site": 53
+     },
+     {
+      "first_lock_px": 619.4,
+      "inside_entrance": false,
+      "lane": 0,
+      "site": 18
+     },
+     {
+      "first_lock_px": 22.4,
+      "inside_entrance": true,
+      "lane": 2,
+      "site": 18
+     },
+     {
+      "first_lock_px": 404.0,
+      "inside_entrance": false,
+      "lane": 0,
+      "site": 47
+     },
+     {
+      "first_lock_px": 283.4,
+      "inside_entrance": false,
+      "lane": 2,
+      "site": 47
+     }
+    ],
+    "radius": 156,
+    "windup_ticks": 20
+   }
+  ],
+  "rejects": [],
+  "score": 90.749,
+  "tactical_signature": {
+   "box_access": 0.24444444444444444,
+   "cross_access": 0.0,
+   "districts": 4,
+   "early_access": 0.03333333333333333,
+   "fire_cover": 0.6207,
+   "lanes": 3,
+   "late_access": 0.1,
+   "length": 21.0,
+   "ports": 3,
+   "repeat_access": 0.5333333333333333,
+   "shared_fraction": 0.04931818181818182,
+   "spread": 9.0
+  },
+  "treasure_reach": {
+   "box": {
+    "actors": [
+     "bell",
+     "bigmouth",
+     "claude",
+     "deepseek",
+     "fog",
+     "healer",
+     "longneck",
+     "mushroom"
+    ],
+    "cell": 105,
+    "ranged_actors": [
+     "claude",
+     "deepseek",
+     "longneck",
+     "mushroom"
+    ],
+    "ranged_sites": [
+     60,
+     62,
+     75,
+     78,
+     90,
+     91,
+     106
+    ],
+    "rule": "R2 idle all guardians; bigmouth contact <=72px; no guaranteed casts while occupied",
+    "sites": [
+     60,
+     62,
+     75,
+     78,
+     90,
+     91,
+     106
+    ]
+   },
+   "hay": {
+    "actors": [
+     "bell",
+     "bigmouth",
+     "claude",
+     "deepseek",
+     "fog",
+     "healer",
+     "longneck",
+     "mushroom"
+    ],
+    "cell": 80,
+    "ranged_actors": [
+     "claude",
+     "deepseek",
+     "longneck",
+     "mushroom"
+    ],
+    "ranged_sites": [
+     47,
+     48,
+     53,
+     62,
+     78,
+     79,
+     81,
+     94,
+     95,
+     96
+    ],
+    "rule": "R2 idle all guardians; bigmouth contact <=72px; no guaranteed casts while occupied",
+    "sites": [
+     47,
+     48,
+     53,
+     62,
+     78,
+     79,
+     81,
+     94,
+     95,
+     96
+    ]
+   },
+   "vault": {
+    "actors": [
+     "bell",
+     "bigmouth",
+     "claude",
+     "deepseek",
+     "fog",
+     "healer",
+     "longneck",
+     "mushroom"
+    ],
+    "cell": 103,
+    "ranged_actors": [
+     "claude",
+     "deepseek",
+     "longneck",
+     "mushroom"
+    ],
+    "ranged_sites": [
+     57,
+     59,
+     72,
+     74,
+     89
+    ],
+    "rule": "R2 idle all guardians; bigmouth contact <=72px; no guaranteed casts while occupied",
+    "sites": [
+     57,
+     59,
+     72,
+     74,
+     89
+    ]
+   }
+  }
+ },
+ "route": {
+  "common_tail_steps": 10,
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    19
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    22
+   ],
+   [
+    8,
+    7
+   ],
+   [
+    9,
+    8
+   ],
+   [
+    19,
+    34
+   ],
+   [
+    20,
+    5
+   ],
+   [
+    24,
+    9
+   ],
+   [
+    31,
+    32
+   ],
+   [
+    32,
+    33
+   ],
+   [
+    33,
+    34
+   ],
+   [
+    34,
+    49
+   ],
+   [
+    35,
+    20
+   ],
+   [
+    39,
+    24
+   ],
+   [
+    41,
+    56
+   ],
+   [
+    42,
+    41
+   ],
+   [
+    43,
+    42
+   ],
+   [
+    46,
+    31
+   ],
+   [
+    49,
+    64
+   ],
+   [
+    50,
+    35
+   ],
+   [
+    54,
+    39
+   ],
+   [
+    56,
+    71
+   ],
+   [
+    58,
+    43
+   ],
+   [
+    61,
+    46
+   ],
+   [
+    64,
+    65
+   ],
+   [
+    65,
+    50
+   ],
+   [
+    69,
+    54
+   ],
+   [
+    70,
+    69
+   ],
+   [
+    71,
+    70
+   ],
+   [
+    73,
+    58
+   ],
+   [
+    76,
+    61
+   ],
+   [
+    77,
+    76
+   ],
+   [
+    87,
+    88
+   ],
+   [
+    88,
+    73
+   ],
+   [
+    92,
+    77
+   ],
+   [
+    102,
+    87
+   ],
+   [
+    107,
+    92
+   ],
+   [
+    108,
+    107
+   ],
+   [
+    109,
+    108
+   ],
+   [
+    110,
+    109
+   ],
+   [
+    111,
+    110
+   ],
+   [
+    112,
+    111
+   ],
+   [
+    113,
+    112
+   ],
+   [
+    114,
+    115
+   ],
+   [
+    115,
+    116
+   ],
+   [
+    116,
+    117
+   ],
+   [
+    117,
+    102
+   ]
+  ],
+  "expanded": [
+   [
+    [
+     8,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   [
+    [
+     9,
+     7
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     12,
+     7
+    ],
+    [
+     12,
+     6
+    ],
+    [
+     12,
+     5
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     13,
+     4
+    ],
+    [
+     13,
+     3
+    ],
+    [
+     13,
+     2
+    ],
+    [
+     12,
+     2
+    ],
+    [
+     11,
+     2
+    ],
+    [
+     11,
+     3
+    ],
+    [
+     11,
+     4
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ]
+  ],
+  "facility_cells": [
+   32,
+   41,
+   19
+  ],
+  "family": "M3A-P",
+  "family_label": "王冠之巅 · 降顶留仓",
+  "fingerprint": "92628e06554ec7ea20451fcb13babba3bf5827fde48674e7afb243593dada250",
+  "global_geometry_id": "a914299ca65d405516ef32ef0c9eefc802fa383a584e440544eb83dfc0166b1c",
+  "home_cell": 37,
+  "home_facing": "north",
+  "home_junction": 7,
+  "home_spur": true,
+  "id": "Q30-92628e06554e",
+  "junctions": [
+   {
+    "cell": 34,
+    "children": [
+     49
+    ],
+    "parents": [
+     19,
+     33
+    ]
+   },
+   {
+    "cell": 7,
+    "children": [
+     22
+    ],
+    "parents": [
+     6,
+     8
+    ]
+   }
+  ],
+  "lengths": [
+   25,
+   22,
+   16
+  ],
+  "lineage": {
+   "added_tributaries": 1,
+   "affinity": 1.0,
+   "dock_fit": {
+    "body_cell": 37,
+    "door_cell": 22,
+    "join_cell": 7,
+    "kind": "walked-apron-separate-house"
+   },
+   "input_path_fingerprint": "991f89a6cb2eacc40456791d73eaca560d4fb91656297a288315199c88061b0e",
+   "morph": [
+    {
+     "axis": 0,
+     "from": 3,
+     "to": 4
+    },
+    {
+     "axis": 1,
+     "from": 1,
+     "to": 0
+    },
+    {
+     "extension": 3,
+     "inlet": 0,
+     "start": [
+      8,
+      7
+     ]
+    }
+   ],
+   "prototype_id": "M3A-P",
+   "repetition_weight": 0.8,
+   "seed": 3370672679,
+   "similarity_family": "SIM-SYMM-CROWN",
+   "source": "Gemini production road",
+   "source_candidate_id": "M3A-P-V2",
+   "source_core_sha256": "994a3f90364a7d25d33b1246d8f69b89b495d40f33d88ecd383876652c85cbeb",
+   "source_path": "design/garden-guard/m45-gemini/production_roads_input.json",
+   "source_sha256": "994a3f90364a7d25d33b1246d8f69b89b495d40f33d88ecd383876652c85cbeb",
+   "source_variant_index": 2
+  },
+  "melee_contact_cells": [
+   10,
+   15,
+   16,
+   17,
+   18,
+   21,
+   23,
+   25,
+   26,
+   27,
+   28,
+   30,
+   36,
+   38,
+   40,
+   44,
+   45,
+   47,
+   48,
+   51,
+   53,
+   55,
+   57,
+   59,
+   60,
+   62,
+   63,
+   66,
+   68,
+   72,
+   74,
+   75,
+   78,
+   79,
+   80,
+   84,
+   85,
+   86,
+   89,
+   91,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   103,
+   106,
+   118
+  ],
+  "mouths": [
+   {
+    "cell": 113,
+    "entry": "west",
+    "initial_straight": 6,
+    "lanes": [
+     0
+    ]
+   },
+   {
+    "cell": 114,
+    "entry": "east",
+    "initial_straight": 3,
+    "lanes": [
+     1
+    ]
+   },
+   {
+    "cell": 0,
+    "entry": "east",
+    "initial_straight": 4,
+    "lanes": [
+     2
+    ]
+   }
+  ],
+  "paths": [
+   [
+    [
+     8,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   [
+    [
+     9,
+     7
+    ],
+    [
+     12,
+     7
+    ],
+    [
+     12,
+     5
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     13,
+     2
+    ],
+    [
+     11,
+     2
+    ],
+    [
+     11,
+     4
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ]
+  ],
+  "reserved_cells": [
+   37
+  ],
+  "road_cells": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   19,
+   20,
+   22,
+   24,
+   31,
+   32,
+   33,
+   34,
+   35,
+   39,
+   41,
+   42,
+   43,
+   46,
+   49,
+   50,
+   54,
+   56,
+   58,
+   61,
+   64,
+   65,
+   69,
+   70,
+   71,
+   73,
+   76,
+   77,
+   87,
+   88,
+   92,
+   102,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117
+  ],
+  "special": {
+   "boss": {
+    "hp": 590,
+    "id": "lantern_warden",
+    "tactics_revision": 1
+   },
+   "boss_lane": 0,
+   "boss_wave": 6,
+   "cleanup_wave": 7,
+   "enemy": "shell_slime",
+   "events": [
+    {
+     "id": "boss-arrives-w6",
+     "label": "原版首领预警后入场",
+     "lane": 0,
+     "marker_id": "boss-arrival",
+     "state": "scheduled",
+     "tick": 94,
+     "type": "boss_entry",
+     "wave": 6
+    },
+    {
+     "id": "clean-up-w7",
+     "label": "击败首领后仍需完成第7波",
+     "marker_id": "boss-cleanup",
+     "state": "required",
+     "tick": 0,
+     "type": "cleanup_wave",
+     "wave": 7
+    }
+   ],
+   "kind": "boss",
+   "lane_lengths": [
+    25,
+    22,
+    16
+   ],
+   "markers": [
+    {
+     "cell": 113,
+     "id": "boss-arrival",
+     "label": "第6波 萤灯伏壳",
+     "lane": 0,
+     "state": "scheduled",
+     "type": "boss_entry",
+     "wave": 6
+    },
+    {
+     "cell": 22,
+     "id": "boss-cleanup",
+     "label": "第7波 清扫余敌",
+     "state": "required",
+     "type": "boss_cleanup",
+     "wave": 7
+    }
+   ],
+   "paths": [
+    {
+     "cells": [
+      113,
+      112,
+      111,
+      110,
+      109,
+      108,
+      107,
+      92,
+      77,
+      76,
+      61,
+      46,
+      31,
+      32,
+      33,
+      34,
+      49,
+      64,
+      65,
+      50,
+      35,
+      20,
+      5,
+      6,
+      7,
+      22
+     ],
+     "id": "boss-lane-0",
+     "label": "首领来路",
+     "lane": 0,
+     "type": "boss_path"
+    },
+    {
+     "cells": [
+      114,
+      115,
+      116,
+      117,
+      102,
+      87,
+      88,
+      73,
+      58,
+      43,
+      42,
+      41,
+      56,
+      71,
+      70,
+      69,
+      54,
+      39,
+      24,
+      9,
+      8,
+      7,
+      22
+     ],
+     "id": "boss-lane-1",
+     "label": "伴随怪潮",
+     "lane": 1,
+     "type": "support_path"
+    },
+    {
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      19,
+      34,
+      49,
+      64,
+      65,
+      50,
+      35,
+      20,
+      5,
+      6,
+      7,
+      22
+     ],
+     "id": "boss-lane-2",
+     "label": "伴随怪潮",
+     "lane": 2,
+     "type": "support_path"
+    }
+   ],
+   "reserved_cells": [],
+   "rules": [
+    "low_fog"
+   ],
+   "shared_tail_fraction": 0.0493,
+   "shared_tail_steps": 1,
+   "tactic": "多路夹击"
+  },
+  "terminal_cell": 22
+ },
+ "scene": {
+  "accents": [
+   [
+    "s5_scene_bush_dark",
+    426,
+    419,
+    32,
+    32,
+    82
+   ],
+   [
+    "s5_scene_prop_branch",
+    554,
+    408,
+    35,
+    35,
+    82
+   ],
+   [
+    "s5_scene_fern",
+    436,
+    432,
+    19,
+    19,
+    82
+   ],
+   [
+    "s5_scene_fern",
+    525,
+    426,
+    25,
+    25,
+    82
+   ],
+   [
+    "s5_scene_fern",
+    438,
+    429,
+    22,
+    22,
+    82
+   ],
+   [
+    "s5_scene_prop_stones",
+    551,
+    431,
+    20,
+    20,
+    82
+   ],
+   [
+    "s5_scene_fern",
+    369,
+    304,
+    35,
+    35,
+    51
+   ],
+   [
+    "s5_scene_fern",
+    434,
+    294,
+    39,
+    39,
+    51
+   ],
+   [
+    "s5_scene_fern",
+    379,
+    317,
+    22,
+    22,
+    51
+   ],
+   [
+    "s5_scene_bush_dark",
+    430,
+    317,
+    22,
+    22,
+    51
+   ],
+   [
+    "s5_scene_fern",
+    382,
+    322,
+    17,
+    17,
+    51
+   ],
+   [
+    "s5_scene_fern",
+    442,
+    320,
+    19,
+    19,
+    51
+   ],
+   [
+    "s5_scene_fern",
+    484,
+    322,
+    17,
+    17,
+    68
+   ],
+   [
+    "s5_scene_fern",
+    517,
+    323,
+    16,
+    16,
+    68
+   ],
+   [
+    "s5_scene_bush_dark",
+    595,
+    137,
+    34,
+    34,
+    10
+   ],
+   [
+    "s5_scene_fern",
+    718,
+    131,
+    39,
+    39,
+    10
+   ],
+   [
+    "s5_scene_fern",
+    610,
+    146,
+    25,
+    25,
+    10
+   ],
+   [
+    "s5_scene_prop_branch",
+    698,
+    155,
+    16,
+    16,
+    10
+   ],
+   [
+    "s5_scene_prop_branch",
+    614,
+    148,
+    23,
+    23,
+    10
+   ],
+   [
+    "s5_scene_prop_stones",
+    718,
+    148,
+    23,
+    23,
+    10
+   ],
+   [
+    "s5_scene_prop_branch",
+    598,
+    415,
+    36,
+    36,
+    85
+   ],
+   [
+    "s5_scene_fern",
+    659,
+    410,
+    39,
+    39,
+    85
+   ],
+   [
+    "s5_scene_bush_dark",
+    617,
+    428,
+    23,
+    23,
+    85
+   ],
+   [
+    "s5_scene_prop_branch",
+    649,
+    428,
+    23,
+    23,
+    85
+   ],
+   [
+    "s5_scene_fern",
+    600,
+    431,
+    20,
+    20,
+    85
+   ],
+   [
+    "s5_scene_prop_stones",
+    652,
+    427,
+    24,
+    24,
+    85
+   ]
+  ],
+  "atmosphere": {
+   "edge_count": 44,
+   "region": "ancient",
+   "renderer": "M32-B2 biome feedback",
+   "seed": 1380521625
+  },
+  "background": {
+   "edge": "res://assets/garden_guard_s7_4/ancient/road_shoulder_tile.png",
+   "path": "res://assets/garden_guard_s7_4/ancient/ground.png",
+   "road": "res://assets/garden_guard_s7_4/ancient/road_tile.png"
+  },
+  "blocked_click_cells": [
+   21,
+   23,
+   36,
+   38
+  ],
+  "board_size": [
+   960,
+   540
+  ],
+  "click_audit": {
+   "adjacent_alpha_rects_flagged_for_pixel_test": 0,
+   "any_painted_pixels": {},
+   "blocked": [
+    21,
+    23,
+    36,
+    38
+   ],
+   "covered_foot_cells": [],
+   "home_obscured_item_envelopes": [
+    21,
+    23,
+    36,
+    38
+   ],
+   "obscured_item_badge_cells": [],
+   "opacity_threshold": 0.55,
+   "samples_per_cell": [
+    5,
+    25,
+    7
+   ],
+   "tested_cells": 42
+  },
+  "edges": [
+   [
+    "s74_ancient_sprite_001",
+    9,
+    -40.667,
+    78,
+    74.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_001",
+    861,
+    -39.667,
+    78,
+    74.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_007",
+    585.333,
+    -32.667,
+    63.333,
+    64.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    516,
+    -28,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    613,
+    -26,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_001",
+    462,
+    -25.667,
+    78,
+    74.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    -48,
+    -16,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_001",
+    648,
+    -21.667,
+    78,
+    74.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_007",
+    70.334,
+    -15.667,
+    63.333,
+    64.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_001",
+    85,
+    -20.667,
+    78,
+    74.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_007",
+    780.333,
+    -14.667,
+    63.333,
+    64.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_007",
+    876,
+    -13.334,
+    63.333,
+    64.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_007",
+    157.334,
+    -9.667,
+    63.333,
+    64.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_007",
+    827.333,
+    -9.667,
+    63.333,
+    64.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    521,
+    0,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    410,
+    1,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_007",
+    -47.333,
+    16.666,
+    63.333,
+    64.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    876,
+    26,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    -51,
+    34,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    878,
+    44,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_001",
+    877,
+    47.666,
+    78,
+    74.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_001",
+    -50,
+    66.666,
+    78,
+    74.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    878,
+    162,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_007",
+    876,
+    188.666,
+    63.333,
+    64.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_001",
+    877,
+    204.666,
+    78,
+    74.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    -50,
+    300,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_001",
+    880,
+    305.666,
+    78,
+    74.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_007",
+    -47.333,
+    348.666,
+    63.333,
+    64.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_007",
+    881,
+    348.666,
+    63.333,
+    64.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    879,
+    364,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    26,
+    509,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    72,
+    511,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    839,
+    511,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    868,
+    512,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    303,
+    518,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    615,
+    519,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_002",
+    786,
+    520,
+    76,
+    56,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_007",
+    147.334,
+    517,
+    63.333,
+    64.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_007",
+    660.333,
+    517,
+    63.333,
+    64.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_001",
+    722,
+    513,
+    78,
+    74.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_001",
+    188,
+    514,
+    78,
+    74.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_007",
+    295.334,
+    520,
+    63.333,
+    64.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_001",
+    234,
+    518,
+    78,
+    74.667,
+    -1
+   ],
+   [
+    "s74_ancient_sprite_001",
+    -19,
+    520,
+    78,
+    74.667,
+    -1
+   ]
+  ],
+  "free_cells": [
+   15,
+   16,
+   17,
+   18,
+   21,
+   23,
+   29,
+   30,
+   36,
+   38,
+   40,
+   44,
+   45,
+   47,
+   48,
+   53,
+   55,
+   57,
+   59,
+   60,
+   62,
+   63,
+   72,
+   74,
+   75,
+   78,
+   79,
+   80,
+   81,
+   89,
+   90,
+   91,
+   93,
+   94,
+   95,
+   96,
+   103,
+   104,
+   105,
+   106,
+   118,
+   119
+  ],
+  "grid": [
+   15,
+   8
+  ],
+  "groups": [
+   {
+    "fingerprint": "3c4df9e01e36b40d2ec23cc820e0c5a40a5535f30d12fe69c5b2ad7ff41a0478",
+    "footprint_cells": [
+     13,
+     14,
+     28,
+     29
+    ],
+    "id": 1,
+    "members": [
+     "1:solid:13:s74_ancient_ivy_urns",
+     "1:solid:14:s74_ancient_hero_moss_marker",
+     "1:solid:28:s74_ancient_fern_caps",
+     "1:ground:29:s74_ancient_sprite_003"
+    ],
+    "roles": [
+     "primary",
+     "secondary",
+     "accent",
+     "ground_low"
+    ],
+    "world_rect": [
+     766.08,
+     66.48,
+     94.586,
+     90.089
+    ]
+   },
+   {
+    "fingerprint": "3d11f3d4ea5d88560f4fbf6cd8d7bedf69c88deaf9c2747986b0942f3fa0ba39",
+    "footprint_cells": [
+     51,
+     52,
+     66,
+     67,
+     68,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     97,
+     98,
+     99,
+     100,
+     101
+    ],
+    "id": 2,
+    "members": [
+     "2:solid:82:s74_ancient_ritual_basin",
+     "2:solid:51:s74_ancient_moss_lamp",
+     "2:solid:68:s74_ancient_ivy_urns",
+     "2:solid:85:s74_ancient_moss_lamp",
+     "2:ground:81:s74_ancient_hero_tiny_ground_cover"
+    ],
+    "roles": [
+     "主景",
+     "后景",
+     "前景",
+     "连景",
+     "可部署底饰"
+    ],
+    "world_rect": [
+     381.333,
+     257.852,
+     296.874,
+     190.975
+    ]
+   },
+   {
+    "fingerprint": "7b0b44ecb68f514a8f44b050d5272af60cdb2e0ea27e8eed8020f13b9ba9833d",
+    "footprint_cells": [
+     10,
+     11,
+     12,
+     25,
+     26,
+     27
+    ],
+    "id": 3,
+    "members": [
+     "3:solid:10:s74_ancient_hero_ancient_roots"
+    ],
+    "roles": [
+     "主景"
+    ],
+    "world_rect": [
+     610.454,
+     63.103,
+     128.666,
+     100.0
+    ]
+   }
+  ],
+  "home": {
+   "avoid_cells": [
+    37
+   ],
+   "body_reference": [
+    83.4464,
+    98.2436
+   ],
+   "cap_uncovered_samples": 0,
+   "covered_legal_foot_cells": [],
+   "exposed_south_spur_px": null,
+   "facing": "north",
+   "fit_kind": "M32 original whole-body uniform fit; offline full-resolution alpha (confirm in native Godot)",
+   "natural_door": true,
+   "other_road_footprints": 0,
+   "path": "res://tests/m32_home_art/ancient/default/north.png",
+   "sill_world": [
+    [
+     436.938,
+     130.0
+    ],
+    [
+     467.062,
+     130.0
+    ]
+   ],
+   "skin_fits": {
+    "s74_landmark_home_ancient_bronze_cross_ridge": {
+     "avoid_cells": [
+      37
+     ],
+     "body_reference": [
+      83.028,
+      99.1927
+     ],
+     "cap_uncovered_samples": 0,
+     "covered_legal_foot_cells": [],
+     "exposed_south_spur_px": null,
+     "facing": "north",
+     "natural_door": true,
+     "other_road_footprints": 0,
+     "path": "res://tests/m32_home_art/ancient/bronze_cross_ridge/north.png",
+     "sill_world": [
+      [
+       436.935,
+       130.0
+      ],
+      [
+       467.065,
+       130.0
+      ]
+     ],
+     "skin_id": "s74_landmark_home_ancient_bronze_cross_ridge",
+     "source_crop": [
+      2,
+      2,
+      342,
+      414
+     ],
+     "source_size": [
+      346,
+      418
+     ],
+     "terminal_cell": 22,
+     "treasure_envelope_conflicts": [
+      21,
+      23,
+      36,
+      38
+     ],
+     "world_rect": [
+      410.758,
+      97.825,
+      82.483,
+      99.848
+     ]
+    },
+    "s74_landmark_home_ancient_default": {
+     "avoid_cells": [
+      37
+     ],
+     "body_reference": [
+      83.4464,
+      98.2436
+     ],
+     "cap_uncovered_samples": 0,
+     "covered_legal_foot_cells": [],
+     "exposed_south_spur_px": null,
+     "facing": "north",
+     "natural_door": true,
+     "other_road_footprints": 0,
+     "path": "res://tests/m32_home_art/ancient/default/north.png",
+     "sill_world": [
+      [
+       436.938,
+       130.0
+      ],
+      [
+       467.062,
+       130.0
+      ]
+     ],
+     "skin_id": "s74_landmark_home_ancient_default",
+     "source_crop": [
+      2,
+      2,
+      344,
+      414
+     ],
+     "source_size": [
+      348,
+      418
+     ],
+     "terminal_cell": 22,
+     "treasure_envelope_conflicts": [
+      21,
+      23,
+      36,
+      38
+     ],
+     "world_rect": [
+      410.733,
+      97.021,
+      82.534,
+      99.329
+     ]
+    },
+    "s74_landmark_home_ancient_jade_double_stelae": {
+     "avoid_cells": [
+      37
+     ],
+     "body_reference": [
+      88.0574,
+      94.5975
+     ],
+     "cap_uncovered_samples": 0,
+     "covered_legal_foot_cells": [],
+     "exposed_south_spur_px": null,
+     "facing": "north",
+     "natural_door": true,
+     "other_road_footprints": 0,
+     "path": "res://tests/m32_home_art/ancient/jade_double_stelae/north.png",
+     "sill_world": [
+      [
+       436.544,
+       130.0
+      ],
+      [
+       467.456,
+       130.0
+      ]
+     ],
+     "skin_id": "s74_landmark_home_ancient_jade_double_stelae",
+     "source_crop": [
+      2,
+      2,
+      358,
+      414
+     ],
+     "source_size": [
+      362,
+      418
+     ],
+     "terminal_cell": 22,
+     "treasure_envelope_conflicts": [
+      21,
+      23,
+      36,
+      38
+     ],
+     "world_rect": [
+      409.564,
+      96.617,
+      84.872,
+      98.148
+     ]
+    },
+    "s74_landmark_home_ancient_silver_root_clamp": {
+     "avoid_cells": [
+      37
+     ],
+     "body_reference": [
+      81.9675,
+      97.3514
+     ],
+     "cap_uncovered_samples": 0,
+     "covered_legal_foot_cells": [],
+     "exposed_south_spur_px": null,
+     "facing": "north",
+     "natural_door": true,
+     "other_road_footprints": 0,
+     "path": "res://tests/m32_home_art/ancient/silver_root_clamp/north.png",
+     "sill_world": [
+      [
+       436.974,
+       130.0
+      ],
+      [
+       467.026,
+       130.0
+      ]
+     ],
+     "skin_id": "s74_landmark_home_ancient_silver_root_clamp",
+     "source_crop": [
+      2,
+      2,
+      352,
+      414
+     ],
+     "source_size": [
+      356,
+      418
+     ],
+     "terminal_cell": 22,
+     "treasure_envelope_conflicts": [
+      21,
+      23,
+      36,
+      38
+     ],
+     "world_rect": [
+      410.816,
+      99.895,
+      82.369,
+      96.877
+     ]
+    },
+    "s74_landmark_home_ancient_stone_archive_shelves": {
+     "avoid_cells": [
+      37
+     ],
+     "body_reference": [
+      83.036,
+      98.0454
+     ],
+     "cap_uncovered_samples": 0,
+     "covered_legal_foot_cells": [],
+     "exposed_south_spur_px": null,
+     "facing": "north",
+     "natural_door": true,
+     "other_road_footprints": 0,
+     "path": "res://tests/m32_home_art/ancient/stone_archive_shelves/north.png",
+     "sill_world": [
+      [
+       436.975,
+       130.0
+      ],
+      [
+       467.025,
+       130.0
+      ]
+     ],
+     "skin_id": "s74_landmark_home_ancient_stone_archive_shelves",
+     "source_crop": [
+      2,
+      2,
+      346,
+      414
+     ],
+     "source_size": [
+      350,
+      418
+     ],
+     "terminal_cell": 22,
+     "treasure_envelope_conflicts": [
+      21,
+      23,
+      36,
+      38
+     ],
+     "world_rect": [
+      410.757,
+      97.475,
+      82.487,
+      98.698
+     ]
+    }
+   },
+   "skin_id": "s74_landmark_home_ancient_default",
+   "skins_checked": 5,
+   "source_crop": [
+    2,
+    2,
+    344,
+    414
+   ],
+   "source_size": [
+    348,
+    418
+   ],
+   "terminal_cell": 22,
+   "treasure_envelope_conflicts": [
+    21,
+    23,
+    36,
+    38
+   ],
+   "world_rect": [
+    410.733,
+    97.021,
+    82.534,
+    99.329
+   ]
+  },
+  "home_protected_cells": [
+   37
+  ],
+  "independent_scene_seed": 88141107,
+  "keep": [
+   47,
+   40,
+   18,
+   72
+  ],
+  "low": [
+   [
+    "s74_ancient_sprite_003",
+    29,
+    840,
+    140,
+    1,
+    "ground_low"
+   ],
+   [
+    "s74_ancient_hero_tiny_ground_cover",
+    81,
+    401,
+    377.334,
+    2,
+    "可部署底饰"
+   ]
+  ],
+  "objects": [
+   {
+    "alpha_rect": [
+     766.08,
+     66.48,
+     51.84,
+     47.04
+    ],
+    "asset": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_ivy_urns.png",
+    "asset_id": "s74_ancient_ivy_urns",
+    "footprint_cells": [
+     13
+    ],
+    "group": 1,
+    "id": "1:solid:13:s74_ancient_ivy_urns",
+    "kind": "solid",
+    "role": "primary",
+    "rotation": 0,
+    "scale": [
+     1,
+     1
+    ],
+    "source_alpha_bbox": [
+     1,
+     1,
+     109,
+     99
+    ],
+    "world_rect": [
+     765.6,
+     66.0,
+     52.8,
+     48
+    ]
+   },
+   {
+    "alpha_rect": [
+     819.333,
+     69.333,
+     41.333,
+     41.333
+    ],
+    "asset": "res://assets/garden_guard_s7_4/ancient/props/hero_moss_marker.png",
+    "asset_id": "s74_ancient_hero_moss_marker",
+    "footprint_cells": [
+     14
+    ],
+    "group": 1,
+    "id": "1:solid:14:s74_ancient_hero_moss_marker",
+    "kind": "solid",
+    "role": "secondary",
+    "rotation": 0,
+    "scale": [
+     1,
+     1
+    ],
+    "source_alpha_bbox": [
+     2,
+     2,
+     64,
+     64
+    ],
+    "world_rect": [
+     818.0,
+     68.0,
+     44,
+     44
+    ]
+   },
+   {
+    "alpha_rect": [
+     769.909,
+     123.432,
+     44.182,
+     33.137
+    ],
+    "asset": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_fern_caps.png",
+    "asset_id": "s74_ancient_fern_caps",
+    "footprint_cells": [
+     28
+    ],
+    "group": 1,
+    "id": "1:solid:28:s74_ancient_fern_caps",
+    "kind": "solid",
+    "role": "accent",
+    "rotation": 0,
+    "scale": [
+     1,
+     1
+    ],
+    "source_alpha_bbox": [
+     1,
+     1,
+     109,
+     82
+    ],
+    "world_rect": [
+     769.5,
+     123.023,
+     45,
+     33.955
+    ]
+   },
+   {
+    "alpha_rect": [
+     445.964,
+     351.501,
+     127.203,
+     96.698
+    ],
+    "asset": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_ritual_basin.png",
+    "asset_id": "s74_ancient_ritual_basin",
+    "footprint_cells": [
+     82,
+     83,
+     84,
+     97,
+     98,
+     99
+    ],
+    "group": 2,
+    "id": "2:solid:82:s74_ancient_ritual_basin",
+    "kind": "solid",
+    "role": "主景",
+    "rotation": 0,
+    "scale": [
+     1,
+     1
+    ],
+    "source_alpha_bbox": [
+     1,
+     2,
+     222,
+     170
+    ],
+    "world_rect": [
+     445.388,
+     350.35,
+     128.93,
+     99
+    ]
+   },
+   {
+    "alpha_rect": [
+     393.286,
+     257.852,
+     79.481,
+     78.975
+    ],
+    "asset": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_moss_lamp.png",
+    "asset_id": "s74_ancient_moss_lamp",
+    "footprint_cells": [
+     51,
+     52,
+     66,
+     67
+    ],
+    "group": 2,
+    "id": "2:solid:51:s74_ancient_moss_lamp",
+    "kind": "solid",
+    "role": "后景",
+    "rotation": 0,
+    "scale": [
+     1,
+     1
+    ],
+    "source_alpha_bbox": [
+     1,
+     2,
+     158,
+     158
+    ],
+    "world_rect": [
+     392.78,
+     256.84,
+     81,
+     81
+    ]
+   },
+   {
+    "alpha_rect": [
+     481.66,
+     286.41,
+     51.84,
+     47.04
+    ],
+    "asset": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_ivy_urns.png",
+    "asset_id": "s74_ancient_ivy_urns",
+    "footprint_cells": [
+     68
+    ],
+    "group": 2,
+    "id": "2:solid:68:s74_ancient_ivy_urns",
+    "kind": "solid",
+    "role": "前景",
+    "rotation": 0,
+    "scale": [
+     1,
+     1
+    ],
+    "source_alpha_bbox": [
+     1,
+     1,
+     109,
+     99
+    ],
+    "world_rect": [
+     481.18,
+     285.93,
+     52.8,
+     48
+    ]
+   },
+   {
+    "alpha_rect": [
+     598.726,
+     369.852,
+     79.481,
+     78.975
+    ],
+    "asset": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_moss_lamp.png",
+    "asset_id": "s74_ancient_moss_lamp",
+    "footprint_cells": [
+     85,
+     86,
+     100,
+     101
+    ],
+    "group": 2,
+    "id": "2:solid:85:s74_ancient_moss_lamp",
+    "kind": "solid",
+    "role": "连景",
+    "rotation": 0,
+    "scale": [
+     1,
+     1
+    ],
+    "source_alpha_bbox": [
+     1,
+     2,
+     158,
+     158
+    ],
+    "world_rect": [
+     598.22,
+     368.84,
+     81,
+     81
+    ]
+   },
+   {
+    "alpha_rect": [
+     610.454,
+     63.103,
+     128.666,
+     100.0
+    ],
+    "asset": "res://assets/garden_guard_s7_4/ancient/props/hero_ancient_roots.png",
+    "asset_id": "s74_ancient_hero_ancient_roots",
+    "footprint_cells": [
+     10,
+     11,
+     12,
+     25,
+     26,
+     27
+    ],
+    "group": 3,
+    "id": "3:solid:10:s74_ancient_hero_ancient_roots",
+    "kind": "solid",
+    "role": "主景",
+    "rotation": 0,
+    "scale": [
+     1,
+     1
+    ],
+    "source_alpha_bbox": [
+     2,
+     2,
+     195,
+     152
+    ],
+    "world_rect": [
+     609.12,
+     61.769,
+     131.333,
+     102.667
+    ]
+   },
+   {
+    "alpha_rect": [
+     820.667,
+     125.667,
+     38.666,
+     28.666
+    ],
+    "asset": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_003.png",
+    "asset_id": "s74_ancient_sprite_003",
+    "footprint_cells": [],
+    "group": 1,
+    "id": "1:ground:29:s74_ancient_sprite_003",
+    "kind": "ground",
+    "role": "ground_low",
+    "rotation": 0,
+    "scale": [
+     1,
+     1
+    ],
+    "source_alpha_bbox": [
+     2,
+     2,
+     60,
+     45
+    ],
+    "visual_cells": [
+     29
+    ],
+    "world_rect": [
+     819.333,
+     124.334,
+     41.333,
+     31.333
+    ]
+   },
+   {
+    "alpha_rect": [
+     381.333,
+     362.001,
+     39.333,
+     30.666
+    ],
+    "asset": "res://assets/garden_guard_s7_4/ancient/props/hero_tiny_ground_cover.png",
+    "asset_id": "s74_ancient_hero_tiny_ground_cover",
+    "footprint_cells": [],
+    "group": 2,
+    "id": "2:ground:81:s74_ancient_hero_tiny_ground_cover",
+    "kind": "ground",
+    "role": "可部署底饰",
+    "rotation": 0,
+    "scale": [
+     1,
+     1
+    ],
+    "source_alpha_bbox": [
+     2,
+     2,
+     61,
+     48
+    ],
+    "visual_cells": [
+     81
+    ],
+    "world_rect": [
+     380.0,
+     360.668,
+     42,
+     33.333
+    ]
+   }
+  ],
+  "production_clusters": {
+   "bounded_anchor_checks": 916,
+   "catalog_groups": 8,
+   "free_low_cells": [
+    29
+   ],
+   "initial_eligible_cells": 61,
+   "input_schema": "m45-gemini.production-scene-clusters-input/2.0",
+   "input_sha256": "55efbaf35b7eddfd4b06123ec83cb1eda5a7efbeb7e6042e8eb1502530d356d2",
+   "native_environment": "existing M32-B2 regional renderer; hook cells are optional locations, not new particle emitters",
+   "placements": [
+    {
+     "anchor_cell": 13,
+     "clearance_cells": [
+      13,
+      14,
+      28,
+      29
+     ],
+     "cluster_id": "AN-08",
+     "exclusive_group": null,
+     "ground_visual_cells": [
+      29
+     ],
+     "group": 1,
+     "hooks": [],
+     "members": [
+      {
+       "asset_id": "s74_ancient_ivy_urns",
+       "kind": "solid",
+       "origin_cell": 13,
+       "solid_cells": [
+        13
+       ]
+      },
+      {
+       "asset_id": "s74_ancient_hero_moss_marker",
+       "kind": "solid",
+       "origin_cell": 14,
+       "solid_cells": [
+        14
+       ]
+      },
+      {
+       "asset_id": "s74_ancient_fern_caps",
+       "kind": "solid",
+       "origin_cell": 28,
+       "solid_cells": [
+        28
+       ]
+      },
+      {
+       "asset_id": "s74_ancient_sprite_003",
+       "kind": "ground",
+       "origin_cell": 29,
+       "solid_cells": []
+      }
+     ],
+     "name": "旧陶苔碑遗迹空地",
+     "rotation": 0,
+     "scale": 1,
+     "solid_cells": [
+      13,
+      14,
+      28
+     ],
+     "substitutions": [],
+     "whole_members": 4
+    }
+   ],
+   "region": "ancient",
+   "schema": "m45.production-clusters/1",
+   "visual_clearance_only": {
+    "cells": [],
+    "marker_ink_xywh": []
+   }
+  },
+  "props": [
+   [
+    "s74_ancient_ivy_urns",
+    13,
+    792,
+    90,
+    1,
+    "primary"
+   ],
+   [
+    "s74_ancient_hero_moss_marker",
+    14,
+    840,
+    90,
+    1,
+    "secondary"
+   ],
+   [
+    "s74_ancient_fern_caps",
+    28,
+    792,
+    140,
+    1,
+    "accent"
+   ],
+   [
+    "s74_ancient_ritual_basin",
+    82,
+    509.853,
+    399.85,
+    2,
+    "主景"
+   ],
+   [
+    "s74_ancient_moss_lamp",
+    51,
+    433.28,
+    297.34,
+    2,
+    "后景"
+   ],
+   [
+    "s74_ancient_ivy_urns",
+    68,
+    507.58,
+    309.93,
+    2,
+    "前景"
+   ],
+   [
+    "s74_ancient_moss_lamp",
+    85,
+    638.72,
+    409.34,
+    2,
+    "连景"
+   ],
+   [
+    "s74_ancient_hero_ancient_roots",
+    10,
+    674.787,
+    113.103,
+    3,
+    "主景"
+   ]
+  ],
+  "recipe_sha256": "a0d59df91b2913d78d6c1c62e4cc2910311824eff0279e2bfedb51fdd23e0744",
+  "region": "ancient",
+  "region_no": 6,
+  "resources": {
+   "s5_scene_bush_dark": {
+    "alias": "s5_scene_bush_dark",
+    "b2_role": "decor",
+    "display_size": [
+     32,
+     32
+    ],
+    "footprint": [
+     0,
+     0
+    ],
+    "path": "res://assets/garden_guard_s5_scene/bush_dark.png",
+    "sha256": "f068f2256440487674115f23992e7b889fc71d6ea4ad9dc6f0b720d69635037c",
+    "source_size": [
+     160,
+     160
+    ],
+    "tight_alpha_bbox": [
+     10,
+     36,
+     151,
+     150
+    ]
+   },
+   "s5_scene_fern": {
+    "alias": "s5_scene_fern",
+    "b2_role": "decor",
+    "display_size": [
+     19,
+     19
+    ],
+    "footprint": [
+     0,
+     0
+    ],
+    "path": "res://assets/garden_guard_s5_scene/fern.png",
+    "sha256": "25c92039b7a5dbfa8945b9a0164617c3ac9bfd7bb6c7551e6ad1842e324d5e69",
+    "source_size": [
+     160,
+     160
+    ],
+    "tight_alpha_bbox": [
+     9,
+     20,
+     150,
+     150
+    ]
+   },
+   "s5_scene_prop_branch": {
+    "alias": "s5_scene_prop_branch",
+    "b2_role": "decor",
+    "display_size": [
+     35,
+     35
+    ],
+    "footprint": [
+     0,
+     0
+    ],
+    "path": "res://assets/garden_guard_s5_scene/prop_branch.png",
+    "sha256": "9f4d71f732f389e6ec0aa3a3d32d46a335e5147fa40ac83d94612b00903c2add",
+    "source_size": [
+     144,
+     144
+    ],
+    "tight_alpha_bbox": [
+     8,
+     28,
+     135,
+     136
+    ]
+   },
+   "s5_scene_prop_stones": {
+    "alias": "s5_scene_prop_stones",
+    "b2_role": "decor",
+    "display_size": [
+     20,
+     20
+    ],
+    "footprint": [
+     0,
+     0
+    ],
+    "path": "res://assets/garden_guard_s5_scene/prop_stones.png",
+    "sha256": "06816ab2c2aca56dbb27cb0b3b09b28632a8dd8ce8be80e5c2ad3808c18dad49",
+    "source_size": [
+     128,
+     128
+    ],
+    "tight_alpha_bbox": [
+     7,
+     37,
+     121,
+     121
+    ]
+   },
+   "s74_ancient_fern_caps": {
+    "alias": "s74_ancient_fern_caps",
+    "b2_role": "small",
+    "display_size": [
+     45,
+     33.955
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "path": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_fern_caps.png",
+    "sha256": "4c019f5978a0fcfb6a248afd21b571aaa9ca2f7c046bf944a1aa01fe6d10b567",
+    "source_size": [
+     110,
+     83
+    ],
+    "tight_alpha_bbox": [
+     1,
+     1,
+     109,
+     82
+    ]
+   },
+   "s74_ancient_hero_ancient_roots": {
+    "alias": "s74_ancient_hero_ancient_roots",
+    "b2_role": "main",
+    "display_size": [
+     131.333,
+     102.667
+    ],
+    "footprint": [
+     3,
+     2
+    ],
+    "path": "res://assets/garden_guard_s7_4/ancient/props/hero_ancient_roots.png",
+    "sha256": "6076378e0b816823d6fa0fb31e04fb1730ea98dbb70cf94d5ca596af614866ec",
+    "source_size": [
+     197,
+     154
+    ],
+    "tight_alpha_bbox": [
+     2,
+     2,
+     195,
+     152
+    ]
+   },
+   "s74_ancient_hero_moss_marker": {
+    "alias": "s74_ancient_hero_moss_marker",
+    "b2_role": "small",
+    "display_size": [
+     44,
+     44
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "path": "res://assets/garden_guard_s7_4/ancient/props/hero_moss_marker.png",
+    "sha256": "c63b19d2dcb6d7a6e910233ab46b9b388011fa8d80eb5895e6db41bf0d8bff69",
+    "source_size": [
+     66,
+     66
+    ],
+    "tight_alpha_bbox": [
+     2,
+     2,
+     64,
+     64
+    ]
+   },
+   "s74_ancient_hero_tiny_ground_cover": {
+    "alias": "s74_ancient_hero_tiny_ground_cover",
+    "b2_role": "low",
+    "display_size": [
+     42,
+     33.333
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "path": "res://assets/garden_guard_s7_4/ancient/props/hero_tiny_ground_cover.png",
+    "sha256": "d249cdf0df772d57967d419ca53438e9569fde9da96f5975bcbb08d44fdfe9db",
+    "source_size": [
+     63,
+     50
+    ],
+    "tight_alpha_bbox": [
+     2,
+     2,
+     61,
+     48
+    ]
+   },
+   "s74_ancient_ivy_urns": {
+    "alias": "s74_ancient_ivy_urns",
+    "b2_role": "small",
+    "display_size": [
+     52.8,
+     48
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "path": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_ivy_urns.png",
+    "sha256": "3164cf66fd847661aefeb99409b6788a5c5df8a809c0a46755da02c67a29321c",
+    "source_size": [
+     110,
+     100
+    ],
+    "tight_alpha_bbox": [
+     1,
+     1,
+     109,
+     99
+    ]
+   },
+   "s74_ancient_moss_lamp": {
+    "alias": "s74_ancient_moss_lamp",
+    "b2_role": "tree",
+    "display_size": [
+     81,
+     81
+    ],
+    "footprint": [
+     2,
+     2
+    ],
+    "path": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_moss_lamp.png",
+    "sha256": "67124eeb869d9723cc949c0a9f53493fb515f59dd6209ccbd1b7e122343cd409",
+    "source_size": [
+     160,
+     160
+    ],
+    "tight_alpha_bbox": [
+     1,
+     2,
+     158,
+     158
+    ]
+   },
+   "s74_ancient_ritual_basin": {
+    "alias": "s74_ancient_ritual_basin",
+    "b2_role": "main",
+    "display_size": [
+     128.93,
+     99
+    ],
+    "footprint": [
+     3,
+     2
+    ],
+    "path": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_ritual_basin.png",
+    "sha256": "d496e089ef1e45a6b3d77caa55242e423b33225d8743341fe21d6bedac9e7c6c",
+    "source_size": [
+     224,
+     172
+    ],
+    "tight_alpha_bbox": [
+     1,
+     2,
+     222,
+     170
+    ]
+   },
+   "s74_ancient_sprite_001": {
+    "alias": "s74_ancient_sprite_001",
+    "b2_role": "decor",
+    "display_size": [
+     78,
+     74.667
+    ],
+    "footprint": [
+     0,
+     0
+    ],
+    "path": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_001.png",
+    "sha256": "cf7fdca0a52481da8a4d123869f864eadd4c31e3d1d9712ae141a96806ed3a4e",
+    "source_size": [
+     117,
+     112
+    ],
+    "tight_alpha_bbox": [
+     2,
+     2,
+     115,
+     110
+    ]
+   },
+   "s74_ancient_sprite_002": {
+    "alias": "s74_ancient_sprite_002",
+    "b2_role": "decor",
+    "display_size": [
+     76,
+     56
+    ],
+    "footprint": [
+     0,
+     0
+    ],
+    "path": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_002.png",
+    "sha256": "0f4ca58806f4e88fa1afe6184fbd35b7a4550c777def38b9e674d9e68f3ce56d",
+    "source_size": [
+     114,
+     84
+    ],
+    "tight_alpha_bbox": [
+     2,
+     2,
+     112,
+     82
+    ]
+   },
+   "s74_ancient_sprite_003": {
+    "alias": "s74_ancient_sprite_003",
+    "b2_role": "low",
+    "display_size": [
+     41.333,
+     31.333
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "path": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_003.png",
+    "sha256": "d91d5d36a88d5793e3709b82310054118411d857418ec5a46e5cc7b3983cd562",
+    "source_size": [
+     62,
+     47
+    ],
+    "tight_alpha_bbox": [
+     2,
+     2,
+     60,
+     45
+    ]
+   },
+   "s74_ancient_sprite_007": {
+    "alias": "s74_ancient_sprite_007",
+    "b2_role": "decor",
+    "display_size": [
+     63.333,
+     64.667
+    ],
+    "footprint": [
+     0,
+     0
+    ],
+    "path": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_007.png",
+    "sha256": "7c95d40c35863006132447fffc163cd65b0db1952eaf75c001759f8f572d41ea",
+    "source_size": [
+     95,
+     97
+    ],
+    "tight_alpha_bbox": [
+     2,
+     2,
+     93,
+     95
+    ]
+   }
+  },
+  "route_geometry": "92628e06554ec7ea20451fcb13babba3bf5827fde48674e7afb243593dada250",
+  "schema": "m45.b2-scene/1",
+  "solid": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   25,
+   26,
+   27,
+   28,
+   51,
+   52,
+   66,
+   67,
+   68,
+   82,
+   83,
+   84,
+   85,
+   86,
+   97,
+   98,
+   99,
+   100,
+   101
+  ],
+  "technical_reserved": [
+   37
+  ],
+  "top": [
+   36,
+   18,
+   72,
+   47,
+   40
+  ]
+ },
+ "schema": "garden-q/1.0",
+ "seeds": {
+  "atmosphere": 1380521625,
+  "route": 3370672679,
+  "scene": 88141107,
+  "scene_slot": 1,
+  "seal": 169350779,
+  "treasure": 3935854313
+ },
+ "versions": {
+  "build": "3a4cdd2316a82cadae92d37a40a8b3f7a48c68b4005a0bc49c1d9a8918202ff9",
+  "component_hashes": {
+   "design/garden-guard/M3A-随机道路生成室.html": "665cccfbefe5e333f909d2baf6b7f5326954dca8eeb93327fad9c3cd61e34d28",
+   "design/garden-guard/M3B2-六区景群对照.html": "4c64ca93d4f35eb6d7533ccae75fdc0f4e78a2b91b89982ff633c47f60f8b35d",
+   "design/garden-guard/m45-gemini/production_roads_input.json": "994a3f90364a7d25d33b1246d8f69b89b495d40f33d88ecd383876652c85cbeb",
+   "design/garden-guard/m45-gemini/production_scene_clusters_input.json": "55efbaf35b7eddfd4b06123ec83cb1eda5a7efbeb7e6042e8eb1502530d356d2",
+   "game/tests/m45_batch3_briefs.json": "b9412c90632169df96ee2c5375815a12677b5c91497098b41c18c6483b3e6989",
+   "game/tests/m45_effective_rules.json": "7f88a05ba6683eb4a3ad9e0fdf483a1cf485217a9b02f2776c3f314936849d59",
+   "game/tests/m45_reference/Q08.json": "f99671d2edb96f1619a2b7950571c338305aa1d69c0e49da9a8c57f323a90636",
+   "tools/bake_m32_b2.cjs": "353605cda40d35dbec361aeac984664e164d937e1727ec44fbb2107802e0ed60",
+   "tools/bake_m45_scene_catalog.py": "9dbb5d1ffd7422de3161e207da8fbb77048e97796c22055a510d3fc0a4051b57",
+   "tools/m45_b2_scene_worker.cjs": "329d69088f7b2ba0e41a0ffcfec6417fb82ffc8b29471832b7d9689684873225",
+   "tools/m45_batch3_produce.py": "884f8ea58684925aa64069af8413aa0071ae0070dcf1f1aeb118ff8d1018cca9",
+   "tools/m45_capacity.py": "5cb16dca1b67bc3ba5849a8664ec4291a8b0764bad3c6ab2f7fd4246f0d11495",
+   "tools/m45_contract.py": "a879ba0edb7630ee4f0d66ccbd01a894c0c62fb8251582dcb36b3aea5b93c1c4",
+   "tools/m45_effective.py": "d51d1a35c63e34308fa53c2f3c8cb6a14a79f1ff60ff58d3292d4e6bbbcea8e0",
+   "tools/m45_generate.py": "d8738c80ff420ba33ea575d5b1dc9c41d4cc7b20db50becf71bb176388dab8ac",
+   "tools/m45_m3a_routes.cjs": "314f2afa1a168b06ca5686427f1c002c8e750157079e5b38d450da8996c727b9",
+   "tools/m45_production_roads.py": "d4f542ced42a05a34265d2f201c817f2dd06eff88786d6e889877b738b3b4bb5",
+   "tools/m45_q08.py": "5eb29775c4305abf539668d2a3a827a58a73f3eed581b84fdd8b827bd9d7433e",
+   "tools/m45_road_similarity.py": "9904c2be6e53651cdda220fe5c8f2d4bf68a759388efd288793eec49b6093485",
+   "tools/m45_route_geometry.py": "ba6ce675156a67e9bd2b3e35cbcd9afc11ded34e0da4e6f89f88456b0333dbfb",
+   "tools/m45_routes.py": "5687036dbd8929aed3cc0bea4ebd22569dd90f0ffddc958477f119479e529d2c",
+   "tools/m45_scene.py": "87db14f4839c22e2ff4a8bb51049cfc0cf77836ab21eafccfa2098fade744614",
+   "tools/m45_scene_catalog.json": "0fa5e195e7b3d37c6f4344bd57aa3897e99542f2f4f7b598c91edcd40a84f60b",
+   "tools/m45_scene_home.py": "3038de4ff43806850f6151d64e0b08c5f54e2ccf757f96d6c2348da63890d694",
+   "tools/m45_scene_production.py": "0164c2bac3e2740ec1bb284b89e6031a14498dc8cd7fc529f0c8e07126bb5f56",
+   "tools/m45_special_roads.py": "9b92be2fe39f59614a5421fc82af03565e1d3a7cd74e519724e5100e4d7fd3eb",
+   "tools/m45_wave_capacity.py": "01d42a21ca1a3d7251010e1fac012b4083f7b777c83e23c6cacf8eab76f28848"
+  },
+  "contract": "garden-q/1.0"
+ },
+ "wave": {
+  "accepted": true,
+  "roster_scaled": false,
+  "sample": "P12",
+  "source": "G200",
+  "source_digest": "9aa686cd8dbbd9b8b0519c86ae95206677971dbd7e15b7738d98ea4c6108b6e3",
+  "waves": [
+   {
+    "capacity": {
+     "accepted": true,
+     "attempts": 1,
+     "fixed_warning_ticks": [],
+     "home_eta": [
+      [
+       541.46,
+       811.78,
+       859.78
+      ],
+      [
+       494.85,
+       750.44,
+       1061.69
+      ],
+      [
+       353.62,
+       547.78,
+       791.23
+      ]
+     ],
+     "lower_bound_proof": null,
+     "merge_cell": 7,
+     "merge_eta": [
+      780.67,
+      719.33,
+      516.67
+     ],
+     "merge_eta_range": [
+      [
+       519.92,
+       828.67
+      ],
+      [
+       473.31,
+       1018.62
+      ],
+      [
+       332.08,
+       748.15
+      ]
+     ],
+     "nearest_px": {
+      "min": 31.2,
+      "p10": 31.2
+     },
+     "overlap_witnesses": [],
+     "ports": [
+      {
+       "cell": 0,
+       "counts": 5,
+       "enemies": {
+        "armadillo": 1,
+        "shell_slime": 1,
+        "slime": 3
+       },
+       "start_tick": 9,
+       "tail_tick": 102
+      },
+      {
+       "cell": 113,
+       "counts": 5,
+       "enemies": {
+        "armadillo": 2,
+        "slime": 3
+       },
+       "start_tick": 3,
+       "tail_tick": 82
+      },
+      {
+       "cell": 114,
+       "counts": 5,
+       "enemies": {
+        "armadillo": 1,
+        "shell_slime": 2,
+        "slime": 2
+       },
+       "start_tick": 21,
+       "tail_tick": 114
+      }
+     ],
+     "same_tick_pairs": 0,
+     "scope": "20 Hz; all-pair nominal movement, first 84px; not a real battle",
+     "severe_pairs": 0,
+     "severe_ticks": 0,
+     "start_tick": 3,
+     "tail_tick": 114,
+     "tightest": [
+      {
+       "actors": [
+        "armadillo",
+        "armadillo"
+       ],
+       "cell": 113,
+       "faster_follower": false,
+       "from": 3,
+       "gap": 12,
+       "margin_ticks": 7,
+       "minimum_safe_this_order": 5,
+       "stride_px": [
+        2.6,
+        2.6
+       ],
+       "to": 15,
+       "visual_feet_width_px": [
+        33.0,
+        33.0
+       ]
+      },
+      {
+       "actors": [
+        "armadillo",
+        "slime"
+       ],
+       "cell": 0,
+       "faster_follower": false,
+       "from": 9,
+       "gap": 17,
+       "margin_ticks": 13,
+       "minimum_safe_this_order": 4,
+       "stride_px": [
+        2.6,
+        1.8
+       ],
+       "to": 26,
+       "visual_feet_width_px": [
+        33.0,
+        34.0
+       ]
+      },
+      {
+       "actors": [
+        "shell_slime",
+        "shell_slime"
+       ],
+       "cell": 114,
+       "faster_follower": false,
+       "from": 90,
+       "gap": 24,
+       "margin_ticks": 14,
+       "minimum_safe_this_order": 10,
+       "stride_px": [
+        1.3,
+        1.3
+       ],
+       "to": 114,
+       "visual_feet_width_px": [
+        36.0,
+        36.0
+       ]
+      }
+     ],
+     "witness": null
+    },
+    "effective_tail_tick": 114,
+    "source_order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "spawns": [
+     {
+      "at_tick": 3,
+      "enemy": "armadillo",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 9,
+      "enemy": "armadillo",
+      "lane": 2,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 15,
+      "enemy": "armadillo",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 21,
+      "enemy": "armadillo",
+      "lane": 1,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 26,
+      "enemy": "slime",
+      "lane": 2
+     },
+     {
+      "at_tick": 34,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 42,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 50,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 58,
+      "enemy": "slime",
+      "lane": 0,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 66,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 74,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 82,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 90,
+      "enemy": "shell_slime",
+      "lane": 1
+     },
+     {
+      "at_tick": 102,
+      "enemy": "shell_slime",
+      "lane": 2,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 114,
+      "enemy": "shell_slime",
+      "lane": 1,
+      "m3_floor_added": true
+     }
+    ],
+    "wave": 1
+   },
+   {
+    "capacity": {
+     "accepted": true,
+     "attempts": 1,
+     "fixed_warning_ticks": [],
+     "home_eta": [
+      [
+       538.46,
+       795.78,
+       1157.92
+      ],
+      [
+       598.85,
+       726.44,
+       828.44
+      ],
+      [
+       350.62,
+       567.78,
+       630.78
+      ]
+     ],
+     "lower_bound_proof": null,
+     "merge_cell": 7,
+     "merge_eta": [
+      764.67,
+      695.33,
+      536.67
+     ],
+     "merge_eta_range": [
+      [
+       516.92,
+       1114.85
+      ],
+      [
+       577.31,
+       797.33
+      ],
+      [
+       329.08,
+       599.67
+      ]
+     ],
+     "nearest_px": {
+      "min": 18.4,
+      "p10": 21.6
+     },
+     "overlap_witnesses": [],
+     "ports": [
+      {
+       "cell": 0,
+       "counts": 5,
+       "enemies": {
+        "armadillo": 1,
+        "slime": 4
+       },
+       "start_tick": 6,
+       "tail_tick": 133
+      },
+      {
+       "cell": 113,
+       "counts": 5,
+       "enemies": {
+        "armadillo": 2,
+        "shell_slime": 1,
+        "slime": 2
+       },
+       "start_tick": 0,
+       "tail_tick": 109
+      },
+      {
+       "cell": 114,
+       "counts": 5,
+       "enemies": {
+        "armadillo": 1,
+        "slime": 4
+       },
+       "start_tick": 30,
+       "tail_tick": 144
+      }
+     ],
+     "same_tick_pairs": 0,
+     "scope": "20 Hz; all-pair nominal movement, first 84px; not a real battle",
+     "severe_pairs": 0,
+     "severe_ticks": 0,
+     "start_tick": 0,
+     "tail_tick": 144,
+     "tightest": [
+      {
+       "actors": [
+        "shell_slime",
+        "slime"
+       ],
+       "cell": 113,
+       "faster_follower": true,
+       "from": 81,
+       "gap": 28,
+       "margin_ticks": 4,
+       "minimum_safe_this_order": 24,
+       "stride_px": [
+        1.3,
+        1.8
+       ],
+       "to": 109,
+       "visual_feet_width_px": [
+        36.0,
+        34.0
+       ]
+      },
+      {
+       "actors": [
+        "slime",
+        "slime"
+       ],
+       "cell": 114,
+       "faster_follower": false,
+       "from": 30,
+       "gap": 12,
+       "margin_ticks": 5,
+       "minimum_safe_this_order": 7,
+       "stride_px": [
+        1.8,
+        1.8
+       ],
+       "to": 42,
+       "visual_feet_width_px": [
+        34.0,
+        34.0
+       ]
+      },
+      {
+       "actors": [
+        "armadillo",
+        "slime"
+       ],
+       "cell": 113,
+       "faster_follower": false,
+       "from": 0,
+       "gap": 18,
+       "margin_ticks": 14,
+       "minimum_safe_this_order": 4,
+       "stride_px": [
+        2.6,
+        1.8
+       ],
+       "to": 18,
+       "visual_feet_width_px": [
+        33.0,
+        34.0
+       ]
+      }
+     ],
+     "witness": null
+    },
+    "effective_tail_tick": 144,
+    "source_order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "spawns": [
+     {
+      "at_tick": 0,
+      "enemy": "armadillo",
+      "lane": 0
+     },
+     {
+      "at_tick": 6,
+      "enemy": "armadillo",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 18,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 30,
+      "enemy": "slime",
+      "lane": 1
+     },
+     {
+      "at_tick": 41,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 42,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 62,
+      "enemy": "armadillo",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 70,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 75,
+      "enemy": "slime",
+      "lane": 1,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 81,
+      "enemy": "shell_slime",
+      "lane": 0,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 104,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 109,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 125,
+      "enemy": "armadillo",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 133,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 144,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     }
+    ],
+    "wave": 2
+   },
+   {
+    "capacity": {
+     "accepted": true,
+     "attempts": 1,
+     "fixed_warning_ticks": [
+      {
+       "actor": "shell_thrower",
+       "lane": 0,
+       "source_index": 6,
+       "tick": 39
+      }
+     ],
+     "home_eta": [
+      [
+       642.46,
+       794.78,
+       862.53
+      ],
+      [
+       518.85,
+       766.44,
+       999.69
+      ],
+      [
+       382.62,
+       503.78,
+       601.78
+      ]
+     ],
+     "lower_bound_proof": null,
+     "merge_cell": 7,
+     "merge_eta": [
+      763.67,
+      735.33,
+      472.67
+     ],
+     "merge_eta_range": [
+      [
+       620.92,
+       829.59
+      ],
+      [
+       497.31,
+       956.62
+      ],
+      [
+       361.08,
+       570.67
+      ]
+     ],
+     "nearest_px": {
+      "min": 11.2,
+      "p10": 14.9
+     },
+     "overlap_witnesses": [],
+     "ports": [
+      {
+       "cell": 0,
+       "counts": 4,
+       "enemies": {
+        "armadillo": 1,
+        "slime": 3
+       },
+       "start_tick": 6,
+       "tail_tick": 104
+      },
+      {
+       "cell": 113,
+       "counts": 6,
+       "enemies": {
+        "armadillo": 1,
+        "brass_beetle": 1,
+        "shell_thrower": 1,
+        "slime": 3
+       },
+       "start_tick": 17,
+       "tail_tick": 104
+      },
+      {
+       "cell": 114,
+       "counts": 5,
+       "enemies": {
+        "armadillo": 1,
+        "shell_slime": 2,
+        "slime": 2
+       },
+       "start_tick": 0,
+       "tail_tick": 82
+      }
+     ],
+     "same_tick_pairs": 0,
+     "scope": "20 Hz; all-pair nominal movement, first 84px; not a real battle",
+     "severe_pairs": 0,
+     "severe_ticks": 0,
+     "start_tick": 0,
+     "tail_tick": 104,
+     "tightest": [
+      {
+       "actors": [
+        "shell_slime",
+        "slime"
+       ],
+       "cell": 114,
+       "faster_follower": true,
+       "from": 0,
+       "gap": 24,
+       "margin_ticks": 0,
+       "minimum_safe_this_order": 24,
+       "stride_px": [
+        1.3,
+        1.8
+       ],
+       "to": 24,
+       "visual_feet_width_px": [
+        36.0,
+        34.0
+       ]
+      },
+      {
+       "actors": [
+        "shell_thrower",
+        "slime"
+       ],
+       "cell": 113,
+       "faster_follower": true,
+       "from": 39,
+       "gap": 11,
+       "margin_ticks": 1,
+       "minimum_safe_this_order": 10,
+       "stride_px": [
+        1.7000000000000002,
+        1.8
+       ],
+       "to": 50,
+       "visual_feet_width_px": [
+        40.0,
+        34.0
+       ]
+      },
+      {
+       "actors": [
+        "brass_beetle",
+        "shell_thrower"
+       ],
+       "cell": 113,
+       "faster_follower": false,
+       "from": 29,
+       "gap": 10,
+       "margin_ticks": 3,
+       "minimum_safe_this_order": 7,
+       "stride_px": [
+        1.85,
+        1.7000000000000002
+       ],
+       "to": 39,
+       "visual_feet_width_px": [
+        35.0,
+        40.0
+       ]
+      }
+     ],
+     "witness": null
+    },
+    "effective_tail_tick": 104,
+    "source_order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "spawns": [
+     {
+      "at_tick": 0,
+      "enemy": "shell_slime",
+      "lane": 1
+     },
+     {
+      "at_tick": 6,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 17,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 24,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 29,
+      "enemy": "brass_beetle",
+      "lane": 0
+     },
+     {
+      "at_tick": 38,
+      "enemy": "armadillo",
+      "lane": 2,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 39,
+      "enemy": "shell_thrower",
+      "lane": 0,
+      "throw_armor": 8,
+      "throw_damage": 12
+     },
+     {
+      "at_tick": 45,
+      "enemy": "armadillo",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 50,
+      "enemy": "slime",
+      "lane": 0,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 52,
+      "enemy": "shell_slime",
+      "lane": 1,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 53,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 74,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 82,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 104,
+      "enemy": "armadillo",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 104,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     }
+    ],
+    "wave": 3
+   },
+   {
+    "capacity": {
+     "accepted": true,
+     "attempts": 1,
+     "fixed_warning_ticks": [],
+     "home_eta": [
+      [
+       609.46,
+       799.78,
+       1191.92
+      ],
+      [
+       503.85,
+       804.44,
+       1034.69
+      ],
+      [
+       422.62,
+       503.78,
+       722.23
+      ]
+     ],
+     "lower_bound_proof": null,
+     "merge_cell": 7,
+     "merge_eta": [
+      768.67,
+      773.33,
+      472.67
+     ],
+     "merge_eta_range": [
+      [
+       587.92,
+       1148.85
+      ],
+      [
+       482.31,
+       991.62
+      ],
+      [
+       401.08,
+       679.15
+      ]
+     ],
+     "nearest_px": {
+      "min": 27.4,
+      "p10": 33.8
+     },
+     "overlap_witnesses": [],
+     "ports": [
+      {
+       "cell": 0,
+       "counts": 5,
+       "enemies": {
+        "armadillo": 2,
+        "shell_slime": 1,
+        "slime": 2
+       },
+       "start_tick": 6,
+       "tail_tick": 141
+      },
+      {
+       "cell": 113,
+       "counts": 5,
+       "enemies": {
+        "armadillo": 1,
+        "shell_slime": 1,
+        "slime": 3
+       },
+       "start_tick": 0,
+       "tail_tick": 115
+      },
+      {
+       "cell": 114,
+       "counts": 5,
+       "enemies": {
+        "armadillo": 1,
+        "shell_slime": 1,
+        "slime": 3
+       },
+       "start_tick": 30,
+       "tail_tick": 152
+      }
+     ],
+     "same_tick_pairs": 0,
+     "scope": "20 Hz; all-pair nominal movement, first 84px; not a real battle",
+     "severe_pairs": 0,
+     "severe_ticks": 0,
+     "start_tick": 0,
+     "tail_tick": 152,
+     "tightest": [
+      {
+       "actors": [
+        "shell_slime",
+        "slime"
+       ],
+       "cell": 114,
+       "faster_follower": true,
+       "from": 87,
+       "gap": 33,
+       "margin_ticks": 9,
+       "minimum_safe_this_order": 24,
+       "stride_px": [
+        1.3,
+        1.8
+       ],
+       "to": 120,
+       "visual_feet_width_px": [
+        36.0,
+        34.0
+       ]
+      },
+      {
+       "actors": [
+        "shell_slime",
+        "armadillo"
+       ],
+       "cell": 0,
+       "faster_follower": true,
+       "from": 33,
+       "gap": 45,
+       "margin_ticks": 10,
+       "minimum_safe_this_order": 35,
+       "stride_px": [
+        1.3,
+        2.6
+       ],
+       "to": 78,
+       "visual_feet_width_px": [
+        36.0,
+        33.0
+       ]
+      },
+      {
+       "actors": [
+        "armadillo",
+        "slime"
+       ],
+       "cell": 113,
+       "faster_follower": false,
+       "from": 71,
+       "gap": 15,
+       "margin_ticks": 11,
+       "minimum_safe_this_order": 4,
+       "stride_px": [
+        2.6,
+        1.8
+       ],
+       "to": 86,
+       "visual_feet_width_px": [
+        33.0,
+        34.0
+       ]
+      }
+     ],
+     "witness": null
+    },
+    "effective_tail_tick": 152,
+    "source_order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "spawns": [
+     {
+      "at_tick": 0,
+      "enemy": "slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 6,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 22,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 30,
+      "enemy": "armadillo",
+      "lane": 1,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 33,
+      "enemy": "shell_slime",
+      "lane": 2
+     },
+     {
+      "at_tick": 54,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 71,
+      "enemy": "armadillo",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 78,
+      "enemy": "armadillo",
+      "lane": 2,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 86,
+      "enemy": "slime",
+      "lane": 0,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 87,
+      "enemy": "shell_slime",
+      "lane": 1,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 104,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 115,
+      "enemy": "shell_slime",
+      "lane": 0,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 120,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 141,
+      "enemy": "armadillo",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 152,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     }
+    ],
+    "wave": 4
+   },
+   {
+    "capacity": {
+     "accepted": true,
+     "attempts": 1,
+     "fixed_warning_ticks": [
+      {
+       "actor": "chestnut_slinger",
+       "lane": 2,
+       "source_index": 6,
+       "tick": 40
+      }
+     ],
+     "home_eta": [
+      [
+       777.78,
+       842.78,
+       895.0
+      ],
+      [
+       529.85,
+       708.44,
+       807.44
+      ],
+      [
+       359.62,
+       497.07,
+       602.78
+      ]
+     ],
+     "lower_bound_proof": null,
+     "merge_cell": 7,
+     "merge_eta": [
+      811.67,
+      677.33,
+      469.76
+     ],
+     "merge_eta_range": [
+      [
+       746.67,
+       860.67
+      ],
+      [
+       508.31,
+       776.33
+      ],
+      [
+       338.08,
+       571.67
+      ]
+     ],
+     "nearest_px": {
+      "min": 12.7,
+      "p10": 16.2
+     },
+     "overlap_witnesses": [],
+     "ports": [
+      {
+       "cell": 0,
+       "counts": 6,
+       "enemies": {
+        "armadillo": 2,
+        "chestnut_slinger": 1,
+        "slime": 2,
+        "wind_hare": 1
+       },
+       "start_tick": 15,
+       "tail_tick": 105
+      },
+      {
+       "cell": 113,
+       "counts": 6,
+       "enemies": {
+        "slime": 5,
+        "sprout_slime": 1
+       },
+       "start_tick": 0,
+       "tail_tick": 114
+      },
+      {
+       "cell": 114,
+       "counts": 5,
+       "enemies": {
+        "armadillo": 1,
+        "slime": 4
+       },
+       "start_tick": 6,
+       "tail_tick": 123
+      }
+     ],
+     "same_tick_pairs": 0,
+     "scope": "20 Hz; all-pair nominal movement, first 84px; not a real battle",
+     "severe_pairs": 0,
+     "severe_ticks": 0,
+     "start_tick": 0,
+     "tail_tick": 123,
+     "tightest": [
+      {
+       "actors": [
+        "slime",
+        "chestnut_slinger"
+       ],
+       "cell": 0,
+       "faster_follower": false,
+       "from": 33,
+       "gap": 7,
+       "margin_ticks": 0,
+       "minimum_safe_this_order": 7,
+       "stride_px": [
+        1.8,
+        1.7000000000000002
+       ],
+       "to": 40,
+       "visual_feet_width_px": [
+        34.0,
+        38.0
+       ]
+      },
+      {
+       "actors": [
+        "slime",
+        "slime"
+       ],
+       "cell": 113,
+       "faster_follower": false,
+       "from": 65,
+       "gap": 9,
+       "margin_ticks": 2,
+       "minimum_safe_this_order": 7,
+       "stride_px": [
+        1.8,
+        1.8
+       ],
+       "to": 74,
+       "visual_feet_width_px": [
+        34.0,
+        34.0
+       ]
+      },
+      {
+       "actors": [
+        "chestnut_slinger",
+        "wind_hare"
+       ],
+       "cell": 0,
+       "faster_follower": true,
+       "from": 40,
+       "gap": 20,
+       "margin_ticks": 6,
+       "minimum_safe_this_order": 14,
+       "stride_px": [
+        1.7000000000000002,
+        2.0500000000000003
+       ],
+       "to": 60,
+       "visual_feet_width_px": [
+        38.0,
+        32.0
+       ]
+      }
+     ],
+     "witness": null
+    },
+    "effective_tail_tick": 123,
+    "source_order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "spawns": [
+     {
+      "at_tick": 0,
+      "enemy": "slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 6,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 15,
+      "enemy": "armadillo",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 20,
+      "enemy": "sprout_slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 24,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 33,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 40,
+      "enemy": "chestnut_slinger",
+      "lane": 2
+     },
+     {
+      "at_tick": 42,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 56,
+      "enemy": "armadillo",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 60,
+      "enemy": "wind_hare",
+      "lane": 2
+     },
+     {
+      "at_tick": 65,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 74,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 83,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 92,
+      "enemy": "armadillo",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 105,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 114,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 123,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     }
+    ],
+    "wave": 5
+   },
+   {
+    "capacity": {
+     "accepted": true,
+     "attempts": 1,
+     "fixed_warning_ticks": [
+      {
+       "actor": "shell_slime",
+       "lane": 0,
+       "source_index": 9,
+       "tick": 94
+      }
+     ],
+     "home_eta": [
+      [
+       791.78,
+       860.78,
+       1170.92
+      ],
+      [
+       635.85,
+       784.44,
+       947.69
+      ],
+      [
+       350.62,
+       428.62,
+       683.78
+      ]
+     ],
+     "lower_bound_proof": null,
+     "merge_cell": 7,
+     "merge_eta": [
+      829.67,
+      753.33,
+      407.08
+     ],
+     "merge_eta_range": [
+      [
+       760.67,
+       1127.85
+      ],
+      [
+       614.31,
+       905.0
+      ],
+      [
+       329.08,
+       652.67
+      ]
+     ],
+     "nearest_px": {
+      "min": 10.45,
+      "p10": 14.4
+     },
+     "overlap_witnesses": [],
+     "ports": [
+      {
+       "cell": 0,
+       "counts": 6,
+       "enemies": {
+        "armadillo": 3,
+        "slime": 3
+       },
+       "start_tick": 6,
+       "tail_tick": 186
+      },
+      {
+       "cell": 113,
+       "counts": 6,
+       "enemies": {
+        "shell_slime": 1,
+        "slime": 5
+       },
+       "start_tick": 14,
+       "tail_tick": 175
+      },
+      {
+       "cell": 114,
+       "counts": 6,
+       "enemies": {
+        "armadillo": 1,
+        "brass_beetle": 1,
+        "herb_snail": 1,
+        "shell_slime": 1,
+        "slime": 2
+       },
+       "start_tick": 0,
+       "tail_tick": 162
+      }
+     ],
+     "same_tick_pairs": 0,
+     "scope": "20 Hz; all-pair nominal movement, first 84px; not a real battle",
+     "severe_pairs": 0,
+     "severe_ticks": 0,
+     "start_tick": 0,
+     "tail_tick": 186,
+     "tightest": [
+      {
+       "actors": [
+        "brass_beetle",
+        "armadillo"
+       ],
+       "cell": 114,
+       "faster_follower": true,
+       "from": 145,
+       "gap": 17,
+       "margin_ticks": 0,
+       "minimum_safe_this_order": 17,
+       "stride_px": [
+        1.85,
+        2.6
+       ],
+       "to": 162,
+       "visual_feet_width_px": [
+        35.0,
+        33.0
+       ]
+      },
+      {
+       "actors": [
+        "slime",
+        "slime"
+       ],
+       "cell": 113,
+       "faster_follower": false,
+       "from": 14,
+       "gap": 8,
+       "margin_ticks": 1,
+       "minimum_safe_this_order": 7,
+       "stride_px": [
+        1.8,
+        1.8
+       ],
+       "to": 22,
+       "visual_feet_width_px": [
+        34.0,
+        34.0
+       ]
+      },
+      {
+       "actors": [
+        "slime",
+        "shell_slime"
+       ],
+       "cell": 113,
+       "faster_follower": false,
+       "from": 83,
+       "gap": 11,
+       "margin_ticks": 5,
+       "minimum_safe_this_order": 6,
+       "stride_px": [
+        1.8,
+        1.3
+       ],
+       "to": 94,
+       "visual_feet_width_px": [
+        34.0,
+        36.0
+       ]
+      }
+     ],
+     "witness": null
+    },
+    "effective_tail_tick": 186,
+    "source_order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "spawns": [
+     {
+      "at_tick": 0,
+      "enemy": "shell_slime",
+      "lane": 1
+     },
+     {
+      "at_tick": 6,
+      "enemy": "armadillo",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 14,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 22,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 30,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 33,
+      "enemy": "armadillo",
+      "lane": 2
+     },
+     {
+      "at_tick": 65,
+      "enemy": "herb_snail",
+      "lane": 1
+     },
+     {
+      "at_tick": 83,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 84,
+      "enemy": "armadillo",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 94,
+      "boss": true,
+      "enemy": "shell_slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 100,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 108,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 124,
+      "enemy": "slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 145,
+      "enemy": "brass_beetle",
+      "lane": 1
+     },
+     {
+      "at_tick": 162,
+      "enemy": "armadillo",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 170,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 175,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 186,
+      "enemy": "slime",
+      "lane": 2
+     }
+    ],
+    "wave": 6
+   },
+   {
+    "capacity": {
+     "accepted": true,
+     "attempts": 1,
+     "fixed_warning_ticks": [
+      {
+       "actor": "shell_thrower",
+       "lane": 0,
+       "source_index": 0,
+       "tick": 0
+      },
+      {
+       "actor": "shell_thrower",
+       "lane": 2,
+       "source_index": 6,
+       "tick": 43
+      },
+      {
+       "actor": "chestnut_slinger",
+       "lane": 1,
+       "source_index": 10,
+       "tick": 65
+      }
+     ],
+     "home_eta": [
+      [
+       609.46,
+       823.53,
+       896.0
+      ],
+      [
+       690.44,
+       739.44,
+       789.71
+      ],
+      [
+       374.62,
+       570.06,
+       601.78
+      ]
+     ],
+     "lower_bound_proof": null,
+     "merge_cell": 7,
+     "merge_eta": [
+      790.59,
+      708.33,
+      537.12
+     ],
+     "merge_eta_range": [
+      [
+       587.92,
+       861.0
+      ],
+      [
+       659.33,
+       756.76
+      ],
+      [
+       353.08,
+       570.67
+      ]
+     ],
+     "nearest_px": {
+      "min": 12.8,
+      "p10": 14.4
+     },
+     "overlap_witnesses": [],
+     "ports": [
+      {
+       "cell": 0,
+       "counts": 5,
+       "enemies": {
+        "armadillo": 1,
+        "shell_thrower": 1,
+        "slime": 3
+       },
+       "start_tick": 30,
+       "tail_tick": 104
+      },
+      {
+       "cell": 113,
+       "counts": 5,
+       "enemies": {
+        "armadillo": 1,
+        "shell_thrower": 1,
+        "slime": 2,
+        "sprout_slime": 1
+       },
+       "start_tick": 0,
+       "tail_tick": 71
+      },
+      {
+       "cell": 114,
+       "counts": 5,
+       "enemies": {
+        "chestnut_slinger": 1,
+        "slime": 4
+       },
+       "start_tick": 6,
+       "tail_tick": 88
+      }
+     ],
+     "same_tick_pairs": 0,
+     "scope": "20 Hz; all-pair nominal movement, first 84px; not a real battle",
+     "severe_pairs": 0,
+     "severe_ticks": 0,
+     "start_tick": 0,
+     "tail_tick": 104,
+     "tightest": [
+      {
+       "actors": [
+        "slime",
+        "sprout_slime"
+       ],
+       "cell": 113,
+       "faster_follower": false,
+       "from": 14,
+       "gap": 7,
+       "margin_ticks": 1,
+       "minimum_safe_this_order": 6,
+       "stride_px": [
+        1.8,
+        1.6
+       ],
+       "to": 21,
+       "visual_feet_width_px": [
+        34.0,
+        34.0
+       ]
+      },
+      {
+       "actors": [
+        "slime",
+        "slime"
+       ],
+       "cell": 0,
+       "faster_follower": false,
+       "from": 96,
+       "gap": 8,
+       "margin_ticks": 1,
+       "minimum_safe_this_order": 7,
+       "stride_px": [
+        1.8,
+        1.8
+       ],
+       "to": 104,
+       "visual_feet_width_px": [
+        34.0,
+        34.0
+       ]
+      },
+      {
+       "actors": [
+        "slime",
+        "chestnut_slinger"
+       ],
+       "cell": 114,
+       "faster_follower": false,
+       "from": 55,
+       "gap": 10,
+       "margin_ticks": 3,
+       "minimum_safe_this_order": 7,
+       "stride_px": [
+        1.8,
+        1.7000000000000002
+       ],
+       "to": 65,
+       "visual_feet_width_px": [
+        34.0,
+        38.0
+       ]
+      }
+     ],
+     "witness": null
+    },
+    "effective_tail_tick": 104,
+    "source_order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "spawns": [
+     {
+      "at_tick": 0,
+      "enemy": "shell_thrower",
+      "lane": 0,
+      "throw_armor": 8,
+      "throw_damage": 12
+     },
+     {
+      "at_tick": 6,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 14,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 21,
+      "enemy": "sprout_slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 22,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 30,
+      "enemy": "armadillo",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 43,
+      "enemy": "shell_thrower",
+      "lane": 2,
+      "throw_armor": 8,
+      "throw_damage": 12
+     },
+     {
+      "at_tick": 47,
+      "enemy": "slime",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 55,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 63,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 65,
+      "enemy": "chestnut_slinger",
+      "lane": 1
+     },
+     {
+      "at_tick": 71,
+      "enemy": "armadillo",
+      "lane": 0,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 88,
+      "enemy": "slime",
+      "lane": 1,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 96,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     },
+     {
+      "at_tick": 104,
+      "enemy": "slime",
+      "lane": 2,
+      "r2_source": "density"
+     }
+    ],
+    "wave": 7
+   }
+  ]
+ }
+}

@@ -95,14 +95,14 @@ func item(key,focus):
 		draw_rect(Rect2(p-Vector2(w-3,12),Vector2(w*2-6,9)),SUN)
 		draw_line(p+Vector2(-w,-2),p+Vector2(w,-2),INK,3)
 		draw_rect(Rect2(p-Vector2(4,4),Vector2(8,10)),SUN)
-	if hp<m.LIFE[key]:
+	if hp<m.treasure_life(key):
 		draw_polyline([p+Vector2(-9,-14),p+Vector2(-5,-4),p+Vector2(-11,2),p+Vector2(-6,14)],INK,3)
 	var leaf=p+Vector2(10,-19)
 	draw_colored_polygon([leaf,leaf+Vector2(3,-10),leaf+Vector2(17,-13),leaf+Vector2(13,-2)],SUN)
 	draw_polyline([leaf,leaf+Vector2(3,-10),leaf+Vector2(17,-13),leaf+Vector2(13,-2),leaf],INK,2,true)
 	var bar=Rect2(p+Vector2(-23,16),Vector2(46,9))
 	draw_rect(bar,INK)
-	draw_rect(Rect2(bar.position+Vector2(2,2),Vector2(42.0*hp/m.LIFE[key],5)),SUN)
+	draw_rect(Rect2(bar.position+Vector2(2,2),Vector2(42.0*hp/m.treasure_life(key),5)),SUN)
 	if focus:
 		draw_string_outline(app.ui_theme.default_font,p+Vector2(-24,8),str(hp),HORIZONTAL_ALIGNMENT_CENTER,48,18,5,INK)
 		draw_string(app.ui_theme.default_font,p+Vector2(-24,8),str(hp),HORIZONTAL_ALIGNMENT_CENTER,48,18,PAPER)
@@ -124,8 +124,8 @@ func _draw():
 			var busy=b.phase=="battle" and m.occupied(g)
 			if not busy:ready+=1
 			draw_arc(m.pad_position(g.pad),29,0,TAU,32,Color("ff8c51") if busy else Color("62f6cd"),4,true)
-		status="%s +%d · 可打%d 交战%d" % [item_name(key),m.GOLD[key],ready,count-ready]
-		if count==0:status=("%s +%d · %s" % [item_name(key),m.GOLD[key],m.reach_hint()]) if m.t10_r2_hunt else ("%s +%d · 需要远程守卫" % [item_name(key),m.GOLD[key]])
+		status="%s +%d · 可打%d 交战%d" % [item_name(key),m.treasure_coin(key),ready,count-ready]
+		if count==0:status=("%s +%d · %s" % [item_name(key),m.treasure_coin(key),m.reach_hint()]) if m.t10_r2_hunt else ("%s +%d · 需要远程守卫" % [item_name(key),m.treasure_coin(key)])
 		elif ready==0:status=item_name(key)+" · 等空闲"
 	if Time.get_ticks_msec()<until:status=message
 	if b.phase in ["victory","defeat"]:status="胜利 · 本次 +%d" % m.paid if b.phase=="victory" else "失守 · 本次 +0"

@@ -370,6 +370,9 @@ func guard_tier_card(g:Dictionary,r:Dictionary,box:VBoxContainer,actions:HBoxCon
 	var price:=title+"  ·  %d粮"%cost
 	if left>=0:price+="  ·  花后余%d粮"%left
 	else:price+="  ·  还差%d粮"%-left
+	if m.has_method("v5_evolution_quote_line"):
+		var delta:String=m.v5_evolution_quote_line(g,tier)
+		if not delta.is_empty(): price+="\n"+delta
 	var label:=text(box,price,15)
 	label.name="EvolutionQuote"
 	label.add_theme_color_override("font_color",Color("446746") if left>=0 else Color("9c4e39"))

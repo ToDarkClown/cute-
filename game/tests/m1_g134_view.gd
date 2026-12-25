@@ -130,7 +130,7 @@ func m1_sync_grid()->void:
 			team.append([int(g.id),int(g.pad),g.actor,int(g.hp),m.route_for(g.id),m.tier(g.id)])
 	# No scan of 120 cells during battle, idle frames or hover. Only discrete
 	# placement changes invalidate the cell overlay/recommendation ranking.
-	var sig:=str([b.id,b.wave,b.phase,b.food if editing else 0,m1_show_advice,selected if editing else "",selected_guard_id if editing else -1,
+	var sig:=str([b.id,b.wave,b.phase,b.food if (editing or (has_method("m3c_enabled") and call("m3c_enabled"))) else 0,m1_show_advice,selected if editing else "",selected_guard_id if editing else -1,
 		m.left if editing else {},m.GrainPads.sealed(b),team if editing else [],editing,
 		m.chosen_routes if editing and m.m2_enabled else {}])
 	if sig==m1_stamp:return
@@ -273,7 +273,9 @@ func status_tooltip(p:Vector2)->String:
 	if cell>=0:
 		var state:String=m.m1_cell_state(cell)
 		if m.m2_enabled:
-			if state=="sealed":return "备战时双击木签，花 2 粮开地"
+			if state=="sealed":
+				if has_method("m3c_enabled") and call("m3c_enabled"):return "备战时双击木栅，花 %d 粮开地" % m.GrainPads.COST
+				return "备战时双击木签，花 2 粮开地"
 			if state=="treasure":return "击碎金币箱，下一次备战这里就能放守卫"
 			if m1_grid_visible():
 				var denied:=m2_deploy_error(cell)
@@ -311,6 +313,8 @@ func board_input(event:InputEvent)->void:
 	m1_set_hover(c)
 	if state=="sealed":
 		click_grain_pad(m.m1_pad_at(p),event.double_click)
+		if has_method("m3c_enabled") and call("m3c_enabled"):
+			preload("res://tests/m3c_seal_ink.gd").interact(self,c,true)
 		m1_sync_grid();board.accept_event();return
 	seal_click_pad=-1
 	if state=="treasure":

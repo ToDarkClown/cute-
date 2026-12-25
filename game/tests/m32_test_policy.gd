@@ -41,14 +41,21 @@ static func score_pad(m,kind:String,policy:String,wi:int)->int:
 		if m.m3_sample=="P11" and policy!="forward":
 			var idx:int=[3,7,11,16,20,23,26][mini(6,wi)]
 			curr+=maxf(0.0,(220.0-pos.distance_to(cell_(paths[0][idx])))/38.0)
+		if str(m.m3_sample).begins_with("Q") and b.goal.kind=="escort" and policy!="forward":
+			var stops:Array=b.get("mechanics",{}).get("escort",{}).get("stops",[])
+			if not stops.is_empty():
+				var idx:int=mini(stops.size()-1,wi)
+				var p:Vector2=m.enemy_position({"lane":0,"distance":m.path_length(0)*float(stops[idx].progress)})
+				curr+=maxf(0.0,(220.0-pos.distance_to(p))/38.0)
 		if policy=="unattended":curr=-curr
 		if curr>score:score=curr;best=pid
 	return best
 
-static func tend(m,wi:int,policy:String,actions:Array):
+static func tend(m,wi:int,policy:String,actions:Array,skip_mature:int=-1):
 	var b:Dictionary=m.state.battle;var is_order:bool=b.get("mechanics",{}).has("orders")
 	for i in b.plots.size():
 		if m.mature(i):
+			if i==skip_mature:continue
 			var before:int=b.food
 			if is_order and policy!="unattended" and (policy!="forward" or wi>0) and m.can_ship_order(i):actions.append(["ship",i,m.ship_order(i)])
 			else:m.farm(i);actions.append(["harvest",i,b.food-before])

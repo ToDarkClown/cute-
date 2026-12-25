@@ -5,7 +5,10 @@ var snow_samples:Array[ImageTexture]=[]
 var preview_variant:int=0
 var ribbons:Array=[]
 
-const RESEARCH := "res://../research/garden-guard/sluice-waterflow-choices-20261220"
+# The two historical audition launchers stage their original ten samples into fresh TEMP.
+func flow_fixture_path(style:int,snow:=false)->String:
+	assert(style >= 1 and style <= 5)
+	return OS.get_environment("TEMP").path_join("s7-sluice-flow-fixture").path_join("water-%d%s.png" % [style,"-snow" if snow else ""])
 var plate_layer:Node2D
 
 func with_real_route(b,model)->PackedVector2Array:
@@ -129,11 +132,11 @@ func run()->void:
 	if "--test-user" not in args or DisplayServer.get_name()=="headless":quit(2);return
 	path=args[0].get_base_dir()
 	for i in range(1,6):
-		var im=Image.load_from_file(ProjectSettings.globalize_path(RESEARCH).simplify_path().path_join("water-%d.png"%i))
-		if im.is_empty():ck(false,"texture "+str(i));finish();return
+		var im=Image.load_from_file(flow_fixture_path(i))
+		if im==null or im.is_empty():ck(false,"texture "+str(i));finish();return
 		samples.append(ImageTexture.create_from_image(im))
-		var snow:=Image.load_from_file(ProjectSettings.globalize_path(RESEARCH).simplify_path().path_join("water-%d-snow.png"%i))
-		if snow.is_empty():ck(false,"snow texture "+str(i));finish();return
+		var snow:=Image.load_from_file(flow_fixture_path(i,true))
+		if snow==null or snow.is_empty():ck(false,"snow texture "+str(i));finish();return
 		snow_samples.append(ImageTexture.create_from_image(snow))
 	app=AppScene.instantiate();root.add_child(app)
 	var end:=Time.get_ticks_msec()+18000

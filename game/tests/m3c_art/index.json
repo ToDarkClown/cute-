@@ -1,0 +1,3926 @@
+{
+ "version": "gemini-v2-m3c",
+ "scope": "isolated-b2",
+ "assets": {
+  "01_treasure/ancient/treasure_box_ancient_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_box_ancient_break_sheet"
+  },
+  "01_treasure/ancient/treasure_box_ancient_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_box_ancient_breaking"
+  },
+  "01_treasure/ancient/treasure_box_ancient_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_box_ancient_damaged_heavy"
+  },
+  "01_treasure/ancient/treasure_box_ancient_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_box_ancient_damaged_light"
+  },
+  "01_treasure/ancient/treasure_box_ancient_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_box_ancient_intact"
+  },
+  "01_treasure/ancient/treasure_hay_ancient_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_hay_ancient_break_sheet"
+  },
+  "01_treasure/ancient/treasure_hay_ancient_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_hay_ancient_breaking"
+  },
+  "01_treasure/ancient/treasure_hay_ancient_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_hay_ancient_damaged_heavy"
+  },
+  "01_treasure/ancient/treasure_hay_ancient_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_hay_ancient_damaged_light"
+  },
+  "01_treasure/ancient/treasure_hay_ancient_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_hay_ancient_intact"
+  },
+  "01_treasure/ancient/treasure_vault_ancient_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_vault_ancient_break_sheet"
+  },
+  "01_treasure/ancient/treasure_vault_ancient_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_vault_ancient_breaking"
+  },
+  "01_treasure/ancient/treasure_vault_ancient_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_vault_ancient_damaged_heavy"
+  },
+  "01_treasure/ancient/treasure_vault_ancient_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_vault_ancient_damaged_light"
+  },
+  "01_treasure/ancient/treasure_vault_ancient_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/01_treasure/ancient/treasure_vault_ancient_intact"
+  },
+  "01_treasure/autumn/treasure_box_autumn_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_box_autumn_break_sheet"
+  },
+  "01_treasure/autumn/treasure_box_autumn_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_box_autumn_breaking"
+  },
+  "01_treasure/autumn/treasure_box_autumn_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_box_autumn_damaged_heavy"
+  },
+  "01_treasure/autumn/treasure_box_autumn_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_box_autumn_damaged_light"
+  },
+  "01_treasure/autumn/treasure_box_autumn_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_box_autumn_intact"
+  },
+  "01_treasure/autumn/treasure_hay_autumn_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_hay_autumn_break_sheet"
+  },
+  "01_treasure/autumn/treasure_hay_autumn_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_hay_autumn_breaking"
+  },
+  "01_treasure/autumn/treasure_hay_autumn_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_hay_autumn_damaged_heavy"
+  },
+  "01_treasure/autumn/treasure_hay_autumn_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_hay_autumn_damaged_light"
+  },
+  "01_treasure/autumn/treasure_hay_autumn_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_hay_autumn_intact"
+  },
+  "01_treasure/autumn/treasure_vault_autumn_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_vault_autumn_break_sheet"
+  },
+  "01_treasure/autumn/treasure_vault_autumn_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_vault_autumn_breaking"
+  },
+  "01_treasure/autumn/treasure_vault_autumn_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_vault_autumn_damaged_heavy"
+  },
+  "01_treasure/autumn/treasure_vault_autumn_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_vault_autumn_damaged_light"
+  },
+  "01_treasure/autumn/treasure_vault_autumn_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/01_treasure/autumn/treasure_vault_autumn_intact"
+  },
+  "01_treasure/forest/treasure_box_forest_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_box_forest_break_sheet"
+  },
+  "01_treasure/forest/treasure_box_forest_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_box_forest_breaking"
+  },
+  "01_treasure/forest/treasure_box_forest_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_box_forest_damaged_heavy"
+  },
+  "01_treasure/forest/treasure_box_forest_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_box_forest_damaged_light"
+  },
+  "01_treasure/forest/treasure_box_forest_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_box_forest_intact"
+  },
+  "01_treasure/forest/treasure_hay_forest_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_hay_forest_break_sheet"
+  },
+  "01_treasure/forest/treasure_hay_forest_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_hay_forest_breaking"
+  },
+  "01_treasure/forest/treasure_hay_forest_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_hay_forest_damaged_heavy"
+  },
+  "01_treasure/forest/treasure_hay_forest_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_hay_forest_damaged_light"
+  },
+  "01_treasure/forest/treasure_hay_forest_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_hay_forest_intact"
+  },
+  "01_treasure/forest/treasure_vault_forest_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_vault_forest_break_sheet"
+  },
+  "01_treasure/forest/treasure_vault_forest_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_vault_forest_breaking"
+  },
+  "01_treasure/forest/treasure_vault_forest_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_vault_forest_damaged_heavy"
+  },
+  "01_treasure/forest/treasure_vault_forest_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_vault_forest_damaged_light"
+  },
+  "01_treasure/forest/treasure_vault_forest_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/01_treasure/forest/treasure_vault_forest_intact"
+  },
+  "01_treasure/snow/treasure_box_snow_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_box_snow_break_sheet"
+  },
+  "01_treasure/snow/treasure_box_snow_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_box_snow_breaking"
+  },
+  "01_treasure/snow/treasure_box_snow_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_box_snow_damaged_heavy"
+  },
+  "01_treasure/snow/treasure_box_snow_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_box_snow_damaged_light"
+  },
+  "01_treasure/snow/treasure_box_snow_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_box_snow_intact"
+  },
+  "01_treasure/snow/treasure_hay_snow_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_hay_snow_break_sheet"
+  },
+  "01_treasure/snow/treasure_hay_snow_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_hay_snow_breaking"
+  },
+  "01_treasure/snow/treasure_hay_snow_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_hay_snow_damaged_heavy"
+  },
+  "01_treasure/snow/treasure_hay_snow_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_hay_snow_damaged_light"
+  },
+  "01_treasure/snow/treasure_hay_snow_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_hay_snow_intact"
+  },
+  "01_treasure/snow/treasure_vault_snow_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_vault_snow_break_sheet"
+  },
+  "01_treasure/snow/treasure_vault_snow_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_vault_snow_breaking"
+  },
+  "01_treasure/snow/treasure_vault_snow_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_vault_snow_damaged_heavy"
+  },
+  "01_treasure/snow/treasure_vault_snow_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_vault_snow_damaged_light"
+  },
+  "01_treasure/snow/treasure_vault_snow_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/01_treasure/snow/treasure_vault_snow_intact"
+  },
+  "01_treasure/spring/treasure_box_spring_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_box_spring_break_sheet"
+  },
+  "01_treasure/spring/treasure_box_spring_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_box_spring_breaking"
+  },
+  "01_treasure/spring/treasure_box_spring_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_box_spring_damaged_heavy"
+  },
+  "01_treasure/spring/treasure_box_spring_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_box_spring_damaged_light"
+  },
+  "01_treasure/spring/treasure_box_spring_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_box_spring_intact"
+  },
+  "01_treasure/spring/treasure_hay_spring_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_hay_spring_break_sheet"
+  },
+  "01_treasure/spring/treasure_hay_spring_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_hay_spring_breaking"
+  },
+  "01_treasure/spring/treasure_hay_spring_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_hay_spring_damaged_heavy"
+  },
+  "01_treasure/spring/treasure_hay_spring_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_hay_spring_damaged_light"
+  },
+  "01_treasure/spring/treasure_hay_spring_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_hay_spring_intact"
+  },
+  "01_treasure/spring/treasure_vault_spring_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_vault_spring_break_sheet"
+  },
+  "01_treasure/spring/treasure_vault_spring_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_vault_spring_breaking"
+  },
+  "01_treasure/spring/treasure_vault_spring_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_vault_spring_damaged_heavy"
+  },
+  "01_treasure/spring/treasure_vault_spring_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_vault_spring_damaged_light"
+  },
+  "01_treasure/spring/treasure_vault_spring_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/01_treasure/spring/treasure_vault_spring_intact"
+  },
+  "01_treasure/summer/treasure_box_summer_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_box_summer_break_sheet"
+  },
+  "01_treasure/summer/treasure_box_summer_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_box_summer_breaking"
+  },
+  "01_treasure/summer/treasure_box_summer_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_box_summer_damaged_heavy"
+  },
+  "01_treasure/summer/treasure_box_summer_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_box_summer_damaged_light"
+  },
+  "01_treasure/summer/treasure_box_summer_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_box_summer_intact"
+  },
+  "01_treasure/summer/treasure_hay_summer_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_hay_summer_break_sheet"
+  },
+  "01_treasure/summer/treasure_hay_summer_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_hay_summer_breaking"
+  },
+  "01_treasure/summer/treasure_hay_summer_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_hay_summer_damaged_heavy"
+  },
+  "01_treasure/summer/treasure_hay_summer_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_hay_summer_damaged_light"
+  },
+  "01_treasure/summer/treasure_hay_summer_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    48,
+    48
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_hay_summer_intact"
+  },
+  "01_treasure/summer/treasure_vault_summer_break_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 8,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_vault_summer_break_sheet"
+  },
+  "01_treasure/summer/treasure_vault_summer_breaking": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_vault_summer_breaking"
+  },
+  "01_treasure/summer/treasure_vault_summer_damaged_heavy": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_vault_summer_damaged_heavy"
+  },
+  "01_treasure/summer/treasure_vault_summer_damaged_light": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_vault_summer_damaged_light"
+  },
+  "01_treasure/summer/treasure_vault_summer_intact": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    46,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/01_treasure/summer/treasure_vault_summer_intact"
+  },
+  "02_spawn/edge/ancient/spawn_edge_ancient_east": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/02_spawn/edge/ancient/spawn_edge_ancient_east"
+  },
+  "02_spawn/edge/ancient/spawn_edge_ancient_east_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/02_spawn/edge/ancient/spawn_edge_ancient_east_dormant"
+  },
+  "02_spawn/edge/ancient/spawn_edge_ancient_north": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/02_spawn/edge/ancient/spawn_edge_ancient_north"
+  },
+  "02_spawn/edge/ancient/spawn_edge_ancient_north_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/02_spawn/edge/ancient/spawn_edge_ancient_north_dormant"
+  },
+  "02_spawn/edge/ancient/spawn_edge_ancient_south": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/02_spawn/edge/ancient/spawn_edge_ancient_south"
+  },
+  "02_spawn/edge/ancient/spawn_edge_ancient_south_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/02_spawn/edge/ancient/spawn_edge_ancient_south_dormant"
+  },
+  "02_spawn/edge/ancient/spawn_edge_ancient_west": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/02_spawn/edge/ancient/spawn_edge_ancient_west"
+  },
+  "02_spawn/edge/ancient/spawn_edge_ancient_west_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/02_spawn/edge/ancient/spawn_edge_ancient_west_dormant"
+  },
+  "02_spawn/edge/autumn/spawn_edge_autumn_east": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/02_spawn/edge/autumn/spawn_edge_autumn_east"
+  },
+  "02_spawn/edge/autumn/spawn_edge_autumn_east_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/02_spawn/edge/autumn/spawn_edge_autumn_east_dormant"
+  },
+  "02_spawn/edge/autumn/spawn_edge_autumn_north": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/02_spawn/edge/autumn/spawn_edge_autumn_north"
+  },
+  "02_spawn/edge/autumn/spawn_edge_autumn_north_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/02_spawn/edge/autumn/spawn_edge_autumn_north_dormant"
+  },
+  "02_spawn/edge/autumn/spawn_edge_autumn_south": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/02_spawn/edge/autumn/spawn_edge_autumn_south"
+  },
+  "02_spawn/edge/autumn/spawn_edge_autumn_south_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/02_spawn/edge/autumn/spawn_edge_autumn_south_dormant"
+  },
+  "02_spawn/edge/autumn/spawn_edge_autumn_west": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/02_spawn/edge/autumn/spawn_edge_autumn_west"
+  },
+  "02_spawn/edge/autumn/spawn_edge_autumn_west_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/02_spawn/edge/autumn/spawn_edge_autumn_west_dormant"
+  },
+  "02_spawn/edge/forest/spawn_edge_forest_east": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/02_spawn/edge/forest/spawn_edge_forest_east"
+  },
+  "02_spawn/edge/forest/spawn_edge_forest_east_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/02_spawn/edge/forest/spawn_edge_forest_east_dormant"
+  },
+  "02_spawn/edge/forest/spawn_edge_forest_north": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/02_spawn/edge/forest/spawn_edge_forest_north"
+  },
+  "02_spawn/edge/forest/spawn_edge_forest_north_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/02_spawn/edge/forest/spawn_edge_forest_north_dormant"
+  },
+  "02_spawn/edge/forest/spawn_edge_forest_south": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/02_spawn/edge/forest/spawn_edge_forest_south"
+  },
+  "02_spawn/edge/forest/spawn_edge_forest_south_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/02_spawn/edge/forest/spawn_edge_forest_south_dormant"
+  },
+  "02_spawn/edge/forest/spawn_edge_forest_west": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/02_spawn/edge/forest/spawn_edge_forest_west"
+  },
+  "02_spawn/edge/forest/spawn_edge_forest_west_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/02_spawn/edge/forest/spawn_edge_forest_west_dormant"
+  },
+  "02_spawn/edge/snow/spawn_edge_snow_east": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/02_spawn/edge/snow/spawn_edge_snow_east"
+  },
+  "02_spawn/edge/snow/spawn_edge_snow_east_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/02_spawn/edge/snow/spawn_edge_snow_east_dormant"
+  },
+  "02_spawn/edge/snow/spawn_edge_snow_north": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/02_spawn/edge/snow/spawn_edge_snow_north"
+  },
+  "02_spawn/edge/snow/spawn_edge_snow_north_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/02_spawn/edge/snow/spawn_edge_snow_north_dormant"
+  },
+  "02_spawn/edge/snow/spawn_edge_snow_south": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/02_spawn/edge/snow/spawn_edge_snow_south"
+  },
+  "02_spawn/edge/snow/spawn_edge_snow_south_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/02_spawn/edge/snow/spawn_edge_snow_south_dormant"
+  },
+  "02_spawn/edge/snow/spawn_edge_snow_west": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/02_spawn/edge/snow/spawn_edge_snow_west"
+  },
+  "02_spawn/edge/snow/spawn_edge_snow_west_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/02_spawn/edge/snow/spawn_edge_snow_west_dormant"
+  },
+  "02_spawn/edge/spring/spawn_edge_spring_east": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/02_spawn/edge/spring/spawn_edge_spring_east"
+  },
+  "02_spawn/edge/spring/spawn_edge_spring_east_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/02_spawn/edge/spring/spawn_edge_spring_east_dormant"
+  },
+  "02_spawn/edge/spring/spawn_edge_spring_north": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/02_spawn/edge/spring/spawn_edge_spring_north"
+  },
+  "02_spawn/edge/spring/spawn_edge_spring_north_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/02_spawn/edge/spring/spawn_edge_spring_north_dormant"
+  },
+  "02_spawn/edge/spring/spawn_edge_spring_south": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/02_spawn/edge/spring/spawn_edge_spring_south"
+  },
+  "02_spawn/edge/spring/spawn_edge_spring_south_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/02_spawn/edge/spring/spawn_edge_spring_south_dormant"
+  },
+  "02_spawn/edge/spring/spawn_edge_spring_west": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/02_spawn/edge/spring/spawn_edge_spring_west"
+  },
+  "02_spawn/edge/spring/spawn_edge_spring_west_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/02_spawn/edge/spring/spawn_edge_spring_west_dormant"
+  },
+  "02_spawn/edge/summer/spawn_edge_summer_east": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/02_spawn/edge/summer/spawn_edge_summer_east"
+  },
+  "02_spawn/edge/summer/spawn_edge_summer_east_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/02_spawn/edge/summer/spawn_edge_summer_east_dormant"
+  },
+  "02_spawn/edge/summer/spawn_edge_summer_north": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/02_spawn/edge/summer/spawn_edge_summer_north"
+  },
+  "02_spawn/edge/summer/spawn_edge_summer_north_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/02_spawn/edge/summer/spawn_edge_summer_north_dormant"
+  },
+  "02_spawn/edge/summer/spawn_edge_summer_south": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/02_spawn/edge/summer/spawn_edge_summer_south"
+  },
+  "02_spawn/edge/summer/spawn_edge_summer_south_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/02_spawn/edge/summer/spawn_edge_summer_south_dormant"
+  },
+  "02_spawn/edge/summer/spawn_edge_summer_west": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/02_spawn/edge/summer/spawn_edge_summer_west"
+  },
+  "02_spawn/edge/summer/spawn_edge_summer_west_dormant": {
+   "width": 192,
+   "height": 192,
+   "display": [
+    36,
+    36
+   ],
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/02_spawn/edge/summer/spawn_edge_summer_west_dormant"
+  },
+  "02_spawn/interior/spawn_interior_ancient": {
+   "width": 200,
+   "height": 200,
+   "display": [
+    48,
+    44
+   ],
+   "anchor": [
+    0.5,
+    0.54
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/02_spawn/interior/spawn_interior_ancient"
+  },
+  "02_spawn/interior/spawn_interior_autumn": {
+   "width": 200,
+   "height": 200,
+   "display": [
+    48,
+    44
+   ],
+   "anchor": [
+    0.5,
+    0.54
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/02_spawn/interior/spawn_interior_autumn"
+  },
+  "02_spawn/interior/spawn_interior_forest": {
+   "width": 200,
+   "height": 200,
+   "display": [
+    48,
+    44
+   ],
+   "anchor": [
+    0.5,
+    0.54
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/02_spawn/interior/spawn_interior_forest"
+  },
+  "02_spawn/interior/spawn_interior_snow": {
+   "width": 200,
+   "height": 200,
+   "display": [
+    48,
+    44
+   ],
+   "anchor": [
+    0.5,
+    0.54
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/02_spawn/interior/spawn_interior_snow"
+  },
+  "02_spawn/interior/spawn_interior_spring": {
+   "width": 200,
+   "height": 200,
+   "display": [
+    48,
+    44
+   ],
+   "anchor": [
+    0.5,
+    0.54
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/02_spawn/interior/spawn_interior_spring"
+  },
+  "02_spawn/interior/spawn_interior_summer": {
+   "width": 200,
+   "height": 200,
+   "display": [
+    48,
+    44
+   ],
+   "anchor": [
+    0.5,
+    0.54
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/02_spawn/interior/spawn_interior_summer"
+  },
+  "02_spawn/spawn_active_flow_sheet": {
+   "width": 1344,
+   "height": 224,
+   "display": [
+    52,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 6,
+   "fps": 10,
+   "loop": "loop",
+   "uid": "m3c.v2/shared/02_spawn/spawn_active_flow_sheet"
+  },
+  "02_spawn/spawn_dir_marker": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    16,
+    16
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/02_spawn/spawn_dir_marker"
+  },
+  "02_spawn/spawn_plate_dormant": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    22,
+    22
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/02_spawn/spawn_plate_dormant"
+  },
+  "02_spawn/spawn_plate_lane_1": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    22,
+    22
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/02_spawn/spawn_plate_lane_1"
+  },
+  "02_spawn/spawn_plate_lane_2": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    22,
+    22
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/02_spawn/spawn_plate_lane_2"
+  },
+  "02_spawn/spawn_plate_lane_3": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    22,
+    22
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/02_spawn/spawn_plate_lane_3"
+  },
+  "02_spawn/spawn_plate_lane_4": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    22,
+    22
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/02_spawn/spawn_plate_lane_4"
+  },
+  "02_spawn/spawn_state_dormant_veil": {
+   "width": 200,
+   "height": 200,
+   "display": [
+    48,
+    44
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/02_spawn/spawn_state_dormant_veil"
+  },
+  "02_spawn/spawn_warn_pulse_sheet": {
+   "width": 1792,
+   "height": 224,
+   "display": [
+    52,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "fps": 10,
+   "loop": "loop",
+   "uid": "m3c.v2/shared/02_spawn/spawn_warn_pulse_sheet"
+  },
+  "02_spawn/spawn_warn_ring": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    52,
+    46
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/02_spawn/spawn_warn_ring"
+  },
+  "03_locked_cell/ancient/locked_cell_ancient_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/03_locked_cell/ancient/locked_cell_ancient_body"
+  },
+  "03_locked_cell/ancient/locked_cell_ancient_confirm_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/03_locked_cell/ancient/locked_cell_ancient_confirm_body"
+  },
+  "03_locked_cell/ancient/locked_cell_ancient_insufficient_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/ancient/03_locked_cell/ancient/locked_cell_ancient_insufficient_body"
+  },
+  "03_locked_cell/ancient/locked_cell_ancient_unlock_sheet": {
+   "width": 1568,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 7,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/ancient/03_locked_cell/ancient/locked_cell_ancient_unlock_sheet"
+  },
+  "03_locked_cell/autumn/locked_cell_autumn_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/03_locked_cell/autumn/locked_cell_autumn_body"
+  },
+  "03_locked_cell/autumn/locked_cell_autumn_confirm_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/03_locked_cell/autumn/locked_cell_autumn_confirm_body"
+  },
+  "03_locked_cell/autumn/locked_cell_autumn_insufficient_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/autumn/03_locked_cell/autumn/locked_cell_autumn_insufficient_body"
+  },
+  "03_locked_cell/autumn/locked_cell_autumn_unlock_sheet": {
+   "width": 1568,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 7,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/autumn/03_locked_cell/autumn/locked_cell_autumn_unlock_sheet"
+  },
+  "03_locked_cell/forest/locked_cell_forest_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/03_locked_cell/forest/locked_cell_forest_body"
+  },
+  "03_locked_cell/forest/locked_cell_forest_confirm_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/03_locked_cell/forest/locked_cell_forest_confirm_body"
+  },
+  "03_locked_cell/forest/locked_cell_forest_insufficient_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/forest/03_locked_cell/forest/locked_cell_forest_insufficient_body"
+  },
+  "03_locked_cell/forest/locked_cell_forest_unlock_sheet": {
+   "width": 1568,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 7,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/forest/03_locked_cell/forest/locked_cell_forest_unlock_sheet"
+  },
+  "03_locked_cell/locked_cell_confirm_ring": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/03_locked_cell/locked_cell_confirm_ring"
+  },
+  "03_locked_cell/locked_cell_cost_plate": {
+   "width": 224,
+   "height": 96,
+   "display": [
+    38,
+    17
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/03_locked_cell/locked_cell_cost_plate"
+  },
+  "03_locked_cell/locked_cell_cost_plate_insufficient": {
+   "width": 224,
+   "height": 96,
+   "display": [
+    38,
+    17
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/03_locked_cell/locked_cell_cost_plate_insufficient"
+  },
+  "03_locked_cell/locked_cell_highlight_unlockable": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/03_locked_cell/locked_cell_highlight_unlockable"
+  },
+  "03_locked_cell/locked_cell_lock_badge": {
+   "width": 128,
+   "height": 128,
+   "display": [
+    16,
+    16
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/03_locked_cell/locked_cell_lock_badge"
+  },
+  "03_locked_cell/snow/locked_cell_snow_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/03_locked_cell/snow/locked_cell_snow_body"
+  },
+  "03_locked_cell/snow/locked_cell_snow_confirm_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/03_locked_cell/snow/locked_cell_snow_confirm_body"
+  },
+  "03_locked_cell/snow/locked_cell_snow_insufficient_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/snow/03_locked_cell/snow/locked_cell_snow_insufficient_body"
+  },
+  "03_locked_cell/snow/locked_cell_snow_unlock_sheet": {
+   "width": 1568,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 7,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/snow/03_locked_cell/snow/locked_cell_snow_unlock_sheet"
+  },
+  "03_locked_cell/spring/locked_cell_spring_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/03_locked_cell/spring/locked_cell_spring_body"
+  },
+  "03_locked_cell/spring/locked_cell_spring_confirm_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/03_locked_cell/spring/locked_cell_spring_confirm_body"
+  },
+  "03_locked_cell/spring/locked_cell_spring_insufficient_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/spring/03_locked_cell/spring/locked_cell_spring_insufficient_body"
+  },
+  "03_locked_cell/spring/locked_cell_spring_unlock_sheet": {
+   "width": 1568,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 7,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/spring/03_locked_cell/spring/locked_cell_spring_unlock_sheet"
+  },
+  "03_locked_cell/summer/locked_cell_summer_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/03_locked_cell/summer/locked_cell_summer_body"
+  },
+  "03_locked_cell/summer/locked_cell_summer_confirm_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/03_locked_cell/summer/locked_cell_summer_confirm_body"
+  },
+  "03_locked_cell/summer/locked_cell_summer_insufficient_body": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    42,
+    42
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/summer/03_locked_cell/summer/locked_cell_summer_insufficient_body"
+  },
+  "03_locked_cell/summer/locked_cell_summer_unlock_sheet": {
+   "width": 1568,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "frames": 7,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/summer/03_locked_cell/summer/locked_cell_summer_unlock_sheet"
+  },
+  "04_route/route_arrow_double_dark": {
+   "width": 128,
+   "height": 96,
+   "display": [
+    20,
+    14
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/04_route/route_arrow_double_dark"
+  },
+  "04_route/route_arrow_double_light": {
+   "width": 128,
+   "height": 96,
+   "display": [
+    20,
+    14
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/04_route/route_arrow_double_light"
+  },
+  "04_route/route_arrow_single_tint": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    16,
+    16
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/04_route/route_arrow_single_tint"
+  },
+  "04_route/route_branch_switch_cue": {
+   "width": 128,
+   "height": 128,
+   "display": [
+    22,
+    22
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/04_route/route_branch_switch_cue"
+  },
+  "04_route/route_main_attack_arrow": {
+   "width": 128,
+   "height": 96,
+   "display": [
+    22,
+    16
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/04_route/route_main_attack_arrow"
+  },
+  "05_deployment/deploy_advantage_cell": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/05_deployment/deploy_advantage_cell"
+  },
+  "05_deployment/deploy_fallen_replace_cue": {
+   "width": 160,
+   "height": 160,
+   "display": [
+    38,
+    38
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/05_deployment/deploy_fallen_replace_cue"
+  },
+  "05_deployment/deploy_guard_foot_select": {
+   "width": 192,
+   "height": 96,
+   "display": [
+    46,
+    20
+   ],
+   "anchor": [
+    0.5,
+    0.55
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/05_deployment/deploy_guard_foot_select"
+  },
+  "05_deployment/deploy_invalid_cell": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/05_deployment/deploy_invalid_cell"
+  },
+  "05_deployment/deploy_range_center_emblem": {
+   "width": 112,
+   "height": 112,
+   "display": [
+    20,
+    20
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/05_deployment/deploy_range_center_emblem"
+  },
+  "05_deployment/deploy_recommend_cell": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/05_deployment/deploy_recommend_cell"
+  },
+  "05_deployment/deploy_selected_cell": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/05_deployment/deploy_selected_cell"
+  },
+  "05_deployment/deploy_valid_cell": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/05_deployment/deploy_valid_cell"
+  },
+  "06_treasure_ui/treasure_claimed_badge": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/06_treasure_ui/treasure_claimed_badge"
+  },
+  "06_treasure_ui/treasure_coin_plate": {
+   "width": 240,
+   "height": 80,
+   "display": [
+    60,
+    20
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/06_treasure_ui/treasure_coin_plate"
+  },
+  "06_treasure_ui/treasure_focus_confirm_sheet": {
+   "width": 1344,
+   "height": 224,
+   "display": [
+    54,
+    54
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 6,
+   "fps": 14,
+   "loop": "once",
+   "uid": "m3c.v2/shared/06_treasure_ui/treasure_focus_confirm_sheet"
+  },
+  "06_treasure_ui/treasure_focus_frame": {
+   "width": 224,
+   "height": 224,
+   "display": [
+    52,
+    52
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/06_treasure_ui/treasure_focus_frame"
+  },
+  "06_treasure_ui/treasure_hp_bg": {
+   "width": 192,
+   "height": 40,
+   "display": [
+    44,
+    9
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/06_treasure_ui/treasure_hp_bg"
+  },
+  "06_treasure_ui/treasure_hp_fill": {
+   "width": 176,
+   "height": 24,
+   "display": [
+    40,
+    7
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/06_treasure_ui/treasure_hp_fill"
+  },
+  "06_treasure_ui/treasure_hp_frame": {
+   "width": 192,
+   "height": 40,
+   "display": [
+    44,
+    9
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/06_treasure_ui/treasure_hp_frame"
+  },
+  "06_treasure_ui/treasure_hp_hit_flash": {
+   "width": 192,
+   "height": 40,
+   "display": [
+    44,
+    9
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/06_treasure_ui/treasure_hp_hit_flash"
+  },
+  "06_treasure_ui/treasure_hp_low_fill": {
+   "width": 176,
+   "height": 24,
+   "display": [
+    40,
+    7
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/06_treasure_ui/treasure_hp_low_fill"
+  },
+  "06_treasure_ui/treasure_hp_low_glow": {
+   "width": 208,
+   "height": 56,
+   "display": [
+    48,
+    13
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/06_treasure_ui/treasure_hp_low_glow"
+  },
+  "07_special_modes/boss_imminent_badge": {
+   "width": 128,
+   "height": 128,
+   "display": [
+    24,
+    24
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/boss_imminent_badge"
+  },
+  "07_special_modes/counterraid_demolished_seal": {
+   "width": 128,
+   "height": 128,
+   "display": [
+    22,
+    22
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/counterraid_demolished_seal"
+  },
+  "07_special_modes/counterraid_target_selectable": {
+   "width": 256,
+   "height": 256,
+   "display": [
+    70,
+    64
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/counterraid_target_selectable"
+  },
+  "07_special_modes/counterraid_target_selected": {
+   "width": 256,
+   "height": 256,
+   "display": [
+    70,
+    64
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/counterraid_target_selected"
+  },
+  "07_special_modes/dual_basket_hit_warn": {
+   "width": 112,
+   "height": 112,
+   "display": [
+    20,
+    20
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/dual_basket_hit_warn"
+  },
+  "07_special_modes/dual_basket_id_a": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    20,
+    20
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/dual_basket_id_a"
+  },
+  "07_special_modes/dual_basket_id_b": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    20,
+    20
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/dual_basket_id_b"
+  },
+  "07_special_modes/escort_ambush_warn": {
+   "width": 128,
+   "height": 128,
+   "display": [
+    36,
+    34
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/escort_ambush_warn"
+  },
+  "07_special_modes/escort_next_stop_beacon": {
+   "width": 144,
+   "height": 144,
+   "display": [
+    36,
+    34
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/escort_next_stop_beacon"
+  },
+  "07_special_modes/order_state_done": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/order_state_done"
+  },
+  "07_special_modes/order_state_missing": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/order_state_missing"
+  },
+  "07_special_modes/order_state_pending": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/order_state_pending"
+  },
+  "07_special_modes/order_state_ready_submit": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/order_state_ready_submit"
+  },
+  "07_special_modes/outpost_badge": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    20,
+    20
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/outpost_badge"
+  },
+  "07_special_modes/outpost_destroyed_mark": {
+   "width": 128,
+   "height": 128,
+   "display": [
+    38,
+    38
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/outpost_destroyed_mark"
+  },
+  "07_special_modes/outpost_under_attack_warn": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    20,
+    20
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/outpost_under_attack_warn"
+  },
+  "07_special_modes/sluice_status_open": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    20,
+    20
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/sluice_status_open"
+  },
+  "07_special_modes/sluice_switch_soon_badge": {
+   "width": 112,
+   "height": 112,
+   "display": [
+    20,
+    20
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/07_special_modes/sluice_switch_soon_badge"
+  },
+  "08_evolution_ui/evo_branch_cool_frame": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    16,
+    16
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/08_evolution_ui/evo_branch_cool_frame"
+  },
+  "08_evolution_ui/evo_branch_warm_frame": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    16,
+    16
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/08_evolution_ui/evo_branch_warm_frame"
+  },
+  "08_evolution_ui/evo_fallen_standby_badge": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    16,
+    16
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/08_evolution_ui/evo_fallen_standby_badge"
+  },
+  "08_evolution_ui/evo_guard_selected_pip": {
+   "width": 96,
+   "height": 64,
+   "display": [
+    14,
+    9
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/08_evolution_ui/evo_guard_selected_pip"
+  },
+  "08_evolution_ui/evo_ready_food_ok": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    16,
+    16
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/08_evolution_ui/evo_ready_food_ok"
+  },
+  "08_evolution_ui/evo_ready_tier2_ok": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    16,
+    16
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/08_evolution_ui/evo_ready_tier2_ok"
+  },
+  "08_evolution_ui/evo_tier1_badge": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    16,
+    16
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/08_evolution_ui/evo_tier1_badge"
+  },
+  "08_evolution_ui/evo_tier2_badge": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    18,
+    16
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/08_evolution_ui/evo_tier2_badge"
+  },
+  "09_effects/fx_brass_shard_1": {
+   "width": 64,
+   "height": 64,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/09_effects/fx_brass_shard_1"
+  },
+  "09_effects/fx_brass_shard_2": {
+   "width": 64,
+   "height": 64,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/09_effects/fx_brass_shard_2"
+  },
+  "09_effects/fx_break_dust_puff": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    34,
+    34
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/09_effects/fx_break_dust_puff"
+  },
+  "09_effects/fx_break_dust_sheet": {
+   "width": 960,
+   "height": 160,
+   "display": [
+    34,
+    34
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 6,
+   "fps": 12,
+   "loop": "once_then_hide",
+   "uid": "m3c.v2/shared/09_effects/fx_break_dust_sheet"
+  },
+  "09_effects/fx_coin_glint_sheet": {
+   "width": 768,
+   "height": 96,
+   "display": [
+    26,
+    26
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "fps": 14,
+   "loop": "once",
+   "uid": "m3c.v2/shared/09_effects/fx_coin_glint_sheet"
+  },
+  "09_effects/fx_coin_small": {
+   "width": 64,
+   "height": 64,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/09_effects/fx_coin_small"
+  },
+  "09_effects/fx_coin_sparkle": {
+   "width": 64,
+   "height": 64,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/09_effects/fx_coin_sparkle"
+  },
+  "09_effects/fx_hay_straw_1": {
+   "width": 64,
+   "height": 64,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/09_effects/fx_hay_straw_1"
+  },
+  "09_effects/fx_hay_straw_2": {
+   "width": 64,
+   "height": 64,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/09_effects/fx_hay_straw_2"
+  },
+  "09_effects/fx_hit_star": {
+   "width": 96,
+   "height": 96,
+   "display": [
+    26,
+    26
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/09_effects/fx_hit_star"
+  },
+  "09_effects/fx_wood_splinter_1": {
+   "width": 64,
+   "height": 64,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/09_effects/fx_wood_splinter_1"
+  },
+  "09_effects/fx_wood_splinter_2": {
+   "width": 64,
+   "height": 64,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/09_effects/fx_wood_splinter_2"
+  },
+  "09_effects/fx_wood_splinter_3": {
+   "width": 64,
+   "height": 64,
+   "display": [
+    18,
+    18
+   ],
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "fps": 0,
+   "loop": "single",
+   "uid": "m3c.v2/shared/09_effects/fx_wood_splinter_3"
+  }
+ }
+}

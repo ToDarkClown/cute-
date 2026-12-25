@@ -39,6 +39,27 @@ var landed: Array[Rect2]=[]
 var font: Font
 var reduced:=false
 var plate:=StyleBoxFlat.new()
+## Explicitly enabled only by Q05's isolated map view. Default remains original.
+var trial_fast_layout:=false
+var _trial_width_font:Font
+var _trial_widths:Dictionary={}
+
+func _clear_trial_widths()->void:
+	_trial_widths.clear()
+
+func _trial_tag_width(label:String,size_px:int)->float:
+	if not is_same(_trial_width_font,font):
+		if is_instance_valid(_trial_width_font) and _trial_width_font.changed.is_connected(_clear_trial_widths):
+			_trial_width_font.changed.disconnect(_clear_trial_widths)
+		_trial_width_font=font
+		_trial_widths.clear()
+		if is_instance_valid(font) and not font.changed.is_connected(_clear_trial_widths):
+			font.changed.connect(_clear_trial_widths)
+	var key:=str(size_px)+"|"+label
+	if not _trial_widths.has(key):
+		if _trial_widths.size()>=256:_trial_widths.clear()
+		_trial_widths[key]=maxf(34.,ceilf(font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,size_px).x)+21.)
+	return float(_trial_widths[key])
 
 static func pilot(b: Dictionary, actor: String) -> bool:
 	match actor:
@@ -248,7 +269,7 @@ func _draw() -> void:
 			var style: String="water" if water_only or not PROFILES.has(actor) else PROFILES[actor][0]
 			var pigment: Color=Color("83bcba") if style=="water" else PROFILES[actor][1]
 			var head: Vector2=_head(node) if not node.underground else node.position-Vector2(0,8)
-			var w:=maxf(34.,ceilf(font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,14 if active else 13).x)+21.)
+			var w:=_trial_tag_width(label,14 if active else 13) if trial_fast_layout else maxf(34.,ceilf(font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,14 if active else 13).x)+21.)
 			var rect:=_safe_tag(head,w,occupied)
 			if rect.has_area() and rect.size.x>=21:
 				occupied.append(rect.grow(1))
@@ -272,12 +293,31 @@ func _draw() -> void:
 		_tag(item)
 
 func _safe_tag(head: Vector2,w: float,occupied: Array[Rect2]) -> Rect2:
+	if trial_fast_layout:return _safe_tag_fast(head,w,occupied)
 	for width in [w,18.]:
 		for lift in [0.,19.,36.]:
 			for dx in [0.,-7.,7.]:
 				var rect:=Rect2(Vector2(clampf(head.x+dx-width*.5,FRAME.position.x,FRAME.end.x-width),
 					clampf(head.y-21.-lift,FRAME.position.y,FRAME.end.y-18.)).round(),Vector2(width,18))
 				if not occupied.any(func(zone: Rect2):return rect.intersects(zone)):return rect
+	return Rect2()
+
+static func _safe_tag_fast(head:Vector2,w:float,occupied:Array[Rect2])->Rect2:
+	# Original order and rectangle/clamp/intersection math. The compact-only
+	# fallback formerly repeated the identical candidates at w==18.
+	var widths:Array[float]=[w]
+	if w!=18.0:widths.append(18.)
+	for width:float in widths:
+		for lift in [0.,19.,36.]:
+			for dx in [0.,-7.,7.]:
+				var rect:=Rect2(Vector2(clampf(head.x+dx-width*.5,FRAME.position.x,FRAME.end.x-width),
+					clampf(head.y-21.-lift,FRAME.position.y,FRAME.end.y-18.)).round(),Vector2(width,18))
+				var blocked:=false
+				for zone:Rect2 in occupied:
+					if rect.intersects(zone):
+						blocked=true
+						break
+				if not blocked:return rect
 	return Rect2()
 
 static func _spot(point: Vector2, bars: Array[Rect2]) -> bool:

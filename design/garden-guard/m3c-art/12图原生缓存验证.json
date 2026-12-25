@@ -1,0 +1,246 @@
+{
+ "source": "Win10 / Godot 4.7.2 / actual 1280x720 graphical launcher",
+ "not_verified": "Unique draw coverage of every SKU / OS driver VRAM release / other devices",
+ "rows": [
+  {
+   "sample": "P01",
+   "native_evidence": "tmp/checks/m32b2-P01-1798031191644790700/m32_play.json",
+   "opening": {
+    "epoch": 0,
+    "errors": 0,
+    "estimated_rgba_bytes": 12238336,
+    "frame_regions": 52,
+    "loads": 45,
+    "sheets": 7,
+    "textures": 45
+   },
+   "complete": true,
+   "failures": [],
+   "same_instance_60x": true,
+   "no_redecode_60x": true,
+   "one_atlas": true,
+   "frame_bounds": true,
+   "release": true
+  },
+  {
+   "sample": "P02",
+   "native_evidence": "tmp/checks/m32b2-P02-1798031209472816200/m32_play.json",
+   "opening": {
+    "epoch": 0,
+    "errors": 0,
+    "estimated_rgba_bytes": 11886080,
+    "frame_regions": 52,
+    "loads": 42,
+    "sheets": 7,
+    "textures": 42
+   },
+   "complete": true,
+   "failures": [],
+   "same_instance_60x": true,
+   "no_redecode_60x": true,
+   "one_atlas": true,
+   "frame_bounds": true,
+   "release": true
+  },
+  {
+   "sample": "P03",
+   "native_evidence": "tmp/checks/m32b2-P03-1798031228313337800/m32_play.json",
+   "opening": {
+    "epoch": 0,
+    "errors": 0,
+    "estimated_rgba_bytes": 12275200,
+    "frame_regions": 52,
+    "loads": 46,
+    "sheets": 7,
+    "textures": 46
+   },
+   "complete": true,
+   "failures": [],
+   "same_instance_60x": true,
+   "no_redecode_60x": true,
+   "one_atlas": true,
+   "frame_bounds": true,
+   "release": true
+  },
+  {
+   "sample": "P04",
+   "native_evidence": "tmp/checks/m32b2-P04-1798031248206927300/m32_play.json",
+   "opening": {
+    "epoch": 0,
+    "errors": 0,
+    "estimated_rgba_bytes": 12422656,
+    "frame_regions": 52,
+    "loads": 47,
+    "sheets": 7,
+    "textures": 47
+   },
+   "complete": true,
+   "failures": [],
+   "same_instance_60x": true,
+   "no_redecode_60x": true,
+   "one_atlas": true,
+   "frame_bounds": true,
+   "release": true
+  },
+  {
+   "sample": "P05",
+   "native_evidence": "tmp/checks/m32b2-P05-1798031267380009500/m32_play.json",
+   "opening": {
+    "epoch": 0,
+    "errors": 0,
+    "estimated_rgba_bytes": 12287744,
+    "frame_regions": 52,
+    "loads": 46,
+    "sheets": 7,
+    "textures": 46
+   },
+   "complete": true,
+   "failures": [],
+   "same_instance_60x": true,
+   "no_redecode_60x": true,
+   "one_atlas": true,
+   "frame_bounds": true,
+   "release": true
+  },
+  {
+   "sample": "P06",
+   "native_evidence": "tmp/checks/m32b2-P06-1798031286234632300/m32_play.json",
+   "opening": {
+    "epoch": 0,
+    "errors": 0,
+    "estimated_rgba_bytes": 12312064,
+    "frame_regions": 52,
+    "loads": 47,
+    "sheets": 7,
+    "textures": 47
+   },
+   "complete": true,
+   "failures": [],
+   "same_instance_60x": true,
+   "no_redecode_60x": true,
+   "one_atlas": true,
+   "frame_bounds": true,
+   "release": true
+  },
+  {
+   "sample": "P07",
+   "native_evidence": "tmp/checks/m32b2-P07-1798031157632484600/m32_play.json",
+   "opening": {
+    "epoch": 0,
+    "errors": 0,
+    "estimated_rgba_bytes": 11972352,
+    "frame_regions": 52,
+    "loads": 44,
+    "sheets": 7,
+    "textures": 44
+   },
+   "complete": true,
+   "failures": [],
+   "same_instance_60x": true,
+   "no_redecode_60x": true,
+   "one_atlas": true,
+   "frame_bounds": true,
+   "release": true
+  },
+  {
+   "sample": "P08",
+   "native_evidence": "tmp/checks/m32b2-P08-1798031306058729700/m32_play.json",
+   "opening": {
+    "epoch": 0,
+    "errors": 0,
+    "estimated_rgba_bytes": 12643840,
+    "frame_regions": 52,
+    "loads": 50,
+    "sheets": 7,
+    "textures": 50
+   },
+   "complete": true,
+   "failures": [],
+   "same_instance_60x": true,
+   "no_redecode_60x": true,
+   "one_atlas": true,
+   "frame_bounds": true,
+   "release": true
+  },
+  {
+   "sample": "P09",
+   "native_evidence": "tmp/checks/m32b2-P09-1798031324979584500/m32_play.json",
+   "opening": {
+    "epoch": 0,
+    "errors": 0,
+    "estimated_rgba_bytes": 12427264,
+    "frame_regions": 52,
+    "loads": 47,
+    "sheets": 7,
+    "textures": 47
+   },
+   "complete": true,
+   "failures": [],
+   "same_instance_60x": true,
+   "no_redecode_60x": true,
+   "one_atlas": true,
+   "frame_bounds": true,
+   "release": true
+  },
+  {
+   "sample": "P10",
+   "native_evidence": "tmp/checks/m32b2-P10-1798031343400833300/m32_play.json",
+   "opening": {
+    "epoch": 0,
+    "errors": 0,
+    "estimated_rgba_bytes": 12496384,
+    "frame_regions": 52,
+    "loads": 49,
+    "sheets": 7,
+    "textures": 49
+   },
+   "complete": true,
+   "failures": [],
+   "same_instance_60x": true,
+   "no_redecode_60x": true,
+   "one_atlas": true,
+   "frame_bounds": true,
+   "release": true
+  },
+  {
+   "sample": "P11",
+   "native_evidence": "tmp/checks/m32b2-P11-1798031361846543000/m32_play.json",
+   "opening": {
+    "epoch": 0,
+    "errors": 0,
+    "estimated_rgba_bytes": 12505600,
+    "frame_regions": 52,
+    "loads": 48,
+    "sheets": 7,
+    "textures": 48
+   },
+   "complete": true,
+   "failures": [],
+   "same_instance_60x": true,
+   "no_redecode_60x": true,
+   "one_atlas": true,
+   "frame_bounds": true,
+   "release": true
+  },
+  {
+   "sample": "P12",
+   "native_evidence": "tmp/checks/m32b2-P12-1798031380252682000/m32_play.json",
+   "opening": {
+    "epoch": 0,
+    "errors": 0,
+    "estimated_rgba_bytes": 12365312,
+    "frame_regions": 52,
+    "loads": 46,
+    "sheets": 7,
+    "textures": 46
+   },
+   "complete": true,
+   "failures": [],
+   "same_instance_60x": true,
+   "no_redecode_60x": true,
+   "one_atlas": true,
+   "frame_bounds": true,
+   "release": true
+  }
+ ]
+}

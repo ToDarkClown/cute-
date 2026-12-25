@@ -1,0 +1,296 @@
+{
+  "scope": "Offline B2 from real M3-A road seed, no simulation/native window. No claim about formal maps, balance, human feel. Art fit audits use real source alpha, not an in-engine screenshot.",
+  "recipe_sha256": "a0d59df91b2913d78d6c1c62e4cc2910311824eff0279e2bfedb51fdd23e0744",
+  "by_brief": {
+    "Q01": {
+      "routes": 24,
+      "arrangements": 144,
+      "scene_accepted": 132,
+      "rejected": {
+        "B2_HOME_BLOCKS_LEGAL_FOOT": 12
+      },
+      "unique_layouts": 132,
+      "sizes": {
+        "main": 347,
+        "tree": 268,
+        "small": 561,
+        "low": 494
+      },
+      "group_count": {
+        "min": 2,
+        "median": 3.0,
+        "max": 5
+      },
+      "free_cells": {
+        "min": 32,
+        "median": 43.0,
+        "max": 57
+      },
+      "upper_overflow_world_px": 0,
+      "fit_by_view": {
+        "s74_landmark_home_spring_blue_rain_nursery/east": 11,
+        "s74_landmark_home_spring_default/east": 11,
+        "s74_landmark_home_spring_honey_seed_exchange/east": 11,
+        "s74_landmark_home_spring_mint_roof_vent/east": 11,
+        "s74_landmark_home_spring_pear_glass_bloom/east": 11,
+        "s74_landmark_home_spring_blue_rain_nursery/south": 6,
+        "s74_landmark_home_spring_default/south": 6,
+        "s74_landmark_home_spring_honey_seed_exchange/south": 6,
+        "s74_landmark_home_spring_mint_roof_vent/south": 6,
+        "s74_landmark_home_spring_pear_glass_bloom/south": 6,
+        "s74_landmark_home_spring_blue_rain_nursery/west": 4,
+        "s74_landmark_home_spring_default/west": 4,
+        "s74_landmark_home_spring_honey_seed_exchange/west": 4,
+        "s74_landmark_home_spring_mint_roof_vent/west": 4,
+        "s74_landmark_home_spring_pear_glass_bloom/west": 4,
+        "s74_landmark_home_spring_blue_rain_nursery/north": 1,
+        "s74_landmark_home_spring_default/north": 1,
+        "s74_landmark_home_spring_honey_seed_exchange/north": 1,
+        "s74_landmark_home_spring_mint_roof_vent/north": 1,
+        "s74_landmark_home_spring_pear_glass_bloom/north": 1
+      },
+      "empty_cell_center_hits": 0,
+      "adjacent_pairs": {
+        "min": 28,
+        "median": 38.5,
+        "max": 65
+      },
+      "inside_members": {
+        "min": 2,
+        "median": 6.0,
+        "max": 11
+      },
+      "main_roles": {
+        "min": 1,
+        "median": 3.0,
+        "max": 4
+      },
+      "locked": {
+        "route": "Q01-3ecd5d678a6c",
+        "group": 1,
+        "exact_group_hash": "6180171d4322616c9edae499cfce137b53bc7e9c8a1f0b8eb5ca4e068eaac3d1",
+        "same_seed_same_input": true,
+        "scene_does_not_reroll_atmosphere": true,
+        "atmosphere_does_not_reroll_scene": true,
+        "preserved_3_treasures_seals_and_high": true,
+        "unresolvable_lock_rejected": true
+      },
+      "native_assets": [
+        "res://assets/garden_guard_s5_scene/bush_flower.png",
+        "res://assets/garden_guard_s5_scene/bush_round.png",
+        "res://assets/garden_guard_s5_scene/flower_patch.png",
+        "res://assets/garden_guard_s5_scene/grass_tuft.png",
+        "res://assets/garden_guard_s5_scene/prop_barrel.png",
+        "res://assets/garden_guard_s5_scene/prop_bucket.png",
+        "res://assets/garden_guard_s5_scene/prop_crate.png",
+        "res://assets/garden_guard_s5_scene/prop_stump.png",
+        "res://assets/garden_guard_s7_4/spring/props/hero_garden_flower.png",
+        "res://assets/garden_guard_s7_4/spring/props/hero_nursery_bed.png",
+        "res://assets/garden_guard_s7_4/spring/props/hero_pear_blossom.png",
+        "res://assets/garden_guard_s7_4/spring/props/hero_propagation_house.png",
+        "res://assets/garden_guard_s7_4/spring/props/hero_spring_pear.png",
+        "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_004.png",
+        "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_007.png",
+        "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_018.png",
+        "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_031.png",
+        "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_033.png",
+        "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_005.png"
+      ],
+      "registered_hash_checks": 19
+    },
+    "Q02": {
+      "routes": 24,
+      "arrangements": 144,
+      "scene_accepted": 131,
+      "rejected": {
+        "B2_EDGE_ONLY": 1,
+        "B2_HOME_BLOCKS_LEGAL_FOOT": 12
+      },
+      "unique_layouts": 131,
+      "sizes": {
+        "main": 131,
+        "tree": 541,
+        "small": 748,
+        "low": 514
+      },
+      "group_count": {
+        "min": 2,
+        "median": 3,
+        "max": 5
+      },
+      "free_cells": {
+        "min": 31,
+        "median": 46,
+        "max": 58
+      },
+      "upper_overflow_world_px": 0,
+      "fit_by_view": {
+        "s74_landmark_home_summer_blue_moon_mill/east": 7,
+        "s74_landmark_home_summer_brass_lock_granary/east": 7,
+        "s74_landmark_home_summer_default/east": 7,
+        "s74_landmark_home_summer_double_blue_mill/east": 7,
+        "s74_landmark_home_summer_white_sail_grain_quay/east": 7,
+        "s74_landmark_home_summer_blue_moon_mill/west": 9,
+        "s74_landmark_home_summer_brass_lock_granary/west": 9,
+        "s74_landmark_home_summer_default/west": 9,
+        "s74_landmark_home_summer_double_blue_mill/west": 9,
+        "s74_landmark_home_summer_white_sail_grain_quay/west": 9,
+        "s74_landmark_home_summer_blue_moon_mill/south": 4,
+        "s74_landmark_home_summer_brass_lock_granary/south": 4,
+        "s74_landmark_home_summer_default/south": 4,
+        "s74_landmark_home_summer_double_blue_mill/south": 4,
+        "s74_landmark_home_summer_white_sail_grain_quay/south": 4,
+        "s74_landmark_home_summer_blue_moon_mill/north": 2,
+        "s74_landmark_home_summer_brass_lock_granary/north": 2,
+        "s74_landmark_home_summer_default/north": 2,
+        "s74_landmark_home_summer_double_blue_mill/north": 2,
+        "s74_landmark_home_summer_white_sail_grain_quay/north": 2
+      },
+      "empty_cell_center_hits": 0,
+      "adjacent_pairs": {
+        "min": 26,
+        "median": 44,
+        "max": 79
+      },
+      "inside_members": {
+        "min": 1,
+        "median": 7,
+        "max": 12
+      },
+      "main_roles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "locked": {
+        "route": "Q02-a2bff591c6d5",
+        "group": 1,
+        "exact_group_hash": "4961a267171e9cf09b3de78f6e563283a20e7d623981bd70d67de3fbb8245761",
+        "same_seed_same_input": true,
+        "scene_does_not_reroll_atmosphere": true,
+        "atmosphere_does_not_reroll_scene": true,
+        "preserved_3_treasures_seals_and_high": true,
+        "unresolvable_lock_rejected": true
+      },
+      "native_assets": [
+        "res://assets/garden_guard_s5_scene/bush_round.png",
+        "res://assets/garden_guard_s5_scene/grass_tuft.png",
+        "res://assets/garden_guard_s5_scene/prop_barrel.png",
+        "res://assets/garden_guard_s5_scene/prop_bucket.png",
+        "res://assets/garden_guard_s5_scene/prop_fence.png",
+        "res://assets/garden_guard_s5_scene/prop_stones.png",
+        "res://assets/garden_guard_s7_4/summer/props/hero_blue_roof_shed.png",
+        "res://assets/garden_guard_s7_4/summer/props/hero_reed_clump.png",
+        "res://assets/garden_guard_s7_4/summer/props/hero_riverside_willow.png",
+        "res://assets/garden_guard_s7_4/summer/props/hero_smooth_stone.png",
+        "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_006.png",
+        "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_007.png",
+        "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_010.png",
+        "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_026.png",
+        "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_048.png",
+        "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_052.png",
+        "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_012.png",
+        "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_016.png",
+        "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_018.png",
+        "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_019.png",
+        "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_039.png",
+        "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_053.png",
+        "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_054.png"
+      ],
+      "registered_hash_checks": 23
+    },
+    "Q03": {
+      "routes": 24,
+      "arrangements": 144,
+      "scene_accepted": 114,
+      "rejected": {
+        "B2_SHORT_SPUR": 12,
+        "B2_HOME_BLOCKS_LEGAL_FOOT": 12,
+        "B2_NO_LANDMARK": 6
+      },
+      "unique_layouts": 114,
+      "sizes": {
+        "main": 237,
+        "small": 620,
+        "tree": 382,
+        "low": 282
+      },
+      "group_count": {
+        "min": 2,
+        "median": 3.0,
+        "max": 5
+      },
+      "free_cells": {
+        "min": 31,
+        "median": 39.0,
+        "max": 45
+      },
+      "upper_overflow_world_px": 0,
+      "fit_by_view": {
+        "s74_landmark_home_ancient_bronze_cross_ridge/east": 6,
+        "s74_landmark_home_ancient_default/east": 6,
+        "s74_landmark_home_ancient_jade_double_stelae/east": 6,
+        "s74_landmark_home_ancient_silver_root_clamp/east": 6,
+        "s74_landmark_home_ancient_stone_archive_shelves/east": 6,
+        "s74_landmark_home_ancient_bronze_cross_ridge/south": 6,
+        "s74_landmark_home_ancient_default/south": 6,
+        "s74_landmark_home_ancient_jade_double_stelae/south": 6,
+        "s74_landmark_home_ancient_silver_root_clamp/south": 6,
+        "s74_landmark_home_ancient_stone_archive_shelves/south": 6,
+        "s74_landmark_home_ancient_bronze_cross_ridge/west": 7,
+        "s74_landmark_home_ancient_default/west": 7,
+        "s74_landmark_home_ancient_jade_double_stelae/west": 7,
+        "s74_landmark_home_ancient_silver_root_clamp/west": 7,
+        "s74_landmark_home_ancient_stone_archive_shelves/west": 7
+      },
+      "empty_cell_center_hits": 0,
+      "adjacent_pairs": {
+        "min": 25,
+        "median": 36.0,
+        "max": 50
+      },
+      "inside_members": {
+        "min": 2,
+        "median": 6.0,
+        "max": 14
+      },
+      "main_roles": {
+        "min": 1,
+        "median": 2.0,
+        "max": 3
+      },
+      "locked": {
+        "route": "Q03-3923c0622816",
+        "group": 1,
+        "exact_group_hash": "65fa23fcf0a8621e2c6a0f351c03fe38be4eee2dfcba1908af45a45425340b35",
+        "same_seed_same_input": true,
+        "scene_does_not_reroll_atmosphere": true,
+        "atmosphere_does_not_reroll_scene": true,
+        "preserved_3_treasures_seals_and_high": true,
+        "unresolvable_lock_rejected": true
+      },
+      "native_assets": [
+        "res://assets/garden_guard_s5_scene/bush_dark.png",
+        "res://assets/garden_guard_s5_scene/fern.png",
+        "res://assets/garden_guard_s5_scene/prop_branch.png",
+        "res://assets/garden_guard_s5_scene/prop_stones.png",
+        "res://assets/garden_guard_s7_4/ancient/props/hero_ancient_roots.png",
+        "res://assets/garden_guard_s7_4/ancient/props/hero_jade_archive.png",
+        "res://assets/garden_guard_s7_4/ancient/props/hero_moss_marker.png",
+        "res://assets/garden_guard_s7_4/ancient/props/hero_moss_stone.png",
+        "res://assets/garden_guard_s7_4/ancient/props/hero_tiny_ground_cover.png",
+        "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_fern_caps.png",
+        "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_ivy_urns.png",
+        "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_moss_lamp.png",
+        "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_ritual_basin.png",
+        "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_001.png",
+        "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_002.png",
+        "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_003.png",
+        "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_007.png",
+        "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprout_gate.png"
+      ],
+      "registered_hash_checks": 18
+    }
+  },
+  "elapsed_seconds": 24.36
+}

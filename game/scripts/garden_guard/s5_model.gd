@@ -1462,6 +1462,9 @@ func growth_already_available(id: String, battle: Dictionary) -> bool:
 			return target in legacy.get(key, []) or (locked is Array and target not in locked)
 	return false
 
+func _outpost_settlement_award(battle:Dictionary,profile:Dictionary)->int:
+	return S5Combat.Outpost.award(battle,profile)
+
 func settle() -> bool:
 	if finishing_wave:return false
 	if is_s5() and state.battle.get("goal_deferred",false):return false
@@ -1478,7 +1481,7 @@ func settle() -> bool:
 	var quote := Economy.battle_quote(battle.level, battle.first_clear, level().get("economy", {}))
 	if battle.get("economy_version", 0) != Economy.VERSION:
 		quote = {"base": Progress.CLEAR_COINS * int(Economy.config().legacy_multiplier), "chapter": 0, "replay": 0}
-	var outpost_award: int = S5Combat.Outpost.award(battle,state.profile)
+	var outpost_award: int = _outpost_settlement_award(battle,state.profile)
 	if outpost_award>0:quote.outpost=outpost_award
 	var earned := Wallet.credit(state.profile, int(quote.base + quote.chapter + quote.replay) + outpost_award,
 		"campaign", battle.id, "campaign", int(state.mission_counter))

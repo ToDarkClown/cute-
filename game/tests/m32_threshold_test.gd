@@ -56,7 +56,11 @@ func inspect(lay:Dictionary,spec:Dictionary,tag:String)->void:
 		var at:Vector2=Vector2(r.threshold_a).lerp(r.threshold_b,k/20.)
 		var uv:=Vector2i(((at-bounds.position)*coord_scale).floor())
 		if Rect2i(Vector2i.ZERO,raster.get_size()).has_point(uv) and raster.get_pixelv(uv).a>.50:opaque+=1
-	ck(absf(r.door_clear_width-r.road_width)<.25,tag+" source doorposts span the road")
+	if native:
+		var g:=preload("res://tests/m32_directional_homes.gd").source_for(spec,r.face)
+		ck(r.native_art and absf(r.door_clear_width-g.source_width*r.source_scale)<.03 and absf(g.measure.source_door_span-g.measure.model_door_span)<.0001,tag+" physical original door proportions under one whole-house scale")
+		if r.face.y!=0:ck(g.door_delta_y_source_px<.05,tag+" horizontal native front/back threshold")
+	else:ck(absf(r.door_clear_width-r.road_width)<.25,tag+" legacy comparator keeps its original road-width rule")
 	ck(opaque==21,tag+" opaque painted threshold across all 21 samples")
 	ck(Fit.OUT.encloses(bounds),tag+" inside board")
 	ck(r.press_px>=8.,tag+" threshold pushed onto approach")

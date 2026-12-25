@@ -1,0 +1,155 @@
+{
+  "reference": "deepseek",
+  "original_sprite_factor": 0.68,
+  "tier_scale": [
+    1,
+    1.08,
+    1.15
+  ],
+  "actors": {
+    "deepseek": {
+      "source": "assets/garden_guard_s5/battle/deepseek/idle.png",
+      "frames": 4,
+      "area": 4061.5,
+      "idle_first_bbox": [
+        22,
+        21,
+        105,
+        112
+      ],
+      "median_extent": [
+        72.5,
+        89.0
+      ],
+      "ratio": 1.0,
+      "before_equivalent_px": 43.336,
+      "after_equivalent_px": 43.336
+    },
+    "bigmouth": {
+      "source": "assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_idle.png",
+      "frames": 2,
+      "area": 5451.0,
+      "idle_first_bbox": [
+        15,
+        50,
+        112,
+        125
+      ],
+      "median_extent": [
+        98.0,
+        74.0
+      ],
+      "ratio": 0.906347,
+      "before_equivalent_px": 50.205,
+      "after_equivalent_px": 45.503
+    },
+    "healer": {
+      "source": "assets/brown_bunny/Creatures Animated/Healer/Healer_Idle.png",
+      "frames": 2,
+      "area": 3937.0,
+      "idle_first_bbox": [
+        26,
+        45,
+        105,
+        124
+      ],
+      "median_extent": [
+        80.0,
+        78.5
+      ],
+      "ratio": 1.0,
+      "before_equivalent_px": 42.667,
+      "after_equivalent_px": 42.667
+    },
+    "longneck": {
+      "source": "assets/brown_bunny/Creatures Animated/Long neck/LongNeck_idle.png",
+      "frames": 2,
+      "area": 5607.0,
+      "idle_first_bbox": [
+        6,
+        6,
+        121,
+        125
+      ],
+      "median_extent": [
+        115.0,
+        116.5
+      ],
+      "ratio": 0.89365,
+      "before_equivalent_px": 50.918,
+      "after_equivalent_px": 45.503
+    },
+    "mushroom": {
+      "source": "assets/garden_guard_s3/actors/mushroom/idle.png",
+      "frames": 4,
+      "area": 6652.0,
+      "idle_first_bbox": [
+        14,
+        24,
+        113,
+        116
+      ],
+      "median_extent": [
+        100.0,
+        92.0
+      ],
+      "ratio": 0.820458,
+      "before_equivalent_px": 55.461,
+      "after_equivalent_px": 45.503
+    },
+    "fog": {
+      "source": "assets/brown_bunny/Creatures Animated/Fog/Fog_idle.png",
+      "frames": 2,
+      "area": 6811.0,
+      "idle_first_bbox": [
+        6,
+        25,
+        124,
+        110
+      ],
+      "median_extent": [
+        115.0,
+        83.5
+      ],
+      "ratio": 0.810825,
+      "before_equivalent_px": 56.12,
+      "after_equivalent_px": 45.503
+    },
+    "bell": {
+      "source": "assets/garden_guard_s3/actors/bell/idle.png",
+      "frames": 4,
+      "area": 6145.5,
+      "idle_first_bbox": [
+        25,
+        13,
+        102,
+        116
+      ],
+      "median_extent": [
+        77.0,
+        103.0
+      ],
+      "ratio": 0.853599,
+      "before_equivalent_px": 53.307,
+      "after_equivalent_px": 45.503
+    },
+    "claude": {
+      "source": "assets/garden_guard_s5/battle/claude/idle_inbetweens.png",
+      "frames": 13,
+      "area": 5686,
+      "idle_first_bbox": [
+        5,
+        31,
+        123,
+        112
+      ],
+      "median_extent": [
+        118,
+        81
+      ],
+      "ratio": 0.88742,
+      "before_equivalent_px": 51.276,
+      "after_equivalent_px": 45.503
+    }
+  }
+}

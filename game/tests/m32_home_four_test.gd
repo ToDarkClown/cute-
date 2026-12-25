@@ -55,6 +55,7 @@ func inspect(spec:Dictionary,face:Vector2i,lay:Dictionary,label:String)->void:
 	if g.is_empty():missing.append(tag);ck(false,tag+" missing image or valid calibrated sill");return
 	var rr:=A.fit(lay,0,spec)
 	if rr.is_empty():ck(false,tag+" native drawing missing");return
+	g=g.duplicate();g.scale=rr.source_scale
 	if label=="technical":
 		n_tech+=1
 		var hash:=FileAccess.get_sha256(g.path)
@@ -74,9 +75,24 @@ func inspect(spec:Dictionary,face:Vector2i,lay:Dictionary,label:String)->void:
 	else:n_actual+=1
 	ck(rr.native_skin==id and rr.native_face==word and rr.native_file==g.path,tag+" exact skin and native facing")
 	ck(rr.mirrored==false and rr.draw_rect.size.is_equal_approx(Vector2(g.size)*float(g.scale)),tag+" same aspect; no rotation, flip or warp")
-	ck(absf(rr.door_clear_width-54.)<.25,tag+" door and road width match")
+	var target:Vector2=g.body_reference;var sz:Vector2=rr.body.size
+	var relative_area:=sz.x*sz.y/(target.x*target.y)
+	ck(relative_area<=1.001 and maxf(sz.x/target.x,sz.y/target.y)<=1.151 and maxf(sz.x/target.x,sz.y/target.y)>=.999,tag+" same whole-building area, with 15 percent axis safety bound")
+	ck(absf(rr.door_clear_width-g.source_width*g.scale)<.02 and absf(rr.door_clear_width-g.original_door_span*g.scale)<2.5,tag+" native sill shares the building scale, not the road width")
+	var m:Dictionary=g.measure
+	var model_span:=float(m.get("model_door_span",-1.));var original:=float(m.get("source_door_span",-1.))
+	ck(original>0.0 and absf(model_span-original)<=.0001,tag+" physical threshold width equals original model, not expanded")
+	var src_mesh:Variant=m.get("source_mesh_span_xy",[]);var dst_mesh:Variant=m.get("mesh_span_xy",[])
+	var face_ratio_ok:=false
+	if src_mesh is Array and dst_mesh is Array and src_mesh.size()==2 and dst_mesh.size()==2:
+		# The source plane uses local Y across the threshold. Any back-face
+		# repair must still preserve the actual aperture/body width ratio.
+		if float(src_mesh[1])>0 and float(dst_mesh[1])>0 and original>0:
+			face_ratio_ok=absf(model_span/float(dst_mesh[1])-original/float(src_mesh[1]))<=.012
+	ck(face_ratio_ok,tag+" model-relative original door proportion")
+	if face.y!=0:ck(g.door_delta_y_source_px<=.05 and rr.door_delta_y<.05,tag+" horizontal projected threshold in source and game")
 	ck(rr.press_px>=8.0 and rr.cap_visible==0,tag+" complete real road end concealed")
-	ck(rr.covered_feet==0 and rr.other_road_centers_covered==0 and rr.treasure_conflicts==0,tag+" legal pads, other roads and treasure clear")
+	ck(rr.covered_feet==0 and rr.covered_foot_fringe==0 and rr.other_road_centers_covered==0 and rr.treasure_conflicts==0,tag+" legal pads, other roads and treasure clear")
 	ck(A.Edge.OUT.encloses(rr.body),tag+" board encloses house")
 	if lay.get("home_spur",false) and face==Vector2i.DOWN:ck(rr.exposed_bay_px>=9.,tag+" visible bank-to-house gap")
 	var pts:=0
@@ -84,6 +100,17 @@ func inspect(spec:Dictionary,face:Vector2i,lay:Dictionary,label:String)->void:
 		var at:Vector2=Vector2(rr.threshold_a).lerp(rr.threshold_b,i/20.)
 		pts+=int(A.opaque(g,rr.body.position,at))
 	ck(pts==21,tag+" painted sill spans real width")
-	rows.append({"test":tag,"skin":id,"direction":word,"path":g.path,"cap_visible":rr.cap_visible,"covered_feet":rr.covered_feet,
+	var detail:Dictionary={};var candidates:Dictionary={}
+	if rr.cap_visible or rr.covered_feet or rr.other_road_centers_covered or rr.treasure_conflicts or pts<21:
+		var protected:=A.sample_lists(lay,A.Term.directions(lay,0))
+		for kind:String in ["pads","road","chest","cap"]:
+			candidates[kind]=[]
+			var entries:Array=[]
+			for pos:Vector2 in protected[kind]:
+				candidates[kind].append([pos.x,pos.y])
+				if A.opaque(g,rr.body.position,pos)!=(kind=="cap"):
+					entries.append([snappedf(pos.x,.1),snappedf(pos.y,.1)])
+			if not entries.is_empty():detail[kind]=entries
+	rows.append({"test":tag,"skin":id,"direction":word,"path":g.path,"overlap_points_board":detail,"protected_probes_if_failed":candidates,"cap_visible":rr.cap_visible,"covered_feet":rr.covered_feet,
 		"covered_road_centers":rr.other_road_centers_covered,"treasure_conflicts":rr.treasure_conflicts,"exposed_bay_px":rr.exposed_bay_px,
-		"ink_sill":pts,"press":rr.press_px,"side":rr.side_offset_px,"size":str(rr.body.size),"origin":str(rr.body.position)})
+		"ink_sill":pts,"door_width":rr.door_clear_width,"door_delta_y_source_px":g.door_delta_y_source_px,"source_mesh_door":original,"candidate_mesh_door":model_span,"body_reference":str(target),"press":rr.press_px,"side":rr.side_offset_px,"size":str(rr.body.size),"origin":str(rr.body.position)})

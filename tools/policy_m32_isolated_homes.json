@@ -1,0 +1,416 @@
+{
+  "scope": "M3 batch 2 B2 isolated trial only; 2026-12-23 project-owner requested modeling of all six regional and 25 shop warehouses. Not a shipping art or legal approval.",
+  "source": "Project-authored original Blender geometry and original catalog references; Blender 4.3.2 fixed-camera re-renders; north/south geometry repairs recorded in reproducible archive.",
+  "license": "Project-art derivation for development sample, no new external images introduced; does not authorize distribution.",
+  "source_archive": "design/garden-guard/M3仓库四向/原门与正向修订/M32-R3-仓库原比例-原模型和制作工具.zip",
+  "source_archive_sha256": "683d37d9508d11c70292be33e3db527654c2f9c0aaf28f525f8a4a3c2a48d942",
+  "image_index_sha256": "a9286db01bf0af3295af123eee1f736b9b4d659f237f4db09aad4c0166ad4fbd",
+  "skins": [
+    {
+      "id": "s74_landmark_home_spring_default",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/default.png",
+      "reference_sha256": "260953e2db75a7db0a3f994287d7854ae73a6d1101dd2d25adcbe7ede1d7559f",
+      "directory": "spring/default",
+      "directions": {
+        "west": "1d2aeb78ed386e1339650c2533050b1d10b08ca7cd754e2431d167efb5e7ca73",
+        "east": "1501155de247bac964a95fa36bfc163a5b11296d08c54e5d490ebae4daf33901",
+        "north": "60d0cec710cefe2082f52fd115c4aefd970be53bc84bb58338fb4bcabca32521",
+        "south": "27ab9ea422093e1c9edfa1aeb4d9f271db9b55d49385aea6d751d7ec3499d25e"
+      },
+      "anchors_sha256": "32b8ff7c7b1cd8b6993e86bf96e0e2e4a1ee277823b5cf1ae687ff67f18eb586"
+    },
+    {
+      "id": "s74_landmark_home_spring_pear_glass_bloom",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/pear_glass_bloom.png",
+      "reference_sha256": "834ae474fb032de2130de64ab29a7a8c38ca62e0fd43b17c315552acbe865371",
+      "directory": "spring/pear_glass_bloom",
+      "directions": {
+        "west": "be86fde99a367ad0eeb5f53f1f6b1bb3cbac5ec0b9151693afd8e12d81cb2fa3",
+        "east": "24935c7f25021c11333150138cb841ea7ddb28cc23f3e891353d934fdcdc1ac2",
+        "north": "ec099e334972293e4339e5cd29fb31ca38cf41de53aa0ae2ffeeaec02e08031a",
+        "south": "9272a32fb7feddadcf972987f0f462d44e127dc2112b1ea0ae0f86de6dce74fb"
+      },
+      "anchors_sha256": "3c533afc3380d83c06ab9d5e00bf03f132b9817de6e1d5117732ca4bdcf27c2f"
+    },
+    {
+      "id": "s74_landmark_home_spring_mint_roof_vent",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/mint_roof_vent.png",
+      "reference_sha256": "aec100eaad7b437953be38ecb44fc2bcce61e33d663edfdfa60efe0030821f13",
+      "directory": "spring/mint_roof_vent",
+      "directions": {
+        "west": "a34f651b470647b1d6e4420153a5c7b2767478fed705ff320df8c4dd00d46177",
+        "east": "013128b92ad96ebf4dd1201d509694a806914346d78a4d65bab162d85fbcec75",
+        "north": "67dab956ee7de58c19ed3ca3597993959a5dc8a577a6a2aa33165fd6b5ab80ed",
+        "south": "34ac3787799dac33694159c920e0d7a0963b1df7a20e8db7ec74f086aefe567c"
+      },
+      "anchors_sha256": "24ae8d770b2af5180c59a205046400efb5607a2ecf835be3f5f9469285c230e4"
+    },
+    {
+      "id": "s74_landmark_home_spring_honey_seed_exchange",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/honey_seed_exchange.png",
+      "reference_sha256": "67d15ac9d043a9c937f583eccf3d73a59030edf379f0c6094af662263d991d98",
+      "directory": "spring/honey_seed_exchange",
+      "directions": {
+        "west": "1636cd6f9dd93df7808ba5b75da01fd56b0523a123e41951e6525a1e74782bd0",
+        "east": "d8a0a1ca702fd01d1e58a8901ba971882b28ba0f433804ce1739427e97677c98",
+        "north": "693093ad88aa4e47871ae3040861b3fab4a8ad265b149af8a5e4e2e55df75fd2",
+        "south": "fe5ee90b50ac5ad5b00ec70184363da8c81d611f6afef6756e8b09041dd782c8"
+      },
+      "anchors_sha256": "5e93247cabb95fd369b30595aeeafd537844685dd0f12644e274059c4aa5abc1"
+    },
+    {
+      "id": "s74_landmark_home_spring_blue_rain_nursery",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/blue_rain_nursery.png",
+      "reference_sha256": "9be89e4b5c8526cc55b14340b005121d7adda249128fdb25c040a21b70c234d3",
+      "directory": "spring/blue_rain_nursery",
+      "directions": {
+        "west": "531543dc8903140dd8b030e6c5af3e4542813dd46a192aa42e147666517b2cd9",
+        "east": "63340ff68edead2a3fa1268b4cc54f15ec318ec0c9b6fc26566b9b80cb08037e",
+        "north": "740c1fccdb932dc24ba60e9b4862be04d9a288774fec28f57fea2c63b5a32783",
+        "south": "60c6ed6269c30f2c13fef43b7f9cdb17de1f06ddfabb9984f6934517ae83be43"
+      },
+      "anchors_sha256": "85a3558e749fa6834f403afbe179b94199291bb913af04bfc4cce4918fc1b1fd"
+    },
+    {
+      "id": "s74_landmark_home_summer_default",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/default.png",
+      "reference_sha256": "c5ae8d4a99cc72db073c4d2131072a88934bb230f01ac3d973c948d0ed18a2d4",
+      "directory": "summer/default",
+      "directions": {
+        "west": "3297df83141887ff2a3bccbdf8417f989ae3f28f07592dd822361caa7a28e5ac",
+        "east": "61f93545dd468c6fe9670e66c1eaae3ed817eece58f15a9f0fe3005addb1feec",
+        "north": "4709da59197bb38c15027842b32157bbaf8737c00ab5eecc2e6828a30018b1be",
+        "south": "49f657baa1f8494f8dee88febce1bbb5392d25a97d473f2a2a6be75cdd1e4721"
+      },
+      "anchors_sha256": "b472ec88d7c15523c23e652dafcf579f1bb06c0ae4772e925230e667493edd82"
+    },
+    {
+      "id": "s74_landmark_home_summer_double_blue_mill",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/double_blue_mill.png",
+      "reference_sha256": "253cb2a0f69d82a9c0eda4dc53f44970b967442141a27f32502bf86ddc05222b",
+      "directory": "summer/double_blue_mill",
+      "directions": {
+        "west": "812a29d129ba5bf8cbe36c36cdac829966098fb6285af0bfb4c582fea6e083c4",
+        "east": "620beb39c45c979a1537bb7f418dde1621d2488a0884bfb715e49c1d025e8496",
+        "north": "793e3ca31e6c64f73d293c3dfd1ea73243d5c9cc495e1c72852f17eb3bac1e02",
+        "south": "36da9dfe5e1f26e6a70d6762786cd98fae8420e7a3f7c1edb0cf0ecc84cd08af"
+      },
+      "anchors_sha256": "6e94d6d3e694b02ddda171ce5c2c1ec79cbeda8e3e4bea9e89ab5a4a4ff84f1f"
+    },
+    {
+      "id": "s74_landmark_home_summer_white_sail_grain_quay",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/white_sail_grain_quay.png",
+      "reference_sha256": "8dcd40574fbdabe52f40aefcfe17a9c33458b15d08e723a91550d3c963ff60f8",
+      "directory": "summer/white_sail_grain_quay",
+      "directions": {
+        "west": "dcfadd1c2b8fe25b36f6bd633016e0b9a2edadf9ebd5fe9f12290c3c170f7f54",
+        "east": "8880a7f9bee0c3eba03bf01b5ab6d8741b2c7180e2263093de2f6db7291ee36b",
+        "north": "4981be40972ad4d6a872838b4c8135b4fd90ac5c1a6502a7e7f3a4d2c79e2a09",
+        "south": "b6c5ad7e470439c660c0cc8e19023b13827129e57cbaf2bead7c728695d3c64c"
+      },
+      "anchors_sha256": "ce9ff40f1c44d4b6b2fa468dc98f5b5e3e0da41f7da4e4d98b7e456f31643ac2"
+    },
+    {
+      "id": "s74_landmark_home_summer_brass_lock_granary",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/brass_lock_granary.png",
+      "reference_sha256": "066382bb824e9aaea9365e430d472b849d87e824ad7b2b1f6fd972c13fb44115",
+      "directory": "summer/brass_lock_granary",
+      "directions": {
+        "west": "6bee88022773cf4dff473ab4b933639fcc853d52e320cc623d525b282ad578dd",
+        "east": "caedf48bdce8fb16f90636baf78adc124c48845eb7de189e5b078b6619558967",
+        "north": "710e38ff0ac9c7ea3a11f83b315d415fadbfe1ad0344beec20743bfb7b2210b2",
+        "south": "d9f1bcec8a203eb8cd8e2c1c17191db5b61838b9d261023b92d85fbaba52d08f"
+      },
+      "anchors_sha256": "db1f7ba04e96de9e007e1006fba1ecf2b7625423cad17828104d1ddafeee6578"
+    },
+    {
+      "id": "s74_landmark_home_summer_blue_moon_mill",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/blue_moon_mill.png",
+      "reference_sha256": "57c684104978a5fd32021b728ca44fdebd3d223231a449a51701898aaddbb7e2",
+      "directory": "summer/blue_moon_mill",
+      "directions": {
+        "west": "d13abbb926ef25d26ff631dfccf45b582dd5bca52da6641fa6caf27e43a2c5a3",
+        "east": "9804f85894c9e9b68093069ea10e84f5ffd1193390062bef1b1db570c56c9052",
+        "north": "648d7ced67f44c83a4d670c5e80645c21d8726df7488e05fe9a4449b0a95ded0",
+        "south": "20d48068919d2618d2b6f16bc0f0e492ce054219961628c0b75c3198eef93e72"
+      },
+      "anchors_sha256": "f4cc6b2b9642cf1064cf8a552d96c402e0c7c81ec2fac281de5f202732bcce70"
+    },
+    {
+      "id": "s74_landmark_home_autumn_default",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/default.png",
+      "reference_sha256": "32c9ea0be3a4bdaf38f16a0ccecac7b02ad346fc96c999bf5d71145f2e259055",
+      "directory": "autumn/default",
+      "directions": {
+        "west": "c937260d9ee2789fb49b256a399111994ff49ac2fcfeebac37b1e875407dd358",
+        "east": "c6ab9306587f0bb6f581f0acd2a9ecc925bcf0ebed82b809a6bb1897599c7a68",
+        "north": "eec7260d319dc6cac98b945429bce29721592ae746e718c111939cee8cd7e85f",
+        "south": "010e66135f9c36789e84bd95f398fee4d70362522067b7c401f11adc83a9bc4a"
+      },
+      "anchors_sha256": "c4a0b6831d84d6d30fe549a79bc08d194831323fff5505cd8762164c8640aa17"
+    },
+    {
+      "id": "s74_landmark_home_autumn_harvest_bell_gate",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/harvest_bell_gate.png",
+      "reference_sha256": "cb037305c76aac610d89aa8e48d0744869960a04d1ca32bbe04a50d4366a3c04",
+      "directory": "autumn/harvest_bell_gate",
+      "directions": {
+        "west": "9ce5e2504bbbebbc3fed1596abf4db51cd0d88743154e86cfef0df6d3f1fb3c8",
+        "east": "95ed4270d2b8bab9cd73cdd1fc1d914054a0b93082b44a0f6bad818b17432d6a",
+        "north": "622dbc5c827e169440ad27958c73d94c9931f2e6eba324e87885472bb04dce1d",
+        "south": "46b4d75f823fad53962b730dc0edbf21e89acbeb6504c80877fe5bd0b6616e55"
+      },
+      "anchors_sha256": "a6d43ac5847b9584f07f482088687d4a1db24725d3ab0551cda3fcc864c072bb"
+    },
+    {
+      "id": "s74_landmark_home_autumn_orchard_fair_canopy",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/orchard_fair_canopy.png",
+      "reference_sha256": "f3b7bbd7a63d515fdecad92bf1284025d941d013b7f551b110bab2eadd729320",
+      "directory": "autumn/orchard_fair_canopy",
+      "directions": {
+        "west": "1f21ad83d8da680a56888370e07dbc8193859d262359f02270cd36bc2e6283d5",
+        "east": "5af9422c953e3eaf3690f366af6a77085a0c2b50abe76c38f5c0ed5116cdff5c",
+        "north": "cf2e752db1e7c8dc17bfe1e4896bd3de8553e4ded3bc24e8279d317d0f2d3c75",
+        "south": "ebe32a64ac97007bf2e94450bd8cd8d28000bc5420a1c9556bed0b98ac625ee3"
+      },
+      "anchors_sha256": "a986a22ac837cdc27743b424dbbcf3727906e7ef2ebd08b4300f92577ac158f3"
+    },
+    {
+      "id": "s74_landmark_home_autumn_cedar_step_wagon",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/cedar_step_wagon.png",
+      "reference_sha256": "94d6e8b76430b55a7248329bc72ca1f430ee0752d310ce7c88b27a2a72e50cf8",
+      "directory": "autumn/cedar_step_wagon",
+      "directions": {
+        "west": "18fcee58fe1ca42ce22f5d3ddfdc464d2a790d56761af976b9300900aa7c9843",
+        "east": "0b3c861137a3e9715e6033f7372b64c7b446768b27c5eebe326a7921d8051901",
+        "north": "33e3bdd49f8d2b8b8a769714ea81244e7ce4a2e266413f3ae3417a28b6326a42",
+        "south": "d24cb464471b0c2beaf65c952fb0a4fad1fc0476643a5fd37f56b491b243a1f7"
+      },
+      "anchors_sha256": "3dc9a5376dcc07a3bc84da4ce2ee36cc7eff0374dfcaaeb132945601b0a1b7b5"
+    },
+    {
+      "id": "s74_landmark_home_autumn_cider_bakehouse",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/cider_bakehouse.png",
+      "reference_sha256": "2dd5f2293f88ab839b45e411295af363656b26e1dd1c3fe431170e4d9d2d6645",
+      "directory": "autumn/cider_bakehouse",
+      "directions": {
+        "west": "89ff5271bd9e66b570bdbfac69c2b4644a78fec0a8f89ae337854eb7242d71f9",
+        "east": "e8cb7801f9b5580cedacf1ca2c22dc8a9a7ffcaa0007aeddc985d997f7172191",
+        "north": "032b82e111a95c59e9109e8cf8acf59dcbcf3da66be94136641bbcf8e9fc28c9",
+        "south": "d40a824bf215f0f938f575a1c281d352e53ccfee9d2c68bc64db5918993dbee3"
+      },
+      "anchors_sha256": "1dc8c6c0da5ad0233ce7580a1c032c2dc861086d64d0a1b5f8bad7c21b4cde61"
+    },
+    {
+      "id": "s74_landmark_home_forest_default",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/default.png",
+      "reference_sha256": "789ac25714d4fbab065a604f273602664d25b2398cd6229889749f0420adb0d1",
+      "directory": "forest/default",
+      "directions": {
+        "west": "90c65a4430f1f3e7cfdad58fc56e1d5ab7592c812b4e31a5c2f32b4c18e5d575",
+        "east": "8e468585cac8b1a7b53e68200693c512ac431edc467986f3e62b6419304b179f",
+        "north": "faded0703652cf0a2f9ec4cb38f2588150f494390a21ac314ed5d62f7c3641fd",
+        "south": "cbc8965f81b2be08734d385c33b90918e51165853e109ccf4eb7f206419e5e68"
+      },
+      "anchors_sha256": "e1835972dc32bf77379ac7d97b88365090cf76035f79bd6c20f84e57857b6df3"
+    },
+    {
+      "id": "s74_landmark_home_forest_hanging_acorn_pods",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/hanging_acorn_pods.png",
+      "reference_sha256": "7a5e5215e65505712ee2a80428d88bc0be25e35619991b96efebf0e4d235fe18",
+      "directory": "forest/hanging_acorn_pods",
+      "directions": {
+        "west": "8df42df8cacfc1c80c566a8af266bec40d090d85b7f2dff62558a3716f0d4eb5",
+        "east": "c78e934476ef50639b423ca1edcd65af71f1350e9cae5fd77c3c4f00d804f712",
+        "north": "bf4416e3e80ef087c711f6acc73535dec3edc53b8f937e312d6ad4e427b1bcd4",
+        "south": "1f9292769749a02229d46bda5d093e325cda79be60fa634661b72bcd653f370b"
+      },
+      "anchors_sha256": "d599e9b0c8aaea00b7bd9c1f9477f500825915ffb9a33a8e3011c0a55a8caadd"
+    },
+    {
+      "id": "s74_landmark_home_forest_woodcutter_hoist",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/woodcutter_hoist.png",
+      "reference_sha256": "0b21c0dc3941e19cf1764037a435106c2e5360eadbccf5af75aa82d4d3483db4",
+      "directory": "forest/woodcutter_hoist",
+      "directions": {
+        "west": "14493b7ae24d4eed05d4e4ddde34289fd4aa53a19a70ca760c0ed649d6b87362",
+        "east": "52b9346c6e64f720f5e2b1fb9d25f8fd604c37d599529369b19f24f66314f4a3",
+        "north": "922b8578655781293747df2561814c1e705ff447fa7fe48a664bb1d1473b5f34",
+        "south": "475c5e98932418f770f3bf78bb2cfbe931b8410ab0c4cc85d3161e5af47b3501"
+      },
+      "anchors_sha256": "5bf0a74b7b51a2d7d9db7607db5babddf62b76e506a8cb3aed21d5d5f6d08a9e"
+    },
+    {
+      "id": "s74_landmark_home_forest_dew_leaf_crown",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/dew_leaf_crown.png",
+      "reference_sha256": "e1c9d2a2233b102dce54f7f021c7094801db02a8ebbc1ae51d1cb58b5ea79ebf",
+      "directory": "forest/dew_leaf_crown",
+      "directions": {
+        "west": "14eb8af66693e81ec9f077bcc9073fc11ba316738ce7a4df6757a1884889a92c",
+        "east": "3a3667477514a19e816fc080bf8acf678e41449bda836e0491e9180ef82ab0c2",
+        "north": "cf25f22624906dfefb6f0b17301051e7c31af2a394f98d6be688cd4136862803",
+        "south": "dc498219cb6bab380c9027c64c3c30f3f7eeec8fe95d7702dc006915d36ad0e8"
+      },
+      "anchors_sha256": "3530af1ebda18d4ec8f9342be51e2d79f7460c9137e65568630e75d19e5f018a"
+    },
+    {
+      "id": "s74_landmark_home_forest_boughside_loft",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/boughside_loft.png",
+      "reference_sha256": "79d9d790077c8a90218cbb2278ced57a11851c3fb9f969a50de00505dc62d5d1",
+      "directory": "forest/boughside_loft",
+      "directions": {
+        "west": "9f1f333ecdea6cb91d6cc3f07a66bae9b57e355f265678ba961705c538b4938b",
+        "east": "b4f5da29a46f693156e9b9aa74e6e9cfeb85fa4ccf40e8d91ac5f40fd9a31679",
+        "north": "20a2f013387270dfb295e7446521ea4f0a89235b85332afef859041b5a72db51",
+        "south": "17ed15407049461f13f242cc7336d3d73cae25da2c84ed3d269c16fc5f667134"
+      },
+      "anchors_sha256": "9d1c9fa374c858ba919f12ffeefbeeae5628104a91da41bece0af4cd97fb3b7e"
+    },
+    {
+      "id": "s74_landmark_home_snow_default",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/default.png",
+      "reference_sha256": "cc00049a79209438971db2f2adef360dc8046148ec97328e276d2541061cb6fc",
+      "directory": "snow/default",
+      "directions": {
+        "west": "977e26bba520ec5bcec6229b1fa4995d1c212046962f80966f3e7742acc1280e",
+        "east": "4f2cdd5c52ff8b9ae5172e4a3dd55fe639529c5c14925b34b9158670cc627ccb",
+        "north": "887f16d7d5b6e04f3db83c4ccc1c62e934f197c0689fbe411ef2f70a12a6b7b8",
+        "south": "57faf9ed5fc091ca04b7d7c3d320e5f174e62180ef46e82603a2053d0716fb08"
+      },
+      "anchors_sha256": "a3fb133debf77972a36c59e6817162c44445839712539e4c8761aa82274f378b"
+    },
+    {
+      "id": "s74_landmark_home_snow_aurora_cold",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/aurora_cold.png",
+      "reference_sha256": "89dde9d748bff8d62ad72edd31c386f519bbc8762238412912faec0304f13733",
+      "directory": "snow/aurora_cold",
+      "directions": {
+        "west": "0ad80b9b0ec1e7b6a7d41f6472ae35039648fa4cde044f8341f5c78b915f5615",
+        "east": "9c487da791b00d363f61cc030c624e56f2a219e8c676c3bcb5367f485b118999",
+        "north": "46232fede4cf597db1a74e218dca140320214b04f584c3cd163890b73b31cfd1",
+        "south": "ae2d01cec55af836500f9eace60f381fdc6ebc4792d6ea0a26e6b8d7422076d2"
+      },
+      "anchors_sha256": "7951904bb977e76b0f79c5ee2aaf5d4a04bc08519c85e7bd2b1006345e91c389"
+    },
+    {
+      "id": "s74_landmark_home_snow_frost_vent_stack",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/frost_vent_stack.png",
+      "reference_sha256": "44fe671f8de60f3f0059cb24519ca0ae801f0d1913a0c446bb5d689f62f0326e",
+      "directory": "snow/frost_vent_stack",
+      "directions": {
+        "west": "f64ec01e8b876f27476a0ad9ff2a988c01383ba67cb415649effe3f62f5013b2",
+        "east": "33fc93bdbc7ce74ea4dfb3c1f948c6ea4137565fdcb1362553361c821c09ee83",
+        "north": "2050ca378a80aca2a8d7a39131a298fdc6853c724eb0e27786b00ab4501811f1",
+        "south": "989a4a9053273b5cdcccffc77b6d54bb79c3fb1330d86b65f324a9cb54ca35ac"
+      },
+      "anchors_sha256": "22c9e01f35625cb0580f7d00f7992baa7a31b08391379abee071888322b62aec"
+    },
+    {
+      "id": "s74_landmark_home_snow_aurora_prism",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/aurora_prism.png",
+      "reference_sha256": "d55ceb1ac4fcbed515bf8bf70bbf9ff7f83ba6e8d08b08a30ed2b466d250f8f4",
+      "directory": "snow/aurora_prism",
+      "directions": {
+        "west": "b02ac984effa098ec65e18a8824790483bc8901ab450cad0bbac67296b26881e",
+        "east": "6cd8e63bf92953fccf70a6fa1b3d62e150ebc80b8622a14960e6c08f6d31180e",
+        "north": "256b7193b9b7fab9fdbbb1fe37673da444ca72c93bc50ba9fd1838aeac707569",
+        "south": "caeab7c258d5c5192ded19959082ac51c4bd37bb9dad1da86af3cb9cf49caaeb"
+      },
+      "anchors_sha256": "d6b2516a57886fd7837d2fc8734a9a6cffe164f8407bac54cdc3ab3a1f6ce608"
+    },
+    {
+      "id": "s74_landmark_home_snow_alpine_beacon",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/alpine_beacon.png",
+      "reference_sha256": "326f8921acc686d59c7b786e419dab6d0165b187f7f72b288787f500ffa40daf",
+      "directory": "snow/alpine_beacon",
+      "directions": {
+        "west": "e976f9a2775f97c629f2f25d9dde210cb2defe0b108ce3effacbd70f7be57bfc",
+        "east": "24dcd58cf78eaf264333bdf14688b9443e709e826c6af47e33da558172ac378a",
+        "north": "96f31d8e9458241155312033091b4348b6e3b359112aea3e1c3ac1f59d5b3541",
+        "south": "6c8b6997cc6dbb95bd50b2611d84ed5f97ae537348e4d2f299c43e43bc2a131c"
+      },
+      "anchors_sha256": "ffaedec6e29a17009b20092d0dafbad51dcfd69bd681a56182cdb16000d29c99"
+    },
+    {
+      "id": "s74_landmark_home_snow_berry_warming_depot",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/berry_warming_depot.png",
+      "reference_sha256": "26f3ba8a80aa40cb4bf5d819d10269af4d2aad64e8356f74f1b840ed92c3cd12",
+      "directory": "snow/berry_warming_depot",
+      "directions": {
+        "west": "efaca0d53ddb7535ad0c551f96a9260addcc59dc25bfcde43ae7bf22470f1c49",
+        "east": "3ba3bdb1323583596db01c188dd3265dfe927442cb0598096083ffeb7b6222ae",
+        "north": "d3bc7a4e330f2a3572418226caea329845ef610479bf165405da85752f31f64e",
+        "south": "acee24810d04c46a081c52097dc59e005b760dc361c9affe3eded740b8d972bb"
+      },
+      "anchors_sha256": "36f0749a0f4cbe6b1b6f5f8d72f01fe1c6746fdbdbf56286f4d5a3573b72d660"
+    },
+    {
+      "id": "s74_landmark_home_ancient_default",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/default.png",
+      "reference_sha256": "0fefc4533ed8db10b5ee0de20773f77f47be7795dff208ab1c64b26b411555bc",
+      "directory": "ancient/default",
+      "directions": {
+        "west": "03f7893858ff260d0916d44e4e00df79f9e71b640c92d39022ee95e5dc820f11",
+        "east": "eefb981b372df4f4ecb83bb2a21b77716f00cd47e415d2167fd5c2e023fde7ef",
+        "north": "d46406716145755f378ac5e6cc1deb533b307d48647d68c7dc0c032be3f495df",
+        "south": "bc2d440e750420f0ab346170324e96fb4fcd8db0c4d8fa159f57e991f8aa2646"
+      },
+      "anchors_sha256": "9076430e0c69475e538f0c740c6307ed305c2a7eb3bd566f5c43a14cc6d77aa8"
+    },
+    {
+      "id": "s74_landmark_home_ancient_bronze_cross_ridge",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/bronze_cross_ridge.png",
+      "reference_sha256": "6fb497e5d0d2bc0b733fcdb367d762e9259afaa0ae7c20235672300867fe97f8",
+      "directory": "ancient/bronze_cross_ridge",
+      "directions": {
+        "west": "9c98acf15a3d1bcd9183d2ef38ff2749f8ce5c57575b9c77db4a43e9c0f3c866",
+        "east": "c3a2a5e82e423b915debe341f263420ff5525ac7b3cd22d36cfc7cf2a6c07d06",
+        "north": "7dedb65177683256aa027a3cdb5154d3b9c1306d844fcdb7579ed9c32984de37",
+        "south": "b4d6f8a616273b4fe7902a0d7b8688551d45123ebe1a2826e106c68afd29841e"
+      },
+      "anchors_sha256": "84e334a8b7a8af04e3e522e3900c40d38df3343ef122d11c41dc15e87f2b5f3f"
+    },
+    {
+      "id": "s74_landmark_home_ancient_jade_double_stelae",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/jade_double_stelae.png",
+      "reference_sha256": "492f3a39e6a11f48b99511ff378838a47690f7b5a062d1477f6aa277635bbf1f",
+      "directory": "ancient/jade_double_stelae",
+      "directions": {
+        "west": "651ba8cca616dfafdd52f64bbf09e0f8da52984e0bf64a4dee79ca16fc611aeb",
+        "east": "b91dff713326cce75f728ca2c94ac4a1a8d551f328c38d3eda9c4f819f78ab3c",
+        "north": "f0e052d358dbe6ae8d25f34d72ee47b2689fa81e30b373335b048b51061cb683",
+        "south": "ac6342c2dffe386f621e6b1b039a5789d14d3193cf8522d0d3312462da55d82c"
+      },
+      "anchors_sha256": "f387f50da1fc7997f0d9ffbc4b5b8aa8af81558212216a71c0ad89acba7b0bc3"
+    },
+    {
+      "id": "s74_landmark_home_ancient_silver_root_clamp",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/silver_root_clamp.png",
+      "reference_sha256": "1b0744e866df7ae2ba52f25f2a223f9cd104bd893d6b62547356f7925b63c0f1",
+      "directory": "ancient/silver_root_clamp",
+      "directions": {
+        "west": "085d9fb075ea5dcd17318f895f1e8d3c1413ed2a04f6645ec4c6eef8a1f20ea9",
+        "east": "4a3fe9c5dc95f99fc4dc8c25f7d5ca28584e301a0ada890bcd7b541f9d2e8f29",
+        "north": "14961857f081943afdb9c0e0f8afc1b28f809877dfb851dca0808364c19af707",
+        "south": "94e26794be05c8c5c40c93c69ad8888b5978e88427568703bbd7c173dfd756c2"
+      },
+      "anchors_sha256": "d99744f9359590afb1297824c7acda3b265ce25c2eef243222f57f748e41d3db"
+    },
+    {
+      "id": "s74_landmark_home_ancient_stone_archive_shelves",
+      "source": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/stone_archive_shelves.png",
+      "reference_sha256": "d4de8b2d45c7c8edc1b030cff1f947a49b3ba66e3e5920b0431056e8242913b7",
+      "directory": "ancient/stone_archive_shelves",
+      "directions": {
+        "west": "2c96acab3005016ac3209b0a8ad50ac272e0b45adaab91cbcb5d1016be58e992",
+        "east": "6286af615fbafc13e1305908b5963cbef04e180d78bbe6ec3ad7bad538193e6a",
+        "north": "cb3c7c377222fdcacb5e94bda941a84e0f6a2c8b85d616a0a5695f2abe1cde25",
+        "south": "71c3d79a871f751a8b20580888761f724f287f3a7ae56040dc2f69247c81e90e"
+      },
+      "anchors_sha256": "fe897b3350f2a87e743d008b4dd1337c30b197eb1dfdd6d5f2e8d4b44da599c0"
+    }
+  ],
+  "prior_whole_house_sizes_sha256": "ca4d2bda81c9c92aa1b9fa6b5afc720a5360e4f59c032e2d7ea196ec8c430b06",
+  "model_proportion_evidence": "design/garden-guard/M3仓库四向/原门与正向修订/真实原门与四向投影证据.json",
+  "model_proportion_evidence_sha256": "fa69cd586135c75cbaad312a847396ecd1db9095206b0052791048aa60f4a08a"
+}

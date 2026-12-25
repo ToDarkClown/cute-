@@ -17,6 +17,9 @@ static func run(t)->void:
 	t.verify(probe.get("ladder",true)==false,"no ladder drawn in terminal layer")
 	var seam:Dictionary=probe.get("cap_mesh",{})
 	t.verify(seam.has("max_gap") and seam.get("checked",-1)==v.route_surface.endcaps.size() and float(seam.get("max_gap",-1.))>=0.0 and float(seam.max_gap)<=0.02,"actual drawn base ribbon meets all real end caps; no grass seam")
+	if m.m3_sample=="P12" and m.m1_layout().get("scenery","")=="B2":
+		var yard:Dictionary=seam.get("forest_yard_mesh",{})
+		t.verify(absf(float(yard.get("actual_scale",0.))-.90)<.002 and float(yard.get("center_gap",999.))<.02 and yard.get("length",0)==16.,"P12 actual native ribbon eases over 16 px with no lane/center movement")
 	if m.m3_sample=="P10":t.verify(seam.get("checked",0)>=2 and is_equal_approx(float(seam.get("terminal_width_factor",0.)),1.0),"both basket approaches keep full width to their real openings")
 	var targets:Array=probe.get("targets",[])
 	t.verify(targets.size()==(2 if m.m3_sample=="P10" else 1),"one active terminal HP anchor per real protection target")

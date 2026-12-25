@@ -1,0 +1,42 @@
+{
+  "schema": "m45.trial-v5/5.0",
+  "parent": "m45.trial-v4/4.0",
+  "boss": {
+    "hp_numerator": 8,
+    "hp_denominator": 5,
+    "speed_numerator": 3,
+    "speed_denominator": 5,
+    "path_steps": [
+      33,
+      35,
+      37
+    ]
+  },
+  "escort": {
+    "steps": [
+      32,
+      36,
+      40
+    ],
+    "waves": 7,
+    "drive": [
+      1,
+      3,
+      5,
+      7
+    ]
+  },
+  "challenge": [
+    "Q20-A",
+    "Q20-B",
+    "Q20-C",
+    "Q17-C",
+    "Q30-A"
+  ],
+  "wave_trials": [
+    "Q09-A",
+    "Q12-A",
+    "Q14-C",
+    "Q21-A"
+  ]
+}

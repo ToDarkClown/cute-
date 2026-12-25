@@ -31,6 +31,7 @@ var hit_time := 0.0
 var dock_time := 0.0
 var show_transfer := false
 var unloading := false
+var q07_mirror := false
 var heading := 1.0
 var maximum := 6
 var hit_size := 0
@@ -67,6 +68,19 @@ func setup(controller: Node, granary: Vector2) -> void:
 	add_child(sprite)
 	add_child(near_wheel)
 	update_cart(0.0, false)
+
+
+## Isolated Q07 geometry adapter. No effect on the original campaign or P11.
+func set_q07_dock(anchor: Vector2, toward: Vector2) -> void:
+	if not "--test-user" in OS.get_cmdline_user_args() or not is_instance_valid(app) or app.model == null:
+		return
+	if not app.model.has_method("is_q_candidate") or not app.model.is_q_candidate() or str(app.model.held_candidate.get("goal",{}).get("special",{}).get("kind",""))!="escort":
+		return
+	if not toward in [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN]:
+		return
+	q07_mirror = true
+	door = anchor + toward * 12.0
+	doorstep = anchor - toward * 34.0
 
 
 static func _cart_svg(path: String) -> Texture2D:
@@ -165,14 +179,15 @@ func update_cart(delta: float, animate: bool) -> void:
 	var point: Vector2 = model.enemy_position({"lane": lane, "distance": display_distance})
 	var ahead: Vector2 = model.enemy_position({"lane": lane, "distance": display_distance + 3.0})
 	if absf(ahead.x - point.x) > .25:
-		heading = signf(ahead.x - point.x)
+		heading = signf(ahead.x - point.x) * (-1.0 if q07_mirror else 1.0)
 	# Keep entrance and end-of-route art legible at the clipped board edges.
 	position = Vector2(clampf(point.x, 48, 912), maxf(point.y, 90))
 	var opacity := 1.0
 	if delivered:
 		var progress := entry_elapsed / ENTRY_SECONDS
 		position = doorstep.lerp(door, ease(progress, .62))
-		heading = signf(door.x - doorstep.x)
+		# A north/south loading door does not turn the upright cart silhouette flat.
+		if not is_equal_approx(door.x, doorstep.x):heading = signf(door.x - doorstep.x) * (-1.0 if q07_mirror else 1.0)
 		opacity = 1.0 - smoothstep(.18, .92, progress)
 	elif observed_hp > 0 and (escort.is_empty() or int(cart.stop_index) == escort.stops.size() - 1):
 		var station: float = road_length if escort.is_empty() else road_length * escort.stops[-1].progress
@@ -201,7 +216,7 @@ func update_cart(delta: float, animate: bool) -> void:
 	sprite.position = Vector2(-draw_size.x * .5, -draw_size.y) + body_offset
 	var shade: Color = app.cosmetic_visuals.scene_tint(skin, damaged) if custom_art else Color("b39885") if damaged else Color.WHITE
 	sprite.self_modulate = Color(shade.lerp(Color("ff9d7d"), fade * .65), opacity)
-	var wheel_turn := roll * heading if not reduced else 0.0
+	var wheel_turn := roll * heading * (-1.0 if q07_mirror else 1.0) if not reduced else 0.0
 	_pose_wheels(garden_art_active, body_offset, wheel_turn, sprite.self_modulate)
 	if not custom_art and not garden_art_active:
 		wheel.set_shader_parameter("turn", wheel_turn)

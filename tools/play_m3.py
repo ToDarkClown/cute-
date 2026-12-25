@@ -35,9 +35,10 @@ def idle():
 def main(argv=None):
     p = argparse.ArgumentParser(description="主线多向地图 M3 · 独立试玩，不保存")
     p.add_argument("sample", type=sample, nargs="?")
-    p.add_argument("--band", type=str.upper, choices=("L","N","H"), default="N", help="旧怪量/自然新版/高密压力")
+    p.add_argument("--band", type=str.upper, choices=("L","N","H"), default="N", help="低/自然/高压：当前三档均至少15只；历史数量另传--legacy-waves")
     p.add_argument("--mix", choices=("base","shell","chestnut","mixed"), default="base")
     p.add_argument("--pattern", choices=("standard","alternate","simultaneous"), default="standard")
+    p.add_argument("--legacy-waves",action="store_true",help="历史首批出怪数量及节奏对照")
     p.add_argument("--finite", action="store_true", help="按原人数上限作对照")
     p.add_argument("--seed", type=int, default=13402)
     probes = p.add_mutually_exclusive_group()
@@ -61,7 +62,7 @@ def main(argv=None):
         print("守住萝卜田 · M3 第一批  |  关窗不保存\n")
         for i,(k,(title,level,route,length)) in enumerate(ROWS.items(),1):
             print(f" {i}  {k:<4} {title}   {route}   路长 {length} 格")
-        print("默认：自由扩军 · N 怪潮 · 自然粮。按数字或输入样板代号，回车默认 S1。")
+        print("默认：自由扩军 · N 怪潮 · 自然粮。当前各波至少15只，旧数量用 --legacy-waves。按数字或输入样板代号，回车默认 S1。")
         v=input("选择：").strip() or "2"
         a.sample=list(ROWS)[int(v)-1] if v in "12345" and len(v)==1 else sample(v)
     if a.pattern!="standard" and a.sample!="S2": p.error("分路节奏对照仅开放 S2")
@@ -76,6 +77,7 @@ def main(argv=None):
     os.environ["GARDEN_GUARD_REPORT_DIR"]=str(report)
     args=["--preview","--rework","--t10-growth","--t10-waves","--t10-fx","--r2-density","--r2-escort","--r2-food","--r2-hunt","--r2-ui","--r2-fx","--ranged=replace",
           "--m3="+a.sample,"--m3-band="+a.band,"--m3-mix="+a.mix,"--m3-pattern="+a.pattern,"--seed="+str(a.seed)]
+    if not a.technical and not a.legacy_waves:args.append("--m3-wave-floor")
     if a.technical:args.append("--m3-technical")
     if a.finite:args.append("--m3-finite")
     if a.probe or a.gallery or a.stress or a.late_pressure or a.natural_pressure or a.range_check:args.append("--probe")

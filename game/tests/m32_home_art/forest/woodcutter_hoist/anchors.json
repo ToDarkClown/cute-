@@ -1,0 +1,198 @@
+{
+  "west": {
+    "a": [
+      24.09,
+      261.462
+    ],
+    "b": [
+      10.168,
+      164.082
+    ],
+    "model_door_span": 1.252454,
+    "source_door_span": 1.252454,
+    "mesh_span_xy": [
+      3.738975,
+      3.238947
+    ],
+    "source_mesh_span_xy": [
+      3.738975,
+      3.238947
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": 0,
+    "vertical_projection_tilt_deg": 14.3777,
+    "camera_azimuth_from_south_deg": -18.054,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.45747,
+        -0.62623,
+        0.09212
+      ],
+      [
+        -0.45747,
+        0.62623,
+        0.09212
+      ]
+    ],
+    "source_reference_sha256": "0b21c0dc3941e19cf1764037a435106c2e5360eadbccf5af75aa82d4d3483db4",
+    "bound_a": [
+      17.435,
+      263.491
+    ],
+    "bound_b": [
+      2.933,
+      162.053
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.07,
+    "alpha_min_41x4": 255
+  },
+  "east": {
+    "a": [
+      397.899,
+      215.297
+    ],
+    "b": [
+      384.402,
+      309.702
+    ],
+    "model_door_span": 1.252454,
+    "source_door_span": 1.252454,
+    "mesh_span_xy": [
+      3.738975,
+      3.238947
+    ],
+    "source_mesh_span_xy": [
+      3.738975,
+      3.238947
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": 180,
+    "vertical_projection_tilt_deg": -14.3777,
+    "camera_azimuth_from_south_deg": 18.054,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.45747,
+        -0.62623,
+        0.09212
+      ],
+      [
+        -0.45747,
+        0.62623,
+        0.09212
+      ]
+    ],
+    "source_reference_sha256": "0b21c0dc3941e19cf1764037a435106c2e5360eadbccf5af75aa82d4d3483db4",
+    "bound_a": [
+      401.08,
+      212.284
+    ],
+    "bound_b": [
+      386.722,
+      312.715
+    ],
+    "inset_each_fraction": 0.03,
+    "inset_depth_world": 0.028,
+    "alpha_min_41x4": 255
+  },
+  "north": {
+    "a": [
+      102.513,
+      108.32
+    ],
+    "b": [
+      227.32,
+      108.32
+    ],
+    "model_door_span": 1.252454,
+    "source_door_span": 1.252454,
+    "mesh_span_xy": [
+      3.738975,
+      3.238947
+    ],
+    "source_mesh_span_xy": [
+      3.738975,
+      3.238947
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": -90,
+    "vertical_projection_tilt_deg": 0.0,
+    "camera_azimuth_from_south_deg": 0.0,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.45747,
+        -0.62623,
+        0.09212
+      ],
+      [
+        -0.45747,
+        0.62623,
+        0.09212
+      ]
+    ],
+    "source_reference_sha256": "0b21c0dc3941e19cf1764037a435106c2e5360eadbccf5af75aa82d4d3483db4",
+    "bound_a": [
+      99.913,
+      106.687
+    ],
+    "bound_b": [
+      229.92,
+      106.687
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  },
+  "south": {
+    "a": [
+      208.405,
+      399.182
+    ],
+    "b": [
+      100.148,
+      399.182
+    ],
+    "model_door_span": 1.252454,
+    "source_door_span": 1.252454,
+    "mesh_span_xy": [
+      3.738975,
+      3.238947
+    ],
+    "source_mesh_span_xy": [
+      3.738975,
+      3.238947
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": 90,
+    "vertical_projection_tilt_deg": 0.0,
+    "camera_azimuth_from_south_deg": 0.0,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.45747,
+        -0.62623,
+        0.09212
+      ],
+      [
+        -0.45747,
+        0.62623,
+        0.09212
+      ]
+    ],
+    "source_reference_sha256": "0b21c0dc3941e19cf1764037a435106c2e5360eadbccf5af75aa82d4d3483db4",
+    "bound_a": [
+      210.66,
+      400.598
+    ],
+    "bound_b": [
+      97.893,
+      400.598
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  }
+}

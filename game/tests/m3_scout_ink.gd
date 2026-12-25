@@ -19,6 +19,8 @@ static func arrow(canvas:CanvasItem,p:Vector2,d:Vector2,col:Color,w:float)->void
 	var side:=d.orthogonal();var v:=PackedVector2Array([p-d*w+side*w*.65,p,p-d*w-side*w*.65])
 	canvas.draw_polyline(v,Color("#fff1d3"),3.6,true);canvas.draw_polyline(v,col,1.9,true)
 static func paint_entrances(n:CanvasItem,v,lay:Dictionary,live:PackedInt32Array,pulse:float,static_pass:bool)->void:
+	if v.has_method("m3c_enabled") and v.m3c_enabled():
+		preload("res://tests/m3c_gate_ink.gd").paint(n,v,lay,live,pulse,static_pass);return
 	var font:Font=v.app.ui_theme.default_font
 	var meta:Array=lay.lane_meta
 	var next_ticks:Dictionary=v.m3_next_ticks
@@ -73,6 +75,8 @@ static func paint_entrances(n:CanvasItem,v,lay:Dictionary,live:PackedInt32Array,
 			3:n.draw_rect(Rect2(pip-Vector2(3,3),Vector2(6,6)),pigment)
 	# The target is the real building/basket; there is no separate loading ramp.
 
+const Field=preload("res://tests/m3c_field.gd")
+
 func _draw()->void:
 	if not is_instance_valid(view):return
 	if view.preview_mode=="scene":
@@ -83,7 +87,9 @@ func _draw()->void:
 			draw_circle(p,r,Color("#5a8d6a",.105),true,-1,true)
 			draw_arc(p,r,0,TAU,112,Color("#fff3cb",.85),3.2,true)
 			draw_arc(p,r,0,TAU,112,Color("#527c59",.96),1.6,true)
-			draw_arc(p,13,0,TAU,32,Color("#527c59",.82),2.0,true)
+			if Field.enabled(view):Field.mark(self,Field.D+"selected_cell",p,Vector2(49,45),Color(1,1,1,.70))
+			if not (Field.enabled(view) and Field.mark(self,Field.D+"guard_foot_select",p,Vector2(46,20))):
+				draw_arc(p,13,0,TAU,32,Color("#527c59",.82),2.0,true)
 		return
 	var lay:Dictionary=view.app.model.m1_layout()
 	match view.preview_mode:
@@ -115,8 +121,27 @@ func _paths(lay:Dictionary)->void:
 				visited[key]=true
 				draw_line(h,t,Color(PARCHMENT,.88),4.4,true)
 				draw_line(h,t,Color(col,.85),2.2,true)
-				arrow(self,h.lerp(t,.55),d,col,6.0)
+				if not (Field.enabled(view) and Field.oriented(self,Field.R+"arrow_single_tint",h.lerp(t,.55),d,Vector2(16,15),col)):
+					arrow(self,h.lerp(t,.55),d,col,6.0)
 		desc.append("%s·%d格"%[str(lay.lane_meta[i].label),length])
+	if Field.enabled(view):
+		var forks:Dictionary={};var incoming:Dictionary={};var visible_nodes:Dictionary={}
+		for lane in lay.paths.size():
+			var branch:Array=lay.paths[lane]
+			for j in range(1,branch.size()):
+				var a:=world(branch[j-1]);var b:=world(branch[j]);var d:=a.direction_to(b)
+				for step in roundi(a.distance_to(b)/56.):
+					var at:Vector2=(a+d*56.*step).round();var end:Vector2=(at+d*56.).round()
+					if view.preview_lane<0 or view.preview_lane==lane:visible_nodes[at]=true;visible_nodes[end]=true
+					if not incoming.has(end):incoming[end]=d
+					if not forks.has(at):forks[at]=[]
+					if not forks[at].has(d):forks[at].append(d)
+		for at:Vector2 in forks:
+			if not visible_nodes.has(at) or forks[at].size()<2:continue
+			var face:=Vector2.ZERO
+			for d:Vector2 in forks[at]:face+=d
+			if face.length_squared()<.01:face=incoming.get(at,forks[at][0])
+			Field.oriented(self,Field.R+"branch_switch_cue",at+Vector2(0,-14),face.normalized(),Vector2(23,22),Color.WHITE)
 	_caption("　".join(desc))
 
 func _cells(_lay:Dictionary)->void:
@@ -144,9 +169,10 @@ func _range(lay:Dictionary)->void:
 	var col:=Color("#507d68")
 	draw_circle(p,radius,Color(col,.075),true,-1,true)
 	draw_arc(p,radius,0,TAU,100,Color(col,.92),1.8,true)
+	if Field.enabled(view):Field.mark(self,Field.D+"range_center_emblem",p,Vector2(20,20))
 	var hits:=0
 	for key in lay.boxes:
 		if int(m.left.get(key,0))>0 and m.covers(g,key):
-			var pos:=center(int(lay.boxes[key]))
+			var pos:Vector2=m.points[key]
 			draw_arc(pos,22,0,TAU,28,Color("#b88a39"),2,true);hits+=1
 	_caption("%s · 范围 %d · 够得到 %d 个宝物（不代表会优先攻击）"%[str(m.definition(g.actor).name),roundi(radius),hits])

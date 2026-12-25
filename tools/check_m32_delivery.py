@@ -14,8 +14,11 @@ def main():
     p=argparse.ArgumentParser(description="第二批串行复验；单项失败即停，不自动重试")
     p.add_argument("suite",choices=("build","natural","input","gallery","full","geometry","mechanics","seals","legacy","legacy-range","legacy-m2","legacy-known","formal","formal-trace","scenery","look"))
     p.add_argument("samples",nargs="*",type=entry.parse_id)
-    p.add_argument("--scenery",choices=("B1","B2"),default="B1",help="默认复核原B1；新布景请传 --scenery B2")
+    p.add_argument("--scenery",choices=("B1","B2"),default="B2",help="默认当前B2；历史布景使用 --scenery B1")
     p.add_argument("--size",choices=("1280x720","1600x900","1920x1080"),default="1280x720")
+    p.add_argument("--legacy-waves",action="store_true",help="Explicitly keep historical monster counts")
+    p.add_argument("--old-art",action="store_true")
+    p.add_argument("--old-timing",action="store_true")
     a=p.parse_args();cases=a.samples or list(entry.ROWS)
     out=rt.ROOT/"tmp"/"checks"/("M32-run-"+a.suite+"-"+str(time.time_ns()))
     out.mkdir(parents=True,exist_ok=False)
@@ -25,20 +28,22 @@ def main():
     env["GODOT_BIN"]=os.environ["GODOT_BIN"]=rt.GODOT=engine
     env["PYTHONIOENCODING"]="utf-8"
     done=[];index=out/"index.json"
-    def save():index.write_text(json.dumps({"suite":a.suite,"runs":done},indent=2,ensure_ascii=False),encoding="utf8")
+    def save():index.write_text(json.dumps({"suite":a.suite,"scenery":a.scenery,"legacy_waves":a.legacy_waves or a.scenery=="B1","old_art":a.old_art,"old_timing":a.old_timing,"runs":done},indent=2,ensure_ascii=False),encoding="utf8")
     print(out,flush=True)
     if a.suite in ("geometry","mechanics","seals","formal-trace","scenery"):
         if not play_m3.idle():return 32
         script={"formal-trace":"treasure_baseline","scenery":"m32_scenery_mechanics"}.get(a.suite,"m32_"+a.suite+"_test")
         os.environ["GARDEN_GUARD_REPORT_DIR"]=str(out)
-        try:rt.run(script,False,[] if a.suite=="formal-trace" else ["--preview","--rework","--scenery="+a.scenery],105)
+        flags=[] if a.suite=="formal-trace" else ["--preview","--rework","--scenery="+a.scenery]+(["--m3-wave-floor"] if a.scenery=="B2" and not a.legacy_waves else [])
+        try:rt.run(script,False,flags,105)
         finally:
             if not play_m3.idle():raise RuntimeError("Godot has not exited; stop.")
         return 0
     jobs=[]
     if a.suite in ("build","natural","input","gallery","full","look"):
         flags={"look":["--look"],"build":["--build"],"natural":["--battle"],"input":["--probe"],"gallery":["--gallery"],"full":["--stress","--gallery"]}[a.suite]
-        jobs=[["play_m3_batch2.py",code,"--size",a.size,"--scenery",a.scenery]+flags for code in cases]
+        switches=(["--legacy-waves"] if a.legacy_waves else [])+(["--old-art"] if a.old_art else [])+(["--old-timing"] if a.old_timing else [])
+        jobs=[["play_m3_batch2.py",code,"--size",a.size,"--scenery",a.scenery]+switches+flags for code in cases]
     elif a.suite=="legacy":
         jobs=[["check_m3_batch.py","old"],["check_m3_batch.py","models"],["check_m3_batch.py","probes"]]
     elif a.suite=="legacy-range":jobs=[["play_m3.py","S0","--range-check"]]

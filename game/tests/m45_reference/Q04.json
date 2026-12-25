@@ -1,0 +1,1650 @@
+{
+ "actors": {
+  "bell": {
+   "cost": 3,
+   "high_radius": 202,
+   "radius": 202,
+   "stats": {
+    "actor": "bell",
+    "arcane_resist_pct": 10,
+    "armor": 0,
+    "attack_rate": 1.0,
+    "block": 0,
+    "buff_ticks": 60,
+    "cost": 3,
+    "damage": 0,
+    "damage_type": "none",
+    "hp": 42,
+    "id": "bell",
+    "interval_multiplier": 0.8,
+    "interval_multiplier_applied": 1.0,
+    "interval_ticks": 60,
+    "max_targets": 3,
+    "name": "铃铛团子",
+    "physical_resist_pct": 0,
+    "pulse_ticks": 60,
+    "push": 48,
+    "radius": 202,
+    "role": "成阵增益",
+    "seal_shield": 5,
+    "skill": {
+     "cooldown_ticks": 60,
+     "duration_ticks": 60,
+     "id": "tempo",
+     "interval_multiplier": 0.8,
+     "max_targets": 3,
+     "name": "丰收节拍",
+     "trigger": "给范围内最多3名其他非铃铛守卫普通攻/治疗间隔×0.8；按可获得的基础有效攻/治疗提升量、稳定ID选择；至少2名可受益伙伴才自动脉冲。"
+    },
+    "strength": "三个输出位稳定覆盖时接近增加0.75个输出位。",
+    "weakness": "单输出队或分路站位会亏粮与人数位；不加速技能。"
+   },
+   "unlocked": false
+  },
+  "bigmouth": {
+   "cost": 2,
+   "high_radius": 104,
+   "radius": 104,
+   "stats": {
+    "actor": "bigmouth",
+    "arcane_resist_pct": 0,
+    "armor": 0,
+    "attack_rate": 1.0,
+    "block": 1,
+    "cost": 2,
+    "damage": 9,
+    "damage_type": "physical",
+    "hp": 82,
+    "id": "bigmouth",
+    "interval_multiplier_applied": 1.0,
+    "interval_ticks": 21,
+    "name": "大嘴守卫",
+    "physical_resist_pct": 15,
+    "push": 48,
+    "radius": 104,
+    "role": "拦截／承伤",
+    "seal_shield": 5,
+    "skill": {
+     "cooldown_ticks": 160,
+     "damage_reduction_pct": 30,
+     "duration_ticks": 40,
+     "id": "brace",
+     "name": "护田架势",
+     "trigger": "至少阻挡1名敌人且生命低于60%时自动触发；进波首次就绪；减伤在抗性后按整数四舍五入。"
+    },
+    "strength": "把两只怪留在远程火力内；配医师承接持续压力。",
+    "weakness": "单体输出和短射程；群怪溢出、鼹鼠绕行、三名以上攻击者仍需群攻处理。"
+   },
+   "unlocked": true
+  },
+  "claude": {
+   "cost": 4,
+   "high_radius": 252,
+   "radius": 220,
+   "stats": {
+    "actor": "claude",
+    "arcane_resist_pct": 15,
+    "armor": 0,
+    "attack_rate": 1.0,
+    "block": 0,
+    "cost": 4,
+    "damage": 7,
+    "damage_type": "arcane",
+    "hp": 46,
+    "id": "claude",
+    "interval_multiplier_applied": 1.0,
+    "interval_ticks": 28,
+    "name": "萝卜猫",
+    "physical_resist_pct": 0,
+    "push": 48,
+    "radius": 220,
+    "role": "术式输出／定点防护",
+    "seal_shield": 5,
+    "skill": {
+     "cooldown_ticks": 120,
+     "duration_ticks": 100,
+     "enemy_targets": 3,
+     "id": "seal",
+     "name": "纸巾结界",
+     "shield": 5,
+     "shield_radius": 112,
+     "shield_targets": 2,
+     "slow_pct": 30,
+     "slow_ticks": 40,
+     "trigger": "准备期标定路面点；首次进波就绪，一人只保留一枚。首名地上怪进入64内触发，给附近最多3怪减速，并给距结界112内最近2名守卫5盾；触发后开始6秒冷却；未触发5秒到期也开始6秒冷却。",
+     "trigger_radius": 64
+    },
+    "skill_interval_ticks": 120,
+    "strength": "保护拦截者并控制同一接战点；伤害与防护兼顾。",
+    "weakness": "单体输出低，守位不在护盾半径内则无护盾收益；敌人可走另一条路。"
+   },
+   "unlocked": false
+  },
+  "deepseek": {
+   "cost": 4,
+   "high_radius": 260,
+   "radius": 228,
+   "stats": {
+    "actor": "deepseek",
+    "arcane_resist_pct": 15,
+    "armor": 0,
+    "attack_rate": 1.0,
+    "block": 0,
+    "cost": 4,
+    "damage": 8,
+    "damage_type": "arcane",
+    "hp": 46,
+    "id": "deepseek",
+    "interval_multiplier_applied": 1.0,
+    "interval_ticks": 24,
+    "name": "鸡太美",
+    "physical_resist_pct": 0,
+    "push": 48,
+    "radius": 228,
+    "role": "术式输出／短距推退",
+    "seal_shield": 5,
+    "skill": {
+     "cooldown_ticks": 140,
+     "id": "tidal",
+     "max_targets": 3,
+     "name": "拍球震退",
+     "path_radius": 88,
+     "push_distance": 48,
+     "trigger": "以射程内预计抵达出口最早的目标为中心，推退同路线距离88内最多3名未被阻挡地上敌人；下一帧生效；无合格目标不耗冷却；精英推24。"
+    },
+    "skill_interval_ticks": 140,
+    "strength": "给漏网快怪补救，提供对重甲稳定的术式伤害。",
+    "weakness": "一次只处理一路；推退不能永久锁定，不能推地下或已阻挡者。"
+   },
+   "unlocked": true
+  },
+  "fog": {
+   "cost": 3,
+   "high_radius": 180,
+   "radius": 180,
+   "stats": {
+    "actor": "fog",
+    "arcane_resist_pct": 15,
+    "armor": 0,
+    "attack_rate": 1.0,
+    "block": 0,
+    "cost": 3,
+    "damage": 2,
+    "damage_type": "arcane",
+    "hp": 40,
+    "id": "fog",
+    "interval_multiplier_applied": 1.0,
+    "interval_ticks": 30,
+    "name": "雾团守护",
+    "physical_resist_pct": 0,
+    "push": 48,
+    "radius": 180,
+    "role": "持续软控／延长覆盖",
+    "seal_shield": 5,
+    "skill": {
+     "cooldown_ticks": 160,
+     "duration_ticks": 40,
+     "id": "thick_mist",
+     "max_targets": 4,
+     "name": "浓雾脉冲",
+     "slow_pct": 40,
+     "trigger": "范围内至少3名地上敌人时自动触发；优先预计出口时间最短者；首次进波就绪；不与25%常驻减速相加。"
+    },
+    "slow": 0.25,
+    "slow_pct": 25,
+    "slow_targets": 6,
+    "strength": "为远程争取攻击次数，适合转角和合流。",
+    "weakness": "自身输出低；分散路线和地下目标不吃满控制收益。"
+   },
+   "unlocked": true
+  },
+  "healer": {
+   "cost": 2,
+   "high_radius": 204,
+   "radius": 204,
+   "stats": {
+    "actor": "healer",
+    "arcane_resist_pct": 10,
+    "armor": 0,
+    "attack_rate": 1.0,
+    "block": 0,
+    "cost": 2,
+    "damage": 0,
+    "damage_type": "none",
+    "heal": 8,
+    "hp": 44,
+    "id": "healer",
+    "interval_multiplier_applied": 1.0,
+    "interval_ticks": 32,
+    "name": "叶帽医师",
+    "physical_resist_pct": 0,
+    "push": 48,
+    "radius": 204,
+    "role": "单体治疗／急救",
+    "seal_shield": 5,
+    "skill": {
+     "bonus_heal": 3,
+     "cooldown_ticks": 100,
+     "id": "triage",
+     "name": "急救叶片",
+     "trigger": "普通治疗命中前目标生命低于35%时，本次治疗+3；不复活，不治疗仓库、粮筐或推车；无伤员时不消耗治疗冷却。"
+    },
+    "strength": "持续治疗约3.75生命/秒，帮助前排和后排撑过多次接战。",
+    "weakness": "没有伤害且占一个人数位；不能抵消一切爆发伤害。"
+   },
+   "unlocked": true
+  },
+  "longneck": {
+   "cost": 5,
+   "high_radius": 236,
+   "radius": 204,
+   "stats": {
+    "actor": "longneck",
+    "arcane_resist_pct": 0,
+    "armor": 0,
+    "attack_rate": 1.0,
+    "block": 0,
+    "cost": 5,
+    "damage": 9,
+    "damage_type": "physical",
+    "hp": 44,
+    "id": "longneck",
+    "interval_multiplier_applied": 1.0,
+    "interval_ticks": 22,
+    "name": "长颈哨兵",
+    "penetration_pp": 0,
+    "physical_resist_pct": 0,
+    "push": 48,
+    "radius": 204,
+    "role": "单体点杀",
+    "seal_shield": 5,
+    "skill": {
+     "bonus_damage": 3,
+     "every_attacks": 4,
+     "id": "aimed_leaf",
+     "name": "定心叶刃",
+     "trigger": "每第4次有效普通攻击附加3点物理伤害。跨波保留计数。"
+    },
+    "strength": "单体输出稳定，配合哨声集火投筐怪和支援怪。",
+    "weakness": "密集小团子会分散火力；重甲显著降低物伤，术式更擅长破甲。"
+   },
+   "unlocked": true
+  },
+  "mushroom": {
+   "cost": 6,
+   "high_radius": 260,
+   "radius": 228,
+   "stats": {
+    "actor": "mushroom",
+    "arcane_resist_pct": 0,
+    "armor": 0,
+    "attack_rate": 1.0,
+    "block": 0,
+    "cost": 6,
+    "damage": 10,
+    "damage_type": "physical",
+    "hp": 40,
+    "id": "mushroom",
+    "interval_multiplier_applied": 1.0,
+    "interval_ticks": 40,
+    "max_targets": 4,
+    "name": "蘑菇投手",
+    "physical_resist_pct": 0,
+    "push": 48,
+    "radius": 228,
+    "role": "密集清群",
+    "seal_shield": 5,
+    "secondary_damage_pct": 70,
+    "skill": {
+     "id": "spore_burst",
+     "name": "爆散孢子",
+     "trigger": "基础普通攻击对主目标造成8点物理伤害，爆心84内最近3名次目标各受6点伤害。"
+    },
+    "splash_radius": 84,
+    "strength": "四目标合计15.5 HP/秒；克制密集团和分裂子体。",
+    "weakness": "单目标仅5 HP/秒，抗甲和四路分散效率差。"
+   },
+   "unlocked": true
+  }
+ },
+ "band": "N",
+ "enemies": {
+  "armadillo": {
+   "spec": {
+    "actor": "armadillo",
+    "arcane_resist_pct": 0,
+    "armor": 0,
+    "counter": "先减速再点杀，或用健康大嘴拦截。",
+    "damage": 6,
+    "hp": 32,
+    "id": "armadillo",
+    "interval_ticks": 22,
+    "intro_level": 5,
+    "leak": 1,
+    "name": "犰狳侦察员",
+    "physical_resist_pct": 10,
+    "role": "快攻近战",
+    "skill": "无隐形加速；基础高速，遭阻挡时更快攻击。",
+    "speed": 52,
+    "threat": 1.6
+   },
+   "speed": 52,
+   "width": 33.0
+  },
+  "brass_beetle": {
+   "spec": {
+    "actor": "brass_beetle",
+    "arcane_resist_pct": 0,
+    "cast": {
+     "duration": 44,
+     "effect": "attack_down",
+     "limit": 2,
+     "range": 112,
+     "reload": 120,
+     "windup": 20
+    },
+    "counter": "分散守位，或在听到铃声、看到铜色波纹蓄力时打断。",
+    "damage": 4,
+    "hp": 36,
+    "id": "brass_beetle",
+    "interval_ticks": 26,
+    "leak": 1,
+    "name": "铜铃甲虫",
+    "physical_resist_pct": 10,
+    "role": "干扰攻速",
+    "skill": "蓄力1秒，令最近两名守卫的普攻、治疗和铃铛节拍间隔延长30%，持续2.2秒。",
+    "speed": 37
+   },
+   "speed": 37,
+   "width": 35.0
+  },
+  "burrow_mole": {
+   "spec": {
+    "actor": "burrow_mole",
+    "arcane_resist_pct": 15,
+    "armor": 0,
+    "burrow_speed": 48,
+    "counter": "35%前布前哨或60%后留后排覆盖；波次预告显示钻出点。",
+    "damage": 5,
+    "hp": 32,
+    "id": "burrow_mole",
+    "interval_ticks": 24,
+    "intro_level": 46,
+    "leak": 1,
+    "name": "掘地小鼹鼠",
+    "physical_resist_pct": 15,
+    "role": "绕过前排",
+    "skill": "沿路35%处停1秒警示，未阻挡才下潜，至60%处停1秒钻出；钻出时可选中但不移动；每生仅一次；地下不可攻击、不可治疗、不可减速和推退。",
+    "speed": 40,
+    "threat": 2
+   },
+   "speed": 40,
+   "width": 34.0
+  },
+  "clover_medic": {
+   "spec": {
+    "actor": "clover_medic",
+    "arcane_resist_pct": 25,
+    "cast": {
+     "amount": 4,
+     "effect": "heal",
+     "limit": 2,
+     "range": 112,
+     "reload": 76,
+     "windup": 20
+    },
+    "counter": "看到叶帽发光时优先集火药果，诱饵和草墙也可打断施法。",
+    "damage": 2,
+    "hp": 36,
+    "id": "clover_medic",
+    "interval_ticks": 40,
+    "leak": 1,
+    "name": "三叶药果",
+    "physical_resist_pct": 0,
+    "role": "后排治疗",
+    "skill": "为同路最多两名受伤同伴各恢复4点生命，优先治疗生命比例最低的同伴。",
+    "speed": 28
+   },
+   "speed": 28,
+   "width": 34.0
+  },
+  "herb_snail": {
+   "spec": {
+    "actor": "herb_snail",
+    "arcane_resist_pct": 25,
+    "armor": 0,
+    "counter": "长颈物理点杀或哨声集火；不要平均磨血。",
+    "damage": 2,
+    "heal": 5,
+    "heal_interval_ticks": 80,
+    "heal_radius": 100,
+    "heal_targets": 2,
+    "hp": 40,
+    "id": "herb_snail",
+    "interval_ticks": 40,
+    "intro_level": 41,
+    "leak": 1,
+    "name": "药篓蜗牛",
+    "physical_resist_pct": 0,
+    "role": "续航支援",
+    "skill": "每4秒给同路线距离100内至多2名受伤同伴各治疗5；排除自己、其他蜗牛、地下者；先1秒可见治疗警示，完成后结算；无伤员不耗治疗冷却；每路同时最多1只。",
+    "speed": 28,
+    "threat": 2.4
+   },
+   "speed": 28,
+   "width": 39.0
+  },
+  "roller": {
+   "spec": {
+    "actor": "armadillo",
+    "arcane_resist_pct": 0,
+    "armor": 0,
+    "charge_speed": 72,
+    "counter": "提前阻挡、范围减速或推退；大嘴需留血迎接冲撞。",
+    "damage": 5,
+    "hp": 30,
+    "id": "roller",
+    "interval_ticks": 20,
+    "intro_level": 15,
+    "leak": 1,
+    "name": "卷球来客",
+    "physical_resist_pct": 0,
+    "role": "蓄势冲线",
+    "skill": "连续未阻挡行进3秒后，先0.75秒卷球警示（保持42移速），随后72移速冲线；首次撞到大嘴追加6伤害，每生一次；成功阻挡立即取消冲线且本生不再蓄势。",
+    "speed": 42,
+    "threat": 1.6
+   },
+   "speed": 42,
+   "width": 42.0
+  },
+  "shell_slime": {
+   "spec": {
+    "actor": "slime",
+    "arcane_resist_pct": 0,
+    "armor": 0,
+    "counter": "潮汐／结界术式伤害；前排拦住后集中术式火力。",
+    "damage": 6,
+    "hp": 52,
+    "id": "shell_slime",
+    "interval_ticks": 32,
+    "intro_level": 11,
+    "leak": 2,
+    "name": "硬壳史莱姆",
+    "physical_resist_pct": 58,
+    "role": "重甲承伤",
+    "skill": "58%物理抗性，受到完整术式伤害。",
+    "speed": 26,
+    "threat": 2.6
+   },
+   "speed": 26,
+   "width": 36.0
+  },
+  "shell_thrower": {
+   "spec": {
+    "actor": "shell_thrower",
+    "arcane_resist_pct": 0,
+    "badge": "",
+    "counter": "大嘴截住可阻止投掷，主动技能可打断当前蓄力。种子落地时扣盾和生命。",
+    "damage": 0,
+    "damage_type": "physical",
+    "hp": 44,
+    "id": "shell_thrower",
+    "interval_ticks": 26,
+    "leak": 1,
+    "name": "果壳投筐怪",
+    "physical_resist_pct": 0,
+    "skill": "每次投出种子后边走边冷却，2 秒后重新索敌。优先瞄准后排，剩余路线都瞄不到后排时才打前排。",
+    "speed": 34
+   },
+   "speed": 34,
+   "width": 40.0
+  },
+  "slime": {
+   "spec": {
+    "actor": "slime",
+    "arcane_resist_pct": 0,
+    "armor": 0,
+    "counter": "任何输出；零散时单体，成团时群攻。",
+    "damage": 4,
+    "hp": 24,
+    "id": "slime",
+    "interval_ticks": 26,
+    "intro_level": 1,
+    "leak": 1,
+    "name": "慢悠悠史莱姆",
+    "physical_resist_pct": 0,
+    "role": "基础步兵",
+    "skill": "无技能；用于教学、填充与压力恢复。",
+    "speed": 36,
+    "threat": 1
+   },
+   "speed": 36,
+   "width": 34.0
+  },
+  "sprout_slime": {
+   "spec": {
+    "actor": "sprout_slime",
+    "arcane_resist_pct": 0,
+    "armor": 0,
+    "can_split": true,
+    "counter": "在群攻范围内击败，预留子体补刀。",
+    "damage": 4,
+    "hp": 34,
+    "id": "sprout_slime",
+    "interval_ticks": 28,
+    "intro_level": 31,
+    "leak": 1,
+    "name": "花苞史莱姆",
+    "physical_resist_pct": 15,
+    "role": "一次分裂",
+    "skill": "被击败后下一帧在原路位置后退8像素产生2只12HP小团子；每条谱系一代；漏怪不分裂；计入波次潜在威胁和存活上限。",
+    "speed": 32,
+    "threat": 2.2
+   },
+   "speed": 32,
+   "width": 34.0
+  },
+  "wind_hare": {
+   "spec": {
+    "actor": "wind_hare",
+    "arcane_resist_pct": 0,
+    "cast": {
+     "duration": 40,
+     "effect": "move_up",
+     "limit": 2,
+     "range": 125,
+     "reload": 100,
+     "windup": 14
+    },
+    "counter": "布置雾阵或根须陷阱减速，避免同路怪群快速经过火力区。",
+    "damage": 4,
+    "hp": 32,
+    "id": "wind_hare",
+    "interval_ticks": 26,
+    "leak": 1,
+    "name": "顺风哨兔",
+    "physical_resist_pct": 10,
+    "role": "同路加速",
+    "skill": "使同路最多两名同伴移速提高22%，持续2秒。",
+    "speed": 41
+   },
+   "speed": 41,
+   "width": 32.0
+  }
+ },
+ "floor": true,
+ "food": 11,
+ "id": "Q04",
+ "mechanic_spec": {
+  "allow_gate_switch": false,
+  "balance_revision": "S5-2",
+  "campaign_rules": 2,
+  "chapter": 6,
+  "chapter_id": "chapter-06",
+  "chapter_name": "桥头分防",
+  "content_revision": 4,
+  "counterraid": {
+   "look": "winter",
+   "onboard": true,
+   "targets": [
+    {
+     "count": 2,
+     "enemy": "shell_thrower",
+     "id": "north",
+     "lane": 0,
+     "name": "北窝",
+     "route": "北路",
+     "threat": "向守卫投掷果壳"
+    },
+    {
+     "count": 2,
+     "enemy": "wind_hare",
+     "id": "south",
+     "lane": 1,
+     "name": "中窝",
+     "route": "中路",
+     "threat": "为同路小怪提速"
+    }
+   ],
+   "version": 1,
+   "wave": 2
+  },
+  "difficulty": "easy",
+  "elite_offer": true,
+  "enabled_terrain": [
+   "highground",
+   "wetland",
+   "fertile"
+  ],
+  "farm_revision": "campaign_s7_1b",
+  "first_clear_unlocks": [],
+  "formation_revision": 1,
+  "goal": "survive",
+  "grain_pad_ids": [
+   25
+  ],
+  "granary_hp": 10,
+  "hp_multiplier": 1.07,
+  "id": "G051",
+  "initial_food": 9,
+  "legacy_milestone": "",
+  "m3_free_army": true,
+  "m3_lane_labels": [
+   "东1",
+   "西2"
+  ],
+  "map": "M02",
+  "map_template": "g051",
+  "name": "雪岭拆窝",
+  "note": "前沿守位适合拖慢来敌，合流后可在长回弯里集中输出。",
+  "recipe": {
+   "campaign": true,
+   "facility_cells": [
+    [
+     11,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "fertile_plot": 0,
+   "highground_pad": 27,
+   "id": "G051_map-M32-P04-v1-B2-4657df5dd884-home-bay1",
+   "name": "雪岭拆窝",
+   "pad_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     11,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     11,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     13,
+     7
+    ],
+    [
+     14,
+     7
+    ]
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "paths": [
+      [
+       [
+        14,
+        1
+       ],
+       [
+        10,
+        1
+       ],
+       [
+        10,
+        4
+       ],
+       [
+        12,
+        4
+       ],
+       [
+        12,
+        7
+       ],
+       [
+        7,
+        7
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        6,
+        4
+       ]
+      ],
+      [
+       [
+        0,
+        6
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        4
+       ],
+       [
+        6,
+        4
+       ]
+      ]
+     ]
+    }
+   ],
+   "wetland_cells": [
+    [
+     12,
+     5
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  "region_id": "region-05",
+  "route_pool": [
+   "G051_map-M32-P04-v1-B2-4657df5dd884-home-bay1"
+  ],
+  "schedule_revision": "authored_v2",
+  "seedling_objective": true,
+  "stage": "S5",
+  "stat_revision": "campaign_s7_1b",
+  "strategy_hint": "守完第一波，派萝卜队拆北窝或中窝，只取消对应援军。南路没有窝点，小怪照常来。",
+  "teach": [],
+  "team_cap": 7,
+  "threat_budget": [
+   16.8,
+   24.2,
+   12.8,
+   25.3,
+   26.7
+  ],
+  "unlock_after": "G050"
+ },
+ "original_goal": {
+  "cart": {
+   "arrived": false,
+   "distance": 0.0,
+   "hp": 6,
+   "spawned": false
+  },
+  "hp": [],
+  "kind": "survive",
+  "result": "pending"
+ },
+ "original_paths": [
+  [
+   [
+    14,
+    1
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    12,
+    7
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    6,
+    4
+   ]
+  ],
+  [
+   [
+    0,
+    6
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    6,
+    4
+   ]
+  ]
+ ],
+ "sample": "P04",
+ "scenery": "B2",
+ "scope": "Actual floor-enabled wave_queue and guardian_stats, C growth; no combat outcome.",
+ "seed": 13402,
+ "source": "G051",
+ "step": 0.05,
+ "waves": [
+  {
+   "effective_tail_tick": 538,
+   "spawns": [
+    {
+     "at_tick": 0,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 38,
+     "enemy": "clover_medic",
+     "lane": 0
+    },
+    {
+     "at_tick": 76,
+     "enemy": "armadillo",
+     "lane": 0
+    },
+    {
+     "at_tick": 114,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 152,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 182,
+     "enemy": "armadillo",
+     "lane": 0,
+     "m3_floor_added": true
+    },
+    {
+     "at_tick": 212,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 250,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 288,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 326,
+     "enemy": "armadillo",
+     "lane": 1
+    },
+    {
+     "at_tick": 364,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 424,
+     "enemy": "armadillo",
+     "lane": 1
+    },
+    {
+     "at_tick": 462,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 500,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 538,
+     "enemy": "slime",
+     "lane": 1
+    }
+   ],
+   "start_tick": 0,
+   "wave": 1
+  },
+  {
+   "branches": {
+    "north": [
+     {
+      "at_tick": 0,
+      "enemy": "slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 20,
+      "enemy": "sprout_slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 60,
+      "counterraid_group": "south",
+      "enemy": "wind_hare",
+      "lane": 1
+     },
+     {
+      "at_tick": 61,
+      "enemy": "sprout_slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 80,
+      "enemy": "shell_thrower",
+      "lane": 1,
+      "throw_damage": 9
+     },
+     {
+      "at_tick": 100,
+      "counterraid_group": "south",
+      "enemy": "wind_hare",
+      "lane": 1
+     },
+     {
+      "at_tick": 110,
+      "enemy": "shell_slime",
+      "lane": 0,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 120,
+      "enemy": "sprout_slime",
+      "lane": 1
+     },
+     {
+      "at_tick": 139,
+      "enemy": "slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 146,
+      "enemy": "armadillo",
+      "lane": 1
+     },
+     {
+      "at_tick": 160,
+      "enemy": "slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 170,
+      "enemy": "slime",
+      "lane": 1,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 180,
+      "enemy": "slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 200,
+      "enemy": "slime",
+      "lane": 1
+     },
+     {
+      "at_tick": 221,
+      "enemy": "slime",
+      "lane": 1
+     }
+    ],
+    "south": [
+     {
+      "at_tick": 0,
+      "enemy": "slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 20,
+      "enemy": "sprout_slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 41,
+      "counterraid_group": "north",
+      "enemy": "shell_thrower",
+      "lane": 0,
+      "throw_damage": 9
+     },
+     {
+      "at_tick": 61,
+      "enemy": "sprout_slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 80,
+      "enemy": "shell_thrower",
+      "lane": 1,
+      "throw_damage": 9
+     },
+     {
+      "at_tick": 81,
+      "counterraid_group": "north",
+      "enemy": "shell_thrower",
+      "lane": 0,
+      "throw_damage": 9
+     },
+     {
+      "at_tick": 110,
+      "enemy": "shell_slime",
+      "lane": 0,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 120,
+      "enemy": "sprout_slime",
+      "lane": 1
+     },
+     {
+      "at_tick": 139,
+      "enemy": "slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 146,
+      "enemy": "armadillo",
+      "lane": 1
+     },
+     {
+      "at_tick": 160,
+      "enemy": "slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 170,
+      "enemy": "slime",
+      "lane": 1,
+      "m3_floor_added": true
+     },
+     {
+      "at_tick": 180,
+      "enemy": "slime",
+      "lane": 0
+     },
+     {
+      "at_tick": 200,
+      "enemy": "slime",
+      "lane": 1
+     },
+     {
+      "at_tick": 221,
+      "enemy": "slime",
+      "lane": 1
+     }
+    ]
+   },
+   "effective_tail_tick": 221,
+   "spawns": [
+    {
+     "at_tick": 0,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 20,
+     "enemy": "sprout_slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 41,
+     "counterraid_group": "north",
+     "enemy": "shell_thrower",
+     "lane": 0,
+     "throw_damage": 9
+    },
+    {
+     "at_tick": 60,
+     "counterraid_group": "south",
+     "enemy": "wind_hare",
+     "lane": 1
+    },
+    {
+     "at_tick": 61,
+     "enemy": "sprout_slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 80,
+     "enemy": "shell_thrower",
+     "lane": 1,
+     "throw_damage": 9
+    },
+    {
+     "at_tick": 81,
+     "counterraid_group": "north",
+     "enemy": "shell_thrower",
+     "lane": 0,
+     "throw_damage": 9
+    },
+    {
+     "at_tick": 100,
+     "counterraid_group": "south",
+     "enemy": "wind_hare",
+     "lane": 1
+    },
+    {
+     "at_tick": 110,
+     "enemy": "shell_slime",
+     "lane": 0,
+     "m3_floor_added": true
+    },
+    {
+     "at_tick": 120,
+     "enemy": "sprout_slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 139,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 146,
+     "enemy": "armadillo",
+     "lane": 1
+    },
+    {
+     "at_tick": 160,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 170,
+     "enemy": "slime",
+     "lane": 1,
+     "m3_floor_added": true
+    },
+    {
+     "at_tick": 180,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 200,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 221,
+     "enemy": "slime",
+     "lane": 1
+    }
+   ],
+   "start_tick": 0,
+   "wave": 2
+  },
+  {
+   "effective_tail_tick": 396,
+   "spawns": [
+    {
+     "at_tick": 0,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 58,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 116,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 124,
+     "enemy": "armadillo",
+     "lane": 0
+    },
+    {
+     "at_tick": 153,
+     "enemy": "armadillo",
+     "lane": 0,
+     "m3_floor_added": true
+    },
+    {
+     "at_tick": 174,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 182,
+     "enemy": "armadillo",
+     "lane": 0
+    },
+    {
+     "at_tick": 202,
+     "enemy": "slime",
+     "lane": 0,
+     "m3_floor_added": true
+    },
+    {
+     "at_tick": 215,
+     "enemy": "shell_slime",
+     "lane": 1,
+     "m3_floor_added": true
+    },
+    {
+     "at_tick": 222,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 243,
+     "enemy": "armadillo",
+     "lane": 0
+    },
+    {
+     "at_tick": 256,
+     "enemy": "slime",
+     "lane": 1,
+     "m3_floor_added": true
+    },
+    {
+     "at_tick": 280,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 338,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 396,
+     "enemy": "slime",
+     "lane": 1
+    }
+   ],
+   "start_tick": 0,
+   "wave": 3
+  },
+  {
+   "effective_tail_tick": 260,
+   "spawns": [
+    {
+     "at_tick": 0,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 22,
+     "enemy": "brass_beetle",
+     "lane": 0
+    },
+    {
+     "at_tick": 45,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 62,
+     "enemy": "roller",
+     "lane": 0
+    },
+    {
+     "at_tick": 72,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 83,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 94,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 111,
+     "enemy": "roller",
+     "lane": 0
+    },
+    {
+     "at_tick": 121,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 132,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 143,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 148,
+     "enemy": "armadillo",
+     "lane": 1
+    },
+    {
+     "at_tick": 156,
+     "enemy": "roller",
+     "lane": 1
+    },
+    {
+     "at_tick": 170,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 181,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 202,
+     "enemy": "armadillo",
+     "lane": 1
+    },
+    {
+     "at_tick": 210,
+     "enemy": "roller",
+     "lane": 1
+    },
+    {
+     "at_tick": 220,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 241,
+     "enemy": "armadillo",
+     "lane": 1
+    },
+    {
+     "at_tick": 260,
+     "enemy": "slime",
+     "lane": 1
+    }
+   ],
+   "start_tick": 0,
+   "wave": 4
+  },
+  {
+   "effective_tail_tick": 331,
+   "spawns": [
+    {
+     "at_tick": 0,
+     "enemy": "shell_slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 29,
+     "enemy": "herb_snail",
+     "lane": 0
+    },
+    {
+     "at_tick": 60,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 87,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 111,
+     "enemy": "armadillo",
+     "lane": 0
+    },
+    {
+     "at_tick": 119,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 137,
+     "enemy": "sprout_slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 148,
+     "enemy": "shell_slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 172,
+     "enemy": "slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 177,
+     "enemy": "clover_medic",
+     "lane": 1
+    },
+    {
+     "at_tick": 200,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 212,
+     "enemy": "sprout_slime",
+     "lane": 0
+    },
+    {
+     "at_tick": 242,
+     "enemy": "shell_thrower",
+     "lane": 0,
+     "throw_damage": 9
+    },
+    {
+     "at_tick": 272,
+     "enemy": "burrow_mole",
+     "lane": 1
+    },
+    {
+     "at_tick": 301,
+     "enemy": "slime",
+     "lane": 1
+    },
+    {
+     "at_tick": 331,
+     "enemy": "roller",
+     "lane": 1
+    }
+   ],
+   "start_tick": 0,
+   "wave": 5
+  }
+ ]
+}

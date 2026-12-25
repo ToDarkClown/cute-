@@ -79,7 +79,10 @@ func sync():
 				app.main_view.trial_guard_legacy=Callable(guardian_fx,"own_legacy")
 			app.main_view.trial_guard_reset=Callable(guardian_fx,"reset_view")
 		if m.hunt_active() and not m.points.is_empty():
-			hunt=load("res://tests/m1_g134_hunt_ink.gd").new() if m.has_method("m1_active") and m.m1_active() else Hunt.new()
+			if app.main_view.has_method("m3c_enabled") and app.main_view.m3c_enabled():
+				hunt=load("res://tests/m3c_hunt_ink.gd").new()
+			else:
+				hunt=load("res://tests/m1_g134_hunt_ink.gd").new() if m.has_method("m1_active") and m.m1_active() else Hunt.new()
 			hunt.app=app;board.add_child(hunt)
 			if chest_ink and is_instance_valid(guardian_fx):guardian_fx.chest_contact.connect(hunt.settled_contact)
 	var stamp:=str([str(b.id),m.selected_cards.size(),m.chosen_routes.size(),b.get("wave",0)])
@@ -113,6 +116,20 @@ func show_outcome(b:Dictionary):
 	if m.hunt_active():
 		note+="\n寻宝   "+("本次新获 %d 模拟金币（不进正式钱包）" % int(m.paid) if b.phase=="victory" else "本局不计收益，重试可再寻宝")
 		if b.phase=="victory" and m.has_method("session_coins"):note+=" · 试玩累计 %d" % int(m.session_coins())
+	if b.has("outpost") and m.has_method("outpost_reward_status"):
+		var ost:Dictionary=m.outpost_reward_status()
+		var rew:int=int(ost.get("reward",0))
+		if b.phase=="victory":
+			if int(ost.get("settled_award",0))>0:
+				note+="\n前哨保护   前哨存活，本次额外获得 +%d 模拟金币（隔离试玩预览，不进正式钱包）"%int(ost.settled_award)
+			elif bool(ost.get("alive",false)) and bool(ost.get("claimed",false)):
+				note+="\n前哨保护   前哨存活（本测试档已领过 +%d 模拟金币谢礼，不重复发放）"%rew
+			elif bool(ost.get("alive",false)) and int(ost.get("award_now",0))>0:
+				note+="\n前哨保护   前哨存活，可获 +%d 模拟金币（隔离试玩预览，不进正式钱包）"%int(ost.award_now)
+			else:
+				note+="\n前哨保护   前哨已退场，本局无额外前哨奖励（仍已守仓通关）"
+		else:
+			note+="\n前哨保护   本局未通关，不发放前哨奖励（+%d 模拟金币），重试可再试"%rew
 	result_line=app.s4_menu.text(parent,note,15)
 	result_line.name="ReworkSummary"
 	result_line.add_theme_color_override("font_color",Color("2f6855"))

@@ -1,0 +1,188 @@
+{
+  "S3-18": {
+    "before": {
+      "advance_p95": 25.129,
+      "total_p95": 23.168,
+      "advancing": 220,
+      "tick_cpu_p95_us": 3663,
+      "gpu": "Intel(R) Iris(R) Xe Graphics",
+      "formation_count": 18,
+      "m3c_paint": {}
+    },
+    "after": {
+      "advance_p95": 19.202,
+      "total_p95": 18.201,
+      "advancing": 220,
+      "tick_cpu_p95_us": 3738,
+      "gpu": "Intel(R) Iris(R) Xe Graphics",
+      "formation_count": 18,
+      "m3c_paint": {
+        "epoch": 0,
+        "errors": 0,
+        "estimated_rgba_bytes": 12717568,
+        "frame_regions": 52,
+        "loads": 49,
+        "sheets": 7,
+        "textures": 49
+      }
+    },
+    "delta_advance_pct": -23.59,
+    "delta_whole_pct": -21.44,
+    "before_raw": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m32-perf-D18-r8-1798030702820786500",
+    "after_raw": "tmp\\checks\\m3c-v2-perf-D18-r8-1798031441891105800"
+  },
+  "S3-24": {
+    "before": {
+      "advance_p95": 34.052,
+      "total_p95": 31.887,
+      "advancing": 167,
+      "tick_cpu_p95_us": 5271,
+      "gpu": "Intel(R) Iris(R) Xe Graphics",
+      "formation_count": 24,
+      "m3c_paint": {}
+    },
+    "after": {
+      "advance_p95": 29.894,
+      "total_p95": 28.427,
+      "advancing": 167,
+      "tick_cpu_p95_us": 4851,
+      "gpu": "Intel(R) Iris(R) Xe Graphics",
+      "formation_count": 24,
+      "m3c_paint": {
+        "epoch": 0,
+        "errors": 0,
+        "estimated_rgba_bytes": 12754432,
+        "frame_regions": 52,
+        "loads": 50,
+        "sheets": 7,
+        "textures": 50
+      }
+    },
+    "delta_advance_pct": -12.21,
+    "delta_whole_pct": -10.85,
+    "before_raw": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m32-perf-D24-r8-1798030734758446700",
+    "after_raw": "tmp\\checks\\m3c-v2-perf-D24-r8-1798031472758537600"
+  },
+  "S3-17": {
+    "before": {
+      "advance_p95": 21.527,
+      "total_p95": 18.908,
+      "advancing": 178,
+      "tick_cpu_p95_us": 2582,
+      "gpu": "Intel(R) Iris(R) Xe Graphics",
+      "formation_count": 17,
+      "m3c_paint": {}
+    },
+    "after": {
+      "advance_p95": 17.026,
+      "total_p95": 17.035,
+      "advancing": 177,
+      "tick_cpu_p95_us": 2492,
+      "gpu": "Intel(R) Iris(R) Xe Graphics",
+      "formation_count": 17,
+      "m3c_paint": {
+        "epoch": 0,
+        "errors": 0,
+        "estimated_rgba_bytes": 12754432,
+        "frame_regions": 52,
+        "loads": 50,
+        "sheets": 7,
+        "textures": 50
+      }
+    },
+    "delta_advance_pct": -20.91,
+    "delta_whole_pct": -9.91,
+    "before_raw": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m32-perf-D17-r8-1798030765658558400",
+    "after_raw": "tmp\\checks\\m3c-v2-perf-D17-r8-1798031502396342700"
+  },
+  "P05": {
+    "before": {
+      "formation_count": 38,
+      "combat_guard_counts": [
+        38
+      ],
+      "gpu": "Intel(R) Iris(R) Xe Graphics",
+      "advancing": 69,
+      "advance_p95": 32.944,
+      "total_p95": 24.438,
+      "fx_peak": 27,
+      "shots_peak": 6
+    },
+    "after": {
+      "formation_count": 38,
+      "combat_guard_counts": [
+        38
+      ],
+      "gpu": "Intel(R) Iris(R) Xe Graphics",
+      "advancing": 67,
+      "advance_p95": 33.371,
+      "total_p95": 24.857,
+      "fx_peak": 27,
+      "shots_peak": 6
+    },
+    "delta_advance_pct": 1.3,
+    "delta_whole_pct": 1.71,
+    "before_raw": "tmp\\checks\\m3c-old-1798030700215763000\\P05",
+    "after_raw": "tmp\\checks\\m32b2-P05-1798031531923963900"
+  },
+  "P09": {
+    "before": {
+      "formation_count": 27,
+      "combat_guard_counts": [
+        26
+      ],
+      "gpu": "Intel(R) Iris(R) Xe Graphics",
+      "advancing": 145,
+      "advance_p95": 29.769,
+      "total_p95": 26.344,
+      "fx_peak": 16,
+      "shots_peak": 5
+    },
+    "after": {
+      "formation_count": 27,
+      "combat_guard_counts": [
+        26
+      ],
+      "gpu": "Intel(R) Iris(R) Xe Graphics",
+      "advancing": 144,
+      "advance_p95": 29.059,
+      "total_p95": 26.616,
+      "fx_peak": 16,
+      "shots_peak": 5
+    },
+    "delta_advance_pct": -2.39,
+    "delta_whole_pct": 1.03,
+    "before_raw": "tmp\\checks\\m3c-old-1798030700215763000\\P09",
+    "after_raw": "tmp\\checks\\m32b2-P09-1798031566431868300"
+  },
+  "P12": {
+    "before": {
+      "formation_count": 41,
+      "combat_guard_counts": [
+        41
+      ],
+      "gpu": "Intel(R) Iris(R) Xe Graphics",
+      "advancing": 117,
+      "advance_p95": 30.617,
+      "total_p95": 27.129,
+      "fx_peak": 23,
+      "shots_peak": 6
+    },
+    "after": {
+      "formation_count": 41,
+      "combat_guard_counts": [
+        41
+      ],
+      "gpu": "Intel(R) Iris(R) Xe Graphics",
+      "advancing": 118,
+      "advance_p95": 29.296,
+      "total_p95": 26.294,
+      "fx_peak": 23,
+      "shots_peak": 6
+    },
+    "delta_advance_pct": -4.31,
+    "delta_whole_pct": -3.08,
+    "before_raw": "tmp\\checks\\m3c-old-1798030700215763000\\P12",
+    "after_raw": "tmp\\checks\\m32b2-P12-1798031599621719900"
+  }
+}

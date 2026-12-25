@@ -14,6 +14,44 @@ var last_weather:int=-1
 var local_weather:=RandomNumberGenerator.new()
 var low_signature:=""
 var m32_home:Dictionary={}
+# Only the isolated P-map view defaults to V2 visual assets. S3 can exercise
+# the same paint at the same real roster exclusively from the benchmark CLI.
+var m3c_disable := "--no-m3c-art" in OS.get_cmdline_user_args()
+var m3c_bench := "--m3c-bench" in OS.get_cmdline_user_args() and "--probe" in OS.get_cmdline_user_args()
+func m3c_enabled()->bool:
+	if m3c_disable or not is_instance_valid(app) or app.model==null:return false
+	if m3c_bench and str(app.model.m3_sample)=="S3":return true
+	return app.model.get("m32_scenery")=="B2" and str(app.model.m3_sample).begins_with("P")
+func m3c_region()->String:
+	return str(M32Scene.SEASONS[clampi(int(app.model.m1_layout().get("zone",3)),1,6)])
+
+var m3c_field_script
+func build_battlefield()->void:
+	super.build_battlefield()
+	if not m3c_enabled() or not is_instance_valid(board):return
+	m3c_field_script=load("res://tests/m3c_field.gd")
+	if m3c_field_script!=null:m3c_field_script.install(self)
+	if not tree_exiting.is_connected(_m3c_release_art):tree_exiting.connect(_m3c_release_art)
+
+func _m3c_release_art()->void:
+	if "--probe" in OS.get_cmdline_user_args():
+		set_meta("m3c_last_loaded",preload("res://tests/m3c_art.gd").loaded_ids())
+	preload("res://tests/m3c_art.gd").release()
+
+
+
+const ForestYardRoad=preload("res://tests/m32_home_road_finish.gd")
+func create_route_surface()->Node2D:
+	if m1_on() and ForestYardRoad.applies(app.model.m1_layout()):
+		var surface:=ForestYardRoad.new()
+		surface.m3_layout=app.model.m1_layout()
+		return surface
+	return super.create_route_surface()
+
+func m32_special_kind(kind:String,legacy:String)->bool:
+	if not m32_active():return false
+	if app.model.m3_sample==legacy:return true
+	return str(app.model.m1_layout().get("special",{}).get("kind",""))==kind
 
 func m32_active()->bool:
 	return m1_on() and str(app.model.m3_sample).begins_with("P")
@@ -61,9 +99,11 @@ func granary_paint_layout(spec:Dictionary,entry:Vector2)->Dictionary:
 			if app.model.state.battle.get("goal",{}).get("kind","")=="dual":m32_terminal_cache=Terminal.geometry(lay,0,spec,tex)
 			elif lay.scenery=="B2":
 				m32_terminal_cache=DirectionArt.fit(lay,0,spec)
-				# Non-shipping trial: keep the last playable revision while artists
-				# deliver a skin. QA explicitly rejects this legacy path as new art.
-				if m32_terminal_cache.is_empty():m32_terminal_cache=DoorFit.fit(lay,0,spec,tex)
+				# A missing installation is an error, not permission to stretch the
+				# old door. Leave the unmodified official original as a safe fallback.
+				if m32_terminal_cache.is_empty():
+					push_error("Missing four-facing warehouse: "+str(spec.skin_id))
+					m32_terminal_cache=LandmarkHomes.layout_rect(spec,entry)
 			else:m32_terminal_cache=DoorFit.fit(lay,0,spec,tex)
 	if not m32_terminal_cache.is_empty():return m32_terminal_cache
 	return super.granary_paint_layout(spec,entry)
@@ -82,7 +122,7 @@ func granary_plate_position(visible_home:Rect2)->Vector2:
 			var p:=Vector2(clampf(base.x+dx,61.,899.),clampf(base.y-rise,18.,521.))
 			var rect:=Rect2(p-Vector2(60,19),Vector2(120,38))
 			var cost:float=rise*.6+absf(dx)
-			for k:int in layout.get("boxes",{}).values():
+			for k:int in preload("res://tests/m45_treasure_footprint.gd").treasure_cells(layout):
 				var c:=Terminal.point(Vector2i(k%15,floori(k/15.0)))
 				var chest:=Rect2(c-Vector2(24,32),Vector2(52,58))
 				if rect.intersects(chest):
@@ -165,7 +205,7 @@ func m32_port_display(lay:Dictionary,lit:PackedInt32Array,ticks:Dictionary)->Dic
 	return {"meta":meta,"lit":visible_ports,"next":soon}
 
 func throw_lane_name(lane:int)->String:
-	if m32_active() and app.model.m3_sample=="P06" and lane in [0,1,2,3]:
+	if m32_special_kind("sluice","P06") and lane in [0,1,2,3]:
 		return "西侧上口" if lane%2==0 else "西侧下口"
 	return super.throw_lane_name(lane)
 
@@ -209,7 +249,7 @@ func m32_escort_readout()->Dictionary:
 
 func refresh_phase_tag(battle:Dictionary)->void:
 	super.refresh_phase_tag(battle)
-	if not m32_active() or app.model.m3_sample!="P11" or battle.phase not in ["prep","battle"] or not is_instance_valid(phase_goal):return
+	if not m32_special_kind("escort","P11") or battle.phase not in ["prep","battle"] or not is_instance_valid(phase_goal):return
 	var r:=m32_escort_readout()
 	if r.is_empty():return
 	phase_goal.text="下一站 %d/%d · %d 名守卫覆盖"%[r.stop,r.total,r.cover]
@@ -226,7 +266,7 @@ func fit_automatic_sluice_hud(battle:Dictionary)->void:
 	# The original limited-pad HUD scores every free grass foot as a future
 	# actor. On P06 it incorrectly parks the phase card across the mill roof.
 	# The fixed upper-right sky slot is clear of the dam and warehouse HP.
-	if m32_active() and app.model.m3_sample=="P06" and is_instance_valid(phase_title):
+	if m32_special_kind("sluice","P06") and is_instance_valid(phase_title):
 		phase_title.get_parent().position=SCENE_TAG_RECT.position
 		if is_instance_valid(sluice_status):
 			var strip:Control=sluice_status.get_parent()
@@ -264,6 +304,7 @@ func m1_set_hover(cell:int)->void:
 func refresh()->void:
 	super.refresh()
 	if m32_active() and is_instance_valid(board):m32_refresh_low()
+	if m3c_field_script!=null and is_instance_valid(board):m3c_field_script.sync(self)
 
 func m32_terminal_probe()->Dictionary:
 	var lay:Dictionary=app.model.m1_layout();var b:Dictionary=app.model.state.battle
@@ -313,7 +354,7 @@ func m32_atmosphere_probe()->Dictionary:
 	if is_instance_valid(m32_under):
 		row["rim_parts"]=m32_under.rim.size();row["rim_rejected"]=m32_under.blocked_edges
 		row["underpainting_shadows"]=m32_under.shadows.size();row["ground_tufts"]=m32_under.ground.size()
-	if lay.sample=="P06":
+	if lay.sample=="P06" or lay.get("special",{}).get("kind","")=="sluice":
 		var ports:=m32_port_display(lay,entry_lanes,m3_next_ticks)
 		row["gate_count"]=ports.meta.size();row["gate_lanes"]=ports.lit;row["gate_next"]=ports.next
 	if app.model.state.battle.goal.kind=="dual":

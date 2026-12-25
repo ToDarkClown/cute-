@@ -109,9 +109,19 @@ func layout_paths(b:Dictionary)->void:
 		var lane:int=nests[slot].lane
 		var points:=PackedVector2Array()
 		var length:float=m.path_length(lane)
-		for i in 97:
-			var dist:=lerpf(length-16.0,39.0,i/96.0)
-			points.append(m.enemy_position({"lane":lane,"distance":dist}))
+		# A generated Q04 nest has its own legal grass bay. Legacy campaign/P
+		# retains exactly the original offset and the original 97 path samples.
+		var bay:Dictionary=view.q04_nest_point(Rule.SIDES[slot]) if view.has_method("q04_nest_point") else {}
+		if bay.is_empty():
+			for i in 97:
+				var dist:=lerpf(length-16.0,39.0,i/96.0)
+				points.append(m.enemy_position({"lane":lane,"distance":dist}))
+		else:
+			var approach:float=bay.approach
+			for i in 85:
+				points.append(m.enemy_position({"lane":lane,"distance":lerpf(length-16.0,approach,i/84.0)}))
+			var at:Vector2=points[-1]
+			for i in range(1,13):points.append(at.lerp(bay.point,i/12.0))
 		paths.append(points);centers.append(points[-1])
 		badges[slot].position=points[-1]+Vector2(-38,29)
 
@@ -329,6 +339,11 @@ func _draw()->void:
 			attack(lane,p,impact_age)
 		elif broken:wreck(lane,p)
 		else:house(lane,p)
+		if view.has_method("m3c_glyph"):
+			if broken:
+				view.m3c_glyph(self,"counterraid_demolished_seal",p+Vector2(16,-2),Vector2(19,19))
+			elif direction==Rule.SIDES[lane] or (direction=="" and Rule.awaiting(view.app.model.state.battle)):
+				view.m3c_glyph(self,"counterraid_target_selected" if direction!="" else "counterraid_target_selectable",p+Vector2(0,-2),Vector2(76,24))
 	if direction!="":
 		var lane:int=Rule.SIDES.find(direction)
 		if not light_motion:

@@ -70,6 +70,15 @@ func run()->void:
 		"free_army":m.m3_free_army(),"band":band,"mix":mix,"pattern":pattern,"layout_free_cells":lay.initial_free,
 		"actual_free_cells":m.m3_free_cells(),"wave_counts":m.level().waves.map(func(w):return w.spawns.size()),
 		"initial_food":b.food,"profile":"C","stress":option("--stress=",""),"data_path":OS.get_environment("APPDATA")}
+	opening["actual_switches"]=args;opening["wave_floor_active"]=bool(m.campaign.wave_floor)
+	var preview_queue:Array=m.wave_queue();opening["first_direct_count"]=preview_queue.size();opening["first_queue_sha256"]=JSON.stringify(preview_queue).sha256_text()
+	opening["authored_wave_sha256"]=m.state.battle.balance_level.waves.map(func(w):return JSON.stringify(w.spawns).sha256_text())
+	if opening.wave_floor_active:verify(preview_queue.size()>=15,"current first wave at least 15")
+	if "--m3c-bench" in args:
+		verify(app.main_view.has_method("m3c_enabled") and app.main_view.m3c_enabled(),"S3 benchmark uses the M3-C isolated paint only")
+		var c_art:Dictionary=preload("res://tests/m3c_art.gd").stats()
+		opening["m3c_paint"]=c_art
+		verify(int(c_art.loads)>0 and int(c_art.errors)==0,"M3-C benchmark is drawing real assets, never an unpainted A/B")
 	verify(b.phase=="prep" and b.wave==0 and b.guardians.is_empty() and id not in m.state.profile.cleared,"clean actual mission")
 	verify(app.preview and not m.allow_campaign_defeat_rewards,"preview persistence fence")
 	verify(m.m2_enabled and m.m2_fixed_formation() and m.m3_free_army()==free,"active deployment flags")

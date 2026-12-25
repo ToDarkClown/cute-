@@ -4,6 +4,7 @@ const M32Perf=preload("res://tests/m32_perf_clock.gd")
 ## balance figures or save format are changed. One layout/ruleset per model.
 const M3Catalog = preload("res://tests/m3_catalog.gd")
 const M3Geometry = preload("res://tests/m3_layout.gd")
+var m3_requested_wave_floor:bool="--m3-wave-floor" in OS.get_cmdline_user_args()
 var m3_sample := ""
 var m3_band := "L"
 var m3_lane_mix := "base"
@@ -21,6 +22,7 @@ func configure_m3(sample:String,free_army:bool=true,band:String="L",mix:String="
 	if not t10_waves or not t10_growth or not t10_r2_density or t10_ranged!="replace":
 		last_error="M3 需要开启 R2 波表和二次进化";return false
 	var next:=M3Catalog.new()
+	next.wave_floor=m3_requested_wave_floor and sample not in M3Geometry.Technical
 	next.wave_trial=t10_waves;next.pressure=t10_ranged
 	next.r2_density=t10_r2_density;next.r2_escort_map=t10_r2_escort
 	next.sample=sample;next.band=band;next.mix=mix;next.pattern=pattern;next.free_army=free_army
@@ -60,12 +62,15 @@ func m1_active()->bool:
 	return not m3_sample.is_empty() and campaign is M3Catalog and not campaign.layout.is_empty() and state.battle.get("level","")==m3_level_id() and state.battle.get("route",{}).get("recipe_id","")==campaign.layout.revision
 
 func m1_create_main_view():
+	# S3 historical launcher never sets this explicit, nonpersistent QA flag.
+	if m3_sample=="S3" and "--m3c-bench" in OS.get_cmdline_user_args() and "--probe" in OS.get_cmdline_user_args():
+		return load("res://tests/m32_map_view.gd").new()
 	return load("res://tests/m3_map_view.gd").new()
 
 func rework_treasure_sites()->Dictionary:
 	if not m1_active():return super.rework_treasure_sites()
 	var result:={}
-	for key in campaign.layout.boxes:result[key]=M1Layout.center(campaign.layout.boxes[key])
+	for key in campaign.layout.boxes:result[key]=m1_box_center(key)
 	return result
 
 func m3_free_army()->bool:
@@ -77,7 +82,7 @@ func m3_free_cells()->int:
 	# their pad for replacement. No ceiling depends on the standing roster.
 	var occupied:int=state.battle.guardians.size()+GrainPads.sealed(state.battle).size()
 	for key in campaign.layout.boxes:
-		if int(left.get(key,0))>0:occupied+=1
+		if int(left.get(key,0))>0:occupied+=m1_box_feet(str(key)).size()
 	return maxi(0,campaign.layout.pad_to_cell.size()-occupied)
 
 func roster_limit_reached()->bool:
@@ -121,7 +126,10 @@ var _m3_cadence_rows:Array = []
 
 func wave_queue()->Array:
 	var raw:Array=super.wave_queue()
-	if not (m3_timing_enabled or "--m32-timing" in OS.get_cmdline_user_args()) or m3_sample not in ["S0","S1","S2","S3","S3i"] or raw.is_empty() or not m1_active():
+	if m3_sample not in ["S0","S1","S2","S3","S3i"] or raw.is_empty() or not m1_active():return raw
+	var w:int=state.battle.wave
+	var added:bool=campaign.wave_floor and w>=0 and w<campaign.floor_audit.size() and int(campaign.floor_audit[w].added)>0
+	if not (added or m3_timing_enabled or "--m32-timing" in OS.get_cmdline_user_args()):
 		return raw
 	var b:Dictionary=state.battle
 	var key:String=str([m3_sample,b.id,b.wave,raw.hash(),campaign.layout.revision])

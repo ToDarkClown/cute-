@@ -45,10 +45,15 @@ const PAID_LABELS={
 	"mushroom_burst":"二次爆散","mushroom_mat":"旧菌毯引爆","deepseek_rebound":"落点追击","deepseek_pool":"球印随行",
 	"claude_fold":"破盾传盾","claude_trap":"后排缓速延长","bell_duet":"合奏抢拍","bell_watch":"护盾节拍提前"}
 
+const Field=preload("res://tests/m3c_field.gd")
+const SkillInk=preload("res://tests/m45_guard_skill_ink.gd")
+var action_ink:=false
+
 func _ready():
 	mouse_filter=MOUSE_FILTER_IGNORE
 	z_index=11
 	name="ReworkMarks"
+	action_ink=SkillInk.elected(app.main_view)
 
 func _process(delta):
 	if not is_instance_valid(app) or not app.model.has_method("route_for") or not app.model.active():
@@ -69,7 +74,11 @@ func _process(delta):
 	if is_instance_valid(app.main_view) and app.main_view.has_method("m2_enabled") and app.main_view.m2_enabled():
 		dirty=app.main_view.m2_get_hud().refresh(m,app.main_view) or dirty
 	# Fast-forward scripts, retries and speed changes never trigger presentation twice.
-	if not events.is_empty() and int(events[-1].seq)>last_seq:
+	# In the current map trial the primary projectile/contact renderer owns every route.
+	# Never draw a second, early, wall-clock callout over a healing chain or flying projectile.
+	if action_ink and bool(m.get("t10_fx")):
+		if not events.is_empty():last_seq=int(events[-1].seq)
+	elif not events.is_empty() and int(events[-1].seq)>last_seq:
 		for i in range(maxi(0,events.size()-24),events.size()):
 			var e:Dictionary=events[i]
 			if int(e.seq)<=last_seq:continue
@@ -152,6 +161,10 @@ func glyph_shape(p:Vector2,tag:String)->PackedVector2Array:
 	return out
 
 func badge(p:Vector2,rid:String,tag:String,trained:bool,leaf:bool):
+	if Field.enabled(app.main_view) and Field.mark(self,Field.E+("branch_warm_frame" if rid in WARM else "branch_cool_frame"),p,Vector2(30,30)):
+		draw_string(app.ui_theme.default_font,p+Vector2(-13,5),tag,HORIZONTAL_ALIGNMENT_CENTER,26,15,INK)
+		if leaf:draw_circle(p+Vector2(10,-9),3,Color("6c9452"))
+		return
 	var poly:=glyph_shape(p,tag)
 	var outline:=poly.duplicate()
 	outline.append(poly[0])
@@ -171,6 +184,7 @@ func badge(p:Vector2,rid:String,tag:String,trained:bool,leaf:bool):
 	draw_string(font,p+Vector2(-15,6),tag,HORIZONTAL_ALIGNMENT_CENTER,30,18,INK)
 
 func draw_tier(p:Vector2,tier:int)->void:
+	if Field.enabled(app.main_view) and Field.mark(self,Field.E+("tier2_badge" if tier==2 else "tier1_badge"),p+Vector2(9,12),Vector2(15,16)):return
 	# Lacquered tab below the route medallion. One / two ivory cuts read as I / II
 	# even in grayscale and reduced motion. Never put stars from the talent tree here.
 	var at:=p+Vector2(0,12)
@@ -222,7 +236,9 @@ func _draw():
 		var info:Dictionary=m.route_info(rid)
 		var point:=position_badge(m.pad_position(g.pad),taken,b.guardians,m)
 		marker_geometry[g.id]=point
-		badge(point,rid,str(info.get("mark","芽")),m.is_trained(g.id),bool(read_runtime(m,g.id).get("leaf",false)))
+		if action_ink and b.phase=="battle":
+			SkillInk.sprout(self,point,rid in WARM,bool(read_runtime(m,g.id).get("leaf",false)))
+		else:badge(point,rid,str(info.get("mark","芽")),m.is_trained(g.id),bool(read_runtime(m,g.id).get("leaf",false)))
 		if m.t10_growth:
 			var stage:int=m.tier(g.id)
 			badge_tiers[g.id]=stage
@@ -247,7 +263,7 @@ func _draw():
 			if g.is_empty():continue
 			var foot:Vector2=m.pad_position(g.pad)
 			if fx.kind=="learn_route":draw_learn(foot,float(fx.elapsed),reduced)
-			else:draw_receipt(foot,fx,reduced,taken,b.guardians,m)
+			elif not action_ink or b.phase=="prep":draw_receipt(foot,fx,reduced,taken,b.guardians,m)
 	if app.modal_open or b.phase!="battle":return
 	var label_rects:Array=[]
 	for hit in spots:
@@ -275,6 +291,7 @@ func above(foot:Vector2,extent:Vector2,taken:Array,team:Array,m,small:bool)->Rec
 	return best
 
 func draw_arrow(at:Vector2,stage:int)->void:
+	if Field.enabled(app.main_view) and Field.mark(self,Field.E+("ready_tier2_ok" if stage==2 else "ready_food_ok"),at,Vector2(21,23)):return
 	if stage==2:
 		# Paired amber chevrons rather than a second green arrow; legible without colour or motion.
 		for dy in [2,-6]:
@@ -333,7 +350,8 @@ func draw_effect(hit:Dictionary,reduced:bool,rects:Array):
 	var family:String=cue[1]
 	var tint:Color=COLORS[family]
 	var t:=clampf((motion_age-float(hit.age))/.62,0,1)
-	if not reduced:
+	if not reduced or action_ink:
+		if reduced:t=.40 # Static low-motion silhouette if full guardian FX was disabled.
 		var c:=Color(tint,1-t*.78)
 		var radius:=11+9*t
 		match family:
@@ -363,6 +381,7 @@ func draw_effect(hit:Dictionary,reduced:bool,rects:Array):
 				for j in 2:draw_arc(p-Vector2(0,5),radius+j*5,-1.35,-.2,10,c,2,true)
 			"mist":
 				for j in 3:draw_arc(p+Vector2((j-1)*7,-5),radius*.58,PI,TAU,10,c,2,true)
+	if action_ink:return
 	var label:String=cue[0]
 	var font=app.ui_theme.default_font
 	var width:float=ceil(font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)+10

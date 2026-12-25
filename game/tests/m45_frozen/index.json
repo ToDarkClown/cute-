@@ -1,0 +1,119 @@
+{
+ "briefs": {
+  "Q01": {
+   "recommended": "Q01-A",
+   "region": "spring",
+   "seed": 450105,
+   "source": "G105",
+   "top": [
+    "Q01-A",
+    "Q01-B",
+    "Q01-C"
+   ]
+  },
+  "Q02": {
+   "recommended": "Q02-A",
+   "region": "summer",
+   "seed": 450010,
+   "source": "G010",
+   "top": [
+    "Q02-A",
+    "Q02-B",
+    "Q02-C"
+   ]
+  },
+  "Q03": {
+   "recommended": "Q03-A",
+   "region": "ancient",
+   "seed": 450134,
+   "source": "G134",
+   "top": [
+    "Q03-A",
+    "Q03-B",
+    "Q03-C"
+   ]
+  },
+  "Q04": {
+   "recommended": "Q04-A",
+   "region": "snow",
+   "seed": 450051,
+   "source": "G051",
+   "top": [
+    "Q04-A",
+    "Q04-B",
+    "Q04-C"
+   ]
+  },
+  "Q05": {
+   "recommended": "Q05-A",
+   "region": "summer",
+   "seed": 450124,
+   "source": "G124",
+   "top": [
+    "Q05-A",
+    "Q05-B",
+    "Q05-C"
+   ]
+  },
+  "Q06": {
+   "recommended": "Q06-A",
+   "region": "spring",
+   "seed": 450278,
+   "source": "G278",
+   "top": [
+    "Q06-A",
+    "Q06-B",
+    "Q06-C"
+   ]
+  },
+  "Q07": {
+   "recommended": "Q07-A",
+   "region": "autumn",
+   "seed": 450201,
+   "source": "G201",
+   "top": [
+    "Q07-A",
+    "Q07-B",
+    "Q07-C"
+   ]
+  },
+  "Q08": {
+   "recommended": "Q08-A",
+   "region": "forest",
+   "seed": 450200,
+   "source": "G200",
+   "top": [
+    "Q08-A",
+    "Q08-B",
+    "Q08-C"
+   ]
+  }
+ },
+ "files": {
+  "Q01-A": "Q01-A.json",
+  "Q01-B": "Q01-B.json",
+  "Q01-C": "Q01-C.json",
+  "Q02-A": "Q02-A.json",
+  "Q02-B": "Q02-B.json",
+  "Q02-C": "Q02-C.json",
+  "Q03-A": "Q03-A.json",
+  "Q03-B": "Q03-B.json",
+  "Q03-C": "Q03-C.json",
+  "Q04-A": "Q04-A.json",
+  "Q04-B": "Q04-B.json",
+  "Q04-C": "Q04-C.json",
+  "Q05-A": "Q05-A.json",
+  "Q05-B": "Q05-B.json",
+  "Q05-C": "Q05-C.json",
+  "Q06-A": "Q06-A.json",
+  "Q06-B": "Q06-B.json",
+  "Q06-C": "Q06-C.json",
+  "Q07-A": "Q07-A.json",
+  "Q07-B": "Q07-B.json",
+  "Q07-C": "Q07-C.json",
+  "Q08-A": "Q08-A.json",
+  "Q08-B": "Q08-B.json",
+  "Q08-C": "Q08-C.json"
+ },
+ "version": "garden-q/1.0"
+}

@@ -45,13 +45,17 @@ class HuntCombat extends "res://scripts/garden_guard/s5_combat_v2.gd":
 					break
 		return lost
 
+func treasure_life(key:String)->int:return int(LIFE.get(key,0))
+func treasure_coin(key:String)->int:return int(GOLD.get(key,0))
+func treasure_distance(key:String,from:Vector2)->float:return from.distance_to(points[key])
+
 func blast(g,center,radius):
 	var b=state.battle
 	# One ordinary shot per source per simulation step.
 	if last_blast.get(g.id,-1)==b.tick:return
 	last_blast[g.id]=b.tick
 	for key in points:
-		if left[key]>0 and points[key].distance_to(center)<=radius:
+		if left[key]>0 and treasure_distance(key,center)<=radius:
 			chip(key,g,"splash",center)
 
 func chip(key,g,kind,origin):
@@ -118,15 +122,16 @@ func retry_wave() -> bool:
 func pending() -> int:
 	var amount=0
 	for key in GOLD:
-		if left[key]==0 and not claimed.has(mission+"/"+key):amount+=GOLD[key]
+		if left[key]==0 and not claimed.has(mission+"/"+key):amount+=treasure_coin(key)
 	return amount
 
 func settle_trial():
 	if not hunt_active() or state.battle.phase!="victory":return
 	for key in GOLD:
 		if left[key]==0 and not claimed.has(mission+"/"+key):
-			claimed[mission+"/"+key]=true
-			paid+=GOLD[key]
+			var value:=treasure_coin(key)
+			claimed[mission+"/"+key]=value if value!=GOLD[key] else true
+			paid+=value
 
 func tick() -> void:
 	var running=hunt_active() and state.battle.phase=="battle"
@@ -145,7 +150,7 @@ func covers(g,key):
 	var d=guardian_stats(g)
 	var radius:float=d.radius
 	if t10_r2_hunt and g.actor=="bigmouth":radius=minf(radius,CONTACT_REACH)
-	return (t10_r2_hunt or d.damage>0) and pad_position(g.pad).distance_to(points[key])<=radius
+	return (t10_r2_hunt or d.damage>0) and treasure_distance(key,pad_position(g.pad))<=radius
 
 func wants_heal(g:Dictionary)->bool:
 	var radius:float=combat.values(g).radius

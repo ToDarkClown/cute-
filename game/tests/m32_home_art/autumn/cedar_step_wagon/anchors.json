@@ -1,0 +1,198 @@
+{
+  "west": {
+    "a": [
+      15.488,
+      321.833
+    ],
+    "b": [
+      5.397,
+      251.252
+    ],
+    "model_door_span": 1.0044,
+    "source_door_span": 1.0044,
+    "mesh_span_xy": [
+      3.4485,
+      3.255
+    ],
+    "source_mesh_span_xy": [
+      3.4485,
+      3.255
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": 0,
+    "vertical_projection_tilt_deg": 14.3777,
+    "camera_azimuth_from_south_deg": -18.054,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.4485,
+        -0.5022,
+        0.092
+      ],
+      [
+        -0.4485,
+        0.5022,
+        0.092
+      ]
+    ],
+    "source_reference_sha256": "94d6e8b76430b55a7248329bc72ca1f430ee0752d310ce7c88b27a2a72e50cf8",
+    "bound_a": [
+      14.055,
+      324.902
+    ],
+    "bound_b": [
+      3.087,
+      248.183
+    ],
+    "inset_each_fraction": 0.04,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  },
+  "east": {
+    "a": [
+      411.669,
+      222.676
+    ],
+    "b": [
+      400.81,
+      298.629
+    ],
+    "model_door_span": 1.0044,
+    "source_door_span": 1.0044,
+    "mesh_span_xy": [
+      3.4485,
+      3.255
+    ],
+    "source_mesh_span_xy": [
+      3.4485,
+      3.255
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": 180,
+    "vertical_projection_tilt_deg": -14.3777,
+    "camera_azimuth_from_south_deg": 18.054,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.4485,
+        -0.5022,
+        0.092
+      ],
+      [
+        -0.4485,
+        0.5022,
+        0.092
+      ]
+    ],
+    "source_reference_sha256": "94d6e8b76430b55a7248329bc72ca1f430ee0752d310ce7c88b27a2a72e50cf8",
+    "bound_a": [
+      414.96,
+      219.374
+    ],
+    "bound_b": [
+      403.157,
+      301.931
+    ],
+    "inset_each_fraction": 0.04,
+    "inset_depth_world": 0.028,
+    "alpha_min_41x4": 255
+  },
+  "north": {
+    "a": [
+      146.34,
+      80.224
+    ],
+    "b": [
+      267.771,
+      80.224
+    ],
+    "model_door_span": 1.0044,
+    "source_door_span": 1.0044,
+    "mesh_span_xy": [
+      3.4485,
+      3.255
+    ],
+    "source_mesh_span_xy": [
+      3.4485,
+      3.255
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": -90,
+    "vertical_projection_tilt_deg": 0.0,
+    "camera_azimuth_from_south_deg": 0.0,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.4485,
+        -0.5022,
+        0.092
+      ],
+      [
+        -0.4485,
+        0.5022,
+        0.092
+      ]
+    ],
+    "source_reference_sha256": "94d6e8b76430b55a7248329bc72ca1f430ee0752d310ce7c88b27a2a72e50cf8",
+    "bound_a": [
+      143.81,
+      78.243
+    ],
+    "bound_b": [
+      270.301,
+      78.243
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  },
+  "south": {
+    "a": [
+      201.797,
+      409.621
+    ],
+    "b": [
+      111.606,
+      409.621
+    ],
+    "model_door_span": 1.0044,
+    "source_door_span": 1.0044,
+    "mesh_span_xy": [
+      3.4485,
+      3.255
+    ],
+    "source_mesh_span_xy": [
+      3.4485,
+      3.255
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": 90,
+    "vertical_projection_tilt_deg": 0.0,
+    "camera_azimuth_from_south_deg": 0.0,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.4485,
+        -0.5022,
+        0.092
+      ],
+      [
+        -0.4485,
+        0.5022,
+        0.092
+      ]
+    ],
+    "source_reference_sha256": "94d6e8b76430b55a7248329bc72ca1f430ee0752d310ce7c88b27a2a72e50cf8",
+    "bound_a": [
+      203.676,
+      411.092
+    ],
+    "bound_b": [
+      109.727,
+      411.092
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  }
+}

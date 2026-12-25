@@ -160,8 +160,7 @@ static func fit(lay:Dictionary,id:int,spec:Dictionary,tex:Texture2D)->Dictionary
 		var pos:=Terminal.point(Vector2i(pad%15,floori(pad/15.0)))
 		if pos.distance_to(end)<195.:protected.append(pos)
 	var treasures:Array=[]
-	for name_:String in lay.get("boxes",{}):
-		var k:int=lay.boxes[name_]
+	for k:int in preload("res://tests/m45_treasure_footprint.gd").treasure_cells(lay):
 		var c:=Terminal.point(Vector2i(k%15,floori(k/15.0)))
 		if c.distance_to(end)>190.:continue
 		# Painted treasure/chest/health strip and its upper-right gold leaf.

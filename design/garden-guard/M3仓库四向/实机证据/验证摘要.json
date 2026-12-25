@@ -1,0 +1,42 @@
+{
+  "technical": 124,
+  "map_skin_cases": 57,
+  "direction_checks": 1534,
+  "direction_failures": [],
+  "old_threshold": 417,
+  "old_threshold_failures": [],
+  "native_shop_items": 25,
+  "native_default_screens": 6,
+  "geometry_checks": 3632,
+  "plan_checks": 21,
+  "trial_asset_policy": {
+    "status": "checked",
+    "images": 124,
+    "shipping": false
+  },
+  "registration_tests_passed": 7,
+  "global_asset_gate_pass": false,
+  "global_asset_errors": [
+    {
+      "code": "external_path",
+      "message": "tests/s7_sluice_five_flow_visual.gd"
+    },
+    {
+      "code": "missing_reference",
+      "message": "Unsafe relative path: '../research/garden-guard/sluice-waterflow-choices-20261220'"
+    }
+  ],
+  "old_m1_input_probe": "next explicit click buys a healer",
+  "natural_B2": {
+    "maps": [
+      "P04",
+      "P07",
+      "P08",
+      "P12"
+    ],
+    "wins": 5,
+    "defeats": 4,
+    "controlled_single_leak_receipts": 11
+  },
+  "no_human_or_release_QA": true
+}

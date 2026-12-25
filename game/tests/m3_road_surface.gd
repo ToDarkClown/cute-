@@ -55,7 +55,7 @@ func _resample(points:PackedVector2Array,step:float)->PackedVector2Array:
 func _terminal_width(remaining:float)->float:
 	# The original dual stage's taper tucked under its dock. P10 has two real
 	# upright baskets, no dock; the bank and cap use one continuous width.
-	if m3_layout.get("sample","")=="P10":return 1.0
+	if m3_layout.get("sample","")=="P10" or m3_layout.get("special",{}).get("kind","")=="dual":return 1.0
 	return super._terminal_width(remaining)
 
 func m3_cap_mesh_audit()->Dictionary:

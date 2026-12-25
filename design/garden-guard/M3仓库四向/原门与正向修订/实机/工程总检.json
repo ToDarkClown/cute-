@@ -1,0 +1,164 @@
+{
+  "ok": false,
+  "profile": "garden_guard",
+  "stage": "S5",
+  "stages": {
+    "source_catalog": {
+      "status": "checked",
+      "images": 148,
+      "adopted": 46
+    },
+    "document": {
+      "status": "checked",
+      "rows": 148
+    },
+    "garden_guard_profile": {
+      "status": "checked",
+      "images": 1971,
+      "baseline_images": 400,
+      "hd_images": 28,
+      "shop_images": 449,
+      "sky_images": 24,
+      "pet_furniture_images": 5,
+      "typing_images": 42,
+      "card_pack_images": 4,
+      "garden_crop_images": 6,
+      "revised_meal_images": 1,
+      "thrower_images": 12,
+      "radish_cat_idle_images": 2,
+      "battle_support_images": 60,
+      "png": 1591,
+      "svg": 380,
+      "resources": 59,
+      "animations": 387,
+      "frames": 3419
+    },
+    "shop": {
+      "status": "checked",
+      "images": 162,
+      "png": 144,
+      "svg": 18,
+      "resources": 6,
+      "animations": 48,
+      "frames": 169,
+      "body_poses": 338,
+      "head_poses": 300,
+      "products": 18
+    },
+    "shop_expansion": {
+      "status": "checked",
+      "products": 33,
+      "targets": 12,
+      "poses": 508
+    },
+    "shop_disguises": {
+      "status": "checked",
+      "products": 4,
+      "images": 120,
+      "resources": 8,
+      "animations": 80,
+      "frames": 312
+    },
+    "scene_shop": {
+      "status": "checked",
+      "products": 20,
+      "images": 32
+    },
+    "scene_models": {
+      "status": "checked",
+      "products": 24,
+      "images": 37
+    },
+    "s6_typing_art": {
+      "status": "checked",
+      "images": 29
+    },
+    "card_pack": {
+      "status": "checked",
+      "images": 4
+    },
+    "s7_lobby_art": {
+      "status": "checked",
+      "images": 11
+    },
+    "scene_art": {
+      "status": "checked",
+      "images": 40
+    },
+    "arcade_covers": {
+      "status": "checked",
+      "images": 9
+    },
+    "battle_polish": {
+      "status": "checked",
+      "images": 5
+    },
+    "seed_v2": {
+      "status": "checked",
+      "images": 19
+    },
+    "s7_2b_art": {
+      "status": "checked",
+      "images": 3
+    },
+    "cabinet_art": {
+      "status": "checked",
+      "fruit_images": 99,
+      "reel_images": 36,
+      "reference_images": 85,
+      "archived_reference_images": 84
+    },
+    "cute_ui": {
+      "status": "checked",
+      "images": 441
+    },
+    "s7_4_battle_maps": {
+      "status": "checked",
+      "batch": "C",
+      "images": 319
+    },
+    "s7_4_landmark_homes": {
+      "status": "checked",
+      "skins": 31,
+      "images": 62
+    },
+    "s7_4_atmosphere": {
+      "status": "checked",
+      "images": 10
+    },
+    "s7_5b_regional_boss_art": {
+      "status": "checked",
+      "images": 9
+    },
+    "active_skill_fx": {
+      "status": "checked",
+      "images": 11,
+      "frames": 177,
+      "skill_effects": 7,
+      "sounds": 9
+    },
+    "m32_home_trial": {
+      "status": "checked",
+      "images": 124,
+      "shipping": false
+    },
+    "game": {
+      "status": "checked",
+      "images": 1971,
+      "literal_references": 3570
+    }
+  },
+  "errors": [
+    {
+      "code": "external_path",
+      "message": "tests/s7_sluice_five_flow_visual.gd"
+    },
+    {
+      "code": "missing_reference",
+      "message": "Unsafe relative path: '../research/garden-guard/sluice-waterflow-choices-20261220'"
+    }
+  ],
+  "limits": [
+    "Literal reference coverage plus code audit; actual visual/input/gameplay/export acceptance is recorded separately."
+  ]
+}
