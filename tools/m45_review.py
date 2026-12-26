@@ -272,6 +272,10 @@ class Handler(BaseHTTPRequestHandler):
             if path in ('/','/review.js','/review.css'):
                 f=UI/('index.html' if path=='/' else path[1:]);return self.reply(200,f.read_bytes(),mimetypes.guess_type(f.name)[0]+'; charset=utf-8')
             if path=='/api/session':return self.reply(200,{'token':self.server.token,'frozen':self.server.studio.keys(),'derived':[{'id':x['raw']['id'],'qid':x['raw']['qid'],'key':x['key'],'title':x['raw']['brief'].get('title','')} for x in self.server.studio.derived_items()],'art':self.server.art,'saves':self.list_saves()})
+            if path=='/api/m67/list':return self.reply(200,self.server.m67.manifest())
+            if path=='/api/m67/thumb':
+                query=parse_qs(u.query);g=query.get('g',[''])[0];rev=query.get('revision',[None])[0]
+                return self.reply(200,{'data':self.server.m67.raw(g,rev)})
             if path=='/api/derived':return self.reply(200,{'items':self.server.studio.derived_items()})
             if path.startswith('/api/palette/'):
                 region=path.split('/')[-1]
@@ -312,7 +316,13 @@ class Handler(BaseHTTPRequestHandler):
             d=json.loads(self.rfile.read(n));st=self.server.studio
             if not isinstance(d,dict):raise ValueError('请求格式有误')
             p=urlsplit(self.path).path
-            if p=='/api/frozen':out=st.openset(d.get('qid'),d.get('view','effective'))
+            if p=='/api/m67/item':out=self.server.m67.item(d.get('level'),d.get('profile','C'),d.get('revision'))
+            elif p=='/api/m67/note':out=self.server.m67.note(d.get('level'),d.get('revision'),d.get('verdict'),d.get('comment',''),d.get('profile','C'),d.get('expected_sha'),d.get('expected_effective'))
+            elif p=='/api/m67/select':out=self.server.m67.select(d.get('level'),d.get('revision'))
+            elif p=='/api/m67/checkpoint':out=self.server.m67.checkpoint(d.get('label'))
+            elif p=='/api/m67/rollback':out=self.server.m67.rollback(d.get('event_id'))
+            elif p=='/api/m67/generate':out=st.newjob(lambda a:self.server.m67.generate(a.get('level'),a.get('revision'),a.get('layer'),a.get('iteration'),a.get('expected_sha')),d)
+            elif p=='/api/frozen':out=st.openset(d.get('qid'),d.get('view','effective'))
             elif p=='/api/effective':out=st.effective(st.entries[safe(d.get('key'))],bool(d.get('original_range',False)),bool(d.get('legacy_labels',False)),profile=d.get('profile'),legacy_boss=bool(d.get('legacy_boss',False)),legacy_escort=bool(d.get('legacy_escort',False)),wave_variant=str(d.get('wave_variant','orig')))
             elif p=='/api/generate':out=st.newjob(st.generate,d)
             elif p=='/api/edit':out=st.newjob(st.edit,d)
@@ -332,7 +342,7 @@ def main(argv=None):
         global SAVES
         if not re.fullmatch(r'm45-review-qa-[0-9A-Za-z_-]{1,50}',a.qa_root):raise ValueError('诊断目录不合法')
         SAVES=ROOT/'tmp/checks'/a.qa_root/'m45-reviewed'
-    server=ThreadingHTTPServer(('127.0.0.1',a.port),Handler);server.studio=Studio();server.token=secrets.token_urlsafe(32)
+    server=ThreadingHTTPServer(('127.0.0.1',a.port),Handler);server.studio=Studio();server.m67=__import__('m67_review').Review(SAVES.parent/'m67-reviewed');server.token=secrets.token_urlsafe(32)
     index=data(GAME/'tests/m3c_art/index.json')['assets'];homes=data(GAME/'tests/m32_home_body_sizes.json')['skins']
     anchors={r:data(GAME/'tests/m32_home_art'/r/'default/anchors.json') for r in REGIONS}
     server.catalog=data(ROOT/'tools/m45_scene_catalog.json')

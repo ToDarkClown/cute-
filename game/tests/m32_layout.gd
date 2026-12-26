@@ -139,7 +139,8 @@ static func materialize(stage:Dictionary,sample:String,holiday:bool,scenery:Stri
 	recipe.highground_pad=int(cell_to_pad[spec.high]) if "highground" in trial.get("enabled_terrain",[]) else -1
 	var boxes:Dictionary={};var reserved:Dictionary={};var seals:Array=spec.seals.duplicate()
 	trial.grain_pad_ids=[]
-	for i in KEYS.size():
+	var treasure_keys:Array=[] if generated.get("no_tutorial_treasure",false) else KEYS
+	for i in treasure_keys.size():
 		var k:int=spec.boxes[i]
 		if not cell_to_pad.has(k) or reserved.has(k):return _bad(sample,"bad treasure "+str(KEYS[i]))
 		reserved[k]=true;boxes[KEYS[i]]=k
@@ -151,7 +152,7 @@ static func materialize(stage:Dictionary,sample:String,holiday:bool,scenery:Stri
 	var foots:Dictionary={}
 	if generated.has("box_footprints"):
 		foots=generated.box_footprints.duplicate(true)
-		if foots.size()!=KEYS.size():return _bad(sample,"incomplete treasure footprints")
+		if foots.size()!=treasure_keys.size():return _bad(sample,"incomplete treasure footprints")
 	elif clustered and generated.is_empty() and modern_p:
 		# These few B2 maps have four contiguous open, visible feet next to the existing chest.
 		# No changes to the historical B1 grid, permanent scenery, roads, seals or base IDs.

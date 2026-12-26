@@ -1111,3 +1111,22 @@ footer {
   .compare-grid, .compare-grid.two-col { grid-template-columns: 1fr; }
   .tri { grid-template-columns: 1fr; }
 }
+/* Actual isolated M67 workbench, shares existing render/material cache. */
+.m67-board { width:min(1500px,96vw); height:94vh; max-width:none; max-height:none; padding:1rem; color:#503f31; background:#f8f1e1; border:1px solid #b99b70; border-radius:12px; overflow:hidden; }
+.m67-board::backdrop{background:#3b301f99}
+.m67-board header{display:flex; align-items:center; gap:10px; border-bottom:1px solid #d2b895; padding-bottom:8px}
+.m67-board header div{flex:1}.m67-board header strong{font-size:21px}.m67-board header small{display:block; margin-top:4px}
+.m67-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0}.m67-controls input[type="number"]{width:70px}.m67-controls button,.m67-card button{padding:4px 8px}
+#m67Status{font-weight:600; color:#52734f;min-height:1.4em;}#m67Display{font-size:13px}
+.m67-scroll{height:calc(100% - 130px);overflow:auto;padding:4px}
+.m67-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:9px}
+.m67-card{padding:8px;border:1px solid #cdb894;border-radius:8px;background:#fffbef;display:flex;flex-direction:column;gap:5px;min-height:180px}
+.m67-card strong{font-size:13px}.m67-card small{font-size:11px;display:block;overflow-wrap:anywhere}
+.m67-card canvas{width:100%;aspect-ratio:16/9;cursor:pointer;border-radius:5px}.m67-placeholder{border:1px dashed #bbb09b;color:#8a8374;padding:25px 8px;text-align:center}
+.m67-note-tag{color:#9a5c20}.m67-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;}
+#m67Detail{background:#fffaf0;border:1px solid #cdb894;padding:14px;border-radius:10px;margin-bottom:14px}
+#m67Detail canvas{max-width:100%;height:auto;display:block}#m67Detail textarea{display:block;min-height:60px;width:100%;resize:vertical}
+#m67Detail code{display:block;white-space:pre-wrap;margin:8px 0;background:#eee4d0;padding:6px}
+.m67-data{margin:5px 0}.m67-data pre{white-space:pre-wrap;max-height:270px;overflow:auto}
+
+#m67Wall canvas.m67-pending-image{background:linear-gradient(145deg,#e7e4d1,#d8dfc7 60%,#e7e4d1);}

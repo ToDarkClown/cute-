@@ -1,0 +1,880 @@
+{
+  "schema": "m67.tactical-plan/1",
+  "level": "G272",
+  "candidate_id": "G272-f72a04f787065d0b49",
+  "effective_id": "4257025439a33382b7c258a3c5b17558acb6128ad7eb41d29f2f7cc2c69f8ebd",
+  "source": "Previously three genuine routine C defeats; offline hypothesis based on actual opening and frozen route. No battle result implied.",
+  "planning_basis": {
+    "generator": "m67.dual-wall-planner/1",
+    "prior_receipt": "tmp\\checks\\m67-qa\\batch-1798209931841144400\\m67_qa_runner.json",
+    "growth": "C",
+    "opening_food": 13,
+    "first_real_harvest": 6,
+    "available_grain": 19,
+    "variants": [
+      {
+        "variant": "distributed_wall_then_cross_heal",
+        "opening_grain": 18,
+        "left": 1,
+        "opening_positions": [
+          {
+            "actor": "bigmouth",
+            "cell": 56,
+            "lane": 0,
+            "route_fraction": 0.183,
+            "edge_dist_px": 57.7
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 100,
+            "lane": 1,
+            "route_fraction": 0.177,
+            "edge_dist_px": 57.7
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 24,
+            "lane": 0,
+            "route_fraction": 0.35,
+            "edge_dist_px": 57.7
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 94,
+            "lane": 1,
+            "route_fraction": 0.417,
+            "edge_dist_px": 56.0
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 34,
+            "lane": 0,
+            "route_fraction": 0.583,
+            "edge_dist_px": 70.0
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96,
+            "lane": 1,
+            "route_fraction": 0.708,
+            "edge_dist_px": 79.2
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 4,
+            "lane": 0,
+            "route_fraction": 0.7,
+            "edge_dist_px": 62.6
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 98,
+            "lane": 1,
+            "route_fraction": 0.875,
+            "edge_dist_px": 79.2
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 33,
+            "lane": 0,
+            "route_fraction": 0.883,
+            "edge_dist_px": 70.0
+          }
+        ],
+        "healer_coverage": [
+          {
+            "cell": 69,
+            "actual_planned_feet_in_measured_radius": [
+              24,
+              56,
+              98,
+              100
+            ]
+          },
+          {
+            "cell": 62,
+            "actual_planned_feet_in_measured_radius": [
+              33,
+              34,
+              94
+            ]
+          }
+        ],
+        "later_offense": [
+          {
+            "actor": "mushroom",
+            "cell": 3,
+            "from_wave": 3,
+            "min_food": 6
+          },
+          {
+            "actor": "mushroom",
+            "cell": 95,
+            "from_wave": 3,
+            "min_food": 6
+          }
+        ]
+      },
+      {
+        "variant": "lane_tail_wall_then_sector_heal",
+        "opening_grain": 18,
+        "left": 1,
+        "opening_positions": [
+          {
+            "actor": "bigmouth",
+            "cell": 101,
+            "lane": 1,
+            "route_fraction": 0.104,
+            "edge_dist_px": 62.6
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 28,
+            "lane": 0,
+            "route_fraction": 0.1,
+            "edge_dist_px": 62.6
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 95,
+            "lane": 1,
+            "route_fraction": 0.375,
+            "edge_dist_px": 56.0
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 24,
+            "lane": 0,
+            "route_fraction": 0.3,
+            "edge_dist_px": 62.6
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 94,
+            "lane": 1,
+            "route_fraction": 0.656,
+            "edge_dist_px": 57.7
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 34,
+            "lane": 0,
+            "route_fraction": 0.583,
+            "edge_dist_px": 70.0
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 69,
+            "lane": 1,
+            "route_fraction": 0.917,
+            "edge_dist_px": 79.2
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 33,
+            "lane": 0,
+            "route_fraction": 0.733,
+            "edge_dist_px": 79.2
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 31,
+            "lane": 0,
+            "route_fraction": 0.933,
+            "edge_dist_px": 56.0
+          }
+        ],
+        "healer_coverage": [
+          {
+            "cell": 62,
+            "actual_planned_feet_in_measured_radius": [
+              31,
+              33,
+              34,
+              94
+            ]
+          },
+          {
+            "cell": 56,
+            "actual_planned_feet_in_measured_radius": [
+              24,
+              28,
+              69,
+              101
+            ]
+          }
+        ],
+        "later_offense": [
+          {
+            "actor": "longneck",
+            "cell": 4,
+            "from_wave": 3,
+            "min_food": 5
+          },
+          {
+            "actor": "longneck",
+            "cell": 96,
+            "from_wave": 3,
+            "min_food": 5
+          }
+        ]
+      },
+      {
+        "variant": "split_firepower_then_heal",
+        "opening_grain": 16,
+        "left": 3,
+        "opening_positions": [
+          {
+            "actor": "mushroom",
+            "cell": 34,
+            "lane": 0,
+            "route_fraction": 0.63
+          },
+          {
+            "actor": "mushroom",
+            "cell": 95,
+            "lane": 1,
+            "route_fraction": 0.63
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 33,
+            "lane": 0,
+            "route_fraction": 0.783,
+            "edge_dist_px": 57.7
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 97,
+            "lane": 1,
+            "route_fraction": 0.792,
+            "edge_dist_px": 56.0
+          }
+        ],
+        "healer_coverage": [
+          {
+            "cell": 94,
+            "actual_planned_feet_in_measured_radius": [
+              95,
+              97
+            ]
+          },
+          {
+            "cell": 2,
+            "actual_planned_feet_in_measured_radius": [
+              33,
+              34
+            ]
+          }
+        ],
+        "later_offense": [
+          {
+            "actor": "mushroom",
+            "cell": 4,
+            "from_wave": 3,
+            "min_food": 6
+          },
+          {
+            "actor": "mushroom",
+            "cell": 96,
+            "from_wave": 3,
+            "min_food": 6
+          }
+        ]
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "distributed_wall_then_cross_heal",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "protected_anchor",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "bigmouth",
+            "cell": 56,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 100,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 24,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 94,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 34,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 4,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 98,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 33,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "healer",
+            "cell": 69
+          },
+          {
+            "actor": "healer",
+            "cell": 62
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 33,
+            "dead_any": [
+              33
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 98,
+            "dead_any": [
+              98
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96,
+            "dead_any": [
+              96
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 4,
+            "dead_any": [
+              4
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 34,
+            "dead_any": [
+              34
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 94,
+            "dead_any": [
+              94
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 24,
+            "dead_any": [
+              24
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 56,
+            "dead_any": [
+              56
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 100,
+            "dead_any": [
+              100
+            ]
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "healer",
+          "cell": 69,
+          "from_wave": 3,
+          "dead_any": [
+            69
+          ]
+        },
+        {
+          "actor": "healer",
+          "cell": 62,
+          "from_wave": 3,
+          "dead_any": [
+            62
+          ]
+        },
+        {
+          "actor": "mushroom",
+          "cell": 3,
+          "from_wave": 3,
+          "min_food": 6
+        },
+        {
+          "actor": "mushroom",
+          "cell": 95,
+          "from_wave": 3,
+          "min_food": 6
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 56,
+          "from_wave": 3,
+          "dead_any": [
+            56
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 100,
+          "from_wave": 3,
+          "dead_any": [
+            100
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 24,
+          "from_wave": 3,
+          "dead_any": [
+            24
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 94,
+          "from_wave": 3,
+          "dead_any": [
+            94
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 34,
+          "from_wave": 3,
+          "dead_any": [
+            34
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 96,
+          "from_wave": 3,
+          "dead_any": [
+            96
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 4,
+          "from_wave": 3,
+          "dead_any": [
+            4
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 98,
+          "from_wave": 3,
+          "dead_any": [
+            98
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 33,
+          "from_wave": 3,
+          "dead_any": [
+            33
+          ]
+        }
+      ],
+      "adaptive_fallback": true
+    },
+    {
+      "name": "lane_tail_wall_then_sector_heal",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "lane_clusters",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "bigmouth",
+            "cell": 101,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 28,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 95,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 24,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 94,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 34,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 69,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 33,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 31,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "healer",
+            "cell": 62
+          },
+          {
+            "actor": "healer",
+            "cell": 56
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 31,
+            "dead_any": [
+              31
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 69,
+            "dead_any": [
+              69
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 33,
+            "dead_any": [
+              33
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 94,
+            "dead_any": [
+              94
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 34,
+            "dead_any": [
+              34
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 95,
+            "dead_any": [
+              95
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 24,
+            "dead_any": [
+              24
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 101,
+            "dead_any": [
+              101
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 28,
+            "dead_any": [
+              28
+            ]
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "healer",
+          "cell": 62,
+          "from_wave": 3,
+          "dead_any": [
+            62
+          ]
+        },
+        {
+          "actor": "healer",
+          "cell": 56,
+          "from_wave": 3,
+          "dead_any": [
+            56
+          ]
+        },
+        {
+          "actor": "longneck",
+          "cell": 4,
+          "from_wave": 3,
+          "min_food": 5
+        },
+        {
+          "actor": "longneck",
+          "cell": 96,
+          "from_wave": 3,
+          "min_food": 5
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 101,
+          "from_wave": 3,
+          "dead_any": [
+            101
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 28,
+          "from_wave": 3,
+          "dead_any": [
+            28
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 95,
+          "from_wave": 3,
+          "dead_any": [
+            95
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 24,
+          "from_wave": 3,
+          "dead_any": [
+            24
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 94,
+          "from_wave": 3,
+          "dead_any": [
+            94
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 34,
+          "from_wave": 3,
+          "dead_any": [
+            34
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 69,
+          "from_wave": 3,
+          "dead_any": [
+            69
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 33,
+          "from_wave": 3,
+          "dead_any": [
+            33
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 31,
+          "from_wave": 3,
+          "dead_any": [
+            31
+          ]
+        }
+      ],
+      "adaptive_fallback": true
+    },
+    {
+      "name": "split_firepower_then_heal",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "evolution_bank",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "mushroom",
+            "cell": 34,
+            "required": true
+          },
+          {
+            "actor": "mushroom",
+            "cell": 95,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 33,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 97,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "healer",
+            "cell": 94
+          },
+          {
+            "actor": "healer",
+            "cell": 2
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 97,
+            "dead_any": [
+              97
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 33,
+            "dead_any": [
+              33
+            ]
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "healer",
+          "cell": 94,
+          "from_wave": 3,
+          "dead_any": [
+            94
+          ]
+        },
+        {
+          "actor": "healer",
+          "cell": 2,
+          "from_wave": 3,
+          "dead_any": [
+            2
+          ]
+        },
+        {
+          "actor": "mushroom",
+          "cell": 4,
+          "from_wave": 3,
+          "min_food": 6
+        },
+        {
+          "actor": "mushroom",
+          "cell": 96,
+          "from_wave": 3,
+          "min_food": 6
+        },
+        {
+          "actor": "mushroom",
+          "cell": 34,
+          "from_wave": 3,
+          "dead_any": [
+            34
+          ]
+        },
+        {
+          "actor": "mushroom",
+          "cell": 95,
+          "from_wave": 3,
+          "dead_any": [
+            95
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 33,
+          "from_wave": 3,
+          "dead_any": [
+            33
+          ]
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 97,
+          "from_wave": 3,
+          "dead_any": [
+            97
+          ]
+        }
+      ],
+      "adaptive_fallback": true
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "schema": "m67.tactical-plan/1",
+  "level": "G041",
+  "candidate_id": "G041-d0992874649d9fa3ed",
+  "effective_id": "c8be6f7d0bdf245ece0935e5742992ba3beb9c8fd7580b2e06f570118d9df0a7",
+  "source": "Prior ordinary and generic losses at W1/W2; use pre-warehouse intersecting defense, support firepower on both sides, outpost bonus not required for warehouse survival",
+  "variants": [
+    {
+      "name": "paired_chickens_medic",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "lane_clusters",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "deepseek",
+            "cell": 65,
+            "required": true
+          },
+          {
+            "actor": "deepseek",
+            "cell": 98,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96,
+            "required": true
+          },
+          {
+            "actor": "healer",
+            "cell": 83,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "deepseek",
+            "cell": 70
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 63
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "bigmouth",
+          "cell": 96,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 83,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 63,
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 0,
+          "cell": 47,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 1,
+          "cell": 73,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "actor": "deepseek",
+          "cell": 70,
+          "from_wave": 3,
+          "min_food": 4
+        },
+        {
+          "actor": "deepseek",
+          "cell": 98,
+          "from_wave": 4,
+          "min_food": 4
+        }
+      ]
+    },
+    {
+      "name": "outpost_high_splash",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "protected_anchor",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "mushroom",
+            "cell": 65,
+            "required": true
+          },
+          {
+            "actor": "deepseek",
+            "cell": 98,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "healer",
+            "cell": 83
+          },
+          {
+            "actor": "deepseek",
+            "cell": 70
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "bigmouth",
+          "cell": 96,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 83,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 63,
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 0,
+          "cell": 47,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 1,
+          "cell": 73,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "actor": "deepseek",
+          "cell": 70,
+          "from_wave": 3,
+          "min_food": 4
+        },
+        {
+          "actor": "deepseek",
+          "cell": 98,
+          "from_wave": 4,
+          "min_food": 4
+        }
+      ]
+    },
+    {
+      "name": "outpost_dual_chicken_pod",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "guard_screen",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "deepseek",
+            "cell": 65,
+            "required": true
+          },
+          {
+            "actor": "deepseek",
+            "cell": 98,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96,
+            "required": true
+          },
+          {
+            "kind": "facility",
+            "slot": 1,
+            "cell": 73,
+            "facility_id": "pod_trap",
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "healer",
+            "cell": 83
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 63
+          },
+          {
+            "kind": "facility",
+            "slot": 0,
+            "cell": 47,
+            "facility_id": "pod_trap"
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "bigmouth",
+          "cell": 96,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 83,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 63,
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 0,
+          "cell": 47,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 1,
+          "cell": 73,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "actor": "deepseek",
+          "cell": 70,
+          "from_wave": 3,
+          "min_food": 4
+        },
+        {
+          "actor": "deepseek",
+          "cell": 98,
+          "from_wave": 4,
+          "min_food": 4
+        }
+      ]
+    },
+    {
+      "name": "outpost_tail_splash_medic",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "evolution_bank",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "deepseek",
+            "cell": 65,
+            "required": true
+          },
+          {
+            "actor": "mushroom",
+            "cell": 98,
+            "required": true
+          },
+          {
+            "actor": "healer",
+            "cell": 83,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "bigmouth",
+            "cell": 96
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 63
+          },
+          {
+            "kind": "facility",
+            "slot": 0,
+            "cell": 47,
+            "facility_id": "pod_trap"
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "bigmouth",
+          "cell": 96,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 83,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 63,
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 0,
+          "cell": 47,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 1,
+          "cell": 73,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "actor": "deepseek",
+          "cell": 70,
+          "from_wave": 3,
+          "min_food": 4
+        },
+        {
+          "actor": "deepseek",
+          "cell": 98,
+          "from_wave": 4,
+          "min_food": 4
+        }
+      ]
+    }
+  ]
+}

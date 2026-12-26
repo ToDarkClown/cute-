@@ -14,6 +14,7 @@ ORDER = [
     "05b_batch_synthesis.js",
     "05c_wall_and_audits.js",
     "05d_campaign_planner.js",
+    "05e_m67_production.js",
     "06_workbench.js",
 ]
 

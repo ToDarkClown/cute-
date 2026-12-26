@@ -32,7 +32,8 @@ static func integers(v:Variant)->Variant:
 	if v is float and is_finite(v) and floorf(v)==v and absf(v)<9.0e15:return int(v)
 	return v
 
-func source_id()->String:return base_id(str(candidate.get("qid","")))
+func mainline()->bool:return "--m67" in OS.get_cmdline_user_args() and not effective_snap.get("m67",{}).is_empty() and str(candidate.get("id","")).begins_with("G")
+func source_id()->String:return str(candidate.id) if mainline() else base_id(str(candidate.get("qid","")))
 
 func fail(message:String)->Dictionary:
 	load_error=message;return {}
@@ -50,22 +51,25 @@ static func inventory(rows:Array,escort:bool=false,keep_lane:bool=false)->Dictio
 	return result
 
 func level(id:String)->Dictionary:
-	if not approved(str(candidate.get("qid",""))) or id!=source_id():return super.level(id)
+	if (not mainline() and not approved(str(candidate.get("qid","")))) or id!=source_id():return super.level(id)
 	if not load_error.is_empty():return {}
 	if not layout.is_empty():return layout.get("level",{})
 	var qid:String=candidate.qid
-	var brief:Dictionary=candidate.get("brief",{});var zone:int=zone_for(qid);var origin:=reference_key(qid)
+	var brief:Dictionary=candidate.get("brief",{});var zone:int=int(brief.region_no) if mainline() else zone_for(qid);var origin:=str(brief.get("reference","")) if mainline() else reference_key(qid)
 	var r:Dictionary=candidate.get("route",{});var scene:Dictionary=candidate.get("scene",{});var g:Dictionary=candidate.get("goal",{})
 	var wv:Dictionary=candidate.get("wave",{})
 	if brief.get("source","")!=id or brief.get("region_no",-1)!=zone or not r.has("paths") or not g.has("boxes") or not wv.has("waves"):
 		return fail("Q 合同、正式底本或区域不一致")
 	var raw:Dictionary=shipped_level(id).duplicate(true)
 	if raw.is_empty():return fail("缺真实成长关底本")
-	if id in Overlay.IDS:
+	if mainline():
+		var issue:String=preload("res://tests/m67_special.gd").template(raw,candidate,effective_snap)
+		if not issue.is_empty():return fail(issue)
+	elif id in Overlay.IDS:
 		raw=Overlay.build(raw,wave_trial,pressure);R2.apply(raw,r2_density,r2_escort_map)
 	if raw.waves.size()!=wv.waves.size():return fail("冻结波数与成长底本不符")
 	var paths:Array=r.paths;var lengths:Array=[];var road:Dictionary={}
-	if paths.is_empty() or paths.size()>(4 if origin=="Q05" or qid=="Q21" else 3):return fail("Q 路数不符")
+	if paths.is_empty() or paths.size()>(4 if mainline() or origin=="Q05" or qid=="Q21" else 3):return fail("Q 路数不符")
 	for path:Array in paths:
 		if path.size()<2:return fail("Q 空路")
 		var tiles:Array=Maps.Routes.expand(path)
@@ -79,17 +83,19 @@ func level(id:String)->Dictionary:
 	var tv4:Dictionary=effective_snap.get("trial_v4",{})
 	if not effective_snap.is_empty() and effective_snap.get("native",{}).has("seals"):
 		seals=effective_snap.native.seals.duplicate()
-	for key:String in Maps.KEYS:boxes.append(int(g.boxes[key]))
+	for key:String in Maps.KEYS:
+		if g.boxes.has(key):boxes.append(int(g.boxes[key]))
+		elif not mainline() or id not in ["G001","G002","G003"]:return fail("缺少签名宝物")
 	var reserved:Dictionary=road.duplicate();reserved[home]=true
 	var special:Dictionary=g.get("special",{}).duplicate(true)
-	if ADAPTERS.has(origin) and (special.is_empty() or special!=r.get("special",{})):return fail("Missing signed mechanic projection")
+	if not mainline() and ADAPTERS.has(origin) and (special.is_empty() or special!=r.get("special",{})):return fail("Missing signed mechanic projection")
 	var esc_meta:Variant=tv4.get("escort",null)
 	var esc_v4:bool=(origin=="Q07" and esc_meta is Dictionary and str(esc_meta.get("mode",""))=="seven_waves_four_segments")
-	if esc_v4 and effective_snap.get("goal",{}).get("special",{}) is Dictionary:
+	if (mainline() or esc_v4) and effective_snap.get("goal",{}).get("special",{}) is Dictionary:
 		special=effective_snap.goal.special.duplicate(true)
 	var boss_meta:Variant=tv4.get("boss",null)
 	var boss_v4:Dictionary=boss_meta if boss_meta is Dictionary else {}
-	if origin=="Q08" and bool(boss_v4.get("trial_active",false)):
+	if not mainline() and origin=="Q08" and bool(boss_v4.get("trial_active",false)):
 		special.boss=special.boss.duplicate(true)
 		special.boss.hp=int(boss_v4.effective_hp)
 		special.boss.original_hp=int(boss_v4.original_hp)
@@ -112,11 +118,16 @@ func level(id:String)->Dictionary:
 	var additions:={"rev":stamp,"groups":scene.get("groups",[]).size(),"accents":scene.get("accents",[]),"edges":scene.get("edges",[])}
 	var opt:={"goal_on_road":home==end,"home_spur":r.get("home_spur",false),"junction":xy(int(r.home_junction) if r.get("home_junction")!=null else end)}
 	if g.has("box_footprints"):opt.box_footprints=g.box_footprints.duplicate(true)
+	if mainline() and id in ["G001","G002","G003"] and boxes.is_empty():opt.no_tutorial_treasure=true
 	opt.reserved_cells=r.get("reserved_cells",[]).duplicate()
 	for k in special.get("reserved_cells",[]):
 		if k not in opt.reserved_cells:opt.reserved_cells.append(k)
 	var adapter:Script=null
-	if ADAPTERS.has(origin):
+	if mainline():
+		adapter=load("res://tests/m67_special.gd")
+		var mainline_error:String=adapter.prepare(raw,spec,opt,special)
+		if not mainline_error.is_empty():return fail(mainline_error)
+	elif ADAPTERS.has(origin):
 		adapter=load("res://tests/"+ADAPTERS[origin]+".gd")
 		if adapter==null:return fail("Special adapter unavailable")
 		var refused:String=adapter.prepare(raw,spec,opt,special)
@@ -127,7 +138,7 @@ func level(id:String)->Dictionary:
 	if not made.get("validation_errors",[]).is_empty():return fail(str(made.validation_errors))
 	var stage:Dictionary=made.level
 	stage.m3_free_army=true;stage.m3_lane_labels=made.lane_meta.map(func(a):return a.label)
-	if origin=="Q02":
+	if g.get("kind")=="outpost" and mainline() or origin=="Q02":
 		var scout:Dictionary=g.get("outpost",{})
 		if scout.is_empty() or not stage.has("frontline_outpost"):return fail("缺少真实前哨")
 		stage.frontline_outpost.lane=int(scout.lane)
@@ -135,23 +146,25 @@ func level(id:String)->Dictionary:
 			# Production validates its original, early map spec exactly as before.
 			# The isolated session installs this explicit midpoint before taking a checkpoint.
 			var ratio:=float(scout.progress)
-			if ratio<0.40 or ratio>0.60 or float(scout.distance_px)>=1800.0:return fail("Invalid trial midpoint")
+			if ratio<0.40 or ratio>0.60 or (not mainline() and float(scout.distance_px)>=1800.0):return fail("Invalid trial midpoint")
 			made.trial_outpost_progress=ratio
 		else:
 			# Old exported candidates remain playable at their originally authored progress.
 			stage.frontline_outpost.position_ratio=float(scout.progress)
 		if not Scout.authored_valid(stage):return fail("前哨不符合正式血量、近战/位置定义")
-	var reference:Dictionary=integers(JSON.parse_string(FileAccess.get_file_as_string("res://tests/m45_reference/"+origin+".json")))
-	if reference.get("id")!=origin or reference.get("source")!=id or reference.get("waves",[]).size()!=stage.waves.size():return fail("无隔离来源实测波表")
+	var reference:Dictionary={}
+	if not mainline():
+		reference=integers(JSON.parse_string(FileAccess.get_file_as_string("res://tests/m45_reference/"+origin+".json")))
+		if reference.get("id")!=origin or reference.get("source")!=id or reference.get("waves",[]).size()!=stage.waves.size():return fail("无隔离来源实测波表")
 
 	var wv_meta:Variant=tv4.get("wave_variant",null)
 	var exp_waves:bool=(wv_meta is Dictionary and str(wv_meta.get("variant","orig"))=="exp")
 	var snap_waves:Array=effective_snap.get("native",{}).get("wave_spawns",[])
 	for wi in stage.waves.size():
-		var events:Array=snap_waves[wi] if (exp_waves or esc_v4) and wi<snap_waves.size() else wv.waves[wi].spawns
-		if events.size()<15:return fail("Q 冻结波低于15")
-		var baseline:Dictionary=reference.waves[wi]
-		if not exp_waves:
+		var events:Array=snap_waves[wi] if (mainline() or exp_waves or esc_v4) and wi<snap_waves.size() else wv.waves[wi].spawns
+		if events.size()<(2 if mainline() and id in ["G001","G002","G003"] else 15):return fail("冻结波低于对应下限")
+		if not mainline() and not exp_waves:
+			var baseline:Dictionary=reference.waves[wi]
 			var inventory_expected:Array=baseline.spawns
 			if origin=="Q04" and special.get("policy","")=="entrance-nests-v2":
 				inventory_expected=inventory_expected.duplicate(true)
@@ -167,7 +180,7 @@ func level(id:String)->Dictionary:
 				if gates.has(pair):return fail("冻结队列同口同帧: "+str([wi,pair]))
 				gates[pair]=true
 			last=tick
-		if not exp_waves and not esc_v4 and last!=int(wv.waves[wi].get("effective_tail_tick",last)):return fail("冻结波末与真实末怪不一致")
+		if not mainline() and not exp_waves and not esc_v4 and last!=int(wv.waves[wi].get("effective_tail_tick",last)):return fail("冻结波末与真实末怪不一致")
 		stage.waves[wi].spawns=events.duplicate(true)
 		stage.waves[wi].erase("pressure_focus");stage.waves[wi].erase("resolved_threat")
 	if adapter!=null:

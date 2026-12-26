@@ -27,7 +27,13 @@ function renderV5Ledger(host, proj) {
   if(qa.status==='matched'){
     line('实测来源','同候选 + 同规则指纹；模型、实窗、压力分列');
     const normal=qa.normal_grain || {};
-    line('正常粮主动策略',String(normal.active_wins ?? 0)+' 胜 / '+String(normal.active_losses ?? 0)+' 负；故意失守 '+String(normal.intentional_losses ?? 0)+' 局另列');
+    line('常规主动策略',normal.active_wins===undefined?'未验证':String(normal.active_wins)+' 胜 / '+String(normal.active_losses ?? 0)+' 负（同图同规则的常规策略）');
+    const challenge=qa.challenge_grain || {};
+    line('挑战专项策略',challenge.active_wins===undefined?'未验证':String(challenge.active_wins)+' 胜 / '+String(challenge.active_defeats ?? 0)+' 负；不并入常规胜率');
+    if(challenge.winning_profiles?.length) line('专项合法胜法',challenge.winning_profiles.join(' / '));
+    const budget=(qa.model || []).filter(x=>x.suite==='budget');
+    line('成长预算对照',budget.length?budget.length+' 组；见各预算实际波次记录，不计入常规胜率':'未验证');
+    line('故意失守',String(normal.intentional_losses ?? (qa.intentional || []).length)+' 局（仅验证失败路径）');
     for(const run of (qa.model || [])){
       const ledger=(run.waves || []).map(w=>{const l=w.ledger || {};return 'W'+w.wave+' 开局'+(l.opening??'–')+' 收成+'+(l.harvest??'–')+' 招募-'+(l.recruit??'–')+' 开地-'+(l.unseal??'–')+' 一进-'+(l.E1??'–')+' 二进-'+(l.E2??'–')+' 技能-'+(l.tools??'–')+' 其余'+(l.other_net??'–')+' → '+(l.closing??'–')+'粮';});
       details((run.profile || run.suite)+'：'+(run.outcome==='victory'?'胜':run.outcome==='defeat'?'负':run.outcome)+' · 仓'+String(run.hp??'–')+' · 首进W'+String(run.e1_first_wave??'–')+' / 二进W'+String(run.e2_first_wave??'–'),{ledger,route_triggers:run.route_triggers_by_tier,leaks:run.leaks_total,evidence:run.path});
@@ -40,6 +46,8 @@ function renderV5Ledger(host, proj) {
     details('18/24人密集压力',qa.pressure || []);
     details('可复核证据',qa.evidence || []);
   }else line('V5 实测','尚无与本候选及当前规则指纹匹配的回执；V4记录仅在历史版展示');
-  line('项目方试玩','V5 本轮尚未收到反馈');
+  const person=(v.source_id || m.slot)==='Q20-A';
+  line('项目方本人试玩',person?'项目方明示 Q20-A 正常通关，反馈“不算太难”；保留机器失败记录。人审未提供精确局签名，不能计入本版机器胜率。':'未确认此候选有效版本的人审');
+  line('未验证',qa.status==='matched'?'未列出的档位、实窗、性能、专项策略不得推为已验':'尚未匹配本图有效规则回执');
   host.append(panel);
 }

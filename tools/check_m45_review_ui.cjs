@@ -144,6 +144,48 @@ s.stderr.on('data', b => fs.appendFileSync(path.join(dir, 'server.log'), b));
 
     // 1. Wait for initial session + dynamic QID discovery (Q01-Q08)
     await wait(() => ev("typeof st!=='undefined'&&!!st.token&&!st.busy&&!!st.current"));
+    if(process.argv.includes('--m67-only')) {
+      await selectByValue('#qid','Q20');await click('#frozen');await ready();
+      ck('Q20-A human normal clear is separate from preserved machine evidence',await ev("document.querySelector('[data-version=v5]')?.textContent.includes('项目方明示 Q20-A 正常通关')"));
+      await click('#top button:nth-child(2)');await ready();
+      ck('Q20-B challenge 2/1 and ordinary 0/9 separately rendered',await ev("(()=>{const n=document.querySelector('[data-version=v5]');const t=n?.textContent||'';return t.includes('常规主动策略：0 胜 / 9 负')&&t.includes('挑战专项策略：2 胜 / 1 负')})()"));
+      await click('#modeM67');await wait(()=>ev("m67.rows.length===300&&document.querySelectorAll('#m67Wall article').length===300"));
+      ck('300 real production slot identities, no hidden fictional records',await ev("m67.rows.every((x,i)=>x.id==='G'+String(i+1).padStart(3,'0')) && m67.rows.every(x=>['registered_frozen','planned_only','review_branch'].includes(x.source))"));
+      ck('unproduced slots explicitly identified as placeholders',await ev("m67.rows.filter(x=>x.source==='planned_only').length===document.querySelectorAll('#m67Wall .m67-placeholder').length"));
+      await wait(()=>ev("m67.queue.length===0 && m67.active===0 && m67.canvases.size>=10 && st.imgActive===0 && [...st.images.values()].every(x=>x.state!=='loading')"),45000);
+      await ev("repaintM67()");
+      await shot('m67-300-overview');
+      await selectByValue('#m67Span','20');
+      await wait(()=>ev("document.querySelectorAll('#m67Wall article').length===20"));
+      await click('#m67Next');await wait(()=>ev("m67.filtered[0].id==='G021'"));
+      ck('20-level paging and level filtering',await ev("m67.filtered.length===20&&m67.filtered.at(-1).id==='G040'"));
+      await selectByValue('#m67Region','snow');await wait(()=>ev("m67.filtered.every(r=>r.region==='snow')"));
+      ck('actual plan region filter',await ev("m67.filtered.every(r=>r.region==='snow')"));
+      await click('#m67Blind');ck('blind mode masks slot titles',await ev("[...document.querySelectorAll('#m67Wall strong')].every(n=>!n.textContent.includes('G0'))"));
+      await ev("document.querySelector('#m67First').value=1;document.querySelector('#m67Region').value='';renderM67Wall()");
+      await selectByValue('#m67Span','10');ck('10 consecutive G ids',await ev("m67.filtered.length===10&&m67.filtered.at(-1).id==='G010'"));
+      await selectByValue('#m67Span','50');ck('50 consecutive G ids',await ev("m67.filtered.length===50&&m67.filtered.at(-1).id==='G050'"));
+      await selectByValue('#m67Span','300');await click('#m67Fun');
+      ck('34 actually sourced fun candidate shapes (not approvals)',await ev("m67.filtered.length===34&&m67.filtered.every(x=>x.fun_review?.candidate)"));
+      await click('#m67Fun');await selectByValue('#m67Kind','boss');
+      ck('14 real boss maps in selector',await ev("m67.filtered.length===14&&m67.filtered.every(x=>x.kind==='boss')"));
+      await selectByValue('#m67Kind','');await selectByValue('#m67Verdict','pending');
+      ck('unreviewed filter tracks current candidate, not stale decision',await ev("m67.filtered.length===300&&m67.filtered.every(x=>!x.current_notes.length)"));
+      await selectByValue('#m67Span','10');
+      const populated=await ev("m67.rows.filter(r=>r.source==='registered_frozen').map(r=>r.id)");
+      if(populated.length){
+        await ev("document.querySelector('#m67Region').value='';document.querySelector('#m67First').value="+Number(populated[0].slice(1))+";document.querySelector('#m67Blind').checked=false;renderM67Wall()");
+        await wait(()=>ev("m67.canvases.size>0"));
+        ck('real indexed thumbnail rendered actual canvas',await ev("document.querySelector('#m67Wall canvas').dataset.loaded!==undefined"));
+        await ev("m67OpenDetail(m67.filtered.find(r=>r.source==='registered_frozen'))");
+        ck('actual candidate and signature displayed in detail',await ev("!document.querySelector('#m67Detail').hidden && document.querySelector('#m67Detail canvas')?.width===960 && document.querySelector('#m67Detail').textContent.includes(m67.filtered.find(r=>r.source==='registered_frozen').candidate_id)"));
+        await shot('m67-real-detail');
+        await ev("m67.selected=new Set(m67.rows.filter(r=>r.source==='registered_frozen').slice(0,2).map(x=>x.id));m67Compare()");
+        if(populated.length>=2)ck('two real maps in same comparison renderer',await ev("document.querySelectorAll('#m67Detail .m67-compare canvas').length===2"));
+      }else logs.push('NO registered G candidates yet: real canvas, signatures and branch generation explicitly untested');
+      await Promise.race([send('Browser.close').catch(()=>{}),delay(2000)]);scripted=true;
+      return;
+    }
     ck('V5 default projects actual map and economy in actual browser',await ev("st.current.view==='trial_v5' && !!document.querySelector('[data-version=v5]') && st.current.data.trial_v5.growth.cost_each===4"));
     await selectByValue('#qid','Q18'); await click('#frozen'); await ready();
     ck('V5 Q18 default long map and escrowed original reward identity',await ev("st.current.trial_v5.trial_v5.map.route_metrics.steps===36 && st.current.data.id==='Q18-A' && st.current.v5_awards.items.length===3"));
@@ -152,7 +194,7 @@ s.stderr.on('data', b => fs.appendFileSync(path.join(dir, 'server.log'), b));
       for(const [q,index] of [['Q09',0],['Q13',0],['Q14',2],['Q18',0],['Q20',0],['Q21',0],['Q25',2],['Q08',0],['Q30',0]]) {
         await selectByValue('#qid',q);await click('#frozen');await ready();
         if(index){await click('#top button:nth-child('+(index+1)+')');await ready();}
-        const facts=await ev(`(()=>{const row=st.current,p=row.trial_v5,r=row.receipts_v5,d=document.querySelector('[data-version=v5]');return {id:row.data.id,matched:r.status==='matched'&&r.effective_id===p.effective_id,hasLedger:d?.textContent.includes('正常粮主动策略'),pressure:r.pressure?.length||0,native:r.native?.length||0,model:r.model?.length||0,exp:Object.values(r.comparisons||{}).filter(x=>x.variant==='exp'&&x.profiles?.length).length,oldExp:Object.keys(r.superseded_experiments||{}).length}})()`);
+        const facts=await ev(`(()=>{const row=st.current,p=row.trial_v5,r=row.receipts_v5,d=document.querySelector('[data-version=v5]');return {id:row.data.id,matched:r.status==='matched'&&r.effective_id===p.effective_id,hasLedger:d?.textContent.includes('常规主动策略'),pressure:r.pressure?.length||0,native:r.native?.length||0,model:r.model?.length||0,exp:Object.values(r.comparisons||{}).filter(x=>x.variant==='exp'&&x.profiles?.length).length,oldExp:Object.keys(r.superseded_experiments||{}).length}})()`);
         ck('V5 '+facts.id+' actual ledger matches map and rule signature; native='+facts.native+' pressure='+facts.pressure,
            facts.matched&&facts.hasLedger&&facts.model>0);
         if(['Q13','Q18','Q30'].includes(q))ck('V5 '+q+' current pressure attached',facts.pressure>=2);

@@ -149,6 +149,7 @@ function candidateMatchesFilters(c) {
 }
 
 function paintAll() {
+  repaintM67();
   document.querySelectorAll('#top canvas').forEach((cv, i) => {
     drawMap(cv, st.set.top[i]?.data, true);
   });
@@ -1486,6 +1487,7 @@ async function loadDerivedEscortLong() {
 
 (async () => {
   install();
+  installM67();
   try {
     const s = await api('session');
     st.token = s.token;

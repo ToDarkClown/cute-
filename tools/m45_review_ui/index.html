@@ -65,6 +65,7 @@
           <button id="modeDiff" type="button" class="mode-btn" role="tab" aria-selected="false">前后修改对比</button>
           <button id="modeWall" type="button" class="mode-btn" role="tab" aria-selected="false">全库缩略图墙</button>
           <button id="modeSynthesis" type="button" class="mode-btn" role="tab" aria-selected="false">地图综合审查</button>
+          <button id="modeM67" type="button" class="mode-btn">300关实际生产</button>
           <button id="modePlanner" type="button" class="mode-btn mode-planner-btn" role="tab" aria-selected="false">300 关节奏规划</button>
         </div>
         <div class="filter-row">
@@ -689,6 +690,21 @@
     <div id="plannerCompareGrid" class="compare-grid"></div>
   </dialog>
 
+  <dialog id="m67Board" class="m67-board">
+    <header><div><strong>新版300关 · 真实隔离生产</strong><small id="m67Count">正在读取生产索引</small></div><button id="m67Refresh">刷新</button><button id="m67Close">关闭 ×</button></header>
+    <div class="m67-controls">
+      <label>区域<select id="m67Region"><option value="">六区全部</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="forest">幽林</option><option value="snow">雪</option><option value="ancient">远古</option></select></label>
+      <label>机制<select id="m67Kind"><option value="">全部机制</option><option value="warehouse">守仓</option><option value="multilane">多路</option><option value="outpost">前哨</option><option value="counterraid">反攻</option><option value="sluice">自动水闸</option><option value="dual">双筐</option><option value="escort">护送</option><option value="harvest">订单</option><option value="boss">首领</option></select></label>
+      <label>起始关<input type="number" id="m67First" min="1" max="300" value="1"></label>
+      <button id="m67Prev">上一段</button><select id="m67Span"><option value="10">10关</option><option value="20">20关</option><option value="50">50关</option><option value="300" selected>全部300关</option></select><button id="m67Next">下一段</button>
+      <label><input type="checkbox" id="m67Fun">趣味关</label><label><input type="checkbox" id="m67Blind">盲看</label>
+      <label>档位<select id="m67Profile"><option value="A">A 零成长</option><option value="C" selected>C 正常成长</option><option value="D">D 高成长</option></select></label>
+      <label>人工复核<select id="m67Verdict"><option value="">不限</option><option value="pending">待人工复核</option><option value="favorite">收藏</option><option value="recommend">推荐</option><option value="revise">待修改</option><option value="reject">淘汰</option></select></label>
+      <input id="m67CheckpointName" placeholder="批次备注" maxlength="100"><button id="m67Checkpoint">保存批次视图</button><select id="m67SavedBatch" aria-label="批次回看"></select><button id="m67Rollback">恢复所选批次视图</button><button id="m67Compare">并排对比</button><button id="m67DetailClose">收起详情</button>
+    </div>
+    <div id="m67Status" role="status"></div><div id="m67Display"></div>
+    <div id="m67Scroll" class="m67-scroll"><section id="m67Detail" hidden></section><section id="m67Wall" class="m67-wall"></section></div>
+  </dialog>
   <footer>守住萝卜田 · M4/M5 地图审核工作台与 300 关规划　|　离线审图，不写正式存档与正式 300 关表，不启动后台 Godot。</footer>
 </body>
 </html>

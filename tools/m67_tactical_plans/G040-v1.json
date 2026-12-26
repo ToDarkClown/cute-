@@ -1,0 +1,395 @@
+{
+  "schema": "m67.tactical-plan/1",
+  "level": "G040",
+  "candidate_id": "G040-fd8ed8335e3fe1a788",
+  "effective_id": "c06563985d3805a1f3eeac47540988d24696bc83f36a588f42d5811a7826b19d",
+  "source": "Normal and generic attempts leave lower basket especially weak; prior W1 guard_screen [2,4], improve upper while guarding lower final bend and paid permanent traps",
+  "variants": [
+    {
+      "name": "dual_snipers_terminal_block",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "lane_clusters",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "longneck",
+            "cell": 22,
+            "required": true
+          },
+          {
+            "actor": "longneck",
+            "cell": 81,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 64,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "kind": "facility",
+            "slot": 0,
+            "cell": 4,
+            "facility_id": "pod_trap"
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 62
+          },
+          {
+            "actor": "healer",
+            "cell": 83
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "bigmouth",
+          "cell": 64,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 62,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 83,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 24,
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 0,
+          "cell": 4,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 1,
+          "cell": 98,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "actor": "longneck",
+          "cell": 22,
+          "from_wave": 4,
+          "min_food": 5
+        },
+        {
+          "actor": "mushroom",
+          "cell": 81,
+          "from_wave": 4,
+          "min_food": 6
+        }
+      ]
+    },
+    {
+      "name": "dual_lower_shroom_upper_trap",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "evolution_bank",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "bigmouth",
+            "cell": 20,
+            "required": true
+          },
+          {
+            "actor": "mushroom",
+            "cell": 81,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 64,
+            "required": true
+          },
+          {
+            "kind": "facility",
+            "slot": 0,
+            "cell": 4,
+            "facility_id": "pod_trap",
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "bigmouth",
+            "cell": 27
+          },
+          {
+            "kind": "facility",
+            "slot": 1,
+            "cell": 98,
+            "facility_id": "pod_trap"
+          },
+          {
+            "actor": "healer",
+            "cell": 83
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "bigmouth",
+          "cell": 64,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 62,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 83,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 24,
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 0,
+          "cell": 4,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 1,
+          "cell": 98,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "actor": "longneck",
+          "cell": 22,
+          "from_wave": 4,
+          "min_food": 5
+        },
+        {
+          "actor": "mushroom",
+          "cell": 81,
+          "from_wave": 4,
+          "min_food": 6
+        }
+      ]
+    },
+    {
+      "name": "dual_upper_sniper_lower_wall",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "guard_screen",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "longneck",
+            "cell": 22,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 64,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 62,
+            "required": true
+          },
+          {
+            "actor": "fog",
+            "cell": 81,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "kind": "facility",
+            "slot": 1,
+            "cell": 98,
+            "facility_id": "pod_trap"
+          },
+          {
+            "actor": "healer",
+            "cell": 83
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 27
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "bigmouth",
+          "cell": 64,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 62,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 83,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 24,
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 0,
+          "cell": 4,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 1,
+          "cell": 98,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "actor": "longneck",
+          "cell": 22,
+          "from_wave": 4,
+          "min_food": 5
+        },
+        {
+          "actor": "mushroom",
+          "cell": 81,
+          "from_wave": 4,
+          "min_food": 6
+        }
+      ]
+    },
+    {
+      "name": "dual_snipers_lower_trap",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "protected_anchor",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "longneck",
+            "cell": 22,
+            "required": true
+          },
+          {
+            "actor": "longneck",
+            "cell": 81,
+            "required": true
+          },
+          {
+            "kind": "facility",
+            "slot": 1,
+            "cell": 98,
+            "facility_id": "pod_trap",
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "bigmouth",
+            "cell": 64
+          },
+          {
+            "actor": "healer",
+            "cell": 83
+          },
+          {
+            "kind": "facility",
+            "slot": 0,
+            "cell": 4,
+            "facility_id": "pod_trap"
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "bigmouth",
+          "cell": 64,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 62,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 83,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 24,
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 0,
+          "cell": 4,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "kind": "facility",
+          "slot": 1,
+          "cell": 98,
+          "facility_id": "pod_trap",
+          "from_wave": 3
+        },
+        {
+          "actor": "longneck",
+          "cell": 22,
+          "from_wave": 4,
+          "min_food": 5
+        },
+        {
+          "actor": "mushroom",
+          "cell": 81,
+          "from_wave": 4,
+          "min_food": 6
+        }
+      ]
+    }
+  ]
+}

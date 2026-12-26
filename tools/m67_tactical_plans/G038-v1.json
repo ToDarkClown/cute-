@@ -1,0 +1,364 @@
+{
+  "schema": "m67.tactical-plan/1",
+  "level": "G038",
+  "candidate_id": "G038-bd019b472767c832ef",
+  "effective_id": "76368b3fe6dcc3df973619366fc2f54d0bc550a59e12a0167c7d7137e7198820",
+  "source": "Project growth and QA real ordinary C seven failed strategies; focus rear common tail, no under-budget assumptions",
+  "variants": [
+    {
+      "name": "tail_two_blocks",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "protected_anchor",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "mushroom",
+            "cell": 42,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 102,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "mushroom",
+            "cell": 101,
+            "alive_all": [
+              42,
+              102
+            ],
+            "min_food": 6
+          },
+          {
+            "actor": "healer",
+            "cell": 87,
+            "dead_any": [
+              42,
+              102
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 101,
+            "dead_any": [
+              42,
+              102
+            ]
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "bigmouth",
+          "cell": 66,
+          "from_wave": 3,
+          "max_hp": 8
+        },
+        {
+          "actor": "healer",
+          "cell": 87,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 87,
+          "from_wave": 4
+        },
+        {
+          "actor": "healer",
+          "cell": 86,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 96,
+          "from_wave": 2
+        },
+        {
+          "actor": "mushroom",
+          "cell": 101,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 102,
+          "from_wave": 3
+        }
+      ]
+    },
+    {
+      "name": "tail_care_then_splash",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "evolution_bank",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "mushroom",
+            "cell": 42,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 102,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "healer",
+            "cell": 87
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 66
+          },
+          {
+            "actor": "healer",
+            "cell": 86,
+            "dead_any": [
+              42
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 101
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "mushroom",
+          "cell": 101,
+          "from_wave": 3,
+          "min_food": 6
+        },
+        {
+          "actor": "healer",
+          "cell": 87,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 96,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 102,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 66,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 86,
+          "from_wave": 3
+        }
+      ]
+    },
+    {
+      "name": "tail_healer_counterflow",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "guard_screen",
+      "reserve_from_wave": 2,
+      "reserve_health": 4,
+      "waves": {
+        "1": [
+          {
+            "actor": "mushroom",
+            "cell": 42,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 102,
+            "required": true
+          },
+          {
+            "actor": "healer",
+            "cell": 57,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "mushroom",
+            "cell": 101,
+            "min_food": 6
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96
+          },
+          {
+            "actor": "healer",
+            "cell": 87
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "bigmouth",
+          "cell": 96,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 66,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 87,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 86,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 102,
+          "from_wave": 3
+        },
+        {
+          "actor": "mushroom",
+          "cell": 101,
+          "from_wave": 3,
+          "min_food": 6
+        }
+      ]
+    },
+    {
+      "name": "persistent_pod_crossfire",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "fallback": "evolution_bank",
+      "reserve_from_wave": 3,
+      "reserve_health": 5,
+      "waves": {
+        "1": [
+          {
+            "actor": "mushroom",
+            "cell": 42,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 102,
+            "required": true
+          },
+          {
+            "kind": "facility",
+            "slot": 1,
+            "cell": 74,
+            "facility_id": "pod_trap",
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "kind": "facility",
+            "slot": 2,
+            "cell": 116,
+            "facility_id": "pod_trap"
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96
+          },
+          {
+            "actor": "healer",
+            "cell": 87
+          }
+        ],
+        "3": [
+          {
+            "kind": "facility",
+            "slot": 0,
+            "cell": 9,
+            "facility_id": "pod_trap"
+          },
+          {
+            "actor": "healer",
+            "cell": 86,
+            "dead_any": [
+              42
+            ]
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 66
+          }
+        ]
+      },
+      "later": [
+        {
+          "kind": "facility",
+          "slot": 0,
+          "cell": 9,
+          "facility_id": "pod_trap",
+          "from_wave": 4
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 96,
+          "from_wave": 3
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 102,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 87,
+          "from_wave": 3
+        },
+        {
+          "actor": "healer",
+          "cell": 86,
+          "from_wave": 4
+        },
+        {
+          "actor": "mushroom",
+          "cell": 101,
+          "from_wave": 3,
+          "min_food": 6
+        }
+      ]
+    }
+  ]
+}
