@@ -1,0 +1,396 @@
+{
+  "count": 31,
+  "missing": [],
+  "themes": {
+    "spring": {
+      "index": "tmp\\checks\\M32-four-homes-spring-1798026767117617900\\index.json",
+      "technical_checks": 301,
+      "technical": 20,
+      "actual": 5,
+      "windows": [
+        {
+          "id": "s74_landmark_home_spring_default",
+          "face": "west",
+          "image": "tmp\\checks\\m32b2-P02-1798026773952491500\\home-default.png",
+          "crop": [
+            506,
+            361,
+            708,
+            517
+          ]
+        },
+        {
+          "id": "s74_landmark_home_spring_pear_glass_bloom",
+          "face": "west",
+          "image": "tmp\\checks\\m32b2-P02-1798026773952491500\\home-pear_glass_bloom.png",
+          "crop": [
+            507,
+            361,
+            709,
+            517
+          ]
+        },
+        {
+          "id": "s74_landmark_home_spring_mint_roof_vent",
+          "face": "west",
+          "image": "tmp\\checks\\m32b2-P02-1798026773952491500\\home-mint_roof_vent.png",
+          "crop": [
+            493,
+            363,
+            695,
+            519
+          ]
+        },
+        {
+          "id": "s74_landmark_home_spring_honey_seed_exchange",
+          "face": "west",
+          "image": "tmp\\checks\\m32b2-P02-1798026773952491500\\home-honey_seed_exchange.png",
+          "crop": [
+            510,
+            363,
+            712,
+            519
+          ]
+        },
+        {
+          "id": "s74_landmark_home_spring_blue_rain_nursery",
+          "face": "west",
+          "image": "tmp\\checks\\m32b2-P02-1798026773952491500\\home-blue_rain_nursery.png",
+          "crop": [
+            489,
+            366,
+            691,
+            522
+          ]
+        }
+      ]
+    },
+    "summer": {
+      "index": "tmp\\checks\\M32-four-homes-summer-1798026813909431700\\index.json",
+      "technical_checks": 351,
+      "technical": 20,
+      "actual": 10,
+      "windows": [
+        {
+          "id": "s74_landmark_home_summer_default",
+          "face": "east",
+          "image": "tmp\\checks\\m32b2-P03-1798026818649283500\\home-default.png",
+          "crop": [
+            0,
+            134,
+            202,
+            290
+          ]
+        },
+        {
+          "id": "s74_landmark_home_summer_double_blue_mill",
+          "face": "east",
+          "image": "tmp\\checks\\m32b2-P03-1798026818649283500\\home-double_blue_mill.png",
+          "crop": [
+            0,
+            137,
+            202,
+            293
+          ]
+        },
+        {
+          "id": "s74_landmark_home_summer_white_sail_grain_quay",
+          "face": "east",
+          "image": "tmp\\checks\\m32b2-P03-1798026818649283500\\home-white_sail_grain_quay.png",
+          "crop": [
+            0,
+            137,
+            202,
+            293
+          ]
+        },
+        {
+          "id": "s74_landmark_home_summer_brass_lock_granary",
+          "face": "east",
+          "image": "tmp\\checks\\m32b2-P03-1798026818649283500\\home-brass_lock_granary.png",
+          "crop": [
+            0,
+            133,
+            202,
+            289
+          ]
+        },
+        {
+          "id": "s74_landmark_home_summer_blue_moon_mill",
+          "face": "east",
+          "image": "tmp\\checks\\m32b2-P03-1798026818649283500\\home-blue_moon_mill.png",
+          "crop": [
+            0,
+            132,
+            202,
+            288
+          ]
+        }
+      ]
+    },
+    "autumn": {
+      "index": "tmp\\checks\\M32-four-homes-autumn-1798027138958251700\\index.json",
+      "technical_checks": 351,
+      "technical": 20,
+      "actual": 10,
+      "windows": [
+        {
+          "id": "s74_landmark_home_autumn_default",
+          "face": "east",
+          "image": "tmp\\checks\\m32b2-P01-1798027145953086000\\home-default.png",
+          "crop": [
+            0,
+            413,
+            202,
+            569
+          ]
+        },
+        {
+          "id": "s74_landmark_home_autumn_harvest_bell_gate",
+          "face": "east",
+          "image": "tmp\\checks\\m32b2-P01-1798027145953086000\\home-harvest_bell_gate.png",
+          "crop": [
+            0,
+            413,
+            202,
+            569
+          ]
+        },
+        {
+          "id": "s74_landmark_home_autumn_orchard_fair_canopy",
+          "face": "east",
+          "image": "tmp\\checks\\m32b2-P01-1798027145953086000\\home-orchard_fair_canopy.png",
+          "crop": [
+            0,
+            409,
+            202,
+            565
+          ]
+        },
+        {
+          "id": "s74_landmark_home_autumn_cedar_step_wagon",
+          "face": "east",
+          "image": "tmp\\checks\\m32b2-P01-1798027145953086000\\home-cedar_step_wagon.png",
+          "crop": [
+            0,
+            412,
+            202,
+            568
+          ]
+        },
+        {
+          "id": "s74_landmark_home_autumn_cider_bakehouse",
+          "face": "east",
+          "image": "tmp\\checks\\m32b2-P01-1798027145953086000\\home-cider_bakehouse.png",
+          "crop": [
+            0,
+            413,
+            202,
+            569
+          ]
+        }
+      ]
+    },
+    "forest": {
+      "index": "tmp\\checks\\M32-four-homes-forest-1798026903234259700\\index.json",
+      "technical_checks": 361,
+      "technical": 20,
+      "actual": 10,
+      "windows": [
+        {
+          "id": "s74_landmark_home_forest_default",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P12-1798026908221434700\\home-default.png",
+          "crop": [
+            305,
+            184,
+            507,
+            340
+          ]
+        },
+        {
+          "id": "s74_landmark_home_forest_hanging_acorn_pods",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P12-1798026908221434700\\home-hanging_acorn_pods.png",
+          "crop": [
+            303,
+            184,
+            505,
+            340
+          ]
+        },
+        {
+          "id": "s74_landmark_home_forest_woodcutter_hoist",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P12-1798026908221434700\\home-woodcutter_hoist.png",
+          "crop": [
+            302,
+            184,
+            504,
+            340
+          ]
+        },
+        {
+          "id": "s74_landmark_home_forest_dew_leaf_crown",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P12-1798026908221434700\\home-dew_leaf_crown.png",
+          "crop": [
+            306,
+            185,
+            508,
+            341
+          ]
+        },
+        {
+          "id": "s74_landmark_home_forest_boughside_loft",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P12-1798026908221434700\\home-boughside_loft.png",
+          "crop": [
+            306,
+            186,
+            508,
+            342
+          ]
+        }
+      ]
+    },
+    "snow": {
+      "index": "tmp\\checks\\M32-four-homes-snow-1798026969137356800\\index.json",
+      "technical_checks": 433,
+      "technical": 24,
+      "actual": 12,
+      "windows": [
+        {
+          "id": "s74_landmark_home_snow_default",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P07-1798026976574707200\\home-default.png",
+          "crop": [
+            363,
+            411,
+            565,
+            567
+          ]
+        },
+        {
+          "id": "s74_landmark_home_snow_aurora_cold",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P07-1798026976574707200\\home-aurora_cold.png",
+          "crop": [
+            363,
+            411,
+            565,
+            567
+          ]
+        },
+        {
+          "id": "s74_landmark_home_snow_frost_vent_stack",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P07-1798026976574707200\\home-frost_vent_stack.png",
+          "crop": [
+            360,
+            408,
+            562,
+            564
+          ]
+        },
+        {
+          "id": "s74_landmark_home_snow_aurora_prism",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P07-1798026976574707200\\home-aurora_prism.png",
+          "crop": [
+            363,
+            410,
+            565,
+            566
+          ]
+        },
+        {
+          "id": "s74_landmark_home_snow_alpine_beacon",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P07-1798026976574707200\\home-alpine_beacon.png",
+          "crop": [
+            363,
+            411,
+            565,
+            567
+          ]
+        },
+        {
+          "id": "s74_landmark_home_snow_berry_warming_depot",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P07-1798026976574707200\\home-berry_warming_depot.png",
+          "crop": [
+            363,
+            411,
+            565,
+            567
+          ]
+        }
+      ]
+    },
+    "ancient": {
+      "index": "tmp\\checks\\M32-four-homes-ancient-1798027055073385800\\index.json",
+      "technical_checks": 361,
+      "technical": 20,
+      "actual": 10,
+      "windows": [
+        {
+          "id": "s74_landmark_home_ancient_default",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P08-1798027065355530800\\home-default.png",
+          "crop": [
+            363,
+            184,
+            565,
+            340
+          ]
+        },
+        {
+          "id": "s74_landmark_home_ancient_bronze_cross_ridge",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P08-1798027065355530800\\home-bronze_cross_ridge.png",
+          "crop": [
+            363,
+            184,
+            565,
+            340
+          ]
+        },
+        {
+          "id": "s74_landmark_home_ancient_jade_double_stelae",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P08-1798027065355530800\\home-jade_double_stelae.png",
+          "crop": [
+            363,
+            185,
+            565,
+            341
+          ]
+        },
+        {
+          "id": "s74_landmark_home_ancient_silver_root_clamp",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P08-1798027065355530800\\home-silver_root_clamp.png",
+          "crop": [
+            358,
+            184,
+            560,
+            340
+          ]
+        },
+        {
+          "id": "s74_landmark_home_ancient_stone_archive_shelves",
+          "face": "south",
+          "image": "tmp\\checks\\m32b2-P08-1798027065355530800\\home-stone_archive_shelves.png",
+          "crop": [
+            359,
+            182,
+            561,
+            338
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Crops of 1280x720 native screenshots only. No image synthesis or scale."
+}

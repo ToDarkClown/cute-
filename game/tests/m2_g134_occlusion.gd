@@ -79,7 +79,7 @@ func clear()->void:
 func _retire(rec:Dictionary)->void:
 	var v=rec.v
 	if is_instance_valid(v):
-		v.sprite_factor=float(rec.native_scale)
+		v.sprite_factor=float(rec.native_scale)*float(rec.get("stage",1.0))*(float(rec.fit) if v.has_meta(&"m45_v5_tier") else 1.0)
 		windows.release(v.sprite)
 		if is_instance_valid(rec.hat_node):windows.release(rec.hat_node)
 		if is_instance_valid(v.sprite):v.sprite.modulate.a=float(rec.body_base)
@@ -102,7 +102,7 @@ func _make(v)->Dictionary:
 	shoe.name="M2FootInk";shoe.visible=false;shoe.show_behind_parent=true
 	v.add_child(shoe);v.move_child(shoe,0)
 	return {"v":v,"shoe":shoe,"edge":null,"hat_edge":null,
-		"native_scale":v.sprite_factor,"fit":1.0,"fit_goal":1.0,
+		"native_scale":float(v.get_meta(&"m45_v5_rest",v.sprite_factor)),"stage":float(v.get_meta(&"m45_v5_stage",1.0)),"fit":1.0,"fit_goal":1.0,
 		"body_base":v.sprite.modulate.a,"hat_node":null,"hat_base":1.0,
 		"body_alpha":1.0,"hat_alpha":1.0,"body_goal":1.0,"hat_goal":1.0,
 		"body_windows":[],"hat_windows":[],"body_contacts":[],"hat_contacts":[],"dense":false,"focus":false}
@@ -160,6 +160,8 @@ func _wire(view)->bool:
 		if not actors.has(id) or actors[id].v!=v:
 			if actors.has(id):_retire(actors[id])
 			actors[id]=_make(v)
+		if v.has_meta(&"m45_v5_stage"):
+			actors[id].stage=float(v.get_meta(&"m45_v5_stage"))
 		signature.append(id);signature.append(int(g.pad));signature.append(v.get_instance_id())
 	for id in actors.keys():
 		if not present.has(id):
@@ -302,7 +304,7 @@ func _paint(dt:float,reduced:bool)->void:
 		if not is_instance_valid(v):continue
 		r.fit=lerpf(float(r.fit),float(r.fit_goal),k)
 		if absf(float(r.fit)-float(r.fit_goal))<.001:r.fit=r.fit_goal
-		var display_size:=float(r.native_scale)*float(r.fit)
+		var display_size:=float(r.native_scale)*float(r.fit)*float(r.stage)
 		if not is_equal_approx(v.sprite_factor,display_size):v.sprite_factor=display_size
 		r.body_alpha=lerpf(float(r.body_alpha),float(r.body_goal),k)
 		r.hat_alpha=lerpf(float(r.hat_alpha),float(r.hat_goal),k)

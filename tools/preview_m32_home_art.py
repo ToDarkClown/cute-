@@ -1,6 +1,6 @@
 """Make review-only contact sheets (Pillow). Never edits source sprites or starts Godot.
 Each sheet groups the approved original and four actual registered atlas directions;
-a short inset road shows where the calibrated door lands. Not an in-game screenshot.
+the bare model keeps the native door size; road contact belongs to actual window captures.
 """
 from __future__ import annotations
 import argparse, json
@@ -34,12 +34,8 @@ def draw(theme,rows,out):
             small=src.crop(crop);scale=min(151/small.width,105/small.height)
             sm=small.resize((max(1,round(scale*small.width)),max(1,round(scale*small.height))),Image.Resampling.LANCZOS)
             px=x+(cw-sm.width)//2;py=y+(121-sm.height)//2
-            if j and face in meta:
-                a,b=meta[face]["a"],meta[face]["b"]
-                u=(px+((a[0]+b[0])/2-crop[0])*scale,py+((a[1]+b[1])/2-crop[1])*scale)
-                v={"west":(x+4,u[1]),"east":(x+cw-5,u[1]),"north":(u[0],y+6),"south":(u[0],y+117)}[face]
-                wid=max(5,round((abs(a[1]-b[1]) if face in ("west","east") else abs(a[0]-b[0]))*scale))
-                d.line([u,v],fill="#beaf91",width=wid+2);d.line([u,v],fill="#d5c7aa",width=wid)
+            # Do not paint a road the width of the doorway; real game roads and real
+            # camera fits are documented separately in the native window collection.
             img.paste(sm,(px,py),sm)
             d.text((x+8,y+124),skin["name"] if not j else str(skin["skin_id"]).removeprefix("s74_landmark_home_"+theme+"_"),font=font(11 if j else 15),fill="#4b4a3b")
     img.save(out)

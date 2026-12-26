@@ -21,6 +21,8 @@ const LEAF=Color("b9de85")
 const RED=Color("ff9b73")
 const STATUS={"frozen":"冻","held":"缚","attack_down":"缓攻","brace":"撑","attack_up":"奋","move_down":"缓","move_up":"疾"}
 
+const Field=preload("res://tests/m3c_field.gd")
+
 func hazards(view)->Array[Rect2]:
 	var r:Array[Rect2]=[]
 	var warehouse:Vector2=view.m1_warehouse_plate_center()-view.board.position
@@ -156,7 +158,8 @@ func paint(canvas,view,taken:Array)->void:
 		var color:=Color("dbb390") if fallen else (RED if float(row[0])<=.35 else LEAF)
 		if float(row[0])>0.0:canvas.draw_line(a+Vector2(1,0),a+Vector2(1+(w-2)*float(row[0]),0),color,3.4,true)
 		if focus:
-			canvas.draw_polyline(PackedVector2Array([a+Vector2(w*.5-3,-5),a+Vector2(w*.5,-2),a+Vector2(w*.5+3,-5)]),WARM,2,true)
+			if not (Field.enabled(view) and Field.mark(canvas,Field.E+"guard_selected_pip",a+Vector2(w*.5,-4),Vector2(10,8))):
+				canvas.draw_polyline(PackedVector2Array([a+Vector2(w*.5-3,-5),a+Vector2(w*.5,-2),a+Vector2(w*.5+3,-5)]),WARM,2,true)
 		if int(row[1])>0:
 			var q:=a+Vector2(w+3,0)
 			var armor:=PackedVector2Array([q+Vector2(-3,-3),q+Vector2(3,-3),q+Vector2(3,1),q+Vector2(0,4),q+Vector2(-3,1)])
@@ -166,27 +169,39 @@ func paint(canvas,view,taken:Array)->void:
 			continue
 		var badge:String=str(row[2]).left(1)
 		var code:String=["","Ⅰ","Ⅱ"][clampi(int(row[3]),0,2)] if not badge.is_empty() else ""
-		var tag:String="倒地" if fallen else (badge+code+str(row[5]))
+		var icon_only:bool=canvas.action_ink and view.app.model.state.battle.phase=="battle" and not fallen and not badge.is_empty()
+		var tag:String="倒地" if fallen else (str(row[5]) if icon_only else badge+code+str(row[5]))
 		var show_arrow:int=int(row[4])
 		# Draw the actual purchase arrow, not a clickable fake action. Its icon
 		# and stage are tracked independently from already-paid rank.
 		var clip:=Rect2(p.position+Vector2(1,6),Vector2(50,16))
 		var tw:=font.get_string_size(tag,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x
 		var aw:=8.0 if show_arrow>0 else 0.0
-		var width:=clampf(tw+aw+5.0,12.0,48.0)
+		var icon_w:=13.0 if icon_only else 0.0
+		var width:=clampf(tw+aw+icon_w+5.0,12.0,48.0)
 		var origin:=Vector2(center.x-width*.5,clip.position.y)
-		canvas.draw_rect(Rect2(origin,Vector2(width,15)),Color("f9edd2",.95))
-		var available:=maxf(0.0,width-aw-3)
-		canvas.draw_string(font,origin+Vector2(1,12),tag,HORIZONTAL_ALIGNMENT_CENTER,available,fs,INK,TextServer.JUSTIFICATION_NONE,TextServer.DIRECTION_AUTO,TextServer.ORIENTATION_HORIZONTAL)
-		if bool(row[8]):canvas.draw_circle(origin+Vector2(2,2),2.0,Color("6e994b"))
+		if not tag.is_empty() or not icon_only:canvas.draw_rect(Rect2(origin,Vector2(width,15)),Color("f9edd2",.95))
+		if icon_only:
+			var at:=origin+Vector2(7,6)
+			canvas.SkillInk.sprout(canvas,at,str(view.app.model.route_for(id)) in canvas.WARM,bool(row[8]),true)
+			for i in clampi(int(row[3]),0,2):
+				var pin:=at+Vector2(-1.+4.*i,6)
+				canvas.draw_line(pin,pin+Vector2(1,-3),DARK,2.6,true)
+				canvas.draw_line(pin,pin+Vector2(1,-3),WARM,1.,true)
+		var available:=maxf(0.0,width-aw-icon_w-3)
+		if not tag.is_empty():canvas.draw_string(font,origin+Vector2(1+icon_w,12),tag,HORIZONTAL_ALIGNMENT_CENTER,available,fs,INK,TextServer.JUSTIFICATION_NONE,TextServer.DIRECTION_AUTO,TextServer.ORIENTATION_HORIZONTAL)
+		if bool(row[8]) and not icon_only:canvas.draw_circle(origin+Vector2(2,2),2.0,Color("6e994b"))
+		if fallen and Field.enabled(view):
+			Field.mark(canvas,Field.E+"fallen_standby_badge",origin+Vector2(-4,7),Vector2(11,11))
 		if not badge.is_empty():
 			canvas.marker_geometry[id]=clip.get_center()
 			canvas.badge_tiers[id]=int(row[3])
 		if show_arrow>0:
 			var tip:=origin+Vector2(width-5,6)
-			for j in (2 if show_arrow==2 else 1):
-				var at:=tip+Vector2(0,4*j)
-				canvas.draw_polyline(PackedVector2Array([at+Vector2(-3,2),at-Vector2(0,2),at+Vector2(3,2)]),Color("8c511c") if show_arrow==2 else Color("427549"),1.8,true)
+			if not (Field.enabled(view) and Field.mark(canvas,Field.E+("ready_tier2_ok" if show_arrow==2 else "ready_food_ok"),tip+Vector2(0,1),Vector2(11,13))):
+				for j in (2 if show_arrow==2 else 1):
+					var at:=tip+Vector2(0,4*j)
+					canvas.draw_polyline(PackedVector2Array([at+Vector2(-3,2),at-Vector2(0,2),at+Vector2(3,2)]),Color("8c511c") if show_arrow==2 else Color("427549"),1.8,true)
 			canvas.available_geometry[id]=tip;canvas.available_stages[id]=show_arrow
 		taken.append(p)
 

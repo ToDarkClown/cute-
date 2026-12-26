@@ -77,9 +77,9 @@ func _draw():
 		var caption: String
 		if display_durability(key)==0:caption="已开启"
 		elif Time.get_ticks_msec()<until:caption=message
-		elif b.phase=="prep":caption="%s  %d/%d  ·  %d 位可打" % [item_name(key),display_durability(key),m.LIFE[key],ready]
+		elif b.phase=="prep":caption="%s  %d/%d  ·  %d 位可打" % [item_name(key),display_durability(key),m.treasure_life(key),ready]
 		elif ready+busy_count==0:caption=m.reach_hint()
-		else:caption="%s  %d/%d  ·  %s" % [item_name(key),display_durability(key),m.LIFE[key],"等待守卫回防" if ready==0 else "空闲守卫集火"]
+		else:caption="%s  %d/%d  ·  %s" % [item_name(key),display_durability(key),m.treasure_life(key),"等待守卫回防" if ready==0 else "空闲守卫集火"]
 		midtag(m.points[key]+Vector2(0,-46),caption)
 	var now:=Time.get_ticks_msec()
 	for id in impact:
@@ -91,7 +91,7 @@ func _draw():
 				for j in 4:
 					var q:=p+Vector2.RIGHT.rotated(j*PI*.5-PI*.25)*(15+18*f)
 					draw_circle(q,2.5,Color(1,.81,.36,1-f))
-			midtag(p+Vector2(0,-31 if m.state.settings.reduced_motion else -31-6*f),"开箱 · +%d 待结算" % int(m.GOLD[id]))
+			midtag(p+Vector2(0,-31 if m.state.settings.reduced_motion else -31-6*f),"开箱 · +%d 待结算" % int(m.treasure_coin(id)))
 		elif not m.state.settings.reduced_motion and f<.42:
 			draw_arc(p,21+10*f,PI*.92,PI*1.76,12,Color(1,.88,.54,1-f*2),2,true)
 

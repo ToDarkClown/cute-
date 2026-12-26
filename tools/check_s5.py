@@ -1046,13 +1046,26 @@ class S5Checker(S4Checker):
    optional_music.add(path)
    if (game/path[6:]).exists():
     self.require(sha(exact_file(game,path[6:]).read_bytes())==track['sha256'],'audio_hash',path)
+  # Exact, independently hash-locked trial-only assets; never add them to the
+  # permanent ArtLibrary, its frozen approval set, or the existing alias table.
+  from m32_home_asset_policy import registration
+  trial_images,trial_errors=registration(self.root)
+  for message in trial_errors:self.error('m32_home_trial_registration',message)
+  self.require(not(set(approved)&set(trial_images)),'m32_trial_overlap','Trial registration must not replace formally approved assets')
+  from m3c_art_policy import registration as m3c_registration
+  m3c_images,m3c_errors=m3c_registration(self.root)
+  for message in m3c_errors:self.error('m3c_trial_registration',message)
+  self.require(not((set(approved)|set(trial_images))&set(m3c_images)),'m3c_trial_overlap','M3-C may not replace formal nor four-facing home assets')
+  deployed_images={**approved,**trial_images,**m3c_images}
+  if m3c_images:self.stages['m3c_gemini_v2_trial']={'status':'checked','images':len(m3c_images),'shipping':False}
+  if trial_images:self.stages['m32_home_trial']={'status':'checked','images':len(trial_images),'shipping':False}
   refs=set()
   for p in game.rglob('*'):
    if not p.is_file() or '.godot' in p.relative_to(game).parts:continue
    relative=p.relative_to(game).as_posix()
    if p.suffix.lower() in IMAGE_SUFFIXES:
-    self.require(relative in approved,'unregistered_image',relative)
-    if relative in approved:self.require(sha(p.read_bytes())==approved[relative],'deployed_hash',relative)
+    self.require(relative in deployed_images,'unregistered_image',relative)
+    if relative in deployed_images:self.require(sha(p.read_bytes())==deployed_images[relative],'deployed_hash',relative)
    if p.suffix.lower() in TEXT_SUFFIXES|{'.json'}:
     text=p.read_text('utf-8-sig');self.require(not re.search(r'(?:["\s][A-Za-z]:[\\/]|research/|\.\./)',text),'external_path',relative)
     self.require(retired_planter not in text,'retired_planter_reference',relative)

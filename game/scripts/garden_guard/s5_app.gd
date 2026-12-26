@@ -335,6 +335,9 @@ const FieldGuide = preload("res://scripts/garden_guard/s5_field_guide.gd")
 var field_guide: FieldGuide
 var guide_flags := {}
 
+func create_field_guide() -> FieldGuide:
+	return FieldGuide.new()
+
 func guide_open_profile(created: bool) -> void:
 	guide_flags = {}
 	if preview or economy_dev != null or store.blocked or save_failure: return
@@ -563,7 +566,7 @@ func _ready() -> void:
 	companion_window.size_changed.connect(remember_arcade_size)
 	companion_window.focus_exited.connect(desktop_view.cancel_furniture_drag)
 	modal=Control.new();modal.z_index=50;modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);modal.visible=false;root.add_child(modal)
-	field_guide = FieldGuide.new()
+	field_guide = create_field_guide()
 	root.add_child(field_guide)
 	field_guide.setup(self)
 	notice_layer=CanvasLayer.new()

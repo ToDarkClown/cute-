@@ -1,0 +1,150 @@
+{
+  "scope": "M3 batch2 isolated B2 on Windows 10, Godot 4.7.2; not release QA",
+  "source_index": "a9286db01bf0af3295af123eee1f736b9b4d659f237f4db09aad4c0166ad4fbd",
+  "directional_checks": 2155,
+  "directional_failures": [],
+  "technical_directions": 124,
+  "map_skin_combinations": 57,
+  "window_count": 31,
+  "ui_shop_purchased": 25,
+  "foundation_geometry": [
+    3632,
+    0
+  ],
+  "threshold": [
+    420,
+    0
+  ],
+  "natural_and_controlled": {
+    "P04": {
+      "path": "tmp/checks/m32b2-P04-1798027254679330300/m32_battle.json",
+      "natural_results": [
+        "victory",
+        "defeat"
+      ],
+      "leak_lanes": 2,
+      "passed": true
+    },
+    "P07": {
+      "path": "tmp/checks/m32b2-P07-1798027274683164500/m32_battle.json",
+      "natural_results": [
+        "victory",
+        "defeat"
+      ],
+      "leak_lanes": 2,
+      "passed": true
+    },
+    "P08": {
+      "path": "tmp/checks/m32b2-P08-1798027291572991700/m32_battle.json",
+      "natural_results": [
+        "victory",
+        "victory",
+        "defeat"
+      ],
+      "leak_lanes": 3,
+      "passed": true
+    },
+    "P12": {
+      "path": "tmp/checks/m32b2-P12-1798027309061837000/m32_battle.json",
+      "natural_results": [
+        "victory",
+        "defeat"
+      ],
+      "leak_lanes": 4,
+      "passed": true
+    }
+  },
+  "additional_native": {
+    "P10-B2": {
+      "path": "tmp/checks/m32b2-P10-1798027194608570900/m32_play.json",
+      "steps": 34,
+      "size": "(1280, 720)",
+      "failures": [],
+      "terminal": {
+        "checked": 2,
+        "endcaps": {
+          "(284.0, 368.0)": 0.0,
+          "(564.0, 200.0)": 0.0
+        },
+        "max_gap": 0.0,
+        "terminal_width_factor": 1.0
+      }
+    },
+    "P11-B2": {
+      "path": "tmp/checks/m32b2-P11-1798027213718945300/m32_play.json",
+      "steps": 30,
+      "size": "(1280, 720)",
+      "failures": [],
+      "terminal": {
+        "checked": 1,
+        "endcaps": {
+          "(844.0, 312.0)": 0.0
+        },
+        "max_gap": 0.0,
+        "terminal_width_factor": 1.0
+      }
+    },
+    "P07-B1": {
+      "path": "tmp/checks/m32-P07-1798027231615481700/m32_play.json",
+      "steps": 27,
+      "size": "(1280, 720)",
+      "failures": [],
+      "terminal": {
+        "checked": 2,
+        "endcaps": {
+          "(396.0, 256.0)": 0.0,
+          "(508.0, 256.0)": 0.0
+        },
+        "max_gap": 0.0,
+        "terminal_width_factor": 1.0
+      }
+    },
+    "P12-B2-forest-finish": {
+      "path": "tmp/checks/m32b2-P12-1798026637214004100/m32_play.json",
+      "steps": 28,
+      "size": "(1280, 720)",
+      "failures": [],
+      "terminal": {
+        "checked": 1,
+        "endcaps": {
+          "(396.0, 200.0)": 0.0
+        },
+        "forest_yard_mesh": {
+          "actual_mesh_width": 48.5999755859375,
+          "actual_scale": 0.899999547887732,
+          "center_gap": 0.0,
+          "length": 16.0,
+          "original_mesh_width": 54.0
+        },
+        "max_gap": 0.0,
+        "terminal_width_factor": 1.0
+      }
+    }
+  },
+  "past_m1_probe": [
+    "next explicit click buys a healer"
+  ],
+  "official_traces_sha256": "f821595152bb2f65b939d3f6f4d28c45cb837c4fd7c1e8d2bfd45d4a6d35c883",
+  "prechange_traces_sha256": "f821595152bb2f65b939d3f6f4d28c45cb837c4fd7c1e8d2bfd45d4a6d35c883",
+  "engineering_errors": [
+    {
+      "code": "external_path",
+      "message": "tests/s7_sluice_five_flow_visual.gd"
+    },
+    {
+      "code": "missing_reference",
+      "message": "Unsafe relative path: '../research/garden-guard/sluice-waterflow-choices-20261220'"
+    }
+  ],
+  "explicit_trial_image_checks": {
+    "status": "checked",
+    "images": 124,
+    "shipping": false
+  },
+  "not_verified": [
+    "new Windows package",
+    "300 map rollout",
+    "native north-facing campaign stage (no such trial layout)",
+    "human acceptance"
+  ]
+}

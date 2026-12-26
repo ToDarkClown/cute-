@@ -45,7 +45,7 @@ func hit_throw(source:int,actor:String,raw:int,target:Dictionary,chains:Dictiona
 			var duration=20 if mastered(g) else 12
 			g.brace_until=maxi(g.brace_until,b.tick+duration)
 			consume(g)
-			cue(g,"brace",g,pad(g),duration)
+			cue(g,"brace",g,pad(g),duration,{"master_extra":8} if mastered(g) else {})
 		var damage=super.hit_throw(source,actor,raw,g,chains)
 		redirected_hits.append({"source":source,"intended":target.id,"protector":g.id,"lost":damage})
 		cue(g,"cover",target,pad(g),damage)
@@ -75,6 +75,7 @@ func apply_attack(a:Dictionary,chains:Dictionary)->int:
 		if result>0:watch_hurt(guard)
 		return result
 	var lost=super.apply_attack(a,chains)
+	if m67_recording() and lost>0:_m67_log().native(m,unit_at(a.from),str(a.kind),"enemy_hp",lost)
 	if lost<=0 or a.kind!="normal" or not a.get("primary",false):return lost
 	var g=unit_at(a.from)
 	var front=enemy(a.to)
@@ -98,7 +99,7 @@ func apply_attack(a:Dictionary,chains:Dictionary)->int:
 					interrupt_throw(front)
 					rt(g)["interrupts"]=interrupted+1
 					if interrupted+1>=(2 if mastered(g) else 1):consume(g)
-					cue(g,"interrupt",front,pos(front),1)
+					cue(g,"interrupt",front,pos(front),1,{"required_tier":2} if interrupted>0 else {})
 	return lost
 
 func bump(g:Dictionary,front:Dictionary,chains:Dictionary)->void:
@@ -122,6 +123,7 @@ func bump(g:Dictionary,front:Dictionary,chains:Dictionary)->void:
 		best.push_distance=48.0 if mastered(g) else 32.0
 		consume(g)
 		cue(g,"push",best,pos(best),minf(best.push_distance,best.distance))
+		if m67_recording():_m67_log().schedule_push(m,g,best)
 		if t10_paint():m.route_events.back()["t10_src"]=pos(front)
 
 func echo(g:Dictionary,front:Dictionary,chains:Dictionary)->void:
@@ -161,11 +163,15 @@ func pierce(g:Dictionary,front:Dictionary,chains:Dictionary)->void:
 			line.append({"e":e,"along":along})
 	line.sort_custom(func(a,c):return a.along<c.along if a.along!=c.along else a.e.id<c.e.id)
 	var n=0
+	var ordinal:=0
 	for hit in line.slice(0,2 if paid(g) else 1):
+		ordinal+=1
 		var lost=extra(g,hit.e,maxi(1,roundi(values(g).damage*(.7 if n==0 or mastered(g) else .45))),chains,"pierce")
 		if lost>0:
 			n+=1
-			cue(g,"pierce",hit.e,pos(hit.e),lost)
+			var extended:bool=hit.along>120 or absf(hit.e.distance-front.distance)>144
+			var pay_leg:bool=ordinal>1 or extended
+			cue(g,"pierce",hit.e,pos(hit.e),lost,{"effect":"paid_line_hit" if pay_leg else "base_line_hit","required_tier":1 if pay_leg else 0,"unit":"enemy_hp","proof":"realized"})
 
 func zone_for(g:Dictionary,kind:String)->Dictionary:
 	for z in m.state.battle.zones:
@@ -210,7 +216,7 @@ func tidal(g:Dictionary)->void:
 		var pool=zone_for(g,"tide")
 		if pool.is_empty():return
 		rt(g)["pool"]={"lane":chosen.lane,"at":chosen.distance,"inside":{},"end":pool.until}
-		cue(g,"pool",chosen,Vector2(pool.x,pool.y),88)
+		cue(g,"pool",chosen,Vector2(pool.x,pool.y),88,{"effect":"tidal_pool","required_tier":0,"unit":"pixels","proof":"state_grant"})
 	else:
 		var pushed=[]
 		for e in b.enemies:
@@ -227,7 +233,10 @@ func move_enemies()->void:
 	var before={}
 	for e in b.enemies:
 		if e.push_at==b.tick:before[e.id]=e.distance
+	var record_moves:bool=m67_recording()
+	var pending:Dictionary=_m67_log().before_pushes(m) if record_moves else {}
 	super.move_enemies()
+	if record_moves:_m67_log().resolve_pushes(m,pending)
 	for g in b.guardians:
 		if g.actor!="deepseek" or not ready(g) or not available(g):continue
 		var key=route(g)
@@ -263,7 +272,10 @@ func move_enemies()->void:
 					pool.x=to.x
 					pool.y=to.y
 					consume(g)
-					cue(g,"pool",e,to,minf(88.0 if mastered(g) else 64.0,maxf(0.0,m.path_length(e.lane)-follow.at)))
+					var granted:float=minf(88.0 if mastered(g) else 64.0,maxf(0.0,m.path_length(e.lane)-follow.at))
+					var meta:Dictionary={"effect":"tidal_relocation","required_tier":1,"unit":"pixels","proof":"state_grant"}
+					if mastered(g):meta.master_extra=maxf(0.0,granted-64.0)
+					cue(g,"pool",e,to,granted,meta)
 					if t10_paint():
 						m.route_events.back()["t10_src"]=p
 						m.route_events.back()["t10_points"]=[p,to]

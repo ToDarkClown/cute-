@@ -1,0 +1,11 @@
+{
+  "used": [
+    "01_treasure/*/treasure_*",
+    "06_treasure_ui/treasure_*",
+    "09_effects/fx_*"
+  ],
+  "reserve": {
+    "06_treasure_ui/1x/*": "同图低分辨率备份；当前固定逻辑比例统一采样主图，不叠加加载。"
+  },
+  "reuse": {}
+}

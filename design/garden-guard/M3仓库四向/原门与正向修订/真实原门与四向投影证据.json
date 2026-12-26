@@ -1,0 +1,632 @@
+{
+  "asset_count": 31,
+  "raw_images": 124,
+  "door_mesh_conservation_passes": 124,
+  "perfectly_level_north_south_faces": 62,
+  "min_opaque_across_41_segments_with_four_bilinear_neighbors": 255,
+  "gameplay": "See separate Windows evidence, this is offline image and model QA only",
+  "production_ui_unchanged": true,
+  "all_png_aggregate": "a9286db01bf0af3295af123eee1f736b9b4d659f237f4db09aad4c0166ad4fbd",
+  "skins": [
+    {
+      "theme": "ancient",
+      "skin": "bronze_cross_ridge",
+      "real_threshold_width": 1.1682,
+      "original_threshold_width": 1.1682,
+      "four_views_png": [
+        "c3a2a5e82e423b915debe341f263420ff5525ac7b3cd22d36cfc7cf2a6c07d06",
+        "7dedb65177683256aa027a3cdb5154d3b9c1306d844fcdb7579ed9c32984de37",
+        "b4d6f8a616273b4fe7902a0d7b8688551d45123ebe1a2826e106c68afd29841e",
+        "9c98acf15a3d1bcd9183d2ef38ff2749f8ce5c57575b9c77db4a43e9c0f3c866"
+      ],
+      "source_mesh_xy": [
+        3.25422,
+        3.0492
+      ],
+      "final_mesh_xy": [
+        3.25624,
+        3.0492
+      ]
+    },
+    {
+      "theme": "ancient",
+      "skin": "default",
+      "real_threshold_width": 1.18,
+      "original_threshold_width": 1.18,
+      "four_views_png": [
+        "eefb981b372df4f4ecb83bb2a21b77716f00cd47e415d2167fd5c2e023fde7ef",
+        "d46406716145755f378ac5e6cc1deb533b307d48647d68c7dc0c032be3f495df",
+        "bc2d440e750420f0ab346170324e96fb4fcd8db0c4d8fa159f57e991f8aa2646",
+        "03f7893858ff260d0916d44e4e00df79f9e71b640c92d39022ee95e5dc820f11"
+      ],
+      "source_mesh_xy": [
+        3.222,
+        3.08
+      ],
+      "final_mesh_xy": [
+        3.224,
+        3.08
+      ]
+    },
+    {
+      "theme": "ancient",
+      "skin": "jade_double_stelae",
+      "real_threshold_width": 1.2036,
+      "original_threshold_width": 1.2036,
+      "four_views_png": [
+        "b91dff713326cce75f728ca2c94ac4a1a8d551f328c38d3eda9c4f819f78ab3c",
+        "f0e052d358dbe6ae8d25f34d72ee47b2689fa81e30b373335b048b51061cb683",
+        "ac6342c2dffe386f621e6b1b039a5789d14d3193cf8522d0d3312462da55d82c",
+        "651ba8cca616dfafdd52f64bbf09e0f8da52984e0bf64a4dee79ca16fc611aeb"
+      ],
+      "source_mesh_xy": [
+        3.12534,
+        3.1416
+      ],
+      "final_mesh_xy": [
+        3.12728,
+        3.1416
+      ]
+    },
+    {
+      "theme": "ancient",
+      "skin": "silver_root_clamp",
+      "real_threshold_width": 1.2036,
+      "original_threshold_width": 1.2036,
+      "four_views_png": [
+        "4a3fe9c5dc95f99fc4dc8c25f7d5ca28584e301a0ada890bcd7b541f9d2e8f29",
+        "14961857f081943afdb9c0e0f8afc1b28f809877dfb851dca0808364c19af707",
+        "94e26794be05c8c5c40c93c69ad8888b5978e88427568703bbd7c173dfd756c2",
+        "085d9fb075ea5dcd17318f895f1e8d3c1413ed2a04f6645ec4c6eef8a1f20ea9"
+      ],
+      "source_mesh_xy": [
+        3.31866,
+        3.1416
+      ],
+      "final_mesh_xy": [
+        3.32072,
+        3.1416
+      ]
+    },
+    {
+      "theme": "ancient",
+      "skin": "stone_archive_shelves",
+      "real_threshold_width": 1.1682,
+      "original_threshold_width": 1.1682,
+      "four_views_png": [
+        "6286af615fbafc13e1305908b5963cbef04e180d78bbe6ec3ad7bad538193e6a",
+        "cb3c7c377222fdcacb5e94bda941a84e0f6a2c8b85d616a0a5695f2abe1cde25",
+        "71c3d79a871f751a8b20580888761f724f287f3a7ae56040dc2f69247c81e90e",
+        "2c96acab3005016ac3209b0a8ad50ac272e0b45adaab91cbcb5d1016be58e992"
+      ],
+      "source_mesh_xy": [
+        3.18978,
+        3.0492
+      ],
+      "final_mesh_xy": [
+        3.19176,
+        3.0492
+      ]
+    },
+    {
+      "theme": "autumn",
+      "skin": "cedar_step_wagon",
+      "real_threshold_width": 1.0044,
+      "original_threshold_width": 1.0044,
+      "four_views_png": [
+        "0b3c861137a3e9715e6033f7372b64c7b446768b27c5eebe326a7921d8051901",
+        "33e3bdd49f8d2b8b8a769714ea81244e7ce4a2e266413f3ae3417a28b6326a42",
+        "d24cb464471b0c2beaf65c952fb0a4fad1fc0476643a5fd37f56b491b243a1f7",
+        "18fcee58fe1ca42ce22f5d3ddfdc464d2a790d56761af976b9300900aa7c9843"
+      ],
+      "source_mesh_xy": [
+        3.4485,
+        3.255
+      ],
+      "final_mesh_xy": [
+        3.4485,
+        3.255
+      ]
+    },
+    {
+      "theme": "autumn",
+      "skin": "cider_bakehouse",
+      "real_threshold_width": 1.0044,
+      "original_threshold_width": 1.0044,
+      "four_views_png": [
+        "e8cb7801f9b5580cedacf1ca2c22dc8a9a7ffcaa0007aeddc985d997f7172191",
+        "032b82e111a95c59e9109e8cf8acf59dcbcf3da66be94136641bbcf8e9fc28c9",
+        "d40a824bf215f0f938f575a1c281d352e53ccfee9d2c68bc64db5918993dbee3",
+        "89ff5271bd9e66b570bdbfac69c2b4644a78fec0a8f89ae337854eb7242d71f9"
+      ],
+      "source_mesh_xy": [
+        3.5505,
+        3.344811
+      ],
+      "final_mesh_xy": [
+        3.5505,
+        3.344811
+      ]
+    },
+    {
+      "theme": "autumn",
+      "skin": "default",
+      "real_threshold_width": 1.0044,
+      "original_threshold_width": 1.0044,
+      "four_views_png": [
+        "c6ab9306587f0bb6f581f0acd2a9ecc925bcf0ebed82b809a6bb1897599c7a68",
+        "eec7260d319dc6cac98b945429bce29721592ae746e718c111939cee8cd7e85f",
+        "010e66135f9c36789e84bd95f398fee4d70362522067b7c401f11adc83a9bc4a",
+        "c937260d9ee2789fb49b256a399111994ff49ac2fcfeebac37b1e875407dd358"
+      ],
+      "source_mesh_xy": [
+        3.482833,
+        3.315
+      ],
+      "final_mesh_xy": [
+        3.482833,
+        3.315
+      ]
+    },
+    {
+      "theme": "autumn",
+      "skin": "harvest_bell_gate",
+      "real_threshold_width": 1.0044,
+      "original_threshold_width": 1.0044,
+      "four_views_png": [
+        "95ed4270d2b8bab9cd73cdd1fc1d914054a0b93082b44a0f6bad818b17432d6a",
+        "622dbc5c827e169440ad27958c73d94c9931f2e6eba324e87885472bb04dce1d",
+        "46b4d75f823fad53962b730dc0edbf21e89acbeb6504c80877fe5bd0b6616e55",
+        "9ce5e2504bbbebbc3fed1596abf4db51cd0d88743154e86cfef0df6d3f1fb3c8"
+      ],
+      "source_mesh_xy": [
+        3.4385,
+        3.25
+      ],
+      "final_mesh_xy": [
+        3.4385,
+        3.25
+      ]
+    },
+    {
+      "theme": "autumn",
+      "skin": "orchard_fair_canopy",
+      "real_threshold_width": 1.0044,
+      "original_threshold_width": 1.0044,
+      "four_views_png": [
+        "5af9422c953e3eaf3690f366af6a77085a0c2b50abe76c38f5c0ed5116cdff5c",
+        "cf2e752db1e7c8dc17bfe1e4896bd3de8553e4ded3bc24e8279d317d0f2d3c75",
+        "ebe32a64ac97007bf2e94450bd8cd8d28000bc5420a1c9556bed0b98ac625ee3",
+        "1f21ad83d8da680a56888370e07dbc8193859d262359f02270cd36bc2e6283d5"
+      ],
+      "source_mesh_xy": [
+        3.5305,
+        3.36556
+      ],
+      "final_mesh_xy": [
+        3.5305,
+        3.36556
+      ]
+    },
+    {
+      "theme": "forest",
+      "skin": "boughside_loft",
+      "real_threshold_width": 1.317686,
+      "original_threshold_width": 1.317686,
+      "four_views_png": [
+        "b4f5da29a46f693156e9b9aa74e6e9cfeb85fa4ccf40e8d91ac5f40fd9a31679",
+        "20a2f013387270dfb295e7446521ea4f0a89235b85332afef859041b5a72db51",
+        "17ed15407049461f13f242cc7336d3d73cae25da2c84ed3d269c16fc5f667134",
+        "9f1f333ecdea6cb91d6cc3f07a66bae9b57e355f265678ba961705c538b4938b"
+      ],
+      "source_mesh_xy": [
+        3.592348,
+        3.407643
+      ],
+      "final_mesh_xy": [
+        3.592348,
+        3.407643
+      ]
+    },
+    {
+      "theme": "forest",
+      "skin": "default",
+      "real_threshold_width": 1.30464,
+      "original_threshold_width": 1.30464,
+      "four_views_png": [
+        "8e468585cac8b1a7b53e68200693c512ac431edc467986f3e62b6419304b179f",
+        "faded0703652cf0a2f9ec4cb38f2588150f494390a21ac314ed5d62f7c3641fd",
+        "cbc8965f81b2be08734d385c33b90918e51165853e109ccf4eb7f206419e5e68",
+        "90c65a4430f1f3e7cfdad58fc56e1d5ab7592c812b4e31a5c2f32b4c18e5d575"
+      ],
+      "source_mesh_xy": [
+        3.902203,
+        3.373904
+      ],
+      "final_mesh_xy": [
+        3.902203,
+        3.373904
+      ]
+    },
+    {
+      "theme": "forest",
+      "skin": "dew_leaf_crown",
+      "real_threshold_width": 1.291594,
+      "original_threshold_width": 1.291594,
+      "four_views_png": [
+        "3a3667477514a19e816fc080bf8acf678e41449bda836e0491e9180ef82ab0c2",
+        "cf25f22624906dfefb6f0b17301051e7c31af2a394f98d6be688cd4136862803",
+        "dc498219cb6bab380c9027c64c3c30f3f7eeec8fe95d7702dc006915d36ad0e8",
+        "14eb8af66693e81ec9f077bcc9073fc11ba316738ce7a4df6757a1884889a92c"
+      ],
+      "source_mesh_xy": [
+        3.519035,
+        3.340164
+      ],
+      "final_mesh_xy": [
+        3.519035,
+        3.340164
+      ]
+    },
+    {
+      "theme": "forest",
+      "skin": "hanging_acorn_pods",
+      "real_threshold_width": 1.278547,
+      "original_threshold_width": 1.278547,
+      "four_views_png": [
+        "c78e934476ef50639b423ca1edcd65af71f1350e9cae5fd77c3c4f00d804f712",
+        "bf4416e3e80ef087c711f6acc73535dec3edc53b8f937e312d6ad4e427b1bcd4",
+        "1f9292769749a02229d46bda5d093e325cda79be60fa634661b72bcd653f370b",
+        "8df42df8cacfc1c80c566a8af266bec40d090d85b7f2dff62558a3716f0d4eb5"
+      ],
+      "source_mesh_xy": [
+        3.768843,
+        3.306426
+      ],
+      "final_mesh_xy": [
+        3.768843,
+        3.306426
+      ]
+    },
+    {
+      "theme": "forest",
+      "skin": "woodcutter_hoist",
+      "real_threshold_width": 1.252454,
+      "original_threshold_width": 1.252454,
+      "four_views_png": [
+        "52b9346c6e64f720f5e2b1fb9d25f8fd604c37d599529369b19f24f66314f4a3",
+        "922b8578655781293747df2561814c1e705ff447fa7fe48a664bb1d1473b5f34",
+        "475c5e98932418f770f3bf78bb2cfbe931b8410ab0c4cc85d3161e5af47b3501",
+        "14493b7ae24d4eed05d4e4ddde34289fd4aa53a19a70ca760c0ed649d6b87362"
+      ],
+      "source_mesh_xy": [
+        3.738975,
+        3.238947
+      ],
+      "final_mesh_xy": [
+        3.738975,
+        3.238947
+      ]
+    },
+    {
+      "theme": "snow",
+      "skin": "alpine_beacon",
+      "real_threshold_width": 1.21,
+      "original_threshold_width": 1.21,
+      "four_views_png": [
+        "24dcd58cf78eaf264333bdf14688b9443e709e826c6af47e33da558172ac378a",
+        "96f31d8e9458241155312033091b4348b6e3b359112aea3e1c3ac1f59d5b3541",
+        "6c8b6997cc6dbb95bd50b2611d84ed5f97ae537348e4d2f299c43e43bc2a131c",
+        "e976f9a2775f97c629f2f25d9dde210cb2defe0b108ce3effacbd70f7be57bfc"
+      ],
+      "source_mesh_xy": [
+        4.160746,
+        3.392403
+      ],
+      "final_mesh_xy": [
+        4.160746,
+        3.392403
+      ]
+    },
+    {
+      "theme": "snow",
+      "skin": "aurora_cold",
+      "real_threshold_width": 1.21,
+      "original_threshold_width": 1.21,
+      "four_views_png": [
+        "9c487da791b00d363f61cc030c624e56f2a219e8c676c3bcb5367f485b118999",
+        "46232fede4cf597db1a74e218dca140320214b04f584c3cd163890b73b31cfd1",
+        "ae2d01cec55af836500f9eace60f381fdc6ebc4792d6ea0a26e6b8d7422076d2",
+        "0ad80b9b0ec1e7b6a7d41f6472ae35039648fa4cde044f8341f5c78b915f5615"
+      ],
+      "source_mesh_xy": [
+        4.160746,
+        3.392403
+      ],
+      "final_mesh_xy": [
+        4.160746,
+        3.392403
+      ]
+    },
+    {
+      "theme": "snow",
+      "skin": "aurora_prism",
+      "real_threshold_width": 1.21,
+      "original_threshold_width": 1.21,
+      "four_views_png": [
+        "6cd8e63bf92953fccf70a6fa1b3d62e150ebc80b8622a14960e6c08f6d31180e",
+        "256b7193b9b7fab9fdbbb1fe37673da444ca72c93bc50ba9fd1838aeac707569",
+        "caeab7c258d5c5192ded19959082ac51c4bd37bb9dad1da86af3cb9cf49caaeb",
+        "b02ac984effa098ec65e18a8824790483bc8901ab450cad0bbac67296b26881e"
+      ],
+      "source_mesh_xy": [
+        4.160746,
+        3.392403
+      ],
+      "final_mesh_xy": [
+        4.160746,
+        3.392403
+      ]
+    },
+    {
+      "theme": "snow",
+      "skin": "berry_warming_depot",
+      "real_threshold_width": 1.21,
+      "original_threshold_width": 1.21,
+      "four_views_png": [
+        "3ba3bdb1323583596db01c188dd3265dfe927442cb0598096083ffeb7b6222ae",
+        "d3bc7a4e330f2a3572418226caea329845ef610479bf165405da85752f31f64e",
+        "acee24810d04c46a081c52097dc59e005b760dc361c9affe3eded740b8d972bb",
+        "efaca0d53ddb7535ad0c551f96a9260addcc59dc25bfcde43ae7bf22470f1c49"
+      ],
+      "source_mesh_xy": [
+        4.160746,
+        3.392403
+      ],
+      "final_mesh_xy": [
+        4.160746,
+        3.392403
+      ]
+    },
+    {
+      "theme": "snow",
+      "skin": "default",
+      "real_threshold_width": 1.21,
+      "original_threshold_width": 1.21,
+      "four_views_png": [
+        "4f2cdd5c52ff8b9ae5172e4a3dd55fe639529c5c14925b34b9158670cc627ccb",
+        "887f16d7d5b6e04f3db83c4ccc1c62e934f197c0689fbe411ef2f70a12a6b7b8",
+        "57faf9ed5fc091ca04b7d7c3d320e5f174e62180ef46e82603a2053d0716fb08",
+        "977e26bba520ec5bcec6229b1fa4995d1c212046962f80966f3e7742acc1280e"
+      ],
+      "source_mesh_xy": [
+        4.160746,
+        3.392403
+      ],
+      "final_mesh_xy": [
+        4.160746,
+        3.392403
+      ]
+    },
+    {
+      "theme": "snow",
+      "skin": "frost_vent_stack",
+      "real_threshold_width": 1.21,
+      "original_threshold_width": 1.21,
+      "four_views_png": [
+        "33fc93bdbc7ce74ea4dfb3c1f948c6ea4137565fdcb1362553361c821c09ee83",
+        "2050ca378a80aca2a8d7a39131a298fdc6853c724eb0e27786b00ab4501811f1",
+        "989a4a9053273b5cdcccffc77b6d54bb79c3fb1330d86b65f324a9cb54ca35ac",
+        "f64ec01e8b876f27476a0ad9ff2a988c01383ba67cb415649effe3f62f5013b2"
+      ],
+      "source_mesh_xy": [
+        4.160746,
+        3.392403
+      ],
+      "final_mesh_xy": [
+        4.160746,
+        3.392403
+      ]
+    },
+    {
+      "theme": "spring",
+      "skin": "blue_rain_nursery",
+      "real_threshold_width": 1.1988,
+      "original_threshold_width": 1.1988,
+      "four_views_png": [
+        "63340ff68edead2a3fa1268b4cc54f15ec318ec0c9b6fc26566b9b80cb08037e",
+        "740c1fccdb932dc24ba60e9b4862be04d9a288774fec28f57fea2c63b5a32783",
+        "60c6ed6269c30f2c13fef43b7f9cdb17de1f06ddfabb9984f6934517ae83be43",
+        "531543dc8903140dd8b030e6c5af3e4542813dd46a192aa42e147666517b2cd9"
+      ],
+      "source_mesh_xy": [
+        3.694245,
+        3.009202
+      ],
+      "final_mesh_xy": [
+        3.694245,
+        3.009202
+      ]
+    },
+    {
+      "theme": "spring",
+      "skin": "default",
+      "real_threshold_width": 1.1988,
+      "original_threshold_width": 1.1988,
+      "four_views_png": [
+        "1501155de247bac964a95fa36bfc163a5b11296d08c54e5d490ebae4daf33901",
+        "60d0cec710cefe2082f52fd115c4aefd970be53bc84bb58338fb4bcabca32521",
+        "27ab9ea422093e1c9edfa1aeb4d9f271db9b55d49385aea6d751d7ec3499d25e",
+        "1d2aeb78ed386e1339650c2533050b1d10b08ca7cd754e2431d167efb5e7ca73"
+      ],
+      "source_mesh_xy": [
+        3.8085,
+        3.004
+      ],
+      "final_mesh_xy": [
+        3.8085,
+        3.004
+      ]
+    },
+    {
+      "theme": "spring",
+      "skin": "honey_seed_exchange",
+      "real_threshold_width": 1.270728,
+      "original_threshold_width": 1.270728,
+      "four_views_png": [
+        "d8a0a1ca702fd01d1e58a8901ba971882b28ba0f433804ce1739427e97677c98",
+        "693093ad88aa4e47871ae3040861b3fab4a8ad265b149af8a5e4e2e55df75fd2",
+        "fe5ee90b50ac5ad5b00ec70184363da8c81d611f6afef6756e8b09041dd782c8",
+        "1636cd6f9dd93df7808ba5b75da01fd56b0523a123e41951e6525a1e74782bd0"
+      ],
+      "source_mesh_xy": [
+        4.18935,
+        3.20332
+      ],
+      "final_mesh_xy": [
+        4.18935,
+        3.20332
+      ]
+    },
+    {
+      "theme": "spring",
+      "skin": "mint_roof_vent",
+      "real_threshold_width": 1.090908,
+      "original_threshold_width": 1.090908,
+      "four_views_png": [
+        "013128b92ad96ebf4dd1201d509694a806914346d78a4d65bab162d85fbcec75",
+        "67dab956ee7de58c19ed3ca3597993959a5dc8a577a6a2aa33165fd6b5ab80ed",
+        "34ac3787799dac33694159c920e0d7a0963b1df7a20e8db7ec74f086aefe567c",
+        "a34f651b470647b1d6e4420153a5c7b2767478fed705ff320df8c4dd00d46177"
+      ],
+      "source_mesh_xy": [
+        3.846585,
+        2.73364
+      ],
+      "final_mesh_xy": [
+        3.846585,
+        2.73364
+      ]
+    },
+    {
+      "theme": "spring",
+      "skin": "pear_glass_bloom",
+      "real_threshold_width": 1.282716,
+      "original_threshold_width": 1.282716,
+      "four_views_png": [
+        "24935c7f25021c11333150138cb841ea7ddb28cc23f3e891353d934fdcdc1ac2",
+        "ec099e334972293e4339e5cd29fb31ca38cf41de53aa0ae2ffeeaec02e08031a",
+        "9272a32fb7feddadcf972987f0f462d44e127dc2112b1ea0ae0f86de6dce74fb",
+        "be86fde99a367ad0eeb5f53f1f6b1bb3cbac5ec0b9151693afd8e12d81cb2fa3"
+      ],
+      "source_mesh_xy": [
+        3.8085,
+        3.21428
+      ],
+      "final_mesh_xy": [
+        3.8085,
+        3.21428
+      ]
+    },
+    {
+      "theme": "summer",
+      "skin": "blue_moon_mill",
+      "real_threshold_width": 1.223424,
+      "original_threshold_width": 1.223424,
+      "four_views_png": [
+        "9804f85894c9e9b68093069ea10e84f5ffd1193390062bef1b1db570c56c9052",
+        "648d7ced67f44c83a4d670c5e80645c21d8726df7488e05fe9a4449b0a95ded0",
+        "20d48068919d2618d2b6f16bc0f0e492ce054219961628c0b75c3198eef93e72",
+        "d13abbb926ef25d26ff631dfccf45b582dd5bca52da6641fa6caf27e43a2c5a3"
+      ],
+      "source_mesh_xy": [
+        3.304391,
+        3.285547
+      ],
+      "final_mesh_xy": [
+        3.304391,
+        3.285547
+      ]
+    },
+    {
+      "theme": "summer",
+      "skin": "brass_lock_granary",
+      "real_threshold_width": 1.223424,
+      "original_threshold_width": 1.223424,
+      "four_views_png": [
+        "caedf48bdce8fb16f90636baf78adc124c48845eb7de189e5b078b6619558967",
+        "710e38ff0ac9c7ea3a11f83b315d415fadbfe1ad0344beec20743bfb7b2210b2",
+        "d9f1bcec8a203eb8cd8e2c1c17191db5b61838b9d261023b92d85fbaba52d08f",
+        "6bee88022773cf4dff473ab4b933639fcc853d52e320cc623d525b282ad578dd"
+      ],
+      "source_mesh_xy": [
+        3.485951,
+        3.285547
+      ],
+      "final_mesh_xy": [
+        3.485951,
+        3.248407
+      ]
+    },
+    {
+      "theme": "summer",
+      "skin": "default",
+      "real_threshold_width": 1.2744,
+      "original_threshold_width": 1.2744,
+      "four_views_png": [
+        "61f93545dd468c6fe9670e66c1eaae3ed817eece58f15a9f0fe3005addb1feec",
+        "4709da59197bb38c15027842b32157bbaf8737c00ab5eecc2e6828a30018b1be",
+        "49f657baa1f8494f8dee88febce1bbb5392d25a97d473f2a2a6be75cdd1e4721",
+        "3297df83141887ff2a3bccbdf8417f989ae3f28f07592dd822361caa7a28e5ac"
+      ],
+      "source_mesh_xy": [
+        3.631199,
+        3.422444
+      ],
+      "final_mesh_xy": [
+        3.631199,
+        3.422444
+      ]
+    },
+    {
+      "theme": "summer",
+      "skin": "double_blue_mill",
+      "real_threshold_width": 1.33812,
+      "original_threshold_width": 1.33812,
+      "four_views_png": [
+        "620beb39c45c979a1537bb7f418dde1621d2488a0884bfb715e49c1d025e8496",
+        "793e3ca31e6c64f73d293c3dfd1ea73243d5c9cc495e1c72852f17eb3bac1e02",
+        "36da9dfe5e1f26e6a70d6762786cd98fae8420e7a3f7c1edb0cf0ecc84cd08af",
+        "812a29d129ba5bf8cbe36c36cdac829966098fb6285af0bfb4c582fea6e083c4"
+      ],
+      "source_mesh_xy": [
+        4.081759,
+        3.593567
+      ],
+      "final_mesh_xy": [
+        4.081759,
+        3.552945
+      ]
+    },
+    {
+      "theme": "summer",
+      "skin": "white_sail_grain_quay",
+      "real_threshold_width": 1.40184,
+      "original_threshold_width": 1.40184,
+      "four_views_png": [
+        "8880a7f9bee0c3eba03bf01b5ab6d8741b2c7180e2263093de2f6db7291ee36b",
+        "4981be40972ad4d6a872838b4c8135b4fd90ac5c1a6502a7e7f3a4d2c79e2a09",
+        "b6c5ad7e470439c660c0cc8e19023b13827129e57cbaf2bead7c728695d3c64c",
+        "dcfadd1c2b8fe25b36f6bd633016e0b9a2edadf9ebd5fe9f12290c3c170f7f54"
+      ],
+      "source_mesh_xy": [
+        3.849071,
+        3.764689
+      ],
+      "final_mesh_xy": [
+        3.849071,
+        3.722133
+      ]
+    }
+  ]
+}

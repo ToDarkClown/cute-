@@ -86,7 +86,7 @@ static func sync(v,lay:Dictionary)->void:
 	v.ground_markers.queue_redraw();v.build_ground_details();v.ambient_seeds.clear()
 	var roads:Array[Vector2]=[];roads.assign(v.road_samples)
 	var occupied:=PackedVector2Array()
-	for cell in lay.boxes.values():occupied.append(foot(Vector2i(int(cell)%15,int(cell)/15)))
+	for cell in preload("res://tests/m45_treasure_footprint.gd").treasure_cells(lay):occupied.append(foot(Vector2i(int(cell)%15,int(cell)/15)))
 	for cell in lay.seals:occupied.append(foot(Vector2i(int(cell)%15,int(cell)/15)))
 	for xy in lay.facility_cells:occupied.append(foot(Vector2i(xy[0],xy[1])))
 	for meta:Dictionary in lay.lane_meta:occupied.append(foot(meta.start_cell))

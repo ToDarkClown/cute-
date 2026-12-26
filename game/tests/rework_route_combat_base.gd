@@ -4,6 +4,18 @@ extends "res://tests/treasure_model.gd".HuntCombat
 const LOCAL_FORMS={"deepseek_rebound":"deepseek_fan","deepseek_pool":"deepseek_pool","claude_fold":"claude_fold","claude_trap":"claude_trap","bell_watch":"bell_calm","bell_duet":"bell_resonance"}
 var held_by:Dictionary={}
 var choosing_attack=false
+const M67Effects=preload("res://tests/m67_evolution_evidence.gd")
+var _m67_book
+func m67_recording()->bool:
+	return M67Effects.asked and M67Effects.elected(m)
+func _m67_log():
+	if _m67_book==null:_m67_book=M67Effects.new()
+	return _m67_book
+func m67_contribution_report()->Dictionary:
+	if not m67_recording():return {}
+	return _m67_log().report(m)
+func m67_direct(g:Dictionary,effect:String,target:int,value:float,stage:int,unit:String,proof:String,details:Dictionary={})->void:
+	if m67_recording():_m67_log().direct(m,g,effect,target,value,stage,unit,proof,details)
 
 func route(g:Dictionary)->String:
 	return "" if g.is_empty() or not m.active() else m.route_for(g.id)
@@ -26,8 +38,9 @@ func available(g:Dictionary)->bool:
 func consume(g:Dictionary)->void:
 	rt(g)["spent"]=true
 
-func cue(g:Dictionary,kind:String,target:Dictionary,point:Vector2,amount:float=0)->void:
+func cue(g:Dictionary,kind:String,target:Dictionary,point:Vector2,amount:float=0,details:Dictionary={})->void:
 	m.route_event(g.id,kind,target.get("id",-1),point,amount)
+	if m67_recording() and not m.route_events.is_empty():_m67_log().annotate(m,m.route_events.back(),details)
 
 func enemy(id:int)->Dictionary:
 	for e in m.state.battle.enemies:
@@ -42,13 +55,17 @@ func extra(g:Dictionary,e:Dictionary,raw:int,chains:Dictionary,leg:String="")->i
 	if raw<=0 or not m.targetable(e):return 0
 	var strike=action(g.id,e.id,raw,g.actor,"route_extra",values(g).damage_type)
 	if leg!="" and t10_paint() and "t10_r2_fx" in m and m.t10_r2_fx:strike.t10_leg=leg
-	return super.apply_attack(strike,chains)
+	var lost:int=super.apply_attack(strike,chains)
+	if m67_recording():_m67_log().native(m,g,"route_extra","enemy_hp",lost)
+	return lost
 
 func heal_once(g:Dictionary,other:Dictionary,raw:int)->int:
 	if other.is_empty() or other.hp<=0 or other.id==g.id or raw<=0:return 0
 	var before:int=other.hp
 	super.settle_heals([{"from":g.id,"to":other.id,"amount":raw,"snail":false}])
-	return other.hp-before
+	var gain:int=other.hp-before
+	if m67_recording():_m67_log().native(m,g,"route_extra","guard_hp",gain)
+	return gain
 
 func guardian_form(g:Dictionary)->String:
 	var selected=route(g)
@@ -62,7 +79,9 @@ func rebuild_values()->void:
 		match route(g):
 			"deepseek_rebound":d.push=mini(80,32+(16 if "tidal_push" in m.state.battle.upgrades else 0)+m.growth_bonus("tidal_pixels"))
 			"deepseek_pool":d.push=0
-			"mushroom_mat":d.damage=maxi(1,d.damage-2)
+			"mushroom_mat":
+				# V5 already applies the route's base penalty before scaling per-instance damage.
+				if not (m.has_method("v5_evolution_active") and m.v5_evolution_active()): d.damage=maxi(1,d.damage-2)
 			"claude_fold":d.seal_shield=mini(10,d.seal_shield+2)
 			"bell_duet":
 				d.interval_multiplier=.7
@@ -80,6 +99,7 @@ func block_enemies()->void:
 			held_by[e.id]=g.id
 
 func guardians(attacks:Array,heals:Array)->void:
+	if m67_recording():_m67_log().observe_living(m)
 	choosing_attack=true
 	super.guardians(attacks,heals)
 	choosing_attack=false

@@ -49,7 +49,7 @@ func run()->void:
 		var nfree:int=m.m3_free_cells()
 		verify(nfree==lay.initial_free,"actual free grass matches inspected box, obstacle and seal ledger "+sample+"/"+band)
 		var geom:Array=lay.paths.duplicate(true)
-		var checks:Dictionary={"scenery":scenery_,"sample":sample,"band":band,"layout":lay.revision,"source":m.m3_level_id(),"initial_grain":m.state.battle.food,"initial_hp":hold,"free":nfree,"paths":geom,"counts":[],"waves":[]}
+		var checks:Dictionary={"scenery":scenery_,"sample":sample,"band":band,"layout":lay.revision,"source":m.m3_level_id(),"initial_grain":m.state.battle.food,"initial_hp":hold,"free":nfree,"paths":geom,"counts":[],"waves":[],"wave_floor_active":bool(m.campaign.wave_floor),"actual_switches":args,"first_queue_sha256":prev}
 		for wave:Dictionary in m.level().waves:
 			checks.counts.append(wave.spawns.size());checks.waves.append(wave.spawns.duplicate(true))
 		verify(m.restart_campaign(),"restart "+band)
@@ -66,7 +66,7 @@ func run()->void:
 
 func save_(done:bool):
 	var f:=FileAccess.open(path_,FileAccess.WRITE)
-	if f:f.store_string(JSON.stringify({"complete":done,"scenery":scenery_,"builds":build_rows,"natural":records,"controlled_bay_receipts":bay_receipts,"steps":observations,"failures":failures,"kind":"actual isolated model, normal economy, no HP edits"}, "\t"));f.close()
+	if f:f.store_string(JSON.stringify({"complete":done,"scenery":scenery_,"builds":build_rows,"natural":records,"controlled_bay_receipts":bay_receipts,"steps":observations,"failures":failures,"kind":"actual isolated model, normal economy, no HP edits","actual_switches":OS.get_cmdline_user_args()}, "\t"));f.close()
 
 func fight(sample:String,policy:String)->Dictionary:
 	var m=model_for(sample,"N");var b:Dictionary=m.state.battle
@@ -97,7 +97,8 @@ func fight(sample:String,policy:String)->Dictionary:
 			for g:Dictionary in b.guardians:
 				if g.hp>0 and m.eligible(g) and m.train(m.quote(g.id)):w.actions.append(["evolve",g.actor,g.id,m.tier(g.id),b.food]);break
 		w.guards=b.guardians.map(func(g):return [g.id,g.actor,g.pad,m.tier(g.id)])
-		w.preview=m.wave_queue().duplicate(true);w.prepared_food=b.food
+		w.preview=m.wave_queue().duplicate(true);w.prepared_food=b.food;w.direct_count=w.preview.size();w.queue_sha256=JSON.stringify(w.preview).sha256_text()
+		if m.campaign.wave_floor:verify(w.direct_count>=15,"actual minimum wave "+sample+"/W"+str(wi+1))
 		if not m.start_wave():verify(false,sample+" cannot start W"+str(wi+1)+" "+str(m.last_error));break
 		var ticks:=0
 		while b.phase=="battle" and ticks<8000:

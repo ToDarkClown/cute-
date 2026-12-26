@@ -1,0 +1,1269 @@
+{
+  "scope": "Round 3 live tools/m45_review.py + real frozen maps (Q01-Q08 24-map full pixel regression + Q01-Q30 90-map batch/wall/audit/300-level planner) in headless Edge; ZERO Godot executed; UI checks != Godot live battle pass",
+  "timestamp": "2026-12-25T04:40:00.039Z",
+  "q01_q08_per_map": [
+    {
+      "id": "Q01-A",
+      "qid": "Q01",
+      "region": "spring",
+      "goal_kind": "warehouse",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 0,
+      "rule_diff_px": 39247,
+      "drawn_paths": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q01-B",
+      "qid": "Q01",
+      "region": "spring",
+      "goal_kind": "warehouse",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 0,
+      "rule_diff_px": 30055,
+      "drawn_paths": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q01-C",
+      "qid": "Q01",
+      "region": "spring",
+      "goal_kind": "warehouse",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 0,
+      "rule_diff_px": 40376,
+      "drawn_paths": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q02-A",
+      "qid": "Q02",
+      "region": "summer",
+      "goal_kind": "outpost",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 2098,
+      "rule_diff_px": 13720,
+      "drawn_paths": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q02-B",
+      "qid": "Q02",
+      "region": "summer",
+      "goal_kind": "outpost",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 2099,
+      "rule_diff_px": 13669,
+      "drawn_paths": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q02-C",
+      "qid": "Q02",
+      "region": "summer",
+      "goal_kind": "outpost",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 2100,
+      "rule_diff_px": 12743,
+      "drawn_paths": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q03-A",
+      "qid": "Q03",
+      "region": "ancient",
+      "goal_kind": "multilane",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 0,
+      "rule_diff_px": 10926,
+      "drawn_paths": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q03-B",
+      "qid": "Q03",
+      "region": "ancient",
+      "goal_kind": "multilane",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 0,
+      "rule_diff_px": 9714,
+      "drawn_paths": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q03-C",
+      "qid": "Q03",
+      "region": "ancient",
+      "goal_kind": "multilane",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 0,
+      "rule_diff_px": 8543,
+      "drawn_paths": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q04-A",
+      "qid": "Q04",
+      "region": "snow",
+      "goal_kind": "counterraid",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": {
+        "fromBackend": true,
+        "released": 8,
+        "combo": "果壳投手×2 + 掘地小鼹鼠×2"
+      },
+      "q07": null,
+      "special_diff_px": 51412,
+      "rule_diff_px": 48993,
+      "drawn_paths": 4,
+      "missing_images": []
+    },
+    {
+      "id": "Q04-B",
+      "qid": "Q04",
+      "region": "snow",
+      "goal_kind": "counterraid",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": {
+        "fromBackend": true,
+        "released": 8,
+        "combo": "果壳投手×2 + 掘地小鼹鼠×2"
+      },
+      "q07": null,
+      "special_diff_px": 51536,
+      "rule_diff_px": 50757,
+      "drawn_paths": 4,
+      "missing_images": []
+    },
+    {
+      "id": "Q04-C",
+      "qid": "Q04",
+      "region": "snow",
+      "goal_kind": "counterraid",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": {
+        "fromBackend": true,
+        "released": 8,
+        "combo": "果壳投手×2 + 掘地小鼹鼠×2"
+      },
+      "q07": null,
+      "special_diff_px": 55524,
+      "rule_diff_px": 48844,
+      "drawn_paths": 4,
+      "missing_images": []
+    },
+    {
+      "id": "Q05-A",
+      "qid": "Q05",
+      "region": "summer",
+      "goal_kind": "sluice",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 40540,
+      "rule_diff_px": 13861,
+      "drawn_paths": 2,
+      "missing_images": []
+    },
+    {
+      "id": "Q05-B",
+      "qid": "Q05",
+      "region": "summer",
+      "goal_kind": "sluice",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 37852,
+      "rule_diff_px": 12503,
+      "drawn_paths": 2,
+      "missing_images": []
+    },
+    {
+      "id": "Q05-C",
+      "qid": "Q05",
+      "region": "summer",
+      "goal_kind": "sluice",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 43395,
+      "rule_diff_px": 12598,
+      "drawn_paths": 2,
+      "missing_images": []
+    },
+    {
+      "id": "Q06-A",
+      "qid": "Q06",
+      "region": "spring",
+      "goal_kind": "dual",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 28775,
+      "rule_diff_px": 12741,
+      "drawn_paths": 2,
+      "missing_images": []
+    },
+    {
+      "id": "Q06-B",
+      "qid": "Q06",
+      "region": "spring",
+      "goal_kind": "dual",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 26552,
+      "rule_diff_px": 12134,
+      "drawn_paths": 2,
+      "missing_images": []
+    },
+    {
+      "id": "Q06-C",
+      "qid": "Q06",
+      "region": "spring",
+      "goal_kind": "dual",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 23792,
+      "rule_diff_px": 12407,
+      "drawn_paths": 2,
+      "missing_images": []
+    },
+    {
+      "id": "Q07-A",
+      "qid": "Q07",
+      "region": "autumn",
+      "goal_kind": "escort",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": {
+        "fromBackend": true,
+        "shifted": 7,
+        "allSafe": true,
+        "allWarn3s": true
+      },
+      "special_diff_px": 70558,
+      "rule_diff_px": 30604,
+      "drawn_paths": 2,
+      "missing_images": []
+    },
+    {
+      "id": "Q07-B",
+      "qid": "Q07",
+      "region": "autumn",
+      "goal_kind": "escort",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": {
+        "fromBackend": true,
+        "shifted": 8,
+        "allSafe": true,
+        "allWarn3s": true
+      },
+      "special_diff_px": 83621,
+      "rule_diff_px": 34073,
+      "drawn_paths": 2,
+      "missing_images": []
+    },
+    {
+      "id": "Q07-C",
+      "qid": "Q07",
+      "region": "autumn",
+      "goal_kind": "escort",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": {
+        "fromBackend": true,
+        "shifted": 8,
+        "allSafe": true,
+        "allWarn3s": true
+      },
+      "special_diff_px": 53374,
+      "rule_diff_px": 30121,
+      "drawn_paths": 2,
+      "missing_images": []
+    },
+    {
+      "id": "Q08-A",
+      "qid": "Q08",
+      "region": "forest",
+      "goal_kind": "boss",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 261201,
+      "rule_diff_px": 10544,
+      "drawn_paths": 2,
+      "missing_images": []
+    },
+    {
+      "id": "Q08-B",
+      "qid": "Q08",
+      "region": "forest",
+      "goal_kind": "boss",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 271278,
+      "rule_diff_px": 11396,
+      "drawn_paths": 2,
+      "missing_images": []
+    },
+    {
+      "id": "Q08-C",
+      "qid": "Q08",
+      "region": "forest",
+      "goal_kind": "boss",
+      "synced": true,
+      "schema": "m45.trial-v4/4.0",
+      "guardians_shrunk_ok": true,
+      "q04": null,
+      "q07": null,
+      "special_diff_px": 259273,
+      "rule_diff_px": 10830,
+      "drawn_paths": 3,
+      "missing_images": []
+    }
+  ],
+  "runtime_rule_checks": [
+    {
+      "check": "Q01-A backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=39247",
+      "pass": true,
+      "extra": {
+        "id": "Q01-A",
+        "qid": "Q01",
+        "region": "spring",
+        "goal_kind": "warehouse",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 0,
+        "rule_diff_px": 39247,
+        "drawn_paths": 0,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q01-B backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=30055",
+      "pass": true,
+      "extra": {
+        "id": "Q01-B",
+        "qid": "Q01",
+        "region": "spring",
+        "goal_kind": "warehouse",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 0,
+        "rule_diff_px": 30055,
+        "drawn_paths": 0,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q01-C backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=40376",
+      "pass": true,
+      "extra": {
+        "id": "Q01-C",
+        "qid": "Q01",
+        "region": "spring",
+        "goal_kind": "warehouse",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 0,
+        "rule_diff_px": 40376,
+        "drawn_paths": 0,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q02-A backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=13720",
+      "pass": true,
+      "extra": {
+        "id": "Q02-A",
+        "qid": "Q02",
+        "region": "summer",
+        "goal_kind": "outpost",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 2098,
+        "rule_diff_px": 13720,
+        "drawn_paths": 0,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q02-B backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=13669",
+      "pass": true,
+      "extra": {
+        "id": "Q02-B",
+        "qid": "Q02",
+        "region": "summer",
+        "goal_kind": "outpost",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 2099,
+        "rule_diff_px": 13669,
+        "drawn_paths": 0,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q02-C backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=12743",
+      "pass": true,
+      "extra": {
+        "id": "Q02-C",
+        "qid": "Q02",
+        "region": "summer",
+        "goal_kind": "outpost",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 2100,
+        "rule_diff_px": 12743,
+        "drawn_paths": 0,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q03-A backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=10926",
+      "pass": true,
+      "extra": {
+        "id": "Q03-A",
+        "qid": "Q03",
+        "region": "ancient",
+        "goal_kind": "multilane",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 0,
+        "rule_diff_px": 10926,
+        "drawn_paths": 0,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q03-B backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=9714",
+      "pass": true,
+      "extra": {
+        "id": "Q03-B",
+        "qid": "Q03",
+        "region": "ancient",
+        "goal_kind": "multilane",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 0,
+        "rule_diff_px": 9714,
+        "drawn_paths": 0,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q03-C backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=8543",
+      "pass": true,
+      "extra": {
+        "id": "Q03-C",
+        "qid": "Q03",
+        "region": "ancient",
+        "goal_kind": "multilane",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 0,
+        "rule_diff_px": 8543,
+        "drawn_paths": 0,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q04-A backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=48993",
+      "pass": true,
+      "extra": {
+        "id": "Q04-A",
+        "qid": "Q04",
+        "region": "snow",
+        "goal_kind": "counterraid",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": {
+          "fromBackend": true,
+          "released": 8,
+          "combo": "果壳投手×2 + 掘地小鼹鼠×2"
+        },
+        "q07": null,
+        "special_diff_px": 51412,
+        "rule_diff_px": 48993,
+        "drawn_paths": 4,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q04-A Q04 portal-bound nests + 8 released cells + shell_thrower/burrow_mole + 4 paths",
+      "pass": true,
+      "extra": {
+        "id": "Q04-A",
+        "qid": "Q04",
+        "region": "snow",
+        "goal_kind": "counterraid",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": {
+          "fromBackend": true,
+          "released": 8,
+          "combo": "果壳投手×2 + 掘地小鼹鼠×2"
+        },
+        "q07": null,
+        "special_diff_px": 51412,
+        "rule_diff_px": 48993,
+        "drawn_paths": 4,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q04-B backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=50757",
+      "pass": true,
+      "extra": {
+        "id": "Q04-B",
+        "qid": "Q04",
+        "region": "snow",
+        "goal_kind": "counterraid",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": {
+          "fromBackend": true,
+          "released": 8,
+          "combo": "果壳投手×2 + 掘地小鼹鼠×2"
+        },
+        "q07": null,
+        "special_diff_px": 51536,
+        "rule_diff_px": 50757,
+        "drawn_paths": 4,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q04-B Q04 portal-bound nests + 8 released cells + shell_thrower/burrow_mole + 4 paths",
+      "pass": true,
+      "extra": {
+        "id": "Q04-B",
+        "qid": "Q04",
+        "region": "snow",
+        "goal_kind": "counterraid",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": {
+          "fromBackend": true,
+          "released": 8,
+          "combo": "果壳投手×2 + 掘地小鼹鼠×2"
+        },
+        "q07": null,
+        "special_diff_px": 51536,
+        "rule_diff_px": 50757,
+        "drawn_paths": 4,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q04-C backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=48844",
+      "pass": true,
+      "extra": {
+        "id": "Q04-C",
+        "qid": "Q04",
+        "region": "snow",
+        "goal_kind": "counterraid",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": {
+          "fromBackend": true,
+          "released": 8,
+          "combo": "果壳投手×2 + 掘地小鼹鼠×2"
+        },
+        "q07": null,
+        "special_diff_px": 55524,
+        "rule_diff_px": 48844,
+        "drawn_paths": 4,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q04-C Q04 portal-bound nests + 8 released cells + shell_thrower/burrow_mole + 4 paths",
+      "pass": true,
+      "extra": {
+        "id": "Q04-C",
+        "qid": "Q04",
+        "region": "snow",
+        "goal_kind": "counterraid",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": {
+          "fromBackend": true,
+          "released": 8,
+          "combo": "果壳投手×2 + 掘地小鼹鼠×2"
+        },
+        "q07": null,
+        "special_diff_px": 55524,
+        "rule_diff_px": 48844,
+        "drawn_paths": 4,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q05-A backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=13861",
+      "pass": true,
+      "extra": {
+        "id": "Q05-A",
+        "qid": "Q05",
+        "region": "summer",
+        "goal_kind": "sluice",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 40540,
+        "rule_diff_px": 13861,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q05-B backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=12503",
+      "pass": true,
+      "extra": {
+        "id": "Q05-B",
+        "qid": "Q05",
+        "region": "summer",
+        "goal_kind": "sluice",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 37852,
+        "rule_diff_px": 12503,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q05-C backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=12598",
+      "pass": true,
+      "extra": {
+        "id": "Q05-C",
+        "qid": "Q05",
+        "region": "summer",
+        "goal_kind": "sluice",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 43395,
+        "rule_diff_px": 12598,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q06-A backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=12741",
+      "pass": true,
+      "extra": {
+        "id": "Q06-A",
+        "qid": "Q06",
+        "region": "spring",
+        "goal_kind": "dual",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 28775,
+        "rule_diff_px": 12741,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q06-B backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=12134",
+      "pass": true,
+      "extra": {
+        "id": "Q06-B",
+        "qid": "Q06",
+        "region": "spring",
+        "goal_kind": "dual",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 26552,
+        "rule_diff_px": 12134,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q06-C backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=12407",
+      "pass": true,
+      "extra": {
+        "id": "Q06-C",
+        "qid": "Q06",
+        "region": "spring",
+        "goal_kind": "dual",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 23792,
+        "rule_diff_px": 12407,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q07-A backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=30604",
+      "pass": true,
+      "extra": {
+        "id": "Q07-A",
+        "qid": "Q07",
+        "region": "autumn",
+        "goal_kind": "escort",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": {
+          "fromBackend": true,
+          "shifted": 7,
+          "allSafe": true,
+          "allWarn3s": true
+        },
+        "special_diff_px": 70558,
+        "rule_diff_px": 30604,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q07-A Q07 safe-distance ambush landing (>=78px cart, >=42px sibling, 3s warn)",
+      "pass": true,
+      "extra": {
+        "id": "Q07-A",
+        "qid": "Q07",
+        "region": "autumn",
+        "goal_kind": "escort",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": {
+          "fromBackend": true,
+          "shifted": 7,
+          "allSafe": true,
+          "allWarn3s": true
+        },
+        "special_diff_px": 70558,
+        "rule_diff_px": 30604,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q07-B backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=34073",
+      "pass": true,
+      "extra": {
+        "id": "Q07-B",
+        "qid": "Q07",
+        "region": "autumn",
+        "goal_kind": "escort",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": {
+          "fromBackend": true,
+          "shifted": 8,
+          "allSafe": true,
+          "allWarn3s": true
+        },
+        "special_diff_px": 83621,
+        "rule_diff_px": 34073,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q07-B Q07 safe-distance ambush landing (>=78px cart, >=42px sibling, 3s warn)",
+      "pass": true,
+      "extra": {
+        "id": "Q07-B",
+        "qid": "Q07",
+        "region": "autumn",
+        "goal_kind": "escort",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": {
+          "fromBackend": true,
+          "shifted": 8,
+          "allSafe": true,
+          "allWarn3s": true
+        },
+        "special_diff_px": 83621,
+        "rule_diff_px": 34073,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q07-C backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=30121",
+      "pass": true,
+      "extra": {
+        "id": "Q07-C",
+        "qid": "Q07",
+        "region": "autumn",
+        "goal_kind": "escort",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": {
+          "fromBackend": true,
+          "shifted": 8,
+          "allSafe": true,
+          "allWarn3s": true
+        },
+        "special_diff_px": 53374,
+        "rule_diff_px": 30121,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q07-C Q07 safe-distance ambush landing (>=78px cart, >=42px sibling, 3s warn)",
+      "pass": true,
+      "extra": {
+        "id": "Q07-C",
+        "qid": "Q07",
+        "region": "autumn",
+        "goal_kind": "escort",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": {
+          "fromBackend": true,
+          "shifted": 8,
+          "allSafe": true,
+          "allWarn3s": true
+        },
+        "special_diff_px": 53374,
+        "rule_diff_px": 30121,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q08-A backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=10544",
+      "pass": true,
+      "extra": {
+        "id": "Q08-A",
+        "qid": "Q08",
+        "region": "forest",
+        "goal_kind": "boss",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 261201,
+        "rule_diff_px": 10544,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q08-B backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=11396",
+      "pass": true,
+      "extra": {
+        "id": "Q08-B",
+        "qid": "Q08",
+        "region": "forest",
+        "goal_kind": "boss",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 271278,
+        "rule_diff_px": 11396,
+        "drawn_paths": 2,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Q08-C backend effective-v3 synced + 8 guards -10% & highland +32px exact + ruleDiffPx=10830",
+      "pass": true,
+      "extra": {
+        "id": "Q08-C",
+        "qid": "Q08",
+        "region": "forest",
+        "goal_kind": "boss",
+        "synced": true,
+        "schema": "m45.trial-v4/4.0",
+        "guardians_shrunk_ok": true,
+        "q04": null,
+        "q07": null,
+        "special_diff_px": 259273,
+        "rule_diff_px": 10830,
+        "drawn_paths": 3,
+        "missing_images": []
+      }
+    },
+    {
+      "check": "Mock / standalone JSON lacking backend effective projection explicitly displays 尚未同步 (never pretends synced)",
+      "pass": true,
+      "extra": {
+        "synced": false,
+        "statusText": "后端实战有效数据尚未同步（无 effective 字段；下方为源码规则对照，非Godot实测）",
+        "missingCount": 4
+      }
+    }
+  ],
+  "audit_wall_checks": [
+    {
+      "check": "Dynamic batch load ingested all available groups (30 groups / 90 real maps in 7269ms)",
+      "pass": true,
+      "extra": {
+        "groups": 30,
+        "totalMaps": 90,
+        "availableQids": 30,
+        "batchLoadMs": 7269
+      }
+    },
+    {
+      "check": "A/B/C side-by-side renders 3 canvases + gameplay-impact diff matrix",
+      "pass": true,
+      "extra": {
+        "canvases": 3,
+        "diffRows": 9
+      }
+    },
+    {
+      "check": "Thumbnail wall renders 150 cards lazily with bounded image decode concurrency (6/6)",
+      "pass": true,
+      "extra": {
+        "cards": 150,
+        "perf": {
+          "maxConcurrentLimit": 6,
+          "peakConcurrentImg": 6,
+          "totalImgRequested": 184,
+          "totalImgLoaded": 184,
+          "totalImgFailed": 0,
+          "wallRenderMs": 19.5,
+          "plannerRenderMs": 0,
+          "renderedThumbs": 24,
+          "deferredThumbs": 0,
+          "paintCount": 84,
+          "lastPaintMs": 1.4,
+          "maxPaintMs": 6.5,
+          "cachedImages": 184,
+          "okImages": 184,
+          "loadingImages": 0,
+          "missingImages": 0,
+          "activeFetches": 0,
+          "queuedFetches": 0
+        }
+      }
+    },
+    {
+      "check": "Nameless blind mode completely hides titles/QIDs/prototype names and provides recognition buttons",
+      "pass": true,
+      "extra": {
+        "hasLeak": false,
+        "hasBlindLbl": true
+      }
+    },
+    {
+      "check": "Dedicated Q03-C vs Q08-C case study shows 94% vertical mirror with 2 live canvases",
+      "pass": true,
+      "extra": {
+        "q38Text": "Q03-C · 远古萝卜之森（多路包围）族 C · 路长 [21/24/11] · 仓格66(east)Q08-C · 萤火幽林（首领围攻）族 C · 路长 [23/22/12] · 仓格68(west)镜像重合度（主风险）94%（上下镜像 · 47/50路格重合）平移 / 旋转 / 拐点平移 94% · 旋转 21%",
+        "q38Canvases": 2,
+        "simRows": 15,
+        "landRows": 13,
+        "tblRows": 90,
+        "kpi": "已载入关卡组 / 候选30 组 · 90 张含特殊机制 / 4格大宝特殊 30 · 大宝 68 (76%)后端实战新规投影同步90/90 已同步真实战斗证据状态0/90 · 全部未验证(待Godot实测)审核进度 / 图片并发峰值已标 0/90 · 解码并发≤6/6",
+        "doesNotOverwrite": true,
+        "restored": 2,
+        "okRestore": true
+      }
+    },
+    {
+      "check": "Global 6-axis route similarity & landscape repetition audits populate cleanly",
+      "pass": true,
+      "extra": {
+        "q38Text": "Q03-C · 远古萝卜之森（多路包围）族 C · 路长 [21/24/11] · 仓格66(east)Q08-C · 萤火幽林（首领围攻）族 C · 路长 [23/22/12] · 仓格68(west)镜像重合度（主风险）94%（上下镜像 · 47/50路格重合）平移 / 旋转 / 拐点平移 94% · 旋转 21%",
+        "q38Canvases": 2,
+        "simRows": 15,
+        "landRows": 13,
+        "tblRows": 90,
+        "kpi": "已载入关卡组 / 候选30 组 · 90 张含特殊机制 / 4格大宝特殊 30 · 大宝 68 (76%)后端实战新规投影同步90/90 已同步真实战斗证据状态0/90 · 全部未验证(待Godot实测)审核进度 / 图片并发峰值已标 0/90 · 解码并发≤6/6",
+        "doesNotOverwrite": true,
+        "restored": 2,
+        "okRestore": true
+      }
+    },
+    {
+      "check": "Review favorite/tier/reasons/verdict independent export & restore roundtrip works without overwriting frozen data",
+      "pass": true,
+      "extra": {
+        "q38Text": "Q03-C · 远古萝卜之森（多路包围）族 C · 路长 [21/24/11] · 仓格66(east)Q08-C · 萤火幽林（首领围攻）族 C · 路长 [23/22/12] · 仓格68(west)镜像重合度（主风险）94%（上下镜像 · 47/50路格重合）平移 / 旋转 / 拐点平移 94% · 旋转 21%",
+        "q38Canvases": 2,
+        "simRows": 15,
+        "landRows": 13,
+        "tblRows": 90,
+        "kpi": "已载入关卡组 / 候选30 组 · 90 张含特殊机制 / 4格大宝特殊 30 · 大宝 68 (76%)后端实战新规投影同步90/90 已同步真实战斗证据状态0/90 · 全部未验证(待Godot实测)审核进度 / 图片并发峰值已标 0/90 · 解码并发≤6/6",
+        "doesNotOverwrite": true,
+        "restored": 2,
+        "okRestore": true
+      }
+    }
+  ],
+  "planner_300_checks": [
+    {
+      "check": "300-level planner builds 6 zones × 50 levels (real=30, lib=33, slot=237) with explicit non-formal provenance",
+      "pass": true,
+      "extra": {
+        "total": 300,
+        "realN": 30,
+        "libN": 33,
+        "slotN": 237,
+        "provTxt": "当前独立规划草案共 300 关：真实冻结候选 30 关 · 设计库模拟草案 33 关 · 规划占位 237 关（不写入正式300关；模拟/占位不冒充Godot实战验收）",
+        "cards10": 10,
+        "pressureChartPx": 16261,
+        "spaceChartPx": 32651,
+        "plannerRenderMs": 13.1
+      }
+    },
+    {
+      "check": "Pressure curve chart (16261px) & space stats chart (32651px) actually render data",
+      "pass": true,
+      "extra": {
+        "total": 300,
+        "realN": 30,
+        "libN": 33,
+        "slotN": 237,
+        "provTxt": "当前独立规划草案共 300 关：真实冻结候选 30 关 · 设计库模拟草案 33 关 · 规划占位 237 关（不写入正式300关；模拟/占位不冒充Godot实战验收）",
+        "cards10": 10,
+        "pressureChartPx": 16261,
+        "spaceChartPx": 32651,
+        "plannerRenderMs": 13.1
+      }
+    },
+    {
+      "check": "20-level window, manual reorder, lock guard, undo, configurable zone counts & JSON/MD export/import all pass",
+      "pass": true,
+      "extra": {
+        "cards20": 20,
+        "movedOk": true,
+        "lockedBlocked": true,
+        "undoOk": true,
+        "custom180": 180,
+        "finalTotal": 300,
+        "formalWritten": false,
+        "mdLen": 2794
+      }
+    },
+    {
+      "check": "300-level planner zoomed multi-level compare dialog opens with live canvases",
+      "pass": true,
+      "extra": null
+    }
+  ],
+  "responsive_and_perf": [
+    {
+      "check": "Viewport 1280x720 zero horizontal overflow (single=-15px, planner=-15px)",
+      "pass": true,
+      "extra": {
+        "w": 1280,
+        "h": 720,
+        "ovSingle": -15,
+        "ovPlanner": -15
+      }
+    },
+    {
+      "check": "Viewport 1600x900 zero horizontal overflow (single=-15px, planner=-15px)",
+      "pass": true,
+      "extra": {
+        "w": 1600,
+        "h": 900,
+        "ovSingle": -15,
+        "ovPlanner": -15
+      }
+    },
+    {
+      "check": "Viewport 1920x1080 zero horizontal overflow (single=-15px, planner=-15px)",
+      "pass": true,
+      "extra": {
+        "w": 1920,
+        "h": 1080,
+        "ovSingle": -15,
+        "ovPlanner": -15
+      }
+    },
+    {
+      "check": "Bounded image concurrency strictly enforced (peak=6/6, maxPaint=6.5ms, planner=11.4ms)",
+      "pass": true,
+      "extra": {
+        "maxConcurrentLimit": 6,
+        "peakConcurrentImg": 6,
+        "totalImgRequested": 193,
+        "totalImgLoaded": 193,
+        "totalImgFailed": 0,
+        "wallRenderMs": 0,
+        "plannerRenderMs": 11.4,
+        "renderedThumbs": 0,
+        "deferredThumbs": 0,
+        "paintCount": 99,
+        "lastPaintMs": 1.1,
+        "maxPaintMs": 6.5,
+        "cachedImages": 193,
+        "okImages": 193,
+        "loadingImages": 0,
+        "missingImages": 0,
+        "activeFetches": 0,
+        "queuedFetches": 0
+      }
+    }
+  ],
+  "perf_telemetry": {
+    "maxConcurrentLimit": 6,
+    "peakConcurrentImg": 6,
+    "totalImgRequested": 193,
+    "totalImgLoaded": 193,
+    "totalImgFailed": 0,
+    "wallRenderMs": 0,
+    "plannerRenderMs": 11.4,
+    "renderedThumbs": 0,
+    "deferredThumbs": 0,
+    "paintCount": 99,
+    "lastPaintMs": 1.1,
+    "maxPaintMs": 6.5,
+    "cachedImages": 193,
+    "okImages": 193,
+    "loadingImages": 0,
+    "missingImages": 0,
+    "activeFetches": 0,
+    "queuedFetches": 0
+  },
+  "failures": [],
+  "console_errors": [],
+  "screenshots": [
+    "01-q04a-runtime-diff-portal-8cells-and-range10.png",
+    "02-q07a-safe-ambush-diff-and-3s-warn.png",
+    "03-abc-compare-gameplay-diff.png",
+    "04-thumbnail-wall-90maps-lazy.png",
+    "05-thumbnail-wall-blind-mode.png",
+    "06-global-audit-q03c-q08c-and-landscape.png",
+    "07-planner-300levels-10win-charts.png",
+    "08-planner-20level-window.png",
+    "09-planner-zoom-compare.png",
+    "10-responsive-1280x720.png"
+  ]
+}

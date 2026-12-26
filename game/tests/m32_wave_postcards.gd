@@ -21,15 +21,21 @@ static func special_frame(m,wi:int,b:Dictionary)->String:
 	if m.m3_sample=="P03" and b.has("outpost") and int(b.outpost.get("swings",0))>0:
 		return "outpost-fell" if int(b.outpost.hp)==0 else "outpost-fighting"
 	return ""
-static func run(t):
+static func run(t,field_special:bool=false):
 	var app=t.app;var m=app.model
 	app.set_process(false);app.paused=false;app.speed=1
 	var notes:=[];var b:Dictionary=m.state.battle
+	var special_states:Dictionary={}
+	var observer=load("res://tests/m3c_field_special_probe.gd") if field_special else null
 	var strategy:="dualposts" if m.m3_sample=="P10" else "spread"
 	for wi in m.level().waves.size():
 		b=m.state.battle
 		if b.phase!="prep":break
-		if Raid.awaiting(b):Raid.choose(m,"north");Raid.arrive(m);b=m.state.battle
+		if Raid.awaiting(b):
+			if field_special:
+				if not await observer.dispatch(t,special_states):break
+			else:Raid.choose(m,"north");Raid.arrive(m)
+			b=m.state.battle
 		Policy.tend(m,wi,"spread",[])
 		var kinds:Array=["mushroom","longneck","bigmouth","longneck","mushroom","healer","longneck","bigmouth","mushroom","longneck","healer","mushroom","longneck","bigmouth","mushroom","longneck"]
 		if strategy=="dualposts":kinds=["mushroom","longneck","longneck","bigmouth","mushroom","mushroom","longneck","longneck","healer","bigmouth","mushroom","longneck"]
@@ -44,6 +50,7 @@ static func run(t):
 			for g:Dictionary in b.guardians:
 				if g.hp>0 and m.eligible(g) and m.train(m.quote(g.id)):break
 		app.main_view.rebuild()
+		if field_special:await observer.prep(t,special_states)
 		var ok:bool=m.start_wave()
 		t.verify(ok,"natural postcard starts W"+str(wi+1))
 		if not ok:break
@@ -55,6 +62,7 @@ static func run(t):
 					if m.left.get(key,0)>0 and m.command_box(b.id,b.wave,key):break
 			var stamp:int=b.tick
 			m.events.clear();m.tick();b=m.state.battle
+			if field_special and b.phase=="battle":await observer.observe(t,wi,b,special_states)
 			if not captured and b.phase=="battle" and ((k>=80 and b.enemies.size()>=2) or (k>=125 and not b.enemies.is_empty())):
 				app.dispatch_battle_events(wi,stamp)
 				await capture(t,"06-W%02d-live"%(wi+1),notes);captured=true
@@ -67,6 +75,7 @@ static func run(t):
 		if b.phase=="goal":Policy.tend(m,wi,"spread",[]);m.complete_goal()
 		if not captured:await capture(t,"06-W%02d-end"%(wi+1),notes)
 	b=m.state.battle
+	if field_special:observer.result(t,special_states)
 	t.verify(b.phase in ["victory","defeat"],"natural postcard run reached a real terminal phase")
 	if b.phase in ["victory","defeat"]:
 		app.show_result();await t.frames(4);await t.shot("07-result")

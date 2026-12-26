@@ -151,8 +151,8 @@ func run()->void:
 	var args:=OS.get_cmdline_user_args()
 	if "--test-user" not in args or DisplayServer.get_name()=="headless":quit(2);return
 	path=args[0].get_base_dir()
-	var im:=Image.load_from_file(ProjectSettings.globalize_path(RESEARCH).simplify_path().path_join("water-4.png"))
-	if im.is_empty():ck(false,"04 art exists");finish();return
+	var im:=Image.load_from_file(flow_fixture_path(4))
+	if im==null or im.is_empty():ck(false,"04 art exists");finish();return
 	flow_tex=ImageTexture.create_from_image(im)
 	app=AppScene.instantiate();root.add_child(app)
 	var time_limit:=Time.get_ticks_msec()+16000

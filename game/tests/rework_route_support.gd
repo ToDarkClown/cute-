@@ -24,6 +24,9 @@ func fog_fields()->void:
 			for e in b.enemies:
 				if m.targetable(e) and e.lane==strip.lane and e.distance>=strip.lo and e.distance<=strip.hi:
 					marker_slow(e,g.id,values(g).slow,b.tick+1)
+					var extended:bool=e.distance<float(strip.get("base_lo",strip.lo))
+					var overtime:bool=b.tick>=int(strip.get("base_end",strip.end))
+					if extended or overtime:m67_direct(g,"paid_corridor_contact",e.id,1,2 if overtime else 1,"target_ticks","marker_applied")
 		elif key=="fog_runner":
 			var state=rt(g)
 			var leaders=valid_enemies(g).filter(runner)
@@ -59,7 +62,10 @@ func skill_event(g:Dictionary,skill:String)->void:
 		back+=80
 		consume(g)
 	rt(g)["strip"]={"lane":e.lane,"lo":e.distance-back,"hi":e.distance+48,"end":m.state.battle.tick+duration}
-	cue(g,"mist",e,pos(e),48+back)
+	if m67_recording():
+		rt(g).strip.base_lo=e.distance-48;rt(g).strip.base_end=m.state.battle.tick+40
+		if back>48:m67_direct(g,"paid_corridor_extension",e.id,back-48,1,"pixels","state_grant")
+	cue(g,"mist",e,pos(e),48+back,{"value":96})
 	if t10_paint():
 		var ends:Array=[]
 		for i in 9:
@@ -90,6 +96,7 @@ func settle_heals(heals:Array)->void:
 		var g=unit_at(event.from)
 		var target=unit_at(event.to)
 		if g.get("actor")!="healer" or target.is_empty() or target.id==g.id:continue
+		if m67_recording():_m67_log().native(m,g,"primary","guard_hp",int(event.amount))
 		if route(target)=="bigmouth_bump" and not rt(target).get("leaf",false):
 			rt(target)["leaf"]=true
 			cue(target,"charge",g,pad(target),1)
@@ -98,13 +105,13 @@ func settle_heals(heals:Array)->void:
 		var second=wounded(g,target,[target.id],false)
 		var gain=heal_once(g,second,maxi(1,roundi(event.amount*.4)))
 		if gain<=0:continue
-		cue(g,"relay",second,pad(second),gain)
+		cue(g,"relay",second,pad(second),gain,{"effect":"second_target_heal","required_tier":0,"unit":"guard_hp","proof":"realized"})
 		if not available(g):continue
 		var third=wounded(g,second,[target.id,second.id],true)
 		gain=heal_once(g,third,maxi(1,roundi(event.amount*(.4 if mastered(g) else .25))))
 		if gain>0:
 			consume(g)
-			cue(g,"relay",third,pad(third),gain)
+			cue(g,"relay",third,pad(third),gain,{"effect":"third_target_heal","required_tier":1,"unit":"guard_hp","proof":"realized"})
 
 func guardians(attacks:Array,heals:Array)->void:
 	super.guardians(attacks,heals)
@@ -274,4 +281,4 @@ func watch_hurt(who:Dictionary)->void:
 		var before:int=g.cooldown
 		g.cooldown=maxi(1,before-(30 if mastered(g) else 20))
 		consume(g)
-		cue(g,"watch",who,pad(g),before-g.cooldown)
+		cue(g,"watch",who,pad(g),before-g.cooldown,{"master_extra":maxi(0,before-g.cooldown-20)} if mastered(g) else {})

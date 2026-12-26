@@ -80,7 +80,7 @@ static func _late_ranged(stage:Dictionary,wi:int,rows:Array,raw_types:Dictionary
 			candidate.merge({"lane":r.lane,"at_tick":r.at_tick,"m32_added":true,"m32_ranged":true},true)
 			rows[j]=candidate;break
 
-static func apply(stage:Dictionary,sample:String,band:String,spec:Dictionary)->Dictionary:
+static func apply(stage:Dictionary,sample:String,band:String,spec:Dictionary,current_rules:bool=false)->Dictionary:
 	var out:={"error":"","audit":[]}
 	if stage.waves.size()!=spec.N.size() or band not in ["L","N","H"]:
 		out.error="底本与配额波数不符："+sample;return out
@@ -105,6 +105,8 @@ static func apply(stage:Dictionary,sample:String,band:String,spec:Dictionary)->D
 		var goal:=int(spec.N[wi])
 		if band=="L":goal=int(LOW[stage.id][wi]) if LOW.has(stage.id) else base
 		elif band=="H":goal+=floori(float(goal-fixed)*.2)
+		if goal<=0:out.error="怪量目标须为正";return out
+		if current_rules:goal=maxi(base,goal)
 		if goal<base:out.error="不允许删减底本出场行："+str([sample,wi+1,goal,base]);return out
 		_thicken(rows,goal,plain)
 		if band!="L":_late_ranged(stage,wi,rows,legal,ranged)
@@ -121,7 +123,7 @@ static func apply(stage:Dictionary,sample:String,band:String,spec:Dictionary)->D
 			if (r.enemy=="shell_thrower" or r.has("throw_damage") or r.has("throw_armor")) and not Balance.valid_throw_spawn(stage,wi+1,r):
 				out.error="投手属性无效："+str([sample,wi+1,r]);return out
 			prev=r.at_tick
-		if int(rows[0].at_tick)!=0 or goal>80 or elite>1 or potential>56:
+		if int(rows[0].at_tick)!=0 or (not current_rules and (goal>80 or potential>56)) or elite>1:
 			out.error="波次超出安全边界："+str([sample,wi+1,goal,elite,potential]);return out
 		w.erase("resolved_threat");w.erase("pressure_focus")
 		out.audit.append({"wave":wi+1,"source":base,"planned":goal,"locked":fixed,"quota":q,"potential":potential,"enemies":count})

@@ -1,0 +1,310 @@
+{
+ "Q09": {
+  "region": "spring",
+  "title": "兔耳巡游",
+  "goal_kind": "warehouse",
+  "reference": "Q01",
+  "source": "G105",
+  "mouth_range": [
+   2,
+   2
+  ],
+  "seed": 453909,
+  "seal_count": 2,
+  "intent": "兔耳轮攻与分流补防"
+ },
+ "Q10": {
+  "region": "spring",
+  "title": "春畦连折",
+  "goal_kind": "warehouse",
+  "reference": "Q01",
+  "source": "G105",
+  "mouth_range": [
+   1,
+   2
+  ],
+  "seed": 454010,
+  "seal_count": 2,
+  "intent": "长折返的重复覆盖与入口前压"
+ },
+ "Q11": {
+  "region": "spring",
+  "title": "环田寻宝",
+  "goal_kind": "warehouse",
+  "reference": "Q01",
+  "source": "G105",
+  "mouth_range": [
+   1,
+   2
+  ],
+  "seed": 454111,
+  "seal_count": 2,
+  "intent": "内外环核心位与破箱扩张"
+ },
+ "Q12": {
+  "region": "summer",
+  "title": "溪蟹横行",
+  "goal_kind": "warehouse",
+  "reference": "Q01",
+  "source": "G105",
+  "mouth_range": [
+   1,
+   2
+  ],
+  "seed": 454212,
+  "seal_count": 2,
+  "intent": "蟹钳侧攻与中心清群"
+ },
+ "Q13": {
+  "region": "summer",
+  "title": "双河交闸",
+  "goal_kind": "sluice",
+  "reference": "Q05",
+  "source": "G124",
+  "mouth_range": [
+   2,
+   2
+  ],
+  "seed": 454313,
+  "seal_count": 2,
+  "intent": "两物理口四线自动切岸"
+ },
+ "Q14": {
+  "region": "summer",
+  "title": "长蛇溪回",
+  "goal_kind": "multilane",
+  "reference": "Q03",
+  "source": "G134",
+  "mouth_range": [
+   2,
+   3
+  ],
+  "seed": 454414,
+  "seal_count": 2,
+  "intent": "长蛇与两种远程支援"
+ },
+ "Q15": {
+  "region": "autumn",
+  "title": "丰收大萝卜",
+  "goal_kind": "warehouse",
+  "reference": "Q01",
+  "source": "G105",
+  "mouth_range": [
+   1,
+   2
+  ],
+  "seed": 454515,
+  "seal_count": 2,
+  "intent": "清宝扩军与根区守仓"
+ },
+ "Q16": {
+  "region": "autumn",
+  "title": "金田回字",
+  "goal_kind": "warehouse",
+  "reference": "Q01",
+  "source": "G105",
+  "mouth_range": [
+   1,
+   2
+  ],
+  "seed": 454616,
+  "seal_count": 2,
+  "intent": "回字内圈的黄金位与粮食取舍"
+ },
+ "Q17": {
+  "region": "autumn",
+  "title": "斜野长短岗",
+  "goal_kind": "multilane",
+  "reference": "Q03",
+  "source": "G134",
+  "mouth_range": [
+   2,
+   3
+  ],
+  "seed": 454717,
+  "seal_count": 2,
+  "intent": "不等长进攻与多方向补防"
+ },
+ "Q18": {
+  "region": "autumn",
+  "title": "折返运粮线",
+  "goal_kind": "escort",
+  "reference": "Q07",
+  "source": "G201",
+  "mouth_range": [
+   2,
+   2
+  ],
+  "seed": 454818,
+  "seal_count": 2,
+  "intent": "七站停靠与实际车前伏击"
+ },
+ "Q19": {
+  "region": "forest",
+  "title": "幽灵夜游",
+  "goal_kind": "warehouse",
+  "reference": "Q01",
+  "source": "G105",
+  "mouth_range": [
+   1,
+   2
+  ],
+  "seed": 454919,
+  "seal_count": 2,
+  "intent": "幽灵轮廓、灯下集中清怪"
+ },
+ "Q20": {
+  "region": "forest",
+  "title": "蝶翼双筐",
+  "goal_kind": "dual",
+  "reference": "Q06",
+  "source": "G278",
+  "mouth_range": [
+   2,
+   2
+  ],
+  "seed": 455020,
+  "seal_count": 2,
+  "intent": "分翼独立承伤、两端各守"
+ },
+ "Q21": {
+  "region": "forest",
+  "title": "四面围灯",
+  "goal_kind": "multilane",
+  "reference": "Q03",
+  "source": "G134",
+  "mouth_range": [
+   3,
+   4
+  ],
+  "seed": 455121,
+  "seal_count": 2,
+  "intent": "多向前压和中心反包围"
+ },
+ "Q22": {
+  "region": "forest",
+  "title": "幽径反攻",
+  "goal_kind": "counterraid",
+  "reference": "Q04",
+  "source": "G051",
+  "mouth_range": [
+   2,
+   2
+  ],
+  "seed": 455222,
+  "seal_count": 2,
+  "intent": "远程果壳和掘地鼹鼠的入口取舍"
+ },
+ "Q23": {
+  "region": "snow",
+  "title": "圣诞松巡",
+  "goal_kind": "warehouse",
+  "reference": "Q01",
+  "source": "G105",
+  "mouth_range": [
+   1,
+   2
+  ],
+  "seed": 455323,
+  "seal_count": 2,
+  "intent": "树形道路、松林与怪潮"
+ },
+ "Q24": {
+  "region": "snow",
+  "title": "雪谷螺旋",
+  "goal_kind": "warehouse",
+  "reference": "Q01",
+  "source": "G105",
+  "mouth_range": [
+   1,
+   2
+  ],
+  "seed": 455424,
+  "seal_count": 2,
+  "intent": "多层螺旋与集火机会"
+ },
+ "Q25": {
+  "region": "snow",
+  "title": "雪岭双钳哨",
+  "goal_kind": "outpost",
+  "reference": "Q02",
+  "source": "G010",
+  "mouth_range": [
+   2,
+   2
+  ],
+  "seed": 455525,
+  "seal_count": 1,
+  "intent": "雪岭双入口与中段前哨"
+ },
+ "Q26": {
+  "region": "snow",
+  "title": "追雪长短径",
+  "goal_kind": "multilane",
+  "reference": "Q03",
+  "source": "G134",
+  "mouth_range": [
+   2,
+   3
+  ],
+  "seed": 455626,
+  "seal_count": 2,
+  "intent": "两种远程与遁地混编，切换支援"
+ },
+ "Q27": {
+  "region": "ancient",
+  "title": "黄金钥匙",
+  "goal_kind": "warehouse",
+  "reference": "Q01",
+  "source": "G105",
+  "mouth_range": [
+   1,
+   2
+  ],
+  "seed": 455727,
+  "seal_count": 2,
+  "intent": "钥匙齿槽和寻宝空间"
+ },
+ "Q28": {
+  "region": "ancient",
+  "title": "古堡攻防",
+  "goal_kind": "multilane",
+  "reference": "Q03",
+  "source": "G134",
+  "mouth_range": [
+   2,
+   3
+  ],
+  "seed": 455828,
+  "seal_count": 2,
+  "intent": "城围多路与守仓"
+ },
+ "Q29": {
+  "region": "ancient",
+  "title": "远征军团",
+  "goal_kind": "multilane",
+  "reference": "Q03",
+  "source": "G134",
+  "mouth_range": [
+   2,
+   3
+  ],
+  "seed": 455929,
+  "seal_count": 2,
+  "intent": "超长折返与末波混编军团"
+ },
+ "Q30": {
+  "region": "ancient",
+  "title": "古森终局",
+  "goal_kind": "boss",
+  "reference": "Q08",
+  "source": "G200",
+  "mouth_range": [
+   2,
+   3
+  ],
+  "seed": 456030,
+  "seal_count": 2,
+  "intent": "多向守中心、W6首领及W7清尾"
+ }
+}

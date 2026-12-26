@@ -39,7 +39,7 @@ func _compile(id:String)->Dictionary:
 		raw=Overlay.build(raw,wave_trial,pressure)
 		R2.apply(raw,r2_density,r2_escort_map)
 	r2_counts=raw.waves.map(func(w):return w.spawns.size())
-	layout=Maps.build(raw,sample,true,scenery)
+	layout=Maps.build(raw,sample,true,scenery,wave_floor)
 	if not layout.get("validation_errors",[]).is_empty() or not layout.has("level"):
 		load_error="布局无效："+sample+" "+str(layout.get("validation_errors",[]))
 		return {}
@@ -51,7 +51,10 @@ func _compile(id:String)->Dictionary:
 	stage.m3_lane_labels=layout.lane_meta.map(func(lane):return str(lane.label))
 	if sample=="P03":
 		stage.frontline_outpost.lane=0
-		stage.frontline_outpost.position_ratio=5.0/38.0
+		# Keep the shipped early-scout spec/decoder, and the B1 historical elbow.
+		# Current B2 sets the real scout distance before the first battle checkpoint.
+		stage.frontline_outpost.position_ratio=(6.5 if scenery=="B2" else 5.0)/38.0
+		if scenery=="B2" and wave_floor:layout.trial_outpost_progress=19.5/38.0
 	if sample=="P06":
 		stage.recipe.sluice_fork=[5,4]
 		stage.recipe.wetland_cells=[[6,6],[7,6]]
@@ -60,10 +63,19 @@ func _compile(id:String)->Dictionary:
 	if sample=="P10":
 		for wave:Dictionary in stage.waves:
 			if str(wave.name).contains("换位"):wave.name=str(wave.name).replace("换位","布防")
-	var status:=Cadres.apply(stage,sample,band,row_spec)
+	var status:=Cadres.apply(stage,sample,band,row_spec,wave_floor)
 	load_error=str(status.error)
 	population_audit=status.audit
 	if not load_error.is_empty():return {}
+	if wave_floor and scenery=="B2":
+		var receipt:=CurrentFloor.apply(stage,layout.paths)
+		load_error=receipt.error;floor_audit=receipt.waves
+		if not load_error.is_empty():return {}
+		for i in floor_audit.size():
+			var a:Dictionary=population_audit[i]
+			a["floor"]=floor_audit[i];a.planned=floor_audit[i].planned;a.potential+=floor_audit[i].added
+			for r:Dictionary in stage.waves[i].spawns:
+				if r.get("m3_floor_added",false):a.quota[int(r.lane)]+=1;a.enemies[r.enemy]=int(a.enemies.get(r.enemy,0))+1
 	if sample=="P04":load_error=CounterRaid.check_level(stage)
 	if sample=="P03" and (not Scout.authored_valid(stage) or int(stage.frontline_outpost.hp)!=42):load_error="P03 前哨配置无效"
 	if sample=="P06" and not Gate.valid_level(stage,layout.paths):load_error="P06 原版水闸白名单/支路/湿地/波表验证未通过"

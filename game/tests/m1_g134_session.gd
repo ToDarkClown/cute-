@@ -42,14 +42,43 @@ func m1_cell_at(p:Vector2)->int:
 func m1_pad_at(p:Vector2)->int:
 	return int(m1_layout().get("cell_to_pad",{}).get(m1_cell_at(p),-1))
 
+var _box_layout:Dictionary={}
+var _box_foot_by_key:Dictionary={}
+var _box_key_by_foot:Dictionary={}
+var _box_sites:Dictionary={}
+
+func _prepare_box_feet()->void:
+	var lay:Dictionary=m1_layout()
+	if is_same(_box_layout,lay):return
+	_box_layout=lay
+	_box_foot_by_key.clear();_box_key_by_foot.clear();_box_sites.clear()
+	for key:String in lay.get("boxes",{}):
+		var feet:Array=lay.get("box_footprints",{}).get(key,[lay.boxes[key]])
+		_box_foot_by_key[key]=feet
+		var sites:=PackedVector2Array()
+		for k:int in feet:
+			_box_key_by_foot[k]=key;sites.append(M1Layout.center(k))
+		_box_sites[key]=sites
+
+func m1_box_feet(key:String)->Array:
+	return _box_foot_by_key.get(key,[])
+
+func m1_box_at(cell:int)->String:
+	var key:String=_box_key_by_foot.get(cell,"")
+	return key if int(left.get(key,0))>0 else ""
+
+func m1_box_center(key:String)->Vector2:
+	_prepare_box_feet()
+	var f:Array=m1_box_feet(key)
+	return (M1Layout.center(int(f[0]))+M1Layout.center(int(f[-1])))*.5
+
 func m1_cell_state(cell:int)->String:
 	if cell<0 or cell>=120 or not m1_active():return "outside"
 	var lay:Dictionary=campaign.layout
 	if lay.permanent.has(cell):return lay.permanent[cell]
 	var pad:int=lay.cell_to_pad[cell]
 	if GrainPads.blocked(state.battle,pad):return "sealed"
-	for key in lay.boxes:
-		if lay.boxes[key]==cell and left.get(key,0)>0:return "treasure"
+	if not m1_box_at(cell).is_empty():return "treasure"
 	for g in state.battle.guardians:
 		if g.pad==pad:return "occupied"
 	return "free"
@@ -70,12 +99,28 @@ func reset_run():
 	if not m1_active():return
 	points={}
 	for key in campaign.layout.boxes:
-		points[key]=M1Layout.center(campaign.layout.boxes[key])
+		points[key]=m1_box_center(key)
 	# A claimed cache is still a physical object in a fresh replay. Only settlement
 	# reads the ledger; do not make previously claimed terrain free on entry.
 	left=LIFE.duplicate()
+	for key:String in left:left[key]=treasure_life(key)
 	checkpoint=left.duplicate()
 	_m1_hints.invalidate()
+
+func treasure_life(key:String)->int:
+	var base:=super.treasure_life(key)
+	return maxi(50,2*base) if m1_active() and m1_box_feet(key).size()==4 else base
+
+func treasure_coin(key:String)->int:
+	if not m1_active() or not m1_layout().get("trial_cache_rewards",false):return super.treasure_coin(key)
+	return preload("res://tests/m45_treasure_reward.gd").for_uid(str(m1_layout().get("reward_namespace",""))+"/"+str(mission)+"/"+key)
+
+func treasure_distance(key:String,from:Vector2)->float:
+	if _box_sites.has(key) and _box_sites[key].size()==4:
+		var best:=INF
+		for pt:Vector2 in _box_sites[key]:best=minf(best,from.distance_to(pt))
+		return best
+	return super.treasure_distance(key,from)
 
 func chip(key,g,kind,origin):
 	if m1_active() and (not left.has(key) or left[key]<=0):return

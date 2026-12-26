@@ -2174,6 +2174,7 @@ func refresh_farm(battle: Dictionary) -> void:
 		var failed: bool = goal.get("result", "") == "failed_harvest"
 		farm_order_title.text = "订单未交齐" if failed else "末波已清 · 请补交" if urgent else "本关订单" if order_pending else "订单已完成 ✓"
 		farm_order_title.add_theme_color_override("font_color", Kit.DANGER if failed or urgent else Kit.CLAY_DARK if order_pending else Kit.LEAF_DARK)
+		if has_method("m3c_sync_order"):call("m3c_sync_order")
 		for crop_id in farm_order_counts:
 			var count: Label = farm_order_counts[crop_id]
 			var remaining: int = model.order_remaining(crop_id)
@@ -4019,6 +4020,13 @@ func refresh_sluice_river() -> void:
 		var clock := 0.0 if model.state.settings.reduced_motion else ambient_clock
 		sluice_river.present(model.Sluice.destination(b),clock)
 
+func paint_ground_flow_arrow(c:CanvasItem,p:Vector2,dir:Vector2,scale_:float,opacity:float,progress:float)->void:
+	GroundArt.route_entry(c,p,dir,scale_,opacity,progress)
+
+# Isolated renderers may cache immutable geometry without altering the draw commands.
+func paint_automatic_sluice_cues(model,_battle:Dictionary,phase:float)->void:
+	model.Sluice.paint_auto_cues(road_arrow_layer,model,app.ui_theme.default_font,phase)
+
 func draw_ground_arrows() -> void:
 	var m=app.model
 	var battle: Dictionary = m.state.battle
@@ -4032,7 +4040,7 @@ func draw_ground_arrows() -> void:
 		var warning: bool=m.Sluice.upcoming(battle)
 		var visual_t: float=m.Sluice.dam_motion_age(battle, m.state.settings.reduced_motion)
 		m.Sluice.paint_auto_dam(road_arrow_layer,battle,warning,visual_t)
-		m.Sluice.paint_auto_cues(road_arrow_layer,m,app.ui_theme.default_font,0.0 if m.state.settings.reduced_motion else entry_light_time/ENTRY_CUE_PERIOD)
+		paint_automatic_sluice_cues(m,battle,0.0 if m.state.settings.reduced_motion else entry_light_time/ENTRY_CUE_PERIOD)
 		return
 	if battle.has("sluice_lane"):m.Sluice.paint_gate(road_arrow_layer, battle, 0.0 if m.state.settings.reduced_motion else ambient_clock)
 	var progress := 0.0 if m.state.settings.reduced_motion else entry_light_time/ENTRY_CUE_PERIOD
@@ -4040,12 +4048,12 @@ func draw_ground_arrows() -> void:
 	for lane in entry_lanes:
 		var entry: Vector2=m.enemy_position({"lane":lane,"distance":0})
 		var ahead: Vector2=m.enemy_position({"lane":lane,"distance":16})
-		GroundArt.route_entry(road_arrow_layer,entry,entry.direction_to(ahead),.5,1.0,progress)
+		paint_ground_flow_arrow(road_arrow_layer,entry,entry.direction_to(ahead),.5,1.0,progress)
 		if lane>=route_directions.size():continue
 		for mark in route_directions[lane]:
 			var point := Vector2(mark.x,mark.y)
 			if drawn_points.any(func(drawn: Vector2):return point.distance_squared_to(drawn)<38.0*38.0):continue
-			GroundArt.route_entry(road_arrow_layer,point,Vector2.from_angle(mark.z),.5,.65,progress)
+			paint_ground_flow_arrow(road_arrow_layer,point,Vector2.from_angle(mark.z),.5,.65,progress)
 			drawn_points.append(point)
 	for row in live_escort_ambush_marks():
 		MechanismUI.draw_warning_ground(road_arrow_layer,row.point,22.0,row.direction)
@@ -4075,8 +4083,9 @@ func draw_boss_arrival(b: Dictionary,font: Font) -> void:
 	var rect:=Rect2(point,Vector2(130,26))
 	mechanism_cues.draw_style_box(boss_arrival_plate,rect)
 	var crown:=point+Vector2(13,13)
-	mechanism_cues.draw_colored_polygon(PackedVector2Array([crown+Vector2(-6,-4),crown+Vector2(-2,-1),crown+Vector2(0,-6),crown+Vector2(3,-1),crown+Vector2(6,-4),crown+Vector2(4,4),crown+Vector2(-4,4)]),Color("f4ca80"))
-	mechanism_cues.draw_line(crown+Vector2(-4,6),crown+Vector2(4,6),Color("ffdb9e"),1.2,true)
+	if not (has_method("m3c_glyph") and call("m3c_glyph",mechanism_cues,"boss_imminent_badge",crown,Vector2(21,21))):
+		mechanism_cues.draw_colored_polygon(PackedVector2Array([crown+Vector2(-6,-4),crown+Vector2(-2,-1),crown+Vector2(0,-6),crown+Vector2(3,-1),crown+Vector2(6,-4),crown+Vector2(4,4),crown+Vector2(-4,4)]),Color("f4ca80"))
+		mechanism_cues.draw_line(crown+Vector2(-4,6),crown+Vector2(4,6),Color("ffdb9e"),1.2,true)
 	var baseline:=roundf(rect.get_center().y+(font.get_ascent(14)-font.get_descent(14))*.5)
 	mechanism_cues.draw_string(font,Vector2(point.x+25,baseline),"首领将至",HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("fff3de"))
 	var clock_rect:=Rect2(point+Vector2(88,3),Vector2(38,20))
@@ -5634,6 +5643,8 @@ func draw_escort_road_marks() -> void:
 	var theme_id := str(route_surface.theme.get("visual_id", ""))
 	for row in escort_road_marks():
 		MechanismUI.draw_road_mark(escort_road_mark_layer,row.point,app.ui_theme.default_font,row.tag,row.tone,theme_id,app.model.state.settings.large_text)
+		if row.tone in ["current","ambush"] and has_method("m3c_glyph"):
+			call("m3c_glyph",escort_road_mark_layer,"escort_next_stop_beacon" if row.tone=="current" else "escort_ambush_warn",row.point+Vector2(-21,-7),Vector2(21,20))
 
 
 func live_escort_ambush_marks() -> Array[Dictionary]:

@@ -25,12 +25,12 @@ func run()->void:
 		if "--p-real-only" in args:
 			var actual:Dictionary=q.real_front(self)
 			var fx:=FileAccess.open(outfile,FileAccess.WRITE)
-			if fx:fx.store_string(JSON.stringify({"actual_front":actual,"failures":failures}));fx.close()
+			if fx:fx.store_string(JSON.stringify({"actual_front":actual,"failures":failures,"actual_switches":args}));fx.close()
 			print("M32 real tight-window fixtures ",actual.cases.size()," issues ",actual.errors)
 			quit(0 if actual.errors.is_empty() else 1);return
 		var matrix:Dictionary=q.run(self)
 		var fo:=FileAccess.open(outfile,FileAccess.WRITE)
-		if fo:fo.store_string(JSON.stringify({"p_matrix":matrix,"failures":failures}));fo.close()
+		if fo:fo.store_string(JSON.stringify({"p_matrix":matrix,"failures":failures,"actual_switches":args}));fo.close()
 		print("M32 schedule matrix ",matrix.rows.size()," wave queues; ",matrix.hard_errors,"; rejected ",matrix.config_rejected)
 		quit(0 if matrix.hard_errors.is_empty() and matrix.config_rejected.is_empty() else 1);return
 	var receipts:Array=[];var exceptions:Array=[]
@@ -78,6 +78,6 @@ func run()->void:
 		if arm and not w.severe_pairs.is_empty():exceptions.append(["S3","H-W5-injected",5,w.severe_pairs.size()])
 		observed=null;await process_frame
 	var f:=FileAccess.open(outfile,FileAccess.WRITE)
-	if f:f.store_string(JSON.stringify({"failures":failures,"seed":13402,"serious_overlap_exceptions":exceptions,"simulation":"real 20 Hz model with natural formation; no rendered frames in this file","arms":receipts}));f.close()
+	if f:f.store_string(JSON.stringify({"failures":failures,"seed":13402,"serious_overlap_exceptions":exceptions,"simulation":"real 20 Hz model with natural formation; no rendered frames in this file","arms":receipts,"actual_switches":args}));f.close()
 	quit(0 if failures.is_empty() else 1)
 

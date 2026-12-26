@@ -1,0 +1,65 @@
+{
+  "schema": "m45.effective-policy/3.1",
+  "grid": [
+    15,
+    8
+  ],
+  "tile": 56,
+  "origin": [
+    60,
+    88
+  ],
+  "radius_scale": [
+    9,
+    10
+  ],
+  "actors": [
+    "bigmouth",
+    "healer",
+    "fog",
+    "bell",
+    "deepseek",
+    "claude",
+    "longneck",
+    "mushroom"
+  ],
+  "raid_legacy_south": "burrow_mole",
+  "raid_threats": [
+    "shell_thrower",
+    "burrow_mole",
+    "chestnut_slinger"
+  ],
+  "escort": {
+    "warning_ticks": 60,
+    "progress_window": [
+      0.1,
+      0.92
+    ],
+    "min_cart_world_px": 78,
+    "min_adjacent_spawn_world_px": 42,
+    "first_lane_offsets": [
+      120,
+      144,
+      -160,
+      -112,
+      -144,
+      100,
+      -100
+    ],
+    "next_lane_offsets": [
+      -112,
+      144,
+      -160,
+      120,
+      -100,
+      100,
+      168,
+      -172
+    ]
+  },
+  "preparation_hint": {
+    "first_preparation": "expanded",
+    "in_combat": "hover_icon",
+    "required_counterraid": "expanded"
+  }
+}

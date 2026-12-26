@@ -1,0 +1,3112 @@
+{
+  "scope": "M3 B2 isolated playable trial; catalog originals are read-only. Not a release license or visual acceptance.",
+  "source_catalog": "game/data/s7_4_landmark_homes.json",
+  "types": 31,
+  "targets": 124,
+  "default_types": 6,
+  "shop_types": 25,
+  "actual_pngs": 124,
+  "skins": [
+    {
+      "skin_id": "s74_landmark_home_spring_default",
+      "role": "default",
+      "region": "region-01",
+      "display_name": "花冠种子仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/default.png",
+      "reference_sha256": "260953e2db75a7db0a3f994287d7854ae73a6d1101dd2d25adcbe7ede1d7559f",
+      "candidate": "res://tests/m32_home_art/spring/default/west.png",
+      "size": [
+        404,
+        269
+      ],
+      "sha256": "a7f3e5d707b573c378559514514bf53416c2509662cd2262396ee79c8d5c8697",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        48.4,
+        243.98
+      ],
+      "sill_b": [
+        5.44,
+        66.71
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_default",
+      "role": "default",
+      "region": "region-01",
+      "display_name": "花冠种子仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/default.png",
+      "reference_sha256": "260953e2db75a7db0a3f994287d7854ae73a6d1101dd2d25adcbe7ede1d7559f",
+      "candidate": "res://tests/m32_home_art/spring/default/east.png",
+      "size": [
+        405,
+        287
+      ],
+      "sha256": "3f8e1104a0ed074f73ee3c14f7e7f8e0d36408b30b02743a263026971a2e0412",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        353.05,
+        65.97
+      ],
+      "sill_b": [
+        401.96,
+        267.79
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_default",
+      "role": "default",
+      "region": "region-01",
+      "display_name": "花冠种子仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/default.png",
+      "reference_sha256": "260953e2db75a7db0a3f994287d7854ae73a6d1101dd2d25adcbe7ede1d7559f",
+      "candidate": "res://tests/m32_home_art/spring/default/north.png",
+      "size": [
+        309,
+        397
+      ],
+      "sha256": "71cbb9ba7bbe28877a9816ed4df485d5fb4de51154b267cc20a8a74f0cd1db37",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        29.75,
+        16.69
+      ],
+      "sill_b": [
+        254.1,
+        62.77
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_default",
+      "role": "default",
+      "region": "region-01",
+      "display_name": "花冠种子仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/default.png",
+      "reference_sha256": "260953e2db75a7db0a3f994287d7854ae73a6d1101dd2d25adcbe7ede1d7559f",
+      "candidate": "res://tests/m32_home_art/spring/default/south.png",
+      "size": [
+        251,
+        404
+      ],
+      "sha256": "97f58de4443103d1d11c1863e049b0f16b796b8c21c7ed1a96849e0cfabc3de2",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        204.21,
+        397.7
+      ],
+      "sill_b": [
+        16.76,
+        359.19
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_pear_glass_bloom",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "梨雪花房",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/pear_glass_bloom.png",
+      "reference_sha256": "834ae474fb032de2130de64ab29a7a8c38ca62e0fd43b17c315552acbe865371",
+      "candidate": "res://tests/m32_home_art/spring/pear_glass_bloom/west.png",
+      "size": [
+        404,
+        281
+      ],
+      "sha256": "db53e8ea304a4645ce4e26dbe5f330be4397933bf5f50a7865c0ff51c3f5c37f",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        51.06,
+        254.84
+      ],
+      "sill_b": [
+        5.43,
+        66.57
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_pear_glass_bloom",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "梨雪花房",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/pear_glass_bloom.png",
+      "reference_sha256": "834ae474fb032de2130de64ab29a7a8c38ca62e0fd43b17c315552acbe865371",
+      "candidate": "res://tests/m32_home_art/spring/pear_glass_bloom/east.png",
+      "size": [
+        404,
+        300
+      ],
+      "sha256": "c7bc96f36dbc244687c4f3804865a4fa6753d88701ce6530a6cff355eb8f8a58",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        349.57,
+        66.97
+      ],
+      "sill_b": [
+        401.36,
+        280.65
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_pear_glass_bloom",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "梨雪花房",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/pear_glass_bloom.png",
+      "reference_sha256": "834ae474fb032de2130de64ab29a7a8c38ca62e0fd43b17c315552acbe865371",
+      "candidate": "res://tests/m32_home_art/spring/pear_glass_bloom/north.png",
+      "size": [
+        325,
+        397
+      ],
+      "sha256": "b22ba61e625e7ce36dded1a7ba7224c04b95997b449c5b41ec7685004e621223",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        31.08,
+        17.24
+      ],
+      "sill_b": [
+        268.63,
+        66.04
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_pear_glass_bloom",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "梨雪花房",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/pear_glass_bloom.png",
+      "reference_sha256": "834ae474fb032de2130de64ab29a7a8c38ca62e0fd43b17c315552acbe865371",
+      "candidate": "res://tests/m32_home_art/spring/pear_glass_bloom/south.png",
+      "size": [
+        265,
+        404
+      ],
+      "sha256": "800a6e22963aad740835ba2c5c5fb737a70fb802f8e28b5a09db6d55de909a5c",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        216.85,
+        397.71
+      ],
+      "sill_b": [
+        18.02,
+        356.87
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_mint_roof_vent",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "薄荷风窗塔",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/mint_roof_vent.png",
+      "reference_sha256": "aec100eaad7b437953be38ecb44fc2bcce61e33d663edfdfa60efe0030821f13",
+      "candidate": "res://tests/m32_home_art/spring/mint_roof_vent/west.png",
+      "size": [
+        405,
+        288
+      ],
+      "sha256": "3425953dfb79210a0faa11f4745f82f9b49ca68758ae75294e4880987b3a12af",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        44.31,
+        264.22
+      ],
+      "sill_b": [
+        5.55,
+        104.28
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_mint_roof_vent",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "薄荷风窗塔",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/mint_roof_vent.png",
+      "reference_sha256": "aec100eaad7b437953be38ecb44fc2bcce61e33d663edfdfa60efe0030821f13",
+      "candidate": "res://tests/m32_home_art/spring/mint_roof_vent/east.png",
+      "size": [
+        403,
+        287
+      ],
+      "sha256": "185432529bf7b64afcefc1cd7c96c9d26628b61a939a06fa3a06c012b07dcaf0",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        356.13,
+        85.8
+      ],
+      "sill_b": [
+        400.61,
+        269.31
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_mint_roof_vent",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "薄荷风窗塔",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/mint_roof_vent.png",
+      "reference_sha256": "aec100eaad7b437953be38ecb44fc2bcce61e33d663edfdfa60efe0030821f13",
+      "candidate": "res://tests/m32_home_art/spring/mint_roof_vent/north.png",
+      "size": [
+        303,
+        398
+      ],
+      "sha256": "ce1de2c7ebe7edb7d553aa55efc051975bbf4d782389abba05358517db4f3645",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        28.01,
+        19.95
+      ],
+      "sill_b": [
+        231.43,
+        61.74
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_mint_roof_vent",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "薄荷风窗塔",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/mint_roof_vent.png",
+      "reference_sha256": "aec100eaad7b437953be38ecb44fc2bcce61e33d663edfdfa60efe0030821f13",
+      "candidate": "res://tests/m32_home_art/spring/mint_roof_vent/south.png",
+      "size": [
+        231,
+        405
+      ],
+      "sha256": "7e4fefb404daf2332bdac41cc80a0d9df324b6ed09f0452ca89100817961dc84",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        185.24,
+        398.55
+      ],
+      "sill_b": [
+        16.43,
+        363.87
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_honey_seed_exchange",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "蜜陶育苗集",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/honey_seed_exchange.png",
+      "reference_sha256": "67d15ac9d043a9c937f583eccf3d73a59030edf379f0c6094af662263d991d98",
+      "candidate": "res://tests/m32_home_art/spring/honey_seed_exchange/west.png",
+      "size": [
+        405,
+        254
+      ],
+      "sha256": "5190e7691d428ae2febd9b73023ce715f31bfc0aee0750f7a208572516ad41e4",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        47.91,
+        232.9
+      ],
+      "sill_b": [
+        5.11,
+        56.3
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_honey_seed_exchange",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "蜜陶育苗集",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/honey_seed_exchange.png",
+      "reference_sha256": "67d15ac9d043a9c937f583eccf3d73a59030edf379f0c6094af662263d991d98",
+      "candidate": "res://tests/m32_home_art/spring/honey_seed_exchange/east.png",
+      "size": [
+        412,
+        279
+      ],
+      "sha256": "9a0300e0ec0afbb2fef92ac6d6af1f48e9b789b2463c691e7327dd2e6fee4cdf",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        361.03,
+        61.57
+      ],
+      "sill_b": [
+        409.31,
+        260.78
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_honey_seed_exchange",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "蜜陶育苗集",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/honey_seed_exchange.png",
+      "reference_sha256": "67d15ac9d043a9c937f583eccf3d73a59030edf379f0c6094af662263d991d98",
+      "candidate": "res://tests/m32_home_art/spring/honey_seed_exchange/north.png",
+      "size": [
+        303,
+        399
+      ],
+      "sha256": "0076eebfb07a15f434f231d0a02a8038ac4090814793110126ea187d44b84183",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        28.67,
+        8.56
+      ],
+      "sill_b": [
+        252.09,
+        54.46
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_honey_seed_exchange",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "蜜陶育苗集",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/honey_seed_exchange.png",
+      "reference_sha256": "67d15ac9d043a9c937f583eccf3d73a59030edf379f0c6094af662263d991d98",
+      "candidate": "res://tests/m32_home_art/spring/honey_seed_exchange/south.png",
+      "size": [
+        255,
+        405
+      ],
+      "sha256": "8539b9b5851ab4e5c887c8999ef38008c12a54bf7571c7cc1af2cd27f3897ec1",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        206.45,
+        399.12
+      ],
+      "sill_b": [
+        17.33,
+        360.27
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_blue_rain_nursery",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "雨铃育苗仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/blue_rain_nursery.png",
+      "reference_sha256": "9be89e4b5c8526cc55b14340b005121d7adda249128fdb25c040a21b70c234d3",
+      "candidate": "res://tests/m32_home_art/spring/blue_rain_nursery/west.png",
+      "size": [
+        404,
+        315
+      ],
+      "sha256": "afbb75f9b0d5ea90e01f49245d2db90cab15d3f9edc64d78d43ba0dd6b23b284",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        49.2,
+        289.45
+      ],
+      "sill_b": [
+        5.56,
+        109.38
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_blue_rain_nursery",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "雨铃育苗仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/blue_rain_nursery.png",
+      "reference_sha256": "9be89e4b5c8526cc55b14340b005121d7adda249128fdb25c040a21b70c234d3",
+      "candidate": "res://tests/m32_home_art/spring/blue_rain_nursery/east.png",
+      "size": [
+        402,
+        310
+      ],
+      "sha256": "e1b4b27fa963f279613a6251615773c4bd6468a5493be123c94fa130587643cf",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        349.13,
+        84.89
+      ],
+      "sill_b": [
+        398.95,
+        290.46
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_blue_rain_nursery",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "雨铃育苗仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/blue_rain_nursery.png",
+      "reference_sha256": "9be89e4b5c8526cc55b14340b005121d7adda249128fdb25c040a21b70c234d3",
+      "candidate": "res://tests/m32_home_art/spring/blue_rain_nursery/north.png",
+      "size": [
+        333,
+        397
+      ],
+      "sha256": "fc799f43d362350987326275a43f9c87f980ea45ac2a96e79aafe213c63ed72a",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        30.13,
+        20.72
+      ],
+      "sill_b": [
+        257.88,
+        67.5
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_blue_rain_nursery",
+      "role": "shop",
+      "region": "region-01",
+      "display_name": "雨铃育苗仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/blue_rain_nursery.png",
+      "reference_sha256": "9be89e4b5c8526cc55b14340b005121d7adda249128fdb25c040a21b70c234d3",
+      "candidate": "res://tests/m32_home_art/spring/blue_rain_nursery/south.png",
+      "size": [
+        255,
+        410
+      ],
+      "sha256": "0b426e62295e34c3107cbcc2cf8481b700150af64c68b15acd576725783a2332",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        206.49,
+        403.54
+      ],
+      "sill_b": [
+        17.05,
+        364.63
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_default",
+      "role": "default",
+      "region": "region-02",
+      "display_name": "碧轮磨粮站",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/default.png",
+      "reference_sha256": "c5ae8d4a99cc72db073c4d2131072a88934bb230f01ac3d973c948d0ed18a2d4",
+      "candidate": "res://tests/m32_home_art/summer/default/west.png",
+      "size": [
+        403,
+        326
+      ],
+      "sha256": "ff118fa50c65ff4e2b5a835e0661db5d6dc858d0f7e4817d00dd17133f96602b",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        54.86,
+        287.4
+      ],
+      "sill_b": [
+        5.29,
+        82.85
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_default",
+      "role": "default",
+      "region": "region-02",
+      "display_name": "碧轮磨粮站",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/default.png",
+      "reference_sha256": "c5ae8d4a99cc72db073c4d2131072a88934bb230f01ac3d973c948d0ed18a2d4",
+      "candidate": "res://tests/m32_home_art/summer/default/east.png",
+      "size": [
+        401,
+        382
+      ],
+      "sha256": "3d387d0b5fc27f45c531d481fce5a0bf22158993fdc274e0ea4904ec600a8ece",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        336.91,
+        92.95
+      ],
+      "sill_b": [
+        395.87,
+        336.22
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_default",
+      "role": "default",
+      "region": "region-02",
+      "display_name": "碧轮磨粮站",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/default.png",
+      "reference_sha256": "c5ae8d4a99cc72db073c4d2131072a88934bb230f01ac3d973c948d0ed18a2d4",
+      "candidate": "res://tests/m32_home_art/summer/default/north.png",
+      "size": [
+        388,
+        400
+      ],
+      "sha256": "7dddefbb580eca8650d41f20463748392fa6cd43bab2cf2df52139b2b2bb31cc",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        50.27,
+        52.43
+      ],
+      "sill_b": [
+        307.0,
+        105.18
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_default",
+      "role": "default",
+      "region": "region-02",
+      "display_name": "碧轮磨粮站",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/default.png",
+      "reference_sha256": "c5ae8d4a99cc72db073c4d2131072a88934bb230f01ac3d973c948d0ed18a2d4",
+      "candidate": "res://tests/m32_home_art/summer/default/south.png",
+      "size": [
+        326,
+        404
+      ],
+      "sha256": "9a6c55189220faf7758fa0ffcc54adc77b6af86c0aa2c33522eb6ab3a18e1fa2",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        257.6,
+        397.9
+      ],
+      "sill_b": [
+        42.38,
+        353.69
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_double_blue_mill",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "双轮青釉磨仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/double_blue_mill.png",
+      "reference_sha256": "253cb2a0f69d82a9c0eda4dc53f44970b967442141a27f32502bf86ddc05222b",
+      "candidate": "res://tests/m32_home_art/summer/double_blue_mill/west.png",
+      "size": [
+        403,
+        314
+      ],
+      "sha256": "a6200d2c6b55e2e9e7274bddb5be5b844595f6ed4483ba1c17402f78615803bb",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        54.01,
+        275.09
+      ],
+      "sill_b": [
+        5.1,
+        73.29
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_double_blue_mill",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "双轮青釉磨仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/double_blue_mill.png",
+      "reference_sha256": "253cb2a0f69d82a9c0eda4dc53f44970b967442141a27f32502bf86ddc05222b",
+      "candidate": "res://tests/m32_home_art/summer/double_blue_mill/east.png",
+      "size": [
+        403,
+        363
+      ],
+      "sha256": "62b66359c787d07f4bee4142a169f309eafdc844daa294e26042ee9e441aadec",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        343.41,
+        84.74
+      ],
+      "sill_b": [
+        400.08,
+        318.59
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_double_blue_mill",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "双轮青釉磨仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/double_blue_mill.png",
+      "reference_sha256": "253cb2a0f69d82a9c0eda4dc53f44970b967442141a27f32502bf86ddc05222b",
+      "candidate": "res://tests/m32_home_art/summer/double_blue_mill/north.png",
+      "size": [
+        388,
+        400
+      ],
+      "sha256": "ad9bcda8ab97666905107bf580037b9e4d5fff02faa3dab4900d3b9e9dcf7c5d",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        50.98,
+        36.76
+      ],
+      "sill_b": [
+        308.81,
+        89.73
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_double_blue_mill",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "双轮青釉磨仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/double_blue_mill.png",
+      "reference_sha256": "253cb2a0f69d82a9c0eda4dc53f44970b967442141a27f32502bf86ddc05222b",
+      "candidate": "res://tests/m32_home_art/summer/double_blue_mill/south.png",
+      "size": [
+        324,
+        404
+      ],
+      "sha256": "fc50be18aee491f1a51fa2cdb2d84a838c503f734560daddf1c05b5c15db3ea8",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        257.56,
+        398.14
+      ],
+      "sill_b": [
+        42.96,
+        354.06
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_white_sail_grain_quay",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "白帆转运粮栈",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/white_sail_grain_quay.png",
+      "reference_sha256": "8dcd40574fbdabe52f40aefcfe17a9c33458b15d08e723a91550d3c963ff60f8",
+      "candidate": "res://tests/m32_home_art/summer/white_sail_grain_quay/west.png",
+      "size": [
+        403,
+        335
+      ],
+      "sha256": "7c5d81dfee28afa24627afef8ede383ecbffee322cc2810d8c04c41a04d4bff3",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        57.69,
+        293.18
+      ],
+      "sill_b": [
+        5.07,
+        76.03
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_white_sail_grain_quay",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "白帆转运粮栈",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/white_sail_grain_quay.png",
+      "reference_sha256": "8dcd40574fbdabe52f40aefcfe17a9c33458b15d08e723a91550d3c963ff60f8",
+      "candidate": "res://tests/m32_home_art/summer/white_sail_grain_quay/east.png",
+      "size": [
+        410,
+        403
+      ],
+      "sha256": "d6f29dd4fb3f3b483bdceef9640b1b86a7fdec8e1c0aea0d2beab88f6603e5d0",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        344.87,
+        94.18
+      ],
+      "sill_b": [
+        407.56,
+        352.82
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_white_sail_grain_quay",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "白帆转运粮栈",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/white_sail_grain_quay.png",
+      "reference_sha256": "8dcd40574fbdabe52f40aefcfe17a9c33458b15d08e723a91550d3c963ff60f8",
+      "candidate": "res://tests/m32_home_art/summer/white_sail_grain_quay/north.png",
+      "size": [
+        416,
+        398
+      ],
+      "sha256": "a269ebf49f5b7061bd669ce23a4ac4137171dd7a69188aed46ec7a6c8d33e749",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        55.23,
+        34.5
+      ],
+      "sill_b": [
+        332.7,
+        91.5
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_white_sail_grain_quay",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "白帆转运粮栈",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/white_sail_grain_quay.png",
+      "reference_sha256": "8dcd40574fbdabe52f40aefcfe17a9c33458b15d08e723a91550d3c963ff60f8",
+      "candidate": "res://tests/m32_home_art/summer/white_sail_grain_quay/south.png",
+      "size": [
+        347,
+        403
+      ],
+      "sha256": "1c07f9c13f9ceba89bd40492cf5200b63d7a7096b27ef0021e95e3537e47ad36",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        277.83,
+        397.17
+      ],
+      "sill_b": [
+        46.8,
+        349.71
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_brass_lock_granary",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "铜钟闸站仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/brass_lock_granary.png",
+      "reference_sha256": "066382bb824e9aaea9365e430d472b849d87e824ad7b2b1f6fd972c13fb44115",
+      "candidate": "res://tests/m32_home_art/summer/brass_lock_granary/west.png",
+      "size": [
+        403,
+        329
+      ],
+      "sha256": "150cb291476aa718cc036abbaeed218fd28779f6b59adc1073bcb875e524f589",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        54.12,
+        291.28
+      ],
+      "sill_b": [
+        5.42,
+        90.35
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_brass_lock_granary",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "铜钟闸站仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/brass_lock_granary.png",
+      "reference_sha256": "066382bb824e9aaea9365e430d472b849d87e824ad7b2b1f6fd972c13fb44115",
+      "candidate": "res://tests/m32_home_art/summer/brass_lock_granary/east.png",
+      "size": [
+        397,
+        384
+      ],
+      "sha256": "d496768c4c6a60b6a216272dced8ed9720592f298ef9fec271292685f1368baf",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        330.4,
+        100.92
+      ],
+      "sill_b": [
+        388.13,
+        339.1
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_brass_lock_granary",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "铜钟闸站仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/brass_lock_granary.png",
+      "reference_sha256": "066382bb824e9aaea9365e430d472b849d87e824ad7b2b1f6fd972c13fb44115",
+      "candidate": "res://tests/m32_home_art/summer/brass_lock_granary/north.png",
+      "size": [
+        379,
+        401
+      ],
+      "sha256": "fcddf42f5f30c67be2c0266c16c06265c45d2580c59bc7d61d83e62d6810db09",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        48.86,
+        63.24
+      ],
+      "sill_b": [
+        298.23,
+        114.47
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_brass_lock_granary",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "铜钟闸站仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/brass_lock_granary.png",
+      "reference_sha256": "066382bb824e9aaea9365e430d472b849d87e824ad7b2b1f6fd972c13fb44115",
+      "candidate": "res://tests/m32_home_art/summer/brass_lock_granary/south.png",
+      "size": [
+        320,
+        405
+      ],
+      "sha256": "5dd19a8710b814b27ff21e84cc82d4ce714642611c980ce6195926e5e444b90f",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        251.28,
+        398.73
+      ],
+      "sill_b": [
+        41.33,
+        355.6
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_blue_moon_mill",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "月汀望灯仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/blue_moon_mill.png",
+      "reference_sha256": "57c684104978a5fd32021b728ca44fdebd3d223231a449a51701898aaddbb7e2",
+      "candidate": "res://tests/m32_home_art/summer/blue_moon_mill/west.png",
+      "size": [
+        402,
+        339
+      ],
+      "sha256": "d861ae6f6b2c81adcfd3366f37fd13318582b846463819e53a3b027a49032aab",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        55.93,
+        300.27
+      ],
+      "sill_b": [
+        5.49,
+        92.14
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_blue_moon_mill",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "月汀望灯仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/blue_moon_mill.png",
+      "reference_sha256": "57c684104978a5fd32021b728ca44fdebd3d223231a449a51701898aaddbb7e2",
+      "candidate": "res://tests/m32_home_art/summer/blue_moon_mill/east.png",
+      "size": [
+        383,
+        389
+      ],
+      "sha256": "33c77500d4e4206382cae162cc7c0f843310d3d53fdcb2c795614b9d0481621d",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        313.3,
+        105.92
+      ],
+      "sill_b": [
+        371.03,
+        344.1
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_blue_moon_mill",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "月汀望灯仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/blue_moon_mill.png",
+      "reference_sha256": "57c684104978a5fd32021b728ca44fdebd3d223231a449a51701898aaddbb7e2",
+      "candidate": "res://tests/m32_home_art/summer/blue_moon_mill/north.png",
+      "size": [
+        390,
+        400
+      ],
+      "sha256": "5f31a315d6aa4afc63b93a26d8a1c17241c28edc0a92c7909e4938279af525b6",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        49.8,
+        68.23
+      ],
+      "sill_b": [
+        306.3,
+        120.92
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_blue_moon_mill",
+      "role": "shop",
+      "region": "region-02",
+      "display_name": "月汀望灯仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/blue_moon_mill.png",
+      "reference_sha256": "57c684104978a5fd32021b728ca44fdebd3d223231a449a51701898aaddbb7e2",
+      "candidate": "res://tests/m32_home_art/summer/blue_moon_mill/south.png",
+      "size": [
+        330,
+        404
+      ],
+      "sha256": "5ac4d5abc304a8261d4c8884feeac633272320da38d6f3b5cf60eeead2b73816",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        258.86,
+        397.65
+      ],
+      "sill_b": [
+        42.27,
+        353.16
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_default",
+      "role": "default",
+      "region": "region-03",
+      "display_name": "铜脊双阁",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/default.png",
+      "reference_sha256": "32c9ea0be3a4bdaf38f16a0ccecac7b02ad346fc96c999bf5d71145f2e259055",
+      "candidate": "res://tests/m32_home_art/autumn/default/west.png",
+      "size": [
+        404,
+        394
+      ],
+      "sha256": "c1e8dfec0bbbb7eb85e5e524c9c3d65db7a877d986879e67f861bfb837657094",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        55.91,
+        319.86
+      ],
+      "sill_b": [
+        5.21,
+        110.7
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_default",
+      "role": "default",
+      "region": "region-03",
+      "display_name": "铜脊双阁",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/default.png",
+      "reference_sha256": "32c9ea0be3a4bdaf38f16a0ccecac7b02ad346fc96c999bf5d71145f2e259055",
+      "candidate": "res://tests/m32_home_art/autumn/default/east.png",
+      "size": [
+        389,
+        403
+      ],
+      "sha256": "528d2c03314b29ec2f2c2a6b14c97f10239e7ab4329fca3f132c5af27925efcb",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        328.33,
+        98.63
+      ],
+      "sill_b": [
+        386.22,
+        337.46
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_default",
+      "role": "default",
+      "region": "region-03",
+      "display_name": "铜脊双阁",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/default.png",
+      "reference_sha256": "32c9ea0be3a4bdaf38f16a0ccecac7b02ad346fc96c999bf5d71145f2e259055",
+      "candidate": "res://tests/m32_home_art/autumn/default/north.png",
+      "size": [
+        406,
+        348
+      ],
+      "sha256": "c1f850356b65fa3791bd311ef37d777b3c8f297b6b9a7757e6d14a4375caff62",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        84.76,
+        10.3
+      ],
+      "sill_b": [
+        322.38,
+        59.11
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_default",
+      "role": "default",
+      "region": "region-03",
+      "display_name": "铜脊双阁",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/default.png",
+      "reference_sha256": "32c9ea0be3a4bdaf38f16a0ccecac7b02ad346fc96c999bf5d71145f2e259055",
+      "candidate": "res://tests/m32_home_art/autumn/default/south.png",
+      "size": [
+        342,
+        399
+      ],
+      "sha256": "8ea93018aec30b50229346f6f686a9112cfd4affdb412fe9122f33dad867cede",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        264.2,
+        393.33
+      ],
+      "sill_b": [
+        58.05,
+        350.98
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_harvest_bell_gate",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "丰收钟楼",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/harvest_bell_gate.png",
+      "reference_sha256": "cb037305c76aac610d89aa8e48d0744869960a04d1ca32bbe04a50d4366a3c04",
+      "candidate": "res://tests/m32_home_art/autumn/harvest_bell_gate/west.png",
+      "size": [
+        415,
+        418
+      ],
+      "sha256": "f2f10fde05d3f273728b9209e569394f8103639ec3bb47ede05477407dbd1601",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        57.91,
+        341.65
+      ],
+      "sill_b": [
+        5.42,
+        125.09
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_harvest_bell_gate",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "丰收钟楼",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/harvest_bell_gate.png",
+      "reference_sha256": "cb037305c76aac610d89aa8e48d0744869960a04d1ca32bbe04a50d4366a3c04",
+      "candidate": "res://tests/m32_home_art/autumn/harvest_bell_gate/east.png",
+      "size": [
+        406,
+        418
+      ],
+      "sha256": "bb7e73d8874584a8b5f64ddad39a0728f04133f450de0ddaca172c9a4d719e9a",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        342.95,
+        100.68
+      ],
+      "sill_b": [
+        403.3,
+        349.73
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_harvest_bell_gate",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "丰收钟楼",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/harvest_bell_gate.png",
+      "reference_sha256": "cb037305c76aac610d89aa8e48d0744869960a04d1ca32bbe04a50d4366a3c04",
+      "candidate": "res://tests/m32_home_art/autumn/harvest_bell_gate/north.png",
+      "size": [
+        419,
+        360
+      ],
+      "sha256": "fe2cadc8e4a545debc325feaf8dfbce4718c43e8e3111e14d26c1c9dcaf03b32",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        86.69,
+        10.68
+      ],
+      "sill_b": [
+        332.79,
+        61.23
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_harvest_bell_gate",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "丰收钟楼",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/harvest_bell_gate.png",
+      "reference_sha256": "cb037305c76aac610d89aa8e48d0744869960a04d1ca32bbe04a50d4366a3c04",
+      "candidate": "res://tests/m32_home_art/autumn/harvest_bell_gate/south.png",
+      "size": [
+        358,
+        416
+      ],
+      "sha256": "6526d98e65f8c0fa95efbc36947027f63e19deef2f07e9ddc3552af30a7d62c9",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        277.17,
+        410.06
+      ],
+      "sill_b": [
+        60.03,
+        365.45
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_orchard_fair_canopy",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "梨花果市棚",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/orchard_fair_canopy.png",
+      "reference_sha256": "f3b7bbd7a63d515fdecad92bf1284025d941d013b7f551b110bab2eadd729320",
+      "candidate": "res://tests/m32_home_art/autumn/orchard_fair_canopy/west.png",
+      "size": [
+        408,
+        394
+      ],
+      "sha256": "db0ac37148cce2e493b3eaeb8266fe71411dadc56f961435f70dfcb80b8e4add",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        55.68,
+        319.64
+      ],
+      "sill_b": [
+        5.19,
+        111.34
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_orchard_fair_canopy",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "梨花果市棚",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/orchard_fair_canopy.png",
+      "reference_sha256": "f3b7bbd7a63d515fdecad92bf1284025d941d013b7f551b110bab2eadd729320",
+      "candidate": "res://tests/m32_home_art/autumn/orchard_fair_canopy/east.png",
+      "size": [
+        382,
+        419
+      ],
+      "sha256": "f1c593ada46e2b274eb97cf545f35356c3a026e854bf48288b50e4c2fc9ba8ff",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        322.84,
+        120.38
+      ],
+      "sill_b": [
+        379.62,
+        354.68
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_orchard_fair_canopy",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "梨花果市棚",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/orchard_fair_canopy.png",
+      "reference_sha256": "f3b7bbd7a63d515fdecad92bf1284025d941d013b7f551b110bab2eadd729320",
+      "candidate": "res://tests/m32_home_art/autumn/orchard_fair_canopy/north.png",
+      "size": [
+        409,
+        348
+      ],
+      "sha256": "35dcb0639493f757739cafce5413a659bbf5fac49283c9989e17e8391a02fab5",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        84.87,
+        10.1
+      ],
+      "sill_b": [
+        322.8,
+        58.98
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_orchard_fair_canopy",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "梨花果市棚",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/orchard_fair_canopy.png",
+      "reference_sha256": "f3b7bbd7a63d515fdecad92bf1284025d941d013b7f551b110bab2eadd729320",
+      "candidate": "res://tests/m32_home_art/autumn/orchard_fair_canopy/south.png",
+      "size": [
+        342,
+        409
+      ],
+      "sha256": "82bfc65a03159ee2ce9907bae632ce6bc5fcd7d4f7cb817a6cd47d139708465f",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        264.46,
+        403.32
+      ],
+      "sill_b": [
+        57.74,
+        360.85
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_cedar_step_wagon",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "青檐叠仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/cedar_step_wagon.png",
+      "reference_sha256": "94d6e8b76430b55a7248329bc72ca1f430ee0752d310ce7c88b27a2a72e50cf8",
+      "candidate": "res://tests/m32_home_art/autumn/cedar_step_wagon/west.png",
+      "size": [
+        416,
+        411
+      ],
+      "sha256": "35beb73b62d2d5aa5e5791c88369b476274e89b9b030ebcfd87931660b4e2e3a",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        57.93,
+        334.06
+      ],
+      "sill_b": [
+        5.38,
+        117.25
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_cedar_step_wagon",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "青檐叠仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/cedar_step_wagon.png",
+      "reference_sha256": "94d6e8b76430b55a7248329bc72ca1f430ee0752d310ce7c88b27a2a72e50cf8",
+      "candidate": "res://tests/m32_home_art/autumn/cedar_step_wagon/east.png",
+      "size": [
+        404,
+        417
+      ],
+      "sha256": "be565b48b73030f761cd4453c6ba4e1f5641b26529ef32a46fce80213f1a9cf3",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        341.51,
+        100.68
+      ],
+      "sill_b": [
+        401.68,
+        348.94
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_cedar_step_wagon",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "青檐叠仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/cedar_step_wagon.png",
+      "reference_sha256": "94d6e8b76430b55a7248329bc72ca1f430ee0752d310ce7c88b27a2a72e50cf8",
+      "candidate": "res://tests/m32_home_art/autumn/cedar_step_wagon/north.png",
+      "size": [
+        420,
+        359
+      ],
+      "sha256": "e07a7fb78654541b0cb1d9bc3a580fb23bedb8ad1b2de711c5316af482e286ca",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        87.61,
+        10.84
+      ],
+      "sill_b": [
+        333.46,
+        61.34
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_cedar_step_wagon",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "青檐叠仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/cedar_step_wagon.png",
+      "reference_sha256": "94d6e8b76430b55a7248329bc72ca1f430ee0752d310ce7c88b27a2a72e50cf8",
+      "candidate": "res://tests/m32_home_art/autumn/cedar_step_wagon/south.png",
+      "size": [
+        357,
+        416
+      ],
+      "sha256": "d5b7112a943f361cbc173f23619a816c571166172ebc81d6713b8aa2ebfb6e87",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        275.79,
+        410.08
+      ],
+      "sill_b": [
+        59.49,
+        365.65
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_cider_bakehouse",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "苹果烤陶仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/cider_bakehouse.png",
+      "reference_sha256": "2dd5f2293f88ab839b45e411295af363656b26e1dd1c3fe431170e4d9d2d6645",
+      "candidate": "res://tests/m32_home_art/autumn/cider_bakehouse/west.png",
+      "size": [
+        408,
+        403
+      ],
+      "sha256": "e49d31890d685c08e375bd04c20e593219d271df2d6b2c6528592214a854a515",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        55.18,
+        330.01
+      ],
+      "sill_b": [
+        5.15,
+        123.59
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_cider_bakehouse",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "苹果烤陶仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/cider_bakehouse.png",
+      "reference_sha256": "2dd5f2293f88ab839b45e411295af363656b26e1dd1c3fe431170e4d9d2d6645",
+      "candidate": "res://tests/m32_home_art/autumn/cider_bakehouse/east.png",
+      "size": [
+        386,
+        401
+      ],
+      "sha256": "de7285802fdd7c926d8418d5ea130097596ecdff36fd55b2e2adbb466b32908e",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        326.15,
+        99.35
+      ],
+      "sill_b": [
+        383.52,
+        336.04
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_cider_bakehouse",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "苹果烤陶仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/cider_bakehouse.png",
+      "reference_sha256": "2dd5f2293f88ab839b45e411295af363656b26e1dd1c3fe431170e4d9d2d6645",
+      "candidate": "res://tests/m32_home_art/autumn/cider_bakehouse/north.png",
+      "size": [
+        405,
+        346
+      ],
+      "sha256": "81afa15c0c329a466f55fe7fb2f27c6486c961440112142be799b29482eed1ff",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        83.45,
+        9.9
+      ],
+      "sill_b": [
+        320.17,
+        58.53
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_cider_bakehouse",
+      "role": "shop",
+      "region": "region-03",
+      "display_name": "苹果烤陶仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/cider_bakehouse.png",
+      "reference_sha256": "2dd5f2293f88ab839b45e411295af363656b26e1dd1c3fe431170e4d9d2d6645",
+      "candidate": "res://tests/m32_home_art/autumn/cider_bakehouse/south.png",
+      "size": [
+        338,
+        411
+      ],
+      "sha256": "bef6f123b5aa5202a303f73518ffb670118900062bdf50948ba0efa0630937f6",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        261.5,
+        405.37
+      ],
+      "sill_b": [
+        56.9,
+        363.34
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_default",
+      "role": "default",
+      "region": "region-04",
+      "display_name": "橡灯根仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/default.png",
+      "reference_sha256": "789ac25714d4fbab065a604f273602664d25b2398cd6229889749f0420adb0d1",
+      "candidate": "res://tests/m32_home_art/forest/default/west.png",
+      "size": [
+        409,
+        328
+      ],
+      "sha256": "fa8f57afffd2ed0d50cca264238ccfb7e67d4b91ae4404656c3d55a4b66b323c",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        53.1,
+        311.1
+      ],
+      "sill_b": [
+        5.13,
+        113.17
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_default",
+      "role": "default",
+      "region": "region-04",
+      "display_name": "橡灯根仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/default.png",
+      "reference_sha256": "789ac25714d4fbab065a604f273602664d25b2398cd6229889749f0420adb0d1",
+      "candidate": "res://tests/m32_home_art/forest/default/east.png",
+      "size": [
+        388,
+        408
+      ],
+      "sha256": "789c19e9bef805a3118284ff95a6ed15f88313b6064dd0cdc7f625338d64072a",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        324.57,
+        131.74
+      ],
+      "sill_b": [
+        385.56,
+        383.4
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_default",
+      "role": "default",
+      "region": "region-04",
+      "display_name": "橡灯根仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/default.png",
+      "reference_sha256": "789ac25714d4fbab065a604f273602664d25b2398cd6229889749f0420adb0d1",
+      "candidate": "res://tests/m32_home_art/forest/default/north.png",
+      "size": [
+        390,
+        378
+      ],
+      "sha256": "28e5824d1ec22064b572b9263cab6eef953da7436b09fa7dc359a44bcc274117",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        20.35,
+        19.02
+      ],
+      "sill_b": [
+        293.89,
+        75.21
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_default",
+      "role": "default",
+      "region": "region-04",
+      "display_name": "橡灯根仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/default.png",
+      "reference_sha256": "789ac25714d4fbab065a604f273602664d25b2398cd6229889749f0420adb0d1",
+      "candidate": "res://tests/m32_home_art/forest/default/south.png",
+      "size": [
+        370,
+        407
+      ],
+      "sha256": "81553e160e1a168de563ddb47bdb32bf5cce6070941767b8eaa2a7767ad34f0f",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        334.94,
+        400.94
+      ],
+      "sill_b": [
+        16.67,
+        335.56
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_hanging_acorn_pods",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "垂果环仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/hanging_acorn_pods.png",
+      "reference_sha256": "7a5e5215e65505712ee2a80428d88bc0be25e35619991b96efebf0e4d235fe18",
+      "candidate": "res://tests/m32_home_art/forest/hanging_acorn_pods/west.png",
+      "size": [
+        400,
+        317
+      ],
+      "sha256": "5e4f51cd246b01752fa8295f220a1df66e118f967773d4d9f07165a79eed8c7b",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        53.29,
+        300.7
+      ],
+      "sill_b": [
+        5.05,
+        101.62
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_hanging_acorn_pods",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "垂果环仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/hanging_acorn_pods.png",
+      "reference_sha256": "7a5e5215e65505712ee2a80428d88bc0be25e35619991b96efebf0e4d235fe18",
+      "candidate": "res://tests/m32_home_art/forest/hanging_acorn_pods/east.png",
+      "size": [
+        401,
+        391
+      ],
+      "sha256": "90cb88a906050da9b8eaf4c53960d747ebb94ef7a4cb1d169ba2d93257b60a42",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        335.56,
+        108.43
+      ],
+      "sill_b": [
+        397.94,
+        365.78
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_hanging_acorn_pods",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "垂果环仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/hanging_acorn_pods.png",
+      "reference_sha256": "7a5e5215e65505712ee2a80428d88bc0be25e35619991b96efebf0e4d235fe18",
+      "candidate": "res://tests/m32_home_art/forest/hanging_acorn_pods/north.png",
+      "size": [
+        383,
+        381
+      ],
+      "sha256": "ee10f84642fc97038c14bde29a94b9fb526fb76ecf528ea14c707972c618cb2b",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        20.22,
+        15.9
+      ],
+      "sill_b": [
+        295.16,
+        72.39
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_hanging_acorn_pods",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "垂果环仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/hanging_acorn_pods.png",
+      "reference_sha256": "7a5e5215e65505712ee2a80428d88bc0be25e35619991b96efebf0e4d235fe18",
+      "candidate": "res://tests/m32_home_art/forest/hanging_acorn_pods/south.png",
+      "size": [
+        370,
+        404
+      ],
+      "sha256": "f292662c484622aaf07632f1804e02092902e9e29cb56b1deba05874187776c2",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        335.19,
+        397.95
+      ],
+      "sill_b": [
+        17.29,
+        332.64
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_woodcutter_hoist",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "绳轮吊粮仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/woodcutter_hoist.png",
+      "reference_sha256": "0b21c0dc3941e19cf1764037a435106c2e5360eadbccf5af75aa82d4d3483db4",
+      "candidate": "res://tests/m32_home_art/forest/woodcutter_hoist/west.png",
+      "size": [
+        415,
+        279
+      ],
+      "sha256": "82a9e4e2b4287e54491da0dfa1429127d77864877ac2f583a20cb772c956aaa9",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        55.47,
+        261.89
+      ],
+      "sill_b": [
+        5.4,
+        55.31
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_woodcutter_hoist",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "绳轮吊粮仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/woodcutter_hoist.png",
+      "reference_sha256": "0b21c0dc3941e19cf1764037a435106c2e5360eadbccf5af75aa82d4d3483db4",
+      "candidate": "res://tests/m32_home_art/forest/woodcutter_hoist/east.png",
+      "size": [
+        402,
+        388
+      ],
+      "sha256": "2088afb161a0bd9e262a4d64c0f752da8cb13a505f20237a6d38dc224d7fcebc",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        340.16,
+        117.76
+      ],
+      "sill_b": [
+        399.83,
+        363.95
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_woodcutter_hoist",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "绳轮吊粮仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/woodcutter_hoist.png",
+      "reference_sha256": "0b21c0dc3941e19cf1764037a435106c2e5360eadbccf5af75aa82d4d3483db4",
+      "candidate": "res://tests/m32_home_art/forest/woodcutter_hoist/north.png",
+      "size": [
+        325,
+        393
+      ],
+      "sha256": "d3719f2acb89e30dbab657bac64a4e36af733626a3da5c12e00460823fd119ce",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        19.61,
+        26.71
+      ],
+      "sill_b": [
+        283.12,
+        80.85
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_woodcutter_hoist",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "绳轮吊粮仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/woodcutter_hoist.png",
+      "reference_sha256": "0b21c0dc3941e19cf1764037a435106c2e5360eadbccf5af75aa82d4d3483db4",
+      "candidate": "res://tests/m32_home_art/forest/woodcutter_hoist/south.png",
+      "size": [
+        375,
+        402
+      ],
+      "sha256": "af2ede28196b3184d4208fd4179411dd9820071fec5040dd906fe021cfa2cefd",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        338.39,
+        395.67
+      ],
+      "sill_b": [
+        16.69,
+        329.59
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_dew_leaf_crown",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "卷叶接露仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/dew_leaf_crown.png",
+      "reference_sha256": "e1c9d2a2233b102dce54f7f021c7094801db02a8ebbc1ae51d1cb58b5ea79ebf",
+      "candidate": "res://tests/m32_home_art/forest/dew_leaf_crown/west.png",
+      "size": [
+        413,
+        329
+      ],
+      "sha256": "59cb4d77ddd555ce48bed177c651dd407c8144efb78f034d05475c8b9e51862d",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        58.01,
+        311.68
+      ],
+      "sill_b": [
+        5.31,
+        94.26
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_dew_leaf_crown",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "卷叶接露仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/dew_leaf_crown.png",
+      "reference_sha256": "e1c9d2a2233b102dce54f7f021c7094801db02a8ebbc1ae51d1cb58b5ea79ebf",
+      "candidate": "res://tests/m32_home_art/forest/dew_leaf_crown/east.png",
+      "size": [
+        399,
+        402
+      ],
+      "sha256": "03dc272553eb944f5dd89e706c00c2ffe3a3a7cec7e1771fd6f0dac22fda767d",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        332.4,
+        109.33
+      ],
+      "sill_b": [
+        397.01,
+        375.94
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_dew_leaf_crown",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "卷叶接露仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/dew_leaf_crown.png",
+      "reference_sha256": "e1c9d2a2233b102dce54f7f021c7094801db02a8ebbc1ae51d1cb58b5ea79ebf",
+      "candidate": "res://tests/m32_home_art/forest/dew_leaf_crown/north.png",
+      "size": [
+        369,
+        379
+      ],
+      "sha256": "7f4db48668a75e4accad97b73d0f44aab0fe626c404baa532a024b03bbea5e9b",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        21.33,
+        16.23
+      ],
+      "sill_b": [
+        305.58,
+        74.62
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_dew_leaf_crown",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "卷叶接露仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/dew_leaf_crown.png",
+      "reference_sha256": "e1c9d2a2233b102dce54f7f021c7094801db02a8ebbc1ae51d1cb58b5ea79ebf",
+      "candidate": "res://tests/m32_home_art/forest/dew_leaf_crown/south.png",
+      "size": [
+        388,
+        416
+      ],
+      "sha256": "00ae8c5835a0d7b539edab74345270d893c43fa777cc5794dcdc9df027f36c4d",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        350.96,
+        409.72
+      ],
+      "sill_b": [
+        18.09,
+        341.33
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_boughside_loft",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "月枝挑檐仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/boughside_loft.png",
+      "reference_sha256": "79d9d790077c8a90218cbb2278ced57a11851c3fb9f969a50de00505dc62d5d1",
+      "candidate": "res://tests/m32_home_art/forest/boughside_loft/west.png",
+      "size": [
+        408,
+        314
+      ],
+      "sha256": "98ef0eaba9a83ad5842844fc28f6737d34899ebf8a9c27246c2aeadfee2b198d",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        60.74,
+        295.56
+      ],
+      "sill_b": [
+        5.49,
+        67.59
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_boughside_loft",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "月枝挑檐仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/boughside_loft.png",
+      "reference_sha256": "79d9d790077c8a90218cbb2278ced57a11851c3fb9f969a50de00505dc62d5d1",
+      "candidate": "res://tests/m32_home_art/forest/boughside_loft/east.png",
+      "size": [
+        400,
+        373
+      ],
+      "sha256": "495040f7e2f22553631b092bec0c4dfab32724942178bcca127bd479753179b8",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        333.17,
+        80.76
+      ],
+      "sill_b": [
+        397.89,
+        347.83
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_boughside_loft",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "月枝挑檐仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/boughside_loft.png",
+      "reference_sha256": "79d9d790077c8a90218cbb2278ced57a11851c3fb9f969a50de00505dc62d5d1",
+      "candidate": "res://tests/m32_home_art/forest/boughside_loft/north.png",
+      "size": [
+        351,
+        381
+      ],
+      "sha256": "794f263f0b47be8b999935308bef1ea18792e33ab33977ede7e92f0a9c3919c3",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        21.66,
+        15.54
+      ],
+      "sill_b": [
+        307.09,
+        74.18
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_boughside_loft",
+      "role": "shop",
+      "region": "region-04",
+      "display_name": "月枝挑檐仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/boughside_loft.png",
+      "reference_sha256": "79d9d790077c8a90218cbb2278ced57a11851c3fb9f969a50de00505dc62d5d1",
+      "candidate": "res://tests/m32_home_art/forest/boughside_loft/south.png",
+      "size": [
+        390,
+        413
+      ],
+      "sha256": "ab25c5c5e81a2a9bf279a8ca2f430b6d0da82af94b42d8845e01a49b176305fb",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        352.04,
+        406.56
+      ],
+      "sill_b": [
+        18.46,
+        338.03
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_default",
+      "role": "default",
+      "region": "region-05",
+      "display_name": "极光穹仓·暖陶",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/default.png",
+      "reference_sha256": "cc00049a79209438971db2f2adef360dc8046148ec97328e276d2541061cb6fc",
+      "candidate": "res://tests/m32_home_art/snow/default/west.png",
+      "size": [
+        371,
+        292
+      ],
+      "sha256": "dbda48dcd4b1ba03f13b5181ca8d901ffad2d93dc29acbc3b1dbd1dde85ccab7",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        63.01,
+        273.14
+      ],
+      "sill_b": [
+        12.81,
+        65.97
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_default",
+      "role": "default",
+      "region": "region-05",
+      "display_name": "极光穹仓·暖陶",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/default.png",
+      "reference_sha256": "cc00049a79209438971db2f2adef360dc8046148ec97328e276d2541061cb6fc",
+      "candidate": "res://tests/m32_home_art/snow/default/east.png",
+      "size": [
+        414,
+        332
+      ],
+      "sha256": "423fb5669af40bcc160c4b3353da17051cd82846cdf3a008f698e4d97b4e106a",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        341.29,
+        75.68
+      ],
+      "sill_b": [
+        398.21,
+        310.54
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_default",
+      "role": "default",
+      "region": "region-05",
+      "display_name": "极光穹仓·暖陶",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/default.png",
+      "reference_sha256": "cc00049a79209438971db2f2adef360dc8046148ec97328e276d2541061cb6fc",
+      "candidate": "res://tests/m32_home_art/snow/default/north.png",
+      "size": [
+        341,
+        378
+      ],
+      "sha256": "06b01236f919cf8da1e404bb8c7f60f61f4c0e208ced570ea0288fd8988b3cab",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        23.6,
+        17.08
+      ],
+      "sill_b": [
+        292.71,
+        72.37
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_default",
+      "role": "default",
+      "region": "region-05",
+      "display_name": "极光穹仓·暖陶",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/default.png",
+      "reference_sha256": "cc00049a79209438971db2f2adef360dc8046148ec97328e276d2541061cb6fc",
+      "candidate": "res://tests/m32_home_art/snow/default/south.png",
+      "size": [
+        367,
+        362
+      ],
+      "sha256": "da3e623f8414b4df5e32bfedfdbc897cdbbad6ebf8f21c966234395012d6aec7",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        325.58,
+        349.36
+      ],
+      "sill_b": [
+        20.41,
+        286.66
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_aurora_cold",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "极光穹仓·冷蓝",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/aurora_cold.png",
+      "reference_sha256": "89dde9d748bff8d62ad72edd31c386f519bbc8762238412912faec0304f13733",
+      "candidate": "res://tests/m32_home_art/snow/aurora_cold/west.png",
+      "size": [
+        371,
+        292
+      ],
+      "sha256": "37c51bb7eb7d2c4e21a8694916950dcce6cbb3f87fba7d681098973df4c576dc",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        63.01,
+        273.14
+      ],
+      "sill_b": [
+        12.81,
+        65.97
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_aurora_cold",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "极光穹仓·冷蓝",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/aurora_cold.png",
+      "reference_sha256": "89dde9d748bff8d62ad72edd31c386f519bbc8762238412912faec0304f13733",
+      "candidate": "res://tests/m32_home_art/snow/aurora_cold/east.png",
+      "size": [
+        414,
+        332
+      ],
+      "sha256": "7ca6aa2bc0213e80e0e2e0544c552cd10183de9ac7a5951d9521b4e6d43ae204",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        341.29,
+        75.68
+      ],
+      "sill_b": [
+        398.21,
+        310.54
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_aurora_cold",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "极光穹仓·冷蓝",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/aurora_cold.png",
+      "reference_sha256": "89dde9d748bff8d62ad72edd31c386f519bbc8762238412912faec0304f13733",
+      "candidate": "res://tests/m32_home_art/snow/aurora_cold/north.png",
+      "size": [
+        341,
+        378
+      ],
+      "sha256": "72a49478d03ff7b7ed8fac0da4c0525385cc18860dedbb366496f203a807cb0e",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        23.6,
+        17.08
+      ],
+      "sill_b": [
+        292.71,
+        72.37
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_aurora_cold",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "极光穹仓·冷蓝",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/aurora_cold.png",
+      "reference_sha256": "89dde9d748bff8d62ad72edd31c386f519bbc8762238412912faec0304f13733",
+      "candidate": "res://tests/m32_home_art/snow/aurora_cold/south.png",
+      "size": [
+        367,
+        362
+      ],
+      "sha256": "c67192a7da6360ba4e02942029b63d41d7a8f27bd9551540e8d6dd024e04414b",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        325.58,
+        349.36
+      ],
+      "sill_b": [
+        20.41,
+        286.66
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_frost_vent_stack",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "霜檐三烟囱",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/frost_vent_stack.png",
+      "reference_sha256": "44fe671f8de60f3f0059cb24519ca0ae801f0d1913a0c446bb5d689f62f0326e",
+      "candidate": "res://tests/m32_home_art/snow/frost_vent_stack/west.png",
+      "size": [
+        395,
+        320
+      ],
+      "sha256": "28698c6f2e58709194dba7b0d4bb15313893cea04d1e74cf932be368d59a0408",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        67.89,
+        299.6
+      ],
+      "sill_b": [
+        13.7,
+        75.98
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_frost_vent_stack",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "霜檐三烟囱",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/frost_vent_stack.png",
+      "reference_sha256": "44fe671f8de60f3f0059cb24519ca0ae801f0d1913a0c446bb5d689f62f0326e",
+      "candidate": "res://tests/m32_home_art/snow/frost_vent_stack/east.png",
+      "size": [
+        414,
+        334
+      ],
+      "sha256": "8910493fd39a481e5101395ad16b7b468ecff8479edeba028e6ccd7d361086e4",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        341.29,
+        78.05
+      ],
+      "sill_b": [
+        398.21,
+        312.91
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_frost_vent_stack",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "霜檐三烟囱",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/frost_vent_stack.png",
+      "reference_sha256": "44fe671f8de60f3f0059cb24519ca0ae801f0d1913a0c446bb5d689f62f0326e",
+      "candidate": "res://tests/m32_home_art/snow/frost_vent_stack/north.png",
+      "size": [
+        349,
+        385
+      ],
+      "sha256": "0f8a405a3d4bda95a9a8265050cd7c9d2e4a1dcb8f7d87d57ee542e58adfbb06",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        23.91,
+        16.32
+      ],
+      "sill_b": [
+        299.32,
+        72.9
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_frost_vent_stack",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "霜檐三烟囱",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/frost_vent_stack.png",
+      "reference_sha256": "44fe671f8de60f3f0059cb24519ca0ae801f0d1913a0c446bb5d689f62f0326e",
+      "candidate": "res://tests/m32_home_art/snow/frost_vent_stack/south.png",
+      "size": [
+        405,
+        412
+      ],
+      "sha256": "4b99fb6dbc274a6324678a30b4946bb05935904684e95dbc36931b8a9c0637ed",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        358.84,
+        398.79
+      ],
+      "sill_b": [
+        21.82,
+        329.56
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_aurora_prism",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "冰晶折光仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/aurora_prism.png",
+      "reference_sha256": "d55ceb1ac4fcbed515bf8bf70bbf9ff7f83ba6e8d08b08a30ed2b466d250f8f4",
+      "candidate": "res://tests/m32_home_art/snow/aurora_prism/west.png",
+      "size": [
+        386,
+        315
+      ],
+      "sha256": "77155d1a66274ed4d9e254abe2b7f49a0e7c0b5cb720944348a6b5a2ecd565d6",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        65.15,
+        295.46
+      ],
+      "sill_b": [
+        13.2,
+        81.09
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_aurora_prism",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "冰晶折光仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/aurora_prism.png",
+      "reference_sha256": "d55ceb1ac4fcbed515bf8bf70bbf9ff7f83ba6e8d08b08a30ed2b466d250f8f4",
+      "candidate": "res://tests/m32_home_art/snow/aurora_prism/east.png",
+      "size": [
+        414,
+        334
+      ],
+      "sha256": "b23188633decf60961ecba94af92242482f165e6b651c37e28dde429931d70c7",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        341.29,
+        78.27
+      ],
+      "sill_b": [
+        398.21,
+        313.13
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_aurora_prism",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "冰晶折光仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/aurora_prism.png",
+      "reference_sha256": "d55ceb1ac4fcbed515bf8bf70bbf9ff7f83ba6e8d08b08a30ed2b466d250f8f4",
+      "candidate": "res://tests/m32_home_art/snow/aurora_prism/north.png",
+      "size": [
+        356,
+        386
+      ],
+      "sha256": "71432b035c9a10b604234a0fc726122cead05158156d38f8e4c4a22f179c1736",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        23.93,
+        17.32
+      ],
+      "sill_b": [
+        299.34,
+        73.9
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_aurora_prism",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "冰晶折光仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/aurora_prism.png",
+      "reference_sha256": "d55ceb1ac4fcbed515bf8bf70bbf9ff7f83ba6e8d08b08a30ed2b466d250f8f4",
+      "candidate": "res://tests/m32_home_art/snow/aurora_prism/south.png",
+      "size": [
+        377,
+        386
+      ],
+      "sha256": "3626a7805dd574f69e3e50cf8d630b9fa5ab6af079a1d134f53610a2cd5307f3",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        334.66,
+        373.03
+      ],
+      "sill_b": [
+        20.38,
+        308.46
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_alpine_beacon",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "高山巡灯仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/alpine_beacon.png",
+      "reference_sha256": "326f8921acc686d59c7b786e419dab6d0165b187f7f72b288787f500ffa40daf",
+      "candidate": "res://tests/m32_home_art/snow/alpine_beacon/west.png",
+      "size": [
+        413,
+        327
+      ],
+      "sha256": "37717b30f1fee7aa119590a9ddfba514b08f7ab6eb6942b302f4bbbe443ab389",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        67.89,
+        306.55
+      ],
+      "sill_b": [
+        13.7,
+        82.93
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_alpine_beacon",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "高山巡灯仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/alpine_beacon.png",
+      "reference_sha256": "326f8921acc686d59c7b786e419dab6d0165b187f7f72b288787f500ffa40daf",
+      "candidate": "res://tests/m32_home_art/snow/alpine_beacon/east.png",
+      "size": [
+        414,
+        354
+      ],
+      "sha256": "5c87ffcf2ed6082aac76b7b6320f9b2108fb56e9eb8cdf9f9574e9a40615fe93",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        341.29,
+        98.02
+      ],
+      "sill_b": [
+        398.21,
+        332.88
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_alpine_beacon",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "高山巡灯仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/alpine_beacon.png",
+      "reference_sha256": "326f8921acc686d59c7b786e419dab6d0165b187f7f72b288787f500ffa40daf",
+      "candidate": "res://tests/m32_home_art/snow/alpine_beacon/north.png",
+      "size": [
+        349,
+        385
+      ],
+      "sha256": "546c80f69de725e23f9b9f890ade3df09f7fd4e6d7c006e29878bcfafb455877",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        23.91,
+        16.32
+      ],
+      "sill_b": [
+        299.32,
+        72.9
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_alpine_beacon",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "高山巡灯仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/alpine_beacon.png",
+      "reference_sha256": "326f8921acc686d59c7b786e419dab6d0165b187f7f72b288787f500ffa40daf",
+      "candidate": "res://tests/m32_home_art/snow/alpine_beacon/south.png",
+      "size": [
+        395,
+        417
+      ],
+      "sha256": "65aa08bece66e1fe9e56b0afa9ad347e67fe03dab295e27da67aa8012a33f3e7",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        350.34,
+        403.49
+      ],
+      "sill_b": [
+        21.14,
+        335.86
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_berry_warming_depot",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "梅莓暖炭仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/berry_warming_depot.png",
+      "reference_sha256": "26f3ba8a80aa40cb4bf5d819d10269af4d2aad64e8356f74f1b840ed92c3cd12",
+      "candidate": "res://tests/m32_home_art/snow/berry_warming_depot/west.png",
+      "size": [
+        403,
+        304
+      ],
+      "sha256": "9cf20ee5acd5a3b64484f46fc550f2ee0e4e6e41a3ecbf1ddb288c87ea7b0244",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        64.22,
+        284.91
+      ],
+      "sill_b": [
+        13.03,
+        73.68
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_berry_warming_depot",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "梅莓暖炭仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/berry_warming_depot.png",
+      "reference_sha256": "26f3ba8a80aa40cb4bf5d819d10269af4d2aad64e8356f74f1b840ed92c3cd12",
+      "candidate": "res://tests/m32_home_art/snow/berry_warming_depot/east.png",
+      "size": [
+        414,
+        347
+      ],
+      "sha256": "55a2fcb6cf879af92933c30964889ac2529d95149479904d6b9cfd1f2c8ab3f2",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        341.29,
+        91.14
+      ],
+      "sill_b": [
+        398.21,
+        326.0
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_berry_warming_depot",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "梅莓暖炭仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/berry_warming_depot.png",
+      "reference_sha256": "26f3ba8a80aa40cb4bf5d819d10269af4d2aad64e8356f74f1b840ed92c3cd12",
+      "candidate": "res://tests/m32_home_art/snow/berry_warming_depot/north.png",
+      "size": [
+        349,
+        385
+      ],
+      "sha256": "952aab18e6d54674c3306593d72642e1fb9b61ca09e7c0598acdab2d52beac1f",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        24.14,
+        16.32
+      ],
+      "sill_b": [
+        299.55,
+        72.9
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_berry_warming_depot",
+      "role": "shop",
+      "region": "region-05",
+      "display_name": "梅莓暖炭仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/berry_warming_depot.png",
+      "reference_sha256": "26f3ba8a80aa40cb4bf5d819d10269af4d2aad64e8356f74f1b840ed92c3cd12",
+      "candidate": "res://tests/m32_home_art/snow/berry_warming_depot/south.png",
+      "size": [
+        374,
+        402
+      ],
+      "sha256": "88ef94eb8f8c19d8cf5bb308c360ed1511cf798b4d6b9bede1eff5d7c28d6477",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        331.44,
+        389.13
+      ],
+      "sill_b": [
+        19.89,
+        325.12
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_default",
+      "role": "default",
+      "region": "region-06",
+      "display_name": "古根青玉阶库",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/default.png",
+      "reference_sha256": "0fefc4533ed8db10b5ee0de20773f77f47be7795dff208ab1c64b26b411555bc",
+      "candidate": "res://tests/m32_home_art/ancient/default/west.png",
+      "size": [
+        411,
+        338
+      ],
+      "sha256": "1ed0a6f94f60afeb456c1be5ea020a016f9cce2f79a17fa3599cece75338d3da",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        53.89,
+        307.78
+      ],
+      "sill_b": [
+        6.52,
+        112.3
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_default",
+      "role": "default",
+      "region": "region-06",
+      "display_name": "古根青玉阶库",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/default.png",
+      "reference_sha256": "0fefc4533ed8db10b5ee0de20773f77f47be7795dff208ab1c64b26b411555bc",
+      "candidate": "res://tests/m32_home_art/ancient/default/east.png",
+      "size": [
+        410,
+        351
+      ],
+      "sha256": "eb03514d1de2ab7e375c67c597b2585488ef8fa9817ed0d80b7886d4f7fdf485",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        305.38,
+        116.47
+      ],
+      "sill_b": [
+        354.66,
+        319.78
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_default",
+      "role": "default",
+      "region": "region-06",
+      "display_name": "古根青玉阶库",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/default.png",
+      "reference_sha256": "0fefc4533ed8db10b5ee0de20773f77f47be7795dff208ab1c64b26b411555bc",
+      "candidate": "res://tests/m32_home_art/ancient/default/north.png",
+      "size": [
+        348,
+        409
+      ],
+      "sha256": "796a9287b81d4395ba59c655c9c73dbcfd7cf1badb2459e5e53b884c3731395c",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        37.08,
+        78.96
+      ],
+      "sill_b": [
+        259.69,
+        124.69
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_default",
+      "role": "default",
+      "region": "region-06",
+      "display_name": "古根青玉阶库",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/default.png",
+      "reference_sha256": "0fefc4533ed8db10b5ee0de20773f77f47be7795dff208ab1c64b26b411555bc",
+      "candidate": "res://tests/m32_home_art/ancient/default/south.png",
+      "size": [
+        412,
+        402
+      ],
+      "sha256": "30e39a4ea80f8c2ba9c18b1ccfb2d9f7f059208a94e749ff1bb7220529ed5e38",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        340.32,
+        398.78
+      ],
+      "sill_b": [
+        38.54,
+        336.79
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_bronze_cross_ridge",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "铜脊锁仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/bronze_cross_ridge.png",
+      "reference_sha256": "6fb497e5d0d2bc0b733fcdb367d762e9259afaa0ae7c20235672300867fe97f8",
+      "candidate": "res://tests/m32_home_art/ancient/bronze_cross_ridge/west.png",
+      "size": [
+        412,
+        333
+      ],
+      "sha256": "37814c5af4004ec145286c5bf4267a95c6701a0ea53cd84169f808d2e5d48ce8",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        53.51,
+        303.09
+      ],
+      "sill_b": [
+        6.59,
+        109.48
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_bronze_cross_ridge",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "铜脊锁仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/bronze_cross_ridge.png",
+      "reference_sha256": "6fb497e5d0d2bc0b733fcdb367d762e9259afaa0ae7c20235672300867fe97f8",
+      "candidate": "res://tests/m32_home_art/ancient/bronze_cross_ridge/east.png",
+      "size": [
+        410,
+        345
+      ],
+      "sha256": "97b592f1d68a5163837ebd72fdc6fd80734878721e04e35872f6f29b4da741f9",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        307.72,
+        113.73
+      ],
+      "sill_b": [
+        356.41,
+        314.64
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_bronze_cross_ridge",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "铜脊锁仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/bronze_cross_ridge.png",
+      "reference_sha256": "6fb497e5d0d2bc0b733fcdb367d762e9259afaa0ae7c20235672300867fe97f8",
+      "candidate": "res://tests/m32_home_art/ancient/bronze_cross_ridge/north.png",
+      "size": [
+        343,
+        409
+      ],
+      "sha256": "e0f80192e79b9808ccc0a2e02d46a8158215e530d0de4f63a435b4ab783b154d",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        36.38,
+        76.59
+      ],
+      "sill_b": [
+        256.86,
+        121.89
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_bronze_cross_ridge",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "铜脊锁仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/bronze_cross_ridge.png",
+      "reference_sha256": "6fb497e5d0d2bc0b733fcdb367d762e9259afaa0ae7c20235672300867fe97f8",
+      "candidate": "res://tests/m32_home_art/ancient/bronze_cross_ridge/south.png",
+      "size": [
+        408,
+        402
+      ],
+      "sha256": "5747b2cebd96d9016866d0c5b3d0b5a0ec00248760cd2a0b7a632970d2742b33",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        337.95,
+        398.63
+      ],
+      "sill_b": [
+        37.93,
+        337.0
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_jade_double_stelae",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "双碑玉门仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/jade_double_stelae.png",
+      "reference_sha256": "492f3a39e6a11f48b99511ff378838a47690f7b5a062d1477f6aa277635bbf1f",
+      "candidate": "res://tests/m32_home_art/ancient/jade_double_stelae/west.png",
+      "size": [
+        409,
+        367
+      ],
+      "sha256": "3a96bf939c81421f374b58946e4dcb334c940edf16d32a4321cff6e6d3b73f7c",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        54.9,
+        336.25
+      ],
+      "sill_b": [
+        5.73,
+        133.36
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_jade_double_stelae",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "双碑玉门仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/jade_double_stelae.png",
+      "reference_sha256": "492f3a39e6a11f48b99511ff378838a47690f7b5a062d1477f6aa277635bbf1f",
+      "candidate": "res://tests/m32_home_art/ancient/jade_double_stelae/east.png",
+      "size": [
+        409,
+        383
+      ],
+      "sha256": "a24745afa1af9baaf3d75fa9318861fcaa883572bd55fe6659c7d3bb4e47e7f6",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        301.3,
+        139.31
+      ],
+      "sill_b": [
+        352.54,
+        350.77
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_jade_double_stelae",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "双碑玉门仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/jade_double_stelae.png",
+      "reference_sha256": "492f3a39e6a11f48b99511ff378838a47690f7b5a062d1477f6aa277635bbf1f",
+      "candidate": "res://tests/m32_home_art/ancient/jade_double_stelae/north.png",
+      "size": [
+        381,
+        409
+      ],
+      "sha256": "1b1d587c1b89783001a9feb4fa4f3249adfe4f2f38302fa756e2f45e6903b329",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        39.38,
+        80.44
+      ],
+      "sill_b": [
+        270.57,
+        127.93
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_jade_double_stelae",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "双碑玉门仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/jade_double_stelae.png",
+      "reference_sha256": "492f3a39e6a11f48b99511ff378838a47690f7b5a062d1477f6aa277635bbf1f",
+      "candidate": "res://tests/m32_home_art/ancient/jade_double_stelae/south.png",
+      "size": [
+        417,
+        368
+      ],
+      "sha256": "21069320b7df9253a298c06322a0c708f9aedf717433c5001ff89ebafce28483",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        321.7,
+        364.27
+      ],
+      "sill_b": [
+        36.18,
+        305.61
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_silver_root_clamp",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "银根抱印仓",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/silver_root_clamp.png",
+      "reference_sha256": "1b0744e866df7ae2ba52f25f2a223f9cd104bd893d6b62547356f7925b63c0f1",
+      "candidate": "res://tests/m32_home_art/ancient/silver_root_clamp/west.png",
+      "size": [
+        413,
+        333
+      ],
+      "sha256": "fcf15719aa113637174a416ff8357cb8ff127fc423da8c198c45adc6ac78f7d6",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        54.78,
+        302.91
+      ],
+      "sill_b": [
+        6.95,
+        105.56
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_silver_root_clamp",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "银根抱印仓",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/silver_root_clamp.png",
+      "reference_sha256": "1b0744e866df7ae2ba52f25f2a223f9cd104bd893d6b62547356f7925b63c0f1",
+      "candidate": "res://tests/m32_home_art/ancient/silver_root_clamp/east.png",
+      "size": [
+        410,
+        345
+      ],
+      "sha256": "b03a37c1e74a400c0481a988eb87597a09334d9302fd2b5786db585323fecad6",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        309.32,
+        109.29
+      ],
+      "sill_b": [
+        358.78,
+        313.36
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_silver_root_clamp",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "银根抱印仓",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/silver_root_clamp.png",
+      "reference_sha256": "1b0744e866df7ae2ba52f25f2a223f9cd104bd893d6b62547356f7925b63c0f1",
+      "candidate": "res://tests/m32_home_art/ancient/silver_root_clamp/north.png",
+      "size": [
+        345,
+        409
+      ],
+      "sha256": "b5a2f46732a556f68a6078a28db4f86bb9bbc40e500ef10fc7181f9b56fd36e5",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        37.69,
+        73.39
+      ],
+      "sill_b": [
+        262.34,
+        119.54
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_silver_root_clamp",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "银根抱印仓",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/silver_root_clamp.png",
+      "reference_sha256": "1b0744e866df7ae2ba52f25f2a223f9cd104bd893d6b62547356f7925b63c0f1",
+      "candidate": "res://tests/m32_home_art/ancient/silver_root_clamp/south.png",
+      "size": [
+        411,
+        400
+      ],
+      "sha256": "6858a365f61e689c6b5cdff2231ca0c5e382fd9d337dcb14595e535d5a1c63a3",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        342.36,
+        396.14
+      ],
+      "sill_b": [
+        38.66,
+        333.75
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_stone_archive_shelves",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "叠匣藏谷库",
+      "facing": "west",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/stone_archive_shelves.png",
+      "reference_sha256": "d4de8b2d45c7c8edc1b030cff1f947a49b3ba66e3e5920b0431056e8242913b7",
+      "candidate": "res://tests/m32_home_art/ancient/stone_archive_shelves/west.png",
+      "size": [
+        411,
+        337
+      ],
+      "sha256": "4583497b39904915eb11e9839c184034e79d075a85311d4f3a44d559e0e5eb6c",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        54.04,
+        307.44
+      ],
+      "sill_b": [
+        6.57,
+        111.57
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_stone_archive_shelves",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "叠匣藏谷库",
+      "facing": "east",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/stone_archive_shelves.png",
+      "reference_sha256": "d4de8b2d45c7c8edc1b030cff1f947a49b3ba66e3e5920b0431056e8242913b7",
+      "candidate": "res://tests/m32_home_art/ancient/stone_archive_shelves/east.png",
+      "size": [
+        410,
+        350
+      ],
+      "sha256": "c179ade5681a117cf4cc07f3e882ee6a8d0b305477538997b1cb9dad0010592b",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        305.79,
+        115.74
+      ],
+      "sill_b": [
+        355.14,
+        319.34
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_stone_archive_shelves",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "叠匣藏谷库",
+      "facing": "north",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/stone_archive_shelves.png",
+      "reference_sha256": "d4de8b2d45c7c8edc1b030cff1f947a49b3ba66e3e5920b0431056e8242913b7",
+      "candidate": "res://tests/m32_home_art/ancient/stone_archive_shelves/north.png",
+      "size": [
+        347,
+        409
+      ],
+      "sha256": "d35f076a7196269d0ef2dba05f3e3e801d4fd884b6c5a5738aa9709452a6ac93",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        36.25,
+        78.31
+      ],
+      "sill_b": [
+        259.31,
+        124.14
+      ]
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_stone_archive_shelves",
+      "role": "shop",
+      "region": "region-06",
+      "display_name": "叠匣藏谷库",
+      "facing": "south",
+      "reference": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/stone_archive_shelves.png",
+      "reference_sha256": "d4de8b2d45c7c8edc1b030cff1f947a49b3ba66e3e5920b0431056e8242913b7",
+      "candidate": "res://tests/m32_home_art/ancient/stone_archive_shelves/south.png",
+      "size": [
+        412,
+        410
+      ],
+      "sha256": "1d0adab73b35c04f6166fde1463599373cdd7dae8cb7324894810e4c90fc0f28",
+      "origin": "new-project-directional-art",
+      "status": "present; see Godot/visual test for approval",
+      "sill_a": [
+        340.9,
+        406.7
+      ],
+      "sill_b": [
+        38.28,
+        344.54
+      ]
+    }
+  ],
+  "issues": []
+}

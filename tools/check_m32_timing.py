@@ -10,6 +10,7 @@ import play_m3
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("arm", choices=["model", "p-matrix","p-real","ranged-controls", "old", "new", "fast", "slow-render"])
+    parser.add_argument("--legacy-waves",action="store_true",help="Historical B1/P and original S quantities")
     args = parser.parse_args()
     if not play_m3.idle():
         parser.error("Godot already running; no test launched")
@@ -26,10 +27,11 @@ def main():
                 rt.run(name,False,[],timeout=85)
                 if not play_m3.idle():raise RuntimeError("Godot did not exit")
         elif args.arm in ["model","p-matrix","p-real"]:
-            rt.run("m32_timing_test", False, ["--preview","--rework"]+(["--"+args.arm+"-only"] if args.arm!="model" else []),timeout=220)
+            rt.run("m32_timing_test", False, ["--preview","--rework"]+([] if args.legacy_waves else ["--m3-wave-floor","--scenery=B2"])+(["--"+args.arm+"-only"] if args.arm!="model" else []),timeout=220)
         else:
             arm = args.arm if args.arm in ["fast","slow-render"] else "normal"
             flags = ["--preview","--rework","--probe","--t10-growth","--t10-waves","--t10-fx","--r2-density","--r2-escort","--r2-food","--r2-hunt","--r2-ui","--r2-fx","--ranged=replace","--m3=S3","--m3-band=N","--m3-pattern=standard","--seed=13402","--m32-footage="+arm]
+            if not args.legacy_waves:flags += ["--m3-wave-floor","--m3c-bench"]
             if args.arm!="old":flags += ["--m32-timing"]
             rt.run("m3_play",True,flags,timeout=90)
     finally:

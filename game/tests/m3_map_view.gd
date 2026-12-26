@@ -267,6 +267,17 @@ func m3_paint_static_marks()->void:
 	if not m1_on() or app.model.m3_sample=="S0":return
 	M3Ink.paint_entrances(m3_base_marks,self,app.model.m1_layout(),entry_lanes,0.0,true)
 
+const FieldVisuals=preload("res://tests/m3c_field.gd")
+func paint_ground_flow_arrow(c:CanvasItem,p:Vector2,dir:Vector2,scale_:float,opacity:float,progress:float)->void:
+	if not FieldVisuals.route(self,c,p,dir,opacity,progress):
+		super.paint_ground_flow_arrow(c,p,dir,scale_,opacity,progress)
+
+func m3c_glyph(c:CanvasItem,id:String,p:Vector2,size_:Vector2)->bool:
+	return FieldVisuals.enabled(self) and FieldVisuals.mark(c,FieldVisuals.S+id,p,size_)
+
+func m3c_sync_order()->void:
+	FieldVisuals.order(self)
+
 func draw_ground_arrows()->void:
 	super.draw_ground_arrows()
 	if not m1_on() or app.model.m3_sample=="S0":return
@@ -274,7 +285,8 @@ func draw_ground_arrows()->void:
 	for lane in entry_lanes:mask|=1<<lane
 	if mask!=m3_last_mask and is_instance_valid(m3_base_marks):
 		m3_last_mask=mask;m3_base_marks.queue_redraw()
-	if mask:
+	# The final spawn still has a short arrival ripple after the warning mask empties.
+	if mask or (has_method("m3c_enabled") and call("m3c_enabled") and app.model.state.battle.phase=="battle"):
 		M3Ink.paint_entrances(road_arrow_layer,self,app.model.m1_layout(),entry_lanes,entry_light_time/ENTRY_CUE_PERIOD,false)
 
 # Draw the roof-bound health tag after the units, without intercepting input.

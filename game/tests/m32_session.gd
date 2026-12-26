@@ -21,6 +21,7 @@ func configure_m32(sample:String,band:String="N",old_timing:bool=false,ledger_bo
 		last_error="M3 第二批需要完整 R2 样板配置"
 		return false
 	var next:=PCatalog.new()
+	next.wave_floor=m3_requested_wave_floor and scenery=="B2"
 	next.sample=sample;next.band=band;next.free_army=true;next.scenery=scenery
 	next.wave_trial=t10_waves;next.pressure=t10_ranged
 	next.r2_density=t10_r2_density;next.r2_escort_map=t10_r2_escort
@@ -69,9 +70,22 @@ func wave_queue()->Array:
 ## Selective, nonpersistent trial seals. G010/G015 do not normally have this feature.
 ## Install the exact authored list before the first genuine boundary capture; an empty
 ## live list after buying a seal must never be replenished mid-mission.
+func _trial_seal_override()->bool:return m3_sample in ["P03","P08"]
+func _trial_face_approach()->bool:return m3_sample=="P03" and m32_scenery=="B2"
+
 func _remember_wave_start()->void:
 	var b:Dictionary=state.battle
-	if m3_sample in ["P03","P08"] and m1_active() and not b.has("grain_sealed_pads") and b.wave==0 and b.phase=="prep" and not b.has("wave_checkpoint"):
+	if _trial_face_approach() and m1_active() and b.phase=="prep" and b.wave==0 and not b.has("wave_checkpoint") and b.has("outpost"):
+		# The original scout starts facing the official route's left entry. Here
+		# read this real route just upstream; combat then tracks the actual foe.
+		var o:Dictionary=b.outpost
+		var geometry:Dictionary=m1_layout()
+		if geometry.has("trial_outpost_progress"):
+			o.at=roundi(path_length(int(o.lane))*float(geometry.trial_outpost_progress))
+		var contact:=enemy_position({"lane":o.lane,"distance":o.at})
+		var upstream:=enemy_position({"lane":o.lane,"distance":maxi(0,int(o.at)-12)})
+		if not is_equal_approx(upstream.x,contact.x):o.face=1 if upstream.x>contact.x else -1
+	if _trial_seal_override() and m1_active() and not b.has("grain_sealed_pads") and b.wave==0 and b.phase=="prep" and not b.has("wave_checkpoint"):
 		var declared:Array=m1_layout().level.grain_pad_ids
 		b.grain_sealed_pads=declared.duplicate()
 	super._remember_wave_start()
@@ -80,7 +94,7 @@ func _remember_wave_start()->void:
 ## and the shipped disk save decoder remains unmodified. A restored P-only seal is accepted
 ## solely for this active sample, exact rule/geometry, authored set and legal remainder.
 func validate_trial_wave_seals(restored:Dictionary)->bool:
-	if m3_sample not in ["P03","P08"] or not m1_active():return GrainPads.valid(restored)
+	if not _trial_seal_override() or not m1_active():return GrainPads.valid(restored)
 	if "--test-user" not in OS.get_cmdline_user_args() or not campaign is PCatalog:return false
 	if restored.get("level","")!=m3_level_id() or restored.get("id","")!=state.battle.id:return false
 	var lay:Dictionary=m1_layout()

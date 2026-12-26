@@ -8,6 +8,8 @@ const PAPER=Color("#fff4d8")
 const EARTH=Color("#665139")
 const RIM=Color("#a49365")
 const BLOCKED=Color("#90775c")
+const Field=preload("res://tests/m3c_field.gd")
+
 func cell_rect(i:int)->Rect2:
 	return Rect2(OFFSET+Vector2(i%15,floori(i/15.0))*SIZE,Vector2.ONE*SIZE)
 
@@ -32,6 +34,8 @@ func _draw()->void:
 	for c in m.m1_layout().seals:
 		if m.m1_cell_state(c)!="sealed":continue
 		var p:=cell_rect(c).get_center()
+		if view.has_method("m3c_enabled") and view.m3c_enabled():
+			preload("res://tests/m3c_seal_ink.gd").draw_closed(self,view,c,p);continue
 		view.GroundArt.sealed_pad_floor(self,p,false)
 		view.GroundArt.sealed_pad_sign(self,p+Vector2(-4,-1))
 		var price:=p+Vector2(4,10)
@@ -53,9 +57,14 @@ func _draw()->void:
 				draw_rect(r.grow(-2),Color(.40,.32,.25,.065))
 				corner_marks(r.grow(-3),Color(BLOCKED,.55),5,1.1)
 			"road":pass # do not stripe the path itself
+	var field:bool=Field.enabled(view)
 	var rows:Array=view.m1_cache_rows
 	for row:Dictionary in rows:
 		var rect:=cell_rect(int(row.cell_id)).grow(-3)
+		if field:
+			var pad_id:int=m.m1_layout().cell_to_pad.get(int(row.cell_id),-1)
+			var raised:bool=int(row.cell_id) in m.m1_layout().get("top",[]) or (pad_id>=0 and view.is_raised_pad(pad_id))
+			if Field.mark(self,Field.D+("advantage_cell" if raised else "recommend_cell"),rect.get_center(),rect.size):continue
 		corner_marks(rect,Color(LEAF,.95),12,2)
 		var pin:=rect.position+Vector2(9,8)
 		var leaf:=PackedVector2Array([pin+Vector2(-4,3),pin+Vector2(-2,-4),pin+Vector2(5,-5),pin+Vector2(3,2)])
@@ -70,7 +79,13 @@ func _draw()->void:
 	var m2_denied: String=view.m2_deploy_error(hover) if m.m2_enabled else ""
 	if m.m2_enabled:ok=m2_denied.is_empty()
 	var tint:=LEAF if ok else Color("#a96a4e")
-	draw_rect(bounds.grow(-2),Color(tint,.14));corner_marks(bounds.grow(-2),tint,13,2.1)
+	var painted:=false
+	if field:
+		var icon:="invalid_cell" if not ok else ("selected_cell" if state=="occupied" else "valid_cell")
+		painted=Field.mark(self,Field.D+icon,bounds.get_center(),bounds.size-Vector2(3,3))
+		if ok and fallen:Field.mark(self,Field.D+"fallen_replace_cue",bounds.get_center(),Vector2(24,21))
+	if not painted:
+		draw_rect(bounds.grow(-2),Color(tint,.14));corner_marks(bounds.grow(-2),tint,13,2.1)
 	if state=="prop":
 		for obj:Dictionary in m.m1_layout().props:
 			var o:Vector2i=obj.origin;var sz:Vector2i=obj.size

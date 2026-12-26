@@ -32,7 +32,8 @@ func p03()->void:
 	var b:Dictionary=m.state.battle
 	verify(b.has("outpost"),"P03 native outpost installed")
 	if not b.has("outpost"):return
-	verify(b.outpost.hp==42 and b.outpost.lane==0 and m.S5Combat.Outpost.point(m).is_equal_approx(Vector2(788,368)),"P03 5/38 actual lane anchor")
+	var expected:=Vector2(424,368) if m.m1_layout().has("trial_outpost_progress") else (Vector2(704,368) if m.m32_scenery=="B2" else Vector2(788,368))
+	verify(b.outpost.hp==42 and b.outpost.lane==0 and m.S5Combat.Outpost.point(m).is_equal_approx(expected),"P03 current midpoint / historical elbow on its actual lane")
 	if not start_test_wave(m,0):return
 	var s:Dictionary=b.outpost
 	m.combat.spawn({"enemy":"armadillo","lane":0,"distance":s.at-10.0})

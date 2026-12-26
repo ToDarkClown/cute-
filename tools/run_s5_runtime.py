@@ -11,6 +11,9 @@ def run(name,visible=False,extra=(),timeout=600,project=None):
  runtime=ROOT/'tmp'/('s5_'+name+'_'+str(time.time_ns()));runtime.mkdir(parents=True);env=dict(os.environ)
  for key in ['APPDATA','LOCALAPPDATA','TEMP','TMP']:
   p=runtime/key.lower();p.mkdir();env[key]=str(p)
+ if name in {'s7_sluice_five_flow_visual','s7_sluice_g152_04_pool_options'}:
+  from sluice_preview_fixture import stage
+  stage(ROOT/'research/garden-guard/sluice-waterflow-choices-20261220',Path(env['TEMP']))
  # Godot changes its working directory to --path. Resolve reports before
  # handing paths to it so relative CLI/workbench destinations still work.
  report_dir=Path(os.environ.get('GARDEN_GUARD_REPORT_DIR') or ROOT/'tmp/checks').resolve()

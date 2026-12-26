@@ -127,13 +127,17 @@ func complete_goal() -> void:
 func session_coins() -> int:
 	var amount := 0
 	for id in session_ledger:
-		amount+=int(GOLD.get(str(id).get_slice("/",1),0))
+		amount+=int(session_ledger[id]) if typeof(session_ledger[id])==TYPE_INT else int(GOLD.get(str(id).get_slice("/",1),0))
 	return amount
 
 
 # R2 trial only. Budgets crop output by the old/new number of intermissions;
 # the initial harvest and explicit reward purchases are not taken away.
 var _r2_base_crop_read := false
+
+# Optional isolated Q trial hook. All older R2 and mainline callers use the old quote.
+func _v5_crop_quote(_index: int, _base: int, _ratio: Vector2i) -> Dictionary:
+	return {}
 
 func r2_crop_fraction() -> Vector2i:
 	if not (t10_r2_food and t10_waves and active()) or state.battle.wave==0 or not WaveOverlay.PLAN.has(rework_level):
@@ -146,6 +150,8 @@ func r2_crop_fraction() -> Vector2i:
 func _r2_plot_quote(index:int) -> Dictionary:
 	var base:=super.plot_harvest_food(index)
 	var ratio:=r2_crop_fraction()
+	var v5:=_v5_crop_quote(index,base,ratio)
+	if not v5.is_empty(): return v5
 	var b:Dictionary=state.battle
 	var raw:=base*ratio.x+int(b.get("r2_crop_remainder",0))
 	var amount:=maxi(1,floori(float(raw)/ratio.y))
@@ -160,6 +166,7 @@ func farm(index:int,clear:bool=false,crop_id:String="daikon")->String:
 	if not t10_r2_food or not active() or index<0 or index>=b.plots.size() or not mature(index):
 		return super.farm(index,clear,crop_id)
 	var quoted:=_r2_plot_quote(index)
+	var pantry_before:int=_harvest_credits # one-time cards are paid by the parent, separately from base crop
 	var count:int=b.harvest_count
 	var opening:int=b.food
 	_r2_base_crop_read=true
@@ -170,6 +177,15 @@ func farm(index:int,clear:bool=false,crop_id:String="daikon")->String:
 	# objectives and pantry credits. Reconcile only the crop portion, not those actions.
 	b.food-=int(quoted.base)-int(quoted.amount)
 	b.r2_crop_remainder=quoted.remainder
+	if quoted.has("v5_den"):
+		b.v5_crop_num=quoted.v5_num
+		b.v5_crop_den=quoted.v5_den
+		if quoted.has("v5_fullrate_count"): b.v5_fullrate_count=quoted.v5_fullrate_count
+		# Ledger is in the isolated battle checkpoint; a rejected harvest never appears.
+		if not b.has("v5_harvest_receipts"): b.v5_harvest_receipts=[]
+		b.v5_harvest_receipts.append({"wave":int(b.wave)+1,"plot":index,"net":int(b.food)-opening,
+			"base":quoted.base,"main":quoted.main,"bonus":quoted.bonus,"pantry":pantry_before,"displayed":int(quoted.amount)+pantry_before,"old":quoted.old_ratio,
+			"fraction":quoted.ratio,"fullrate_credit":int(quoted.get("fullrate_credit",0)),"quoted":quoted.amount,"remainder":[quoted.v5_num,quoted.v5_den]})
 	# Accept the goal only after the final food and remainder are present.
 	if b.phase=="goal":complete_goal()
 	if quoted.amount==quoted.base:return msg

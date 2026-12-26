@@ -1,0 +1,198 @@
+{
+  "west": {
+    "a": [
+      78.578,
+      282.76
+    ],
+    "b": [
+      65.91,
+      194.146
+    ],
+    "model_door_span": 1.21,
+    "source_door_span": 1.21,
+    "mesh_span_xy": [
+      4.160746,
+      3.392403
+    ],
+    "source_mesh_span_xy": [
+      4.160746,
+      3.392403
+    ],
+    "door_mesh": "Transverse metal threshold at logical doorway",
+    "yaw_deg": 0,
+    "vertical_projection_tilt_deg": 14.3777,
+    "camera_azimuth_from_south_deg": -18.054,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.0225,
+        -0.605,
+        0.105
+      ],
+      [
+        -0.0225,
+        0.605,
+        0.105
+      ]
+    ],
+    "source_reference_sha256": "d55ceb1ac4fcbed515bf8bf70bbf9ff7f83ba6e8d08b08a30ed2b466d250f8f4",
+    "bound_a": [
+      76.973,
+      284.606
+    ],
+    "bound_b": [
+      63.777,
+      192.3
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  },
+  "east": {
+    "a": [
+      328.153,
+      182.146
+    ],
+    "b": [
+      315.485,
+      270.76
+    ],
+    "model_door_span": 1.21,
+    "source_door_span": 1.21,
+    "mesh_span_xy": [
+      4.160746,
+      3.392403
+    ],
+    "source_mesh_span_xy": [
+      4.160746,
+      3.392403
+    ],
+    "door_mesh": "Transverse metal threshold at logical doorway",
+    "yaw_deg": 180,
+    "vertical_projection_tilt_deg": -14.3777,
+    "camera_azimuth_from_south_deg": 18.054,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.0225,
+        -0.605,
+        0.105
+      ],
+      [
+        -0.0225,
+        0.605,
+        0.105
+      ]
+    ],
+    "source_reference_sha256": "d55ceb1ac4fcbed515bf8bf70bbf9ff7f83ba6e8d08b08a30ed2b466d250f8f4",
+    "bound_a": [
+      330.286,
+      180.3
+    ],
+    "bound_b": [
+      317.09,
+      272.606
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  },
+  "north": {
+    "a": [
+      107.627,
+      109.323
+    ],
+    "b": [
+      216.373,
+      109.323
+    ],
+    "model_door_span": 1.21,
+    "source_door_span": 1.21,
+    "mesh_span_xy": [
+      4.160746,
+      3.392403
+    ],
+    "source_mesh_span_xy": [
+      4.160746,
+      3.392403
+    ],
+    "door_mesh": "Transverse metal threshold at logical doorway",
+    "yaw_deg": -90,
+    "vertical_projection_tilt_deg": 0.0,
+    "camera_azimuth_from_south_deg": 0.0,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.0225,
+        -0.605,
+        0.105
+      ],
+      [
+        -0.0225,
+        0.605,
+        0.105
+      ]
+    ],
+    "source_reference_sha256": "d55ceb1ac4fcbed515bf8bf70bbf9ff7f83ba6e8d08b08a30ed2b466d250f8f4",
+    "bound_a": [
+      105.361,
+      107.85
+    ],
+    "bound_b": [
+      218.639,
+      107.85
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  },
+  "south": {
+    "a": [
+      201.724,
+      332.286
+    ],
+    "b": [
+      100.276,
+      332.286
+    ],
+    "model_door_span": 1.21,
+    "source_door_span": 1.21,
+    "mesh_span_xy": [
+      4.160746,
+      3.392403
+    ],
+    "source_mesh_span_xy": [
+      4.160746,
+      3.392403
+    ],
+    "door_mesh": "Transverse metal threshold at logical doorway",
+    "yaw_deg": 90,
+    "vertical_projection_tilt_deg": 0.0,
+    "camera_azimuth_from_south_deg": 0.0,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.0225,
+        -0.605,
+        0.105
+      ],
+      [
+        -0.0225,
+        0.605,
+        0.105
+      ]
+    ],
+    "source_reference_sha256": "d55ceb1ac4fcbed515bf8bf70bbf9ff7f83ba6e8d08b08a30ed2b466d250f8f4",
+    "bound_a": [
+      203.838,
+      333.66
+    ],
+    "bound_b": [
+      98.162,
+      333.66
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  }
+}

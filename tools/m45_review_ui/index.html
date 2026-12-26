@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>萝卜田 · M4/M5 地图审核工作台与 300 关节奏规划</title>
+  <link rel="stylesheet" href="/review.css">
+  <script defer src="/review.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&#10087;</span>
+      <div class="brand-text">
+        <h1>地图审核工作台</h1>
+        <small>守住萝卜田 · M4/M5 离线审图与 300 关规划</small>
+      </div>
+    </div>
+    <div class="toolbar-controls">
+      <label class="ctl">
+        <span>关卡需求</span>
+        <select id="qid">
+          <option value="Q01">Q01 · 春芽萝卜田</option>
+          <option value="Q02">Q02 · 盛夏溪谷</option>
+          <option value="Q03">Q03 · 远古萝卜之森</option>
+        </select>
+      </label>
+      <label class="ctl">
+        <span>地区探索</span>
+        <select id="region">
+          <option value="">随关卡默认</option>
+          <option value="spring">春芽萝卜田</option>
+          <option value="summer">盛夏溪谷</option>
+          <option value="autumn">金秋丰收镇</option>
+          <option value="forest">萤火幽林</option>
+          <option value="snow">冬雪山谷</option>
+          <option value="ancient">远古萝卜之森</option>
+        </select>
+      </label>
+      <label class="ctl ctl-seed">
+        <span>种子</span>
+        <input id="seed" type="number" min="0" max="4294967295" placeholder="方案默认">
+      </label>
+      <div class="ctl-btns">
+        <button id="frozen" type="button" title="从后端载入当前 Q 编号已冻结的三优候选">载入已定稿三优</button>
+        <button id="loadAllBatch" type="button" title="一次载入后端全部 Q 编号已冻结地图，用于 Q01–Q30 批量筛选、缩略图墙与 300 关规划">批量载入全库</button>
+        <button id="generate" type="button" class="primary" title="运行后端离线生成器筛选 24 路 × 6 景">生成并筛选候选</button>
+        <button id="importJsonBtn" type="button" title="仅在前端查看本地候选 JSON，不写入后端或冻结目录">导入JSON预览</button>
+        <input id="importJsonFile" type="file" accept=".json" hidden>
+      </div>
+    </div>
+    <div class="status-cluster">
+      <span id="dataOriginBadge" class="origin-pill origin-real">真实数据</span>
+      <span id="state" role="status" aria-live="polite">正在连接本地审图服务…</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Compact candidate strip, filters & view mode switcher -->
+    <section class="strip-bar" aria-label="候选对比与筛选">
+      <div class="strip-head">
+        <div class="mode-tabs" role="tablist" aria-label="审核视图模式">
+          <button id="modeSingle" type="button" class="mode-btn on" role="tab" aria-selected="true">单图精审</button>
+          <button id="modeCompare" type="button" class="mode-btn" role="tab" aria-selected="false">A/B/C 同尺寸对照</button>
+          <button id="modeDiff" type="button" class="mode-btn" role="tab" aria-selected="false">前后修改对比</button>
+          <button id="modeWall" type="button" class="mode-btn" role="tab" aria-selected="false">全库缩略图墙</button>
+          <button id="modeSynthesis" type="button" class="mode-btn" role="tab" aria-selected="false">地图综合审查</button>
+          <button id="modeM67" type="button" class="mode-btn">300关实际生产</button>
+          <button id="modePlanner" type="button" class="mode-btn mode-planner-btn" role="tab" aria-selected="false">300 关节奏规划</button>
+        </div>
+        <div class="filter-row">
+          <select id="fltRegion" aria-label="按区域筛选">
+            <option value="">全部区域</option>
+            <option value="spring">春芽萝卜田</option>
+            <option value="summer">盛夏溪谷</option>
+            <option value="autumn">金秋丰收镇</option>
+            <option value="forest">萤火幽林</option>
+            <option value="snow">冬雪山谷</option>
+            <option value="ancient">远古萝卜之森</option>
+          </select>
+          <select id="fltMech" aria-label="按机制筛选">
+            <option value="">全部机制</option>
+            <option value="warehouse">普通守仓</option>
+            <option value="outpost">前哨防守</option>
+            <option value="multilane">多路包围</option>
+            <option value="counterraid">反攻拆窝</option>
+            <option value="sluice">自动水闸</option>
+            <option value="dual">双筐分防</option>
+            <option value="escort">护送运菜车</option>
+            <option value="boss">首领围攻</option>
+          </select>
+          <select id="fltFamily" aria-label="按图案族筛选">
+            <option value="">全部图案族</option>
+          </select>
+          <select id="fltMouths" aria-label="按物理入口数筛选">
+            <option value="">全部口数</option>
+            <option value="1">1 口</option>
+            <option value="2">2 口</option>
+            <option value="3">3 口</option>
+            <option value="4+">≥4 口</option>
+          </select>
+          <select id="fltRoute" aria-label="按路线长短筛选">
+            <option value="">全部路长</option>
+            <option value="short">短线(&lt;20步)</option>
+            <option value="mid">中线(20–34步)</option>
+            <option value="long">长回旋(≥35步)</option>
+            <option value="shortspread">长短差(≥10步)</option>
+          </select>
+          <select id="fltSpace" aria-label="按可部署空间与宝物规模筛选">
+            <option value="">全部空间/宝物</option>
+            <option value="tight">紧空间(&lt;42格)</option>
+            <option value="balanced">中空间(42–48格)</option>
+            <option value="wide">宽空间(&gt;48格)</option>
+            <option value="large-treasure">含4格大宝物</option>
+            <option value="small-only">全单格小宝物</option>
+          </select>
+          <select id="fltTactic" aria-label="按主要战术筛选">
+            <option value="">全部战术</option>
+            <option value="front">前截</option>
+            <option value="back">仓前</option>
+            <option value="return">二入</option>
+            <option value="cross">交火</option>
+            <option value="hunt">清箱</option>
+            <option value="outpost">前哨</option>
+            <option value="special">特殊机制</option>
+          </select>
+          <select id="fltRisk" aria-label="按风险筛选">
+            <option value="">全部风险</option>
+            <option value="has-risk">含告警/热点风险</option>
+            <option value="clean">零告警</option>
+          </select>
+          <select id="fltVerdict" aria-label="按审核标注筛选">
+            <option value="">全部标注</option>
+            <option value="fav">♥ 已收藏</option>
+            <option value="recommend">✦ 推荐定稿</option>
+            <option value="like">★ 喜欢</option>
+            <option value="keep">✓ 保留</option>
+            <option value="revise">✎ 待修改</option>
+            <option value="reskin">需要换景</option>
+            <option value="rebox">需要调整宝物</option>
+            <option value="reroute">需要调整路线</option>
+            <option value="mech_weak">机制无意义</option>
+            <option value="too_similar">实际玩法过于相似</option>
+            <option value="reject">✕ 淘汰</option>
+            <option value="none">未标注</option>
+          </select>
+          <button id="loadDerivedBtn" type="button" title="载入 Trial v4 加长四段护送对照图 Q18-A-LONG (36步)">Q18加长对照</button>
+          <button id="loadMockBtn" type="button" class="chip-mock" title="开发回归对照用模拟样本（非正式冻结数据，仅前端离线验证）">离线模拟对照(开发)</button>
+        </div>
+        <span id="batchinfo" class="batch-meta"></span>
+      </div>
+      <div id="top" class="tri"></div>
+    </section>
+
+    <!-- Equal-size A/B/C & Cross-Group Comparison Board -->
+    <section id="compareBoard" class="compare-board" hidden aria-label="A/B/C 同尺寸与跨组对照面板">
+      <div class="panel-bar">
+        <div>
+          <strong id="compareHeading">A / B / C 同尺寸三优对照</strong>
+          <small id="compareMeta">同比例 16:9 同步图层对照；下方自动呈现真正影响玩法的核心差异。</small>
+        </div>
+        <div class="inline-tools">
+          <button id="cmpTriplet" type="button" class="mode-btn on">本组 A/B/C</button>
+          <button id="cmpPrevGroup" type="button" class="mode-btn">对比上一组</button>
+          <button id="cmpMostSimilar" type="button" class="mode-btn">对比最相似图</button>
+          <label class="mini-check"><input type="checkbox" id="cmpSyncLayers" checked>同步主图图层</label>
+          <button id="cmpClose" type="button">返回单图精审</button>
+        </div>
+      </div>
+      <div id="compareGrid" class="compare-grid"></div>
+      <div id="compareGameplayDiff" class="cmp-diff-wrap"></div>
+    </section>
+
+    <!-- Full 90-Map Lazy Thumbnail Wall & Nameless Blind Fun/Curio Mode -->
+    <section id="wallBoard" class="wall-board" hidden aria-label="全库缩略图墙与趣味奇物盲看模式">
+      <div class="panel-bar">
+        <div>
+          <strong>全库候选缩略图墙（支持 Q01–Q30 / 90 图懒加载 + 趣味/奇物无名称盲看模式）</strong>
+          <small id="wallMeta">按视口懒加载与分帧渲染，控制图片并发解码上限以避免卡顿。</small>
+        </div>
+        <div class="inline-tools">
+          <span id="wallPerfBadge" class="tiny-pill">性能监控：待命</span>
+          <button id="wallLoadAll" type="button" class="primary">批量载入全库</button>
+          <button id="wallClose" type="button">返回单图精审</button>
+        </div>
+      </div>
+      <div class="wall-controls">
+        <select id="wallFltQid" aria-label="按地图组筛选"><option value="">全部地图组</option></select>
+        <select id="wallFltRec" aria-label="按推荐状态筛选">
+          <option value="">全部推荐状态</option>
+          <option value="rec">仅推荐 / Top20</option>
+          <option value="non-rec">非推荐候选</option>
+          <option value="fav">♥ 已收藏</option>
+        </select>
+        <select id="wallFltTier" aria-label="按候选等级筛选">
+          <option value="">全部候选等级</option>
+          <option value="S">S · 标杆优选</option>
+          <option value="A">A · 正式候选</option>
+          <option value="B">B · 备选/微调</option>
+          <option value="C">C · 观察降权</option>
+          <option value="D">D · 建议淘汰</option>
+        </select>
+        <select id="wallFltKind" aria-label="按类别筛选">
+          <option value="">全部类别(常规/特殊/趣味/奇物)</option>
+          <option value="normal">常规普通图</option>
+          <option value="special">特殊机制图</option>
+          <option value="fun">趣味图</option>
+          <option value="curio">奇物图</option>
+        </select>
+        <label class="mini-check blind-pill"><input type="checkbox" id="wallBlindToggle">无名称缩略图盲看模式</label>
+        <label class="mini-check"><input type="checkbox" id="wallRoadOnlyToggle">仅看纯道路轮廓</label>
+        <label class="mini-check"><input type="checkbox" id="wallIncludeCatalog" checked>含 60 套趣味/奇物设计库(只读)</label>
+      </div>
+      <div id="wallGrid" class="wall-grid"></div>
+    </section>
+
+    <!-- Batch Map Synthesis & Q09-Q30 Comprehensive Audit View -->
+    <section id="synthesisBoard" class="synthesis-board" hidden aria-label="地图综合审查视图">
+      <div class="panel-bar">
+        <div>
+          <strong>地图综合审查视图（90 图全局路线相似度 · 景观重复审核 · Q03-C/Q08-C 独立对照）</strong>
+          <small id="synthMeta">基于真实可观测几何与冻结报告汇总；实机通关胜负未提供时明确标注「未验证」。</small>
+        </div>
+        <div class="inline-tools">
+          <button id="synthLoadAll" type="button" class="primary">批量载入全部已定稿组</button>
+          <button id="synthClose" type="button">返回单图精审</button>
+        </div>
+      </div>
+      <div id="synthKpis" class="synth-kpis"></div>
+      <div id="synthDist" class="synth-dist"></div>
+
+      <!-- Dedicated Independent Q03-C vs Q08-C Case Study -->
+      <div class="synth-box case-study-box">
+        <div class="panel-bar">
+          <div>
+            <h3>已发现高相似典型案例独立对照：Q03-C ↔ Q08-C（94% 上下镜像重合）</h3>
+            <small>保留独立对照档案，不改动冻结 JSON；可用于对比镜像重合、攻防结构与跨区换景差异。</small>
+          </div>
+          <label class="mini-check"><input type="checkbox" id="q03q08OverlayToggle" checked>叠加标红镜像重合路段</label>
+        </div>
+        <div id="synthQ03Q08Case"></div>
+      </div>
+
+      <div class="synth-split">
+        <div class="synth-box">
+          <h3>连续关卡（Q(n) → Q(n+1)）战术与景观重复风险</h3>
+          <div id="synthConsecutive" class="scroll"></div>
+        </div>
+        <div class="synth-box">
+          <h3>全局路线相似度审核（镜像 / 旋转 / 平移 / 拐点变体 / 口仓与攻防结构）</h3>
+          <div id="synthSimilarPairs" class="scroll"></div>
+        </div>
+      </div>
+
+      <div class="synth-box">
+        <h3>景观重复审核（主建筑 / 景群 / 实体占格 / 田地底饰 / 构图重心）</h3>
+        <div id="synthLandscapeAudit" class="scroll"></div>
+      </div>
+
+      <div class="synth-box">
+        <h3>全库候选综合表（实时响应上方筛选器，可直接行内设置候选等级与审核结论）</h3>
+        <div id="synthTableWrap" class="scroll synth-table-scroll"></div>
+      </div>
+    </section>
+
+    <!-- NEW: 300-Level Overall Pacing & Planning Workbench -->
+    <section id="plannerBoard" class="planner-board" hidden aria-label="300 关整体节奏规划工作台">
+      <div class="panel-bar">
+        <div>
+          <strong>300 关整体节奏规划工作台（独立规划草案 · 不写入正式 300 关）</strong>
+          <small id="plannerProvenance">真实冻结候选优先，清晰区分「真实候选」「设计库模拟」「规划占位」。</small>
+        </div>
+        <div class="inline-tools">
+          <button id="plannerLoadAll" type="button" class="primary">载入真实冻结库同步</button>
+          <button id="plannerUndo" type="button" disabled>← 撤销</button>
+          <button id="plannerRedo" type="button" disabled>恢复 →</button>
+          <button id="plannerCompareBtn" type="button">放大对比</button>
+          <button id="plannerResetDraft" type="button">重排草案</button>
+          <button id="plannerExportJson" type="button">导出规划JSON</button>
+          <button id="plannerExportMd" type="button">导出审核报告</button>
+          <button id="plannerImportBtn" type="button">导入规划JSON</button>
+          <input id="plannerImportFile" type="file" accept=".json" hidden>
+          <button id="plannerClose" type="button">返回单图精审</button>
+        </div>
+      </div>
+
+      <div class="planner-toolbar">
+        <div id="plannerZoneTabs" class="mode-tabs" role="tablist" aria-label="六大区域切换"></div>
+        <div class="inline-tools">
+          <label class="mini-ctl">每区关数
+            <input id="plannerPerZoneCount" type="number" min="5" max="80" value="50" style="width:58px">
+          </label>
+          <label class="mini-ctl">窗口范围
+            <select id="plannerWindowSize">
+              <option value="10" selected>连续 10 关</option>
+              <option value="20">连续 20 关</option>
+              <option value="50">整区 50 关</option>
+            </select>
+          </label>
+          <button id="plannerStepPrev" type="button">◀ 上一窗</button>
+          <button id="plannerStepNext" type="button">下一窗 ▶</button>
+          <label class="mini-ctl">重复预警(%)
+            <input id="plannerSimThresh" type="number" min="20" max="90" value="45" style="width:52px">
+          </label>
+        </div>
+      </div>
+
+      <div id="plannerWindowLabel" class="planner-window-bar"></div>
+      <div id="plannerKpis" class="synth-kpis"></div>
+
+      <!-- Level Type & Mechanism Cadence Strip -->
+      <div class="synth-box">
+        <h3>普通 / 特殊 / 趣味 / 奇物 / 放松 / 首领 关卡间隔轨（点击任意编号查逐波详情）</h3>
+        <div id="plannerCadenceStrip" class="cadence-strip"></div>
+      </div>
+
+      <!-- Dual Interactive Canvas Charts: Wave Threat Pressure Curve + Board Space Economy -->
+      <div class="planner-charts">
+        <div class="synth-box">
+          <h3>怪潮总量、单波峰值、远程怪与遁地压力曲线</h3>
+          <canvas id="plannerPressureCanvas" width="780" height="210"></canvas>
+        </div>
+        <div class="synth-box">
+          <h3>可部署格、黄金位置、封地与宝物占格统计</h3>
+          <canvas id="plannerSpaceCanvas" width="780" height="210"></canvas>
+        </div>
+      </div>
+
+      <div class="planner-bottom-split">
+        <div class="synth-box">
+          <h3>选中关卡逐波详情与节奏配置</h3>
+          <div id="plannerSlotDetail" class="planner-slot-detail"></div>
+        </div>
+        <div class="synth-box">
+          <h3>实时连续相似度与节奏重复预警（点击定位或放大对比）</h3>
+          <div id="plannerWarnings" class="risk-list"></div>
+        </div>
+      </div>
+
+      <!-- Consecutive Level Thumbnails + Reorder / Replace / Lock -->
+      <div class="synth-box">
+        <h3>连续关卡缩略图墙（支持手动调序、替换候选、锁定、勾选放大对比；调整后实时重算预警）</h3>
+        <div id="plannerCards" class="plan-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Before / After edit diff board (toggled via modeDiff) -->
+    <section id="diffBoard" class="diff-board" hidden aria-label="前后修改对比面板">
+      <div class="panel-bar">
+        <div>
+          <strong>前后修改对照与局部差异</strong>
+          <small id="diffMeta">对比当前版本与其上一版本或初始根版本的实际景物、宝箱与封格变化。</small>
+        </div>
+        <div class="inline-tools">
+          <label class="mini-ctl">对照基准
+            <select id="diffBaseSelect"></select>
+          </label>
+          <button id="diffClose" type="button">返回单图精审</button>
+        </div>
+      </div>
+      <div class="diff-grid">
+        <div class="diff-pane">
+          <div class="diff-pane-head"><b id="diffLeftTitle">对照基线</b><span id="diffLeftMeta"></span></div>
+          <canvas id="diffLeftCanvas" width="960" height="540"></canvas>
+        </div>
+        <div class="diff-pane">
+          <div class="diff-pane-head"><b id="diffRightTitle">当前版本</b><span id="diffRightMeta"></span></div>
+          <canvas id="diffRightCanvas" width="960" height="540"></canvas>
+        </div>
+      </div>
+      <div id="diffDetails" class="diff-details"></div>
+    </section>
+
+    <!-- Primary Hero Map + Compact Right Inspector Rail -->
+    <section class="workbench" id="singleBoard">
+      <div class="map-column">
+        <div class="map-header">
+          <div class="map-title-group">
+            <h2 id="selection">正在载入候选…</h2>
+            <span id="identity" class="id-chip"></span>
+            <span id="runtimeSyncChip" class="sync-chip unsynced">实战投影未同步</span>
+            <span id="editTargetBadge" class="target-chip">当前编辑：景群</span>
+          </div>
+          <div class="verdict-quick" role="group" aria-label="快速审核标注">
+            <button type="button" class="vbtn" id="vFav" title="收藏此候选">♥ 收藏</button>
+            <button type="button" class="vbtn" data-verdict="like" id="vLike">★ 喜欢</button>
+            <button type="button" class="vbtn" data-verdict="keep" id="vKeep">✓ 保留</button>
+            <select id="verdictSelect" class="mini-select" aria-label="细分审核结论" title="完整审核结论（推荐/喜欢/保留/待修改/换景/调宝/调路/机制弱/偏相似/淘汰）">
+              <option value="">细分结论…</option>
+              <option value="recommend">✦ 推荐定稿</option>
+              <option value="like">★ 喜欢 / 收藏</option>
+              <option value="keep">✓ 保留</option>
+              <option value="revise">✎ 待修改</option>
+              <option value="reskin">需要换景</option>
+              <option value="rebox">需要调整宝物</option>
+              <option value="reroute">需要调整路线</option>
+              <option value="mech_weak">机制无意义</option>
+              <option value="too_similar">实际玩法过于相似</option>
+              <option value="reject">✕ 淘汰</option>
+            </select>
+            <button type="button" class="vbtn" data-verdict="reject" id="vReject">✕ 淘汰</button>
+            <button type="button" class="zoom-btn" id="zoomOut" title="缩小">−</button>
+            <span id="zoomLabel" class="zoom-val">100%</span>
+            <button type="button" class="zoom-btn" id="zoomIn" title="放大">＋</button>
+            <button type="button" class="zoom-btn" id="zoomReset" title="重置缩放">1:1</button>
+            <button type="button" class="zoom-btn" id="openLightbox" title="大图放大查看">放大查看</button>
+          </div>
+        </div>
+
+        <!-- Layer toggles ribbon + Latest Playtest Rule Version Toggle -->
+        <div id="lays" class="layer-ribbon" role="toolbar" aria-label="地图图层与版本开关">
+          <label for="releaseVersion">试玩版本</label><select id="releaseVersion" title="切换实际道路、封位及实战规则"><option value="trial_v5" selected>V5 当前试玩</option><option value="trial_v4">V4 整体回看</option><option value="effective">V3.1 历史几何</option></select>
+          <span class="lay-grp">射程对照</span>
+          <div class="rule-toggle-group" role="group" aria-label="历史冻结与 Trial v4 新规切换">
+            <button type="button" id="ruleFrozen" class="sp-btn" title="仅显示历史冻结 JSON 原始数据">历史冻结</button>
+            <button type="button" id="ruleEffective" class="sp-btn" title="查看 Trial v4 新规（60%对敌射程、Q09-A新封禁、首领强化、7波4段护送）">当前射程</button>
+            <button type="button" id="ruleDiff" class="sp-btn on" title="双版本叠加对比交接90%与新规60%射程及机制差异">双版差异</button>
+          </div>
+          <span class="lay-sep"></span>
+          <span class="lay-grp">底图</span>
+          <label><input type="checkbox" id="realScene" checked>B2实景</label>
+          <label><input type="checkbox" id="arrows" checked>道路方向</label>
+          <label><input type="checkbox" id="laneIds">路线编号</label>
+          <label><input type="checkbox" id="mouths" checked>物理出怪口</label>
+          <span class="lay-sep"></span>
+          <span class="lay-grp">占格</span>
+          <label><input type="checkbox" id="solid">不可部署实体</label>
+          <label><input type="checkbox" id="occ">免费布阵格</label>
+          <label><input type="checkbox" id="treasures">大小宝物足迹</label>
+          <label><input type="checkbox" id="seals">封禁格</label>
+          <label><input type="checkbox" id="names">景群编号</label>
+          <span class="lay-sep"></span>
+          <span class="lay-grp">战术</span>
+          <label><input type="checkbox" id="tactics">优势/拐点/高地</label>
+          <label><input type="checkbox" id="rangeBands">近中远参考</label>
+          <label><input type="checkbox" id="cover">伙伴覆盖热度</label>
+          <span class="lay-sep"></span>
+          <span class="lay-grp">诊断</span>
+          <label><input type="checkbox" id="waveDirs">各波进攻方向</label>
+          <label><input type="checkbox" id="congestion">拥堵风险</label>
+          <label><input type="checkbox" id="homeRisk">仓体与脚格风险</label>
+          <label><input type="checkbox" id="specialLayer" checked>特殊机制标记</label>
+          <select id="waveDirSelect" class="mini-select" aria-label="选择波次方向" title="选择查看单波或全部波次进攻方向" hidden></select>
+        </div>
+
+        <!-- Special mechanism interactive controls -->
+        <div id="specialBar" class="special-bar" hidden></div>
+
+        <!-- Hero Map Viewport -->
+        <div id="canvasViewport" class="canvaswrap">
+          <div id="canvasStage" class="canvas-stage">
+            <canvas id="mainmap" width="960" height="540" aria-label="候选全景，点击脚格查守卫覆盖"></canvas>
+          </div>
+        </div>
+
+        <!-- Selected cell inspection + compact legend -->
+        <div class="map-footer">
+          <p id="cellhelp">点地图任一脚格，查看占用、四格宝物整块足迹、原射程 vs 缩10%射程覆盖路段与关键拐点。</p>
+          <div id="legend" class="legend">
+            <span class="lg-free">免费格</span>
+            <span class="lg-solid">实体占格</span>
+            <span class="lg-box">宝物(1/4格)</span>
+            <span class="lg-seal">封禁格</span>
+            <span class="lg-adv">优势/覆盖</span>
+            <span class="lg-risk">风险/缩程损失</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Tabbed Right Inspector Rail -->
+      <aside class="inspector" aria-label="审图检查与编辑侧栏">
+        <div class="rail-tabs" role="tablist">
+          <button type="button" class="rail-tab on" data-rail="edit" id="tabEdit" role="tab" aria-selected="true">守卫与编辑</button>
+          <button type="button" class="rail-tab" data-rail="quality" id="tabQuality" role="tab" aria-selected="false">质量与新规 <span id="riskCountBadge" class="count-pill">0</span></button>
+          <button type="button" class="rail-tab" data-rail="notes" id="tabNotes" role="tab" aria-selected="false">意见与导出</button>
+        </div>
+
+        <!-- Rail Tab 1: Guard coverage, warehouse skin preview, locks, real edits, version history -->
+        <div class="rail-pane" id="paneEdit">
+          <div class="rail-block">
+            <div class="row-between">
+              <label for="actor">已解锁伙伴覆盖（含缩10%对照）</label>
+              <span id="openingFoodBadge" class="tiny-pill">开局粮 --</span>
+            </div>
+            <select id="actor"></select>
+            <div id="actorinfo" class="mono-note"></div>
+          </div>
+
+          <div class="rail-block">
+            <label for="skin">同区仓库门口对照（仅预览）</label>
+            <select id="skin"></select>
+            <div id="skininfo" class="tiny-note"></div>
+          </div>
+
+          <div class="rail-block">
+            <div class="row-between">
+              <h3>景群锁定与局部重抽</h3>
+              <span id="lockSummary" class="tiny-pill">已锁 0</span>
+            </div>
+            <div id="groups" class="lock-grid"></div>
+            <div class="editrow">
+              <button id="editScene" type="button" data-target="景群">固定道路，重排未锁景群</button>
+              <button id="editBox" type="button" data-target="宝箱">只重抽宝箱</button>
+              <button id="editSeal" type="button" data-target="封禁格">只重抽封格</button>
+              <button id="editAtmos" type="button" data-target="环境氛围">仅重抽氛围</button>
+            </div>
+            <div id="editDiffBanner" class="diff-mini" hidden></div>
+            <small class="hint-line">重抽由后端生成新子版本，不改写原图；模拟/导入快照禁用后端编辑。</small>
+          </div>
+
+          <div class="rail-block">
+            <div class="row-between">
+              <h3>版本历史与分支</h3>
+              <button id="jumpDiffBtn" type="button" class="link-btn">查看前后差异</button>
+            </div>
+            <div class="histrow">
+              <button id="undo" type="button">← 撤销</button>
+              <button id="redo" type="button">恢复 →</button>
+              <select id="history" aria-label="跳至当前分支历史"></select>
+            </div>
+            <label class="sublabel" for="branches">本次会话版本（含分支）</label>
+            <div class="branch-row">
+              <select id="branches"></select>
+              <button id="openBranch" type="button" class="branchOpen">切换</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rail Tab 2: Quality Metrics, Latest Runtime Rule Diff, Guard Seat Quality & Clickable Risk Locator -->
+        <div class="rail-pane" id="paneQuality" hidden>
+          <div class="rail-block">
+            <div class="row-between">
+              <h3>真实几何与玩法指标</h3>
+              <span id="realTestStatus" class="tiny-pill">实机：未测</span>
+            </div>
+            <div id="qualityGrid" class="kv-grid"></div>
+          </div>
+          <div class="rail-block">
+            <h3>最新试玩规则与守位质量对照（历史冻结 vs 实战新规）</h3>
+            <div id="runtimeRuleBox" class="runtime-rule-box"></div>
+          </div>
+          <div class="rail-block">
+            <h3>特殊机制 / 前哨摘要</h3>
+            <div id="specialSummaryBox" class="special-summary"></div>
+          </div>
+          <div class="rail-block">
+            <div class="row-between">
+              <h3>风险项定位（点击跳格）</h3>
+              <button id="clearRiskPing" type="button" class="link-btn">清除定位</button>
+            </div>
+            <div id="riskList" class="risk-list"></div>
+          </div>
+        </div>
+
+        <!-- Rail Tab 3: Frontend Review Annotations, Candidate Grade, Reasons & Export -->
+        <div class="rail-pane" id="paneNotes" hidden>
+          <div class="rail-block">
+            <div class="row-between">
+              <h3>候选评级与具体原因（独立保存）</h3>
+              <select id="tierSelect" class="mini-select" aria-label="候选等级">
+                <option value="">未评级</option>
+                <option value="S">S · 标杆优选</option>
+                <option value="A">A · 正式候选</option>
+                <option value="B">B · 备选/微调</option>
+                <option value="C">C · 观察降权</option>
+                <option value="D">D · 建议淘汰</option>
+              </select>
+            </div>
+            <label class="sublabel">具体原因（多选）</label>
+            <div class="tag-checks" id="reviewReasons"></div>
+            <label class="sublabel">快捷标签</label>
+            <div class="tag-checks" id="reviewTags">
+              <label><input type="checkbox" value="路线清晰">路线清晰</label>
+              <label><input type="checkbox" value="景群过密">景群过密</label>
+              <label><input type="checkbox" value="四格宝物佳">四格宝物佳</label>
+              <label><input type="checkbox" value="仓口偏紧">仓口偏紧</label>
+              <label><input type="checkbox" value="机制直观">机制直观</label>
+              <label><input type="checkbox" value="需实机复验">需实机复验</label>
+            </div>
+            <label class="sublabel" for="reviewComment">审核意见 / 修改建议</label>
+            <textarea id="reviewComment" rows="3" placeholder="记录路线读图、守位取舍、景群微调或淘汰理由…（独立本地保存，不覆盖真实冻结数据）"></textarea>
+            <div class="export-row">
+              <button id="exportNotesJson" type="button">导出审核JSON</button>
+              <button id="exportNotesMd" type="button">导出Markdown</button>
+              <button id="importNotesBtn" type="button">导入恢复JSON</button>
+              <input id="importNotesFile" type="file" accept=".json" hidden>
+            </div>
+            <small id="notesStatus" class="hint-line">独立导出收藏/推荐/等级/原因/意见，绝不覆盖真实冻结 JSON。</small>
+          </div>
+          <div class="rail-block">
+            <h3>已标注候选汇总</h3>
+            <div id="reviewLedger" class="ledger-list"></div>
+          </div>
+        </div>
+
+        <!-- Persistent Backend Save & Restore Strip -->
+        <div class="save-strip">
+          <div class="save-row">
+            <button id="save" type="button" class="primary">保存固定候选</button>
+            <select id="saved" aria-label="磁盘上的候选"></select>
+            <button id="restore" type="button">磁盘恢复</button>
+          </div>
+          <div id="result" role="status"></div>
+          <div id="playhelp"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Diagnostics: Wave capacity + Rejection records -->
+    <section class="diagnostics">
+      <div class="diag-col">
+        <div class="panel-bar">
+          <div>
+            <strong>怪潮承载与波次诊断</strong>
+            <small>按物理入口归并逻辑车道；静态承载证明与真实战斗分开。点击入口格可地图定位。</small>
+          </div>
+        </div>
+        <div id="waves"></div>
+      </div>
+      <div class="diag-col">
+        <div class="panel-bar">
+          <div>
+            <strong>淘汰与拒绝记录</strong>
+            <small id="rejsum"></small>
+          </div>
+        </div>
+        <div id="rejects"></div>
+      </div>
+    </section>
+
+    <!-- Six-Region Real Art Palette -->
+    <details class="paletteWrap">
+      <summary>六区真实美术图册 · 查看景群原画、四向仓库与功能物件（只读核查，不生成新关）</summary>
+      <div class="paletteHead">
+        <label class="ctl"><span>查阅区域</span><select id="paletteRegion"></select></label>
+        <label class="ctl"><span>类别过滤</span>
+          <select id="paletteFilter">
+            <option value="">全部类别</option>
+            <option value="主景">主景</option>
+            <option value="树林">树林</option>
+            <option value="小景">小景</option>
+            <option value="底饰">底饰</option>
+            <option value="功能物件">功能物件</option>
+            <option value="仓库">仓库</option>
+            <option value="地面">地面</option>
+          </select>
+        </label>
+        <small id="paletteInfo"></small>
+      </div>
+      <div id="palette"></div>
+    </details>
+  </main>
+
+  <!-- Zoom Lightbox Modal -->
+  <dialog id="lightbox" class="lightbox">
+    <div class="lightbox-head">
+      <strong id="lightboxTitle">大图细审</strong>
+      <div class="inline-tools">
+        <button id="lbZoomOut" type="button">−</button>
+        <span id="lbZoomVal">100%</span>
+        <button id="lbZoomIn" type="button">＋</button>
+        <button id="lbZoomReset" type="button">适应</button>
+        <button id="lbClose" type="button" class="primary">关闭 ×</button>
+      </div>
+    </div>
+    <div class="lightbox-body">
+      <canvas id="lightboxCanvas" width="1440" height="810"></canvas>
+    </div>
+    <p id="lbCellInfo" class="lb-info">点击大图任一格可同步定位检查；Esc 关闭。</p>
+  </dialog>
+
+  <!-- 300-Level Planner Replace Candidate Picker Dialog -->
+  <dialog id="plannerPickerDialog" class="lightbox planner-dialog">
+    <div class="lightbox-head">
+      <strong id="plannerPickerTitle">替换规划关卡候选</strong>
+      <div class="inline-tools">
+        <input id="plannerPickerSearch" type="search" placeholder="搜索 Q 编号 / 名称 / 图案族 / 区域…" style="width:240px">
+        <button id="plannerPickerClose" type="button" class="primary">关闭 ×</button>
+      </div>
+    </div>
+    <div id="plannerPickerList" class="picker-scroll"></div>
+  </dialog>
+
+  <!-- 300-Level Planner Multi-Level Zoomed Comparison Dialog -->
+  <dialog id="plannerCompareDialog" class="lightbox planner-dialog">
+    <div class="lightbox-head">
+      <strong>300 关连续关卡放大对比（真实候选 / 设计库模拟 / 规划占位明示）</strong>
+      <button id="plannerCompareClose" type="button" class="primary">关闭 ×</button>
+    </div>
+    <div id="plannerCompareGrid" class="compare-grid"></div>
+  </dialog>
+
+  <dialog id="m67Board" class="m67-board">
+    <header><div><strong>新版300关 · 真实隔离生产</strong><small id="m67Count">正在读取生产索引</small></div><button id="m67Refresh">刷新</button><button id="m67Close">关闭 ×</button></header>
+    <div class="m67-controls">
+      <label>区域<select id="m67Region"><option value="">六区全部</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="forest">幽林</option><option value="snow">雪</option><option value="ancient">远古</option></select></label>
+      <label>机制<select id="m67Kind"><option value="">全部机制</option><option value="warehouse">守仓</option><option value="multilane">多路</option><option value="outpost">前哨</option><option value="counterraid">反攻</option><option value="sluice">自动水闸</option><option value="dual">双筐</option><option value="escort">护送</option><option value="harvest">订单</option><option value="boss">首领</option></select></label>
+      <label>起始关<input type="number" id="m67First" min="1" max="300" value="1"></label>
+      <button id="m67Prev">上一段</button><select id="m67Span"><option value="10">10关</option><option value="20">20关</option><option value="50">50关</option><option value="300" selected>全部300关</option></select><button id="m67Next">下一段</button>
+      <label><input type="checkbox" id="m67Fun">趣味关</label><label><input type="checkbox" id="m67Blind">盲看</label>
+      <label>档位<select id="m67Profile"><option value="A">A 零成长</option><option value="C" selected>C 正常成长</option><option value="D">D 高成长</option></select></label>
+      <label>人工复核<select id="m67Verdict"><option value="">不限</option><option value="pending">待人工复核</option><option value="favorite">收藏</option><option value="recommend">推荐</option><option value="revise">待修改</option><option value="reject">淘汰</option></select></label>
+      <input id="m67CheckpointName" placeholder="批次备注" maxlength="100"><button id="m67Checkpoint">保存批次视图</button><select id="m67SavedBatch" aria-label="批次回看"></select><button id="m67Rollback">恢复所选批次视图</button><button id="m67Compare">并排对比</button><button id="m67DetailClose">收起详情</button>
+    </div>
+    <div id="m67Status" role="status"></div><div id="m67Display"></div>
+    <div id="m67Scroll" class="m67-scroll"><section id="m67Detail" hidden></section><section id="m67Wall" class="m67-wall"></section></div>
+  </dialog>
+  <footer>守住萝卜田 · M4/M5 地图审核工作台与 300 关规划　|　离线审图，不写正式存档与正式 300 关表，不启动后台 Godot。</footer>
+</body>
+</html>

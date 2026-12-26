@@ -1,0 +1,198 @@
+{
+  "west": {
+    "a": [
+      20.445,
+      288.3
+    ],
+    "b": [
+      5.408,
+      183.121
+    ],
+    "model_door_span": 1.317686,
+    "source_door_span": 1.317686,
+    "mesh_span_xy": [
+      3.592348,
+      3.407643
+    ],
+    "source_mesh_span_xy": [
+      3.592348,
+      3.407643
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": 0,
+    "vertical_projection_tilt_deg": 14.3777,
+    "camera_azimuth_from_south_deg": -18.054,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.43953,
+        -0.65884,
+        0.09216
+      ],
+      [
+        -0.43953,
+        0.65884,
+        0.09216
+      ]
+    ],
+    "source_reference_sha256": "79d9d790077c8a90218cbb2278ced57a11851c3fb9f969a50de00505dc62d5d1",
+    "bound_a": [
+      18.782,
+      291.068
+    ],
+    "bound_b": [
+      2.954,
+      180.353
+    ],
+    "inset_each_fraction": 0.025,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  },
+  "east": {
+    "a": [
+      396.621,
+      177.125
+    ],
+    "b": [
+      381.59,
+      282.261
+    ],
+    "model_door_span": 1.317686,
+    "source_door_span": 1.317686,
+    "mesh_span_xy": [
+      3.592348,
+      3.407643
+    ],
+    "source_mesh_span_xy": [
+      3.592348,
+      3.407643
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": 180,
+    "vertical_projection_tilt_deg": -14.3777,
+    "camera_azimuth_from_south_deg": 18.054,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.43953,
+        -0.65884,
+        0.09216
+      ],
+      [
+        -0.43953,
+        0.65884,
+        0.09216
+      ]
+    ],
+    "source_reference_sha256": "79d9d790077c8a90218cbb2278ced57a11851c3fb9f969a50de00505dc62d5d1",
+    "bound_a": [
+      404.061,
+      174.935
+    ],
+    "bound_b": [
+      388.404,
+      284.451
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.07,
+    "alpha_min_41x4": 255
+  },
+  "north": {
+    "a": [
+      112.682,
+      48.996
+    ],
+    "b": [
+      249.938,
+      48.996
+    ],
+    "model_door_span": 1.317686,
+    "source_door_span": 1.317686,
+    "mesh_span_xy": [
+      3.592348,
+      3.407643
+    ],
+    "source_mesh_span_xy": [
+      3.592348,
+      3.407643
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": -90,
+    "vertical_projection_tilt_deg": 0.0,
+    "camera_azimuth_from_south_deg": 0.0,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.43953,
+        -0.65884,
+        0.09216
+      ],
+      [
+        -0.43953,
+        0.65884,
+        0.09216
+      ]
+    ],
+    "source_reference_sha256": "79d9d790077c8a90218cbb2278ced57a11851c3fb9f969a50de00505dc62d5d1",
+    "bound_a": [
+      109.822,
+      47.289
+    ],
+    "bound_b": [
+      252.797,
+      47.289
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  },
+  "south": {
+    "a": [
+      228.393,
+      402.001
+    ],
+    "b": [
+      109.224,
+      402.001
+    ],
+    "model_door_span": 1.317686,
+    "source_door_span": 1.317686,
+    "mesh_span_xy": [
+      3.592348,
+      3.407643
+    ],
+    "source_mesh_span_xy": [
+      3.592348,
+      3.407643
+    ],
+    "door_mesh": "Flat threshold aligned to way into storage",
+    "yaw_deg": 90,
+    "vertical_projection_tilt_deg": 0.0,
+    "camera_azimuth_from_south_deg": 0.0,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.43953,
+        -0.65884,
+        0.09216
+      ],
+      [
+        -0.43953,
+        0.65884,
+        0.09216
+      ]
+    ],
+    "source_reference_sha256": "79d9d790077c8a90218cbb2278ced57a11851c3fb9f969a50de00505dc62d5d1",
+    "bound_a": [
+      230.876,
+      403.483
+    ],
+    "bound_b": [
+      106.741,
+      403.483
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  }
+}

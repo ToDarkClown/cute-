@@ -38,6 +38,8 @@ var _shade: Array[Vector2] = []
 var _sun: Array[Vector2] = []
 var _leaves: Array[Vector2] = []
 var _time := 0.0
+# Empty in normal play. An isolated native probe may supply a sequence-equivalent bloom painter.
+var flower_sequence_painter:Callable
 var _tick := 0.0
 var _reduced := false
 var _dense := false
@@ -850,6 +852,8 @@ func _draw_clump(p: Vector2, index: int, t: float) -> void:
 		draw_polyline(PackedVector2Array([root,bend,head]),LEAF_RIM,1.1,true)
 		draw_colored_polygon(PackedVector2Array([bend,bend+Vector2(-4.0,-4.4),bend+Vector2(-5.0,-1.2)]),LEAF_BASE)
 		var tint: Color = PETALS[(index+i)%PETALS.size()]
+		if flower_sequence_painter.is_valid():
+			flower_sequence_painter.call(self,head,side*0.24,tint,true);continue
 		for k in range(5):
 			var angle := float(k)*TAU/5.0 + side*0.24
 			draw_circle(head+Vector2.from_angle(angle)*2.65,2.0,tint,true,-1,true)

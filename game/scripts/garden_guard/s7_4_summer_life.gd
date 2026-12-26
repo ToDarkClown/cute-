@@ -55,6 +55,8 @@ var _flower_perches := 0
 var _level := 0
 var _sample_brook := false
 var _phase := 0.0
+# Defaults to native individual circles; only injectable for isolated equivalence tests.
+var flower_sequence_painter:Callable
 var _tick := 0.0
 var _reduced := false
 var _dense := false
@@ -333,6 +335,8 @@ func _draw_spray(root: Vector2, i: int) -> void:
 		var side := -1.0 if (i + j) % 2 == 0 else 1.0
 		draw_colored_polygon(PackedVector2Array([middle, middle + Vector2(side * 1.9, -2.45), middle + Vector2(side * 3.55, -2.7), middle + Vector2(side * 2.33, 0.10)]), Color(0.43, 0.61, 0.30, 0.89))
 		var bloom: Color = FLOWER_COLORS[(i + 2 * j) % FLOWER_COLORS.size()]
+		if flower_sequence_painter.is_valid():
+			flower_sequence_painter.call(self,top,float(i % 3)*0.77,bloom,false);continue
 		for k in 5:
 			var a := TAU * float(k) / 5.0 + float(i % 3) * 0.77
 			draw_circle(top + Vector2.from_angle(a) * 1.30, 0.98, bloom, true, -1.0, true)

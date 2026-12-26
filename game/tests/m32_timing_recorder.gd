@@ -13,7 +13,9 @@ func on_spawn(b:Dictionary,e:Dictionary,m)->void:
 	var cursor:int=b.spawn_cursor
 	var row:Dictionary=rows[cursor] if cursor<rows.size() else {}
 	var authored:bool=row.get("enemy","")==e.actor and row.get("at_tick",-1)==b.tick and row.get("lane",-1)==e.lane
-	var gate:=Cad.physical(m.campaign.layout.paths,e.lane)
+	var gate:Variant=Cad.physical(m.campaign.layout.paths,e.lane)
+	if (str(m.m3_sample).begins_with("Q") or ("--m67" in OS.get_cmdline_user_args() and str(m.m3_sample).begins_with("G"))) and b.goal.kind=="escort" and authored and row.has("ambush_progress"):
+		gate="ambush:"+str(m.enemy_position(e).snapped(Vector2.ONE))
 	var data:Dictionary={"id":e.id,"actor":e.actor,"lane":e.lane,"tick":b.tick,"gate":gate,"ordinal":cursor if authored else -1,"path_distance":e.distance,"xy":str(m.enemy_position(e)),"speed":m.combat.speed(e)*m.STEP,"pose":e.pose,"source":"queue" if authored else "pending","row":row.duplicate(true) if authored else {}}
 	if not authored or row.has("ambush_progress"):_touched[e.id]=true
 	for prev:Dictionary in w.spawn:

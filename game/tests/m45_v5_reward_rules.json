@@ -1,0 +1,33 @@
+{
+  "outpost": {
+    "survive_and_win": 1000,
+    "one_time": true,
+    "simulated": true
+  },
+  "treasure": {
+    "ticket_count": 10000,
+    "tiers": [
+      [
+        9500,
+        100,
+        600
+      ],
+      [
+        400,
+        601,
+        1000
+      ],
+      [
+        90,
+        1001,
+        5000
+      ],
+      [
+        10,
+        5001,
+        9999
+      ]
+    ],
+    "stable_uid": true
+  }
+}

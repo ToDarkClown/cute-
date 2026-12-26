@@ -35,6 +35,7 @@ static func run(t,kind:String)->void:
 	await t.shot("pressure-natural-start" if natural else "pressure-rich-prepare")
 	for wave in wi:
 		if natural:natural_prep(t)
+		var planned:Array=m.wave_queue()
 		if b.phase!="prep" or not m.start_wave():t.verify(false,"H staging failed at "+str(wave));return
 		var peak:=0
 		for step in 3600:
@@ -46,14 +47,19 @@ static func run(t,kind:String)->void:
 			if choices.is_empty():choices=b.candidates
 			if choices.is_empty() or not m.choose_upgrade(choices[0],b.reward_queue[0].source):break
 		if b.phase=="goal":m.complete_goal()
-		out.approach.append({"wave":wave+1,"phase":b.phase,"hp":b.hp,"peak":peak,"roster":b.guardians.size(),"food":b.food})
+		out.approach.append({"wave":wave+1,"phase":b.phase,"hp":b.hp,"peak":peak,"roster":b.guardians.size(),"food":b.food,"direct_count":planned.size(),"queue_sha256":JSON.stringify(planned).sha256_text()})
 	if b.phase!="prep" or b.wave!=wi:t.verify(false,"earlier waves not survived without assistance");t.opening.late_pressure=out;return
 	if natural:natural_prep(t)
-	out.active_queue_digest=JSON.stringify(m.wave_queue()).sha256_text();out.measurement_version=2;out.open_formation=b.guardians.map(func(g):return [int(g.id),str(g.actor),int(g.pad),int(g.hp),int(m.tier(g.id))]);out.starting_grain=budget;out.measured_roster=b.guardians.size();out.measured_open_food=b.food
+	var actual_queue:Array=m.wave_queue()
+	out.active_queue_digest=JSON.stringify(actual_queue).sha256_text();out.active_queue_count=actual_queue.size();out.measurement_version=3
+	out.wave_floor_active=bool(m.campaign.wave_floor);out.actual_switches=OS.get_cmdline_user_args();out.scenario_revision=m.m1_layout().revision;out.scenario_sample=m.m3_sample;out.scenario_band=m.m3_band
+	out.authored_wave_counts=m.state.battle.balance_level.waves.map(func(w):return w.spawns.size())
+	if out.wave_floor_active:t.verify(actual_queue.size()>=15 and out.approach.all(func(row):return row.direct_count>=15),"current floor on all measured/approach queues")
+	out.open_formation=b.guardians.map(func(g):return [int(g.id),str(g.actor),int(g.pad),int(g.hp),int(m.tier(g.id))]);out.starting_grain=budget;out.measured_roster=b.guardians.size();out.measured_open_food=b.food
 	v.rebuild();await t.frames(4);app.paused=false
 	await t.click_control(v.start)
-	var expected:int=m.wave_queue().size() if low else 24
-	t.verify(b.phase=="battle" and b.wave==wi and m.wave_queue().size()==expected,"real late-wave 24-spawn queue")
+	var expected:int=actual_queue.size()
+	t.verify(b.phase=="battle" and b.wave==wi and m.wave_queue().size()==expected and JSON.stringify(m.wave_queue()).sha256_text()==out.active_queue_digest,"actual preview queue unchanged on real battle start")
 	if low:out.fixture="ordinary W1 low-density: four real paid guards, no added grain, not a full-stage clear"
 	var before_hp:int=b.hp
 	var presenter=t.app.get_node_or_null("ReworkPresentation")

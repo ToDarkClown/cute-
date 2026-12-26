@@ -1,0 +1,1999 @@
+{
+  "scope": "Round 2 live tools/m45_review.py + real frozen Q01-Q08 (24 candidates) in headless Edge; NO Godot executed",
+  "timestamp": "2026-12-24T15:23:35.607Z",
+  "per_map": [
+    {
+      "id": "Q01-A",
+      "qid": "Q01",
+      "region": "spring",
+      "goal_kind": "warehouse",
+      "special_kind": null,
+      "is_mock": false,
+      "mouths": 1,
+      "lengths": [
+        42
+      ],
+      "free_cells": 43,
+      "large_boxes": [
+        "box"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_spring_default",
+      "special_bar_text": "",
+      "special_canvas_diff_px": 0,
+      "drawn_paths": [],
+      "markers_drawn": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q01-B",
+      "qid": "Q01",
+      "region": "spring",
+      "goal_kind": "warehouse",
+      "special_kind": null,
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        18,
+        25
+      ],
+      "free_cells": 52,
+      "large_boxes": [
+        "vault"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_spring_default",
+      "special_bar_text": "",
+      "special_canvas_diff_px": 0,
+      "drawn_paths": [],
+      "markers_drawn": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q01-C",
+      "qid": "Q01",
+      "region": "spring",
+      "goal_kind": "warehouse",
+      "special_kind": null,
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        48,
+        19
+      ],
+      "free_cells": 38,
+      "large_boxes": [],
+      "large_whole_select_ok": null,
+      "home_skin": "s74_landmark_home_spring_default",
+      "special_bar_text": "",
+      "special_canvas_diff_px": 0,
+      "drawn_paths": [],
+      "markers_drawn": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q02-A",
+      "qid": "Q02",
+      "region": "summer",
+      "goal_kind": "outpost",
+      "special_kind": null,
+      "is_mock": false,
+      "mouths": 1,
+      "lengths": [
+        20
+      ],
+      "free_cells": 58,
+      "large_boxes": [
+        "hay"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_summer_default",
+      "special_bar_text": "前哨防守全路中段 47.5%（格 62 · 朝向 west · 近身免费脚位 [46,47,76,77] · 前置拦截位 5 格）显示前哨脚位定位前哨格",
+      "special_canvas_diff_px": 2098,
+      "drawn_paths": [],
+      "markers_drawn": 1,
+      "missing_images": []
+    },
+    {
+      "id": "Q02-B",
+      "qid": "Q02",
+      "region": "summer",
+      "goal_kind": "outpost",
+      "special_kind": null,
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        42,
+        18
+      ],
+      "free_cells": 42,
+      "large_boxes": [
+        "hay"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_summer_default",
+      "special_bar_text": "前哨防守全路中段 50%（格 7 · 朝向 east · 近身免费脚位 [22] · 前置拦截位 30 格）显示前哨脚位定位前哨格",
+      "special_canvas_diff_px": 2099,
+      "drawn_paths": [],
+      "markers_drawn": 1,
+      "missing_images": []
+    },
+    {
+      "id": "Q02-C",
+      "qid": "Q02",
+      "region": "summer",
+      "goal_kind": "outpost",
+      "special_kind": null,
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        48,
+        51
+      ],
+      "free_cells": 35,
+      "large_boxes": [],
+      "large_whole_select_ok": null,
+      "home_skin": "s74_landmark_home_summer_default",
+      "special_bar_text": "前哨防守全路中段 49%（格 107 · 朝向 west · 近身免费脚位 [91,92] · 前置拦截位 17 格）显示前哨脚位定位前哨格",
+      "special_canvas_diff_px": 2100,
+      "drawn_paths": [],
+      "markers_drawn": 1,
+      "missing_images": []
+    },
+    {
+      "id": "Q03-A",
+      "qid": "Q03",
+      "region": "ancient",
+      "goal_kind": "multilane",
+      "special_kind": null,
+      "is_mock": false,
+      "mouths": 3,
+      "lengths": [
+        46,
+        37,
+        36
+      ],
+      "free_cells": 38,
+      "large_boxes": [
+        "box"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_ancient_default",
+      "special_bar_text": "",
+      "special_canvas_diff_px": 0,
+      "drawn_paths": [],
+      "markers_drawn": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q03-B",
+      "qid": "Q03",
+      "region": "ancient",
+      "goal_kind": "multilane",
+      "special_kind": null,
+      "is_mock": false,
+      "mouths": 3,
+      "lengths": [
+        44,
+        31,
+        23
+      ],
+      "free_cells": 40,
+      "large_boxes": [
+        "hay"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_ancient_default",
+      "special_bar_text": "",
+      "special_canvas_diff_px": 0,
+      "drawn_paths": [],
+      "markers_drawn": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q03-C",
+      "qid": "Q03",
+      "region": "ancient",
+      "goal_kind": "multilane",
+      "special_kind": null,
+      "is_mock": false,
+      "mouths": 3,
+      "lengths": [
+        21,
+        24,
+        11
+      ],
+      "free_cells": 44,
+      "large_boxes": [],
+      "large_whole_select_ok": null,
+      "home_skin": "s74_landmark_home_ancient_default",
+      "special_bar_text": "",
+      "special_canvas_diff_px": 0,
+      "drawn_paths": [],
+      "markers_drawn": 0,
+      "missing_images": []
+    },
+    {
+      "id": "Q04-A",
+      "qid": "Q04",
+      "region": "snow",
+      "goal_kind": "counterraid",
+      "special_kind": "counterraid",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        11,
+        21
+      ],
+      "free_cells": 54,
+      "large_boxes": [
+        "vault"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_snow_default",
+      "special_bar_text": "[真实] 反攻拆窝共 2 座独立窝点（北窝 · 果壳投手×2@格17 / 中窝 · 掘地小鼹鼠×2@格75）· 点击右侧切换拆除预览 ｜ 新规(源码对照·未同步)：绑真实出怪口[17/75] · 释放0格 · 高威胁 果壳投手×2 + 掘地小鼹鼠×2全窝保留模拟拆：北窝 · 果壳投手×2模拟拆：中/南口窝 · 掘地小鼹鼠×2",
+      "special_canvas_diff_px": 28980,
+      "drawn_paths": [
+        {
+          "id": "dispatch_north-lane-0",
+          "type": "counterraid_lane",
+          "points": 12
+        },
+        {
+          "id": "dispatch_south-lane-1",
+          "type": "counterraid_lane",
+          "points": 22
+        }
+      ],
+      "markers_drawn": 2,
+      "missing_images": [],
+      "nests": [
+        {
+          "id": "north",
+          "cell": 17,
+          "footprint": [
+            17
+          ],
+          "label": "北窝 · 果壳投手×2"
+        },
+        {
+          "id": "south",
+          "cell": 75,
+          "footprint": [
+            75
+          ],
+          "label": "中窝 · 掘地小鼹鼠×2"
+        }
+      ],
+      "north_delta": [
+        {
+          "wave": 1,
+          "base": 15,
+          "after": 15,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 2,
+          "base": 17,
+          "after": 15,
+          "cut": 2,
+          "source": "wave_spawns"
+        },
+        {
+          "wave": 3,
+          "base": 15,
+          "after": 15,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 4,
+          "base": 20,
+          "after": 20,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 5,
+          "base": 16,
+          "after": 16,
+          "cut": 0,
+          "source": "none"
+        }
+      ],
+      "south_delta": [
+        {
+          "wave": 1,
+          "base": 15,
+          "after": 15,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 2,
+          "base": 17,
+          "after": 15,
+          "cut": 2,
+          "source": "wave_spawns"
+        },
+        {
+          "wave": 3,
+          "base": 15,
+          "after": 15,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 4,
+          "base": 20,
+          "after": 20,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 5,
+          "base": 16,
+          "after": 16,
+          "cut": 0,
+          "source": "none"
+        }
+      ]
+    },
+    {
+      "id": "Q04-B",
+      "qid": "Q04",
+      "region": "snow",
+      "goal_kind": "counterraid",
+      "special_kind": "counterraid",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        23,
+        22
+      ],
+      "free_cells": 57,
+      "large_boxes": [
+        "vault"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_snow_default",
+      "special_bar_text": "[真实] 反攻拆窝共 2 座独立窝点（北窝 · 果壳投手×2@格15 / 中窝 · 掘地小鼹鼠×2@格90）· 点击右侧切换拆除预览 ｜ 新规(源码对照·未同步)：绑真实出怪口[15/90] · 释放0格 · 高威胁 果壳投手×2 + 掘地小鼹鼠×2全窝保留模拟拆：北窝 · 果壳投手×2模拟拆：中/南口窝 · 掘地小鼹鼠×2",
+      "special_canvas_diff_px": 28701,
+      "drawn_paths": [
+        {
+          "id": "dispatch_north-lane-0",
+          "type": "counterraid_lane",
+          "points": 24
+        },
+        {
+          "id": "dispatch_south-lane-1",
+          "type": "counterraid_lane",
+          "points": 23
+        }
+      ],
+      "markers_drawn": 2,
+      "missing_images": [],
+      "nests": [
+        {
+          "id": "north",
+          "cell": 15,
+          "footprint": [
+            15
+          ],
+          "label": "北窝 · 果壳投手×2"
+        },
+        {
+          "id": "south",
+          "cell": 90,
+          "footprint": [
+            90
+          ],
+          "label": "中窝 · 掘地小鼹鼠×2"
+        }
+      ],
+      "north_delta": [
+        {
+          "wave": 1,
+          "base": 15,
+          "after": 15,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 2,
+          "base": 17,
+          "after": 15,
+          "cut": 2,
+          "source": "wave_spawns"
+        },
+        {
+          "wave": 3,
+          "base": 15,
+          "after": 15,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 4,
+          "base": 20,
+          "after": 20,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 5,
+          "base": 16,
+          "after": 16,
+          "cut": 0,
+          "source": "none"
+        }
+      ],
+      "south_delta": [
+        {
+          "wave": 1,
+          "base": 15,
+          "after": 15,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 2,
+          "base": 17,
+          "after": 15,
+          "cut": 2,
+          "source": "wave_spawns"
+        },
+        {
+          "wave": 3,
+          "base": 15,
+          "after": 15,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 4,
+          "base": 20,
+          "after": 20,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 5,
+          "base": 16,
+          "after": 16,
+          "cut": 0,
+          "source": "none"
+        }
+      ]
+    },
+    {
+      "id": "Q04-C",
+      "qid": "Q04",
+      "region": "snow",
+      "goal_kind": "counterraid",
+      "special_kind": "counterraid",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        19,
+        22
+      ],
+      "free_cells": 48,
+      "large_boxes": [],
+      "large_whole_select_ok": null,
+      "home_skin": "s74_landmark_home_snow_default",
+      "special_bar_text": "[真实] 反攻拆窝共 2 座独立窝点（北窝 · 果壳投手×2@格15 / 中窝 · 掘地小鼹鼠×2@格104）· 点击右侧切换拆除预览 ｜ 新规(源码对照·未同步)：绑真实出怪口[15/104] · 释放0格 · 高威胁 果壳投手×2 + 掘地小鼹鼠×2全窝保留模拟拆：北窝 · 果壳投手×2模拟拆：中/南口窝 · 掘地小鼹鼠×2",
+      "special_canvas_diff_px": 35024,
+      "drawn_paths": [
+        {
+          "id": "dispatch_north-lane-0",
+          "type": "counterraid_lane",
+          "points": 20
+        },
+        {
+          "id": "dispatch_south-lane-1",
+          "type": "counterraid_lane",
+          "points": 23
+        }
+      ],
+      "markers_drawn": 2,
+      "missing_images": [],
+      "nests": [
+        {
+          "id": "north",
+          "cell": 15,
+          "footprint": [
+            15
+          ],
+          "label": "北窝 · 果壳投手×2"
+        },
+        {
+          "id": "south",
+          "cell": 104,
+          "footprint": [
+            104
+          ],
+          "label": "中窝 · 掘地小鼹鼠×2"
+        }
+      ],
+      "north_delta": [
+        {
+          "wave": 1,
+          "base": 15,
+          "after": 15,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 2,
+          "base": 17,
+          "after": 15,
+          "cut": 2,
+          "source": "wave_spawns"
+        },
+        {
+          "wave": 3,
+          "base": 15,
+          "after": 15,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 4,
+          "base": 20,
+          "after": 20,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 5,
+          "base": 16,
+          "after": 16,
+          "cut": 0,
+          "source": "none"
+        }
+      ],
+      "south_delta": [
+        {
+          "wave": 1,
+          "base": 15,
+          "after": 15,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 2,
+          "base": 17,
+          "after": 15,
+          "cut": 2,
+          "source": "wave_spawns"
+        },
+        {
+          "wave": 3,
+          "base": 15,
+          "after": 15,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 4,
+          "base": 20,
+          "after": 20,
+          "cut": 0,
+          "source": "none"
+        },
+        {
+          "wave": 5,
+          "base": 16,
+          "after": 16,
+          "cut": 0,
+          "source": "none"
+        }
+      ]
+    },
+    {
+      "id": "Q05-A",
+      "qid": "Q05",
+      "region": "summer",
+      "goal_kind": "sluice",
+      "special_kind": "sluice",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        24,
+        24,
+        20,
+        20
+      ],
+      "free_cells": 46,
+      "large_boxes": [
+        "vault"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_summer_default",
+      "special_bar_text": "[真实] 自动水闸闸格 66 · 湿地 2 格 [85,86] · W3@255t 换闸(7→8) · 专岸守位 12/10 · 双岸最大共覆 52%（点地图格实时查双岸覆盖差）北堤长弯 (16步)南渠湿地 (12步)双态叠加对比",
+      "special_canvas_diff_px": 40540,
+      "drawn_paths": [
+        {
+          "id": "north-bank",
+          "type": "sluice_branch",
+          "points": 17
+        },
+        {
+          "id": "south-bank",
+          "type": "sluice_branch",
+          "points": 13
+        }
+      ],
+      "markers_drawn": 3,
+      "missing_images": [],
+      "fork_cell": 66,
+      "wetland_cells": [
+        85,
+        86
+      ],
+      "branches": [
+        {
+          "id": "north-bank",
+          "label": "北堤长弯",
+          "laneIds": [
+            0,
+            1
+          ],
+          "cellsN": 17,
+          "exclusiveN": 14
+        },
+        {
+          "id": "south-bank",
+          "label": "南渠湿地",
+          "laneIds": [
+            2,
+            3
+          ],
+          "cellsN": 13,
+          "exclusiveN": 10
+        }
+      ],
+      "max_shared": 0.5235
+    },
+    {
+      "id": "Q05-B",
+      "qid": "Q05",
+      "region": "summer",
+      "goal_kind": "sluice",
+      "special_kind": "sluice",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        26,
+        24,
+        20,
+        18
+      ],
+      "free_cells": 48,
+      "large_boxes": [
+        "box"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_summer_default",
+      "special_bar_text": "[真实] 自动水闸闸格 67 · 湿地 2 格 [85,86] · W3@331t 换闸(8→7) · 专岸守位 6/9 · 双岸最大共覆 51%（点地图格实时查双岸覆盖差）北堤长弯 (15步)南渠湿地 (9步)双态叠加对比",
+      "special_canvas_diff_px": 37852,
+      "drawn_paths": [
+        {
+          "id": "north-bank",
+          "type": "sluice_branch",
+          "points": 16
+        },
+        {
+          "id": "south-bank",
+          "type": "sluice_branch",
+          "points": 10
+        }
+      ],
+      "markers_drawn": 3,
+      "missing_images": [],
+      "fork_cell": 67,
+      "wetland_cells": [
+        85,
+        86
+      ],
+      "branches": [
+        {
+          "id": "north-bank",
+          "label": "北堤长弯",
+          "laneIds": [
+            0,
+            1
+          ],
+          "cellsN": 16,
+          "exclusiveN": 13
+        },
+        {
+          "id": "south-bank",
+          "label": "南渠湿地",
+          "laneIds": [
+            2,
+            3
+          ],
+          "cellsN": 10,
+          "exclusiveN": 7
+        }
+      ],
+      "max_shared": 0.507
+    },
+    {
+      "id": "Q05-C",
+      "qid": "Q05",
+      "region": "summer",
+      "goal_kind": "sluice",
+      "special_kind": "sluice",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        26,
+        27,
+        22,
+        23
+      ],
+      "free_cells": 44,
+      "large_boxes": [
+        "vault"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_summer_default",
+      "special_bar_text": "[真实] 自动水闸闸格 66 · 湿地 2 格 [115,116] · W3@331t 换闸(11→4) · 专岸守位 14/11 · 双岸最大共覆 26%（点地图格实时查双岸覆盖差）北堤长弯 (18步)南渠湿地 (14步)双态叠加对比",
+      "special_canvas_diff_px": 43395,
+      "drawn_paths": [
+        {
+          "id": "north-bank",
+          "type": "sluice_branch",
+          "points": 19
+        },
+        {
+          "id": "south-bank",
+          "type": "sluice_branch",
+          "points": 15
+        }
+      ],
+      "markers_drawn": 3,
+      "missing_images": [],
+      "fork_cell": 66,
+      "wetland_cells": [
+        115,
+        116
+      ],
+      "branches": [
+        {
+          "id": "north-bank",
+          "label": "北堤长弯",
+          "laneIds": [
+            0,
+            1
+          ],
+          "cellsN": 19,
+          "exclusiveN": 15
+        },
+        {
+          "id": "south-bank",
+          "label": "南渠湿地",
+          "laneIds": [
+            2,
+            3
+          ],
+          "cellsN": 15,
+          "exclusiveN": 11
+        }
+      ],
+      "max_shared": 0.2582
+    },
+    {
+      "id": "Q06-A",
+      "qid": "Q06",
+      "region": "spring",
+      "goal_kind": "dual",
+      "special_kind": "dual",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        14,
+        24
+      ],
+      "free_cells": 46,
+      "large_boxes": [
+        "hay"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": null,
+      "special_bar_text": "[真实] 双筐分防独立双筐（上方粮筐 格32·6血 / 下方粮筐 格87·6血）· 间距 13 格 · 选中守卫双顾 0 / 仅上方粮筐 8 / 仅下方粮筐 14双筐总览仅看 上方粮筐仅看 下方粮筐",
+      "special_canvas_diff_px": 29686,
+      "drawn_paths": [
+        {
+          "id": "dual-path-basket-1",
+          "type": "dual_path",
+          "points": 15
+        },
+        {
+          "id": "dual-path-basket-2",
+          "type": "dual_path",
+          "points": 25
+        }
+      ],
+      "markers_drawn": 2,
+      "missing_images": [],
+      "baskets": [
+        {
+          "id": "basket-1",
+          "cell": 32,
+          "hp": 6,
+          "label": "上方粮筐",
+          "lane": 0
+        },
+        {
+          "id": "basket-2",
+          "cell": 87,
+          "hp": 6,
+          "label": "下方粮筐",
+          "lane": 1
+        }
+      ],
+      "dual_stats": {
+        "dist": 13,
+        "both": 0,
+        "onlyA": 8,
+        "onlyB": 14,
+        "labelA": "上方粮筐",
+        "labelB": "下方粮筐",
+        "baskets": [
+          {
+            "index": 0,
+            "id": "basket-1",
+            "label": "上方粮筐",
+            "cell": 32,
+            "facing": "east",
+            "hp": 6,
+            "maxHp": 6,
+            "lane": 0,
+            "worldRect": [
+              141,
+              182.407,
+              56,
+              45.593
+            ],
+            "doorWorld": [
+              172,
+              200
+            ],
+            "assetPath": "res://assets/garden_guard_s7_4/common/props/s74_basket_harvest.png",
+            "color": "#d45a2a",
+            "badgeColor": "#a83c1c"
+          },
+          {
+            "index": 1,
+            "id": "basket-2",
+            "label": "下方粮筐",
+            "cell": 87,
+            "facing": "west",
+            "hp": 6,
+            "maxHp": 6,
+            "lane": 1,
+            "worldRect": [
+              707,
+              350.407,
+              56,
+              45.593
+            ],
+            "doorWorld": [
+              732,
+              368
+            ],
+            "assetPath": "res://assets/garden_guard_s7_4/common/props/s74_basket_harvest.png",
+            "color": "#2a77b5",
+            "badgeColor": "#1e5b8f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q06-B",
+      "qid": "Q06",
+      "region": "spring",
+      "goal_kind": "dual",
+      "special_kind": "dual",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        20,
+        14
+      ],
+      "free_cells": 50,
+      "large_boxes": [
+        "hay"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": null,
+      "special_bar_text": "[真实] 双筐分防独立双筐（上方粮筐 格42·6血 / 下方粮筐 格77·6血）· 间距 13 格 · 选中守卫双顾 0 / 仅上方粮筐 8 / 仅下方粮筐 10双筐总览仅看 上方粮筐仅看 下方粮筐",
+      "special_canvas_diff_px": 27462,
+      "drawn_paths": [
+        {
+          "id": "dual-path-basket-1",
+          "type": "dual_path",
+          "points": 21
+        },
+        {
+          "id": "dual-path-basket-2",
+          "type": "dual_path",
+          "points": 15
+        }
+      ],
+      "markers_drawn": 2,
+      "missing_images": [],
+      "baskets": [
+        {
+          "id": "basket-1",
+          "cell": 42,
+          "hp": 6,
+          "label": "上方粮筐",
+          "lane": 0
+        },
+        {
+          "id": "basket-2",
+          "cell": 77,
+          "hp": 6,
+          "label": "下方粮筐",
+          "lane": 1
+        }
+      ],
+      "dual_stats": {
+        "dist": 13,
+        "both": 0,
+        "onlyA": 8,
+        "onlyB": 10,
+        "labelA": "上方粮筐",
+        "labelB": "下方粮筐",
+        "baskets": [
+          {
+            "index": 0,
+            "id": "basket-1",
+            "label": "上方粮筐",
+            "cell": 42,
+            "facing": "west",
+            "hp": 6,
+            "maxHp": 6,
+            "lane": 0,
+            "worldRect": [
+              707,
+              182.407,
+              56,
+              45.593
+            ],
+            "doorWorld": [
+              732,
+              200
+            ],
+            "assetPath": "res://assets/garden_guard_s7_4/common/props/s74_basket_harvest.png",
+            "color": "#d45a2a",
+            "badgeColor": "#a83c1c"
+          },
+          {
+            "index": 1,
+            "id": "basket-2",
+            "label": "下方粮筐",
+            "cell": 77,
+            "facing": "east",
+            "hp": 6,
+            "maxHp": 6,
+            "lane": 1,
+            "worldRect": [
+              141,
+              350.407,
+              56,
+              45.593
+            ],
+            "doorWorld": [
+              172,
+              368
+            ],
+            "assetPath": "res://assets/garden_guard_s7_4/common/props/s74_basket_harvest.png",
+            "color": "#2a77b5",
+            "badgeColor": "#1e5b8f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q06-C",
+      "qid": "Q06",
+      "region": "spring",
+      "goal_kind": "dual",
+      "special_kind": "dual",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        14,
+        15
+      ],
+      "free_cells": 51,
+      "large_boxes": [
+        "box"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": null,
+      "special_bar_text": "[真实] 双筐分防独立双筐（上方粮筐 格32·6血 / 下方粮筐 格72·6血）· 间距 12 格 · 选中守卫双顾 2 / 仅上方粮筐 10 / 仅下方粮筐 13双筐总览仅看 上方粮筐仅看 下方粮筐",
+      "special_canvas_diff_px": 24707,
+      "drawn_paths": [
+        {
+          "id": "dual-path-basket-1",
+          "type": "dual_path",
+          "points": 15
+        },
+        {
+          "id": "dual-path-basket-2",
+          "type": "dual_path",
+          "points": 16
+        }
+      ],
+      "markers_drawn": 2,
+      "missing_images": [],
+      "baskets": [
+        {
+          "id": "basket-1",
+          "cell": 32,
+          "hp": 6,
+          "label": "上方粮筐",
+          "lane": 0
+        },
+        {
+          "id": "basket-2",
+          "cell": 72,
+          "hp": 6,
+          "label": "下方粮筐",
+          "lane": 1
+        }
+      ],
+      "dual_stats": {
+        "dist": 12,
+        "both": 2,
+        "onlyA": 10,
+        "onlyB": 13,
+        "labelA": "上方粮筐",
+        "labelB": "下方粮筐",
+        "baskets": [
+          {
+            "index": 0,
+            "id": "basket-1",
+            "label": "上方粮筐",
+            "cell": 32,
+            "facing": "north",
+            "hp": 6,
+            "maxHp": 6,
+            "lane": 0,
+            "worldRect": [
+              144,
+              185.407,
+              56,
+              45.593
+            ],
+            "doorWorld": [
+              172,
+              200
+            ],
+            "assetPath": "res://assets/garden_guard_s7_4/common/props/s74_basket_harvest.png",
+            "color": "#d45a2a",
+            "badgeColor": "#a83c1c"
+          },
+          {
+            "index": 1,
+            "id": "basket-2",
+            "label": "下方粮筐",
+            "cell": 72,
+            "facing": "west",
+            "hp": 6,
+            "maxHp": 6,
+            "lane": 1,
+            "worldRect": [
+              707,
+              294.407,
+              56,
+              45.593
+            ],
+            "doorWorld": [
+              732,
+              312
+            ],
+            "assetPath": "res://assets/garden_guard_s7_4/common/props/s74_basket_harvest.png",
+            "color": "#2a77b5",
+            "badgeColor": "#1e5b8f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q07-A",
+      "qid": "Q07",
+      "region": "autumn",
+      "goal_kind": "escort",
+      "special_kind": "escort",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        22,
+        19
+      ],
+      "free_cells": 44,
+      "large_boxes": [
+        "vault"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_autumn_default",
+      "special_bar_text": "[真实] 七站护送七站护送（共 7 站 · 8 处伏击 · 菜车 14 血 · 速 58px/s · 发车格 104）· 点击站点查看预布防与伏击 ｜ 新规(源码对照·未同步)：安全距移位 0/8 处 · 3s预警完整全部7站1站2站3站4站5站6站7站",
+      "special_canvas_diff_px": 68425,
+      "drawn_paths": [
+        {
+          "id": "escort-route",
+          "type": "escort_route",
+          "points": 23
+        },
+        {
+          "id": "warehouse-bypass",
+          "type": "warehouse_bypass",
+          "points": 20
+        }
+      ],
+      "markers_drawn": 15,
+      "missing_images": [],
+      "station_count": 7,
+      "station_display_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "ambush_count": 8,
+      "path_ids": [
+        {
+          "id": "escort-route",
+          "pts": 23
+        },
+        {
+          "id": "warehouse-bypass",
+          "pts": 20
+        }
+      ]
+    },
+    {
+      "id": "Q07-B",
+      "qid": "Q07",
+      "region": "autumn",
+      "goal_kind": "escort",
+      "special_kind": "escort",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        36,
+        14
+      ],
+      "free_cells": 49,
+      "large_boxes": [],
+      "large_whole_select_ok": null,
+      "home_skin": "s74_landmark_home_autumn_default",
+      "special_bar_text": "[真实] 七站护送七站护送（共 7 站 · 8 处伏击 · 菜车 14 血 · 速 58px/s · 发车格 15）· 点击站点查看预布防与伏击 ｜ 新规(源码对照·未同步)：安全距移位 0/8 处 · 3s预警完整全部7站1站2站3站4站5站6站7站",
+      "special_canvas_diff_px": 81375,
+      "drawn_paths": [
+        {
+          "id": "escort-route",
+          "type": "escort_route",
+          "points": 37
+        },
+        {
+          "id": "warehouse-bypass",
+          "type": "warehouse_bypass",
+          "points": 15
+        }
+      ],
+      "markers_drawn": 15,
+      "missing_images": [],
+      "station_count": 7,
+      "station_display_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "ambush_count": 8,
+      "path_ids": [
+        {
+          "id": "escort-route",
+          "pts": 37
+        },
+        {
+          "id": "warehouse-bypass",
+          "pts": 15
+        }
+      ]
+    },
+    {
+      "id": "Q07-C",
+      "qid": "Q07",
+      "region": "autumn",
+      "goal_kind": "escort",
+      "special_kind": "escort",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        22,
+        14
+      ],
+      "free_cells": 52,
+      "large_boxes": [
+        "vault"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_autumn_default",
+      "special_bar_text": "[真实] 七站护送七站护送（共 7 站 · 8 处伏击 · 菜车 14 血 · 速 58px/s · 发车格 31）· 点击站点查看预布防与伏击 ｜ 新规(源码对照·未同步)：安全距移位 0/8 处 · 3s预警完整全部7站1站2站3站4站5站6站7站",
+      "special_canvas_diff_px": 53526,
+      "drawn_paths": [
+        {
+          "id": "escort-route",
+          "type": "escort_route",
+          "points": 23
+        },
+        {
+          "id": "warehouse-bypass",
+          "type": "warehouse_bypass",
+          "points": 15
+        }
+      ],
+      "markers_drawn": 15,
+      "missing_images": [],
+      "station_count": 7,
+      "station_display_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "ambush_count": 8,
+      "path_ids": [
+        {
+          "id": "escort-route",
+          "pts": 23
+        },
+        {
+          "id": "warehouse-bypass",
+          "pts": 15
+        }
+      ]
+    },
+    {
+      "id": "Q08-A",
+      "qid": "Q08",
+      "region": "forest",
+      "goal_kind": "boss",
+      "special_kind": "boss",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        40,
+        16
+      ],
+      "free_cells": 41,
+      "large_boxes": [
+        "vault"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_forest_default",
+      "special_bar_text": "[真实] 首领围攻首领「萤灯伏壳」 (590HP) · 入场 W6（路1 格104）· 后续清尾：W7 · 共尾 10 步 · 支路补防定位首领口(W6)定位清尾(W7)",
+      "special_canvas_diff_px": 261201,
+      "drawn_paths": [
+        {
+          "id": "boss-lane-0",
+          "type": "boss_path",
+          "points": 41
+        },
+        {
+          "id": "boss-lane-1",
+          "type": "support_path",
+          "points": 17
+        }
+      ],
+      "markers_drawn": 2,
+      "missing_images": [],
+      "boss_name": "萤灯伏壳",
+      "boss_hp": 590,
+      "boss_wave": 6,
+      "cleanup_waves": [
+        7
+      ],
+      "entry_cells": [
+        104
+      ],
+      "cleanup_cells": [
+        38
+      ]
+    },
+    {
+      "id": "Q08-B",
+      "qid": "Q08",
+      "region": "forest",
+      "goal_kind": "boss",
+      "special_kind": "boss",
+      "is_mock": false,
+      "mouths": 2,
+      "lengths": [
+        48,
+        35
+      ],
+      "free_cells": 42,
+      "large_boxes": [
+        "hay"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_forest_default",
+      "special_bar_text": "[真实] 首领围攻首领「萤灯伏壳」 (590HP) · 入场 W6（路1 格111）· 后续清尾：W7 · 共尾 32 步 · 集中火力定位首领口(W6)定位清尾(W7)",
+      "special_canvas_diff_px": 271278,
+      "drawn_paths": [
+        {
+          "id": "boss-lane-0",
+          "type": "boss_path",
+          "points": 49
+        },
+        {
+          "id": "boss-lane-1",
+          "type": "support_path",
+          "points": 36
+        }
+      ],
+      "markers_drawn": 2,
+      "missing_images": [],
+      "boss_name": "萤灯伏壳",
+      "boss_hp": 590,
+      "boss_wave": 6,
+      "cleanup_waves": [
+        7
+      ],
+      "entry_cells": [
+        111
+      ],
+      "cleanup_cells": [
+        81
+      ]
+    },
+    {
+      "id": "Q08-C",
+      "qid": "Q08",
+      "region": "forest",
+      "goal_kind": "boss",
+      "special_kind": "boss",
+      "is_mock": false,
+      "mouths": 3,
+      "lengths": [
+        23,
+        22,
+        12
+      ],
+      "free_cells": 43,
+      "large_boxes": [
+        "vault"
+      ],
+      "large_whole_select_ok": true,
+      "home_skin": "s74_landmark_home_forest_default",
+      "special_bar_text": "[真实] 首领围攻首领「萤灯伏壳」 (590HP) · 入场 W6（路1 格29）· 后续清尾：W7 · 共尾 1 步 · 多路夹击定位首领口(W6)定位清尾(W7)",
+      "special_canvas_diff_px": 259273,
+      "drawn_paths": [
+        {
+          "id": "boss-lane-0",
+          "type": "boss_path",
+          "points": 24
+        },
+        {
+          "id": "boss-lane-1",
+          "type": "support_path",
+          "points": 23
+        },
+        {
+          "id": "boss-lane-2",
+          "type": "support_path",
+          "points": 13
+        }
+      ],
+      "markers_drawn": 2,
+      "missing_images": [],
+      "boss_name": "萤灯伏壳",
+      "boss_hp": 590,
+      "boss_wave": 6,
+      "cleanup_waves": [
+        7
+      ],
+      "entry_cells": [
+        29
+      ],
+      "cleanup_cells": [
+        68
+      ]
+    }
+  ],
+  "mechanism_checks": [
+    {
+      "check": "Q01-A real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q01-A 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "box"
+      ]
+    },
+    {
+      "check": "Q01-B real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q01-B 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "vault"
+      ]
+    },
+    {
+      "check": "Q01-C real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q02-A real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q02-A 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "hay"
+      ]
+    },
+    {
+      "check": "Q02-B real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q02-B 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "hay"
+      ]
+    },
+    {
+      "check": "Q02-C real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q03-A real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q03-A 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "box"
+      ]
+    },
+    {
+      "check": "Q03-B real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q03-B 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "hay"
+      ]
+    },
+    {
+      "check": "Q03-C real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q04-A real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q04-A 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "vault"
+      ]
+    },
+    {
+      "check": "Q04-A counterraid 2 real nests + W2 17->15 both branches + canvas paths drawn",
+      "pass": false,
+      "extra": {
+        "nw2": {
+          "wave": 2,
+          "base": 17,
+          "after": 15,
+          "cut": 2,
+          "source": "wave_spawns"
+        },
+        "sw2": {
+          "wave": 2,
+          "base": 17,
+          "after": 15,
+          "cut": 2,
+          "source": "wave_spawns"
+        },
+        "diffPx": 28980,
+        "drawn": 2
+      }
+    },
+    {
+      "check": "Q04-B real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q04-B 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "vault"
+      ]
+    },
+    {
+      "check": "Q04-B counterraid 2 real nests + W2 17->15 both branches + canvas paths drawn",
+      "pass": false,
+      "extra": {
+        "nw2": {
+          "wave": 2,
+          "base": 17,
+          "after": 15,
+          "cut": 2,
+          "source": "wave_spawns"
+        },
+        "sw2": {
+          "wave": 2,
+          "base": 17,
+          "after": 15,
+          "cut": 2,
+          "source": "wave_spawns"
+        },
+        "diffPx": 28701,
+        "drawn": 2
+      }
+    },
+    {
+      "check": "Q04-C real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q04-C counterraid 2 real nests + W2 17->15 both branches + canvas paths drawn",
+      "pass": false,
+      "extra": {
+        "nw2": {
+          "wave": 2,
+          "base": 17,
+          "after": 15,
+          "cut": 2,
+          "source": "wave_spawns"
+        },
+        "sw2": {
+          "wave": 2,
+          "base": 17,
+          "after": 15,
+          "cut": 2,
+          "source": "wave_spawns"
+        },
+        "diffPx": 35024,
+        "drawn": 2
+      }
+    },
+    {
+      "check": "Q05-A real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q05-A 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "vault"
+      ]
+    },
+    {
+      "check": "Q05-A sluice gate + 2 branches + wetland + canvas paths drawn",
+      "pass": true,
+      "extra": {
+        "fork": 66,
+        "branches": 2,
+        "wet": [
+          85,
+          86
+        ],
+        "diffPx": 40540
+      }
+    },
+    {
+      "check": "Q05-B real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q05-B 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "box"
+      ]
+    },
+    {
+      "check": "Q05-B sluice gate + 2 branches + wetland + canvas paths drawn",
+      "pass": true,
+      "extra": {
+        "fork": 67,
+        "branches": 2,
+        "wet": [
+          85,
+          86
+        ],
+        "diffPx": 37852
+      }
+    },
+    {
+      "check": "Q05-C real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q05-C 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "vault"
+      ]
+    },
+    {
+      "check": "Q05-C sluice gate + 2 branches + wetland + canvas paths drawn",
+      "pass": true,
+      "extra": {
+        "fork": 66,
+        "branches": 2,
+        "wet": [
+          115,
+          116
+        ],
+        "diffPx": 43395
+      }
+    },
+    {
+      "check": "Q06-A real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q06-A 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "hay"
+      ]
+    },
+    {
+      "check": "Q06-A dual basket-1/basket-2 + 2 colored routes drawn",
+      "pass": true,
+      "extra": {
+        "baskets": [
+          {
+            "id": "basket-1",
+            "cell": 32,
+            "hp": 6,
+            "label": "上方粮筐",
+            "lane": 0
+          },
+          {
+            "id": "basket-2",
+            "cell": 87,
+            "hp": 6,
+            "label": "下方粮筐",
+            "lane": 1
+          }
+        ],
+        "diffPx": 29686
+      }
+    },
+    {
+      "check": "Q06-B real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q06-B 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "hay"
+      ]
+    },
+    {
+      "check": "Q06-B dual basket-1/basket-2 + 2 colored routes drawn",
+      "pass": true,
+      "extra": {
+        "baskets": [
+          {
+            "id": "basket-1",
+            "cell": 42,
+            "hp": 6,
+            "label": "上方粮筐",
+            "lane": 0
+          },
+          {
+            "id": "basket-2",
+            "cell": 77,
+            "hp": 6,
+            "label": "下方粮筐",
+            "lane": 1
+          }
+        ],
+        "diffPx": 27462
+      }
+    },
+    {
+      "check": "Q06-C real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q06-C 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "box"
+      ]
+    },
+    {
+      "check": "Q06-C dual basket-1/basket-2 + 2 colored routes drawn",
+      "pass": true,
+      "extra": {
+        "baskets": [
+          {
+            "id": "basket-1",
+            "cell": 32,
+            "hp": 6,
+            "label": "上方粮筐",
+            "lane": 0
+          },
+          {
+            "id": "basket-2",
+            "cell": 72,
+            "hp": 6,
+            "label": "下方粮筐",
+            "lane": 1
+          }
+        ],
+        "diffPx": 24707
+      }
+    },
+    {
+      "check": "Q07-A real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q07-A 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "vault"
+      ]
+    },
+    {
+      "check": "Q07-A escort 7 stations (1..7) + ambushes + escort/bypass routes drawn",
+      "pass": true,
+      "extra": {
+        "stations": 7,
+        "ambushes": 8,
+        "diffPx": 68425
+      }
+    },
+    {
+      "check": "Q07-B real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q07-B escort 7 stations (1..7) + ambushes + escort/bypass routes drawn",
+      "pass": true,
+      "extra": {
+        "stations": 7,
+        "ambushes": 8,
+        "diffPx": 81375
+      }
+    },
+    {
+      "check": "Q07-C real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q07-C 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "vault"
+      ]
+    },
+    {
+      "check": "Q07-C escort 7 stations (1..7) + ambushes + escort/bypass routes drawn",
+      "pass": true,
+      "extra": {
+        "stations": 7,
+        "ambushes": 8,
+        "diffPx": 53526
+      }
+    },
+    {
+      "check": "Q08-A real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q08-A 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "vault"
+      ]
+    },
+    {
+      "check": "Q08-A boss W6 + cleanup W7 (not empty) + boss/support paths drawn",
+      "pass": true,
+      "extra": {
+        "bossWave": 6,
+        "cleanup": [
+          7
+        ],
+        "diffPx": 261201
+      }
+    },
+    {
+      "check": "Q08-B real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q08-B 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "hay"
+      ]
+    },
+    {
+      "check": "Q08-B boss W6 + cleanup W7 (not empty) + boss/support paths drawn",
+      "pass": true,
+      "extra": {
+        "bossWave": 6,
+        "cleanup": [
+          7
+        ],
+        "diffPx": 271278
+      }
+    },
+    {
+      "check": "Q08-C real non-mock & zero missing images",
+      "pass": true,
+      "extra": []
+    },
+    {
+      "check": "Q08-C 4-cell treasure whole-footprint selection",
+      "pass": true,
+      "extra": [
+        "vault"
+      ]
+    },
+    {
+      "check": "Q08-C boss W6 + cleanup W7 (not empty) + boss/support paths drawn",
+      "pass": true,
+      "extra": {
+        "bossWave": 6,
+        "cleanup": [
+          7
+        ],
+        "diffPx": 259273
+      }
+    }
+  ],
+  "batch_and_responsive": [
+    {
+      "check": "Synthesis table displays all 24 real maps & 7 consecutive pairs",
+      "pass": false,
+      "extra": {
+        "totalRows": 90,
+        "consecRows": 29,
+        "tableRows": 90,
+        "kpiText": "已载入关卡组 / 候选30 组 · 90 张含特殊机制 / 4格大宝特殊 30 · 大宝 68 (76%)后端实战新规投影同步0/90 · 后端尚未同步（前端仅规则对照）真实战斗证据状态0/90 · 全部未验证(待Godot实测)审核进度 / 图片并发峰值已标 0/90 · 解码并发≤6/6",
+        "restoredCount": 3,
+        "restoredOk": true
+      }
+    },
+    {
+      "check": "Synthesis marks real combat evidence as 未验证 (no fabricated win rates)",
+      "pass": true,
+      "extra": "已载入关卡组 / 候选30 组 · 90 张含特殊机制 / 4格大宝特殊 30 · 大宝 68 (76%)后端实战新规投影同步0/90 · 后端尚未同步（前端仅规则对照）真实战斗证据状态0/90 · 全部未验证(待Godot实测)审核进度 / 图片并发峰值已标 0/90 · 解码并发≤6/6"
+    },
+    {
+      "check": "8-verdict export & JSON restore roundtrip works cleanly",
+      "pass": true,
+      "extra": {
+        "totalRows": 90,
+        "consecRows": 29,
+        "tableRows": 90,
+        "kpiText": "已载入关卡组 / 候选30 组 · 90 张含特殊机制 / 4格大宝特殊 30 · 大宝 68 (76%)后端实战新规投影同步0/90 · 后端尚未同步（前端仅规则对照）真实战斗证据状态0/90 · 全部未验证(待Godot实测)审核进度 / 图片并发峰值已标 0/90 · 解码并发≤6/6",
+        "restoredCount": 3,
+        "restoredOk": true
+      }
+    },
+    {
+      "check": "Compare mode supports Prev-Group 2-up view",
+      "pass": true,
+      "extra": null
+    },
+    {
+      "check": "Compare mode supports Most-Similar 2-up view",
+      "pass": true,
+      "extra": null
+    },
+    {
+      "check": "Viewport 1280x720 has no horizontal overflow (delta=-15px)",
+      "pass": true,
+      "extra": {
+        "w": 1280,
+        "h": 720,
+        "ov": -15
+      }
+    },
+    {
+      "check": "Viewport 1600x900 has no horizontal overflow (delta=-15px)",
+      "pass": true,
+      "extra": {
+        "w": 1600,
+        "h": 900,
+        "ov": -15
+      }
+    },
+    {
+      "check": "Viewport 1920x1080 has no horizontal overflow (delta=-15px)",
+      "pass": true,
+      "extra": {
+        "w": 1920,
+        "h": 1080,
+        "ov": -15
+      }
+    }
+  ],
+  "failures": [
+    "FAIL [Q04-A counterraid 2 real nests + W2 17->15 both branches + canvas paths drawn] {\"nw2\":{\"wave\":2,\"base\":17,\"after\":15,\"cut\":2,\"source\":\"wave_spawns\"},\"sw2\":{\"wave\":2,\"base\":17,\"after\":15,\"cut\":2,\"source\":\"wave_spawns\"},\"diffPx\":28980,\"drawn\":2}",
+    "FAIL [Q04-B counterraid 2 real nests + W2 17->15 both branches + canvas paths drawn] {\"nw2\":{\"wave\":2,\"base\":17,\"after\":15,\"cut\":2,\"source\":\"wave_spawns\"},\"sw2\":{\"wave\":2,\"base\":17,\"after\":15,\"cut\":2,\"source\":\"wave_spawns\"},\"diffPx\":28701,\"drawn\":2}",
+    "FAIL [Q04-C counterraid 2 real nests + W2 17->15 both branches + canvas paths drawn] {\"nw2\":{\"wave\":2,\"base\":17,\"after\":15,\"cut\":2,\"source\":\"wave_spawns\"},\"sw2\":{\"wave\":2,\"base\":17,\"after\":15,\"cut\":2,\"source\":\"wave_spawns\"},\"diffPx\":35024,\"drawn\":2}",
+    "FAIL [Synthesis table displays all 24 real maps & 7 consecutive pairs] {\"totalRows\":90,\"consecRows\":29,\"tableRows\":90,\"kpiText\":\"已载入关卡组 / 候选30 组 · 90 张含特殊机制 / 4格大宝特殊 30 · 大宝 68 (76%)后端实战新规投影同步0/90 · 后端尚未同步（前端仅规则对照）真实战斗证据状态0/90 · 全部未验证(待Godot实测)审核进度 / 图片并发峰值已标 0/90 · 解码并发≤6/6\",\"restoredCount\":3,\"restoredOk\":true}"
+  ],
+  "screenshots": [
+    "real_Q04-A_counterraid_north_demolished.png",
+    "real_Q05-A_sluice_north_bank.png",
+    "real_Q05-A_sluice_south_wetland.png",
+    "real_Q06-A_dual_baskets.png",
+    "real_Q07-A_escort_all_7_stops.png",
+    "real_Q07-A_escort_stop2_ambush.png",
+    "real_Q08-A_boss_w6_cleanup_w7.png",
+    "real_batch_synthesis_24maps.png",
+    "real_compare_prev_group.png"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "m45.trial-v4/4.0",
+  "base_policy": "m45.effective-policy/3.1",
+  "grid": [
+    15,
+    8
+  ],
+  "tile": 56,
+  "origin": [
+    60,
+    88
+  ],
+  "legacy_90_scale": [
+    9,
+    10
+  ],
+  "ranged_attack_scale": [
+    6,
+    10
+  ],
+  "actors": [
+    "bigmouth",
+    "healer",
+    "fog",
+    "bell",
+    "deepseek",
+    "claude",
+    "longneck",
+    "mushroom"
+  ],
+  "ranged_attack_actors": [
+    "fog",
+    "deepseek",
+    "claude",
+    "longneck",
+    "mushroom"
+  ],
+  "preserved_90_actors": [
+    "bigmouth",
+    "healer",
+    "bell"
+  ],
+  "actor_range_roles": {
+    "bigmouth": "melee_block",
+    "healer": "friendly_heal",
+    "bell": "friendly_buff",
+    "fog": "ranged_enemy_control",
+    "deepseek": "ranged_enemy_attack",
+    "claude": "ranged_enemy_attack",
+    "longneck": "ranged_enemy_attack",
+    "mushroom": "ranged_enemy_attack"
+  },
+  "seal_overrides": {
+    "Q09-A": {
+      "seals": [
+        39,
+        78
+      ],
+      "released": [
+        69,
+        86
+      ],
+      "cost": 2,
+      "reason": "项目方第三批试玩裁决：将两枚封禁格移至右耳内弯(9,2=39)与左下内弯(3,5=78)，释放(9,4=69)与(11,5=86)以保留免费强位"
+    }
+  },
+  "boss_trial": {
+    "hp_multiplier": 1.6,
+    "speed_multiplier": 0.55,
+    "alerts_enabled": true,
+    "alert_duration_s": 3.2
+  },
+  "escort_trial": {
+    "mode": "seven_waves_four_segments",
+    "warning_ticks": 60,
+    "min_road_clearance_px": 224,
+    "max_road_clearance_px": 336,
+    "min_world_clearance_px": 168,
+    "min_adjacent_spawn_world_px": 56,
+    "min_unintervened_hit_seconds": 2.0,
+    "progress_window": [
+      0.08,
+      0.94
+    ],
+    "hold_wait_ticks": 120,
+    "drive_wait_ticks": [
+      30,
+      36,
+      44,
+      60
+    ],
+    "station_names_4": [
+      "前路驿站",
+      "中段补给站",
+      "临仓转运站",
+      "终仓卸货"
+    ]
+  },
+  "outpost_trial": {
+    "prep_banner_expanded": true,
+    "combat_hover_collapse": true,
+    "simulation_currency_only": true
+  },
+  "preparation_hint": {
+    "first_preparation": "expanded",
+    "in_combat": "hover_icon",
+    "required_counterraid": "expanded"
+  }
+}

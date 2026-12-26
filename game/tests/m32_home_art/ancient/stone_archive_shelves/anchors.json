@@ -1,0 +1,198 @@
+{
+  "west": {
+    "a": [
+      22.137,
+      303.088
+    ],
+    "b": [
+      8.901,
+      210.503
+    ],
+    "model_door_span": 1.1682,
+    "source_door_span": 1.1682,
+    "mesh_span_xy": [
+      3.19176,
+      3.0492
+    ],
+    "source_mesh_span_xy": [
+      3.18978,
+      3.0492
+    ],
+    "door_mesh": "Clear walkable west threshold at route endpoint",
+    "yaw_deg": 0,
+    "vertical_projection_tilt_deg": 14.3777,
+    "camera_azimuth_from_south_deg": -18.054,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.0099,
+        -0.5841,
+        0.094
+      ],
+      [
+        -0.0099,
+        0.5841,
+        0.094
+      ]
+    ],
+    "source_reference_sha256": "d4de8b2d45c7c8edc1b030cff1f947a49b3ba66e3e5920b0431056e8242913b7",
+    "bound_a": [
+      20.39,
+      305.017
+    ],
+    "bound_b": [
+      6.603,
+      208.574
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  },
+  "east": {
+    "a": [
+      370.29,
+      210.503
+    ],
+    "b": [
+      357.054,
+      303.088
+    ],
+    "model_door_span": 1.1682,
+    "source_door_span": 1.1682,
+    "mesh_span_xy": [
+      3.19176,
+      3.0492
+    ],
+    "source_mesh_span_xy": [
+      3.18978,
+      3.0492
+    ],
+    "door_mesh": "Clear walkable west threshold at route endpoint",
+    "yaw_deg": 180,
+    "vertical_projection_tilt_deg": -14.3777,
+    "camera_azimuth_from_south_deg": 18.054,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.0099,
+        -0.5841,
+        0.094
+      ],
+      [
+        -0.0099,
+        0.5841,
+        0.094
+      ]
+    ],
+    "source_reference_sha256": "d4de8b2d45c7c8edc1b030cff1f947a49b3ba66e3e5920b0431056e8242913b7",
+    "bound_a": [
+      373.397,
+      208.574
+    ],
+    "bound_b": [
+      359.61,
+      305.017
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.028,
+    "alpha_min_41x4": 255
+  },
+  "north": {
+    "a": [
+      111.978,
+      138.431
+    ],
+    "b": [
+      238.022,
+      138.431
+    ],
+    "model_door_span": 1.1682,
+    "source_door_span": 1.1682,
+    "mesh_span_xy": [
+      3.19176,
+      3.0492
+    ],
+    "source_mesh_span_xy": [
+      3.18978,
+      3.0492
+    ],
+    "door_mesh": "Clear walkable west threshold at route endpoint",
+    "yaw_deg": -90,
+    "vertical_projection_tilt_deg": 0.0,
+    "camera_azimuth_from_south_deg": 0.0,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.0099,
+        -0.5841,
+        0.094
+      ],
+      [
+        -0.0099,
+        0.5841,
+        0.094
+      ]
+    ],
+    "source_reference_sha256": "d4de8b2d45c7c8edc1b030cff1f947a49b3ba66e3e5920b0431056e8242913b7",
+    "bound_a": [
+      109.352,
+      136.663
+    ],
+    "bound_b": [
+      240.648,
+      136.663
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  },
+  "south": {
+    "a": [
+      208.17,
+      413.43
+    ],
+    "b": [
+      97.83,
+      413.43
+    ],
+    "model_door_span": 1.1682,
+    "source_door_span": 1.1682,
+    "mesh_span_xy": [
+      3.19176,
+      3.0492
+    ],
+    "source_mesh_span_xy": [
+      3.18978,
+      3.0492
+    ],
+    "door_mesh": "Clear walkable west threshold at route endpoint",
+    "yaw_deg": 90,
+    "vertical_projection_tilt_deg": 0.0,
+    "camera_azimuth_from_south_deg": 0.0,
+    "original_axis_x_level": true,
+    "source_sill_xyz": [
+      [
+        -0.0099,
+        -0.5841,
+        0.094
+      ],
+      [
+        -0.0099,
+        0.5841,
+        0.094
+      ]
+    ],
+    "source_reference_sha256": "d4de8b2d45c7c8edc1b030cff1f947a49b3ba66e3e5920b0431056e8242913b7",
+    "bound_a": [
+      210.469,
+      414.978
+    ],
+    "bound_b": [
+      95.531,
+      414.978
+    ],
+    "inset_each_fraction": 0.02,
+    "inset_depth_world": 0.02,
+    "alpha_min_41x4": 255
+  }
+}

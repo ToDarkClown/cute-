@@ -21,13 +21,14 @@ static func _brush()->GradientTexture2D:
 
 func setup(v,lay:Dictionary)->void:
 	var z:=clampi(int(lay.zone)-1,0,5);ink=Color(INKS[z]);ink.a=.25;_brush()
-	var rng:=RandomNumberGenerator.new();rng.seed=8123+int(lay.sample.substr(1))*671
+	var rng:=RandomNumberGenerator.new();rng.seed=int(lay.scene_seed) if str(lay.sample).begins_with("Q") else 8123+int(lay.sample.substr(1))*671
 	var keep:Array[Rect2]=[]
 	for g:Vector2i in lay.goal_cells:keep.append(Rect2(Vector2(60,88)+Vector2(g)*56.-Vector2(60,78),Vector2(120,112)))
 	for m:Dictionary in lay.lane_meta:
 		var gate:=Vector2(60,88)+Vector2(m.start_cell)*56.
 		keep.append(Rect2(gate-Vector2(49,43),Vector2(98,86)))
-	for id in lay.seals+lay.boxes.values():
+	var treasure_tiles:Array=preload("res://tests/m45_treasure_footprint.gd").treasure_cells(lay)
+	for id in lay.seals+treasure_tiles:
 		keep.append(Rect2(Vector2(60+(int(id)%15)*56,88+floori(int(id)/15.)*56)-Vector2(24,27),Vector2(48,54)))
 	for o:Dictionary in lay.props:
 		var r:Rect2=o.rect;var size:=Vector2(r.size.x*.83+11.,r.size.y*.52+8.)
@@ -42,7 +43,7 @@ func setup(v,lay:Dictionary)->void:
 	var kit:Array=KITS[z]
 	if not kit.is_empty():
 		for id:int in lay.cell_to_pad:
-			if rng.randi_range(0,4)!=0 or id in lay.seals or id in lay.boxes.values() or id in lay.get("top",[]):continue
+			if rng.randi_range(0,4)!=0 or id in lay.seals or id in treasure_tiles or id in lay.get("top",[]):continue
 			var at:=Vector2(60+(id%15)*56,88+floori(id/15.)*56)+Vector2(rng.randf_range(-7,7),rng.randf_range(-5,5))
 			for j in 3:
 				var sz:=rng.randf_range(11.,18.);var r:=Rect2(at+Vector2(rng.randf_range(-12,8),rng.randf_range(-5,6)),Vector2(sz,sz))

@@ -1,5 +1,7 @@
 extends Node2D
 ## Optional presentation adapter. Reads committed simulation events; no calls to combat/rewards/RNG.
+const SkillInk=preload("res://tests/m45_guard_skill_ink.gd")
+var action_ink:=false
 const First=preload("res://tests/rework_t10_fx_first.gd")
 const R2Ink=preload("res://tests/rework_r2_contact_ink.gd")
 const FIRST=["mushroom","longneck","healer"]
@@ -36,6 +38,7 @@ var last_event_wave:=-1
 
 func _ready():
 	name="T10GuardianFX"; z_index=5
+	action_ink=SkillInk.elected(app.main_view)
 	more=load("res://tests/rework_t10_fx_more.gd")
 	if "t10_r2_hunt" in app.model and app.model.t10_r2_hunt:
 		chest_pass=ChestPass.new();chest_pass.fx_root=self;chest_pass.z_index=8;add_child(chest_pass)
@@ -74,12 +77,13 @@ func coord(id:int,fallback:Vector2)->Vector2:
 func hand(g,actor:String,to:Vector2)->Vector2:
 	var p:Vector2=g.position if is_instance_valid(g) else to
 	var gr=float(g.ground_y) if is_instance_valid(g) else 0.
+	var hand_scale:float=float(g.sprite_factor)/float(g.get_meta(&"m45_v5_native")) if is_instance_valid(g) and g.has_meta(&"m45_v5_native") else 1.0
 	if actor=="longneck" and is_instance_valid(g) and g.has_method("head_anchor"):
 		# Registered sprite/pose scale (including costumes), not a shared neck-height offset.
 		var ear:Vector2=g.head_anchor()
-		return ear+Vector2(-5. if to.x<p.x else 5.,6.)
+		return ear+Vector2(-5. if to.x<p.x else 5.,6.)*hand_scale
 	var v:Vector2={"mushroom":Vector2(14,-24),"longneck":Vector2(10,-41),"healer":Vector2(12,-32),"bigmouth":Vector2(14,-14),"deepseek":Vector2(13,-21),"claude":Vector2(11,-22),"bell":Vector2(8,-24),"fog":Vector2(4,-20)}.get(actor,Vector2(10,-26))
-	return p+Vector2(v.x*(-1. if to.x<p.x else 1.),v.y+gr)
+	return p+Vector2(v.x*(-1. if to.x<p.x else 1.),v.y)*hand_scale+Vector2(0,gr)
 func add_fx(actor:String,kind:String,a:Vector2,b:Vector2,source_id:int,tag:String="",amount:float=0.,points:Array=[],duration:float=.40,delay:float=0.)->Dictionary:
 	var m=app.model
 	var g:Dictionary=m.unit(source_id)
@@ -243,7 +247,16 @@ func read_routes():
 			time=.20
 			prior[key]={"point":b,"delay":delay+time*.62}
 		elif actor=="mushroom":
-			if kind=="burst":continue # base lob already supplies a full blast at that point
+			if kind=="burst":
+				# Associate only the original landed shell, via the resolver receipt for this ID/tick.
+				# Do not create another explosion or reveal the result early.
+				if action_ink:
+					var shell:Dictionary=prior.get(key,{}).get("projectile",{})
+					if shell.get("commit",false) and shell.get("actor","")=="mushroom" and shell.get("kind","")=="shot":
+						shell["held_burst"]=true
+						var n:int=ledger.size()-1-(serial-1-int(shell.seq))
+						if n>=0 and n<ledger.size():ledger[n]["held_burst"]=true
+				continue
 			delay=float(prior.get(key,{}).get("delay",.22))
 		var fx=add_fx(actor,kind,a,b,id,tag,float(e.amount),e.get("t10_points",[]),time,delay)
 		fx.route=str(e.route);fx.tier=int(e.get("tier",fx.tier))
@@ -271,6 +284,11 @@ func read_chips():
 		fx.radius=27.
 	chips=m.history.size()
 func _process(delta):
+	var at:=preload("res://tests/m32_perf_clock.gd").clock()
+	_process_body(delta)
+	preload("res://tests/m32_perf_clock.gd").count("q_guard_fx_process",at)
+
+func _process_body(delta):
 	if not is_instance_valid(app) or not is_instance_valid(app.main_view) or app.model.state.battle.is_empty():return
 	sync_identity()
 	if app.paused or app.main_view.presentation_hidden():return
@@ -300,6 +318,11 @@ func _process(delta):
 		queue_redraw()
 		if is_instance_valid(chest_pass):chest_pass.queue_redraw()
 func _draw():
+	var at:=preload("res://tests/m32_perf_clock.gd").clock()
+	_draw_body()
+	preload("res://tests/m32_perf_clock.gd").count("q_guard_fx_draw",at)
+
+func _draw_body():
 	for fx in active:
 		if fx.age<0.:continue
 		var t=clampf(float(fx.age)/float(fx.duration),0,1)
@@ -308,6 +331,8 @@ func _draw():
 			var fade=clampf((1.-t)*2.6,0.,1.);var font=app.ui_theme.default_font
 			draw_string_outline(font,pos+Vector2(-25,0),label,HORIZONTAL_ALIGNMENT_CENTER,50,15,3,Color(Color("#fff4d8"),fade))
 			draw_string(font,pos+Vector2(-25,0),label,HORIZONTAL_ALIGNMENT_CENTER,50,15,Color(Color("#42724f") if fx.tag=="heal" else Color("#7d4240"),fade))
+		elif action_ink and fx.actor=="bigmouth" and fx.kind=="charge":
+			SkillInk.charged_bite(self,fx,t)
 		elif fx.has("chip_style"):
 			if not is_instance_valid(chest_pass):R2Ink.treasure(self,fx,t)
 		elif app.model.t10_r2_fx:
@@ -316,12 +341,14 @@ func _draw():
 				if t>=cut:continue # No contact ink if another unit already took the final HP.
 			if fx.actor=="mushroom" and fx.kind in ["shot","box"]:
 				R2Ink.mushroom(self,fx,t)
+				if fx.get("held_burst",false):SkillInk.held_burst(self,fx,t)
 			elif fx.actor=="mushroom" and fx.kind=="echo" and fx.route!="mushroom_mat":
 				R2Ink.ground_impact(self,fx.b,float(fx.age),int(fx.tier),48.,bool(fx.reduced),true)
 			else:
 				if fx.actor in FIRST:First.draw(self,fx,t)
 				elif more:more.draw(self,fx,t)
 				R2Ink.detail(self,fx,t)
+				if action_ink and fx.actor=="healer" and fx.kind=="rescue":SkillInk.rescue(self,fx,t)
 		elif fx.actor in FIRST:First.draw(self,fx,t)
 		elif more:more.draw(self,fx,t)
 

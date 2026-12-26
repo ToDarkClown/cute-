@@ -131,8 +131,11 @@ static func exercise(t,l:Dictionary,native:bool):
 	await tail(t,seal)
 	t.verify(b.food==bank-2 and m.m1_cell_state(seal)=="free" and b.guardians.size()==team,"same-cell double-tail pays two and does not recruit")
 	t.verify(view.m1_grid_visible(),"actor remains selected after unlocking")
+	# A deliberate new placement is outside the production accidental-third-press window.
+	# Headless frames can finish well before this wall-clock deadline. Do not reset it.
+	while Time.get_ticks_msec() <= view.seal_deploy_after:await t.process_frame
 	await tap(t,seal)
-	t.verify(b.guardians.size()==team+1 and m.m1_cell_state(seal)=="occupied","next explicit click buys a healer")
+	t.verify(b.guardians.size()==team+1 and m.m1_cell_state(seal)=="occupied" and b.guardians.back().actor=="healer","next explicit click buys a healer")
 	await select_guard(t,"bigmouth");await escape(t)
 	t.verify(not view.m1_grid_visible(),"Esc hides grid without committing")
 	await tap(t,primary,MOUSE_BUTTON_RIGHT);await t.frames(2)

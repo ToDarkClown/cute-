@@ -67,6 +67,12 @@ func run()->void:
 		"seed_input":int(option_("--seed=","13402")),"seed_actual":b.seed,"grain":b.food,"initial_free":m.m3_free_cells(),
 		"waves":m.level().waves.map(func(w):return w.spawns.size()),"size":str(root.size),"stress":"--stress" in args,
 		"clock":"original" if "--old-timing" in args else "per physical entry","isolation":OS.get_environment("APPDATA")}
+	opening["m3c_art"]=app.main_view.m3c_enabled()
+	opening["actual_switches"]=args;opening["wave_floor_active"]=bool(m.campaign.wave_floor)
+	var first_queue:Array=m.wave_queue();opening["first_direct_count"]=first_queue.size();opening["first_queue_sha256"]=JSON.stringify(first_queue).sha256_text()
+	opening["authored_wave_sha256"]=m.state.battle.balance_level.waves.map(func(w):return JSON.stringify(w.spawns).sha256_text())
+	if opening.wave_floor_active:verify(first_queue.size()>=15,"current actual first wave at least 15")
+	verify(bool(opening.m3c_art)==(scenery=="B2" and not "--no-m3c-art" in args),"M3-C art is isolated to B2, with honest old-art comparison")
 	verify(layout.get("scenery","B1")==scenery,"requested scenic variant loaded")
 	verify(b.phase=="prep" and b.wave==0 and b.guardians.is_empty() and id not in m.state.profile.cleared,"fresh natural starting state")
 	verify(app.preview and not m.allow_campaign_defeat_rewards,"preview persistence fence")
@@ -75,7 +81,19 @@ func run()->void:
 	if not probe:return
 	if failures.is_empty():
 		var script_path:="res://tests/m32_home_shop_check.gd" if "--home-shop-qa" in args else "res://tests/m32_scenery_look.gd" if "--scene-look" in args else "res://tests/m32_gallery.gd"
+		var probes:Dictionary={"guard-fx":"res://tests/m45_guard_fx_probe.gd","large-treasure":"res://tests/m45_large_treasure_probe.gd","outpost":"res://tests/m32_outpost_position_probe.gd","hunt":"res://tests/m3c_hunt_probe.gd","gate":"res://tests/m3c_gate_probe.gd","field":"res://tests/m3c_field_probe.gd","world":"res://tests/m3c_world_probe.gd"}
+		for check:String in probes:
+			if ("--m3c-"+check) in args:
+				script_path=probes[check]
+				break
+		if "--m3c-postcards" in args:script_path="res://tests/m32_wave_postcards.gd"
 		var fixture=load(script_path)
 		verify(fixture!=null and fixture.can_instantiate(),"playable fixture loads: "+script_path)
 		if fixture!=null and fixture.can_instantiate():await fixture.run(self)
+	if app.main_view.has_method("m3c_enabled") and app.main_view.m3c_enabled():
+		var ids:Array=preload("res://tests/m3c_art.gd").loaded_ids()
+		for rid in app.main_view.get_meta("m3c_last_loaded",[]):
+			if rid not in ids:ids.append(rid)
+		ids.sort()
+		opening["m3c_runtime_ids"]=ids
 	write_report(true);quit(0 if failures.is_empty() else 1)
