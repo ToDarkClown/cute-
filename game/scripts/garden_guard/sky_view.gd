@@ -154,7 +154,7 @@ func build_controls() -> void:
 			var carry: Dictionary = active.get("next_loadout", {}) if won else {}
 			var again := action("SkyContinue", "下一关" if won else "重新出发", Rect2(52, 428, 296, 42),
 				launch.bind(int(active.stage) + int(won), carry, won), true)
-			again.tooltip_text = ("保留主武器系并降档继承：%s" % Progress.gear_label(carry)) if won else "本关从宽幅散射 Lv1 重新出发"
+			again.tooltip_text = ("保留主武器系、等级与残机：%s" % Progress.gear_label(carry)) if won else "本关以 3 条残机 · 宽幅散射 Lv1 重新出发"
 			var back := action("SkySelect", "返回选关", Rect2(52, 479, 296, 32), show_selection)
 			back.tooltip_text = "返回航线图（不重复结算）"
 
@@ -352,13 +352,14 @@ func launch(stage: int, gear: Dictionary, animate_entry: bool = false) -> void:
 func begin_intermission(active: Dictionary, run: Battle) -> void:
 	var stage := int(active.stage)
 	var route: String = Battle.Routes.stage_title(stage, int(run.config.theme))
-	var before_gear := run.loadout()
 	var carried: Dictionary = active.get("next_loadout", {})
 	var coins: int = app.model.Economy.presented_amount(active, "coins")
 	var stats := "勋章 %d · 擦弹 %d" % [run.medals_collected, run.graze_count]
 	if run.overdrive_count > 0:
 		stats += " · 过载 %d 次" % run.overdrive_count
-	var carry_text := "下关继承：%s → %s" % [Progress.gear_label(before_gear), Progress.gear_label(carried)]
+	var carry_text := "下关保留：%s" % Progress.gear_label(carried)
+	if run.boss_cleared and run.lives < Tuning.LIVES_MAX:
+		carry_text += "（首领+1命）"
 	intermission_info = {
 		"stage": stage,
 		"route": route,
@@ -659,7 +660,7 @@ func _process(dt: float) -> void:
 		if run.phase in ["death", "exit_fly", "won", "lost"]:
 			if (not app.save_failure and not app.store.blocked
 					and Progress.settle(app.model, run.phase != "lost", run.score, run.loadout(),
-						run.economy_credit, int(run.economy_seconds * 1000.0))):
+						run.economy_credit, int(run.economy_seconds * 1000.0), run.boss_cleared)):
 				if run.cards != null and app.guide_enabled("sky"):
 					app.guide_mark("sky.done")
 				build_controls()
@@ -695,7 +696,7 @@ func _process(dt: float) -> void:
 			set_music("stage")
 		var loud := false
 		for cue in run.sounds:
-			if cue in ["final", "boss_boom", "super", "win", "lose", "boost"]:
+			if cue in ["final", "boss_boom", "super", "win", "lose", "boost", "one_up"]:
 				loud = true
 				break
 		cues.play(run.sounds, app.audio, preview_clock, run.combo,
@@ -781,10 +782,14 @@ func build_report(active: Dictionary, won: bool) -> void:
 		route = "首领已击毁"
 	var run: Battle = app.model.camp_goals.sky_run
 	var carry: Dictionary = active.get("next_loadout", {})
-	var note := ("主力装备：%s" % Progress.gear_label(run.loadout())) if run != null else "本关航行记录已存档"
-	if run != null and run.medals_collected > 0:
-		note += " · 勋章 %d" % run.medals_collected
-	var reset_line := ("下一关降档继承：%s" % Progress.gear_label(carry)) if won else "重新出发时从宽幅散射 Lv1 开始"
+	var note := "本关航行记录已存档"
+	if run != null:
+		note = "主力装备：%s Lv%d" % [Progress.weapon_label(run.weapon), run.power]
+		if run.wing_count > 0:
+			note += " · 僚机 ×%d" % run.wing_count
+		if run.medals_collected > 0:
+			note += " · 勋章 %d" % run.medals_collected
+	var reset_line := ("下一关完整保留：%s" % Progress.gear_label(carry)) if won else "重新出发时恢复 3 条残机与宽幅散射 Lv1"
 	var coins: int = app.model.Economy.presented_amount(active, "coins")
 	var shift := 2 if is_large() else 0
 	report_text(plate, "Outcome", "航线已守住" if won else "航线失守", Rect2(56, 187, 288, 45),
@@ -869,7 +874,7 @@ func pulse_hud_state(run: Battle) -> Dictionary:
 func draw_hud(run: Battle) -> void:
 	var large := is_large()
 	cockpit.console()
-	cockpit.airframe(run.hull, run.hurt_flash > .18, large)
+	cockpit.lives_gauge(run.lives, Tuning.LIVES_MAX, run.hurt_flash > .18, large)
 	if run.phase in ["boss", "death"]:
 		var opening := 0.0
 		if run.boss_lock > 0:

@@ -44,7 +44,8 @@ const ITEMS := {
 	"prism": ["棱镜", Color("c8ecff"), true],
 	"wing": ["僚机", Color("abedaa"), false],
 	"shield": ["护盾", Color("8fe3d0"), false],
-	"repair": ["修复", Color("ff9fb2"), false],
+	"life": ["1UP", Color("ff96b6"), false],
+	"repair": ["1UP", Color("ff96b6"), false],
 	"super": ["脉冲", Color("ffe07d"), false],
 	"medal": ["勋章", Color("ffe866"), false],
 	"power": ["强化", Color("ffdb72"), false],
@@ -239,7 +240,11 @@ func draw_drop(run: RefCounted, item: Dictionary) -> void:
 		panel.draw_circle(p, 12.5, Color(.08, .14, .15, .90 * blink), true, -1, true)
 		panel.draw_arc(p, 12.5, 0, TAU, 22, tint, 2.0, true)
 		panel.draw_arc(p, 17.5, run.clock * 2.2, run.clock * 2.2 + 2.8, 14, Color(color, .48 * blink), 1.1, true)
-		panel.draw_circle(p, 4.0, tint, true, -1, true)
+		if kind in ["life", "repair"]:
+			panel.draw_line(p + Vector2(-5, 0), p + Vector2(5, 0), tint, 2.4, true)
+			panel.draw_line(p + Vector2(0, -5), p + Vector2(0, 5), tint, 2.4, true)
+		else:
+			panel.draw_circle(p, 4.0, tint, true, -1, true)
 	title(str(style[0]), p + Vector2(0, 27), 11, tint, true)
 
 func draw_weapon_glyph(kind: String, p: Vector2, color: Color) -> void:
@@ -344,6 +349,7 @@ func draw_enemy(run: RefCounted, enemy: Dictionary) -> void:
 	var elite: bool = enemy.elite
 	var is_carrier: bool = bool(enemy.get("carrier", false))
 	var is_ace: bool = bool(enemy.get("finale_ace", false))
+	var has_cargo: bool = not str(enemy.get("cargo", "")).is_empty()
 	var fade := 1.0
 	if not enemy.armed:
 		fade = clampf((p.y - FIELD.position.y + radius) / (radius * 1.6), .25, 1.0)
@@ -352,16 +358,22 @@ func draw_enemy(run: RefCounted, enemy: Dictionary) -> void:
 	if is_carrier:
 		panel.draw_arc(p, radius + 7, 0, TAU, 28, Color("ffe278", .72), 2.2, true)
 		glow(p, radius * 2.2, Color("ffdd72", .16), true)
+	elif has_cargo:
+		var pulse_r := radius + 5.5 + (1.5 * sin(run.clock * 10.0) if not reduced else 0.0)
+		panel.draw_arc(p, pulse_r, 0, TAU, 24, Color("7ef6ff", .72 * fade), 2.0, true)
+		glow(p, radius * 1.9, Color("9ef8ff", .16 * fade), true)
 	elif is_ace:
 		panel.draw_arc(p, radius + 8, 0, TAU, 28, Color("ff7a59", .58 * fade), 2.4, true)
 		glow(p, radius * 2.5, Color("ff7849", .14 * fade), true)
 	elif elite:
 		panel.draw_arc(p, radius + 6, 0, TAU, 26, Color(1, .58, .18, .22 * fade), 2, true)
 		glow(p, radius * 2.2, Color(1, .55, .2, .10 * fade), true)
-	var tint := Color(1.7, 1.55, 1.36) if enemy.flash > 0 else (Color("ffe8a6") if is_carrier else Color(1, 1, 1, fade))
+	var tint := Color(1.7, 1.55, 1.36) if enemy.flash > 0 else (Color("ffe8a6") if is_carrier else (Color(1.12, 1.24, 1.26, fade) if has_cargo else Color(1, 1, 1, fade)))
 	ship("ship_%02d" % (int(enemy.type) + 1), p, Vector2.ONE * (radius * 2.6), PI + enemy.turn, tint)
 	if is_carrier:
 		title("补给艇", p + Vector2(0, -radius - 11), 10, Color("ffe98a"), true)
+	elif has_cargo and enemy.armed:
+		title("补给", p + Vector2(0, -radius - 9), 9, Color("9cf8ff"), true)
 	if (elite or is_carrier or is_ace) and enemy.hp < enemy.max_hp:
 		var box := Rect2(p.x - 19, p.y - radius - 10, 38, 3)
 		panel.draw_rect(box, Color("281918"))

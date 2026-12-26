@@ -131,13 +131,27 @@ func console() -> void:
 	screw(Vector2(15, 580), true)
 	screw(Vector2(385, 580), true)
 
-func airframe(hp: int, flash: bool, large: bool) -> void:
-	label("耐久", Rect2(25, 560, 81, 17), 14 if large else 12, LT)
-	for i in 3:
-		var r := Rect2(27 + i * 27, 581, 22, 11)
-		panel.draw_style_box(hull_on if i < hp else hull_off, r)
-		if i == hp and flash:
-			panel.draw_line(r.position + Vector2(3, 5), r.position + Vector2(19, 5), Color("ffa477"), 1.8, true)
+func lives_gauge(lives: int, max_lives: int, flash: bool, large: bool) -> void:
+	label("残机 ×%d" % lives, Rect2(25, 560, 88, 17), 13 if large else 12, Color("ff9e82") if flash else LT,
+		HORIZONTAL_ALIGNMENT_LEFT, true)
+	var slots := maxi(3, mini(max_lives, lives))
+	var spacing := 18.0 if slots <= 4 else 16.5
+	for i in range(slots):
+		var c := Vector2(34.0 + float(i) * spacing, 588.0)
+		var alive := i < lives
+		var wing_col := Color("f2b06b") if alive else Color("5c483d")
+		var core_col := Color("fff1d0") if alive else Color("43342c")
+		var ship_poly := PackedVector2Array([
+			c + Vector2(0, -6.5), c + Vector2(2.2, -2.0), c + Vector2(6.5, 1.5),
+			c + Vector2(5.5, 3.5), c + Vector2(1.8, 2.2), c + Vector2(2.6, 5.5),
+			c + Vector2(0, 4.2), c + Vector2(-2.6, 5.5), c + Vector2(-1.8, 2.2),
+			c + Vector2(-5.5, 3.5), c + Vector2(-6.5, 1.5), c + Vector2(-2.2, -2.0),
+		])
+		panel.draw_colored_polygon(ship_poly, wing_col)
+		if alive:
+			panel.draw_line(c + Vector2(0, -5.0), c + Vector2(0, 3.0), core_col, 1.5, true)
+		elif i == lives and flash:
+			panel.draw_arc(c, 6.5, 0, TAU, 16, Color("ffa477"), 1.6, true)
 
 func flight_loadout(weapon_name: String, power: int, secondary: String, accent: Color, large: bool) -> void:
 	label("%s Lv%d" % [weapon_name, power], Rect2(130, 561, 129, 19), 15 if large else 13, accent, HORIZONTAL_ALIGNMENT_LEFT, true)

@@ -73,8 +73,12 @@ var clock := 0.0
 var balance := 0.0
 var player := HOME
 var bank := 0.0
-var hull := Tuning.HULL_MAX
+var lives := Tuning.LIVES_START
+var hull := Tuning.LIVES_START
 var invincible := 0.0
+var boss_supply_cd := Tuning.BOSS_SUPPLY_INTERVAL
+var boss_supply_serial := 0
+var boss_cleared := false
 var weapon := "spread"
 var power := 1
 var wing_count := 0
@@ -158,7 +162,10 @@ func _init(stage: int, seed_value: int, loadout_data: Dictionary = {}, animate_e
 	energy = clampi(int(loadout_data.get("energy", 0)), 0, 100)
 	sync_weapons()
 	boss_max = Tuning.boss_hp(stage, int(config.boss))
-	hull = Tuning.HULL_MAX
+	lives = Progress.lives_of(loadout_data, Tuning.LIVES_START)
+	hull = lives
+	boss_supply_cd = Tuning.BOSS_SUPPLY_INTERVAL
+	boss_cleared = false
 	if animate_entry:
 		phase = "enter_fly"
 		phase_time = 0.0
@@ -190,7 +197,7 @@ func blocked() -> bool:
 
 func loadout() -> Dictionary:
 	sync_weapons()
-	return {"power": power, "weapons": weapons.duplicate(), "energy": energy}
+	return {"power": power, "weapons": weapons.duplicate(), "energy": energy, "lives": clampi(lives, 1, Tuning.LIVES_MAX)}
 
 func advance(dt: float, direction: Vector2, pointer: Vector2) -> void:
 	if dt <= 0.0 or dt > .25 or blocked():
@@ -291,6 +298,7 @@ func step(dt: float, direction: Vector2, pointer: Vector2) -> void:
 		step_finale(dt)
 	step_enemies(dt)
 	step_boss(dt)
+	step_boss_supply(dt)
 	step_guns(dt)
 	if phase in ["waves", "finale", "entry", "boss"]:
 		step_shots(dt)
@@ -445,19 +453,25 @@ func step_finale(dt: float) -> void:
 		begin_exit_fly()
 
 func push_flight(start: float, compress: float) -> void:
-	var members: Array = flights[mini(next_flight, flights.size() - 1)][2]
+	var flight_idx := mini(next_flight, flights.size() - 1)
+	var members: Array = flights[flight_idx][2]
 	if cards != null:
 		cards.watch_batch(self, next_flight, members)
+	var cargo_map: Dictionary = config.get("cargo_waves", {})
+	var wave_cargo: String = str(cargo_map.get(flight_idx, ""))
 	var first := start + .02
-	for member in members:
-		pending.append([first + float(member[2]) * compress, member[0], member[1], member[3], next_flight, false])
+	for idx in range(members.size()):
+		var member: Array = members[idx]
+		var cargo := wave_cargo if idx == 0 else ""
+		pending.append([first + float(member[2]) * compress, member[0], member[1], member[3], next_flight, false, cargo])
 	pending.sort_custom(func(a, b): return a[0] < b[0])
 
 func spawn_pending() -> void:
 	while not pending.is_empty() and float(pending[0][0]) <= stage_time:
 		var entry: Array = pending.pop_front()
 		var ace: bool = entry.size() >= 6 and bool(entry[5])
-		spawn_enemy(int(entry[1]), float(entry[2]), float(entry[3]), spawn_serial, int(entry[4]), ace)
+		var cargo: String = str(entry[6]) if entry.size() >= 7 else ""
+		spawn_enemy(int(entry[1]), float(entry[2]), float(entry[3]), spawn_serial, int(entry[4]), ace, cargo)
 		spawn_serial += 1
 
 func visible_count() -> int:
@@ -489,7 +503,7 @@ func spawn_carrier(spec: Dictionary) -> void:
 	})
 	tell("补给运输艇出现 · 击落夺取补给")
 
-func spawn_enemy(type: int, fraction: float, bias: float, sequence: int, batch: int = -1, ace: bool = false) -> void:
+func spawn_enemy(type: int, fraction: float, bias: float, sequence: int, batch: int = -1, ace: bool = false, cargo: String = "") -> void:
 	if enemies.spare.is_empty():
 		enemies.missed += 1
 		if cards != null and batch == cards.flight_id and batch >= 0:
@@ -500,7 +514,7 @@ func spawn_enemy(type: int, fraction: float, bias: float, sequence: int, batch: 
 	var radius := float(spec[1])
 	var slot := enemies.add()
 	body_serial += 1
-	var base_hp := Routes.enemy_hp(type, int(config.number)) * (0.65 if ace else 1.0)
+	var base_hp := Routes.enemy_hp(type, int(config.number)) * (0.65 if ace else (1.45 if not cargo.is_empty() else 1.0))
 	if cards != null:
 		cards.spawned(batch, body_serial, type >= Routes.ELITE_FROM)
 	slot.merge({
@@ -512,7 +526,7 @@ func spawn_enemy(type: int, fraction: float, bias: float, sequence: int, batch: 
 		"flash": 0.0, "turn": 0.0, "radius": radius, "radius_sq": pow(radius + 2.0, 2),
 		"armed": false, "path": "finale_ace" if ace else spec[5], "prev": Vector2.ZERO, "touching": false,
 		"speed": Routes.enemy_speed(type, int(config.number)) * (.62 if type >= Routes.ELITE_FROM else 1.0),
-		"elite": type >= Routes.ELITE_FROM, "carrier": false, "finale_ace": ace,
+		"elite": type >= Routes.ELITE_FROM, "carrier": false, "finale_ace": ace, "cargo": cargo,
 		"skill": int(spec[3]), "pulse": -1, "trail": 0.0,
 		"shooter": ace or type >= Routes.ELITE_FROM or sequence % Tuning.SHOOTER_RATIO != 2,
 	})
@@ -655,13 +669,13 @@ func step_contact(before: Vector2, boss_before: Vector2, boss_present: bool) -> 
 
 func hit_contact(point: Vector2, cause: String) -> void:
 	var previous := collision_serial
-	var hull_before := hull
+	var lives_before := lives
 	damage_player(cause)
 	if collision_serial != previous:
 		contact_hits += 1
 		effect("contact", player.lerp(point, .40), .32, 37, Color("ffe2b0"))
-		if hull < hull_before and phase != "crash":
-			tell("机体相撞 · 耐久 -1")
+		if lives < lives_before and phase != "crash":
+			tell("机体相撞 · 残机 ×%d · 火力重置 Lv1" % lives)
 
 func enemy_attack(enemy: Dictionary) -> void:
 	var origin: Vector2 = enemy.p + Vector2(0, 12)
@@ -754,6 +768,7 @@ func step_boss(dt: float) -> void:
 			boss_vulnerable = true
 			boss_index = 0
 			boss_delay = 1.0
+			boss_supply_cd = Tuning.BOSS_SUPPLY_INTERVAL
 			change_phase("boss")
 			sounds.append("boss_ready")
 		return
@@ -895,19 +910,32 @@ func emit_burst() -> void:
 	burst_count -= 1
 	burst = .18
 
-# 经典雷电物理掉落：无自动向玩家吸附！水平缓漂碰壁反弹，底边轻弹一次后离屏，玩家主动抢吃或闪避。
+# 首领战定时补给机：避免残机重置 Lv1 后陷入刮痧，每 26 秒派出 1 架金环补给艇。
+func step_boss_supply(dt: float) -> void:
+	if phase != "boss" or not boss_vulnerable or boss_hp <= 0.0:
+		return
+	boss_supply_cd -= dt
+	if boss_supply_cd > 0.0:
+		return
+	if pending_skill in [3, 13] or not lasers.is_empty():
+		boss_supply_cd = 2.0
+		return
+	for enemy in enemies.live:
+		if bool(enemy.get("carrier", false)):
+			boss_supply_cd = 6.0
+			return
+	boss_supply_cd = Tuning.BOSS_SUPPLY_INTERVAL
+	boss_supply_serial += 1
+	var dir := 1.0 if boss_supply_serial % 2 == 1 else -1.0
+	var alt: String = PRIMARY_WEAPONS[posmod(PRIMARY_WEAPONS.find(weapon) + boss_supply_serial, PRIMARY_WEAPONS.size())]
+	spawn_carrier({
+		"dir": dir, "y": 244.0,
+		"drop": weapon if power < Tuning.POWER_MAX else alt,
+		"bonus": "shield" if shield == 0 else "medal",
+	})
+
+# 经典雷电物理掉落：取消空中自动发补给（全部来自击落敌机/运输艇/首领破甲），无自动吸附。
 func step_drops(dt: float) -> void:
-	while drop_index < config.drops.size() and clock >= float(config.drops[drop_index][0]):
-		var entry: Array = config.drops[drop_index]
-		var slot_x := 64.0 + fposmod(float(drop_index) * 97.0 + float(route_seed % 53), 272.0)
-		if absf(slot_x - player.x) < 58.0:
-			slot_x = clampf(slot_x + (76.0 if slot_x < 200.0 else -76.0), 48.0, 352.0)
-		var dir := 1.0 if drop_index % 2 == 0 else -1.0
-		var kind_str := str(entry[1])
-		if kind_str == "same":
-			kind_str = weapon
-		spawn_drop(kind_str, Vector2(slot_x, FIELD.position.y + 20.0), Vector2(dir * Tuning.DROP_DRIFT, Tuning.DROP_FALL))
-		drop_index += 1
 	var left_wall := FIELD.position.x + 18.0
 	var right_wall := FIELD.end.x - 18.0
 	var floor_wall := FIELD.end.y - 20.0
@@ -1008,15 +1036,17 @@ func collect(item: Dictionary) -> void:
 				score += 250
 				energy = mini(100, energy + 25)
 				tell("护盾已满 · 脉冲充能")
-		"repair":
-			if hull < Tuning.HULL_MAX:
-				hull += 1
-				tell("机体修复 · 耐久 %d/%d" % [hull, Tuning.HULL_MAX])
-				sounds.append("upgrade")
+		"life", "repair":
+			if lives < Tuning.LIVES_MAX:
+				lives += 1
+				hull = lives
+				tell("获得 1UP · 残机 ×%d" % lives)
+				sounds.append("one_up")
 			else:
-				score += 300
-				energy = mini(100, energy + 25)
-				tell("满耐久奖励 +300")
+				score += 1000
+				energy = 100
+				tell("残机已满 · 奖励 +1000 分")
+				sounds.append("ready")
 		"super":
 			energy = 100
 			tell("丰收脉冲就绪")
@@ -1499,20 +1529,21 @@ func step_shots(dt: float) -> void:
 					return
 			continue
 		if bullet.type == SHOT_LANCE:
+			var lance_p: Vector2 = bullet.p
 			if phase == "boss" and boss_vulnerable and -1 not in bullet.visited \
-					and Vector2(bullet.p.x - boss_position.x, (bullet.p.y - boss_position.y) * 1.5).length_squared() < pow(boss_radius(), 2):
+					and Vector2(lance_p.x - boss_position.x, (lance_p.y - boss_position.y) * 1.5).length_squared() < pow(boss_radius(), 2):
 				bullet.visited.append(-1)
+				spark(lance_p)
 				hit_boss(float(bullet.damage), "prism")
-				spark(bullet.p)
 				if phase in ["death", "exit_fly"]:
 					return
 			for target in range(enemies.live.size() - 1, -1, -1):
 				var enemy := enemies.live[target]
 				if not enemy.armed or enemy.serial in bullet.visited:
 					continue
-				if bullet.p.distance_squared_to(enemy.p) < enemy.radius_sq:
+				if lance_p.distance_squared_to(enemy.p) < enemy.radius_sq:
 					bullet.visited.append(enemy.serial)
-					spark(bullet.p)
+					spark(lance_p)
 					hit_enemy(target, float(bullet.damage), "prism")
 					if phase in ["death", "exit_fly"]:
 						return
@@ -1723,6 +1754,7 @@ func hit_enemy(index: int, damage: float, source: String = "other") -> void:
 	var e_type: int = int(enemy.type)
 	var e_serial: int = int(enemy.serial)
 	var is_elite: bool = bool(enemy.elite)
+	var cargo: String = str(enemy.get("cargo", ""))
 	var c_drop: String = str(enemy.get("carrier_drop", ""))
 	var c_bonus: String = str(enemy.get("carrier_bonus", "medal"))
 	enemies.remove(index)
@@ -1730,6 +1762,9 @@ func hit_enemy(index: int, damage: float, source: String = "other") -> void:
 		drop_from(weapon, drop_pos + Vector2(-22.0, 0.0), -1.0)
 		drop_from(c_drop if c_drop != weapon else c_bonus, drop_pos + Vector2(22.0, 0.0), 1.0)
 		drop_from("medal", drop_pos + Vector2(0.0, -10.0), 0.0)
+	elif not cargo.is_empty():
+		var resolved_cargo := weapon if cargo == "same" else cargo
+		drop_from(resolved_cargo, drop_pos, 1.0 if drop_pos.x < 200.0 else -1.0)
 	elif is_elite:
 		drop_from(elite_drop(e_type, e_serial), drop_pos + Vector2(-14.0, 0.0), -1.0)
 		drop_from("medal", drop_pos + Vector2(16.0, -6.0), 1.0)
@@ -1784,6 +1819,7 @@ func hit_boss(damage: float, source: String = "other") -> void:
 			begin_phase(next)
 		return
 	boss_hp = 0
+	boss_cleared = true
 	score += 900 + (400 if config.major else 0)
 	economy_credit += 120 + (40 if config.major else 0)
 	combo += 5
@@ -1799,6 +1835,9 @@ func hit_boss(damage: float, source: String = "other") -> void:
 	enemies.clear()
 	change_phase("death")
 	sounds.append("boss_boom")
+	if lives < Tuning.LIVES_MAX:
+		sounds.append("one_up")
+		tell("击破首领 · 奖励 +1 残机")
 	shake = maxf(shake, 5.0)
 
 func begin_phase(next: int) -> void:
@@ -1814,7 +1853,9 @@ func begin_phase(next: int) -> void:
 	shake = maxf(shake, 2.6)
 	announce("装甲破裂 · 阶段 %d" % boss_phase, 1.3)
 	sounds.append("phase")
-	# 经典雷电破甲爆出黄金勋章奖励。
+	# 经典雷电阶段破甲：爆出 1 枚武器强化胶囊 + 2 枚黄金勋章。
+	var phase_weapon: String = weapon if power < Tuning.POWER_MAX else str(PRIMARY_WEAPONS[posmod(PRIMARY_WEAPONS.find(weapon) + boss_phase, PRIMARY_WEAPONS.size())])
+	drop_from(phase_weapon, boss_position + Vector2(0.0, 26.0), 1.0 if boss_position.x < 200.0 else -1.0)
 	drop_from("medal", boss_position + Vector2(-24.0, 22.0), -1.0)
 	drop_from("medal", boss_position + Vector2(24.0, 22.0), 1.0)
 
@@ -1852,23 +1893,40 @@ func damage_player(cause: String = "shot") -> void:
 	if cards != null and cards.absorb(self):
 		return
 	hits.append("%s@%.1f" % [cause, clock])
-	hull -= 1
-	invincible = Tuning.INVULN + (.25 if cards != null and "buffer" in cards.picks else 0.0)
+	lives -= 1
+	hull = lives
 	combo = 0
 	chain_left = 0
 	medal_chain = 0
-	hurt_flash = .45
-	shake = maxf(shake, 3.2)
-	effect("hurt", player, .5, 92, Color("ffb27a"))
-	effect("blast", player, .3, 22, Color("ffd0a0"))
-	sounds.append("hurt")
-	clear_burst = 58.0
-	if hull <= 0:
+	if lives <= 0:
+		lives = 0
 		hull = 0
+		hurt_flash = .45
 		change_phase("crash")
 		explode(player, 2)
 		shake = maxf(shake, 5.6)
 		sounds.append("lose")
+		return
+	# 经典《雷电》残机复活：一击损毁，主武器重置为 Lv1（不留满级免死），
+	# 从残骸向外弹出 1 枚同系强化胶囊可供走位抢回，同时补满 1 次丰收脉冲并清近身弹。
+	var drop_dir := 1.0 if player.x < 200.0 else -1.0
+	spawn_drop(weapon, player + Vector2(drop_dir * 42.0, -48.0), Vector2(drop_dir * 52.0, -64.0))
+	if not drops.is_empty():
+		drops.back().bounces = 1
+	power = 1
+	wing_count = 0
+	overdrive = 0.0
+	sync_weapons()
+	energy = 100
+	invincible = Tuning.RESPAWN_INVULN + (.25 if cards != null and "buffer" in cards.picks else 0.0)
+	hurt_flash = .55
+	shake = maxf(shake, 3.6)
+	effect("hurt", player, .55, 110, Color("ffb27a"))
+	explode(player, 1)
+	sounds.append("hurt")
+	sounds.append("ready")
+	clear_burst = Tuning.RESPAWN_CLEAR_RADIUS
+	tell("战机损毁 · 残机 ×%d · 火力重置 Lv1 · 脉冲就绪" % lives)
 
 func step_crash(dt: float) -> void:
 	invincible = 0

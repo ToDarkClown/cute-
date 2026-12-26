@@ -22,6 +22,7 @@ const CUES := {
 	"hurt": [120.0, .300, -.40, .45, .26],
 	"shield_break": [390.0, .240, -.48, .30, .24],
 	"upgrade": [523.25, .300, .00, .20, .20],
+	"one_up": [659.25, .420, .45, .06, .24],
 	"pickup": [660.0, .160, .35, .10, .16],
 	"medal": [880.0, .180, .42, .05, .18],
 	"graze": [1120.0, .045, .30, .08, .08],
@@ -38,7 +39,7 @@ const CUES := {
 	"lose": [220.0, .900, -.55, .25, .26],
 	"ui": [600.0, .050, .00, .05, .08],
 }
-const PRIORITY := ["final", "boss_boom", "super", "win", "lose", "boost", "warning", "boss_ready", "hurt",
+const PRIORITY := ["final", "boss_boom", "super", "win", "lose", "one_up", "boost", "warning", "boss_ready", "hurt",
 	"shield_break", "phase", "ready", "upgrade", "medal", "pickup", "elite", "combo", "charge", "laser",
 	"chain", "missile", "blade", "prism", "pop_mid", "pop", "tell", "hit_heavy", "hit", "graze",
 	"shot_heavy", "shot", "ui"]
@@ -113,7 +114,7 @@ static func synth(cue: String) -> AudioStreamWAV:
 	for index in range(count):
 		var t := float(index) / count
 		var frequency: float = spec[0] * (1.0 + float(spec[2]) * t)
-		if cue in ["upgrade", "pickup", "medal", "ready", "combo", "win"]:
+		if cue in ["upgrade", "one_up", "pickup", "medal", "ready", "combo", "win"]:
 			frequency *= [1.0, 1.25, 1.5, 2.0][mini(3, int(t * 4))]
 		phase = fposmod(phase + frequency / RATE, 1.0)
 		noise = lerpf(noise, rng.randf_range(-1, 1), .24)

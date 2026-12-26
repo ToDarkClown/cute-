@@ -3,9 +3,13 @@ extends RefCounted
 # 萝卜空战 V4（经典雷电系）战斗数值。所有曲线集中在这里，实测后按本文件调整。
 # 目标：小怪 0.3–1 秒、中型 1–3 秒、重甲 3–6 秒、精英 5–10 秒、每 3 关首领 22–45 秒。
 
-# ── 玩家 ────────────────────────────────────────────────
-const HULL_MAX := 3
-const INVULN := 1.5
+# ── 玩家（一击破防 · 经典三条残机，上限五条） ─────────
+const LIVES_START := 3
+const LIVES_MAX := 5
+const HULL_MAX := LIVES_START
+const INVULN := 2.0
+const RESPAWN_INVULN := 2.2
+const RESPAWN_CLEAR_RADIUS := 92.0
 const SHIELD_INVULN := 1.0
 const SHIELD_MAX := 2
 const SHIELD_SHOCK_RADIUS := 76.0
@@ -143,9 +147,10 @@ const FIRE_CAP := .84
 const SPEED_GROWTH := .006
 const SPEED_CAP := 1.25
 
-# ── Boss（每 3 关登场：第 3/6/9/12/15 关及后续） ─────────
-const BOSS_HP := [3800.0, 5200.0, 6800.0, 8200.0, 10200.0]
-const BOSS_HP_CAP := 24000.0
+# ── Boss（每 3 关登场：血量 3 倍 + 阶段破甲与定时补给机） ─
+const BOSS_HP := [11400.0, 15600.0, 20400.0, 24600.0, 30600.0]
+const BOSS_HP_CAP := 54000.0
+const BOSS_SUPPLY_INTERVAL := 26.0
 const BOSS_ENTRY := 2.15
 const BOSS_VULNERABLE_AT := 1.85
 const BOSS_PHASE_LOCK := .85

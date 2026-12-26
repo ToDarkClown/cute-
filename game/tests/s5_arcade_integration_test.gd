@@ -235,12 +235,13 @@ func sky_checks() -> void:
 		flight.weapon = "laser"
 		flight.power = 5
 		flight.wing_count = 2
-		check(SkyProgress.settle(model, true, 12345, flight.loadout(), 300, 60000), "credit one high-route clear")
-		check(not SkyProgress.settle(model, true, 12345, flight.loadout(), 300, 60000), "repeat flight settlement rejected")
+		flight.lives = 2
+		check(SkyProgress.settle(model, true, 12345, flight.loadout(), 300, 60000, false), "credit one high-route clear")
+		check(not SkyProgress.settle(model, true, 12345, flight.loadout(), 300, 60000, false), "repeat flight settlement rejected")
 		var next := SkyProgress.launch_gear(a, level + 1, a.next_loadout)
-		check(next == {"power": 3, "weapons": ["laser", "wing"], "energy": 0}
+		check(next == {"power": 5, "weapons": ["laser", "wing2"], "energy": 0, "lives": 2}
 			and SkyProgress.select_stage(a, level + 1, SkyProgress.next_stage(model.state.camp), next),
-			"next route carries primary weapon with Raiden level decay")
+			"next route preserves weapon power and carries remaining lives")
 
 func run() -> void:
 	var started := Time.get_ticks_usec()

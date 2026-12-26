@@ -12,16 +12,16 @@ static func desired_drop(run, current: Vector2) -> Vector2:
 	var best_score := INF
 	for item in run.drops:
 		var p: Vector2 = item.p
-		if p.y < 425.0 or p.y > 535.0:
+		if p.y < 380.0 or p.y > 535.0:
 			continue
 		var kind := str(item.kind)
-		var wanted: bool = kind == str(run.weapon) or kind in ["wing", "shield", "repair", "super", "medal"]
+		var wanted: bool = kind == str(run.weapon) or kind in ["wing", "shield", "life", "repair", "super", "medal"]
 		if not wanted and run.power <= 1 and kind in ["laser", "plasma", "missile"]:
 			wanted = true
 		if not wanted:
 			continue
 		var d := p.distance_to(current)
-		if d < 140.0 and d < best_score:
+		if d < 200.0 and d < best_score:
 			best_score = d
 			best = p
 	return best
@@ -32,10 +32,22 @@ static func choose(run, current: Vector2) -> Vector2:
 	var aim := 200.0 + sin(run.clock * 1.1) * 95.0
 	if run.phase == "boss":
 		aim = float(run.boss_position.x)
+		for enemy in run.enemies.live:
+			if bool(enemy.get("carrier", false)) and enemy.armed:
+				aim = clampf(float(enemy.p.x), 40.0, 360.0)
+				break
 	else:
-		var target: int = run.nearest(run.player)
-		if target >= 0:
-			aim = clampf(run.enemies.live[target].p.x, 40.0, 360.0)
+		var priority_x := -1.0
+		for enemy in run.enemies.live:
+			if enemy.armed and (bool(enemy.get("carrier", false)) or not str(enemy.get("cargo", "")).is_empty()):
+				priority_x = clampf(float(enemy.p.x), 40.0, 360.0)
+				break
+		if priority_x >= 0.0:
+			aim = priority_x
+		else:
+			var target: int = run.nearest(run.player)
+			if target >= 0:
+				aim = clampf(run.enemies.live[target].p.x, 40.0, 360.0)
 	var drop_goal := desired_drop(run, current)
 	var bullets: Array = run.hostile.live
 	var lanes := [aim, current.x, current.x - 26.0, current.x + 26.0, current.x - 52.0, current.x + 52.0,
@@ -52,7 +64,7 @@ static func choose(run, current: Vector2) -> Vector2:
 			var destination := Vector2(x, y)
 			var score := absf(x - aim) * .12 + destination.distance_to(current) * .42
 			if drop_goal.is_finite():
-				score += destination.distance_to(drop_goal) * .12
+				score += destination.distance_to(drop_goal) * .22
 			if run.pending_skill in [3, 13]:
 				if absf(x - run.warning_x) < 30.0:
 					score += 300.0

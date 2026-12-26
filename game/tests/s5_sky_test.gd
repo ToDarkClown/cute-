@@ -50,6 +50,7 @@ func check_generation() -> void:
 		var c := Routes.stage(stage, 7)
 		check(bool(c.has_boss) == (stage % 3 == 0), "boss every 3rd stage: %d" % stage)
 		check(bool(c.has_boss) or not c.finale_elites.is_empty(), "non-boss stage has finale elite squad: %d" % stage)
+		check(c.drops.is_empty() and not c.cargo_waves.is_empty(), "no thin-air drops; enemy cargo waves configured: %d" % stage)
 		check(c.carriers.size() == 2, "two supply carriers per stage: %d" % stage)
 		check(c.gate >= 92.0 and c.gate <= 135.0, "extended stage length in tuned band: %d (%.1f s)" % [stage, c.gate])
 	for stage in [7, 9, 15, 20, 50, 100, 10000]:
@@ -69,7 +70,7 @@ func check_generation() -> void:
 	var custom := Routes.stage(21, 86, 44, [2, 5, 9], [2, 8], [3], [0, 1, 3, 8], ["super"])
 	check(custom.theme == 3 and custom.flights.all(func(f): return f[1] in [2, 8])
 		and custom.skills.all(func(k): return k in [0, 1, 3, 8])
-		and custom.drops.any(func(item): return item[0] < custom.gate and item[1] == "super"),
+		and custom.cargo_waves.values().has("super"),
 		"custom pools are honored")
 
 func formation_sizes() -> void:
@@ -86,17 +87,28 @@ func formation_sizes() -> void:
 			check(gaps[index2] - gaps[index2 - 1] >= 3.4, "formation spacing keeps a readable beat")
 
 func raiden_rules() -> void:
-	# 1. 非吸附物理掉落验证：补给物不会自动朝玩家飞过来。
+	# 1. 无自动掉弹 + 非吸附物理掉落 + 击杀载弹敌机才爆补给。
 	var drift := Battle.new(1, 7)
-	drift.next_flight = drift.flights.size()
+	drift.flights = [[999.0, 0, []]]
+	drift.next_flight = 0
 	drift.config.gate = 1.0e9
-	drift.drop_index = drift.config.drops.size()
 	drift.carrier_index = drift.config.carriers.size()
 	drift.invincible = 1.0e9
 	drift.player = Vector2(70.0, 500.0)
-	drift.spawn_drop("laser", Vector2(310.0, 180.0), Vector2(40.0, 54.0))
-	advance_for(drift, 2.0)
-	check(drift.weapon == "spread" and drift.drops.size() == 1 and drift.drops[0].p.x > 200.0,
+	for _tick in range(1200):
+		drift.empty_clock = 0.0
+		drift.advance(1.0 / 60.0, Vector2.ZERO, Vector2.INF)
+	check(drift.phase == "waves" and drift.drops.is_empty(), "no automatic thin-air weapon drops spawn without killing enemies")
+	drift.spawn_enemy(0, .75, 0.0, 1, -1, false, "laser")
+	var scout = drift.enemies.live.back()
+	scout.p = Vector2(310.0, 180.0)
+	scout.armed = true
+	drift.hit_enemy(0, 9999.0, "test")
+	check(drift.drops.size() == 1 and drift.drops[0].kind == "laser", "killing marked cargo enemy drops weapon capsule")
+	for _tick2 in range(120):
+		drift.empty_clock = 0.0
+		drift.advance(1.0 / 60.0, Vector2.ZERO, Vector2.INF)
+	check(drift.weapon == "spread" and drift.drops.size() == 1 and drift.drops[0].p.x > 160.0,
 		"drops never home toward player without manual pickup")
 
 	# 2. 六系主武器升级、满级过载与经典雷电「保留等级切换武器系」。
@@ -137,21 +149,38 @@ func raiden_rules() -> void:
 		check(arm.enemies.live.is_empty() or float(arm.enemies.live[0].hp) < hp_before - 40.0,
 			"weapon deals real combat damage: " + w)
 
-	# 3. 辅助道具独立不替换主武器，护盾抵伤，勋章连拾与漏捡重置。
+	# 3. 辅助道具独立不替换主武器，护盾抵伤，方案A一击扣命重置Lv1+爆残骸胶囊+满脉冲，1UP加命，勋章连拾与漏捡重置。
 	var sup := Battle.new(1, 7)
 	sup.next_flight = sup.flights.size()
 	sup.config.gate = 1.0e9
+	sup.carrier_index = sup.config.carriers.size()
 	sup.collect({"kind": "plasma"})
-	sup.collect({"kind": "plasma"})
-	check(sup.weapon == "plasma" and sup.power == 2, "plasma Lv2")
+	for _p in range(4):
+		sup.collect({"kind": "plasma"})
+	check(sup.weapon == "plasma" and sup.power == 5, "plasma Lv5")
 	sup.collect({"kind": "wing"})
 	sup.collect({"kind": "wing"})
 	sup.collect({"kind": "shield"})
 	sup.collect({"kind": "super"})
-	check(sup.weapon == "plasma" and sup.power == 2 and sup.wing_count == 2 and sup.shield == 1 and sup.energy == 100,
+	check(sup.weapon == "plasma" and sup.power == 5 and sup.wing_count == 2 and sup.shield == 1 and sup.energy == 100,
 		"utility drops stack independently without replacing primary weapon")
 	sup.damage_player("test")
-	check(sup.hull == 3 and sup.shield == 0 and sup.invincible > 0.5, "shield absorbs hit without hull loss")
+	check(sup.lives == 3 and sup.shield == 0 and sup.power == 5 and sup.invincible > 0.5,
+		"shield absorbs hit without losing life or weapon power")
+	# 方案 A：无盾满级受击直接扣 1 条命、重置 Lv1、弹出 1 枚同系强化胶囊并补满脉冲！
+	sup.invincible = 0.0
+	sup.energy = 10
+	sup.drops.clear()
+	sup.damage_player("test")
+	check(sup.lives == 2 and sup.power == 1 and sup.wing_count == 0 and sup.energy == 100
+		and sup.drops.size() == 1 and sup.drops[0].kind == "plasma"
+		and sup.drops[0].p.distance_to(sup.player) > 25.0,
+		"Scheme A respawn: loses 1 life, resets to Lv1, refills pulse, ejects recoverable wreckage capsule")
+	sup.collect({"kind": "life"})
+	check(sup.lives == 3, "1UP pickup adds 1 reserve life")
+	for _l in range(4):
+		sup.collect({"kind": "life"})
+	check(sup.lives == Tuning.LIVES_MAX, "1UP caps reserve lives at 5")
 	sup.collect({"kind": "medal"})
 	sup.collect({"kind": "medal"})
 	check(sup.medals_collected == 2 and sup.medal_chain == 2, "medal chain builds on pickup")
@@ -159,17 +188,34 @@ func raiden_rules() -> void:
 	advance_for(sup, 1.35)
 	check(sup.medal_chain == 0, "missed medal resets medal chain")
 
-	# 4. 通关降档继承（Lv5→3、Lv4→2、Lv3→2、Lv2→1、Lv1→1；僚机 2→1、1→0；脉冲归零）。
-	check(Progress.carry_gear({"power": 5, "weapons": ["laser", "wing2"], "energy": 80})
-		== {"power": 3, "weapons": ["laser", "wing"], "energy": 0}, "carry Lv5 wing2 -> Lv3 wing1")
-	check(Progress.carry_gear({"power": 4, "weapons": ["plasma", "wing"], "energy": 50})
-		== {"power": 2, "weapons": ["plasma"], "energy": 0}, "carry Lv4 wing1 -> Lv2 no wing")
-	check(Progress.carry_gear({"power": 3, "weapons": ["blade"], "energy": 10})
-		== {"power": 2, "weapons": ["blade"], "energy": 0}, "carry Lv3 -> Lv2")
-	check(Progress.carry_gear({"power": 2, "weapons": ["prism"], "energy": 0})
-		== {"power": 1, "weapons": ["prism"], "energy": 0}, "carry Lv2 -> Lv1")
-	check(Progress.carry_gear({"power": 1, "weapons": ["spread"], "energy": 0})
-		== {"power": 1, "weapons": ["spread"], "energy": 0}, "carry Lv1 -> Lv1")
+	# 4. 跨关继承：切关不降子弹、完整保留武器与僚机，残机继承且击破首领奖 +1 命（上限 5）。
+	check(Progress.carry_gear({"power": 5, "weapons": ["laser", "wing2"], "energy": 80, "lives": 2}, false)
+		== {"power": 5, "weapons": ["laser", "wing2"], "energy": 0, "lives": 2}, "non-boss clear preserves full Lv5 + wings + lives")
+	check(Progress.carry_gear({"power": 4, "weapons": ["plasma", "wing"], "energy": 50, "lives": 2}, true)
+		== {"power": 4, "weapons": ["plasma", "wing"], "energy": 0, "lives": 3}, "boss clear grants +1 reserve life")
+	check(Progress.carry_gear({"power": 5, "weapons": ["spread"], "energy": 0, "lives": 5}, true)
+		== {"power": 5, "weapons": ["spread"], "energy": 0, "lives": 5}, "boss clear 1UP caps at 5 lives")
+
+	# 5. Boss 战阶段破甲掉武器胶囊 + 每 26 秒派出补给艇。
+	var bsup := Battle.new(3, 93410, {"power": 1, "weapons": ["laser"], "energy": 0, "lives": 2})
+	bsup.next_flight = bsup.flights.size()
+	bsup.carrier_index = bsup.config.carriers.size()
+	bsup.change_phase("boss")
+	bsup.boss_vulnerable = true
+	bsup.boss_hp = bsup.boss_max
+	bsup.boss_position = Battle.BOSS_HOME
+	bsup.invincible = 1.0e9
+	bsup.cannon = 1.0e9
+	bsup.boss_delay = 1.0e9
+	bsup.drops.clear()
+	bsup.hit_boss(bsup.boss_max * 0.55, "test")
+	check(bsup.boss_phase == 2 and bsup.drops.any(func(d): return d.kind == "laser")
+		and bsup.drops.filter(func(d): return d.kind == "medal").size() == 2,
+		"boss phase break drops weapon upgrade capsule and 2 medals")
+	bsup.boss_supply_cd = 0.05
+	advance_for(bsup, 0.2)
+	check(bsup.enemies.live.any(func(e): return bool(e.get("carrier", false))),
+		"boss fight periodically dispatches a supply carrier drone")
 
 	# 5. 通关升空离场与下关底部入场动画状态机。
 	var trans := Battle.new(1, 7, {"power": 3, "weapons": ["laser"], "energy": 0}, true)
@@ -294,7 +340,7 @@ func boss_rules() -> void:
 	check(not run.boss_vulnerable and run.boss_hp == 0.0, "boss cannot be damaged during entry")
 	advance_for(run, Tuning.BOSS_ENTRY)
 	check(run.phase == "boss" and run.boss_vulnerable and run.boss_hp == run.boss_max, "boss opens damage after entry")
-	check(run.boss_max >= 6000.0, "major boss health supports a long fight")
+	check(run.boss_max >= 18000.0, "3x major boss health supports an epic fight")
 	run.boss_delay = 0.0
 	for index in range(600):
 		run.advance(1.0 / 60.0, Vector2.ZERO, Vector2.INF)
@@ -325,7 +371,7 @@ func fly_stage(stage: int, gear: Dictionary) -> Dictionary:
 	var run := Battle.new(stage, 93410, gear)
 	var target := Battle.HOME
 	var start := Time.get_ticks_usec()
-	for frame in range(280 * 60):
+	for frame in range(360 * 60):
 		if frame % 4 == 0:
 			target = Driver.careful(run, target)
 		if run.phase in ["boss", "finale"] or run.hostile.live.size() >= 18:
@@ -335,13 +381,13 @@ func fly_stage(stage: int, gear: Dictionary) -> Dictionary:
 		if run.phase in ["won", "lost"]:
 			break
 	var row := {"stage": stage, "has_boss": bool(run.config.has_boss), "phase": run.phase,
-		"seconds": snappedf(run.clock, .01), "hull": run.hull, "score": run.score,
+		"seconds": snappedf(run.clock, .01), "lives": run.lives, "hull": run.hull, "score": run.score,
 		"weapon": run.weapon, "final_power": run.power, "boss_phase": run.boss_phase,
 		"boss_seconds": snappedf(run.boss_seconds, .01), "blank_peak": snappedf(run.blank_peak, .01),
 		"alive_avg": snappedf(run.alive_sum / maxf(.01, run.alive_time), .01),
 		"alive_peak": run.enemies.peak, "bullet_peak": run.hostile.peak,
 		"combo_peak": run.combo_peak, "medals": run.medals_collected, "graze": run.graze_count,
-		"hits": run.hits, "gear": run.loadout(),
+		"hits": run.hits, "gear": run.loadout(), "boss_cleared": run.boss_cleared,
 		"enemy_slots": run.enemies.live.size() + run.enemies.spare.size(),
 		"hostile_slots": run.hostile.live.size() + run.hostile.spare.size(),
 		"friendly_slots": run.friendly.live.size() + run.friendly.spare.size(),
@@ -359,27 +405,27 @@ func flights_test() -> void:
 			if row.phase == "won":
 				break
 		Driver.salt = 0.0
-		check(row.phase == "won", "full flight clears stage %d (%s, hull %d)" % [stage, row.phase, row.hull])
+		check(row.phase == "won", "full flight clears stage %d (%s, lives %d)" % [stage, row.phase, row.lives])
 		check(row.blank_peak < 2.0, "no empty screen longer than two seconds (%.2f s)" % row.blank_peak)
 		check(row.alive_avg >= 3.0, "sustained enemy population")
 		check(row.alive_peak >= 8, "formations overlap on screen")
 		check(row.enemy_slots == Battle.ENEMY_CAP and row.hostile_slots == Battle.HOSTILE_CAP
 			and row.friendly_slots == Battle.FRIENDLY_CAP, "pool conservation")
 		check(row.combo_peak >= 5, "combo chains build during the stage")
-		check(row.hull >= 1, "scripted pilot survives")
+		check(row.lives >= 1, "scripted pilot survives")
 		if row.has_boss:
-			check(row.boss_seconds >= 13.0 and row.boss_seconds <= 75.0,
-				"stage %d boss fight stays in the tuned band (%.1f s)" % [stage, row.boss_seconds])
+			check(row.boss_seconds >= 25.0 and row.boss_seconds <= 210.0,
+				"stage %d 3x boss fight stays in the tuned band (%.1f s)" % [stage, row.boss_seconds])
 		else:
 			check(row.boss_seconds == 0.0, "non-boss stage %d clears via finale elites without boss" % stage)
 		check(stage != 9 or row.boss_phase == 3, "stage 9 major boss reaches phase three")
-		gear = Progress.carry_gear(row.gear)
+		gear = Progress.carry_gear(row.gear, bool(row.boss_cleared))
 		row.erase("gear")
 		clears.append(row)
 
 func boss_rush() -> void:
 	for spec in [[3, 4, ["laser", "wing"]], [9, 5, ["plasma", "wing2"]]]:
-		var run := Battle.new(int(spec[0]), 93410, {"power": int(spec[1]), "weapons": spec[2], "energy": 100})
+		var run := Battle.new(int(spec[0]), 93410, {"power": int(spec[1]), "weapons": spec[2], "energy": 100, "lives": 3})
 		run.next_flight = run.flights.size()
 		run.carrier_index = run.config.carriers.size()
 		run.pending.clear()
@@ -389,7 +435,7 @@ func boss_rush() -> void:
 		run.stage_time = 500.0
 		var target := Battle.HOME
 		var start := Time.get_ticks_usec()
-		for frame in range(120 * 60):
+		for frame in range(220 * 60):
 			if frame % 6 == 0:
 				target = Driver.choose(run, target)
 			if run.phase == "boss":
@@ -399,15 +445,15 @@ func boss_rush() -> void:
 			if run.phase == "won":
 				break
 		check(run.phase == "won", "boss rush clears stage %d" % int(spec[0]))
-		check(run.boss_seconds >= 15.0 and run.boss_seconds <= 65.0,
-			"stage %d boss fight length inside the tuned band (%.1f s)" % [int(spec[0]), run.boss_seconds])
+		check(run.boss_seconds >= 30.0 and run.boss_seconds <= 160.0,
+			"stage %d 3x boss fight length inside the tuned band (%.1f s)" % [int(spec[0]), run.boss_seconds])
 		check(not run.config.major or run.boss_phase == 3, "major boss completes three phases")
 		perf["boss_stage%d" % int(spec[0])] = {"seconds": snappedf(run.boss_seconds, .01),
 			"phases": run.boss_phase, "hull": run.hull, "cpu_ms": (Time.get_ticks_usec() - start) / 1000.0}
 
 func audio_rules() -> void:
 	var required := ["shot", "shot_heavy", "blade", "prism", "hit", "hit_heavy", "pop", "pop_mid", "elite", "boss_boom",
-		"final", "missile", "laser", "chain", "hurt", "shield_break", "upgrade", "pickup", "medal", "graze", "boost",
+		"final", "missile", "laser", "chain", "hurt", "shield_break", "upgrade", "one_up", "pickup", "medal", "graze", "boost",
 		"combo", "charge", "super", "ready", "warning", "tell", "boss_ready", "phase", "win", "lose"]
 	for cue in required:
 		check(Audio.CUES.has(cue), "combat cue present: " + cue)
@@ -441,10 +487,10 @@ func rules_and_save() -> void:
 	check(active.phase == "select" and active.stage == 1 and not Progress.select_stage(active, 2, 1), "stage gate")
 	check(Progress.select_stage(active, 1, 1), "begin unlocked flight")
 	var old_coins: int = model.state.profile.coins
-	var clear_gear := {"power": 5, "weapons": ["laser", "wing2"], "energy": 90}
-	check(Progress.settle(model, true, 830, clear_gear), "settlement accepted once")
-	check(active.next_loadout == {"power": 3, "weapons": ["laser", "wing"], "energy": 0},
-		"settlement stores decayed carryover gear")
+	var clear_gear := {"power": 5, "weapons": ["laser", "wing2"], "energy": 90, "lives": 2}
+	check(Progress.settle(model, true, 830, clear_gear, 0, 0, true), "settlement accepted once")
+	check(active.next_loadout == {"power": 5, "weapons": ["laser", "wing2"], "energy": 0, "lives": 3},
+		"boss settlement preserves full weapon/wings and awards +1 life")
 	check(not Progress.settle(model, true, 830, clear_gear) and model.state.profile.coins == old_coins + 200,
 		"repeat settlement has no credit")
 	check(store.save(model.state), "save settled result: " + store.error)
@@ -470,6 +516,7 @@ func fill_stress(run: Battle) -> void:
 	run.boss_position = Vector2(200, 164)
 	run.boss_hp = run.boss_max
 	run.boss_lock = 100.0
+	run.boss_supply_cd = 1.0e9
 	run.invincible = 100
 	run.cannon = 100
 	run.drop_index = run.config.drops.size()
@@ -607,7 +654,11 @@ func ui_test() -> void:
 		run.collect({"kind": "shield"})
 		run.spawn_drop("spread", Vector2(115, 310), Vector2(20, 40))
 		run.spawn_drop("plasma", Vector2(290, 260), Vector2(-20, 40))
+		run.spawn_drop("life", Vector2(115, 220), Vector2(12, 36))
 		run.spawn_drop("medal", Vector2(200, 240), Vector2(0, 40))
+		run.spawn_enemy(0, .72, 0.0, 98, -1, false, "missile")
+		run.enemies.live.back().p = Vector2(285, 175)
+		run.enemies.live.back().armed = true
 		run.spawn_enemy(8, .5, 0.0, 99)
 		run.enemies.live.back().p = Vector2(200, 180)
 		run.enemies.live.back().armed = true
@@ -617,12 +668,15 @@ func ui_test() -> void:
 		run.collect({"kind": "plasma"})
 		view._process(.05)
 		await snapshot(app, "plasma_switch")
-		# 触发关底精英编队通关 → 升空离场 → 3 秒半透明结算 → 自动进第 2 关底部飞入！
+		# 触发关底精英编队通关 → 升空离场 → 3 秒半透明结算 → 自动进第 2 关底部飞入（不降子弹 + 继承残机）！
+		run.lives = 2
+		run.hull = 2
 		run.player = Vector2(148, 450)
 		run.begin_exit_fly()
 		view._process(.02)
-		check(active.phase == "clear" and active.next_loadout.power == 3 and "plasma" in active.next_loadout.weapons,
-			"clear commits immediately with decayed plasma Lv3")
+		check(active.phase == "clear" and active.next_loadout.power == 5 and active.next_loadout.lives == 2
+			and "plasma" in active.next_loadout.weapons,
+			"clear commits immediately preserving plasma Lv5 and 2 remaining lives")
 		for _i in range(10):
 			view._process(.03)
 		await snapshot(app, "exit_fly")
@@ -638,8 +692,8 @@ func ui_test() -> void:
 				break
 		run = app.model.camp_goals.sky_run
 		check(active.phase == "flight" and int(active.stage) == 2 and run.phase == "enter_fly"
-			and run.weapon == "plasma" and run.power == 3,
-			"auto-enters stage 2 with bottom fly-in and decayed plasma Lv3")
+			and run.weapon == "plasma" and run.power == 5 and run.lives == 2,
+			"auto-enters stage 2 with bottom fly-in, full plasma Lv5, and 2 inherited lives")
 		for _i in range(8):
 			view._process(.03)
 		await snapshot(app, "enter_fly")
@@ -647,12 +701,14 @@ func ui_test() -> void:
 			view._process(.04)
 		check(run.phase == "waves", "enter_fly hands control to player")
 	else:
-		# 无界面模式完整走一遍：满级激光通关 → 升空离场 → 3秒半透明结算 → 自动进第2关底部飞入 → 脉冲 HUD 验证！
+		# 无界面模式完整走一遍：满级激光通关 → 升空离场 → 3秒半透明结算 → 自动进第2关底部飞入（不降级 + 继承残机）！
 		run.collect({"kind": "laser"})
 		for _i in range(4):
 			run.collect({"kind": "laser"})
 		run.collect({"kind": "wing"})
 		run.collect({"kind": "wing"})
+		run.lives = 2
+		run.hull = 2
 		run.player = Vector2(142, 460)
 		run.begin_exit_fly()
 		view._process(.017)
@@ -669,8 +725,8 @@ func ui_test() -> void:
 				break
 		run = app.model.camp_goals.sky_run
 		check(active.phase == "flight" and int(active.stage) == 2 and run.weapon == "laser"
-			and run.power == 3 and run.wing_count == 1 and run.phase == "enter_fly",
-			"auto-advances to stage 2 with decayed laser Lv3 + 1 wing and bottom fly-in")
+			and run.power == 5 and run.wing_count == 2 and run.lives == 2 and run.phase == "enter_fly",
+			"auto-advances to stage 2 preserving laser Lv5 + 2 wings + 2 lives with bottom fly-in")
 		for _i in range(35):
 			view._process(.04)
 		check(run.phase == "waves" and run.player.distance_to(Battle.HOME) < 1.0,

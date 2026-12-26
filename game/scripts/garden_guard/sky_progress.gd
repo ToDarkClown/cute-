@@ -50,34 +50,42 @@ static func wings_of(gear: Dictionary) -> int:
 		return 1
 	return 0
 
-static func decay_power(power: int) -> int:
-	var level := clampi(power, 1, 5)
-	if level >= 4:
-		return level - 2
-	return maxi(1, level - 1)
+static func lives_of(gear: Dictionary, default_lives: int = 3) -> int:
+	if gear.has("lives"):
+		return clampi(int(gear.get("lives", default_lives)), 1, 5)
+	return default_lives
 
-## 通关带入下一关：保留当前主武器系并降档（Lv5→3、Lv4→2、Lv3→2、Lv2→1），僚机减 1，脉冲归零。
-static func carry_gear(gear: Dictionary) -> Dictionary:
+static func decay_power(power: int) -> int:
+	return clampi(power, 1, 5)
+
+## 通关带入下一关（雷电残机制）：切关完整保留主武器系与当前等级及僚机，残机跨关继承（击破每 3 关首领额外奖 +1 命，上限 5）。
+static func carry_gear(gear: Dictionary, boss_cleared: bool = false) -> Dictionary:
 	var primary := primary_of(gear)
-	var next_power := decay_power(int(gear.get("power", 1)))
+	var next_power := clampi(int(gear.get("power", 1)), 1, 5)
 	var next_weapons := [primary]
-	if wings_of(gear) >= 2:
+	var wings := wings_of(gear)
+	if wings >= 2:
+		next_weapons.append("wing2")
+	elif wings == 1:
 		next_weapons.append("wing")
-	return {"power": next_power, "weapons": next_weapons, "energy": 0}
+	var next_lives := clampi(lives_of(gear, 3) + (1 if boss_cleared else 0), 1, 5)
+	return {"power": next_power, "weapons": next_weapons, "energy": 0, "lives": next_lives}
 
 static func weapon_label(id: String) -> String:
 	return str(WEAPON_NAMES.get("plasma" if id == "chain" else id, "宽幅散射"))
 
 static func gear_label(gear: Dictionary) -> String:
 	if gear.is_empty():
-		return "宽幅散射 Lv1"
+		return "宽幅散射 Lv1 · 残机 ×3"
 	var text := "%s Lv%d" % [weapon_label(primary_of(gear)), clampi(int(gear.get("power", 1)), 1, 5)]
 	var wings := wings_of(gear)
 	if wings > 0:
 		text += " · 僚机 ×%d" % wings
+	if gear.has("lives"):
+		text += " · 残机 ×%d" % lives_of(gear)
 	return text
 
-static func settle(model: Variant, won: bool, score: int, gear: Dictionary, credit: int = 0, active_ms: int = 0) -> bool:
+static func settle(model: Variant, won: bool, score: int, gear: Dictionary, credit: int = 0, active_ms: int = 0, boss_cleared: bool = false) -> bool:
 	var camp: Dictionary = model.state.camp
 	var active: Dictionary = camp.activity
 	if active.get("kind") != KIND or active.phase != "flight":
@@ -95,7 +103,7 @@ static func settle(model: Variant, won: bool, score: int, gear: Dictionary, cred
 	camp.sky_progress = {"cleared": maxi(int(old.cleared), stage) if won else int(old.cleared),
 		"best_score": maxi(int(old.best_score), score)}
 	active.phase = "clear" if won else "lost"
-	active.next_loadout = carry_gear(gear) if won else {}
+	active.next_loadout = carry_gear(gear, boss_cleared) if won else {}
 	active.score = score
 	active.coins = earned.applied
 	active.economy_version = Registry.Wallet.Rules.VERSION
@@ -142,6 +150,8 @@ static func valid_gear(gear: Variant) -> bool:
 		return true
 	if not whole(gear.get("power"), 1, 6) or not whole(gear.get("energy"), 0, 100) \
 			or not gear.get("weapons") is Array or gear.weapons.size() > WEAPONS.size():
+		return false
+	if gear.has("lives") and not whole(gear.get("lives"), 1, 5):
 		return false
 	var seen := []
 	for item in gear.weapons:
