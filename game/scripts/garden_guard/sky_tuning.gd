@@ -8,8 +8,10 @@ const LIVES_START := 3
 const LIVES_MAX := 5
 const HULL_MAX := LIVES_START
 const INVULN := 2.0
-const RESPAWN_INVULN := 2.2
-const RESPAWN_CLEAR_RADIUS := 92.0
+const RESPAWN_EXPLODE_TIME := 0.68
+const RESPAWN_FLY_TIME := 0.60
+const RESPAWN_INVULN := 3.0
+const RESPAWN_CLEAR_RADIUS := 105.0
 const SHIELD_INVULN := 1.0
 const SHIELD_MAX := 2
 const SHIELD_SHOCK_RADIUS := 76.0
@@ -147,16 +149,17 @@ const FIRE_CAP := .84
 const SPEED_GROWTH := .006
 const SPEED_CAP := 1.25
 
-# ── Boss（每 3 关登场：血量 3 倍 + 阶段破甲与定时补给机） ─
-const BOSS_HP := [11400.0, 15600.0, 20400.0, 24600.0, 30600.0]
-const BOSS_HP_CAP := 54000.0
-const BOSS_SUPPLY_INTERVAL := 26.0
+# ── Boss（每 3 关登场：血量 4 倍 + 高密度弹幕/翼炮 + 阶段破甲与定时补给机） ─
+const BOSS_HP := [15200.0, 20800.0, 27200.0, 32800.0, 40800.0]
+const BOSS_HP_CAP := 72000.0
+const BOSS_SUPPLY_INTERVAL := 24.0
+const BOSS_TURRET_INTERVAL := [1.35, 1.08, 0.86]
 const BOSS_ENTRY := 2.15
 const BOSS_VULNERABLE_AT := 1.85
 const BOSS_PHASE_LOCK := .85
 const BOSS_THRESHOLD := [.50]
 const BOSS_THRESHOLD_MAJOR := [.64, .30]
-const BOSS_CADENCE := [1.95, 1.60, 1.28]
+const BOSS_CADENCE := [1.18, 0.96, 0.78]
 const BOSS_DEATH := 2.25
 
 # ── 连击 ────────────────────────────────────────────────

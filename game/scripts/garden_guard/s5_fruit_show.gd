@@ -50,9 +50,11 @@ const FALLBACK := {"engines": ["lamp"], "tint": Color("ffc45e"), "accent": Color
 var view: Control
 ## 本局的演出分段。每段 = 一个真实奖项事件（复合奖的父级是没有格位的标题段）。
 var plan: Array = []
-## 已落地的格位：lamp -> {tint, accent, land, start, seg, seg_to, seg_from}
+## 已落地的格位：lamp -> {tint, accent, land, start, seg_from, seg_to, index, mult, amount}
 var cells: Dictionary = {}
 var root_id := ""
+var root_level := 0
+var paid_round := false
 var finish_at := -1.0
 var hold_until := 0.0
 var awards_at := 0.0
@@ -67,6 +69,8 @@ func clear() -> void:
 	plan.clear()
 	cells.clear()
 	root_id = ""
+	root_level = 0
+	paid_round = false
 	finish_at = -1.0
 	hold_until = 0.0
 
@@ -84,6 +88,8 @@ func prepare(round: Dictionary) -> void:
 	if events.is_empty():
 		return
 	root_id = str(round.get("special", ""))
+	root_level = int(events[0].get("level", 1))
+	paid_round = int(round.get("paid", 0)) > 0
 	awards_at = view.awards_at
 	reveal_at = view.reveal_at
 	var cursor := 0
@@ -114,11 +120,17 @@ func prepare(round: Dictionary) -> void:
 		var lamps: Array = []
 		var from := INF
 		var to := 0.0
+		var event_cells: Array = event.get("cells", [])
 		for index in range(count):
 			if cursor + index >= view.award_times.size():
 				break
 			var timing: Vector3 = view.award_times[cursor + index]
-			lamps.append({"lamp": int(event.path[index]), "start": timing.x, "travel": timing.y, "land": timing.z})
+			var cell_meta: Dictionary = event_cells[index] if index < event_cells.size() else {}
+			var lamp_id := int(event.path[index])
+			var mult := int(cell_meta.get("multiplier", Rules.TRACK[lamp_id][1]))
+			var amt := int(cell_meta.get("paid", 0))
+			lamps.append({"lamp": lamp_id, "start": timing.x, "travel": timing.y, "land": timing.z,
+				"mult": mult, "amount": amt})
 			from = minf(from, timing.x)
 			to = maxf(to, timing.z)
 		cursor += count
@@ -134,7 +146,7 @@ func prepare(round: Dictionary) -> void:
 			cells[int(lamp.lamp)] = {
 				"tint": book.tint, "accent": book.accent, "land": float(lamp.land),
 				"start": float(lamp.start), "seg_from": from, "seg_to": to,
-				"index": int(cells.size()),
+				"index": int(cells.size()), "mult": int(lamp.mult), "amount": int(lamp.amount),
 			}
 		finish_at = maxf(finish_at, to)
 	# 标题段在第一个子奖项开始处收尾。
@@ -193,6 +205,57 @@ func cell_light(lamp: int) -> Dictionary:
 	return {"tint": info.tint, "accent": info.accent, "glow": clampf(strength, 0.0, 1.0),
 		"done": clock > info.seg_to}
 
+## 每格命中飞金豆汇入中央总分时的轻弹脉冲。
+func hit_pulse() -> float:
+	if plan.is_empty() or view == null or view.motion.is_empty():
+		return 0.0
+	var clock: float = view.elapsed
+	var best := 0.0
+	for segment in plan:
+		for item in segment.cells:
+			if int(item.get("amount", 0)) <= 0:
+				continue
+			var age := clock - float(item.land) - .18
+			if age >= 0.0 and age < .22:
+				var boost := 1.0 if int(item.get("mult", 0)) >= 30 else .58
+				best = maxf(best, sin(PI * (age / .22)) * boost)
+	return best
+
+## 演出期间的局部打击震动：Lv.3~5 揭晓瞬间、高倍格（≥×30）落地与幸运彩金到账。
+func hit_shake() -> Vector2:
+	if plan.is_empty() or view == null or view.motion.is_empty() or not paid_round:
+		return Vector2.ZERO
+	var clock: float = view.elapsed
+	var amp := 0.0
+	var phase_t := 0.0
+	if root_level >= 3 and reveal_at >= 0.0:
+		var r_age := clock - reveal_at
+		if r_age >= 0.0 and r_age < .22:
+			var w := (1.0 - smoothstep(0.0, .22, r_age)) * (3.8 if root_level >= 4 else 2.8)
+			if w > amp:
+				amp = w
+				phase_t = r_age
+	if root_id == "jackpot" and float(view.direct_at) >= 0.0:
+		var j_age: float = clock - float(view.direct_at)
+		if j_age >= 0.0 and j_age < .26:
+			var w := (1.0 - smoothstep(0.0, .26, j_age)) * 4.8
+			if w > amp:
+				amp = w
+				phase_t = j_age
+	for segment in plan:
+		for item in segment.cells:
+			if int(item.get("amount", 0)) <= 0 or int(item.get("mult", 0)) < 30:
+				continue
+			var age := clock - float(item.land)
+			if age >= 0.0 and age < .18:
+				var w := (1.0 - smoothstep(0.0, .18, age)) * (4.4 if int(item.mult) >= 60 else 3.2)
+				if w > amp:
+					amp = w
+					phase_t = age
+	if amp <= .02:
+		return Vector2.ZERO
+	return Vector2(sin(phase_t * 110.0), cos(phase_t * 82.0) * .6) * amp
+
 ## 派奖完成的那一下脉冲：中央金额放大、外框收尾都用它。
 func completion_pulse() -> float:
 	if finish_at <= 0.0 or view == null:
@@ -232,6 +295,97 @@ func draw_overlay(control: Control) -> void:
 		if fade <= .01:
 			continue
 		draw_segment(control, segment, fade)
+		_draw_hit_bursts(control, segment, fade)
+		if str(segment.id) == "jackpot":
+			_draw_jackpot_stream(control, segment, fade)
+
+## 方案 A 通用逐格命中反馈：每格落地扩散金环 + 飞金豆汇入中央总分 + 高倍格（≥×30）弹跳倍率标。
+func _draw_hit_bursts(control: Control, segment: Dictionary, fade: float) -> void:
+	var clock: float = view.elapsed
+	var center: Vector2 = SlotPanel.PANEL.get_center()
+	var font: Font = view.app.ui_theme.default_font
+	for item in segment.cells:
+		var age := clock - float(item.land)
+		if age < 0.0 or age > .62:
+			continue
+		var amt := int(item.get("amount", 0))
+		if amt <= 0:
+			continue
+		var mult := int(item.get("mult", 0))
+		var big := mult >= 30
+		var origin: Vector2 = view.lamp_center(int(item.lamp))
+		# 1. 落地扩张双金环
+		if age < .44:
+			var p := age / .44
+			var r_end := 46.0 if big else 30.0
+			var alpha := (1.0 - p) * fade
+			control.draw_arc(origin, lerpf(9.0, r_end, 1.0 - pow(1.0 - p, 2.2)), 0, TAU, 24,
+				Color(Color("ffe87a") if big else (segment.accent as Color), alpha * (.85 if big else .60)),
+				2.8 if big else 2.0, true)
+			if big and age < .26:
+				var p2 := age / .26
+				control.draw_arc(origin, lerpf(6.0, 32.0, p2), 0, TAU, 20,
+					Color(Color("fffbe0"), (1.0 - p2) * fade * .78), 1.8, true)
+		# 2. 金豆弧线飞向中央总分框
+		var beans := 4 if big else 2
+		for b in range(beans):
+			var delay := float(b) * .032
+			var b_age := age - delay
+			var life := .24
+			if b_age < 0.0 or b_age >= life:
+				continue
+			var bp := b_age / life
+			var ease_p := bp * (2.0 - bp)
+			var spread := Vector2((float(b) - float(beans - 1) * .5) * 14.0, -6.0)
+			var pt := (origin + spread).lerp(center, ease_p) + Vector2(0.0, -sin(PI * bp) * 28.0)
+			var prev_p := maxf(0.0, ease_p - .22)
+			var tail := (origin + spread).lerp(center, prev_p) + Vector2(0.0, -sin(PI * maxf(0.0, bp - .18)) * 28.0)
+			control.draw_line(tail, pt, Color(Color("ffd44a"), .78 * fade), 4.0 if big else 3.0, true)
+			Cabinet.disc(control, pt, 3.6 if big else 2.8, Color(Color("fff8cf"), .95 * fade))
+		# 3. 高倍格（≥×30）弹跳金字标与星芒（顶排格限制 y 不压顶部数码框，并加轻底托保证清晰可读）
+		if big and age < .58:
+			var fp := age / .58
+			var lift := lerpf(6.0, 22.0, 1.0 - pow(1.0 - fp, 2.5))
+			var alpha := (1.0 - smoothstep(.62, 1.0, fp)) * fade
+			var tag := "×%d!" % mult
+			var pts: int = 14 + int(view.font_size_bonus)
+			var sz := font.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, pts)
+			var baseline_y := maxf(104.0, origin.y - lift)
+			var pill := Rect2(origin.x - sz.x * .5 - 6.0, baseline_y - font.get_ascent(pts) - 1.0,
+				sz.x + 12.0, font.get_height(pts) + 2.0)
+			Cabinet.fill_round(control, pill, 6.0, Color(0.28, .11, .04, .78 * alpha),
+				Color(0.18, .06, .02, .85 * alpha))
+			var pos := Vector2(origin.x - sz.x * .5, baseline_y)
+			control.draw_string(font, pos + Vector2(0, 1.2), tag, HORIZONTAL_ALIGNMENT_LEFT, -1, pts,
+				Color(0.20, .06, .02, alpha * .95))
+			control.draw_string(font, pos, tag, HORIZONTAL_ALIGNMENT_LEFT, -1, pts,
+				Color(1.0, .95, .60, alpha))
+
+## 幸运彩金：顶部「幸运彩金」数码窗拉出金色光瀑直灌中央显示屏。
+func _draw_jackpot_stream(control: Control, _segment: Dictionary, fade: float) -> void:
+	var clock: float = view.elapsed
+	if clock < awards_at:
+		return
+	var jx: float = view.JACKPOT_RECT.position.x + view.JACKPOT_RECT.size.x * .66
+	var jy: float = view.JACKPOT_RECT.get_center().y
+	var start := Vector2(jx, jy)
+	var center: Vector2 = SlotPanel.PANEL.get_center()
+	var span: float = maxf(.2, float(view.direct_at) - awards_at)
+	var progress: float = clampf((clock - awards_at) / span, 0.0, 1.0)
+	var power: float = (.45 + .55 * progress) * fade
+	for i in range(9):
+		var phase := fposmod(clock * 1.9 - float(i) * .11, 1.0)
+		var sway := sin(float(i) * 1.6 + phase * 5.2) * 16.0 * sin(PI * phase)
+		var pt := start.lerp(center, phase) + Vector2(sway, 0.0)
+		var tail := start.lerp(center, maxf(0.0, phase - .15)) + Vector2(sway * .7, 0.0)
+		control.draw_line(tail, pt, Color(Color("ffd54d"), .68 * power), 3.6, true)
+		Cabinet.disc(control, pt, 3.4, Color(Color("fff8d6"), .90 * power))
+	if float(view.direct_at) >= 0.0 and clock >= float(view.direct_at):
+		var hit_age: float = clock - float(view.direct_at)
+		if hit_age < .52:
+			var hp: float = hit_age / .52
+			control.draw_arc(center, lerpf(24.0, 165.0, 1.0 - pow(1.0 - hp, 2.4)), 0, TAU, 36,
+				Color(Color("ffe270"), (1.0 - hp) * .88), 3.6, true)
 
 func draw_segment(control: Control, segment: Dictionary, fade: float) -> void:
 	var tint: Color = segment.tint
@@ -357,15 +511,17 @@ func _sweep(control: Control, segment: Dictionary, tint: Color, accent: Color, f
 		for point in points:
 			control.draw_arc(point, 12.0 + ring, 0, TAU, 16, Color(accent, .40 * fade), 1.4, true)
 
-## ×2 提示：固定压在中央屏上方，靠真实倍率说明结算规则。
-func _badge(control: Control, segment: Dictionary, tint: Color, accent: Color, fade: float, text: String) -> void:
-	var rect := Rect2(SlotPanel.PANEL.position.x + SlotPanel.PANEL.size.x * .5 - 30,
-		SlotPanel.PANEL.position.y - 16, 60, 24)
+## ×2 提示：只在逐格派奖期间提醒翻倍规则；结算庆祝和保持期交给砸印动画与荣誉签，不再叠压中央牌顶叶。
+func _badge(control: Control, segment: Dictionary, tint: Color, _accent: Color, fade: float, text: String) -> void:
+	if view.motion.is_empty() or (view.fruit_win != null and view.fruit_win.active):
+		return
+	var rect := Rect2(SlotPanel.PANEL.position.x + SlotPanel.PANEL.size.x * .5 - 28,
+		SlotPanel.PANEL.position.y - 18, 56, 20)
 	var power := fade * smoothstep(0.0, .18, view.elapsed - float(segment.from))
 	if power <= .01:
 		return
 	control.draw_style_box(_badge_style(tint, power), rect)
-	Cabinet.engrave(control, view.app.ui_theme.default_font, text, rect, 15 + view.font_size_bonus,
+	Cabinet.engrave(control, view.app.ui_theme.default_font, text, rect, 13 + view.font_size_bonus,
 		Color(Color.WHITE, power), Color("2a1a08"))
 
 var badge_style := StyleBoxFlat.new()
@@ -394,7 +550,7 @@ func _ring(control: Control, segment: Dictionary, tint: Color, accent: Color, fa
 		control.draw_arc(center, radius, 0, TAU, 40, Color(tint, alpha), 2.2, true)
 		control.draw_arc(center, radius + 4.0, 0, TAU, 40, Color(accent, alpha * .45), 1.0, true)
 
-## 命中后点亮中央铭牌。
+## 命中后点亮中央铭牌：揭晓瞬间给出一道铭牌冲击波 + 连向中央屏的能量金束，随后保持律动光环。
 func _plate(control: Control, segment: Dictionary, tint: Color, accent: Color, fade: float) -> void:
 	var ids: Array = SlotPanel.central_ids()
 	var index: int = ids.find(str(segment.id))
@@ -402,13 +558,21 @@ func _plate(control: Control, segment: Dictionary, tint: Color, accent: Color, f
 		return
 	var center: Vector2 = SlotPanel.PANEL.get_center()
 	var plate: Vector2 = SlotPanel.plate_center(index)
-	var age: float = view.elapsed - float(segment.from)
+	var age: float = view.elapsed - reveal_at
 	if age < 0.0:
 		return
-	var reach := clampf(age / .34, 0.0, 1.0)
-	if reach >= 1.0:
-		var pulse: float = .55 + .45 * cos(visual_time() * 5.0)
-		control.draw_arc(plate, 22.0, 0, TAU, 24, Color(accent, .28 * fade * pulse), 1.6, true)
+	if age < .55 and view.motion == "spin":
+		var p := age / .55
+		control.draw_arc(plate, lerpf(16.0, 62.0, 1.0 - pow(1.0 - p, 2.3)), 0, TAU, 28,
+			Color(accent, (1.0 - p) * .82 * fade), 2.8, true)
+		if age < .32:
+			var bp := age / .32
+			var head := plate.lerp(center, bp)
+			var tail := plate.lerp(center, maxf(0.0, bp - .35))
+			control.draw_line(tail, head, Color(tint, (1.0 - bp * .5) * .80 * fade), 4.0, true)
+			Cabinet.disc(control, head, 4.2, Color(accent, .92 * fade))
+	var pulse: float = .58 + .42 * cos(visual_time() * 6.5)
+	control.draw_arc(plate, 24.0 + 3.0 * pulse, 0, TAU, 26, Color(accent, .46 * fade * pulse), 2.0, true)
 
 # ---------------------------------------------------------------- 调试/测试
 

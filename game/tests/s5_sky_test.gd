@@ -173,9 +173,17 @@ func raiden_rules() -> void:
 	sup.drops.clear()
 	sup.damage_player("test")
 	check(sup.lives == 2 and sup.power == 1 and sup.wing_count == 0 and sup.energy == 100
+		and sup.respawn_state == "explode"
 		and sup.drops.size() == 1 and sup.drops[0].kind == "plasma"
-		and sup.drops[0].p.distance_to(sup.player) > 25.0,
-		"Scheme A respawn: loses 1 life, resets to Lv1, refills pulse, ejects recoverable wreckage capsule")
+		and sup.drops[0].p.distance_to(sup.crash_pos) > 25.0,
+		"Scheme A respawn: loses 1 life, enters crash explosion, resets to Lv1, refills pulse, ejects wreckage capsule")
+	advance_for(sup, Tuning.RESPAWN_EXPLODE_TIME + 0.12)
+	check(sup.respawn_state == "fly_in" and sup.player.y > Battle.HOME.y,
+		"Scheme A respawn: new aircraft flies in from bottom edge after explosion")
+	advance_for(sup, Tuning.RESPAWN_FLY_TIME + 0.08)
+	check(sup.respawn_state.is_empty() and sup.player.distance_to(Battle.HOME) < 1.0 and sup.invincible >= 2.8,
+		"Scheme A respawn: lands at HOME with 3s blinking invulnerability")
+	sup.invincible = 0.0
 	sup.collect({"kind": "life"})
 	check(sup.lives == 3, "1UP pickup adds 1 reserve life")
 	for _l in range(4):
@@ -270,20 +278,47 @@ func activation() -> void:
 
 func player_rules() -> void:
 	var run := Battle.new(1, 7)
-	check(run.hull == 3 and Tuning.HULL_MAX == 3, "three hull points per sortie")
+	run.flights = [[999.0, 0, []]]
+	run.next_flight = 0
+	run.carrier_index = run.config.carriers.size()
+	run.config.gate = 1.0e9
+	check(run.hull == 3 and Tuning.HULL_MAX == 3, "three lives per sortie")
 	run.advance(.1, Vector2.RIGHT, Vector2.INF)
 	check(run.player.x > Battle.HOME.x + 24 and run.bank > 0, "keyboard response and banking")
+	run.sounds.clear()
 	run.damage_player("test")
-	check(run.hull == 2 and run.invincible > 1.2, "single hit costs one point and grants invulnerability")
+	check(run.hull == 2 and run.respawn_state == "explode" and not run.player_controllable()
+		and not run.player_vulnerable() and run.sounds.has("boss_boom")
+		and run.effects.live.any(func(fx): return fx.kind == "debris"),
+		"fatal hit triggers crash explosion with debris and blocks control during respawn")
 	run.damage_player("test")
 	run.damage_player("test")
-	check(run.hull == 2, "invulnerability prevents stacked hits")
-	run.invincible = 0
+	check(run.hull == 2, "explosion and respawn state prevent stacked hits")
+	advance_for(run, 0.44)
+	check(run.respawn_state == "explode" and run.crash_beats == 2, "secondary crash blasts fire during breakup")
+	advance_for(run, 0.34)
+	check(run.respawn_state == "fly_in" and run.player.y > Battle.HOME.y + 4.0,
+		"replacement craft enters from bottom edge after explosion")
+	for _tick in range(90):
+		run.advance(1.0 / 60.0, Vector2.ZERO, Vector2.INF)
+		if run.respawn_state.is_empty():
+			break
+	check(run.respawn_state.is_empty() and run.player.distance_to(Battle.HOME) < 1.0
+		and run.invincible >= 2.95 and run.invincible <= Tuning.RESPAWN_INVULN,
+		"replacement craft arrives at HOME with exact 3-second invulnerability")
 	run.damage_player("test")
-	check(run.hull == 1 and run.phase == "waves", "second point after the window")
-	run.invincible = 0
+	check(run.hull == 2, "3-second invulnerability prevents stacked hits after arrival")
+	run.invincible = 0.0
 	run.damage_player("test")
-	check(run.hull == 0 and run.phase == "crash", "third hit starts the crash animation")
+	check(run.hull == 1 and run.phase == "waves" and run.respawn_state == "explode", "second life loss starts respawn")
+	for _tick2 in range(120):
+		run.advance(1.0 / 60.0, Vector2.ZERO, Vector2.INF)
+		if run.respawn_state.is_empty():
+			break
+	check(run.respawn_state.is_empty() and run.invincible >= 2.95, "second respawn restores full 3s invulnerability")
+	run.invincible = 0.0
+	run.damage_player("test")
+	check(run.hull == 0 and run.phase == "crash", "third hit starts final crash animation")
 	for index in range(90):
 		run.advance(1.0 / 60.0, Vector2.ZERO, Vector2.INF)
 	check(run.phase == "lost", "crash resolves to failure")
@@ -340,7 +375,7 @@ func boss_rules() -> void:
 	check(not run.boss_vulnerable and run.boss_hp == 0.0, "boss cannot be damaged during entry")
 	advance_for(run, Tuning.BOSS_ENTRY)
 	check(run.phase == "boss" and run.boss_vulnerable and run.boss_hp == run.boss_max, "boss opens damage after entry")
-	check(run.boss_max >= 18000.0, "3x major boss health supports an epic fight")
+	check(run.boss_max >= 25000.0, "4x major boss health supports an epic fight")
 	run.boss_delay = 0.0
 	for index in range(600):
 		run.advance(1.0 / 60.0, Vector2.ZERO, Vector2.INF)
@@ -350,6 +385,22 @@ func boss_rules() -> void:
 	for index in range(70):
 		run.advance(1.0 / 60.0, Vector2.ZERO, Vector2.INF)
 	check(run.hostile.live.size() + run.lasers.size() + run.enemies.live.size() > 0, "boss pattern produces a real threat")
+
+	# 第 3 关首战 Boss #1 专项压迫感检验：4 倍血量（15200）+ 高密度多波弹幕与翼炮压制。
+	var boss1 := Battle.new(3, 93410)
+	boss1.next_flight = boss1.flights.size()
+	boss1.carrier_index = boss1.config.carriers.size()
+	boss1.change_phase("boss")
+	boss1.boss_vulnerable = true
+	boss1.boss_hp = boss1.boss_max
+	boss1.boss_position = Battle.BOSS_HOME
+	boss1.invincible = 1.0e9
+	boss1.cannon = 1.0e9
+	boss1.boss_delay = 0.1
+	boss1.boss_turret_cd = 0.4
+	advance_for(boss1, 5.5)
+	check(is_equal_approx(boss1.boss_max, 15200.0), "stage 3 first boss has 4x HP (15200)")
+	check(boss1.hostile.peak >= 50, "stage 3 first boss sustains dense barrage pressure (peak %d)" % boss1.hostile.peak)
 
 	var phases := 0
 	var guard := 0
@@ -371,10 +422,10 @@ func fly_stage(stage: int, gear: Dictionary) -> Dictionary:
 	var run := Battle.new(stage, 93410, gear)
 	var target := Battle.HOME
 	var start := Time.get_ticks_usec()
-	for frame in range(360 * 60):
-		if frame % 4 == 0:
+	for frame in range(440 * 60):
+		if frame % 2 == 0:
 			target = Driver.careful(run, target)
-		if run.phase in ["boss", "finale"] or run.hostile.live.size() >= 18:
+		if run.invincible <= 0.1 and (run.hostile.live.size() >= 24 or (run.phase in ["boss", "finale"] and run.hostile.live.size() >= 16)):
 			run.use_super()
 		run.advance(1.0 / 60.0, Vector2.ZERO, target)
 		run.sounds.clear()
@@ -414,8 +465,8 @@ func flights_test() -> void:
 		check(row.combo_peak >= 5, "combo chains build during the stage")
 		check(row.lives >= 1, "scripted pilot survives")
 		if row.has_boss:
-			check(row.boss_seconds >= 25.0 and row.boss_seconds <= 210.0,
-				"stage %d 3x boss fight stays in the tuned band (%.1f s)" % [stage, row.boss_seconds])
+			check(row.boss_seconds >= 35.0 and row.boss_seconds <= 260.0,
+				"stage %d 4x boss fight stays in the tuned band (%.1f s)" % [stage, row.boss_seconds])
 		else:
 			check(row.boss_seconds == 0.0, "non-boss stage %d clears via finale elites without boss" % stage)
 		check(stage != 9 or row.boss_phase == 3, "stage 9 major boss reaches phase three")
@@ -435,7 +486,7 @@ func boss_rush() -> void:
 		run.stage_time = 500.0
 		var target := Battle.HOME
 		var start := Time.get_ticks_usec()
-		for frame in range(220 * 60):
+		for frame in range(300 * 60):
 			if frame % 6 == 0:
 				target = Driver.choose(run, target)
 			if run.phase == "boss":
@@ -445,8 +496,8 @@ func boss_rush() -> void:
 			if run.phase == "won":
 				break
 		check(run.phase == "won", "boss rush clears stage %d" % int(spec[0]))
-		check(run.boss_seconds >= 30.0 and run.boss_seconds <= 160.0,
-			"stage %d 3x boss fight length inside the tuned band (%.1f s)" % [int(spec[0]), run.boss_seconds])
+		check(run.boss_seconds >= 35.0 and run.boss_seconds <= 240.0,
+			"stage %d 4x boss fight length inside the tuned band (%.1f s)" % [int(spec[0]), run.boss_seconds])
 		check(not run.config.major or run.boss_phase == 3, "major boss completes three phases")
 		perf["boss_stage%d" % int(spec[0])] = {"seconds": snappedf(run.boss_seconds, .01),
 			"phases": run.boss_phase, "hull": run.hull, "cpu_ms": (Time.get_ticks_usec() - start) / 1000.0}
@@ -632,7 +683,8 @@ func ui_test() -> void:
 
 	# 验证死亡仍弹出正常结算窗，且重开恢复基础装备。
 	for index in range(3):
-		run.invincible = 0
+		run.respawn_state = ""
+		run.invincible = 0.0
 		run.damage_player("test")
 	check(run.hull == 0 and run.phase == "crash", "three hits end the flight")
 	for index in range(120):
@@ -668,7 +720,44 @@ func ui_test() -> void:
 		run.collect({"kind": "plasma"})
 		view._process(.05)
 		await snapshot(app, "plasma_switch")
-		# 触发关底精英编队通关 → 升空离场 → 3 秒半透明结算 → 自动进第 2 关底部飞入（不降子弹 + 继承残机）！
+		# 展示玩家坠毁爆炸解体 → 底部飞入 → 3秒闪烁无敌实机画面！
+		run.shield = 0
+		run.invincible = 0.0
+		run.player = Vector2(200, 480)
+		run.damage_player("test")
+		for _i in range(4):
+			view._process(.03)
+		await snapshot(app, "respawn_explode")
+		for _i in range(28):
+			view._process(.03)
+			if run.respawn_state == "fly_in" and run.respawn_timer >= 0.22:
+				break
+		await snapshot(app, "respawn_fly_in")
+		for _i in range(25):
+			view._process(.03)
+			if run.respawn_state.is_empty():
+				break
+		await snapshot(app, "respawn_blink")
+		# 展示第 3 关首战 Boss #1 4倍血量与高密度弹幕压迫感！
+		var boss_preview := Battle.new(3, 93410, {"power": 4, "weapons": ["laser", "wing"], "energy": 60, "lives": 3})
+		boss_preview.next_flight = boss_preview.flights.size()
+		boss_preview.carrier_index = boss_preview.config.carriers.size()
+		boss_preview.change_phase("boss")
+		boss_preview.boss_vulnerable = true
+		boss_preview.boss_hp = boss_preview.boss_max
+		boss_preview.boss_position = Battle.BOSS_HOME
+		boss_preview.invincible = 1.0e9
+		boss_preview.boss_delay = 0.1
+		boss_preview.boss_turret_cd = 0.35
+		app.model.camp_goals.sky_run = boss_preview
+		for _i in range(70):
+			view._process(.03)
+		await snapshot(app, "boss_barrage")
+		app.model.camp_goals.sky_run = run
+		# 恢复满级电浆状态，继续验证关底通关 → 升空离场 → 3 秒半透明结算 → 自动进第 2 关底部飞入！
+		run.weapon = "plasma"
+		run.power = 5
+		run.sync_weapons()
 		run.lives = 2
 		run.hull = 2
 		run.player = Vector2(148, 450)

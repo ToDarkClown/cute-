@@ -776,7 +776,8 @@ func check_fruit_net_result(view: Control, fruit: Dictionary) -> void:
 		app.close_modal()
 		await frames()
 	app.model.state.settings.reduced_motion = true
-	# 0 持平 / -1 亏损 / 1 盈利：主数字永远是真实派彩，只有真赚到才用金色与庆祝音乐。
+	# 0 持平 / -1 亏损 / 1 盈利：只要真实派彩 > 0，主数字与到账音都给予正反馈金色与派彩音，
+	# 不再用净盈亏压灰扫兴。
 	for sign in [0, -1, 1]:
 		fruit.repeat_bets = [0, 0, 0, 100, 0, 0, 0, 0 if sign > 0 else 200 if sign == 0 else 500]
 		fruit.rng = seed_for_lamp(8)
@@ -788,10 +789,10 @@ func check_fruit_net_result(view: Control, fruit: Dictionary) -> void:
 			"the ordinary sample lands on the intended sign %d" % sign)
 		check(effect.payout_label.text == View.FruitWinEffect.coin_text(paid, true),
 			"ordinary results put the gross payout in the big number")
-		check((effect.payout_label.material != null) == (net_units > 0),
-			"only a real profit gets the gold treatment")
-		check((view.fruit_fanfare.stream == Sounds.FRUIT_WIN) == (net_units > 0),
-			"a loss or a break-even never borrows the win jingle")
+		check((effect.payout_label.material != null) == (paid > 0),
+			"any positive payout gets the warm gold treatment")
+		check((view.fruit_fanfare.stream == Sounds.FRUIT_WIN) == (paid > 0),
+			"any positive ordinary payout keeps the win jingle")
 		if DisplayServer.get_name() != "headless":
 			await snapshot("s5_slots_fruit_payout_%d" % sign, app.companion_window)
 	app.model.state.settings.reduced_motion = false
@@ -1306,13 +1307,21 @@ func run() -> void:
 		View.FruitWinEffect.coin_text(-1064, true) == "−1,064" and
 		View.FruitWinEffect.coin_text(0, true) == "0", "result amounts group digits and show the appropriate sign")
 	var sample := Slots.new_game(Slots.FRUIT, 1)
+	sample.stop = 6
+	sample.staked[5] = 100
+	sample.paid = 1500
+	check(View.FruitWinEffect.grade(sample) == 2, "a mid-multiplier hit uses a medium reveal")
+	sample.stop = 8
+	sample.staked[5] = 0
+	sample.staked[3] = 100
+	sample.paid = 300
+	check(View.FruitWinEffect.grade(sample) == 1, "a low-multiplier small payout stays at tier 1")
 	sample.stop = 4
 	sample.staked[0] = 100
-	sample.staked[1] = 1400
-	sample.paid = 2500
-	check(View.FruitWinEffect.grade(sample) == 2, "a modest net gain uses a medium reveal")
-	sample.paid = 200
-	check(View.FruitWinEffect.grade(sample) == 1, "a return below the stake never gets a jackpot treatment")
+	sample.paid = 3000
+	check(View.FruitWinEffect.grade(sample) == 3, "a 30x high-multiplier stop upgrades to tier 3")
+	sample.paid = 0
+	check(View.FruitWinEffect.grade(sample) == 0, "a zero payout never celebrates")
 	sample.stop = 9
 	sample.gifts = [4, 3]
 	sample.gift_amounts = [200, 0]

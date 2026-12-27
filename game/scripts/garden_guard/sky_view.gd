@@ -671,8 +671,7 @@ func _process(dt: float) -> void:
 					begin_intermission(active, run)
 		sync_pause(active.paused)
 		if is_instance_valid(super_button):
-			super_button.disabled = run.energy < 100 or frozen or run.blocked() \
-				or run.phase not in ["waves", "finale", "boss", "entry"]
+			super_button.disabled = run.energy < 100 or frozen or run.blocked() or not run.player_controllable()
 	elif active.phase == "clear" and run != null:
 		var frozen := gated(active)
 		if run.phase in ["death", "exit_fly"]:

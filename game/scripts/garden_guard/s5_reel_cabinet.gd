@@ -316,11 +316,40 @@ static func draw_lamps(view, lit_states: Array = []) -> void:
 		if texture != null:
 			view.draw_texture_rect(texture, Rect2(center - half, LAMP_SIZE), false)
 
-# ---------------------------------------------------------------- 实体摇杆（零断层）
+## 增强版 14 颗黄铜灯珠：在原贴图基础上叠加光晕与情绪配色（听牌橙金 / 双线暖浪 / 大奖彩虹狂欢）。
+static func draw_lamps_fx(view, specs: Array) -> void:
+	var tex_on := art("lamp_on")
+	var tex_off := art("lamp_off")
+	var half := LAMP_SIZE * 0.5
+	for i in range(LAMP_SRC_CENTERS.size()):
+		var src: Vector2 = LAMP_SRC_CENTERS[i]
+		var center := pt(src.x, src.y)
+		var spec: Dictionary = specs[i] if i < specs.size() else {"power": 0.5, "tint": Color("ffe594")}
+		var power: float = clampf(float(spec.get("power", 0.5)), 0.0, 1.2)
+		var tint: Color = spec.get("tint", Color("ffe594"))
+		var texture := tex_on if power >= .28 else tex_off
+		if texture != null:
+			view.draw_texture_rect(texture, Rect2(center - half, LAMP_SIZE), false)
+		if power > .22:
+			C.disc(view, center, 13.5 + 4.5 * minf(1.0, power), Color(tint, .22 * power))
+			C.disc(view, center, 7.6, Color(tint.lightened(.35), .48 * minf(1.0, power)))
+			C.disc(view, center, 3.6, Color(1.0, .99, .90, .78 * minf(1.0, power)))
+
+# ---------------------------------------------------------------- 实体摇杆（零断层 + 电弧充能与发炮反冲）
 ## 底座固定在静态层；杆身只做纵向透视缩短、插口固定在 BASE，球头永不压扁。
-static func lever(view, pull: float, hover: float) -> void:
+static func lever(view, pull: float, hover: float, charge: float = 0.0, recoil: float = 0.0,
+		clock: float = 0.0, font: Font = null) -> void:
 	var t := clampf(pull, 0.0, 1.0)
-	var angle := deg_to_rad(-12.0 * t)
+	var ch := clampf(charge, 0.0, 1.0)
+	var rec := clampf(recoil, 0.0, 1.0)
+	# 充能时底座亮起呼吸能量光环
+	if ch > .03 or rec > .03:
+		var energy := maxf(ch, rec * .85)
+		var pulse := .65 + .35 * sin(clock * 15.0)
+		C.disc(view, BASE, 58.0 + 10.0 * energy, Color("ffe066", .18 * energy * pulse))
+		view.draw_arc(BASE, 48.0 + 4.0 * pulse, 0.0, TAU, 40, Color("ffe885", .52 * energy), 2.8, true)
+	var jitter := sin(clock * 58.0) * ch * 2.2 if ch > .08 else 0.0
+	var angle := deg_to_rad(-12.0 * t + 9.0 * rec + jitter)
 	var length := lerpf(1.0, 0.72, t)
 	var shaft_tex := art("lever_shaft")
 	var ball_tex := art("lever_ball")
@@ -331,21 +360,43 @@ static func lever(view, pull: float, hover: float) -> void:
 		var sw := LEVER_SHAFT_W * S
 		var sh := LEVER_SHAFT_H * S * length
 		view.draw_texture_rect(shaft_tex, Rect2(sx, sy, sw, sh), false)
+	var ball_center := Vector2(0.0, -LEVER_ARM_LENGTH * length * S)
+	if ch > .04 or rec > .04:
+		var glow := maxf(ch, rec)
+		C.disc(view, ball_center, 46.0 + 18.0 * glow, Color("ff8c38", .24 * glow))
+		C.disc(view, ball_center, 36.0 + 10.0 * glow, Color("ffe97a", .42 * glow))
+		view.draw_arc(ball_center, 39.0 + 4.0 * glow, clock * 8.0, clock * 8.0 + PI * 1.35 * glow,
+			24, Color("fff6c4", .85 * glow), 2.6, true)
 	if ball_tex != null:
-		var bx := -LEVER_BALL_PIVOT_X * S
-		var by := (-LEVER_BALL_PIVOT_Y - LEVER_ARM_LENGTH * length) * S
-		var bw := LEVER_BALL_W * S
-		var bh := LEVER_BALL_H * S
+		var scale_b := 1.0 + .07 * ch
+		var bw := LEVER_BALL_W * S * scale_b
+		var bh := LEVER_BALL_H * S * scale_b
+		var bx := -LEVER_BALL_PIVOT_X * S * scale_b
+		var by := (-LEVER_BALL_PIVOT_Y * scale_b - LEVER_ARM_LENGTH * length) * S
 		var tint := Color.WHITE.lerp(Color(1.07, 1.03, 1.0), clampf(hover, 0.0, 1.0) * (1.0 - t * 0.6))
+		if ch > .05:
+			tint = tint.lerp(Color(1.22, 1.12, 0.92), ch * .8)
 		view.draw_texture_rect(ball_tex, Rect2(bx, by, bw, bh), false, tint)
 	view.draw_set_transform(Vector2.ZERO)
+	if ch > .12 and font != null:
+		var bar := Rect2(LEVER.position.x + 16.0, LEVER.end.y - 26.0, LEVER.size.x - 32.0, 18.0)
+		C.fill_round(view, bar, 9.0, Color("381d0b", .78), Color("221006", .85))
+		C.box(view, bar, Color.TRANSPARENT, Color("ffe078", .75), 9, 1)
+		text(view, font, "⚡ 暴击充能 %d%%" % roundi(ch * 100.0), bar, 10, Color("ffe88a"))
 
 # ---------------------------------------------------------------- 数码管读数
-static func draw_wallet_readout(view, value_text: String) -> void:
-	draw_segments(view, WALLET_DIGITS, value_text, LED_ORANGE, 8)
+static func draw_wallet_readout(view, value_text: String, pulse: float = 0.0) -> void:
+	if pulse > .03:
+		C.box(view, WALLET.grow(1.5), Color.TRANSPARENT, Color("ffe680", pulse * .85), 11, 2)
+	var tint := LED_ORANGE.lerp(Color("fff2a6"), clampf(pulse * .78, 0.0, 1.0))
+	draw_segments(view, WALLET_DIGITS, value_text, tint, 8)
 
-static func draw_payout_readout(view, value_text: String) -> void:
-	draw_segments(view, PAYOUT_DIGITS, value_text, LED_ORANGE, 8)
+static func draw_payout_readout(view, value_text: String, pulse: float = 0.0, lit: bool = false) -> void:
+	if pulse > .03:
+		C.box(view, PAYOUT.grow(1.5), Color.TRANSPARENT, Color("ffe680", pulse * .85), 11, 2)
+	var base := Color("ffb84d") if lit else LED_ORANGE
+	var tint := base.lerp(Color("fff4b2"), clampf(pulse * .78, 0.0, 1.0))
+	draw_segments(view, PAYOUT_DIGITS, value_text, tint, 8)
 
 static func draw_stake_readout(view, value_text: String, warning: bool) -> void:
 	draw_segments(view, WAGER_DIGITS, value_text, LED_WARN if warning else LED_ORANGE, 5)
@@ -427,6 +478,44 @@ static func draw_paylines(view, font: Font) -> void:
 			var live: bool = cell in line
 			var p := dot_origin + Vector2((cell % 3) * dot_step.x, (cell / 3) * dot_step.y)
 			view.draw_circle(p, 2.2 if live else 1.35, Color("f8dc94") if live else Color("4a6849"), true, -1, true)
+
+## 动态高亮左下角已命中的迷你连线卡片（只画亮起项，静态底卡继续留在背景层）。
+static func draw_lit_paylines(view, font: Font, lit_indices: PackedInt32Array, clock: float) -> void:
+	if lit_indices.is_empty():
+		return
+	var card_w := 81.0 * S
+	var card_h := 56.0 * S
+	var step_x := 89.0 * S
+	var step_y := 63.0 * S
+	var grid_origin := pt(105.5, 849.0)
+	for raw_i in lit_indices:
+		var i := int(raw_i)
+		if i < 0 or i >= mini(Rules.LINES.size(), 8):
+			continue
+		var col := i % 4
+		@warning_ignore("integer_division")
+		var row := i / 4
+		var card := Rect2(grid_origin + Vector2(float(col) * step_x, float(row) * step_y), Vector2(card_w, card_h))
+		var pulse := .75 + .25 * sin(clock * 10.0 + float(i))
+		C.fill_round(view, card, 4.0, Color("2e5c38"), Color("1b3d24"))
+		C.box(view, card, Color.TRANSPARENT, Color("ffe26a", .75 + .25 * pulse), 4, 2)
+		text(view, font, str(i + 1), Rect2(card.position.x, card.position.y + 1.0, card.size.x, 11.0),
+			9, Color("fff7be"))
+		var dot_origin := card.position + Vector2(card.size.x * 0.5 - 12.0, 16.0)
+		var dot_step := Vector2(12.0, 8.2)
+		var line: Array = Rules.LINES[i]
+		var poly := PackedVector2Array()
+		for cell in line:
+			var idx := int(cell)
+			@warning_ignore("integer_division")
+			poly.append(dot_origin + Vector2(float(idx % 3) * dot_step.x, float(idx / 3) * dot_step.y))
+		if poly.size() > 1:
+			view.draw_polyline(poly, Color("ffe46e"), 2.1, true)
+		for cell in range(9):
+			var live: bool = cell in line
+			@warning_ignore("integer_division")
+			var p := dot_origin + Vector2(float(cell % 3) * dot_step.x, float(cell / 3) * dot_step.y)
+			view.draw_circle(p, 2.7 if live else 1.35, Color("fffad0") if live else Color("4a6849"), true, -1, true)
 
 # ---------------------------------------------------------------- 三态实体按钮（无矩形底影）
 static func dome_button(view, rect: Rect2, label: String, font: Font, enabled: bool, hover: float,

@@ -544,28 +544,27 @@ func draw_laser(laser: Dictionary, run: RefCounted) -> void:
 
 func draw_player(run: RefCounted) -> void:
 	var p: Vector2 = run.player
-	if run.phase in ["lost", "crash", "won"]:
+	if run.phase in ["lost", "crash", "won"] or run.respawn_state == "explode":
 		return
-	var transit: bool = run.phase in ["enter_fly", "exit_fly"]
+	var fly_in: bool = run.phase == "enter_fly" or run.respawn_state == "fly_in"
+	var transit: bool = fly_in or run.phase == "exit_fly"
 	if not FIELD.grow(56).has_point(p):
 		return
-	# 地面阴影（在战区内部显示）。
 	if FIELD.has_point(p):
 		var shadow := p + Vector2(9.0 + run.bank * 24.0, 27)
 		panel.draw_set_transform(shadow, 0.0, Vector2(1.15, .46))
 		panel.draw_texture_rect(radial[0], Rect2(-19, -19, 38, 38), false, Color(.05, .06, .08, .30))
 		panel.draw_set_transform(Vector2.ZERO)
-	# 喷口火焰（通关加速升空时拉长高亮喷焰）。
-	var boost_extra := 32.0 if run.phase == "exit_fly" else (14.0 if run.phase == "enter_fly" else 0.0)
+	var boost_extra := 32.0 if run.phase == "exit_fly" else (18.0 if fly_in else 0.0)
 	for side in [-1, 1]:
 		var offset := p + Vector2(float(side) * 7.0, 13)
 		var extra := sin(run.clock * 82 + float(side) * 2.1) * 4.0 if not reduced else 0.0
 		var length := 12.0 + float(run.power) * 2.2 + extra + boost_extra
-		var flame_tint := Color(.54, .94, 1.0, .32) if run.phase == "exit_fly" else Color(.56, 1, .74, .22)
+		var flame_tint := Color(.54, .94, 1.0, .34) if transit else Color(.56, 1, .74, .22)
 		glow(offset + Vector2(0, length * .35), 14 + boost_extra * .3, flame_tint, true)
 		var outer := PackedVector2Array([offset + Vector2(-4.2, 0), offset + Vector2(4.2, 0),
 			offset + Vector2(1.4, length), offset + Vector2(-1.4, length)])
-		panel.draw_colored_polygon(outer, Color(.46, .92, 1.0, .55) if run.phase == "exit_fly" else Color(.46, .92, .70, .40))
+		panel.draw_colored_polygon(outer, Color(.46, .92, 1.0, .55) if transit else Color(.46, .92, .70, .40))
 		var inner := PackedVector2Array([offset + Vector2(-2.2, 0), offset + Vector2(2.2, 0),
 			offset + Vector2(.8, length * .62), offset + Vector2(-.8, length * .62)])
 		panel.draw_colored_polygon(inner, Color(1, .98, .82, .88))
@@ -581,10 +580,15 @@ func draw_player(run: RefCounted) -> void:
 				Color(.6, .95, .92, .3), 4, true)
 			ship("ship_02", wing, Vector2(22, 23), run.bank * .55, Color(.86, 1.06, 1.02))
 	var alpha := 1.0
-	if run.invincible > 0 and not transit and not reduced:
-		alpha = .38 if int(run.clock * 16) % 2 == 0 else 1.0
+	var blinking: bool = (run.invincible > 0.0 and run.phase != "exit_fly") or run.respawn_state == "fly_in"
+	if blinking:
+		if not reduced:
+			var freq := 24.0 if (run.invincible > 0.0 and run.invincible < 0.75) else 14.0
+			alpha = .20 if int(run.clock * freq) % 2 == 0 else 1.0
+		else:
+			alpha = .65 + .30 * sin(run.clock * 5.0)
 	var tint := Color(1, 1, 1, alpha)
-	if run.hurt_flash > 0:
+	if run.hurt_flash > 0 and run.respawn_state.is_empty():
 		tint = Color(1.5, .82, .78, alpha)
 	elif run.overdrive > 0.0:
 		tint = Color(1.16, 1.10, .92, alpha)
@@ -602,10 +606,11 @@ func draw_player(run: RefCounted) -> void:
 			panel.draw_arc(p, 26, start + .07, start + .98, 9, Color("acecc5"), 1.9, true)
 		if run.shield >= 2 or (run.cards != null and "guard_pair" in run.cards.picks):
 			panel.draw_arc(p, 31, .4, 2.74, 22, Color("fef3bf"), 1.7, true)
-	elif (run.invincible > 0 and not transit) or run.pulse_age >= 0.0:
-		var breathe := .45 + .2 * sin(run.clock * 9.0)
-		panel.draw_arc(p, 29, 0, TAU, 34, Color(.66, 1, .9, breathe), 1.6, true)
-	if run.hurt_flash > .1:
+	if blinking or run.pulse_age >= 0.0:
+		var breathe := .55 + .35 * sin(run.clock * 12.0)
+		panel.draw_arc(p, 30, 0, TAU, 36, Color("8ff8ff", breathe), 2.2, true)
+		panel.draw_arc(p, 24, run.clock * 4.0, run.clock * 4.0 + PI * 1.25, 20, Color("fff3bf", breathe * .85), 1.6, true)
+	if run.hurt_flash > .1 and run.respawn_state.is_empty():
 		panel.draw_arc(p, 28 + (0.5 - run.hurt_flash) * 130, 0, TAU, 30,
 			Color(1, .72, .5, run.hurt_flash * .8), 2.2, true)
 
@@ -660,6 +665,24 @@ func draw_effect(fx: Dictionary) -> void:
 	var tint: Color = fx.tint
 	var fragments := int(round(11.0 * detail))
 	match fx.kind:
+		"debris":
+			var spread_r: float = fx.size * (1.0 - pow(1.0 - t, 2.2))
+			var fade := 1.0 - t
+			for i in range(8):
+				var angle := float(i) * (TAU / 8.0) + .35
+				var dist := spread_r * (.62 + float(i % 3) * .22)
+				var shard_p := p + Vector2.from_angle(angle) * dist + Vector2(0, t * t * 28.0)
+				var spin := angle + t * (9.0 if i % 2 == 0 else -10.5)
+				var dir := Vector2.from_angle(spin)
+				var n := dir.orthogonal()
+				var sz := (5.5 + float(i % 3) * 1.8) * (.45 + fade * .55)
+				var plate := PackedVector2Array([shard_p + dir * sz, shard_p + n * (sz * .55),
+					shard_p - dir * sz, shard_p - n * (sz * .55)])
+				var col := Color("ffba6b").lerp(Color("4a2824"), t * .75)
+				panel.draw_colored_polygon(plate, Color(col, fade * .95))
+				if i % 2 == 0:
+					panel.draw_circle(shard_p - dir * (sz + 3.0), maxf(1.2, 3.8 * fade),
+						Color(.16, .14, .16, fade * .52), true, -1, true)
 		"graze":
 			var r: float = fx.size * (.4 + t * .9)
 			panel.draw_arc(p, r, 0, TAU, 12, Color(tint, (1.0 - t) * .85), 1.6, true)
