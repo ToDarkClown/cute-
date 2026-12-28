@@ -1,0 +1,162 @@
+name: UI 自动截图
+
+# 在云端运行 game/ 源码工程，用项目自带的采集脚本导出真实界面 PNG。
+# 只读取仓库，不导出、不打包，也不回写任何提交。
+on:
+  push:
+    branches: [ci/ui-screenshots]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ui-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2-stable
+  GODOT_SHA256: cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: 只检出 game 目录
+        uses: actions/checkout@v7
+        with:
+          filter: blob:none
+          sparse-checkout: game
+          persist-credentials: false
+
+      - name: 安装虚拟显示与软件渲染
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            xvfb libgl1 libgl1-mesa-dri libglx-mesa0 libegl1 \
+            libxcursor1 libxinerama1 libxrandr2 libxi6 libxkbcommon0 \
+            libfontconfig1 libdbus-1-3 fonts-noto-cjk
+
+      - name: 下载并校验 Godot
+        run: |
+          name="Godot_v${GODOT_VERSION}_linux.x86_64"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${name}.zip"
+          echo "${GODOT_SHA256}  godot.zip" | sha256sum -c -
+          unzip -q godot.zip
+          chmod +x "$name"
+          echo "GODOT=$RUNNER_TEMP/$name" >> "$GITHUB_ENV"
+          echo "OUT=$RUNNER_TEMP/ui-screenshots" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/ui-screenshots"
+
+      - name: 读取导入缓存
+        id: import-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: game/.godot
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('game/project.godot', 'game/assets/**') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+
+      - name: 导入资源
+        timeout-minutes: 25
+        run: |
+          "$GODOT" --headless --path game --import 2>&1 | tee "$OUT/import.log" | tail -n 40
+          test -d game/.godot/imported
+
+      - name: 保存导入缓存
+        if: steps.import-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: game/.godot
+          key: ${{ steps.import-cache.outputs.cache-primary-key }}
+
+      - name: 逐项截图
+        env:
+          DISPLAY: ':99'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          Xvfb :99 -screen 0 1920x1080x24 +extension GLX -noreset > "$OUT/xvfb.log" 2>&1 &
+          for _ in $(seq 50); do
+            if [ -S /tmp/.X11-unix/X99 ]; then break; fi
+            sleep 0.2
+          done
+          test -S /tmp/.X11-unix/X99
+
+          {
+            echo "## UI 截图结果"
+            echo
+            echo "| 项目 | 截图数 | 退出码 | 引擎报错行 | 用时 |"
+            echo "| --- | ---: | ---: | ---: | ---: |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          total=0
+          empty=0
+          # 每次只运行一个可见实例，使用全新的隔离存档，超时即停且不重试。
+          while IFS='|' read -r name script limit args; do
+            if [ -z "$name" ]; then continue; fi
+            dir="$OUT/$name"
+            profile="$RUNNER_TEMP/profiles/$name"
+            mkdir -p "$dir" "$profile/data" "$profile/config" "$profile/cache" "$profile/tmp"
+            args="${args//REPORT/$dir/report.json}"
+            args="${args//FOLDER/$dir}"
+            read -ra extra <<< "$args"
+            started=$SECONDS
+            code=0
+            XDG_DATA_HOME="$profile/data" XDG_CONFIG_HOME="$profile/config" \
+            XDG_CACHE_HOME="$profile/cache" TMPDIR="$profile/tmp" \
+              timeout --kill-after=15 "$limit" "$GODOT" --path game \
+                --audio-driver Dummy --accessibility disabled \
+                --script "res://tests/$script.gd" -- "${extra[@]}" --test-user \
+                < /dev/null > "$dir/engine.log" 2>&1 || code=$?
+            shots=$(find "$dir" -type f -name '*.png' | wc -l)
+            errors=$(grep -cE '^(SCRIPT ERROR|ERROR):' "$dir/engine.log" || true)
+            total=$((total + shots))
+            echo "| $name | $shots | $code | $errors | $((SECONDS - started))s |" >> "$GITHUB_STEP_SUMMARY"
+            echo "$name: shots=$shots exit=$code errors=$errors"
+            if [ "$shots" -eq 0 ]; then empty=$((empty + 1)); fi
+            if [ "$shots" -eq 0 ] || [ "$code" -ne 0 ]; then
+              echo "::warning title=$name::截图 $shots 张，退出码 $code（124 为超时），引擎报错 $errors 行"
+              tail -n 25 "$dir/engine.log"
+            fi
+          done <<'CAPTURES'
+          01-main-ui|ui_redesign_shot|240|--out FOLDER
+          02-arcade-lobby|s7_lobby_capture|240|REPORT
+          03-hub-and-shop|s5_phase6_capture|300|REPORT
+          04-shop-wear-guard|s7_shop_wear_gallery_test|420|REPORT wear_guard
+          05-shop-wear-enemy|s7_shop_wear_gallery_test|420|REPORT wear_enemy
+          06-slots-fruit|s6_cabinet_capture|240|REPORT
+          07-card-pack-stand|s6_pack_capture|240|REPORT
+          08-card-pack-flow|s5_card_pack_test|420|REPORT
+          09-sky|s5_sky_test|420|REPORT
+          10-breakout|s5_breakout_test|300|REPORT
+          11-bubble|s5_bubble_shots|300|REPORT
+          12-pinball|s5_pinball_shots|300|REPORT
+          13-seed|seed_shot|240|--out FOLDER
+          14-marble|marble_shot|240|--out FOLDER
+          15-results|s7_3_result_shot|300|REPORT
+          16-all-cabinets|s5_arcade_deluxe_test|420|REPORT
+          CAPTURES
+
+          echo "EMPTY=$empty" >> "$GITHUB_ENV"
+          echo "::notice title=UI 截图::共 $total 张，$empty 项没有出图"
+
+      - name: 上传截图
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ui-screenshots-${{ github.run_number }}
+          path: ${{ runner.temp }}/ui-screenshots
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: 有项目没出图时标记失败
+        run: |
+          if [ "$EMPTY" -ne 0 ]; then
+            echo "::error::$EMPTY 项没有出图，已生成的截图仍在 Artifacts 中"
+            exit 1
+          fi
