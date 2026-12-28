@@ -29,7 +29,7 @@ const TIPS = {
 	"play_marble": "左键发射 · X 换珠\n同色三连消 · 收拢连锁",
 	"play_pea": "鼠标移动 · 左键换色 · 同色才接得住",
 	"play_ball": "鼠标 / A D 移动 · 左键 / Enter 发球",
-	"play_pinball": "长按蓄力\n松手发球\n点台面击球"
+	"play_pinball": "长按蓄力发球\nA/D 挡板+切灯\nW/↑ 轻晃机台"
 }
 const ORIGIN = Vector2(240, 330)
 const CONTROL_ROW := Vector2(342, 29)
@@ -73,6 +73,11 @@ var seed_view: SeedView
 var seed_audio: SeedAudio
 var breakout_keys := {}
 var seed_keys := {}
+var bubble_keys := {}
+var bubble_fire_buffer := 0.0
+var bubble_fire_aim := Vector2.ZERO
+var marble_fire_buffer := 0.0
+var marble_fire_aim := Vector2.ZERO
 var field_flipper := -1
 var shown_score := 0.0
 var charge_input := ""
@@ -474,13 +479,15 @@ func pinball_guide(target: Label, message: String, loud: bool) -> void:
 	style.content_margin_top = 2
 	style.content_margin_bottom = 2
 	target.add_theme_stylebox_override("normal", style)
-	var v2 := Journal.texture("scene/pinball/pin_panel_right") != null
+	var v2 := not PinballView.Cabinet.CLASSIC_VELVET and Journal.texture("scene/pinball/pin_panel_right") != null
 	if v2:
 		target.add_theme_color_override("font_color", Color("4a3221") if loud else Color("6b5038"))
 		target.add_theme_constant_override("line_spacing", -2)
 		target.add_theme_font_size_override("font_size", 11 if app.model.state.settings.large_text else 10)
 	else:
 		target.add_theme_color_override("font_color", Color("ffe6b4") if loud else Color("e6d6b4"))
+		target.add_theme_constant_override("line_spacing", -1)
+		target.add_theme_font_size_override("font_size", 11 if app.model.state.settings.large_text else 10)
 	target.set_meta("loud", loud)
 	target.text = message
 
@@ -545,20 +552,28 @@ func fire(p: Vector2) -> void:
 	if not a.is_empty():
 		Rules.input(a, p, true)
 
-func tap_flipper(left: bool) -> void:
+func tap_flipper(left: bool, fresh: bool = false) -> void:
 	var a := activity()
 	if a.is_empty() or a.await_launch or a.paused or a.ended:
 		return
+	var was_down := (float(a.left_for) <= 0.0) if left else (float(a.right_for) <= 0.0)
 	if left:
 		a.left_for = .12
 	else:
 		a.right_for = .12
+	if (fresh or was_down) and pinball_view != null and not bool(a.pinball.get("tilted", false)):
+		Rules.Pinball.lane_shift(a, not left)
+		if pinball_audio != null:
+			pinball_audio.mechanical("flipper_up", 1.04 if left else 0.96)
 
 func release_flipper(left: bool) -> void:
 	var a := activity()
 	if not a.has("pinball"):
 		return
+	var was_up := (float(a.left_for) > 0.0) if left else (float(a.right_for) > 0.0)
 	a["left_for" if left else "right_for"] = 0.0
+	if was_up and pinball_audio != null and not a.paused and not a.ended:
+		pinball_audio.mechanical("flipper_down", 0.98 if left else 0.92)
 
 func swap_color() -> void:
 	var a := activity()
@@ -604,13 +619,18 @@ func _gui_input(event: InputEvent) -> void:
 			if event is InputEventMouseButton and event.pressed:
 				close_settings()
 			return
-		if event is InputEventMouseMotion and GardenBubbleView.FIELD.has_point(event.position):
+		var aim_area := Rect2(14, 52, 452, 316)
+		if event is InputEventMouseMotion and aim_area.has_point(event.position):
 			GardenBubble.input(a, event.position, false, false)
-		elif event is InputEventMouseButton and event.pressed and GardenBubbleView.FIELD.has_point(event.position):
-			if event.button_index == MOUSE_BUTTON_LEFT:
-				fire(event.position)
-			elif event.button_index == MOUSE_BUTTON_RIGHT:
+		elif event is InputEventMouseButton and event.pressed:
+			if event.button_index == MOUSE_BUTTON_RIGHT and aim_area.has_point(event.position):
 				swap_color()
+			elif event.button_index == MOUSE_BUTTON_LEFT and GardenBubbleView.FIELD.has_point(event.position):
+				if not GardenBubble.can_play(a) and not a.shot.is_empty():
+					bubble_fire_buffer = 0.15
+					bubble_fire_aim = event.position
+				else:
+					fire(event.position)
 		return
 	if breakout_view != null:
 		if event is InputEventMouseMotion:
@@ -637,13 +657,19 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion:
 		Rules.input(a, event.position)
-	elif event is InputEventMouseButton and event.pressed and Rect2(12, 57, 456, 280).has_point(event.position):
-		if event.button_index == MOUSE_BUTTON_RIGHT and a.kind in ["play_bubble", "play_marble"]:
-			swap_color()
-		elif event.button_index == MOUSE_BUTTON_RIGHT and seed_view != null:
-			fire(event.position)
-		elif event.button_index == MOUSE_BUTTON_LEFT:
-			fire(event.position)
+	elif event is InputEventMouseButton and event.pressed:
+		var hit_rect := Rect2(10, 50, 460, 344) if seed_view != null else Rect2(12, 57, 456, 280)
+		if hit_rect.has_point(event.position) and not (seed_view != null and event.position.x > 442.0 and event.position.y > 366.0):
+			if event.button_index == MOUSE_BUTTON_RIGHT and a.kind in ["play_bubble", "play_marble"]:
+				swap_color()
+			elif event.button_index == MOUSE_BUTTON_RIGHT and seed_view != null:
+				fire(event.position)
+			elif event.button_index == MOUSE_BUTTON_LEFT:
+				if marble_view != null and not a.shot.is_empty():
+					marble_fire_buffer = 0.10
+					marble_fire_aim = event.position
+				else:
+					fire(event.position)
 
 func _input(event: InputEvent) -> void:
 	if not event is InputEventKey or (event.pressed and owner_view.arcade_volume_has_focus()):
@@ -661,6 +687,23 @@ func _input(event: InputEvent) -> void:
 			seed_keys[event.keycode] = true
 		else:
 			seed_keys.erase(event.keycode)
+		if not app.modal_open:
+			get_viewport().set_input_as_handled()
+		return
+	if garden_bubble_view != null and event.keycode in [KEY_A, KEY_D, KEY_LEFT, KEY_RIGHT]:
+		if event.pressed and not app.modal_open and not settings_open:
+			bubble_keys[event.keycode] = true
+		else:
+			bubble_keys.erase(event.keycode)
+		if event.pressed and not event.echo and not app.modal_open and not settings_open:
+			var ab := activity()
+			if not ab.is_empty():
+				var grid = GardenBubble.Grid
+				var from := Vector2(ab.aim[0], ab.aim[1])
+				var ang: float = Vector2.UP.angle_to(grid.direction(from))
+				var left_k: bool = event.keycode in [KEY_A, KEY_LEFT]
+				ang = clampf(ang + deg_to_rad(-2.6 if left_k else 2.6), -grid.MAX_AIM, grid.MAX_AIM)
+				Rules.input(ab, grid.ORIGIN + Vector2.UP.rotated(ang) * 205.0)
 		if not app.modal_open:
 			get_viewport().set_input_as_handled()
 		return
@@ -700,18 +743,24 @@ func _input(event: InputEvent) -> void:
 				charge_release(key)
 		get_viewport().set_input_as_handled()
 		return
+	if pinball_view != null and event.keycode in [KEY_W, KEY_UP] and event.pressed and not event.echo:
+		var nx := float(int(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT))
+			- int(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT)))
+		Rules.Pinball.nudge(a, Vector2(nx * 0.65, -1.0))
+		get_viewport().set_input_as_handled()
+		return
 	if pinball_view != null and event.keycode in [KEY_A, KEY_D, KEY_LEFT, KEY_RIGHT]:
 		if not event.echo:
 			var left: bool = event.keycode in [KEY_A, KEY_LEFT]
 			if event.pressed:
-				tap_flipper(left)
+				tap_flipper(left, true)
 			elif not (left_held if left else right_held):
 				release_flipper(left)
 		get_viewport().set_input_as_handled()
 		return
 	if not event.pressed:
 		return
-	if breakout_view != null and event.keycode == KEY_SPACE and not event.echo:
+	if (breakout_view != null or marble_view != null) and event.keycode == KEY_SPACE and not event.echo:
 		activate()
 	elif a.kind != "play_pea" and event.keycode in [KEY_ENTER, KEY_Z] and not event.echo:
 		activate()
@@ -748,12 +797,27 @@ func _physics_process(dt: float) -> void:
 		var axis := int(breakout_keys.has(KEY_RIGHT) or breakout_keys.has(KEY_D)) \
 			- int(breakout_keys.has(KEY_LEFT) or breakout_keys.has(KEY_A))
 		if axis != 0:
-			Rules.input(a, Vector2(a.pet_x + axis * dt * 380.0, Rules.Breakout.PADDLE_Y))
+			Rules.input(a, Vector2(a.pet_x + axis * dt * 460.0, Rules.Breakout.PADDLE_Y))
 	elif seed_view != null and not seed_keys.is_empty():
 		var axis := int(seed_keys.has(KEY_RIGHT) or seed_keys.has(KEY_D)) \
 			- int(seed_keys.has(KEY_LEFT) or seed_keys.has(KEY_A))
 		if axis != 0:
 			Rules.input(a, Vector2(a.pet_x + axis * dt * 380.0, 300.0))
+	elif garden_bubble_view != null and not settings_open:
+		if not bubble_keys.is_empty():
+			var axis := int(bubble_keys.has(KEY_RIGHT) or bubble_keys.has(KEY_D)) \
+				- int(bubble_keys.has(KEY_LEFT) or bubble_keys.has(KEY_A))
+			if axis != 0:
+				var grid = GardenBubble.Grid
+				var from := Vector2(a.aim[0], a.aim[1])
+				var ang: float = Vector2.UP.angle_to(grid.direction(from))
+				ang = clampf(ang + float(axis) * dt * deg_to_rad(86.0), -grid.MAX_AIM, grid.MAX_AIM)
+				Rules.input(a, grid.ORIGIN + Vector2.UP.rotated(ang) * 205.0)
+		if bubble_fire_buffer > 0.0:
+			bubble_fire_buffer = maxf(0.0, bubble_fire_buffer - dt)
+			if GardenBubble.can_play(a):
+				bubble_fire_buffer = 0.0
+				fire(bubble_fire_aim)
 
 func _get_tooltip(at_position: Vector2) -> String:
 	return breakout_view.describe_tooltip(at_position) if breakout_view != null else ""
@@ -781,6 +845,11 @@ func _process(dt: float) -> void:
 	if marble_view != null:
 		marble_audio.set_muted(a.paused or app.modal_open or not app.small_mode()
 			or app.minimized_to_tray or not is_visible_in_tree())
+		if marble_fire_buffer > 0.0 and not a.paused and not a.ended and not a.get("level_done", false):
+			marble_fire_buffer = maxf(0.0, marble_fire_buffer - dt)
+			if a.shot.is_empty() and a.cooldown <= 0.0 and a.ready_for <= 0.0 and a.stage_wait <= 0.0:
+				marble_fire_buffer = 0.0
+				fire(marble_fire_aim)
 		marble_view.frame(a, dt, reduced, marble_quote(a), marble_audio)
 		refresh_hud(a)
 		return
@@ -803,6 +872,14 @@ func _process(dt: float) -> void:
 				tap_flipper(true)
 			if right_held or field_flipper == 1 or Input.is_physical_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D):
 				tap_flipper(false)
+			if bool(a.pinball.charging) and pinball_audio != null:
+				var notch := int(floor(float(a.pinball.charge) / 0.12))
+				if notch != int(get_meta("plunger_notch", -1)):
+					set_meta("plunger_notch", notch)
+					if notch > 0:
+						pinball_audio.mechanical("plunger_tick", 0.88 + float(notch) * 0.045)
+			else:
+				set_meta("plunger_notch", -1)
 		pinball_audio.update(dt, a.pinball.multiball and not a.ended, a.paused or app.modal_open)
 		if not a.paused:
 			for event in a.events:

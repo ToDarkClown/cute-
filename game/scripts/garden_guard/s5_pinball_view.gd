@@ -70,6 +70,14 @@ var draw_cost_usec := 0
 var baked_px := 0.0
 var scale_wait := 0.0
 var baking := false
+var jolt := Vector2.ZERO
+var callout_text := ""
+var callout_sub := ""
+var callout_tint := Color("ffdf9d")
+var callout_age := 9.0
+var callout_life := 1.0
+var mult_pulse := 0.0
+var prev_mult := 1
 
 ## 仪表与侧板上的文字只在数值变化时重画：平时是缓存好的画布，不参与每帧重绘。
 class Overlay extends Node2D:
@@ -195,49 +203,109 @@ func refresh(a: Dictionary, dt: float, low_motion: bool) -> void:
 		for e in effects:
 			e.age += dt
 		effects = effects.filter(func(e): return e.age < e.life)
+		jolt = jolt.lerp(Vector2.ZERO, minf(1.0, dt * 22.0))
+		callout_age += dt
+		mult_pulse = maxf(0.0, mult_pulse - dt * 2.2)
+		if int(a.multiplier) != prev_mult:
+			if int(a.multiplier) > prev_mult:
+				mult_pulse = 1.0
+			prev_mult = int(a.multiplier)
 	shown_score = a.score if reduced else move_toward(shown_score, a.score, dt * maxf(52.0, (a.score - shown_score) * 10))
 	_watch_scale(dt)
-	var key := "%d|%d|%d|%d|%d|%d|%d|%d|%d|%.2f|%s" % [a.lives, a.multiplier,
+	var key := "%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%.2f|%s" % [a.lives, a.multiplier,
 		table.mission, table.progress, table.completed, table.balls.size(), int(table.multiball),
-		int(table.save_for > 0.0), best, text_scale, str(a.get("actor", ""))]
+		int(table.save_for > 0.0), int(table.get("locks", 0)), int(float(table.get("wizard_for", 0.0)) > 0.0),
+		best, text_scale, str(a.get("actor", ""))]
 	if key != overlay_key:
 		overlay_key = key
 		overlay.queue_redraw()
 	queue_redraw()
 
+func show_callout(title: String, sub: String, tint: Color, life: float = 1.15) -> void:
+	callout_text = title
+	callout_sub = sub
+	callout_tint = tint
+	callout_age = 0.0
+	callout_life = life
+
 func event(e: Dictionary) -> void:
 	var life: float = {
-		"score": .55, "bumper": .38, "water": .45, "splash": .30, "sling": .27, "crop": .35,
-		"eject": .38, "mission": 1.2, "harvest": 2.1, "multiball": 1.7, "precision": .8,
-		"chain_bonus": .9, "seed_lamp": .36, "unstick": .32, "bounce": .18, "flipper": .2
+		"score": .55, "bumper": .42, "water": .45, "splash": .30, "sling": .27, "crop": .35,
+		"eject": .38, "mission": 1.2, "harvest": 2.1, "multiball": 1.7, "precision": .85,
+		"chain_bonus": .9, "seed_lamp": .36, "unstick": .32, "bounce": .18, "flipper": .2,
+		"jackpot": 1.6, "wizard": 2.2, "nudge": .25, "tilt": 1.2, "mystery": 1.1, "lane_shift": .22, "shield": .75
 	}.get(e.kind, 0.0)
 	if life > 0:
 		effects.append({"kind": e.kind, "p": Vector2(e.x, e.y), "index": e.color,
 			"value": e.value, "age": 0.0, "life": life})
-		if effects.size() > 30:
+		if effects.size() > 34:
 			effects.pop_front()
+	if not reduced:
+		match e.kind:
+			"bumper":
+				var away := (Vector2(e.x, e.y) - Vector2(222, 170)).normalized()
+				jolt += (away if away.length_squared() > 0.1 else Vector2.UP) * 2.8
+			"sling":
+				jolt += Vector2(2.2 if int(e.color) == 0 else -2.2, -1.6)
+			"nudge":
+				var nx: float = float(table.get("nudge_x", 0.0)) if not table.is_empty() else 0.0
+				var ny: float = float(table.get("nudge_y", -1.0)) if not table.is_empty() else -1.0
+				jolt += Vector2(nx * 4.2, ny * 4.2 - 1.5)
+			"tilt":
+				jolt += Vector2(4.6, -3.4)
+			"jackpot", "wizard", "multiball":
+				jolt += Vector2(0.0, -3.2)
+		jolt = jolt.limit_length(5.5)
+	match e.kind:
+		"precision":
+			show_callout("精准发球！", "SKILL SHOT", Color("b8f08a"), 1.0)
+		"jackpot":
+			var jp_title := "花芯超级大奖！" if int(e.color) == 2 else ("鼠洞大奖！" if int(e.color) == 1 else "桥梁大奖！")
+			show_callout(jp_title, "+%d" % int(e.value), Color("ffe37a"), 1.35)
+		"multiball":
+			show_callout("丰收三球！", "上桥赢大奖", Color("ffcf68"), 1.45)
+		"wizard":
+			show_callout("满园大丰收！", "20秒双倍狂欢", Color("ffd9f2"), 1.85)
+		"mission":
+			var m_idx := clampi(int(e.value), 0, Pinball.MISSION_NAMES.size() - 1)
+			show_callout(Pinball.MISSION_NAMES[m_idx] + " 完成！", "倍率提升", Color("d5f0a2"), 1.15)
+		"mystery":
+			if int(e.value) == 1:
+				show_callout("鼠洞盲盒！", "锁球 1 / 2", Color("9be6d4"), 1.1)
+		"tilt":
+			if int(e.value) >= 3:
+				show_callout("机台倾斜 TILT!", "本球挡板锁定", Color("ff7b6b"), 1.5)
+			else:
+				show_callout("小心晃台！", "再晃将倾斜", Color("ffb76b"), 0.95)
+		"shield":
+			show_callout("护球护盾！", "钢珠已送回", Color("8ef0c2"), 1.0)
 
 func use_v2() -> bool:
-	return Journal.texture("scene/pinball/pin_cabinet_shell") != null
+	# Revive high-contrast Deep Forest-Emerald Velvet + Walnut & Brass + Chrome Steel Ball aesthetic.
+	return not Cabinet.CLASSIC_VELVET and Journal.texture("scene/pinball/pin_cabinet_shell") != null
 
 func _draw() -> void:
 	if table.is_empty() or steel == null:
 		return
 	var started := Time.get_ticks_usec()
-	var v2 := use_v2()
-	# 分数是每帧滚动的，放在动画层；侧板与球数只在状态变化时重画。
+	# Top backglass dynamic numbers (score + animated multiplier glow).
 	score_window(self)
-	# Layer 3: 种灯 (0,2,3; 1 移至高架桥之上)、萝卜靶、鼠洞、发射道箭头。
+	if mult_pulse > 0.01 or float(table.get("wizard_for", 0.0)) > 0.0:
+		var m_glow := maxf(mult_pulse, 0.5 + 0.5 * sin(clock * 8.0) if float(table.get("wizard_for", 0.0)) > 0.0 else 0.0)
+		var mc := Color.from_hsv(fmod(clock * 0.6, 1.0), 0.55, 1.0, 0.24 * m_glow) if float(table.get("wizard_for", 0.0)) > 0.0 else Color(GOLD, 0.25 * m_glow)
+		Art.plate(self, Cabinet.MULT_WINDOW.grow(-4), 4, mc)
+	# Apply tactile cabinet jolt to the playfield mechanics!
+	var shake := Vector2.ZERO if reduced else jolt
+	draw_set_transform(shake)
+	# Layer 2.5: Backlit Floor Inserts (Multiplier Fan, Ball Save Shield, Mission/Jackpot Arrows, Live Combo).
+	draw_floor_inserts()
+	# Layer 3: All 4 ground seed lamps (SEEDS[1] sits cleanly beneath the slim wireform bridge!), crops, cave.
 	for i in range(Layout.SEEDS.size()):
-		if v2 and i == 1:
-			continue
 		seed_lamp(Layout.SEEDS[i], int(table.seeds) & (1 << i) != 0, table.mission == 0)
 	for i in range(Layout.CROPS.size()):
 		crop(i)
 	cave()
-	if v2:
-		lane_arrows()
-	# Layer 4: 花朵、水车、风车、弹弓、挡板、推杆。
+	# Layer 4: Flowers, wheels, slings, flippers, bridge lights, plunger.
 	for i in range(Layout.FLOWERS.size()):
 		flower(i)
 	wheel(Layout.WATER, table.water_angle, true)
@@ -245,32 +313,154 @@ func _draw() -> void:
 	slings()
 	for side in range(2):
 		flipper(side)
-	if not v2:
-		bridge_lights()
+	bridge_lights()
 	plunger()
 	for e in effects:
 		draw_effect(e)
-	# Layer 5: 台面上的球。
+	# Layer 5: Ground balls.
 	if table.balls.is_empty():
 		marble(Layout.SHOOTER + Vector2(0, table.charge * 6), 1.0, false)
 	for item in table.balls:
 		if item.mode != "bridge":
 			draw_ball(item)
-	# Layer 6: 高架桥上层 → SEEDS[1] → 桥灯。
-	if v2:
+	# Layer 6: Optional V2 bridge overlay when CLASSIC_VELVET is off.
+	if use_v2():
 		var bridge_over := Journal.texture("scene/pinball/pin_bridge_over")
 		if bridge_over != null:
 			draw_texture_rect(bridge_over, Rect2(109, 87, 206, 132), false)
-		seed_lamp(Layout.SEEDS[1], int(table.seeds) & (1 << 1) != 0, table.mission == 0)
-		bridge_lights()
-	# Layer 7: 桥上的球最后画（在抬高的一层）。
+	# Layer 7: Elevated bridge balls.
 	for item in table.balls:
 		if item.mode == "bridge":
 			draw_ball(item)
 	drain_lip()
+	draw_set_transform(Vector2.ZERO)
+	# Wizard Mode rainbow rail chasers + Tilt overlay + Mid-table callout banner.
+	draw_wizard_and_tilt()
+	draw_callout()
 	if bool(activity.get("paused", false)) and not bool(activity.get("ended", false)):
 		draw_pause()
 	draw_cost_usec = Time.get_ticks_usec() - started
+
+func draw_floor_inserts() -> void:
+	var wiz := float(table.get("wizard_for", 0.0)) > 0.0
+	var v2 := use_v2()
+	var pulse := 0.72 if reduced else 0.55 + 0.45 * sin(clock * 6.0)
+	# 1. Floor 2X-5X Multiplier Fan Lights
+	var fan_center := Vector2(222, 260)
+	for i in range(4):
+		var mult_n := i + 2
+		var ang := lerpf(-2.22, -0.92, float(i) / 3.0)
+		var p := fan_center + Vector2.from_angle(ang) * 26.0
+		var on := int(activity.multiplier) >= mult_n or wiz
+		if v2:
+			draw_circle(p, 7.0, Color("5a4026", 0.78), true, -1, true)
+			draw_circle(p, 5.9, Color("31261a", 0.85), true, -1, true)
+		if on:
+			var col := Color.from_hsv(fmod(clock * 0.5 + float(i) * 0.18, 1.0), 0.65, 1.0) if wiz else Color("ffd46b")
+			draw_circle(p, 9.0, Color(col, 0.24 * pulse), true, -1, true)
+			draw_circle(p, 5.8, col, true, -1, true)
+			Art.centered(self, font, p.x, p.y + 3.0, "%dX" % mult_n, 7, Color("2e1b08"))
+		else:
+			Art.centered(self, font, p.x, p.y + 3.0, "%dX" % mult_n, 7, Color("d4c4a2") if v2 else Color("56705d"))
+	# 2. Live dynamic Combo badge right above the multiplier fan
+	if int(activity.combo) >= 2:
+		var c_alpha := clampf(float(table.combo_for) / 0.45, 0.0, 1.0)
+		var c_str := "连击 ×%d" % int(activity.combo)
+		var c_col := Color("ffe37a", c_alpha) if int(activity.combo) >= 4 else Color("fff4cf", c_alpha)
+		var cw := Art.text_width(font, c_str, 10)
+		draw_string_outline(font, Vector2(222.0 - cw * 0.5, 225.5), c_str, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color("2e1c0e", c_alpha * 0.9))
+		draw_string(font, Vector2(222.0 - cw * 0.5, 225.5), c_str, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, c_col)
+	# 3. Center BALL SAVE Emerald Sprout Shield Lamp
+	var shield_p := Vector2(222, 294)
+	if v2:
+		draw_circle(shield_p, 9.2, Color("5a4026", 0.78), true, -1, true)
+		draw_circle(shield_p, 7.9, Color("2d3b2b", 0.88), true, -1, true)
+	var save_t := float(table.save_for)
+	if save_t > 0.0 and not bool(table.get("tilted", false)):
+		var urgent := save_t <= 2.5
+		var blink := 1.0 if reduced else (0.30 + 0.70 * absf(sin(clock * 15.0)) if urgent else 0.78 + 0.22 * sin(clock * 4.0))
+		var sc := Color("ffb95e") if urgent else Color("6ef2b4")
+		draw_circle(shield_p, 12.2, Color(sc, 0.26 * blink), true, -1, true)
+		draw_circle(shield_p, 7.4, Color(sc, 0.92 * blink), true, -1, true)
+		draw_circle(shield_p, 4.0, Color("f4fff9", 0.85 * blink), true, -1, true)
+		var sw := Art.text_width(font, "护球", 7)
+		draw_string_outline(font, Vector2(shield_p.x - sw * 0.5, shield_p.y + 15.0), "护球", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, Color("2b1f12", 0.85 * blink))
+		draw_string(font, Vector2(shield_p.x - sw * 0.5, shield_p.y + 15.0), "护球", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(sc, 0.95 * blink))
+	else:
+		Art.centered(self, font, shield_p.x, shield_p.y + 15.0, "护球", 7, Color("5a4936", 0.78) if v2 else Color("47614e", 0.65))
+	# 4. Backlit Playfield Insert Arrows (Mission + Multiball Jackpot + Cave Lock)
+	var arrow_specs := [
+		[Vector2(130, 224), -1.78, table.mission == 5 or table.multiball, Color("ffe270") if table.multiball else Color("a8f088")],
+		[Vector2(148, 174), -2.25, table.mission == 1, Color("7ee8dc")],
+		[Vector2(222, 102), -1.57, table.mission == 3 or table.mission == 4, Color("ffc268")],
+		[Vector2(274, 214), -0.42, table.multiball or int(table.get("locks", 0)) == 1, Color("ffb8e0") if table.multiball else Color("9cf0d0")],
+	]
+	for spec in arrow_specs:
+		var ap: Vector2 = spec[0]
+		var rot: float = spec[1]
+		var lit_a: bool = spec[2] or wiz
+		var col: Color = spec[3]
+		if not lit_a:
+			continue
+		var dir := Vector2.from_angle(rot)
+		var perp := Vector2(-dir.y, dir.x)
+		var tri := PackedVector2Array([ap + dir * 7.0, ap - dir * 4.5 + perp * 4.8, ap - dir * 4.5 - perp * 4.8])
+		draw_circle(ap, 9.5, Color(col, 0.24 * pulse), true, -1, true)
+		if v2:
+			draw_polyline(Art.open(tri), Color("3c2814", 0.75), 2.2, true)
+		draw_colored_polygon(tri, Color(col, 0.88 + 0.12 * pulse))
+	# 5. Burrow Lock badge beneath CAVE
+	var locks := int(table.get("locks", 0))
+	if locks > 0 and not table.multiball:
+		var ltxt := "锁球 %d/2" % locks
+		var lw := Art.text_width(font, ltxt, 7)
+		draw_string_outline(font, Vector2(Layout.CAVE.x - lw * 0.5, Layout.CAVE.y + 23.0), ltxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, Color("2b1e10", 0.88))
+		draw_string(font, Vector2(Layout.CAVE.x - lw * 0.5, Layout.CAVE.y + 23.0), ltxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("a8f5d6"))
+	elif table.multiball and bool(table.get("super_jp", false)):
+		var sjw := Art.text_width(font, "花芯超级大奖!", 8)
+		draw_string_outline(font, Vector2(222.0 - sjw * 0.5, 173.0), "花芯超级大奖!", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 3, Color("3c240c", 0.88))
+		draw_string(font, Vector2(222.0 - sjw * 0.5, 173.0), "花芯超级大奖!", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("ffe37a", 0.82 + 0.18 * pulse))
+	# 6. 3-Pip Tilt Heat Meter (bottom left edge of field)
+	var heat := float(table.get("tilt_heat", 0.0))
+	if heat > 0.05 or bool(table.get("tilted", false)):
+		for k in range(3):
+			var tp := Vector2(106.0 + float(k) * 8.0, 336.0)
+			var hot := bool(table.get("tilted", false)) or heat >= float(k) + 0.45
+			var tc := Color("ff5c4d") if (k == 2 or bool(table.get("tilted", false))) else Color("ffbe55")
+			draw_circle(tp, 3.2, Color("2e2014", 0.72), true, -1, true)
+			draw_circle(tp, 2.5, tc if hot else Color("4a3c2d"), true, -1, true)
+
+func draw_wizard_and_tilt() -> void:
+	var wiz_t := float(table.get("wizard_for", 0.0))
+	if wiz_t > 0.0:
+		for i in range(18):
+			var y := 64.0 + float(i) * 15.6
+			var hue := fmod(clock * 0.9 + float(i) * 0.07, 1.0)
+			var col := Color.from_hsv(hue, 0.72, 1.0, 0.85)
+			for x: float in [90.0, 381.0]:
+				draw_circle(Vector2(x, y), 2.3, col, true, -1, true)
+		var wtxt := "满园大丰收 ×2 · %.0fs" % ceilf(wiz_t)
+		var ww := Art.text_width(font, wtxt, 9)
+		draw_string_outline(font, Vector2(222.0 - ww * 0.5, 66.0), wtxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, 3, Color("35210c", 0.9))
+		draw_string(font, Vector2(222.0 - ww * 0.5, 66.0), wtxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("ffe89e"))
+	if bool(table.get("tilted", false)):
+		draw_rect(Cabinet.FIELD, Color(0.62, 0.12, 0.08, 0.16))
+		Art.bead(self, Cabinet.FIELD.grow(-2), 5, Color("ff6c5c", 0.85), 2.2)
+
+func draw_callout() -> void:
+	if callout_text.is_empty() or callout_age >= callout_life:
+		return
+	var t := clampf(callout_age / maxf(0.01, callout_life), 0.0, 1.0)
+	var alpha := smoothstep(0.0, 0.12, t) * (1.0 - smoothstep(0.70, 1.0, t))
+	var sc := lerpf(0.84, 1.04, smoothstep(0.0, 0.18, t)) if not reduced else 1.0
+	var center := Vector2(222.0, 162.0 - (6.0 * t if not reduced else 0.0))
+	var w := maxf(114.0, Art.text_width(font, callout_text, 15) + 28.0) * sc
+	var h := (38.0 if not callout_sub.is_empty() else 26.0) * sc
+	var rect := Rect2(center - Vector2(w * 0.5, h * 0.5), Vector2(w, h))
+	Art.plate(self, rect, 9, Color("1a2a20", 0.86 * alpha), Color(callout_tint, 0.90 * alpha), 2)
+	Art.centered(self, font, center.x, rect.position.y + 18.0 * sc, callout_text, roundi(14.0 * sc), Color(callout_tint, alpha))
+	if not callout_sub.is_empty():
+		Art.centered(self, font, center.x, rect.position.y + 32.0 * sc, callout_sub, roundi(9.5 * sc), Color(Art.CREAM, alpha * 0.92))
 
 func draw_pause() -> void:
 	draw_rect(Rect2(92, 54, 294, 294), Color(0.14, 0.11, 0.07, 0.44))
@@ -371,18 +561,19 @@ func backglass_text(canvas: CanvasItem) -> void:
 	if lives > 5:
 		Art.centered(canvas, font, balls.position.x + 12, balls.position.y + 32, "×%d" % lives,
 			fs(9), Art.CREAM)
-	# 倍率。
+	# 倍率（收紧基线与字号，严格落在黄铜边框与底部 LED 槽之内）。
 	var mult := Cabinet.MULT_WINDOW
-	enamel_label(canvas, "倍率", Vector2(mult.get_center().x, mult.position.y + 13), fs(8), true, .70)
+	enamel_label(canvas, "倍率", Vector2(mult.get_center().x, mult.position.y + 13.0), fs(8), true, .70)
 	var value := "×%d" % activity.multiplier
 	var lit: Color = Color("ffdf9d") if activity.multiplier > 1 else (Color("f4ebd2") if v2 else Color("9c8a63"))
+	var mult_sz := fs(15)
 	if v2:
-		Art.centered(canvas, font, mult.get_center().x - .5, mult.position.y + 35.2, value, fs(18), ENAMEL_SHADOW)
-	Art.centered(canvas, font, mult.get_center().x, mult.position.y + 34, value, fs(18), lit)
+		Art.centered(canvas, font, mult.get_center().x - .5, mult.position.y + 32.0, value, mult_sz, ENAMEL_SHADOW)
+	Art.centered(canvas, font, mult.get_center().x, mult.position.y + 30.8, value, mult_sz, lit)
 	if activity.multiplier > 1:
-		canvas.draw_circle(Vector2(mult.position.x + 9, mult.position.y + 32), 6.0,
-			Color(Art.LAMP, .18), true, -1, true)
-		canvas.draw_circle(Vector2(mult.position.x + 9, mult.position.y + 32), 2.4,
+		canvas.draw_circle(Vector2(mult.position.x + 10.5, mult.position.y + 33.5), 5.6,
+			Color(Art.LAMP, .22), true, -1, true)
+		canvas.draw_circle(Vector2(mult.position.x + 10.5, mult.position.y + 33.5), 2.3,
 			Color("fff3c6"), true, -1, true)
 
 # ---------------------------------------------------------------- 台面装置
@@ -392,8 +583,8 @@ func seed_lamp(p: Vector2, on: bool, objective: bool) -> void:
 	for e in effects:
 		if e.kind == "seed_lamp" and e.p.distance_squared_to(p) < 9.0:
 			pop = maxf(pop, 1.0 - e.age / e.life)
-	var tex_lamp := Journal.texture("scene/pinball/pin_seed_lamp_1" if on else "scene/pinball/pin_seed_lamp_0")
-	if tex_lamp != null:
+	var tex_lamp: Texture2D = Journal.texture("scene/pinball/pin_seed_lamp_1" if on else "scene/pinball/pin_seed_lamp_0") if use_v2() else null
+	if use_v2() and tex_lamp != null:
 		if on:
 			var glow := Journal.texture("scene/pinball/pin_seed_glow")
 			if glow != null:
@@ -422,19 +613,24 @@ func flower(i: int) -> void:
 	var p: Vector2 = Layout.FLOWERS[i]
 	var active: float = table.cd[i]
 	var hit := active > .11
-	var bumper_tex := Journal.texture(BUMPER_IDS[i][1 if hit else 0])
-	if bumper_tex != null:
-		var squash := smoothstep(.10, .24, active)
-		var sc := 1.0 - 0.08 * squash if not reduced else 1.0
-		var side := 34.0 * sc
-		draw_texture_rect(bumper_tex, Rect2(p - Vector2(side * .5, side * .5), Vector2(side, side)), false)
-		if table.mission == 2 and table.flower_goal == i:
-			objective_ring(p, 18.4)
-		return
+	if use_v2():
+		var bumper_tex := Journal.texture(BUMPER_IDS[i][1 if hit else 0])
+		if bumper_tex != null:
+			var punch := smoothstep(.07, .21, active)
+			var sc := 1.0 + 0.13 * punch if not reduced else 1.0
+			var side := 34.0 * sc
+			if punch > 0.05 and not reduced:
+				draw_arc(p, side * 0.52 + (1.0 - punch) * 8.5, 0.0, TAU, 24, Color("ffe89e", punch * 0.78), 2.2, true)
+			draw_texture_rect(bumper_tex, Rect2(p - Vector2(side * .5, side * .5), Vector2(side, side)), false)
+			if table.mission == 2 and table.flower_goal == i:
+				objective_ring(p, 18.4)
+			return
 	var tint: Color = PETALS[i]
-	var squash := smoothstep(.10, .24, active)
-	var outer := 12.4 - 1.9 * squash
+	var punch := smoothstep(.07, .21, active)
+	var outer := 12.4 + (2.6 * punch if not reduced else 0.0)
 	var inner := 4.6
+	if punch > 0.05 and not reduced:
+		draw_arc(p, outer + 4.5 + (1.0 - punch) * 9.0, 0.0, TAU, 24, Color("ffe89e", punch * 0.72), 2.2, true)
 	# 铜环与橡胶圈烘在机台上；这里只画会随撞击收紧的瓣裙。
 	draw_circle(p + Vector2(.8, 1.4), outer + 1.0, Color(Art.INK, .24), true, -1, true)
 	# 八片花瓣连成一圈：外缘是八段圆弧，一次成形，再补受光边。
@@ -457,7 +653,7 @@ func flower(i: int) -> void:
 	Art.shape(self, skirt, tint.darkened(.06), false)
 	draw_polyline(Art.open(skirt), Color(Art.INK, .32), .9, true)
 	# 受光与暗部：整圈上一道，下一道，说明这圈花瓣是立体的。
-	draw_arc(p, outer - 2.4, 3.42, 4.92, 22, tint.lightened(.36 + squash * .14), 1.5, true)
+	draw_arc(p, outer - 2.4, 3.42, 4.92, 22, tint.lightened(.36 + punch * .24), 1.5, true)
 	draw_arc(p, outer - 2.4, .22, 1.82, 20, Color(Art.INK, .22), 1.4, true)
 	# 花心：铜座 + 珐琅芯 + 花蕊，命中时点亮。
 	draw_circle(p, 6.0, Color(Art.INK, .36), true, -1, true)
@@ -476,22 +672,23 @@ func flower(i: int) -> void:
 func crop(i: int) -> void:
 	var p: Vector2 = Layout.CROPS[i]
 	var down: bool = int(table.crops) & (1 << i) != 0
-	var radish_up := Journal.texture("scene/pinball/pin_radish_0")
-	var radish_down := Journal.texture("scene/pinball/pin_radish_1")
-	if radish_up != null:
-		if down:
-			var pop_down := false
-			for e in effects:
-				if e.kind == "crop" and e.index == i and e.age < .22:
-					pop_down = true
-			if radish_down != null:
-				draw_texture_rect(radish_down, Rect2(p - Vector2(8, 16), Vector2(16, 24)), false,
-					Color(1, 1, 1, 1.0 if pop_down else .72))
+	if use_v2():
+		var radish_up := Journal.texture("scene/pinball/pin_radish_0")
+		var radish_down := Journal.texture("scene/pinball/pin_radish_1")
+		if radish_up != null:
+			if down:
+				var pop_down := false
+				for e in effects:
+					if e.kind == "crop" and e.index == i and e.age < .22:
+						pop_down = true
+				if radish_down != null:
+					draw_texture_rect(radish_down, Rect2(p - Vector2(8, 16), Vector2(16, 24)), false,
+						Color(1, 1, 1, 1.0 if pop_down else .72))
+				return
+			draw_texture_rect(radish_up, Rect2(p - Vector2(8, 16), Vector2(16, 24)), false)
+			if table.mission == 3:
+				objective_ring(p + Vector2(0,-3), 10.4)
 			return
-		draw_texture_rect(radish_up, Rect2(p - Vector2(8, 16), Vector2(16, 24)), false)
-		if table.mission == 3:
-			objective_ring(p + Vector2(0,-3), 10.4)
-		return
 	var shift := 0.0
 	if down:
 		shift = 6.0
@@ -527,20 +724,21 @@ func crop(i: int) -> void:
 		objective_ring(q + Vector2(0,-3), 10.4)
 
 func wheel(p: Vector2, angle: float, water: bool) -> void:
-	var wheel_tex := Journal.texture("scene/pinball/pin_waterwheel" if water else "scene/pinball/pin_windmill")
-	if wheel_tex != null:
-		var side := 30.0 if water else 36.0
-		var half := side * .5
-		draw_set_transform(p, angle)
-		draw_texture_rect(wheel_tex, Rect2(-half, -half, side, side), false)
-		draw_set_transform(Vector2.ZERO)
-		if water and table.water_speed > 1.0:
-			for i in range(3):
-				var n := Vector2.from_angle(angle + i * TAU / 3.0) * 16.6
-				draw_circle(p + n + Vector2(0, 3), 1.2, Color("cbe7d6", .45), true, -1, true)
-		if table.mission == (1 if water else 4):
-			objective_ring(p, (12.6 if water else 12.0) + 5.6)
-		return
+	if use_v2():
+		var wheel_tex := Journal.texture("scene/pinball/pin_waterwheel" if water else "scene/pinball/pin_windmill")
+		if wheel_tex != null:
+			var side := 30.0 if water else 36.0
+			var half := side * .5
+			draw_set_transform(p, angle)
+			draw_texture_rect(wheel_tex, Rect2(-half, -half, side, side), false)
+			draw_set_transform(Vector2.ZERO)
+			if water and table.water_speed > 1.0:
+				for i in range(3):
+					var n := Vector2.from_angle(angle + i * TAU / 3.0) * 16.6
+					draw_circle(p + n + Vector2(0, 3), 1.2, Color("cbe7d6", .45), true, -1, true)
+			if table.mission == (1 if water else 4):
+				objective_ring(p, (12.6 if water else 12.0) + 5.6)
+			return
 	var radius := 12.6 if water else 12.0
 	var blades := 8 if water else 4
 	for i in range(blades):
@@ -583,13 +781,14 @@ func cave() -> void:
 			if item.mode == "cave":
 				holding = true
 				break
-	var burrow := Journal.texture("scene/pinball/pin_burrow_1" if holding else "scene/pinball/pin_burrow_0")
-	if burrow != null:
-		draw_texture_rect(burrow, Rect2(p - Vector2(16, 16), Vector2(32, 28)), false)
-		if table.cd[7] > 2.02:
-			var energy := smoothstep(0.0, .76, 2.80 - float(table.cd[7]))
-			draw_arc(p, 11.2, 0, TAU * energy + .1, 24, Color("ffc46d"), 1.6, true)
-		return
+	if use_v2():
+		var burrow := Journal.texture("scene/pinball/pin_burrow_1" if holding else "scene/pinball/pin_burrow_0")
+		if burrow != null:
+			draw_texture_rect(burrow, Rect2(p - Vector2(16, 16), Vector2(32, 28)), false)
+			if table.cd[7] > 2.02:
+				var energy := smoothstep(0.0, .76, 2.80 - float(table.cd[7]))
+				draw_arc(p, 11.2, 0, TAU * energy + .1, 24, Color("ffc46d"), 1.6, true)
+			return
 	var energy := smoothstep(0.0, .76, 2.80 - float(table.cd[7]))
 	if table.cd[7] > 2.02:
 		var alpha := .35 + .3 * energy
@@ -600,17 +799,18 @@ func cave() -> void:
 	draw_arc(p, 11.4, 3.3, 6.1, 18, Color(Art.BRASS_DARK, .70), .9, true)
 
 func slings() -> void:
-	var sling_l0 := Journal.texture("scene/pinball/pin_sling_left_0")
-	if sling_l0 != null:
-		var hit_l: bool = table.cd[3] > .08
-		var hit_r: bool = table.cd[4] > .08
-		var tex_l := Journal.texture("scene/pinball/pin_sling_left_1") if hit_l else sling_l0
-		var tex_r := Journal.texture("scene/pinball/pin_sling_right_1" if hit_r else "scene/pinball/pin_sling_right_0")
-		if tex_l != null:
-			draw_texture_rect(tex_l, Rect2(110, 218, 48, 58), false)
-		if tex_r != null:
-			draw_texture_rect(tex_r, Rect2(287, 221, 48, 58), false)
-		return
+	if use_v2():
+		var sling_l0 := Journal.texture("scene/pinball/pin_sling_left_0")
+		if sling_l0 != null:
+			var hit_l: bool = table.cd[3] > .08
+			var hit_r: bool = table.cd[4] > .08
+			var tex_l := Journal.texture("scene/pinball/pin_sling_left_1") if hit_l else sling_l0
+			var tex_r := Journal.texture("scene/pinball/pin_sling_right_1" if hit_r else "scene/pinball/pin_sling_right_0")
+			if tex_l != null:
+				draw_texture_rect(tex_l, Rect2(110, 218, 48, 58), false)
+			if tex_r != null:
+				draw_texture_rect(tex_r, Rect2(287, 221, 48, 58), false)
+			return
 	for side in range(2):
 		if table.cd[3 + side] <= .10:
 			continue
@@ -628,16 +828,17 @@ func slings() -> void:
 ## 挡板：一整件机械，橡胶包边 + 木质板身 + 铜轴。
 func flipper(side: int) -> void:
 	var p: Vector2 = Layout.PIVOTS[side]
-	var flipper_tex := Journal.texture("scene/pinball/pin_flipper")
-	if flipper_tex != null:
-		var angle: float = table.angles[side]
-		if side == 0:
-			draw_set_transform(p, angle, Vector2.ONE)
-		else:
-			draw_set_transform(p, -angle, Vector2(-1.0, 1.0))
-		draw_texture_rect(flipper_tex, Rect2(-10.0, -12.0, 72.0, 24.0), false)
-		draw_set_transform(Vector2.ZERO)
-		return
+	if use_v2():
+		var flipper_tex := Journal.texture("scene/pinball/pin_flipper")
+		if flipper_tex != null:
+			var angle: float = table.angles[side]
+			if side == 0:
+				draw_set_transform(p, angle, Vector2.ONE)
+			else:
+				draw_set_transform(p, -angle, Vector2(-1.0, 1.0))
+			draw_texture_rect(flipper_tex, Rect2(-10.0, -12.0, 72.0, 24.0), false)
+			draw_set_transform(Vector2.ZERO)
+			return
 	var tip := Layout.tip(side, table.angles[side])
 	var dir := (tip - p).normalized()
 	var length := p.distance_to(tip)
@@ -739,14 +940,15 @@ func bridge_lights() -> void:
 func plunger() -> void:
 	var charge: float = table.charge
 	var idx := clampi(roundi(charge * 3.0), 0, 3)
-	var plunger_tex := Journal.texture(PLUNGER_IDS[idx])
-	if plunger_tex != null:
-		draw_texture_rect(plunger_tex, Rect2(350, 322, 18, 28), false)
-		var py := 308.0 - 56.0 * charge
-		draw_rect(Rect2(363.0, py - 1.2, 8.2, 2.4), Color(Art.INK, .55))
-		draw_rect(Rect2(363.2, py - 1.0, 7.8, 2.0), Color("ffe0a4"))
-		draw_rect(Rect2(363.2, py - 1.0, 7.8, .7), Color("fff6dd"))
-		return
+	if use_v2():
+		var plunger_tex := Journal.texture(PLUNGER_IDS[idx])
+		if plunger_tex != null:
+			draw_texture_rect(plunger_tex, Rect2(350, 322, 18, 28), false)
+			var py := 308.0 - 56.0 * charge
+			draw_rect(Rect2(363.0, py - 1.2, 8.2, 2.4), Color(Art.INK, .55))
+			draw_rect(Rect2(363.2, py - 1.0, 7.8, 2.0), Color("ffe0a4"))
+			draw_rect(Rect2(363.2, py - 1.0, 7.8, .7), Color("fff6dd"))
+			return
 	var head := Layout.SHOOTER + Vector2(0, 7 + charge * 8)
 	var seat := 346.0
 	# 弹簧：俯视看是一圈圈叠起来的钢丝，压得越狠越紧。
@@ -783,29 +985,35 @@ func plunger() -> void:
 func draw_ball(item: Dictionary) -> void:
 	var p := Vector2(item.x, item.y)
 	var tail: Array = trails.get(item.id, [])
-	if Vector2(item.vx, item.vy).length_squared() > 240 * 240 or item.mode in ["bridge", "launch"]:
+	var wiz := float(table.get("wizard_for", 0.0)) > 0.0
+	if Vector2(item.vx, item.vy).length_squared() > 210 * 210 or item.mode in ["bridge", "launch"] or wiz:
+		var trail_col := Color.from_hsv(fmod(clock * 0.8 + float(item.id) * 0.2, 1.0), 0.65, 1.0) if wiz else (GOLD if table.multiball else Color("d6f5f0"))
 		for i in range(tail.size() - 1):
-			var opacity := (i + 1.0) / tail.size() * .26
-			draw_line(tail[i], tail[i + 1], Color(GOLD if table.multiball else Color("e8f5b9"), opacity),
-				1 + i * .6, true)
+			var opacity := (i + 1.0) / tail.size() * (.38 if (table.multiball or wiz) else .28)
+			draw_line(tail[i], tail[i + 1], Color(trail_col, opacity),
+				1.2 + i * .72, true)
 	var scale_factor := 1.0 - .74 * smoothstep(.02, .32, float(item.t)) if item.mode == "cave" else 1.0
 	marble(p, scale_factor, item.mode == "bridge")
 
 func marble(p: Vector2, size_factor: float, raised: bool) -> void:
 	var r := Layout.RADIUS * size_factor
 	var offset := Vector2(3.0, 8.4) if raised else Vector2(1.6, 2.8)
-	var ball_tex := Journal.texture("scene/pinball/pin_ball")
-	if ball_tex != null:
-		var shadow_tex := Journal.texture("scene/pinball/pin_ball_shadow")
-		if shadow_tex != null:
-			var sw := 14.0 * size_factor * (1.08 if raised else 1.0)
-			var sh := 10.0 * size_factor * (1.08 if raised else 1.0)
-			draw_texture_rect(shadow_tex, Rect2(p + offset * size_factor - Vector2(sw * .5, sh * .5), Vector2(sw, sh)), false)
-		if table.multiball:
-			draw_circle(p, r + 2.2, Color("#ffce6273"), true, -1, true)
-		var side := 12.0 * size_factor
-		draw_texture_rect(ball_tex, Rect2(p - Vector2(side * .5, side * .5), Vector2(side, side)), false)
-		return
+	if use_v2():
+		var ball_tex := Journal.texture("scene/pinball/pin_ball")
+		if ball_tex != null:
+			var shadow_tex := Journal.texture("scene/pinball/pin_ball_shadow")
+			if shadow_tex != null:
+				var sw := 14.0 * size_factor * (1.08 if raised else 1.0)
+				var sh := 10.0 * size_factor * (1.08 if raised else 1.0)
+				draw_texture_rect(shadow_tex, Rect2(p + offset * size_factor - Vector2(sw * .5, sh * .5), Vector2(sw, sh)), false)
+			if table.multiball:
+				draw_circle(p, r + 2.2, Color("#ffce6273"), true, -1, true)
+			var side := 12.0 * size_factor
+			draw_texture_rect(ball_tex, Rect2(p - Vector2(side * .5, side * .5), Vector2(side, side)), false)
+			# Crisp rim + specular highlight so the rolling steel ball pops cleanly on bright pastel grass!
+			draw_arc(p, r + 0.3, 0.0, TAU, 18, Color("3c2d1f", 0.48), 1.0, true)
+			draw_circle(p + Vector2(-r * 0.32, -r * 0.34), maxf(0.8, r * 0.22), Color(1.0, 1.0, 0.96, 0.78), true, -1, true)
+			return
 	draw_circle(p + offset * size_factor, r * (1.08 if raised else 1.0), Color("#1d2421b0"), true, -1, true)
 	if table.multiball:
 		draw_circle(p, r + 2.2, Color("#ffce6273"), true, -1, true)
@@ -863,19 +1071,24 @@ func draw_effect(e: Dictionary) -> void:
 		label(text, q + Vector2(-.5, -.5), 11, Color(Art.INK, fade * .35))
 		label(text, q, 11, Color(GOLD, fade))
 		return
-	if e.kind in ["mission", "harvest", "multiball"]:
+	if e.kind in ["mission", "harvest", "multiball", "jackpot", "wizard"]:
 		for i in range(17):
 			var y := 71.0 + i * 15.8
 			var distance := absf(t * 1.3 - i / 17.0)
 			var alpha := .95 * (1.0 - smoothstep(0, .23, distance))
 			if alpha > .05 and (not reduced or i % 3 == 0):
-				for x in [12.0, 470.0]:
-					draw_circle(Vector2(x, y), 2.0, Color(GOLD, alpha), true, -1, true)
+				var ch_col := Color.from_hsv(fmod(clock + float(i) * 0.08, 1.0), 0.65, 1.0, alpha) if e.kind == "wizard" else Color(GOLD, alpha)
+				for x: float in [12.0, 470.0]:
+					draw_circle(Vector2(x, y), 2.2, ch_col, true, -1, true)
+		if e.kind in ["jackpot", "wizard", "multiball"] and not reduced:
+			draw_arc(p, 10.0 + 38.0 * t, 0.0, TAU, 24, Color(GOLD, (1.0 - t) * 0.85), 2.4, true)
 		return
 	if reduced:
 		return
-	if e.kind in ["bounce", "flipper"]:
-		draw_arc(p, 4 + 5 * t, 0.3, 4.5, 12, Color(GOLD, (1.0 - t) * .6), 1, true)
+	if e.kind == "bumper":
+		draw_arc(p, 15.0 + 18.0 * t, 0.0, TAU, 24, Color("fff0b3", (1.0 - t) * 0.85), 2.2, true)
+	if e.kind in ["bounce", "flipper", "nudge", "lane_shift"]:
+		draw_arc(p, 4 + 6 * t, 0.3, 4.5, 12, Color(GOLD, (1.0 - t) * .6), 1.2, true)
 		return
 	var tint: Color = PETALS[e.index] if e.kind == "bumper" else Color("bdeade") if e.kind in ["water", "splash"] else GOLD
 	var count := 6 if e.kind in ["bumper", "water", "splash", "eject"] else 4
@@ -1064,16 +1277,18 @@ func progress_panel(canvas: CanvasItem) -> void:
 		if not v2:
 			canvas.draw_circle(Vector2(x + 13, 181), 2.8, Color("4b4234"), true, -1, true)
 		text_on(canvas, "待命中", Vector2(x + 20, 184.5), fs(9), PAPER_PASS if v2 else Color(Art.CREAM, .38))
-	# 右下角伙伴助威相框：头像画在框下，相框盖在上面。
-	if v2:
-		var cheer_frame := Journal.texture("scene/pinball/pin_cheer_frame")
-		var actor := str(activity.get("actor", ""))
-		if portrait_fn.is_valid() and not actor.is_empty():
-			var portrait: Texture2D = portrait_fn.call(actor)
-			if portrait != null:
-				canvas.draw_texture_rect(portrait, Rect2(413, 304, 32, 32), false)
-		if cheer_frame != null:
-			canvas.draw_texture_rect(cheer_frame, Rect2(408, 299, 42, 42), false)
+	# 右下角伙伴助威相框：在胡桃木与黄铜风格中镶嵌圆润相框与伙伴头像。
+	var actor := str(activity.get("actor", ""))
+	if portrait_fn.is_valid() and not actor.is_empty():
+		var portrait: Texture2D = portrait_fn.call(actor)
+		if portrait != null:
+			Art.plate(canvas, Rect2(408, 300, 42, 42), 9, Color("16261c"), Art.BRASS, 2)
+			canvas.draw_texture_rect(portrait, Rect2(413, 305, 32, 32), false)
+			var cheer_frame := Journal.texture("scene/pinball/pin_cheer_frame")
+			if cheer_frame != null:
+				canvas.draw_texture_rect(cheer_frame, Rect2(408, 299, 42, 42), false)
+			else:
+				Art.bead(canvas, Rect2(410, 302, 38, 38), 7, Color(Art.BRASS_LIGHT, .55), 1.0)
 
 func label(value: String, p: Vector2, size: int, tint: Color) -> void:
 	draw_string(font, p, value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, tint)

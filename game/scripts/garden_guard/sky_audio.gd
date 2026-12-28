@@ -43,6 +43,8 @@ const PRIORITY := ["final", "boss_boom", "super", "win", "lose", "one_up", "boos
 	"shield_break", "phase", "ready", "upgrade", "medal", "pickup", "elite", "combo", "charge", "laser",
 	"chain", "missile", "blade", "prism", "pop_mid", "pop", "tell", "hit_heavy", "hit", "graze",
 	"shot_heavy", "shot", "ui"]
+const SHOT_CUES := ["shot", "shot_heavy", "blade", "prism", "laser"]
+const IMPACT_CUES := ["graze", "hit", "hit_heavy", "pop", "pop_mid", "chain"]
 const FREQUENT := ["shot", "shot_heavy", "blade", "prism", "graze", "hit", "hit_heavy", "pop", "pop_mid", "laser", "chain"]
 const MUSIC_BPM := {"stage": 132.0, "boss": 152.0}
 
@@ -73,15 +75,22 @@ func play(batch: Array[String], audio, clock: float, combo: int, muted: bool) ->
 		return false
 	frame_count += 1
 	var played := 0
-	var frequent := 0
+	var shot_played := 0
+	var impact_played := 0
 	var loud := false
 	for cue in PRIORITY:
 		if not cue in batch:
 			continue
 		if clock < float(cooldowns.get(cue, 0.0)):
 			continue
-		var is_frequent: bool = cue in FREQUENT
-		if played >= 3 or (is_frequent and frequent >= 1) or (played > 1 and is_frequent):
+		var is_shot: bool = cue in SHOT_CUES
+		var is_impact: bool = cue in IMPACT_CUES
+		var is_frequent: bool = is_shot or is_impact
+		if played >= 3:
+			continue
+		if is_shot and (shot_played >= 1 or played >= 2):
+			continue
+		if is_impact and impact_played >= 1:
 			continue
 		var player: AudioStreamPlayer = audio.free_effect()
 		if player == null:
@@ -93,10 +102,12 @@ func play(batch: Array[String], audio, clock: float, combo: int, muted: bool) ->
 		elif is_frequent:
 			pitch *= .98 + float(sequence % 3) * .012
 		audio.play_effect(player, clips[cue], pitch, float(CUES[cue][4]))
-		cooldowns[cue] = clock + (.10 if is_frequent else .22)
+		cooldowns[cue] = clock + (.085 if is_impact else (.10 if is_shot else .22))
 		played += 1
-		if is_frequent:
-			frequent += 1
+		if is_shot:
+			shot_played += 1
+		elif is_impact:
+			impact_played += 1
 		if not is_frequent:
 			loud = true
 	batch.clear()

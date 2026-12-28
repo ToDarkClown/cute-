@@ -21,7 +21,18 @@ const Levels = preload("res://scripts/garden_guard/s5_marble_levels.gd")
 const PITCH := 30.0
 const BEAD_RADIUS := 14.0
 const SHOT_RADIUS := 13.0
-const SHOT_SPEED := 505.0
+const SHOT_SPEED := 560.0
+const MAG_CHARGE_TIME := 0.18
+const MAG_CHAIN_CHARGE_TIME := 0.06
+const MAG_PULL_MIN := 180.0
+const MAG_PULL_MAX := 380.0
+const MAG_CHAIN_PULL_MIN := 480.0
+const MAG_CHAIN_PULL_MAX := 860.0
+const CHAIN_KNOCKBACK := 48.0
+const KNOCKBACK_SPEED := 220.0
+const BOMB_WORLD_RADIUS := 76.0
+const BERRY_RADIUS := 15.0
+const RAINBOW_STREAK := 5
 ## The marble leaves the barrel mouth, not the pivot: the shot and the visible
 ## muzzle have to be the same point or the flight starts inside the launcher.
 const SHOOTER := Vector2(240, 197)
@@ -41,8 +52,8 @@ const FIELD := Rect2(14, 57, 452, 280)
 const FLIGHT_EXIT := Rect2(-24, 26, 528, 348)
 const SETTLE := 0.10
 const FREEZE_TIME := 2.6
-const RETRO_TIME := 0.52
-const RETRO_DISTANCE := 168.0
+const RETRO_TIME := 0.55
+const RETRO_DISTANCE := 185.0
 const BOMB_REACH := 3
 const SPECIAL_NONE := 0
 const SPECIAL_BOMB := 1
@@ -50,7 +61,8 @@ const SPECIAL_FREEZE := 2
 const SPECIAL_RETRO := 3
 const SPECIAL_NAMES := ["", "爆裂", "冰封", "回溯"]
 const Registry = preload("res://scripts/garden_guard/economy/arcade_registry.gd")
-const EVENTS := ["merge", "bomb", "freeze", "retro", "warn", "level", "level_clear", "timeout"]
+const EVENTS := ["merge", "bomb", "freeze", "retro", "warn", "level", "level_clear", "timeout",
+	"mag_pull", "gap_shot", "berry_spawn", "berry_hit", "rainbow_ready"]
 ## Only used when a corrupt save has no track at all; still a real map.
 const LEVEL_FALLBACK := [44.0, 268.0, 40.0, 210.0, 54.0, 148.0, 94.0, 100.0, 152.0, 72.0,
 	222.0, 66.0, 292.0, 72.0, 352.0, 92.0, 404.0, 126.0, 436.0, 176.0, 438.0, 230.0,
@@ -142,7 +154,8 @@ static func build_level(a: Dictionary, opening: bool = false, retained: Dictiona
 		"danger": 0.0, "warned": false, "tint": 0, "special_cd": 0.0, "clock": 0.0,
 		"absorb": 0.0, "impact": 0.0, "shots_since": 0, "retry": -1,
 		"entry": 0.0, "entry_speed": 0.0, "entry_target": 0.0, "entry_queue": [],
-		"move_speed": 0.0
+		"move_speed": 0.0, "mag_charge": 0.0, "mag_gap": -1, "streak": 0,
+		"wild_loaded": false, "berry": {}, "berry_cd": 9.0, "total_wave_beads": 16
 	}
 	a.marble.length = float(cfg.get("length", 800.0))
 	a.shot = {}
@@ -253,6 +266,14 @@ static func board(a: Dictionary) -> void:
 	for i in range(plan.size() - 1, -1, -1):
 		m.entry_queue.append(plan[i])
 	m.pending = plan.size()
+	m.total_wave_beads = maxi(1, plan.size())
+	m.mag_charge = 0.0
+	m.mag_gap = -1
+	m.mag_start_gap = 0.0
+	m.kb_left = 0.0
+	m.wild_id = 0
+	m.berry = {}
+	m.berry_cd = 8.5
 	m.entry_target = head
 	m.entry_speed = clampf(head / ENTRY_TIME, ENTRY_MIN, ENTRY_MAX)
 	m.entry = 1.0 if total > 0 else 0.0
@@ -370,15 +391,17 @@ static func input(a: Dictionary, p: Vector2, fire: bool = false, swap: bool = fa
 	a.aim_angle = target
 	var direction := Vector2.from_angle(target)
 	var origin := launcher(a) + direction * MUZZLE
-	var flight_speed := 700.0 if int(level_config(a).get("gen", 1)) == 1 else SHOT_SPEED
+	var flight_speed := SHOT_SPEED
+	var is_wild: bool = bool(a.marble.get("wild_loaded", false))
+	a.marble.wild_loaded = false
 	a.shot = {"x": origin.x, "y": origin.y, "vx": direction.x * flight_speed,
-		"vy": direction.y * flight_speed, "color": a.color, "special": SPECIAL_NONE}
+		"vy": direction.y * flight_speed, "color": a.color, "special": SPECIAL_NONE,
+		"wild": is_wild, "gap_crossed": false}
 	a.shots += 1
-	a.combo = 0
-	a.combo_score = 0
+	# Do NOT prematurely reset a.combo on fire — preserve in-flight magnetic chains!
 	a.color = a.next
 	a.next = pick_color(a)
-	a.cooldown = 0.16
+	a.cooldown = 0.14
 	emit(a, "shoot", origin, int(a.shot.color))
 	return true
 
@@ -464,12 +487,48 @@ static func step_once(a: Dictionary, step: float) -> void:
 	if m.freeze > 0.0:
 		m.freeze = maxf(0.0, m.freeze - step)
 	turn_aim(a, step)
+	tick_berry(a, step)
 	move_shot(a, step)
 	spawn_tail(a)
 	pull_back(a, step)
 	advance(a, step)
 	settle(a, step)
 	danger(a)
+
+## Periodic Golden Dew Berry target floating in open meadow space for bonus score.
+static func tick_berry(a: Dictionary, step: float) -> void:
+	var m: Dictionary = a.marble
+	if m.get("entry", 0.0) > 0.05 or m.beads.size() < 4:
+		return
+	var berry: Dictionary = m.get("berry", {})
+	if not berry.is_empty():
+		berry.ttl = float(berry.ttl) - step
+		if float(berry.ttl) <= 0.0:
+			m.berry = {}
+			m.berry_cd = 12.0 + float(random(a, 5))
+		return
+	m.berry_cd = float(m.get("berry_cd", 10.0)) - step
+	if float(m.berry_cd) > 0.0:
+		return
+	var data := track_data(a)
+	var origin := launcher(a)
+	var pts: PackedVector2Array = data.get("points", PackedVector2Array())
+	if pts.size() < 6:
+		m.berry_cd = 10.0
+		return
+	# Pick a clear spot well off the track and clear of the launcher.
+	for attempt in range(8):
+		var angle := TAU * float(random(a, 24)) / 24.0
+		var dist := 98.0 + float(random(a, 62))
+		var cand := origin + Vector2.from_angle(angle) * dist
+		if not FIELD.grow(-28.0).has_point(cand):
+			continue
+		var near_s := Track.nearest(data, cand)
+		if Track.point_at(data, near_s).distance_to(cand) >= 42.0:
+			m.berry = {"x": snap(cand.x), "y": snap(cand.y), "ttl": 7.5}
+			emit(a, "berry_spawn", cand, 3, 120)
+			return
+	m.berry_cd = 5.0
 
 ## Shortest-path easing towards the raw mouse angle. Small moves land inside a
 ## frame or two, a wide swing takes about 100 ms, and the barrel never spins
@@ -500,9 +559,31 @@ static func move_shot(a: Dictionary, step: float) -> void:
 	var data := track_data(a)
 	var from := Vector2(a.shot.x, a.shot.y)
 	var to := from + Vector2(a.shot.vx, a.shot.vy) * step
+	# Check timed Golden Dew Berry bonus target (passes right through without consuming shot!)
+	var berry: Dictionary = m.get("berry", {})
+	if not berry.is_empty():
+		var bpos := Vector2(float(berry.x), float(berry.y))
+		if sweep(from, to, bpos, BERRY_RADIUS + SHOT_RADIUS) >= 0.0:
+			m.berry = {}
+			m.berry_cd = 13.0
+			Registry.note_credit(a, 120)
+			a.score = mini(Limits.SCORE, a.score + 120)
+			emit(a, "berry_hit", bpos, 3, 120)
+			emit(a, "score", bpos, 3, 120)
 	var best := 2.0
 	var hit_index := -1
 	var beads: Array = m.beads
+	# Track whether the shot threaded an open gap between disconnected chain segments (Gap-Shot!)
+	if not bool(a.shot.get("gap_crossed", false)):
+		var segs := group_bounds(beads)
+		for g in range(1, segs.size()):
+			var front_idx: int = segs[g - 1][1]
+			var rear_idx: int = segs[g][0]
+			var mid_s := (float(beads[front_idx].s) + float(beads[rear_idx].s)) * 0.5
+			var gap_pt := Track.point_at(data, mid_s)
+			if sweep(from, to, gap_pt, 24.0) >= 0.0:
+				a.shot.gap_crossed = true
+				break
 	for i in range(beads.size()):
 		var center := Track.point_at(data, beads[i].s)
 		var t := sweep(from, to, center, BEAD_RADIUS + SHOT_RADIUS - 3.0)
@@ -511,10 +592,14 @@ static func move_shot(a: Dictionary, step: float) -> void:
 			hit_index = i
 	if hit_index >= 0:
 		var point := from.lerp(to, best)
-		insert(a, insert_index_for(a, hit_index, point), a.shot.color, point)
+		var is_wild: bool = bool(a.shot.get("wild", false))
+		var insert_color: int = int(beads[hit_index].color) if is_wild else int(a.shot.color)
+		var crossed_gap: bool = bool(a.shot.get("gap_crossed", false))
+		insert(a, insert_index_for(a, hit_index, point), insert_color, point, crossed_gap, is_wild)
 		a.shot = {}
 		return
 	if not FLIGHT_EXIT.has_point(to):
+		m.streak = 0
 		emit(a, "miss", Vector2(clampf(to.x, -20, 500), clampf(to.y, 28, 372)), a.shot.color)
 		a.shot = {}
 		return
@@ -547,7 +632,7 @@ static func sweep(from: Vector2, to: Vector2, center: Vector2, radius: float) ->
 	var t := (-b2 - sqrt(disc)) / (2.0 * a2)
 	return t if t >= 0.0 and t <= 1.0 else -1.0
 
-static func insert(a: Dictionary, index: int, color: int, from: Vector2 = Vector2.INF) -> void:
+static func insert(a: Dictionary, index: int, color: int, from: Vector2 = Vector2.INF, gap_shot: bool = false, is_wild: bool = false) -> void:
 	var m: Dictionary = a.marble
 	var beads: Array = m.beads
 	index = clampi(index, 0, beads.size())
@@ -585,6 +670,8 @@ static func insert(a: Dictionary, index: int, color: int, from: Vector2 = Vector
 	emit(a, "attach", from, color, index, [{"x": from.x, "y": from.y, "color": color, "id": bead.id}])
 	m.settle = SETTLE
 	m.queue = [bead.id]
+	m.gap_pending = gap_shot
+	m.wild_id = int(bead.id) if is_wild else 0
 	m.impact = 0.16
 
 static func spawn_tail(a: Dictionary) -> void:
@@ -628,14 +715,49 @@ static func take_next(a: Dictionary, queue: Array) -> Dictionary:
 
 static func pull_back(a: Dictionary, step: float) -> void:
 	var m: Dictionary = a.marble
-	if m.retro <= 0.0 or m.beads.is_empty():
+	if m.beads.is_empty():
+		m.kb_left = 0.0
 		return
-	var back := minf(RETRO_DISTANCE / RETRO_TIME * step, float(m.beads[m.beads.size() - 1].s))
-	if back > 0.0:
-		for bead in m.beads:
-			bead.s = maxf(0.0, float(bead.s) - back)
-		a.progress = float(m.beads[0].s)
-	m.retro = maxf(0.0, m.retro - step)
+	var beads: Array = m.beads
+	var queue: Array = m.get("entry_queue", [])
+	var moved := false
+	if m.retro > 0.0:
+		# True Zuma pullback: pull ALL beads back a full RETRO_DISTANCE even while the grotto is still feeding;
+		# tail beads pushed past the grotto mouth tuck cleanly back into entry_queue & pending!
+		var back: float = (RETRO_DISTANCE / RETRO_TIME) * step
+		for bead in beads:
+			bead.s = float(bead.s) - back
+		while beads.size() > 1 and float(beads[beads.size() - 1].s) < -PITCH * 0.45:
+			var tucked: Dictionary = beads.pop_back()
+			queue.push_front({"color": int(tucked.color), "special": int(tucked.special)})
+			m.pending = int(m.pending) + 1
+		if not beads.is_empty() and float(beads[beads.size() - 1].s) < 0.0:
+			var fix := -float(beads[beads.size() - 1].s)
+			for bead in beads:
+				bead.s = maxf(0.0, float(bead.s) + fix)
+		m.entry_queue = queue
+		m.retro = maxf(0.0, m.retro - step)
+		moved = true
+	var kb_left: float = float(m.get("kb_left", 0.0))
+	if kb_left > 0.0:
+		# Smooth chain-slam recoil: slides beads backward visibly; only tucks into grotto while wave still has pending beads.
+		var kb_step: float = minf(kb_left, KNOCKBACK_SPEED * step)
+		m.kb_left = maxf(0.0, kb_left - kb_step)
+		for bead in beads:
+			bead.s = float(bead.s) - kb_step
+		while int(m.pending) > 0 and beads.size() > 1 and float(beads[beads.size() - 1].s) < -PITCH * 0.45:
+			var tucked_kb: Dictionary = beads.pop_back()
+			queue.push_front({"color": int(tucked_kb.color), "special": int(tucked_kb.special)})
+			m.pending = int(m.pending) + 1
+		if not beads.is_empty() and float(beads[beads.size() - 1].s) < 0.0:
+			var fix_kb := -float(beads[beads.size() - 1].s)
+			for bead in beads:
+				bead.s = maxf(0.0, float(bead.s) + fix_kb)
+			m.kb_left = 0.0
+		m.entry_queue = queue
+		moved = true
+	if moved:
+		mirror(a)
 
 static func advance(a: Dictionary, step: float) -> void:
 	var m: Dictionary = a.marble
@@ -648,7 +770,7 @@ static func advance(a: Dictionary, step: float) -> void:
 	# A fresh wave rolls in fast and eases back to its level speed once the head
 	# reaches the dealt position. Freeze wins over the entry boost.
 	var speed: float = 0.0
-	if m.freeze <= 0.0:
+	if m.freeze <= 0.0 and m.retro <= 0.0 and float(m.get("kb_left", 0.0)) <= 0.0:
 		var normal: float = float(m.speed)
 		if bool(m.get("tide", false)):
 			# A visible change of pace, with a long quiet interval for planning.
@@ -663,20 +785,66 @@ static func advance(a: Dictionary, step: float) -> void:
 			speed = normal
 	m.move_speed = speed
 	var groups := group_bounds(beads)
-	if speed > 0.0:
-		for i in range(groups[0][0], groups[0][1] + 1):
-			beads[i].s = float(beads[i].s) + speed * step
-	for g in range(1, groups.size()):
-		var start: int = groups[g][0]
-		var gap: float = float(beads[start - 1].s) - float(beads[start].s) - PITCH
-		if gap <= 0.0001:
-			continue
-		var pull: float = clampf(gap * 8.0, 150.0, 920.0) * step
-		var move := minf(gap, pull)
-		for i in range(start, groups[g][1] + 1):
-			beads[i].s = float(beads[i].s) + move
+	if groups.size() == 1:
+		# Single continuous chain advances normally.
+		m.mag_charge = 0.0
+		m.mag_gap = -1
+		m.mag_start_gap = 0.0
+		if speed > 0.0:
+			for i in range(groups[0][0], groups[0][1] + 1):
+				beads[i].s = float(beads[i].s) + speed * step
+	else:
+		# TRUE DUAL-STATE ZUMA GAP PHYSICS:
+		# 1. Matching colors across a gap -> clear magnetic lock-on charge, then FRONT accelerates BACKWARD
+		#    to collide into the rear segment so the player clearly watches the magnetic rollback!
+		# 2. Non-matching colors across a gap -> FRONT eases while the rear segment steadily catches up.
+		var active_mag := -1
+		for g in range(1, groups.size()):
+			var rear_start: int = groups[g][0]
+			var front_end: int = groups[g - 1][1]
+			var gap: float = float(beads[front_end].s) - float(beads[rear_start].s) - PITCH
+			if gap <= 0.0001:
+				continue
+			if int(beads[front_end].color) == int(beads[rear_start].color):
+				active_mag = g
+				if int(m.get("mag_gap", -1)) != g:
+					m.mag_gap = g
+					m.mag_start_gap = gap
+					m.mag_charge = MAG_CHAIN_CHARGE_TIME if a.combo >= 2 else MAG_CHARGE_TIME
+					var mp := Track.point_at(track_data(a), (float(beads[front_end].s) + float(beads[rear_start].s)) * 0.5)
+					emit(a, "mag_pull", mp, int(beads[rear_start].color), g)
+				if float(m.get("mag_charge", 0.0)) > 0.0:
+					m.mag_charge = maxf(0.0, float(m.mag_charge) - step)
+				else:
+					# Accelerating inverse-square magnetic pullback: starts deliberate & readable, snaps home with punch!
+					var start_gap: float = maxf(PITCH * 2.0, float(m.get("mag_start_gap", gap)))
+					var progress: float = clampf(1.0 - gap / start_gap, 0.0, 1.0)
+					var pull_speed: float = lerpf(MAG_CHAIN_PULL_MIN, MAG_CHAIN_PULL_MAX, progress * progress) if a.combo >= 2 \
+						else lerpf(MAG_PULL_MIN, MAG_PULL_MAX, progress * progress)
+					var pull_step := minf(gap, pull_speed * step)
+					for fg in range(0, g):
+						for i in range(groups[fg][0], groups[fg][1] + 1):
+							beads[i].s = maxf(0.0, float(beads[i].s) - pull_step)
+			else:
+				# Non-matching gap: front eases to a slow crawl (unless pulled by burrow suction near the mouth),
+				# giving breathing room & a Gap-Shot window while the rear catches up smoothly.
+				if m.freeze <= 0.0 and m.retro <= 0.0 and float(m.get("kb_left", 0.0)) <= 0.0:
+					var front_rate := 1.0 if float(beads[0].s) >= float(m.length) * 0.90 else 0.28
+					var front_move := speed * front_rate * step
+					if front_move > 0.0:
+						for fg in range(0, g):
+							for i in range(groups[fg][0], groups[fg][1] + 1):
+								beads[i].s = float(beads[i].s) + front_move
+					var catch_speed := maxf(maxf(speed * 2.8, float(m.speed) * 2.8), 120.0)
+					var move := minf(gap + front_move, catch_speed * step)
+					for i in range(rear_start, groups[g][1] + 1):
+						beads[i].s = float(beads[i].s) + move
+		if active_mag < 0:
+			m.mag_gap = -1
+			m.mag_charge = 0.0
+			m.mag_start_gap = 0.0
 	# Contact is judged on the seam we already know, not on a freshly rebuilt
-	# group list: a fast absorption can close the last pixel inside one step.
+	# group list: a fast magnetic pull can close the last pixel inside one step.
 	for g in range(1, groups.size()):
 		var start: int = groups[g][0]
 		var gap: float = float(beads[start - 1].s) - float(beads[start].s) - PITCH
@@ -686,14 +854,21 @@ static func advance(a: Dictionary, step: float) -> void:
 		if beads[start].touching:
 			continue
 		var point := Track.point_at(track_data(a), beads[start].s)
-		m.absorb = 0.22
-		emit(a, "merge", point, int(beads[start].color), g)
-		match_at(a, start)
+		var same_color: bool = int(beads[start - 1].color) == int(beads[start].color)
+		m.absorb = 0.24
+		emit(a, "merge", point, int(beads[start].color), 2 if same_color else 1)
+		if match_at(a, start):
+			# Reward magnetic chain slams with smooth, visible knockback recoil!
+			if a.combo >= 2 and not m.beads.is_empty():
+				m.kb_left = maxf(float(m.get("kb_left", 0.0)), CHAIN_KNOCKBACK * float(mini(a.combo, 3)))
 		if a.ended or a.stage_wait > 0.0 or a.get("level_done", false):
 			return
 		if beads.size() > start:
 			beads[start].touching = true
 		break
+	if beads.is_empty():
+		a.progress = 0.0
+		return
 	for bead in beads:
 		bead.s = snap(float(bead.s))
 	if float(beads[0].s) >= float(m.length):
@@ -714,7 +889,7 @@ static func group_bounds(beads: Array) -> Array:
 	groups.append([start, beads.size() - 1])
 	return groups
 
-static func match_at(a: Dictionary, index: int) -> bool:
+static func match_at(a: Dictionary, index: int, min_run: int = 3) -> bool:
 	var beads: Array = a.marble.beads
 	if index < 0 or index >= beads.size():
 		return false
@@ -725,7 +900,7 @@ static func match_at(a: Dictionary, index: int) -> bool:
 		lo -= 1
 	while hi + 1 < beads.size() and beads[hi + 1].color == color:
 		hi += 1
-	if hi - lo + 1 < 3:
+	if hi - lo + 1 < min_run:
 		return false
 	clear_run(a, lo, hi)
 	return true
@@ -734,24 +909,44 @@ static func clear_run(a: Dictionary, lo: int, hi: int) -> void:
 	var m: Dictionary = a.marble
 	var data := track_data(a)
 	var beads: Array = m.beads
-	var bomb := false
+	# Collect ALL indices to remove: contiguous matched run + physical 76px cross-loop bomb radius
+	# (plus chain-chaining any secondary bombs caught in the blast!)
+	var remove_set := {}
+	var bomb_centers: Array[Vector2] = []
 	for i in range(lo, hi + 1):
+		remove_set[i] = true
 		if int(beads[i].special) == SPECIAL_BOMB:
-			bomb = true
-	if bomb:
-		lo = maxi(0, lo - BOMB_REACH)
-		hi = mini(beads.size() - 1, hi + BOMB_REACH)
+			bomb_centers.append(Track.point_at(data, float(beads[i].s)))
+			for j in range(maxi(0, lo - BOMB_REACH), mini(beads.size(), hi + BOMB_REACH + 1)):
+				remove_set[j] = true
+	var bomb := not bomb_centers.is_empty()
+	var cursor := 0
+	while cursor < bomb_centers.size():
+		var bc: Vector2 = bomb_centers[cursor]
+		cursor += 1
+		for idx in range(beads.size()):
+			if remove_set.has(idx):
+				continue
+			var pos := Track.point_at(data, float(beads[idx].s))
+			if pos.distance_to(bc) <= BOMB_WORLD_RADIUS:
+				remove_set[idx] = true
+				if int(beads[idx].special) == SPECIAL_BOMB:
+					bomb_centers.append(pos)
+	var sorted_idx: Array = remove_set.keys()
+	sorted_idx.sort()
 	var balls := []
-	var special := 0
-	for i in range(lo, hi + 1):
-		var point := Track.point_at(data, beads[i].s)
-		balls.append({"x": point.x, "y": point.y, "color": int(beads[i].color),
-			"special": int(beads[i].special)})
-		if int(beads[i].special) != SPECIAL_NONE:
-			special = int(beads[i].special)
-	var count := hi - lo + 1
-	var center := Track.point_at(data, beads[(lo + hi) >> 1].s)
-	var color: int = beads[lo].color
+	var specials := {}
+	for idx in sorted_idx:
+		var b_item: Dictionary = beads[int(idx)]
+		var point := Track.point_at(data, float(b_item.s))
+		var sp: int = int(b_item.special)
+		balls.append({"x": point.x, "y": point.y, "color": int(b_item.color), "special": sp})
+		if sp != SPECIAL_NONE:
+			specials[sp] = true
+	var count := sorted_idx.size()
+	var mid_idx: int = int(sorted_idx[count >> 1])
+	var center := Track.point_at(data, float(beads[mid_idx].s))
+	var color: int = int(beads[lo].color)
 	var depth: int = a.combo + 1
 	a.combo = depth
 	a.best_combo = maxi(a.best_combo, depth)
@@ -762,19 +957,19 @@ static func clear_run(a: Dictionary, lo: int, hi: int) -> void:
 		emit(a, "chain", center, color, depth)
 	if bomb:
 		emit(a, "bomb", center, color, count)
-	for i in range(count):
-		beads.remove_at(lo)
+	for k in range(sorted_idx.size() - 1, -1, -1):
+		beads.remove_at(int(sorted_idx[k]))
 	Registry.note_credit(a, points)
 	a.score = mini(Limits.SCORE, a.score + points)
 	emit(a, "score", center, color, points)
 	mirror(a)
-	match special:
-		SPECIAL_FREEZE:
-			m.freeze = FREEZE_TIME
-			emit(a, "freeze", center, color)
-		SPECIAL_RETRO:
-			m.retro = RETRO_TIME
-			emit(a, "retro", center, color)
+	# Activate EVERY special caught in the pop/blast (no more overwriting!)
+	if specials.has(SPECIAL_FREEZE):
+		m.freeze = FREEZE_TIME
+		emit(a, "freeze", center, color)
+	if specials.has(SPECIAL_RETRO):
+		m.retro = RETRO_TIME
+		emit(a, "retro", center, color)
 	if beads.is_empty() and m.pending <= 0:
 		clear_stage(a)
 
@@ -786,17 +981,57 @@ static func settle(a: Dictionary, step: float) -> void:
 	if m.settle > 0.0:
 		return
 	var queue: Array = m.queue
+	var gap_bonus: bool = bool(m.get("gap_pending", false))
+	var wild_id: int = int(m.get("wild_id", 0))
 	m.queue = []
+	m.gap_pending = false
+	m.wild_id = 0
 	var matched := false
 	for id in queue:
 		var index := find_bead(a, id)
 		if index >= 0:
-			var color: int = a.marble.beads[index].color
-			if match_at(a, index):
+			var beads_now: Array = a.marble.beads
+			var is_wild_bead: bool = (int(id) == wild_id and wild_id > 0)
+			if is_wild_bead and beads_now.size() >= 2:
+				# Morning Dew Rainbow Bead: pick whichever adjacent color gives the largest run, and pop even a pair (>=2)!
+				var best_color: int = int(beads_now[index].color)
+				var best_len := 1
+				for cand_idx: int in [index - 1, index + 1]:
+					if cand_idx < 0 or cand_idx >= beads_now.size():
+						continue
+					var cand_color: int = int(beads_now[cand_idx].color)
+					var run_len := 1
+					var li := index - 1
+					while li >= 0 and int(beads_now[li].color) == cand_color:
+						run_len += 1
+						li -= 1
+					var ri := index + 1
+					while ri < beads_now.size() and int(beads_now[ri].color) == cand_color:
+						run_len += 1
+						ri += 1
+					if run_len > best_len:
+						best_len = run_len
+						best_color = cand_color
+				beads_now[index].color = best_color
+			var color: int = int(beads_now[index].color)
+			if match_at(a, index, 2 if is_wild_bead else 3):
 				matched = true
 			else:
 				m.retry = color
-	if not matched:
+	if matched:
+		m.streak = int(m.get("streak", 0)) + 1
+		if gap_bonus:
+			var gpos := launcher(a) + Vector2(0, -34.0)
+			Registry.note_credit(a, 60)
+			a.score = mini(Limits.SCORE, a.score + 60)
+			emit(a, "gap_shot", gpos, 3, 60)
+			emit(a, "score", gpos, 3, 60)
+		if int(m.streak) >= RAINBOW_STREAK and not bool(m.get("wild_loaded", false)):
+			m.streak = 0
+			m.wild_loaded = true
+			emit(a, "rainbow_ready", launcher(a), 3, 0)
+	else:
+		m.streak = 0
 		a.combo = 0
 		a.combo_score = 0
 

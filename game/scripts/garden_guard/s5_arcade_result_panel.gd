@@ -732,19 +732,30 @@ func _reply_avatar() -> void:
 	if tex != null:
 		layer.draw_texture_rect(tex, Rect2(center - Vector2(16, 16), Vector2(32, 32)), false)
 
-## 新纪录 / 徽章的金色碎光：只有新纪录或特殊奖励才出现。
+## 新纪录 / 徽章的金色碎光与顶沿扫光：高光局更有仪式感，普通局保持克制。
 func _sparkles() -> void:
 	if not spark_on or spark_t <= 0.0 or spark_t >= 1.0:
 		return
 	var center := Vector2(405, 92) if mode == "page" else sheet.get_center()
 	var alpha := sin(PI * spark_t)
-	for i in range(6):
-		var angle := TAU * float(i) / 6.0 + spark_t * .6
-		var radius := 14.0 + 18.0 * spark_t
+	var gleam_x := lerpf(ticket.position.x + 12.0, ticket.end.x - 12.0, spark_t)
+	if mode == "page":
+		var header_h := fold_y - ticket.position.y
+		layer.draw_colored_polygon(PackedVector2Array([
+			Vector2(gleam_x - 18.0, ticket.position.y + 2.0),
+			Vector2(gleam_x + 8.0, ticket.position.y + 2.0),
+			Vector2(gleam_x - 6.0, ticket.position.y + header_h - 2.0),
+			Vector2(gleam_x - 32.0, ticket.position.y + header_h - 2.0),
+		]), Color(GOLD_LIGHT, alpha * .28))
+	layer.draw_arc(center, 12.0 + 26.0 * spark_t, 0.0, TAU, 24, Color(GOLD, alpha * .42), 1.6, true)
+	for i in range(10):
+		var angle := TAU * float(i) / 10.0 + spark_t * .85
+		var radius := (14.0 if i % 2 == 0 else 8.0) + (24.0 if i % 2 == 0 else 15.0) * spark_t
 		var at := center + Vector2(cos(angle), sin(angle)) * radius
-		var size := 2.6 * (1.0 - spark_t * .5)
-		layer.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -size), at + Vector2(size * .6, 0),
-			at + Vector2(0, size), at + Vector2(-size * .6, 0)]), Color(GOLD_LIGHT, alpha * .9))
+		var sz := (3.4 if i % 2 == 0 else 2.2) * (1.0 - spark_t * .42)
+		var tint := GOLD_LIGHT if i % 2 == 0 else GOLD
+		layer.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -sz), at + Vector2(sz * .62, 0),
+			at + Vector2(0, sz), at + Vector2(-sz * .62, 0)]), Color(tint, alpha * .95))
 
 ## 丰收果园的种子汇聚：种子飞进金币数字，落地前变成一枚小金币。
 func _flies() -> void:

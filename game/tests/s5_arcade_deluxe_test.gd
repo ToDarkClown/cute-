@@ -234,7 +234,7 @@ func check_seed_rules() -> void:
 	var late := Rules.new_game("play_pea", 79, false)
 	late.ready_for=0.0
 	late.spawn_in=1.9
-	late.elapsed=119.9
+	late.elapsed=Rules.SeedCatalog.DURATION - 0.1
 	inject_seed(late, 1)
 	check(Rules.valid(late) and late.elapsed <= late.duration, "last-second catch stays inside the clock")
 

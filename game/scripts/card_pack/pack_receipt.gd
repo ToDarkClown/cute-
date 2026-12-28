@@ -77,10 +77,14 @@ func mount(title: Label, line: HBoxContainer, number: Label, details: Label, lar
 	_place(_value, Rect2(480, 12, 224, 33), pixels)
 	_place(_balance, Rect2(480, 50, 224, 33), pixels)
 
-func present(net: int, headline: String, amount: String, earned: String, total: String, cost: String, balance: String) -> void:
+func present(net: int, headline: String, amount: String, earned: String, total: String, cost: String, balance: String, new_count: int = 0, best_star: int = 1) -> void:
 	# The signed number already gives the amount. Print the verb only once.
-	var ink := OLIVE if net > 0 else Color("91452e") if net < 0 else INK
-	_title.text = "本包" + headline.get_slice(" ", 0)
+	var gentle_loss := net < 0 and (new_count > 0 or best_star >= 4)
+	var ink := OLIVE if net > 0 else Color("7d5932") if gentle_loss else Color("91452e") if net < 0 else INK
+	if net < 0:
+		_title.text = "新卡入册" if new_count > 0 else ("珍藏收获" if best_star >= 4 else "集卡回执")
+	else:
+		_title.text = "本包" + headline.get_slice(" ", 0)
 	_title.accessibility_name = headline
 	_title.add_theme_color_override("font_color", ink)
 	_number.text = amount
@@ -95,10 +99,14 @@ func present(net: int, headline: String, amount: String, earned: String, total: 
 
 # Static inlay behind the existing CardViews. No overlay intercepts their input.
 static func place_mat(world: Control) -> void:
+	if world == null or world.get_node_or_null("CardAlbumMat") != null:
+		return
 	var mat := Panel.new()
 	mat.name = "CardAlbumMat"
+	mat.z_index = 1
 	mat.mouse_filter = MOUSE_FILTER_IGNORE
 	world.add_child(mat)
+	world.move_child(mat, 0)
 	mat.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mat.offset_left = 45
 	mat.offset_right = -45

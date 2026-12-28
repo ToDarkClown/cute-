@@ -518,28 +518,69 @@ static func _dress(grid: Array, rng: RandomNumberGenerator, b: Dictionary,
 	elif special == "blast":
 		stone = maxi(0, stone - 2)
 	for pair in [["S", stone], ["W", wood], ["G", gold]]:
+		var kind_ch: String = pair[0]
+		var target_n: int = int(pair[1])
 		var placed := 0
-		while placed < int(pair[1]) and cursor < cells.size():
+		if template == "vault" and kind_ch == "G":
+			for cell in cells:
+				if placed >= target_n:
+					break
+				if types[cell] == "F" and cell.x >= 2 and cell.x <= 5 and cell.y <= 2:
+					types[cell] = "G"
+					placed += 1
+		elif template == "vault" and kind_ch in ["S", "W"]:
+			for cell in cells:
+				if placed >= target_n:
+					break
+				if types[cell] == "F" and (cell.x <= 1 or cell.x >= 6 or cell.y >= 3):
+					types[cell] = kind_ch
+					placed += 1
+		elif template == "fortress" and kind_ch in ["S", "W"]:
+			for cell in cells:
+				if placed >= target_n:
+					break
+				if types[cell] == "F" and (cell.x <= 1 or cell.x >= 6):
+					types[cell] = kind_ch
+					placed += 1
+		while placed < target_n and cursor < cells.size():
 			var cell: Vector2i = cells[cursor]
 			cursor += 1
-			if types[cell] == "#":
+			if types[cell] != "F":
 				continue
-			types[cell] = pair[0]
+			types[cell] = kind_ch
 			placed += 1
-	# Explosives stay out of the opening stages and out of the bottom row.
+	# Explosives appear from the first generated boards (stage 6+), clustered on chain boards.
 	var blasts := 0
-	if stage >= 12:
-		blasts = clampi(int(round(float(b.pressure) * 2.2 + float(b.special) * 2.4)), 0, 5)
+	if stage >= 6:
+		blasts = clampi(int(round(float(b.pressure) * 1.9 + float(b.special) * 2.3)), 1, 5)
 	if special == "blast":
-		blasts = clampi(blasts + 2, 0, 6)
+		blasts = clampi(blasts + 2, 2, 6)
+	elif template == "chain" and stage >= 6:
+		blasts = clampi(maxi(blasts, 3), 3, 6)
+	var anchor := Vector2i(-1, -1)
 	for i in range(blasts):
-		var cell := _free_cell(cells, types, rng, 1)
+		var cell := Vector2i(-1, -1)
+		if template == "chain" and anchor.x >= 0:
+			for cand in cells:
+				if cand.y >= 1 and types[cand] == "F" and (absi(cand.x - anchor.x) + absi(cand.y - anchor.y)) <= 2:
+					cell = cand
+					break
+		if cell.x < 0:
+			cell = _free_cell(cells, types, rng, 1)
 		if cell.x >= 0:
 			types[cell] = "X"
+			anchor = cell
 	# One guaranteed lucky crate, two on a multiball board.
 	var lucky := 2 if special == "multiball" else 1
 	for i in range(lucky):
-		var cell := _free_cell(cells, types, rng, 0)
+		var cell := Vector2i(-1, -1)
+		if template == "vault":
+			for cand in cells:
+				if types[cand] == "F" and cand.x >= 2 and cand.x <= 5 and cand.y <= 2:
+					cell = cand
+					break
+		if cell.x < 0:
+			cell = _free_cell(cells, types, rng, 0)
 		if cell.x >= 0:
 			types[cell] = "L"
 	# The last lucky crate must survive pruning: fall back to any plain crate.

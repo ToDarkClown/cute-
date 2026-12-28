@@ -31,12 +31,15 @@ var draw_ms := 0.0
 func _ready() -> void:
 	show_behind_parent = true
 
+const CLASSIC_VELVET := false
+
 func _draw() -> void:
 	var started := Time.get_ticks_usec()
 	var shell := Journal.texture("scene/pinball/pin_cabinet_shell")
-	if shell != null:
+	if not CLASSIC_VELVET and shell != null:
 		paint_v2(shell)
 	else:
+		# Deep Forest-Emerald Velvet + Walnut & Brass heirloom cabinet (high contrast for steel ball & lit inserts).
 		cabinet()
 		backglass()
 		side_panels()
@@ -45,6 +48,7 @@ func _draw() -> void:
 		path_art()
 		creek_art()
 		printed_motifs()
+		floor_inserts()
 		planters()
 		crop_shelf()
 		rails()
@@ -56,6 +60,30 @@ func _draw() -> void:
 		drain_mouth()
 		apron()
 	draw_ms = snappedf((Time.get_ticks_usec() - started) / 1000.0, .01)
+
+## Recessed brass sockets on the velvet floor for Multiplier Fan, Ball Save shield, and directional arrows.
+func floor_inserts() -> void:
+	# 2X-5X Multiplier Fan sockets
+	var fan_center := Vector2(222, 260)
+	for i in range(4):
+		var ang := lerpf(-2.22, -0.92, float(i) / 3.0)
+		var p := fan_center + Vector2.from_angle(ang) * 26.0
+		draw_circle(p, 7.2, Art.BRASS_DARK, true, -1, true)
+		draw_circle(p, 6.2, Color("17281e"), true, -1, true)
+	# Center Ball Save emerald sprout shield socket
+	var shield_p := Vector2(222, 294)
+	draw_circle(shield_p, 9.5, Art.BRASS_DARK, true, -1, true)
+	draw_circle(shield_p, 8.2, Color("15241b"), true, -1, true)
+	draw_arc(shield_p, 8.8, 0.0, TAU, 20, Color(Art.BRASS, .75), 1.0, true)
+	# Backlit directional arrow wells pointing to major shots
+	for arrow in [[Vector2(130, 224), -1.78], [Vector2(148, 174), -2.25], [Vector2(222, 102), -1.57], [Vector2(274, 214), -0.42]]:
+		var ap: Vector2 = arrow[0]
+		var rot: float = arrow[1]
+		var dir := Vector2.from_angle(rot)
+		var perp := Vector2(-dir.y, dir.x)
+		var tri := PackedVector2Array([ap + dir * 7.5, ap - dir * 5.0 + perp * 5.5, ap - dir * 5.0 - perp * 5.5])
+		draw_colored_polygon(tri, Color("17271d"))
+		draw_polyline(Art.open(tri), Color(Art.BRASS_DARK, .85), 1.0, true)
 
 ## 小院手账 V2 静态机台：底图 → 蜂蜜木外壳（窗洞透明带内影）→ 下层高架桥 → 顶表与奶油纸侧板。
 func paint_v2(shell: Texture2D) -> void:

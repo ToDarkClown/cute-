@@ -28,6 +28,8 @@ const ResourceFloat = preload("res://scripts/garden_guard/s5_resource_float.gd")
 const NoticeStyle = preload("res://scripts/garden_guard/s5_notice_style.gd")
 const RewardStyle = preload("res://scripts/card_pack/reward_style.gd")
 const RewardParticles = preload("res://scripts/card_pack/reward_particles.gd")
+const PackAudioScript = preload("res://scripts/card_pack/pack_audio.gd")
+const ResultLightShader = preload("res://scripts/card_pack/shaders/result_light.gdshader")
 const FontUI = preload("res://assets/fonts/noto_sans_cjk_sc_regular.otf")
 
 const CARD_SIZE := Vector2(280, 392)
@@ -42,6 +44,7 @@ const TEAR_PROMPT := "按住鼠标左键，在任意位置向右拖动"
 const TEAR_ACTION := "撕开卡包"
 const RESULT_CUES := ["", "", "win", "jackpot", "fruit_win"]
 static var _cabinet_sounds := CabinetSounds.new()
+static var _pack_audio := PackAudioScript.new()
 
 var state := State.IDLE
 ## 可选：外部注入音效播放器，收到的是别名（"flip" / "reveal_ssr" 等），模块不直接依赖音频资源。
@@ -86,6 +89,7 @@ var _value_queue: Array = []
 var _price_tweens: Array[Tween] = []
 var _value_tween: Tween
 var _wallet_tween: Tween
+var _result_light_tween: Tween
 var _running_total := 0
 var _pending_wallet := -1
 var _best_value_index := -1
@@ -124,6 +128,10 @@ func _sfx(alias: String) -> void:
 func _cabinet_sfx(alias: String, pitch: float = 1.0) -> void:
 	if cabinet_sound_hook.is_valid():
 		cabinet_sound_hook.call(_cabinet_sounds.clip(alias), pitch)
+
+func _pack_sfx(clip_name: String, pitch: float = 1.0) -> void:
+	if cabinet_sound_hook.is_valid():
+		cabinet_sound_hook.call(_pack_audio.clip(clip_name), pitch)
 
 ## entry_from：卡包在屏幕上的起始中心点（货架位置）。传 Vector2.INF 则从下方飞入。
 func open_pack(payload: Resource, entry_from: Vector2 = Vector2.INF) -> bool:
@@ -204,6 +212,7 @@ func _build_stage() -> void:
 	_world.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_world.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_world)
+	PackReceipt.place_mat(_world)
 	_build_reward_header()
 
 	if _stand:
@@ -236,6 +245,7 @@ func _build_stand_packs() -> void:
 		pack.reduced_motion = reduced_motion
 		pack.show_hint = false
 		pack.input_enabled = false
+		pack.stand_selectable = true
 		pack.glow_color = _style_glow(pack.style)
 		pack.z_index = 5
 		_world.add_child(pack)
@@ -244,7 +254,9 @@ func _build_stand_packs() -> void:
 		var cx: float = size.x * 0.5 + (float(i) - (float(n) - 1.0) * 0.5) * gap
 		pack.position = Vector2(cx, cy) - PACK_SIZE * 0.5
 		pack.clicked.connect(_pick_stand.bind(i))
+		pack.stand_hovered.connect(_on_stand_hovered)
 		pack.tear_started.connect(_on_tear_started)
+		pack.tear_step.connect(_on_tear_step)
 		pack.tear_cancelled.connect(_on_tear_cancelled)
 		pack.tear_completed.connect(_on_pack_torn)
 		_stand_packs.append(pack)
@@ -302,13 +314,16 @@ func _pick_stand(index: int) -> void:
 	_kill_float()
 	var chosen = _stand_packs[index]
 	_pack = chosen
-	_pack.set_glow_color(_best_color())
+	chosen.stand_selectable = false
+	# Keep theme glow only — never spoil best star before the player flips!
+	_pack.set_glow_color(_style_glow(chosen.style))
 	_make_cards()
 	_show_pack_cost()
 	for i in _stand_packs.size():
 		var other = _stand_packs[i]
 		if other == chosen:
 			continue
+		other.stand_selectable = false
 		other.input_enabled = false
 		var tw := create_tween()
 		tw.tween_property(other, "modulate", Color(1, 1, 1, 0), 0.22)
@@ -348,6 +363,7 @@ func _build_pack(style: String, glow: Color) -> void:
 	_pack.z_index = 5
 	_world.add_child(_pack)
 	_pack.tear_started.connect(_on_tear_started)
+	_pack.tear_step.connect(_on_tear_step)
 	_pack.tear_cancelled.connect(_on_tear_cancelled)
 	_pack.tear_completed.connect(_on_pack_torn)
 
@@ -358,6 +374,7 @@ func _make_cards() -> void:
 		if is_instance_valid(old):
 			old.queue_free()
 	_cards.clear()
+	var new_ids: Array = _payload.meta.get("new_ids", [])
 	for i in _payload.cards.size():
 		var view = CardViewScript.new()
 		view.visible = false
@@ -366,8 +383,10 @@ func _make_cards() -> void:
 		view.defer_price_reveal = true
 		_world.add_child(view)
 		view.configure(_payload.cards[i])
-		view.style_price(RewardStyle.CARD_FONT[RewardStyle.card_tier(view.data.coin_value, _pack_cost())])
+		view.set_new_copy(String(view.data.card_id) in new_ids)
+		view.style_price(RewardStyle.CARD_FONT[RewardStyle.card_tier(view.data.coin_value, _pack_cost(), view.data.star)])
 		view.clicked.connect(_on_card_clicked)
+		view.card_hovered.connect(_on_card_hovered)
 		view.flip_completed.connect(_on_flip_completed)
 		view.charge_started.connect(_on_card_charge)
 		_cards.append(view)
@@ -378,11 +397,8 @@ func _pack_style() -> String:
 	return _payload.pack_style if _payload != null else "normal"
 
 func _pack_glow() -> Color:
-	if _payload != null:
-		return _best_color()
-	if _stand and not _stand_items.is_empty():
-		return _style_glow(_pack_style())
-	return Color("ffe08a")
+	# Theme accent only; never reveal card rarity before flipping.
+	return _style_glow(_pack_style())
 
 func _style_glow(style: String) -> Color:
 	var conf: Dictionary = TearablePackScript.PACK_STYLES.get(style, {})
@@ -664,7 +680,7 @@ func _show_pack_odds(item: Dictionary) -> void:
 	notes.text = ("每包必出 %d 张不同角色；单包自然出五星概率 %.2f%%，计入保底综合约 %.2f%%。\n"
 		+ "各档卡包独立计数：已连续 %d 包未出五星，最多再开 %d 包必出五星。\n"
 		+ "若全为一星，会随机将其中 1 张升至 %d 星；首次收录的新卡价值 ×%s（向上取整）。\n"
-		+ "重复卡综合返还率约 %.2f%%（含升星与保底）；集齐图鉴每页额外奖励星级 × %s 金币。") % [
+		+ "重复卡长期回收率 %.2f%%（含升星与保底）；集齐图鉴每页额外奖励星级 × %s 金币。") % [
 			item.card_count, 100.0 * item.pack_five, 100.0 * item.five_star, item.missed, item.pity - item.missed,
 			item.floor_star, str(item.first_ratio), 100.0 * item.rtp, CoinFormat.format(item.page_reward)]
 
@@ -739,11 +755,13 @@ func _rebuild_pack() -> void:
 func _stand_feedback(message: String) -> void:
 	_set_prompt(message, "", true)
 	_hint_timer = create_tween()
-	_hint_timer.tween_interval(4.0)
+	_hint_timer.tween_interval(3.4)
 	_hint_timer.tween_callback(func() -> void:
 		_hint_timer = null
 		if state == State.WAIT_TEAR and _payload == null:
-			_set_prompt("点一个卡包"))
+			_set_prompt("点一个卡包")
+		elif state == State.RESULTS:
+			_set_prompt(""))
 
 func _label(font_size: int, color: Color) -> Label:
 	var label := Label.new()
@@ -884,7 +902,7 @@ func _finish_card_face(view) -> void:
 func _update_fan_hover() -> void:
 	var enabled := state in [State.WAIT_SELECTION, State.RESULTS] and not is_instance_valid(_dex_layer)
 	for card in _cards:
-		card.set_fan_hover_enabled(enabled and card.is_revealed)
+		card.set_fan_hover_enabled(enabled and (card.is_revealed or state == State.WAIT_SELECTION))
 
 func _return_to_fan(view, instant: bool = false) -> void:
 	if _focus_tween != null and _focus_tween.is_valid():
@@ -1064,9 +1082,11 @@ func _show_reward_summary(amount: int, final: bool) -> void:
 			remove_child(_reward_header)
 			_reward_header.queue_free()
 			_reward_header = receipt
+		var new_count: int = _payload.meta.get("new_ids", []).size() if _payload != null else 0
+		var best_star := _best_star()
 		(_reward_header as PackReceipt).present(amount, EconomyText.net_title(amount, "金币"), _signed(amount),
 			CoinFormat.format(_received_value()), CoinFormat.format(_pack_value()), CoinFormat.format(_pack_cost()),
-			CoinFormat.format(_coin_balance) if _coin_balance >= 0 else "")
+			CoinFormat.format(_coin_balance) if _coin_balance >= 0 else "", new_count, best_star)
 		return
 	var net := amount - _pack_cost()
 	var details := "开包花费 %s   ·   预计净收益 %s" % [CoinFormat.format(_pack_cost()), _signed(net)]
@@ -1081,7 +1101,7 @@ func _signed(amount: int) -> String:
 
 func _reveal_card_value(card) -> void:
 	var value: int = card.data.coin_value
-	var tier := RewardStyle.card_tier(value, _pack_cost())
+	var tier := RewardStyle.card_tier(value, _pack_cost(), card.data.star)
 	var roll: float = RewardStyle.CARD_ROLL[tier]
 	card.set_price_amount(0 if roll > 0.0 and not reduced_motion else value)
 	card.set_price_visible(true)
@@ -1180,6 +1200,11 @@ func _present_final_rewards() -> void:
 		tw.parallel().tween_method(_pulse_reward_number, peak, 1.0, 0.19).set_delay(net_roll)
 	if tier >= RewardStyle.Profit.SMALL:
 		tw.tween_callback(_play_profit_sound.bind(tier))
+		tw.parallel().tween_callback(_spawn_result_light.bind(tier))
+	else:
+		tw.tween_callback(_pack_sfx.bind("receipt_soft", 1.0))
+		if _best_star() >= 5:
+			tw.parallel().tween_callback(_spawn_result_light.bind(RewardStyle.Profit.HIGH))
 	if tier >= RewardStyle.Profit.HIGH:
 		tw.parallel().tween_callback(_reward_fx.halo.bind(_reward_target.bind(_reward_number), 0.75 if tier == RewardStyle.Profit.EXCEPTIONAL else 0.35))
 		tw.parallel().tween_method(_reward_fx.halo_progress, 0.0, 1.0, 0.30)
@@ -1232,29 +1257,77 @@ func _reward_target(control: Control) -> Vector2:
 
 func _highlight_best_value() -> void:
 	var best := 0
+	var best_star := 1
 	for i in _cards.size():
 		var value: int = _cards[i].data.coin_value
 		if value > best:
 			best = value
+			best_star = _cards[i].data.star
 			_best_value_index = i
-	if RewardStyle.card_tier(best, _pack_cost()) == 0:
+	if RewardStyle.card_tier(best, _pack_cost(), best_star) == 0:
 		_best_value_index = -1
 	if _best_value_index >= 0:
 		var card = _cards[_best_value_index]
 		card.position = _fan_target(_best_value_index, _cards.size()).pos
-		card.style_price(RewardStyle.CARD_FONT[RewardStyle.card_tier(best, _pack_cost())], true)
+		card.style_price(RewardStyle.CARD_FONT[RewardStyle.card_tier(best, _pack_cost(), best_star)], true)
 		card.set_aura(RewardStyle.GOLD, 0.32)
+
+func _spawn_result_light(profit_tier: int) -> void:
+	if reduced_motion or _instant_rewards or not is_inside_tree():
+		return
+	var existing := get_node_or_null("CardPackResultLight")
+	if existing != null:
+		remove_child(existing)
+		existing.queue_free()
+	var fx := ColorRect.new()
+	fx.name = "CardPackResultLight"
+	fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fx.z_index = 62
+	fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var mat := ShaderMaterial.new()
+	mat.shader = ResultLightShader
+	var shader_tier := 3 if profit_tier >= RewardStyle.Profit.EXCEPTIONAL else (2 if profit_tier >= RewardStyle.Profit.HIGH else 1)
+	mat.set_shader_parameter("tier", shader_tier)
+	mat.set_shader_parameter("reduced_motion", reduced_motion)
+	mat.set_shader_parameter("progress", 0.0)
+	mat.set_shader_parameter("ray_opacity", 0.55 if shader_tier == 3 else 0.75)
+	mat.set_shader_parameter("panel_aspect", size.x / maxf(1.0, size.y))
+	fx.material = mat
+	add_child(fx)
+	if _result_light_tween != null and _result_light_tween.is_valid():
+		_result_light_tween.kill()
+	_result_light_tween = create_tween()
+	_result_light_tween.tween_method(func(p: float) -> void:
+		if is_instance_valid(fx):
+			mat.set_shader_parameter("progress", p), 0.0, 1.0, 1.35 if shader_tier >= 3 else 1.05).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_result_light_tween.tween_callback(func() -> void:
+		if is_instance_valid(fx):
+			fx.queue_free())
+
+func _best_star() -> int:
+	var top := 1
+	if _payload == null:
+		return top
+	for card in _payload.cards:
+		if card != null:
+			top = maxi(top, card.star)
+	return top
 
 func _stop_reward_motion() -> void:
 	for tw in _price_tweens:
 		if tw.is_valid():
 			tw.kill()
 	_price_tweens.clear()
-	for tw in [_value_tween, _wallet_tween]:
+	for tw in [_value_tween, _wallet_tween, _result_light_tween]:
 		if tw != null and tw.is_valid():
 			tw.kill()
 	_value_tween = null
 	_wallet_tween = null
+	_result_light_tween = null
+	var light := get_node_or_null("CardPackResultLight")
+	if light != null:
+		remove_child(light)
+		light.queue_free()
 	_pending_wallet = -1
 	_value_queue.clear()
 	_pack_coins_left = 0
@@ -1320,41 +1393,119 @@ func _show_coin_change(amount: int, anchor_name: String, preset: int) -> Label:
 	reward.tree_exited.connect(anchor.queue_free, CONNECT_ONE_SHOT)
 	return reward.get_node("Value") as Label
 
-## 全部翻完后的两个出口，放在扇形卡片下方
+## 全部翻完后的出口，放在扇形卡片下方
 func _show_finish_bar() -> void:
 	if _finish_bar != null and is_instance_valid(_finish_bar):
 		return
+	var can_quick := buy_hook.is_valid() and _payload != null
 	_finish_bar = Control.new()
 	_finish_bar.name = "CardPackFinish"
 	_finish_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	_finish_bar.offset_left = -196
-	_finish_bar.offset_right = 196
+	var half_w := 286.0 if can_quick else 196.0
+	_finish_bar.offset_left = -half_w
+	_finish_bar.offset_right = half_w
 	_finish_bar.offset_top = -104
 	_finish_bar.offset_bottom = -50
 	_finish_bar.z_index = 80
 	add_child(_finish_bar)
 	PackReceipt.place_mat(_world)
 	PackReceipt.place_caption(_finish_bar, _payload, _dex_large_text)
-	# Only the short, skippable wallet animation uses this extra button.
-	_action.position = Vector2(size.x * .5 + 222, size.y - 101)
-	_action.size = Vector2(152, 48)
+	# Only the short, skippable wallet animation uses this extra button; keep cleanly outside _finish_bar.
+	_action.position = Vector2(size.x * .5 + half_w + 20.0, size.y - 101)
+	_action.size = Vector2(148, 48)
 
-	var again := _button("再来一包", _on_replay, true)
-	again.name = "CardPackAgain"
-	again.position = Vector2(0, 0)
-	again.size = Vector2(184, 54)
-	again.add_theme_font_size_override("font_size", 20 if _dex_large_text else 18)
-	for slot in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
-		again.add_theme_color_override(slot, Color("233b20"))
-	_finish_bar.add_child(again)
+	var btn_font := 19 if _dex_large_text else 17
+	if can_quick:
+		var quick := _button("再撕同档 · %s" % CoinFormat.format(_pack_cost()), _on_quick_replay, true)
+		quick.name = "CardPackQuickReplay"
+		quick.position = Vector2(0, 0)
+		quick.size = Vector2(182, 54)
+		quick.clip_text = true
+		quick.add_theme_font_size_override("font_size", btn_font)
+		_finish_bar.add_child(quick)
 
-	var dex := _button("卡牌图鉴", _on_dex, false, "color/book")
-	dex.name = "CardPackDex"
-	dex.position = Vector2(208, 0)
-	dex.size = Vector2(184, 54)
-	dex.clip_text = true
-	dex.add_theme_font_size_override("font_size", 20 if _dex_large_text else 18)
-	_finish_bar.add_child(dex)
+		var again := _button("换包选档", _on_replay, false)
+		again.name = "CardPackAgain"
+		again.position = Vector2(196, 0)
+		again.size = Vector2(180, 54)
+		again.add_theme_font_size_override("font_size", btn_font)
+		_finish_bar.add_child(again)
+
+		var dex := _button("卡牌图鉴", _on_dex, false, "color/book")
+		dex.name = "CardPackDex"
+		dex.position = Vector2(390, 0)
+		dex.size = Vector2(182, 54)
+		dex.clip_text = true
+		dex.add_theme_font_size_override("font_size", btn_font)
+		_finish_bar.add_child(dex)
+		_decorate_dex_button(dex)
+	else:
+		var again := _button("再来一包", _on_replay, true)
+		again.name = "CardPackAgain"
+		again.position = Vector2(0, 0)
+		again.size = Vector2(184, 54)
+		again.add_theme_font_size_override("font_size", 20 if _dex_large_text else 18)
+		_finish_bar.add_child(again)
+
+		var dex := _button("卡牌图鉴", _on_dex, false, "color/book")
+		dex.name = "CardPackDex"
+		dex.position = Vector2(208, 0)
+		dex.size = Vector2(184, 54)
+		dex.clip_text = true
+		dex.add_theme_font_size_override("font_size", 20 if _dex_large_text else 18)
+		_finish_bar.add_child(dex)
+		_decorate_dex_button(dex)
+
+func _decorate_dex_button(dex: Button) -> void:
+	var badge_text := ""
+	var badge_bg := Color("c74330")
+	if _profile_fn.is_valid():
+		var profile: Dictionary = _profile_fn.call()
+		var dex_data: Dictionary = profile.get("card_dex", {})
+		var seen: Array = profile.get("card_dex_completed_seen", [])
+		var pages := DexBook.Collection.dex_pages()
+		for idx in pages.size():
+			if idx not in seen and DexBook.Collection.page_complete(pages[idx], dex_data):
+				badge_text = "可领奖!"
+				badge_bg = Color("c57a1c")
+				break
+	if badge_text.is_empty() and _payload != null:
+		var fresh_count: int = _payload.meta.get("new_ids", []).size()
+		if fresh_count > 0:
+			badge_text = "+%d 新" % fresh_count
+	if badge_text.is_empty():
+		return
+	var pill := PanelContainer.new()
+	pill.name = "DexBadge"
+	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pill.position = Vector2(dex.size.x - 66.0, -10.0)
+	pill.size = Vector2(72.0, 22.0)
+	var st := StyleBoxFlat.new()
+	st.bg_color = badge_bg
+	st.border_color = Color("fff2c6")
+	st.set_border_width_all(1)
+	st.set_corner_radius_all(10)
+	st.content_margin_left = 6
+	st.content_margin_right = 6
+	pill.add_theme_stylebox_override("panel", st)
+	var lbl := _label(11, Color("fff9ea"))
+	lbl.text = badge_text
+	pill.add_child(lbl)
+	dex.add_child(pill)
+
+func _on_quick_replay() -> void:
+	if not buy_hook.is_valid() or _payload == null:
+		_on_replay()
+		return
+	var style: String = _payload.pack_style
+	var result: Dictionary = buy_hook.call(style)
+	var next_payload: Resource = result.get("payload")
+	if next_payload == null or not next_payload.is_valid():
+		_stand_feedback(str(result.get("error", "暂时不能开包")))
+		return
+	_clear_stage()
+	if open_pack(next_payload):
+		_show_pack_cost()
 
 
 func _on_dex() -> void:
@@ -1365,14 +1516,16 @@ var _dex_book: VBoxContainer
 var _dex_spread := 0
 var _profile_fn: Callable
 var _portrait_fn: Callable
+var _art_ref: RefCounted
 var _dex_large_text := false
 var guardian_order: Array = []
 signal dex_pages_viewed(indices: Array[int])
 
-func set_dex_context(profile_fn: Callable, portrait_fn: Callable, large_text: bool = false) -> void:
+func set_dex_context(profile_fn: Callable, portrait_fn: Callable, large_text: bool = false, art_ref: RefCounted = null) -> void:
 	_profile_fn = profile_fn
 	_portrait_fn = portrait_fn
 	_dex_large_text = large_text
+	_art_ref = art_ref
 
 func _open_dex() -> void:
 	if state != State.RESULTS or is_instance_valid(_dex_layer):
@@ -1412,6 +1565,7 @@ func _open_dex() -> void:
 	book.profile = _profile_fn.call() if _profile_fn.is_valid() else {}
 	book.guardian_order = guardian_order
 	book.portrait = _portrait_fn
+	book.art_ref = _art_ref
 	book.spread = _dex_spread
 	book.spread_changed.connect(func(index: int) -> void: _dex_spread = index)
 	if _profile_fn.is_valid():
@@ -1522,6 +1676,7 @@ func _flip_in_place(view) -> void:
 	_set_prompt("", "跳过动画" if skippable else "")
 	if not _bulk or view.data.tier() >= 2 or _bulk_queue.size() % 2 == 0:
 		_sfx("flip")
+		_pack_sfx("flip", 0.92 if view.data.tier() >= 2 else 1.0 + randf_range(-0.04, 0.05))
 	view.reveal(not reduced_motion, RewardStyle.BULK_FLIP_SPEED if _bulk and view.data.tier() < 2 else 1.0)
 
 ## 放大到中央检视（只有点已翻开的正面才会走到这）
@@ -1569,10 +1724,22 @@ func _on_flip_completed(data) -> void:
 	var rarity: int = view.data.tier()
 	if not _bulk or rarity >= 2:
 		_sfx(["reveal_normal", "reveal_rare", "reveal_sr", "reveal_ssr"][rarity])
+		_pack_sfx("reveal_%d" % clampi(view.data.star, 1, 5))
+	elif view.data.star >= 2:
+		_pack_sfx("reveal_%d" % clampi(view.data.star, 1, 5), 1.05)
 	if reduced_motion:
 		_on_reveal_finished()
 		return
-	_reveal.play(center, rarity, view.data.star_color(), view if rarity >= 2 else null, null)
+	var upgrades: Dictionary = _payload.meta.get("upgrades", {}) if _payload != null else {}
+	if upgrades.has(_selected):
+		var up: Dictionary = upgrades[_selected]
+		var from_idx := clampi(int(up.get("from", 1)) - 1, 0, CardData.STAR_COLORS.size() - 1)
+		var up_text := "★ 保底破格升金！" if str(up.get("reason", "")) == "pity" else "✨ 保底升星！"
+		_reveal.play_upgrade_crack(center, CardData.STAR_COLORS[from_idx], view.data.star_color(), up_text, _world)
+		_pack_sfx("crack_upgrade")
+	if view.is_new_copy and (not _bulk or rarity >= 2):
+		_tw().tween_callback(_pack_sfx.bind("new_stamp", 1.0)).set_delay(0.08)
+	_reveal.play(center, rarity, view.data.star_color(), view if rarity >= 2 else null, _world if rarity >= 2 else null)
 	var delay: float = [RewardStyle.CARD_DELAY, RewardStyle.CARD_DELAY, RewardStyle.EPIC_VALUE_DELAY, RewardStyle.LEGENDARY_VALUE_DELAY][rarity]
 	_tw().tween_callback(_on_reveal_finished).set_delay(delay)
 
@@ -1581,7 +1748,15 @@ func _on_card_charge(data: Resource) -> void:
 		return
 	var card = _cards[_selected]
 	if card.data == data and data.tier() >= 3:
+		_pack_sfx("charge_ssr")
 		_reveal.flash_charge(card.position + CARD_SIZE * 0.5, data.star_color())
+
+func _on_stand_hovered(hovered: bool) -> void:
+	if hovered:
+		_pack_sfx("hover", 0.96)
+
+func _on_card_hovered(_view) -> void:
+	_pack_sfx("hover", 1.08)
 
 func _on_tear_started() -> void:
 	if state == State.WAIT_TEAR:
@@ -1589,6 +1764,10 @@ func _on_tear_started() -> void:
 		_kill_float()
 		_set_prompt("继续向右拖动，撕开卡包")
 		_sfx("tear_start")
+		_pack_sfx("tear_start")
+
+func _on_tear_step(p: float) -> void:
+	_pack_sfx("foil_step", 0.88 + p * 0.45)
 
 func _on_tear_cancelled() -> void:
 	if state == State.TEARING:
@@ -1602,6 +1781,7 @@ func _on_pack_torn() -> void:
 	state = State.PACK_OPENED
 	_kill_float()
 	_sfx("tear_done")
+	_pack_sfx("tear_snap")
 	_set_prompt("")
 	if not reduced_motion:
 		_tear_flare()
@@ -1615,7 +1795,8 @@ func _tear_flare() -> void:
 	var rev = RarityRevealScript.new()
 	rev.z_index = 55
 	_world.add_child(rev)
-	rev.play(_pack.position + PACK_SIZE * 0.5, 2, _best_color(), null, _world, true)
+	# Foil tier burst only — never spoil card rarity on pack tear.
+	rev.play(_pack.position + PACK_SIZE * 0.5, 2, _style_glow(_pack_style()), null, _world, true)
 	rev.finished.connect(rev.queue_free)
 
 func _fly_cards() -> void:
@@ -1633,10 +1814,13 @@ func _fly_cards() -> void:
 		card.rotation = 0.0
 		card.modulate = Color(1, 1, 1, 0)
 		card.set_live(false)
-		_card_puff(from + Vector2(randf_range(-34.0, 34.0), randf_range(-26.0, 26.0)), card.data.star_color() if card.data != null else Color.WHITE)
+		# Neutral warm parchment dust — no per-card star color spoiler before flip!
+		_card_puff(from + Vector2(randf_range(-34.0, 34.0), randf_range(-26.0, 26.0)), Color("ffe4a8"))
 		var target := _fan_target(i, _cards.size())
 		var tw := _tw()
 		tw.tween_interval(0.07 * float(i))
+		if not reduced_motion:
+			tw.tween_callback(_pack_sfx.bind("deal", 0.94 + float(i) * 0.055))
 		tw.tween_property(card, "position", target.pos, 0.42).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		tw.parallel().tween_property(card, "scale", Vector2(FAN_SCALE, FAN_SCALE), 0.42).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tw.parallel().tween_property(card, "rotation", target.rot, 0.42)

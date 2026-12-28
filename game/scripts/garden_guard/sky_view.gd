@@ -113,7 +113,8 @@ func build_controls() -> void:
 		"select":
 			for index in range(PAGE_SIZE):
 				var number := page * PAGE_SIZE + index + 1
-				var title: String = Battle.Routes.stage_title(number, posmod(number - 1, 5))
+				var route_cfg: Dictionary = Battle.Routes.stage(number, world_seed())
+				var title: String = Battle.Routes.stage_title(number, int(route_cfg.get("theme", posmod(number - 1, 5))))
 				if Battle.Routes.has_boss_stage(number):
 					title += " · 首领"
 				var r := Rect2(48, 210 + index * 47, 304, 38)
@@ -360,9 +361,13 @@ func begin_intermission(active: Dictionary, run: Battle) -> void:
 	var carry_text := "下关保留：%s" % Progress.gear_label(carried)
 	if run.boss_cleared and run.lives < Tuning.LIVES_MAX:
 		carry_text += "（首领+1命）"
+	var rank := "S" if run.lives >= 3 and (run.graze_count >= 4 or run.combo_peak >= 12) else ("A" if run.lives >= 2 else "B")
 	intermission_info = {
 		"stage": stage,
 		"route": route,
+		"rank": rank,
+		"score_raw": int(active.score),
+		"coins_raw": coins,
 		"score_text": app.model.Economy.format(int(active.score)),
 		"coins_text": app.model.Economy.format(coins),
 		"stats_line": stats,
@@ -710,7 +715,7 @@ func _process(dt: float) -> void:
 		boss_display = move_toward(boss_display, run.boss_hp / maxf(1.0, run.boss_max), dt * 3.6)
 	var shaking: bool = (run != null and (active.phase == "flight" or run.phase in ["death", "crash"])
 		and not art.reduced and not active.paused and not run.blocked())
-	rotation = sin(preview_clock * 69) * run.shake * .0012 if shaking else 0.0
+	rotation = sin(preview_clock * 69) * run.shake * .0008 if shaking else 0.0
 	queue_redraw()
 
 func _draw() -> void:
@@ -728,13 +733,23 @@ func _draw() -> void:
 	var transitioning: bool = active.phase == "clear" and run != null
 	var live: bool = run != null and (active.phase == "flight" or run.phase in ["death", "crash", "exit_fly"] or transitioning)
 	var scroll_clock: float = preview_clock if (run == null or (transitioning and run.phase == "won")) else run.clock
+	var shake_vec := Vector2.ZERO
+	if live and not art.reduced and not active.paused and not run.blocked() and run.shake > .05:
+		var amp := minf(6.5, run.shake * 1.45)
+		shake_vec = Vector2(sin(preview_clock * 91.0) * amp, cos(preview_clock * 73.0) * amp * .85)
+	if shake_vec != Vector2.ZERO:
+		draw_set_transform(shake_vec)
 	art.scene(int(config.theme), scroll_clock)
 	if live:
 		art.combat(run)
+		if shake_vec != Vector2.ZERO:
+			draw_set_transform(Vector2.ZERO)
 		draw_flight(run, active.paused)
 		if transitioning and run.phase == "won" and not intermission_info.is_empty():
-			cockpit.intermission_overlay(intermission_info, intermission_left, Tuning.INTERMISSION_TIME, is_large())
+			cockpit.intermission_overlay(intermission_info, intermission_left, Tuning.INTERMISSION_TIME, is_large(), art.reduced)
 	else:
+		if shake_vec != Vector2.ZERO:
+			draw_set_transform(Vector2.ZERO)
 		draw_menu(active, config)
 	if live:
 		cockpit.flight_header(number, app.model.Economy.format(run.score), flight_context(run, gated(active)), is_large())
@@ -872,29 +887,29 @@ func pulse_hud_state(run: Battle) -> Dictionary:
 
 func draw_hud(run: Battle) -> void:
 	var large := is_large()
-	cockpit.console()
-	cockpit.lives_gauge(run.lives, Tuning.LIVES_MAX, run.hurt_flash > .18, large)
+	# Boss / 精英编队血条上移至战场顶部全宽，底栏常驻显示玩家主武器/过载/护盾！
 	if run.phase in ["boss", "death"]:
 		var opening := 0.0
 		if run.boss_lock > 0:
 			opening = 1.0 - run.boss_lock / Tuning.BOSS_PHASE_LOCK
-		cockpit.boss(Battle.Routes.BOSSES[run.config.boss], run.boss_phase, 3 if run.config.major else 2,
+		cockpit.arena_boss_bar(Battle.Routes.BOSSES[run.config.boss], run.boss_phase, 3 if run.config.major else 2,
 			clampf(boss_display, 0, 1), Tuning.boss_thresholds(bool(run.config.major)), opening, large)
 	elif run.phase == "finale":
 		var st := run.finale_status()
-		cockpit.finale_bar(int(st.remaining), float(st.ratio), large)
-	else:
-		var parts: Array[String] = []
-		if run.overdrive > 0.0:
-			parts.append("过载中 %.1fs" % run.overdrive)
-		if run.wing_count > 0:
-			parts.append("僚机×%d" % run.wing_count)
-		if run.shield > 0:
-			parts.append("护盾×%d" % run.shield)
-		if parts.is_empty():
-			parts.append("勋章 %d · 擦弹 %d" % [run.medals_collected, run.graze_count])
-		var w_label := Progress.weapon_label(run.weapon)
-		var accent := Art.weapon_color(run.weapon).lerp(Cockpit.WARM_WHITE, .35)
-		cockpit.flight_loadout(w_label, run.power, " · ".join(parts), accent, large)
+		cockpit.arena_finale_bar(int(st.remaining), float(st.ratio), large)
+	cockpit.console()
+	cockpit.lives_gauge(run.lives, Tuning.LIVES_MAX, run.hurt_flash > .18, large)
+	var parts: Array[String] = []
+	if run.overdrive > 0.0:
+		parts.append("过载中 %.1fs" % run.overdrive)
+	if run.wing_count > 0:
+		parts.append("僚机×%d" % run.wing_count)
+	if run.shield > 0:
+		parts.append("护盾×%d" % run.shield)
+	if parts.is_empty():
+		parts.append("勋章 %d · 擦弹 %d" % [run.medals_collected, run.graze_count])
+	var w_label := Progress.weapon_label(run.weapon)
+	var accent := Art.weapon_color(run.weapon).lerp(Cockpit.WARM_WHITE, .35)
+	cockpit.flight_loadout(w_label, run.power, " · ".join(parts), accent, large)
 	var hud := pulse_hud_state(run)
-	cockpit.pulse(hud.bar_units, hud.pips)
+	cockpit.pulse(hud.bar_units, hud.pips, preview_clock, art.reduced)

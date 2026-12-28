@@ -8,7 +8,7 @@ extends RefCounted
 const C = preload("res://scripts/garden_guard/s5_seed_catalog.gd")
 
 const EVENTS := ["catch", "gold", "hurt", "miss", "combo", "harvest", "harvest_warn",
-	"harvest_end", "energy", "stage", "finale", "finish"]
+	"harvest_end", "energy", "stage", "finale", "finish", "perfect", "near_miss"]
 
 const STEP := 1.0 / 120.0
 const MAX_SEEDS := 40
@@ -70,7 +70,7 @@ static func tick(a: Dictionary, dt: float) -> void:
 		return
 	if a.stage_wait > 0.0:
 		a.stage_wait = maxf(0.0, a.stage_wait - maxf(0.0, dt))
-	var remaining := minf(maxf(0.0, dt), a.duration - a.elapsed)
+	var remaining := maxf(0.0, minf(maxf(0.0, dt), a.duration - a.elapsed))
 	# 长帧（切窗口、拖拽、读档）一次最多推进整段剩余时间，不做 2 秒截断。
 	var guard: int = mini(14000, int(ceil(remaining / STEP)) + 4)
 	while remaining > 0.0 and not a.ended and guard > 0:
@@ -197,30 +197,32 @@ static func _finale_step(a: Dictionary) -> void:
 
 static func _spawn_step(a: Dictionary, h: float) -> void:
 	var queue: Array = a.queue
-	while not queue.is_empty():
-		var head: Dictionary = queue[0]
-		head.t = float(head.t) - h
-		if float(head.t) <= 0.0:
-			queue.pop_front()
-			_push_seed(a, head)
-		else:
-			break
+	if not queue.is_empty():
+		var keep: Array = []
+		for entry in queue:
+			entry.t = maxf(0.0, float(entry.t) - h)
+			if float(entry.t) <= 0.00001:
+				if a.seeds.size() < MAX_SEEDS:
+					_push_seed(a, entry)
+			else:
+				keep.append(entry)
+		a.queue = keep
 	if harvest_phase(a) == 3:
 		return
 	a.spawn_in = float(a.spawn_in) - h
 	if float(a.spawn_in) > 0.0:
 		return
 	var hunting := harvest_active(a)
-	var cap := 20 if hunting else 11
-	if a.seeds.size() + queue.size() >= cap:
+	var cap := 22 if hunting else 12
+	if a.seeds.size() + a.queue.size() >= cap:
 		a.spawn_in = 0.14
 		return
-	if not queue.is_empty():
+	if not a.queue.is_empty():
 		a.spawn_in = 0.10
 		return
 	var span := _build_plan(a)
-	# 间隔 = 这一组落完 + 一段留白，密度才是"每秒几颗"而不是"每组多久"。
-	a.spawn_in = maxf(0.16, span + C.spawn_gap(int(a.stage), hunting))
+	# 间隔 = 这一组落完 + 一段留白，终局丰收启用 FINALE_SPAWN_SCALE 进一步加密骤雨。
+	a.spawn_in = maxf(0.16, span + C.spawn_gap(int(a.stage), hunting, harvest_final(a)))
 
 ## 把一组阵型写进待生成队列，返回这一组大概占用的秒数。
 static func _build_plan(a: Dictionary) -> float:
@@ -303,7 +305,7 @@ static func _build_plan(a: Dictionary) -> float:
 			_queue(a, pending, 0.0, kind, x, 0.0, 0.0, 0.0, fall)
 	return maxf(0.32, span)
 
-## 丰收种子雨：大量彩虹种子成片落下，允许吸附与任意颜色。
+## 丰收种子雨：大量彩虹种子成片落下，按比例混入高价值「金橡果王」，允许吸附与任意颜色。
 static func _build_rain(a: Dictionary) -> float:
 	var final := harvest_final(a)
 	var count := 4 + int(_roll(a) * 3.0)
@@ -312,30 +314,44 @@ static func _build_rain(a: Dictionary) -> float:
 	var span := 0.0
 	var pattern := _rng(a, 3)
 	var fall := C.fall_speed(int(a.stage), a.easy, true)
+	# 连续种子雨的起点与倾角必须在循环外定好，避免每颗重随变成乱撒。
+	var stream_x := 112.0 + _roll_f(a) * 256.0
+	var stream_dir := 1.0 if stream_x < 240.0 else -1.0
+	# 按比例混入「金橡果王」（+12 分），打破丰收期全是 2 分彩虹种的平淡感，同时保持稀缺惊喜感。
+	var king_slot := -1
+	if _roll(a) < (0.68 if final else 0.48):
+		king_slot = 1 + _rng(a, maxi(1, count - 1))
 	for i in range(count):
 		var delay := float(i) * 0.15
 		var x := 60.0 + _roll_f(a) * 360.0
 		if pattern == 0:
 			# 扇形：一次性铺开，像一网兜头浇下来
 			x = 76.0 + float(i) * (328.0 / float(maxi(1, count - 1)))
-			delay = float(i % 2) * 0.06
+			delay = float(i % 2) * 0.08
 		elif pattern == 1:
-			# 连续种子雨：同一条线上排队
-			x = 110.0 + _roll_f(a) * 260.0 + float(i) * 6.0
-			delay = float(i) * 0.17
-		_queue(a, [], delay, C.Kind.RAINBOW, clampf(x, 46.0, 434.0), 0.0, 26.0, float(i) * 1.3, fall)
+			# 连续种子雨：同一条微斜的弧线上依次排队
+			x = stream_x + float(i) * 14.0 * stream_dir
+			delay = float(i) * 0.16
+		var is_king := (i == king_slot)
+		var kind := C.Kind.GOLD if is_king else C.Kind.RAINBOW
+		_queue(a, [], delay, kind, clampf(x, 46.0, 434.0), 0.0, 14.0 if is_king else 26.0,
+			float(i) * 1.3, fall, false, is_king)
 		span = maxf(span, delay)
 	return maxf(0.3, span)
 
 static func _queue(a: Dictionary, pending: Array, delay: float, kind: int, x: float,
-		vx: float, sway: float, phase: float, fall: float, opt: bool = false) -> void:
-	# 风力作用在 vx 上，风向会缓慢改变，形成阶段三的横向压力。
+		vx: float, sway: float, phase: float, fall: float, opt: bool = false, king: bool = false) -> void:
+	if a.queue.size() >= MAX_QUEUE:
+		return
+	# 风力作用在 vx 上，风向会缓慢改变，形成阶段三/四的横向压力。
 	var wind := C.wind_strength(int(a.stage))
 	var drift := vx
 	if wind > 0.0 and kind != C.Kind.THORN and _roll(a) < 0.45:
 		drift = clampf(float(a.wind_dir) * wind * (0.6 + _roll_f(a) * 0.7), -88.0, 88.0)
 	var entry := {"t": maxf(0.0, delay), "kind": kind, "x": x, "vx": drift,
 		"wave": sway, "phase": clampf(phase, 0.0, TAU), "opt": opt}
+	if king:
+		entry["king"] = true
 	a.queue.append(entry)
 	pending.append([x, kind, delay + (C.CATCH_TOP - C.SPAWN_Y) / maxf(60.0, fall * C.kind_speed(kind))])
 
@@ -347,6 +363,8 @@ static func _push_seed(a: Dictionary, entry: Dictionary) -> void:
 		"wave": float(entry.wave), "phase": float(entry.phase),
 		"kind": kind, "spin": (_roll_f(a) - 0.5) * 1.8, "t": 0.0,
 		"opt": bool(entry.get("opt", false))}
+	if bool(entry.get("king", false)):
+		seed["king"] = true
 	a.seeds.append(seed)
 
 ## 阵型配色：current 跟随篮子当前颜色（连珠顺滑），favored 才掷骰。
@@ -407,65 +425,112 @@ static func _clash(need_a: int, kind_b: int, distance: float) -> bool:
 
 static func _move_seeds(a: Dictionary, h: float) -> void:
 	var hunting := harvest_active(a)
+	var final := harvest_final(a)
 	var half := C.CATCH_HALF * (C.HARVEST_CATCH_SCALE if hunting else 1.0)
-	if hunting and harvest_final(a):
+	if hunting and final:
 		half = C.CATCH_HALF * C.FINALE_CATCH_SCALE
 	if a.easy:
 		half += C.EASY_HALF
 	var magnet := C.HARVEST_MAGNET if hunting else 0.0
+	var pull_cap := C.HARVEST_PULL * (1.22 if final else 1.0)
 	for i in range(a.seeds.size() - 1, -1, -1):
 		var seed: Dictionary = a.seeds[i]
 		seed.t = float(seed.t) + h
+		var kind := int(seed.kind)
+		var required := C.required_color(kind)
+		# 70ms 后置宽限缓冲：错色种子刚碰篮口时若在 0.07s 内补按切色，立刻挽救并触发妙手！
+		if float(seed.get("grace", 0.0)) > 0.0:
+			if hunting or required < 0 or required == int(a.color):
+				a.seeds.remove_at(i)
+				_collect(a, seed, Vector2(seed.x, C.BASKET_Y - 6.0), true)
+				continue
+			var next_grace := maxf(0.0, float(seed.grace) - h)
+			seed.grace = next_grace
+			seed.y = minf(C.CATCH_BOTTOM - 1.0, float(seed.y) + float(seed.fall) * 0.25 * h)
+			if next_grace <= 0.00001:
+				a.seeds.remove_at(i)
+				_collect(a, seed, Vector2(seed.x, C.BASKET_Y - 6.0), false)
+			continue
 		var speed: float = float(seed.fall)
 		seed.y = float(seed.y) + speed * h
 		var drift: float = float(seed.vx)
 		if float(seed.wave) > 0.0:
 			drift += float(seed.wave) * sin(float(seed.t) * 2.6 + float(seed.phase))
-		var kind := int(seed.kind)
 		if magnet > 0.0 and kind != C.Kind.THORN and float(seed.y) > 168.0:
 			var gap := float(a.pet_x) - float(seed.x)
 			if absf(gap) < magnet:
-				# 弹簧式横向加速：轨迹是一条连续弧线，不是瞬移。
-				var want := clampf(gap * 6.0, -430.0, 430.0)
-				seed.vx = move_toward(float(seed.vx), want, 1500.0 * h)
+				# 弹簧式横向加速，接入 C.HARVEST_PULL 控制拉动上限与响应加速度。
+				var want := clampf(gap * 5.2, -pull_cap, pull_cap)
+				seed.vx = move_toward(float(seed.vx), want, pull_cap * 4.5 * h)
 				drift = float(seed.vx)
 			else:
 				# 离开吸附范围后缓慢回到风力给出的基准横向速度。
 				seed.vx = move_toward(float(seed.vx), float(seed.get("dvx", 0.0)), 140.0 * h)
 				drift = float(seed.vx)
-		seed.x = clampf(float(seed.x) + drift * h, 24.0, 456.0)
-		if float(seed.y) >= C.CATCH_TOP and float(seed.y) <= C.CATCH_BOTTOM \
-				and absf(float(seed.x) - float(a.pet_x)) <= half:
-			a.seeds.remove_at(i)
-			_collect(a, seed, Vector2(seed.x, C.BASKET_Y - 6.0))
+		var next_x := float(seed.x) + drift * h
+		# 夹持到 [38, 442]，确保阶段 3/4 刮风时绝不会把种子吹进左右物理不可达死角。
+		if next_x < C.SEED_MIN_X:
+			next_x = C.SEED_MIN_X
+			if float(seed.vx) < 0.0:
+				seed.vx = -float(seed.vx) * 0.25
+		elif next_x > C.SEED_MAX_X:
+			next_x = C.SEED_MAX_X
+			if float(seed.vx) > 0.0:
+				seed.vx = -float(seed.vx) * 0.25
+		seed.x = next_x
+		var dist := absf(float(seed.x) - float(a.pet_x))
+		if float(seed.y) >= C.CATCH_TOP and float(seed.y) <= C.CATCH_BOTTOM and dist <= half:
+			if required >= 0 and required != int(a.color) and not hunting:
+				seed["grace"] = C.LATE_SWAP_GRACE
+			else:
+				a.seeds.remove_at(i)
+				_collect(a, seed, Vector2(seed.x, C.BASKET_Y - 6.0), false)
 		elif float(seed.y) > C.MISS_Y:
 			a.seeds.remove_at(i)
 			if kind != C.Kind.THORN:
 				# 可选种子（分流阵型里没走的那一路）漏掉只做视觉，不判惩罚、不断连击。
 				var optional := bool(seed.get("opt", false))
 				if not optional:
-					_break_combo(a)
+					_break_combo(a, false)
 				_emit(a, "miss", Vector2(seed.x, C.MISS_Y), kind, 0, {"opt": optional})
+		elif kind == C.Kind.THORN and not bool(seed.get("grazed", false)) \
+				and float(seed.y) >= C.CATCH_TOP + 6.0 and float(seed.y) <= C.MISS_Y \
+				and dist > half and dist >= C.NEAR_MISS_MIN and dist <= C.NEAR_MISS_MAX:
+			# 灵巧擦刺 Near-Miss：贴近荆棘边缘灵巧躲过，奖励 +1 分与微风弧光。
+			seed["grazed"] = true
+			a.score = mini(10000, int(a.score) + C.NEAR_MISS_BONUS)
+			_emit(a, "near_miss", Vector2((float(seed.x) + float(a.pet_x)) * 0.5, C.BASKET_Y - 12.0),
+				C.Kind.THORN, C.NEAR_MISS_BONUS)
 
-static func _collect(a: Dictionary, seed: Dictionary, p: Vector2) -> void:
+static func _collect(a: Dictionary, seed: Dictionary, p: Vector2, late_saved: bool = false) -> void:
 	var kind := int(seed.kind)
+	var is_king := bool(seed.get("king", false))
 	var extra := {"vx": float(seed.vx), "vy": float(seed.fall), "spin": float(seed.spin)}
+	if is_king:
+		extra["king"] = true
 	if kind == C.Kind.THORN:
 		a.score = maxi(-999, int(a.score) + C.THORN_PENALTY)
-		_break_combo(a)
+		_break_combo(a, true)
 		_emit(a, "hurt", p, C.Kind.THORN, C.THORN_PENALTY, extra)
 		return
 	var required := C.required_color(kind)
 	var hunting := harvest_active(a)
 	if required >= 0 and required != int(a.color) and not hunting:
 		a.score = maxi(-999, int(a.score) + C.WRONG_COLOR_PENALTY)
-		_break_combo(a)
+		_break_combo(a, false)
 		_emit(a, "hurt", p, kind, C.WRONG_COLOR_PENALTY, extra)
 		return
 	var streak := int(a.combo)
 	var multiplier: int = C.HARVEST_MULTIPLIER if hunting else 1
 	var bonus: int = C.combo_bonus(streak)
-	var points: int = C.base_score(kind) * multiplier + bonus
+	var perfect := false
+	if required >= 0 and not hunting and (late_saved or float(a.get("switch_age", 9.0)) <= C.PERFECT_WINDOW):
+		perfect = true
+		a.switch_age = 9.0
+		extra["perfect"] = true
+	var base_points: int = (C.GOLD_KING_HARVEST_BASE * multiplier if hunting else C.GOLD_KING_SCORE) \
+		if is_king else C.base_score(kind) * multiplier
+	var points: int = base_points + bonus + (C.PERFECT_BONUS if perfect else 0)
 	a.score = mini(10000, int(a.score) + points)
 	a.catches = int(a.catches) + 1
 	if kind == C.Kind.GOLD:
@@ -473,22 +538,25 @@ static func _collect(a: Dictionary, seed: Dictionary, p: Vector2) -> void:
 		_emit(a, "gold", p, kind, points, extra)
 	else:
 		_emit(a, "catch", p, kind, points, extra)
+	if perfect:
+		_emit(a, "perfect", p, kind, C.PERFECT_BONUS, {"late": late_saved})
 	a.combo = streak + 1
 	a.best_combo = maxi(int(a.best_combo), int(a.combo))
 	if C.COMBO_STEPS.has(int(a.combo)):
 		_emit(a, "combo", p, kind, int(a.combo))
 	if hunting:
 		a.harvest.count = int(a.harvest.count) + 1
-		a.harvest.extra = int(a.harvest.extra) + (points - C.base_score(kind))
+		var base_ref: int = C.GOLD_KING_HARVEST_BASE if is_king else C.base_score(kind)
+		a.harvest.extra = int(a.harvest.extra) + maxi(0, points - base_ref)
 	else:
-		_gain_energy(a, kind)
+		_gain_energy(a, kind, C.PERFECT_ENERGY if perfect else 0.0)
 
-static func _gain_energy(a: Dictionary, kind: int) -> void:
+static func _gain_energy(a: Dictionary, kind: int, bonus_energy: float = 0.0) -> void:
 	if harvest_phase(a) != 0:
 		return
-	var gain: float = C.ENERGY_GAIN
+	var gain: float = C.ENERGY_GAIN + bonus_energy
 	if kind == C.Kind.GOLD:
-		gain = C.ENERGY_GOLD
+		gain = C.ENERGY_GOLD + bonus_energy
 	if int(a.combo) >= 10:
 		gain += C.ENERGY_COMBO_BONUS
 	var need := C.energy_need(int(a.harvests))
@@ -506,10 +574,17 @@ static func _begin_harvest(a: Dictionary) -> void:
 	a.feedback_for = 1.2
 	_emit(a, "harvest", Vector2(a.pet_x, C.BASKET_Y), 0, int(a.combo))
 
-static func _break_combo(a: Dictionary) -> void:
-	if int(a.combo) > 0:
-		_emit(a, "combo", Vector2(a.pet_x, C.BASKET_Y), 0, 0)
+static func _break_combo(a: Dictionary, hard: bool = false) -> void:
+	var prev := int(a.combo)
+	if prev <= 0:
+		return
+	if not hard and prev >= C.COMBO_HALVE_MIN:
+		var halved := int(floor(float(prev) * 0.5))
+		a.combo = halved
+		_emit(a, "combo", Vector2(a.pet_x, C.BASKET_Y), 0, halved, {"halved": true, "prev": prev})
+		return
 	a.combo = 0
+	_emit(a, "combo", Vector2(a.pet_x, C.BASKET_Y), 0, 0, {"halved": false, "prev": prev})
 
 # ---------------------------------------------------------------- state checks
 
@@ -537,7 +612,7 @@ static func valid(a: Dictionary) -> bool:
 		return false
 	if not a.get("harvest") is Dictionary:
 		return false
-	if not _finite(a.get("spawn_in"), -0.5, 3.0):
+	if not _finite(a.get("spawn_in"), -0.5, 3.6):
 		return false
 	var state: Dictionary = a.harvest
 	var phase: int = int(state.get("phase", -1))
@@ -566,6 +641,12 @@ static func valid(a: Dictionary) -> bool:
 			return false
 		if not seed.get("opt", false) is bool:
 			return false
+		if seed.has("king") and not seed.king is bool:
+			return false
+		if seed.has("grazed") and not seed.grazed is bool:
+			return false
+		if seed.has("grace") and not _finite(seed.grace, 0.0, 0.15):
+			return false
 		if not int(seed.get("kind")) in [0, 1, 2, 3, 4]:
 			return false
 	for entry in a.queue:
@@ -578,6 +659,8 @@ static func valid(a: Dictionary) -> bool:
 		if not _finite(entry.get("phase"), -1.0, TAU + 1.0):
 			return false
 		if not entry.get("opt", false) is bool:
+			return false
+		if entry.has("king") and not entry.king is bool:
 			return false
 		if not int(entry.get("kind")) in [0, 1, 2, 3, 4]:
 			return false

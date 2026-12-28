@@ -47,6 +47,7 @@ var skin := "main"
 var profile: Dictionary = {}
 var guardian_order: Array = []
 var portrait: Callable
+var art_ref: RefCounted
 var navigation: HBoxContainer
 
 var _pages: Array
@@ -377,11 +378,16 @@ func _inspect_card(cell: Dictionary, tile: Control, texture: Texture2D) -> void:
 			dismiss_inspection())
 	var card := CardView.new()
 	card.motion_enabled = not reduced_motion
-	card.configure(Collection.make_card_with_portrait(cell.entry, int(cell.star), texture))
+	var card_res: Resource = Collection.make_card(cell.entry, int(cell.star), art_ref) if art_ref != null else Collection.make_card_with_portrait(cell.entry, int(cell.star), texture)
+	card.configure(card_res)
 	overlay.add_child(card)
 	card.reveal(false)
+	if int(cell.star) >= 5:
+		card.set_gold_frame(true)
 	card.set_live(not reduced_motion)
-	card.mouse_filter = MOUSE_FILTER_IGNORE
+	# Allow dragging the inspected card to admire its holographic foil tilt; quick tap dismisses.
+	card.mouse_filter = MOUSE_FILTER_STOP
+	card.clicked.connect(func(_v) -> void: dismiss_inspection())
 	var tile_bounds := tile.get_global_rect()
 	card.position = tile_bounds.get_center() - CardView.CARD_SIZE * .5
 	card.scale = Vector2.ONE * minf(tile_bounds.size.x / CardView.CARD_SIZE.x, tile_bounds.size.y / CardView.CARD_SIZE.y)

@@ -44,7 +44,8 @@ static func plan(board: Dictionary, parity: int, cell: Vector2i, contact: Vector
 		direct[cell] = true
 	else:
 		var group := Grid.connected(trial, [cell], parity, placed)
-		if group.size() >= 3:
+		# Rainbow never fizzles when touching an adjacent bubble (pops even a pair of 2).
+		if group.size() >= (2 if color == RAINBOW else 3):
 			direct = group
 	return {"placed": placed, "direct": direct, "loose": loose_of(trial, direct, parity)}
 

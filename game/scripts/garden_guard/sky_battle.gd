@@ -100,6 +100,7 @@ var cannon := .12
 var wing_cd := .30
 var secondary := [1.0, 1.8, 2.5, .4]
 var shake := 0.0
+var last_spark := -1.0
 var hurt_flash := 0.0
 var phase := "waves"
 var phase_time := 0.0
@@ -1676,6 +1677,7 @@ func step_shots(dt: float) -> void:
 				var src_name: String = bullet.source
 				var target_serial: int = int(enemy.serial)
 				spark(impact_p, is_missile)
+				sounds.append("hit_heavy" if is_missile else "hit")
 				friendly.remove(index)
 				hit_enemy(target, dmg_val, src_name)
 				if phase in ["death", "exit_fly"]:
@@ -1809,8 +1811,9 @@ func apply_pulse() -> void:
 			hit_boss(Tuning.PULSE_BOSS_DAMAGE, "pulse")
 
 func spark(p: Vector2, heavy: bool = false) -> void:
-	if fposmod(clock, .045) < STEP:
-		effect("spark", p, .15, 16 if heavy else 12, Color("ffe3a6") if not heavy else Color("ffd07a"))
+	if clock - last_spark >= .032 or clock < last_spark:
+		last_spark = clock
+		effect("spark", p, .15, 16 if heavy else 12, Color("b8f8ff") if not heavy else Color("8ce8ff"))
 
 func explode(p: Vector2, size: int) -> void:
 	var tint: Color = [Color("ffc467"), Color("ffd177"), Color("ffbd78"), Color("fff1b9")][clampi(size, 0, 3)]
@@ -1818,6 +1821,7 @@ func explode(p: Vector2, size: int) -> void:
 	if size > 0:
 		shake = maxf(shake, 1.4 + float(size) * .7)
 		effect("shock", p, .36 + float(size) * .14, 42 + float(size) * 22, tint)
+		effect("debris", p, .38 + float(size) * .08, 28.0 + float(size) * 14.0, tint)
 		if size >= 2:
 			effect("fuse", p + Vector2(16, -10), .14, 0, tint)
 			effect("fuse", p + Vector2(-12, 16), .24, 0, tint)

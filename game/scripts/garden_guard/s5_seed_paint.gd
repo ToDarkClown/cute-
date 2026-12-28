@@ -72,34 +72,89 @@ static var _ui := {}
 
 # ---------------------------------------------------------------- 篮子
 
-static func _place(v: CanvasItem, at: Vector2, scale: float, lean: float) -> void:
-	v.draw_set_transform(at, lean, Vector2(scale, scale))
+static func _place(v: CanvasItem, at: Vector2, scale: float, lean: float, squash: float = 1.0) -> void:
+	var sx := scale * (2.0 - squash)
+	var sy := scale * squash
+	v.draw_set_transform(at, lean, Vector2(sx, sy))
 
-static func basket_back(v: CanvasItem, at: Vector2, scale: float, lean: float) -> void:
-	_place(v, at, scale, lean)
+static func basket_back(v: CanvasItem, at: Vector2, scale: float, lean: float, squash: float = 1.0) -> void:
+	_place(v, at, scale, lean, squash)
 	v.draw_texture_rect(TEX_BACK, Rect2(-RIM_CX * K, -RIM_CY * K, TEX_W * K, TEX_H * K), false)
 	v.draw_set_transform(Vector2.ZERO)
 
-static func basket_front(v: CanvasItem, at: Vector2, scale: float, lean: float) -> void:
-	_place(v, at, scale, lean)
+static func basket_front(v: CanvasItem, at: Vector2, scale: float, lean: float, squash: float = 1.0) -> void:
+	_place(v, at, scale, lean, squash)
 	v.draw_texture_rect(TEX_FRONT, Rect2(-RIM_CX * K, -RIM_CY * K, TEX_W * K, TEX_H * K), false)
 	v.draw_set_transform(Vector2.ZERO)
 
 ## 篮口内衬布。state.color：0 红 / 1 绿 / 2 金（丰收）。
-static func cloth_well(v: CanvasItem, at: Vector2, scale: float, lean: float, color: int) -> void:
-	_place(v, at, scale, lean)
+static func cloth_well(v: CanvasItem, at: Vector2, scale: float, lean: float, color: int, squash: float = 1.0) -> void:
+	_place(v, at, scale, lean, squash)
 	v.draw_texture_rect(_well_tex(color),
 		Rect2(-WELL_W * K * 0.5, -WELL_H * K * 0.5, WELL_W * K, WELL_H * K), false)
 	v.draw_set_transform(Vector2.ZERO)
 
-## 前侧翻边：布沿篮口压出去一小段，画在前壁之上。投影先画，布边后画。
-static func cloth_drape(v: CanvasItem, at: Vector2, scale: float, lean: float, color: int) -> void:
-	_place(v, at, scale, lean)
+## 前侧翻边：布沿篮口压出去一小段，画在前壁之上；翻边中央绘高辨识双编码绣章。
+static func cloth_drape(v: CanvasItem, at: Vector2, scale: float, lean: float, color: int, squash: float = 1.0) -> void:
+	_place(v, at, scale, lean, squash)
 	# 翻边画布向下加高，篮口中心仍在 WELL_H/2 处，所以顶部与内衬布对齐。
 	var rect := Rect2(-DRAPE_W * K * 0.5, -WELL_H * K * 0.5, DRAPE_W * K, DRAPE_H * K)
 	v.draw_texture_rect(TEX_DRAPE_SHADOW, rect, false)
 	v.draw_texture_rect(_drape_tex(color), rect, false)
+	_draw_cloth_emblem(v, Vector2(0.0, 21.0), color, 1.0)
 	v.draw_set_transform(Vector2.ZERO)
+
+## 篮布双编码徽章（在局部坐标绘制）：红＝暖金菱星，绿＝嫩绿三叶，金＝麦穗星徽。
+static func _draw_cloth_emblem(v: CanvasItem, c: Vector2, color: int, s: float) -> void:
+	if color == 0:
+		# 红篮：暖金菱星（四芒星 + 暗红绣边 + 奶油芯）
+		var outer := PackedVector2Array()
+		var inner := PackedVector2Array()
+		for i in range(8):
+			var ang := -PI * 0.5 + float(i) * PI * 0.25
+			var r_out := (7.6 if i % 2 == 0 else 3.2) * s
+			var r_in := (5.8 if i % 2 == 0 else 2.2) * s
+			outer.append(c + Vector2.from_angle(ang) * r_out)
+			inner.append(c + Vector2.from_angle(ang) * r_in)
+		v.draw_colored_polygon(outer, Color(0.45, 0.12, 0.10, 0.72))
+		v.draw_colored_polygon(inner, Color("ffe28a"))
+		v.draw_circle(c, 1.6 * s, Color("fff9e4"), true, -1.0, true)
+	elif color == 1:
+		# 绿篮：嫩绿三叶草（三叶 + 短柄 + 墨绿绣边）
+		var stem_a := c + Vector2(0.0, 1.8 * s)
+		var stem_b := c + Vector2(0.0, 6.2 * s)
+		v.draw_line(stem_a, stem_b, Color(0.15, 0.34, 0.16, 0.85), 2.4 * s, true)
+		v.draw_line(stem_a, stem_b, Color("d8f3b5"), 1.1 * s, true)
+		var offsets := [Vector2(0.0, -3.2 * s), Vector2(-3.3 * s, 0.9 * s), Vector2(3.3 * s, 0.9 * s)]
+		for off in offsets:
+			v.draw_circle(c + off, 3.4 * s, Color(0.14, 0.35, 0.16, 0.78), true, -1.0, true)
+		for off in offsets:
+			v.draw_circle(c + off, 2.35 * s, Color("e6f8c8"), true, -1.0, true)
+		v.draw_circle(c + Vector2(0.0, -0.3 * s), 1.3 * s, Color("fffef0"), true, -1.0, true)
+	else:
+		# 金篮（丰收）：对称麦穗 + 中央五芒金星
+		for side in [-1.0, 1.0]:
+			var base := c + Vector2(side * 4.0 * s, 3.0 * s)
+			var tip := c + Vector2(side * 10.0 * s, -2.5 * s)
+			v.draw_line(base, tip, Color(0.55, 0.33, 0.06, 0.80), 1.6 * s, true)
+			for g in range(3):
+				var p := base.lerp(tip, 0.28 + 0.32 * float(g))
+				var ang := (-0.55 if side > 0.0 else PI + 0.55)
+				var grain := p + Vector2.from_angle(ang) * (2.6 * s)
+				v.draw_line(p, grain, Color("fff3c4"), 1.6 * s, true)
+		var star := PackedVector2Array()
+		var edge := PackedVector2Array()
+		for i in range(10):
+			var ang := -PI * 0.5 + float(i) * TAU / 10.0
+			var r_e := (6.2 if i % 2 == 0 else 2.8) * s
+			var r_i := (4.8 if i % 2 == 0 else 2.1) * s
+			edge.append(c + Vector2.from_angle(ang) * r_e)
+			star.append(c + Vector2.from_angle(ang) * r_i)
+		v.draw_colored_polygon(edge, Color(0.58, 0.34, 0.05, 0.82))
+		v.draw_colored_polygon(star, Color("fff6cf"))
+
+static func chip_emblem(v: CanvasItem, at: Vector2, color: int, scale: float = 0.72) -> void:
+	_draw_cloth_emblem(v, at, color, scale)
 
 static func _well_tex(color: int) -> Texture2D:
 	if color == 1:
@@ -126,15 +181,15 @@ static func basket_shadow(v: CanvasItem, at: Vector2, scale: float, lift: float)
 	v.draw_texture_rect(TEX_SHADOW, Rect2(center.x - k * 0.44 * spread, center.y - k * 0.08 * spread,
 		k * 0.88 * spread, k * 0.17 * spread), false, Color(0.13, 0.16, 0.06, alpha))
 
-## 口沿光：颜色状态和丰收时沿篮口打的一圈柔光（用软贴图叠，不用描边）。
-static func rim_light(v: CanvasItem, at: Vector2, scale: float, tint: Color, strength: float) -> void:
+## 口沿光：颜色状态和丰收时沿篮口打的一圈柔光，同步跟随篮子倾角 lean 与弹性形变 squash。
+static func rim_light(v: CanvasItem, at: Vector2, scale: float, tint: Color, strength: float,
+		lean: float = 0.0, squash: float = 1.0) -> void:
 	if strength <= 0.01:
 		return
-	var k := BASKET_W * scale
 	# 只沿着篮口画一圈光，不用整块柔光盖住布面（否则红/绿/金会被洗白）。
 	var rx := 40.0 * scale
 	var ry := 17.0 * scale
-	v.draw_set_transform(at, 0.0, Vector2(1.0, ry / rx))
+	v.draw_set_transform(at, lean, Vector2(2.0 - squash, (ry / rx) * squash))
 	for layer in [[rx, 6.0, 0.10], [rx - 2.0, 2.6, 0.20], [rx - 3.6, 0.9, 0.42]]:
 		v.draw_arc(Vector2.ZERO, float(layer[0]), 0.0, TAU, 48, Color(tint, strength * float(layer[2])), float(layer[1]), true)
 	v.draw_set_transform(Vector2.ZERO)
@@ -186,6 +241,38 @@ static func seed_glow(v: CanvasItem, at: Vector2, kind: int, scale: float, alpha
 	var r := SEED_SIZE * 1.5 * scale
 	v.draw_texture_rect(TEX_GLOW, Rect2(at.x - r, at.y - r, r * 2, r * 2), false,
 		Color(tint, alpha * (0.34 if kind == C.Kind.GOLD else 0.12 if kind == C.Kind.RAINBOW else 0.10)))
+
+## 金橡果王专属华冠与炽金星环：不新增贴图，全用 CanvasItem + 已有柔光纹理绘制。
+static func king_aura(v: CanvasItem, at: Vector2, angle: float, clock: float, alpha: float, reduced: bool) -> void:
+	if alpha <= 0.01:
+		return
+	var pulse := 1.0 if reduced else (0.88 + 0.12 * sin(clock * 6.0))
+	var r := SEED_SIZE * 1.95 * pulse
+	v.draw_texture_rect(TEX_GLOW, Rect2(at.x - r, at.y - r, r * 2.0, r * 2.0), false,
+		Color(1.0, 0.85, 0.30, 0.44 * alpha))
+	var spin := 0.0 if reduced else clock * 1.6
+	for i in range(6):
+		var a := spin + float(i) * TAU / 6.0
+		var p0 := at + Vector2.from_angle(a) * 16.0
+		var p1 := at + Vector2.from_angle(a) * (23.0 + (0.0 if reduced else 2.5 * sin(clock * 5.0 + float(i))))
+		v.draw_line(p0, p1, Color(1.0, 0.93, 0.56, 0.72 * alpha), 1.6, true)
+	v.draw_arc(at, 19.0 * pulse, 0.0, TAU, 28, Color(1.0, 0.86, 0.35, 0.55 * alpha), 1.5, true)
+
+static func king_crown(v: CanvasItem, at: Vector2, angle: float, alpha: float) -> void:
+	if alpha <= 0.01:
+		return
+	v.draw_set_transform(at, angle, Vector2(1.0, 1.0))
+	var crown := PackedVector2Array([
+		Vector2(-7.5, -14.5), Vector2(-9.0, -22.5), Vector2(-3.5, -18.0),
+		Vector2(0.0, -24.5), Vector2(3.5, -18.0), Vector2(9.0, -22.5), Vector2(7.5, -14.5)
+	])
+	v.draw_colored_polygon(crown, Color(1.0, 0.84, 0.28, alpha))
+	var rim := PackedVector2Array(crown)
+	rim.append(crown[0])
+	v.draw_polyline(rim, Color(0.58, 0.34, 0.06, 0.85 * alpha), 1.2, true)
+	for tip in [Vector2(-9.0, -22.5), Vector2(0.0, -24.5), Vector2(9.0, -22.5)]:
+		v.draw_circle(tip, 1.4, Color(1.0, 0.98, 0.84, alpha), true, -1.0, true)
+	v.draw_set_transform(Vector2.ZERO)
 
 # ---------------------------------------------------------------- 通用绘制
 
@@ -389,3 +476,156 @@ static func _frame_harvest(v: CanvasItem, warm: float, clock: float, reduced: bo
 			var r := 1.4 + 0.7 * sin(clock * 2.4 + float(i))
 			v.draw_texture_rect(TEX_DOT, Rect2(at.x - r, at.y - r, r * 2.0, r * 2.0), false,
 				Color(1.0, 0.92, 0.66, 0.55 * warm))
+
+# ---------------------------------------------------------------- 活态果园：树冠 / 风丝 / 金穗
+
+const CANOPY_NODES := [
+	[40.0, 56.0, 1.08], [92.0, 59.0, 1.00], [148.0, 55.0, 0.96],
+	[198.0, 53.0, 0.92], [240.0, 56.0, 0.96], [282.0, 53.0, 0.92],
+	[332.0, 55.0, 0.96], [388.0, 59.0, 1.00], [440.0, 56.0, 1.08],
+]
+
+## 顶部摇曳果树冠层 + 0.35s 抖枝预告：
+## 贴合顶部 y=42..76 覆盖出生点，随农时天色和风向柔摆；即将落种处树枝轻颤并亮出对应色光苞。
+static func canopy(v: CanvasItem, clock: float, wind_dir: float, wind_str: float,
+		stage: int, warm: float, reduced: bool, alerts: Array) -> void:
+	# 四个农时的树叶色盘：晨露淡青 → 明午翠绿 → 金风黄绿 → 暮色暖橄榄
+	var deep_leaves := [Color("497c46"), Color("437c34"), Color("6c7c2d"), Color("65662a")]
+	var bright_leaves := [Color("7db46a"), Color("7fb850"), Color("b2a241"), Color("b68c3d")]
+	var si := clampi(stage - 1, 0, 3)
+	var deep: Color = deep_leaves[si]
+	var bright: Color = bright_leaves[si]
+	if warm > 0.01:
+		deep = deep.lerp(Color("857322"), warm * 0.55)
+		bright = bright.lerp(Color("dfb54d"), warm * 0.60)
+	var edge := deep.darkened(0.32)
+	var wind_push := (0.0 if reduced else wind_dir * clampf(wind_str / 26.0, 0.0, 1.0))
+
+	# 顶部两根暖褐果枝，左右伸展到画布中段
+	var b_tint := Color("6e4e34").lerp(Color("7d592d"), warm * 0.4)
+	v.draw_polyline(PackedVector2Array([
+		Vector2(8.0, 44.0), Vector2(96.0, 54.0), Vector2(182.0, 50.0), Vector2(236.0, 54.0)
+	]), Color(b_tint, 0.72), 3.4, true)
+	v.draw_polyline(PackedVector2Array([
+		Vector2(472.0, 44.0), Vector2(384.0, 54.0), Vector2(298.0, 50.0), Vector2(244.0, 54.0)
+	]), Color(b_tint, 0.72), 3.4, true)
+
+	# 9 簇摇曳树冠叶丛，读取 0.35s 预告计算局部抖枝
+	for idx in range(CANOPY_NODES.size()):
+		var node: Array = CANOPY_NODES[idx]
+		var nx: float = float(node[0])
+		var ny: float = float(node[1])
+		var ns: float = float(node[2])
+		var tremble := 0.0
+		for alert in alerts:
+			var dist := absf(float(alert.x) - nx)
+			if dist < 44.0:
+				var p: float = float(alert.p)
+				var proximity := 1.0 - dist / 44.0
+				tremble += (0.0 if reduced else sin(p * TAU * 3.2 + float(idx)) * (1.0 - p * 0.35) * 3.8 * proximity)
+		var sway := 0.0 if reduced else sin(clock * 1.35 + float(idx) * 0.9) * 0.08 + wind_push * 0.16
+		var base := Vector2(nx + tremble + (0.0 if reduced else wind_push * 4.5), ny + absf(tremble) * 0.25)
+		# 后层柔和叶团阴影
+		v.draw_texture_rect(TEX_GLOW, Rect2(base.x - 28.0 * ns, base.y - 16.0 * ns, 56.0 * ns, 32.0 * ns),
+			false, Color(deep, 0.28))
+		# 三片绘本垂叶
+		_vine_leaf(v, base + Vector2(-8.0 * ns, -5.0), 1.92 + sway, 18.0 * ns, 6.2 * ns, Color(deep, 0.92), Color(edge, 0.65))
+		_vine_leaf(v, base + Vector2(8.0 * ns, -5.0), 1.22 + sway, 17.0 * ns, 5.8 * ns, Color(deep, 0.90), Color(edge, 0.65))
+		_vine_leaf(v, base + Vector2(0.0, -3.0), 1.57 + sway * 1.25, 19.5 * ns, 6.6 * ns, Color(bright, 0.94), Color(edge, 0.62))
+
+	# 0.35s 预告光苞：在即将掉种的准确 X 坐标处亮出对应颜色的花苞/警兆
+	for alert in alerts:
+		var ax: float = float(alert.x)
+		var p: float = clampf(float(alert.p), 0.0, 1.0)
+		var kind: int = int(alert.kind)
+		var is_king: bool = bool(alert.get("king", false))
+		var bud := Vector2(ax, 66.0 + p * 6.0)
+		var alpha := sin(p * PI * 0.85) * 0.95
+		var glow_tint: Color = seed_color(kind)
+		if kind == C.Kind.THORN:
+			glow_tint = Color("8c4d7a")
+		elif kind == C.Kind.RAINBOW:
+			glow_tint = Color("ffe098")
+		elif is_king:
+			glow_tint = Color("ffcb3a")
+		var gr := (17.0 if is_king else 12.5) * (0.65 + 0.55 * p)
+		v.draw_texture_rect(TEX_GLOW, Rect2(bud.x - gr, bud.y - gr, gr * 2.0, gr * 2.0), false,
+			Color(glow_tint, (0.65 if is_king else 0.48) * alpha))
+		if kind == C.Kind.THORN:
+			# 荆棘预告：紫红尖菱警兆
+			var r := 3.6 + 2.2 * p
+			var diamond := PackedVector2Array([
+				bud + Vector2(0, -r), bud + Vector2(r * 0.8, 0),
+				bud + Vector2(0, r), bud + Vector2(-r * 0.8, 0)
+			])
+			v.draw_colored_polygon(diamond, Color(0.55, 0.25, 0.44, alpha))
+			v.draw_circle(bud, 1.5, Color(0.95, 0.72, 0.85, alpha), true, -1.0, true)
+		else:
+			var r := (4.8 if is_king else 3.4) * (0.55 + 0.55 * p)
+			v.draw_circle(bud, r, Color(glow_tint.lightened(0.18), alpha), true, -1.0, true)
+			v.draw_circle(bud + Vector2(-0.8, -0.8), r * 0.45, Color(1.0, 0.99, 0.92, alpha), true, -1.0, true)
+
+## 阶段 3/4 可视化风丝与斜飘花叶：直接映射 a.wind_dir 与阶段风力，一眼看懂风向。
+static func wind_streams(v: CanvasItem, clock: float, wind_dir: float, wind_str: float,
+		stage: int, reduced: bool) -> void:
+	if wind_str <= 0.5:
+		return
+	var power := clampf(wind_str / 26.0, 0.35, 1.0)
+	var dir := 1.0 if wind_dir >= 0.0 else -1.0
+	var streak_count := 3 if reduced else 6
+	for i in range(streak_count):
+		var seed_v := float(i) * 0.371 + 0.13
+		var speed := 95.0 + 48.0 * float(i % 3)
+		var travel := 0.0 if reduced else clock * speed
+		var span := 540.0
+		var raw_x := fposmod(seed_v * 480.0 + travel * dir, span) - 30.0
+		var y_base := 96.0 + float(i) * 32.0 + sin(seed_v * 11.0) * 8.0
+		var seg_len := 56.0 + 28.0 * power
+		var pts := PackedVector2Array()
+		for k in range(7):
+			var kt := float(k) / 6.0
+			var px := raw_x + kt * seg_len * dir
+			var py := y_base + sin(kt * PI * 1.4 + seed_v * 6.0) * (4.5 + 2.0 * power) + kt * 6.0
+			pts.append(Vector2(px, py))
+		var edge_fade := clampf((raw_x + 20.0) / 70.0, 0.0, 1.0) * clampf((500.0 - raw_x) / 70.0, 0.0, 1.0)
+		var alpha := (0.16 + 0.14 * power) * (0.85 if reduced else edge_fade)
+		v.draw_polyline(pts, Color(1.0, 0.98, 0.92, alpha), 1.4 + 0.5 * power, true)
+	# 斜飘花叶（低动态模式省略）
+	if reduced:
+		return
+	var leaf_tint := Color("d6b458") if stage >= 4 else Color("b4c76b")
+	for i in range(5):
+		var sp := float(i) * 0.517 + 0.19
+		var lx := fposmod(sp * 460.0 + clock * (72.0 + 26.0 * power) * dir, 510.0) - 15.0
+		var ly := fposmod(sp * 240.0 + clock * (24.0 + float(i) * 5.0), 255.0) + 74.0
+		var fade := clampf((ly - 74.0) / 30.0, 0.0, 1.0) * clampf((329.0 - ly) / 40.0, 0.0, 1.0)
+		var rot := clock * (2.6 + float(i) * 0.4) * dir + sp * TAU
+		v.draw_set_transform(Vector2(lx, ly), rot, Vector2(0.82, 0.82))
+		v.draw_texture_rect(TEX_PETAL, Rect2(-4.0, -7.0, 8.0, 14.0), false,
+			Color(leaf_tint, 0.52 * power * fade))
+		v.draw_set_transform(Vector2.ZERO)
+
+## 连击 30+ / 50+ 专属金穗与星冠分层装饰。
+static func combo_wheat(v: CanvasItem, at: Vector2, scale: float, alpha: float, tier_index: int) -> void:
+	if alpha <= 0.02 or tier_index < 4:
+		return
+	var s := scale
+	var stalk_a := at + Vector2(4.0 * s, 9.0 * s)
+	var stalk_b := at + Vector2(-4.0 * s, -10.0 * s)
+	v.draw_line(stalk_a, stalk_b, Color(0.72, 0.45, 0.08, 0.85 * alpha), 1.6 * s, true)
+	for i in range(4):
+		var p := stalk_a.lerp(stalk_b, 0.25 + 0.22 * float(i))
+		var left_tip := p + Vector2(-4.5 * s, -2.5 * s)
+		var right_tip := p + Vector2(3.5 * s, -3.5 * s)
+		v.draw_line(p, left_tip, Color(1.0, 0.86, 0.36, 0.95 * alpha), 2.1 * s, true)
+		v.draw_line(p, right_tip, Color(1.0, 0.92, 0.54, 0.95 * alpha), 2.1 * s, true)
+	if tier_index >= 5:
+		# 50+ 传说档：顶部点亮璀璨四芒星冠
+		var star_c := stalk_b + Vector2(-1.0 * s, -3.0 * s)
+		var pts := PackedVector2Array()
+		for i in range(8):
+			var ang := -PI * 0.5 + float(i) * PI * 0.25
+			var r := (6.2 if i % 2 == 0 else 2.2) * s
+			pts.append(star_c + Vector2.from_angle(ang) * r)
+		v.draw_colored_polygon(pts, Color(1.0, 0.95, 0.62, alpha))
+		v.draw_circle(star_c, 1.8 * s, Color(1.0, 1.0, 0.95, alpha), true, -1.0, true)

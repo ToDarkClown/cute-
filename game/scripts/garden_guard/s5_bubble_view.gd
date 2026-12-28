@@ -21,7 +21,7 @@ const LOADED_RADIUS := 16.0
 const NEXT := Vector2(322, 356)
 const NEXT_HIT := Rect2(296, 326, 138, 60)
 const HEADER_CENTER := 212.0
-const HEADER_WIDTH := 172.0
+const HEADER_WIDTH := 160.0
 const INK := Color("4a3826")
 const MUTED := Color("7a6448")
 const GOLD := Color("f7c359")
@@ -57,6 +57,9 @@ const LOW_PARTICLES := 36
 const FULL_PARTICLES := 112
 const FX_LIMIT := 96
 const COIN_LIMIT := 6
+const LILY_X := [82.0, 158.0, 240.0, 322.0, 398.0]
+const LILY_MULTS := ["×1", "×2", "×3", "×2", "×1"]
+const LILY_Y := 304.0
 # Hits inside this short window still share the purse and a single chime.
 # Visual flight length is independent: a real 12+ clear gets a 3.15 s stream.
 const BIG_CLEAR_FLIGHT := 3.15
@@ -117,6 +120,13 @@ var effect_index := 0
 var particle_index := 0
 var coin_index := 0
 var drop_chimed := false
+var drop_step := 0
+var pop_step := 0
+var stage_enter := 0.0
+var lily_bounce := [0.0, 0.0, 0.0, 0.0, 0.0]
+var lily_glow := [0.0, 0.0, 0.0, 0.0, 0.0]
+var avalanche_cells := {}
+var avalanche_key := ""
 var audio_ref: Node
 var backdrop: Node2D
 var moving_layer := Node2D.new()
@@ -378,7 +388,16 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, quote: int, audio: Node
 		or not a.shot.is_empty() or a.bubble.press > 0.0 or banner_time > 0.0 \
 		or recoil > 0.0 or swap_time > 0.0 or reload_time > 0.0 or shake > 0.0 or impact_time > 0.0 \
 		or coin_pulse > 0.0 or coin_flight > 0.0 or press_alert > 0.0 or energy_glow > 0.0 \
-		or ready_pulse > 0.0 or hover_next or end_age >= 0.0
+		or ready_pulse > 0.0 or hover_next or end_age >= 0.0 or stage_enter > 0.0 \
+		or not avalanche_cells.is_empty() or not reduced
+	for li in range(5):
+		if lily_bounce[li] > 0.0 or lily_glow[li] > 0.0:
+			lily_bounce[li] = maxf(0.0, lily_bounce[li] - step * 3.4)
+			lily_glow[li] = maxf(0.0, lily_glow[li] - step * 2.1)
+			needs_redraw = true
+	if stage_enter > 0.0:
+		stage_enter = maxf(0.0, stage_enter - step * 2.4)
+		needs_redraw = true
 	last_second = second
 	last_modes = modes
 	last_preview = has_preview
@@ -509,9 +528,26 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, quote: int, audio: Node
 			if key != preview_key:
 				preview_key = key
 				preview = Rules.preview_outcome(a)
-		elif not preview.is_empty():
-			preview = {}
-			preview_key = ""
+			avalanche_cells.clear()
+			avalanche_key = ""
+		else:
+			if not preview.is_empty():
+				preview = {}
+				preview_key = ""
+			# Live avalanche detachment preview: when a normal shot would detach >= 3 hanging bubbles,
+			# make those hanging bubbles gently tremble with a warm golden shimmer!
+			if Rules.can_play(a) and not route.is_empty() and route.cell != Grid.INVALID:
+				var akey := "%d|%d|%d|%d" % [a.bubble.revision, route.cell.x, route.cell.y, int(a.color)]
+				if akey != avalanche_key:
+					avalanche_key = akey
+					avalanche_cells.clear()
+					var plan_res := Rules.plan(Grid.indexed(a.grid), a.bubble.parity, route.cell, route.contact, int(a.color))
+					if plan_res.loose.size() >= 3:
+						for lcell: Vector2i in plan_res.loose:
+							avalanche_cells[lcell] = true
+			else:
+				avalanche_cells.clear()
+				avalanche_key = ""
 	elif not has_preview and not preview.is_empty():
 		preview = {}
 		preview_key = ""
@@ -581,9 +617,13 @@ func draw_play_layer() -> void:
 		launcher(moving_layer)
 		aim_marks(moving_layer)
 		return
+	draw_pond_atmosphere(moving_layer)
 	draw_danger_v2(moving_layer)
+	draw_lily_pads(moving_layer)
 	draw_v2_board(moving_layer)
+	draw_live_vine(moving_layer)
 	launcher_base_v2(moving_layer)
+	draw_bunny_gunner(moving_layer)
 	var ammo := ammo_positions()
 	draw_v2_ball(moving_layer, ammo[1], activity.next, 13.0, false)
 	launcher_barrel_v2(moving_layer)
@@ -598,14 +638,117 @@ func draw_play_layer() -> void:
 		draw_v2_ball(moving_layer, Vector2(s.x, s.y), s.color, 15.0, false, 1.0, compression)
 	aim_marks(moving_layer)
 
+func board_max_row() -> int:
+	var m := 0
+	for item in activity.grid:
+		m = maxi(m, int(item.row))
+	return m
+
+func draw_pond_atmosphere(canvas: CanvasItem) -> void:
+	# Subtle pond depth vignette & gentle surface ripples so crystal dewdrops pop cleanly off the backdrop.
+	canvas.draw_rect(FIELD, Color(0.06, 0.24, 0.26, 0.14))
+	if reduced:
+		return
+	for i in range(3):
+		var phase := fposmod(clock * 0.24 + float(i) * 0.33, 1.0)
+		var cx := 105.0 + float(i) * 135.0
+		var cy := 252.0 + float(i % 2) * 26.0
+		var r := 8.0 + phase * 34.0
+		var a := sin(PI * phase) * 0.11
+		canvas.draw_arc(Vector2(cx, cy), r, 0.0, TAU, 24, Color(0.86, 0.99, 1.0, a), 1.1, true)
+
+func draw_lily_pads(canvas: CanvasItem) -> void:
+	# 5 elastic score lily pads along the bottom pond edge that catch avalanche bubbles!
+	for i in range(5):
+		var bounce: float = lily_bounce[i]
+		var glow: float = lily_glow[i]
+		var dip := sin(PI * bounce) * 5.2
+		var rx := 27.0 + sin(PI * bounce) * 3.8
+		var ry := 9.2 - sin(PI * bounce) * 1.8
+		var c := Vector2(LILY_X[i], LILY_Y + dip)
+		var is_center := i == 2
+		var pad_col := Color("4f9658") if is_center else (Color("5aa062") if i in [1, 3] else Color("63a668"))
+		if glow > 0.0:
+			pad_col = pad_col.lerp(Color("d6f592"), glow * 0.52)
+			canvas.draw_arc(c, rx + 4.0 + (1.0 - glow) * 14.0, 0.0, TAU, 24, Color(0.88, 1.0, 0.92, glow * 0.48), 1.5, true)
+		ellipse(canvas, c + Vector2(0, 2.2), rx, ry, Color(0.09, 0.22, 0.16, 0.28))
+		ellipse(canvas, c, rx, ry, pad_col)
+		ellipse(canvas, c + Vector2(0, -0.8), rx * 0.84, ry * 0.72, pad_col.lightened(0.14))
+		# Small notch cut on the lily pad rim
+		canvas.draw_colored_polygon(PackedVector2Array([
+			c, c + Vector2(rx * 0.78, -ry * 0.55), c + Vector2(rx * 0.94, ry * 0.15)
+		]), Color(0.12, 0.34, 0.34, 0.45))
+		var mult_col := Color("fff2b6") if is_center else Color("eefbe0")
+		copy(canvas, LILY_MULTS[i], c + Vector2(0, 3.2), 9, Color(mult_col, 0.72 + glow * 0.28), true)
+
+func draw_live_vine(canvas: CanvasItem) -> void:
+	# Physical top vine overlay that shivers and drops petals during press warning / descent!
+	var press: float = float(activity.bubble.press)
+	var trembling := press > Rules.PRESS_TIME or (notice_kind == "warn" and banner_time > 0.0)
+	var amp := (sin(clock * 54.0) * 2.2 if trembling and not reduced else 0.0)
+	var offset_y := press_offset() * 0.35 + amp * 0.4
+	var vine := Journal.texture("scene/bubble/bub_vine_beam")
+	if vine != null and (trembling or press > 0.0):
+		canvas.draw_set_transform(Cabinet.RECESS.position + Vector2(amp, offset_y), 0.0, Vector2(0.5, 0.5))
+		canvas.draw_texture_rect(vine, Rect2(Vector2.ZERO, Vector2(Cabinet.RECESS.size.x * 2.0, 36.0)), true,
+			Color(1.0, 0.90 if trembling else 1.0, 0.86 if trembling else 1.0, 0.95))
+		canvas.draw_set_transform(Vector2.ZERO)
+
+func draw_bunny_gunner(canvas: CanvasItem) -> void:
+	# Cute living Dango Bunny operator tucked behind the launcher base, reacting to aim/pops/danger!
+	var worry: bool = int(activity.misses) >= Rules.MISSES_TO_PRESS - 1 or float(activity.bubble.press) > 0.0 or end_age >= 0.0 or board_max_row() >= Grid.DANGER_ROW - 2
+	var happy: bool = (not worry) and (coin_pulse > 0.0 or ready_pulse > 0.0 or (banner_time > 0.0 and notice_kind in ["ready", "clear", "stage"]))
+	if not worry and not happy:
+		for e in effects:
+			if e.life > 0.0 and e.kind in ["pop", "drop"]:
+				happy = true
+				break
+	var aim_dir := Grid.direction(Vector2(activity.aim[0], activity.aim[1]))
+	var lean_x := clampf(aim_dir.x * 4.0, -3.5, 3.5)
+	var hop := 0.0 if reduced else (absf(sin(clock * 11.0)) * 3.8 if happy else sin(clock * 2.6) * 0.9)
+	var center := Vector2(240.0 + lean_x * 0.5, 353.0 - hop)
+	# Soft bunny ears peeking above launcher rim
+	for side: float in [-1.0, 1.0]:
+		var ear_tilt: float = side * (0.28 if worry else 0.16) + lean_x * 0.04
+		var ear_base := center + Vector2(side * 7.0, -9.0)
+		canvas.draw_set_transform(ear_base, ear_tilt)
+		ellipse(canvas, Vector2(0, -6.5), 3.5, 7.8, Color("fff7eb"))
+		ellipse(canvas, Vector2(0, -6.2), 1.8, 4.8, Color("f6b8be"))
+		canvas.draw_set_transform(Vector2.ZERO)
+	# Round mochi bunny head
+	canvas.draw_circle(center, 11.2, Color("c4a88e"), true, -1, true)
+	canvas.draw_circle(center, 10.2, Color("fffaf0"), true, -1, true)
+	# Cheeks
+	for side: float in [-1.0, 1.0]:
+		canvas.draw_circle(center + Vector2(side * 5.6 + lean_x * 0.2, 2.0), 2.1, Color("f7a9b4", 0.65), true, -1, true)
+	# Expressive eyes
+	var eye_col := Color("433022")
+	for side: float in [-1.0, 1.0]:
+		var ex: float = center.x + side * 3.8 + lean_x * 0.35
+		var ey: float = center.y - 0.8
+		if happy:
+			canvas.draw_arc(Vector2(ex, ey + 1.0), 2.2, PI * 1.15, PI * 1.85, 8, eye_col, 1.4, true)
+		elif worry:
+			canvas.draw_circle(Vector2(ex, ey), 1.9, eye_col, true, -1, true)
+			canvas.draw_circle(Vector2(ex + 0.5, ey - 0.6), 0.6, Color.WHITE, true, -1, true)
+		else:
+			canvas.draw_circle(Vector2(ex, ey), 1.6, eye_col, true, -1, true)
+	if worry:
+		# Tiny blue sweat drop
+		var sw := center + Vector2(9.2, -5.0 + (0.0 if reduced else sin(clock * 12.0) * 1.2))
+		canvas.draw_circle(sw, 1.8, Color("7ad7ff", 0.88), true, -1, true)
+
 func draw_danger_v2(canvas: CanvasItem) -> void:
-	var warning: bool = activity.misses >= Rules.MISSES_TO_PRESS - 1 or end_age >= 0.0
+	var warning: bool = activity.misses >= Rules.MISSES_TO_PRESS - 1 or end_age >= 0.0 or board_max_row() >= Grid.DANGER_ROW - 2
 	var line_tex := Journal.texture("scene/bubble/bub_danger_line_warn" if warning else "scene/bubble/bub_danger_line")
 	var y := danger_y()
 	if line_tex != null:
 		canvas.draw_set_transform(Vector2(43.0, y - 3.0), 0.0, Vector2(0.5, 0.5))
 		canvas.draw_texture_rect(line_tex, Rect2(Vector2.ZERO, Vector2(394.0 * 2.0, 12.0)), true)
 		canvas.draw_set_transform(Vector2.ZERO)
+	if warning and not reduced:
+		var pulse := 0.25 + 0.25 * sin(clock * 8.0)
+		canvas.draw_line(Vector2(44.0, y), Vector2(436.0, y), Color("ff7852", pulse), 2.2, true)
 	var flag_l := Journal.texture("scene/bubble/bub_danger_flag_l")
 	if flag_l != null:
 		canvas.draw_texture_rect(flag_l, Rect2(37.0, y - 16.0, 14.0, 18.0), false)
@@ -631,6 +774,9 @@ func draw_v2_ball(canvas: CanvasItem, at: Vector2, color: int, radius: float, go
 	if dim > 0.0:
 		mod = mod.lerp(Color(0.76, 0.76, 0.78, opacity), dim)
 	var sx := 1.0 / sqrt(maxf(.45, stretch))
+	# Soft ground/board contact shadow (always world-aligned, never rotates with spin)
+	if opacity > 0.25:
+		canvas.draw_circle(at + Vector2(1.2, 2.6), radius * 0.92, Color(0.08, 0.17, 0.16, 0.22 * opacity), true, -1, true)
 	canvas.draw_set_transform(at, angle, Vector2(sx, stretch))
 	var box := Rect2(Vector2(-radius, -radius), Vector2(radius * 2.0, radius * 2.0))
 	canvas.draw_texture_rect(tex, box, false, mod)
@@ -643,19 +789,56 @@ func draw_v2_ball(canvas: CanvasItem, at: Vector2, color: int, radius: float, go
 		if sym != null:
 			var side := (12.0 if symbols else 10.5) * (radius / Grid.RADIUS)
 			if not symbols:
-				mod.a *= .36
+				mod.a *= .38
 			canvas.draw_texture_rect(sym, Rect2(Vector2(-side * .5, -side * .5), Vector2(side, side)), false, mod)
 	canvas.draw_set_transform(Vector2.ZERO)
+	# Luminous Fresnel crystal dewdrop layer: fixed-sky specular + pond bounce arc + gemstone rim
+	if dim < 0.4 and opacity > 0.2:
+		var base_tint := tint(color)
+		canvas.draw_arc(at, radius - 1.0, 0.0, TAU, 24, Color(base_tint.darkened(0.32), 0.36 * opacity), 1.2, true)
+		# Fixed upper-left sky highlight (stays world-aligned even if bubble spins!)
+		var hi_pos := at + Vector2(-radius * 0.34, -radius * 0.36)
+		canvas.draw_circle(hi_pos, radius * 0.22, Color(1.0, 1.0, 1.0, 0.48 * opacity), true, -1, true)
+		canvas.draw_circle(hi_pos + Vector2(radius * 0.18, -radius * 0.08), radius * 0.09, Color(1.0, 1.0, 1.0, 0.72 * opacity), true, -1, true)
+		# Lower pond-water bounce crescent
+		canvas.draw_arc(at, radius * 0.76, PI * 0.14, PI * 0.84, 14, Color(base_tint.lightened(0.55), 0.44 * opacity), 1.6, true)
+		if gold or color == Rules.RAINBOW or color == Rules.BOMB:
+			var shimmer := 0.55 + 0.45 * sin(clock * 6.5 + at.x * 0.1) if not reduced else 0.75
+			var rim_c := Color("ffe38a") if gold else (Color("ff9ce8") if color == Rules.RAINBOW else Color("ff9e58"))
+			canvas.draw_arc(at, radius + 0.8, 0.0, TAU, 24, Color(rim_c, 0.45 * shimmer * opacity), 1.6, true)
 
 func draw_v2_board(canvas: CanvasItem) -> void:
 	var fade := end_fade()
 	var dim := end_desaturate()
 	for item in activity.grid:
-		var center := Grid.position(Vector2i(item.col, item.row), activity.bubble.parity)
-		var stretch := 1.0 - .10 * impact_time / .12 if not reduced and center.is_equal_approx(impact) else 1.0
+		var cell := Vector2i(item.col, item.row)
+		var center := Grid.position(cell, activity.bubble.parity)
+		var stretch := 1.0
+		if not reduced and impact_time > 0.0:
+			var dist := center.distance_to(impact)
+			if dist < 2.0:
+				stretch = 1.0 - .14 * (impact_time / .12)
+			elif dist < Grid.PITCH * 1.85:
+				# 2-ring jelly shock ripple radiating through neighboring bubbles
+				var ring_k := (1.0 - dist / (Grid.PITCH * 1.85)) * sin(PI * clampf(impact_time / .12, 0.0, 1.0))
+				stretch = 1.0 + 0.075 * ring_k
 		var opacity := 1.0 + press_offset() / Grid.ROW_HEIGHT if item.row == 0 else 1.0
-		draw_v2_ball(canvas, piece_position(item), item.color, Grid.RADIUS, bool(item.get("gold", false)),
+		var pos := piece_position(item)
+		# Wave-in entrance on new stage
+		if stage_enter > 0.0 and not reduced:
+			var row_t := clampf(stage_enter * 1.35 - float(item.row) * 0.12, 0.0, 1.0)
+			pos.y -= row_t * row_t * 24.0
+			opacity *= (1.0 - row_t * 0.65)
+		# Live avalanche detachment shimmer preview (>=3 hanging bubbles gently tremble!)
+		var impending: bool = avalanche_cells.has(cell) and Rules.can_play(activity)
+		if impending and not reduced:
+			pos.x += sin(clock * 28.0 + float(item.id) * 1.9) * 1.15
+			pos.y += cos(clock * 22.0 + float(item.id)) * 0.75
+		draw_v2_ball(canvas, pos, item.color, Grid.RADIUS, bool(item.get("gold", false)),
 			opacity * fade, stretch, 0.0, dim)
+		if impending:
+			var pulse := 0.55 + 0.45 * sin(clock * 9.0 + float(item.col)) if not reduced else 0.8
+			canvas.draw_arc(pos, Grid.RADIUS + 1.2, 0.0, TAU, 20, Color("ffe38a", 0.78 * pulse), 1.9, true)
 	for effect in effects:
 		if effect.life <= 0.0:
 			continue
@@ -688,17 +871,19 @@ func draw_v2_board(canvas: CanvasItem) -> void:
 				var spin: float = effect.age * effect.variant * .06 if not reduced else 0.0
 				var squash := .94
 				if waiting and not reduced:
+					pos.x += sin(clock * 34.0 + effect.variant) * 1.4
 					pos.y += 2.4 * smoothstep(0.0, maxf(.01, effect.delay), effect.age)
-					squash = 1.03
-				var sill := 1.0 - smoothstep(280.0, 300.0, pos.y)
+					squash = 1.04
+				# Keep full visibility all the way down to the lily pads at y = 304!
+				var sill := 1.0 - smoothstep(304.0, 314.0, pos.y)
 				if sill <= 0.02:
 					continue
 				if not reduced and effect.age - effect.delay > .06:
 					for i in range(1, 3):
 						draw_v2_ball(canvas, pos - Vector2(effect.variant * .02, i * 8.0), effect.color,
-							Grid.RADIUS * (.94 - i * .10), false, .18 * sill / i)
+							Grid.RADIUS * (.94 - i * .10), false, .22 * sill / i)
 				draw_v2_ball(canvas, pos, effect.color, Grid.RADIUS * .92, bool(effect.gold),
-					.95 * sill, squash, spin)
+					.98 * sill, squash, spin)
 
 func launcher_base_v2(canvas: CanvasItem) -> void:
 	var worry: bool = activity.misses >= Rules.MISSES_TO_PRESS - 1 or activity.bubble.press > 0.0 or end_age >= 0.0
@@ -741,16 +926,21 @@ func aim_marks(canvas: CanvasItem) -> void:
 	if path_length <= 0.0:
 		return
 	var traveled := 0.0
-	var offset := 50.0 if use_v2_balls() else 26.0
+	var flow := 0.0 if reduced else fposmod(clock * 28.0, spacing)
+	var offset := (50.0 if use_v2_balls() else 26.0) - spacing + flow
+	if offset < (42.0 if use_v2_balls() else 20.0):
+		offset += spacing
 	var shade := aim_shade(activity.color)
 	for i in range(1, points.size()):
 		var span := points[i - 1].distance_to(points[i])
 		while offset < span:
 			var fade := 1.0 - (traveled + offset) / path_length
 			var p := points[i - 1].lerp(points[i], offset / span)
-			# Dark seat under a bright core: readable on wood, jelly and grass.
-			canvas.draw_circle(p, 1.7 + fade * 1.5, Color(shade.darkened(.72), .13 + fade * .17), true, -1, true)
-			canvas.draw_circle(p, 1.5 + fade * 1.4, Color(shade.lightened(.12), .68 + fade * .32), true, -1, true)
+			# Luminous flowing water-droplet beads: clear all the way to the landing spot!
+			var r := 2.1 + fade * 1.15
+			canvas.draw_circle(p, r + 0.9, Color(shade.darkened(.65), .24 + fade * .16), true, -1, true)
+			canvas.draw_circle(p, r, Color(shade.lightened(.22), .78 + fade * .22), true, -1, true)
+			canvas.draw_circle(p + Vector2(-0.5, -0.6), r * 0.42, Color(1.0, 1.0, 1.0, 0.72), true, -1, true)
 			offset += spacing
 		offset -= span
 		traveled += span
@@ -816,15 +1006,21 @@ func shade_ball_to(layer: Node2D, at: Vector2, shade: Color, radius: float, opac
 func board_shift() -> Vector2:
 	if reduced:
 		return Vector2.ZERO
-	var amplitude := minf(2.2, shake * 11.0)
+	var amplitude := minf(4.2, shake * 22.0)
 	if end_age >= .14 and end_age <= .48:
-		amplitude += 1.5 * (1.0 - smoothstep(.14, .48, end_age))
-	return Vector2(sin(shake * 143.0 + end_age * 96.0) * amplitude, 0)
+		amplitude += 1.8 * (1.0 - smoothstep(.14, .48, end_age))
+	var t := shake * 143.0 + end_age * 96.0
+	return Vector2(sin(t) * amplitude, cos(t * 1.37) * amplitude * 0.62)
 
 func piece_position(item: Dictionary) -> Vector2:
 	var center := Grid.position(Vector2i(item.col, item.row), activity.bubble.parity)
-	if not reduced and center.is_equal_approx(impact):
-		center = center.lerp(impact_start, smoothstep(.06, .12, impact_time))
+	if not reduced and impact_time > 0.0:
+		var dist := center.distance_to(impact)
+		if dist < 2.0:
+			center = center.lerp(impact_start, smoothstep(.06, .12, impact_time))
+		elif dist < Grid.PITCH * 1.85:
+			var push := (center - impact).normalized() * (1.0 - dist / (Grid.PITCH * 1.85)) * 2.8 * sin(PI * clampf(impact_time / .12, 0.0, 1.0))
+			center += push
 	var travel := press_offset()
 	return center + board_shift() + end_offset(item) + Vector2(0, maxf(travel, -12.0) if item.row == 0 else travel)
 
@@ -971,6 +1167,14 @@ func receive(e: Dictionary, audio: Node) -> void:
 	match e.kind:
 		"shoot":
 			recoil = .24
+		"bounce":
+			# Wall ricochet water-splash ring + droplets + crisp droplet bounce tone!
+			var ring_b := take_effect("ring", at, e.color, .22, 1)
+			ring_b.tier = 1
+			ring_b.variant = 1.0
+			spawn_sparks(at, e.color, 5, false)
+			if audio != null and audio.has_method("play_tone"):
+				audio.play_tone("wall_bounce", int(e.seq))
 		"swap":
 			swap_time = SWAP_TIME
 		"attach":
@@ -980,18 +1184,19 @@ func receive(e: Dictionary, audio: Node) -> void:
 			impact_time = .12
 			reload_time = .24
 		"pop":
+			pop_step = 0
 			var strength := tier(e.value)
-			var cadence: float = [.030, .026, .020, .015, .012][strength]
+			var cadence: float = [.032, .028, .022, .016, .013][strength]
 			# Keep the particle budget sane when a whole wall goes at once.
 			var per_ball := clampi(int((92.0 + strength * 12.0) / maxf(1.0, float(e.balls.size()))), 3, 9)
 			# Stagger by distance so the wave reads as one burst.
 			for ball in e.balls:
 				var p := Vector2(ball.x, ball.y)
 				var pop := take_effect("pop", p, ball.color, .34, strength)
-				pop.delay = minf(.11, cadence * roundf(at.distance_to(p) / Grid.PITCH)) if not reduced else 0.0
+				pop.delay = minf(.13, cadence * roundf(at.distance_to(p) / Grid.PITCH)) if not reduced else 0.0
 				pop.gold = ball.get("gold", false)
 				pop.variant = float(per_ball)
-			shake = [0.0, .055, .10, .135, .17][strength] if not reduced else 0.0
+			shake = [0.0, .065, .11, .15, .19][strength] if not reduced else 0.0
 			# The halo grows by tier: a small local puff, then a full ring.
 			var ring := take_effect("ring", at, Rules.GOLD if strength >= 3 else e.color, .26 + .035 * strength, strength)
 			ring.tier = strength
@@ -1009,30 +1214,31 @@ func receive(e: Dictionary, audio: Node) -> void:
 				audio.cue("harvest", strength)
 			elif strength == 3:
 				spawn_sparks(at, Rules.GOLD, 16, true)
-				small_text(at - Vector2(0, 34), "满屏连锁", 3)
+				small_text(at - Vector2(0, 34), "满屏连锁 ×%d" % int(e.value), 3)
 				audio.cue("harvest", strength)
 			elif strength == 2:
 				var shock := take_effect("wave", at, e.color, .24, 2)
 				shock.tier = 2
 				spawn_sparks(at, Rules.GOLD, 8, true)
-				small_text(at - Vector2(0, 30), "好手感 ×%d" % (strength + 1), 1)
+				small_text(at - Vector2(0, 30), "大消除 ×%d" % int(e.value), 1)
 		"fall":
 			drop_chimed = false
+			drop_step = 0
 			for i in range(e.balls.size()):
 				var ball: Dictionary = e.balls[i]
 				var p := Vector2(ball.x, ball.y)
-				var delay := .04 + (i % 6) * .020
-				var flight := sqrt(maxf(30.0, 305.0 - p.y) / 640.0)
+				var delay := .06 + (i % 7) * .026
+				var flight := sqrt(maxf(30.0, LILY_Y - p.y) / 640.0)
 				var drop := take_effect("drop", p, ball.color, delay + flight if not reduced else .25)
 				drop.delay = delay
 				drop.gold = ball.get("gold", false)
 				drop.variant = (i % 7 - 3) * 11.0
 			# One main tally plus a quieter score line, never four cards.
-			var main := take_effect("text", Vector2(240, 250), Rules.GOLD, 1.16, e.value)
+			var main := take_effect("text", Vector2(240, 244), Rules.GOLD, 1.18, e.value)
 			main.delay = .58 if not reduced else .18
 			main.tier = 3
-			main.text = "悬空掉落 ×%d" % e.balls.size()
-			var points := take_effect("text", Vector2(240, 276), 0, .98, e.value)
+			main.text = "雪崩掉落 ×%d" % e.balls.size()
+			var points := take_effect("text", Vector2(240, 270), 0, .98, e.value)
 			points.delay = .68 if not reduced else .22
 			points.tier = 1
 			points.text = "+%d 分" % e.value
@@ -1040,10 +1246,15 @@ func receive(e: Dictionary, audio: Node) -> void:
 			for ball in e.balls:
 				gold_balls += int(ball.get("gold", false))
 			if gold_balls > 0:
-				var extra := take_effect("text", Vector2(240, 296), Rules.GOLD, .98, gold_balls * Rules.GOLD_CREDIT)
+				var extra := take_effect("text", Vector2(240, 290), Rules.GOLD, .98, gold_balls * Rules.GOLD_CREDIT)
 				extra.delay = .76 if not reduced else .26
 				extra.tier = 1
 				extra.text = "+%d 奖励分" % (gold_balls * Rules.GOLD_CREDIT)
+		"breeze":
+			small_text(Vector2(240, 146), "晨风收尾！", 3)
+			spawn_sparks(Vector2(240, 132), Rules.GOLD, 14, true)
+			if audio != null and audio.has_method("play_tone"):
+				audio.play_tone("breeze_clear", 0)
 		"score":
 			if e.value > 0:
 				var score_tier: int = 3 if e.value >= 180 else 2 if e.value >= 90 else int(e.value >= 40)
@@ -1054,6 +1265,9 @@ func receive(e: Dictionary, audio: Node) -> void:
 			var combo := take_effect("text", free_text_at(at + Vector2(-12, 24)), Rules.GOLD, .86, e.value)
 			combo.tier = 2
 			combo.text = "连击 ×%d" % e.value
+			# Decoupled musical combo chord so fast chains & capped scores always sing!
+			if audio != null and audio.has_method("play_tone"):
+				audio.play_tone("combo_chord", int(e.value))
 		"bomb":
 			var ring := take_effect("ring", at, Rules.BOMB, .40, 4)
 			ring.tier = 4
@@ -1076,11 +1290,14 @@ func receive(e: Dictionary, audio: Node) -> void:
 			notice_kind = "ready"
 			banner_time = 1.05
 		"warn":
-			banner = "花藤即将下压"
+			banner = "花藤即将下压！"
 			notice_kind = "warn"
-			banner_time = Rules.WARNING_TIME
+			banner_time = Rules.WARNING_TIME + 0.16
+			if not reduced:
+				for k in range(6):
+					spawn_sparks(Vector2(70.0 + k * 68.0, 62.0), 1, 2, false)
 		"descend":
-			shake = .16
+			shake = .18
 		"clear":
 			banner = "清场！下一关"
 			notice_kind = "clear"
@@ -1089,7 +1306,7 @@ func receive(e: Dictionary, audio: Node) -> void:
 			ring.tier = 4
 			var wave := take_effect("wave", at, Rules.GOLD, .44, 4)
 			wave.tier = 4
-			shake = 0.0 if reduced else .12
+			shake = 0.0 if reduced else .15
 			spawn_sparks(at - Vector2(65, 15), Rules.GOLD, 24, true)
 			spawn_sparks(at + Vector2(65, 15), Rules.RAINBOW, 24, true)
 			audio.cue("harvest", 4)
@@ -1102,10 +1319,14 @@ func receive(e: Dictionary, audio: Node) -> void:
 			clear_coin_feedback()
 			preview = {}
 			preview_key = ""
+			avalanche_cells.clear()
+			avalanche_key = ""
+			stage_enter = 0.0 if reduced else 1.0
 			var record: bool = int(activity.bubble.get("new_best", 0)) == int(e.value)
-			banner = ("第 %d 关 · 新高" % e.value) if record else ("第 %d 关" % e.value)
+			var lvl_name := Rules.Levels.level_name(Rules.Levels.config_for(int(e.value), int(activity.world_seed)))
+			banner = ("第 %d 关 · %s · 新高" % [e.value, lvl_name]) if record else ("第 %d 关 · %s" % [e.value, lvl_name])
 			notice_kind = "stage"
-			banner_time = .63
+			banner_time = .88
 			if record:
 				spawn_sparks(Vector2(240, 170), Rules.GOLD, 10, true)
 	if e.kind not in ["combo", "reward"]:
@@ -1178,7 +1399,7 @@ func burst(effect: Dictionary) -> void:
 	var strength: int = maxi(1, effect.value)
 	var budget: int = maxi(3, int(effect.variant))
 	# Every bubble pops on its own: a hot flash, jelly shards, sparks and a
-	# short ring, so even a single pop reads at 28 pixels across.
+	# short ring, plus an ascending pentatonic crystal waterdrop tone!
 	spawn_shards(effect.at, Rules.GOLD if effect.gold else effect.color, budget)
 	spawn_sparks(effect.at, effect.color, 2 + mini(3, strength), strength >= 3)
 	var flash := take_effect("flash", effect.at, Rules.GOLD if effect.gold else effect.color, .18, strength)
@@ -1186,24 +1407,41 @@ func burst(effect: Dictionary) -> void:
 	var ring := take_effect("ring", effect.at, Rules.GOLD if effect.gold else effect.color, .20, 1)
 	ring.tier = 1
 	ring.variant = 1.0
+	if audio_ref != null and audio_ref.has_method("play_tone") and not reduced:
+		audio_ref.play_tone("pop_note", pop_step)
+		pop_step += 1
 
 func drop_position(effect: Dictionary) -> Vector2:
 	var t := maxf(0.0, effect.age - effect.delay)
 	if reduced:
 		return effect.at + Vector2(0, t * 24.0)
 	return Vector2(clampf(effect.at.x + t * effect.variant, Grid.LEFT, Grid.RIGHT),
-		minf(305.0, effect.at.y + 640.0 * t * t))
+		minf(LILY_Y, effect.at.y + 640.0 * t * t))
 
 func drop_lands(effect: Dictionary, audio: Node) -> void:
 	var at := drop_position(effect)
-	spawn_sparks(at, Rules.GOLD if effect.gold else effect.color, 4, effect.gold)
-	spawn_shards(at, effect.color, 3)
-	var ring := take_effect("ring", at, effect.color, .22, 1)
+	# Find closest score lily pad and bounce it elastically with pond splash + ascending marimba!
+	var pad_idx := 0
+	var best_dx := INF
+	for i in range(5):
+		var dx := absf(at.x - LILY_X[i])
+		if dx < best_dx:
+			best_dx = dx
+			pad_idx = i
+	lily_bounce[pad_idx] = 1.0
+	lily_glow[pad_idx] = 1.0
+	var pad_at := Vector2(LILY_X[pad_idx], LILY_Y)
+	spawn_sparks(pad_at, Rules.GOLD if effect.gold else effect.color, 5, effect.gold)
+	spawn_shards(pad_at, effect.color, 3)
+	var ring := take_effect("ring", pad_at, effect.color, .26, 1)
 	ring.tier = 1
-	# Detached bubbles share one landing rustle, independent of their count.
+	# Keep single legacy rustle for strict audio contract while every lily splash sings!
 	if not drop_chimed and not reduced:
 		audio.cue("drop_land", 0)
 		drop_chimed = true
+	if audio != null and audio.has_method("play_tone") and not reduced:
+		audio.play_tone("lily_splash", drop_step)
+		drop_step += 1
 
 func mark(canvas: CanvasItem, at: Vector2, color: int, radius: float, opacity: float = 1.0) -> void:
 	if color < Rules.BOMB and not symbols:
@@ -1299,6 +1537,9 @@ func draw_preview() -> void:
 			foreground.draw_arc(p, Grid.RADIUS - 1.4, 0, TAU, 26, Color(shade.lightened(.10), .95 * pulse), 2.0, true)
 		var land := Grid.position(preview.cell, parity) + board_shift()
 		foreground.draw_arc(land, Grid.RADIUS + 2.2, 0, TAU, 30, Color(shade, .58), 1.6, true)
+		for cell in preview.loose:
+			var lp := Grid.position(cell, parity) + board_shift()
+			foreground.draw_arc(lp, Grid.RADIUS - 1.2, 0, TAU, 24, Color("ffe182", .78 * pulse), 1.8, true)
 		return
 	var center := Grid.position(preview.cell, parity) + board_shift()
 	bomb_hex(center, Grid.RADIUS * 1.32, Color("f2a44c", .24 + .10 * pulse))
@@ -1532,15 +1773,15 @@ func draw_reward_text(message: String, at: Vector2, text_tier: int, alpha: float
 			Color(fill.lightened(.35), alpha * .55))
 	foreground.draw_string(font, pos, message, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(fill, alpha))
 	if text_tier >= 3:
-		# A few static star accents keep the top tiers apart from a plain number.
+		# Drawn in local transformed space (origin is already at `at`!) — fixes off-screen star bug!
 		for i in range(4):
 			var side := -1.0 if i % 2 == 0 else 1.0
 			var offset := Vector2(side * (width * .5 + 8 + i * 3), -6 - i * 4)
-			var r: float = 3.0 - i * .35
-			foreground.draw_line(at + offset - Vector2(r, 0), at + offset + Vector2(r, 0),
-				Color(1, .96, .78, alpha * .8), 1.2, true)
-			foreground.draw_line(at + offset - Vector2(0, r), at + offset + Vector2(0, r),
-				Color(1, .96, .78, alpha * .8), 1.2, true)
+			var r: float = 3.2 - i * .35
+			foreground.draw_line(offset - Vector2(r, 0), offset + Vector2(r, 0),
+				Color(1, .96, .78, alpha * .92), 1.4, true)
+			foreground.draw_line(offset - Vector2(0, r), offset + Vector2(0, r),
+				Color(1, .96, .78, alpha * .92), 1.4, true)
 	foreground.draw_set_transform(Vector2.ZERO)
 
 func draw_coins() -> void:
@@ -1573,24 +1814,24 @@ func draw_header(a: Dictionary) -> void:
 		if effect.kind == "text" and effect.life > 0.0 and effect.age < effect.delay and effect.tier == 3:
 			in_flight += int(effect.value)
 	var score_text := "%d 分" % maxi(0, int(a.score) - in_flight)
-	var score_size := fit(score_text, px(19), HEADER_WIDTH, 10)
-	copy(foreground, score_text, Vector2(HEADER_CENTER, 23), score_size, INK, true)
+	var score_size := fit(score_text, px(15), HEADER_WIDTH, 10)
+	copy(foreground, score_text, Vector2(HEADER_CENTER, 21.5), score_size, INK, true)
 
 	var purse_text := "预计 %s 金币" % CoinFormat.format(roundi(shown_reward))
 	# While coins fly in, the purse itself reports the gain.
 	if coin_flight > 0.0 and coin_delta > 0:
 		purse_text = "预计 +%s" % CoinFormat.format(coin_delta)
-	var purse_size := fit(purse_text, px(11), HEADER_WIDTH - 20.0, 8)
+	var purse_size := fit(purse_text, px(10), HEADER_WIDTH - 20.0, 8)
 	var purse_width := width_of(purse_text, purse_size)
-	var icon_x := HEADER_CENTER - (purse_width + 16.0) * .5 + 6.0
+	var icon_x := HEADER_CENTER - (purse_width + 14.0) * .5 + 5.5
 	var bump := 1.0 + .30 * sin(clampf(coin_pulse / .52, 0.0, 1.0) * PI)
-	coin_home = Vector2(icon_x, 34.0)
-	draw_coin(foreground, coin_home, 6.5 * bump, 1.0)
-	copy(foreground, purse_text, Vector2(icon_x + 10.0, 38), purse_size, Kit.COIN_INK)
+	coin_home = Vector2(icon_x, 31.5)
+	draw_coin(foreground, coin_home, 5.5 * bump, 1.0)
+	copy(foreground, purse_text, Vector2(icon_x + 9.0, 35.0), purse_size, Kit.COIN_INK)
 	var goal: int = Rules.COIN_GOALS[Rules.rank(a.bubble.credit)] \
 		if Rules.rank(a.bubble.credit) < Rules.COIN_GOALS.size() else Rules.COIN_GOALS[-1]
 	var progress := 1.0 if maxed() else clampf(float(a.bubble.credit) / goal, 0.0, 1.0)
-	var bar := Rect2(HEADER_CENTER - HEADER_WIDTH * .5, 41.5, HEADER_WIDTH, 2.0)
+	var bar := Rect2(HEADER_CENTER - HEADER_WIDTH * .5, 38.0, HEADER_WIDTH, 2.0)
 	if Journal.style("scene/bubble/bub_score_board") == null:
 		foreground.draw_rect(bar, Color("d9bf92"))
 	foreground.draw_rect(Rect2(bar.position, Vector2(bar.size.x * progress, bar.size.y)),
@@ -1693,8 +1934,9 @@ func draw_gauges(a: Dictionary, warning: bool) -> void:
 	var lamp := Vector2(pip_x + 103.0, row_b - 5.0)
 	var lamp_on := Journal.texture("scene/bubble/bub_lamp_on")
 	var lamp_off := Journal.texture("scene/bubble/bub_lamp_off")
-	if a.bubble.energy >= Rules.ENERGY_TARGET:
-		var beat: float = 1.0 if reduced else 1.0 + .18 * sin(minf(1.0, ready_pulse / .8) * PI)
+	var special_ready: bool = a.bubble.energy >= Rules.ENERGY_TARGET or int(a.color) >= Rules.BOMB or int(a.next) >= Rules.BOMB
+	if special_ready:
+		var beat: float = 1.0 if reduced else 1.0 + .16 * sin(clock * 6.0 if ready_pulse <= 0.0 else minf(1.0, ready_pulse / .8) * PI)
 		if lamp_on != null:
 			var side := 16.0 * beat
 			foreground.draw_texture_rect(lamp_on, Rect2(lamp - Vector2(side * .5, side * .5), Vector2(side, side)), false)
@@ -1774,7 +2016,7 @@ func draw_plate(a: Dictionary) -> void:
 func big_notice() -> bool:
 	if activity.is_empty() or activity.ended:
 		return false
-	return activity.stage_wait > 0.0 or notice_kind == "clear" or notice_kind == "stage"
+	return activity.stage_wait > 0.0 or notice_kind == "clear" or notice_kind == "stage" or (notice_kind == "warn" and banner_time > 0.0)
 
 func banner_text() -> String:
 	if activity.stage_wait > 0.0:
@@ -1785,15 +2027,18 @@ func draw_banner() -> void:
 	var message := banner_text()
 	if message.is_empty():
 		return
-	var size := px(23)
+	var base_px := 20 if notice_kind == "warn" else (21 if message.length() > 8 else 23)
+	var size := fit(message, px(base_px), 368.0, 12)
 	var alpha := 1.0
 	if notice_kind != "clear":
-		alpha = clampf(banner_time / .2, 0.0, 1.0)
+		alpha = clampf(banner_time / .22, 0.0, 1.0)
 	var width := width_of(message, size)
+	var outline_col := Color("6e2216", alpha * .86) if notice_kind == "warn" else Color("33261a", alpha * .78)
+	var text_col := Color("ffe2cc", alpha) if notice_kind == "warn" else Color("fff6dd", alpha)
 	foreground.draw_string_outline(font, Vector2(240 - width * .5, 182), message,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, size, 5, Color("33261a", alpha * .75))
+		HORIZONTAL_ALIGNMENT_LEFT, -1, size, 5, outline_col)
 	foreground.draw_string(font, Vector2(240 - width * .5, 182), message,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color("fff6dd", alpha))
+		HORIZONTAL_ALIGNMENT_LEFT, -1, size, text_col)
 	if notice_kind == "stage" and int(activity.bubble.get("new_best", 0)) == int(activity.stage):
 		# A short static spark line: no loop, no extra card, no payout.
 		var sparkle := Color(1.0, .94, .70, alpha * .9)
