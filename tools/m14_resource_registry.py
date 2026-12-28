@@ -1,0 +1,35 @@
+"""Compile or verify the M14 player resource library, its release input list and offline receipts.
+Verified name-specific input lists, never a wholesale copy of tests or a release licence override.
+python -B -X utf8 tools/m14_resource_registry.py --write ; repeat without --write to verify.
+"""
+from m14_resources import *
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--write',action='store_true');a=ap.parse_args()
+    reg=Builder(a.write);reg.make_runtime();reg.make_homes();reg.make_maps()
+    index={'schema':'garden-guard.player-resources/1','maps':reg.maps,'homes':reg.homes,'runtime':reg.runtime,'world_assets':sorted(reg.world_edges)}
+    b=canon(index);meta=reg.emit(OUT/'index.json',b,'release-index')
+    stamp=GAME/'scripts/garden_guard/m14/resource_stamp.gd'
+    reg.emit(stamp,('extends RefCounted\n## Generated production identity, not a file system or old dev-tree signature.\nconst SIZE := %d\nconst SHA := "%s"\n'%(len(b),h(b))).encode(),'register-script')
+    loader=stamp.with_name('resource_catalog.gd');reg.emit(loader,loader.read_bytes(),'register-script')
+    deployment=stamp.with_name('deployment_stamp.gd');reg.emit(deployment,deployment.read_bytes(),'stage-template-script')
+    for path in sorted(reg.world_edges):
+        p=GAME/path[6:];b=p.read_bytes();reg.whitelist[path]={'path':path,'bytes':len(b),'sha256':h(b),'kind':'current-map-world-asset'}
+    if len({x['uid'] for x in reg.options.values()})!=len(reg.options):raise ValueError('colliding import UIDs')
+    # Explicit per-path accounting for the old audit, preserving witness-only vs player edges.
+    inv=[]
+    for row in list(csv.reader((REVIEW/'M13-runtime.csv').open(encoding='utf-8-sig')))[1:]:
+        name,lit,layers=row; short=name.removeprefix('tests/')
+        if short in reg.runtime:out='player-resource';target=reg.runtime[short]['path']
+        elif name.endswith('.gd'):out='player-or-diagnostic-script: see runtime-code disposition';target=''
+        elif short.startswith(('m8_forms/','m12_forms/','m12_forms_v2/')):out='inactive historic form or source witness';target=''
+        else:out='offline source witness or separately derived resource';target=''
+        inv.append({'original':name,'literal_player_edge':lit=='是','source_layers':layers.split(',') if layers else [],'classification':out,'emitted_resource':target})
+    dyn=list(csv.reader((REVIEW/'M13-dynamic.csv').open(encoding='utf-8-sig')))[1:]
+    counts=dict(collections.Counter(x[0] for x in dyn))
+    if len(inv)!=393 or len(dyn)!=250:raise ValueError('Historical baseline moved; inspect changed audit input')
+    details={'schema':'m14.development-resource-disposition/1','historical_runtime_rows':len(inv),'literal':sum(x['literal_player_edge'] for x in inv),'witness_only':sum(not x['literal_player_edge'] for x in inv),'rows':inv,'historical_dynamic_sites':[{'category':x[0],'file':x[1],'line':x[2],'operation':x[3]} for x in dyn],'dynamic_groups':counts,'sources':reg.witness,'active_poses':reg.formlog,'scope':'Resource inventory; runtime script and IO decisions are independently verified by the code audit.'}
+    reg.sync(DOC/'M14-resource-provenance.json',canon(details))
+    reg.sync(DOC/'M14-resource-allowlist.json',canon({'schema':'m14.release-resource-inputs/1','coverage':'M14 player data + resource catalog only; union with host dependency closure, engine imports, legally cleared existing assets and required license files','files':[reg.whitelist[n] for n in sorted(reg.whitelist)],'import_inputs':list(reg.options.values())}))
+    stats={'schema':'m14.resource-production/1','maps':len(reg.maps),'warehouses':len(reg.homes),'faces':sum(map(len,reg.homes.values())),'unique_runtime_resources':len(reg.runtime),'resource_sha256':meta['sha256'],'waves':sum(x['waves'] for x in reg.maps.values()),'direct_before_player_choices':sum(x['direct_before_choices'] for x in reg.maps.values()),'active_forms':len(reg.formlog),'active_pose_sheets':sum(len(x['clips']) for x in reg.formlog.values()),'categories':dict(collections.Counter(x['kind'] for x in reg.whitelist.values())),'offline_only':True}
+    reg.sync(DOC/'M14-resource-summary.json',canon(stats));print(json.dumps(stats,ensure_ascii=True))
+if __name__=='__main__':main()

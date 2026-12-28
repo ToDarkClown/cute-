@@ -1,7 +1,8 @@
 extends "res://scripts/garden_guard/s5_talent_tree.gd"
+const M13Id = preload("res://scripts/garden_guard/m13_identity.gd")
 ## Display projection only, mounted exclusively by the M8 menu. Never mutates
 ## Growth.items(), offers or formal purchase records.
-const NAMES_M8:={"paper_reach":"掷远","paper_guard":"添薪","paper_damage":"烈果","paper_health":"耐火绒","spec_claude":"绵延火垄","spec_fog":"雨势延留"}
+const NAMES_M8:=M13Id.PERK_NAMES
 
 func refresh_nodes()->void:
 	super.refresh_nodes()
@@ -30,8 +31,4 @@ func update_selection()->void:
 			if index<tip.ranks.size():tip.ranks[index].text=benefit(id,rank)
 
 func benefit(id:String,rank:int)->String:
-	if rank==0:return "尚未解锁"
-	match id:
-		"paper_reach":return "火萝卜基础投掷距离 +12；左键查看实战射程。"
-		"spec_fog":return "强雨时间 +%.1f 秒；减速只取最强。"%(float(rank)*0.2)
-		_:return "同路火区总长 +%d；同类加成合计最多 +16。"%(4*rank)
+	return M13Id.perk_benefit(id, rank)

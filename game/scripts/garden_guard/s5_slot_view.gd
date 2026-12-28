@@ -2826,7 +2826,7 @@ func draw_bet_console(target: Control, index: int, bet: int, _due: int, _availab
 		Color("ffb347") if on else Color("ae663b"), .12)
 	var icon_rect := Rect2(face.position + Vector2(5, 3.5), Vector2(face.size.x - 10, 31))
 	portrait_into(target, portraits[index], icon_rect, Color(1, 1, 1) if live else Color(.93, .91, .86))
-	var label: String = Rules.FRUIT_LABELS[index]
+	var label: String = Rules.fruit_label(index, app.art)
 	var label_area := Rect2(face.position + Vector2(3, 34.5), Vector2(face.size.x - 6, 12))
 	var font: Font = app.ui_theme.default_font
 	var points := Cabinet.fit_points(font, label, label_area, 10 + font_size_bonus, 8, 1)

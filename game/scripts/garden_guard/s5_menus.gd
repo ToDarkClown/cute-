@@ -1,4 +1,5 @@
 extends "res://scripts/garden_guard/s4_menus.gd"
+const M13Id = preload("res://scripts/garden_guard/m13_identity.gd")
 const PartnerStars := preload("res://scripts/garden_guard/s7_partner_stars.gd")
 const TalentTree=preload("res://scripts/garden_guard/s5_talent_tree.gd")
 const MechanismUI = preload("res://scripts/garden_guard/s7_2_battle_ui.gd")
@@ -1138,7 +1139,9 @@ func companion_photo(actor: String) -> void:
 	var reaction: Dictionary = app.model.camp_goals.REACTIONS[actor]
 	var spec: Dictionary = reaction.photo
 	var body: VBoxContainer = app.open_companion_menu(spec.title, true, 460) if app.small_mode() else page(spec.title)
-	var card := info_card(body, app.model.lookup(app.model.data.guardians, actor).name + "与团子兔", spec.text)
+	var who := M13Id.shown(app.model, actor, str(app.model.lookup(app.model.data.guardians, actor).name))
+	var caption: String = who+"把脸凑过来，和团子兔挤在镜头前。" if actor=="bigmouth" and M13Id.enabled_for(app.model) else str(spec.text)
+	var card := info_card(body, who + "与团子兔", caption)
 	var print_area := Control.new()
 	print_area.custom_minimum_size = Vector2(288, 172)
 	print_area.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -1344,7 +1347,7 @@ func fruit_prizes(round: Dictionary) -> void:
 			for cell in entry.cells:
 				if int(cell.actor) == rules.REPLAY:
 					continue
-				var name: String = rules.FRUIT_LABELS[int(cell.actor)]
+				var name: String = rules.fruit_label(int(cell.actor), app.art)
 				var factor := " · 奖项翻倍" if int(cell.factor) > 1 else ""
 				parts.append("%s ×%d%s · %s 金币" % [name, cell.multiplier, factor, FruitResult.coin_text(int(cell.paid))])
 			if int(entry.direct_paid) > 0:
@@ -1357,7 +1360,7 @@ func fruit_prizes(round: Dictionary) -> void:
 		var fixed := PackedStringArray()
 		for index in award.fixed_cells:
 			var tile: Array = rules.TRACK[index]
-			fixed.append("%s ×%d" % [rules.FRUIT_LABELS[tile[0]], tile[1]])
+			fixed.append("%s ×%d" % [rules.fruit_label(int(tile[0]), app.art), tile[1]])
 		if not fixed.is_empty():
 			description += "\n" + "、".join(fixed)
 		info_card(body, "%s · S%d" % [award.name, award.level], description)
@@ -1409,7 +1412,7 @@ func collections(section: String = "photo") -> void:
 			for actor in m.guardian_ids_by_food():
 				if actor not in c.companion_affection.photos:
 					continue
-				var card := info_card(body, m.lookup(m.data.guardians, actor).name + "与团子兔", "伙伴合照", app.art.portrait(actor))
+				var card := info_card(body, M13Id.shown(m, actor, str(m.lookup(m.data.guardians, actor).name)) + "与团子兔", "伙伴合照", app.art.portrait(actor))
 				choice(card, "查看合照", companion_photo.bind(actor)).tooltip_text=""
 		"hanging":
 			if m.state.profile.decor.is_empty():

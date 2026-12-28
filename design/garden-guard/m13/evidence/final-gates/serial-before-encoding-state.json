@@ -1,0 +1,138 @@
+{
+  "status": "done",
+  "jobs": [
+    {
+      "name": "candidate_sources",
+      "command": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m13_core_projection.py"
+      ],
+      "status": "done",
+      "start": 1798430185.8168066,
+      "exit_code": 0,
+      "finish": 1798430185.9502406
+    },
+    {
+      "name": "candidate_resources",
+      "command": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m13_resource_acceptance.py"
+      ],
+      "status": "done",
+      "start": 1798430186.3936574,
+      "exit_code": 0,
+      "finish": 1798430188.8053944
+    },
+    {
+      "name": "candidate_registry",
+      "command": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m13_runtime_registry.py"
+      ],
+      "status": "done",
+      "start": 1798430189.2707736,
+      "exit_code": 0,
+      "finish": 1798430192.5120127
+    },
+    {
+      "name": "m12_v2_art",
+      "command": [
+        "C:\\Users\\ye\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m12_v2_asset_guard.py",
+        "--deep"
+      ],
+      "status": "done",
+      "start": 1798430192.9690976,
+      "exit_code": 0,
+      "finish": 1798430193.541304
+    },
+    {
+      "name": "m12_v1_art",
+      "command": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m12_asset_guard.py"
+      ],
+      "status": "done",
+      "start": 1798430193.996944,
+      "exit_code": 0,
+      "finish": 1798430194.1200118
+    },
+    {
+      "name": "arcade_static",
+      "command": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/test_m13_arcade_identity.py"
+      ],
+      "status": "done",
+      "start": 1798430194.5788631,
+      "exit_code": 0,
+      "finish": 1798430194.800795
+    },
+    {
+      "name": "migration_static",
+      "command": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/test_m13_migration.py"
+      ],
+      "status": "done",
+      "start": 1798430195.2802153,
+      "exit_code": 0,
+      "finish": 1798430195.4628422
+    },
+    {
+      "name": "engine_gates",
+      "command": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/check_m45_v5_engine_gate.py"
+      ],
+      "status": "done",
+      "start": 1798430195.9577496,
+      "exit_code": 1,
+      "finish": 1798430456.6054888
+    },
+    {
+      "name": "python_full",
+      "command": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-v"
+      ],
+      "status": "done",
+      "start": 1798430457.055241,
+      "exit_code": 1,
+      "finish": 1798431996.9104276
+    }
+  ],
+  "finish": 1798431997.1425903
+}

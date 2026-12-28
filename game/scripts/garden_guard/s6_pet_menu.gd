@@ -1,4 +1,5 @@
 extends RefCounted
+const M13Id = preload("res://scripts/garden_guard/m13_identity.gd")
 ## S6 桌宠菜单（陪伴 / 打字共用）
 ##
 ## 设计边界：
@@ -679,8 +680,8 @@ func _companion_card(parent: Container, actor: String, current: bool, typing := 
 		button.disabled = not unlocked
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if unlocked or not typing else Control.CURSOR_ARROW
-	var info: Dictionary = app.model.lookup(app.model.data.guardians, actor)
-	button.tooltip_text = String(info.name) if unlocked else String(info.name) + " · " + app.model.companion_unlock_hint(actor)
+	var shown_name := _actor_name(actor)
+	button.tooltip_text = shown_name if unlocked else shown_name + " · " + app.model.companion_unlock_hint(actor)
 	_style(button, CARD_BG, CARD_HOVER, CARD_PRESS, CARD_EDGE, 10)
 	if current:
 		_selected_style(button)
@@ -706,7 +707,7 @@ func _companion_card(parent: Container, actor: String, current: bool, typing := 
 	if not unlocked:
 		frame.modulate = Color(1, 1, 1, .62 if typing else .38)
 	box.add_child(frame)
-	var name_label := _label(box, String(info.name), 13 if typing else 12, Kit.INK if unlocked else Kit.INK_MUTED, typing)
+	var name_label := _label(box, shown_name, 13 if typing else 12, Kit.INK if unlocked else Kit.INK_MUTED, typing)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var state := ("使用中" if typing else "当前") if current else "已解锁" if unlocked else "未解锁"
@@ -715,7 +716,7 @@ func _companion_card(parent: Container, actor: String, current: bool, typing := 
 	state_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.pressed.connect(func() -> void:
 		if not unlocked:
-			app.notify(String(info.name) + " · " + app.model.companion_unlock_hint(actor))
+			app.notify(shown_name + " · " + app.model.companion_unlock_hint(actor))
 			return
 		if typing:
 			if app.select_typing_companion(actor):
@@ -723,7 +724,7 @@ func _companion_card(parent: Container, actor: String, current: bool, typing := 
 			return
 		if actor != app.model.state.camp.selected_companion_id:
 			app.model.camp_goals.select_actor(actor)
-			app.commit("换上了 " + String(info.name), "click")
+			app.commit("换上了 " + shown_name, "click")
 		app.close_modal())
 
 func _typing_portrait(actor: String) -> Texture2D:
@@ -967,7 +968,7 @@ func _pet_mode() -> String:
 
 func _actor_name(actor: String) -> String:
 	var info: Dictionary = app.model.lookup(app.model.data.guardians, actor)
-	return String(info.get("name", actor))
+	return M13Id.shown(app.model, actor, String(info.get("name", actor)))
 
 func _pet_status() -> String:
 	var camp: Dictionary = app.model.state.camp

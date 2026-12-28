@@ -91,17 +91,21 @@ var boost_lift := 0.0
 var boost_scale := Vector2.ONE
 var boost_tint := Color.WHITE
 
+var m14_head_metric:Callable
+
+static func actual_idle_head_offset(texture:Texture2D)->float:
+	var image:=texture.get_image()
+	if image==null or image.is_empty():return INF
+	if image.is_compressed():image.decompress()
+	var visible_pixels:=image.get_used_rect()
+	return float(visible_pixels.position.y)/image.get_height()*texture.get_height()-texture.get_height()*.5
+
 func head_anchor() -> Vector2:
 	if is_inf(idle_head_offset):
 		var frames := sprite.sprite_frames
 		if frames.has_animation(&"idle") and frames.get_frame_count(&"idle") > 0:
 			var texture := frames.get_frame_texture(&"idle", 0)
-			var image := texture.get_image()
-			if image != null and not image.is_empty():
-				if image.is_compressed():
-					image.decompress()
-				var visible_pixels := image.get_used_rect()
-				idle_head_offset = float(visible_pixels.position.y) / image.get_height() * texture.get_height() - texture.get_height() * .5
+			idle_head_offset=m14_head_metric.call(texture) if m14_head_metric.is_valid() else actual_idle_head_offset(texture)
 		if is_inf(idle_head_offset):
 			idle_head_offset = -46.0
 	return position + sprite.position + (sprite.offset + Vector2(0, idle_head_offset)) * sprite.scale

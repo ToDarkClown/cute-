@@ -1,0 +1,84 @@
+{
+	"complete": false,
+	"failures": [],
+	"ready": {
+		"actual_actors": {
+			"bell": {
+				"cost": 3,
+				"damage": 0,
+				"high_radius": 182,
+				"hp": 42,
+				"radius": 182,
+				"unlocked": false
+			},
+			"bigmouth": {
+				"cost": 2,
+				"damage": 8,
+				"high_radius": 94,
+				"hp": 78,
+				"radius": 94,
+				"unlocked": true
+			},
+			"claude": {
+				"cost": 5,
+				"damage": 6,
+				"high_radius": 112,
+				"hp": 46,
+				"radius": 112,
+				"unlocked": false
+			},
+			"deepseek": {
+				"cost": 4,
+				"damage": 7,
+				"high_radius": 116,
+				"hp": 46,
+				"radius": 116,
+				"unlocked": false
+			},
+			"fog": {
+				"cost": 3,
+				"damage": 2,
+				"high_radius": 97,
+				"hp": 40,
+				"radius": 97,
+				"unlocked": false
+			},
+			"healer": {
+				"cost": 2,
+				"damage": 0,
+				"high_radius": 184,
+				"hp": 44,
+				"radius": 184,
+				"unlocked": true
+			},
+			"longneck": {
+				"cost": 4,
+				"damage": 8,
+				"high_radius": 104,
+				"hp": 44,
+				"radius": 104,
+				"unlocked": false
+			},
+			"mushroom": {
+				"cost": 6,
+				"damage": 8,
+				"high_radius": 116,
+				"hp": 40,
+				"radius": 116,
+				"unlocked": false
+			}
+		},
+		"bgm": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3",
+		"candidate_id": "G001-6ffab6003361b40514",
+		"coins": 4500,
+		"effective_id": "2af89380f57fd2c2526e56ad010d34ada5ea2391c1dd152392d5815e89422f49",
+		"food": 4,
+		"id": "G001",
+		"mode": "m13-isolated",
+		"profile": "C",
+		"wave_counts": [
+			2,
+			4
+		]
+	}
+}

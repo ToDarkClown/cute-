@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Invalid access to property or key 'tree' on a base object of type 'Dictionary'.
+   at: grant_s5 (res://scripts/garden_guard/s5_model.gd:324)
+   GDScript backtrace (most recent call first):
+       [0] grant_s5 (res://scripts/garden_guard/s5_model.gd:324)
+       [1] migrate (res://scripts/garden_guard/s5_model.gd:285)
+       [2] migrate_economy (res://scripts/garden_guard/s5_save_store.gd:682)
+       [3] load_serial (res://scripts/garden_guard/s5_save_store.gd:658)
+       [4] load_state (res://scripts/garden_guard/s5_save_store.gd:640)
+       [5] run (res://tests/m13_migration_validation.gd:70)
+M13 native-save assertions=81 failures=["new old reader pet and paid assets: ", "early old reader pet and paid assets: ", "mid old reader pet and paid assets: ", "late old reader pet and paid assets: ", "cleared old reader pet and paid assets: ", "legacy old reader pet and paid assets: "]

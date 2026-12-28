@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_detects_corrupt_plain_pck (__main__.Candidate.test_detects_corrupt_plain_pck) ... ok\ntest_engine_errors_and_continue_pointer (__main__.Candidate.test_engine_errors_and_continue_pointer) ... ok\ntest_four_new_directories_and_scrub_env (__main__.Candidate.test_four_new_directories_and_scrub_env) ... ok\ntest_new_slot_and_resume_preserve_prior (__main__.Candidate.test_new_slot_and_resume_preserve_prior) ... ok\ntest_numeric_level_boundaries (__main__.Candidate.test_numeric_level_boundaries) ... ok\ntest_positive_remap_and_negative_leaks (__main__.Candidate.test_positive_remap_and_negative_leaks) ... ok\ntest_reject_external_pointer (__main__.Candidate.test_reject_external_pointer) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.030s\n\nOK\n",
+  "scope": "offline seven cases: includes fatal/nonfatal classification"
+}

@@ -1,0 +1,162 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"actual_actors": {
+			"bell": {
+				"cost": 3,
+				"damage": 0,
+				"high_radius": 182,
+				"hp": 42,
+				"radius": 182,
+				"unlocked": false
+			},
+			"bigmouth": {
+				"cost": 2,
+				"damage": 8,
+				"high_radius": 94,
+				"hp": 78,
+				"radius": 94,
+				"unlocked": true
+			},
+			"claude": {
+				"cost": 5,
+				"damage": 6,
+				"high_radius": 112,
+				"hp": 46,
+				"radius": 112,
+				"unlocked": false
+			},
+			"deepseek": {
+				"cost": 4,
+				"damage": 7,
+				"high_radius": 116,
+				"hp": 46,
+				"radius": 116,
+				"unlocked": false
+			},
+			"fog": {
+				"cost": 3,
+				"damage": 2,
+				"high_radius": 97,
+				"hp": 40,
+				"radius": 97,
+				"unlocked": false
+			},
+			"healer": {
+				"cost": 2,
+				"damage": 0,
+				"high_radius": 184,
+				"hp": 44,
+				"radius": 184,
+				"unlocked": true
+			},
+			"longneck": {
+				"cost": 4,
+				"damage": 8,
+				"high_radius": 104,
+				"hp": 44,
+				"radius": 104,
+				"unlocked": true
+			},
+			"mushroom": {
+				"cost": 6,
+				"damage": 8,
+				"high_radius": 116,
+				"hp": 40,
+				"radius": 116,
+				"unlocked": false
+			}
+		},
+		"bgm": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3",
+		"candidate_id": "G004-f637f7350420a2d064",
+		"checks": [
+			{
+				"label": "real live M13, not a predecessor grant",
+				"ok": true
+			},
+			{
+				"label": "unskipped first play",
+				"ok": true
+			},
+			{
+				"label": "single button longneck",
+				"ok": true
+			},
+			{
+				"label": "readable prompt longneck",
+				"ok": true
+			},
+			{
+				"label": "截图 read-longneck",
+				"ok": true
+			},
+			{
+				"label": "dismiss longneck",
+				"ok": true
+			},
+			{
+				"label": "截图 levels",
+				"ok": true
+			},
+			{
+				"label": "截图 chapter-3",
+				"ok": true
+			},
+			{
+				"label": "locked G031",
+				"ok": true
+			},
+			{
+				"label": "截图 chapter-5",
+				"ok": true
+			},
+			{
+				"label": "locked G051",
+				"ok": true
+			},
+			{
+				"label": "截图 chapter-14",
+				"ok": true
+			},
+			{
+				"label": "locked G141",
+				"ok": true
+			},
+			{
+				"label": "截图 chapter-29",
+				"ok": true
+			},
+			{
+				"label": "locked G291",
+				"ok": true
+			}
+		],
+		"cleared": [
+			"G001",
+			"L01",
+			"G002",
+			"L02",
+			"G003",
+			"L03"
+		],
+		"coins": 9300,
+		"effective_id": "a417863e0d2102acc6334481220aed3792ca7deaa65a29ecd132a389c41fc168",
+		"food": 6,
+		"id": "G004",
+		"mode": "m13-isolated",
+		"profile": "live",
+		"read": [
+			"longneck"
+		],
+		"wallet": 9300,
+		"wave_counts": [
+			15,
+			15,
+			16,
+			16,
+			19,
+			15
+		]
+	}
+}

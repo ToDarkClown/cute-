@@ -1,4 +1,5 @@
 extends RefCounted
+const M13Id = preload("res://scripts/garden_guard/m13_identity.gd")
 
 const Economy := preload("res://scripts/garden_guard/economy/rules.gd")
 const Progress := preload("res://scripts/garden_guard/s5_progress.gd")
@@ -178,6 +179,7 @@ static func gate_label(gate: String) -> String:
 
 static func milestones(model: RefCounted) -> Array:
 	var list: Array = config().milestones.duplicate(true)
+	var candidate := M13Id.enabled_for(model)
 	for index in list.size():
 		if list[index].id == "new_boss":
 			list[index] = milestone("new_boss", "S7-2 隔离样板", "",
@@ -185,13 +187,13 @@ static func milestones(model: RefCounted) -> Array:
 			break
 	var progression: Dictionary = model.campaign.progression
 	for actor in progression.recruit_after:
-		list.append(milestone("guard/" + actor, model.lookup(model.data.guardians, actor).name, progression.recruit_after[actor],
+		list.append(milestone("guard/" + actor, M13Id.name_for(actor, str(model.lookup(model.data.guardians, actor).name), candidate), progression.recruit_after[actor],
 			"开放主线招募。", "partners"))
 	for id in progression.crops_after:
 		list.append(milestone("crop/" + id, model.crop_name(id), progression.crops_after[id], "开放主线播种。", ""))
 	for id in model.CampaignSkills.ORDER:
 		var skill: Dictionary=model.CampaignSkills.CARDS[id]
-		list.append(milestone("tool/" + id, skill.name, skill.gate, skill.hint, "talents"))
+		list.append(milestone("tool/" + id, skill.name, skill.gate, model.tool_effect(id) if candidate and id=="radish_decoy" else skill.hint, "talents"))
 	list.append(milestone("facilities", "路线设施", progression.facilities_after, "可在道路上布置设施。", "talents"))
 	list.append(milestone("battle_plot", "主线第三块田", progression.third_plot_after, "出征时可用第三块粮田。", ""))
 	list.append(milestone("garden_plots", "小院开垦", "", "小院管理中心可扩建到四块菜地。", "garden"))
@@ -201,11 +203,11 @@ static func milestones(model: RefCounted) -> Array:
 	# Actor/tier IDs cannot collide with old (shared or Bell-only) notices.
 	for id in config().partners:
 		var partner: Dictionary = items()[id]
-		var name: String = model.lookup(model.data.guardians, partner.actor).name
+		var name := M13Id.name_for(partner.actor,str(model.lookup(model.data.guardians, partner.actor).name),candidate)
 		for i in partner.levels.size():
 			var step: Dictionary = partner.levels[i]
 			list.append(milestone("specialization/%s/%d" % [id, i + 1], "%s专精 %s" % [name, "★".repeat(i + 1)],
-				step.gate, step.text, "partners"))
+				step.gate, M13Id.perk_benefit(id,i+1) if candidate and id in ["spec_fog","spec_claude"] else str(step.text), "partners"))
 	var by_gate := {}
 	for id in items():
 		var item: Dictionary = items()[id]
@@ -214,7 +216,7 @@ static func milestones(model: RefCounted) -> Array:
 		for index in item.levels.size():
 			var gate: String = item.levels[index].gate
 			if not gate.is_empty():
-				by_gate.get_or_add(gate, []).append("%s Lv.%d" % [item.name, index + 1])
+				by_gate.get_or_add(gate, []).append("%s Lv.%d" % [M13Id.PERK_NAMES.get(id,item.name) if candidate else item.name, index + 1])
 	for gate in by_gate:
 		list.append(milestone("talents/" + gate, "战斗天赋开放", gate, "、".join(by_gate[gate]), "talents"))
 	list.sort_custom(func(a, b): return not a.get("planned", false) if a.get("planned", false) != b.get("planned", false) else a.gate < b.gate)

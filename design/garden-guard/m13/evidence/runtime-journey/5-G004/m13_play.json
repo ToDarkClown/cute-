@@ -1,0 +1,210 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"actual_actors": {
+			"bell": {
+				"cost": 3,
+				"damage": 0,
+				"high_radius": 182,
+				"hp": 42,
+				"radius": 182,
+				"unlocked": false
+			},
+			"bigmouth": {
+				"cost": 2,
+				"damage": 8,
+				"high_radius": 94,
+				"hp": 78,
+				"radius": 94,
+				"unlocked": true
+			},
+			"claude": {
+				"cost": 5,
+				"damage": 6,
+				"high_radius": 112,
+				"hp": 46,
+				"radius": 112,
+				"unlocked": false
+			},
+			"deepseek": {
+				"cost": 4,
+				"damage": 7,
+				"high_radius": 116,
+				"hp": 46,
+				"radius": 116,
+				"unlocked": false
+			},
+			"fog": {
+				"cost": 3,
+				"damage": 2,
+				"high_radius": 97,
+				"hp": 40,
+				"radius": 97,
+				"unlocked": false
+			},
+			"healer": {
+				"cost": 2,
+				"damage": 0,
+				"high_radius": 184,
+				"hp": 44,
+				"radius": 184,
+				"unlocked": true
+			},
+			"longneck": {
+				"cost": 4,
+				"damage": 8,
+				"high_radius": 104,
+				"hp": 44,
+				"radius": 104,
+				"unlocked": true
+			},
+			"mushroom": {
+				"cost": 6,
+				"damage": 8,
+				"high_radius": 116,
+				"hp": 40,
+				"radius": 116,
+				"unlocked": false
+			}
+		},
+		"bgm": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3",
+		"candidate_id": "G004-f637f7350420a2d064",
+		"checks": [
+			{
+				"label": "real live M13, not a predecessor grant",
+				"ok": true
+			},
+			{
+				"label": "real resume retains wallet/progress",
+				"ok": true
+			},
+			{
+				"label": "paid and learned through the preceding 3 actual wins",
+				"ok": true
+			},
+			{
+				"label": "G004 unlocked/G005 locked",
+				"ok": true
+			},
+			{
+				"label": "截图 m13-continued-selector",
+				"ok": true
+			},
+			{
+				"label": "G004 real ordinary deployment",
+				"ok": true
+			},
+			{
+				"label": "G004 began normal combat before retry",
+				"ok": true
+			},
+			{
+				"label": "G004 real first wave resolved",
+				"ok": true
+			},
+			{
+				"label": "截图 m13-g004-after-wave",
+				"ok": true
+			},
+			{
+				"label": "reachable RestartConfirm",
+				"ok": true
+			},
+			{
+				"label": "native confirmed restart removes old guard, route, and stage",
+				"ok": true
+			},
+			{
+				"label": "native restart kept earlier settlement; zero old units",
+				"ok": true
+			},
+			{
+				"label": "normal campaign handbook opened",
+				"ok": true
+			},
+			{
+				"label": "截图 m13-handbook",
+				"ok": true
+			},
+			{
+				"label": "real owned-cosmetics shop reachable",
+				"ok": true
+			},
+			{
+				"label": "截图 m13-shop",
+				"ok": true
+			},
+			{
+				"label": "actual companion mode garden",
+				"ok": true
+			},
+			{
+				"label": "companion viewport garden",
+				"ok": true
+			},
+			{
+				"label": "actual companion mode pet",
+				"ok": true
+			},
+			{
+				"label": "companion viewport pet",
+				"ok": true
+			},
+			{
+				"label": "arcade hub reachable without purchase/wager",
+				"ok": true
+			},
+			{
+				"label": "截图 m13-arcade",
+				"ok": true
+			},
+			{
+				"label": "seed catching card is available",
+				"ok": true
+			},
+			{
+				"label": "seed catching actually entered",
+				"ok": true
+			},
+			{
+				"label": "exit minigame returned to its real hub",
+				"ok": true
+			},
+			{
+				"label": "returned from modes with unchanged wallet",
+				"ok": true
+			}
+		],
+		"cleared": [
+			"G001",
+			"L01",
+			"G002",
+			"L02",
+			"G003",
+			"L03"
+		],
+		"coins": 9300,
+		"effective_id": "9c181c240450456d2ec42c59450662c6a22a7ec01e01daa57a7cc72858a8952e",
+		"food": 6,
+		"g004_combat": {
+			"food": 4,
+			"hp": 10,
+			"phase": "prep",
+			"wave": 1
+		},
+		"id": "G004",
+		"mode": "m13-isolated",
+		"profile": "live",
+		"resumed": true,
+		"wallet": 9300,
+		"wave_counts": [
+			15,
+			15,
+			16,
+			16,
+			19,
+			15
+		]
+	}
+}

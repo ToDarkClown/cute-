@@ -1,0 +1,136 @@
+{
+  "source": "tmp/checks/m13-arcade-native-1798427988272",
+  "baseline": "d66c09c24f820e7a571c7701d8dd183df8d02c31",
+  "engine": "Godot 4.7.2.stable / Compatibility / Intel Iris Xe",
+  "type": "actual native serial controls; fixed card receipt; no wager/purchase",
+  "assertions": 141,
+  "files": [
+    {
+      "file": "hub-slots.png",
+      "bytes": 1806836,
+      "sha256": "3e9a830ce36fa942869905028c6e045d87b9de95c8c8ab975fb72b18eccc4d68",
+      "native_pixels": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "m13_arcade_probe.engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "file": "m13_arcade_probe.json",
+      "bytes": 1262,
+      "sha256": "b25bfd5a37179190ae079995d7adf1878551e4d0d20f381bc7bb4c303de4eb5c"
+    },
+    {
+      "file": "pack-detail-controlled.png",
+      "bytes": 489655,
+      "sha256": "50c4f06d9fb758095961fa9c69451118464a9513dd9f5629ab0177afd5220719",
+      "native_pixels": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "pack-dex-controlled.png",
+      "bytes": 256890,
+      "sha256": "4c97b26dce9a594d50244975833f58c63a57e02ff26a61a3206d39752631ec43",
+      "native_pixels": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "pack-result-controlled.png",
+      "bytes": 1108244,
+      "sha256": "900e5fb921b6e92fee53126f76a41e70961e7abc7c622f2563061b69cf4a03d3",
+      "native_pixels": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "play_ball.png",
+      "bytes": 919513,
+      "sha256": "adb792ada64af7ffef99053f292fa03f05d8a5ca616c44e8e1b2c51bf63ee989",
+      "native_pixels": [
+        960,
+        800
+      ]
+    },
+    {
+      "file": "play_bubble.png",
+      "bytes": 1018836,
+      "sha256": "2e9dd5b002043e9d94d16a3e2190d26720e1fe3ce2187084e4d513fbb05bc98e",
+      "native_pixels": [
+        960,
+        800
+      ]
+    },
+    {
+      "file": "play_fruit.png",
+      "bytes": 1314399,
+      "sha256": "5eeff79a0ea8b85be2d24d75435f1a280fc6b527aea7e61353172f36bbf71a71",
+      "native_pixels": [
+        1140,
+        885
+      ]
+    },
+    {
+      "file": "play_marble.png",
+      "bytes": 1116661,
+      "sha256": "bac1fd1038be5b4877d25378bc682d7cf9cd6f85e18e975972d1b75e65e952ba",
+      "native_pixels": [
+        960,
+        800
+      ]
+    },
+    {
+      "file": "play_pack.png",
+      "bytes": 859116,
+      "sha256": "c9a03cca45fb6be88b3df5d76d7f38bc126dba8e75d4dc83ee7e0ffbb7e15da6",
+      "native_pixels": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "play_pea.png",
+      "bytes": 1016287,
+      "sha256": "3cee9adf0bf0ee9e6a4a06c6a9c7e81a7d03041bdbd91a956c7286e79303e359",
+      "native_pixels": [
+        960,
+        800
+      ]
+    },
+    {
+      "file": "play_pinball.png",
+      "bytes": 1001147,
+      "sha256": "7fa0b77219bf7ea882fb5ceb035f78340f582924f7acb635137a09121be5558c",
+      "native_pixels": [
+        960,
+        800
+      ]
+    },
+    {
+      "file": "play_sky.png",
+      "bytes": 299244,
+      "sha256": "ba07e770d92b2e45aa008e1e03f55cbf29dac528bc311a5a59f7e4a29da36f9f",
+      "native_pixels": [
+        600,
+        915
+      ]
+    },
+    {
+      "file": "play_slots.png",
+      "bytes": 705784,
+      "sha256": "178e9fb6c7c0b248f33e1ac005c82bfa8480967a757ddb63b70be50276f49b6c",
+      "native_pixels": [
+        1140,
+        1080
+      ]
+    }
+  ]
+}

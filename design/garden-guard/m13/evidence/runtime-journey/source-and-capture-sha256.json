@@ -1,0 +1,486 @@
+{
+  "prior_failed_attempts": [
+    {
+      "folder": "tmp/checks/m13-live-G001-1798427892529582900",
+      "notes": "early setup or headless build; not substitute for final native course",
+      "observed_complete": false,
+      "observed_failures": [
+        "M13实际模型与候选签名不一致"
+      ],
+      "sha256": "fc2dde4c82145397c04a392b7fb0a478445163fb537a96d8c3418c31c2a76255"
+    },
+    {
+      "folder": "tmp/checks/m13-live-G001-1798427920742001500",
+      "notes": "early setup or headless build; not substitute for final native course",
+      "observed_complete": true,
+      "observed_failures": [],
+      "sha256": "8bc9f8800902675d15d37435f083d92604b52c3d68e561cd6bab5243f9fc31b6"
+    },
+    {
+      "folder": "tmp/checks/m13-live-G001-1798427941950915000",
+      "notes": "early setup or headless build; not substitute for final native course",
+      "observed_complete": true,
+      "observed_failures": [],
+      "sha256": "e9d215ebef1e06d9d6808fee71f208d4b1257699a8ad53ebdc9017ced7f23dda"
+    },
+    {
+      "folder": "tmp/checks/m13-live-G001-1798428277279831500",
+      "notes": "early setup or headless build; not substitute for final native course",
+      "observed_complete": true,
+      "observed_failures": [],
+      "sha256": "8bc9f8800902675d15d37435f083d92604b52c3d68e561cd6bab5243f9fc31b6"
+    }
+  ],
+  "qualification_files": {
+    "candidate-resource-qualification.json": "d07d3473b44da9cba6bf13e2045a491f310a7bfff2172196bb677cf51d794138",
+    "runtime-dependencies.json": "583f4bdae0ef1e8cf643107d3929b26d5d2bd8b8cf8909b734a472eab6c046f3"
+  },
+  "runs": [
+    {
+      "actual_engine_log_sha": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "assertions": 44,
+      "candidate_id": "G001-6ffab6003361b40514",
+      "capture_hashes": [
+        {
+          "archived": false,
+          "file": "after-0.png",
+          "sha256": "bea40a34408ea79402ffb3b6a08aa70649b9fb5c539edc03d6ea0ac93624e279"
+        },
+        {
+          "archived": true,
+          "file": "after-1.png",
+          "sha256": "8e60dbc98b268e2188e5ee989c282d56ff01553adf9d9a4e59723e01823ccaa0"
+        },
+        {
+          "archived": false,
+          "file": "prep-0.png",
+          "sha256": "235669f75425f85885e34d7ffa614891a3d7ef23b00ddf56a4ed5901c6bbdab1"
+        },
+        {
+          "archived": false,
+          "file": "prep-1.png",
+          "sha256": "12fd44fd57eaaf328cfe94dfb67787a803ba686e5f85f6921b9b4e199c477a80"
+        },
+        {
+          "archived": true,
+          "file": "read-harvest.png",
+          "sha256": "5a9cba2edafdc5db2551cc88422b5297a24b60ec7ddf8da15f8e792e2950e896"
+        },
+        {
+          "archived": false,
+          "file": "read-M02.png",
+          "sha256": "eec7c130a89ed040355ff622645dfeac7d3a6b349fe12039d515727a093042b1"
+        },
+        {
+          "archived": false,
+          "file": "read-M03.png",
+          "sha256": "270b8c5b8bb02c6799e63695185347b6001492e0b378df6614aec2d02bf9d9b2"
+        },
+        {
+          "archived": false,
+          "file": "read-M05.png",
+          "sha256": "14e77bcb1d66c6785cdafb8e394b979e9886f6a613b2d61b5ce860ccfcc21c07"
+        },
+        {
+          "archived": false,
+          "file": "read-M06.png",
+          "sha256": "8e60dbc98b268e2188e5ee989c282d56ff01553adf9d9a4e59723e01823ccaa0"
+        },
+        {
+          "archived": false,
+          "file": "read-plant.png",
+          "sha256": "e118a40af2b27e0d51630bcee21695ae7101f9d262a72c86281903055ee1d716"
+        },
+        {
+          "archived": false,
+          "file": "read-prep.start.png",
+          "sha256": "43fb55ec7bcd3c9a3631daaa4e002a89e11fb032b3b63289ee1139879b3cc2d2"
+        },
+        {
+          "archived": false,
+          "file": "read-warehouse.png",
+          "sha256": "03c1078e2e212196ca3770e717eb5e5c7f1fb149f207744cce0fb99945a90cfa"
+        },
+        {
+          "archived": false,
+          "file": "seed.png",
+          "sha256": "4e8134bd220a361dceb0fe1933afeabc3cc167cd90632ec309ef96d581d3cf4e"
+        }
+      ],
+      "effective_id": "bed138bc7514aeaa73e10018259d8de383564f7bcfebb33199c39358e51ea82e",
+      "level": "G001",
+      "project_owner_play": false,
+      "snapshot_written_to_evidence": false,
+      "tmp_dir": "tmp/checks/m13-live-G001-1798428920491408100"
+    },
+    {
+      "actual_engine_log_sha": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "assertions": 29,
+      "candidate_id": "G002-3f273aa1de399a79f5",
+      "capture_hashes": [
+        {
+          "archived": false,
+          "file": "after-0.png",
+          "sha256": "8c50d4a803db595d78e745451b9c8b8138206207da9d078941119b3eb6b04891"
+        },
+        {
+          "archived": false,
+          "file": "after-1.png",
+          "sha256": "b126f755a7632240425b192b63f76f03b7acfca9490ca830004a9d9483c7c81a"
+        },
+        {
+          "archived": false,
+          "file": "prep-0.png",
+          "sha256": "77b1e9a5b0a2e55066a19a1dd033d607688c29ad96b92c66aaa6b725cbc1dd3d"
+        },
+        {
+          "archived": false,
+          "file": "prep-1.png",
+          "sha256": "fa9d9693e6ea66fa375e1e662b7c407a2f7a824ed6dc5b63820be37dc09c287a"
+        },
+        {
+          "archived": false,
+          "file": "read-lanes.png",
+          "sha256": "a1bb3c8750504a8f06a22ad0b50187023251572522ac71a1223aad17c6d5cf34"
+        },
+        {
+          "archived": false,
+          "file": "read-levels.entry.png",
+          "sha256": "0da0ee80ddda5d721013780bde8f5e6ba5dc0d1362b2218633217661cc70fc99"
+        },
+        {
+          "archived": false,
+          "file": "read-range.foot.png",
+          "sha256": "34e2eddc3559ad73316d5be4590c3682f24782b82e4168535044f0abaa9b08c5"
+        },
+        {
+          "archived": false,
+          "file": "read-recall.png",
+          "sha256": "4e3db47f6d6db50977e44f45f1b1b1bc243434b472c5f3566306bfeddeb749b5"
+        },
+        {
+          "archived": true,
+          "file": "recall.png",
+          "sha256": "84c0a4f864f46c3d1d1b65206942584ae5ad5f65e7f571fb1c4ae7aaf08a01e2"
+        },
+        {
+          "archived": false,
+          "file": "seed.png",
+          "sha256": "b0693ac3c3b193eaf821d9e87c8323d125a7c0434863a967538354d7276c2edb"
+        }
+      ],
+      "effective_id": "2cbcc09efa49ed6faa9d0d78b38de280983e106c2a0a9c2092b74122b19801d8",
+      "level": "G002",
+      "project_owner_play": false,
+      "snapshot_written_to_evidence": false,
+      "tmp_dir": "tmp/checks/m13-live-G002-1798428943433889200"
+    },
+    {
+      "actual_engine_log_sha": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "assertions": 134,
+      "candidate_id": "G003-4aa0c99f72ed1c6452",
+      "capture_hashes": [
+        {
+          "archived": false,
+          "file": "after-0.png",
+          "sha256": "ce7c8909ed6def6c4a546794d1426a50fc8745f8f156376ecfc91d58cea05a54"
+        },
+        {
+          "archived": false,
+          "file": "after-1.png",
+          "sha256": "f361e06f40f7cf60827d8f26d3e9880cd8d4a7a1112dc5eb0eaf2a38f8f11020"
+        },
+        {
+          "archived": false,
+          "file": "after-2.png",
+          "sha256": "cff67cd8657443225820bac8f9ddd9598dd38ed5e75151bf193b666f021fa1ca"
+        },
+        {
+          "archived": false,
+          "file": "after-3.png",
+          "sha256": "06b6011d3c6f797061aedd35d2b7791ae9e33a9df8f5e5bc6236464e3bba4bbd"
+        },
+        {
+          "archived": true,
+          "file": "after-4.png",
+          "sha256": "729b3eb9074a4bab3fd682112ff415c24cea2faf593a48139e1e39615fc5267d"
+        },
+        {
+          "archived": false,
+          "file": "aim.png",
+          "sha256": "4cf5f3651043692c694c41689b6519c1cd01bbfaef44c669dd48fe557fd9935c"
+        },
+        {
+          "archived": false,
+          "file": "m10-first-merge.png",
+          "sha256": "6a5b9acd1f2117b5b2d80e1638b1aeeb9982c7a4af5b485751f154c9ddb00279"
+        },
+        {
+          "archived": false,
+          "file": "m11_g003_talent_before.png",
+          "sha256": "a05bbb7f93f330af29ea61c07ecb1de46a028c5c463bab7991c482721b723a70"
+        },
+        {
+          "archived": true,
+          "file": "m11_g003_talent_bought.png",
+          "sha256": "0b26b853444b5c15a9b1fb8c047cc7eade192ef91c5a1f3f6ded54448a7e1bb3"
+        },
+        {
+          "archived": true,
+          "file": "m9-free-draft.png",
+          "sha256": "6266e755200f4a2b347848d7d4a4796b261057251d7d4841718d4ab9e55a7cc0"
+        },
+        {
+          "archived": true,
+          "file": "paid-0.png",
+          "sha256": "feab9639b57ce00c793244f54df62ea1bf13cd09c525ec8f4760a5cefdeed17a"
+        },
+        {
+          "archived": false,
+          "file": "prep-0.png",
+          "sha256": "5e316a3a06ccd1f64f1e9005c72966c9b3cfabbd8aee847e7a861145edb3d901"
+        },
+        {
+          "archived": false,
+          "file": "prep-1.png",
+          "sha256": "2deb54ed1cedff8f7cc5984411fafe56951ba3996d493fa8e1b5bf8a2683c363"
+        },
+        {
+          "archived": false,
+          "file": "prep-2.png",
+          "sha256": "2297db2d6a5b1f1bc66dba67825d16f4b95c4c2c4e6d9bc2cbb036d9b7e650bb"
+        },
+        {
+          "archived": false,
+          "file": "prep-3.png",
+          "sha256": "4d84ce444a47dd5d011592454593a781c29985a8bdc823b32211c3966d29fad9"
+        },
+        {
+          "archived": false,
+          "file": "prep-4.png",
+          "sha256": "be9ba1eb13806651b7a0d9c7a3cf75d042ea8a82944d46392cf7d524b07c49b2"
+        },
+        {
+          "archived": false,
+          "file": "read-heal.pad.png",
+          "sha256": "a8dc18af5de64e29972631d76cde05651f0b252173ad54a50d136ff26d9e76e9"
+        },
+        {
+          "archived": false,
+          "file": "read-heal.start.png",
+          "sha256": "7514db73c5bb1ab5a76700e817feb44362f8cad7850548e977a79f52744d676c"
+        },
+        {
+          "archived": false,
+          "file": "read-leafy.png",
+          "sha256": "ac168493284f25c321f4df63b9e480aa843fd28c6ee86e3fa1c06657544a77f9"
+        },
+        {
+          "archived": false,
+          "file": "read-m10.opening.png",
+          "sha256": "a9ee7466e9042d860f3a919ac262266875dfe177847f0066a66c84a54729ff07"
+        },
+        {
+          "archived": false,
+          "file": "read-m9.fought.png",
+          "sha256": "9d101f0dadc0f4ee5edf94cff66a5d3c040a146a7c7ca57316f6078af9c159b3"
+        },
+        {
+          "archived": false,
+          "file": "read-m9.free.png",
+          "sha256": "00642db734f4fe0124e71c169f4d30f143da72272320a16e371489af93001b7c"
+        },
+        {
+          "archived": false,
+          "file": "read-m9.harvest.png",
+          "sha256": "01ba7d8d933bf0f7255225395cbce28680f862774c1c352e9bb7cc2ce32c4964"
+        },
+        {
+          "archived": false,
+          "file": "read-m9.pay1.png",
+          "sha256": "75489ceab7f00b75dc57e8625ea88c57e24e7d2676023e7fe878a0a15272802c"
+        },
+        {
+          "archived": false,
+          "file": "read-m9.pay2.png",
+          "sha256": "98448d22385ee5fc24a553c80915899dfe990f7b8a3939da300474407f2650e7"
+        },
+        {
+          "archived": false,
+          "file": "read-m9.pick.png",
+          "sha256": "81afcbd3ef6767cb743a913852d32a2252c3e9d5a30dc632ef9589eafba2dd85"
+        },
+        {
+          "archived": false,
+          "file": "read-m9.replant.png",
+          "sha256": "44a978bd124da712285bfb11231f4c5c17ddb724551352c02a782cfeccf57a5b"
+        },
+        {
+          "archived": false,
+          "file": "read-m9.save.png",
+          "sha256": "adf61fc596fc1abd1c0c791af54b05eed9e8cd811528e542161f0e815989ae3e"
+        },
+        {
+          "archived": false,
+          "file": "read-m9.watch.png",
+          "sha256": "f31afe7046796be63ddc7938e6642854816cdacb4bb994d65e590cd801f5acac"
+        },
+        {
+          "archived": false,
+          "file": "read-skill.equip.png",
+          "sha256": "29015653664d11e75b6e7efe21ac397b618e18035bb0e09d03d64dd54bbbb6cb"
+        },
+        {
+          "archived": false,
+          "file": "read-skill.menu.png",
+          "sha256": "dedb59e4a3e57c03f902ebded4c6d96b8277995d2d5685025d22fff330c39c29"
+        },
+        {
+          "archived": false,
+          "file": "read-skill.place.png",
+          "sha256": "9fd48e009bd862f88dfcbd8cea926ebd834edc10f9631579ebfc20cae2d3a1d3"
+        },
+        {
+          "archived": false,
+          "file": "read-skill.ready.png",
+          "sha256": "6eab1e516689f4b79b8e0ded80ff4104e08816f3eaad00ecd5e93a37cdb713bd"
+        },
+        {
+          "archived": false,
+          "file": "read-skill.start.png",
+          "sha256": "778d7bf22c53cefe979ced894d76fe5a26c6f12c8c2a85db215043900bc6b263"
+        },
+        {
+          "archived": false,
+          "file": "read-talent.entry.png",
+          "sha256": "8b0e9617094a5feecf1d83f9bd05df29601ac181d48e0e4345b2d725836e2120"
+        },
+        {
+          "archived": false,
+          "file": "seed.png",
+          "sha256": "9836cadc79c0a8acc2c51d95b442193a13a5ecdad4125db2bb892888e34b1fc3"
+        }
+      ],
+      "effective_id": "04fedc4b224f539cf4610e74cae9b4e3d1cfec4fb3244c3e07c48f8b1f489e33",
+      "level": "G003",
+      "project_owner_play": false,
+      "snapshot_written_to_evidence": false,
+      "tmp_dir": "tmp/checks/m13-live-G003-1798428967947663200"
+    },
+    {
+      "actual_engine_log_sha": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "assertions": 15,
+      "candidate_id": "G004-f637f7350420a2d064",
+      "capture_hashes": [
+        {
+          "archived": false,
+          "file": "chapter-14.png",
+          "sha256": "a8de856e896f6f2b101f79e0da32b6145b04595b4eed734cb4ad27153e64b9a0"
+        },
+        {
+          "archived": false,
+          "file": "chapter-29.png",
+          "sha256": "7b4c851428082bcd032ef5a6fa32066be88c0dbabf0df590eb546095de351df6"
+        },
+        {
+          "archived": false,
+          "file": "chapter-3.png",
+          "sha256": "021faabb6eef9540f1a304375128c508911c7d327450552b445dd83a80d63e6d"
+        },
+        {
+          "archived": false,
+          "file": "chapter-5.png",
+          "sha256": "b1bbd87df379ecdf917474aab3496490e651769103689088d98bb2cf5ac18512"
+        },
+        {
+          "archived": true,
+          "file": "levels.png",
+          "sha256": "d3dbb091e01d81e860d76f5da28b36bd329ece967a3e8b26c6e370da2b5e4ea0"
+        },
+        {
+          "archived": false,
+          "file": "read-longneck.png",
+          "sha256": "c8876dcc6729d1343ec5f801ef0768f6aae2c05ea9f996c2ba495550441b53df"
+        }
+      ],
+      "effective_id": "a417863e0d2102acc6334481220aed3792ca7deaa65a29ecd132a389c41fc168",
+      "level": "G004",
+      "project_owner_play": false,
+      "snapshot_written_to_evidence": false,
+      "tmp_dir": "tmp/checks/m13-live-G004-1798429017404712300"
+    },
+    {
+      "actual_engine_log_sha": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "assertions": 26,
+      "candidate_id": "G004-f637f7350420a2d064",
+      "capture_hashes": [
+        {
+          "archived": true,
+          "file": "m13-arcade.png",
+          "sha256": "1a8bb879e73cc5c496372acaabe717afbbc8b641d49d099241c8306b73e59e44"
+        },
+        {
+          "archived": false,
+          "file": "m13-continued-selector.png",
+          "sha256": "a1e4ad142ed21f13b9e4a37d79d33ab1f59fb14cf5a83275f95f33217bdbbebc"
+        },
+        {
+          "archived": true,
+          "file": "m13-g004-after-wave.png",
+          "sha256": "29de8cb96f2ba26811a0405a2e46dc7c714096175aaa42d97aac6c4bd536e068"
+        },
+        {
+          "archived": true,
+          "file": "m13-garden.png",
+          "sha256": "a85097617933da2895d824d46858d6b1c74091fcaadb8d6bd046c0cb0691df4d"
+        },
+        {
+          "archived": false,
+          "file": "m13-handbook.png",
+          "sha256": "ce66120172b460cf78490ac1e6e61331384a74f22e14be64386c18b57222d773"
+        },
+        {
+          "archived": true,
+          "file": "m13-pet.png",
+          "sha256": "a54359cd61ea930f5643826886986b17bdf19993b2b5d1e0a98cbd4676537144"
+        },
+        {
+          "archived": false,
+          "file": "m13-shop.png",
+          "sha256": "35c727a74f54cd5662cec916abf6494ec9f02e8c2c8519a3e3f01eedb040b5bd"
+        }
+      ],
+      "effective_id": "9c181c240450456d2ec42c59450662c6a22a7ec01e01daa57a7cc72858a8952e",
+      "level": "G004",
+      "project_owner_play": false,
+      "snapshot_written_to_evidence": false,
+      "tmp_dir": "tmp/checks/m13-live-G004-1798429033467783900"
+    }
+  ],
+  "runtime": {
+    "game/data/m13/catalog.json": "2879d78404051a3f5b40ad21c92ff8e77d097ba3f73520adf97a333c8bc846f1",
+    "game/export_presets.cfg": "ed1c91b76b3d55e08c803ff15a1bd7d730b9487c30add26278f8cf2e0e5e15e6",
+    "game/project.godot": "2e04969d785dd9221d04aa6332aa7a699658b2e4e17cd11dc0252d21a2b2979d",
+    "game/scripts/garden_guard/m13/carry.gd": "9d8db87eab218efa37e818308199cf683c43fd913f7d360efac454b8d0a5b10b",
+    "game/scripts/garden_guard/m13/exact_lane_index.gd": "45e7723111c6754958c0102957bc561ce35eea25be4f1b17be8031c1b356bd8f",
+    "game/scripts/garden_guard/m13/generated/index.json": "bea33cf9302671f78c4e95054cd6e2002ad4e60a68c1eaf531c071191d81e9a4",
+    "game/scripts/garden_guard/m13/generated/session.gd": "fa9c61d9447ff04a298929edebc9eb65cf1a0574bb96e73a7a39ce494b3ba639",
+    "game/scripts/garden_guard/m13/packet.gd": "8bc41ee2a0e8d6c6ff8cba73a799a7ade161e3cb2d15f28905f6354f78c0b29f",
+    "game/scripts/garden_guard/m13/player.gd": "067b48e368c4d4d6396e61a21b624ea5d9fa945409898b094a43dcd204fb7036",
+    "tools/m13_core_projection.py": "0f1edd003aaa8e4466b4b0e0a3417cef89149086b0933649841682ed6a842cb1",
+    "tools/m13_generate_session.py": "87922527dd5e2de32f624d861f2dfae6f369f995ec1f155edefc0fb7d63e2cf1",
+    "tools/m13_maps.py": "7fc05200aa7965cbb4425bafbd04db1f9aa5824a914129d3e9f6b3cd523e35b7",
+    "tools/play_m13.py": "fb6bf0a690876143323c0484ede639f688cdf1ec07277e376cd0d2eaae254670"
+  },
+  "runtime_signature": "db64fc706a5d8b0957cf7573e8315ccda437dfca5f128491555dbb90e8a28fa1",
+  "scope": "developer automatic real native UI, not player QA, not realtime performance",
+  "test_only": {
+    "game/tests/m11_talent_native_probe.gd": "b07a078efbcea6d0d382f5f96ccc2ebeba8b478f64671e53cafdd6ece67de1ed",
+    "game/tests/m13_journey.gd": "62318cbde754916a1a4636ee62ee941d4b477b7c6d7627eea660a7b0a3b18b3e",
+    "game/tests/m13_play.gd": "ebf17692cc2ebba6225fba265de52e4619caaa152d516bb1a09000eaec9c5363",
+    "game/tests/m67_journey.gd": "457cd1ed3c92824ba2dd059cfc017ae1c6647dd1602c53721474e0524e5c368f",
+    "game/tests/m9_guide_probe.gd": "ad9460d82164d3857af31f3fdceb3f2450b07d8f6186ccd990f0de4533f3ece1",
+    "tools/m13_journey.py": "7778414307fb710e74bad3e131e2b5532296be31d8ab098fa878978243fea3b1"
+  },
+  "test_only_signature": "62d8664ac559032606e5e433f450bf2096de4f575cf47fc1c930994424390b73"
+}

@@ -83,12 +83,13 @@ static func scene_inventory(view,model)->Dictionary:
 	return {"guardian_sprites":sprites,"unique_frames_objects":sheets.size(),"unique_atlas_textures":atlases.size(),"atlas_pixels":texture_pixels,
 		"guaranteed_blank_outer_pixels":transparent_pixels,"actor_modulated_alpha_before_sample":facades,"paid_expected":expected_art,"paid_art_in_use":charged_art,"legacy_mantles":prior_mantles}
 
-static func run(t,n:int)->void:
+static func run(t,n:int,qa_projection:Dictionary={})->void:
 	var app=t.app;var m=app.model;var b:Dictionary=m.state.battle;var v=app.main_view
 	var legacy:bool=OS.get_environment("M8_PRESSURE_LEGACY_MATCH")=="1"
 	if m.held_candidate.id!="G143" or (legacy and m.m8_trial) or (not legacy and (not m.m8_trial or not m.m8_enabled or not m.m8_fx)):
 		t.verify(false,"matched watergate fixture requires either real old G143 or full M8 G143");return
-	if not load_assets(t):return
+	var assets:Callable=qa_projection.get("assets",load_assets)
+	if not assets.call(t):return
 	var dual:bool=OS.get_environment("M8_PRESSURE_DUAL")=="1"
 	var switches:Array=[]
 	for ix:int in b.balance_level.sluice_waves.size():
@@ -146,7 +147,9 @@ static func run(t,n:int)->void:
 			# Preserve the actual M12 painter installed by m67_play. Previously the
 			# generic pressure fixture overwrote it with the M67 control painter
 			# just before sampling. The original failing witness stays archived.
-			var painter:=Callable(load("res://tests/m12_perf_flowers.gd"),"paint")
+			var painter_path:="res://scripts/garden_guard/m13/generated/core/m12_perf_flowers.gd" if "--m13" in OS.get_cmdline_user_args() else "res://tests/m12_perf_flowers.gd"
+			painter_path=str(qa_projection.get("painter",painter_path))
+			var painter:=Callable(load(painter_path),"paint")
 			for layer in [v.summer_breeze,v.atmosphere_summer_life]:
 				layer.flower_sequence_painter=painter;layer.queue_redraw()
 		else:
@@ -176,9 +179,10 @@ static func run(t,n:int)->void:
 	# Real M8 first-trigger glints rely on the branch evidence annotations.
 	# Keep them on. Legacy historical probe disables extra telemetry; identify
 	# that distinction instead of passing a different-feature pair as identical.
-	var evidence_script=preload("res://tests/m67_evolution_evidence.gd")
+	var evidence_script=qa_projection.get("evidence",preload("res://tests/m67_evolution_evidence.gd"))
 	var telemetry:bool=evidence_script.asked
-	Perf.measured=profile;Perf.reset()
+	var perf_meter=qa_projection.get("meter",Perf)
+	perf_meter.measured=profile;perf_meter.reset()
 	while b.phase=="battle" and Time.get_ticks_msec()-start<budget_ms:
 		await t.process_frame
 		var now:=Time.get_ticks_usec();var dt:=float(now-last)/1000.;last=now
@@ -190,7 +194,7 @@ static func run(t,n:int)->void:
 			var advancing:bool=current>prev_tick
 			if advancing:advance.append(dt)
 			records.append([current,enemies,dt,advancing])
-			if profile:cpu_frames.append([current,enemies,dt,advancing,Perf.bins.duplicate(),Performance.get_monitor(Performance.TIME_PROCESS)*1000.,Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)])
+			if profile:cpu_frames.append([current,enemies,dt,advancing,perf_meter.bins.duplicate(),Performance.get_monitor(Performance.TIME_PROCESS)*1000.,Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)])
 			var tags:Dictionary={};var segments:=0
 			if is_instance_valid(floor_view):
 				for shape:Dictionary in floor_view.effects:
@@ -217,10 +221,10 @@ static func run(t,n:int)->void:
 						var label:=str(e.route)+"/E"+str(e.tier)+"/"+str(e.kind)
 						paid_events[label]=int(paid_events.get(label,0))+1
 				if not m.route_events.is_empty():last_seq=int(m.route_events[-1].seq)
-		if profile:Perf.reset()
+		if profile:perf_meter.reset()
 		prev_tick=current
 		if outlets.size()==2 and current>=signed_switch+45 and advance.size()>=40:break
-	Perf.measured=false;Perf.reset()
+	perf_meter.measured=false;perf_meter.reset()
 	var wall:=stats(total);var stepping:=stats(advance);var threshold:=33.3 if n==18 else 41.7
 	var valid:bool=total.size()>=30 and advance.size()>=12 and peak>0 and outlets.size()==2 and alive_min==n
 	var effect_valid:bool=(int(active_counts.projectiles_peak)>0 and paid_art_ok) if legacy else (int(effects.get("fire_throw",0))>0 and int(effects.get("fire_impact",0))>0 and int(effects.get("rain_start",0))>0 and int(active_counts.fire_ground_frames)>0 and int(active_counts.rain_frames)>0 and not paid_events.is_empty())

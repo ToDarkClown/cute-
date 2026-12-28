@@ -1,0 +1,285 @@
+{
+  "schema": "m13.historical-evidence/1",
+  "category": "historical M12 before V2; NOT M13 regression, human play or independent QA",
+  "source_summary": "tmp/checks/m12-final-serial-20261228/normal_summary/normal.json",
+  "summary_sha256": "aa80c37b7faa0fab4db79642283679609db7338a2d199f2a7bbe3758f16eb65e",
+  "source_build_sha256": "251375b92df701fcc34215f08b11f6667f8bdcbf1150c0d0873afc13e3b31be0",
+  "historical_natural_terminal_rows": 44,
+  "original_rows_without_technical_failure": 43,
+  "levels": [
+    "G003",
+    "G006",
+    "G041",
+    "G051",
+    "G090",
+    "G143",
+    "G200",
+    "G201",
+    "G227",
+    "G250",
+    "G260",
+    "G278",
+    "G291",
+    "G299",
+    "G300"
+  ],
+  "terminal": {
+    "victory": 10,
+    "defeat": 34
+  },
+  "strict_paid_routes_on_unflagged_43": 11,
+  "route_counts_unflagged_43_only": {
+    "bigmouth_bump": {
+      "selected": 11,
+      "E1": 9,
+      "E2": 7,
+      "aggregate_paid_real": 8,
+      "explicit_paid_witness_or_row": 8,
+      "paid_real_lower_bound": 8
+    },
+    "bigmouth_cover": {
+      "selected": 4,
+      "E1": 4,
+      "E2": 3,
+      "aggregate_paid_real": 2,
+      "explicit_paid_witness_or_row": 2,
+      "paid_real_lower_bound": 2
+    },
+    "healer_relay": {
+      "selected": 2,
+      "E1": 2,
+      "E2": 2,
+      "aggregate_paid_real": 2,
+      "explicit_paid_witness_or_row": 2,
+      "paid_real_lower_bound": 2
+    },
+    "healer_leaf": {
+      "selected": 6,
+      "E1": 6,
+      "E2": 5,
+      "aggregate_paid_real": 1,
+      "explicit_paid_witness_or_row": 1,
+      "paid_real_lower_bound": 1
+    },
+    "fog_corridor": {
+      "selected": 2,
+      "E1": 2,
+      "E2": 0,
+      "aggregate_paid_real": 0,
+      "explicit_paid_witness_or_row": 0,
+      "paid_real_lower_bound": 0
+    },
+    "fog_runner": {
+      "selected": 0,
+      "E1": 0,
+      "E2": 0,
+      "aggregate_paid_real": 0,
+      "explicit_paid_witness_or_row": 0,
+      "paid_real_lower_bound": 0
+    },
+    "bell_duet": {
+      "selected": 0,
+      "E1": 0,
+      "E2": 0,
+      "aggregate_paid_real": 0,
+      "explicit_paid_witness_or_row": 0,
+      "paid_real_lower_bound": 0
+    },
+    "bell_watch": {
+      "selected": 1,
+      "E1": 1,
+      "E2": 1,
+      "aggregate_paid_real": 1,
+      "explicit_paid_witness_or_row": 1,
+      "paid_real_lower_bound": 1
+    },
+    "deepseek_rebound": {
+      "selected": 1,
+      "E1": 1,
+      "E2": 0,
+      "aggregate_paid_real": 1,
+      "explicit_paid_witness_or_row": 1,
+      "paid_real_lower_bound": 1
+    },
+    "deepseek_pool": {
+      "selected": 1,
+      "E1": 1,
+      "E2": 0,
+      "aggregate_paid_real": 0,
+      "explicit_paid_witness_or_row": 0,
+      "paid_real_lower_bound": 0
+    },
+    "claude_fold": {
+      "selected": 3,
+      "E1": 3,
+      "E2": 1,
+      "aggregate_paid_real": 3,
+      "explicit_paid_witness_or_row": 3,
+      "paid_real_lower_bound": 3
+    },
+    "claude_trap": {
+      "selected": 0,
+      "E1": 0,
+      "E2": 0,
+      "aggregate_paid_real": 0,
+      "explicit_paid_witness_or_row": 0,
+      "paid_real_lower_bound": 0
+    },
+    "longneck_pierce": {
+      "selected": 1,
+      "E1": 1,
+      "E2": 1,
+      "aggregate_paid_real": 1,
+      "explicit_paid_witness_or_row": 1,
+      "paid_real_lower_bound": 1
+    },
+    "longneck_snipe": {
+      "selected": 8,
+      "E1": 7,
+      "E2": 5,
+      "aggregate_paid_real": 7,
+      "explicit_paid_witness_or_row": 7,
+      "paid_real_lower_bound": 7
+    },
+    "mushroom_burst": {
+      "selected": 1,
+      "E1": 1,
+      "E2": 1,
+      "aggregate_paid_real": 1,
+      "explicit_paid_witness_or_row": 1,
+      "paid_real_lower_bound": 1
+    },
+    "mushroom_mat": {
+      "selected": 1,
+      "E1": 1,
+      "E2": 0,
+      "aggregate_paid_real": 1,
+      "explicit_paid_witness_or_row": 1,
+      "paid_real_lower_bound": 1
+    }
+  },
+  "historical_G201_independent_recheck": {
+    "original_receipt": "tmp/checks/m67-qa/m12-batch-1798395120945537100/m12_qa_runner.json",
+    "original_gates": [
+      "M12 display-only wave title 1",
+      "M12 display-only wave title 2",
+      "M12 display-only wave title 3",
+      "M12 display-only wave title 4",
+      "M12 display-only wave title 5",
+      "M12 display-only wave title 6",
+      "M12 display-only wave title 7",
+      "M12 display-only wave title 8",
+      "M12 display-only wave title 9"
+    ],
+    "new_receipt": "tmp/checks/m67-qa/m12-batch-1798400915891727500/m12_qa_runner.json",
+    "new_build": "0a50bc8e2d381f8c2a693ff26757520da4fbcbf3107178d0857e8289686d912d",
+    "same_effective_id": true,
+    "identical_full_battle_result": true,
+    "separate_from_model_build_counts": true
+  },
+  "G041": {
+    "receipt": "tmp/checks/m67-qa/m12-batch-1798395073192295800/m12_qa_runner.json",
+    "receipt_sha256": "1a759a2cce2d5709b66c2541b656b36bff2f214f3b3a7a4c5913e08b60987820",
+    "warehouse": 0,
+    "outcome": "defeat",
+    "placements": [
+      [
+        1,
+        "mushroom",
+        98,
+        false,
+        6
+      ],
+      [
+        1,
+        "longneck",
+        96,
+        false,
+        4
+      ],
+      [
+        1,
+        "bigmouth",
+        20,
+        false,
+        2
+      ]
+    ],
+    "evolutions": [],
+    "challenge_paid_casts": [
+      [
+        1,
+        252,
+        "whistle_focus",
+        1
+      ]
+    ],
+    "waves": [
+      {
+        "food": 0,
+        "hp": 0,
+        "kills": 7,
+        "leaks": 5,
+        "ledger": {
+          "E1": 0,
+          "E2": 0,
+          "closing": 0,
+          "deployed_cells": 1,
+          "harvest": 4,
+          "harvest_receipts": [
+            {
+              "base": 4,
+              "bonus": 0,
+              "displayed": 4,
+              "fraction": [
+                1,
+                1
+              ],
+              "fullrate_credit": 0,
+              "main": 4,
+              "net": 4,
+              "old": [
+                1,
+                1
+              ],
+              "pantry": 0,
+              "plot": 0,
+              "quoted": 4,
+              "remainder": [
+                0,
+                1
+              ],
+              "wave": 1
+            }
+          ],
+          "harvest_skipped": false,
+          "opening": 9,
+          "other_net": 0,
+          "recruit": 12,
+          "tools": 1,
+          "unseal": 0
+        },
+        "phase": "defeat",
+        "rewards": [],
+        "ticks": 1028,
+        "wave": 1
+      }
+    ],
+    "goal": {
+      "kind": "outpost",
+      "outpost": {
+        "alive": false,
+        "award_now": 0,
+        "claim_key": "frontline_scout_g041",
+        "claimed": false,
+        "has_outpost": true,
+        "hp": 0,
+        "isolated_preview": true,
+        "max_hp": 55,
+        "rest_hp": 9,
+        "reward": 1000,
+        "settled_award": 0
+      }
+    }
+  }
+}

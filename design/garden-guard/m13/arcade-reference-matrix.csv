@@ -1,0 +1,20 @@
+﻿角色,内部ID,模块,用途,此前资源,新版资源,实际调用文件,是否可达,替换方式,本项证据边界,M13本次原生/未测范围
+菜叶柯基,bigmouth,游乐园大厅,摇杆机展位及推荐焦点封面,玩家截图封面中的三枚旧大嘴符号,M12 ReelCover+F1头像叠在原三格,s7_arcade_lobby.gd;s5_arcade_hub.gd;m12_corgi_library.gd,是,沿用已验收合成不重画,源图目检且有独立窗口探针,hub-slots; 实际展位 cover 对象一致
+菜叶柯基,bigmouth,摇杆老虎机,真实九格三个符号之一,默认ArtLibrary旧肖像,s5_slot_view.trim_portrait(app.art.portrait(bigmouth))→F1,s5_slot_view.gd;s5_slot_rules.gd;s5_slot_panel.gd,是,M12实例注入不改九格与八线,探针直接比对真实机台数组,play_slots; 实际转轴0号贴图为F1
+菜叶柯基,bigmouth,收藏卡包,抽中或恢复旧收据的正面名字及头像,正式基础配置大嘴守卫；M12已有F1图,菜叶柯基；f1_idle_source.png+f1_album.png,s5_card_collection.gd;card_pack/card_view.gd,是,只映射显示名；恢复仍使用旧ID,固定历史结构收据的真实控件取证,pack-result-controlled; 收据恢复/翻面标题通过
+六种守卫画片,bigmouth|healer|longneck|fog|bell|mushroom,卡牌演出,正面圆形场景插画,ALBUM_CENTER下s4_photo_加actor,除bigmouth→已确认F1相册外保留原图,s5_card_collection.gd;card_pack/card_view.gd,是,实例别名不改构图,源码/卡面窗口,pack-result-controlled; 当前正面真实渲染
+其他伙伴及怪物,deepseek|claude|MONSTER_ART,收藏卡包,卡片本体及来客,真实美术映射及旧档卡槽,卡槽及来客头像原样；只对守卫取已有定名,s5_card_collection.gd,是,不将怪物的装饰角色误改为守卫ID,模型逐ID对照,实际新旧模型逐ID对照；五张可见，非逐演员全图
+共享卡背,无角色ID,撕卡包,未翻转时的背面,card_back.png金色萝卜,沿用同一中性卡背,card_pack/card_view.gd,是,无需替换,原图目检；不是相册立绘,卡背源图目检；未单抓卡背放大
+三档包面,normal|premium|deluxe,游乐园卡柜,未购买的实物包装,三款田园萝卜包面,同三原图,card_pack/tearable_pack.gd,是,无需替换,原图逐张目检/入口实窗探针,play_pack: 三档待购卡柜
+菜叶柯基,bigmouth,收藏册及放大检视,已拥有的各星格子名和详情,直接读取entry.name而显示大嘴守卫,当前art输出统一名称；保留两种图鉴调用方式,s5_card_dex_book.gd;s5_menus.gd;card_pack/card_pack_opening.gd,是,按艺术库能力读实例；未收集保持？,固定已拥有样本的图鉴按钮和详情取证,pack-dex-controlled/pack-detail-controlled: 已拥有格/真实点击放大
+菜叶柯基,bigmouth,卡包收据,永久收藏槽和待领取记录,card_id=bigmouth,同一ID/价格/星级/币值/首次标识,s5_card_collection.gd,是,保持历史协议且读后显示新名,新旧模式同一收据往返对照；不作实际到账证明,固定旧收据往返所有字段不变；真实钱包未变，无购买/到账
+三种缩写守卫,bell|healer|longneck,跑灯水果机,下注键/规则固定奖及既往结果明细,铃铛/叶帽/哨兵,铃铛团子/叶帽医师/长颈哨兵,s5_slot_view.gd;s5_slot_rules.gd;s5_menus.gd,是,仅标签解析；演员序号/标签配置/倍率原样,8符号对照；规则文字另由主窗接入,play_fruit; 八符号名称模型对照通过；未逐项展开规则
+水果机其他演员,deepseek|claude|wind_hare|clover_medic|shell_thrower|frost_moth,跑灯水果机,机台跑灯图标及重播,真实既有演员与霜扇蛾,同一图标（没有bigmouth这一格）,s5_slot_view.gd;s6_fruit_rules.gd;fruit_v4.json,是,不虚构柯基符号或新增进化,源图目检/实际机台界面,play_fruit; 只开机台不下注
+已选伙伴,运行态activity.actor,花园弹珠台,右下角伙伴助威插画,portrait_fn(activity.actor),app.art.card_portrait；选中bigmouth即F1,s5_pinball_view.gd;s5_arcade_view.gd,有伙伴时,保留实际伙伴且不改物理,源码和机台入口；不是所有演员逐一实玩,play_pinball; 进入及暂停/音量/返回；不保证恰抽到柯基
+已选伙伴,运行态reply.actor,游乐园通用结算,伙伴回信头像,reply.actor→app.art.card_portrait(actor),仍用当前艺术库（柯基为F1）,s5_arcade_result_panel.gd,有回信时,不新增无关角色或改奖,仅源码；九个入场不是九个结算,未触发真实结算头像，属于源码证据
+空战,无bigmouth,萝卜空战,飞机/航线/敌机/军械卡,独立sky_*资源,保留原飞机和航空卡,sky_view.gd;sky_art.gd;sky_cards.gd,是,无主线伙伴形象不改,源码与航线入口；未宣称全航线,play_sky; 真实航线入口/音量/返回；未起飞
+非伙伴主体,无bigmouth,接种子/泡泡龙/连珠小径/弹砖消除,篮筐/炮口/珠链/球板,各自专用素材,沿用；通用返场头像另列,s5_arcade_view.gd;s5_arcade_result_panel.gd,是,按功能核查不添加主线角色,四个实际入口,play_pea/play_bubble/play_marble/play_ball; 四机入场/暂停/返回
+九张现行展位,play_*,大窗游乐园,九种机台宣传照片,garden_guard_s7_lobby/play_*.png,除已修正老虎机覆盖外均沿用,s7_lobby_cards.gd;s7_arcade_lobby.gd,是,按完整画面核查烘焙图,九张源图目检,九机台真实入口；hub-slots覆盖层截图
+九张旧式展位,play_*,小院/桌宠紧凑游乐园菜单,实体玩具风插画,garden_guard_s5_arcade/play_*.png,保留（老虎机为777木机；无旧大嘴）,s5_menus.gd:game_card;s5_arcade_registry.gd:cover,是,不同于大窗九图；逐一核对,九张源图目检；小窗逐图未实点,原图九张目检；小窗目录未逐图点按
+历史演示,bigmouth,独立卡面开发预览,测试静态大嘴守卫,card_preview.gd内样例,历史不变,card_pack/card_preview.gd,不是候选游乐园的业务入口,保留历史对照,源码反向引用,非候选业务；不运行开发预览
+历史主线/旧版,八守卫,普通入口与M12/V1,旧版名字及图片,旧ArtLibrary或M12V1开关,未使用M13时继续旧表现,art_library.gd;m12_corgi_library.gd,旧版可达,实例及开关隔离,实际旧/新艺术库同一进程对照,同进程旧ArtLibrary与新Art12真实构造、恢复收据对照

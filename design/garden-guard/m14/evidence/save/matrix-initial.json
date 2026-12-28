@@ -1,0 +1,110 @@
+{
+	"cases": [
+		{
+			"case": "exclusive candidate slot",
+			"detail": "",
+			"ok": true
+		},
+		{
+			"case": "new slot",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "real fresh S5 profile -> committed generation",
+			"detail": "",
+			"ok": true
+		},
+		{
+			"case": "no duplicate save/exit",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "concurrent open denied",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "affordable real cosmetic",
+			"detail": "bigmouth_palette",
+			"ok": true
+		},
+		{
+			"case": "purchase failure rolls back coins and item",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "natural shop purchase + equip commits both",
+			"detail": "bigmouth_palette",
+			"ok": true
+		},
+		{
+			"case": "uncompleted battle excluded",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "injected write leaves both committed banks byte-identical",
+			"detail": "存档暂存写入失败，请检查磁盘空间；先前进度未更改。",
+			"ok": true
+		},
+		{
+			"case": "injected truncated leaves both committed banks byte-identical",
+			"detail": "新存档未通过回读校验，先前进度未更改。",
+			"ok": true
+		},
+		{
+			"case": "injected publish leaves both committed banks byte-identical",
+			"detail": "暂存文件未能发布，先前进度未更改。",
+			"ok": true
+		},
+		{
+			"case": "unfinished valid .new ignored",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "all asset classes commit",
+			"detail": "",
+			"ok": true
+		},
+		{
+			"case": "full typed roundtrip and ledger alias",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "invalid newest -> previous valid revision and warning",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "two corrupt copies fail closed",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "future format never downgraded",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "backup corruption warns but keeps healthy latest",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "incomplete schema rejected",
+			"detail": null,
+			"ok": true
+		}
+	],
+	"done": true,
+	"failures": [],
+	"native_pid": 26904,
+	"revision": 3,
+	"root": "D:/code/rabbit new art/cute-/tmp/s5_m14_save_probe_1798440665514919800_dfy7n594/appdata/GardenGuardCandidateM14/players/slot-main",
+	"schema": "m14.save.probe/1"
+}

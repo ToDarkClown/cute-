@@ -1,0 +1,154 @@
+{
+  "run": "tmp\\checks\\m13-save-1798428895226294000",
+  "utc": "2026-12-28T03:34:55.424791+00:00",
+  "test_count": 21,
+  "passed": true,
+  "disk_reopen_7": true,
+  "fixtures": {
+    "s5_model_fresh.json": "71ac5dcc311a91f5212891933b9649d624064ddac4351db2fbe3a6399f025381",
+    "m12_tutorial.json": "e88568f78fbb28614aa66542b2fc46498bfd14939ae83a373a9fed4f1781e70f"
+  },
+  "rows": [
+    {
+      "scope": "isolated-authorized-fixture-only",
+      "current": "G001",
+      "source": "schema5",
+      "source_sha256": "71ac5dcc311a91f5212891933b9649d624064ddac4351db2fbe3a6399f025381",
+      "target_sha256": "b35b81b3d96972083c23e9af08c5c254632010922e565b6fdbe347de26be214a",
+      "wallet_before": 6000,
+      "wallet_after": 6000,
+      "old_mode_retained_not_auto_launched": "main",
+      "mapped_clear_count": 0,
+      "treasure_scopes": 0,
+      "optional_defaults": [],
+      "warnings": [],
+      "case": "new",
+      "original_bytes_sha256": "71ac5dcc311a91f5212891933b9649d624064ddac4351db2fbe3a6399f025381",
+      "roundtrip_bytes_identical": true,
+      "matches_playable_import": true
+    },
+    {
+      "scope": "isolated-authorized-fixture-only",
+      "current": "G004",
+      "source": "m12-checkpoint",
+      "source_sha256": "e88568f78fbb28614aa66542b2fc46498bfd14939ae83a373a9fed4f1781e70f",
+      "target_sha256": "fe2a7de3897e6ab4c42ff44919766eb13b7d5424392ae2a8d67ac2d7676436a3",
+      "wallet_before": 9300,
+      "wallet_after": 9300,
+      "old_mode_retained_not_auto_launched": "main",
+      "mapped_clear_count": 3,
+      "treasure_scopes": 4,
+      "optional_defaults": [],
+      "warnings": [
+        "M12 checkpoint never contained camp or previous mode: initialized pristine fixture camp; not recovered."
+      ],
+      "case": "tutorial",
+      "original_bytes_sha256": "e88568f78fbb28614aa66542b2fc46498bfd14939ae83a373a9fed4f1781e70f",
+      "roundtrip_bytes_identical": true,
+      "matches_playable_import": true
+    },
+    {
+      "scope": "isolated-authorized-fixture-only",
+      "current": "G012",
+      "source": "schema5",
+      "source_sha256": "36058a848a60101adccea4d4401a48b9601da690d33016091e6d8958f9b3fda5",
+      "target_sha256": "8b5f15e2719b993540ddc6e7129519fd4c55ba1ad926606ce60f3ebeb71e9d23",
+      "wallet_before": 6000,
+      "wallet_after": 6000,
+      "old_mode_retained_not_auto_launched": "main",
+      "mapped_clear_count": 11,
+      "treasure_scopes": 0,
+      "optional_defaults": [],
+      "warnings": [
+        "No isolated treasure book in schema5. No old reward is retroactively credited."
+      ],
+      "case": "early",
+      "original_bytes_sha256": "36058a848a60101adccea4d4401a48b9601da690d33016091e6d8958f9b3fda5",
+      "roundtrip_bytes_identical": true,
+      "matches_playable_import": true
+    },
+    {
+      "scope": "isolated-authorized-fixture-only",
+      "current": "G151",
+      "source": "schema5",
+      "source_sha256": "4f47a5880296f7c23c39091361b727ce6eb2a438d0e7151457fc8e92b7115a00",
+      "target_sha256": "7a19662b6d4d5b676e3179c5ad243bd2fddbc9ae0ce55d87d2d7fa0234a55643",
+      "wallet_before": 6000,
+      "wallet_after": 6000,
+      "old_mode_retained_not_auto_launched": "garden",
+      "mapped_clear_count": 150,
+      "treasure_scopes": 0,
+      "optional_defaults": [],
+      "warnings": [
+        "No isolated treasure book in schema5. No old reward is retroactively credited."
+      ],
+      "case": "mid",
+      "original_bytes_sha256": "4f47a5880296f7c23c39091361b727ce6eb2a438d0e7151457fc8e92b7115a00",
+      "roundtrip_bytes_identical": true,
+      "matches_playable_import": true
+    },
+    {
+      "scope": "isolated-authorized-fixture-only",
+      "current": "G271",
+      "source": "schema5",
+      "source_sha256": "0d2fa59377076fb354cdf18359d2cda50519562d48f4315f5a05048f5b78c95b",
+      "target_sha256": "ca91bc31e8bcf62fcc247a2f717a91dd89e0397093aa90c415067028d0c2bcf7",
+      "wallet_before": 6000,
+      "wallet_after": 6000,
+      "old_mode_retained_not_auto_launched": "desktop",
+      "mapped_clear_count": 270,
+      "treasure_scopes": 0,
+      "optional_defaults": [],
+      "warnings": [
+        "No isolated treasure book in schema5. No old reward is retroactively credited."
+      ],
+      "case": "late",
+      "original_bytes_sha256": "0d2fa59377076fb354cdf18359d2cda50519562d48f4315f5a05048f5b78c95b",
+      "roundtrip_bytes_identical": true,
+      "matches_playable_import": true
+    },
+    {
+      "scope": "isolated-authorized-fixture-only",
+      "current": "G300",
+      "source": "schema5",
+      "source_sha256": "d6d06abe8125877f2a8af41a97b31aefa61e1cd16fa24b453cdefaa745d10bfd",
+      "target_sha256": "1ee22d85d4a39ec074f32d308c2a103cf09eafc7fd8186df32de1296b5ae58d3",
+      "wallet_before": 6000,
+      "wallet_after": 6000,
+      "old_mode_retained_not_auto_launched": "main",
+      "mapped_clear_count": 300,
+      "treasure_scopes": 0,
+      "optional_defaults": [],
+      "warnings": [
+        "No isolated treasure book in schema5. No old reward is retroactively credited."
+      ],
+      "case": "cleared",
+      "original_bytes_sha256": "d6d06abe8125877f2a8af41a97b31aefa61e1cd16fa24b453cdefaa745d10bfd",
+      "roundtrip_bytes_identical": true,
+      "matches_playable_import": true
+    },
+    {
+      "scope": "isolated-authorized-fixture-only",
+      "current": "G001",
+      "source": "schema5",
+      "source_sha256": "d0cd2a59594ef6ab970ff4cb0ba4a2e1ead806f2ebe44cdf3f38d89eb0d6015e",
+      "target_sha256": "c8c83f6f870bc49377a852d3f5d05ce1256c837b0476f1946fb4472edd92fde2",
+      "wallet_before": 6000,
+      "wallet_after": 6000,
+      "old_mode_retained_not_auto_launched": "main",
+      "mapped_clear_count": 0,
+      "treasure_scopes": 0,
+      "optional_defaults": [
+        "growth_notices",
+        "typing_mute"
+      ],
+      "warnings": [],
+      "case": "legacy",
+      "original_bytes_sha256": "d0cd2a59594ef6ab970ff4cb0ba4a2e1ead806f2ebe44cdf3f38d89eb0d6015e",
+      "roundtrip_bytes_identical": true,
+      "matches_playable_import": true
+    }
+  ],
+  "python_test_log": "test_256_history_eviction_does_not_reset_stable_claim (test_m13_migration.Economy.test_256_history_eviction_does_not_reset_stable_claim) ... ok\ntest_atomic_before_after_and_conflict (test_m13_migration.Economy.test_atomic_before_after_and_conflict) ... ok\ntest_award_outpost_only_on_survival_once (test_m13_migration.Economy.test_award_outpost_only_on_survival_once) ... ok\ntest_first_replay_unrecovered_and_quad (test_m13_migration.Economy.test_first_replay_unrecovered_and_quad) ... ok\ntest_isolated_wallet_not_exported (test_m13_migration.Economy.test_isolated_wallet_not_exported) ... ok\ntest_legacy_marks_block_old_first_and_outpost (test_m13_migration.Economy.test_legacy_marks_block_old_first_and_outpost) ... ok\ntest_non_victory_has_no_reward_or_mark (test_m13_migration.Economy.test_non_victory_has_no_reward_or_mark) ... ok\ntest_old_settlement_and_old_purchase_cannot_be_booked_again (test_m13_migration.Economy.test_old_settlement_and_old_purchase_cannot_be_booked_again) ... ok\ntest_shared_modes_transactions_are_idempotent (test_m13_migration.Economy.test_shared_modes_transactions_are_idempotent) ... ok\ntest_active_minigame_stays_recoverable_on_original (test_m13_migration.Migration.test_active_minigame_stays_recoverable_on_original) ... ok\ntest_checkpoint_refuses_profile_confusion_or_stale_transaction_counter (test_m13_migration.Migration.test_checkpoint_refuses_profile_confusion_or_stale_transaction_counter) ... ok\ntest_committed_gameplay_not_overwritten_by_migration (test_m13_migration.Migration.test_committed_gameplay_not_overwritten_by_migration) ... ok\ntest_contradictory_or_unknown_old_progress (test_m13_migration.Migration.test_contradictory_or_unknown_old_progress) ... ok\ntest_exact_rollback_not_reserialized (test_m13_migration.Migration.test_exact_rollback_not_reserialized) ... ok\ntest_interrupted_source_and_gameplay_checkpoints (test_m13_migration.Migration.test_interrupted_source_and_gameplay_checkpoints) ... ok\ntest_latest_committed_backup_and_quarantine (test_m13_migration.Migration.test_latest_committed_backup_and_quarantine) ... ok\ntest_legacy_fields_preserve_unknown (test_m13_migration.Migration.test_legacy_fields_preserve_unknown) ... ok\ntest_other_modes_and_currencies (test_m13_migration.Migration.test_other_modes_and_currencies) ... ok\ntest_scope_future_pending (test_m13_migration.Migration.test_scope_future_pending) ... ok\ntest_seven_cases_and_retention (test_m13_migration.Migration.test_seven_cases_and_retention) ... ok\ntest_tutorial_exact_live_receipt (test_m13_migration.Migration.test_tutorial_exact_live_receipt) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 0.096s\n\nOK\n",
+  "scope": "offline synthetic sqlite + mappings, NOT an original Godot save validation"
+}

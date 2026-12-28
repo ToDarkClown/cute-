@@ -1,0 +1,178 @@
+"""Deterministic, build-time promotion of settled game logic; never shipped with the game.
+Produces an isolated source tree. Check mode recomputes every byte without editing.
+"""
+from pathlib import Path
+import argparse, hashlib, re
+R=Path(__file__).resolve().parents[1]
+B=R/'game/scripts/garden_guard'
+OLD=B/'m13/generated'
+OUT=B/'m14/generated'
+CORE='res://scripts/garden_guard/m14/generated/core/'
+CAT='res://scripts/garden_guard/m14/resource_catalog.gd'
+DATA='res://data/m14/runtime/'
+EXTRA=['m8_form_view','m12_form_view','m12_corgi_library','m32_perf_clock']
+def cut(s,start,end,new):
+    a=s.index(start);b=s.index(end,a+len(start));return s[:a]+new+s[b:]
+def fn(s,n,new):
+    pattern=r'(?ms)^(?:static )?func '+re.escape(n)+r'\(.*?(?=^(?:static |class |const |var |func |enum |signal |@)|\Z)'
+    s,c=re.subn(pattern,lambda _:new.rstrip()+'\n\n',s,count=1)
+    if c!=1:raise ValueError('missing '+n)
+    return s
+def edit(name,s):
+    def between(a,b,r):
+        nonlocal s
+        s=cut(s,a,b,r)
+    def fun(n,r):
+        nonlocal s
+        s=fn(s,n,r)
+    if name=='candidate_base.gd':
+        s=s.replace('res://scripts/garden_guard/s4_app_base.gd',CORE+'candidate_canvas.gd')
+        s=s.replace('const MAP_EDITOR = "res://tests/s5_map_editor.gd"','')
+        between('\tvar args=OS.get_cmdline_user_args();preview=', '\tvar legacy_position:', '''\tvar args:=PackedStringArray()
+\tvar campaign_id:=""
+\tpreview=false
+\tmodel.allow_campaign_defeat_rewards=true
+\tmodel.economy_persist=persist_economy
+\tguide_open_profile(not campaign_host_has_save())
+''')
+        # Input/config is controlled by the normal UI, not process QA arguments.
+        between('\tif not campaign_id.is_empty() and not model.start_campaign_preview','\tif model.state.battle.is_empty()', '')
+        between('\tif preview and "--qa-all" in args:', '\tmodern_arcade_view_script()', '')
+        between('\tvar editor_arg := args.find("--qa-editor")','func finish_startup()', '')
+        fun('_editor_qa_allowed','func _editor_qa_allowed()->bool:return false')
+        fun('open_editor','func open_editor(_id:String="")->void:pass')
+        between('func _independent_prefix()', 'func if_storage_error()', '''func show_storage_problem()->void:
+\tpaused=true
+\tvar page=s4_menu.page("无法保存进度",false,false)
+\ts4_menu.info_card(page,"原有进度仍保留",str(store.error))
+\ts4_menu.menu_button(modal_actions,"重试",func():
+\t\tif persist_economy():
+\t\t\tsave_failure=false;autosave_error=false;close_modal())
+''')
+        fun('persist_economy','func persist_economy()->bool:return store.save(model.state)')
+        fun('request_save','func request_save()->void:store.queue_write()')
+        fun('poll_save','func poll_save()->void:pass')
+        fun('flush_save','func flush_save()->bool:return store.save(model.state)')
+        s+='\nfunc campaign_host_has_save()->bool:return store.had_save()\n'
+    if name=='candidate_canvas.gd':
+        s=s.replace('res://scripts/garden_guard/save_store.gd','res://scripts/garden_guard/m14/store_bridge.gd')
+        fun('_ready','func _ready()->void:pass')
+        fun('show_storage_problem','func show_storage_problem()->void:push_error("无法保存游戏进度")')
+    if name=='m67_app.gd':
+        s=s.replace('res://scripts/garden_guard/app.gd',CORE+'candidate_base.gd')
+        s=s.replace('super.build_battle_result_content(body,b,won,retry_number)','super.build_battle_result_content(body,b,won,retry_number)\n\tpreload("res://scripts/garden_guard/m14/result_view.gd").install(self,body,b)')
+        s=s.replace('if ok and campaign_host!=null:campaign_host.save_checkpoint()','if ok and campaign_host!=null and not campaign_host.save_checkpoint():return false')
+    if name=='session.gd':
+        s=re.sub(r'^(?:const Ledger|const M10Rules|const M11Rules)=.*\n','',s,flags=re.M)
+        s=re.sub(r'^var m13_perf_on:bool=.*','var m13_perf_on:bool=true',s,flags=re.M)
+        s=s.replace('m13/exact_lane_index.gd','m14/generated/core/exact_lane_index.gd')
+        between('\tif "--m67" not in OS.get_cmdline_user_args()', '\tm67_slot=e.m67', '''\tvar key:String=str(c.get("id",""))
+\tif key!=str(e.get("id","")) or str(e.get("candidate_id",""))!=str(c.get("candidate_id","")):return false
+\tif e.get("m67",{}).get("identity")!=key or e.m67.get("growth_profile")!="live" or e.m67.get("progress")!=null:return false
+\tvar eight:Dictionary=e.get("m8",{})
+\tif eight.get("schema")!="m8.rules/1" or eight.get("mode")!="full" or not eight.get("fx",false) or int(eight.get("mat_limit",0)) not in [1,2]:return false
+\tm8_trial=true;m8_enabled=true;m8_cards=true;m8_fx=true;m8_mat_limit=int(eight.mat_limit)
+\tfor n in [9,10,11,12]:
+\t\tvar block:Dictionary=e.get("m%d"%n,{})
+\t\tif block.get("schema")!="m%d.runtime/1"%n or block.get("id")!=key:return false
+\tm9_packet=e.m9;m10_packet=e.m10;m11_packet=e.m11;m12_packet=e.m12
+\tvar early:bool=m9_packet.get("early_dual",false)
+\tif int(m9_packet.get("route_capacity",0))!=M9Rules.capacity(key,early) or m9_packet.get("offer_waves",[])!=M9Rules.schedule(key,c.wave.waves.size(),early):return false
+\tif m10_packet.get("old_spacing",true) or m11_packet.get("no_fx",true) or m11_packet.get("m10_waves",true) or m12_packet.get("no_perf",true):return false
+\tif m11_packet.get("economy",{})!={"longneck_cost":4,"cat_cost":5,"evolution":[4,4],"active_cost":2,"commands_first_cost":1}:return false
+\tm9_enabled=true;m10_enabled=true;m11_enabled=true;m12_enabled=true
+\tm10_old_spacing=false;m11_fx_enabled=true;m12_performance=true
+''')
+        between('\tvar progress:Variant=m67_slot.get("progress")','\tstate.settings.tutorial=', '')
+        s=s.replace('m67_quick:=true','m67_quick:=false')
+        s+='\nfunc m14_active()->bool:return true\n'
+    if name=='rework_trial_session.gd':
+        fun('enable_trial_session','''func enable_trial_session()->bool:
+\tsession_configured=true
+\treturn configure_t10(true,true,true,"replace",-1,false,{"density":true,"escort":true,"food":true,"ui":true,"fx":true,"hunt":true})''')
+    if name=='m45_catalog.gd':
+        between('\t\t\tvar expanded:', '\t\t\tpreviews[id]=catalog.level(id)', '''\t\t\tvar c:Dictionary=preload("'''+CAT+'''").read_map(id)
+\t\t\tvar effective:Dictionary=preload("'''+CAT+'''").read_packet(id)
+\t\t\tif c.is_empty() or effective.is_empty():return {}
+\t\t\tvar catalog=get_script().new()
+\t\t\tcatalog.candidate=integers(c);catalog.effective_snap=integers(effective)
+\t\t\tcatalog.sample=str(c.qid);catalog.free_army=true;catalog.band="N";catalog.scenery="B2"
+''')
+        between('\telif ADAPTERS.has(origin):','\tvar err:String=', '\telse:return fail("关卡身份不属于主线")\n')
+        between('\tvar reference:Dictionary={}', '\tvar wv_meta:', '')
+        between('\t\tif not mainline() and not exp_waves:', '\t\tvar last:', '')
+    if name=='m32_directional_homes.gd':
+        between('\tif "--m13" in OS.get_cmdline_user_args()', '\tvar a:Variant=m.get', '''\tvar picked:Dictionary=preload("'''+CAT+'''").home(spec,word)
+\tif picked.is_empty():return {}
+\tm=picked.measure;im=picked.image;approved_size=picked.accepted
+''')
+    if name=='m12_theme.gd':
+        s=re.sub(r'^\s*if source\.get\("frozen_index_sha256".*$', '\n\t\tif not preload("'+CAT+'").verify_registry():return {}',s,flags=re.M)
+    if name=='catalog.gd':
+        s=s.replace('fresh.get("wave_index_sha256")==FileAccess.get_sha256("res://tests/m11_waves/index.json")','preload("'+CAT+'").verify_registry()')
+    if name=='m67_combat.gd':
+        fun('_m10_stats_log','func _m10_stats_log():return _m10_metrics')
+    if name=='m45_effective.gd':
+        fun('cli_range_mode','static func cli_range_mode()->String:return "trial_60"')
+        fun('read_snapshot','')
+    if name=='m9_campaign_rules.gd':
+        s=s[:s.index('static func load_projection')];s=re.sub(r'^const (BASE|WAVES|Effective)=.*\n','',s,flags=re.M)
+    if name in ('m10_campaign_rules.gd','m11_campaign_rules.gd','m12_campaign_rules.gd'):
+        s=s[s.index('static func profile_tag'):].split('\nstatic func ')[0].strip()
+        s='extends RefCounted\n'+s+'\n'
+    # Product features selected by the candidate build. Developer arms cannot be enabled by players.
+    on={'--m67','--m9','--m45-v5','--m32-opt','--m32-timing','--m3-wave-floor'}
+    # Only promoted, previously isolated business modules. Never enable diagnostics in shared S5.
+    if name not in ('candidate_base.gd','candidate_canvas.gd'):
+        on.update({'--test-user'})
+        if name=='treasure_model.gd':on.discard('--test-user')
+        s=re.sub(r'"(--[a-zA-Z0-9=-]+)" (not in|in) OS\.get_cmdline_user_args\(\)',lambda m:str((m[1] in on) ^ (m[2]=='not in')).lower(),s)
+        s=re.sub(r'OS\.get_cmdline_user_args\(\)\.has\("(--[a-zA-Z0-9=-]+)"\)',lambda m:str(m[1] in on).lower(),s)
+    s=s.replace('OS.get_environment("M45_CACHE_ROAD")=="1"','false').replace('OS.get_environment("M45_LEGACY_CAST")!="1"','true')
+    # No dead QA/source lookup exposed through the standalone game.
+    s=re.sub(r'^\s*## Generated M13 runtime projection[^\n]*\n','\n',s,flags=re.M)
+    s=s.replace('res://scripts/garden_guard/m13/generated/','res://scripts/garden_guard/m14/generated/')
+    for n in EXTRA:s=s.replace('res://tests/'+n+'.gd',CORE+n+'.gd')
+    s=s.replace('res://tests/',DATA)
+    return s.rstrip()+'\n'
+
+def extras(name,s):
+    if name=='candidate_canvas.gd':
+        s=fn(s,'capture_evidence','func capture_evidence()->void:pass')
+    if name=='candidate_base.gd':
+        s=fn(s,'guide_open_profile','func guide_open_profile(_created:bool)->void:pass')
+    if name=='m11_copy.gd':
+        s=cut(s,'\tvar raw:Variant=','\tmatch kind:', '\tvar raw:Dictionary=m.campaign.shipped_level(gid) if kind=="harvest" else {}\n\tvar spec_map:Dictionary=preload("res://scripts/garden_guard/m14/resource_catalog.gd").read_map(gid) if kind in ["escort","boss"] else {}\n\tvar special:Dictionary=spec_map.get("goal",{}).get("special",{})\n\tvar count:int=spec_map.get("wave",{}).get("waves",[]).size()\n')
+    if name=='m45_q07.gd':
+        # Q07 fixture finish is never the mainline finish path. M67 validates at its own adapter.
+        s=fn(s,'finish','static func finish(_stage:Dictionary,_layout:Dictionary,_special:Dictionary)->String:return "非主线护送适配器"')
+    if name=='m32_directional_homes.gd':
+        s=s.replace('"res://data/m14/runtime/m32_home_art/"','"res://data/m14/homes/"').replace('prefix+word+".png"','prefix+word+".bin"')
+    if name=="m8_form_view.gd":
+        s=s.replace("or not FileAccess.file_exists(path):","or not (ResourceLoader.exists(path) or FileAccess.file_exists(path)):")
+    if name=="m67_app.gd":
+        s+='\nfunc result_coins(battle:Dictionary)->int:\n\tif battle.has("m14_reward_receipt"):return int(battle.m14_reward_receipt.get("applied",0))\n\treturn super.result_coins(battle)\n'
+    if name=="session.gd":
+        s=s.replace("m14/generated/core/m67_map_view.gd","m14/render_view.gd")
+    return s
+def sources():
+    result={p.relative_to(OLD):p for p in OLD.rglob('*.gd')}
+    for n in EXTRA:result[Path('core/'+n+'.gd')]=R/'game/tests'/(n+'.gd')
+    result[Path('core/exact_lane_index.gd')]=B/'m13/exact_lane_index.gd'
+    for target,source in [('core/candidate_base.gd','s5_app.gd'),('core/candidate_canvas.gd','s4_app_base.gd')]:
+        result[Path(target)]=B/source
+    return result
+def run(check):
+    out=[];diff=[]
+    for rel,src in sorted(sources().items()):
+        dest=OUT/rel
+        result=extras(rel.name,edit(rel.name,src.read_text(encoding='utf-8'))).encode('utf-8')
+        if not dest.exists() or dest.read_bytes()!=result:
+            if check:diff.append(str(rel))
+            else:
+                dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(result)
+        out.append((rel.as_posix(),hashlib.sha256(result).hexdigest()))
+    print(f'{len(out)} modules; projection identity {hashlib.sha256(repr(out).encode()).hexdigest()}; mismatches={len(diff)}', *diff[:20])
+    return int(bool(diff))
+if __name__=='__main__':
+    ap=argparse.ArgumentParser();ap.add_argument('--check',action='store_true');raise SystemExit(run(ap.parse_args().check))

@@ -1,0 +1,3946 @@
+{
+  "schema": "m13-native-ab/1",
+  "version": {
+    "model": {
+      "schema": "m12.model-build/1",
+      "files": 293,
+      "runtime_files": 259,
+      "native_sha256": "61afecded7b11c16f19bfc86ed3edca9035155eb8e9e629996482795f246f305",
+      "sha256": "ce866d46b54603a9fe3e025feaf60c0ea5f4447607877f078daaad559f68736d"
+    },
+    "generated": "fa9c61d9447ff04a298929edebc9eb65cf1a0574bb96e73a7a39ce494b3ba639",
+    "files": {
+      "game/scripts/garden_guard/m13/carry.gd": "9d8db87eab218efa37e818308199cf683c43fd913f7d360efac454b8d0a5b10b",
+      "game/scripts/garden_guard/m13/exact_lane_index.gd": "45e7723111c6754958c0102957bc561ce35eea25be4f1b17be8031c1b356bd8f",
+      "game/scripts/garden_guard/m13/generated/core/campaign_codex/book.gd": "9fe362ba2adc31ec0947aac25d19a567a5e206c9c49db5ac9d0e385258a52d80",
+      "game/scripts/garden_guard/m13/generated/core/campaign_codex/catalog.gd": "3e1fbbd20c7eb3d4e85e5050f3bf290dac9d81a70b7fb341c9801c72fb7fa681",
+      "game/scripts/garden_guard/m13/generated/core/campaign_codex/vignette.gd": "304f520fa1bc60b473e1feb1a9ef74569356d85d1ac904135225173af62906cb",
+      "game/scripts/garden_guard/m13/generated/core/m10_burn_ink.gd": "5c647c8448862d4a2ca0fb2546393bcae34ca8d02a6e22feb194a2854c2c8846",
+      "game/scripts/garden_guard/m13/generated/core/m10_burn_state.gd": "02c0ed5f4333beecf4cae30d5cdb4c054c66b56abcb5abad005ac6895da67c95",
+      "game/scripts/garden_guard/m13/generated/core/m10_campaign_rules.gd": "fe346a445e7b40b4f43eec22477086a82fafb6c7c70270f31c2dfda6b2a12bd6",
+      "game/scripts/garden_guard/m13/generated/core/m10_cast_origins.gd": "6b4a04751235a3ee453da0fc3ae3db659642fa03f73425fdccb7dec06ba5407d",
+      "game/scripts/garden_guard/m13/generated/core/m10_combat.gd": "c6fc4680e8d1c3966420398721df19f45d603628ae238007f9c53e46e4710570",
+      "game/scripts/garden_guard/m13/generated/core/m10_enemy_hud.gd": "d36cfe98cc53aea5282e6f34fbd236f67d19fc73164cba9950740e25559d1153",
+      "game/scripts/garden_guard/m13/generated/core/m10_route_badge.gd": "e20c8ca42cad65e246ead4f95442acce57355cdaa13831cdba5976f462819193",
+      "game/scripts/garden_guard/m13/generated/core/m10_spacing.gd": "e8d25a27fa7bea1477473063997639ffcbdb2d34a2e47a17bb0ba2dd322a4eab",
+      "game/scripts/garden_guard/m13/generated/core/m11_attack_adapter.gd": "9889f69cf4beb4f7109806859e29eeb70a7c2f1f8800efc5d217f4d8bdbb7b81",
+      "game/scripts/garden_guard/m13/generated/core/m11_attack_brush.gd": "37a4b7bbfa39fae34879dad124e1d634640f650319757c5acb4ae81ce381aafd",
+      "game/scripts/garden_guard/m13/generated/core/m11_attack_layer.gd": "f16029b2ab01b7aa9aebb35137e7d0e5c36455c988e264d97775625eb1b02ea5",
+      "game/scripts/garden_guard/m13/generated/core/m11_audio_bank.gd": "0c56f916e4c91d7bab319f36c3adba19c56086fdd2f3c9dd9df6676f7d6a13bd",
+      "game/scripts/garden_guard/m13/generated/core/m11_campaign_rules.gd": "91a316ac6cd30ed14a73df4b87ab2821e5845b2d3adbc09a8fd0ae98b9a01f61",
+      "game/scripts/garden_guard/m13/generated/core/m11_codex_bridge.gd": "56a5c32325d8905c0e22124f7f04f080815fda3c1fd9ef84ab353533e6d5dcd7",
+      "game/scripts/garden_guard/m13/generated/core/m11_copy.gd": "f4a50da4d3f5ac07faa84f2859c006db49b2bca88c4c7de10336098b46aad91e",
+      "game/scripts/garden_guard/m13/generated/core/m11_skill_rules.gd": "0c48490ddd0c3cfb39636e28cdf31d4b2ac83f84c38f71ece3414995c0bb1569",
+      "game/scripts/garden_guard/m13/generated/core/m11_sniper.gd": "1d4c7f32ab3705650d1d2f714080ef1cdeaa05fa3010d37e5fb5e240e866e4ac",
+      "game/scripts/garden_guard/m13/generated/core/m11_talent_tree.gd": "1fb540e081e94a27b968782ee1cb1beef4698ad79f56cccea375ba1ea9d63676",
+      "game/scripts/garden_guard/m13/generated/core/m11_unlock_feedback.gd": "6922ee0308581c1b601ada885848130d33c7a9132a4b0271ea6d48dda32f1603",
+      "game/scripts/garden_guard/m13/generated/core/m12_benefit_evidence.gd": "a3f7ee9df8a83a44a7ab21f9557d7fc812f617968234dc5a687a8cc9ba197a81",
+      "game/scripts/garden_guard/m13/generated/core/m12_campaign_rules.gd": "097449767cc24b2f3524e26d12181be9e8164484f164a0070a48bdf5c06be088",
+      "game/scripts/garden_guard/m13/generated/core/m12_corgi_view.gd": "6d6b6f50cb1eeb5d41bfe9f7d517663c33c922b8dcbbc0050378254a7c44698a",
+      "game/scripts/garden_guard/m13/generated/core/m12_perf_flowers.gd": "03d1d4a8c0db2ab60d7a5d25326b857fcc03d2f947eb815d5984cc4c2fd28b34",
+      "game/scripts/garden_guard/m13/generated/core/m12_perf_hud.gd": "1ba49393b3537d69621626de5a9fcc94d7e745ffcf8c5b04f4418d5ea4f198cb",
+      "game/scripts/garden_guard/m13/generated/core/m12_theme.gd": "74739b2faf129d1017013a31d5d11de431709353914e319394d411b6b2eb687b",
+      "game/scripts/garden_guard/m13/generated/core/m1_g134_catalog.gd": "783aa4d478fd9a676d427e9a79653983584b12f07631658832cb5b365019669b",
+      "game/scripts/garden_guard/m13/generated/core/m1_g134_grid_ink.gd": "ef33e2b9453cf6cfbfb3b9101abd5a96651801c12236a845c6f7b02e131e69c6",
+      "game/scripts/garden_guard/m13/generated/core/m1_g134_hunt_ink.gd": "674a95c2445cc0058ac836a36576df8bebb3f2119652b19a45e2bde430ee2403",
+      "game/scripts/garden_guard/m13/generated/core/m1_g134_layout.gd": "91687784714bb9168d4da10c81f66ee1c87e82be52171c173d0d5a27f2dc2e66",
+      "game/scripts/garden_guard/m13/generated/core/m1_g134_picker.gd": "24bdd45e8a679bdfe81bdaaebb46fbcb48f1c4c04add870c6b942eaf3b52d16c",
+      "game/scripts/garden_guard/m13/generated/core/m1_g134_recommend.gd": "432caf54465bd55bae191569de68511e91e6099b990aa0b3efc22287886eb888",
+      "game/scripts/garden_guard/m13/generated/core/m1_g134_road_surface.gd": "e8a82136063b00299382ded05a82d2fe6ab420b88aff582c5508be3d9b3af24a",
+      "game/scripts/garden_guard/m13/generated/core/m1_g134_session.gd": "afa8c789092e86872aef4a98ea45b89df55adc2380c3d63ef6a4ccdd26008bf7",
+      "game/scripts/garden_guard/m13/generated/core/m1_g134_view.gd": "db56d49af32f14a42e75116af507ded30e9e0ada16f6cbf65edce4738b65ff3d",
+      "game/scripts/garden_guard/m13/generated/core/m2_g134_face_window.gd": "acb7a46fb4b83fe84b34115b3d5b5bd5b38748fece36ce7a25a26b9e1e9cbcca",
+      "game/scripts/garden_guard/m13/generated/core/m2_g134_frame_masks.gd": "c5352245126ba72012c0582a86036dd0641b7a73d3d2a5d78c8330165387055d",
+      "game/scripts/garden_guard/m13/generated/core/m2_g134_hud.gd": "21018e123fc8a334cfea9622c759be46492efa8f3b0b28328f1937bda4377780",
+      "game/scripts/garden_guard/m13/generated/core/m2_g134_occlusion.gd": "439d16a926efdea60496ef24f802ed0c620ad1519940f8aa7f13ad5482a714cc",
+      "game/scripts/garden_guard/m13/generated/core/m2_g134_recommend.gd": "dbcb6a06bd82038ba75a6daa01d683725b65e4a2344172b0fd2df8e8e8877b65",
+      "game/scripts/garden_guard/m13/generated/core/m32_b2_blueprints.gd": "956835118319dacc1e18b6b98ecaac15705a31e36d3b2559a03f2f4d1a01afac",
+      "game/scripts/garden_guard/m13/generated/core/m32_b2_dressing.gd": "51bf75ee1c5fdceb14b95bec6be2e0cd66fc108bce0be3d6bfd0e7726e3a3e57",
+      "game/scripts/garden_guard/m13/generated/core/m32_blueprints.gd": "1721ed10ad1e0ca9f10de6bffd18f936c06deeb22f573a5d5d03243cfe61c778",
+      "game/scripts/garden_guard/m13/generated/core/m32_catalog.gd": "45fbfb936b474efae9c105b2a274ac49850d90aa1b6886f1b916d9a7d4fa4799",
+      "game/scripts/garden_guard/m13/generated/core/m32_directional_homes.gd": "9f46cc87d4412153c240c28fd99b15b7ff8d6705aaa87b5924285ea3bad079b3",
+      "game/scripts/garden_guard/m13/generated/core/m32_door_fit.gd": "a9fb7cabded14d42a6a9e8240d130df3e37dd8ccf3bc838fd608ca0f38e3e0d7",
+      "game/scripts/garden_guard/m13/generated/core/m32_home_road_finish.gd": "b506d124400b9efae88fbd70b589692c5e1820d34bea4ee78e95e6ecf38ba24f",
+      "game/scripts/garden_guard/m13/generated/core/m32_layout.gd": "b33b3629fae7536f70f988a0613d04bbd0d4b9da7168db567049b96d181604eb",
+      "game/scripts/garden_guard/m13/generated/core/m32_map_view.gd": "6c3ac54c4aa64c48602336bc2f6a8e3e9926247a205a45ab55a85ef0f0dccbfb",
+      "game/scripts/garden_guard/m13/generated/core/m32_region_scene.gd": "3ed4eb9424e6000b20a002443fa37a5303f4b9e724651462077766b2aa538251",
+      "game/scripts/garden_guard/m13/generated/core/m32_session.gd": "b174fe4f9193ba99f21802337e95ab6b25e00c506323c9a359c6a2999520a81b",
+      "game/scripts/garden_guard/m13/generated/core/m32_snow_scenery.gd": "7bb33d2dfab131a8eb3b2cfd74ed726748a450c8e8dbb9564d1b290b128c2578",
+      "game/scripts/garden_guard/m13/generated/core/m32_spawn_cadence.gd": "6319acaf2e5d53952f034287773a48d760cfa5f06b1dcd7a3845c860b8ff02f6",
+      "game/scripts/garden_guard/m13/generated/core/m32_terminal_art.gd": "75003e7fb366942b8415974b402b72bb765f8ed77b9b0bcbdc713747e73445e7",
+      "game/scripts/garden_guard/m13/generated/core/m32_waves.gd": "13b5c74edeb51bcc0bc5297950d57f46ed8ce560c55ed542312a93f285d612d8",
+      "game/scripts/garden_guard/m13/generated/core/m3_catalog.gd": "dc4a4d0a32f2dfc16a3656a9a8bfa5507f3c2dc2ce630d164d12e0995a1651ec",
+      "game/scripts/garden_guard/m13/generated/core/m3_layout.gd": "9bb108615d462f05d58e2f66f1d5feb44d8f3edee3c09b906999205cedd5d8d1",
+      "game/scripts/garden_guard/m13/generated/core/m3_map_blueprints.gd": "45579e7ac6f6c2e0bae00d9c14128bd4fce60363b06bec02f59f6af587930033",
+      "game/scripts/garden_guard/m13/generated/core/m3_map_picker.gd": "59241eae84aa2cd09ba4498b38b44c827f24b69dfacc6d8279691ba9d57bece4",
+      "game/scripts/garden_guard/m13/generated/core/m3_map_view.gd": "e25a03061a0dd4e74f040c921dcbef39c8355d526354070962f09e3518ee028e",
+      "game/scripts/garden_guard/m13/generated/core/m3_road_surface.gd": "6a136f9f0668b8d46b27818f1e3b2383110452f1cf4e8163af00f0234d38e1c4",
+      "game/scripts/garden_guard/m13/generated/core/m3_scout_ink.gd": "cd28d749e980ae8508c566cf27b72e108105b5638798f7cb609a2c96bff54f51",
+      "game/scripts/garden_guard/m13/generated/core/m3_session.gd": "198f96da1787071071849381dca01a025b110a7ca9ab2036ff4d9067357dd384",
+      "game/scripts/garden_guard/m13/generated/core/m3_view_geometry_checks.gd": "bba4c1fcea91758f575fb19d025708f85073dbf60de20f3f35a18e5ee9279c5b",
+      "game/scripts/garden_guard/m13/generated/core/m3_wave_floor.gd": "f9341a7cde3dd5ed917b8aa23e96db2abce9071ef50ae7847da7aa252e79ad3f",
+      "game/scripts/garden_guard/m13/generated/core/m3_waves.gd": "c11b8a91a17e559a37d460e19b922af3117ec8a1902057a804fb29f9b7e9d88e",
+      "game/scripts/garden_guard/m13/generated/core/m3c_art.gd": "859dc7e94246589f4ec5ecba922f9fd083c6b42bf8d28e47b9073af80a0e01a2",
+      "game/scripts/garden_guard/m13/generated/core/m3c_field.gd": "5a78846a95768eb90b2513488a28e86c07f860ef4bf7b6e91dbf96e581a100bb",
+      "game/scripts/garden_guard/m13/generated/core/m3c_gate_ink.gd": "55328e3dc8324176bca66f44a6f206d36ba39d9977094c3577de4ae1aba54fd6",
+      "game/scripts/garden_guard/m13/generated/core/m3c_hunt_ink.gd": "89906024301b6253404798cbb079c478cd95e1e69d002da084de45b08a182a9a",
+      "game/scripts/garden_guard/m13/generated/core/m3c_hunt_sprites.gd": "9c5183e8872cc9f1d8afdf687002d2f36b5493135b9603e331c7b55c6dcc3704",
+      "game/scripts/garden_guard/m13/generated/core/m3c_seal_ink.gd": "27a9f6ce0de485021421a6d18dc1fe763273beb2f4cf6031a77d331fbb581a19",
+      "game/scripts/garden_guard/m13/generated/core/m45_boss_alert.gd": "098ad5d1856fedb1f9d6b0888f6c9455fd200f22b9fc5764d4135c2a00b24a55",
+      "game/scripts/garden_guard/m13/generated/core/m45_catalog.gd": "487d9395e26f2975662e31724e4fbd1fead113f76888b3fd2417c061eaa803ca",
+      "game/scripts/garden_guard/m13/generated/core/m45_combat.gd": "8712b19da628e6a9456c4a534cc7d7de6d4a287270aa6de9b91dc64174a71e43",
+      "game/scripts/garden_guard/m13/generated/core/m45_effective.gd": "7ef9d06b4ddf4fab9532dd003bf694086242135f5a85487441c24a444293cd04",
+      "game/scripts/garden_guard/m13/generated/core/m45_goal_words.gd": "be74dbc42cfa2ebb8ab7b2b5999b5109f1a33699f482d86ee29c7a1b72101806",
+      "game/scripts/garden_guard/m13/generated/core/m45_guard_skill_ink.gd": "d23c984e3dca9ea414ba89d4125a97636c407829f97c95c481d13ed48c34935d",
+      "game/scripts/garden_guard/m13/generated/core/m45_map_view.gd": "1bef137d38ad8a06ffb9aed85ba8aa61f100fb6eaa9dfb1676cefd17f55fee48",
+      "game/scripts/garden_guard/m13/generated/core/m45_outpost_banner.gd": "ec426c5fb02efa68c09c4c32087868dfe5480f25d4e2ef28f452039291024f7c",
+      "game/scripts/garden_guard/m13/generated/core/m45_q05_cue_cache.gd": "9462749ed8e647061fd10393787452e1ddab6efe2022c55efec5c08b40833017",
+      "game/scripts/garden_guard/m13/generated/core/m45_q06.gd": "7c7138f2480ccfbdefc058c46049dbfe8ae86b5774aaa94970625710d247cb3c",
+      "game/scripts/garden_guard/m13/generated/core/m45_q07.gd": "756104ec703a133308ab8bfd4e109088b89d65548b0242b0145a71280c35310a",
+      "game/scripts/garden_guard/m13/generated/core/m45_q_scene.gd": "90b619d89a08abaf589e5f2e0f4160a12a1f5fb8398afa98194d359cca1bc842",
+      "game/scripts/garden_guard/m13/generated/core/m45_q_sluice_cast.gd": "937d27aa22b9533e37dbea9636fa642e208fcb00a423496905f5e11df3980264",
+      "game/scripts/garden_guard/m13/generated/core/m45_q_sluice_ground_cache.gd": "166853926471d80bf3e797e208c134f527430b673eb0a426b03830fa1f177d2e",
+      "game/scripts/garden_guard/m13/generated/core/m45_session.gd": "26b516f928c9c9a7352d9d38c2b59b7c734be721bd8dd95e7918f78c729c5bc9",
+      "game/scripts/garden_guard/m13/generated/core/m45_treasure_footprint.gd": "d84ac4539f378e55a4309098205073dd83f978d65974639ff1b8627580404cd5",
+      "game/scripts/garden_guard/m13/generated/core/m45_treasure_reward.gd": "9aeb3297b0594e1071a09e16f696b747992c56c689ad0b7b42e29c68f8249457",
+      "game/scripts/garden_guard/m13/generated/core/m45_v4_boss_alert.gd": "54478437446b30c683292217fe073777a3b5f7d3bb528c16cd4eec2449e286f9",
+      "game/scripts/garden_guard/m13/generated/core/m45_v5_growth.gd": "e5c266e871bac8f6c1407481d6b375c2daeb10941f2528f2502cbefb5329bb7c",
+      "game/scripts/garden_guard/m13/generated/core/m67_app.gd": "4bb579b8d4706e127c23809a34559dbd50ebfbdc245245daac9a26cf5e9571cf",
+      "game/scripts/garden_guard/m13/generated/core/m67_combat.gd": "64bf8a64caf118a24feb7eb4061023e6b3f03032eaf0632357b6acb82acfbb53",
+      "game/scripts/garden_guard/m13/generated/core/m67_evolution_evidence.gd": "fb29661775a8fe605d2f6ccf0b1982bf88e4ae5de3463e9bd837e3caee4c12d0",
+      "game/scripts/garden_guard/m13/generated/core/m67_flower_batch.gd": "d9f6673b2b47e18c5e2b4ae290eece9571ab77bf0617dcc32ac0b2c406d6ac0f",
+      "game/scripts/garden_guard/m13/generated/core/m67_guide.gd": "85d40f40df2ee74e6bac84c2b5544dede96aed0a9fe6f5396fc6864b3bc90e46",
+      "game/scripts/garden_guard/m13/generated/core/m67_map_view.gd": "db151dc1fe9dba2e59c412ff5852c8ab7168e7148b51d1357b98dc9f797448e9",
+      "game/scripts/garden_guard/m13/generated/core/m67_regalia.gd": "93097503292fe7c61da0e37515e6e000a81d35d39d7b4b1fa0ab40f5caf19ca4",
+      "game/scripts/garden_guard/m13/generated/core/m67_special.gd": "c4576da1ce9ed9afac16aa9a401754c87516a1253088e77b9ff9a40c6853c03d",
+      "game/scripts/garden_guard/m13/generated/core/m67_threat.gd": "6fd7877beaf94acc7600ede21f413b2fd8320d184ce7ff6b5404f9db987e83e6",
+      "game/scripts/garden_guard/m13/generated/core/m8_contact_ink.gd": "b6b8973f567c8def1195bb2914b26dffe6de54b3d4828167d86a21feacb5ead7",
+      "game/scripts/garden_guard/m13/generated/core/m8_draft_rules.gd": "27aa7f7c971ccb70f05cf201debbb5cc1fb40889cfdaae693db6f9b2e1b97b3c",
+      "game/scripts/garden_guard/m13/generated/core/m8_field_ink.gd": "5727084a9f09a75364824e614698a6271859bd329f4c23f2deead0b2fec16a01",
+      "game/scripts/garden_guard/m13/generated/core/m8_fire_field.gd": "494f4ca7d91856639fcd25c74bc8bfb4b747525d42dbffca02db271e6e75df39",
+      "game/scripts/garden_guard/m13/generated/core/m8_fire_rain.gd": "02ada8ccc3e6626666dc0c0397c6d6a0008ed870056ac01e71de1113ac1471bd",
+      "game/scripts/garden_guard/m13/generated/core/m8_rain_flight.gd": "78e71a98c27d30f9f2f2aafd91d63a358476a57a0f95074ad5bd2eff4890c6f7",
+      "game/scripts/garden_guard/m13/generated/core/m8_ranged_routes.gd": "e67aa2bca5d389784999dd08a31911b29f4e3115b09474cc304bd49d65379a2f",
+      "game/scripts/garden_guard/m13/generated/core/m8_support.gd": "2b52513d50ee85d5c7fa1af6c327b76369ed74614f08f6bd09bce883b856d4b0",
+      "game/scripts/garden_guard/m13/generated/core/m8_talent_tree.gd": "e312bd97c03b2dd44e8b5e26bb8d99700925a548b0f95a5bc8b1ae8038058d96",
+      "game/scripts/garden_guard/m13/generated/core/m9_campaign_rules.gd": "ec9de91e16f899f406c34957152b59f5ebbbb8b4c61de019bff415c3e60c8aa3",
+      "game/scripts/garden_guard/m13/generated/core/m9_evolution_fx.gd": "59d9467d6182af4362ef8cc95d830b41f49f9e73fd574778e72abeb265ae856d",
+      "game/scripts/garden_guard/m13/generated/core/m9_evolution_ink.gd": "68e63bd65e2984aa9df4eafc96990b14fd15a16ea9b2dfb5092467274f882884",
+      "game/scripts/garden_guard/m13/generated/core/m9_fire_ink.gd": "eb5fe1f27e36b1a65728f46498a613601285023603bf3727bba28a7d11fe4be7",
+      "game/scripts/garden_guard/m13/generated/core/m9_guard_card.gd": "527f57a0c9badef51bc99208ba157aa6012474c18c0948bbe05ad2ff6886cb55",
+      "game/scripts/garden_guard/m13/generated/core/m9_guard_card_data.gd": "0c34800cd73f1fad07c3f3e472ddd56bd0fddf6e5276dccaeb1e3d7fa9ee0fa5",
+      "game/scripts/garden_guard/m13/generated/core/m9_guide.gd": "5fc60e81540eb522ce31deda3c7e796b7526a7414cb6d3077e1d19844d91e18f",
+      "game/scripts/garden_guard/m13/generated/core/rework_campaign_model.gd": "1402f154e80b5ecc704fe93a5fa00b0ffebe0026ef5f08963bc9f1d456bea0ea",
+      "game/scripts/garden_guard/m13/generated/core/rework_evolution_vignette.gd": "2d9a16fa3d9662314c467bb70d6c6c91220086a726642093bd0b2e4fb54d5421",
+      "game/scripts/garden_guard/m13/generated/core/rework_r2_contact_ink.gd": "ad512cbcd168237ddc4c7de10d8befae26da07e061a8b7325209f3a6130dc16b",
+      "game/scripts/garden_guard/m13/generated/core/rework_r2_contacts.gd": "a940972578cf1ec48cadbc6a93da33a6de6dea1646caf00b1e3d6fe13226011a",
+      "game/scripts/garden_guard/m13/generated/core/rework_route_catalog.gd": "744f6783b0e35913286227a839a5a9e46922be2eb566d57b14308e88cdb575da",
+      "game/scripts/garden_guard/m13/generated/core/rework_route_combat.gd": "18c3e5da3ecb8a032cde8141dfc0b3f7bc20fab404c85ad2c8afb076de51ae08",
+      "game/scripts/garden_guard/m13/generated/core/rework_route_combat_base.gd": "87d2539b628a8a9ab29aeaa0467f295ceaad3b9544c9d717695662c1b28e518a",
+      "game/scripts/garden_guard/m13/generated/core/rework_route_support.gd": "fbc789ea8306a661df852d4c25fe85078ee0e5579adc3ccda117397aabfca12f",
+      "game/scripts/garden_guard/m13/generated/core/rework_t10_fx.gd": "d5e9291eb1cb113b298757393ca65a2e37be6b09939e64fca4f811645d5fc6fa",
+      "game/scripts/garden_guard/m13/generated/core/rework_t10_fx_first.gd": "8e298a534fa138404d03790f3e72d8a4e301b872f70ca10c8c02584f9709a6bc",
+      "game/scripts/garden_guard/m13/generated/core/rework_t10_fx_more.gd": "e6f878054c91cf94673fa01b01688f6e38f48305bd1f5695e57d00efe87816bc",
+      "game/scripts/garden_guard/m13/generated/core/rework_treasure_sites.gd": "14ab654f5f5499701a51a9c637d6f104859beeaf91a5f7c6401a7bcfcfb4e38c",
+      "game/scripts/garden_guard/m13/generated/core/rework_trial_session.gd": "b5ec56a865add65af22995df2c40497733f188cd514dd530f53f5af929d6cbde",
+      "game/scripts/garden_guard/m13/generated/core/rework_ui.gd": "f13b0c8b7ef19dc329882def731dc89b6afde4d6769cf903a15dfdd5a63b2fea",
+      "game/scripts/garden_guard/m13/generated/core/rework_ui_hunt.gd": "87c6dd40ee12079273167ecce0e5d68696d50bab92c572695392ee8d1fc72aa2",
+      "game/scripts/garden_guard/m13/generated/core/rework_ui_marks.gd": "679cac80206dfe59bca6d6dfedccf862fdf429adce731c69ff052b743d58ebae",
+      "game/scripts/garden_guard/m13/generated/core/rework_ui_menu.gd": "104d2cf0c9a0fa9e69c00637332ea1951f311841f62977b2848dc872391b71b5",
+      "game/scripts/garden_guard/m13/generated/core/rework_ui_tier_fence.gd": "51811a9d5184af04ff5826b2a8861f2c727fff86e9e2399cb8f6e19305cce6c5",
+      "game/scripts/garden_guard/m13/generated/core/t10_r2_wave_design.gd": "2f91f96e5c07d77debc86c57d0b1af9417e8d8b240e3de4612b78bc3c796af40",
+      "game/scripts/garden_guard/m13/generated/core/t10_wave_overlay.gd": "16f91e8401f20bb516eaa0b1f2d7b36d780a2d3626c01ae78953b801c1ed5e6b",
+      "game/scripts/garden_guard/m13/generated/core/treasure_model.gd": "1910e1bc937601e140905e445608ce753c067a8c82f96b2c6843872b1ed3ae35",
+      "game/scripts/garden_guard/m13/generated/core/treasure_overlay.gd": "f1ac9a3af9d744faffba69b650f17458b8e696d6102e8105550056d3c6cbdd9d",
+      "game/scripts/garden_guard/m13/generated/session.gd": "fa9c61d9447ff04a298929edebc9eb65cf1a0574bb96e73a7a39ce494b3ba639",
+      "game/scripts/garden_guard/m13/home_image.gd": "b607619c847ad46003a9b40e96d9975c958c23a05cbf8bbb70c698c2235c9789",
+      "game/scripts/garden_guard/m13/homes.gd": "90bf9b225e5e488f2e94369a805765b21ac9c27065dd3ceaf98ac9338d273b8b",
+      "game/scripts/garden_guard/m13/legacy_inspect.gd": "bdbf6dd4adf5060ff0a42207a9e6e63fe3bf23f4ab5edefddd0c7f4f8ef0f73b",
+      "game/scripts/garden_guard/m13/maps.gd": "38299062e7843c79791c92800d4a23f557375cd8b53101886b971b701be38392",
+      "game/scripts/garden_guard/m13/packed_json.gd": "9f16c6596e84852ed1365c427578285752fc9a8d569f516bd71cefebeab8eeaf",
+      "game/scripts/garden_guard/m13/packet.gd": "8bc41ee2a0e8d6c6ff8cba73a799a7ade161e3cb2d15f28905f6354f78c0b29f",
+      "game/scripts/garden_guard/m13/player.gd": "067b48e368c4d4d6396e61a21b624ea5d9fa945409898b094a43dcd204fb7036",
+      "game/tests/m12_forms_v2/manifest.json": "991cf7efb12dd8c9c51532f558f1ec3b09e04158f7e007c44d75df00e67f5d0f",
+      "game/tests/m13_play.gd": "ebf17692cc2ebba6225fba265de52e4619caaa152d516bb1a09000eaec9c5363",
+      "game/tests/m13_pressure_extra.gd": "e021cf54c5ba791c0434fbaf8389aca4932c92287f1b8f1e68ea111d3682ce00",
+      "game/tests/m8_pressure_probe.gd": "c8a53d0489fc6a0aa22a50e3b163d963c6c7ae43b9169473c8158123f1f58257",
+      "tools/play_m13.py": "fb6bf0a690876143323c0484ede639f688cdf1ec07277e376cd0d2eaae254670",
+      "tools/run_m13_perf.py": "b8335d21fc34a272ab355b192a11aba76acb17297cf2c0fdd362ce16dc5680e2"
+    }
+  },
+  "environment": {
+    "os": 22000,
+    "power_scheme_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "remote_session_metric": false,
+    "ac_line": 1,
+    "battery_saver": 0,
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+  },
+  "completed": true,
+  "runs": [
+    {
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "viewport": "(1280, 720)",
+      "wave": 2,
+      "guards": 18,
+      "queue": "29ecaf4f0dcbc6518b958e3a7c0417f0cfc56259471c57cc83b644174588d725",
+      "spawns": 17,
+      "transactions": [
+        [
+          "bigmouth",
+          82,
+          2
+        ],
+        [
+          "longneck",
+          83,
+          4
+        ],
+        [
+          "healer",
+          50,
+          2
+        ],
+        [
+          "mushroom",
+          80,
+          6
+        ],
+        [
+          "bell",
+          35,
+          3
+        ],
+        [
+          "fog",
+          79,
+          3
+        ],
+        [
+          "deepseek",
+          112,
+          4
+        ],
+        [
+          "claude",
+          49,
+          5
+        ],
+        [
+          "bigmouth",
+          70,
+          2
+        ],
+        [
+          "longneck",
+          113,
+          4
+        ],
+        [
+          "healer",
+          111,
+          2
+        ],
+        [
+          "mushroom",
+          34,
+          6
+        ],
+        [
+          "bell",
+          8,
+          3
+        ],
+        [
+          "fog",
+          114,
+          3
+        ],
+        [
+          "deepseek",
+          71,
+          4
+        ],
+        [
+          "claude",
+          25,
+          5
+        ],
+        [
+          "bigmouth",
+          56,
+          2
+        ],
+        [
+          "longneck",
+          41,
+          4
+        ]
+      ],
+      "evolutions": [
+        [
+          "claude",
+          8,
+          1,
+          4
+        ],
+        [
+          "claude",
+          8,
+          2,
+          4
+        ],
+        [
+          "claude",
+          16,
+          1,
+          4
+        ]
+      ],
+      "selected_routes_controlled": {
+        "claude": "claude_fold"
+      },
+      "p95_ms": 35.058,
+      "advancing_p95_ms": 37.87,
+      "live_frames": 770,
+      "advancing_frames": 384,
+      "actual_route_events": {
+        "fire_impact": 12,
+        "fire_throw": 12,
+        "fire_tick": 60,
+        "rain_lift": 2,
+        "rain_return": 2,
+        "rain_start": 2
+      },
+      "real_paid_effects": {
+        "claude_fold/E2/fire_tick": 13
+      },
+      "visual_activity": {
+        "ember_frames": 0,
+        "field_segments_peak": 21,
+        "fire_ground_frames": 460,
+        "flight_shadow_frames": 110,
+        "projectiles_peak": 17,
+        "rain_frames": 145,
+        "same_frame_fire_rain": 89,
+        "spores_frames": 0
+      },
+      "rep": 1,
+      "arm": "A",
+      "n": 18,
+      "expected_wave": 2,
+      "valid": true,
+      "within_target": false,
+      "threshold_ms": 33.3,
+      "diag": {
+        "geometry": {
+          "checked": 15460,
+          "different": 0,
+          "live": [
+            [
+              20,
+              true
+            ],
+            [
+              22,
+              true
+            ],
+            [
+              30,
+              true
+            ],
+            [
+              33,
+              true
+            ],
+            [
+              34,
+              true
+            ]
+          ]
+        },
+        "memory_static_after_sample": 454804678.0,
+        "model_path": "res://scripts/garden_guard/m13/generated/session.gd",
+        "optimized": false,
+        "same_rgba": true,
+        "state_signatures": {
+          "112": "d9bb8daff6ef253538cf4fe7bf174a136ebbd9460c9761d4fde469d0582086b0",
+          "128": "7ed5078d11c0c8db1d62c5d517b4de7e6cf285b3009f920ad9a90208db61e317",
+          "144": "325c70b50b414bc3694c4d63122e75d599f2917927cd00baabe6c950a2195c17",
+          "16": "0129066fd8f12082830b8d601498a0e1801f99bc787d888547c573d730cbf1dc",
+          "160": "b8962c8dcd9d61eaf13db498ff69c67da7c7278ea57467b818678a84693f7100",
+          "176": "84c2fefae18a145c7462cdf7986742803cbc8e9d3e5d87f2e8eb9eb460a04273",
+          "192": "d5c5cb91c203dbe6ae1af2916981db6003bdb22e293952d45452470da5f83bc9",
+          "208": "230b4edc33ce427d72388e6d78ff1cecccfb479968f62d00466729b01fca5d9a",
+          "224": "751341616c0185f13dadbdf81e2f7fe09bdbaef71b30796b269e93e738db58b7",
+          "240": "91b7f0af975430802039d1de0b386f2e7ad2ee945152c62e257bbba632213b85",
+          "256": "36d42ec6d83a994db768a32e6da9fd7f8dcca0844e35a9e7baa28ea1947a9f54",
+          "272": "5e7b3d026ce3e189473068a4e2051a50547b0aaf0197c7c5850abb28bf94f0c8",
+          "288": "f1801d039ac214277a7f279639103978c7ef5864ddba40d004dd253616cdf56b",
+          "304": "4914352001a007799b0179e1252f1c5e40ed95d8e9883876be9f4cfa719bca22",
+          "32": "9ff37d7af34e376e17b4bc5b0cf79bba4cf83946b5a0c82847064146b13e482f",
+          "320": "0da43c005205683e01e4b8837902af0b47fa35855ef9f0124853763bdc77afba",
+          "336": "7a1aa1e99818c650d4c06c47a5c758d4731dbca91e7ea5c9104a8979b8868ddd",
+          "352": "ef6b472bc02d9bc225bed1ce03dde772dffb10d9b5eebad112bd4c8c1e074b89",
+          "368": "a2be5507ffac2b48c9a83ae8f9057ab49b46b6f7d4016deeb9830b84ef2664b1",
+          "384": "ae21059b45e381325edfcaee768001410a65a1a8d41778fc97f424f85d35f93b",
+          "48": "30d2b85ab9872ef92ac432ac546b475fc101e292404af0f02a543c1d0d645805",
+          "64": "eb526fa37f1e93b0939cadc419410799ff172572ec614cfd150eefe4b8d35180",
+          "80": "adb48902aa835e695e8aa3341f46442208d1955d3eb2e412234daf24e6532668",
+          "96": "cd315c5c0c5f6feda7d5134b4d2d6756f2aba2ace62c3616d7e37c38a0043c98"
+        },
+        "texture_bytes_after_sample": 263771868.0,
+        "tick": 390,
+        "viewport": "(1280, 720)",
+        "vsync": 1
+      },
+      "native_evidence": "tmp/checks/m13-live-G143-1798428315770668000",
+      "engine_errors": [],
+      "failures": [],
+      "rc": 0,
+      "stats": {
+        "wall_ms": {
+          "p50": 23.865,
+          "p95": 35.058,
+          "p99": 43.159,
+          "n": 770,
+          "max": 62.299,
+          "mean": 24.9976
+        },
+        "advance_ms": {
+          "p50": 29.036,
+          "p95": 37.87,
+          "p99": 46.026,
+          "n": 384,
+          "max": 62.299,
+          "mean": 28.9809
+        },
+        "zero_ms": {
+          "p50": 20.885,
+          "p95": 27.605,
+          "p99": 32.601,
+          "n": 385,
+          "max": 39.547,
+          "mean": 21.0502
+        },
+        "measured_ticks_per_frame": {
+          "1": 383,
+          "0": 385,
+          "2": 1
+        },
+        "model_per_tick_ms": {
+          "p50": 4.591,
+          "p95": 6.637,
+          "p99": 7.153,
+          "n": 384,
+          "max": 8.505,
+          "mean": 4.7204
+        },
+        "duration_method": "per advancing frame native_model/delta tick; first raw frame excluded if no previous tick",
+        "cpu_frame_ms": {
+          "foot_hud": {
+            "p50": 0.199,
+            "p95": 0.26,
+            "p99": 0.356,
+            "n": 770,
+            "max": 0.621,
+            "mean": 0.205
+          },
+          "m10_enemy_hud": {
+            "p50": 0.198,
+            "p95": 0.323,
+            "p99": 0.437,
+            "n": 770,
+            "max": 0.708,
+            "mean": 0.1831
+          },
+          "m10_spacing": {
+            "p50": 0.0,
+            "p95": 0.693,
+            "p99": 0.82,
+            "n": 770,
+            "max": 1.448,
+            "mean": 0.2195
+          },
+          "native_model": {
+            "p50": 0.0,
+            "p95": 6.308,
+            "p99": 7.107,
+            "n": 770,
+            "max": 13.061,
+            "mean": 2.3625
+          },
+          "overlap": {
+            "p50": 0.075,
+            "p95": 0.802,
+            "p99": 1.212,
+            "n": 770,
+            "max": 2.115,
+            "mean": 0.2642
+          },
+          "q_chestnut_draw": {
+            "p50": 0.042,
+            "p95": 0.305,
+            "p99": 0.38,
+            "n": 770,
+            "max": 0.617,
+            "mean": 0.1353
+          },
+          "q_entry_cues_draw": {
+            "p50": 0.017,
+            "p95": 0.162,
+            "p99": 0.223,
+            "n": 770,
+            "max": 0.44,
+            "mean": 0.0356
+          },
+          "q_ground_draw": {
+            "p50": 0.238,
+            "p95": 0.317,
+            "p99": 0.375,
+            "n": 770,
+            "max": 0.715,
+            "mean": 0.245
+          },
+          "q_guard_fx_draw": {
+            "p50": 0.05,
+            "p95": 0.108,
+            "p99": 0.372,
+            "n": 770,
+            "max": 1.199,
+            "mean": 0.0544
+          },
+          "q_guard_fx_process": {
+            "p50": 0.058,
+            "p95": 0.194,
+            "p99": 0.31,
+            "n": 770,
+            "max": 0.647,
+            "mean": 0.0693
+          },
+          "q_mechanism_draw": {
+            "p50": 0.014,
+            "p95": 0.021,
+            "p99": 0.033,
+            "n": 770,
+            "max": 0.061,
+            "mean": 0.015
+          },
+          "q_refresh": {
+            "p50": 0.0,
+            "p95": 1.354,
+            "p99": 1.545,
+            "n": 770,
+            "max": 3.107,
+            "mean": 0.2835
+          },
+          "q_river_present": {
+            "p50": 0.018,
+            "p95": 0.038,
+            "p99": 0.056,
+            "n": 770,
+            "max": 0.316,
+            "mean": 0.0225
+          },
+          "q_view_process": {
+            "p50": 0.41,
+            "p95": 0.564,
+            "p99": 0.778,
+            "n": 770,
+            "max": 0.997,
+            "mean": 0.4276
+          },
+          "sync_actors": {
+            "p50": 1.391,
+            "p95": 1.804,
+            "p99": 2.227,
+            "n": 770,
+            "max": 2.953,
+            "mean": 1.4307
+          }
+        },
+        "engine_process_ms": {
+          "p50": 34.824,
+          "p95": 293.355,
+          "p99": 293.355,
+          "n": 770,
+          "max": 858.963,
+          "mean": 57.6413
+        },
+        "draw_calls": {
+          "p50": 1864.0,
+          "p95": 2028.0,
+          "p99": 2110.0,
+          "n": 770,
+          "max": 2186.0,
+          "mean": 1829.6779
+        },
+        "primitives": {
+          "p50": 134205.0,
+          "p95": 143178.0,
+          "p99": 145794.0,
+          "n": 770,
+          "max": 148743.0,
+          "mean": 131875.0844
+        }
+      }
+    },
+    {
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "viewport": "(1280, 720)",
+      "wave": 2,
+      "guards": 18,
+      "queue": "29ecaf4f0dcbc6518b958e3a7c0417f0cfc56259471c57cc83b644174588d725",
+      "spawns": 17,
+      "transactions": [
+        [
+          "bigmouth",
+          82,
+          2
+        ],
+        [
+          "longneck",
+          83,
+          4
+        ],
+        [
+          "healer",
+          50,
+          2
+        ],
+        [
+          "mushroom",
+          80,
+          6
+        ],
+        [
+          "bell",
+          35,
+          3
+        ],
+        [
+          "fog",
+          79,
+          3
+        ],
+        [
+          "deepseek",
+          112,
+          4
+        ],
+        [
+          "claude",
+          49,
+          5
+        ],
+        [
+          "bigmouth",
+          70,
+          2
+        ],
+        [
+          "longneck",
+          113,
+          4
+        ],
+        [
+          "healer",
+          111,
+          2
+        ],
+        [
+          "mushroom",
+          34,
+          6
+        ],
+        [
+          "bell",
+          8,
+          3
+        ],
+        [
+          "fog",
+          114,
+          3
+        ],
+        [
+          "deepseek",
+          71,
+          4
+        ],
+        [
+          "claude",
+          25,
+          5
+        ],
+        [
+          "bigmouth",
+          56,
+          2
+        ],
+        [
+          "longneck",
+          41,
+          4
+        ]
+      ],
+      "evolutions": [
+        [
+          "claude",
+          8,
+          1,
+          4
+        ],
+        [
+          "claude",
+          8,
+          2,
+          4
+        ],
+        [
+          "claude",
+          16,
+          1,
+          4
+        ]
+      ],
+      "selected_routes_controlled": {
+        "claude": "claude_fold"
+      },
+      "p95_ms": 35.587,
+      "advancing_p95_ms": 37.741,
+      "live_frames": 748,
+      "advancing_frames": 385,
+      "actual_route_events": {
+        "fire_impact": 12,
+        "fire_throw": 12,
+        "fire_tick": 60,
+        "rain_lift": 2,
+        "rain_return": 2,
+        "rain_start": 2
+      },
+      "real_paid_effects": {
+        "claude_fold/E2/fire_tick": 13
+      },
+      "visual_activity": {
+        "ember_frames": 0,
+        "field_segments_peak": 21,
+        "fire_ground_frames": 448,
+        "flight_shadow_frames": 103,
+        "projectiles_peak": 17,
+        "rain_frames": 137,
+        "same_frame_fire_rain": 81,
+        "spores_frames": 0
+      },
+      "rep": 1,
+      "arm": "B",
+      "n": 18,
+      "expected_wave": 2,
+      "valid": true,
+      "within_target": false,
+      "threshold_ms": 33.3,
+      "diag": {
+        "geometry": {
+          "checked": 15460,
+          "different": 0,
+          "live": [
+            [
+              20,
+              true
+            ],
+            [
+              22,
+              true
+            ],
+            [
+              30,
+              true
+            ],
+            [
+              33,
+              true
+            ],
+            [
+              34,
+              true
+            ]
+          ]
+        },
+        "memory_static_after_sample": 454507922.0,
+        "model_path": "res://scripts/garden_guard/m13/generated/session.gd",
+        "optimized": true,
+        "same_rgba": true,
+        "state_signatures": {
+          "112": "d9bb8daff6ef253538cf4fe7bf174a136ebbd9460c9761d4fde469d0582086b0",
+          "128": "7ed5078d11c0c8db1d62c5d517b4de7e6cf285b3009f920ad9a90208db61e317",
+          "144": "325c70b50b414bc3694c4d63122e75d599f2917927cd00baabe6c950a2195c17",
+          "16": "0129066fd8f12082830b8d601498a0e1801f99bc787d888547c573d730cbf1dc",
+          "160": "b8962c8dcd9d61eaf13db498ff69c67da7c7278ea57467b818678a84693f7100",
+          "176": "84c2fefae18a145c7462cdf7986742803cbc8e9d3e5d87f2e8eb9eb460a04273",
+          "192": "d5c5cb91c203dbe6ae1af2916981db6003bdb22e293952d45452470da5f83bc9",
+          "208": "230b4edc33ce427d72388e6d78ff1cecccfb479968f62d00466729b01fca5d9a",
+          "224": "751341616c0185f13dadbdf81e2f7fe09bdbaef71b30796b269e93e738db58b7",
+          "240": "91b7f0af975430802039d1de0b386f2e7ad2ee945152c62e257bbba632213b85",
+          "256": "36d42ec6d83a994db768a32e6da9fd7f8dcca0844e35a9e7baa28ea1947a9f54",
+          "272": "5e7b3d026ce3e189473068a4e2051a50547b0aaf0197c7c5850abb28bf94f0c8",
+          "288": "f1801d039ac214277a7f279639103978c7ef5864ddba40d004dd253616cdf56b",
+          "304": "4914352001a007799b0179e1252f1c5e40ed95d8e9883876be9f4cfa719bca22",
+          "32": "9ff37d7af34e376e17b4bc5b0cf79bba4cf83946b5a0c82847064146b13e482f",
+          "320": "0da43c005205683e01e4b8837902af0b47fa35855ef9f0124853763bdc77afba",
+          "336": "7a1aa1e99818c650d4c06c47a5c758d4731dbca91e7ea5c9104a8979b8868ddd",
+          "352": "ef6b472bc02d9bc225bed1ce03dde772dffb10d9b5eebad112bd4c8c1e074b89",
+          "368": "a2be5507ffac2b48c9a83ae8f9057ab49b46b6f7d4016deeb9830b84ef2664b1",
+          "384": "ae21059b45e381325edfcaee768001410a65a1a8d41778fc97f424f85d35f93b",
+          "48": "30d2b85ab9872ef92ac432ac546b475fc101e292404af0f02a543c1d0d645805",
+          "64": "eb526fa37f1e93b0939cadc419410799ff172572ec614cfd150eefe4b8d35180",
+          "80": "adb48902aa835e695e8aa3341f46442208d1955d3eb2e412234daf24e6532668",
+          "96": "cd315c5c0c5f6feda7d5134b4d2d6756f2aba2ace62c3616d7e37c38a0043c98"
+        },
+        "texture_bytes_after_sample": 263771868.0,
+        "tick": 390,
+        "viewport": "(1280, 720)",
+        "vsync": 1
+      },
+      "native_evidence": "tmp/checks/m13-live-G143-1798428352664759100",
+      "engine_errors": [],
+      "failures": [],
+      "rc": 0,
+      "stats": {
+        "wall_ms": {
+          "p50": 25.479,
+          "p95": 35.587,
+          "p99": 39.542,
+          "n": 748,
+          "max": 49.979,
+          "mean": 25.7354
+        },
+        "advance_ms": {
+          "p50": 29.34,
+          "p95": 37.741,
+          "p99": 40.907,
+          "n": 385,
+          "max": 49.979,
+          "mean": 28.9704
+        },
+        "zero_ms": {
+          "p50": 22.375,
+          "p95": 28.485,
+          "p99": 31.757,
+          "n": 362,
+          "max": 37.321,
+          "mean": 22.2983
+        },
+        "measured_ticks_per_frame": {
+          "1": 385,
+          "0": 362
+        },
+        "model_per_tick_ms": {
+          "p50": 4.637,
+          "p95": 6.354,
+          "p99": 7.284,
+          "n": 385,
+          "max": 16.516,
+          "mean": 4.5935
+        },
+        "duration_method": "per advancing frame native_model/delta tick; first raw frame excluded if no previous tick",
+        "cpu_frame_ms": {
+          "foot_hud": {
+            "p50": 0.206,
+            "p95": 0.268,
+            "p99": 0.339,
+            "n": 748,
+            "max": 0.764,
+            "mean": 0.2116
+          },
+          "m10_enemy_hud": {
+            "p50": 0.22,
+            "p95": 0.346,
+            "p99": 0.4,
+            "n": 748,
+            "max": 0.584,
+            "mean": 0.2028
+          },
+          "m10_spacing": {
+            "p50": 0.132,
+            "p95": 0.698,
+            "p99": 0.864,
+            "n": 748,
+            "max": 1.926,
+            "mean": 0.2362
+          },
+          "native_model": {
+            "p50": 2.449,
+            "p95": 5.875,
+            "p99": 6.692,
+            "n": 748,
+            "max": 16.516,
+            "mean": 2.3643
+          },
+          "overlap": {
+            "p50": 0.078,
+            "p95": 0.834,
+            "p99": 1.125,
+            "n": 748,
+            "max": 4.566,
+            "mean": 0.2865
+          },
+          "q_chestnut_draw": {
+            "p50": 0.116,
+            "p95": 0.304,
+            "p99": 0.395,
+            "n": 748,
+            "max": 1.021,
+            "mean": 0.1431
+          },
+          "q_entry_cues_draw": {
+            "p50": 0.018,
+            "p95": 0.164,
+            "p99": 0.189,
+            "n": 748,
+            "max": 0.377,
+            "mean": 0.037
+          },
+          "q_ground_draw": {
+            "p50": 0.248,
+            "p95": 0.32,
+            "p99": 0.387,
+            "n": 748,
+            "max": 0.482,
+            "mean": 0.2537
+          },
+          "q_guard_fx_draw": {
+            "p50": 0.054,
+            "p95": 0.102,
+            "p99": 0.359,
+            "n": 748,
+            "max": 0.954,
+            "mean": 0.0537
+          },
+          "q_guard_fx_process": {
+            "p50": 0.06,
+            "p95": 0.205,
+            "p99": 0.292,
+            "n": 748,
+            "max": 0.383,
+            "mean": 0.0719
+          },
+          "q_mechanism_draw": {
+            "p50": 0.014,
+            "p95": 0.021,
+            "p99": 0.028,
+            "n": 748,
+            "max": 0.147,
+            "mean": 0.0151
+          },
+          "q_refresh": {
+            "p50": 0.0,
+            "p95": 1.417,
+            "p99": 1.615,
+            "n": 748,
+            "max": 5.161,
+            "mean": 0.3048
+          },
+          "q_river_present": {
+            "p50": 0.018,
+            "p95": 0.039,
+            "p99": 0.054,
+            "n": 748,
+            "max": 3.572,
+            "mean": 0.029
+          },
+          "q_view_process": {
+            "p50": 0.43,
+            "p95": 0.572,
+            "p99": 0.76,
+            "n": 748,
+            "max": 1.089,
+            "mean": 0.444
+          },
+          "sync_actors": {
+            "p50": 1.478,
+            "p95": 1.858,
+            "p99": 2.161,
+            "n": 748,
+            "max": 4.45,
+            "mean": 1.4957
+          }
+        },
+        "engine_process_ms": {
+          "p50": 35.477,
+          "p95": 346.574,
+          "p99": 346.574,
+          "n": 748,
+          "max": 346.574,
+          "mean": 59.4335
+        },
+        "draw_calls": {
+          "p50": 1866.0,
+          "p95": 2033.0,
+          "p99": 2156.0,
+          "n": 748,
+          "max": 2212.0,
+          "mean": 1831.5134
+        },
+        "primitives": {
+          "p50": 134314.0,
+          "p95": 143558.0,
+          "p99": 147411.0,
+          "n": 748,
+          "max": 149797.0,
+          "mean": 131985.0267
+        }
+      }
+    },
+    {
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "viewport": "(1280, 720)",
+      "wave": 4,
+      "guards": 18,
+      "queue": "4d98659156a014749712e72751c6683ffa2a986288710a4d46f098b251e52776",
+      "spawns": 25,
+      "transactions": [
+        [
+          "bigmouth",
+          82,
+          2
+        ],
+        [
+          "longneck",
+          83,
+          4
+        ],
+        [
+          "healer",
+          50,
+          2
+        ],
+        [
+          "mushroom",
+          80,
+          6
+        ],
+        [
+          "bell",
+          35,
+          3
+        ],
+        [
+          "fog",
+          79,
+          3
+        ],
+        [
+          "deepseek",
+          112,
+          4
+        ],
+        [
+          "claude",
+          49,
+          5
+        ],
+        [
+          "bigmouth",
+          70,
+          2
+        ],
+        [
+          "longneck",
+          113,
+          4
+        ],
+        [
+          "healer",
+          111,
+          2
+        ],
+        [
+          "mushroom",
+          34,
+          6
+        ],
+        [
+          "bell",
+          8,
+          3
+        ],
+        [
+          "fog",
+          114,
+          3
+        ],
+        [
+          "deepseek",
+          71,
+          4
+        ],
+        [
+          "claude",
+          25,
+          5
+        ],
+        [
+          "bigmouth",
+          56,
+          2
+        ],
+        [
+          "longneck",
+          41,
+          4
+        ]
+      ],
+      "evolutions": [
+        [
+          "fog",
+          6,
+          1,
+          4
+        ],
+        [
+          "fog",
+          6,
+          2,
+          4
+        ],
+        [
+          "claude",
+          8,
+          1,
+          4
+        ],
+        [
+          "claude",
+          8,
+          2,
+          4
+        ],
+        [
+          "fog",
+          14,
+          1,
+          4
+        ],
+        [
+          "claude",
+          16,
+          1,
+          4
+        ]
+      ],
+      "selected_routes_controlled": {
+        "claude": "claude_fold",
+        "fog": "fog_corridor"
+      },
+      "p95_ms": 40.333,
+      "advancing_p95_ms": 42.047,
+      "live_frames": 793,
+      "advancing_frames": 435,
+      "actual_route_events": {
+        "fire_impact": 14,
+        "fire_throw": 14,
+        "fire_tick": 72,
+        "rain_extend": 3,
+        "rain_lift": 3,
+        "rain_return": 2,
+        "rain_start": 3
+      },
+      "real_paid_effects": {
+        "claude_fold/E2/fire_tick": 18,
+        "fog_corridor/E2/rain_extend": 3
+      },
+      "visual_activity": {
+        "ember_frames": 0,
+        "field_segments_peak": 30,
+        "fire_ground_frames": 480,
+        "flight_shadow_frames": 112,
+        "projectiles_peak": 17,
+        "rain_frames": 248,
+        "same_frame_fire_rain": 134,
+        "spores_frames": 0
+      },
+      "rep": 1,
+      "arm": "B",
+      "n": 18,
+      "expected_wave": 4,
+      "valid": true,
+      "within_target": false,
+      "threshold_ms": 33.3,
+      "diag": {
+        "geometry": {
+          "checked": 15460,
+          "different": 0,
+          "live": [
+            [
+              20,
+              true
+            ],
+            [
+              23,
+              true
+            ],
+            [
+              27,
+              true
+            ],
+            [
+              28,
+              true
+            ],
+            [
+              31,
+              true
+            ],
+            [
+              33,
+              true
+            ],
+            [
+              34,
+              true
+            ],
+            [
+              37,
+              true
+            ],
+            [
+              38,
+              true
+            ],
+            [
+              39,
+              true
+            ],
+            [
+              40,
+              true
+            ],
+            [
+              50,
+              true
+            ],
+            [
+              52,
+              true
+            ],
+            [
+              53,
+              true
+            ]
+          ]
+        },
+        "memory_static_after_sample": 457305264.0,
+        "model_path": "res://scripts/garden_guard/m13/generated/session.gd",
+        "optimized": true,
+        "same_rgba": true,
+        "state_signatures": {
+          "112": "c189eff755822122d93e9d550009f7bad733092a0e11babd1bdbe253fd1a68cc",
+          "128": "d536897a124726f4bda558ce477ebc5046c37e0066e5f99b70449bbd34616d74",
+          "144": "475a8699a33e787aef489b51220a55699d2f5598b842be331b16a381674cfda5",
+          "16": "58715b18599c5d90105750c9028903e85a71fb88cc2b5faa755ec8d77f6934b9",
+          "160": "0310dc199fab775366da55d9c50dae2bf515186ad39cdf085b1be180fc09ae74",
+          "176": "d5525b736ec0bf87cd52958b17cd44cfc06cd7c7abddddb4cc324ca752fa7f85",
+          "192": "c8cc976b0e6802c6e1ceb996eee4643c8a6da2c2e81ff804145df4ebd65b629f",
+          "208": "82def61deb086abc8f9f9715ec7087366feec73886dab89653b20634c17893d3",
+          "224": "0089e36c9450830994c822a40dd761c37836b940719cc91e2e367bda892d5958",
+          "240": "0bb924a4cb3a3bd284d6e4fb67fe78d86b2eb12af6a5bb8e4c19df1717abba3f",
+          "256": "c28178669696597eeb64419749869b85f7bb10f21afc4ebd57608c7658f90995",
+          "272": "33ec3223cabf6a53cde763f2ff7a231dceaf2e572b1610b9a171358e2a88844c",
+          "288": "ffadb6652d4fec5d405d89ad7601822b2a0479479d05b2f4b513d5e3463e9f1e",
+          "304": "c24354b6ebe3d6f76f8525bad698c1f1d38fac0e878897c79bce6390b4f6d612",
+          "32": "e9c5dbd842a78acdb68f5d1776850d6c22226c996851668df01790a14e19d212",
+          "320": "5d629a7833bea74a5abc7b94ce02b56027d3a6853cc30d7ece5b6599d0318b8b",
+          "336": "caa5e004a6f5db6fde3fbfa42e53c5b0cd0d1914951a37b3c1d095882f32bfb5",
+          "352": "04771abdcd796abe62bcf2859975e99ca1adbe5180338f2b1f2a6cba3ea9f858",
+          "368": "c7f42ba460327661fb6aac6f970c06a39fe89e5a5fcc0698d8190d08b381628e",
+          "384": "5a9ea7898ce7dc7855522ff9b778544fccc0f6f1dc0c275a1f28efcd3d7bba27",
+          "400": "6b397516c7a08b7d1530c30a42624e3d19c0edb6c0b1b0064546bfea7cb94c1c",
+          "416": "3bea59966b56900dd626710fad6eab33a9ed7643fbcc657b2781571a383b0047",
+          "432": "10312c7f7f910073981a8f9eb4458858fc15b26fdee07f44190ac53f341cfe11",
+          "48": "71325cb4196aaee2139daf00c8232d14e2ae9fe18582d445df2fcc81d07a492c",
+          "64": "6f82b459b339e7ac57dabe4cf4d73cac21fa0f55b32fee33bf64f154020bf7d6",
+          "80": "20f6d6eadb0b3e289d443211aaf61435da1bf5805380a0a7c5e92f28c33dd7e4",
+          "96": "9e9ee1f1c3710ebcb397d05b279a28278a9db79fd6ef438532b653fe0362dc37"
+        },
+        "texture_bytes_after_sample": 209551950.0,
+        "tick": 441,
+        "viewport": "(1280, 720)",
+        "vsync": 1
+      },
+      "native_evidence": "tmp/checks/m13-live-G143-1798428390319223200",
+      "engine_errors": [],
+      "failures": [],
+      "rc": 0,
+      "stats": {
+        "wall_ms": {
+          "p50": 27.086,
+          "p95": 40.333,
+          "p99": 44.233,
+          "n": 793,
+          "max": 48.917,
+          "mean": 27.4799
+        },
+        "advance_ms": {
+          "p50": 31.771,
+          "p95": 42.047,
+          "p99": 45.812,
+          "n": 435,
+          "max": 48.917,
+          "mean": 31.5681
+        },
+        "zero_ms": {
+          "p50": 22.501,
+          "p95": 30.14,
+          "p99": 32.718,
+          "n": 357,
+          "max": 34.709,
+          "mean": 22.5339
+        },
+        "measured_ticks_per_frame": {
+          "0": 357,
+          "1": 435
+        },
+        "model_per_tick_ms": {
+          "p50": 6.165,
+          "p95": 8.091,
+          "p99": 9.087,
+          "n": 435,
+          "max": 10.184,
+          "mean": 5.9163
+        },
+        "duration_method": "per advancing frame native_model/delta tick; first raw frame excluded if no previous tick",
+        "cpu_frame_ms": {
+          "foot_hud": {
+            "p50": 0.221,
+            "p95": 0.278,
+            "p99": 0.366,
+            "n": 793,
+            "max": 0.67,
+            "mean": 0.226
+          },
+          "m10_enemy_hud": {
+            "p50": 0.187,
+            "p95": 0.471,
+            "p99": 0.558,
+            "n": 793,
+            "max": 0.694,
+            "mean": 0.2345
+          },
+          "m10_spacing": {
+            "p50": 0.193,
+            "p95": 1.128,
+            "p99": 1.246,
+            "n": 793,
+            "max": 1.52,
+            "mean": 0.3943
+          },
+          "native_model": {
+            "p50": 3.031,
+            "p95": 7.784,
+            "p99": 8.684,
+            "n": 793,
+            "max": 10.184,
+            "mean": 3.2454
+          },
+          "overlap": {
+            "p50": 0.08,
+            "p95": 0.898,
+            "p99": 1.156,
+            "n": 793,
+            "max": 5.608,
+            "mean": 0.308
+          },
+          "q_chestnut_draw": {
+            "p50": 0.038,
+            "p95": 0.533,
+            "p99": 0.604,
+            "n": 793,
+            "max": 0.701,
+            "mean": 0.1844
+          },
+          "q_entry_cues_draw": {
+            "p50": 0.028,
+            "p95": 0.174,
+            "p99": 0.201,
+            "n": 793,
+            "max": 0.325,
+            "mean": 0.0518
+          },
+          "q_ground_draw": {
+            "p50": 0.249,
+            "p95": 0.325,
+            "p99": 0.394,
+            "n": 793,
+            "max": 0.631,
+            "mean": 0.2567
+          },
+          "q_guard_fx_draw": {
+            "p50": 0.05,
+            "p95": 0.109,
+            "p99": 0.458,
+            "n": 793,
+            "max": 1.197,
+            "mean": 0.0565
+          },
+          "q_guard_fx_process": {
+            "p50": 0.061,
+            "p95": 0.232,
+            "p99": 0.321,
+            "n": 793,
+            "max": 0.364,
+            "mean": 0.0762
+          },
+          "q_mechanism_draw": {
+            "p50": 0.016,
+            "p95": 0.025,
+            "p99": 0.041,
+            "n": 793,
+            "max": 0.124,
+            "mean": 0.0167
+          },
+          "q_refresh": {
+            "p50": 0.0,
+            "p95": 1.442,
+            "p99": 1.669,
+            "n": 793,
+            "max": 2.838,
+            "mean": 0.3241
+          },
+          "q_river_present": {
+            "p50": 0.018,
+            "p95": 0.038,
+            "p99": 0.046,
+            "n": 793,
+            "max": 0.277,
+            "mean": 0.0231
+          },
+          "q_view_process": {
+            "p50": 0.433,
+            "p95": 0.581,
+            "p99": 0.741,
+            "n": 793,
+            "max": 1.433,
+            "mean": 0.4462
+          },
+          "sync_actors": {
+            "p50": 1.677,
+            "p95": 2.18,
+            "p99": 2.708,
+            "n": 793,
+            "max": 4.479,
+            "mean": 1.6969
+          }
+        },
+        "engine_process_ms": {
+          "p50": 40.758,
+          "p95": 326.863,
+          "p99": 981.632,
+          "n": 793,
+          "max": 981.632,
+          "mean": 74.013
+        },
+        "draw_calls": {
+          "p50": 1937.0,
+          "p95": 2061.0,
+          "p99": 2127.0,
+          "n": 793,
+          "max": 2153.0,
+          "mean": 1870.2119
+        },
+        "primitives": {
+          "p50": 133922.0,
+          "p95": 145518.0,
+          "p99": 146788.0,
+          "n": 793,
+          "max": 147953.0,
+          "mean": 132383.9117
+        }
+      }
+    },
+    {
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "viewport": "(1280, 720)",
+      "wave": 4,
+      "guards": 18,
+      "queue": "4d98659156a014749712e72751c6683ffa2a986288710a4d46f098b251e52776",
+      "spawns": 25,
+      "transactions": [
+        [
+          "bigmouth",
+          82,
+          2
+        ],
+        [
+          "longneck",
+          83,
+          4
+        ],
+        [
+          "healer",
+          50,
+          2
+        ],
+        [
+          "mushroom",
+          80,
+          6
+        ],
+        [
+          "bell",
+          35,
+          3
+        ],
+        [
+          "fog",
+          79,
+          3
+        ],
+        [
+          "deepseek",
+          112,
+          4
+        ],
+        [
+          "claude",
+          49,
+          5
+        ],
+        [
+          "bigmouth",
+          70,
+          2
+        ],
+        [
+          "longneck",
+          113,
+          4
+        ],
+        [
+          "healer",
+          111,
+          2
+        ],
+        [
+          "mushroom",
+          34,
+          6
+        ],
+        [
+          "bell",
+          8,
+          3
+        ],
+        [
+          "fog",
+          114,
+          3
+        ],
+        [
+          "deepseek",
+          71,
+          4
+        ],
+        [
+          "claude",
+          25,
+          5
+        ],
+        [
+          "bigmouth",
+          56,
+          2
+        ],
+        [
+          "longneck",
+          41,
+          4
+        ]
+      ],
+      "evolutions": [
+        [
+          "fog",
+          6,
+          1,
+          4
+        ],
+        [
+          "fog",
+          6,
+          2,
+          4
+        ],
+        [
+          "claude",
+          8,
+          1,
+          4
+        ],
+        [
+          "claude",
+          8,
+          2,
+          4
+        ],
+        [
+          "fog",
+          14,
+          1,
+          4
+        ],
+        [
+          "claude",
+          16,
+          1,
+          4
+        ]
+      ],
+      "selected_routes_controlled": {
+        "claude": "claude_fold",
+        "fog": "fog_corridor"
+      },
+      "p95_ms": 39.065,
+      "advancing_p95_ms": 41.189,
+      "live_frames": 794,
+      "advancing_frames": 435,
+      "actual_route_events": {
+        "fire_impact": 14,
+        "fire_throw": 14,
+        "fire_tick": 72,
+        "rain_extend": 3,
+        "rain_lift": 3,
+        "rain_return": 2,
+        "rain_start": 3
+      },
+      "real_paid_effects": {
+        "claude_fold/E2/fire_tick": 18,
+        "fog_corridor/E2/rain_extend": 3
+      },
+      "visual_activity": {
+        "ember_frames": 0,
+        "field_segments_peak": 30,
+        "fire_ground_frames": 485,
+        "flight_shadow_frames": 113,
+        "projectiles_peak": 18,
+        "rain_frames": 251,
+        "same_frame_fire_rain": 137,
+        "spores_frames": 0
+      },
+      "rep": 1,
+      "arm": "A",
+      "n": 18,
+      "expected_wave": 4,
+      "valid": true,
+      "within_target": false,
+      "threshold_ms": 33.3,
+      "diag": {
+        "geometry": {
+          "checked": 15460,
+          "different": 0,
+          "live": [
+            [
+              20,
+              true
+            ],
+            [
+              23,
+              true
+            ],
+            [
+              27,
+              true
+            ],
+            [
+              28,
+              true
+            ],
+            [
+              31,
+              true
+            ],
+            [
+              33,
+              true
+            ],
+            [
+              34,
+              true
+            ],
+            [
+              37,
+              true
+            ],
+            [
+              38,
+              true
+            ],
+            [
+              39,
+              true
+            ],
+            [
+              40,
+              true
+            ],
+            [
+              50,
+              true
+            ],
+            [
+              52,
+              true
+            ],
+            [
+              53,
+              true
+            ]
+          ]
+        },
+        "memory_static_after_sample": 456869400.0,
+        "model_path": "res://scripts/garden_guard/m13/generated/session.gd",
+        "optimized": false,
+        "same_rgba": true,
+        "state_signatures": {
+          "112": "c189eff755822122d93e9d550009f7bad733092a0e11babd1bdbe253fd1a68cc",
+          "128": "d536897a124726f4bda558ce477ebc5046c37e0066e5f99b70449bbd34616d74",
+          "144": "475a8699a33e787aef489b51220a55699d2f5598b842be331b16a381674cfda5",
+          "16": "58715b18599c5d90105750c9028903e85a71fb88cc2b5faa755ec8d77f6934b9",
+          "160": "0310dc199fab775366da55d9c50dae2bf515186ad39cdf085b1be180fc09ae74",
+          "176": "d5525b736ec0bf87cd52958b17cd44cfc06cd7c7abddddb4cc324ca752fa7f85",
+          "192": "c8cc976b0e6802c6e1ceb996eee4643c8a6da2c2e81ff804145df4ebd65b629f",
+          "208": "82def61deb086abc8f9f9715ec7087366feec73886dab89653b20634c17893d3",
+          "224": "0089e36c9450830994c822a40dd761c37836b940719cc91e2e367bda892d5958",
+          "240": "0bb924a4cb3a3bd284d6e4fb67fe78d86b2eb12af6a5bb8e4c19df1717abba3f",
+          "256": "c28178669696597eeb64419749869b85f7bb10f21afc4ebd57608c7658f90995",
+          "272": "33ec3223cabf6a53cde763f2ff7a231dceaf2e572b1610b9a171358e2a88844c",
+          "288": "ffadb6652d4fec5d405d89ad7601822b2a0479479d05b2f4b513d5e3463e9f1e",
+          "304": "c24354b6ebe3d6f76f8525bad698c1f1d38fac0e878897c79bce6390b4f6d612",
+          "32": "e9c5dbd842a78acdb68f5d1776850d6c22226c996851668df01790a14e19d212",
+          "320": "5d629a7833bea74a5abc7b94ce02b56027d3a6853cc30d7ece5b6599d0318b8b",
+          "336": "caa5e004a6f5db6fde3fbfa42e53c5b0cd0d1914951a37b3c1d095882f32bfb5",
+          "352": "04771abdcd796abe62bcf2859975e99ca1adbe5180338f2b1f2a6cba3ea9f858",
+          "368": "c7f42ba460327661fb6aac6f970c06a39fe89e5a5fcc0698d8190d08b381628e",
+          "384": "5a9ea7898ce7dc7855522ff9b778544fccc0f6f1dc0c275a1f28efcd3d7bba27",
+          "400": "6b397516c7a08b7d1530c30a42624e3d19c0edb6c0b1b0064546bfea7cb94c1c",
+          "416": "3bea59966b56900dd626710fad6eab33a9ed7643fbcc657b2781571a383b0047",
+          "432": "10312c7f7f910073981a8f9eb4458858fc15b26fdee07f44190ac53f341cfe11",
+          "48": "71325cb4196aaee2139daf00c8232d14e2ae9fe18582d445df2fcc81d07a492c",
+          "64": "6f82b459b339e7ac57dabe4cf4d73cac21fa0f55b32fee33bf64f154020bf7d6",
+          "80": "20f6d6eadb0b3e289d443211aaf61435da1bf5805380a0a7c5e92f28c33dd7e4",
+          "96": "9e9ee1f1c3710ebcb397d05b279a28278a9db79fd6ef438532b653fe0362dc37"
+        },
+        "texture_bytes_after_sample": 209551950.0,
+        "tick": 441,
+        "viewport": "(1280, 720)",
+        "vsync": 1
+      },
+      "native_evidence": "tmp/checks/m13-live-G143-1798428430931888900",
+      "engine_errors": [],
+      "failures": [],
+      "rc": 0,
+      "stats": {
+        "wall_ms": {
+          "p50": 26.639,
+          "p95": 39.065,
+          "p99": 43.691,
+          "n": 794,
+          "max": 50.538,
+          "mean": 27.4303
+        },
+        "advance_ms": {
+          "p50": 31.849,
+          "p95": 41.189,
+          "p99": 44.892,
+          "n": 435,
+          "max": 50.538,
+          "mean": 31.3948
+        },
+        "zero_ms": {
+          "p50": 23.038,
+          "p95": 28.605,
+          "p99": 31.992,
+          "n": 358,
+          "max": 38.549,
+          "mean": 22.654
+        },
+        "measured_ticks_per_frame": {
+          "0": 358,
+          "1": 435
+        },
+        "model_per_tick_ms": {
+          "p50": 6.369,
+          "p95": 8.948,
+          "p99": 10.119,
+          "n": 435,
+          "max": 19.058,
+          "mean": 6.2806
+        },
+        "duration_method": "per advancing frame native_model/delta tick; first raw frame excluded if no previous tick",
+        "cpu_frame_ms": {
+          "foot_hud": {
+            "p50": 0.221,
+            "p95": 0.274,
+            "p99": 0.347,
+            "n": 794,
+            "max": 0.364,
+            "mean": 0.2255
+          },
+          "m10_enemy_hud": {
+            "p50": 0.167,
+            "p95": 0.445,
+            "p99": 0.527,
+            "n": 794,
+            "max": 0.58,
+            "mean": 0.2226
+          },
+          "m10_spacing": {
+            "p50": 0.215,
+            "p95": 1.189,
+            "p99": 1.447,
+            "n": 794,
+            "max": 3.394,
+            "mean": 0.4039
+          },
+          "native_model": {
+            "p50": 3.535,
+            "p95": 8.21,
+            "p99": 9.767,
+            "n": 794,
+            "max": 19.058,
+            "mean": 3.4409
+          },
+          "overlap": {
+            "p50": 0.08,
+            "p95": 0.905,
+            "p99": 1.095,
+            "n": 794,
+            "max": 5.469,
+            "mean": 0.318
+          },
+          "q_chestnut_draw": {
+            "p50": 0.035,
+            "p95": 0.526,
+            "p99": 0.659,
+            "n": 794,
+            "max": 0.848,
+            "mean": 0.1854
+          },
+          "q_entry_cues_draw": {
+            "p50": 0.023,
+            "p95": 0.173,
+            "p99": 0.219,
+            "n": 794,
+            "max": 0.628,
+            "mean": 0.05
+          },
+          "q_ground_draw": {
+            "p50": 0.244,
+            "p95": 0.32,
+            "p99": 0.398,
+            "n": 794,
+            "max": 3.865,
+            "mean": 0.2552
+          },
+          "q_guard_fx_draw": {
+            "p50": 0.051,
+            "p95": 0.111,
+            "p99": 0.434,
+            "n": 794,
+            "max": 1.205,
+            "mean": 0.0568
+          },
+          "q_guard_fx_process": {
+            "p50": 0.063,
+            "p95": 0.228,
+            "p99": 0.324,
+            "n": 794,
+            "max": 0.492,
+            "mean": 0.0774
+          },
+          "q_mechanism_draw": {
+            "p50": 0.015,
+            "p95": 0.022,
+            "p99": 0.039,
+            "n": 794,
+            "max": 0.081,
+            "mean": 0.0157
+          },
+          "q_refresh": {
+            "p50": 0.0,
+            "p95": 1.469,
+            "p99": 1.753,
+            "n": 794,
+            "max": 3.36,
+            "mean": 0.3276
+          },
+          "q_river_present": {
+            "p50": 0.018,
+            "p95": 0.038,
+            "p99": 0.054,
+            "n": 794,
+            "max": 3.196,
+            "mean": 0.0268
+          },
+          "q_view_process": {
+            "p50": 0.43,
+            "p95": 0.591,
+            "p99": 0.763,
+            "n": 794,
+            "max": 3.767,
+            "mean": 0.448
+          },
+          "sync_actors": {
+            "p50": 1.66,
+            "p95": 2.126,
+            "p99": 2.532,
+            "n": 794,
+            "max": 4.696,
+            "mean": 1.6852
+          }
+        },
+        "engine_process_ms": {
+          "p50": 35.833,
+          "p95": 50.467,
+          "p99": 342.849,
+          "n": 794,
+          "max": 342.849,
+          "mean": 48.9078
+        },
+        "draw_calls": {
+          "p50": 1937.0,
+          "p95": 2059.0,
+          "p99": 2133.0,
+          "n": 794,
+          "max": 2153.0,
+          "mean": 1872.7997
+        },
+        "primitives": {
+          "p50": 133681.0,
+          "p95": 145824.0,
+          "p99": 146870.0,
+          "n": 794,
+          "max": 147913.0,
+          "mean": 132442.5
+        }
+      }
+    },
+    {
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "viewport": "(1280, 720)",
+      "wave": 2,
+      "guards": 24,
+      "queue": "29ecaf4f0dcbc6518b958e3a7c0417f0cfc56259471c57cc83b644174588d725",
+      "spawns": 17,
+      "transactions": [
+        [
+          "bigmouth",
+          82,
+          2
+        ],
+        [
+          "longneck",
+          83,
+          4
+        ],
+        [
+          "healer",
+          50,
+          2
+        ],
+        [
+          "mushroom",
+          80,
+          6
+        ],
+        [
+          "bell",
+          35,
+          3
+        ],
+        [
+          "fog",
+          79,
+          3
+        ],
+        [
+          "deepseek",
+          112,
+          4
+        ],
+        [
+          "claude",
+          49,
+          5
+        ],
+        [
+          "bigmouth",
+          70,
+          2
+        ],
+        [
+          "longneck",
+          113,
+          4
+        ],
+        [
+          "healer",
+          111,
+          2
+        ],
+        [
+          "mushroom",
+          34,
+          6
+        ],
+        [
+          "bell",
+          8,
+          3
+        ],
+        [
+          "fog",
+          114,
+          3
+        ],
+        [
+          "deepseek",
+          71,
+          4
+        ],
+        [
+          "claude",
+          25,
+          5
+        ],
+        [
+          "bigmouth",
+          56,
+          2
+        ],
+        [
+          "longneck",
+          41,
+          4
+        ],
+        [
+          "healer",
+          115,
+          2
+        ],
+        [
+          "mushroom",
+          101,
+          6
+        ],
+        [
+          "bell",
+          26,
+          3
+        ],
+        [
+          "fog",
+          116,
+          3
+        ],
+        [
+          "deepseek",
+          62,
+          4
+        ],
+        [
+          "claude",
+          47,
+          5
+        ]
+      ],
+      "evolutions": [
+        [
+          "claude",
+          8,
+          1,
+          4
+        ],
+        [
+          "claude",
+          8,
+          2,
+          4
+        ],
+        [
+          "claude",
+          16,
+          1,
+          4
+        ],
+        [
+          "claude",
+          24,
+          1,
+          4
+        ],
+        [
+          "claude",
+          24,
+          2,
+          4
+        ]
+      ],
+      "selected_routes_controlled": {
+        "claude": "claude_fold"
+      },
+      "p95_ms": 37.805,
+      "advancing_p95_ms": 39.331,
+      "live_frames": 687,
+      "advancing_frames": 383,
+      "actual_route_events": {
+        "fire_impact": 25,
+        "fire_throw": 27,
+        "fire_tick": 84,
+        "rain_lift": 2,
+        "rain_return": 2,
+        "rain_start": 2
+      },
+      "real_paid_effects": {
+        "claude_fold/E2/fire_tick": 19
+      },
+      "visual_activity": {
+        "ember_frames": 0,
+        "field_segments_peak": 33,
+        "fire_ground_frames": 524,
+        "flight_shadow_frames": 225,
+        "projectiles_peak": 21,
+        "rain_frames": 132,
+        "same_frame_fire_rain": 132,
+        "spores_frames": 0
+      },
+      "rep": 1,
+      "arm": "B",
+      "n": 24,
+      "expected_wave": 2,
+      "valid": true,
+      "within_target": true,
+      "threshold_ms": 41.7,
+      "diag": {
+        "geometry": {
+          "checked": 15460,
+          "different": 0,
+          "live": []
+        },
+        "memory_static_after_sample": 457763438.0,
+        "model_path": "res://scripts/garden_guard/m13/generated/session.gd",
+        "optimized": true,
+        "same_rgba": true,
+        "state_signatures": {
+          "112": "efa9a1f59890d3f71615b1249b034cc5810bd754374715f1012014732ea3c613",
+          "128": "fff787a7472808df1edbe6ebe39bb24f8c1ee4cc04d49605a2453c40cf56b048",
+          "144": "69a232f160a7f19cc8389de76cbaf84a2e240f51a0b5b3ea17f547f1a835c369",
+          "16": "9fe8db0ba0a64e2f7394dc174d97cb42e86eb78993187fde0e717d38b52ea2fa",
+          "160": "768216b7034d6923722fc0e01593fb3c03560d0cc7677e15607dbd7945d881aa",
+          "176": "2ead79b8ee739d98624fb03e6b66823177c93c6ae280ce9ea5c7eeeac587fcc2",
+          "192": "3f3833b1327a445d07eee6878196975de336844966f96ff04594ba51ee44b0ab",
+          "208": "a6726c12bb3b3ce0529eabf831766b700520fdf80ce046f49d4ad4238409141e",
+          "224": "2c9b86e5592a60efa1b3941d239cb7885d19533637ee528ec9f049282d60ff64",
+          "240": "56c6228ab6e9d87aac7a865ab765848ab40a48db555fd997c2f59687af259b42",
+          "256": "e8c9cf6e1981ab7ee2bc3fda52ba5af1ffaf3dbb44c80cb77583d85881bdf90d",
+          "272": "b5873bba131e12ff7d186fc4bda012e150e388b921918195dc59e962203eae4d",
+          "288": "1f5430b10955340127cb32779480a2409d29343faec1dba92cd89bb22d8be789",
+          "304": "432e90f9aed0202bdea14109f66c04170c6f673d93808284afbcc39962134956",
+          "32": "63ad0cff9dddac263d773968df71a76791484c455f85399382a8feef45d93c6d",
+          "320": "4ee63d097911eac3d6b36b51f8aced0e05f242888cd6ad552334f89e26a55ebd",
+          "336": "894941ed128fc79ffb9ef358ffddccda7e53357e950262c29b4542adaa34e79e",
+          "352": "2b7e1eb31d15c2e5f85b1a6a96c7b4aa44995b5ee87faed7e0c22f9cd5e332f9",
+          "368": "91a18d029a93eafdc15be2f51bc6a19bef72ab9e4d2f1070938b044d02b797c9",
+          "384": "e1f7731d32987bb6089755c91d7bff3cb425e2f304ef59540b1095f4989adf50",
+          "48": "a11ca3638d17ae34e0944dc57ed3ef0424ccbf652a6b3b742a07033ac4481657",
+          "64": "c0977341852f8a9e6337b065ec87e67ee91ca3812bcd6b19e352c696b792402e",
+          "80": "1d4db0a6f8010b107800bd9b09069a23cdb32bed4d97c84052a3a5a60e6d1c76",
+          "96": "dcfd10843ac38180f25cdc57da0cbf5712440c5524b1903693cebd00103451e5"
+        },
+        "texture_bytes_after_sample": 263774932.0,
+        "tick": 390,
+        "viewport": "(1280, 720)",
+        "vsync": 1
+      },
+      "native_evidence": "tmp/checks/m13-live-G143-1798428470990725700",
+      "engine_errors": [],
+      "failures": [],
+      "rc": 0,
+      "stats": {
+        "wall_ms": {
+          "p50": 27.585,
+          "p95": 37.805,
+          "p99": 42.402,
+          "n": 687,
+          "max": 78.405,
+          "mean": 27.9913
+        },
+        "advance_ms": {
+          "p50": 31.312,
+          "p95": 39.331,
+          "p99": 43.508,
+          "n": 383,
+          "max": 53.17,
+          "mean": 31.0379
+        },
+        "zero_ms": {
+          "p50": 23.671,
+          "p95": 30.19,
+          "p99": 32.389,
+          "n": 303,
+          "max": 78.405,
+          "mean": 24.1519
+        },
+        "measured_ticks_per_frame": {
+          "1": 382,
+          "0": 303,
+          "2": 1
+        },
+        "model_per_tick_ms": {
+          "p50": 4.803,
+          "p95": 6.651,
+          "p99": 7.263,
+          "n": 383,
+          "max": 7.518,
+          "mean": 4.7395
+        },
+        "duration_method": "per advancing frame native_model/delta tick; first raw frame excluded if no previous tick",
+        "cpu_frame_ms": {
+          "foot_hud": {
+            "p50": 0.268,
+            "p95": 0.362,
+            "p99": 0.458,
+            "n": 687,
+            "max": 1.151,
+            "mean": 0.2804
+          },
+          "m10_enemy_hud": {
+            "p50": 0.179,
+            "p95": 0.327,
+            "p99": 0.379,
+            "n": 687,
+            "max": 0.521,
+            "mean": 0.1865
+          },
+          "m10_spacing": {
+            "p50": 0.136,
+            "p95": 0.59,
+            "p99": 0.676,
+            "n": 687,
+            "max": 0.824,
+            "mean": 0.1915
+          },
+          "native_model": {
+            "p50": 3.187,
+            "p95": 6.315,
+            "p99": 7.192,
+            "n": 687,
+            "max": 9.186,
+            "mean": 2.6489
+          },
+          "overlap": {
+            "p50": 0.099,
+            "p95": 1.197,
+            "p99": 1.606,
+            "n": 687,
+            "max": 4.849,
+            "mean": 0.4107
+          },
+          "q_chestnut_draw": {
+            "p50": 0.063,
+            "p95": 0.325,
+            "p99": 0.396,
+            "n": 687,
+            "max": 0.806,
+            "mean": 0.1467
+          },
+          "q_entry_cues_draw": {
+            "p50": 0.015,
+            "p95": 0.168,
+            "p99": 0.248,
+            "n": 687,
+            "max": 0.32,
+            "mean": 0.0338
+          },
+          "q_ground_draw": {
+            "p50": 0.249,
+            "p95": 0.367,
+            "p99": 0.456,
+            "n": 687,
+            "max": 4.367,
+            "mean": 0.2693
+          },
+          "q_guard_fx_draw": {
+            "p50": 0.067,
+            "p95": 0.36,
+            "p99": 0.599,
+            "n": 687,
+            "max": 0.887,
+            "mean": 0.0937
+          },
+          "q_guard_fx_process": {
+            "p50": 0.068,
+            "p95": 0.276,
+            "p99": 0.376,
+            "n": 687,
+            "max": 0.513,
+            "mean": 0.0919
+          },
+          "q_mechanism_draw": {
+            "p50": 0.014,
+            "p95": 0.023,
+            "p99": 0.045,
+            "n": 687,
+            "max": 0.092,
+            "mean": 0.0154
+          },
+          "q_refresh": {
+            "p50": 0.0,
+            "p95": 1.465,
+            "p99": 1.804,
+            "n": 687,
+            "max": 3.069,
+            "mean": 0.3381
+          },
+          "q_river_present": {
+            "p50": 0.019,
+            "p95": 0.041,
+            "p99": 0.067,
+            "n": 687,
+            "max": 0.34,
+            "mean": 0.0246
+          },
+          "q_view_process": {
+            "p50": 0.441,
+            "p95": 0.638,
+            "p99": 0.873,
+            "n": 687,
+            "max": 1.524,
+            "mean": 0.4627
+          },
+          "sync_actors": {
+            "p50": 1.635,
+            "p95": 2.057,
+            "p99": 2.406,
+            "n": 687,
+            "max": 5.499,
+            "mean": 1.6586
+          }
+        },
+        "engine_process_ms": {
+          "p50": 38.446,
+          "p95": 327.468,
+          "p99": 327.468,
+          "n": 687,
+          "max": 327.468,
+          "mean": 60.9074
+        },
+        "draw_calls": {
+          "p50": 1933.0,
+          "p95": 2104.0,
+          "p99": 2160.0,
+          "n": 687,
+          "max": 2204.0,
+          "mean": 1921.8632
+        },
+        "primitives": {
+          "p50": 137465.0,
+          "p95": 147018.0,
+          "p99": 150957.0,
+          "n": 687,
+          "max": 151425.0,
+          "mean": 136442.3639
+        }
+      }
+    },
+    {
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "viewport": "(1280, 720)",
+      "wave": 2,
+      "guards": 24,
+      "queue": "29ecaf4f0dcbc6518b958e3a7c0417f0cfc56259471c57cc83b644174588d725",
+      "spawns": 17,
+      "transactions": [
+        [
+          "bigmouth",
+          82,
+          2
+        ],
+        [
+          "longneck",
+          83,
+          4
+        ],
+        [
+          "healer",
+          50,
+          2
+        ],
+        [
+          "mushroom",
+          80,
+          6
+        ],
+        [
+          "bell",
+          35,
+          3
+        ],
+        [
+          "fog",
+          79,
+          3
+        ],
+        [
+          "deepseek",
+          112,
+          4
+        ],
+        [
+          "claude",
+          49,
+          5
+        ],
+        [
+          "bigmouth",
+          70,
+          2
+        ],
+        [
+          "longneck",
+          113,
+          4
+        ],
+        [
+          "healer",
+          111,
+          2
+        ],
+        [
+          "mushroom",
+          34,
+          6
+        ],
+        [
+          "bell",
+          8,
+          3
+        ],
+        [
+          "fog",
+          114,
+          3
+        ],
+        [
+          "deepseek",
+          71,
+          4
+        ],
+        [
+          "claude",
+          25,
+          5
+        ],
+        [
+          "bigmouth",
+          56,
+          2
+        ],
+        [
+          "longneck",
+          41,
+          4
+        ],
+        [
+          "healer",
+          115,
+          2
+        ],
+        [
+          "mushroom",
+          101,
+          6
+        ],
+        [
+          "bell",
+          26,
+          3
+        ],
+        [
+          "fog",
+          116,
+          3
+        ],
+        [
+          "deepseek",
+          62,
+          4
+        ],
+        [
+          "claude",
+          47,
+          5
+        ]
+      ],
+      "evolutions": [
+        [
+          "claude",
+          8,
+          1,
+          4
+        ],
+        [
+          "claude",
+          8,
+          2,
+          4
+        ],
+        [
+          "claude",
+          16,
+          1,
+          4
+        ],
+        [
+          "claude",
+          24,
+          1,
+          4
+        ],
+        [
+          "claude",
+          24,
+          2,
+          4
+        ]
+      ],
+      "selected_routes_controlled": {
+        "claude": "claude_fold"
+      },
+      "p95_ms": 40.62,
+      "advancing_p95_ms": 42.065,
+      "live_frames": 661,
+      "advancing_frames": 384,
+      "actual_route_events": {
+        "fire_impact": 25,
+        "fire_throw": 27,
+        "fire_tick": 84,
+        "rain_lift": 2,
+        "rain_return": 2,
+        "rain_start": 2
+      },
+      "real_paid_effects": {
+        "claude_fold/E2/fire_tick": 19
+      },
+      "visual_activity": {
+        "ember_frames": 0,
+        "field_segments_peak": 33,
+        "fire_ground_frames": 504,
+        "flight_shadow_frames": 213,
+        "projectiles_peak": 21,
+        "rain_frames": 114,
+        "same_frame_fire_rain": 114,
+        "spores_frames": 0
+      },
+      "rep": 1,
+      "arm": "A",
+      "n": 24,
+      "expected_wave": 2,
+      "valid": true,
+      "within_target": false,
+      "threshold_ms": 41.7,
+      "diag": {
+        "geometry": {
+          "checked": 15460,
+          "different": 0,
+          "live": []
+        },
+        "memory_static_after_sample": 457265860.0,
+        "model_path": "res://scripts/garden_guard/m13/generated/session.gd",
+        "optimized": false,
+        "same_rgba": true,
+        "state_signatures": {
+          "112": "efa9a1f59890d3f71615b1249b034cc5810bd754374715f1012014732ea3c613",
+          "128": "fff787a7472808df1edbe6ebe39bb24f8c1ee4cc04d49605a2453c40cf56b048",
+          "144": "69a232f160a7f19cc8389de76cbaf84a2e240f51a0b5b3ea17f547f1a835c369",
+          "16": "9fe8db0ba0a64e2f7394dc174d97cb42e86eb78993187fde0e717d38b52ea2fa",
+          "160": "768216b7034d6923722fc0e01593fb3c03560d0cc7677e15607dbd7945d881aa",
+          "176": "2ead79b8ee739d98624fb03e6b66823177c93c6ae280ce9ea5c7eeeac587fcc2",
+          "192": "3f3833b1327a445d07eee6878196975de336844966f96ff04594ba51ee44b0ab",
+          "208": "a6726c12bb3b3ce0529eabf831766b700520fdf80ce046f49d4ad4238409141e",
+          "224": "2c9b86e5592a60efa1b3941d239cb7885d19533637ee528ec9f049282d60ff64",
+          "240": "56c6228ab6e9d87aac7a865ab765848ab40a48db555fd997c2f59687af259b42",
+          "256": "e8c9cf6e1981ab7ee2bc3fda52ba5af1ffaf3dbb44c80cb77583d85881bdf90d",
+          "272": "b5873bba131e12ff7d186fc4bda012e150e388b921918195dc59e962203eae4d",
+          "288": "1f5430b10955340127cb32779480a2409d29343faec1dba92cd89bb22d8be789",
+          "304": "432e90f9aed0202bdea14109f66c04170c6f673d93808284afbcc39962134956",
+          "32": "63ad0cff9dddac263d773968df71a76791484c455f85399382a8feef45d93c6d",
+          "320": "4ee63d097911eac3d6b36b51f8aced0e05f242888cd6ad552334f89e26a55ebd",
+          "336": "894941ed128fc79ffb9ef358ffddccda7e53357e950262c29b4542adaa34e79e",
+          "352": "2b7e1eb31d15c2e5f85b1a6a96c7b4aa44995b5ee87faed7e0c22f9cd5e332f9",
+          "368": "91a18d029a93eafdc15be2f51bc6a19bef72ab9e4d2f1070938b044d02b797c9",
+          "384": "e1f7731d32987bb6089755c91d7bff3cb425e2f304ef59540b1095f4989adf50",
+          "48": "a11ca3638d17ae34e0944dc57ed3ef0424ccbf652a6b3b742a07033ac4481657",
+          "64": "c0977341852f8a9e6337b065ec87e67ee91ca3812bcd6b19e352c696b792402e",
+          "80": "1d4db0a6f8010b107800bd9b09069a23cdb32bed4d97c84052a3a5a60e6d1c76",
+          "96": "dcfd10843ac38180f25cdc57da0cbf5712440c5524b1903693cebd00103451e5"
+        },
+        "texture_bytes_after_sample": 263774932.0,
+        "tick": 390,
+        "viewport": "(1280, 720)",
+        "vsync": 1
+      },
+      "native_evidence": "tmp/checks/m13-live-G143-1798428508925730800",
+      "engine_errors": [],
+      "failures": [],
+      "rc": 0,
+      "stats": {
+        "wall_ms": {
+          "p50": 28.234,
+          "p95": 40.62,
+          "p99": 47.725,
+          "n": 661,
+          "max": 56.527,
+          "mean": 29.086
+        },
+        "advance_ms": {
+          "p50": 32.361,
+          "p95": 42.065,
+          "p99": 49.992,
+          "n": 384,
+          "max": 56.527,
+          "mean": 32.5206
+        },
+        "zero_ms": {
+          "p50": 24.142,
+          "p95": 31.133,
+          "p99": 33.326,
+          "n": 276,
+          "max": 37.354,
+          "mean": 24.3289
+        },
+        "measured_ticks_per_frame": {
+          "1": 384,
+          "0": 276
+        },
+        "model_per_tick_ms": {
+          "p50": 5.551,
+          "p95": 7.694,
+          "p99": 8.724,
+          "n": 384,
+          "max": 9.391,
+          "mean": 5.5262
+        },
+        "duration_method": "per advancing frame native_model/delta tick; first raw frame excluded if no previous tick",
+        "cpu_frame_ms": {
+          "foot_hud": {
+            "p50": 0.277,
+            "p95": 0.345,
+            "p99": 0.446,
+            "n": 661,
+            "max": 0.845,
+            "mean": 0.2832
+          },
+          "m10_enemy_hud": {
+            "p50": 0.185,
+            "p95": 0.339,
+            "p99": 0.45,
+            "n": 661,
+            "max": 0.612,
+            "mean": 0.1878
+          },
+          "m10_spacing": {
+            "p50": 0.142,
+            "p95": 0.641,
+            "p99": 0.724,
+            "n": 661,
+            "max": 1.454,
+            "mean": 0.213
+          },
+          "native_model": {
+            "p50": 4.011,
+            "p95": 7.455,
+            "p99": 8.084,
+            "n": 661,
+            "max": 9.391,
+            "mean": 3.2104
+          },
+          "overlap": {
+            "p50": 0.103,
+            "p95": 1.223,
+            "p99": 1.938,
+            "n": 661,
+            "max": 6.052,
+            "mean": 0.4383
+          },
+          "q_chestnut_draw": {
+            "p50": 0.137,
+            "p95": 0.327,
+            "p99": 0.377,
+            "n": 661,
+            "max": 0.499,
+            "mean": 0.1494
+          },
+          "q_entry_cues_draw": {
+            "p50": 0.016,
+            "p95": 0.173,
+            "p99": 0.209,
+            "n": 661,
+            "max": 0.26,
+            "mean": 0.034
+          },
+          "q_ground_draw": {
+            "p50": 0.255,
+            "p95": 0.341,
+            "p99": 0.44,
+            "n": 661,
+            "max": 0.868,
+            "mean": 0.265
+          },
+          "q_guard_fx_draw": {
+            "p50": 0.068,
+            "p95": 0.356,
+            "p99": 0.52,
+            "n": 661,
+            "max": 0.94,
+            "mean": 0.0922
+          },
+          "q_guard_fx_process": {
+            "p50": 0.072,
+            "p95": 0.273,
+            "p99": 0.37,
+            "n": 661,
+            "max": 0.482,
+            "mean": 0.0936
+          },
+          "q_mechanism_draw": {
+            "p50": 0.015,
+            "p95": 0.023,
+            "p99": 0.037,
+            "n": 661,
+            "max": 0.074,
+            "mean": 0.016
+          },
+          "q_refresh": {
+            "p50": 0.0,
+            "p95": 1.473,
+            "p99": 1.706,
+            "n": 661,
+            "max": 4.566,
+            "mean": 0.3513
+          },
+          "q_river_present": {
+            "p50": 0.019,
+            "p95": 0.04,
+            "p99": 0.065,
+            "n": 661,
+            "max": 1.131,
+            "mean": 0.0264
+          },
+          "q_view_process": {
+            "p50": 0.445,
+            "p95": 0.649,
+            "p99": 0.81,
+            "n": 661,
+            "max": 1.612,
+            "mean": 0.4661
+          },
+          "sync_actors": {
+            "p50": 1.644,
+            "p95": 2.075,
+            "p99": 2.834,
+            "n": 661,
+            "max": 5.719,
+            "mean": 1.6663
+          }
+        },
+        "engine_process_ms": {
+          "p50": 39.921,
+          "p95": 333.07,
+          "p99": 333.07,
+          "n": 661,
+          "max": 333.07,
+          "mean": 59.9639
+        },
+        "draw_calls": {
+          "p50": 1927.0,
+          "p95": 2109.0,
+          "p99": 2160.0,
+          "n": 661,
+          "max": 2198.0,
+          "mean": 1918.702
+        },
+        "primitives": {
+          "p50": 137126.0,
+          "p95": 148501.0,
+          "p99": 150725.0,
+          "n": 661,
+          "max": 151343.0,
+          "mean": 136313.2784
+        }
+      }
+    },
+    {
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "viewport": "(1280, 720)",
+      "wave": 4,
+      "guards": 24,
+      "queue": "4d98659156a014749712e72751c6683ffa2a986288710a4d46f098b251e52776",
+      "spawns": 25,
+      "transactions": [
+        [
+          "bigmouth",
+          82,
+          2
+        ],
+        [
+          "longneck",
+          83,
+          4
+        ],
+        [
+          "healer",
+          50,
+          2
+        ],
+        [
+          "mushroom",
+          80,
+          6
+        ],
+        [
+          "bell",
+          35,
+          3
+        ],
+        [
+          "fog",
+          79,
+          3
+        ],
+        [
+          "deepseek",
+          112,
+          4
+        ],
+        [
+          "claude",
+          49,
+          5
+        ],
+        [
+          "bigmouth",
+          70,
+          2
+        ],
+        [
+          "longneck",
+          113,
+          4
+        ],
+        [
+          "healer",
+          111,
+          2
+        ],
+        [
+          "mushroom",
+          34,
+          6
+        ],
+        [
+          "bell",
+          8,
+          3
+        ],
+        [
+          "fog",
+          114,
+          3
+        ],
+        [
+          "deepseek",
+          71,
+          4
+        ],
+        [
+          "claude",
+          25,
+          5
+        ],
+        [
+          "bigmouth",
+          56,
+          2
+        ],
+        [
+          "longneck",
+          41,
+          4
+        ],
+        [
+          "healer",
+          115,
+          2
+        ],
+        [
+          "mushroom",
+          101,
+          6
+        ],
+        [
+          "bell",
+          26,
+          3
+        ],
+        [
+          "fog",
+          116,
+          3
+        ],
+        [
+          "deepseek",
+          62,
+          4
+        ],
+        [
+          "claude",
+          47,
+          5
+        ]
+      ],
+      "evolutions": [
+        [
+          "fog",
+          6,
+          1,
+          4
+        ],
+        [
+          "fog",
+          6,
+          2,
+          4
+        ],
+        [
+          "claude",
+          8,
+          1,
+          4
+        ],
+        [
+          "claude",
+          8,
+          2,
+          4
+        ],
+        [
+          "fog",
+          14,
+          1,
+          4
+        ],
+        [
+          "claude",
+          16,
+          1,
+          4
+        ],
+        [
+          "fog",
+          22,
+          1,
+          4
+        ],
+        [
+          "fog",
+          22,
+          2,
+          4
+        ],
+        [
+          "claude",
+          24,
+          1,
+          4
+        ],
+        [
+          "claude",
+          24,
+          2,
+          4
+        ]
+      ],
+      "selected_routes_controlled": {
+        "claude": "claude_fold",
+        "fog": "fog_corridor"
+      },
+      "p95_ms": 49.846,
+      "advancing_p95_ms": 50.816,
+      "live_frames": 629,
+      "advancing_frames": 434,
+      "actual_route_events": {
+        "fire_impact": 30,
+        "fire_throw": 30,
+        "fire_tick": 164,
+        "rain_extend": 2,
+        "rain_lift": 3,
+        "rain_return": 2,
+        "rain_start": 2
+      },
+      "real_paid_effects": {
+        "claude_fold/E2/fire_tick": 60,
+        "fog_corridor/E2/rain_extend": 2
+      },
+      "visual_activity": {
+        "ember_frames": 0,
+        "field_segments_peak": 41,
+        "fire_ground_frames": 481,
+        "flight_shadow_frames": 191,
+        "projectiles_peak": 26,
+        "rain_frames": 164,
+        "same_frame_fire_rain": 164,
+        "spores_frames": 0
+      },
+      "rep": 1,
+      "arm": "A",
+      "n": 24,
+      "expected_wave": 4,
+      "valid": true,
+      "within_target": false,
+      "threshold_ms": 41.7,
+      "diag": {
+        "geometry": {
+          "checked": 15460,
+          "different": 0,
+          "live": [
+            [
+              26,
+              true
+            ],
+            [
+              34,
+              true
+            ],
+            [
+              37,
+              true
+            ],
+            [
+              39,
+              true
+            ],
+            [
+              40,
+              true
+            ],
+            [
+              46,
+              true
+            ],
+            [
+              62,
+              true
+            ],
+            [
+              63,
+              true
+            ],
+            [
+              64,
+              true
+            ]
+          ]
+        },
+        "memory_static_after_sample": 459143520.0,
+        "model_path": "res://scripts/garden_guard/m13/generated/session.gd",
+        "optimized": false,
+        "same_rgba": true,
+        "state_signatures": {
+          "112": "491d6701b48d0ddc2c438d2b8b6453205659fce3037d7aeb32b9af37c918503f",
+          "128": "35baef409be5b696a69c743146bf639297303e7e010ce68d8a4aeeec6d787881",
+          "144": "b77800d3434110ed50dac28cb1136fe8bd3b0b8f34bde9da29dd9ecb0cbda353",
+          "16": "7cf36b80a809a5538020754896cc91dc2aac5f2d2caa4ea09e57b967c56117ce",
+          "160": "bd5ad5f30f5b84856ccaf6714d9a7874ba37efe3e969660279ac6f5ee7769731",
+          "176": "0f822f5ef4e01d8aa2e8b7de218d41285c36f88b27dc47b83c67a868ae7476c4",
+          "192": "9b8e502dc1b87452843b00ac828357c75763deac2ee311a7c2f33a933c073cce",
+          "208": "d2feaa4f4dae9508a7e8b6432ad1337cdfb3ab9095f001ac18b75c7116250add",
+          "224": "b9c9afab158f822e9cf3db8d90d9c50f56dce8e8f2bf10e33fbb6f5636bca482",
+          "240": "0f77b5f5cdbd19567c1737d9567681a050d68604f9c940831009357d04831265",
+          "256": "890bdb74c9b129153cc0ba92ea54145ecaba9a5ec636008513a5049978f69493",
+          "272": "b4841e38f5468bdcdf1b932c0e8ea96541791b2d117791fcecd0f7684441830c",
+          "288": "6b87e3e9db292c6dab38d27d40cf1b7d813e047419490324de0c5562c15cec13",
+          "304": "763a754b110332a7b4856e943d8dda3904507891d1c8f97aad53e813d577c922",
+          "32": "ebc815efe14edd78a74f7e6e5f6d701b27e3e109a477e0d626d7ff82b621195b",
+          "320": "e2f330eb0cfb7f6005237aa087d1c4aa64c06cdf2ae99b96cb4f44f499be746d",
+          "336": "51092371a6f5c1cecd8f2c78ac2393a93e6892eddef8a34a423ec11d689fce6d",
+          "352": "b833cce90e16819c6f589cc5756d9c809af30e741250cce76e6cd66a5c2241e7",
+          "368": "0f0a94aadc96eac1534cb2af2c56d759b928198761c85d57a7c16e0df00606bc",
+          "384": "d3c2559237a6d51807ed21688db3f0297b90b0e7378e40ed7c2c16c96813e850",
+          "400": "90a945bd66a50ac6962d92a9b9352a75ff61636cf08ebbe48089c83ab6592719",
+          "416": "53389424a42b281b14f991e25ed830121781cb0e961e0eb849dc85b5c6c0160d",
+          "432": "6c60dbe19317157115a70d121e4c0c1e5c7b0a2e2175f8f924bad85053b2268c",
+          "48": "7785c772e1650452f5471bbec906cf5e200cfda391d01c16a6a84eeded7e65b8",
+          "64": "51f11059d97689f5b636f38ab7e504a6bb6e5c39604f4753b4a9b84ff19dde8a",
+          "80": "f7b2ff3022307ceac72ea10e6cefaaa808dff44cd75439c02ebc182df0a598fc",
+          "96": "badf30354d9637fc26dad3edb7f3550a7036162086aa5dd3a182ada5894eb749"
+        },
+        "texture_bytes_after_sample": 209551950.0,
+        "tick": 441,
+        "viewport": "(1280, 720)",
+        "vsync": 1
+      },
+      "native_evidence": "tmp/checks/m13-live-G143-1798428547907854300",
+      "engine_errors": [],
+      "failures": [],
+      "rc": 0,
+      "stats": {
+        "wall_ms": {
+          "p50": 34.468,
+          "p95": 49.846,
+          "p99": 54.412,
+          "n": 629,
+          "max": 60.38,
+          "mean": 34.6193
+        },
+        "advance_ms": {
+          "p50": 39.266,
+          "p95": 50.816,
+          "p99": 54.865,
+          "n": 434,
+          "max": 60.38,
+          "mean": 38.6893
+        },
+        "zero_ms": {
+          "p50": 26.034,
+          "p95": 34.481,
+          "p99": 36.502,
+          "n": 195,
+          "max": 37.475,
+          "mean": 25.5609
+        },
+        "measured_ticks_per_frame": {
+          "0": 195,
+          "1": 432,
+          "2": 1
+        },
+        "model_per_tick_ms": {
+          "p50": 7.334,
+          "p95": 10.144,
+          "p99": 11.491,
+          "n": 433,
+          "max": 11.912,
+          "mean": 7.3496
+        },
+        "duration_method": "per advancing frame native_model/delta tick; first raw frame excluded if no previous tick",
+        "cpu_frame_ms": {
+          "foot_hud": {
+            "p50": 0.3,
+            "p95": 0.375,
+            "p99": 0.489,
+            "n": 629,
+            "max": 0.704,
+            "mean": 0.3066
+          },
+          "m10_enemy_hud": {
+            "p50": 0.255,
+            "p95": 0.449,
+            "p99": 0.554,
+            "n": 629,
+            "max": 0.697,
+            "mean": 0.251
+          },
+          "m10_spacing": {
+            "p50": 0.481,
+            "p95": 1.106,
+            "p99": 1.243,
+            "n": 629,
+            "max": 1.578,
+            "mean": 0.4551
+          },
+          "native_model": {
+            "p50": 6.375,
+            "p95": 9.832,
+            "p99": 11.351,
+            "n": 629,
+            "max": 20.236,
+            "mean": 5.0817
+          },
+          "overlap": {
+            "p50": 0.109,
+            "p95": 1.395,
+            "p99": 2.205,
+            "n": 629,
+            "max": 3.186,
+            "mean": 0.5117
+          },
+          "q_chestnut_draw": {
+            "p50": 0.23,
+            "p95": 0.537,
+            "p99": 0.615,
+            "n": 629,
+            "max": 0.684,
+            "mean": 0.2106
+          },
+          "q_entry_cues_draw": {
+            "p50": 0.019,
+            "p95": 0.181,
+            "p99": 0.23,
+            "n": 629,
+            "max": 0.316,
+            "mean": 0.0417
+          },
+          "q_ground_draw": {
+            "p50": 0.258,
+            "p95": 0.353,
+            "p99": 0.43,
+            "n": 629,
+            "max": 0.757,
+            "mean": 0.2672
+          },
+          "q_guard_fx_draw": {
+            "p50": 0.073,
+            "p95": 0.379,
+            "p99": 0.592,
+            "n": 629,
+            "max": 0.974,
+            "mean": 0.1001
+          },
+          "q_guard_fx_process": {
+            "p50": 0.081,
+            "p95": 0.316,
+            "p99": 0.475,
+            "n": 629,
+            "max": 0.592,
+            "mean": 0.1149
+          },
+          "q_mechanism_draw": {
+            "p50": 0.015,
+            "p95": 0.024,
+            "p99": 0.036,
+            "n": 629,
+            "max": 0.064,
+            "mean": 0.0164
+          },
+          "q_refresh": {
+            "p50": 0.0,
+            "p95": 1.554,
+            "p99": 1.865,
+            "n": 629,
+            "max": 3.441,
+            "mean": 0.4151
+          },
+          "q_river_present": {
+            "p50": 0.02,
+            "p95": 0.042,
+            "p99": 0.052,
+            "n": 629,
+            "max": 0.354,
+            "mean": 0.0258
+          },
+          "q_view_process": {
+            "p50": 0.46,
+            "p95": 0.631,
+            "p99": 0.869,
+            "n": 629,
+            "max": 3.109,
+            "mean": 0.4803
+          },
+          "sync_actors": {
+            "p50": 1.867,
+            "p95": 2.406,
+            "p99": 2.867,
+            "n": 629,
+            "max": 4.87,
+            "mean": 1.9254
+          }
+        },
+        "engine_process_ms": {
+          "p50": 45.834,
+          "p95": 353.074,
+          "p99": 353.074,
+          "n": 629,
+          "max": 973.104,
+          "mean": 68.7637
+        },
+        "draw_calls": {
+          "p50": 2089.0,
+          "p95": 2249.0,
+          "p99": 2300.0,
+          "n": 629,
+          "max": 2373.0,
+          "mean": 2033.6343
+        },
+        "primitives": {
+          "p50": 142748.0,
+          "p95": 155747.0,
+          "p99": 158910.0,
+          "n": 629,
+          "max": 162371.0,
+          "mean": 142582.6534
+        }
+      }
+    },
+    {
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "viewport": "(1280, 720)",
+      "wave": 4,
+      "guards": 24,
+      "queue": "4d98659156a014749712e72751c6683ffa2a986288710a4d46f098b251e52776",
+      "spawns": 25,
+      "transactions": [
+        [
+          "bigmouth",
+          82,
+          2
+        ],
+        [
+          "longneck",
+          83,
+          4
+        ],
+        [
+          "healer",
+          50,
+          2
+        ],
+        [
+          "mushroom",
+          80,
+          6
+        ],
+        [
+          "bell",
+          35,
+          3
+        ],
+        [
+          "fog",
+          79,
+          3
+        ],
+        [
+          "deepseek",
+          112,
+          4
+        ],
+        [
+          "claude",
+          49,
+          5
+        ],
+        [
+          "bigmouth",
+          70,
+          2
+        ],
+        [
+          "longneck",
+          113,
+          4
+        ],
+        [
+          "healer",
+          111,
+          2
+        ],
+        [
+          "mushroom",
+          34,
+          6
+        ],
+        [
+          "bell",
+          8,
+          3
+        ],
+        [
+          "fog",
+          114,
+          3
+        ],
+        [
+          "deepseek",
+          71,
+          4
+        ],
+        [
+          "claude",
+          25,
+          5
+        ],
+        [
+          "bigmouth",
+          56,
+          2
+        ],
+        [
+          "longneck",
+          41,
+          4
+        ],
+        [
+          "healer",
+          115,
+          2
+        ],
+        [
+          "mushroom",
+          101,
+          6
+        ],
+        [
+          "bell",
+          26,
+          3
+        ],
+        [
+          "fog",
+          116,
+          3
+        ],
+        [
+          "deepseek",
+          62,
+          4
+        ],
+        [
+          "claude",
+          47,
+          5
+        ]
+      ],
+      "evolutions": [
+        [
+          "fog",
+          6,
+          1,
+          4
+        ],
+        [
+          "fog",
+          6,
+          2,
+          4
+        ],
+        [
+          "claude",
+          8,
+          1,
+          4
+        ],
+        [
+          "claude",
+          8,
+          2,
+          4
+        ],
+        [
+          "fog",
+          14,
+          1,
+          4
+        ],
+        [
+          "claude",
+          16,
+          1,
+          4
+        ],
+        [
+          "fog",
+          22,
+          1,
+          4
+        ],
+        [
+          "fog",
+          22,
+          2,
+          4
+        ],
+        [
+          "claude",
+          24,
+          1,
+          4
+        ],
+        [
+          "claude",
+          24,
+          2,
+          4
+        ]
+      ],
+      "selected_routes_controlled": {
+        "claude": "claude_fold",
+        "fog": "fog_corridor"
+      },
+      "p95_ms": 47.635,
+      "advancing_p95_ms": 49.407,
+      "live_frames": 663,
+      "advancing_frames": 433,
+      "actual_route_events": {
+        "fire_impact": 30,
+        "fire_throw": 30,
+        "fire_tick": 164,
+        "rain_extend": 2,
+        "rain_lift": 3,
+        "rain_return": 2,
+        "rain_start": 2
+      },
+      "real_paid_effects": {
+        "claude_fold/E2/fire_tick": 60,
+        "fog_corridor/E2/rain_extend": 2
+      },
+      "visual_activity": {
+        "ember_frames": 0,
+        "field_segments_peak": 41,
+        "fire_ground_frames": 504,
+        "flight_shadow_frames": 205,
+        "projectiles_peak": 26,
+        "rain_frames": 163,
+        "same_frame_fire_rain": 163,
+        "spores_frames": 0
+      },
+      "rep": 1,
+      "arm": "B",
+      "n": 24,
+      "expected_wave": 4,
+      "valid": true,
+      "within_target": false,
+      "threshold_ms": 41.7,
+      "diag": {
+        "geometry": {
+          "checked": 15460,
+          "different": 0,
+          "live": [
+            [
+              26,
+              true
+            ],
+            [
+              34,
+              true
+            ],
+            [
+              37,
+              true
+            ],
+            [
+              39,
+              true
+            ],
+            [
+              40,
+              true
+            ],
+            [
+              46,
+              true
+            ],
+            [
+              62,
+              true
+            ],
+            [
+              63,
+              true
+            ],
+            [
+              64,
+              true
+            ]
+          ]
+        },
+        "memory_static_after_sample": 458565220.0,
+        "model_path": "res://scripts/garden_guard/m13/generated/session.gd",
+        "optimized": true,
+        "same_rgba": true,
+        "state_signatures": {
+          "112": "491d6701b48d0ddc2c438d2b8b6453205659fce3037d7aeb32b9af37c918503f",
+          "128": "35baef409be5b696a69c743146bf639297303e7e010ce68d8a4aeeec6d787881",
+          "144": "b77800d3434110ed50dac28cb1136fe8bd3b0b8f34bde9da29dd9ecb0cbda353",
+          "16": "7cf36b80a809a5538020754896cc91dc2aac5f2d2caa4ea09e57b967c56117ce",
+          "160": "bd5ad5f30f5b84856ccaf6714d9a7874ba37efe3e969660279ac6f5ee7769731",
+          "176": "0f822f5ef4e01d8aa2e8b7de218d41285c36f88b27dc47b83c67a868ae7476c4",
+          "192": "9b8e502dc1b87452843b00ac828357c75763deac2ee311a7c2f33a933c073cce",
+          "208": "d2feaa4f4dae9508a7e8b6432ad1337cdfb3ab9095f001ac18b75c7116250add",
+          "224": "b9c9afab158f822e9cf3db8d90d9c50f56dce8e8f2bf10e33fbb6f5636bca482",
+          "240": "0f77b5f5cdbd19567c1737d9567681a050d68604f9c940831009357d04831265",
+          "256": "890bdb74c9b129153cc0ba92ea54145ecaba9a5ec636008513a5049978f69493",
+          "272": "b4841e38f5468bdcdf1b932c0e8ea96541791b2d117791fcecd0f7684441830c",
+          "288": "6b87e3e9db292c6dab38d27d40cf1b7d813e047419490324de0c5562c15cec13",
+          "32": "ebc815efe14edd78a74f7e6e5f6d701b27e3e109a477e0d626d7ff82b621195b",
+          "320": "e2f330eb0cfb7f6005237aa087d1c4aa64c06cdf2ae99b96cb4f44f499be746d",
+          "336": "51092371a6f5c1cecd8f2c78ac2393a93e6892eddef8a34a423ec11d689fce6d",
+          "352": "b833cce90e16819c6f589cc5756d9c809af30e741250cce76e6cd66a5c2241e7",
+          "368": "0f0a94aadc96eac1534cb2af2c56d759b928198761c85d57a7c16e0df00606bc",
+          "384": "d3c2559237a6d51807ed21688db3f0297b90b0e7378e40ed7c2c16c96813e850",
+          "400": "90a945bd66a50ac6962d92a9b9352a75ff61636cf08ebbe48089c83ab6592719",
+          "416": "53389424a42b281b14f991e25ed830121781cb0e961e0eb849dc85b5c6c0160d",
+          "432": "6c60dbe19317157115a70d121e4c0c1e5c7b0a2e2175f8f924bad85053b2268c",
+          "48": "7785c772e1650452f5471bbec906cf5e200cfda391d01c16a6a84eeded7e65b8",
+          "64": "51f11059d97689f5b636f38ab7e504a6bb6e5c39604f4753b4a9b84ff19dde8a",
+          "80": "f7b2ff3022307ceac72ea10e6cefaaa808dff44cd75439c02ebc182df0a598fc",
+          "96": "badf30354d9637fc26dad3edb7f3550a7036162086aa5dd3a182ada5894eb749"
+        },
+        "texture_bytes_after_sample": 209551950.0,
+        "tick": 441,
+        "viewport": "(1280, 720)",
+        "vsync": 1
+      },
+      "native_evidence": "tmp/checks/m13-live-G143-1798428588802550200",
+      "engine_errors": [],
+      "failures": [],
+      "rc": 0,
+      "stats": {
+        "wall_ms": {
+          "p50": 32.829,
+          "p95": 47.635,
+          "p99": 55.697,
+          "n": 663,
+          "max": 75.274,
+          "mean": 32.8744
+        },
+        "advance_ms": {
+          "p50": 36.351,
+          "p95": 49.407,
+          "p99": 56.959,
+          "n": 433,
+          "max": 75.274,
+          "mean": 36.9383
+        },
+        "zero_ms": {
+          "p50": 25.67,
+          "p95": 32.433,
+          "p99": 34.011,
+          "n": 229,
+          "max": 35.464,
+          "mean": 25.2607
+        },
+        "measured_ticks_per_frame": {
+          "0": 229,
+          "1": 431,
+          "2": 2
+        },
+        "model_per_tick_ms": {
+          "p50": 6.523,
+          "p95": 9.408,
+          "p99": 11.891,
+          "n": 433,
+          "max": 23.438,
+          "mean": 6.598
+        },
+        "duration_method": "per advancing frame native_model/delta tick; first raw frame excluded if no previous tick",
+        "cpu_frame_ms": {
+          "foot_hud": {
+            "p50": 0.299,
+            "p95": 0.373,
+            "p99": 0.494,
+            "n": 663,
+            "max": 1.08,
+            "mean": 0.3071
+          },
+          "m10_enemy_hud": {
+            "p50": 0.244,
+            "p95": 0.469,
+            "p99": 0.606,
+            "n": 663,
+            "max": 1.045,
+            "mean": 0.2552
+          },
+          "m10_spacing": {
+            "p50": 0.412,
+            "p95": 1.05,
+            "p99": 1.435,
+            "n": 663,
+            "max": 2.51,
+            "mean": 0.4166
+          },
+          "native_model": {
+            "p50": 5.174,
+            "p95": 8.997,
+            "p99": 11.891,
+            "n": 663,
+            "max": 23.438,
+            "mean": 4.3349
+          },
+          "overlap": {
+            "p50": 0.106,
+            "p95": 1.328,
+            "p99": 2.015,
+            "n": 663,
+            "max": 4.853,
+            "mean": 0.485
+          },
+          "q_chestnut_draw": {
+            "p50": 0.234,
+            "p95": 0.53,
+            "p99": 0.592,
+            "n": 663,
+            "max": 0.675,
+            "mean": 0.2123
+          },
+          "q_entry_cues_draw": {
+            "p50": 0.019,
+            "p95": 0.18,
+            "p99": 0.208,
+            "n": 663,
+            "max": 0.293,
+            "mean": 0.0422
+          },
+          "q_ground_draw": {
+            "p50": 0.262,
+            "p95": 0.352,
+            "p99": 0.409,
+            "n": 663,
+            "max": 0.572,
+            "mean": 0.2696
+          },
+          "q_guard_fx_draw": {
+            "p50": 0.072,
+            "p95": 0.378,
+            "p99": 0.528,
+            "n": 663,
+            "max": 0.789,
+            "mean": 0.0975
+          },
+          "q_guard_fx_process": {
+            "p50": 0.078,
+            "p95": 0.31,
+            "p99": 0.431,
+            "n": 663,
+            "max": 0.549,
+            "mean": 0.1104
+          },
+          "q_mechanism_draw": {
+            "p50": 0.015,
+            "p95": 0.022,
+            "p99": 0.033,
+            "n": 663,
+            "max": 0.069,
+            "mean": 0.0159
+          },
+          "q_refresh": {
+            "p50": 0.0,
+            "p95": 1.563,
+            "p99": 2.032,
+            "n": 663,
+            "max": 4.039,
+            "mean": 0.408
+          },
+          "q_river_present": {
+            "p50": 0.019,
+            "p95": 0.041,
+            "p99": 0.06,
+            "n": 663,
+            "max": 2.634,
+            "mean": 0.0294
+          },
+          "q_view_process": {
+            "p50": 0.455,
+            "p95": 0.648,
+            "p99": 0.783,
+            "n": 663,
+            "max": 1.046,
+            "mean": 0.4699
+          },
+          "sync_actors": {
+            "p50": 1.887,
+            "p95": 2.331,
+            "p99": 3.501,
+            "n": 663,
+            "max": 5.618,
+            "mean": 1.9156
+          }
+        },
+        "engine_process_ms": {
+          "p50": 42.4,
+          "p95": 348.917,
+          "p99": 348.917,
+          "n": 663,
+          "max": 348.917,
+          "mean": 60.3427
+        },
+        "draw_calls": {
+          "p50": 2090.0,
+          "p95": 2248.0,
+          "p99": 2299.0,
+          "n": 663,
+          "max": 2373.0,
+          "mean": 2032.2474
+        },
+        "primitives": {
+          "p50": 142748.0,
+          "p95": 155643.0,
+          "p99": 158998.0,
+          "n": 663,
+          "max": 162371.0,
+          "mean": 142545.6863
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "n": 18,
+      "wave": 2,
+      "rep": 1,
+      "same_inputs": true,
+      "matched_ticks": [
+        "16",
+        "32",
+        "48",
+        "64",
+        "80",
+        "96",
+        "112",
+        "128",
+        "144",
+        "160",
+        "176",
+        "192",
+        "208",
+        "224",
+        "240",
+        "256",
+        "272",
+        "288",
+        "304",
+        "320",
+        "336",
+        "352",
+        "368",
+        "384"
+      ],
+      "state_differences": [],
+      "delta_advancing_p95_ms": -0.129,
+      "delta_model_mean_per_tick_ms": -0.1269
+    },
+    {
+      "n": 18,
+      "wave": 4,
+      "rep": 1,
+      "same_inputs": true,
+      "matched_ticks": [
+        "16",
+        "32",
+        "48",
+        "64",
+        "80",
+        "96",
+        "112",
+        "128",
+        "144",
+        "160",
+        "176",
+        "192",
+        "208",
+        "224",
+        "240",
+        "256",
+        "272",
+        "288",
+        "304",
+        "320",
+        "336",
+        "352",
+        "368",
+        "384",
+        "400",
+        "416",
+        "432"
+      ],
+      "state_differences": [],
+      "delta_advancing_p95_ms": 0.858,
+      "delta_model_mean_per_tick_ms": -0.3643
+    },
+    {
+      "n": 24,
+      "wave": 2,
+      "rep": 1,
+      "same_inputs": true,
+      "matched_ticks": [
+        "16",
+        "32",
+        "48",
+        "64",
+        "80",
+        "96",
+        "112",
+        "128",
+        "144",
+        "160",
+        "176",
+        "192",
+        "208",
+        "224",
+        "240",
+        "256",
+        "272",
+        "288",
+        "304",
+        "320",
+        "336",
+        "352",
+        "368",
+        "384"
+      ],
+      "state_differences": [],
+      "delta_advancing_p95_ms": -2.734,
+      "delta_model_mean_per_tick_ms": -0.7867
+    },
+    {
+      "n": 24,
+      "wave": 4,
+      "rep": 1,
+      "same_inputs": true,
+      "matched_ticks": [
+        "16",
+        "32",
+        "48",
+        "64",
+        "80",
+        "96",
+        "112",
+        "128",
+        "144",
+        "160",
+        "176",
+        "192",
+        "208",
+        "224",
+        "240",
+        "256",
+        "272",
+        "288",
+        "320",
+        "336",
+        "352",
+        "368",
+        "384",
+        "400",
+        "416",
+        "432"
+      ],
+      "state_differences": [],
+      "delta_advancing_p95_ms": -1.409,
+      "delta_model_mean_per_tick_ms": -0.7516
+    }
+  ],
+  "environment_end": {
+    "os": 22000,
+    "power_scheme_guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "remote_session_metric": false,
+    "ac_line": 1,
+    "battery_saver": 0,
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+  }
+}

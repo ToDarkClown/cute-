@@ -1,0 +1,32 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"10000": {
+			"balance": 14748,
+			"battle_credit": 4350,
+			"case": "forced win, one treasure, isolated",
+			"claimed": {
+				"G143/box": 398
+			},
+			"net": 4748,
+			"result": true,
+			"retry": false,
+			"retry_net": 0,
+			"treasure_reported": 398
+		},
+		"999999999": {
+			"balance": 1000000000,
+			"battle_credit": 1,
+			"case": "forced win, one treasure, isolated",
+			"claimed": {
+				"G143/box": 398
+			},
+			"net": 1,
+			"result": true,
+			"retry": false,
+			"retry_net": 0,
+			"treasure_reported": 398
+		}
+	}
+}

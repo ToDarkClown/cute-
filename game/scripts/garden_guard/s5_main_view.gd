@@ -1,5 +1,9 @@
 extends Control
 
+# Optional per-instance presenter. Formal and earlier stage views never install it.
+var m14_present_policy:Callable
+var m14_actor_measure:Callable
+
 const FrostRam = preload("res://scripts/garden_guard/s7_5a_frost_ram.gd")
 const RegionalBoss = preload("res://scripts/garden_guard/s7_5b_regional_boss.gd")
 const GroundArt=preload("res://scripts/garden_guard/s5_ground_art.gd")
@@ -3013,6 +3017,7 @@ func sync_actors() -> void:
 		var first_frame: bool=not nodes.has(e.id)
 		if first_frame:
 			var view = FrostRam.new() if FrostRam.matches(b,e) else (RegionalBoss.new() if RegionalBoss.matches(b,e) else Actor.new())
+			view.m14_head_metric=m14_actor_measure
 			actor_layer.add_child(view);view.setup(app.art,e.actor if guardian else m.definition(e.actor,false).get("actor",e.actor),1.02 if e.has("boss") else .68,guardian);nodes[e.id]=view
 			view.grounded=m.is_s5() and guardian
 			view.show_bar = not e.has("boss")
@@ -3802,7 +3807,8 @@ func _process(dt: float) -> void:
 	if is_instance_valid(escort_cart):
 		escort_cart.update_cart(dt * app.speed, awake)
 	if is_instance_valid(mechanism_cues):
-		mechanism_cues.queue_redraw()
+		if m14_present_policy.is_valid():m14_present_policy.call(mechanism_cues,"mechanism")
+		else:mechanism_cues.queue_redraw()
 	if is_instance_valid(escort_road_mark_layer):
 		var status: Dictionary = app.model.state.battle
 		var cart: Dictionary = status.get("goal", {}).get("cart", {})
@@ -3816,9 +3822,11 @@ func _process(dt: float) -> void:
 	road_arrow_layer.visible=app.model.is_s5()
 	if road_arrow_layer.visible:road_arrow_layer.queue_redraw()
 	entry_cues.visible=app.model.is_s5() and (not throw_spawns.is_empty() or (not sluice_threat_rows.is_empty() and not chestnut_spawns.is_empty()))
-	if entry_cues.visible:entry_cues.queue_redraw()
+	if m14_present_policy.is_valid():m14_present_policy.call(entry_cues,"throw")
+	elif entry_cues.visible:entry_cues.queue_redraw()
 	chestnut_cues.visible=app.model.is_s5() and not chestnut_spawns.is_empty()
-	if chestnut_cues.visible:chestnut_cues.queue_redraw()
+	if m14_present_policy.is_valid():m14_present_policy.call(chestnut_cues,"chestnut")
+	elif chestnut_cues.visible:chestnut_cues.queue_redraw()
 	var reduced_motion: bool = app.model.state.settings.reduced_motion
 	# Dense waves drop the purely decorative layers first. Guardians, enemies,
 	# shots, hit reactions, numbers and warnings are never touched.

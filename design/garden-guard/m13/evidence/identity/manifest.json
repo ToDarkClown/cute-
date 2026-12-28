@@ -1,0 +1,125 @@
+{
+  "scope": "current M13 candidate, native UI automated, not whole-map win/QA",
+  "runs": [
+    {
+      "source": "tmp/checks/m13-live-G001-1798428068261483400",
+      "checks": 162,
+      "failures": 0,
+      "files": {
+        "M12-F1-cross-garden.png": {
+          "bytes": 707726,
+          "sha256": "1706bc2ba1fab45c19211b559c88c868a76284e0cc1e9a3ded346c221e7de247",
+          "size": [
+            960,
+            600
+          ]
+        },
+        "M12-F1-cross-pet.png": {
+          "bytes": 52647,
+          "sha256": "f75bced8901c93db9e64a9c62c979ba569502b84eabebfe41bf71b08e22f80ed",
+          "size": [
+            472,
+            400
+          ]
+        },
+        "M12-F1-cross-shop.png": {
+          "bytes": 1029077,
+          "sha256": "ac7faa67438da46e5f1104b972bc8ac6130810c447ee8064a0ee83505b42e6ae",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "M13-打字模式选角.png": {
+          "bytes": 121260,
+          "sha256": "871d33d56f9ec63ea7f4f3340855aec7836a950426cf6ff019504115342a0c98",
+          "size": [
+            536,
+            564
+          ]
+        },
+        "M13-生活桌宠选角.png": {
+          "bytes": 52686,
+          "sha256": "e21d351b69ada6bd360706ab2f1cc1d971e5e33e6fb4f31cbe9af8ceaa4d74d6",
+          "size": [
+            472,
+            400
+          ]
+        },
+        "m13_play.json": {
+          "bytes": 15117,
+          "sha256": "99b278856b09c3f725b0ee9b0553cde0177f1d8d3429e530a2be0f0f2c3fac49"
+        },
+        "m13_play.engine.log": {
+          "bytes": 1651,
+          "sha256": "7ae8a939c4f24b3577c8ef4a9d5e911202aec60d6d36d6aba64e41b88b337acd"
+        },
+        "start.json": {
+          "bytes": 339,
+          "sha256": "d7967c525475cda5d1d9ce0fb248049eb38a7fc2642140ec3f2fa2e944d10cfc"
+        }
+      },
+      "note": "initial two chooser-labelled PNGs captured the actors' main windows, not their popup menus"
+    },
+    {
+      "source": "tmp/checks/m13-live-G001-1798428195316230400",
+      "checks": 162,
+      "failures": 0,
+      "files": {
+        "M12-F1-cross-garden.png": {
+          "bytes": 707721,
+          "sha256": "8572079dec615c00d8e8fd57990bfb9bf15c91c97daffd6c9591e936be58415c",
+          "size": [
+            960,
+            600
+          ]
+        },
+        "M12-F1-cross-pet.png": {
+          "bytes": 52652,
+          "sha256": "09173ef3cad5532f7aacb1ff4cd3275b2339a9c4bd5dfc0893a4f34563d7e935",
+          "size": [
+            472,
+            400
+          ]
+        },
+        "M12-F1-cross-shop.png": {
+          "bytes": 1029079,
+          "sha256": "ec28374541eaedf8d26cc27e024047f1f708faef0bf469b0ed464338c16f5b6f",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        "M13-打字模式选角.png": {
+          "bytes": 104250,
+          "sha256": "b693fefa151b6420bf72fd53fa19d9641b0f6cbb93934545f69e254ed22976c8",
+          "size": [
+            465,
+            260
+          ]
+        },
+        "M13-生活桌宠选角.png": {
+          "bytes": 117398,
+          "sha256": "c5ac9926d143f7a4bfb1c13b790ad0e72872a42f84c83caadea985bd40f9e660",
+          "size": [
+            505,
+            385
+          ]
+        },
+        "m13_play.json": {
+          "bytes": 15117,
+          "sha256": "99b278856b09c3f725b0ee9b0553cde0177f1d8d3429e530a2be0f0f2c3fac49"
+        },
+        "m13_play.engine.log": {
+          "bytes": 1651,
+          "sha256": "7ae8a939c4f24b3577c8ef4a9d5e911202aec60d6d36d6aba64e41b88b337acd"
+        },
+        "start.json": {
+          "bytes": 339,
+          "sha256": "d7967c525475cda5d1d9ce0fb248049eb38a7fc2642140ec3f2fa2e944d10cfc"
+        }
+      },
+      "note": "5 native PNGs: two chooser popup viewports and three mode viewports"
+    }
+  ]
+}

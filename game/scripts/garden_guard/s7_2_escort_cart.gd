@@ -72,7 +72,7 @@ func setup(controller: Node, granary: Vector2) -> void:
 
 ## Isolated Q07 geometry adapter. No effect on the original campaign or P11.
 func set_q07_dock(anchor: Vector2, toward: Vector2) -> void:
-	if not "--test-user" in OS.get_cmdline_user_args() or not is_instance_valid(app) or app.model == null:
+	if not ("--test-user" in OS.get_cmdline_user_args() or Engine.get_meta("garden_guard_m14_campaign",false)==true) or not is_instance_valid(app) or app.model == null:
 		return
 	if not app.model.has_method("is_q_candidate") or not app.model.is_q_candidate() or str(app.model.held_candidate.get("goal",{}).get("special",{}).get("kind",""))!="escort":
 		return

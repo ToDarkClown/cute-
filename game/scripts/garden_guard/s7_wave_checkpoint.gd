@@ -51,7 +51,7 @@ static func decode(model: RefCounted, b: Dictionary) -> Dictionary:
 		if b.has(field):
 			restored[field] = b[field]
 	# A private experiment may validate its own authored footprint; the default remains the campaign validator.
-	if model.has_method("validate_trial_wave_seals") and "--test-user" in OS.get_cmdline_user_args():
+	if model.has_method("validate_trial_wave_seals") and ("--test-user" in OS.get_cmdline_user_args() or model.has_method("m14_active") and model.m14_active()):
 		if not model.call("validate_trial_wave_seals", restored):return {}
 	elif not GrainPads.valid(restored):return {}
 	if restored.has("wave_checkpoint") or restored.has("defeat_reward") or restored.has("coins_earned") \

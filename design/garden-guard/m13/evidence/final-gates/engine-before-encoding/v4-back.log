@@ -1,0 +1,39 @@
+Q18 · Q18-A · Q18-11e195da450edcd001 · trial_v4/wave=orig · B2/M3-C/15 · 仅本次隔离用户；证据 D:\code\rabbit new art\cute-\tmp\checks\m45-Q18-1798430202707606400
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://tests/m32_home_art/autumn/default/south.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] source_for (res://tests/m32_directional_homes.gd:60)
+       [1] fit (res://tests/m32_directional_homes.gd:132)
+       [2] run (res://tests/m45_qualification.gd:62)
+       [3] run (res://tests/m45_battle.gd:28)
+WARNING: Loaded resource as image file, this will not work on export: 'res://tests/m32_home_art/autumn/harvest_bell_gate/south.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] source_for (res://tests/m32_directional_homes.gd:60)
+       [1] fit (res://tests/m32_directional_homes.gd:132)
+       [2] run (res://tests/m45_qualification.gd:62)
+       [3] run (res://tests/m45_battle.gd:28)
+WARNING: Loaded resource as image file, this will not work on export: 'res://tests/m32_home_art/autumn/orchard_fair_canopy/south.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] source_for (res://tests/m32_directional_homes.gd:60)
+       [1] fit (res://tests/m32_directional_homes.gd:132)
+       [2] run (res://tests/m45_qualification.gd:62)
+       [3] run (res://tests/m45_battle.gd:28)
+WARNING: Loaded resource as image file, this will not work on export: 'res://tests/m32_home_art/autumn/cedar_step_wagon/south.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] source_for (res://tests/m32_directional_homes.gd:60)
+       [1] fit (res://tests/m32_directional_homes.gd:132)
+       [2] run (res://tests/m45_qualification.gd:62)
+       [3] run (res://tests/m45_battle.gd:28)
+WARNING: Loaded resource as image file, this will not work on export: 'res://tests/m32_home_art/autumn/cider_bakehouse/south.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] source_for (res://tests/m32_directional_homes.gd:60)
+       [1] fit (res://tests/m32_directional_homes.gd:132)
+       [2] run (res://tests/m45_qualification.gd:62)
+       [3] run (res://tests/m45_battle.gd:28)
+

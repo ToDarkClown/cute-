@@ -186,8 +186,15 @@ const ALBUM_CENTER := {
 	"bell": Vector2(.56,.51), "mushroom": Vector2(.59,.46),
 }
 
+## Appearance-only adapter. Do not remap permanent monster slot IDs through MONSTER_ART.
+static func shown_name(entry: Dictionary, art: Object) -> String:
+	if entry.kind == "guard" and art != null and art.has_method("arcade_partner_name"):
+		return art.arcade_partner_name(str(entry.id), str(entry.name))
+	return str(entry.name)
+
 static func make_card(entry: Dictionary, star: int, art: RefCounted) -> Resource:
 	var card := make_card_with_portrait(entry, star, art.card_portrait(entry.actor))
+	card.display_name = shown_name(entry, art)
 	if ALBUM_CENTER.has(entry.actor) and art.has_method("texture"):
 		card.album_print = art.texture("s4_photo_" + entry.actor)
 		card.album_center = ALBUM_CENTER[entry.actor]

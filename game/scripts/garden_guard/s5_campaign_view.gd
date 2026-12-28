@@ -1,4 +1,5 @@
 extends RefCounted
+const M13Id = preload("res://scripts/garden_guard/m13_identity.gd")
 const Journey := preload("res://scripts/garden_guard/s7_region_journey.gd")
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Journal = Kit.Journal
@@ -546,7 +547,7 @@ func _item_detail(body: VBoxContainer, item: Dictionary, gate: String) -> void:
 			var change := "%s · 第 %d 级  %s" % [part.name, part.level, part.effect]
 			if item.kind == "partner":
 				var actor: Dictionary = app.model.lookup(app.model.data.guardians, part.actor)
-				change = "%s · %s · %d 星  %s" % [actor.get("name", "伙伴"), part.name, part.level, part.effect]
+				change = "%s · %s · %d 星  %s" % [M13Id.shown(app.model, str(part.actor), actor.get("name", "伙伴")), part.name, part.level, part.effect]
 			_caption(line, change, 15, Kit.INK, false, true)
 			var caption := "查看专精" if item.preview_target == "partners" else "查看天赋"
 			_small_action(line, caption, _growth.bind(gate, part.id, key), key)

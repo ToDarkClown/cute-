@@ -23,7 +23,7 @@ static func spec(b: Dictionary) -> Dictionary:
 	if l.get("id")=="G032" and l.get("content_revision")==4:
 		return LEGACY
 	var compiled: Variant=l.get("counterraid",{})
-	if l.has("trial_counterraid") and "--test-user" in OS.get_cmdline_user_args():
+	if l.has("trial_counterraid") and ("--test-user" in OS.get_cmdline_user_args() or Engine.get_meta("garden_guard_m14_campaign",false)==true):
 		compiled=l.trial_counterraid
 	return compiled if compiled is Dictionary else {}
 

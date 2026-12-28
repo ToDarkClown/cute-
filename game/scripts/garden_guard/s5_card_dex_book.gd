@@ -288,6 +288,11 @@ func _build_leaf(leaf: Panel, page_index: int) -> void:
 		tile.size_flags_vertical = SIZE_EXPAND_FILL
 		grid.add_child(tile)
 
+# Compact albums may pass only the bound current-art portrait callback.
+func _current_art() -> Object:
+	if art_ref != null: return art_ref
+	return portrait.get_object() if portrait.is_valid() else null
+
 func _tile(cell: Dictionary, dex: Dictionary) -> Control:
 	var star_color: Color = CardData.STAR_COLORS[int(cell.star) - 1]
 	var owned := Collection.has_cell(dex, str(cell.id), int(cell.star))
@@ -353,7 +358,7 @@ func _tile(cell: Dictionary, dex: Dictionary) -> Control:
 			stack.add_child(lock_icon)
 		var mark := _label("?", 12 if compact else 18, Color(_colors.muted, 0.8))
 		stack.add_child(mark)
-	var title := _label(str(cell.entry.name) if owned else "未收集", 12 if compact else 14, _colors.ink if owned else _colors.muted)
+	var title := _label(Collection.shown_name(cell.entry, _current_art()) if owned else "未收集", 12 if compact else 14, _colors.ink if owned else _colors.muted)
 	if compact:
 		title.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 		title.max_lines_visible = 2
@@ -379,6 +384,8 @@ func _inspect_card(cell: Dictionary, tile: Control, texture: Texture2D) -> void:
 	var card := CardView.new()
 	card.motion_enabled = not reduced_motion
 	var card_res: Resource = Collection.make_card(cell.entry, int(cell.star), art_ref) if art_ref != null else Collection.make_card_with_portrait(cell.entry, int(cell.star), texture)
+	if art_ref == null:
+		card_res.display_name = Collection.shown_name(cell.entry, _current_art())
 	card.configure(card_res)
 	overlay.add_child(card)
 	card.reveal(false)

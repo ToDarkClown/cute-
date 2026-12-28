@@ -1,0 +1,390 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"actual_actors": {
+			"bell": {
+				"cost": 3,
+				"damage": 0,
+				"high_radius": 182,
+				"hp": 42,
+				"radius": 182,
+				"unlocked": true
+			},
+			"bigmouth": {
+				"cost": 2,
+				"damage": 11,
+				"high_radius": 94,
+				"hp": 112,
+				"radius": 94,
+				"unlocked": true
+			},
+			"claude": {
+				"cost": 5,
+				"damage": 8,
+				"high_radius": 119,
+				"hp": 46,
+				"radius": 119,
+				"unlocked": true
+			},
+			"deepseek": {
+				"cost": 4,
+				"damage": 9,
+				"high_radius": 123,
+				"hp": 46,
+				"radius": 123,
+				"unlocked": true
+			},
+			"fog": {
+				"cost": 3,
+				"damage": 2,
+				"high_radius": 97,
+				"hp": 40,
+				"radius": 97,
+				"unlocked": true
+			},
+			"healer": {
+				"cost": 2,
+				"damage": 0,
+				"high_radius": 184,
+				"hp": 44,
+				"radius": 184,
+				"unlocked": true
+			},
+			"longneck": {
+				"cost": 4,
+				"damage": 10,
+				"high_radius": 110,
+				"hp": 44,
+				"radius": 110,
+				"unlocked": true
+			},
+			"mushroom": {
+				"cost": 6,
+				"damage": 13,
+				"high_radius": 123,
+				"hp": 40,
+				"radius": 123,
+				"unlocked": true
+			}
+		},
+		"bgm": "res://assets/audio/music/melty_night.mp3",
+		"candidate_id": "G200-bccc99ff3633830162",
+		"checks": [
+			{
+				"label": "player speed control selected 3x",
+				"ok": true
+			},
+			{
+				"label": "legal v4 reward mission_1_form",
+				"ok": true
+			},
+			{
+				"label": "real per-instance evolution charge",
+				"ok": true
+			},
+			{
+				"label": "legal v4 reward mission_1_rework_2",
+				"ok": true
+			},
+			{
+				"label": "legal focus policy decline mission_1_ordinary_3",
+				"ok": true
+			},
+			{
+				"label": "截图 m13-natural-context-mushroom_mat-defeat",
+				"ok": true
+			}
+		],
+		"coins": 436000,
+		"effective_id": "40104007e3df0b00757589a72398b8e9fcc3fc3197df1e20d75f5d3a6258d7dd",
+		"food": 14,
+		"id": "G200",
+		"m13_natural_actions": {
+			"decisions": [
+				{
+					"food_after": 5,
+					"prep_actions": [
+						[
+							"harvest",
+							0,
+							5
+						],
+						[
+							"sow",
+							0,
+							"leafy"
+						],
+						[
+							"sow",
+							1,
+							"leafy"
+						],
+						[
+							"sow",
+							2,
+							"leafy"
+						],
+						[
+							"place",
+							"mushroom",
+							32
+						],
+						[
+							"place",
+							"bigmouth",
+							23
+						],
+						[
+							"place",
+							"longneck",
+							40
+						],
+						[
+							"place",
+							"healer",
+							33
+						]
+					],
+					"wave": 1
+				},
+				{
+					"cards": [
+						[
+							"mission_1_form",
+							"mushroom_mat",
+							true
+						]
+					],
+					"offered": [
+						"mushroom_mat",
+						"longneck_snipe",
+						"bigmouth_cover"
+					],
+					"wave": 2
+				},
+				{
+					"food_after": 4,
+					"prep_actions": [
+						[
+							"harvest",
+							0,
+							1
+						],
+						[
+							"sow",
+							0,
+							"leafy"
+						],
+						[
+							"harvest",
+							1,
+							3
+						],
+						[
+							"sow",
+							1,
+							"leafy"
+						],
+						[
+							"harvest",
+							2,
+							1
+						],
+						[
+							"sow",
+							2,
+							"leafy"
+						],
+						[
+							"place",
+							"healer",
+							33
+						]
+					],
+					"wave": 2
+				},
+				{
+					"cards": [
+						[
+							"mission_1_rework_2",
+							"bite",
+							true
+						]
+					],
+					"offered": [],
+					"wave": 3
+				},
+				{
+					"food_after": 3,
+					"prep_actions": [
+						[
+							"harvest",
+							0,
+							3
+						],
+						[
+							"sow",
+							0,
+							"leafy"
+						],
+						[
+							"harvest",
+							1,
+							1
+						],
+						[
+							"sow",
+							1,
+							"leafy"
+						],
+						[
+							"harvest",
+							2,
+							3
+						],
+						[
+							"sow",
+							2,
+							"leafy"
+						],
+						[
+							"place",
+							"mushroom",
+							32
+						],
+						[
+							"place",
+							"healer",
+							33
+						]
+					],
+					"wave": 3
+				},
+				{
+					"cards": [
+						[
+							"mission_1_ordinary_3",
+							"PASS_FOCUS",
+							true
+						]
+					],
+					"offered": [
+						"bigmouth_bump"
+					],
+					"wave": 4
+				},
+				{
+					"food_after": 0,
+					"prep_actions": [
+						[
+							"harvest",
+							0,
+							1
+						],
+						[
+							"sow",
+							0,
+							"leafy"
+						],
+						[
+							"harvest",
+							1,
+							3
+						],
+						[
+							"sow",
+							1,
+							"leafy"
+						],
+						[
+							"harvest",
+							2,
+							1
+						],
+						[
+							"sow",
+							2,
+							"leafy"
+						],
+						[
+							"place",
+							"mushroom",
+							32
+						],
+						[
+							"place",
+							"bigmouth",
+							23
+						]
+					],
+					"wave": 4
+				}
+			],
+			"elapsed_ms": 84772,
+			"end_food": 0,
+			"end_screenshot": "m13-natural-context-mushroom_mat-defeat.png",
+			"final_phase": "defeat",
+			"final_wave": 4,
+			"known_evolved_sprites": {
+				"mushroom_mat:1": true
+			},
+			"opening_food": 14,
+			"opportunities_by_render_sample": {
+				"hurt": 3
+			},
+			"purchases": [
+				{
+					"actual_cost": 4,
+					"route": "mushroom_mat",
+					"tier": 1,
+					"uid": 1,
+					"wave": 2
+				}
+			],
+			"raster_count": 1,
+			"route": "mushroom_mat",
+			"scope": "natural normal C grant-free legal policy; rendered witnesses are not project-owner play",
+			"screenshots": {
+				"mushroom_mat:1/hurt": {
+					"before_hp": 40,
+					"clip": "hurt",
+					"event": "hurt",
+					"file": "natural-mushroom_mat-1-hurt-u1-w2-t495.png",
+					"frame": 0,
+					"hp": 28,
+					"model_event_at": [
+						1,
+						495
+					],
+					"route": "mushroom_mat",
+					"stage": 1,
+					"tick": 495,
+					"unit_id": 1,
+					"wave": 2
+				}
+			},
+			"target_actor": "mushroom",
+			"unobserved": [
+				"mushroom_mat:1/down",
+				"mushroom_mat:2/hurt",
+				"mushroom_mat:2/down"
+			],
+			"warehouse": 0
+		},
+		"mode": "m13-isolated",
+		"profile": "C",
+		"wave_counts": [
+			17,
+			18,
+			22,
+			19,
+			16,
+			18,
+			19,
+			23,
+			21,
+			20
+		]
+	}
+}

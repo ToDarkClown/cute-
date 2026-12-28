@@ -1,0 +1,92 @@
+{
+  "decoder_test_signature_sha256": "d91da0b8dc623b01fd6219f54eba5c89c7e3cdc3c0bf613026e6c98286f92704",
+  "evidence": {
+    "payload-v2-license-development.json": "3b79005609438a1b4350a531c05ddf5efdf786ac9d1e5bca18daf9704f9a5d99",
+    "payload-v2-serialization.json": "daf5f8a67a868fc6002406ba2c135020ffc3591320a651f30e9ff1d81a215fda",
+    "payload-v2-test-license-registry.log": "084e2b8691d26107a83f88a0acb619e73fd4f9fa76381661b8c40012f2ba1f31"
+  },
+  "first_probe_attempt_failed": {
+    "files": {
+      "m13_play.engine.log": "44f3452d43c8ec991fde8bf05e0c8c95799c700556d91e8dc73f34fb6350c6df",
+      "m13_play.json": "8b14fe497d7908bc98a07389e4019df2adeebb7a2d0841e45001b5f554f1648e",
+      "start.json": "6920e65efb72d7818ed06a554303f8470fbe0b046fd40b95fe521ffdde2ed0c4"
+    },
+    "reason": "test-only QA looked at child Board, not renderer; process stopped; no automatic retry"
+  },
+  "model_and_map_signatures": {
+    "game/data/m13/catalog.json": "2879d78404051a3f5b40ad21c92ff8e77d097ba3f73520adf97a333c8bc846f1",
+    "game/export_presets.cfg": "ed1c91b76b3d55e08c803ff15a1bd7d730b9487c30add26278f8cf2e0e5e15e6",
+    "game/project.godot": "2e04969d785dd9221d04aa6332aa7a699658b2e4e17cd11dc0252d21a2b2979d",
+    "game/scripts/garden_guard/m13/generated/index.json": "bea33cf9302671f78c4e95054cd6e2002ad4e60a68c1eaf531c071191d81e9a4",
+    "game/scripts/garden_guard/m13/generated/session.gd": "fa9c61d9447ff04a298929edebc9eb65cf1a0574bb96e73a7a39ce494b3ba639"
+  },
+  "new_resource_qualification": "5517c68e5fd87147572fe47bd5a6a268e872ba133d35cee749e94603079081b6",
+  "new_runtime_registry": "d56345523f6393c34f59d9923f205ea55df2a613e7732d3d0193f6fd517916dd",
+  "prior_resource_qualification": "d07d3473b44da9cba6bf13e2045a491f310a7bfff2172196bb677cf51d794138",
+  "prior_runtime_registry": "583f4bdae0ef1e8cf643107d3929b26d5d2bd8b8cf8909b734a472eab6c046f3",
+  "resource_archive_set": "b36ba84788915efcfeed0c2700e03ec74ae8f97d1c656834279e195d92f4ddc3",
+  "runs": [
+    {
+      "assertions": 18,
+      "candidate_id": "G001-6ffab6003361b40514",
+      "effective_id": "2af89380f57fd2c2526e56ad010d34ada5ea2391c1dd152392d5815e89422f49",
+      "files": {
+        "m13_play.engine.log": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+        "m13_play.json": "4f72b063959a962adc9b5a6dcabadc9c44356ae9fa35e298233414e81443adc7",
+        "payload-v2-real-opening.png": "1ef3187694acd48fef73f87bc20f032bbe0045112f7be9de2f9f96403147fe29",
+        "start.json": "6920e65efb72d7818ed06a554303f8470fbe0b046fd40b95fe521ffdde2ed0c4"
+      },
+      "id": "G001",
+      "native_warehouse": {
+        "actual_texture_size": "(407, 332)",
+        "art_sha256": "1d2aeb78ed386e1339650c2533050b1d10b08ca7cd754e2431d167efb5e7ca73",
+        "cap_visible": 0,
+        "face": "west",
+        "press_px": 20.0,
+        "resource": "res://data/m13/homes/spring/default/west.tres",
+        "source": "res://tests/m32_home_art/spring/default/west.png"
+      },
+      "root_tmp": "tmp/checks/m13-live-G001-1798432608619708700"
+    },
+    {
+      "assertions": 18,
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "effective_id": "165622c136815229ef28387a01f1a4dc202318a8931146a47ed2588cffade737",
+      "files": {
+        "m13_play.engine.log": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+        "m13_play.json": "1c2f518ee04cd37469b6e384c84b0e967ed7eed251468c369b1f3d9007bad833",
+        "payload-v2-real-opening.png": "5a7fad4e2350ee8f2cac6150b0233e7f17202f8e35bbfc2c4d70dfa449dcc5ac",
+        "start.json": "0598b00c2d3237ddbe126ccf5ab60d6fab4a2011a304704daf2bf62dc0211f3c"
+      },
+      "id": "G143",
+      "native_warehouse": {
+        "actual_texture_size": "(398, 389)",
+        "art_sha256": "3297df83141887ff2a3bccbdf8417f989ae3f28f07592dd822361caa7a28e5ac",
+        "cap_visible": 0,
+        "face": "west",
+        "press_px": 14.0,
+        "resource": "res://data/m13/homes/summer/default/west.tres",
+        "source": "res://tests/m32_home_art/summer/default/west.png"
+      },
+      "root_tmp": "tmp/checks/m13-live-G143-1798432622003449200"
+    }
+  ],
+  "scope": "new payload representation, actual short native decoder and painter checks, not full repeated campaign/benchmark",
+  "test_only_sources": {
+    "game/tests/m13_payload_v2_probe.gd": "fd5552015021b6b4ba6af91c7cc4c6e4af078e4c1efbe38d3bc149c41cd30859",
+    "tools/m13_payload_v2_native.py": "4db06ae34bd2eab60eebcd05c7e40c8e3cfff5f500b18a70fc798a020ef955bc",
+    "tools/m13_payload_v2_witness.py": "93e71b0f3e410e9ef9b3ad7f0639babc94443a05d3410e296e5fd6fdb594cea2",
+    "tools/m13_resource_acceptance.py": "2a7f701dc4a1aa6ffef747ea69cac15f313ca8d0963e3a074d1a42f72741d224",
+    "tools/m13_runtime_registry.py": "7802490d9301237cb9468cb96ad0a98dbdc32ec8c3c6b977bb7d9e349477452e"
+  },
+  "updated_candidate_identity_sha256": "47af7e06f14fbded8f892dedd12a67df9f411fecc3c20ee9d96dbe0cb47335b7",
+  "version2_modified_runtime": {
+    "game/data/m13/catalog_stamp.gd": "313b835a610842e073a103ba8c02e3b822a8d7c59fcca7f1013a7289ac4fc0d5",
+    "game/data/m13/homes/index.json": "6b351212adbb086d7e7e65122eafcf0bbbb4b3036bdaf362841a2668aa6db4dc",
+    "game/scripts/garden_guard/m13/home_image.gd": "971de5939cf1f80f9608181f76d925048ae49000a26aebcf2a3435e6f5b42630",
+    "game/scripts/garden_guard/m13/maps.gd": "fff2d901307a0a90c84386cb5dc21e71cb90d65c486119f3ddc9b89672175943",
+    "game/scripts/garden_guard/m13/packed_json.gd": "2ef749d4d7dad399c5c8616cec5c03fabcb2f50cad8731a91f4c65f259e121f0",
+    "tools/m13_homes.py": "6d64c96d8ae4e09b67ea77219fe078da7a16c9e050fdab43e7239c4525161507",
+    "tools/m13_payloads.py": "4fe73135358f56095133dbc787519f0df91ddc4b95f960dd712777432b250068"
+  }
+}

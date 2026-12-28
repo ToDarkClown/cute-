@@ -8,6 +8,25 @@ ROOT=fixtures.ROOT
 class S5ProfileTests(unittest.TestCase):
  def setUp(self):
   fixtures.S4ProfileTests.setUp(self)
+  # Exact source inputs added by the existing approved S7 art checker.
+  later_policies = (
+   'tools/policy_s7_frontline_scarecrow.json',
+   'tools/policy_s7_counterraid_props.json',
+   'tools/policy_s7_sluice_art.json',
+   'tools/policy_s7_sluice_water_art.json',
+   'tools/policy_s7_g152_inset_sluice_art.json',
+   'tools/policy_s5_pinball_hd_footer.json',
+   'tools/policy_s7_chestnut_battle_art.json',
+  )
+  later_sources = set(later_policies)
+  footer = read_json(ROOT/later_policies[-2])
+  later_sources.add(footer['generator'])
+  later_sources.update(row['source'] for row in footer['tiles'])
+  chestnut = read_json(ROOT/later_policies[-1])
+  later_sources.add(chestnut['source_note'])
+  later_sources.update(row['master'] for row in chestnut['sheets'])
+  for rel in sorted(later_sources):
+   dest=self.root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
   music_policy = 'tools/policy_garden_guard_opentracks.json'
   shutil.copyfile(ROOT/music_policy,self.root/music_policy)
   for rel in ['tools/policy_garden_guard_s5.json','tools/policy_garden_guard_s5_typing.json','tools/tests/s4_runtime_fixture.zip','research/garden-guard/catalog_garden_guard_s5.json','research/garden-guard/generated_art_manifest_s5.json','research/garden-guard/audio_manifest_s5.json','research/garden-guard/audio_manifest_s5_fruit_machine_v3.json','research/garden-guard/audio_manifest_s5_fruit_generated.json','design/garden-guard/s5_asset_plan.json','design/garden-guard/s5_plan.json']:
@@ -85,7 +104,24 @@ class S5ProfileTests(unittest.TestCase):
  def test_complete_frozen_baseline_plus_independent_shop(self):
   c,a=self.checker();self.assertFalse(c.errors,c.errors)
   journal=read_json(self.root/POLICY)['assets']
-  self.assertEqual(len(a)-len(journal),1517)
+  # 13 individually approved runtime images were registered after this count.
+  later = {
+   'tools/policy_s7_frontline_scarecrow.json':'atlas',
+   'tools/policy_s7_counterraid_props.json':'assets',
+   'tools/policy_s7_sluice_art.json':None,
+   'tools/policy_s7_sluice_water_art.json':None,
+   'tools/policy_s7_g152_inset_sluice_art.json':'art',
+   'tools/policy_s5_pinball_hd_footer.json':None,
+   'tools/policy_s7_chestnut_battle_art.json':'sheets',
+  }
+  additions={}
+  for rel, key in later.items():
+   policy=read_json(self.root/rel)
+   for image in policy[key] if key else [policy]:
+    additions[image['target'].removeprefix('res://')]=image['sha256']
+  self.assertEqual(len(additions),13)
+  self.assertEqual({path:a.get(path) for path in additions},additions)
+  self.assertEqual(len(a)-len(journal),1517+len(additions))
   self.assertEqual(c.stages['s7_2b_art']['images'],3)
   self.assertEqual(c.stages['s7_4_battle_maps']['images'],319)
   self.assertEqual(c.stages['active_skill_fx']['images'],11)

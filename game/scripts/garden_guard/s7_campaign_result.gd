@@ -1,4 +1,5 @@
 extends RefCounted
+const M13Id = preload("res://scripts/garden_guard/m13_identity.gd")
 ## Pure presentation of the finished run: never settles, archives, previews a level or marks a notice read.
 const Goals = preload("res://scripts/garden_guard/s7_campaign_expectations.gd")
 const MechanismUI = preload("res://scripts/garden_guard/s7_2_battle_ui.gd")
@@ -254,13 +255,14 @@ static func _growth_tip(model: Object, b: Dictionary) -> String:
 		var id := "spec_" + actor
 		var offer: Dictionary = model.growth_offer(id)
 		if offer.get("ready", false):
-			var name: String = model.lookup(model.data.guardians, actor).get("name", "")
+			var name := M13Id.shown(model, actor, str(model.lookup(model.data.guardians, actor).get("name", "")))
+			var perk_name: String = M13Id.PERK_NAMES.get(id,model.Growth.items()[id].name) if M13Id.enabled_for(model) else model.Growth.items()[id].name
 			if not name.is_empty():
-				return "下次出征前，把%s的专精「%s」升到 %d 星。" % [name, model.Growth.items()[id].name, offer.rank + 1]
+				return "下次出征前，把%s的专精「%s」升到 %d 星。" % [name, perk_name, offer.rank + 1]
 	if model.growth_offer("roots").get("ready", false):
 		return "下次出征前，点天赋「扎根」，守卫能打得更远。"
 	if actors.has("bigmouth") and model.growth_offer("bark").get("ready", false):
-		return "下次出征前，点天赋「硬皮」，大嘴能多扛一会儿。"
+		return "下次出征前，点天赋「硬皮」，菜叶柯基能多扛一会儿。" if M13Id.enabled_for(model) else "下次出征前，点天赋「硬皮」，大嘴能多扛一会儿。"
 	if (actors.has("bigmouth") or actors.has("healer")) and model.growth_offer("watch").get("ready", false):
 		return "下次出征前，看看天赋树里的「守望」。"
 	return ""

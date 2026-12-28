@@ -1,0 +1,160 @@
+{
+  "scope": "frozen authored income projection; not natural win rate, player behaviour, prices or a real wallet",
+  "by_50": [
+    {
+      "levels": [
+        1,
+        50
+      ],
+      "maps": 50,
+      "first": 110000,
+      "chapter": 15000,
+      "one_replay_each": 31900,
+      "all_cache_once": 57879,
+      "caches": 141,
+      "quad": 41,
+      "quad_coin_subset": 21084,
+      "outposts": 5,
+      "all_outposts_once": 5000
+    },
+    {
+      "levels": [
+        51,
+        100
+      ],
+      "maps": 50,
+      "first": 185000,
+      "chapter": 27500,
+      "one_replay_each": 46000,
+      "all_cache_once": 60188,
+      "caches": 150,
+      "quad": 33,
+      "quad_coin_subset": 10504,
+      "outposts": 8,
+      "all_outposts_once": 8000
+    },
+    {
+      "levels": [
+        101,
+        150
+      ],
+      "maps": 50,
+      "first": 224100,
+      "chapter": 34000,
+      "one_replay_each": 55660,
+      "all_cache_once": 59950,
+      "caches": 150,
+      "quad": 35,
+      "quad_coin_subset": 12632,
+      "outposts": 5,
+      "all_outposts_once": 5000
+    },
+    {
+      "levels": [
+        151,
+        200
+      ],
+      "maps": 50,
+      "first": 255850,
+      "chapter": 37500,
+      "one_replay_each": 60835,
+      "all_cache_once": 62041,
+      "caches": 150,
+      "quad": 40,
+      "quad_coin_subset": 14227,
+      "outposts": 4,
+      "all_outposts_once": 4000
+    },
+    {
+      "levels": [
+        201,
+        250
+      ],
+      "maps": 50,
+      "first": 284600,
+      "chapter": 41500,
+      "one_replay_each": 65710,
+      "all_cache_once": 55861,
+      "caches": 150,
+      "quad": 34,
+      "quad_coin_subset": 12769,
+      "outposts": 4,
+      "all_outposts_once": 4000
+    },
+    {
+      "levels": [
+        251,
+        300
+      ],
+      "maps": 50,
+      "first": 312100,
+      "chapter": 45000,
+      "one_replay_each": 70710,
+      "all_cache_once": 60072,
+      "caches": 150,
+      "outposts": 3,
+      "all_outposts_once": 3000,
+      "quad": 33,
+      "quad_coin_subset": 13580
+    }
+  ],
+  "totals": {
+    "maps": 300,
+    "first": 1371650,
+    "chapter": 200500,
+    "one_replay_each": 330815,
+    "all_cache_once": 355991,
+    "caches": 891,
+    "quad": 216,
+    "quad_coin_subset": 84796,
+    "outposts": 29,
+    "all_outposts_once": 29000
+  },
+  "opening": 6000,
+  "growth_before_G300": {
+    "income": 1555450,
+    "spent": 781900,
+    "remaining": 779550
+  },
+  "all_first_clear_plus_all_optional_once": 1957141,
+  "box_range": [
+    100,
+    5412
+  ],
+  "main_tier_observed": 849,
+  "first_policy_source": "m67_growth.json native battle_quote data; replay shown separately, never added as an automatic second reward",
+  "compare_costs": {
+    "straw_hat": 5400,
+    "bigmouth_garden_skin": 30000,
+    "garden_plots": [
+      16000.0,
+      40000.0,
+      80000.0
+    ],
+    "normal_pack": 1900,
+    "first_roots": 1500
+  },
+  "rarity_tickets": [
+    [
+      9500,
+      100,
+      600
+    ],
+    [
+      400,
+      601,
+      1000
+    ],
+    [
+      90,
+      1001,
+      5000
+    ],
+    [
+      10,
+      5001,
+      9999
+    ]
+  ],
+  "outpost_once": 1000
+}

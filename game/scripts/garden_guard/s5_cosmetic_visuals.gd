@@ -1,4 +1,5 @@
 extends RefCounted
+const M13Id = preload("res://scripts/garden_guard/m13_identity.gd")
 const Rig = preload("res://scripts/garden_guard/s5_cosmetic_rig.gd")
 const Shop = preload("res://scripts/garden_guard/s5_cosmetics.gd")
 const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
@@ -300,7 +301,16 @@ func frames(actor: String, context: String, outfit: Dictionary) -> SpriteFrames:
 
 func equipped_art_paths(actor: String, context: String, outfit: Dictionary) -> Array:
 	var key := actor + "/" + str(outfit.get("skin", "default")) + "/" + context
-	var paths := [config.frames.get(key, "")]
+	var source: String = config.frames.get(key, "")
+	# The rare wardrobe warm-up must use the same atlas actually shown. Do not
+	# mutate config.frames: legacy clients and old skin IDs still need their .tres.
+	if actor == "bigmouth" and get_meta("m12_f1_installed",false) and M13Id.active():
+		var current := frames_cache.get(key) as SpriteFrames
+		if current != null and current.has_animation("idle"):
+			var frame := current.get_frame_texture("idle",0) as AtlasTexture
+			if frame != null and frame.atlas != null:
+				source=frame.atlas.resource_path
+	var paths := [source]
 	for slot in ["head", "aura"]:
 		paths.append(config.items.get(outfit.get(slot, ""), {}).get("texture", ""))
 	if outfit.has("color"):

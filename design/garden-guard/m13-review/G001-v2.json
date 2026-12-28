@@ -1,0 +1,167 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"actual_actors": {
+			"bell": {
+				"cost": 3,
+				"damage": 0,
+				"high_radius": 182,
+				"hp": 42,
+				"radius": 182,
+				"unlocked": false
+			},
+			"bigmouth": {
+				"cost": 2,
+				"damage": 8,
+				"high_radius": 94,
+				"hp": 78,
+				"radius": 94,
+				"unlocked": true
+			},
+			"claude": {
+				"cost": 5,
+				"damage": 6,
+				"high_radius": 112,
+				"hp": 46,
+				"radius": 112,
+				"unlocked": false
+			},
+			"deepseek": {
+				"cost": 4,
+				"damage": 7,
+				"high_radius": 116,
+				"hp": 46,
+				"radius": 116,
+				"unlocked": false
+			},
+			"fog": {
+				"cost": 3,
+				"damage": 2,
+				"high_radius": 97,
+				"hp": 40,
+				"radius": 97,
+				"unlocked": false
+			},
+			"healer": {
+				"cost": 2,
+				"damage": 0,
+				"high_radius": 184,
+				"hp": 44,
+				"radius": 184,
+				"unlocked": true
+			},
+			"longneck": {
+				"cost": 4,
+				"damage": 8,
+				"high_radius": 104,
+				"hp": 44,
+				"radius": 104,
+				"unlocked": false
+			},
+			"mushroom": {
+				"cost": 6,
+				"damage": 8,
+				"high_radius": 116,
+				"hp": 40,
+				"radius": 116,
+				"unlocked": false
+			}
+		},
+		"bgm": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3",
+		"candidate_id": "G001-6ffab6003361b40514",
+		"checks": [
+			{
+				"label": "actual M13 model on real viewport",
+				"ok": true
+			},
+			{
+				"label": "native v2 catalogue, full registered map table",
+				"ok": true
+			},
+			{
+				"label": "verified gzip and canonical raw map via engine",
+				"ok": true
+			},
+			{
+				"label": "unregistered compressed digest rejected",
+				"ok": true
+			},
+			{
+				"label": "corrupted gzip bytes refused before decompression",
+				"ok": true
+			},
+			{
+				"label": "raw byte bound enforced",
+				"ok": true
+			},
+			{
+				"label": "unsupported payload version refused",
+				"ok": true
+			},
+			{
+				"label": "real warehouse fit, not fallback",
+				"ok": true
+			},
+			{
+				"label": "actual painter warehouse source was loaded",
+				"ok": true
+			},
+			{
+				"label": "native v2 approved warehouse payload",
+				"ok": true
+			},
+			{
+				"label": "read-only approved original comparison",
+				"ok": true
+			},
+			{
+				"label": "exact same approved PNG pixels",
+				"ok": true
+			},
+			{
+				"label": "real painter consumed exact cropped pixels",
+				"ok": true
+			},
+			{
+				"label": "approved door/size anchors unchanged",
+				"ok": true
+			},
+			{
+				"label": "damaged PNG payload rejected",
+				"ok": true
+			},
+			{
+				"label": "incorrect PNG length rejected",
+				"ok": true
+			},
+			{
+				"label": "wrong PNG version refused",
+				"ok": true
+			},
+			{
+				"label": "截图 payload-v2-real-opening",
+				"ok": true
+			}
+		],
+		"coins": 4500,
+		"effective_id": "2af89380f57fd2c2526e56ad010d34ada5ea2391c1dd152392d5815e89422f49",
+		"food": 4,
+		"id": "G001",
+		"mode": "m13-isolated",
+		"native_warehouse": {
+			"actual_texture_size": "(407, 332)",
+			"art_sha256": "1d2aeb78ed386e1339650c2533050b1d10b08ca7cd754e2431d167efb5e7ca73",
+			"cap_visible": 0,
+			"face": "west",
+			"press_px": 20.0,
+			"resource": "res://data/m13/homes/spring/default/west.tres",
+			"source": "res://tests/m32_home_art/spring/default/west.png"
+		},
+		"profile": "C",
+		"wave_counts": [
+			2,
+			4
+		]
+	}
+}

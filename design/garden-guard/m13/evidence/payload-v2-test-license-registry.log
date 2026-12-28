@@ -1,0 +1,13 @@
+test_commercial_staging_rejects_unresolved_file (test_license_registry.LicenseRegistryTests.test_commercial_staging_rejects_unresolved_file) ... ok
+test_every_in_pck_license_is_exported (test_license_registry.LicenseRegistryTests.test_every_in_pck_license_is_exported) ... ok
+test_export_preset_keeps_notice_filters (test_license_registry.LicenseRegistryTests.test_export_preset_keeps_notice_filters) ... ok
+test_manifest_is_structurally_valid (test_license_registry.LicenseRegistryTests.test_manifest_is_structurally_valid) ... ok
+test_notices_mention_every_cleared_component (test_license_registry.LicenseRegistryTests.test_notices_mention_every_cleared_component) ... ok
+test_optional_music_with_source_requires_godot_import (test_license_registry.LicenseRegistryTests.test_optional_music_with_source_requires_godot_import) ... ok
+test_pinhead_archived_and_pck_copies_match (test_license_registry.LicenseRegistryTests.test_pinhead_archived_and_pck_copies_match) ... ok
+test_strict_staging_allows_cleared_manifest (test_license_registry.LicenseRegistryTests.test_strict_staging_allows_cleared_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.102s
+
+OK

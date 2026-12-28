@@ -1,0 +1,25 @@
+{
+	"cases": [
+		{
+			"case": "exclusive candidate slot",
+			"detail": "",
+			"ok": true
+		},
+		{
+			"case": "cold new",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "published before abrupt kill",
+			"detail": null,
+			"ok": true
+		}
+	],
+	"done": false,
+	"failures": [],
+	"native_pid": 4920,
+	"revision": 2,
+	"root": "D:/code/rabbit new art/cute-/tmp/m14-profiles/profile-e1b0c90f0df848c88aece850de2bdf16/players/slot-main",
+	"schema": "m14.save.probe/1"
+}

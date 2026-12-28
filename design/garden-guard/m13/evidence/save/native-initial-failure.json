@@ -1,0 +1,424 @@
+{
+  "run": "tmp\\checks\\m13-save-1798428155944627900",
+  "source": "first genuine native run, not final",
+  "script_error": "s5_model.gd:324 grant_s5 reads tree before Progress.install for the S1 fixture",
+  "archived": {
+    "assertions": 81,
+    "failures": [
+      "new old reader pet and paid assets: ",
+      "early old reader pet and paid assets: ",
+      "mid old reader pet and paid assets: ",
+      "late old reader pet and paid assets: ",
+      "cleared old reader pet and paid assets: ",
+      "legacy old reader pet and paid assets: "
+    ],
+    "isolation": "fresh four OS environment paths; test-user; synthetic only; Godot headless",
+    "records": [
+      {
+        "label": "new official SaveStore validates input",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "new official old entry loads isolated source",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "new old reader wallet",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "new old reader pet and paid assets",
+        "note": "",
+        "ok": false
+      },
+      {
+        "label": "new old source bytes unchanged after reopening",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "new restore isolated context",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "new native carry round trip",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "new context helper never credits or debits model",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "new camp mutation survives checkpoint",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "new malformed carry rejected",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "new old/new checkpoints without context do not reject",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "tutorial restore isolated context",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "tutorial native carry round trip",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "tutorial context helper never credits or debits model",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "tutorial camp mutation survives checkpoint",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "tutorial malformed carry rejected",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "tutorial old/new checkpoints without context do not reject",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "early official SaveStore validates input",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "early official old entry loads isolated source",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "early old reader wallet",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "early old reader pet and paid assets",
+        "note": "",
+        "ok": false
+      },
+      {
+        "label": "early old source bytes unchanged after reopening",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "early restore isolated context",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "early native carry round trip",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "early context helper never credits or debits model",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "early camp mutation survives checkpoint",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "early malformed carry rejected",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "early old/new checkpoints without context do not reject",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "mid official SaveStore validates input",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "mid official old entry loads isolated source",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "mid old reader wallet",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "mid old reader pet and paid assets",
+        "note": "",
+        "ok": false
+      },
+      {
+        "label": "mid old source bytes unchanged after reopening",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "mid restore isolated context",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "mid native carry round trip",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "mid context helper never credits or debits model",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "mid camp mutation survives checkpoint",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "mid malformed carry rejected",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "mid old/new checkpoints without context do not reject",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "late official SaveStore validates input",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "late official old entry loads isolated source",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "late old reader wallet",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "late old reader pet and paid assets",
+        "note": "",
+        "ok": false
+      },
+      {
+        "label": "late old source bytes unchanged after reopening",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "late restore isolated context",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "late native carry round trip",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "late context helper never credits or debits model",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "late camp mutation survives checkpoint",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "late malformed carry rejected",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "late old/new checkpoints without context do not reject",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "cleared official SaveStore validates input",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "cleared official old entry loads isolated source",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "cleared old reader wallet",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "cleared old reader pet and paid assets",
+        "note": "",
+        "ok": false
+      },
+      {
+        "label": "cleared old source bytes unchanged after reopening",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "cleared restore isolated context",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "cleared native carry round trip",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "cleared context helper never credits or debits model",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "cleared camp mutation survives checkpoint",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "cleared malformed carry rejected",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "cleared old/new checkpoints without context do not reject",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "legacy official SaveStore validates input",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "legacy official old entry loads isolated source",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "legacy old reader wallet",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "legacy old reader pet and paid assets",
+        "note": "",
+        "ok": false
+      },
+      {
+        "label": "legacy old source bytes unchanged after reopening",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "legacy restore isolated context",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "legacy native carry round trip",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "legacy context helper never credits or debits model",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "legacy camp mutation survives checkpoint",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "legacy malformed carry rejected",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "legacy old/new checkpoints without context do not reject",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "native corrupt primary recovers synthetic backup",
+        "note": "主存档已损坏，已恢复上一份备份。",
+        "ok": true
+      },
+      {
+        "label": "preserve primary in corrupt",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "native rejects future; no fresh-wallet fallback",
+        "note": "这是更新版本的经济存档，已保留原文件。",
+        "ok": true
+      },
+      {
+        "label": "preserve primary in future",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "native rejects unreadable; no fresh-wallet fallback",
+        "note": "存档和备份均无法读取，已保留原文件。",
+        "ok": true
+      },
+      {
+        "label": "preserve primary in unreadable",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "actual S1 -> S5 old engine can open",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "old active encounter retained in old engine, not ported to new geometry",
+        "note": "",
+        "ok": true
+      },
+      {
+        "label": "S1 original untouched",
+        "note": "",
+        "ok": true
+      }
+    ]
+  }
+}

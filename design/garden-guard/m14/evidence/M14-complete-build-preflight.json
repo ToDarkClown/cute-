@@ -1,0 +1,130 @@
+{
+  "schema": "m14.candidate-preflight/1",
+  "can_build_complete": false,
+  "blocking": [
+    "required current map BGM intersects standing Windows license exclusions; no silent fallback or unauthorized inclusion"
+  ],
+  "evidence": {
+    "licenses": {
+      "ok": true,
+      "components": 23,
+      "cleared": 23,
+      "blockers": 0,
+      "warnings": [],
+      "errors": []
+    },
+    "review_items": 4,
+    "source_exclusions": [
+      "assets/audio/music/sweet_shade_in_summer_noon.mp3",
+      "assets/garden_guard/s5_fruit_kit/result_blank.png"
+    ],
+    "rights_primary": {
+      "registry": "licenses/manifest.json",
+      "entry": [
+        {
+          "id": "opentracks-sweet-shade",
+          "name": "Sweet Shade in Summer Noon",
+          "category": "C",
+          "author": "松浦洋介（Yosuke Matsuura）",
+          "copyright": "作曲及音源权利人：松浦洋介（Yosuke Matsuura）",
+          "source": "https://opentracks.com/en/bgm/detail/22409",
+          "version": "曲目编号 22409，发布日 2025-07-09",
+          "license": "OpenTracks Audio Source Usage License（自定义）",
+          "license_file": "licenses/OpenTracks-Sweet-Shade.md",
+          "pck_path": null,
+          "scope": "可选本地主线背景音乐。正式 Windows 导出排除本曲，待发行侧保护措施确认后另行评估。",
+          "local_files": [
+            "game/scripts/garden_guard/audio_service.gd"
+          ],
+          "code_markers": [
+            "sweet_shade"
+          ],
+          "obligations": [
+            "仅作为游戏背景音乐使用，不得让产品的主要功能变成播放本曲",
+            "不得单独分发、转售或以素材包形式提供本曲",
+            "不得让最终用户以音频文件形式轻易取得并复制原始音源",
+            "不得用于违法、政治、宗教或其他意识形态内容"
+          ],
+          "status": "cleared",
+          "optional_godot_imports": [
+            "game/assets/audio/music/sweet_shade_in_summer_noon.mp3"
+          ]
+        }
+      ],
+      "license": "licenses/OpenTracks-Sweet-Shade.md",
+      "license_sha256": "04b4e23c62a1bcc691c4b8f7f2c70d139821459433f0813906608a8afd20110a",
+      "preset_sha256": "ed1c91b76b3d55e08c803ff15a1bd7d730b9487c30add26278f8cf2e0e5e15e6"
+    },
+    "actual_bgm_from_gzipped_maps": {
+      "assets/audio/music/sweet_shade_in_summer_noon.mp3": 50,
+      "assets/audio/music/constellation_journey.mp3": 50,
+      "assets/audio/music/sunset.mp3": 50,
+      "assets/audio/music/melty_night.mp3": 50,
+      "assets/audio/music/snow_puppet.mp3": 50,
+      "assets/audio/music/hidden_land.mp3": 50
+    },
+    "rights_conflicts": {
+      "assets/audio/music/sweet_shade_in_summer_noon.mp3": [
+        "G001",
+        "G002",
+        "G003",
+        "G004",
+        "G005",
+        "G046",
+        "G047",
+        "G048",
+        "G049",
+        "G050",
+        "G071",
+        "G072",
+        "G073",
+        "G074",
+        "G075",
+        "G111",
+        "G112",
+        "G113",
+        "G114",
+        "G115",
+        "G146",
+        "G147",
+        "G148",
+        "G149",
+        "G150",
+        "G156",
+        "G157",
+        "G158",
+        "G159",
+        "G160",
+        "G206",
+        "G207",
+        "G208",
+        "G209",
+        "G210",
+        "G216",
+        "G217",
+        "G218",
+        "G219",
+        "G220",
+        "G251",
+        "G252",
+        "G253",
+        "G254",
+        "G255",
+        "G271",
+        "G272",
+        "G273",
+        "G274",
+        "G275"
+      ]
+    },
+    "template_receipt": {
+      "version": "4.7.2.stable",
+      "receipt": "D:\\GG-Candidate-20261215-2221\\template-inputs\\receipt-full-verified.json",
+      "member_sha256_verified": {
+        "windows_release_x86_64.exe": true,
+        "windows_debug_x86_64.exe": true
+      }
+    }
+  },
+  "scope": "verified local inputs only; no distribution, export or real-player save"
+}

@@ -1,0 +1,734 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"actual_actors": {
+			"bell": {
+				"cost": 3,
+				"damage": 0,
+				"high_radius": 182,
+				"hp": 42,
+				"radius": 182,
+				"unlocked": false
+			},
+			"bigmouth": {
+				"cost": 2,
+				"damage": 8,
+				"high_radius": 94,
+				"hp": 78,
+				"radius": 94,
+				"unlocked": true
+			},
+			"claude": {
+				"cost": 5,
+				"damage": 6,
+				"high_radius": 112,
+				"hp": 46,
+				"radius": 112,
+				"unlocked": false
+			},
+			"deepseek": {
+				"cost": 4,
+				"damage": 7,
+				"high_radius": 116,
+				"hp": 46,
+				"radius": 116,
+				"unlocked": false
+			},
+			"fog": {
+				"cost": 3,
+				"damage": 2,
+				"high_radius": 97,
+				"hp": 40,
+				"radius": 97,
+				"unlocked": false
+			},
+			"healer": {
+				"cost": 2,
+				"damage": 0,
+				"high_radius": 184,
+				"hp": 44,
+				"radius": 184,
+				"unlocked": true
+			},
+			"longneck": {
+				"cost": 4,
+				"damage": 8,
+				"high_radius": 104,
+				"hp": 44,
+				"radius": 104,
+				"unlocked": false
+			},
+			"mushroom": {
+				"cost": 6,
+				"damage": 8,
+				"high_radius": 116,
+				"hp": 40,
+				"radius": 116,
+				"unlocked": false
+			}
+		},
+		"bgm": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3",
+		"candidate_id": "G001-6ffab6003361b40514",
+		"checks": [
+			{
+				"label": "M13 --test-user genuine candidate with existing M12 rules",
+				"ok": true
+			},
+			{
+				"label": "formal fallback unchanged",
+				"ok": true
+			},
+			{
+				"label": "unknown ID/name not replaced",
+				"ok": true
+			},
+			{
+				"label": "legacy identity untouched",
+				"ok": true
+			},
+			{
+				"label": "resolved intrinsic identity bigmouth",
+				"ok": true
+			},
+			{
+				"label": "live E0 portrait/animation bigmouth",
+				"ok": true
+			},
+			{
+				"label": "resolved intrinsic identity healer",
+				"ok": true
+			},
+			{
+				"label": "live E0 portrait/animation healer",
+				"ok": true
+			},
+			{
+				"label": "resolved intrinsic identity longneck",
+				"ok": true
+			},
+			{
+				"label": "live E0 portrait/animation longneck",
+				"ok": true
+			},
+			{
+				"label": "resolved intrinsic identity fog",
+				"ok": true
+			},
+			{
+				"label": "live E0 portrait/animation fog",
+				"ok": true
+			},
+			{
+				"label": "resolved intrinsic identity mushroom",
+				"ok": true
+			},
+			{
+				"label": "live E0 portrait/animation mushroom",
+				"ok": true
+			},
+			{
+				"label": "resolved intrinsic identity bell",
+				"ok": true
+			},
+			{
+				"label": "live E0 portrait/animation bell",
+				"ok": true
+			},
+			{
+				"label": "resolved intrinsic identity deepseek",
+				"ok": true
+			},
+			{
+				"label": "live E0 portrait/animation deepseek",
+				"ok": true
+			},
+			{
+				"label": "resolved intrinsic identity claude",
+				"ok": true
+			},
+			{
+				"label": "live E0 portrait/animation claude",
+				"ok": true
+			},
+			{
+				"label": "warm-up and actual F1 atlas agree: life/default",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/attack",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/aura",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/brace",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/celebrate",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/death",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/drowsy",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/eat",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/heal",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/held",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/hurt",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/idle",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/land",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/m12_bite",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/m12_bump",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/m12_down",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/m12_hurt",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/m12_paw",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/m12_restore",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/move",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/pet_end",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/pet_loop",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/pet_start",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/play",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/retreat",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/skill",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/sleep_loop",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/sleep_start",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/wake",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/life/walk",
+				"ok": true
+			},
+			{
+				"label": "genuine existing animation frame count",
+				"ok": true
+			},
+			{
+				"label": "warm-up and actual F1 atlas agree: life/bigmouth_garden",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/attack",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/aura",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/brace",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/celebrate",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/death",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/drowsy",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/eat",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/heal",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/held",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/hurt",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/idle",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/land",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/m12_bite",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/m12_bump",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/m12_down",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/m12_hurt",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/m12_paw",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/m12_restore",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/move",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/pet_end",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/pet_loop",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/pet_start",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/play",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/retreat",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/skill",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/sleep_loop",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/sleep_start",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/wake",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/life/walk",
+				"ok": true
+			},
+			{
+				"label": "genuine existing animation frame count",
+				"ok": true
+			},
+			{
+				"label": "warm-up and actual F1 atlas agree: battle/default",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/attack",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/aura",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/brace",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/celebrate",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/death",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/drowsy",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/eat",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/heal",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/held",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/hurt",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/idle",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/land",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/m12_bite",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/m12_bump",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/m12_down",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/m12_hurt",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/m12_paw",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/m12_restore",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/move",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/pet_end",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/pet_loop",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/pet_start",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/play",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/retreat",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/skill",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/sleep_loop",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/sleep_start",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/wake",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors default/battle/walk",
+				"ok": true
+			},
+			{
+				"label": "genuine existing animation frame count",
+				"ok": true
+			},
+			{
+				"label": "warm-up and actual F1 atlas agree: battle/bigmouth_garden",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/attack",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/aura",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/brace",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/celebrate",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/death",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/drowsy",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/eat",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/heal",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/held",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/hurt",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/idle",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/land",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/m12_bite",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/m12_bump",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/m12_down",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/m12_hurt",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/m12_paw",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/m12_restore",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/move",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/pet_end",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/pet_loop",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/pet_start",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/play",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/retreat",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/skill",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/sleep_loop",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/sleep_start",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/wake",
+				"ok": true
+			},
+			{
+				"label": "per-frame anchors bigmouth_garden/battle/walk",
+				"ok": true
+			},
+			{
+				"label": "genuine existing animation frame count",
+				"ok": true
+			},
+			{
+				"label": "existing unlocked actor selected by service",
+				"ok": true
+			},
+			{
+				"label": "visible companion selection and hover both use F1 identity",
+				"ok": true
+			},
+			{
+				"label": "other companion names unchanged",
+				"ok": true
+			},
+			{
+				"label": "native pet menu screenshot",
+				"ok": true
+			},
+			{
+				"label": "typing real rig readiness / three original actors",
+				"ok": true
+			},
+			{
+				"label": "candidate does not add typing Corgi or change saved typing IDs",
+				"ok": true
+			},
+			{
+				"label": "actual typing chooser matches original roster",
+				"ok": true
+			},
+			{
+				"label": "native typing chooser screenshot",
+				"ok": true
+			},
+			{
+				"label": "actual shop window fits isolated F1 patrol",
+				"ok": true
+			},
+			{
+				"label": "real selected shop target names F1, not historical bigmouth",
+				"ok": true
+			},
+			{
+				"label": "actual shop tint and night cap without purchase",
+				"ok": true
+			},
+			{
+				"label": "截图 M12-F1-cross-shop",
+				"ok": true
+			},
+			{
+				"label": "real garden window draws F1 body",
+				"ok": true
+			},
+			{
+				"label": "native garden viewport screenshot",
+				"ok": true
+			},
+			{
+				"label": "real pet window draws F1 body",
+				"ok": true
+			},
+			{
+				"label": "native pet viewport screenshot",
+				"ok": true
+			},
+			{
+				"label": "try-on and mode visit did not purchase/equip",
+				"ok": true
+			},
+			{
+				"label": "mode visits and wardrobe preview did not spend or equip",
+				"ok": true
+			}
+		],
+		"coins": 4500,
+		"effective_id": "2af89380f57fd2c2526e56ad010d34ada5ea2391c1dd152392d5815e89422f49",
+		"food": 4,
+		"id": "G001",
+		"mode": "m13-isolated",
+		"profile": "C",
+		"wave_counts": [
+			2,
+			4
+		]
+	}
+}

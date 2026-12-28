@@ -1,0 +1,286 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"actual_actors": {
+			"bell": {
+				"cost": 3,
+				"damage": 0,
+				"high_radius": 182,
+				"hp": 42,
+				"radius": 182,
+				"unlocked": false
+			},
+			"bigmouth": {
+				"cost": 2,
+				"damage": 9,
+				"high_radius": 94,
+				"hp": 78,
+				"radius": 94,
+				"unlocked": true
+			},
+			"claude": {
+				"cost": 5,
+				"damage": 6,
+				"high_radius": 112,
+				"hp": 46,
+				"radius": 112,
+				"unlocked": false
+			},
+			"deepseek": {
+				"cost": 4,
+				"damage": 7,
+				"high_radius": 116,
+				"hp": 46,
+				"radius": 116,
+				"unlocked": false
+			},
+			"fog": {
+				"cost": 3,
+				"damage": 2,
+				"high_radius": 97,
+				"hp": 40,
+				"radius": 97,
+				"unlocked": false
+			},
+			"healer": {
+				"cost": 2,
+				"damage": 0,
+				"high_radius": 184,
+				"hp": 44,
+				"radius": 184,
+				"unlocked": true
+			},
+			"longneck": {
+				"cost": 4,
+				"damage": 8,
+				"high_radius": 104,
+				"hp": 44,
+				"radius": 104,
+				"unlocked": true
+			},
+			"mushroom": {
+				"cost": 6,
+				"damage": 8,
+				"high_radius": 116,
+				"hp": 40,
+				"radius": 116,
+				"unlocked": false
+			}
+		},
+		"bgm": "res://assets/audio/music/constellation_journey.mp3",
+		"candidate_id": "G006-54f539646b8d45cb20",
+		"checks": [
+			{
+				"label": "player speed control selected 3x",
+				"ok": true
+			},
+			{
+				"label": "legal focus policy decline mission_1_form",
+				"ok": true
+			},
+			{
+				"label": "legal v4 reward mission_1_rework_2",
+				"ok": true
+			},
+			{
+				"label": "legal v4 reward mission_1_ordinary_3",
+				"ok": true
+			},
+			{
+				"label": "截图 m13-natural-context-bigmouth_bump-prep",
+				"ok": true
+			}
+		],
+		"coins": 9500,
+		"effective_id": "b2692e75f5910c2b4daf6d80fd48162aae2d7b8c195b33530f4ec21714bcf67e",
+		"food": 6,
+		"id": "G006",
+		"m13_natural_actions": {
+			"decisions": [
+				{
+					"food_after": 2,
+					"prep_actions": [
+						[
+							"harvest",
+							0,
+							4
+						],
+						[
+							"sow",
+							0,
+							"leafy"
+						],
+						[
+							"sow",
+							1,
+							"leafy"
+						],
+						[
+							"place",
+							"bigmouth",
+							17
+						],
+						[
+							"place",
+							"longneck",
+							19
+						],
+						[
+							"place",
+							"healer",
+							18
+						]
+					],
+					"wave": 1
+				},
+				{
+					"cards": [
+						[
+							"mission_1_form",
+							"PASS_FOCUS",
+							true
+						]
+					],
+					"wave": 2
+				},
+				{
+					"food_after": 6,
+					"prep_actions": [
+						[
+							"harvest",
+							0,
+							2
+						],
+						[
+							"sow",
+							0,
+							"leafy"
+						],
+						[
+							"harvest",
+							1,
+							2
+						],
+						[
+							"sow",
+							1,
+							"leafy"
+						]
+					],
+					"wave": 2
+				},
+				{
+					"cards": [
+						[
+							"mission_1_rework_2",
+							"repair",
+							true
+						]
+					],
+					"wave": 3
+				},
+				{
+					"food_after": 8,
+					"prep_actions": [
+						[
+							"harvest",
+							0,
+							2
+						],
+						[
+							"sow",
+							0,
+							"leafy"
+						],
+						[
+							"harvest",
+							1,
+							2
+						],
+						[
+							"sow",
+							1,
+							"leafy"
+						],
+						[
+							"place",
+							"healer",
+							18
+						]
+					],
+					"wave": 3
+				},
+				{
+					"cards": [
+						[
+							"mission_1_ordinary_3",
+							"herbs",
+							true
+						]
+					],
+					"wave": 4
+				},
+				{
+					"food_after": 12,
+					"prep_actions": [
+						[
+							"harvest",
+							0,
+							2
+						],
+						[
+							"sow",
+							0,
+							"leafy"
+						],
+						[
+							"harvest",
+							1,
+							2
+						],
+						[
+							"sow",
+							1,
+							"leafy"
+						]
+					],
+					"wave": 4
+				}
+			],
+			"elapsed_ms": 75377,
+			"end_food": 12,
+			"end_screenshot": "m13-natural-context-bigmouth_bump-prep.png",
+			"final_phase": "prep",
+			"final_wave": 5,
+			"known_evolved_sprites": {},
+			"opening_food": 6,
+			"opportunities_by_render_sample": {},
+			"purchases": [],
+			"raster_count": 0,
+			"route": "bigmouth_bump",
+			"scope": "natural normal C grant-free legal policy; rendered witnesses are not project-owner play",
+			"screenshots": {},
+			"target_actor": "bigmouth",
+			"unobserved": [
+				"bigmouth_bump:1/counter",
+				"bigmouth_bump:1/down",
+				"bigmouth_bump:1/recover",
+				"bigmouth_bump:2/counter",
+				"bigmouth_bump:2/down",
+				"bigmouth_bump:2/recover"
+			],
+			"warehouse": 9
+		},
+		"mode": "m13-isolated",
+		"profile": "C",
+		"wave_counts": [
+			15,
+			15,
+			16,
+			15,
+			19,
+			16
+		]
+	}
+}

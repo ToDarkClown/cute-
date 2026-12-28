@@ -1,0 +1,65 @@
+[
+  {
+    "root": "tmp/checks/m14-runtime-df0c7a69a1434032ae85bbb7ff86428c",
+    "log_sha256": "531de97f1d3faeebdfbef571a65a43a0e02d1a79a64332f6463b5457e7367c0c",
+    "errors": [
+      "SCRIPT ERROR: Parse Error: Cannot infer the type of \"settling\" variable because the value doesn't have a set type.",
+      "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+      "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+      "ERROR: Failed to load script \"res://scripts/garden_guard/m14/player.gd\" with error \"Compilation failed\".",
+      "SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.",
+      "ERROR: M14: "
+    ],
+    "warnings": [],
+    "exit": 0,
+    "confirmed_idle": true
+  },
+  {
+    "root": "tmp/checks/m14-runtime-0fce077dde24433c89188eb07ba72bce",
+    "log_sha256": "6add3cfb62924f41f1fb0576d4d867695422907bf0270341bc1f5e84b9dbfea4",
+    "errors": [
+      "SCRIPT ERROR: Invalid access to property or key 'report' on a base object of type 'Dictionary'.",
+      "ERROR: M14: 关卡初始化失败：G001 "
+    ],
+    "warnings": [],
+    "exit": 0,
+    "confirmed_idle": true
+  },
+  {
+    "root": "tmp/checks/m14-runtime-145045654a4d40f48bd36e26241f7d0c",
+    "log_sha256": "08cb52e74de5ef6fcb333e0e530199ebeba13d80e363b90fbd212a38d9ba9943",
+    "errors": [
+      "ERROR: Unable to open file: res://.godot/imported/f1_idle_source.png-b36b019e4f98025eb5fc858a86753b0c.ctex.",
+      "ERROR: Failed loading resource: res://.godot/imported/f1_idle_source.png-b36b019e4f98025eb5fc858a86753b0c.ctex.",
+      "ERROR: Failed loading resource: res://data/m14/runtime/m12_corgi/f1_idle_source.png.",
+      "ERROR: Unable to open file: res://.godot/imported/battle_default.png-610f0ee13382bda1e7325ffbe579b330.ctex.",
+      "ERROR: Failed loading resource: res://.godot/imported/battle_default.png-610f0ee13382bda1e7325ffbe579b330.ctex.",
+      "ERROR: Failed loading resource: res://data/m14/runtime/m12_corgi/battle_default.png.",
+      "ERROR: Unable to open file: res://.godot/imported/life_default.png-409ad3888adc931f548df286b342e90c.ctex.",
+      "ERROR: Failed loading resource: res://.godot/imported/life_default.png-409ad3888adc931f548df286b342e90c.ctex."
+    ],
+    "warnings": [
+      "WARNING: Loaded resource as image file, this will not work on export: 'res://data/m14/runtime/m3c_art/02_spawn/edge/spring/spawn_edge_spring_west.png'. Instead, import the image file as an Image resource and load it normally as a resource.",
+      "WARNING: Loaded resource as image file, this will not work on export: 'res://data/m14/runtime/m3c_art/02_spawn/spawn_plate_lane_1.png'. Instead, import the image file as an Image resource and load it normally as a resource.",
+      "WARNING: Loaded resource as image file, this will not work on export: 'res://data/m14/runtime/m3c_art/04_route/route_arrow_double_dark.png'. Instead, import the image file as an Image resource and load it normally as a resource."
+    ],
+    "exit": 0,
+    "confirmed_idle": true
+  },
+  {
+    "root": "tmp/checks/m14-runtime-import-3ad5c9a4ef134316940650d7d7a7e97a",
+    "log_sha256": "61eaacb66239e26af8dad07867ee086479b3b56d1c7e22813936844ddacc6ff6",
+    "errors": [],
+    "warnings": [],
+    "exit": 0,
+    "confirmed_idle": true
+  },
+  {
+    "root": "tmp/checks/m14-runtime-2cc370acd17943acb1e2ef990a82410a",
+    "log_sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e",
+    "errors": [],
+    "warnings": [],
+    "exit": 0,
+    "confirmed_idle": true
+  }
+]

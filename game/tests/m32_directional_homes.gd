@@ -46,12 +46,20 @@ static func source_for(spec:Dictionary,face:Vector2i)->Dictionary:
 	var prefix:=PREFIX+str(spec.theme)+"/"+token+"/"
 	var word:String=DIRS[face];var path:=prefix+word+".png"
 	if sources.has(path):return sources[path]
-	if not FileAccess.file_exists(prefix+"anchors.json") or not FileAccess.file_exists(path):return {}
-	var manifest:Variant=JSON.parse_string(FileAccess.get_file_as_string(prefix+"anchors.json"))
-	if not manifest is Dictionary or not manifest.has(word):return {}
-	var m:Dictionary=manifest[word];var a:Variant=m.get("a",[]);var b:Variant=m.get("b",[])
+	var m:Dictionary={}
+	var im:Image
+	var approved_size:=Vector2.ZERO
+	if "--m13" in OS.get_cmdline_user_args() and "--test-user" in OS.get_cmdline_user_args():
+		var picked:Dictionary=load("res://scripts/garden_guard/m13/homes.gd").payload(spec,word)
+		if picked.is_empty():return {}
+		m=picked.measure;im=picked.image;approved_size=picked.accepted
+	else:
+		if not FileAccess.file_exists(prefix+"anchors.json") or not FileAccess.file_exists(path):return {}
+		var manifest:Variant=JSON.parse_string(FileAccess.get_file_as_string(prefix+"anchors.json"))
+		if not manifest is Dictionary or not manifest.has(word):return {}
+		m=manifest[word];im=Image.load_from_file(path)
+	var a:Variant=m.get("a",[]);var b:Variant=m.get("b",[])
 	if not a is Array or not b is Array or a.size()!=2 or b.size()!=2:return {}
-	var im:=Image.load_from_file(path)
 	if im==null or im.is_empty() or im.detect_alpha()==Image.ALPHA_NONE:return {}
 	im.convert(Image.FORMAT_RGBA8)
 	var cut:=im.get_used_rect()
@@ -78,7 +86,7 @@ static func source_for(spec:Dictionary,face:Vector2i)->Dictionary:
 	# The owner approved the size of the *building*, not a 54px loading door.
 	# Uniformly fit the new, correctly oriented original model into that same
 	# display box. No doorway width, road width, or independent axis scaling.
-	var previous:=accepted_body_box(str(spec.skin_id),word)
+	var previous:=approved_size if approved_size!=Vector2.ZERO else accepted_body_box(str(spec.skin_id),word)
 	if previous.x<=0 or previous.y<=0:return {}
 	var size:=Vector2(img.get_size())
 	var baseline_fit:=minf(previous.x/size.x,previous.y/size.y)

@@ -1,0 +1,209 @@
+{
+  "schema": "m13.natural-native-evidence/1",
+  "scope": "C normal-grain native gameplay under a directed policy, no human QA. End frames are context only.",
+  "count_runs": 4,
+  "true_raster_witnesses": 3,
+  "runs": [
+    {
+      "source": "tmp/checks/m13-live-G006-1798429742041214000",
+      "archive": "m13-live-G006-1798429742041214000",
+      "projection_sha": "fa9c61d9447ff04a298929edebc9eb65cf1a0574bb96e73a7a39ce494b3ba639",
+      "level": "G006",
+      "effective_id": "b2692e75f5910c2b4daf6d80fd48162aae2d7b8c195b33530f4ec21714bcf67e",
+      "target": "bigmouth_bump",
+      "purchases": [],
+      "witnesses": {},
+      "final_wave": 5,
+      "phase": "prep",
+      "warehouse": 9,
+      "elapsed_ms": 75377,
+      "observed_evolved_sprites": {},
+      "unobserved": [
+        "bigmouth_bump:1/counter",
+        "bigmouth_bump:1/down",
+        "bigmouth_bump:1/recover",
+        "bigmouth_bump:2/counter",
+        "bigmouth_bump:2/down",
+        "bigmouth_bump:2/recover"
+      ],
+      "context_only": "m13-natural-context-bigmouth_bump-prep.png",
+      "sha256_files": {
+        "m13-natural-context-bigmouth_bump-prep.png": "ecba7dd7a7e61e09089d19c5e00b298fa5accea08eb59c1586fa7c5b599cd4a7",
+        "m13_play.engine.log": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+        "m13_play.json": "16d0f560346b1322fb71be1f8ff2c09597580f5e2aa6c52fc2edd9e03cafedbc",
+        "start.json": "9c16b735d48c72e186ba07db7f18b346c93ed428c1ed5a4e7fde7f37f0e11665"
+      }
+    },
+    {
+      "source": "tmp/checks/m13-live-G291-1798429872654161000",
+      "archive": "m13-live-G291-1798429872654161000",
+      "projection_sha": "fa9c61d9447ff04a298929edebc9eb65cf1a0574bb96e73a7a39ce494b3ba639",
+      "level": "G291",
+      "effective_id": "8440cb05a2c7b83a38a06876e05f5cafc085ff9ebb7fdf73a2806da4fbda5967",
+      "target": "bigmouth_bump",
+      "purchases": [
+        {
+          "actual_cost": 4,
+          "route": "bigmouth_cover",
+          "tier": 1,
+          "uid": 1,
+          "wave": 2
+        }
+      ],
+      "witnesses": {
+        "bigmouth_cover:1/hurt": {
+          "before_hp": 126,
+          "clip": "hurt",
+          "event": "hurt",
+          "file": "natural-bigmouth_cover-1-hurt-u1-w2-t109.png",
+          "frame": 0,
+          "hp": 121,
+          "model_event_at": [
+            1,
+            109
+          ],
+          "route": "bigmouth_cover",
+          "stage": 1,
+          "tick": 109,
+          "unit_id": 1,
+          "wave": 2
+        }
+      },
+      "final_wave": 2,
+      "phase": "defeat",
+      "warehouse": 0,
+      "elapsed_ms": 68215,
+      "observed_evolved_sprites": {
+        "bigmouth_cover:1": true
+      },
+      "unobserved": [
+        "bigmouth_bump:1/counter",
+        "bigmouth_bump:1/down",
+        "bigmouth_bump:1/recover",
+        "bigmouth_bump:2/counter",
+        "bigmouth_bump:2/down",
+        "bigmouth_bump:2/recover"
+      ],
+      "context_only": "m13-natural-context-bigmouth_bump-defeat.png",
+      "sha256_files": {
+        "m13-natural-context-bigmouth_bump-defeat.png": "07f6213f8833ec6760bbe50e7be9820082ab359dfd7fc922a05ca7c35791cf8a",
+        "m13_play.engine.log": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+        "m13_play.json": "2e06f5f4dbd151cabd27eec13f7607f91417389cd73fb245ab49a7f46c2c6835",
+        "natural-bigmouth_cover-1-hurt-u1-w2-t109.png": "854a621b147e5530625ff6c57b53236bb87c9b3187f57cbd621bb0f827ff5363",
+        "start.json": "f42e57ce3bcc20dad22216749ed6a946a4192a1194e0eb06da1c57da49e28b54"
+      }
+    },
+    {
+      "source": "tmp/checks/m13-live-G291-1798429953588090900",
+      "archive": "m13-live-G291-1798429953588090900",
+      "projection_sha": "fa9c61d9447ff04a298929edebc9eb65cf1a0574bb96e73a7a39ce494b3ba639",
+      "level": "G291",
+      "effective_id": "8440cb05a2c7b83a38a06876e05f5cafc085ff9ebb7fdf73a2806da4fbda5967",
+      "target": "fog_corridor",
+      "purchases": [
+        {
+          "actual_cost": 4,
+          "route": "fog_corridor",
+          "tier": 1,
+          "uid": 1,
+          "wave": 2
+        }
+      ],
+      "witnesses": {
+        "fog_corridor:1/hurt": {
+          "before_hp": 40,
+          "clip": "hurt",
+          "event": "hurt",
+          "file": "natural-fog_corridor-1-hurt-u1-w2-t596.png",
+          "frame": 0,
+          "hp": 30,
+          "model_event_at": [
+            1,
+            596
+          ],
+          "route": "fog_corridor",
+          "stage": 1,
+          "tick": 596,
+          "unit_id": 1,
+          "wave": 2
+        }
+      },
+      "final_wave": 3,
+      "phase": "battle",
+      "warehouse": 3,
+      "elapsed_ms": 85002,
+      "observed_evolved_sprites": {
+        "fog_corridor:1": true
+      },
+      "unobserved": [
+        "fog_corridor:1/down",
+        "fog_corridor:2/hurt",
+        "fog_corridor:2/down"
+      ],
+      "context_only": "m13-natural-context-fog_corridor-battle.png",
+      "sha256_files": {
+        "m13-natural-context-fog_corridor-battle.png": "cefdb779284407606a50779b74895f70501a44cfb48b3109ff76559be8dcae6a",
+        "m13_play.engine.log": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+        "m13_play.json": "0b5551e6d710c0f7ea23f2e4b7763be2c404d2530f09821b4d5afd5ddf228095",
+        "natural-fog_corridor-1-hurt-u1-w2-t596.png": "b4ecd366cefb35e5f528dc74f195a4f7c7f4daef2237bf5caafcf33ff94f9bfa",
+        "start.json": "f42e57ce3bcc20dad22216749ed6a946a4192a1194e0eb06da1c57da49e28b54"
+      }
+    },
+    {
+      "source": "tmp/checks/m13-live-G200-1798430050981287300",
+      "archive": "m13-live-G200-1798430050981287300",
+      "projection_sha": "fa9c61d9447ff04a298929edebc9eb65cf1a0574bb96e73a7a39ce494b3ba639",
+      "level": "G200",
+      "effective_id": "40104007e3df0b00757589a72398b8e9fcc3fc3197df1e20d75f5d3a6258d7dd",
+      "target": "mushroom_mat",
+      "purchases": [
+        {
+          "actual_cost": 4,
+          "route": "mushroom_mat",
+          "tier": 1,
+          "uid": 1,
+          "wave": 2
+        }
+      ],
+      "witnesses": {
+        "mushroom_mat:1/hurt": {
+          "before_hp": 40,
+          "clip": "hurt",
+          "event": "hurt",
+          "file": "natural-mushroom_mat-1-hurt-u1-w2-t495.png",
+          "frame": 0,
+          "hp": 28,
+          "model_event_at": [
+            1,
+            495
+          ],
+          "route": "mushroom_mat",
+          "stage": 1,
+          "tick": 495,
+          "unit_id": 1,
+          "wave": 2
+        }
+      },
+      "final_wave": 4,
+      "phase": "defeat",
+      "warehouse": 0,
+      "elapsed_ms": 84772,
+      "observed_evolved_sprites": {
+        "mushroom_mat:1": true
+      },
+      "unobserved": [
+        "mushroom_mat:1/down",
+        "mushroom_mat:2/hurt",
+        "mushroom_mat:2/down"
+      ],
+      "context_only": "m13-natural-context-mushroom_mat-defeat.png",
+      "sha256_files": {
+        "m13-natural-context-mushroom_mat-defeat.png": "2c811b3b899a9bb8da7befd07a90029c30e2c767e5ae72b9e5619df33278f5f2",
+        "m13_play.engine.log": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+        "m13_play.json": "853a022b7b3486689e36f34e28a72acb5155e429ce90769ce084e85e5f5df145",
+        "natural-mushroom_mat-1-hurt-u1-w2-t495.png": "4109e7f90e120dc3e504a41cc03868aa4898bece8eeae0e845feff5bb25c6e60",
+        "start.json": "f48ba190308672c2c3888ea5f54490ef12c8a8c6b24c74e322e23835d1fb47de"
+      }
+    }
+  ]
+}

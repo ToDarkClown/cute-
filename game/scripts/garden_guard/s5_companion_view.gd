@@ -1,4 +1,5 @@
 extends Control
+const M13Id = preload("res://scripts/garden_guard/m13_identity.gd")
 const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
 const ResultPanel = preload("res://scripts/garden_guard/s5_arcade_result_panel.gd")
 const SeedCatalog = preload("res://scripts/garden_guard/s5_seed_catalog.gd")
@@ -1277,6 +1278,8 @@ func _result_reply(result: Dictionary, coins: int) -> Dictionary:
 	if bool(result.get("breakout", {}).get("record", false)) or bool(result.get("bubble", {}).get("record", false)) or bool(result.get("fresh_record", false)):
 		mood = "cheer"
 	var text: String = app.model.camp_goals.reaction_line(actor, mood)
+	if actor == "bigmouth" and M13Id.enabled_for(app.model):
+		text = "菜叶柯基把脑袋靠过来，等你再来一局" if mood == "comfort" else "菜叶柯基高兴地蹦了一下"
 	if text.is_empty():
 		return {}
 	return {"actor": actor, "text": text, "mood": mood}

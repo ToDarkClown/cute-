@@ -1,0 +1,867 @@
+test_budget_and_counter_validation_tracks_selected_content (test_campaign_s7.CampaignPipelineTest.test_budget_and_counter_validation_tracks_selected_content) ... ok
+test_fingerprints_ignore_palette_and_collinear_waypoints (test_campaign_s7.CampaignPipelineTest.test_fingerprints_ignore_palette_and_collinear_waypoints) ... ok
+test_formal_world_allows_authored_templates_without_play_duplicates (test_campaign_s7.CampaignPipelineTest.test_formal_world_allows_authored_templates_without_play_duplicates) ... ok
+test_future_economy_is_explicit_and_optional (test_campaign_s7.CampaignPipelineTest.test_future_economy_is_explicit_and_optional) ... ok
+test_manifest_references_sparse_ordered_ids_without_reading_maps (test_campaign_s7.CampaignPipelineTest.test_manifest_references_sparse_ordered_ids_without_reading_maps) ... ok
+test_seeded_flat_output_is_reproducible_and_variants_are_reachable (test_campaign_s7.CampaignPipelineTest.test_seeded_flat_output_is_reproducible_and_variants_are_reachable) ... ok
+test_write_new_preserves_preexisting_output (test_campaign_s7.CampaignPipelineTest.test_write_new_preserves_preexisting_output) ... ok
+test_absolute_research_reference_is_rejected (test_check_assets.AssetPreflightTests.test_absolute_research_reference_is_rejected) ... ok
+test_adopted_runtime_copy_must_be_original_bytes (test_check_assets.AssetPreflightTests.test_adopted_runtime_copy_must_be_original_bytes) ... ok
+test_animated_preview_adoption_is_rejected (test_check_assets.AssetPreflightTests.test_animated_preview_adoption_is_rejected) ... ok
+test_broken_resource_reference_is_rejected (test_check_assets.AssetPreflightTests.test_broken_resource_reference_is_rejected) ... ok
+test_changed_source_bytes_are_rejected (test_check_assets.AssetPreflightTests.test_changed_source_bytes_are_rejected) ... ok
+test_comment_paths_do_not_produce_false_references (test_check_assets.AssetPreflightTests.test_comment_paths_do_not_produce_false_references) ... ok
+test_current_sources_pass_but_game_is_not_checked (test_check_assets.AssetPreflightTests.test_current_sources_pass_but_game_is_not_checked) ... ok
+test_document_status_drift_is_rejected (test_check_assets.AssetPreflightTests.test_document_status_drift_is_rejected) ... ok
+test_duplicate_registration_is_rejected (test_check_assets.AssetPreflightTests.test_duplicate_registration_is_rejected) ... ok
+test_fps_loop_and_order_cannot_drift_from_policy (test_check_assets.AssetPreflightTests.test_fps_loop_and_order_cannot_drift_from_policy) ... ok
+test_incomplete_game_directory_is_not_silently_skipped (test_check_assets.AssetPreflightTests.test_incomplete_game_directory_is_not_silently_skipped) ... ok
+test_inline_unregistered_spriteframes_is_rejected (test_check_assets.AssetPreflightTests.test_inline_unregistered_spriteframes_is_rejected) ... ok
+test_missing_game_fails_strict_mode (test_check_assets.AssetPreflightTests.test_missing_game_fails_strict_mode) ... ok
+test_offline_certificate_note_does_not_hide_resource_errors (test_check_assets.AssetPreflightTests.test_offline_certificate_note_does_not_hide_resource_errors) ... ok
+test_path_traversal_and_absolute_names_are_rejected (test_check_assets.AssetPreflightTests.test_path_traversal_and_absolute_names_are_rejected) ... ok
+test_reserve_image_cannot_enter_game (test_check_assets.AssetPreflightTests.test_reserve_image_cannot_enter_game) ... ok
+test_source_case_mismatch_is_rejected_on_windows_too (test_check_assets.AssetPreflightTests.test_source_case_mismatch_is_rejected_on_windows_too) ... ok
+test_swapped_sleep_idle_aliases_cannot_be_blessed_by_catalog (test_check_assets.AssetPreflightTests.test_swapped_sleep_idle_aliases_cannot_be_blessed_by_catalog) ... ok
+test_wrong_frame_grid_is_rejected (test_check_assets.AssetPreflightTests.test_wrong_frame_grid_is_rejected) ... ok
+test_broken_consumer_is_rejected (test_cute_ui_assets.JournalAssetTests.test_broken_consumer_is_rejected) ... ok
+test_changed_deployment_is_rejected (test_cute_ui_assets.JournalAssetTests.test_changed_deployment_is_rejected) ... ok
+test_registration_preserves_bytes_and_corrects_rule_height (test_cute_ui_assets.JournalAssetTests.test_registration_preserves_bytes_and_corrects_rule_height) ... ok
+test_runtime_geometry_drift_is_rejected (test_cute_ui_assets.JournalAssetTests.test_runtime_geometry_drift_is_rejected) ... ok
+test_scene_registration_keeps_logical_size_and_checks_revisions (test_cute_ui_assets.JournalAssetTests.test_scene_registration_keeps_logical_size_and_checks_revisions) ... ok
+test_scene_slice_excludes_transparent_padding_from_visible_size (test_cute_ui_assets.JournalAssetTests.test_scene_slice_excludes_transparent_padding_from_visible_size) ... ok
+test_catalog_cannot_bless_wrong_idle (test_garden_guard.GardenProfileTests.test_catalog_cannot_bless_wrong_idle) ... ok
+test_generated_canvas_and_hash_drift (test_garden_guard.GardenProfileTests.test_generated_canvas_and_hash_drift) ... ok
+test_new_map_canvas_fault (test_garden_guard.GardenProfileTests.test_new_map_canvas_fault) ... ok
+test_runtime_wave_drift_rejected (test_garden_guard.GardenProfileTests.test_runtime_wave_drift_rejected) ... ok
+test_source_tampering (test_garden_guard.GardenProfileTests.test_source_tampering) ... ok
+test_stage_one_audit_still_checks_58_items (test_garden_guard.GardenProfileTests.test_stage_one_audit_still_checks_58_items) ... ok
+test_stage_two_has_separate_full_approval (test_garden_guard.GardenProfileTests.test_stage_two_has_separate_full_approval) ... ok
+test_unregistered_image (test_garden_guard.GardenProfileTests.test_unregistered_image) ... ok
+test_valid_profile (test_garden_guard.GardenProfileTests.test_valid_profile) ... ok
+test_wrong_scene_alias (test_garden_guard.GardenProfileTests.test_wrong_scene_alias) ... ok
+test_live_files_still_hit_hard_cap (test_import_watchdog.ImportGuardTests.test_live_files_still_hit_hard_cap) ... ok
+test_live_scan_files_and_stage_change_extend_only_idle_budget (test_import_watchdog.ImportGuardTests.test_live_scan_files_and_stage_change_extend_only_idle_budget) ... ok
+test_nonzero_exit_is_not_retried (test_import_watchdog.ImportGuardTests.test_nonzero_exit_is_not_retried) ... ok
+test_reimport_file_pass_cannot_extend_absolute_deadline (test_import_watchdog.ImportGuardTests.test_reimport_file_pass_cannot_extend_absolute_deadline) ... ok
+test_reimport_preparation_and_file_pass_share_one_label (test_import_watchdog.ImportGuardTests.test_reimport_preparation_and_file_pass_share_one_label) ... ok
+test_reimport_reset_does_not_accept_replayed_or_noisy_progress (test_import_watchdog.ImportGuardTests.test_reimport_reset_does_not_accept_replayed_or_noisy_progress) ... ok
+test_s3_pipeline_error_codes_and_unchanged_other_stage_limits (test_import_watchdog.ImportGuardTests.test_s3_pipeline_error_codes_and_unchanged_other_stage_limits) ... ok
+test_stalled_and_noisy_scans_stop_once (test_import_watchdog.ImportGuardTests.test_stalled_and_noisy_scans_stop_once) ... ok
+test_commercial_staging_rejects_unresolved_file (test_license_registry.LicenseRegistryTests.test_commercial_staging_rejects_unresolved_file) ... ok
+test_every_in_pck_license_is_exported (test_license_registry.LicenseRegistryTests.test_every_in_pck_license_is_exported) ... ok
+test_export_preset_keeps_notice_filters (test_license_registry.LicenseRegistryTests.test_export_preset_keeps_notice_filters) ... ok
+test_manifest_is_structurally_valid (test_license_registry.LicenseRegistryTests.test_manifest_is_structurally_valid) ... ok
+test_notices_mention_every_cleared_component (test_license_registry.LicenseRegistryTests.test_notices_mention_every_cleared_component) ... ok
+test_optional_music_with_source_requires_godot_import (test_license_registry.LicenseRegistryTests.test_optional_music_with_source_requires_godot_import) ... ok
+test_pinhead_archived_and_pck_copies_match (test_license_registry.LicenseRegistryTests.test_pinhead_archived_and_pck_copies_match) ... ok
+test_strict_staging_allows_cleared_manifest (test_license_registry.LicenseRegistryTests.test_strict_staging_allows_cleared_manifest) ... ok
+test_corrupt_art (test_m10_badges_art_policy.M10TrialBadgeRegistration.test_corrupt_art) ... ok
+test_exact (test_m10_badges_art_policy.M10TrialBadgeRegistration.test_exact) ... ok
+test_extra_art (test_m10_badges_art_policy.M10TrialBadgeRegistration.test_extra_art) ... ok
+test_missing_art (test_m10_badges_art_policy.M10TrialBadgeRegistration.test_missing_art) ... ok
+test_source_drift (test_m10_badges_art_policy.M10TrialBadgeRegistration.test_source_drift) ... ok
+test_exact (test_m11_art_policy.M11TrialPolicy.test_exact) ... ok
+test_legacy_absent (test_m11_art_policy.M11TrialPolicy.test_legacy_absent) ... ok
+test_missing_audio (test_m11_art_policy.M11TrialPolicy.test_missing_audio) ... ok
+test_tampered_atlas (test_m11_art_policy.M11TrialPolicy.test_tampered_atlas) ... ok
+test_tampered_audio (test_m11_art_policy.M11TrialPolicy.test_tampered_audio) ... ok
+test_exact_scope (test_m32_home_asset_policy.M32HomeApproval.test_exact_scope) ... ok
+test_insert_foreign_skin (test_m32_home_asset_policy.M32HomeApproval.test_insert_foreign_skin) ... ok
+test_missing_id (test_m32_home_asset_policy.M32HomeApproval.test_missing_id) ... ok
+test_moved_sill (test_m32_home_asset_policy.M32HomeApproval.test_moved_sill) ... ok
+test_moved_source_archive (test_m32_home_asset_policy.M32HomeApproval.test_moved_source_archive) ... ok
+test_replacing_formal_path (test_m32_home_asset_policy.M32HomeApproval.test_replacing_formal_path) ... ok
+test_reregister_source_or_image (test_m32_home_asset_policy.M32HomeApproval.test_reregister_source_or_image) ... ok
+test_wrong_body_reference (test_m32_home_asset_policy.M32HomeApproval.test_wrong_body_reference) ... ok
+test_deny_duplicate_frame (test_m3c_art_policy.M3CAssetGate.test_deny_duplicate_frame) ... ok
+test_deny_incorrect_shape_or_uid (test_m3c_art_policy.M3CAssetGate.test_deny_incorrect_shape_or_uid) ... ok
+test_deny_replaced_png (test_m3c_art_policy.M3CAssetGate.test_deny_replaced_png) ... ok
+test_deny_wrong_scope (test_m3c_art_policy.M3CAssetGate.test_deny_wrong_scope) ... ok
+test_exact_scope (test_m3c_art_policy.M3CAssetGate.test_exact_scope) ... ok
+test_true_frames_and_review (test_m3c_art_policy.M3CAssetGate.test_true_frames_and_review) ... ok
+test_budgets_authorization_and_exploration (test_m45_contract.ContractTests.test_budgets_authorization_and_exploration) ... ok
+test_component_hash_and_guard_against_tampering (test_m45_contract.ContractTests.test_component_hash_and_guard_against_tampering) ... ok
+test_facility_requires_real_lane (test_m45_contract.ContractTests.test_facility_requires_real_lane) ... ok
+test_frozen_snapshots_when_produced (test_m45_contract.ContractTests.test_frozen_snapshots_when_produced) ... ok
+test_goals_are_real_unique_and_reproducible (test_m45_contract.ContractTests.test_goals_are_real_unique_and_reproducible) ... ok
+test_only_authorized_layers_reselected (test_m45_contract.ContractTests.test_only_authorized_layers_reselected) ... ok
+test_stream_independence_and_seed_limits (test_m45_contract.ContractTests.test_stream_independence_and_seed_limits) ... ok
+test_all_archived_raw_digests_and_effective_id (test_m45_effective.EffectiveRules.test_all_archived_raw_digests_and_effective_id) ... ok
+test_current_free_footprints (test_m45_effective.EffectiveRules.test_current_free_footprints) ... ok
+test_distinct_source_and_display_and_negative_entrance (test_m45_effective.EffectiveRules.test_distinct_source_and_display_and_negative_entrance) ... ok
+test_escort_actual_schedule_and_3s_warnings (test_m45_effective.EffectiveRules.test_escort_actual_schedule_and_3s_warnings) ... ok
+test_escort_rejects_orphan_duplicate_and_missing_warning (test_m45_effective.EffectiveRules.test_escort_rejects_orphan_duplicate_and_missing_warning) ... ok
+test_new_raid_reference_and_legacy_reproduction (test_m45_effective.EffectiveRules.test_new_raid_reference_and_legacy_reproduction) ... ok
+test_raid_old_raw_and_profiles (test_m45_effective.EffectiveRules.test_raid_old_raw_and_profiles) ... ok
+test_ranges_original_highground_and_no_rescale (test_m45_effective.EffectiveRules.test_ranges_original_highground_and_no_rescale) ... ok
+test_snapshot_is_exclusive_and_writes_outside_frozen (test_m45_effective.EffectiveRules.test_snapshot_is_exclusive_and_writes_outside_frozen) ... ok
+test_every_registered_map_and_complete_cell_projection (test_m45_large_treasure.LargeCaches.test_every_registered_map_and_complete_cell_projection) ... ok
+test_no_square_no_invented_grass_no_lost_small_treasure (test_m45_large_treasure.LargeCaches.test_no_square_no_invented_grass_no_lost_small_treasure) ... ok
+test_all_groups_locked_refuses_and_parent_survives (test_m45_production_edits.LiveProductionTests.test_all_groups_locked_refuses_and_parent_survives) ... ok
+test_current_registered_midpoint_is_not_a_noncombat_poster (test_m45_production_edits.LiveProductionTests.test_current_registered_midpoint_is_not_a_noncombat_poster) ... ok
+test_historical_nine_frozen_bytes (test_m45_production_edits.LiveProductionTests.test_historical_nine_frozen_bytes) ... ok
+test_historical_producer_is_not_current (test_m45_production_edits.LiveProductionTests.test_historical_producer_is_not_current) ... ok
+test_manual_layer_history_and_parent_quarantine (test_m45_production_edits.LiveProductionTests.test_manual_layer_history_and_parent_quarantine) ... ok
+test_revision_history_chains_back_to_frozen (test_m45_production_edits.LiveProductionTests.test_revision_history_chains_back_to_frozen) ... ok
+test_versions_and_legal_post_sides_all_nine (test_m45_production_edits.LiveProductionTests.test_versions_and_legal_post_sides_all_nine) ... ok
+test_all_members_exact_assets (test_m45_production_scenery.ProductionScene.test_all_members_exact_assets) ... ok
+test_au01_documented_example (test_m45_production_scenery.ProductionScene.test_au01_documented_example) ... ok
+test_each_full_definition_footprints_and_clearance (test_m45_production_scenery.ProductionScene.test_each_full_definition_footprints_and_clearance) ... ok
+test_six_regions_mixed_native_rows_replay_lock_and_terrain (test_m45_production_scenery.ProductionScene.test_six_regions_mixed_native_rows_replay_lock_and_terrain) ... ok
+test_nests_real_boundaries (test_m45_q04.CounterraidProduction.test_nests_real_boundaries) ... ok
+test_no_shortcut_in_reinforcement_squad (test_m45_q04.CounterraidProduction.test_no_shortcut_in_reinforcement_squad) ... ok
+test_three_real_archetypes_and_reproducibility (test_m45_q04.CounterraidProduction.test_three_real_archetypes_and_reproducibility) ... ok
+test_actual_scene_candidates_preserve_both_bank_investments (test_m45_q05_gate.SluiceTests.test_actual_scene_candidates_preserve_both_bank_investments) ... ok
+test_deterministic_finite_and_real_e_lineage (test_m45_q05_gate.SluiceTests.test_deterministic_finite_and_real_e_lineage) ... ok
+test_true_roster_anchors_windows_and_gate_switch (test_m45_q05_gate.SluiceTests.test_true_roster_anchors_windows_and_gate_switch) ... ok
+test_true_two_to_four_geometry (test_m45_q05_gate.SluiceTests.test_true_two_to_four_geometry) ... ok
+test_effective_reference_and_three_scenic_candidates (test_m45_q06.DualTests.test_effective_reference_and_three_scenic_candidates) ... ok
+test_real_reference_and_three_scenic_candidates (test_m45_q06.DualTests.test_real_reference_and_three_scenic_candidates) ... ok
+test_seeded_routes (test_m45_q06.DualTests.test_seeded_routes) ... ok
+test_native_credible_route_budget (test_m45_q07.EscortProduction.test_native_credible_route_budget) ... ok
+test_real_inventory_and_window (test_m45_q07.EscortProduction.test_real_inventory_and_window) ... ok
+test_station_geometry (test_m45_q07.EscortProduction.test_station_geometry) ... ok
+test_dialogue_overlay_cannot_disagree_with_model_lane (test_m45_q08.Q08NativeBossTests.test_dialogue_overlay_cannot_disagree_with_model_lane) ... ok
+test_native_p12_identity_and_seven_waves (test_m45_q08.Q08NativeBossTests.test_native_p12_identity_and_seven_waves) ... ok
+test_native_phase_timing_inventory_and_failure_negatives (test_m45_q08.Q08NativeBossTests.test_native_phase_timing_inventory_and_failure_negatives) ... ok
+test_real_tactical_difference_without_new_boss (test_m45_q08.Q08NativeBossTests.test_real_tactical_difference_without_new_boss) ... ok
+test_canonical_mirror_translate_lane_relabel_and_shuffled_anchors (test_m45_routes.RouteTests.test_canonical_mirror_translate_lane_relabel_and_shuffled_anchors) ... ok
+test_geometry_replay_absolute_edges_not_adjacencies (test_m45_routes.RouteTests.test_geometry_replay_absolute_edges_not_adjacencies) ... ok
+test_original_lineage_finite_failure_and_budgets (test_m45_routes.RouteTests.test_original_lineage_finite_failure_and_budgets) ... ok
+test_outpost_needs_two_free_fronts_after_seals_and_large_boxes (test_m45_routes.RouteTests.test_outpost_needs_two_free_fronts_after_seals_and_large_boxes) ... ok
+test_reject_unapproved_goal_or_unbounded_input (test_m45_routes.RouteTests.test_reject_unapproved_goal_or_unbounded_input) ... ok
+test_same_seed_order_and_other_seed (test_m45_routes.RouteTests.test_same_seed_order_and_other_seed) ... ok
+test_split_and_false_gate_rejected (test_m45_routes.RouteTests.test_split_and_false_gate_rejected) ... ok
+test_registry_and_backends_use_same_24_real_files (test_m45_second_registry.SecondRegistryTests.test_registry_and_backends_use_same_24_real_files) ... ok
+test_rejects_unregistered_and_unsafe_keys (test_m45_second_registry.SecondRegistryTests.test_rejects_unregistered_and_unsafe_keys) ... ok
+test_saved_and_restored_special_map_uses_playable_slug (test_m45_second_registry.SecondRegistryTests.test_saved_and_restored_special_map_uses_playable_slug) ... ok
+test_dense_fractional_and_edges (test_m45_sluice_cast_local.LocalCastEnvelope.test_dense_fractional_and_edges) ... ok
+test_actual_axis_and_inverse_indices (test_m45_target_words.TargetNames.test_actual_axis_and_inverse_indices) ... ok
+test_twelve_real_candidates_legacy_and_default_projection (test_m45_target_words.TargetNames.test_twelve_real_candidates_legacy_and_default_projection) ... ok
+test_bound_to_actual_entrances (test_m45_third_integration.Production24Plus66.test_bound_to_actual_entrances) ... ok
+test_four_port_comparison (test_m45_third_integration.Production24Plus66.test_four_port_comparison) ... ok
+test_membership_and_real_footprints (test_m45_third_integration.Production24Plus66.test_membership_and_real_footprints) ... ok
+test_new_candidates_are_not_global_clones (test_m45_third_integration.Production24Plus66.test_new_candidates_are_not_global_clones) ... ok
+test_genuine_extra_branch_and_split_decision (test_m45_third_roads.GlobalGeometry.test_genuine_extra_branch_and_split_decision) ... ok
+test_rotation_translation_reflection_and_lane_rename (test_m45_third_roads.GlobalGeometry.test_rotation_translation_reflection_and_lane_rename) ... ok
+test_single_ear_extension_is_not_a_new_level (test_m45_third_roads.GlobalGeometry.test_single_ear_extension_is_not_a_new_level) ... ok
+test_tactics_used_but_not_a_geometry_substitute (test_m45_third_roads.GlobalGeometry.test_tactics_used_but_not_a_geometry_substitute) ... ok
+test_ear_and_claw_door_joint_all_original_skins (test_m45_third_roads.InputPipeline.test_ear_and_claw_door_joint_all_original_skins) ... ok
+test_failure_budget (test_m45_third_roads.InputPipeline.test_failure_budget) ... ok
+test_input_expanded_and_hash_verified (test_m45_third_roads.InputPipeline.test_input_expanded_and_hash_verified) ... ok
+test_outpost_two_sides_and_true_midpath (test_m45_third_roads.InputPipeline.test_outpost_two_sides_and_true_midpath) ... ok
+test_twin_ears_real_coordinates_and_reproduction (test_m45_third_roads.InputPipeline.test_twin_ears_real_coordinates_and_reproduction) ... ok
+test_binding_raids_before_scheduler_and_after_choice (test_m45_third_special.ProductionSpecials.test_binding_raids_before_scheduler_and_after_choice) ... ok
+test_boss_not_last (test_m45_third_special.ProductionSpecials.test_boss_not_last) ... ok
+test_enough_unique_native_topologies (test_m45_third_special.ProductionSpecials.test_enough_unique_native_topologies) ... ok
+test_escort_follows_real_stops_with_occurrence_ids (test_m45_third_special.ProductionSpecials.test_escort_follows_real_stops_with_occurrence_ids) ... ok
+test_fork_and_wings_keep_actual_input_segments (test_m45_third_special.ProductionSpecials.test_fork_and_wings_keep_actual_input_segments) ... ok
+test_01_three_tier_range_values_and_idempotence (test_m45_trial_v4.TrialV4Tests.test_01_three_tier_range_values_and_idempotence)
+60% non-melee enemy attack radius starts from 90% rounded int, keeps bigmouth/healer/bell, HG +32 once. ... ok
+test_02_q09a_seal_relocation_and_general_seal_algo (test_m45_trial_v4.TrialV4Tests.test_02_q09a_seal_relocation_and_general_seal_algo)
+Q09-A moves seals to [39, 78], releasing [69, 86], keeping free golden highground 79 & free mouth anchor. ... ok
+test_03_outpost_reward_reads_real_source_bonus (test_m45_trial_v4.TrialV4Tests.test_03_outpost_reward_reads_real_source_bonus) ... ok
+test_04_boss_trial_hp_and_speed_with_legacy_toggle (test_m45_trial_v4.TrialV4Tests.test_04_boss_trial_hp_and_speed_with_legacy_toggle) ... ok
+test_05_escort_four_segment_and_extended_long_route (test_m45_trial_v4.TrialV4Tests.test_05_escort_four_segment_and_extended_long_route)
+All 6 frozen escort maps + derived Q18-A-long project to 7-wave 4-segment with safe ambushes. ... ok
+test_06_differentiated_experimental_waves_preserve_floor_and_totals (test_m45_trial_v4.TrialV4Tests.test_06_differentiated_experimental_waves_preserve_floor_and_totals) ... ok
+test_07_all_90_frozen_maps_project_cleanly_and_scenery_clusters_extracted (test_m45_trial_v4.TrialV4Tests.test_07_all_90_frozen_maps_project_cleanly_and_scenery_clusters_extracted) ... ok
+test_alias_packet_and_fixed_rewards (test_m45_trial_v5_integration.V5Integration.test_alias_packet_and_fixed_rewards) ... ok
+test_boss_uses_its_own_lane_and_v4_is_replayable (test_m45_trial_v5_integration.V5Integration.test_boss_uses_its_own_lane_and_v4_is_replayable) ... ok
+test_exp_keeps_slots_and_units (test_m45_trial_v5_integration.V5Integration.test_exp_keeps_slots_and_units) ... ok
+test_seals_and_tiers (test_m45_trial_v5_integration.V5Integration.test_seals_and_tiers) ... ok
+test_current_original_art_reproduces_calibration (test_m45_v5_guard_body.GuardBodyTest.test_current_original_art_reproduces_calibration) ... ok
+test_measurement_uses_opaque_main_component (test_m45_v5_guard_body.GuardBodyTest.test_measurement_uses_opaque_main_component) ... ok
+test_orig_retained_and_new_exp_separate_from_both_parents (test_m45_v5_wave_revision.LiveWaveCase.test_orig_retained_and_new_exp_separate_from_both_parents) ... ok
+test_other_featured_exp_exactly_unchanged (test_m45_v5_wave_revision.LiveWaveCase.test_other_featured_exp_exactly_unchanged) ... ok
+test_exact_isolated_scope (test_m8_art_policy.M8TrialAssetApproval.test_exact_isolated_scope) ... ok
+test_refuse_foreign_or_escape_paths (test_m8_art_policy.M8TrialAssetApproval.test_refuse_foreign_or_escape_paths) ... ok
+test_refuse_matching_forged_runtime_manifest (test_m8_art_policy.M8TrialAssetApproval.test_refuse_matching_forged_runtime_manifest) ... ok
+test_refuse_missing_actual_image (test_m8_art_policy.M8TrialAssetApproval.test_refuse_missing_actual_image) ... ok
+test_refuse_missing_form_or_changed_hash (test_m8_art_policy.M8TrialAssetApproval.test_refuse_missing_form_or_changed_hash) ... ok
+test_refuse_tampered_image (test_m8_art_policy.M8TrialAssetApproval.test_refuse_tampered_image) ... ok
+test_refuse_tampered_provenance (test_m8_art_policy.M8TrialAssetApproval.test_refuse_tampered_provenance) ... ok
+test_corrupt_art (test_m9_art_policy.M9TrialFireRegistration.test_corrupt_art) ... ok
+test_exact (test_m9_art_policy.M9TrialFireRegistration.test_exact) ... ok
+test_extra_art (test_m9_art_policy.M9TrialFireRegistration.test_extra_art) ... ok
+test_missing_art (test_m9_art_policy.M9TrialFireRegistration.test_missing_art) ... ok
+test_source_drift (test_m9_art_policy.M9TrialFireRegistration.test_source_drift) ... ok
+test_both_checkout_styles_and_exact_ancestor (test_reviewed_s7_content.ContentReceipts.test_both_checkout_styles_and_exact_ancestor) ... ok
+test_escort_source_and_runtime_tampering (test_reviewed_s7_content.ContentReceipts.test_escort_source_and_runtime_tampering) ... ok
+test_extra_gameplay_change_or_reverted_block (test_reviewed_s7_content.ContentReceipts.test_extra_gameplay_change_or_reverted_block) ... ok
+test_unrelated_frozen_file_stays_byte_exact (test_reviewed_s7_content.ContentReceipts.test_unrelated_frozen_file_stays_byte_exact) ... ok
+test_complete_profile (test_s3_assets.S3ProfileTests.test_complete_profile) ... ok
+test_new_image_tampering (test_s3_assets.S3ProfileTests.test_new_image_tampering) ... ok
+test_provenance_cannot_refresh_itself (test_s3_assets.S3ProfileTests.test_provenance_cannot_refresh_itself) ... ok
+test_s2_policy_is_still_frozen (test_s3_assets.S3ProfileTests.test_s2_policy_is_still_frozen) ... ok
+test_s2_runtime_is_still_frozen (test_s3_assets.S3ProfileTests.test_s2_runtime_is_still_frozen) ... ok
+test_undocumented_png (test_s3_assets.S3ProfileTests.test_undocumented_png) ... ok
+test_wrong_actor_binding (test_s3_assets.S3ProfileTests.test_wrong_actor_binding) ... ok
+test_wrong_effect_binding (test_s3_assets.S3ProfileTests.test_wrong_effect_binding) ... ok
+test_complete_188_images (test_s4_assets.S4ProfileTests.test_complete_188_images) ... ok
+test_derived_child_wrong_actor (test_s4_assets.S4ProfileTests.test_derived_child_wrong_actor) ... ok
+test_frozen_s3_loop (test_s4_assets.S4ProfileTests.test_frozen_s3_loop) ... ok
+test_s3_policy_frozen (test_s4_assets.S4ProfileTests.test_s3_policy_frozen) ... ok
+test_underground_wrong_actor_binding (test_s4_assets.S4ProfileTests.test_underground_wrong_actor_binding) ... ok
+test_unregistered_theme (test_s4_assets.S4ProfileTests.test_unregistered_theme) ... ok
+test_active_skill_fx_tampering (test_s5_assets.S5ProfileTests.test_active_skill_fx_tampering) ... ERROR
+test_battle_support_art_tampering (test_s5_assets.S5ProfileTests.test_battle_support_art_tampering) ... ERROR
+test_cabinet_art_tampering (test_s5_assets.S5ProfileTests.test_cabinet_art_tampering) ... ok
+test_complete_frozen_baseline_plus_independent_shop (test_s5_assets.S5ProfileTests.test_complete_frozen_baseline_plus_independent_shop) ... ERROR
+test_disconnected_runtime_route (test_s5_assets.S5ProfileTests.test_disconnected_runtime_route) ... ERROR
+test_disguise_missing_skin_pose (test_s5_assets.S5ProfileTests.test_disguise_missing_skin_pose) ... ERROR
+test_disguise_repeated_transition_pose (test_s5_assets.S5ProfileTests.test_disguise_repeated_transition_pose) ... ERROR
+test_final_png_tampering (test_s5_assets.S5ProfileTests.test_final_png_tampering) ... ERROR
+test_frozen_s4_code_drift (test_s5_assets.S5ProfileTests.test_frozen_s4_code_drift) ... ERROR
+test_fruit_machine_audio_inventory_and_hash (test_s5_assets.S5ProfileTests.test_fruit_machine_audio_inventory_and_hash) ... ok
+test_garden_crop_tampering (test_s5_assets.S5ProfileTests.test_garden_crop_tampering) ... ERROR
+test_hd_missing_clip (test_s5_assets.S5ProfileTests.test_hd_missing_clip) ... ERROR
+test_hd_png_tampering (test_s5_assets.S5ProfileTests.test_hd_png_tampering) ... ERROR
+test_hd_wrong_binding (test_s5_assets.S5ProfileTests.test_hd_wrong_binding) ... ERROR
+test_hd_wrong_frame_order (test_s5_assets.S5ProfileTests.test_hd_wrong_frame_order) ... ERROR
+test_radish_cat_idle_art_tampering (test_s5_assets.S5ProfileTests.test_radish_cat_idle_art_tampering) ... ERROR
+test_retired_audio_tampering_and_reentry (test_s5_assets.S5ProfileTests.test_retired_audio_tampering_and_reentry) ... ok
+test_retired_cabinet_art_tampering_and_reentry (test_s5_assets.S5ProfileTests.test_retired_cabinet_art_tampering_and_reentry) ... ok
+test_retired_planter_binding_is_rejected (test_s5_assets.S5ProfileTests.test_retired_planter_binding_is_rejected) ... ERROR
+test_retired_root_bun_binding_is_rejected (test_s5_assets.S5ProfileTests.test_retired_root_bun_binding_is_rejected) ... ERROR
+test_s6_typing_part_tampering (test_s5_assets.S5ProfileTests.test_s6_typing_part_tampering) ... ok
+test_second_collection_pose_is_bound_to_approval (test_s5_assets.S5ProfileTests.test_second_collection_pose_is_bound_to_approval) ... ERROR
+test_shell_thrower_art_tampering (test_s5_assets.S5ProfileTests.test_shell_thrower_art_tampering) ... ERROR
+test_shop_missing_head_pose (test_s5_assets.S5ProfileTests.test_shop_missing_head_pose) ... ERROR
+test_shop_png_tampering (test_s5_assets.S5ProfileTests.test_shop_png_tampering) ... ERROR
+test_shop_price_drift (test_s5_assets.S5ProfileTests.test_shop_price_drift) ... ERROR
+test_shop_resource_drift (test_s5_assets.S5ProfileTests.test_shop_resource_drift) ... ERROR
+test_shop_wrong_skin_binding (test_s5_assets.S5ProfileTests.test_shop_wrong_skin_binding) ... ERROR
+test_sky_sprite_tampering (test_s5_assets.S5ProfileTests.test_sky_sprite_tampering) ... ERROR
+test_slender_typing_pose_tampering (test_s5_assets.S5ProfileTests.test_slender_typing_pose_tampering) ... ERROR
+test_typing_cat_layer_tampering (test_s5_assets.S5ProfileTests.test_typing_cat_layer_tampering) ... ERROR
+test_wrong_card_rarity_binding (test_s5_assets.S5ProfileTests.test_wrong_card_rarity_binding) ... ERROR
+test_wrong_life_actor_binding (test_s5_assets.S5ProfileTests.test_wrong_life_actor_binding) ... ERROR
+test_wrong_objective (test_s5_assets.S5ProfileTests.test_wrong_objective) ... ERROR
+test_authored_stagger_cannot_be_replaced_with_simultaneous (test_s5_balance_data.BalanceDataTests.test_authored_stagger_cannot_be_replaced_with_simultaneous) ... ok
+test_enemy_resistance_drift_rejected (test_s5_balance_data.BalanceDataTests.test_enemy_resistance_drift_rejected) ... ok
+test_guardian_stat_drift_rejected (test_s5_balance_data.BalanceDataTests.test_guardian_stat_drift_rejected) ... ok
+test_reviewed_runtime_passes (test_s5_balance_data.BalanceDataTests.test_reviewed_runtime_passes) ... ok
+test_unknown_revision_rejected (test_s5_balance_data.BalanceDataTests.test_unknown_revision_rejected) ... ok
+test_unmapped_talent_rejected (test_s5_balance_data.BalanceDataTests.test_unmapped_talent_rejected) ... ok
+test_busy_desktop_prevents_launch (test_s5_runtime_runner.RuntimeReportPathTests.test_busy_desktop_prevents_launch) ... ok
+test_fresh_profiles_and_positional_arguments (test_s5_runtime_runner.RuntimeReportPathTests.test_fresh_profiles_and_positional_arguments) ... ok
+test_long_run_rejected_before_launch (test_s5_runtime_runner.RuntimeReportPathTests.test_long_run_rejected_before_launch) ... ok
+test_memory_pressure_kills_and_waits_without_retry (test_s5_runtime_runner.RuntimeReportPathTests.test_memory_pressure_kills_and_waits_without_retry) ... ok
+test_project_guidance_fits_and_keeps_required_sections (test_s5_runtime_runner.RuntimeReportPathTests.test_project_guidance_fits_and_keeps_required_sections) ... ok
+test_relative_report_is_absolute_in_engine_arguments (test_s5_runtime_runner.RuntimeReportPathTests.test_relative_report_is_absolute_in_engine_arguments) ... ok
+test_suite_resolves_report_before_constructing_child_commands (test_s5_runtime_runner.RuntimeReportPathTests.test_suite_resolves_report_before_constructing_child_commands) ... ok
+test_timeout_keeps_log_and_waits (test_s5_runtime_runner.RuntimeReportPathTests.test_timeout_keeps_log_and_waits) ... ok
+test_release_staging_preserves_notice_bytes (test_s5_sky_notices.RadishSkyNoticeTests.test_release_staging_preserves_notice_bytes) ... ok
+test_windows_export_manifest_includes_notice (test_s5_sky_notices.RadishSkyNoticeTests.test_windows_export_manifest_includes_notice) ... ok
+test_formal_numbering_save_history_and_unchanged_mechanics (test_s7_early_campaign_cadence.OpeningCadence.test_formal_numbering_save_history_and_unchanged_mechanics) ... 
+  test_formal_numbering_save_history_and_unchanged_mechanics (test_s7_early_campaign_cadence.OpeningCadence.test_formal_numbering_save_history_and_unchanged_mechanics) (level=14) ... FAIL
+test_peaks_shift_lanes_without_adding_enemies (test_s7_early_campaign_cadence.OpeningCadence.test_peaks_shift_lanes_without_adding_enemies) ... ok
+test_recovery_reduces_repetition_and_preserves_order_goal (test_s7_early_campaign_cadence.OpeningCadence.test_recovery_reduces_repetition_and_preserves_order_goal) ... ok
+test_capsules_against_dense_independent_sampling (test_s7_gate_coverage.GateGeometry.test_capsules_against_dense_independent_sampling) ... ok
+test_ignore_nonroad_free_disk_expansion (test_s7_gate_coverage.GateGeometry.test_ignore_nonroad_free_disk_expansion) ... ok
+test_inside_clipped_and_tangent (test_s7_gate_coverage.GateGeometry.test_inside_clipped_and_tangent) ... ok
+test_longest_run_across_turn_and_shared_gap (test_s7_gate_coverage.GateGeometry.test_longest_run_across_turn_and_shared_gap) ... ok
+test_matrix_for_oriented_shared_tail (test_s7_gate_coverage.GateGeometry.test_matrix_for_oriented_shared_tail) ... ok
+test_parallel_capsule_tangent_and_gap (test_s7_gate_coverage.GateGeometry.test_parallel_capsule_tangent_and_gap) ... ok
+test_perpendicular_capsule (test_s7_gate_coverage.GateGeometry.test_perpendicular_capsule) ... ok
+test_point_explosion (test_s7_gate_coverage.GateGeometry.test_point_explosion) ... ok
+test_reverse_edges_are_not_shared (test_s7_gate_coverage.GateGeometry.test_reverse_edges_are_not_shared) ... ok
+test_all_ten_original_bytes (test_sluice_preview_fixture.WaterPreviewFixtureTests.test_all_ten_original_bytes) ... ok
+test_manifest_cannot_add_path_or_duplicate_or_omit (test_sluice_preview_fixture.WaterPreviewFixtureTests.test_manifest_cannot_add_path_or_duplicate_or_omit) ... ok
+test_missing_image_does_not_create_partial_output (test_sluice_preview_fixture.WaterPreviewFixtureTests.test_missing_image_does_not_create_partial_output) ... ok
+test_tampering_does_not_create_partial_output (test_sluice_preview_fixture.WaterPreviewFixtureTests.test_tampering_does_not_create_partial_output) ... ok
+
+======================================================================
+ERROR: test_active_skill_fx_tampering (test_s5_assets.S5ProfileTests.test_active_skill_fx_tampering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 101, in test_active_skill_fx_tampering
+    c,_=self.checker();self.assertIn('active_skill_fx_atlas',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_battle_support_art_tampering (test_s5_assets.S5ProfileTests.test_battle_support_art_tampering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 154, in test_battle_support_art_tampering
+    c,_=self.checker();self.assertIn('battle_support_image_hash',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_complete_frozen_baseline_plus_independent_shop (test_s5_assets.S5ProfileTests.test_complete_frozen_baseline_plus_independent_shop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 86, in test_complete_frozen_baseline_plus_independent_shop
+    c,a=self.checker();self.assertFalse(c.errors,c.errors)
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_disconnected_runtime_route (test_s5_assets.S5ProfileTests.test_disconnected_runtime_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 224, in test_disconnected_runtime_route
+    c,a=self.checker();self.mutate('game/data/s5_rules.json',lambda d:d['routes'][0]['variants'][0]['paths'][0].__setitem__(1,[99,99]));c.check_new_game(a,True,None);self.assertIn('rule_drift',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_disguise_missing_skin_pose (test_s5_assets.S5ProfileTests.test_disguise_missing_skin_pose)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 183, in test_disguise_missing_skin_pose
+    c,_=self.checker();self.assertIn('disguise_poses',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_disguise_repeated_transition_pose (test_s5_assets.S5ProfileTests.test_disguise_repeated_transition_pose)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 190, in test_disguise_repeated_transition_pose
+    c,_=self.checker();self.assertIn('disguise_transition_coverage',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_final_png_tampering (test_s5_assets.S5ProfileTests.test_final_png_tampering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 228, in test_final_png_tampering
+    p=self.root/'game/assets/garden_guard_s5/life/claude/wake.png';p.write_bytes(p.read_bytes()+b'fault');c,a=self.checker();self.assertIn('generated_hash',{e['code'] for e in c.errors})
+                                                                                                              ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_frozen_s4_code_drift (test_s5_assets.S5ProfileTests.test_frozen_s4_code_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 226, in test_frozen_s4_code_drift
+    p=self.root/'game/scripts/garden_guard/s4_frozen/s4_model.gd';p.write_bytes(p.read_bytes()+b'\n');c,a=self.checker();self.assertIn('frozen_drift',{e['code'] for e in c.errors})
+                                                                                                          ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_garden_crop_tampering (test_s5_assets.S5ProfileTests.test_garden_crop_tampering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 166, in test_garden_crop_tampering
+    c,_=self.checker();self.assertIn('garden_crop_hash',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_hd_missing_clip (test_s5_assets.S5ProfileTests.test_hd_missing_clip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 208, in test_hd_missing_clip
+    self.mutate('tools/policy_garden_guard_s5_hd.json',lambda d:d['files'].pop());c,a=self.checker();self.assertIn('hd_mapping',{e['code'] for e in c.errors})
+                                                                                      ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_hd_png_tampering (test_s5_assets.S5ProfileTests.test_hd_png_tampering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 204, in test_hd_png_tampering
+    p=self.root/'game/assets/garden_guard_s5/life_hd/claude/wake.png';p.write_bytes(p.read_bytes()+b'fault');c,a=self.checker();self.assertIn('hd_hash',{e['code'] for e in c.errors})
+                                                                                                                 ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_hd_wrong_binding (test_s5_assets.S5ProfileTests.test_hd_wrong_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 206, in test_hd_wrong_binding
+    self.mutate('game/data/art_library.json',lambda d:d['life_hd']['claude'].update(wake=d['life_hd']['deepseek']['wake']));c,a=self.checker();self.assertIn('hd_binding',{e['code'] for e in c.errors})
+                                                                                                                                ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_hd_wrong_frame_order (test_s5_assets.S5ProfileTests.test_hd_wrong_frame_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 210, in test_hd_wrong_frame_order
+    self.mutate('tools/policy_garden_guard_s5_hd.json',lambda d:d['files'][0]['frame_order'].reverse());c,a=self.checker();self.assertIn('hd_provenance',{e['code'] for e in c.errors})
+                                                                                                            ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_radish_cat_idle_art_tampering (test_s5_assets.S5ProfileTests.test_radish_cat_idle_art_tampering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 158, in test_radish_cat_idle_art_tampering
+    c,_=self.checker();self.assertIn('radish_cat_idle_hash',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_retired_planter_binding_is_rejected (test_s5_assets.S5ProfileTests.test_retired_planter_binding_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 216, in test_retired_planter_binding_is_rejected
+    c,a=self.checker()
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_retired_root_bun_binding_is_rejected (test_s5_assets.S5ProfileTests.test_retired_root_bun_binding_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 168, in test_retired_root_bun_binding_is_rejected
+    c,a=self.checker()
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_second_collection_pose_is_bound_to_approval (test_s5_assets.S5ProfileTests.test_second_collection_pose_is_bound_to_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 202, in test_second_collection_pose_is_bound_to_approval
+    self.mutate('game/data/s5_shop_expansion.json',lambda d:d['poses']['roller/default/battle']['curl'].pop('0'));c,a=self.checker();self.assertIn('shop_expansion_hash',{e['code'] for e in c.errors});self.assertIn('shop_expansion_frames',{e['code'] for e in c.errors})
+                                                                                                                      ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_shell_thrower_art_tampering (test_s5_assets.S5ProfileTests.test_shell_thrower_art_tampering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 162, in test_shell_thrower_art_tampering
+    c,_=self.checker();self.assertIn('thrower_art_hash',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_shop_missing_head_pose (test_s5_assets.S5ProfileTests.test_shop_missing_head_pose)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 194, in test_shop_missing_head_pose
+    self.mutate('game/data/s5_cosmetic_art.json',lambda d:d['poses']['claude/claude_garden/life']['held'].pop('1'));c,a=self.checker();self.assertIn('shop_pose_frames',{e['code'] for e in c.errors})
+                                                                                                                        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_shop_png_tampering (test_s5_assets.S5ProfileTests.test_shop_png_tampering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 192, in test_shop_png_tampering
+    p=self.root/'game/assets/garden_guard_s5_shop/skins/claude/life/wake.png';p.write_bytes(p.read_bytes()+b'fault');c,a=self.checker();self.assertIn('shop_image_hash',{e['code'] for e in c.errors})
+                                                                                                                         ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_shop_price_drift (test_s5_assets.S5ProfileTests.test_shop_price_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 198, in test_shop_price_drift
+    self.mutate('game/data/s5_shop_catalog.json',lambda d:d['items'][0].update(price=0));c,a=self.checker();self.assertIn('shop_evidence',{e['code'] for e in c.errors})
+                                                                                             ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_shop_resource_drift (test_s5_assets.S5ProfileTests.test_shop_resource_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 200, in test_shop_resource_drift
+    p=self.root/'game/assets/animations/garden_guard/s5_shop/slime_battle.tres';p.write_text(p.read_text('utf8').replace('128, 128)','64, 128)',1),'utf8');c,a=self.checker();self.assertIn('shop_resource_hash',{e['code'] for e in c.errors})
+                                                                                                                                                               ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_shop_wrong_skin_binding (test_s5_assets.S5ProfileTests.test_shop_wrong_skin_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 196, in test_shop_wrong_skin_binding
+    self.mutate('game/data/s5_cosmetic_art.json',lambda d:d['frames'].update({'slime/slime_garden/battle':d['frames']['armadillo/armadillo_garden/battle']}));c,a=self.checker();self.assertIn('shop_pose_coverage',{e['code'] for e in c.errors})
+                                                                                                                                                                  ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_sky_sprite_tampering (test_s5_assets.S5ProfileTests.test_sky_sprite_tampering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 136, in test_sky_sprite_tampering
+    c,_=self.checker();self.assertIn('sky_image',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_slender_typing_pose_tampering (test_s5_assets.S5ProfileTests.test_slender_typing_pose_tampering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 180, in test_slender_typing_pose_tampering
+    c,_=self.checker();self.assertIn('typing_art_hash',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_typing_cat_layer_tampering (test_s5_assets.S5ProfileTests.test_typing_cat_layer_tampering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 176, in test_typing_cat_layer_tampering
+    c,_=self.checker();self.assertIn('typing_art_hash',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_wrong_card_rarity_binding (test_s5_assets.S5ProfileTests.test_wrong_card_rarity_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 214, in test_wrong_card_rarity_binding
+    c,a=self.checker();self.mutate('game/data/art_library.json',lambda d:d['textures'].update(s5_card_epic=d['textures']['s5_card_common']));c.check_new_game(a,True,None);self.assertIn('alias_mapping',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_wrong_life_actor_binding (test_s5_assets.S5ProfileTests.test_wrong_life_actor_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 212, in test_wrong_life_actor_binding
+    c,a=self.checker();self.mutate('game/data/art_library.json',lambda d:d['life'].update(claude=d['life']['deepseek']));c.check_new_game(a,True,None);self.assertIn('life_mapping',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+ERROR: test_wrong_objective (test_s5_assets.S5ProfileTests.test_wrong_objective)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 222, in test_wrong_objective
+    c,a=self.checker();self.mutate('game/data/content.json',lambda d:next(l for l in d['levels'] if l['id']=='L08').update(goal='survive'));c.check_new_game(a,True,None);self.assertIn('objective_mapping',{e['code'] for e in c.errors})
+        ^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s5_assets.py", line 82, in checker
+    checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_s5.py", line 46, in check_profile
+    revision=self.load('tools/policy_s7_frontline_scarecrow.json')['ui']
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 166, in load
+    return json.loads(exact_file(self.root, path).read_text(encoding="utf8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\check_assets.py", line 48, in exact_file
+    raise ValueError(f"Missing path or wrong case: {relative}")
+ValueError: Missing path or wrong case: tools/policy_s7_frontline_scarecrow.json
+
+======================================================================
+FAIL: test_formal_numbering_save_history_and_unchanged_mechanics (test_s7_early_campaign_cadence.OpeningCadence.test_formal_numbering_save_history_and_unchanged_mechanics) (level=14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_s7_early_campaign_cadence.py", line 51, in test_formal_numbering_save_history_and_unchanged_mechanics
+    self.assertFalse(old_shots - now_shots)
+AssertionError: Counter({'{"enemy": "shell_thrower", "lane": 1, "throw_damage": 8}': 1}) is not false
+
+----------------------------------------------------------------------
+Ran 270 tests in 1482.186s
+
+FAILED (failures=1, errors=29)

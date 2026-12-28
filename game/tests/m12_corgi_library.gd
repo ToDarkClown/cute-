@@ -1,5 +1,12 @@
 extends "res://scripts/garden_guard/art_library.gd"
 ## Isolated M12 library; no changes to wardrobe ownership, receipts, save keys or user profile.
+const Identity13 = preload("res://scripts/garden_guard/m13_identity.gd")
+# Display capability stays on this isolated art instance, never on shared save/config data.
+var _m13_arcade_names := Identity13.active() and "--m12-art-v1" not in OS.get_cmdline_user_args()
+
+func arcade_partner_name(actor_id: String, legacy_name: String) -> String:
+ return Identity13.name_for(actor_id, legacy_name, _m13_arcade_names)
+
 const BASE:="res://tests/m12_corgi/"
 const DISPLAY:="菜叶柯基"
 const SLOT_COVER := "s7_lobby_play_slots"

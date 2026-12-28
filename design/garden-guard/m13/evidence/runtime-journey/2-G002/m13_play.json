@@ -1,0 +1,226 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"actual_actors": {
+			"bell": {
+				"cost": 3,
+				"damage": 0,
+				"high_radius": 175,
+				"hp": 42,
+				"radius": 175,
+				"unlocked": false
+			},
+			"bigmouth": {
+				"cost": 2,
+				"damage": 8,
+				"high_radius": 86,
+				"hp": 78,
+				"radius": 86,
+				"unlocked": true
+			},
+			"claude": {
+				"cost": 5,
+				"damage": 6,
+				"high_radius": 108,
+				"hp": 46,
+				"radius": 108,
+				"unlocked": false
+			},
+			"deepseek": {
+				"cost": 4,
+				"damage": 7,
+				"high_radius": 112,
+				"hp": 46,
+				"radius": 112,
+				"unlocked": false
+			},
+			"fog": {
+				"cost": 3,
+				"damage": 2,
+				"high_radius": 93,
+				"hp": 40,
+				"radius": 93,
+				"unlocked": false
+			},
+			"healer": {
+				"cost": 2,
+				"damage": 0,
+				"high_radius": 176,
+				"hp": 44,
+				"radius": 176,
+				"unlocked": true
+			},
+			"longneck": {
+				"cost": 4,
+				"damage": 8,
+				"high_radius": 100,
+				"hp": 44,
+				"radius": 100,
+				"unlocked": false
+			},
+			"mushroom": {
+				"cost": 6,
+				"damage": 8,
+				"high_radius": 112,
+				"hp": 40,
+				"radius": 112,
+				"unlocked": false
+			}
+		},
+		"bgm": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3",
+		"candidate_id": "G002-3f273aa1de399a79f5",
+		"checks": [
+			{
+				"label": "real live M13, not a predecessor grant",
+				"ok": true
+			},
+			{
+				"label": "unskipped first play",
+				"ok": true
+			},
+			{
+				"label": "single button levels.entry",
+				"ok": true
+			},
+			{
+				"label": "readable prompt levels.entry",
+				"ok": true
+			},
+			{
+				"label": "截图 read-levels.entry",
+				"ok": true
+			},
+			{
+				"label": "dismiss levels.entry",
+				"ok": true
+			},
+			{
+				"label": "real prep 0",
+				"ok": true
+			},
+			{
+				"label": "single button lanes",
+				"ok": true
+			},
+			{
+				"label": "readable prompt lanes",
+				"ok": true
+			},
+			{
+				"label": "截图 read-lanes",
+				"ok": true
+			},
+			{
+				"label": "dismiss lanes",
+				"ok": true
+			},
+			{
+				"label": "截图 seed",
+				"ok": true
+			},
+			{
+				"label": "single button range.foot",
+				"ok": true
+			},
+			{
+				"label": "readable prompt range.foot",
+				"ok": true
+			},
+			{
+				"label": "截图 read-range.foot",
+				"ok": true
+			},
+			{
+				"label": "dismiss range.foot",
+				"ok": true
+			},
+			{
+				"label": "single button recall",
+				"ok": true
+			},
+			{
+				"label": "readable prompt recall",
+				"ok": true
+			},
+			{
+				"label": "截图 read-recall",
+				"ok": true
+			},
+			{
+				"label": "dismiss recall",
+				"ok": true
+			},
+			{
+				"label": "截图 recall",
+				"ok": true
+			},
+			{
+				"label": "deliberate confirmed M9 withdrawal",
+				"ok": true
+			},
+			{
+				"label": "截图 prep-0",
+				"ok": true
+			},
+			{
+				"label": "截图 after-0",
+				"ok": true
+			},
+			{
+				"label": "real prep 1",
+				"ok": true
+			},
+			{
+				"label": "截图 prep-1",
+				"ok": true
+			},
+			{
+				"label": "截图 after-1",
+				"ok": true
+			},
+			{
+				"label": "normal settlement",
+				"ok": true
+			},
+			{
+				"label": "next confirmation",
+				"ok": true
+			}
+		],
+		"cleared": [
+			"G001",
+			"L01"
+		],
+		"coins": 7600,
+		"effective_id": "2cbcc09efa49ed6faa9d0d78b38de280983e106c2a0a9c2092b74122b19801d8",
+		"flags": [
+			"guide1.new",
+			"guide1.skill.manual",
+			"guide1.harvest",
+			"guide1.plant",
+			"guide1.bigmouth",
+			"guide1.M04",
+			"guide1.recall",
+			"guide1.levels.entry",
+			"guide1.lanes"
+		],
+		"food": 6,
+		"id": "G002",
+		"mode": "m13-isolated",
+		"next_sample": "G003",
+		"profile": "live",
+		"read": [
+			"levels.entry",
+			"lanes",
+			"range.foot",
+			"recall"
+		],
+		"settled_coins": 9200,
+		"wallet": 7600,
+		"wave_counts": [
+			5,
+			7
+		]
+	}
+}

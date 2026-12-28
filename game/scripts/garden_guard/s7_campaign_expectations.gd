@@ -1,4 +1,5 @@
 extends RefCounted
+const M13Id = preload("res://scripts/garden_guard/m13_identity.gd")
 ## 仅在选关、结算或档案切换时查询。返回新建的展示对象，不持有档案、关卡或成长配置的引用。
 const Growth := preload("res://scripts/garden_guard/s7_growth.gd")
 const Economy := preload("res://scripts/garden_guard/economy/rules.gd")
@@ -82,7 +83,9 @@ static func _guard(model: Object, actor: String, battle: Dictionary) -> Dictiona
 	if spec.is_empty():
 		return {}
 	var entry: Dictionary = model.lookup(model.Balance.config().guardians, actor)
-	var row := _item("guard/" + actor, "guard", spec.name, entry.get("role", spec.get("role", "开放主线招募。")),
+	var role: String = entry.get("role", spec.get("role", "开放主线招募。"))
+	if actor == "claude" and M13Id.enabled_for(model): role = "抛出火萝卜，铺出燃烧的火路。"
+	var row := _item("guard/" + actor, "guard", M13Id.shown(model, actor, str(spec.name)), role,
 		"下次出征可招募", "partners", actor)
 	row.gate = gate
 	return row
@@ -112,7 +115,7 @@ static func next_guard(model: Object) -> Dictionary:
 	return best
 
 ## 按运行时合并后的实际等级汇总（包括旧树一级）。同一等级已经拥有时不再推荐。
-static func _tiers(profile: Dictionary, gate_filter: String, account: Dictionary) -> Dictionary:
+static func _tiers(profile: Dictionary, gate_filter: String, account: Dictionary, candidate := false) -> Dictionary:
 	var out := {}
 	var catalog := Growth.items()
 	var ids := catalog.keys()
@@ -126,8 +129,10 @@ static func _tiers(profile: Dictionary, gate_filter: String, account: Dictionary
 			if gate.is_empty() or (not gate_filter.is_empty() and gate != gate_filter) or Growth.carried(account, id, i + 1):
 				continue
 			var key: String = item.kind + "/" + gate
-			out.get_or_add(key, []).append({"id": id, "level": i + 1, "name": item.name,
-				"effect": level.get("text", ""), "actor": item.get("actor", "")})
+			var row := {"id": id, "level": i + 1, "name": item.name,
+				"effect": level.get("text", ""), "actor": item.get("actor", "")}
+			if candidate and M13Id.PERK_NAMES.has(id): row.merge(M13Id.tier_copy(id,i+1,item.name,row.effect,true),true)
+			out.get_or_add(key, []).append(row)
 	return out
 
 static func _growth_item(model: Object, milestone: Dictionary, tiers: Dictionary, battle: Dictionary) -> Dictionary:
@@ -193,7 +198,7 @@ static func _events(model: Object, battle: Dictionary = {}) -> Dictionary:
 	var only: String = battle.get("level", "")
 	var groups := {}
 	var advanced := {}
-	var tiers := _tiers(p if only.is_empty() else battle, only, p)
+	var tiers := _tiers(p if only.is_empty() else battle, only, p, M13Id.enabled_for(model))
 	for milestone in Growth.milestones(model as RefCounted):
 		var gate: String = milestone.get("gate", "")
 		if not _formal(c, gate) or milestone.get("planned", false) or milestone.id == "new_boss":

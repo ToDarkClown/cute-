@@ -25,11 +25,40 @@ func configure_rework(enabled:bool=true,ledger:Dictionary={},with_treasure:bool=
 		combat.spawn_observer=observer
 	return ok
 
+const M13Lane=preload("res://scripts/garden_guard/m13/exact_lane_index.gd")
+var m13_perf_on:bool=not ("--m13-no-perf" in OS.get_cmdline_user_args()) and OS.get_environment("M13_PERF")!="0" and (("--m13" in OS.get_cmdline_user_args()) or ("--m12" in OS.get_cmdline_user_args() and "--test-user" in OS.get_cmdline_user_args() and OS.get_environment("M13_PERF")=="1"))
+var _m13_lane:=M13Lane.new()
+var _m13_tick_on:=false
+var _m13_defs:Dictionary={}
+var _m13_stats:Dictionary={}
+var _m13_guard_values:Dictionary={}
+
+func tick()->void:
+	_m13_tick_on=m13_perf_on and state.battle.get("phase","")=="battle" and is_s5()
+	super.tick()
+	if _m13_tick_on:
+		_m13_tick_on=false;_m13_defs.clear();_m13_stats.clear();_m13_guard_values.clear()
+
+func guardian_stats(g:Dictionary)->Dictionary:
+	if not _m13_tick_on:return super.guardian_stats(g)
+	# During one synchronous tick the route, highground and paid stages cannot change.
+	# The only per-instance input to the approved stat formula is E stage and highground.
+	var actor:String=g.actor
+	var stage:int=int(trained.get(g.get("id",-1),{}).get("tier",1)) if trained.has(g.get("id",-1)) else 0
+	var key:int=stage*2+int(g.pad==state.battle.route.highground_pad)
+	var by_stage:Dictionary=_m13_guard_values.get_or_add(actor,{})
+	if not by_stage.has(key):by_stage[key]=super.guardian_stats(g)
+	return by_stage[key].duplicate()
+
 func centerline(e:Dictionary)->Vector2:
+	if m13_perf_on and is_s5() and state.battle.has("route"):
+		_m13_lane.bind(self)
+		var v:=_m13_lane.center(int(e.lane),float(e.distance))
+		if v!=Vector2.INF:return v
 	return super.enemy_position(e)
 
 func enemy_position(e:Dictionary)->Vector2:
-	return super.enemy_position(e)+e.get("m67_side",Vector2.ZERO)
+	return (centerline(e) if m13_perf_on else super.enemy_position(e))+e.get("m67_side",Vector2.ZERO)
 
 
 func m67_active()->bool:return "--m67" in OS.get_cmdline_user_args() and not m67_slot.is_empty()
@@ -190,6 +219,10 @@ func validate_trial_wave_seals(restored:Dictionary)->bool:
 # Only M9 quotes a different recruit; the native transaction charges the definition,
 # creates g.paid, and returns that stored payment less the original recall fee.
 func definition(actor:String,guardian:bool=true)->Dictionary:
+	if _m13_tick_on and not guardian:
+		# The previous resolver returns the same immutable enemy definition reference.
+		if not _m13_defs.has(actor):_m13_defs[actor]=super.definition(actor,false)
+		return _m13_defs[actor]
 	var entry:=super.definition(actor,guardian)
 	if m9_active() and guardian and actor=="claude" and not entry.is_empty():
 		entry=entry.duplicate()
@@ -202,10 +235,12 @@ func definition(actor:String,guardian:bool=true)->Dictionary:
 	return entry
 
 func stats(actor:String)->Dictionary:
+	if _m13_tick_on and _m13_stats.has(actor):return _m13_stats[actor].duplicate()
 	var d:=super.stats(actor)
 	if d.has("cost") and ((m9_active() and actor=="claude") or (m11_active() and actor=="longneck")):
 		d.cost=definition(actor).cost
 	if m12_active() and actor=="bigmouth" and d.has("name"):d.name="菜叶柯基"
+	if _m13_tick_on:_m13_stats[actor]=d.duplicate()
 	return d
 
 # Candidate admission must use the actual future purchase quote and cell

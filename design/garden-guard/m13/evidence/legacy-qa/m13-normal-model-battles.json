@@ -1,0 +1,1665 @@
+{
+ "schema": "m13.normal-evidence/1",
+ "scope": "new M13 normal-grain model; distinct from screenshots, pressure, original M12 evidence, independent QA and player play",
+ "source_sha": "06a45dab5334c485e39ede1117a86a05f935133c653c468589d0cd847336890d",
+ "source_indices": [
+  "tmp/checks/m67-qa/m13-legacy-20261228-114119-1798429279761462300/index.json",
+  "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/index.json"
+ ],
+ "unique_batches": {
+  "tmp/checks/m67-qa/m13-legacy-20261228-114119-1798429279761462300/batch-000/m13_candidate_qa_runner.json": "e7ca240af5e0d59047c7808465a496d11992909f0a4987dfc52efd5138ea56a7",
+  "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-000/m13_candidate_qa_runner.json": "5fa5dc9c87ff63c0b5a440be5850b54a8bfa0378e3ebf3e7133ed49135a55e0a",
+  "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-002/m13_candidate_qa_runner.json": "f7afe6f0828d2f450a3a1141dc0cf44b663ac0712250bd8cca9caa34319a0083",
+  "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-004/m13_candidate_qa_runner.json": "1b83016ea86fac7098f07c5dd2b575a2f82e52d2044578aa1b6da3d7967f18e8",
+  "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-006/m13_candidate_qa_runner.json": "9d6d283a4f40f36b4591cd987f273f293eddbdc1a831bae9e42e983eb4235a50",
+  "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-008/m13_candidate_qa_runner.json": "7cc63f46cef2f3dc512c7b38242d829032ff05038cd0db7d228a10dcded44dc6"
+ },
+ "model_battles": 11,
+ "outcomes": {
+  "defeat": 11
+ },
+ "records": [
+  {
+   "level": "G041",
+   "focus": "reference",
+   "goal": "outpost",
+   "actual_opening": 9,
+   "placements": [
+    [
+     1,
+     "mushroom",
+     98,
+     false,
+     6
+    ],
+    [
+     1,
+     "longneck",
+     96,
+     false,
+     4
+    ],
+    [
+     1,
+     "bigmouth",
+     20,
+     false,
+     2
+    ]
+   ],
+   "wave_spending": [
+    {
+     "wave": 1,
+     "warehouse": 0,
+     "phase": "defeat",
+     "kills": 7,
+     "leaks": 5,
+     "seconds_at_20hz": 51.4,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 0,
+      "deployed_cells": 1,
+      "harvest": 4,
+      "harvest_skipped": false,
+      "opening": 9,
+      "other_net": 0,
+      "recruit": 12,
+      "tools": 1,
+      "unseal": 0
+     }
+    }
+   ],
+   "opportunities_and_effects_not_summed_across_units": [],
+   "policy": "historical reference",
+   "warehouse": 0,
+   "outcome": "defeat",
+   "last_wave": 1,
+   "selected": false,
+   "purchases": [],
+   "status": "未自然选中",
+   "witnesses": [],
+   "wave_evidence": [],
+   "headless_only": true,
+   "receipt": "tmp/checks/m67-qa/m13-legacy-20261228-114119-1798429279761462300/batch-000/m13_candidate_qa_runner.json",
+   "elected_routes": {},
+   "first_affordable": -1,
+   "end_food": 0,
+   "actual_goal": {
+    "kind": "outpost",
+    "outpost": {
+     "alive": false,
+     "award_now": 0,
+     "claim_key": "frontline_scout_g041",
+     "claimed": false,
+     "has_outpost": true,
+     "hp": 0,
+     "isolated_preview": true,
+     "max_hp": 55,
+     "rest_hp": 9,
+     "reward": 1000,
+     "settled_award": 0
+    }
+   },
+   "eligible_clean_retry": true,
+   "eligible_or_missed_cards": [
+    []
+   ],
+   "test_class": "reference strategy"
+  },
+  {
+   "level": "G291",
+   "focus": "fog_corridor",
+   "goal": "warehouse",
+   "actual_opening": 19,
+   "placements": [
+    [
+     1,
+     "fog",
+     69,
+     true,
+     3
+    ],
+    [
+     1,
+     "bigmouth",
+     64,
+     false,
+     2
+    ],
+    [
+     1,
+     "longneck",
+     63,
+     false,
+     4
+    ],
+    [
+     2,
+     "healer",
+     66,
+     false,
+     2
+    ],
+    [
+     3,
+     "fog",
+     69,
+     true,
+     3
+    ],
+    [
+     3,
+     "bigmouth",
+     64,
+     false,
+     2
+    ],
+    [
+     3,
+     "bigmouth",
+     66,
+     false,
+     2
+    ]
+   ],
+   "wave_spending": [
+    {
+     "wave": 1,
+     "warehouse": 10,
+     "phase": "prep",
+     "kills": 30,
+     "leaks": 0,
+     "seconds_at_20hz": 64.0,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 0,
+      "deployed_cells": 3,
+      "harvest": 5,
+      "harvest_skipped": false,
+      "opening": 19,
+      "other_net": 0,
+      "recruit": 9,
+      "tools": 15,
+      "unseal": 0
+     }
+    },
+    {
+     "wave": 2,
+     "warehouse": 3,
+     "phase": "prep",
+     "kills": 14,
+     "leaks": 7,
+     "seconds_at_20hz": 115.0,
+     "ledger": {
+      "E1": 4,
+      "E2": 0,
+      "closing": 1,
+      "deployed_cells": 0,
+      "harvest": 7,
+      "harvest_skipped": false,
+      "opening": 0,
+      "other_net": 0,
+      "recruit": 2,
+      "tools": 0,
+      "unseal": 0
+     }
+    },
+    {
+     "wave": 3,
+     "warehouse": 0,
+     "phase": "defeat",
+     "kills": 5,
+     "leaks": 3,
+     "seconds_at_20hz": 68.5,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 0,
+      "deployed_cells": 0,
+      "harvest": 8,
+      "harvest_skipped": false,
+      "opening": 1,
+      "other_net": 0,
+      "recruit": 7,
+      "tools": 2,
+      "unseal": 0
+     }
+    }
+   ],
+   "opportunities_and_effects_not_summed_across_units": [
+    {
+     "metric": "fog_corridor/E0/rain_contact/marker_applied/R0",
+     "effect": "rain_contact",
+     "unit": "target_ticks",
+     "observed_tier": 0,
+     "required_tier": 0,
+     "proof": "marker_applied",
+     "events": 101,
+     "quantity": 101.0
+    },
+    {
+     "metric": "fog_corridor/E0/rain_lift/preparation/R0",
+     "effect": "rain_lift",
+     "unit": "casts",
+     "observed_tier": 0,
+     "required_tier": 0,
+     "proof": "preparation",
+     "events": 2,
+     "quantity": 2.0
+    },
+    {
+     "metric": "fog_corridor/E0/rain_net_step/realized/R0",
+     "effect": "rain_net_step",
+     "unit": "road_px",
+     "observed_tier": 0,
+     "required_tier": 0,
+     "proof": "realized",
+     "events": 14,
+     "quantity": 5.45999999999981
+    },
+    {
+     "metric": "fog_corridor/E0/rain_return/presentation/R0",
+     "effect": "rain_return",
+     "unit": "casts",
+     "observed_tier": 0,
+     "required_tier": 0,
+     "proof": "presentation",
+     "events": 2,
+     "quantity": 2.0
+    },
+    {
+     "metric": "fog_corridor/E0/rain_start/state_grant/R0",
+     "effect": "rain_start",
+     "unit": "ticks",
+     "observed_tier": 0,
+     "required_tier": 0,
+     "proof": "state_grant",
+     "events": 2,
+     "quantity": 80.0
+    },
+    {
+     "metric": "fog_corridor/E1/rain_contact/marker_applied/R0",
+     "effect": "rain_contact",
+     "unit": "target_ticks",
+     "observed_tier": 1,
+     "required_tier": 0,
+     "proof": "marker_applied",
+     "events": 137,
+     "quantity": 137.0
+    },
+    {
+     "metric": "fog_corridor/E1/rain_contact/marker_applied/R1",
+     "effect": "rain_contact",
+     "unit": "target_ticks",
+     "observed_tier": 1,
+     "required_tier": 1,
+     "proof": "marker_applied",
+     "events": 11,
+     "quantity": 11.0
+    },
+    {
+     "metric": "fog_corridor/E1/rain_lift/preparation/R0",
+     "effect": "rain_lift",
+     "unit": "casts",
+     "observed_tier": 1,
+     "required_tier": 0,
+     "proof": "preparation",
+     "events": 2,
+     "quantity": 2.0
+    },
+    {
+     "metric": "fog_corridor/E1/rain_net_step/realized/R0",
+     "effect": "rain_net_step",
+     "unit": "road_px",
+     "observed_tier": 1,
+     "required_tier": 0,
+     "proof": "realized",
+     "events": 3,
+     "quantity": 3.11999999999989
+    },
+    {
+     "metric": "fog_corridor/E1/rain_return/presentation/R0",
+     "effect": "rain_return",
+     "unit": "casts",
+     "observed_tier": 1,
+     "required_tier": 0,
+     "proof": "presentation",
+     "events": 2,
+     "quantity": 2.0
+    },
+    {
+     "metric": "fog_corridor/E1/rain_start/state_grant/R0",
+     "effect": "rain_start",
+     "unit": "ticks",
+     "observed_tier": 1,
+     "required_tier": 0,
+     "proof": "state_grant",
+     "events": 2,
+     "quantity": 80.0
+    }
+   ],
+   "policy": "normal grain; legal focus/decline",
+   "warehouse": 0,
+   "outcome": "defeat",
+   "last_wave": 3,
+   "selected": true,
+   "purchases": [
+    [
+     2,
+     "fog",
+     "fog_corridor",
+     1,
+     4,
+     3
+    ]
+   ],
+   "status": "有付费但未观察到指定实益",
+   "witnesses": [],
+   "wave_evidence": [],
+   "headless_only": true,
+   "receipt": "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-000/m13_candidate_qa_runner.json",
+   "elected_routes": {
+    "fog": "fog_corridor"
+   },
+   "first_affordable": 2,
+   "end_food": 0,
+   "actual_goal": {
+    "kind": "warehouse"
+   },
+   "eligible_clean_retry": true,
+   "eligible_or_missed_cards": [
+    [
+     [
+      "mission_13403_form",
+      "fog_corridor",
+      true
+     ]
+    ],
+    [
+     [
+      "mission_13403_rework_2",
+      "repair",
+      true
+     ]
+    ],
+    []
+   ],
+   "test_class": "legal targeted normal-grain play; not a win-rate sample"
+  },
+  {
+   "level": "G291",
+   "focus": "fog_runner",
+   "goal": "warehouse",
+   "actual_opening": 19,
+   "placements": [
+    [
+     1,
+     "fog",
+     69,
+     true,
+     3
+    ],
+    [
+     1,
+     "bigmouth",
+     64,
+     false,
+     2
+    ],
+    [
+     1,
+     "longneck",
+     63,
+     false,
+     4
+    ],
+    [
+     2,
+     "healer",
+     66,
+     false,
+     2
+    ],
+    [
+     2,
+     "fog",
+     39,
+     false,
+     3
+    ],
+    [
+     3,
+     "fog",
+     69,
+     true,
+     3
+    ],
+    [
+     3,
+     "bigmouth",
+     64,
+     false,
+     2
+    ]
+   ],
+   "wave_spending": [
+    {
+     "wave": 1,
+     "warehouse": 10,
+     "phase": "prep",
+     "kills": 30,
+     "leaks": 0,
+     "seconds_at_20hz": 64.0,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 0,
+      "deployed_cells": 3,
+      "harvest": 5,
+      "harvest_skipped": false,
+      "opening": 19,
+      "other_net": 0,
+      "recruit": 9,
+      "tools": 15,
+      "unseal": 0
+     }
+    },
+    {
+     "wave": 2,
+     "warehouse": 4,
+     "phase": "prep",
+     "kills": 15,
+     "leaks": 6,
+     "seconds_at_20hz": 115.6,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 0,
+      "deployed_cells": 0,
+      "harvest": 7,
+      "harvest_skipped": false,
+      "opening": 0,
+      "other_net": 0,
+      "recruit": 5,
+      "tools": 2,
+      "unseal": 0
+     }
+    },
+    {
+     "wave": 3,
+     "warehouse": 0,
+     "phase": "defeat",
+     "kills": 0,
+     "leaks": 4,
+     "seconds_at_20hz": 67.55,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 1,
+      "deployed_cells": 0,
+      "harvest": 8,
+      "harvest_skipped": false,
+      "opening": 0,
+      "other_net": 0,
+      "recruit": 5,
+      "tools": 2,
+      "unseal": 0
+     }
+    }
+   ],
+   "opportunities_and_effects_not_summed_across_units": [],
+   "policy": "normal grain; legal focus/decline",
+   "warehouse": 0,
+   "outcome": "defeat",
+   "last_wave": 3,
+   "selected": false,
+   "purchases": [],
+   "status": "未自然选中",
+   "witnesses": [],
+   "wave_evidence": [],
+   "headless_only": true,
+   "receipt": "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-000/m13_candidate_qa_runner.json",
+   "elected_routes": {},
+   "first_affordable": -1,
+   "end_food": 1,
+   "actual_goal": {
+    "kind": "warehouse"
+   },
+   "eligible_clean_retry": true,
+   "eligible_or_missed_cards": [
+    [
+     [
+      "mission_13403_form",
+      "PASS_FOCUS",
+      true
+     ]
+    ],
+    [
+     [
+      "mission_13403_rework_2",
+      "repair",
+      true
+     ]
+    ],
+    []
+   ],
+   "test_class": "legal targeted normal-grain play; not a win-rate sample"
+  },
+  {
+   "level": "G291",
+   "focus": "bell_duet",
+   "goal": "warehouse",
+   "actual_opening": 19,
+   "placements": [
+    [
+     1,
+     "longneck",
+     69,
+     true,
+     4
+    ],
+    [
+     1,
+     "bell",
+     68,
+     false,
+     3
+    ],
+    [
+     1,
+     "deepseek",
+     63,
+     false,
+     4
+    ],
+    [
+     2,
+     "bigmouth",
+     64,
+     false,
+     2
+    ],
+    [
+     2,
+     "longneck",
+     37,
+     false,
+     4
+    ]
+   ],
+   "wave_spending": [
+    {
+     "wave": 1,
+     "warehouse": 9,
+     "phase": "prep",
+     "kills": 29,
+     "leaks": 1,
+     "seconds_at_20hz": 87.35,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 0,
+      "deployed_cells": 3,
+      "harvest": 5,
+      "harvest_skipped": false,
+      "opening": 19,
+      "other_net": 0,
+      "recruit": 11,
+      "tools": 13,
+      "unseal": 0
+     }
+    },
+    {
+     "wave": 2,
+     "warehouse": 0,
+     "phase": "defeat",
+     "kills": 16,
+     "leaks": 5,
+     "seconds_at_20hz": 116.65,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 1,
+      "deployed_cells": 0,
+      "harvest": 7,
+      "harvest_skipped": false,
+      "opening": 0,
+      "other_net": 0,
+      "recruit": 6,
+      "tools": 0,
+      "unseal": 0
+     }
+    }
+   ],
+   "opportunities_and_effects_not_summed_across_units": [],
+   "policy": "normal grain; legal focus/decline",
+   "warehouse": 0,
+   "outcome": "defeat",
+   "last_wave": 2,
+   "selected": false,
+   "purchases": [],
+   "status": "未自然选中",
+   "witnesses": [],
+   "wave_evidence": [],
+   "headless_only": true,
+   "receipt": "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-002/m13_candidate_qa_runner.json",
+   "elected_routes": {},
+   "first_affordable": -1,
+   "end_food": 1,
+   "actual_goal": {
+    "kind": "warehouse"
+   },
+   "eligible_clean_retry": true,
+   "eligible_or_missed_cards": [
+    [
+     [
+      "mission_13403_form",
+      "PASS_FOCUS",
+      true
+     ]
+    ],
+    []
+   ],
+   "test_class": "legal targeted normal-grain play; not a win-rate sample"
+  },
+  {
+   "level": "G291",
+   "focus": "deepseek_pool",
+   "goal": "warehouse",
+   "actual_opening": 19,
+   "placements": [
+    [
+     1,
+     "deepseek",
+     69,
+     true,
+     4
+    ],
+    [
+     1,
+     "bigmouth",
+     64,
+     false,
+     2
+    ],
+    [
+     1,
+     "healer",
+     66,
+     false,
+     2
+    ],
+    [
+     2,
+     "fog",
+     63,
+     false,
+     3
+    ],
+    [
+     3,
+     "deepseek",
+     69,
+     true,
+     4
+    ],
+    [
+     3,
+     "bigmouth",
+     64,
+     false,
+     2
+    ]
+   ],
+   "wave_spending": [
+    {
+     "wave": 1,
+     "warehouse": 10,
+     "phase": "prep",
+     "kills": 30,
+     "leaks": 0,
+     "seconds_at_20hz": 67.85,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 1,
+      "deployed_cells": 3,
+      "harvest": 5,
+      "harvest_skipped": false,
+      "opening": 19,
+      "other_net": 0,
+      "recruit": 8,
+      "tools": 15,
+      "unseal": 0
+     }
+    },
+    {
+     "wave": 2,
+     "warehouse": 3,
+     "phase": "prep",
+     "kills": 15,
+     "leaks": 6,
+     "seconds_at_20hz": 119.9,
+     "ledger": {
+      "E1": 4,
+      "E2": 0,
+      "closing": 1,
+      "deployed_cells": 0,
+      "harvest": 7,
+      "harvest_skipped": false,
+      "opening": 1,
+      "other_net": 0,
+      "recruit": 3,
+      "tools": 0,
+      "unseal": 0
+     }
+    },
+    {
+     "wave": 3,
+     "warehouse": 0,
+     "phase": "defeat",
+     "kills": 3,
+     "leaks": 3,
+     "seconds_at_20hz": 69.45,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 1,
+      "deployed_cells": 0,
+      "harvest": 8,
+      "harvest_skipped": false,
+      "opening": 1,
+      "other_net": 0,
+      "recruit": 6,
+      "tools": 2,
+      "unseal": 0
+     }
+    }
+   ],
+   "opportunities_and_effects_not_summed_across_units": [
+    {
+     "metric": "deepseek_pool/E0/tidal_pool/state_grant/R0",
+     "effect": "tidal_pool",
+     "unit": "pixels",
+     "observed_tier": 0,
+     "required_tier": 0,
+     "proof": "state_grant",
+     "events": 3,
+     "quantity": 264.0
+    },
+    {
+     "metric": "deepseek_pool/E1/tidal_pool/state_grant/R0",
+     "effect": "tidal_pool",
+     "unit": "pixels",
+     "observed_tier": 1,
+     "required_tier": 0,
+     "proof": "state_grant",
+     "events": 5,
+     "quantity": 440.0
+    },
+    {
+     "metric": "deepseek_pool/E1/tidal_relocation/state_grant/R1",
+     "effect": "tidal_relocation",
+     "unit": "pixels",
+     "observed_tier": 1,
+     "required_tier": 1,
+     "proof": "state_grant",
+     "events": 1,
+     "quantity": 64.0
+    }
+   ],
+   "policy": "normal grain; legal focus/decline",
+   "warehouse": 0,
+   "outcome": "defeat",
+   "last_wave": 3,
+   "selected": true,
+   "purchases": [
+    [
+     2,
+     "deepseek",
+     "deepseek_pool",
+     1,
+     4,
+     4
+    ]
+   ],
+   "status": "有付费但未观察到指定实益",
+   "witnesses": [],
+   "wave_evidence": [],
+   "headless_only": true,
+   "receipt": "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-002/m13_candidate_qa_runner.json",
+   "elected_routes": {
+    "deepseek": "deepseek_pool"
+   },
+   "first_affordable": 2,
+   "end_food": 1,
+   "actual_goal": {
+    "kind": "warehouse"
+   },
+   "eligible_clean_retry": true,
+   "eligible_or_missed_cards": [
+    [
+     [
+      "mission_13403_form",
+      "deepseek_pool",
+      true
+     ]
+    ],
+    [
+     [
+      "mission_13403_rework_2",
+      "repair",
+      true
+     ]
+    ],
+    []
+   ],
+   "test_class": "legal targeted normal-grain play; not a win-rate sample"
+  },
+  {
+   "level": "G291",
+   "focus": "claude_trap",
+   "goal": "warehouse",
+   "actual_opening": 19,
+   "placements": [
+    [
+     1,
+     "claude",
+     69,
+     true,
+     5
+    ],
+    [
+     1,
+     "bigmouth",
+     64,
+     false,
+     2
+    ],
+    [
+     1,
+     "healer",
+     66,
+     false,
+     2
+    ],
+    [
+     2,
+     "fog",
+     63,
+     false,
+     3
+    ]
+   ],
+   "wave_spending": [
+    {
+     "wave": 1,
+     "warehouse": 9,
+     "phase": "prep",
+     "kills": 27,
+     "leaks": 1,
+     "seconds_at_20hz": 85.1,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 0,
+      "deployed_cells": 3,
+      "harvest": 5,
+      "harvest_skipped": false,
+      "opening": 19,
+      "other_net": 0,
+      "recruit": 9,
+      "tools": 15,
+      "unseal": 0
+     }
+    },
+    {
+     "wave": 2,
+     "warehouse": 0,
+     "phase": "defeat",
+     "kills": 15,
+     "leaks": 6,
+     "seconds_at_20hz": 120.7,
+     "ledger": {
+      "E1": 4,
+      "E2": 0,
+      "closing": 0,
+      "deployed_cells": 0,
+      "harvest": 7,
+      "harvest_skipped": false,
+      "opening": 0,
+      "other_net": 0,
+      "recruit": 3,
+      "tools": 0,
+      "unseal": 0
+     }
+    }
+   ],
+   "opportunities_and_effects_not_summed_across_units": [
+    {
+     "metric": "claude_trap/E1/fire_impact/realized/R0",
+     "effect": "fire_impact",
+     "unit": "enemy_hp",
+     "observed_tier": 1,
+     "required_tier": 0,
+     "proof": "realized",
+     "events": 19,
+     "quantity": 168.0
+    },
+    {
+     "metric": "claude_trap/E1/fire_throw/scheduled/R0",
+     "effect": "fire_throw",
+     "unit": "casts",
+     "observed_tier": 1,
+     "required_tier": 0,
+     "proof": "scheduled",
+     "events": 19,
+     "quantity": 19.0
+    },
+    {
+     "metric": "claude_trap/E1/fire_tick/realized/R0",
+     "effect": "fire_tick",
+     "unit": "enemy_hp",
+     "observed_tier": 1,
+     "required_tier": 0,
+     "proof": "realized",
+     "events": 60,
+     "quantity": 120.0
+    },
+    {
+     "metric": "claude_trap/E1/fire_tick/realized/R1",
+     "effect": "fire_tick",
+     "unit": "enemy_hp",
+     "observed_tier": 1,
+     "required_tier": 1,
+     "proof": "realized",
+     "events": 15,
+     "quantity": 28.0
+    }
+   ],
+   "policy": "normal grain; legal focus/decline",
+   "warehouse": 0,
+   "outcome": "defeat",
+   "last_wave": 2,
+   "selected": true,
+   "purchases": [
+    [
+     2,
+     "claude",
+     "claude_trap",
+     1,
+     4,
+     3
+    ]
+   ],
+   "status": "付费后有实际增量",
+   "witnesses": [
+    {
+     "wave": 2,
+     "tick": 198,
+     "unit_id": 1,
+     "target_id": 34,
+     "effect": "fire_tick",
+     "required_tier": 1,
+     "value": 2.0
+    },
+    {
+     "wave": 2,
+     "tick": 229,
+     "unit_id": 1,
+     "target_id": 34,
+     "effect": "fire_tick",
+     "required_tier": 1,
+     "value": 2.0
+    },
+    {
+     "wave": 2,
+     "tick": 260,
+     "unit_id": 1,
+     "target_id": 34,
+     "effect": "fire_tick",
+     "required_tier": 1,
+     "value": 1.0
+    }
+   ],
+   "wave_evidence": [
+    {
+     "wave": "2",
+     "metric": "claude_trap/E1/fire_tick/realized/R1",
+     "quantity": 28.0,
+     "tier": 1
+    }
+   ],
+   "headless_only": true,
+   "receipt": "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-004/m13_candidate_qa_runner.json",
+   "elected_routes": {
+    "claude": "claude_trap"
+   },
+   "first_affordable": 2,
+   "end_food": 0,
+   "actual_goal": {
+    "kind": "warehouse"
+   },
+   "eligible_clean_retry": true,
+   "eligible_or_missed_cards": [
+    [
+     [
+      "mission_13403_form",
+      "claude_trap",
+      true
+     ]
+    ],
+    []
+   ],
+   "test_class": "legal targeted normal-grain play; not a win-rate sample"
+  },
+  {
+   "level": "G227",
+   "focus": "fog_corridor",
+   "goal": "warehouse",
+   "actual_opening": 19,
+   "placements": [
+    [
+     1,
+     "fog",
+     38,
+     true,
+     3
+    ],
+    [
+     1,
+     "bigmouth",
+     35,
+     false,
+     2
+    ],
+    [
+     1,
+     "longneck",
+     40,
+     false,
+     4
+    ],
+    [
+     2,
+     "fog",
+     38,
+     true,
+     3
+    ],
+    [
+     2,
+     "bigmouth",
+     35,
+     false,
+     2
+    ],
+    [
+     2,
+     "fog",
+     40,
+     false,
+     3
+    ]
+   ],
+   "wave_spending": [
+    {
+     "wave": 1,
+     "warehouse": 7,
+     "phase": "prep",
+     "kills": 17,
+     "leaks": 5,
+     "seconds_at_20hz": 98.95,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 1,
+      "deployed_cells": 0,
+      "harvest": 6,
+      "harvest_skipped": false,
+      "opening": 19,
+      "other_net": 0,
+      "recruit": 9,
+      "tools": 15,
+      "unseal": 0
+     }
+    },
+    {
+     "wave": 2,
+     "warehouse": 0,
+     "phase": "defeat",
+     "kills": 6,
+     "leaks": 7,
+     "seconds_at_20hz": 114.75,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 0,
+      "deployed_cells": 1,
+      "harvest": 7,
+      "harvest_skipped": false,
+      "opening": 1,
+      "other_net": 0,
+      "recruit": 8,
+      "tools": 0,
+      "unseal": 0
+     }
+    }
+   ],
+   "opportunities_and_effects_not_summed_across_units": [],
+   "policy": "normal grain; legal focus/decline",
+   "warehouse": 0,
+   "outcome": "defeat",
+   "last_wave": 2,
+   "selected": false,
+   "purchases": [],
+   "status": "未自然选中",
+   "witnesses": [],
+   "wave_evidence": [],
+   "headless_only": true,
+   "receipt": "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-004/m13_candidate_qa_runner.json",
+   "elected_routes": {},
+   "first_affordable": -1,
+   "end_food": 0,
+   "actual_goal": {
+    "kind": "warehouse"
+   },
+   "eligible_clean_retry": true,
+   "eligible_or_missed_cards": [
+    [
+     [
+      "mission_13403_form",
+      "repair",
+      true
+     ]
+    ],
+    []
+   ],
+   "test_class": "legal targeted normal-grain play; not a win-rate sample"
+  },
+  {
+   "level": "G227",
+   "focus": "fog_runner",
+   "goal": "warehouse",
+   "actual_opening": 19,
+   "placements": [
+    [
+     1,
+     "fog",
+     38,
+     true,
+     3
+    ],
+    [
+     1,
+     "bigmouth",
+     35,
+     false,
+     2
+    ],
+    [
+     1,
+     "longneck",
+     40,
+     false,
+     4
+    ],
+    [
+     2,
+     "fog",
+     38,
+     true,
+     3
+    ],
+    [
+     2,
+     "bigmouth",
+     35,
+     false,
+     2
+    ],
+    [
+     2,
+     "fog",
+     40,
+     false,
+     3
+    ]
+   ],
+   "wave_spending": [
+    {
+     "wave": 1,
+     "warehouse": 7,
+     "phase": "prep",
+     "kills": 17,
+     "leaks": 5,
+     "seconds_at_20hz": 98.95,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 1,
+      "deployed_cells": 0,
+      "harvest": 6,
+      "harvest_skipped": false,
+      "opening": 19,
+      "other_net": 0,
+      "recruit": 9,
+      "tools": 15,
+      "unseal": 0
+     }
+    },
+    {
+     "wave": 2,
+     "warehouse": 0,
+     "phase": "defeat",
+     "kills": 6,
+     "leaks": 7,
+     "seconds_at_20hz": 114.75,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 0,
+      "deployed_cells": 1,
+      "harvest": 7,
+      "harvest_skipped": false,
+      "opening": 1,
+      "other_net": 0,
+      "recruit": 8,
+      "tools": 0,
+      "unseal": 0
+     }
+    }
+   ],
+   "opportunities_and_effects_not_summed_across_units": [],
+   "policy": "normal grain; legal focus/decline",
+   "warehouse": 0,
+   "outcome": "defeat",
+   "last_wave": 2,
+   "selected": false,
+   "purchases": [],
+   "status": "未自然选中",
+   "witnesses": [],
+   "wave_evidence": [],
+   "headless_only": true,
+   "receipt": "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-006/m13_candidate_qa_runner.json",
+   "elected_routes": {},
+   "first_affordable": -1,
+   "end_food": 0,
+   "actual_goal": {
+    "kind": "warehouse"
+   },
+   "eligible_clean_retry": true,
+   "eligible_or_missed_cards": [
+    [
+     [
+      "mission_13403_form",
+      "repair",
+      true
+     ]
+    ],
+    []
+   ],
+   "test_class": "legal targeted normal-grain play; not a win-rate sample"
+  },
+  {
+   "level": "G227",
+   "focus": "bell_duet",
+   "goal": "warehouse",
+   "actual_opening": 19,
+   "placements": [
+    [
+     1,
+     "longneck",
+     38,
+     true,
+     4
+    ],
+    [
+     1,
+     "bell",
+     37,
+     false,
+     3
+    ],
+    [
+     1,
+     "deepseek",
+     86,
+     false,
+     4
+    ]
+   ],
+   "wave_spending": [
+    {
+     "wave": 1,
+     "warehouse": 0,
+     "phase": "defeat",
+     "kills": 7,
+     "leaks": 10,
+     "seconds_at_20hz": 94.2,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 1,
+      "deployed_cells": 0,
+      "harvest": 6,
+      "harvest_skipped": false,
+      "opening": 19,
+      "other_net": 0,
+      "recruit": 11,
+      "tools": 13,
+      "unseal": 0
+     }
+    }
+   ],
+   "opportunities_and_effects_not_summed_across_units": [],
+   "policy": "normal grain; legal focus/decline",
+   "warehouse": 0,
+   "outcome": "defeat",
+   "last_wave": 1,
+   "selected": false,
+   "purchases": [],
+   "status": "未自然选中",
+   "witnesses": [],
+   "wave_evidence": [],
+   "headless_only": true,
+   "receipt": "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-006/m13_candidate_qa_runner.json",
+   "elected_routes": {},
+   "first_affordable": -1,
+   "end_food": 1,
+   "actual_goal": {
+    "kind": "warehouse"
+   },
+   "eligible_clean_retry": true,
+   "eligible_or_missed_cards": [
+    []
+   ],
+   "test_class": "legal targeted normal-grain play; not a win-rate sample"
+  },
+  {
+   "level": "G227",
+   "focus": "deepseek_pool",
+   "goal": "warehouse",
+   "actual_opening": 19,
+   "placements": [
+    [
+     1,
+     "deepseek",
+     38,
+     true,
+     4
+    ],
+    [
+     1,
+     "bigmouth",
+     35,
+     false,
+     2
+    ],
+    [
+     1,
+     "healer",
+     37,
+     false,
+     2
+    ],
+    [
+     2,
+     "bigmouth",
+     37,
+     false,
+     2
+    ],
+    [
+     2,
+     "healer",
+     38,
+     true,
+     2
+    ],
+    [
+     2,
+     "fog",
+     40,
+     false,
+     3
+    ],
+    [
+     3,
+     "deepseek",
+     86,
+     false,
+     4
+    ],
+    [
+     3,
+     "bigmouth",
+     105,
+     false,
+     2
+    ]
+   ],
+   "wave_spending": [
+    {
+     "wave": 1,
+     "warehouse": 8,
+     "phase": "prep",
+     "kills": 20,
+     "leaks": 2,
+     "seconds_at_20hz": 100.9,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 0,
+      "deployed_cells": 1,
+      "harvest": 6,
+      "harvest_skipped": false,
+      "opening": 19,
+      "other_net": 0,
+      "recruit": 8,
+      "tools": 17,
+      "unseal": 0
+     }
+    },
+    {
+     "wave": 2,
+     "warehouse": 8,
+     "phase": "prep",
+     "kills": 18,
+     "leaks": 0,
+     "seconds_at_20hz": 109.95,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 0,
+      "deployed_cells": 4,
+      "harvest": 7,
+      "harvest_skipped": false,
+      "opening": 0,
+      "other_net": 0,
+      "recruit": 7,
+      "tools": 0,
+      "unseal": 0
+     }
+    },
+    {
+     "wave": 3,
+     "warehouse": 0,
+     "phase": "defeat",
+     "kills": 24,
+     "leaks": 5,
+     "seconds_at_20hz": 116.4,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 0,
+      "deployed_cells": 0,
+      "harvest": 8,
+      "harvest_skipped": false,
+      "opening": 0,
+      "other_net": 0,
+      "recruit": 6,
+      "tools": 2,
+      "unseal": 0
+     }
+    }
+   ],
+   "opportunities_and_effects_not_summed_across_units": [],
+   "policy": "normal grain; legal focus/decline",
+   "warehouse": 0,
+   "outcome": "defeat",
+   "last_wave": 3,
+   "selected": false,
+   "purchases": [],
+   "status": "未自然选中",
+   "witnesses": [],
+   "wave_evidence": [],
+   "headless_only": true,
+   "receipt": "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-008/m13_candidate_qa_runner.json",
+   "elected_routes": {},
+   "first_affordable": -1,
+   "end_food": 0,
+   "actual_goal": {
+    "kind": "warehouse"
+   },
+   "eligible_clean_retry": true,
+   "eligible_or_missed_cards": [
+    [
+     [
+      "mission_13403_form",
+      "PASS_FOCUS",
+      true
+     ]
+    ],
+    [
+     [
+      "mission_13403_rework_2",
+      "herbs",
+      true
+     ]
+    ],
+    []
+   ],
+   "test_class": "legal targeted normal-grain play; not a win-rate sample"
+  },
+  {
+   "level": "G227",
+   "focus": "claude_trap",
+   "goal": "warehouse",
+   "actual_opening": 19,
+   "placements": [
+    [
+     1,
+     "claude",
+     38,
+     true,
+     5
+    ],
+    [
+     1,
+     "bigmouth",
+     35,
+     false,
+     2
+    ],
+    [
+     1,
+     "healer",
+     37,
+     false,
+     2
+    ],
+    [
+     2,
+     "claude",
+     38,
+     true,
+     5
+    ],
+    [
+     2,
+     "bigmouth",
+     35,
+     false,
+     2
+    ]
+   ],
+   "wave_spending": [
+    {
+     "wave": 1,
+     "warehouse": 8,
+     "phase": "prep",
+     "kills": 20,
+     "leaks": 4,
+     "seconds_at_20hz": 101.6,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 1,
+      "deployed_cells": 0,
+      "harvest": 6,
+      "harvest_skipped": false,
+      "opening": 19,
+      "other_net": 0,
+      "recruit": 9,
+      "tools": 15,
+      "unseal": 0
+     }
+    },
+    {
+     "wave": 2,
+     "warehouse": 0,
+     "phase": "defeat",
+     "kills": 7,
+     "leaks": 8,
+     "seconds_at_20hz": 108.5,
+     "ledger": {
+      "E1": 0,
+      "E2": 0,
+      "closing": 1,
+      "deployed_cells": 0,
+      "harvest": 7,
+      "harvest_skipped": false,
+      "opening": 1,
+      "other_net": 0,
+      "recruit": 7,
+      "tools": 0,
+      "unseal": 0
+     }
+    }
+   ],
+   "opportunities_and_effects_not_summed_across_units": [],
+   "policy": "normal grain; legal focus/decline",
+   "warehouse": 0,
+   "outcome": "defeat",
+   "last_wave": 2,
+   "selected": false,
+   "purchases": [],
+   "status": "未自然选中",
+   "witnesses": [],
+   "wave_evidence": [],
+   "headless_only": true,
+   "receipt": "tmp/checks/m67-qa/m13-legacy-20261228-114708-1798429628870569200/batch-008/m13_candidate_qa_runner.json",
+   "elected_routes": {},
+   "first_affordable": -1,
+   "end_food": 1,
+   "actual_goal": {
+    "kind": "warehouse"
+   },
+   "eligible_clean_retry": true,
+   "eligible_or_missed_cards": [
+    [
+     [
+      "mission_13403_form",
+      "repair",
+      true
+     ]
+    ],
+    []
+   ],
+   "test_class": "legal targeted normal-grain play; not a win-rate sample"
+  }
+ ]
+}

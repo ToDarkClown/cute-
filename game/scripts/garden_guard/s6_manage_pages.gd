@@ -1,4 +1,5 @@
 extends RefCounted
+const M13Id = preload("res://scripts/garden_guard/m13_identity.gd")
 ## Page bodies for the garden management centre. Everything is bound to the
 ## existing model: no page keeps its own copy of coins, stock or progress.
 
@@ -207,7 +208,7 @@ func companion_card(parent: Container, actor: String, current: bool) -> VBoxCont
 	column.add_theme_constant_override("separation", 3)
 	row.add_child(column)
 	var title := Label.new()
-	title.text = String(spec.get("name", actor)) + (" · 当前伙伴" if current else "")
+	title.text = M13Id.shown(m, actor, String(spec.get("name", actor))) + (" · 当前伙伴" if current else "")
 	title.theme_type_variation = "CardTitle"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -918,7 +919,7 @@ func taste_page(host: Container) -> void:
 		var detail := "、".join(tastes) if not tastes.is_empty() else "还没尝过料理"
 		if m.camp_goals.knows_favorite(actor):
 			detail += " · 最喜欢 " + String(m.lookup(m.s5.recipes, m.s5.favorite_meals[actor]).name)
-		page_card(host, String(m.lookup(m.data.guardians, actor).name), detail, app.art.portrait(actor))
+		page_card(host, M13Id.shown(m, actor, String(m.lookup(m.data.guardians, actor).name)), detail, app.art.portrait(actor))
 	page_line(host, "喂过的料理会留下口味记录；知道最喜欢的菜后，喂它会有额外回应。", 12, Kit.INK_MUTED)
 
 func toy_page(host: Container) -> void:
@@ -1083,7 +1084,7 @@ func photo_collection(host: Container) -> void:
 			continue
 		any = true
 		var who := String(actor)
-		var card := page_card(grid, String(m.lookup(m.data.guardians, who).name) + "与团子兔", "伙伴合照", app.art.portrait(who))
+		var card := page_card(grid, M13Id.shown(m, who, String(m.lookup(m.data.guardians, who).name)) + "与团子兔", "伙伴合照", app.art.portrait(who))
 		page_small(card, "查看", func() -> void: app.s4_menu.companion_photo(who))
 	if not any:
 		page_line(host, "相册还是空的。完成有照片奖励的心愿，或和亲近的伙伴拍合照。", 13, Kit.INK_MUTED)

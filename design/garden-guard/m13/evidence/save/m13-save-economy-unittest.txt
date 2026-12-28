@@ -1,0 +1,26 @@
+test_256_history_eviction_does_not_reset_stable_claim (test_m13_migration.Economy.test_256_history_eviction_does_not_reset_stable_claim) ... ok
+test_atomic_before_after_and_conflict (test_m13_migration.Economy.test_atomic_before_after_and_conflict) ... ok
+test_award_outpost_only_on_survival_once (test_m13_migration.Economy.test_award_outpost_only_on_survival_once) ... ok
+test_first_replay_unrecovered_and_quad (test_m13_migration.Economy.test_first_replay_unrecovered_and_quad) ... ok
+test_isolated_wallet_not_exported (test_m13_migration.Economy.test_isolated_wallet_not_exported) ... ok
+test_legacy_marks_block_old_first_and_outpost (test_m13_migration.Economy.test_legacy_marks_block_old_first_and_outpost) ... ok
+test_non_victory_has_no_reward_or_mark (test_m13_migration.Economy.test_non_victory_has_no_reward_or_mark) ... ok
+test_old_settlement_and_old_purchase_cannot_be_booked_again (test_m13_migration.Economy.test_old_settlement_and_old_purchase_cannot_be_booked_again) ... ok
+test_shared_modes_transactions_are_idempotent (test_m13_migration.Economy.test_shared_modes_transactions_are_idempotent) ... ok
+test_active_minigame_stays_recoverable_on_original (test_m13_migration.Migration.test_active_minigame_stays_recoverable_on_original) ... ok
+test_checkpoint_refuses_profile_confusion_or_stale_transaction_counter (test_m13_migration.Migration.test_checkpoint_refuses_profile_confusion_or_stale_transaction_counter) ... ok
+test_committed_gameplay_not_overwritten_by_migration (test_m13_migration.Migration.test_committed_gameplay_not_overwritten_by_migration) ... ok
+test_contradictory_or_unknown_old_progress (test_m13_migration.Migration.test_contradictory_or_unknown_old_progress) ... ok
+test_exact_rollback_not_reserialized (test_m13_migration.Migration.test_exact_rollback_not_reserialized) ... ok
+test_interrupted_source_and_gameplay_checkpoints (test_m13_migration.Migration.test_interrupted_source_and_gameplay_checkpoints) ... ok
+test_latest_committed_backup_and_quarantine (test_m13_migration.Migration.test_latest_committed_backup_and_quarantine) ... ok
+test_legacy_fields_preserve_unknown (test_m13_migration.Migration.test_legacy_fields_preserve_unknown) ... ok
+test_other_modes_and_currencies (test_m13_migration.Migration.test_other_modes_and_currencies) ... ok
+test_scope_future_pending (test_m13_migration.Migration.test_scope_future_pending) ... ok
+test_seven_cases_and_retention (test_m13_migration.Migration.test_seven_cases_and_retention) ... ok
+test_tutorial_exact_live_receipt (test_m13_migration.Migration.test_tutorial_exact_live_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.096s
+
+OK

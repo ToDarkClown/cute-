@@ -27,6 +27,11 @@ static var LINES: Array = schedule.reels.lines.map(func(line): return line.map(f
 static var SPECIAL_LAMPS: Dictionary = schedule.fruit.special_lamps
 static var stop_weight: int = Fruit.stop_weight
 
+## Presentation only. Economy, symbol identity, closed jackpot schedules, voice and saved rounds never use this mapping.
+static func fruit_label(index: int, art: Object) -> String:
+	var legacy: String = FRUIT_LABELS[index]
+	return art.arcade_partner_name(str(FRUIT_ACTORS[index]), legacy) if art != null and art.has_method("arcade_partner_name") else legacy
+
 static func fruit_names() -> Dictionary:
 	var result := {}
 	for id in Fruit.config.awards:

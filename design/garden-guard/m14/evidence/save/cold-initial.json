@@ -1,0 +1,109 @@
+{
+  "cases": [
+    {
+      "phase": "seed",
+      "killed": true,
+      "code": 1,
+      "receipt": {
+        "cases": [
+          {
+            "case": "exclusive candidate slot",
+            "detail": "",
+            "ok": true
+          },
+          {
+            "case": "cold new",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "published before abrupt kill",
+            "detail": null,
+            "ok": true
+          }
+        ],
+        "done": false,
+        "failures": [],
+        "native_pid": 4920,
+        "revision": 2,
+        "root": "D:/code/rabbit new art/cute-/tmp/m14-profiles/profile-e1b0c90f0df848c88aece850de2bdf16/players/slot-main",
+        "schema": "m14.save.probe/1"
+      },
+      "isolated": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-85123b8d642d4912b86c2650cf4f8559\\seed\\appdata",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-85123b8d642d4912b86c2650cf4f8559\\seed\\localappdata",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-85123b8d642d4912b86c2650cf4f8559\\seed\\temp",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-85123b8d642d4912b86c2650cf4f8559\\seed\\tmp"
+      }
+    },
+    {
+      "phase": "interrupted",
+      "killed": true,
+      "code": 1,
+      "receipt": {
+        "cases": [
+          {
+            "case": "exclusive candidate slot",
+            "detail": "",
+            "ok": true
+          },
+          {
+            "case": "reopen successful transaction",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "unpublished valid staged bytes",
+            "detail": null,
+            "ok": true
+          }
+        ],
+        "done": false,
+        "failures": [],
+        "native_pid": 26448,
+        "revision": 2,
+        "root": "D:/code/rabbit new art/cute-/tmp/m14-profiles/profile-e1b0c90f0df848c88aece850de2bdf16/players/slot-main",
+        "schema": "m14.save.probe/1"
+      },
+      "isolated": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-85123b8d642d4912b86c2650cf4f8559\\interrupted\\appdata",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-85123b8d642d4912b86c2650cf4f8559\\interrupted\\localappdata",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-85123b8d642d4912b86c2650cf4f8559\\interrupted\\temp",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-85123b8d642d4912b86c2650cf4f8559\\interrupted\\tmp"
+      }
+    },
+    {
+      "phase": "verify",
+      "killed": false,
+      "code": 0,
+      "receipt": {
+        "cases": [
+          {
+            "case": "exclusive candidate slot",
+            "detail": "",
+            "ok": true
+          },
+          {
+            "case": "OS kill after staged transaction recovered previous full generation",
+            "detail": null,
+            "ok": true
+          }
+        ],
+        "done": true,
+        "failures": [],
+        "native_pid": 28316,
+        "revision": 2,
+        "root": "D:/code/rabbit new art/cute-/tmp/m14-profiles/profile-e1b0c90f0df848c88aece850de2bdf16/players/slot-main",
+        "schema": "m14.save.probe/1"
+      },
+      "isolated": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-85123b8d642d4912b86c2650cf4f8559\\verify\\appdata",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-85123b8d642d4912b86c2650cf4f8559\\verify\\localappdata",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-85123b8d642d4912b86c2650cf4f8559\\verify\\temp",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-85123b8d642d4912b86c2650cf4f8559\\verify\\tmp"
+      }
+    }
+  ],
+  "shared_root": "D:\\code\\rabbit new art\\cute-\\tmp\\m14-profiles\\profile-e1b0c90f0df848c88aece850de2bdf16",
+  "type": "native headless OS process death; no player QA"
+}

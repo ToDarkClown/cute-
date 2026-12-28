@@ -1,0 +1,284 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"actual_actors": {
+			"bell": {
+				"cost": 3,
+				"damage": 0,
+				"high_radius": 175,
+				"hp": 42,
+				"radius": 175,
+				"unlocked": false
+			},
+			"bigmouth": {
+				"cost": 2,
+				"damage": 8,
+				"high_radius": 86,
+				"hp": 78,
+				"radius": 86,
+				"unlocked": true
+			},
+			"claude": {
+				"cost": 5,
+				"damage": 6,
+				"high_radius": 108,
+				"hp": 46,
+				"radius": 108,
+				"unlocked": false
+			},
+			"deepseek": {
+				"cost": 4,
+				"damage": 7,
+				"high_radius": 112,
+				"hp": 46,
+				"radius": 112,
+				"unlocked": false
+			},
+			"fog": {
+				"cost": 3,
+				"damage": 2,
+				"high_radius": 93,
+				"hp": 40,
+				"radius": 93,
+				"unlocked": false
+			},
+			"healer": {
+				"cost": 2,
+				"damage": 0,
+				"high_radius": 176,
+				"hp": 44,
+				"radius": 176,
+				"unlocked": true
+			},
+			"longneck": {
+				"cost": 4,
+				"damage": 8,
+				"high_radius": 100,
+				"hp": 44,
+				"radius": 100,
+				"unlocked": false
+			},
+			"mushroom": {
+				"cost": 6,
+				"damage": 8,
+				"high_radius": 112,
+				"hp": 40,
+				"radius": 112,
+				"unlocked": false
+			}
+		},
+		"bgm": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3",
+		"candidate_id": "G001-6ffab6003361b40514",
+		"checks": [
+			{
+				"label": "real live M13, not a predecessor grant",
+				"ok": true
+			},
+			{
+				"label": "unskipped first play",
+				"ok": true
+			},
+			{
+				"label": "single button harvest",
+				"ok": true
+			},
+			{
+				"label": "readable prompt harvest",
+				"ok": true
+			},
+			{
+				"label": "截图 read-harvest",
+				"ok": true
+			},
+			{
+				"label": "dismiss harvest",
+				"ok": true
+			},
+			{
+				"label": "real prep 0",
+				"ok": true
+			},
+			{
+				"label": "single button plant",
+				"ok": true
+			},
+			{
+				"label": "readable prompt plant",
+				"ok": true
+			},
+			{
+				"label": "截图 read-plant",
+				"ok": true
+			},
+			{
+				"label": "dismiss plant",
+				"ok": true
+			},
+			{
+				"label": "截图 seed",
+				"ok": true
+			},
+			{
+				"label": "single button M02",
+				"ok": true
+			},
+			{
+				"label": "readable prompt M02",
+				"ok": true
+			},
+			{
+				"label": "截图 read-M02",
+				"ok": true
+			},
+			{
+				"label": "dismiss M02",
+				"ok": true
+			},
+			{
+				"label": "single button M03",
+				"ok": true
+			},
+			{
+				"label": "readable prompt M03",
+				"ok": true
+			},
+			{
+				"label": "截图 read-M03",
+				"ok": true
+			},
+			{
+				"label": "dismiss M03",
+				"ok": true
+			},
+			{
+				"label": "截图 prep-0",
+				"ok": true
+			},
+			{
+				"label": "截图 after-0",
+				"ok": true
+			},
+			{
+				"label": "real prep 1",
+				"ok": true
+			},
+			{
+				"label": "single button M05",
+				"ok": true
+			},
+			{
+				"label": "readable prompt M05",
+				"ok": true
+			},
+			{
+				"label": "截图 read-M05",
+				"ok": true
+			},
+			{
+				"label": "dismiss M05",
+				"ok": true
+			},
+			{
+				"label": "single button prep.start",
+				"ok": true
+			},
+			{
+				"label": "readable prompt prep.start",
+				"ok": true
+			},
+			{
+				"label": "截图 read-prep.start",
+				"ok": true
+			},
+			{
+				"label": "dismiss prep.start",
+				"ok": true
+			},
+			{
+				"label": "截图 prep-1",
+				"ok": true
+			},
+			{
+				"label": "single button warehouse",
+				"ok": true
+			},
+			{
+				"label": "readable prompt warehouse",
+				"ok": true
+			},
+			{
+				"label": "截图 read-warehouse",
+				"ok": true
+			},
+			{
+				"label": "dismiss warehouse",
+				"ok": true
+			},
+			{
+				"label": "no replay of warehouse hit",
+				"ok": true
+			},
+			{
+				"label": "截图 after-1",
+				"ok": true
+			},
+			{
+				"label": "normal settlement",
+				"ok": true
+			},
+			{
+				"label": "single button M06",
+				"ok": true
+			},
+			{
+				"label": "readable prompt M06",
+				"ok": true
+			},
+			{
+				"label": "截图 read-M06",
+				"ok": true
+			},
+			{
+				"label": "dismiss M06",
+				"ok": true
+			},
+			{
+				"label": "next confirmation",
+				"ok": true
+			}
+		],
+		"cleared": [],
+		"coins": 6000,
+		"effective_id": "bed138bc7514aeaa73e10018259d8de383564f7bcfebb33199c39358e51ea82e",
+		"flags": [
+			"guide1.new",
+			"guide1.skill.manual",
+			"guide1.harvest",
+			"guide1.plant",
+			"guide1.bigmouth",
+			"guide1.M04"
+		],
+		"food": 4,
+		"id": "G001",
+		"mode": "m13-isolated",
+		"next_sample": "G002",
+		"profile": "live",
+		"read": [
+			"harvest",
+			"plant",
+			"M02",
+			"M03",
+			"M05",
+			"prep.start",
+			"warehouse",
+			"M06"
+		],
+		"settled_coins": 7600,
+		"wallet": 6000,
+		"wave_counts": [
+			2,
+			4
+		]
+	}
+}

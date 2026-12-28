@@ -48,6 +48,20 @@ class OpeningCadence(unittest.TestCase):
                     now_shots = Counter(json.dumps(s,sort_keys=True) for s in ranged(b))
                     # A later ranged-balance layer may convert ordinary slimes into throwers,
                     # but never erase an existing encounter to hide a measured regression.
+                    # G014 W1 was strengthened in reviewed r5 (090615d3):
+                    # the encounter remains on lane 1; damage 8 -> 12, armor 6.
+                    # Verify this exact historical amendment, not a generic exception.
+                    if n == 14 and a["wave"] == 1:
+                        before = json.dumps({"enemy":"shell_thrower","lane":1,"throw_damage":8},sort_keys=True)
+                        after = json.dumps({"enemy":"shell_thrower","lane":1,"throw_damage":12,"throw_armor":6},sort_keys=True)
+                        archive = read_resource("res://data/campaign_s7/history/curve-20261220/g014-r4.json")
+                        self.assertEqual(archive["content_revision"],4)
+                        self.assertGreaterEqual(new["content_revision"],5)
+                        self.assertEqual(Counter(json.dumps(s,sort_keys=True) for s in ranged(archive["waves"][0])),Counter({before:1}))
+                        self.assertEqual(old_shots[before],1)
+                        self.assertEqual(now_shots[after],1)
+                        old_shots[before] -= 1
+                        old_shots[after] += 1
                     self.assertFalse(old_shots - now_shots)
                     times = [s["at_tick"] for s in b["spawns"]]
                     self.assertEqual(times, sorted(set(times)))

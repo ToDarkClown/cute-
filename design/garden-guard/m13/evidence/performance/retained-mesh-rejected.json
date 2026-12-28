@@ -1,0 +1,173 @@
+{
+  "arm": "retained",
+  "live_directory": "tmp/checks/m13-live-G143-1798428772144502900",
+  "failures": [
+    "real complete RGBA and retained meshes phase 0",
+    "real complete RGBA and retained meshes phase 1",
+    "real complete RGBA and retained meshes phase 2"
+  ],
+  "data": {
+    "live": {
+      "built": 11,
+      "cold": 11123,
+      "on": true,
+      "rotations": 0,
+      "used": 929
+    },
+    "native_size": "(1280, 720)",
+    "score_interval_has_readbacks": false,
+    "snapshots": [
+      {
+        "AA": true,
+        "AB": false,
+        "ABA": true,
+        "different_channels": 277,
+        "max_delta": 1,
+        "mesh_draws": 34,
+        "paused_only": {},
+        "phase": 0
+      },
+      {
+        "AA": true,
+        "AB": false,
+        "ABA": true,
+        "different_channels": 319,
+        "max_delta": 1,
+        "mesh_draws": 33,
+        "paused_only": {
+          "A": {
+            "draw_calls": {
+              "count": 16,
+              "max": 2100.0,
+              "mean": 2100.0,
+              "p50": 2100.0,
+              "p95": 2100.0
+            },
+            "objects": {
+              "count": 16,
+              "max": 4220.0,
+              "mean": 4220.0,
+              "p50": 4220.0,
+              "p95": 4220.0
+            },
+            "primitives": {
+              "count": 16,
+              "max": 138298.0,
+              "mean": 138298.0,
+              "p50": 138298.0,
+              "p95": 138298.0
+            },
+            "query_api_nonzero": true,
+            "render_cpu_ms": {
+              "count": 16,
+              "max": 6.02500009536743,
+              "mean": 5.66787502169609,
+              "p50": 5.67600011825562,
+              "p95": 6.02500009536743
+            },
+            "render_gpu_ms": {
+              "count": 16,
+              "max": 4.39300012588501,
+              "mean": 3.50056253373623,
+              "p50": 3.30699992179871,
+              "p95": 4.39300012588501
+            },
+            "wall_ms": {
+              "count": 16,
+              "max": 17.456,
+              "mean": 16.6436875,
+              "p50": 16.683,
+              "p95": 17.456
+            }
+          },
+          "B": {
+            "draw_calls": {
+              "count": 16,
+              "max": 2100.0,
+              "mean": 2100.0,
+              "p50": 2100.0,
+              "p95": 2100.0
+            },
+            "objects": {
+              "count": 16,
+              "max": 4220.0,
+              "mean": 4220.0,
+              "p50": 4220.0,
+              "p95": 4220.0
+            },
+            "primitives": {
+              "count": 16,
+              "max": 138298.0,
+              "mean": 138298.0,
+              "p50": 138298.0,
+              "p95": 138298.0
+            },
+            "query_api_nonzero": true,
+            "render_cpu_ms": {
+              "count": 16,
+              "max": 5.98299980163574,
+              "mean": 5.51350000500679,
+              "p50": 5.47700023651123,
+              "p95": 5.98299980163574
+            },
+            "render_gpu_ms": {
+              "count": 16,
+              "max": 4.27799987792969,
+              "mean": 2.05224998295307,
+              "p50": 1.76999998092651,
+              "p95": 4.27799987792969
+            },
+            "wall_ms": {
+              "count": 16,
+              "max": 17.436,
+              "mean": 16.6595,
+              "p50": 16.639,
+              "p95": 17.436
+            }
+          }
+        },
+        "phase": 1
+      },
+      {
+        "AA": true,
+        "AB": false,
+        "ABA": true,
+        "different_channels": 337,
+        "max_delta": 1,
+        "mesh_draws": 33,
+        "paused_only": {},
+        "phase": 2
+      }
+    ],
+    "state_signatures": {
+      "112": "491d6701b48d0ddc2c438d2b8b6453205659fce3037d7aeb32b9af37c918503f",
+      "128": "35baef409be5b696a69c743146bf639297303e7e010ce68d8a4aeeec6d787881",
+      "144": "b77800d3434110ed50dac28cb1136fe8bd3b0b8f34bde9da29dd9ecb0cbda353",
+      "16": "7cf36b80a809a5538020754896cc91dc2aac5f2d2caa4ea09e57b967c56117ce",
+      "160": "bd5ad5f30f5b84856ccaf6714d9a7874ba37efe3e969660279ac6f5ee7769731",
+      "176": "0f822f5ef4e01d8aa2e8b7de218d41285c36f88b27dc47b83c67a868ae7476c4",
+      "192": "9b8e502dc1b87452843b00ac828357c75763deac2ee311a7c2f33a933c073cce",
+      "208": "d2feaa4f4dae9508a7e8b6432ad1337cdfb3ab9095f001ac18b75c7116250add",
+      "224": "b9c9afab158f822e9cf3db8d90d9c50f56dce8e8f2bf10e33fbb6f5636bca482",
+      "240": "0f77b5f5cdbd19567c1737d9567681a050d68604f9c940831009357d04831265",
+      "256": "890bdb74c9b129153cc0ba92ea54145ecaba9a5ec636008513a5049978f69493",
+      "272": "b4841e38f5468bdcdf1b932c0e8ea96541791b2d117791fcecd0f7684441830c",
+      "288": "6b87e3e9db292c6dab38d27d40cf1b7d813e047419490324de0c5562c15cec13",
+      "304": "763a754b110332a7b4856e943d8dda3904507891d1c8f97aad53e813d577c922",
+      "32": "ebc815efe14edd78a74f7e6e5f6d701b27e3e109a477e0d626d7ff82b621195b",
+      "320": "e2f330eb0cfb7f6005237aa087d1c4aa64c06cdf2ae99b96cb4f44f499be746d",
+      "336": "51092371a6f5c1cecd8f2c78ac2393a93e6892eddef8a34a423ec11d689fce6d",
+      "352": "b833cce90e16819c6f589cc5756d9c809af30e741250cce76e6cd66a5c2241e7",
+      "368": "0f0a94aadc96eac1534cb2af2c56d759b928198761c85d57a7c16e0df00606bc",
+      "384": "d3c2559237a6d51807ed21688db3f0297b90b0e7378e40ed7c2c16c96813e850",
+      "400": "90a945bd66a50ac6962d92a9b9352a75ff61636cf08ebbe48089c83ab6592719",
+      "416": "53389424a42b281b14f991e25ed830121781cb0e961e0eb849dc85b5c6c0160d",
+      "432": "6c60dbe19317157115a70d121e4c0c1e5c7b0a2e2175f8f924bad85053b2268c",
+      "48": "7785c772e1650452f5471bbec906cf5e200cfda391d01c16a6a84eeded7e65b8",
+      "64": "51f11059d97689f5b636f38ab7e504a6bb6e5c39604f4753b4a9b84ff19dde8a",
+      "80": "f7b2ff3022307ceac72ea10e6cefaaa808dff44cd75439c02ebc182df0a598fc",
+      "96": "badf30354d9637fc26dad3edb7f3550a7036162086aa5dd3a182ada5894eb749"
+    }
+  },
+  "source_sha256": "d5879af6183a26c89f017dbefc95ead4d5a8dd0df2e730fa83fb2d847cb1fa0b"
+}
