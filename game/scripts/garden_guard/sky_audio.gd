@@ -22,6 +22,7 @@ const CUES := {
 	"hurt": [120.0, .300, -.40, .45, .26],
 	"shield_break": [390.0, .240, -.48, .30, .24],
 	"upgrade": [523.25, .300, .00, .20, .20],
+	"one_up": [659.25, .420, .45, .06, .24],
 	"pickup": [660.0, .160, .35, .10, .16],
 	"medal": [880.0, .180, .42, .05, .18],
 	"graze": [1120.0, .045, .30, .08, .08],
@@ -38,10 +39,12 @@ const CUES := {
 	"lose": [220.0, .900, -.55, .25, .26],
 	"ui": [600.0, .050, .00, .05, .08],
 }
-const PRIORITY := ["final", "boss_boom", "super", "win", "lose", "boost", "warning", "boss_ready", "hurt",
+const PRIORITY := ["final", "boss_boom", "super", "win", "lose", "one_up", "boost", "warning", "boss_ready", "hurt",
 	"shield_break", "phase", "ready", "upgrade", "medal", "pickup", "elite", "combo", "charge", "laser",
 	"chain", "missile", "blade", "prism", "pop_mid", "pop", "tell", "hit_heavy", "hit", "graze",
 	"shot_heavy", "shot", "ui"]
+const SHOT_CUES := ["shot", "shot_heavy", "blade", "prism", "laser"]
+const IMPACT_CUES := ["graze", "hit", "hit_heavy", "pop", "pop_mid", "chain"]
 const FREQUENT := ["shot", "shot_heavy", "blade", "prism", "graze", "hit", "hit_heavy", "pop", "pop_mid", "laser", "chain"]
 const MUSIC_BPM := {"stage": 132.0, "boss": 152.0}
 
@@ -72,15 +75,22 @@ func play(batch: Array[String], audio, clock: float, combo: int, muted: bool) ->
 		return false
 	frame_count += 1
 	var played := 0
-	var frequent := 0
+	var shot_played := 0
+	var impact_played := 0
 	var loud := false
 	for cue in PRIORITY:
 		if not cue in batch:
 			continue
 		if clock < float(cooldowns.get(cue, 0.0)):
 			continue
-		var is_frequent: bool = cue in FREQUENT
-		if played >= 3 or (is_frequent and frequent >= 1) or (played > 1 and is_frequent):
+		var is_shot: bool = cue in SHOT_CUES
+		var is_impact: bool = cue in IMPACT_CUES
+		var is_frequent: bool = is_shot or is_impact
+		if played >= 3:
+			continue
+		if is_shot and (shot_played >= 1 or played >= 2):
+			continue
+		if is_impact and impact_played >= 1:
 			continue
 		var player: AudioStreamPlayer = audio.free_effect()
 		if player == null:
@@ -92,10 +102,12 @@ func play(batch: Array[String], audio, clock: float, combo: int, muted: bool) ->
 		elif is_frequent:
 			pitch *= .98 + float(sequence % 3) * .012
 		audio.play_effect(player, clips[cue], pitch, float(CUES[cue][4]))
-		cooldowns[cue] = clock + (.10 if is_frequent else .22)
+		cooldowns[cue] = clock + (.085 if is_impact else (.10 if is_shot else .22))
 		played += 1
-		if is_frequent:
-			frequent += 1
+		if is_shot:
+			shot_played += 1
+		elif is_impact:
+			impact_played += 1
 		if not is_frequent:
 			loud = true
 	batch.clear()
@@ -113,7 +125,7 @@ static func synth(cue: String) -> AudioStreamWAV:
 	for index in range(count):
 		var t := float(index) / count
 		var frequency: float = spec[0] * (1.0 + float(spec[2]) * t)
-		if cue in ["upgrade", "pickup", "medal", "ready", "combo", "win"]:
+		if cue in ["upgrade", "one_up", "pickup", "medal", "ready", "combo", "win"]:
 			frequency *= [1.0, 1.25, 1.5, 2.0][mini(3, int(t * 4))]
 		phase = fposmod(phase + frequency / RATE, 1.0)
 		noise = lerpf(noise, rng.randf_range(-1, 1), .24)

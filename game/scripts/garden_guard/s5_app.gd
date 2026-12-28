@@ -1773,9 +1773,9 @@ func quit_game() -> void:
 		show_storage_problem()
 		return
 	var run: RefCounted = model.camp_goals.sky_run
-	if run != null and run.phase in ["death", "won", "lost"] and model.state.camp.activity.get("phase") == "flight":
+	if run != null and run.phase in ["death", "exit_fly", "won", "lost"] and model.state.camp.activity.get("phase") == "flight":
 		if not model.camp_goals.SkyProgress.settle(model,run.phase != "lost",run.score,run.loadout(),
-				run.economy_credit,int(run.economy_seconds*1000.0)):
+				run.economy_credit,int(run.economy_seconds*1000.0),run.boss_cleared):
 			return
 		if run.cards!=null and guide_enabled("sky"): guide_mark("sky.done")
 	if not model.camp_goals.checkpoint_activity():
@@ -3516,14 +3516,16 @@ func show_card_pack_shop(source: String = "") -> void:
 	resource_badges.hide()
 	reset_modal(root)
 	var items: Array=[]
-	for style in CardCollection.PACKS:
+	var styles: Array = CardCollection.PACKS.keys()
+	styles.sort_custom(func(a, b): return CardCollection.pack_price(str(a)) < CardCollection.pack_price(str(b)))
+	for style in styles:
 		items.append(CardCollection.stand_item(style, model.state.profile.card_pity[style]))
 	var opening: Control = script.new()
 	opening.reduced_motion=model.state.settings.reduced_motion
 	opening.buy_hook=func(style):return purchase_card_pack(style)
 	opening.settle_hook=settle_card_pack
 	opening.set_coin_balance(model.state.profile.coins)
-	opening.set_dex_context(func(): return model.state.profile, art.card_portrait, model.state.settings.large_text)
+	opening.set_dex_context(func(): return model.state.profile, art.card_portrait, model.state.settings.large_text, art)
 	opening.guardian_order = model.guardian_ids_by_food()
 	opening.dex_pages_viewed.connect(mark_card_dex_pages_viewed)
 	modal.add_child(opening)
@@ -3649,9 +3651,10 @@ func finish_card_opening(opening: Control) -> void:
 		s4_menu.play_menu()
 
 func card_pack_sound(alias: String) -> void:
-	var sound: String = {"tear_start":"root_rustle","tear_done":"pod_snap","flip":"s5_card_flip","reveal_normal":"spore_pop",
-		"reveal_rare":"s5_tide","reveal_sr":"bell_chime","reveal_ssr":"s5_bean_burst","results":"s5_cook_done"}.get(alias,"")
-	if not sound.is_empty():audio.sound(sound)
+	# Tactile pack/card cues are synthesized by PackAudio via cabinet_sound_hook;
+	# only keep non-overlapping results fallback here so mismatched farm SFX never double-trigger.
+	if alias == "results":
+		audio.sound("s5_cook_done")
 func wave_outro_active() -> bool:
 	return not wave_outro_battle.is_empty() and is_same(wave_outro_battle,model.state.battle) and int(model.state.battle.wave) == wave_outro_index and str(model.state.battle.phase) == wave_outro_phase
 

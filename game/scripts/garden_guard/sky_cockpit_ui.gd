@@ -131,13 +131,27 @@ func console() -> void:
 	screw(Vector2(15, 580), true)
 	screw(Vector2(385, 580), true)
 
-func airframe(hp: int, flash: bool, large: bool) -> void:
-	label("耐久", Rect2(25, 560, 81, 17), 14 if large else 12, LT)
-	for i in 3:
-		var r := Rect2(27 + i * 27, 581, 22, 11)
-		panel.draw_style_box(hull_on if i < hp else hull_off, r)
-		if i == hp and flash:
-			panel.draw_line(r.position + Vector2(3, 5), r.position + Vector2(19, 5), Color("ffa477"), 1.8, true)
+func lives_gauge(lives: int, max_lives: int, flash: bool, large: bool) -> void:
+	label("残机 ×%d" % lives, Rect2(25, 560, 88, 17), 13 if large else 12, Color("ff9e82") if flash else LT,
+		HORIZONTAL_ALIGNMENT_LEFT, true)
+	var slots := maxi(3, mini(max_lives, lives))
+	var spacing := 18.0 if slots <= 4 else 16.5
+	for i in range(slots):
+		var c := Vector2(34.0 + float(i) * spacing, 588.0)
+		var alive := i < lives
+		var wing_col := Color("f2b06b") if alive else Color("5c483d")
+		var core_col := Color("fff1d0") if alive else Color("43342c")
+		var ship_poly := PackedVector2Array([
+			c + Vector2(0, -6.5), c + Vector2(2.2, -2.0), c + Vector2(6.5, 1.5),
+			c + Vector2(5.5, 3.5), c + Vector2(1.8, 2.2), c + Vector2(2.6, 5.5),
+			c + Vector2(0, 4.2), c + Vector2(-2.6, 5.5), c + Vector2(-1.8, 2.2),
+			c + Vector2(-5.5, 3.5), c + Vector2(-6.5, 1.5), c + Vector2(-2.2, -2.0),
+		])
+		panel.draw_colored_polygon(ship_poly, wing_col)
+		if alive:
+			panel.draw_line(c + Vector2(0, -5.0), c + Vector2(0, 3.0), core_col, 1.5, true)
+		elif i == lives and flash:
+			panel.draw_arc(c, 6.5, 0, TAU, 16, Color("ffa477"), 1.6, true)
 
 func flight_loadout(weapon_name: String, power: int, secondary: String, accent: Color, large: bool) -> void:
 	label("%s Lv%d" % [weapon_name, power], Rect2(130, 561, 129, 19), 15 if large else 13, accent, HORIZONTAL_ALIGNMENT_LEFT, true)
@@ -165,7 +179,10 @@ func boss(name: String, phase: int, count: int, ratio: float, thresholds: Array,
 	if opening > 0:
 		panel.draw_rect(Rect2(r.position - Vector2(0, 2), Vector2(r.size.x * opening, 1)), BRASS)
 
-func pulse(units: float, actual: int) -> void:
+func pulse(units: float, actual: int, clock: float = 0.0, reduced: bool = false) -> void:
+	if actual >= 5:
+		var glow_a := .55 if reduced else (.45 + .35 * sin(clock * 7.5))
+		panel.draw_rect(PULSE.grow(2.0), Color("ffe382", glow_a), false, 2.0)
 	for i in 5:
 		var r := Rect2(282 + i * 13, 592, 10, 5)
 		panel.draw_style_box(tick, r)
@@ -174,8 +191,34 @@ func pulse(units: float, actual: int) -> void:
 			panel.draw_style_box(filled, Rect2(r.position, Vector2(r.size.x * end, r.size.y)))
 	label("%d/5" % actual, Rect2(346, 586, 19, 16), 12, WARM_WHITE, HORIZONTAL_ALIGNMENT_RIGHT)
 
+## 战场顶部全宽首领/精英编队血条：彻底解放底栏武器与护盾状态显示。
+func arena_boss_bar(name: String, phase: int, count: int, ratio: float, thresholds: Array, opening: float, large: bool) -> void:
+	var bar_bg := Rect2(FIELD.position.x + 10, FIELD.position.y + 8, FIELD.size.x - 20, 26)
+	panel.draw_style_box(glass_well, bar_bg)
+	label(name, Rect2(bar_bg.position.x + 8, bar_bg.position.y + 1, 210, 14), 13 if large else 11, WARM_WHITE, HORIZONTAL_ALIGNMENT_LEFT, true)
+	label("阶段 %d/%d" % [phase, count], Rect2(bar_bg.end.x - 92, bar_bg.position.y + 1, 84, 14), 12 if large else 10, LT, HORIZONTAL_ALIGNMENT_RIGHT)
+	var r := Rect2(bar_bg.position.x + 8, bar_bg.position.y + 16, bar_bg.size.x - 16, 7)
+	panel.draw_style_box(tick, r)
+	if ratio > .01:
+		panel.draw_style_box(heat, Rect2(r.position, Vector2(r.size.x * clampf(ratio, 0.0, 1.0), r.size.y)))
+	for threshold in thresholds:
+		var x := r.position.x + r.size.x * (1.0 - float(threshold))
+		panel.draw_line(Vector2(x, r.position.y), Vector2(x, r.end.y), WARM_WHITE, 1.4)
+	if opening > 0:
+		panel.draw_rect(Rect2(r.position - Vector2(0, 2), Vector2(r.size.x * opening, 1.5)), BRASS)
+
+func arena_finale_bar(remaining: int, ratio: float, large: bool) -> void:
+	var bar_bg := Rect2(FIELD.position.x + 10, FIELD.position.y + 8, FIELD.size.x - 20, 26)
+	panel.draw_style_box(glass_well, bar_bg)
+	label("精英护航编队", Rect2(bar_bg.position.x + 8, bar_bg.position.y + 1, 180, 14), 13 if large else 11, Color("ffbe86"), HORIZONTAL_ALIGNMENT_LEFT, true)
+	label("余 %d 架" % remaining, Rect2(bar_bg.end.x - 88, bar_bg.position.y + 1, 80, 14), 12 if large else 10, LT, HORIZONTAL_ALIGNMENT_RIGHT)
+	var r := Rect2(bar_bg.position.x + 8, bar_bg.position.y + 16, bar_bg.size.x - 16, 7)
+	panel.draw_style_box(tick, r)
+	if ratio > .01:
+		panel.draw_style_box(heat, Rect2(r.position, Vector2(r.size.x * clampf(ratio, 0.0, 1.0), r.size.y)))
+
 ## 通关后 3 秒半透明结算浮层（底下的星空与地形保持滚动，倒计时结束自动进入下一关）。
-func intermission_overlay(info: Dictionary, left: float, total: float, large: bool) -> void:
+func intermission_overlay(info: Dictionary, left: float, total: float, large: bool, reduced: bool = false) -> void:
 	var box := INTERMISSION
 	panel.draw_style_box(glass, box)
 	var inner := box.grow(-10)
@@ -183,7 +226,16 @@ func intermission_overlay(info: Dictionary, left: float, total: float, large: bo
 	var stage := int(info.get("stage", 1))
 	var route := str(info.get("route", "巡航航线"))
 	var shift := 2 if large else 0
-	label("第 %d 关 航线肃清" % stage, Rect2(box.position.x + 18, box.position.y + 18, box.size.x - 36, 34),
+	var elapsed := clampf(total - left, 0.0, total)
+	var roll := 1.0 if reduced else clampf(elapsed / .72, 0.0, 1.0)
+	roll = 1.0 - pow(1.0 - roll, 3.0)
+	var rank := str(info.get("rank", "A"))
+	var rank_col := Color("ffe168") if rank == "S" else (Color("9cf2c8") if rank == "A" else Color("d8c4a0"))
+	var stamp_center := Vector2(box.end.x - 34, box.position.y + 34)
+	panel.draw_circle(stamp_center, 18, Color(rank_col, .20), true, -1, true)
+	panel.draw_arc(stamp_center, 18, 0, TAU, 24, Color(rank_col, .85), 2.0, true)
+	label(rank, Rect2(stamp_center.x - 18, stamp_center.y - 16, 36, 32), 20 + shift, rank_col, HORIZONTAL_ALIGNMENT_CENTER, true)
+	label("第 %d 关 航线肃清" % stage, Rect2(box.position.x + 18, box.position.y + 18, box.size.x - 66, 34),
 		24 + shift, Color("ffe89e"), HORIZONTAL_ALIGNMENT_CENTER, true)
 	label(route, Rect2(box.position.x + 18, box.position.y + 52, box.size.x - 36, 20),
 		13 + shift, LT, HORIZONTAL_ALIGNMENT_CENTER)
@@ -192,11 +244,16 @@ func intermission_overlay(info: Dictionary, left: float, total: float, large: bo
 	panel.draw_line(Vector2(well.get_center().x, well.position.y + 8),
 		Vector2(well.get_center().x, well.end.y - 8), Color("9e7952", .55), 1, true)
 	var half_w := well.size.x * .5
+	var shown_score: String = str(info.get("score_text", "0"))
+	var shown_coins: String = str(info.get("coins_text", "0"))
+	if roll < 1.0 and info.has("score_raw") and info.has("coins_raw"):
+		shown_score = str(roundi(float(info.score_raw) * roll))
+		shown_coins = str(roundi(float(info.coins_raw) * roll))
 	label("本关得分", Rect2(well.position.x, well.position.y + 6, half_w, 18), 12 + shift, LT, HORIZONTAL_ALIGNMENT_CENTER)
-	label(str(info.get("score_text", "0")), Rect2(well.position.x, well.position.y + 26, half_w, 32),
+	label(shown_score, Rect2(well.position.x, well.position.y + 26, half_w, 32),
 		22 + shift, WARM_WHITE, HORIZONTAL_ALIGNMENT_CENTER, true)
 	label("获得金币", Rect2(well.position.x + half_w, well.position.y + 6, half_w, 18), 12 + shift, Color("f6d28a"), HORIZONTAL_ALIGNMENT_CENTER)
-	label("+" + str(info.get("coins_text", "0")), Rect2(well.position.x + half_w, well.position.y + 26, half_w, 32),
+	label("+" + shown_coins, Rect2(well.position.x + half_w, well.position.y + 26, half_w, 32),
 		22 + shift, Color("ffe184"), HORIZONTAL_ALIGNMENT_CENTER, true)
 	var detail_line := str(info.get("stats_line", ""))
 	if not detail_line.is_empty():

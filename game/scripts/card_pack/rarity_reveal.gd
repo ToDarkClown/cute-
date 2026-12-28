@@ -311,11 +311,12 @@ func _play_rare(center: Vector2, color: Color) -> void:
 	_tween.tween_callback(_done)
 
 func _play_sr(center: Vector2, color: Color) -> void:
-	_spawn_dots(center, 48, [Color(0.9, 0.62, 1.0), Color(0.7, 0.5, 1.0), Color(1, 1, 1), Color(1.0, 0.9, 0.6)], 180.0, 430.0, 5.0, 15.0)
-	_fire_rays(center, Color(0.86, 0.7, 1.0), 0.36)
-	_bounce_card(0.07, 1.06)
-	_shake(5.0, 0.16)
+	_spawn_dots(center, 52, [Color(0.9, 0.62, 1.0), Color(0.7, 0.5, 1.0), Color(1, 1, 1), Color(1.0, 0.9, 0.6)], 180.0, 440.0, 5.0, 15.0)
+	_fire_rays(center, Color(0.86, 0.7, 1.0), 0.48)
+	_bounce_card(0.06, 1.08)
+	_shake(6.0, 0.22)
 	_dim.color = Color(0.02, 0.01, 0.05, 0.0)
+	_flash.color = Color(0.94, 0.86, 1.0, 0.22)
 	_rings[0].position = center
 	_rings[0].default_color = Color(0.82, 0.55, 1.0, 1.0)
 	_rings[0].scale = Vector2(0.14, 0.14)
@@ -329,26 +330,29 @@ func _play_sr(center: Vector2, color: Color) -> void:
 	_rings[2].scale = Vector2(0.14, 0.14)
 	_rings[2].visible = true
 	_tween = create_tween()
-	_tween.tween_property(_dim, "color", Color(0.02, 0.01, 0.05, 0.34), 0.14)
-	_tween.parallel().tween_property(_rings[0], "scale", Vector2(1.9, 1.9), 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_tween.parallel().tween_property(_rings[0], "modulate", Color(1, 1, 1, 0.0), 0.5)
-	_tween.parallel().tween_property(_rings[1], "scale", Vector2(2.5, 2.5), 0.58).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_tween.tween_property(_dim, "color", Color(0.02, 0.01, 0.05, 0.36), 0.14)
+	_tween.parallel().tween_property(_flash, "color:a", 0.0, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_property(_rings[0], "scale", Vector2(1.95, 1.95), 0.50).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_property(_rings[0], "modulate", Color(1, 1, 1, 0.0), 0.50)
+	_tween.parallel().tween_property(_rings[1], "scale", Vector2(2.55, 2.55), 0.58).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_tween.parallel().tween_property(_rings[1], "modulate", Color(1, 1, 1, 0.0), 0.58)
-	_tween.parallel().tween_property(_rings[2], "scale", Vector2(3.1, 3.1), 0.66).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_property(_rings[2], "scale", Vector2(3.15, 3.15), 0.66).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_tween.parallel().tween_property(_rings[2], "modulate", Color(1, 1, 1, 0.0), 0.66)
-	_tween.parallel().tween_property(_dim, "color", Color(0.02, 0.01, 0.05, 0.0), 0.4).set_delay(0.28)
-	_tween.tween_interval(0.12)
+	_tween.parallel().tween_property(_dim, "color", Color(0.02, 0.01, 0.05, 0.0), 0.40).set_delay(0.28)
+	_tween.tween_interval(0.10)
 	_tween.tween_callback(_done)
 
 func _play_ssr(center: Vector2, color: Color) -> void:
-	_fire_rays(center, Color("d6a657"), 0.55)
-	_bounce_card(0.01, 1.12)
-	_badge.text = "传说"
+	_fire_rays(center, Color("e6b85c"), 0.72)
+	_bounce_card(0.01, 1.15)
+	_shake(10.5, 0.32)
+	_flash.color = Color(1.0, 0.96, 0.84, 0.42)
+	_badge.text = "★ 传说 ★"
 	_badge.visible = true
-	_badge.size = Vector2(156, 56)
-	_badge.position = Vector2(clampf(center.x - 78.0, 0.0, size.x - 156.0), center.y - 226.0)
+	_badge.size = Vector2(210, 56)
+	_badge.position = Vector2(clampf(center.x - 105.0, 0.0, size.x - 210.0), center.y - 228.0)
 	_badge.modulate = Color(1, 1, 1, 0)
-	_badge.scale = Vector2(0.6, 0.6)
+	_badge.scale = Vector2(0.55, 0.55)
 	_badge.pivot_offset = _badge.size * 0.5
 	_beam_glow.position = center + Vector2(-280, -330)
 	_beam_glow.size = Vector2(560, 660)
@@ -380,27 +384,60 @@ func _play_ssr(center: Vector2, color: Color) -> void:
 	_rings[1].width = 4.0
 	_rings[2].width = 2.0
 	_tween = create_tween()
-	# 蓄力：压暗 + 柔光柱抬起
-	_tween.tween_property(_dim, "color", Color(0.06, 0.04, 0.02, 0.46), 0.1)
-	_tween.parallel().tween_property(_beam_glow, "modulate", Color(color.r, color.g, color.b, 0.85), 0.16)
-	_tween.parallel().tween_property(_beam_glow, "scale", Vector2(1.0, 1.1), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_tween.parallel().tween_property(_beam, "modulate", Color(1.0, 0.94, 0.76, 0.72), 0.18)
-	_tween.parallel().tween_property(_beam, "scale", Vector2(1.0, 1.1), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_tween.parallel().tween_property(_beam_core, "color", Color(1, 0.98, 0.9, 0.34), 0.18)
-	_tween.parallel().tween_property(_beam_core, "scale", Vector2(1.0, 1.1), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_tween.parallel().tween_callback(_ssr_burst).set_delay(0.06)
+	# 蓄力：压暗 + 柔光柱抬起 + 金白闪光衰减
+	_tween.tween_property(_dim, "color", Color(0.06, 0.04, 0.02, 0.52), 0.1)
+	_tween.parallel().tween_property(_flash, "color:a", 0.0, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_property(_beam_glow, "modulate", Color(color.r, color.g, color.b, 0.92), 0.16)
+	_tween.parallel().tween_property(_beam_glow, "scale", Vector2(1.0, 1.15), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_property(_beam, "modulate", Color(1.0, 0.94, 0.76, 0.78), 0.18)
+	_tween.parallel().tween_property(_beam, "scale", Vector2(1.0, 1.15), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_property(_beam_core, "color", Color(1, 0.98, 0.9, 0.40), 0.18)
+	_tween.parallel().tween_property(_beam_core, "scale", Vector2(1.0, 1.15), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_callback(_ssr_burst).set_delay(0.05)
 	# 收束
-	_tween.parallel().tween_property(_beam_glow, "modulate", Color(color.r, color.g, color.b, 0.0), 0.55)
-	_tween.parallel().tween_property(_beam_glow, "scale", Vector2(1.0, 1.9), 0.6).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	_tween.parallel().tween_property(_beam, "modulate", Color(1.0, 0.97, 0.86, 0.0), 0.45)
-	_tween.parallel().tween_property(_beam, "scale", Vector2(1.0, 1.9), 0.5).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	_tween.parallel().tween_property(_beam_core, "color", Color(1, 1, 1, 0.0), 0.4)
-	_tween.parallel().tween_property(_beam_core, "scale", Vector2(1.0, 1.9), 0.5).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	_tween.parallel().tween_property(_dim, "color", Color.TRANSPARENT, 0.36).set_delay(0.09)
-	_tween.parallel().tween_property(_badge, "modulate", Color.WHITE, 0.13)
-	_tween.parallel().tween_property(_badge, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_tween.tween_property(_badge, "modulate", Color(1, 1, 1, 0), 0.14)
+	_tween.parallel().tween_property(_beam_glow, "modulate", Color(color.r, color.g, color.b, 0.0), 0.62)
+	_tween.parallel().tween_property(_beam_glow, "scale", Vector2(1.0, 1.95), 0.66).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_property(_beam, "modulate", Color(1.0, 0.97, 0.86, 0.0), 0.52)
+	_tween.parallel().tween_property(_beam, "scale", Vector2(1.0, 1.95), 0.56).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_property(_beam_core, "color", Color(1, 1, 1, 0.0), 0.44)
+	_tween.parallel().tween_property(_beam_core, "scale", Vector2(1.0, 1.95), 0.52).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_property(_dim, "color", Color.TRANSPARENT, 0.42).set_delay(0.16)
+	_tween.parallel().tween_property(_badge, "modulate", Color.WHITE, 0.14)
+	_tween.parallel().tween_property(_badge, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_tween.tween_interval(0.16)
+	_tween.tween_property(_badge, "modulate", Color(1, 1, 1, 0), 0.16)
 	_tween.tween_callback(_done)
+
+## 保底或保底保底升星的破格裂框特效：先闪原星级裂片，再爆新星级光环
+func play_upgrade_crack(center: Vector2, from_color: Color, to_color: Color, label_text: String, shake_target: Control = null) -> void:
+	if is_instance_valid(shake_target):
+		_shake_target = shake_target
+		_shake_origin = shake_target.position
+		_shake(7.5, 0.24)
+	visible = true
+	_spawn_dots(center, 18, [from_color, Color.WHITE], 90.0, 210.0, 3.0, 7.0)
+	_spawn_dots(center, 26, [to_color, Color("fff4d4"), Color.WHITE], 130.0, 310.0, 4.0, 10.0)
+	var banner := Label.new()
+	banner.text = label_text
+	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	banner.add_theme_font_size_override("font_size", 22)
+	banner.add_theme_color_override("font_color", Color("fff6dc"))
+	banner.add_theme_constant_override("outline_size", 6)
+	banner.add_theme_color_override("font_outline_color", Color(0.22, 0.10, 0.03, 0.94))
+	var font_path := "res://assets/fonts/noto_sans_cjk_sc_regular.otf"
+	if ResourceLoader.exists(font_path):
+		banner.add_theme_font_override("font", load(font_path))
+	banner.size = Vector2(240, 36)
+	banner.position = Vector2(clampf(center.x - 120.0, 12.0, size.x - 252.0), center.y - 188.0)
+	banner.pivot_offset = banner.size * 0.5
+	banner.scale = Vector2(0.65, 0.65)
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_particle_layer.add_child(banner)
+	var tw := banner.create_tween()
+	tw.tween_property(banner, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(banner, "position:y", banner.position.y - 18.0, 0.72).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(banner, "modulate:a", 0.0, 0.24).set_delay(0.32)
+	tw.chain().tween_callback(banner.queue_free)
 
 func _ssr_burst() -> void:
 	var center: Vector2 = _rings[0].position

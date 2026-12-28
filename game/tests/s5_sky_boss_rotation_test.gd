@@ -56,7 +56,7 @@ func sequence(b: Battle, prefix: Array, tag: String, capture := false) -> Dictio
 			guard_ok = guard_ok and (b.pending_skill not in [3, 13] or b.enemies.live.is_empty())
 			expected_cast = tick + ceili(b.warning / STEP - .0001)
 			var tell := .86 if b.pending_skill in [3, 13] else .66
-			var cadence := maxf(1.02, Battle.Tuning.BOSS_CADENCE[b.boss_phase - 1] - .03 * mini(20, int(b.config.number)))
+			var cadence := maxf(.72, Battle.Tuning.BOSS_CADENCE[b.boss_phase - 1] - .03 * mini(20, int(b.config.number)))
 			timing_ok = timing_ok and is_equal_approx(b.warning, tell) and is_equal_approx(b.boss_delay, cadence)
 			timing_ok = timing_ok and b.sounds.has("tell")
 			if capture and ids.size() == 2:
@@ -66,7 +66,7 @@ func sequence(b: Battle, prefix: Array, tag: String, capture := false) -> Dictio
 			ids.append(before)
 			ticks.append(tick)
 			timing_ok = timing_ok and waiting and absi(tick - expected_cast) <= 1
-			if before in [0, 3, 13]:
+			if before in [3, 13]:
 				timing_ok = timing_ok and is_equal_approx(b.boss_delay, 2.22)
 			waiting = false
 			if before in [3, 13]:

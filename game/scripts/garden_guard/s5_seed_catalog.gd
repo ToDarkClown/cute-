@@ -7,9 +7,10 @@ extends RefCounted
 enum Kind { RED, GREEN, GOLD, RAINBOW, THORN }
 
 ## 金币档位：与 Arcade.GOALS 共用，改这里就能同步 UI 与结算。
-const COIN_GOALS := [100, 220]
+## 结合 90 秒并行队列 + 刹那换色 + 金橡果王重新校准：一档 120（新手稳过），二档 260（对齐铜杯挑战）。
+const COIN_GOALS := [120, 260]
 
-const DURATION := 120.0
+const DURATION := 90.0
 
 ## 四阶段节奏。stage 字段仍是数字 1..4；旧存档里 5..8 的关卡号由 stage_of() 兼容映射。
 const STAGE_COUNT := 4
@@ -19,34 +20,46 @@ const LEGACY_STAGE_MAX := 8
 const STAGES := [
 	{
 		"name": "播种准备", "hint": "接住同色种子 · 左键换色",
-		"from": 0.0, "to": 20.0,
-		"fall": 104.0, "gap": 1.95, "gold": 0.0, "thorn": 0.0, "wind": 0.0,
-		"plans": [["single", 40], ["stream", 60]],
+		"from": 0.0, "to": 12.0,
+		"fall": 104.0, "gap": 1.86, "gold": 0.02, "thorn": 0.0, "wind": 0.0,
+		"plans": [["stream", 42], ["alternate", 30], ["single", 28]],
 	},
 	{
 		"name": "快速成长", "hint": "同色连珠 · 交替换色 · 黄金雨",
-		"from": 20.0, "to": 50.0,
-		"fall": 116.0, "gap": 1.52, "gold": 0.06, "thorn": 0.0, "wind": 0.0,
-		"plans": [["stream", 24], ["alternate", 26], ["goldline", 14], ["single", 14], ["fork", 14], ["goldfan", 8]],
+		"from": 12.0, "to": 36.0,
+		"fall": 116.0, "gap": 1.64, "gold": 0.06, "thorn": 0.0, "wind": 0.0,
+		"plans": [["stream", 24], ["alternate", 26], ["goldline", 14], ["fork", 16], ["single", 12], ["goldfan", 8]],
 	},
 	{
 		"name": "丰收挑战", "hint": "风会推种子 · 荆棘占中路",
-		"from": 50.0, "to": 90.0,
-		"fall": 126.0, "gap": 1.28, "gold": 0.06, "thorn": 0.10, "wind": 16.0,
+		"from": 36.0, "to": 64.0,
+		"fall": 126.0, "gap": 1.42, "gold": 0.06, "thorn": 0.11, "wind": 18.0,
 		"plans": [["wave", 20], ["alternate", 20], ["fork", 20], ["thorn", 18], ["stream", 12], ["goldline", 10]],
 	},
 	{
 		"name": "最后冲刺", "hint": "种子更密集 · 最后 10 秒终局丰收",
-		"from": 90.0, "to": 120.0,
-		"fall": 138.0, "gap": 1.10, "gold": 0.07, "thorn": 0.12, "wind": 24.0,
+		"from": 64.0, "to": 90.0,
+		"fall": 138.0, "gap": 1.22, "gold": 0.07, "thorn": 0.12, "wind": 26.0,
 		"plans": [["stream", 18], ["alternate", 18], ["wave", 16], ["fork", 18], ["thorn", 16], ["goldfan", 10], ["goldline", 6]],
 	},
 ]
 
 ## 得分。丰收中再乘 HARVEST_MULTIPLIER（不叠加、不递归）。
 const SCORE := [1, 1, 8, 1, 0]
+const GOLD_KING_SCORE := 12
+const GOLD_KING_HARVEST_BASE := 6
 const THORN_PENALTY := -3
 const WRONG_COLOR_PENALTY := -1
+
+## 深度操作奖励与防挫败缓冲
+const PERFECT_WINDOW := 0.22
+const PERFECT_BONUS := 1
+const PERFECT_ENERGY := 4.0
+const LATE_SWAP_GRACE := 0.07
+const NEAR_MISS_MIN := 42.0
+const NEAR_MISS_MAX := 68.0
+const NEAR_MISS_BONUS := 1
+const COMBO_HALVE_MIN := 15
 
 const NAME := ["红种子", "绿种子", "黄金种子", "彩虹种子", "荆棘种子"]
 
@@ -60,21 +73,24 @@ const BASKET_Y := 306.0
 const SPAWN_Y := 76.0
 const MISS_Y := 346.0
 ## 篮子横移范围。第三轮筐子外宽 115.1、丰收放大 1.04 后半宽约 60，
-## 留出 8px 画框与 2px 余量，左右各收到 70 / 410；接取范围仍覆盖全部落点（44..436）。
+## 留出 8px 画框与 2px 余量，左右各收到 70 / 410；接取范围覆盖 30..450，
+## 种子风漂边界夹持在 38..442，彻底杜绝左右物理不可达死角。
 const PET_MIN := 70.0
 const PET_MAX := 410.0
+const SEED_MIN_X := 38.0
+const SEED_MAX_X := 442.0
 ## 旧存档（第二版筐子）里的 pet_x 可能落在 54..426，读档校验沿用旧边界，避免丢进度。
 const SAVE_PET_MIN := 54.0
 const SAVE_PET_MAX := 426.0
 
-## 丰收时刻。能量按「颗」计：满格 108 = 恰好 9 次正确接取（黄金更快），
-## 之后每一轮门槛再抬一档，避免连续触发把特殊时刻贬值。
+## 丰收时刻。能量按「颗」计：首次满格 108 = 恰好 9 次普通接取（与 9 枚芽苞 1:1 对齐），
+## 之后每一轮门槛抬升，让 90 秒内稳定触发 2~3 次普通丰收 + 1 次终局丰收。
 const ENERGY_MAX := 108.0
 const ENERGY_GAIN := 12.0
 const ENERGY_GOLD := 14.0
 const ENERGY_COMBO_BONUS := 2.0
-const ENERGY_STEP := 36.0
-const ENERGY_NEED_CAP := 240.0
+const ENERGY_STEP := 144.0
+const ENERGY_NEED_CAP := 396.0
 ## 能量条格数：一格 ≈ 一颗，玩家能直接数出"还差几颗"。
 const ENERGY_CELLS := 9
 
@@ -86,15 +102,15 @@ const HARVEST_MULTIPLIER := 2
 const HARVEST_CATCH_SCALE := 1.70
 const HARVEST_MAGNET := 108.0
 const HARVEST_PULL := 330.0
-const HARVEST_SPAWN_SCALE := 0.40
+const HARVEST_SPAWN_SCALE := 0.44
 const HARVEST_SPEED_SCALE := 1.06
 
 ## 最后冲刺：最后 10 秒固定进入终局丰收，与普通丰收合并但不叠加倍率。
-const FINALE_AT := 110.0
+const FINALE_AT := 80.0
 const FINALE_SECONDS := 10.0
-const FINALE_SPAWN_SCALE := 0.30
+const FINALE_SPAWN_SCALE := 0.34
 const FINALE_CATCH_SCALE := 1.8
-const SPRINT_AT := 108.0
+const SPRINT_AT := 78.0
 
 ## 连击里程碑：数字放大、音高、描边分级。
 const COMBO_STEPS := [5, 10, 20, 30, 50]
@@ -156,10 +172,10 @@ static func fall_speed(stage_index: int, easy: bool, harvest: bool) -> float:
 static func kind_speed(kind: int) -> float:
 	return float(KIND_SPEED[clampi(kind, 0, KIND_SPEED.size() - 1)])
 
-static func spawn_gap(stage_index: int, harvest: bool) -> float:
+static func spawn_gap(stage_index: int, harvest: bool, final: bool = false) -> float:
 	var gap: float = float(stage(stage_index).gap)
 	if harvest:
-		gap *= HARVEST_SPAWN_SCALE
+		gap *= FINALE_SPAWN_SCALE if final else HARVEST_SPAWN_SCALE
 	return maxf(0.10, gap)
 
 static func gold_chance(stage_index: int) -> float:

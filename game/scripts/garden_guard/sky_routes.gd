@@ -27,7 +27,7 @@ const SHIPS := [
 ]
 const ELITE_FROM := 8
 const PRIMARY_POOL := ["spread", "laser", "plasma", "missile", "blade", "prism"]
-const UTILITY_POOL := ["wing", "shield", "repair", "super"]
+const UTILITY_POOL := ["wing", "shield", "life", "super"]
 
 # 编队：xs 为入场横向占比，step 为队内间隔，bias 为整体横向偏置。
 const FORMATIONS := [
@@ -93,20 +93,14 @@ const HAND_SKILLS := [
 	[3, 6, 5, 13, 14, 2],
 ]
 
-# 固定类型补给胶囊日程（无自动吸附；"same" 在生成瞬间定型为玩家当前主武器胶囊，飞行中不变）
-const HAND_DROPS := [
-	[[8.0, "same"], [17.0, "laser"], [27.0, "wing"], [36.0, "same"], [46.0, "plasma"],
-		[55.0, "shield"], [65.0, "same"], [74.0, "missile"], [83.0, "repair"], [91.0, "super"]],
-	[[8.0, "same"], [17.0, "blade"], [27.0, "shield"], [36.0, "same"], [46.0, "prism"],
-		[55.0, "wing"], [65.0, "same"], [74.0, "laser"], [83.0, "repair"], [91.0, "super"]],
-	[[8.0, "same"], [17.0, "plasma"], [27.0, "wing"], [36.0, "same"], [46.0, "missile"],
-		[55.0, "shield"], [65.0, "same"], [74.0, "blade"], [83.0, "repair"], [91.0, "super"]],
-	[[8.0, "same"], [17.0, "missile"], [27.0, "wing"], [36.0, "same"], [46.0, "prism"],
-		[55.0, "shield"], [65.0, "same"], [74.0, "laser"], [83.0, "repair"], [91.0, "super"]],
-	[[8.0, "same"], [17.0, "blade"], [27.0, "wing"], [36.0, "same"], [46.0, "spread"],
-		[55.0, "shield"], [65.0, "same"], [74.0, "plasma"], [83.0, "repair"], [91.0, "super"]],
-	[[8.0, "same"], [17.0, "prism"], [27.0, "wing"], [36.0, "same"], [46.0, "laser"],
-		[55.0, "shield"], [65.0, "same"], [74.0, "missile"], [83.0, "repair"], [91.0, "super"]],
+# 取消空中自动发补给；每关只在指定波次的“载弹先遣机”与“补给运输艇”上配置固定掉落，必须击落才爆。
+const HAND_CARGO := [
+	{2: "same", 6: "wing", 11: "laser", 16: "shield"},
+	{2: "same", 6: "shield", 11: "blade", 16: "wing"},
+	{2: "same", 6: "wing", 11: "plasma", 16: "super"},
+	{2: "same", 6: "shield", 11: "missile", 16: "wing"},
+	{2: "same", 6: "wing", 11: "prism", 16: "shield"},
+	{2: "same", 6: "shield", 11: "laser", 16: "super"},
 ]
 
 static func has_boss_stage(number: int) -> bool:
@@ -130,36 +124,37 @@ static func stage_title(number: int, theme: int) -> String:
 		return "首领要塞" if number % 9 == 0 else "重防航线"
 	return TITLES[clampi(theme, 0, TITLES.size() - 1)]
 
-static func stage_drops(number: int, seed_value: int, gate: float, reward_pool: Array) -> Array:
-	if number <= HAND_DROPS.size() and reward_pool.is_empty():
-		return HAND_DROPS[number - 1].duplicate(true)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([seed_value, number, "sky-raiden-drops-v4"])
-	var schedule := []
-	var featured: String = PRIMARY_POOL[posmod(number - 1 + rng.randi_range(0, 2), PRIMARY_POOL.size())]
-	var alt_a: String = PRIMARY_POOL[posmod(PRIMARY_POOL.find(featured) + 1 + rng.randi_range(0, 1), PRIMARY_POOL.size())]
-	var alt_b: String = PRIMARY_POOL[posmod(PRIMARY_POOL.find(alt_a) + 1 + rng.randi_range(0, 2), PRIMARY_POOL.size())]
-	var times := [8.0, 17.0, 27.0, 36.0, 46.0, 56.0, 66.0, 75.0, 84.0, maxf(90.0, gate - 9.0)]
-	var kinds := ["same", alt_a, "wing", "same", alt_b, "shield", "same", featured, "repair", "super"]
-	for i in range(times.size()):
-		if times[i] < gate - 3.0:
-			schedule.append([times[i], kinds[i]])
-	if not reward_pool.is_empty():
-		schedule.append([maxf(6.0, gate - 12.0), reward_pool[rng.randi_range(0, reward_pool.size() - 1)]])
-		schedule.sort_custom(func(a, b): return a[0] < b[0])
-	return schedule
+static func stage_cargo(number: int, seed_value: int, flight_count: int, reward_pool: Array) -> Dictionary:
+	var cargo: Dictionary = {}
+	if number <= HAND_CARGO.size() and reward_pool.is_empty():
+		cargo = HAND_CARGO[number - 1].duplicate()
+	else:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash([seed_value, number, "sky-raiden-cargo-v5"])
+		var alt: String = PRIMARY_POOL[posmod(number + rng.randi_range(0, 3), PRIMARY_POOL.size())]
+		var slots := [2, 6, 11, mini(16, maxi(12, flight_count - 2))]
+		var kinds := ["same", "wing" if number % 2 == 1 else "shield", alt,
+			"super" if has_boss_stage(number) else ("shield" if number % 2 == 1 else "wing")]
+		for i in range(slots.size()):
+			if slots[i] < flight_count:
+				cargo[slots[i]] = kinds[i]
+		if not reward_pool.is_empty() and flight_count > 1:
+			cargo[flight_count - 1] = str(reward_pool[rng.randi_range(0, reward_pool.size() - 1)])
+	return cargo
 
-static func stage_carriers(number: int, seed_value: int, gate: float) -> Array:
+static func stage_carriers(number: int, seed_value: int, gate: float, reward_pool: Array = []) -> Array:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([seed_value, number, "sky-carriers-v4"])
+	rng.seed = hash([seed_value, number, "sky-carriers-v5"])
 	var first_w: String = PRIMARY_POOL[posmod(number + rng.randi_range(0, 2), PRIMARY_POOL.size())]
 	var second_w: String = PRIMARY_POOL[posmod(PRIMARY_POOL.find(first_w) + 2, PRIMARY_POOL.size())]
-	var out := [
-		{"time": 24.5, "dir": 1.0 if number % 2 == 1 else -1.0, "y": 144.0, "drop": first_w, "bonus": "medal"},
-		{"time": minf(68.0, gate - 18.0), "dir": -1.0 if number % 2 == 1 else 1.0, "y": 158.0,
-			"drop": second_w, "bonus": "wing" if number % 2 == 1 else "shield"},
+	var second_bonus := "life" if number % 4 == 0 else ("shield" if number % 2 == 0 else "wing")
+	if not reward_pool.is_empty():
+		second_bonus = str(reward_pool[rng.randi_range(0, reward_pool.size() - 1)])
+	return [
+		{"time": 26.0, "dir": 1.0 if number % 2 == 1 else -1.0, "y": 144.0, "drop": first_w, "bonus": "medal"},
+		{"time": minf(70.0, gate - 16.0), "dir": -1.0 if number % 2 == 1 else 1.0, "y": 158.0,
+			"drop": second_w, "bonus": second_bonus},
 	]
-	return out
 
 static func finale_squad(number: int, seed_value: int, enemy_pool: Array) -> Array:
 	var rng := RandomNumberGenerator.new()
@@ -190,7 +185,7 @@ static func stage(number: int, seed_value: int, budget: int = -1, enemy_pool: Ar
 	var major := (number % 9 == 0) or (has_boss and boss_id == 4)
 	var config := {
 		"number": number, "theme": 0, "boss": boss_id, "has_boss": has_boss, "major": major,
-		"flights": [], "skills": [], "drops": [], "carriers": [], "finale_elites": [], "gate": 96.0,
+		"flights": [], "skills": [], "drops": [], "cargo_waves": {}, "carriers": [], "finale_elites": [], "gate": 96.0,
 	}
 	if number <= CAMPAIGN.size():
 		var index := number - 1
@@ -200,8 +195,8 @@ static func stage(number: int, seed_value: int, budget: int = -1, enemy_pool: Ar
 		var base_skills: Array = HAND_SKILLS[clampi(boss_id, 0, HAND_SKILLS.size() - 1)].duplicate()
 		config.skills = base_skills if major else base_skills.slice(0, 4)
 		config.gate = float(config.flights.back()[0]) + 4.8
-		config.drops = stage_drops(number, seed_value, float(config.gate), reward_pool)
-		config.carriers = stage_carriers(number, seed_value, float(config.gate))
+		config.cargo_waves = stage_cargo(number, seed_value, config.flights.size(), reward_pool)
+		config.carriers = stage_carriers(number, seed_value, float(config.gate), reward_pool)
 		if not has_boss:
 			config.finale_elites = finale_squad(number, seed_value, range(SHIPS.size()))
 		return config
@@ -252,8 +247,8 @@ static func generated(config: Dictionary, number: int, seed_value: int, budget: 
 	var skills := mini(pool.size(), 6 if config.major else (5 if threat >= 34 else 4))
 	for index in range(skills):
 		config.skills.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
-	config.drops = stage_drops(number, seed_value, float(config.gate), reward_pool)
-	config.carriers = stage_carriers(number, seed_value, float(config.gate))
+	config.cargo_waves = stage_cargo(number, seed_value, config.flights.size(), reward_pool)
+	config.carriers = stage_carriers(number, seed_value, float(config.gate), reward_pool)
 	if not config.has_boss:
 		config.finale_elites = finale_squad(number, seed_value, enemy_pool)
 	return config

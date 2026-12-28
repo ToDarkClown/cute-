@@ -3,10 +3,12 @@ extends Control
 ## 拖动推进裂口时只移动几何、不重算 UV，避免纹理被重铺或拉伸。
 signal tear_started
 signal tear_progress_changed(progress)
+signal tear_step(progress)
 signal tear_completed
 signal tear_cancelled
 ## 货架上点击选中（不受 input_enabled 限制）
 signal clicked
+signal stand_hovered(hovered)
 
 const PackShineShader = preload("res://scripts/card_pack/shaders/pack_shine.gdshader")
 const Crest = preload("res://scripts/card_pack/card_crest.gd")
@@ -30,11 +32,13 @@ const SEAM_Y := 52.0
 const ART_SEAM_Y := {"normal": 62.0, "premium": 26.0, "deluxe": 62.0}
 ## 有美术图时标题落在画好的铭牌里，没有铭牌的档位就不写字
 const ART_TITLE_Y := {"premium": 300.0, "deluxe": 270.0}
+const PACK_TITLES := {"normal": "普通田园包", "premium": "高级珍藏包", "deluxe": "豪华典藏包"}
 const SEAM_POINTS := 20
 const SEED := 20261122
 const DRAG_TARGET_RATIO := 0.69
 const COMPLETE_AT := 0.88
 const MAX_LIFT := 15.0
+const FOIL_STEP_DELTA := 0.075
 static var pack_textures: Dictionary = {}
 static var pack_has_art: Dictionary = {}
 
@@ -71,7 +75,11 @@ var _hint: Label
 var _drag_start := Vector2.ZERO
 var _snap_tween: Tween
 var _exit_tween: Tween
+var _hover_tween: Tween
 var _shine_mat: ShaderMaterial
+var _last_step := -1.0
+var _stand_hover := false
+var stand_selectable := false
 
 func _style_conf() -> Dictionary:
 	return PACK_STYLES.get(style, PACK_STYLES["normal"])
@@ -87,13 +95,15 @@ func _ready() -> void:
 		_seam_y = float(ART_SEAM_Y.get(style, SEAM_Y))
 	_seam = _make_seam()
 	_build()
+	mouse_entered.connect(_on_stand_enter)
+	mouse_exited.connect(_on_stand_exit)
 
 func _make_seam() -> PackedVector2Array:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = SEED
+	rng.seed = SEED ^ int(Time.get_ticks_usec() & 0x7fffffff) ^ (get_instance_id() & 0x7fffffff)
 	var raw: Array = []
 	for i in SEAM_POINTS:
-		raw.append(rng.randf_range(-6.0, 6.0))
+		raw.append(rng.randf_range(-5.8, 5.8))
 	var out := PackedVector2Array()
 	for i in SEAM_POINTS:
 		var prev: float = raw[maxi(i - 1, 0)]
@@ -173,14 +183,16 @@ func _build() -> void:
 	if not has_art or ART_TITLE_Y.has(style):
 		# 美术图底部有空白铭牌，标题正好写进去；没有铭牌的档位不加字
 		var title := Label.new()
-		title.text = "萝卜卡包"
+		title.text = str(PACK_TITLES.get(style, "萝卜卡包"))
 		title.position = Vector2(0, float(ART_TITLE_Y.get(style, 237.0)) if has_art else 237.0)
 		title.size = Vector2(PACK_SIZE.x,46)
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		title.add_theme_font_override("font",FONT)
-		title.add_theme_font_size_override("font_size",22 if has_art else 29)
+		title.add_theme_font_size_override("font_size",20 if has_art else 27)
 		title.add_theme_color_override("font_color",_style_conf().accent)
+		title.add_theme_constant_override("outline_size", 4)
+		title.add_theme_color_override("font_outline_color", Color(0.08, 0.05, 0.03, 0.85))
 		_bottom.add_child(title)
 
 	_top = Polygon2D.new()
@@ -371,8 +383,70 @@ func _apply_progress(value: float) -> void:
 			aura_style.shadow_size = int(14.0 + 18.0 * progress)
 	# 拖动中整包轻微抖，手感更像在撕；松手/完成时归零
 	if is_dragging:
-		rotation = sin(float(Time.get_ticks_msec()) * 0.045) * 0.006 * progress
+		rotation = sin(float(Time.get_ticks_msec()) * 0.048) * (0.008 + 0.012 * progress) * (0.5 + 0.5 * progress)
+		if progress - _last_step >= FOIL_STEP_DELTA:
+			_last_step = progress
+			_emit_foil_flake(front)
+			tear_step.emit(progress)
 	tear_progress_changed.emit(progress)
+
+func _emit_foil_flake(front_x: float) -> void:
+	if reduced_motion or not is_inside_tree():
+		return
+	var accent: Color = _style_conf().get("accent", glow_color)
+	for _k in 2:
+		var flake := Panel.new()
+		var sz := randf_range(3.5, 7.0)
+		var st := StyleBoxFlat.new()
+		st.bg_color = accent.lerp(Color.WHITE, randf_range(0.35, 0.8))
+		st.set_corner_radius_all(1)
+		flake.add_theme_stylebox_override("panel", st)
+		flake.size = Vector2(sz, sz * 0.72)
+		flake.pivot_offset = flake.size * 0.5
+		flake.position = Vector2(clampf(front_x, 8.0, PACK_SIZE.x - 8.0), _seam_y) + Vector2(randf_range(-5.0, 5.0), randf_range(-4.0, 4.0))
+		flake.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		flake.z_index = 8
+		add_child(flake)
+		var drift := Vector2(randf_range(16.0, 52.0), randf_range(-34.0, 14.0))
+		var tw := flake.create_tween()
+		tw.tween_property(flake, "position", flake.position + drift, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.parallel().tween_property(flake, "rotation", randf_range(-2.6, 2.6), 0.28)
+		tw.parallel().tween_property(flake, "modulate:a", 0.0, 0.28)
+		tw.chain().tween_callback(flake.queue_free)
+
+func _on_stand_enter() -> void:
+	if not stand_selectable or input_enabled or is_completed or reduced_motion:
+		return
+	_stand_hover = true
+	stand_hovered.emit(true)
+	if _hover_tween != null and _hover_tween.is_valid():
+		_hover_tween.kill()
+	z_index = 12
+	_hover_tween = create_tween()
+	_hover_tween.tween_property(self, "scale", Vector2.ONE * 0.885, 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if _aura != null:
+		var st := _aura.get_theme_stylebox("panel") as StyleBoxFlat
+		if st != null:
+			st.shadow_color = Color(glow_color.r, glow_color.g, glow_color.b, 0.28)
+			st.shadow_size = 24
+
+func _on_stand_exit() -> void:
+	if not _stand_hover:
+		return
+	_stand_hover = false
+	stand_hovered.emit(false)
+	if not stand_selectable or input_enabled or is_completed:
+		return
+	if _hover_tween != null and _hover_tween.is_valid():
+		_hover_tween.kill()
+	z_index = 5
+	_hover_tween = create_tween()
+	_hover_tween.tween_property(self, "scale", Vector2.ONE * 0.82, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if _aura != null:
+		var st := _aura.get_theme_stylebox("panel") as StyleBoxFlat
+		if st != null:
+			st.shadow_color = Color(glow_color.r, glow_color.g, glow_color.b, 0.09)
+			st.shadow_size = 16
 
 func _update_line() -> void:
 	if _line == null:
@@ -416,6 +490,7 @@ func _input(event: InputEvent) -> void:
 					if Rect2(Vector2.ZERO, control.size).has_point(button_pos):
 						return
 			_kill_snap()
+			_last_step = -1.0
 			_apply_progress(0.0)
 			_drag_start = local
 			is_dragging = true
@@ -436,7 +511,13 @@ func _update_drag(surface: Control, pointer: Vector2) -> void:
 	var local := surface.get_global_transform_with_canvas().affine_inverse() * pointer
 	var delta := local - _drag_start
 	var target := PACK_SIZE.x * DRAG_TARGET_RATIO
-	_apply_progress(delta.x / target if delta.x >= absf(delta.y) else 0.0)
+	if delta.x <= 0.0 or delta.x < absf(delta.y) * 0.68:
+		_apply_progress(0.0)
+		return
+	var raw := clampf(delta.x / target, 0.0, 1.15)
+	# Tactile nonlinear foil resistance: taut bite on initial seal, smooth tear, quick snap past 78%
+	var shaped := raw * 0.78 if raw < 0.18 else (0.1404 + (raw - 0.18) * 1.055 if raw < 0.78 else 0.7734 + (raw - 0.78) * 1.25)
+	_apply_progress(shaped)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
@@ -542,5 +623,7 @@ func _kill_snap() -> void:
 
 func _exit_tree() -> void:
 	_kill_snap()
+	if _hover_tween != null and _hover_tween.is_valid():
+		_hover_tween.kill()
 	if _exit_tween != null and _exit_tween.is_valid():
 		_exit_tween.kill()

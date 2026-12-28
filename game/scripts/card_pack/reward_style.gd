@@ -12,8 +12,8 @@ const TOP_PROFIT_RATIO := 2.0
 
 const CARD_FONT := [40, 44, 46]
 const CARD_DELAY := 0.07
-const EPIC_VALUE_DELAY := 0.28
-const LEGENDARY_VALUE_DELAY := 0.30
+const EPIC_VALUE_DELAY := 0.56
+const LEGENDARY_VALUE_DELAY := 0.80
 const BULK_FLIP_SPEED := 2.05
 const BULK_STEP_GAP := 0.05
 const CARD_ROLL := [0.0, 0.14, 0.21]
@@ -29,13 +29,18 @@ const WALLET_TIME := [0.34, 0.37, 0.45, 0.56, 0.68]
 const GOLD := Color("ffdb82")
 const NEUTRAL := Color("d8cbb6")
 
-static func card_tier(value: int, cost: int) -> int:
+static func card_tier(value: int, cost: int, star: int = 0) -> int:
 	var basis := maxi(1, cost)
+	var tier := 0
 	if value >= maxi(25, ceili(basis * CARD_TOP_RATIO)):
+		tier = 2
+	elif value >= maxi(8, ceili(basis * CARD_HIGH_RATIO)):
+		tier = 1
+	if star >= 5:
 		return 2
-	if value >= maxi(8, ceili(basis * CARD_HIGH_RATIO)):
-		return 1
-	return 0
+	if star == 4:
+		return maxi(1, tier)
+	return tier
 
 static func profit_tier(net: int, cost: int) -> int:
 	if net < 0:

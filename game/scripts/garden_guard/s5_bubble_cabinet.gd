@@ -69,7 +69,8 @@ func paint_v2(c: CanvasItem, cabinet: Texture2D) -> void:
 		c.draw_texture_rect(title_tag, Rect2(4, 3, 112, 44), false)
 	var score_style := Journal.style("scene/bubble/bub_score_board")
 	if score_style != null:
-		c.draw_style_box(score_style, Rect2(120, 0, 184, 48))
+		# Account for expand_margin [2,2,2,3] so outer frame stays cleanly inside top wooden nav (y=4..44)!
+		c.draw_style_box(score_style, Rect2(124, 6, 176, 35))
 	var gauge := Journal.texture("scene/bubble/bub_gauge_panel")
 	if gauge != null:
 		c.draw_texture_rect(gauge, Rect2(10, 320, 182, 74), false)

@@ -19,9 +19,9 @@ const EVENTS := ["stage", "launch", "rail", "paddle", "hit", "break", "burst", "
 const EVENT_VALUE_LIMITS := {"stage":Data.MAX_STAGE, "clear":Data.MAX_STAGE, "finish":Data.SCORE_CAP, "combo":Limits.COUNTER}
 const EPS := .0001
 ## With a handful of crates left, this long without a hit summons the gentle aim.
-const STALL_WAIT := 6.0
+const STALL_WAIT := 3.5
 ## Rail bounces without touching a crate also count as a stalled ball.
-const RAIL_LIMIT := 18
+const RAIL_LIMIT := 14
 
 static func prepare(a: Dictionary) -> void:
 	a.breakout = {"v": 1, "tick": 0.0, "balls": [], "drops": [], "bolts": [], "bricks": [],
@@ -176,7 +176,12 @@ static func step(a: Dictionary, dt: float) -> void:
 	s.serve_in = maxf(0.0, s.serve_in - dt)
 	a.feedback_for = maxf(0.0, a.feedback_for - dt)
 	a.ready_for = maxf(0.0, a.ready_for - dt)
-	s.paddle_v = lerpf(s.paddle_v, clampf((a.pet_x - s.last_x) / dt, -750.0, 750.0), .24)
+	if not is_equal_approx(a.pet_x, s.last_x):
+		s.paddle_v = lerpf(s.paddle_v, clampf((a.pet_x - s.last_x) / dt, -750.0, 750.0), .32)
+	else:
+		s.paddle_v *= 0.90
+		if absf(s.paddle_v) < 0.5:
+			s.paddle_v = 0.0
 	s.last_x = a.pet_x
 	# A run clock paces drops and the anti-stall help. It never ends the run.
 	if a.shots > 0:
@@ -376,7 +381,7 @@ static func move_ball(a: Dictionary, ball: Dictionary, time: float) -> void:
 				hit = Vector3(0, 1, maxf(0.0, t))
 		elif d.y > EPS:
 			var paddle := Rect2(a.pet_x - half, PADDLE_Y, half * 2, 10)
-			var contact := sweep_rect(p, d, paddle, RADIUS) if p.y <= PADDLE_Y else Vector3(0, 0, 2)
+			var contact := sweep_rect(p, d, paddle, RADIUS) if p.y <= PADDLE_Y + 5.0 else Vector3(0, 0, 2)
 			if contact.z < hit.z and contact.y < -.04:
 				hit = contact
 				surface = "paddle"
@@ -449,27 +454,29 @@ static func move_ball(a: Dictionary, ball: Dictionary, time: float) -> void:
 
 static func damage_impact(a: Dictionary, brick: Dictionary, direction: Vector2, ball_id: int) -> void:
 	var force: int = Data.POWERS.fire[2] if ball_id > 0 and active(a, "fire") else 1
-	var chain: Array[Vector3] = []
+	var chain: Array[Vector4] = []
 	if ball_id > 0 and active(a, "blast"):
-		chain.append(Vector3(brick.col, brick.row, Data.POWERS.blast[2]))
-	damage(a, brick, force, direction, ball_id, chain)
+		chain.append(Vector4(brick.col, brick.row, Data.POWERS.blast[2], 0.0))
+	damage(a, brick, force, direction, ball_id, chain, 0)
 	var cursor := 0
 	while cursor < chain.size():
 		var blast := chain[cursor]
 		cursor += 1
 		var origin := ORIGIN + Vector2(blast.x, blast.y) * CELL
-		emit(a, "burst", origin, "X", int(blast.z), Vector2.ZERO, 0)
+		var wave_dx: float = clampf(blast.w * 0.1, 0.0, 1.0)
+		emit(a, "burst", origin, "X", int(blast.z), Vector2(wave_dx, 0.0), 0)
 		for next in a.breakout.bricks:
-			if next.col == blast.x and next.row == blast.y:
+			if next.col == int(blast.x) and next.row == int(blast.y):
 				continue
 			var offset := center(next) - origin
 			if offset.length_squared() <= blast.z * blast.z and next.hp > 0:
-				damage(a, next, 1, offset.normalized(), 0, chain)
+				damage(a, next, 1, offset.normalized(), 0, chain, int(blast.w) + 1)
 
 static func damage(a: Dictionary, b: Dictionary, force: int, direction: Vector2, ball_id: int,
-		chain: Array[Vector3]) -> void:
+		chain: Array[Vector4], wave: int = 0) -> void:
 	var p := center(b)
 	if b.type == "#":
+		a.breakout["rails"] = mini(400, int(a.breakout.get("rails", 0)) + 1)
 		emit(a, "hit", p, b.type, 0, direction, b.id)
 		return
 	if b.hp == 0:
@@ -485,19 +492,20 @@ static func damage(a: Dictionary, b: Dictionary, force: int, direction: Vector2,
 		return
 	s.left -= 1
 	s.last_break = a.elapsed
-	s.assist = false
+	if s.left > 2:
+		s.assist = false
 	a.combo += 1
 	a.best_combo = maxi(a.best_combo, a.combo)
 	@warning_ignore("integer_division")
 	var combo_bonus: int = mini(15, int(a.combo / 4) * 3)
 	var points: int = Data.BRICKS[b.type][1] + combo_bonus
-	if ball_id > 0 and active(a, "gold"):
+	if active(a, "gold"):
 		points *= int(Data.POWERS.gold[2])
 	EconomyScore.note_credit(a, points)
 	a.score = mini(Data.SCORE_CAP, a.score + points)
 	emit(a, "break", p, b.type, points, direction, b.id)
 	if b.type == "X":
-		chain.append(Vector3(b.col, b.row, Data.CHAIN_RADIUS))
+		chain.append(Vector4(b.col, b.row, Data.CHAIN_RADIUS, float(wave)))
 	if b.type == "L" or (s.drops.size() < Data.MAX_DROPS and a.elapsed >= s.next_drop
 			and rng(a, 1000) < Data.DROP_CHANCE * 1000):
 		drop(a, p, b.type == "L")
@@ -548,11 +556,36 @@ static func apply_power(a: Dictionary, kind: String, location: Vector2) -> void:
 		var count := mini(int(spec[2]) - int(not s.balls.is_empty()), Data.MAX_BALLS - s.balls.size())
 		if count > 0:
 			var origin := serve_point(a)
+			var base_angle := 0.0
+			var speed := base_speed(a)
+			var best_y := INF
+			var has_air := false
+			for existing in s.balls:
+				if float(existing.hold) > 0.0:
+					continue
+				if float(existing.y) < best_y:
+					best_y = float(existing.y)
+					origin = Vector2(clampf(float(existing.x), FIELD.position.x + RADIUS + 2.0, FIELD.end.x - RADIUS - 2.0),
+						clampf(float(existing.y), FIELD.position.y + RADIUS + 2.0, PADDLE_Y - RADIUS - 2.0))
+					var ev := Vector2(float(existing.vx), float(existing.vy))
+					speed = clampf(ev.length(), base_speed(a), MAX_SPEED)
+					if ev.length_squared() > 1.0:
+						base_angle = atan2(ev.x, -absf(ev.y))
+					has_air = true
 			for i in range(count):
-				var angle := lerpf(-1.02, 1.02, (i + .5) / count)
-				s.balls.append(new_ball(a, origin, motion_direction(Vector2(sin(angle), -cos(angle))) * base_speed(a)))
+				var spread := lerpf(-0.78, 0.78, (i + .5) / count) if has_air else lerpf(-1.02, 1.02, (i + .5) / count)
+				var angle := clampf(base_angle + spread, -1.18, 1.18) if has_air else spread
+				s.balls.append(new_ball(a, origin, motion_direction(Vector2(sin(angle), -cos(angle))) * speed))
 			emit(a, "split", origin, kind, count)
 			a.await_launch = false
+		else:
+			EconomyScore.note_credit(a, 80)
+			a.score = mini(Data.SCORE_CAP, a.score + 80)
+			for active_k in s.powers.keys():
+				var cap_t: float = float(Data.POWERS[active_k][1])
+				if cap_t > 0.0:
+					s.powers[active_k] = minf(cap_t, float(s.powers[active_k]) + 2.5)
+			emit(a, "split", location, kind, 80)
 		return
 	s.powers[kind] = float(spec[1])
 	match kind:

@@ -7,6 +7,7 @@ const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 signal clicked(view)
 signal flip_completed(data)
 signal charge_started(data)
+signal card_hovered(view)
 
 const PerspectiveShader = preload("res://scripts/card_pack/shaders/perspective.gdshader")
 const GardenPrint = preload("res://scripts/card_pack/shaders/garden_print.gdshader")
@@ -54,9 +55,13 @@ var _back: Control
 var _front: Control
 var _medallion: Control
 var _art_home := Vector2.ZERO
+var _portrait_plate: Panel
 var _art: TextureRect
 var _foil: ColorRect
 var _glow: Panel
+var _new_badge: PanelContainer
+var _new_badge_tween: Tween
+var is_new_copy := false
 var _price: Label
 var _aura: Array = []
 var _art_shadow: TextureRect
@@ -373,6 +378,18 @@ func _build_front(w: float, h: float) -> void:
 	_medallion.size = Vector2(438, 438)
 	_medallion.position = ART_AREA.get_center() * SUPERSAMPLE - _medallion.size * 0.5
 	_front.add_child(_medallion)
+	# Subtle unified collector frame vignette for portraits without circular album_print
+	_portrait_plate = Panel.new()
+	_portrait_plate.size = Vector2(356, 356)
+	_portrait_plate.position = ART_AREA.get_center() * SUPERSAMPLE - _portrait_plate.size * 0.5
+	_portrait_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var plate_style := StyleBoxFlat.new()
+	plate_style.bg_color = Color(0.99, 0.96, 0.89, 0.42)
+	plate_style.border_color = Color(0.65, 0.52, 0.36, 0.34)
+	plate_style.set_border_width_all(3)
+	plate_style.set_corner_radius_all(178)
+	_portrait_plate.add_theme_stylebox_override("panel", plate_style)
+	_front.add_child(_portrait_plate)
 	_art_shadow = TextureRect.new()
 	_art_shadow.modulate = Color(0.16, 0.10, 0.055, 0.17)
 	_art = TextureRect.new()
@@ -465,6 +482,35 @@ func _build_front(w: float, h: float) -> void:
 	_price_row.add_child(_price_coin)
 	_place_price()
 
+	# First-copy collector wax seal badge ("NEW · ×1.5") mounted on _surface
+	_new_badge = PanelContainer.new()
+	_new_badge.name = "CardNewWaxSeal"
+	_new_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_new_badge.position = Vector2(CARD_SIZE.x - 104.0, -8.0)
+	_new_badge.size = Vector2(108.0, 28.0)
+	_new_badge.pivot_offset = Vector2(54.0, 14.0)
+	_new_badge.rotation = deg_to_rad(5.5)
+	_new_badge.z_index = 6
+	var wax := StyleBoxFlat.new()
+	wax.bg_color = Color("b7372d")
+	wax.border_color = Color("f8dfa0")
+	wax.set_border_width_all(2)
+	wax.set_corner_radius_all(12)
+	wax.shadow_color = Color(0.18, 0.05, 0.03, 0.55)
+	wax.shadow_size = 6
+	wax.shadow_offset = Vector2(0, 2)
+	wax.content_margin_left = 8
+	wax.content_margin_right = 8
+	wax.content_margin_top = 2
+	wax.content_margin_bottom = 2
+	_new_badge.add_theme_stylebox_override("panel", wax)
+	var wax_label := _make_label("NEW · ×1.5", 13, Color("fff7e0"))
+	wax_label.add_theme_constant_override("outline_size", 2)
+	wax_label.add_theme_color_override("font_outline_color", Color("571610"))
+	_new_badge.add_child(wax_label)
+	_new_badge.visible = false
+	_surface.add_child(_new_badge)
+
 func _make_label(text: String, font_size: int, color: Color) -> Label:
 	var node := Label.new()
 	node.text = text
@@ -512,6 +558,12 @@ func _apply_data() -> void:
 	_art.texture = data.album_print if data.album_print != null else data.front_texture
 	_art_shadow.texture = _art.texture
 	_art.material = null
+	if _portrait_plate != null:
+		_portrait_plate.visible = data.album_print == null
+		if _portrait_plate.visible:
+			var ps := _portrait_plate.get_theme_stylebox("panel") as StyleBoxFlat
+			if ps != null:
+				ps.border_color = Color(RIMS[index], 0.36)
 	if data.album_print != null:
 		var print_material := ShaderMaterial.new()
 		print_material.shader = GardenPrint
@@ -552,6 +604,30 @@ func show_back_immediately() -> void:
 	is_revealed = false
 	_set_flip(180.0)
 	set_price_visible(false)
+	if _new_badge != null:
+		_new_badge.visible = false
+
+func set_new_copy(enabled: bool) -> void:
+	is_new_copy = enabled
+	if _new_badge != null:
+		_new_badge.visible = enabled and is_revealed
+		if _new_badge.visible:
+			_new_badge.scale = Vector2.ONE
+
+func stamp_new_badge() -> void:
+	if not is_new_copy or _new_badge == null:
+		return
+	_new_badge.visible = true
+	if not motion_enabled:
+		_new_badge.scale = Vector2.ONE
+		return
+	if _new_badge_tween != null and _new_badge_tween.is_valid():
+		_new_badge_tween.kill()
+	_new_badge.scale = Vector2(1.75, 1.75)
+	_new_badge.modulate = Color(1, 1, 1, 0.0)
+	_new_badge_tween = create_tween()
+	_new_badge_tween.tween_property(_new_badge, "modulate:a", 1.0, 0.08)
+	_new_badge_tween.parallel().tween_property(_new_badge, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func reveal(animated: bool = true, speed: float = 1.0) -> void:
 	if is_revealed or is_flipping:
@@ -596,6 +672,8 @@ func _on_flip_done() -> void:
 	is_flipping = false
 	is_revealed = true
 	set_price_visible(not defer_price_reveal)
+	if is_new_copy:
+		stamp_new_badge()
 	_refresh_render_mode()
 	flip_completed.emit(data)
 
@@ -682,7 +760,20 @@ func set_glow(color: Color, strength: float) -> void:
 func _update_card_shadow() -> void:
 	if _glow == null:
 		return
-	var index: int = data.star_index() if data != null and _flip_deg <= 90.0 else 0
+	# Subtle edge gleam on face-down 4★/5★ cards ONLY while cursor hovers them (no table-wide spoiler!)
+	if _flip_deg > 90.0:
+		var style_back := _glow.get_theme_stylebox("panel") as StyleBoxFlat
+		if _hovered and not is_revealed and data != null and data.star >= 4 and not is_dimmed:
+			var edge_tint: Color = data.star_color()
+			style_back.shadow_color = Color(edge_tint.r, edge_tint.g, edge_tint.b, 0.24 if data.star == 4 else 0.34)
+			style_back.shadow_size = 16 if data.star == 4 else 22
+			style_back.shadow_offset = Vector2.ZERO
+		else:
+			style_back.shadow_color = Color(0.04, 0.025, 0.02, 0.46)
+			style_back.shadow_size = 8
+			style_back.shadow_offset = Vector2(0, 5)
+		return
+	var index: int = data.star_index() if data != null else 0
 	var strength: float = HALO_STRENGTHS[index]
 	if index == 1 and motion_enabled and live and not is_dimmed:
 		strength += sin(_light_time * 1.9) * 0.03
@@ -722,16 +813,19 @@ func set_fan_hover_enabled(enabled: bool) -> void:
 		_end_hover(true)
 
 func _start_hover() -> void:
-	if _fan_hover_enabled and is_revealed and is_visible_in_tree():
+	if _fan_hover_enabled and is_visible_in_tree():
 		_hovered = true
 		_hover_pointer = get_local_mouse_position()
-		z_index = 35
+		z_index = 35 if is_revealed else _fan_z + 12
+		_update_card_shadow()
+		card_hovered.emit(self)
 		_animate_hover(1.0, 0.19)
 
 func _end_hover(immediate := false) -> void:
 	if not _hovered and (_hover_progress == 0.0 or not immediate):
 		return
 	_hovered = false
+	_update_card_shadow()
 	_animate_hover(0.0, 0.0 if immediate else 0.24)
 
 func _animate_hover(goal: float, duration: float) -> void:
@@ -751,9 +845,11 @@ func _animate_hover(goal: float, duration: float) -> void:
 func _set_hover_progress(value: float) -> void:
 	_hover_progress = value
 	# Hit testing and the coin award stay at the original fan position.
-	_surface.position.y = -CARD_SIZE.y * 0.065 * value
-	_surface.scale = Vector2.ONE * (1.0 + 0.065 * value)
-	_surface.rotation = -rotation * value * 0.76
+	var lift := 0.065 if is_revealed else 0.042
+	var grow := 0.065 if is_revealed else 0.038
+	_surface.position.y = -CARD_SIZE.y * lift * value
+	_surface.scale = Vector2.ONE * (1.0 + grow * value)
+	_surface.rotation = -rotation * value * (0.76 if is_revealed else 0.45)
 
 func _pose_art(tilt: Vector2) -> void:
 	var index: int = data.star_index()
@@ -830,3 +926,5 @@ func _kill_flip() -> void:
 
 func _exit_tree() -> void:
 	_kill_flip()
+	if _new_badge_tween != null and _new_badge_tween.is_valid():
+		_new_badge_tween.kill()

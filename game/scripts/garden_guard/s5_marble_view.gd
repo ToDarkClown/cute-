@@ -105,6 +105,9 @@ var app_ref: Node
 var level_seen := -1
 var combos_done := 0
 var pop_total := 0
+var stream_t := -1.0
+var heartbeat_cd := 0.0
+var plaque_clean_style: StyleBoxTexture = null
 
 func configure(a: Dictionary, face: Font, reward: int) -> void:
 	activity = a
@@ -258,18 +261,59 @@ static func marble_gloss() -> Texture2D:
 	return Journal.texture("scene/marble/marble_gloss")
 
 func draw_marble(canvas: CanvasItem, at: Vector2, color: int, special: int = 0,
-		size_px: float = 31.0, alpha: float = 1.0, roll: float = 0.0) -> void:
+		size_px: float = 31.0, alpha: float = 1.0, roll: float = 0.0, tangent: Vector2 = Vector2.RIGHT, wild: bool = false) -> void:
 	# @2x textures are 64x64 with a 62 px visible marble diameter.
 	var k := size_px / 62.0
+	var r := size_px * 0.5
 	var mod := Color(1, 1, 1, alpha)
+	if wild:
+		# Morning Dew Rainbow Marble: iridescent rotating halo + pearl core!
+		var hue := fposmod(clock * 0.65, 1.0)
+		var irid := Color.from_hsv(hue, 0.55, 1.0, alpha)
+		canvas.draw_circle(at, r, irid, true, -1, true)
+		canvas.draw_arc(at, r * 0.72, clock * 3.0, clock * 3.0 + PI * 1.4, 20, Color.from_hsv(fposmod(hue + 0.35, 1.0), 0.7, 1.0, alpha), 2.8, true)
+		canvas.draw_circle(at + Vector2(-r * 0.25, -r * 0.28), r * 0.32, Color(1.0, 1.0, 1.0, 0.85 * alpha), true, -1, true)
+		return
 	var surf := marble_surface(color)
 	if surf != null:
 		canvas.draw_set_transform(at, roll, Vector2(k, k))
 		canvas.draw_texture(surf, Vector2(-32.0, -32.0), mod)
+	canvas.draw_set_transform(Vector2.ZERO)
+	# Visible 3D tangent-rolling marbled glint (makes even concentric red beads visibly roll!)
+	if special == Rules.SPECIAL_NONE and alpha > 0.3:
+		var band_phase := sin(roll)
+		var glint_off := tangent * (band_phase * r * 0.46)
+		var glint_a := (1.0 - absf(band_phase) * 0.65) * 0.30 * alpha
+		canvas.draw_circle(at + glint_off, r * 0.24, Color(1.0, 0.99, 0.94, glint_a), true, -1, true)
+	# Translucent crystal-core special markings: keeps 100% of bead base color instantly readable!
+	if special != Rules.SPECIAL_NONE:
+		var pulse := 0.75 + 0.25 * sin(clock * 7.0) if not reduced else 0.9
+		match special:
+			Rules.SPECIAL_BOMB:
+				canvas.draw_arc(at, r * 0.78, 0.0, TAU, 22, Color(1.0, 0.82, 0.32, 0.95 * pulse * alpha), 2.4, true)
+				canvas.draw_circle(at, r * 0.26, Color(1.0, 0.96, 0.72, 0.9 * alpha), true, -1, true)
+				for k_ray in range(4):
+					var ang := clock * 2.5 + float(k_ray) * PI * 0.5
+					var dir := Vector2.from_angle(ang)
+					canvas.draw_line(at + dir * (r * 0.34), at + dir * (r * 0.66), Color(1.0, 0.92, 0.56, 0.9 * alpha), 1.6, true)
+			Rules.SPECIAL_FREEZE:
+				canvas.draw_arc(at, r * 0.78, 0.0, TAU, 22, Color(0.68, 0.95, 1.0, 0.95 * pulse * alpha), 2.4, true)
+				for k_ray in range(3):
+					var ang := float(k_ray) * PI / 3.0 + clock * 0.6
+					var dir := Vector2.from_angle(ang)
+					canvas.draw_line(at - dir * (r * 0.52), at + dir * (r * 0.52), Color(0.90, 0.99, 1.0, 0.92 * alpha), 1.5, true)
+			Rules.SPECIAL_RETRO:
+				canvas.draw_arc(at, r * 0.78, 0.0, TAU, 22, Color(0.84, 0.66, 1.0, 0.95 * pulse * alpha), 2.4, true)
+				var back_dir := -tangent
+				var side_dir := tangent.orthogonal()
+				for step_c: float in [-1.5, 3.5]:
+					var tip: Vector2 = at + back_dir * (r * 0.22 + step_c)
+					canvas.draw_polyline(PackedVector2Array([
+						tip - back_dir * 4.2 + side_dir * 4.2,
+						tip,
+						tip - back_dir * 4.2 - side_dir * 4.2
+					]), Color(0.98, 0.93, 1.0, 0.95 * alpha), 1.8, true)
 	canvas.draw_set_transform(at, 0.0, Vector2(k, k))
-	var overlay := marble_special(special)
-	if overlay != null:
-		canvas.draw_texture(overlay, Vector2(-32.0, -32.0), mod)
 	var gloss := marble_gloss()
 	if gloss != null:
 		canvas.draw_texture(gloss, Vector2(-32.0, -32.0), mod)
@@ -341,7 +385,7 @@ func draw_backdrop() -> void:
 ## The pond is a garden feature, not a fixed decoration: a generated track may
 ## run straight through it. The water moves to the first candidate that stays
 ## clear of both the chain and the launcher, and is dropped if none is free.
-const POND_SPOTS := [Vector2(246, 202), Vector2(152, 212), Vector2(330, 188)]
+const POND_SPOTS := [Vector2(118, 224), Vector2(362, 164), Vector2(148, 146), Vector2(332, 248), Vector2(246, 202)]
 
 var pond_at := Vector2.INF
 
@@ -351,13 +395,13 @@ func pond_center() -> Vector2:
 	var data := track()
 	var start := launcher()
 	for spot in POND_SPOTS:
-		if spot.distance_to(start) < 96.0:
+		if spot.distance_to(start) < 68.0:
 			continue
 		if data.get("points", PackedVector2Array()).size() < 4:
 			pond_at = spot
 			return pond_at
 		var near := Track.nearest(data, spot)
-		if Track.point_at(data, near).distance_to(spot) > 74.0:
+		if Track.point_at(data, near).distance_to(spot) > 46.0:
 			pond_at = spot
 			return pond_at
 	pond_at = Vector2(0, 0)
@@ -436,14 +480,61 @@ func draw_beads() -> void:
 	if activity.is_empty():
 		return
 	var beads: Array = activity.marble.beads
+	var data := track()
 	var offset := Vector2.ZERO
 	if not reduced and shake > 0.0:
-		offset = Vector2(sin(shake * 160.0) * minf(2.4, shake * 12.0), 0.0)
+		var amp := minf(4.2, shake * 18.0)
+		offset = Vector2(sin(shake * 160.0) * amp, cos(shake * 195.0) * amp * 0.6)
+	# Render rich dual magnetic energy strands + lock-on rings + streaming sparks across matching-color gaps!
+	var groups := Rules.group_bounds(beads)
+	if groups.size() > 1 and not reduced:
+		var charging: bool = float(activity.marble.get("mag_charge", 0.0)) > 0.0
+		for g in range(1, groups.size()):
+			var front_idx: int = groups[g - 1][1]
+			var rear_idx: int = groups[g][0]
+			if int(beads[front_idx].color) != int(beads[rear_idx].color):
+				continue
+			var s_front: float = float(vis.get(int(beads[front_idx].id), float(beads[front_idx].s)))
+			var s_rear: float = float(vis.get(int(beads[rear_idx].id), float(beads[rear_idx].s)))
+			var p_front := Track.point_at(data, s_front) + offset
+			var p_rear := Track.point_at(data, s_rear) + offset
+			var strand_col := tint(int(beads[rear_idx].color)).lightened(0.45)
+			var pulse_ring: float = 0.72 + 0.28 * sin(clock * 24.0)
+			# Glowing lock-on attraction halos around both opposing gap beads
+			for end_pt: Vector2 in [p_front, p_rear]:
+				bead_layer.draw_arc(end_pt, 17.5 + (2.0 * pulse_ring if charging else 0.8), 0.0, TAU, 24,
+					Color(strand_col, 0.86), 2.4, true)
+				bead_layer.draw_arc(end_pt, 20.5, 0.0, TAU, 24, Color(1.0, 0.96, 0.78, 0.42 * pulse_ring), 1.4, true)
+			# Dual curved sinusoidal magnetic strands hugging the track curve between front and rear
+			var strand_a := PackedVector2Array()
+			var strand_b := PackedVector2Array()
+			var seg_steps := 10
+			for k in range(seg_steps + 1):
+				var u: float = float(k) / float(seg_steps)
+				var s_at: float = lerpf(s_front, s_rear, u)
+				var pt := Track.point_at(data, s_at) + offset
+				var perp := Track.tangent_at(data, s_at).orthogonal()
+				var env := sin(PI * u)
+				var wave := sin(u * TAU * 1.5 - clock * 26.0) * (5.8 if charging else 4.2) * env
+				strand_a.append(pt + perp * wave)
+				strand_b.append(pt - perp * wave * 0.85)
+			bead_layer.draw_polyline(strand_a, Color(strand_col, 0.85), 2.8, true)
+			bead_layer.draw_polyline(strand_b, Color(1.0, 0.97, 0.80, 0.72), 1.8, true)
+			# Animated golden attraction sparks racing from FRONT toward REAR to clearly show pullback direction!
+			for sp_i in range(3):
+				var sp_u: float = fposmod(clock * 2.6 + float(sp_i) / 3.0, 1.0)
+				var sp_pt := Track.point_at(data, lerpf(s_front, s_rear, sp_u)) + offset
+				var sp_r: float = (2.8 if charging else 3.4) * sin(PI * sp_u)
+				if sp_r > 0.4:
+					bead_layer.draw_circle(sp_pt, sp_r + 1.4, Color(strand_col, 0.45), true, -1, true)
+					bead_layer.draw_circle(sp_pt, sp_r, Color(1.0, 0.99, 0.88, 0.95), true, -1, true)
+	var frozen: float = float(activity.marble.get("freeze", 0.0))
 	for i in range(beads.size() - 1, -1, -1):
 		var bead: Dictionary = beads[i]
 		var id := int(bead.id)
 		var shown: float = float(vis.get(id, float(bead.s)))
-		var at := Track.point_at(track(), shown) + offset
+		var at := Track.point_at(data, shown) + offset
+		var tang := Track.tangent_at(data, shown)
 		var radius := 15.5
 		var size := radius * 2.0
 		var compression := squeeze_at(at)
@@ -455,12 +546,15 @@ func draw_beads() -> void:
 		elif compression > 0.0:
 			size *= 1.0 - 0.075 * compression
 		bead_layer.draw_circle(at + Vector2(1.2, 4.4), radius * 0.90 * (size / (radius * 2.0)),
-			Color(0.14, 0.18, 0.08, 0.22), true, -1, true)
+			Color(0.14, 0.18, 0.08, 0.24), true, -1, true)
 		var special := int(bead.special)
-		# Roll follows the arc length: forward while the chain advances, backward
-		# during a retro pull, and perfectly still while the chain is frozen.
 		var roll := 0.0 if special != Rules.SPECIAL_NONE else fmod(shown / Rules.BEAD_RADIUS, TAU)
-		draw_marble(bead_layer, at, int(bead.color), special, size, 1.0, roll)
+		draw_marble(bead_layer, at, int(bead.color), special, size, 1.0, roll, tang)
+		# Per-bead frost shell while frozen (instead of covering the turret face!)
+		if frozen > 0.0:
+			var fa := clampf(frozen / 0.45, 0.0, 1.0)
+			bead_layer.draw_arc(at, size * 0.50, 0.0, TAU, 20, Color(0.76, 0.96, 1.0, 0.80 * fa), 2.0, true)
+			bead_layer.draw_circle(at + Vector2(-4.5, -4.5), 2.4, Color(1.0, 1.0, 1.0, 0.72 * fa), true, -1, true)
 	draw_ghosts(bead_layer, offset)
 
 ## How much a collapse is pinching this spot: beads near a closing seam squash
@@ -530,6 +624,9 @@ func draw_rig() -> void:
 func draw_front() -> void:
 	if activity.is_empty():
 		return
+	draw_burrow_caps(front)
+	draw_berry(front)
+	draw_clear_stream(front)
 	draw_aim(front)
 	draw_shot(front)
 	draw_particles(front)
@@ -540,6 +637,68 @@ func draw_front() -> void:
 	draw_banner(front)
 	if bool(activity.get("paused", false)) and not bool(activity.get("ended", false)) and not bool(activity.get("level_done", false)):
 		draw_pause(front)
+
+## Foreground burrow archway lips drawn ABOVE bead_layer so beads physically emerge from & enter the holes!
+func draw_burrow_caps(canvas: CanvasItem) -> void:
+	var data := track()
+	var start_pt := Track.point_at(data, 0.0)
+	var start_t := Track.tangent_at(data, 0.0)
+	var start_at := start_pt - start_t * 11.0
+	var s_perp := start_t.orthogonal()
+	# Mossy stone arch lip over start grotto
+	canvas.draw_arc(start_at, 19.0, (-start_t).angle() - 1.15, (-start_t).angle() + 1.15, 16, Color("5c4832"), 6.5, true)
+	canvas.draw_arc(start_at, 19.0, (-start_t).angle() - 1.05, (-start_t).angle() + 1.05, 14, Color("7ba05c"), 3.2, true)
+	# Tree burrow hood + active suction vortex over end hole
+	var end_pt := Track.point_at(data, data.length)
+	var end_t := Track.tangent_at(data, data.length)
+	var end_at := end_pt + end_t * 7.0
+	var danger: float = clampf(float(activity.marble.get("danger", 0.0)), 0.0, 1.0)
+	if danger > 0.65 or danger_pulse > 0.0:
+		var heat := maxf(smoothstep(0.65, 1.0, danger), clampf(danger_pulse / 1.2, 0.0, 1.0))
+		for k in range(2):
+			var phase := fposmod(clock * 1.8 + float(k) * 0.5, 1.0)
+			var vr := lerpf(28.0, 6.0, phase)
+			canvas.draw_arc(end_at, vr, clock * 4.0 + float(k) * PI, clock * 4.0 + float(k) * PI + PI * 1.25, 18,
+				Color(Color("ff7a4a"), heat * sin(PI * phase) * 0.68), 2.2, true)
+	canvas.draw_arc(end_at, 20.0, end_t.angle() - 1.1, end_t.angle() + 1.1, 16, Color("4a3220"), 6.5, true)
+	canvas.draw_arc(end_at, 20.0, end_t.angle() - 0.95, end_t.angle() + 0.95, 14, Color("8d6644"), 2.6, true)
+
+## Timed Golden Dew Berry target floating in open meadow space
+func draw_berry(canvas: CanvasItem) -> void:
+	var berry: Dictionary = activity.marble.get("berry", {})
+	if berry.is_empty():
+		return
+	var at := Vector2(float(berry.x), float(berry.y))
+	var ttl := float(berry.ttl)
+	var bob := 0.0 if reduced else sin(clock * 5.2) * 3.0
+	var pos := at + Vector2(0, bob)
+	var alpha := clampf(ttl / 0.8, 0.0, 1.0)
+	var pulse := 0.75 + 0.25 * sin(clock * 8.0) if not reduced else 0.9
+	canvas.draw_circle(pos, 17.5 + pulse * 3.5, Color(GOLD, 0.16 * alpha), true, -1, true)
+	canvas.draw_arc(pos, 15.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(ttl / 7.5, 0.0, 1.0), 24,
+		Color(GOLD, 0.85 * alpha), 2.0, true)
+	canvas.draw_circle(pos, 10.5, Color("d88f1e", alpha), true, -1, true)
+	canvas.draw_circle(pos + Vector2(-1.5, -2.0), 7.8, Color("ffd966", alpha), true, -1, true)
+	canvas.draw_circle(pos + Vector2(-3.5, -4.0), 3.0, Color(1.0, 1.0, 0.92, 0.9 * alpha), true, -1, true)
+	# Twin green dew leaves on top
+	ellipse(canvas, pos + Vector2(-3.0, -10.5), 4.5, 2.2, Color("5ba852", alpha))
+	ellipse(canvas, pos + Vector2(3.5, -10.5), 4.5, 2.2, Color("72be62", alpha))
+
+## Emerald Stream Sweep racing down the cleared stone path on wave/level victory!
+func draw_clear_stream(canvas: CanvasItem) -> void:
+	if stream_t < 0.0 or stream_t >= 1.0 or reduced:
+		return
+	var data := track()
+	var length := float(data.length)
+	var head_s := stream_t * length
+	for i in range(10):
+		var s := head_s - float(i) * 18.0
+		if s < 0.0 or s > length:
+			continue
+		var p := Track.point_at(data, s)
+		var k := 1.0 - float(i) / 10.0
+		canvas.draw_circle(p, 5.0 + 7.5 * k, Color(0.54, 0.96, 0.74, 0.58 * k), true, -1, true)
+		canvas.draw_circle(p, 2.5 + 3.5 * k, Color(1.0, 0.98, 0.84, 0.85 * k), true, -1, true)
 
 func draw_pause(canvas: CanvasItem) -> void:
 	canvas.draw_rect(FIELD, Color(0.14, 0.11, 0.07, 0.42))
@@ -557,11 +716,35 @@ func draw_pause(canvas: CanvasItem) -> void:
 	var iw := font.get_string_size(info, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	canvas.draw_string(font, Vector2(240.0 - iw * 0.5, 228.0), info, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("48967d"))
 
+func _clean_plaque_style() -> StyleBoxTexture:
+	if plaque_clean_style != null:
+		return plaque_clean_style
+	var base := Journal.style("scene/marble/hud_plaque")
+	if base == null:
+		return null
+	var copy := base.duplicate() as StyleBoxTexture
+	if copy.texture != null:
+		var img := copy.texture.get_image()
+		if img != null:
+			if img.is_compressed():
+				img.decompress()
+			var w := img.get_width()
+			var h := img.get_height()
+			var x0 := maxi(0, w - 38)
+			var y1 := mini(h, 23)
+			# Mirror spotless top-left corner onto top-right green-cloth tape region (keeps bottom-right clover intact).
+			for y in range(y1):
+				for x in range(x0, w):
+					img.set_pixel(x, y, img.get_pixel(w - 1 - x, y))
+			copy.texture = ImageTexture.create_from_image(img)
+	plaque_clean_style = copy
+	return plaque_clean_style
+
 func draw_frame_layer() -> void:
 	var frame_tex := Journal.texture("scene/marble/cabinet_frame")
 	if frame_tex != null:
 		frame_layer.draw_texture_rect(frame_tex, Rect2(Vector2.ZERO, Vector2(480, 400)), false)
-	var plaque := Journal.style("scene/marble/hud_plaque")
+	var plaque := _clean_plaque_style()
 	if plaque != null:
 		frame_layer.draw_style_box(plaque, Rect2(16, 5, 158, 44))
 	var score_box := Journal.style("scene/marble/hud_score")
@@ -589,6 +772,13 @@ func draw_frame_layer() -> void:
 			frame_layer.draw_texture_rect(count_icon, Rect2(236.0, FOOTER_Y + 8.5, 16.0, 12.0), false)
 		var m: Dictionary = activity.get("marble", {})
 		var left: int = (m.get("beads", []) as Array).size() + int(m.get("pending", 0))
+		var total_b: int = maxi(1, int(m.get("total_wave_beads", maxi(1, left))))
+		var clear_ratio: float = clampf(1.0 - float(left) / float(total_b), 0.0, 1.0)
+		# Crisp emerald wave clear progress bar tucked beneath the wave pips
+		var bar_r := Rect2(198.0, FOOTER_Y + 23.0, 66.0, 3.5)
+		frame_layer.draw_rect(bar_r, Color("d4c4a2"))
+		if clear_ratio > 0.01:
+			frame_layer.draw_rect(Rect2(bar_r.position, Vector2(bar_r.size.x * clear_ratio, bar_r.size.y)), Color("4ea876"))
 		if font != null:
 			var text := str(left)
 			var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
@@ -664,7 +854,7 @@ func draw_shot(canvas: CanvasItem) -> void:
 			var k: float = fmod(clock * 6.0 + float(i) * 0.33, 1.0)
 			var spark := at - direction * (7.0 + k * 26.0) + direction.orthogonal() * (2.4 - k * 4.8)
 			canvas.draw_circle(spark, 1.6 * (1.0 - k), Color(1.0, 0.98, 0.88, 0.60 * (1.0 - k) * fade), true, -1, true)
-	draw_bead(canvas, at, int(shot.color), 0, 31.0, fade)
+	draw_marble(canvas, at, int(shot.color), 0, 31.0, fade, 0.0, direction, bool(shot.get("wild", false)))
 	if not reduced:
 		canvas.draw_arc(at, 15.4, 0, TAU, 24, Color(1.0, 1.0, 1.0, 0.16 * fade), 1.2, true)
 
@@ -697,24 +887,25 @@ func draw_loaded(canvas: CanvasItem, pivot: Vector2, direction: Vector2) -> void
 	var seat := pivot + direction * BEAD_SEAT
 	var shelf := cradle_point()
 	var current := int(activity.color)
+	var wild_now: bool = bool(activity.marble.get("wild_loaded", false))
 	if not reduced and swap_time > 0.0:
 		var k: float = 1.0 - clampf(swap_time / SWAP_TIME, 0.0, 1.0)
 		var travel := ease(k, 0.42)
 		var lift := sin(PI * k)
-		# The two marbles pass above and below each other: a 34 px gap keeps
-		# them from melting together while they trade places.
-		draw_bead(canvas, shelf.lerp(seat, travel) + Vector2(0, -17.0 * lift), current, 0, 31.0)
-		draw_bead(canvas, seat.lerp(shelf, travel) + Vector2(0, 17.0 * lift), int(activity.next), 0, 31.0)
+		# Normal-axis swap arc relative to barrel direction so horizontal & vertical aim both arc cleanly!
+		var side_vec := direction.orthogonal() * 16.0 * lift
+		draw_marble(canvas, shelf.lerp(seat, travel) + side_vec, current, 0, 31.0, 1.0, 0.0, direction, wild_now)
+		draw_bead(canvas, seat.lerp(shelf, travel) - side_vec, int(activity.next), 0, 31.0)
 		return
 	if not reduced and load_age < 1.0:
 		var travel := load_ease(load_age)
 		var at := shelf.lerp(seat, travel)
 		var swell := 1.0 + 0.05 * sin(PI * clampf(load_age, 0.0, 1.0))
-		draw_bead(canvas, at, current, 0, 31.0 * swell)
+		draw_marble(canvas, at, current, 0, 31.0 * swell, 1.0, 0.0, direction, wild_now)
 		return
 	# Contact shadow under the seated bead keeps it from floating in the bore.
 	ellipse(canvas, seat + Vector2(1.0, 3.4), 12.0, 5.0, Color(0.10, 0.07, 0.04, 0.30))
-	draw_bead(canvas, seat, current, 0, 31.0)
+	draw_marble(canvas, seat, current, 0, 31.0, 1.0, 0.0, direction, wild_now)
 
 func draw_muzzle(canvas: CanvasItem, pivot: Vector2, direction: Vector2) -> void:
 	# Mouth ring, drawn after the bead so the marble sits inside the bore.
@@ -738,10 +929,21 @@ func draw_muzzle(canvas: CanvasItem, pivot: Vector2, direction: Vector2) -> void
 func draw_next(canvas: CanvasItem) -> void:
 	var shelf := cradle_point()
 	if int(Rules.level_config(activity).get("gen", 1)) >= 2:
-		canvas.draw_circle(shelf + Vector2(0, 1.5), 12.0, Color("695941"), true, -1, true)
-		canvas.draw_circle(shelf, 10.5, Color("e8d5a8"), true, -1, true)
+		# Woven rear basket cradle + swaying carrot leaf tuft integrated with turret rotation
+		var dir := aim_direction()
+		var back := -dir
+		var perp := dir.orthogonal()
+		for leaf_s: float in [-1.0, 0.0, 1.0]:
+			var l_ang := back.angle() + leaf_s * 0.42 + (0.0 if reduced else sin(clock * 4.0 + leaf_s) * 0.06)
+			var l_tip := shelf + Vector2.from_angle(l_ang) * 19.0
+			canvas.draw_line(shelf + back * 7.0, l_tip, Color("4c8b48"), 3.6, true)
+			canvas.draw_line(shelf + back * 8.0, l_tip, Color("7bc066"), 1.8, true)
+		canvas.draw_circle(shelf + Vector2(0, 2.0), 14.0, Color("5a442d"), true, -1, true)
+		canvas.draw_circle(shelf, 12.2, Color("a97d4d"), true, -1, true)
+		canvas.draw_circle(shelf, 10.0, Color("e8d5a8"), true, -1, true)
+		canvas.draw_arc(shelf, 11.2, 0.0, TAU, 18, Color("775332"), 1.5, true)
 		if not activity.ended and not (not reduced and swap_time > 0.0):
-			draw_bead(canvas, shelf, int(activity.next), 0, 18.0)
+			draw_bead(canvas, shelf, int(activity.next), 0, 19.0)
 		return
 	var cup_back := Journal.texture("scene/marble/launcher_cup_back")
 	if cup_back != null:
@@ -810,12 +1012,20 @@ func draw_freeze(canvas: CanvasItem) -> void:
 	var freeze: float = float(activity.marble.freeze)
 	if freeze <= 0.0:
 		return
+	# Soft icy frame border tint + delicate corner frost crystals (per-bead frost shells handle beads; never cover turret face!)
 	var alpha: float = clampf(freeze / 0.5, 0.0, 1.0)
-	canvas.draw_rect(FIELD, Color(0.68, 0.88, 0.95, alpha * 0.12))
-	var idx := 0 if frost_age < 0.10 else 1
-	var frost := Journal.texture("scene/marble/fx_frost_%d" % idx)
-	if frost != null:
-		canvas.draw_texture_rect(frost, Rect2(Vector2(240, 196) - Vector2(48, 48), Vector2(96, 96)), false, Color("d6f2ff", alpha * 0.85))
+	canvas.draw_rect(FIELD, Color(0.62, 0.88, 0.98, alpha * 0.11))
+	canvas.draw_rect(FIELD.grow(-2.0), Color(0.80, 0.96, 1.0, alpha * 0.55), false, 3.0)
+	var f0 := Journal.texture("scene/marble/fx_frost_0")
+	var f1 := Journal.texture("scene/marble/fx_frost_1")
+	var ftex := f0 if (int(floor(clock * 4.0)) % 2 == 0 or f1 == null) else f1
+	if ftex != null:
+		var corners := [Vector2(FIELD.position.x + 12.0, FIELD.position.y + 12.0),
+			Vector2(FIELD.end.x - 12.0, FIELD.position.y + 12.0),
+			Vector2(FIELD.position.x + 12.0, FIELD.end.y - 12.0),
+			Vector2(FIELD.end.x - 12.0, FIELD.end.y - 12.0)]
+		for c_pt: Vector2 in corners:
+			canvas.draw_texture_rect(ftex, Rect2(c_pt - Vector2(9.0, 9.0), Vector2(18.0, 18.0)), false, Color(1.0, 1.0, 1.0, alpha * 0.65))
 
 # ---------------------------------------------------------------- effects
 
@@ -912,11 +1122,27 @@ func receive(event: Dictionary) -> void:
 			center.tier = tier
 			shake = maxf(shake, 0.10 + 0.05 * tier)
 			audio("pop", count)
-			var text := "%+d" % (count * 10)
-			var spot := Vector2(clampf(at.x, 44, 436), clampf(at.y - 20.0, 88, 306))
-			var score := take_effect("text", spot, int(event.color), 0.66, count * 10)
-			score.text = text
-			score.tier = 0 if count < 5 else 1
+		"mag_pull":
+			audio("mag_pull", int(event.value))
+		"gap_shot":
+			banner = "穿隙狙击！+%d" % int(event.value)
+			banner_kind = "clear"
+			banner_time = 0.95
+			spawn_particles(at, GOLD, 12, 2, 1.4)
+			audio("gap_shot", int(event.value))
+		"berry_spawn":
+			spawn_particles(at, GOLD, 6, 2, 0.8)
+		"berry_hit":
+			spawn_particles(at, GOLD, 14, 2, 1.5)
+			var bring := take_effect("ring", at, 3, 0.34, 2)
+			bring.tier = 2
+			audio("berry_hit", int(event.value))
+		"rainbow_ready":
+			banner = "晨露彩虹珠就绪！"
+			banner_kind = "clear"
+			banner_time = 1.05
+			spawn_particles(at, Color("ffdd88"), 14, 2, 1.3)
+			audio("rainbow_ready", 0)
 		"chain":
 			combo_value = int(event.value)
 			combo_time = 0.95
@@ -942,12 +1168,14 @@ func receive(event: Dictionary) -> void:
 			if combo_value >= 4:
 				audio("grand", combo_value)
 		"merge":
-			var contact := take_effect("ring", at, int(event.color), 0.20, 1)
-			contact.tier = 1
-			contact.size = 0.6
-			squeezes.append({"at": at, "age": 0.0, "life": 0.14})
-			spawn_particles(at, Color("efe3c4"), 2, 1, 0.5)
-			audio("merge", 0)
+			var contact := take_effect("ring", at, int(event.color), 0.24, int(event.value))
+			contact.tier = 2 if int(event.value) >= 2 else 1
+			contact.size = 0.9 if int(event.value) >= 2 else 0.6
+			squeezes.append({"at": at, "age": 0.0, "life": 0.16})
+			spawn_particles(at, Color("ffe7a8") if int(event.value) >= 2 else Color("efe3c4"), 6 if int(event.value) >= 2 else 2, 1, 0.9)
+			if int(event.value) >= 2:
+				shake = maxf(shake, 0.12)
+			audio("merge", int(event.value))
 		"bomb":
 			var blast := take_effect("blast_fx", at, 0, 4.0 / 20.0, 4)
 			blast.tier = 4
@@ -978,16 +1206,18 @@ func receive(event: Dictionary) -> void:
 			banner_time = 1.6
 			audio("stage", 0)
 		"level_clear":
-			banner = "第 %d 关通关" % int(event.value)
+			banner = "第 %d 关通关！" % int(event.value)
 			banner_kind = "clear"
 			banner_time = 1.2
-			shake = maxf(shake, 0.2)
+			stream_t = 0.0
+			shake = maxf(shake, 0.24)
 			audio("clear", 0)
 		"clear":
-			banner = "第 %d 波清空" % int(event.value)
+			banner = "第 %d 波清空！" % int(event.value)
 			banner_kind = "clear"
 			banner_time = 1.15
-			shake = maxf(shake, 0.18)
+			stream_t = 0.0
+			shake = maxf(shake, 0.20)
 			for i in range(4):
 				var ring := take_effect("ring", at, i % 2, 0.5 + i * 0.08, 3)
 				ring.tier = 3
@@ -1011,7 +1241,13 @@ func receive(event: Dictionary) -> void:
 			danger_pulse = 1.4
 			audio("hurt", 0)
 		"score":
-			pass
+			# Use the ACTUAL multiplied score from rules (fixing flat count*10 display!)
+			var pts := int(event.value)
+			if pts > 0:
+				var spot := Vector2(clampf(at.x, 44, 436), clampf(at.y - 20.0, 88, 306))
+				var score_fx := take_effect("text", spot, int(event.color), 0.72, pts)
+				score_fx.text = "%+d" % pts
+				score_fx.tier = 1 if pts >= 60 else 0
 
 func audio(cue: String, amount: int) -> void:
 	if audio_ref != null:
@@ -1239,14 +1475,29 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, reward: int, audio: Nod
 		backdrop.queue_redraw()
 		live.queue_redraw()
 		frame_layer.queue_redraw()
-	# The result card is a real layer with real buttons.
-	var done: bool = a.get("level_done", false)
-	var failed: bool = a.ended and not bool(a.get("won", false))
-	var show_result := not a.is_empty() and (done or failed)
+	# Respect level_done_for / end_for so the result popup never covers the final blast & Emerald Stream!
+	var done: bool = bool(a.get("level_done", false))
+	var failed: bool = bool(a.ended) and not bool(a.get("won", false))
+	var done_ready: bool = done and float(a.get("level_done_for", 0.0)) <= 0.0
+	var fail_ready: bool = failed and float(a.get("end_for", 0.0)) <= 0.0
+	var show_result := not a.is_empty() and (done_ready or fail_ready)
 	next_button.visible = show_result and done
 	retry_button.visible = show_result and failed
 	exit_button.visible = show_result
 	_sync_result_panel(a, show_result, done)
+	if stream_t >= 0.0:
+		stream_t += step * 1.45
+		if stream_t >= 1.0:
+			stream_t = -1.0
+	# Subtle danger heartbeat when chain head crosses 82% of the path
+	var d_ratio: float = float(a.marble.get("danger", 0.0)) if a.has("marble") else 0.0
+	if d_ratio >= 0.82 and not a.paused and not a.ended and not done:
+		heartbeat_cd -= step
+		if heartbeat_cd <= 0.0:
+			heartbeat_cd = lerpf(0.75, 0.42, clampf((d_ratio - 0.82) / 0.18, 0.0, 1.0))
+			audio("heartbeat", int((d_ratio - 0.82) * 50.0))
+	else:
+		heartbeat_cd = 0.0
 	if not a.paused:
 		for event in a.events:
 			if event.seq > seen:
@@ -1330,6 +1581,8 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, reward: int, audio: Nod
 	var next: Dictionary = {}
 	var chain_speed: float = float(a.marble.get("move_speed", a.marble.speed))
 	var rate: float = 26.0 + smoothstep(40.0, 210.0, chain_speed) * 220.0
+	if int(a.marble.get("mag_gap", -1)) >= 0 or float(a.marble.get("kb_left", 0.0)) > 0.0 or float(a.marble.get("retro", 0.0)) > 0.0:
+		rate = maxf(rate, 54.0)
 	var ease_factor: float = 1.0 if reduced else 1.0 - exp(-rate * dt)
 	for bead in beads:
 		var id := int(bead.id)
@@ -1365,8 +1618,8 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, reward: int, audio: Nod
 	# The rig only repaints when the barrel moves, reloads, swaps or recoils.
 	var key: float = aim_angle() * 500.0 + minf(recoil_age, 0.30) * 240.0 + load_age * 60.0 \
 		+ swap_time * 80.0 + flash * 120.0 + float(activity.get("color", 0)) * 0.13 \
-		+ float(activity.get("next", 0)) * 0.017
-	if absf(key - rig_key) > 0.0005:
+		+ float(activity.get("next", 0)) * 0.017 + (0.005 if bool(activity.marble.get("wild_loaded", false)) else 0.0)
+	if absf(key - rig_key) > 0.0005 or bool(activity.marble.get("wild_loaded", false)):
 		rig_key = key
 		rig.queue_redraw()
 

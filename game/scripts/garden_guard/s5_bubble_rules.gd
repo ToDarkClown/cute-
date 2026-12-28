@@ -21,7 +21,7 @@ const COIN_GOALS := [240, 480]
 const BOMB := 6
 const RAINBOW := 7
 const GOLD := 8
-const EVENTS := ["warn", "combo", "bomb", "rainbow", "gold", "power_ready", "reward"]
+const EVENTS := ["warn", "combo", "bomb", "rainbow", "gold", "power_ready", "reward", "breeze"]
 ## `world_seed` makes every generated level reproducible; `best_stage` is the
 ## record already on the save, so the first new record of a run can be told
 ## apart from the hundredth time the player re-enters level 3.
@@ -235,6 +235,24 @@ static func resolve(a: Dictionary, cell: Vector2i, contact: Vector2i, color: int
 	a.bubble.revision += 1
 	if not outcome.direct.is_empty():
 		collect(a, board, outcome.direct, outcome.loose, color, origin)
+		# Endgame morning-breeze harvest: after a real multi-shot round, sweep 1-4 tedious top-row stragglers cleanly.
+		if int(a.shots) >= 6 and not a.grid.is_empty() and a.grid.size() <= 4:
+			var max_row := 0
+			for item in a.grid:
+				max_row = maxi(max_row, int(item.row))
+			if max_row <= 1:
+				var sweep_board := Grid.indexed(a.grid)
+				var swept := snapshot(sweep_board, sweep_board, parity)
+				a.grid = []
+				var sweep_pts := swept.size() * DROP_POINTS
+				a.score = mini(Limits.SCORE, a.score + sweep_pts)
+				var prizes := 0
+				for img in swept:
+					prizes += int(img.gold)
+				a.bubble.credit = mini(999999999, a.bubble.credit + sweep_pts + prizes * GOLD_CREDIT)
+				a.bubble.max_fall = maxi(a.bubble.max_fall, swept.size())
+				event(a, "fall", Vector2(240, 110), color, sweep_pts, swept)
+				event(a, "breeze", Vector2(240, 130), color, swept.size())
 	else:
 		a.combo = 0
 		a.misses += 1
@@ -242,7 +260,7 @@ static func resolve(a: Dictionary, cell: Vector2i, contact: Vector2i, color: int
 			a.bubble.press = WARNING_TIME + PRESS_TIME
 			event(a, "warn", impact)
 	if a.grid.is_empty():
-		a.stage_wait = CLEAR_TIME
+		a.stage_wait = CLEAR_TIME + (0.24 if not outcome.loose.is_empty() else 0.0)
 		mark_cleared(a)
 		event(a, "clear", Vector2(240, 172), 0, a.stage)
 	elif a.bubble.press <= 0.0:
@@ -260,6 +278,9 @@ static func collect(a: Dictionary, board: Dictionary, direct: Dictionary, loose:
 	a.grid = board.values()
 	a.combo += 1
 	a.best_combo = maxi(a.best_combo, a.combo)
+	# Reward big clears (>=7) or sustained 3+ combos by relieving 1 press miss.
+	if popped.size() + falling.size() >= 7 or a.combo >= 3:
+		a.misses = maxi(0, int(a.misses) - 1)
 	a.bubble.max_pop = maxi(a.bubble.max_pop, popped.size())
 	a.bubble.max_fall = maxi(a.bubble.max_fall, falling.size())
 	var matched := popped.size() * MATCH_POINTS

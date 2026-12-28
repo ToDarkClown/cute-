@@ -533,8 +533,8 @@ func stop_activity() -> void:
 	var a: Dictionary=c.activity
 	if a.get("kind") == SkyProgress.KIND:
 		if sky_run != null and a.phase == "flight":
-			if not SkyProgress.settle(m,sky_run.phase in ["death","won"],sky_run.score,sky_run.loadout(),
-					sky_run.economy_credit, int(sky_run.economy_seconds * 1000.0)):
+			if not SkyProgress.settle(m,sky_run.phase in ["death","exit_fly","won"],sky_run.score,sky_run.loadout(),
+					sky_run.economy_credit, int(sky_run.economy_seconds * 1000.0), sky_run.boss_cleared):
 				return
 		sky_run = null
 	if not a.is_empty() and not Arcade.Slots.is_slot(a) and a.kind != SkyProgress.KIND:
@@ -633,7 +633,13 @@ func finish_activity() -> void:
 			"best_stage": reached, "best_cleared": cleared,
 			"fresh": reached > int(before.reached) or cleared > int(before.cleared),
 			"reason": a.feedback}
-	var best=c.get("arcade_best",{});best[a.kind]=maxi(best.get(a.kind,0),reward_score);c.arcade_best=best
+	var best: Dictionary = c.get("arcade_best", {})
+	var prev_best := int(best.get(a.kind, 0))
+	if not bubble_run and a.kind != "play_ball":
+		record.best_before = prev_best
+		record.fresh_record = reward_score > prev_best and reward_score > 0
+	best[a.kind] = maxi(prev_best, reward_score)
+	c.arcade_best = best
 	c.activity_records.push_front(record.duplicate(true));c.activity_records=c.activity_records.slice(0,16)
 	if m.economy_dev != null:record.economy_elapsed_ms = int(a.get("economy_ms", 0.0))
 	c.activity_result=record;c.activity={};m.update_achievements();animate("celebrate","idle")

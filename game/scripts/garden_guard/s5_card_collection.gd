@@ -220,18 +220,28 @@ static func weight_total(weights: Array) -> int:
 		total += int(weight)
 	return total
 
-static func roll_pack(style: String, missed: int, rng: Dictionary = {}) -> Array[int]:
+static func roll_pack_detail(style: String, missed: int, rng: Dictionary = {}) -> Dictionary:
 	if rng.is_empty():
 		rng = {"rng": maxi(1, randi())}
 	var pack: Dictionary = PACKS[style]
 	var stars: Array[int] = []
+	var upgrades: Dictionary = {}
 	for i in CARDS_PER_PACK:
 		stars.append(roll_star(pack.weights, rng))
 	if stars.count(1) == CARDS_PER_PACK:
-		stars[Random.random_index(rng, CARDS_PER_PACK)] = int(card_rules.floor_star)
+		var floor_idx := Random.random_index(rng, CARDS_PER_PACK)
+		var floor_to := int(card_rules.floor_star)
+		upgrades[floor_idx] = {"from": stars[floor_idx], "to": floor_to, "reason": "floor"}
+		stars[floor_idx] = floor_to
 	if missed + 1 >= int(pack.pity) and not 5 in stars:
-		stars[Random.random_index(rng, CARDS_PER_PACK)] = pack.weights.size()
-	return stars
+		var pity_idx := Random.random_index(rng, CARDS_PER_PACK)
+		var pity_to: int = int(pack.weights.size())
+		upgrades[pity_idx] = {"from": stars[pity_idx], "to": pity_to, "reason": "pity"}
+		stars[pity_idx] = pity_to
+	return {"stars": stars, "upgrades": upgrades}
+
+static func roll_pack(style: String, missed: int, rng: Dictionary = {}) -> Array[int]:
+	return roll_pack_detail(style, missed, rng).stars
 
 static func pity_after(missed: int, stars: Array[int]) -> int:
 	return 0 if 5 in stars else missed + 1
@@ -279,7 +289,8 @@ static func collect(model: RefCounted, art: RefCounted, style: String, pack_id: 
 	var pool := catalog()
 	var rng := {"rng": int(profile.card_pack_rng)}
 	var missed: int = profile.card_pity[style]
-	var stars := roll_pack(style, missed, rng)
+	var detail := roll_pack_detail(style, missed, rng)
+	var stars: Array[int] = detail.stars
 	profile.card_pity[style] = pity_after(missed, stars)
 	var refund := 0
 	var new_ids: Array = []
@@ -305,5 +316,6 @@ static func collect(model: RefCounted, art: RefCounted, style: String, pack_id: 
 			profile.card_dex_new.append(id)
 	profile.card_pack_rng = rng.rng
 	payload.meta={"title":pack.name,"price":pack_price(style),"coin_total":refund,
-		"balance":profile.coins,"new_ids":new_ids,"close_label":"返回机台"}
+		"balance":profile.coins,"new_ids":new_ids,"upgrades":detail.upgrades,
+		"pity_after":profile.card_pity[style],"pity_limit":int(pack.pity),"close_label":"返回机台"}
 	return payload

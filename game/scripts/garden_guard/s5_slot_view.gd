@@ -184,6 +184,22 @@ const RESULT_GLOW := .84
 ## 持续灯光的独立循环：呼吸、奇偶交替、边框流光都用这个时钟。
 const HOLD_TICK := 1.0 / 24.0
 const HOLD_BULB_PERIOD := 1.60
+## 机身左右跑马灯柱的 13 对实体灯泡中心（精确对齐壳体左右灯轨）。
+const MARQUEE_LEFT := [
+	Vector2(84.0, 57.5), Vector2(82.0, 89.5), Vector2(79.5, 122.5), Vector2(78.5, 155.5),
+	Vector2(78.5, 188.5), Vector2(80.0, 221.0), Vector2(79.5, 254.0), Vector2(78.5, 287.0),
+	Vector2(77.5, 320.0), Vector2(76.5, 353.0), Vector2(76.5, 386.0), Vector2(76.5, 419.5),
+	Vector2(77.0, 453.0),
+]
+const MARQUEE_RIGHT := [
+	Vector2(672.5, 57.5), Vector2(673.2, 89.5), Vector2(674.0, 122.5), Vector2(675.0, 155.5),
+	Vector2(676.0, 188.5), Vector2(677.0, 221.0), Vector2(678.2, 254.0), Vector2(679.5, 287.0),
+	Vector2(681.0, 320.0), Vector2(682.2, 353.0), Vector2(683.0, 386.0), Vector2(683.5, 419.5),
+	Vector2(683.5, 453.0),
+]
+const MARQUEE_CARNIVAL := [
+	Color("ffe066"), Color("ff7854"), Color("78efb5"), Color("ff92d4"), Color("fff5be"),
+]
 ## 24 格灯珠的点亮色，熄灭时只画灯孔。
 const BEAD_COLORS := [Color("ff5f57"), Color("ffc447"), Color("7ad06a"),
 	Color("5fc8ef"), Color("ff8fd0")]
@@ -210,6 +226,10 @@ var last_fruit_round: Dictionary
 var fruit_phase: AudioStreamPlayer
 var fruit_fanfare: AudioStreamPlayer
 var fruit_voice: AudioStreamPlayer
+var fruit_accent: AudioStreamPlayer
+var last_accent_gift := 0
+var reveal_accent_played := false
+var direct_accent_played := false
 var narrator := SlotVoice.new()
 var voice_kind := ""
 var voice_at := -1.0
@@ -236,6 +256,18 @@ var reel_effects: Control
 var reel_glass: Control
 var reel_lines: Array = []
 var reel_win: Control
+var reel_tease := 0
+var reel_stop_times := PackedFloat32Array([1.08, 1.36, 1.64])
+var reel_col_stop_at := PackedFloat32Array([-10.0, -10.0, -10.0])
+var reel_tease_tick_at := -10.0
+var reel_tease_step := 0
+var reel_hold_active := false
+var reel_hold_age := 0.0
+var reel_hold_tick := 0.0
+var reel_hold_lines: Array = []
+var reel_hold_line_indices := PackedInt32Array()
+var reel_hold_tier := 0
+var reel_hold_mult := ""
 var effects_key: Button
 var shake_key: Button
 var light_effects := false
@@ -398,7 +430,7 @@ func setup(controller: Node, parent_view: Control) -> void:
 		add_child(reel_win)
 		reel_win.position = REEL_SHIFT
 		reel_win.setup(self)
-		reel_effects.draw.connect(reel_win.draw_reel_light.bind(reel_effects))
+		reel_effects.draw.connect(draw_reel_effects_layer)
 	refresh()
 
 func reel_shell_mask(offset := Vector2.ZERO) -> ShaderMaterial:
@@ -523,6 +555,9 @@ func setup_fruit() -> void:
 	fruit_voice = AudioStreamPlayer.new()
 	fruit_voice.bus = app.audio.ARCADE_BUS
 	add_child(fruit_voice)
+	fruit_accent = AudioStreamPlayer.new()
+	fruit_accent.bus = app.audio.ARCADE_BUS
+	add_child(fruit_accent)
 	var header := ColorRect.new()
 	header.name = "FruitHeader"
 	header.position.y = -FRUIT_HEADER
@@ -826,6 +861,7 @@ func adjust_stake(amount: int) -> bool:
 	a.stake = next
 	if app.commit("", ""):
 		cue("coin", .92 if amount < 0 else 1.0)
+		clear_reel_hold()
 		refresh()
 	return true
 
@@ -897,6 +933,7 @@ func start() -> void:
 			app.resource_badge(currency(), -due, false, STAKE_BADGE_AREA if fruit else ReelCabinet.GLASS)
 		if not fruit:
 			reel_win.clear()
+			clear_reel_hold()
 			preview_grid.clear()
 			preview_lines.clear()
 		elapsed = 0.0
@@ -909,7 +946,14 @@ func start() -> void:
 		if fruit:
 			begin_fruit_round(a)
 		else:
-			duration = REEL_SPIN_TIME
+			reel_col_stop_at = PackedFloat32Array([-10.0, -10.0, -10.0])
+			reel_tease_tick_at = -10.0
+			reel_tease_step = 0
+			var reduced: bool = app.model.state.settings.reduced_motion
+			reel_tease = 0 if reduced else reel_tease_level(a.grid)
+			var extra := .56 if reel_tease == 2 else (.38 if reel_tease == 1 else 0.0)
+			reel_stop_times = PackedFloat32Array([REEL_STOPS[0], REEL_STOPS[1], REEL_STOPS[2] + extra])
+			duration = REEL_SPIN_TIME + extra
 		if app.model.state.settings.reduced_motion:
 			finish_motion()
 		elif not fruit:
@@ -929,7 +973,12 @@ func begin_fruit_round(a: Dictionary) -> void:
 	fruit_phase.stop()
 	fruit_fanfare.stop()
 	fruit_voice.stop()
+	if fruit_accent != null:
+		fruit_accent.stop()
 	fruit_win.clear()
+	last_accent_gift = 0
+	reveal_accent_played = false
+	direct_accent_played = false
 	fruit_grade = FruitWinEffect.grade(a)
 	fruit_awards = FruitWinEffect.awards(a)
 	voice_kind = SlotPanel.voice_kind(a)
@@ -959,6 +1008,8 @@ func finish_motion() -> void:
 	if fruit:
 		fruit_phase.stop()
 		stop_fruit_voice()
+		if fruit_accent != null:
+			fruit_accent.stop()
 		var paid := int(a.paid)
 		if reduced_motion:
 			fruit_win.clear()
@@ -986,14 +1037,18 @@ func finish_motion() -> void:
 	else:
 		var lines := Rules.winning_lines(a.grid)
 		displayed_payout = int(a.paid)
-		# The wallet has already settled. Reveal its gross credit only once, on the last stop.
+		build_reel_hold(lines, displayed_payout)
+		# The wallet has already settled. Reveal its gross credit as a full cabinet prize badge
+		# anchored near the top wallet meter so it never overlaps the center C+B big-money card.
 		if reveal_reel_payout and displayed_payout > 0:
 			app.resource_badge(currency(), displayed_payout, false, Rect2(), true)
+			if is_instance_valid(app.slot_prize_badge):
+				app.slot_prize_badge.anchor_ratio = Vector2(.32, .24)
 		if not reduced_motion:
 			if lines.is_empty():
 				cue("miss")
 			else:
-				reel_win.play(lines, int(a.paid), int(a.round_stake), light_effects, local_shake)
+				reel_win.play(lines, int(a.paid), int(a.round_stake), light_effects, local_shake, a.grid)
 	last_signature.clear()
 
 func can_skip_fruit() -> bool:
@@ -1019,6 +1074,8 @@ func skip_fruit_win() -> void:
 	fruit_phase.stop()
 	fruit_fanfare.stop()
 	stop_fruit_voice()
+	if fruit_accent != null:
+		fruit_accent.stop()
 	if not fruit_preview.is_empty():
 		hold_hidden = hidden_before_preview
 		fruit_preview.clear()
@@ -1325,8 +1382,9 @@ func preview_reel_win(count: int, alternate := false) -> void:
 		preview_lines.pop_back()
 	preview_paid = Rules.reel_payout(int(Rules.schedule.stakes[0]), count)
 	reel_win.clear()
+	build_reel_hold(preview_lines, preview_paid)
 	if not preview_lines.is_empty() and not app.model.state.settings.reduced_motion:
-		reel_win.play(preview_lines, preview_paid, int(Rules.schedule.stakes[0]), light_effects, local_shake)
+		reel_win.play(preview_lines, preview_paid, int(Rules.schedule.stakes[0]), light_effects, local_shake, preview_grid)
 	elif count == 0:
 		cue("miss")
 	last_signature.clear()
@@ -1350,7 +1408,7 @@ func _process(dt: float) -> void:
 	if fruit and a.paused and not motion.is_empty():
 		skip_fruit_win()
 		return
-	if fruit and (not motion.is_empty() or fruit_win.active or fruit_fanfare.playing or fruit_voice.playing):
+	if fruit and (not motion.is_empty() or fruit_win.active or fruit_fanfare.playing or fruit_voice.playing or (fruit_accent != null and fruit_accent.playing)):
 		update_fruit_audio()
 	if not motion.is_empty() and not a.paused:
 		elapsed += dt
@@ -1362,10 +1420,19 @@ func _process(dt: float) -> void:
 				if fruit_audio_enabled():
 					play_fruit_events()
 					play_fruit_voice()
+					_tick_fruit_accents()
 			else:
-				while stops_played < REEL_STOPS.size() and elapsed >= REEL_STOPS[stops_played]:
-					cue("reel_stop", 1.0 + stops_played * .12)
+				while stops_played < reel_stop_times.size() and elapsed >= reel_stop_times[stops_played]:
+					reel_col_stop_at[stops_played] = elapsed
+					cue("reel_stop", 1.0 + float(stops_played) * .13)
 					stops_played += 1
+				if stops_played == 2 and reel_tease > 0:
+					var tick_gap := .085 if reel_tease == 2 else .115
+					if reel_tease_tick_at < 0.0 or elapsed - reel_tease_tick_at >= tick_gap:
+						reel_tease_tick_at = elapsed
+						cue("reel_tease_hot" if reel_tease == 2 else "reel_tease_tick",
+							1.0 + minf(.55, float(reel_tease_step) * .065))
+						reel_tease_step += 1
 		if elapsed >= duration or app.model.state.settings.reduced_motion:
 			finish_motion()
 	elif not fruit and reel_win.active:
@@ -1394,6 +1461,22 @@ func _process(dt: float) -> void:
 
 ## 持续灯光只用一个轻量时钟：24 Hz 重绘一次，不推进回合、不重发任何演出。
 func advance_hold(dt: float) -> void:
+	if not fruit:
+		if not reel_hold_live() or reel_hold_tier < 2 or app.model.state.settings.reduced_motion:
+			reel_hold_tick = 0.0
+			return
+		reel_hold_age += dt
+		reel_hold_tick += dt
+		if reel_hold_tick < HOLD_TICK:
+			return
+		reel_hold_tick = 0.0
+		if reel_glass != null:
+			reel_glass.queue_redraw()
+		if reel_effects != null:
+			reel_effects.queue_redraw()
+			reel_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+		queue_redraw()
+		return
 	if not hold_live() or app.model.state.settings.reduced_motion:
 		hold_tick = 0.0
 		return
@@ -1403,6 +1486,57 @@ func advance_hold(dt: float) -> void:
 		return
 	hold_tick = 0.0
 	queue_redraw()
+
+## 高阈值听牌判定（纯读已提交前两列，零改动随机结果）：
+## 仅当前两列 6 格全同色（冲刺 6~8 线满盘，返回 2）或至少 1 竖线且潜在连线 >= 4（冲刺 4+ 线高倍，返回 1）才听牌。
+static func reel_tease_level(grid: Array) -> int:
+	if grid.size() < 9:
+		return 0
+	var c0_line: bool = grid[0] == grid[3] and grid[3] == grid[6]
+	var c1_line: bool = grid[1] == grid[4] and grid[4] == grid[7]
+	if c0_line and c1_line and grid[0] == grid[1]:
+		return 2
+	var potential := int(c0_line) + int(c1_line)
+	if grid[0] == grid[1]:
+		potential += 1
+	if grid[3] == grid[4]:
+		potential += 1
+	if grid[6] == grid[7]:
+		potential += 1
+	if grid[0] == grid[4]:
+		potential += 1
+	if grid[6] == grid[4]:
+		potential += 1
+	return 1 if (c0_line or c1_line) and potential >= 4 else 0
+
+func build_reel_hold(lines: Array, paid: int) -> void:
+	clear_reel_hold()
+	if lines.is_empty() or paid <= 0:
+		return
+	reel_hold_active = true
+	reel_hold_lines = lines.duplicate(true)
+	reel_hold_line_indices.clear()
+	for line in lines:
+		var idx := ReelWinEffect.line_index_of(line)
+		if idx >= 0:
+			reel_hold_line_indices.append(idx)
+	reel_hold_tier = int(ReelWinEffect.Profile.for_lines(lines.size()).get("tier", 1))
+	reel_hold_mult = ReelWinEffect.format_multiplier(lines.size())
+
+func clear_reel_hold() -> void:
+	reel_hold_active = false
+	reel_hold_age = 0.0
+	reel_hold_tick = 0.0
+	reel_hold_lines.clear()
+	reel_hold_line_indices.clear()
+	reel_hold_tier = 0
+	reel_hold_mult = ""
+
+func reel_hold_live() -> bool:
+	return not fruit and reel_hold_active and motion.is_empty() and (reel_win == null or not reel_win.active)
+
+func reel_is_teasing() -> bool:
+	return not fruit and motion == "spin" and stops_played == 2 and reel_tease > 0 and not app.model.state.settings.reduced_motion
 
 static func fruit_lamp_beats(steps: int) -> PackedFloat32Array:
 	const RUN_UP_STEPS = 6
@@ -1532,11 +1666,44 @@ func update_fruit_audio() -> void:
 	fruit_phase.volume_db = gain + duck
 	fruit_fanfare.volume_db = gain
 	fruit_voice.volume_db = gain
+	if fruit_accent != null:
+		fruit_accent.volume_db = gain + duck - 1.5
 	if volume <= 0.0:
 		if motion == "spin" and voice_at >= 0.0 and elapsed >= voice_at:
 			stop_fruit_voice()
 		fruit_phase.stop()
 		fruit_fanfare.stop()
+		if fruit_accent != null:
+			fruit_accent.stop()
+
+func play_fruit_accent(cue_name: String, pitch: float = 1.0) -> void:
+	if not fruit_audio_enabled() or fruit_accent == null or app.model.state.settings.reduced_motion:
+		return
+	fruit_accent.stream = sounds.clip(cue_name)
+	fruit_accent.pitch_scale = pitch
+	fruit_accent.volume_db = linear_to_db(float(app.audio.volume)) + voice_duck - 1.5
+	fruit_accent.play()
+
+func _tick_fruit_accents() -> void:
+	var a := fruit_round()
+	if int(a.get("paid", 0)) <= 0:
+		return
+	if reveal_at >= 0.0 and not reveal_accent_played and elapsed >= reveal_at:
+		reveal_accent_played = true
+		if FruitWinEffect.max_award_level(a) >= 3:
+			play_fruit_accent("hit_heavy", 1.0)
+	if direct_at >= 0.0 and not direct_accent_played and elapsed >= direct_at:
+		direct_accent_played = true
+		play_fruit_accent("hit_heavy", 1.14)
+	while last_accent_gift < gifts_shown:
+		if fruit_award(last_accent_gift) > 0 and last_accent_gift < a.gifts.size():
+			var lamp := int(a.gifts[last_accent_gift])
+			var mult := int(Rules.TRACK[lamp][1]) if lamp >= 0 and lamp < Rules.TRACK.size() else 0
+			if mult >= 30:
+				play_fruit_accent("hit_heavy", 1.0 + minf(.24, float(last_accent_gift) * .03))
+			else:
+				play_fruit_accent("hit_climb", minf(1.65, 1.0 + float(last_accent_gift) * .065))
+		last_accent_gift += 1
 
 func play_fruit_events() -> void:
 	var event: Array = []
@@ -1632,15 +1799,28 @@ func refresh() -> void:
 
 func update_reels(grid: Array) -> void:
 	var shake: Vector2 = reel_win.shake_offset()
+	var reduced: bool = app.model.state.settings.reduced_motion
+	var hold_glow := reel_hold_live() and not reduced
 	for col in range(3):
 		var strip: Control = strips_tiles[col][0].get_parent()
 		strip.position = REEL_ORIGIN + Vector2(col * REEL_STEP.x, 0) + REEL_SHIFT - ReelCabinet.GLASS.position + shake
-		var steps := 9 + 3 * col
+		var extra_steps := (6 if reel_tease == 2 else 4) if col == 2 and reel_tease > 0 else 0
+		var steps := 9 + 3 * col + extra_steps
 		var travel := float(steps)
+		var bounce_y := 0.0
 		if motion == "spin":
-			var delay := .10 * col
-			var time := clampf((elapsed - delay) / (REEL_STOPS[col] - delay), 0, 1)
-			travel *= Tween.interpolate_value(0.0, 1.0, time, 1.0, Tween.TRANS_QUART, Tween.EASE_OUT)
+			var delay := .10 * float(col)
+			var stop_t := reel_stop_times[col]
+			var t := clampf((elapsed - delay) / maxf(.05, stop_t - delay), 0.0, 1.0)
+			if col == 2 and reel_tease > 0:
+				travel *= 1.0 - pow(1.0 - t, 2.5)
+			else:
+				travel *= Tween.interpolate_value(0.0, 1.0, t, 1.0, Tween.TRANS_QUART, Tween.EASE_OUT)
+			if not reduced and reel_col_stop_at[col] >= 0.0:
+				var b_age := elapsed - reel_col_stop_at[col]
+				if b_age >= 0.0 and b_age < .15:
+					var bp := b_age / .15
+					bounce_y = sin(bp * PI * 1.35) * 5.2 * (1.0 - bp)
 		var whole := int(floor(travel))
 		for i in range(4):
 			var tile: Panel = strips_tiles[col][i]
@@ -1653,7 +1833,7 @@ func update_reels(grid: Array) -> void:
 				symbol = int(prior_grid[index * 3 + col])
 			if final_row >= 0 and final_row < 3:
 				symbol = int(grid[final_row * 3 + col])
-			tile.position.y = (row + fposmod(travel, 1.0)) * REEL_SIZE.y
+			tile.position.y = (row + fposmod(travel, 1.0)) * REEL_SIZE.y + bounce_y
 			var icon: TextureRect = tile.get_child(0)
 			var rim: Panel = tile.get_child(1)
 			var face: ReelTile = reel_faces[col][i]
@@ -1666,7 +1846,13 @@ func update_reels(grid: Array) -> void:
 					highlight = reel_win.rim_for(cell)
 					dim = reel_win.dim_for(cell)
 					bounce = reel_win.symbol_scale(cell)
-				elif app.model.state.settings.reduced_motion and reel_lines.any(func(line): return cell in line):
+				elif hold_glow:
+					var in_win := reel_hold_lines.any(func(line): return cell in line)
+					if in_win:
+						highlight = .46 + .16 * sin(reel_hold_age * 3.0 + float(cell))
+					else:
+						dim = .22
+				elif reduced and reel_lines.any(func(line): return cell in line):
 					highlight = .55
 			if icon.texture != portraits[symbol]:
 				icon.texture = portraits[symbol]
@@ -1679,6 +1865,32 @@ func update_reels(grid: Array) -> void:
 			face.modulate = Color.WHITE.lerp(Color("9a9480"), dim * .85)
 	reel_effects.queue_redraw()
 	reel_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+## SubViewport 内部光效层：依次绘制第 3 列听牌光框、荣誉保持态微光连线、与中奖主特效。
+func draw_reel_effects_layer() -> void:
+	if reel_is_teasing():
+		var col_x := REEL_ORIGIN.x + 2.0 * REEL_STEP.x
+		var col_rect := Rect2(col_x, REEL_ORIGIN.y, REEL_TILE_SIZE.x, REEL_STEP.y * 2.0 + REEL_TILE_SIZE.y)
+		var pulse := .55 + .45 * sin(elapsed * (24.0 if reel_tease == 2 else 15.0))
+		var rim_col := Color("ff7638", .46 + .48 * pulse) if reel_tease == 2 else Color("ffd45c", .38 + .42 * pulse)
+		reel_effects.draw_rect(col_rect.grow(1.5), rim_col, false, 4.8 if reel_tease == 2 else 3.2)
+		var sweep_y := col_rect.position.y + fposmod(elapsed * 420.0, col_rect.size.y)
+		var glow_band := Rect2(col_rect.position.x, clampf(sweep_y - 24.0, col_rect.position.y, col_rect.end.y - 12.0), col_rect.size.x, 36.0)
+		reel_effects.draw_rect(glow_band, Color("ff9842" if reel_tease == 2 else "ffe682", .24))
+	elif reel_hold_live() and not app.model.state.settings.reduced_motion:
+		for i in range(reel_hold_lines.size()):
+			var line: Array = reel_hold_lines[i]
+			var pts := PackedVector2Array()
+			for cell in line:
+				pts.append(reel_win.point_for(int(cell)))
+			var alpha := .30 + .12 * sin(reel_hold_age * 2.8 + float(i) * .7)
+			reel_effects.draw_polyline(pts, Color("ffd452", alpha * .42), 6.5, true)
+			reel_effects.draw_polyline(pts, Color("fff6c4", alpha * .92), 2.0, true)
+		if reel_hold_tier >= 3:
+			var glass_local := Rect2(ReelCabinet.GLASS.position - REEL_SHIFT, ReelCabinet.GLASS.size)
+			var rim_a := .24 + .12 * sin(reel_hold_age * 3.2)
+			reel_effects.draw_rect(glass_local.grow(-2.5), Color("ffda5c", rim_a), false, 3.2)
+	reel_win.draw_reel_light(reel_effects)
 
 # ---------------------------------------------------------------- 24 格锚点
 # 第三阶段只需要这几个函数：格子矩形、格子中心、灯珠位置、玻璃层矩形、粒子层矩形。
@@ -1983,11 +2195,22 @@ func draw_side_lamps(_target: Control) -> void:
 ## 每帧重绘的读数：数码管数字与调试提示。
 func draw_shell_readouts() -> void:
 	if not fruit:
-		ReelCabinet.draw_wallet_readout(self, app.model.Economy.format(display_balance()))
-		ReelCabinet.draw_payout_readout(self, app.model.Economy.format(reel_shown_payout()))
+		var wp_reel: float = float(reel_win.wallet_pulse()) if reel_win != null else 0.0
+		var pp_reel: float = float(reel_win.payout_pulse()) if reel_win != null else 0.0
+		var shown_p := reel_shown_payout()
+		ReelCabinet.draw_wallet_readout(self, app.model.Economy.format(display_balance()), wp_reel)
+		ReelCabinet.draw_payout_readout(self, app.model.Economy.format(shown_p), pp_reel, shown_p > 0)
 		return
-	draw_led_digits(WALLET_RECT, app.model.Economy.format(display_balance()), Color("ff7a3c"), 28 + font_size_bonus)
-	draw_led_digits(JACKPOT_RECT, jackpot_text(display_jackpot()), Cabinet.AMBER, 28 + font_size_bonus)
+	var wp := fruit_win.wallet_pulse() if fruit_win != null else 0.0
+	if wp > .02:
+		Cabinet.box(self, WALLET_RECT.grow(1.5), Color.TRANSPARENT, Color(Color("ffe680"), wp * .85), 14, 2.2)
+	var wallet_tint := Color("ff7a3c").lerp(Color("fff2a6"), clampf(wp * .75, 0.0, 1.0))
+	draw_led_digits(WALLET_RECT, app.model.Economy.format(display_balance()), wallet_tint, 28 + font_size_bonus)
+	var jp_glow := 0.0
+	if fruit_round().get("special", "") == "jackpot" and (motion == "spin" and elapsed >= awards_at or fruit_win.active):
+		jp_glow = .55 + .45 * sin((elapsed + fruit_win.time) * 12.0)
+		Cabinet.box(self, JACKPOT_RECT.grow(1.5), Color.TRANSPARENT, Color(Color("ffe680"), jp_glow * .78), 14, 2.0)
+	draw_led_digits(JACKPOT_RECT, jackpot_text(display_jackpot()), Cabinet.AMBER.lerp(Color("fff2a6"), jp_glow * .6), 28 + font_size_bonus)
 
 func jackpot_text(amount: int) -> String:
 	var digits_value := str(maxi(0, amount))
@@ -2027,24 +2250,53 @@ func jackpot_window() -> Rect2:
 
 func draw_reel_glass_layer() -> void:
 	ReelCabinet.draw_glass(reel_glass)
-	ReelCabinet.draw_lamps(reel_glass, reel_lamp_states())
+	ReelCabinet.draw_lamps_fx(reel_glass, reel_lamp_fx_specs())
+	# 荣誉保持态（T2+）：画在黄铜前框之上，居中落在轮窗上边框处，不遮 3×3 棋盘也不被框体遮挡。
+	if reel_hold_live() and reel_hold_tier >= 2 and not app.model.state.settings.reduced_motion:
+		draw_reel_hold_crest(reel_glass, app.ui_theme.default_font)
 
-func reel_lamp_states() -> Array:
-	var states: Array = []
-	states.resize(ReelCabinet.LAMP_SRC_CENTERS.size())
+func reel_lamp_fx_specs() -> Array:
+	var specs: Array = []
+	var count := ReelCabinet.LAMP_SRC_CENTERS.size()
 	var reduced: bool = app != null and app.model.state.settings.reduced_motion
-	if motion == "spin" and not reduced:
-		var phase := floori(elapsed * 9.0)
-		for i in range(states.size()):
-			var row := i % 7
-			states[i] = ((row + phase) % 2) == 0
-	elif reel_win != null and reel_win.active and not reduced:
-		var phase := floori(reel_win.time * 10.0)
-		for i in range(states.size()):
-			states[i] = ((i + phase) % 2) == 0
-	else:
-		states.fill(true)
-	return states
+	for i in range(count):
+		var side := 0 if i < 7 else 1
+		var row := i % 7
+		var power := .52
+		var tint := Color("ffe594")
+		if reduced:
+			power = .62
+		elif reel_is_teasing():
+			var dist := absf(float(row) - 3.0)
+			var wave := .5 + .5 * cos(dist * 1.15 + elapsed * (19.0 if reel_tease == 2 else 12.0))
+			power = .28 + .72 * wave
+			tint = Color("ff8b47") if reel_tease == 2 else Color("ffdd6b")
+		elif motion == "spin":
+			var phase := floori(elapsed * 9.0)
+			power = .86 if ((row + phase) % 2) == 0 else .14
+		elif reel_win != null and reel_win.active:
+			var dir := 1.0 if side == 0 else -1.0
+			var rw_time: float = float(reel_win.time)
+			var rw_tier: int = int(reel_win.tier)
+			var rw_burst: float = float(reel_win.burst)
+			if rw_tier == 1:
+				# 1 线小奖：柔和暖金轻闪 1 下，不跑马追灯，绝不抢大奖风头。
+				power = .22 + .46 * sin(PI * clampf(rw_time / .46, 0.0, 1.0))
+			elif rw_tier == 2:
+				var w2 := .5 + .5 * cos(float(row) * .85 - rw_time * 10.5 * dir)
+				power = .32 + .72 * w2
+			elif rw_tier >= 4 and rw_time >= rw_burst:
+				var w4 := .5 + .5 * cos(float(row) * .78 - rw_time * 15.5 * dir)
+				power = .44 + .62 * w4
+				tint = MARQUEE_CARNIVAL[(row + floori(rw_time * 11.0) + side * 2) % MARQUEE_CARNIVAL.size()]
+			else:
+				var w3 := .5 + .5 * cos(float(row) * .82 - rw_time * 13.5 * dir)
+				power = .38 + .64 * w3
+		elif reel_hold_live() and reel_hold_tier >= 3:
+			var wh := .5 + .5 * cos(float(row) * .70 - reel_hold_age * 3.0)
+			power = .32 + .44 * wh
+		specs.append({"power": power, "tint": tint})
+	return specs
 
 func reel_lever_pull() -> float:
 	if lever_hit != null and lever_hit.is_pressed():
@@ -2063,14 +2315,20 @@ func draw_reels() -> void:
 	var a := activity()
 	var preview := not preview_grid.is_empty()
 	var font: Font = app.ui_theme.default_font
-	# 摇杆：支点锁在底座插口内，拉下时仅杆身透视缩短、球头不变形。
-	ReelCabinet.lever(self, reel_lever_pull(), 1.0 if lever_hit.is_hovered() else 0.0)
+	var lever_ch: float = float(reel_win.lever_charge) if reel_win != null and reel_win.active else (
+		clampf((elapsed - reel_stop_times[1]) / maxf(.1, reel_stop_times[2] - reel_stop_times[1]) * .65, 0.0, .65) if reel_is_teasing() else 0.0)
+	var lever_rec: float = float(reel_win.lever_recoil()) if reel_win != null and reel_win.active else 0.0
+	var clock: float = float(reel_win.time) if reel_win != null and reel_win.active else (elapsed if motion == "spin" else reel_hold_age)
+	# 摇杆：支点锁在底座插口内，拉下时仅杆身透视缩短、球头不变形；充能与发炮时联动发光反冲。
+	ReelCabinet.lever(self, reel_lever_pull(), 1.0 if lever_hit.is_hovered() else 0.0, lever_ch, lever_rec, clock, font)
 	# 下注条：静态底图与「投入」标签在背景层，这里只重绘七段投入额。
 	var short_stake: bool = motion.is_empty() and not preview and available_amount() < a.stake
 	ReelCabinet.draw_stake_readout(self, app.model.Economy.format(int(a.stake)), short_stake)
 	var hint := "就绪"
 	var has_result: bool = motion.is_empty() and (a.spun or preview)
-	if motion == "spin":
+	if reel_is_teasing():
+		hint = "🔥 冲刺满盘连线！" if reel_tease == 2 else "⚡ 高倍多线听牌蓄力！"
+	elif motion == "spin":
 		hint = "转轮转动中…"
 	elif short_stake:
 		hint = "金币不足"
@@ -2080,9 +2338,28 @@ func draw_reels() -> void:
 	if settled:
 		draw_reel_receipt(font, reel_shown_payout(), short_stake)
 	elif not reel_win.active:
-		draw_rail(font, hint, short_stake)
-	draw_reel_sign(font, "达成 %d 条连线" % reel_lines.size() if has_result else "调整下注", settled)
+		draw_rail(font, hint, short_stake or reel_is_teasing())
+	# 左下角 8 张迷你线卡动态点亮（庆祝期逐条点亮，荣誉保持期保持常亮）。
+	var lit_cards: PackedInt32Array = reel_win.lit_line_indices if reel_win != null and reel_win.active else (
+		reel_hold_line_indices if reel_hold_live() else PackedInt32Array())
+	ReelCabinet.draw_lit_paylines(self, font, lit_cards, clock)
+	draw_reel_sign(font, "达成 %d 条连线" % reel_lines.size() if has_result else "调整下注", settled or (reel_win != null and reel_win.active))
 	draw_reel_keys()
+
+func draw_reel_hold_crest(target: Control, font: Font) -> void:
+	var cx := ReelCabinet.WINDOW.get_center().x
+	var py := ReelCabinet.WINDOW.position.y + 4.0
+	var pill_w := 242.0 if reel_hold_tier >= 5 else (210.0 if reel_hold_tier >= 3 else 178.0)
+	var pill := Rect2(cx - pill_w * .5, py - 13.0, pill_w, 26.0)
+	var top_col := Color("d9371a") if reel_hold_tier >= 5 else (Color("c96f18") if reel_hold_tier >= 3 else Color("2c7a58"))
+	var bot_col := Color("781c0a") if reel_hold_tier >= 3 else Color("174834")
+	Cabinet.fill_round(target, pill, 13.0, top_col, bot_col)
+	Cabinet.box(target, pill, Color.TRANSPARENT, Color("ffe385"), 13, 2)
+	var label := "👑 满盘神迹 · %s 👑" % reel_hold_mult if reel_hold_tier >= 5 else (
+		"★ 超级暴击 · %s ★" % reel_hold_mult if reel_hold_tier >= 4 else (
+		"★ 多线暴击 · %s ★" % reel_hold_mult if reel_hold_tier >= 3 else
+		"⚡ 双线赚翻 · %s ⚡" % reel_hold_mult))
+	ReelCabinet.text(target, font, label, pill, 12 + font_size_bonus, Color("fff9d8"))
 
 func reel_shown_payout() -> int:
 	if not motion.is_empty():
@@ -2118,15 +2395,24 @@ func draw_reel_receipt(font: Font, paid: int, short_stake: bool) -> void:
 	var stub := Rect2(rail.position, Vector2(64, rail.size.y))
 	var unit := Rect2(rail.end - stub.size, stub.size)
 	var amount := rail.grow_individual(-67, 0, -67, 0)
-	Cabinet.fill_round(self, stub.grow(-1), 4, Color("346e57"), Color("174139"))
+	var mult_badge := ReelWinEffect.format_multiplier(reel_lines.size())
+	if not mult_badge.is_empty():
+		var tier_b := int(ReelWinEffect.Profile.for_lines(reel_lines.size()).get("tier", 1))
+		var b_top := Color("f25732") if tier_b >= 4 else (Color("e09826") if tier_b >= 2 else Color("346e57"))
+		var b_bot := Color("9e1c0a") if tier_b >= 4 else (Color("9c5a12") if tier_b >= 2 else Color("174139"))
+		Cabinet.fill_round(self, stub.grow(-1), 4, b_top, b_bot)
+		Cabinet.box(self, stub.grow(-1), Color.TRANSPARENT, Color("ffe594", .75), 4, 1)
+		ReelCabinet.text(self, font, mult_badge, stub, 14 + font_size_bonus, Color("fff9df"))
+	else:
+		Cabinet.fill_round(self, stub.grow(-1), 4, Color("346e57"), Color("174139"))
+		ReelCabinet.text(self, font, words[0], stub, 15 + font_size_bonus, Color("fff1ce"))
 	for seam in [stub.end.x, unit.position.x]:
 		draw_dashed_line(Vector2(seam, rail.position.y + 2), Vector2(seam, rail.end.y - 2),
 			Color("d6b477"), 1.0, 2.6)
-	ReelCabinet.text(self, font, words[0], stub, 15 + font_size_bonus, Color("fff1ce"))
 	ReelCabinet.text(self, font, words[2], unit, 14 + font_size_bonus, Color("e6d7ae"))
-	var digits := words[1]
+	var digits := "+" + words[1]
 	var points := Cabinet.fit_points(font, digits, amount, 22 + font_size_bonus, 10, 5, 1.0)
-	ReelCabinet.text(self, font, digits, amount, points, receipt_ink)
+	ReelCabinet.text(self, font, digits, amount, points, Color("ffe894") if not short_stake else receipt_ink)
 
 func draw_rail(font: Font, result: String, short_stake: bool) -> void:
 	var rail := ReelCabinet.RAIL_INNER
@@ -2145,7 +2431,8 @@ func draw_reel_sign(font: Font, caption: String, settled: bool) -> void:
 			var p := Vector2(plate.position.x + stride * (i + 1), top + 30.5)
 			draw_circle(p + Vector2.DOWN, 3.4, Color("ffdc97"), true, -1, true)
 			draw_circle(p, 3.4, Color("633617"), true, -1, true)
-			if Rules.LINES[i] in reel_lines:
+			var lit_dot: bool = (reel_win.is_line_lit(i) if reel_win != null and reel_win.active else (Rules.LINES[i] in reel_lines))
+			if lit_dot:
 				draw_circle(p, 2.5, Color("62f8b4"), true, -1, true)
 				draw_circle(p + Vector2.UP, 1.2, Color("fffdc9"), true, -1, true)
 	var foot := plate.position.y + (36.0 if settled else 32.0)
@@ -2180,20 +2467,80 @@ func draw_fruit() -> void:
 	var chase := award_chase(a)
 	var bets := a.staked as Array if motion == "spin" else a.repeat_bets as Array
 	var shake := Vector2.ZERO
-	var strike := elapsed + (fruit_win.time if fruit_win.active else 0.0) - SPIN_TIME
-	if a.gifts.is_empty() and fruit_grade >= 3 and (motion == "spin" or fruit_win.active):
-		shake.x = sin(strike * 95.0) * 2.6 * FruitWinEffect.envelope(strike, .115)
+	var reduced: bool = app.model.state.settings.reduced_motion
+	if not reduced:
+		var strike := elapsed + (fruit_win.time if fruit_win.active else 0.0) - SPIN_TIME
+		if a.gifts.is_empty() and fruit_grade >= 3 and (motion == "spin" or fruit_win.active):
+			shake.x += sin(strike * 95.0) * 3.0 * FruitWinEffect.envelope(strike, .14)
+		shake += director.hit_shake() + fruit_win.shake_offset()
 	draw_shake = shake
 	draw_set_transform(shake)
+	draw_marquee_bulbs(a, reduced)
 	for i in range(Rules.TRACK.size()):
 		draw_lamp(a, i, highlighted, shown_lamps, flash, chase, bets)
 	# 路线只通过灯格依次亮起表现。
 	director.draw_overlay(self)
+	if not reduced:
+		fruit_win.draw_sunburst(self)
 	draw_set_transform(Vector2.ZERO)
 	SlotPanel.draw_plates(self, a, false)
 	SlotPanel.draw_screen(self, a)
-	if hold_live() and not app.model.state.settings.reduced_motion:
+	if hold_live() and not reduced:
 		draw_held_plate_lights()
+
+## 方案 A 两侧跑马灯柱联动：把壳体左右 13 对实体灯泡点活，
+## T1 小奖仅柔和暖金齐闪一下致意，不跑马追灯；连灯暖金波浪追跑；Lv.2~3 暖金爆闪；Lv.4 彩虹金狂欢。
+func draw_marquee_bulbs(a: Dictionary, reduced: bool) -> void:
+	if reduced:
+		return
+	var mode := 0 # 0: off, 1: award hits, 2: climax gold, 3: climax carnival, 4: hold warm breath, 5: T1 soft wink
+	var clock := 0.0
+	var fade := 1.0
+	if fruit_win.active and fruit_win.level >= 2:
+		mode = 3 if fruit_win.level >= 4 else 2
+		clock = fruit_win.time
+		fade = fruit_win.finish_fade()
+	elif fruit_win.active and fruit_win.level == 1 and fruit_win.time < .46:
+		mode = 5
+		clock = fruit_win.time
+	elif motion == "spin" and not a.special.is_empty() and elapsed >= reveal_at and int(a.paid) > 0:
+		mode = 1
+		clock = elapsed - reveal_at
+	elif hold_live() and fruit_grade >= 3 and int(a.paid) > 0:
+		mode = 4
+		clock = hold_age
+	if mode == 0:
+		return
+	var columns := [MARQUEE_LEFT, MARQUEE_RIGHT]
+	for side in range(2):
+		var col: Array = columns[side]
+		var dir := 1.0 if side == 0 else -1.0
+		for i in range(col.size()):
+			var pt: Vector2 = col[i]
+			var power := 0.0
+			var tint := Color("ffe27a")
+			if mode == 5:
+				# 小奖：仅柔和暖金轻闪 1 次（上限 0.42），给一点“机台亮了”的悦感但绝不喧宾夺主。
+				power = .42 * sin(PI * clampf(clock / .46, 0.0, 1.0))
+			elif mode == 1:
+				var wave := .5 + .5 * cos(float(i) * .85 - clock * 10.5 * dir)
+				power = .25 + .75 * wave * wave
+				tint = director.current_tint().lightened(.35)
+			elif mode == 2:
+				var wave := .5 + .5 * cos(float(i) * .78 - clock * 11.5 * dir)
+				power = (.35 + .95 * wave * wave) * fade
+			elif mode == 3:
+				var wave := .5 + .5 * cos(float(i) * .72 - clock * 14.5 * dir)
+				power = (.45 + 1.0 * wave * wave) * fade
+				tint = MARQUEE_CARNIVAL[(i + floori(clock * 10.0) + side * 2) % MARQUEE_CARNIVAL.size()]
+			else:
+				var wave := .5 + .5 * cos(float(i) * .65 - clock * 2.6 * dir)
+				power = .16 + .32 * wave
+			if power <= .04:
+				continue
+			Cabinet.disc(self, pt, 13.0 + 5.0 * minf(1.0, power), Color(tint, .22 * minf(1.2, power)))
+			Cabinet.disc(self, pt, 7.2, Color(tint.lightened(.35), .55 * minf(1.0, power)))
+			Cabinet.disc(self, pt, 3.8, Color(1.0, .99, .92, .85 * minf(1.0, power)))
 
 func draw_held_plate_lights() -> void:
 	for index in range(hold.plates.size()):
@@ -2361,9 +2708,11 @@ func draw_lamp(a: Dictionary, index: int, highlighted: int, shown_lamps: Array, 
 		var rim := maxf(maxf(1.0 if running else 0.0, .82 if locked else 0.0), maxf(chase_light, trail))
 		Cabinet.box(self, rect.grow(1), Color.TRANSPARENT, Color(Cabinet.BRASS_GLOW, .75 * rim), 7, 2)
 		Cabinet.box(self, rect.grow(3), Color.TRANSPARENT, Color(Cabinet.AMBER, .16 * rim), 9, 1)
-	if hit_flash > 0.0 and impact_grade >= 2:
-		var shock := rect.grow(lerpf(2.0, 8.0, 1.0 - hit_flash))
-		Cabinet.box(self, shock, Color.TRANSPARENT, Color(FruitWinEffect.Gold, hit_flash * .75), 7, 2)
+	if hit_flash > 0.0 and impact_grade >= 1:
+		var spread := lerpf(1.5, 5.5, 1.0 - hit_flash) if impact_grade == 1 else lerpf(2.0, 8.0, 1.0 - hit_flash)
+		var shock := rect.grow(spread)
+		var shock_alpha := hit_flash * (.58 if impact_grade == 1 else .75)
+		Cabinet.box(self, shock, Color.TRANSPARENT, Color(FruitWinEffect.Gold, shock_alpha), 7, 1.6 if impact_grade == 1 else 2.0)
 
 func draw_held_lamp_effect(index: int, power: float, tint: Color) -> void:
 	var glow := smoothstep(.48, 1.0, power)

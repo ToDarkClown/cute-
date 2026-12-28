@@ -3,9 +3,15 @@ extends RefCounted
 # 萝卜空战 V4（经典雷电系）战斗数值。所有曲线集中在这里，实测后按本文件调整。
 # 目标：小怪 0.3–1 秒、中型 1–3 秒、重甲 3–6 秒、精英 5–10 秒、每 3 关首领 22–45 秒。
 
-# ── 玩家 ────────────────────────────────────────────────
-const HULL_MAX := 3
-const INVULN := 1.5
+# ── 玩家（一击破防 · 经典三条残机，上限五条） ─────────
+const LIVES_START := 3
+const LIVES_MAX := 5
+const HULL_MAX := LIVES_START
+const INVULN := 2.0
+const RESPAWN_EXPLODE_TIME := 0.68
+const RESPAWN_FLY_TIME := 0.60
+const RESPAWN_INVULN := 3.0
+const RESPAWN_CLEAR_RADIUS := 105.0
 const SHIELD_INVULN := 1.0
 const SHIELD_MAX := 2
 const SHIELD_SHOCK_RADIUS := 76.0
@@ -143,15 +149,17 @@ const FIRE_CAP := .84
 const SPEED_GROWTH := .006
 const SPEED_CAP := 1.25
 
-# ── Boss（每 3 关登场：第 3/6/9/12/15 关及后续） ─────────
-const BOSS_HP := [3800.0, 5200.0, 6800.0, 8200.0, 10200.0]
-const BOSS_HP_CAP := 24000.0
+# ── Boss（每 3 关登场：血量 4 倍 + 高密度弹幕/翼炮 + 阶段破甲与定时补给机） ─
+const BOSS_HP := [15200.0, 20800.0, 27200.0, 32800.0, 40800.0]
+const BOSS_HP_CAP := 72000.0
+const BOSS_SUPPLY_INTERVAL := 24.0
+const BOSS_TURRET_INTERVAL := [1.35, 1.08, 0.86]
 const BOSS_ENTRY := 2.15
 const BOSS_VULNERABLE_AT := 1.85
 const BOSS_PHASE_LOCK := .85
 const BOSS_THRESHOLD := [.50]
 const BOSS_THRESHOLD_MAJOR := [.64, .30]
-const BOSS_CADENCE := [1.95, 1.60, 1.28]
+const BOSS_CADENCE := [1.18, 0.96, 0.78]
 const BOSS_DEATH := 2.25
 
 # ── 连击 ────────────────────────────────────────────────

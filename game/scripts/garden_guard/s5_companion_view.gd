@@ -1143,7 +1143,7 @@ func arcade_result_payload(result: Dictionary) -> Dictionary:
 	var coins: int = app.model.Economy.presented_amount(result, "coins")
 	var amount := clampi(pending_arcade_coins, 0, coins)
 	pending_arcade_coins = 0
-	var fresh := bool(bubble.get("record", false)) or bool(ladder.get("record", false))
+	var fresh := bool(bubble.get("record", false)) or bool(ladder.get("record", false)) or bool(result.get("fresh_record", false))
 	return {
 		"kind": kind,
 		"mode": "page",
@@ -1171,7 +1171,7 @@ func _seed_result_payload(result: Dictionary) -> Dictionary:
 	var coins: int = app.model.Economy.presented_amount(result, "coins")
 	var amount := clampi(pending_arcade_coins, 0, coins)
 	pending_arcade_coins = 0
-	var fresh := score >= best and score > 0
+	var fresh: bool = bool(result.get("fresh_record", score > 0 and score >= best))
 	var stage: Dictionary = SeedCatalog.stage(SeedCatalog.stage_of(int(result.get("stage", 1))))
 	return {
 		"kind": "play_pea",
@@ -1270,8 +1270,11 @@ func _result_reply(result: Dictionary, coins: int) -> Dictionary:
 		return {}
 	# 通关且有金币才报喜；失守、零金币都只安慰。新纪录例外，那确实是好消息。
 	var won: bool = bool(result.get("won", false)) or bool(result.get("level_done", false))
+	if str(result.get("kind", "")) == "play_pinball":
+		var pin_goals: Array = Arcade.GOALS.get("play_pinball", [50])
+		won = won or int(result.get("score", 0)) >= int(pin_goals[0]) or int(result.get("missions", 0)) > 0
 	var mood := "cheer" if won and coins > 0 else "comfort"
-	if bool(result.get("breakout", {}).get("record", false)) or bool(result.get("bubble", {}).get("record", false)):
+	if bool(result.get("breakout", {}).get("record", false)) or bool(result.get("bubble", {}).get("record", false)) or bool(result.get("fresh_record", false)):
 		mood = "cheer"
 	var text: String = app.model.camp_goals.reaction_line(actor, mood)
 	if text.is_empty():

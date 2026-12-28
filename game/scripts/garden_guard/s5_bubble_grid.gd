@@ -1,6 +1,7 @@
 extends RefCounted
 ## Geometry and swept collision shared by the aim guide and the committed shot.
 const PITCH := 36.0
+const PASS_PITCH := PITCH * 0.86
 const RADIUS := PITCH * 0.5
 const ROW_HEIGHT := PITCH * 0.866025404
 const LEFT := 60.0
@@ -50,12 +51,12 @@ static func trace(board: Dictionary, parity: int, aim: Vector2) -> Dictionary:
 		if absf(ray.x) > EPS:
 			wall = ((RIGHT if ray.x > 0.0 else LEFT) - start.x) / ray.x
 		var traveled := minf(roof, wall)
-		# Ray-circle entry against the sum of both radii. Tangency can proceed.
+		# Forgiving 0.86x pass-through clearance enables surgical gap shots while sharing exact prediction with flight.
 		for cell: Vector2i in board:
 			var offset := position(cell, parity) - start
 			var along := offset.dot(ray)
 			var cross := offset.cross(ray)
-			var chord := PITCH * PITCH - cross * cross
+			var chord := PASS_PITCH * PASS_PITCH - cross * cross
 			if along < 0.0 or chord <= EPS:
 				continue
 			var entry := maxf(0.0, along - sqrt(chord))

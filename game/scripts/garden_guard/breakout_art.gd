@@ -114,14 +114,29 @@ func _brick_asset_id(b: Dictionary) -> String:
 			return BRICK_F[0]
 
 func brick(b: Dictionary) -> void:
+	if str(b.type) == "#":
+		# Indestructible iron-studded granite boundary marker (clearly reads as solid obstacle, not treasure chest).
+		slab(Rect2(-23.5, -9.5, 47.0, 20.5), Color("2b3235", 0.52), 4)
+		slab(Rect2(-23.0, -9.0, 46.0, 18.0), Color("4f595d"), 3)
+		slab(Rect2(-21.2, -7.4, 42.4, 14.8), Color("748186"), 2)
+		line(Vector2(-20.0, -6.5), Vector2(20.0, -6.5), Color("b8c6cb", 0.85), 1.4)
+		line(Vector2(-20.0, 6.4), Vector2(20.0, 6.4), Color("363e42", 0.85), 1.4)
+		line(Vector2(-11.0, -5.0), Vector2(-4.0, 4.5), Color("a7b7bd", 0.35), 2.0)
+		line(Vector2(3.0, -5.0), Vector2(10.0, 4.5), Color("a7b7bd", 0.35), 2.0)
+		for rx: float in [-18.0, 18.0]:
+			for ry: float in [-4.8, 4.8]:
+				draw_circle(Vector2(rx, ry), 1.7, Color("384145"), true, -1, true)
+				draw_circle(Vector2(rx - 0.4, ry - 0.4), 0.9, Color("d4e0e4"), true, -1, true)
+		return
 	var tex := Journal.texture(_brick_asset_id(b))
 	if tex != null:
 		draw_texture_rect(tex, Rect2(-26.0, -12.0, 52.0, 26.0), false)
 	else:
 		slab(Rect2(-23, -9, 46, 18), Color(Data.BRICKS[b.type][2]), 4)
 
-func paddle(p: Vector2, width: float, impact: float, slant: float, powers: Dictionary, recoil: float) -> void:
-	draw_set_transform(p, slant, Vector2(1.0 + .07 * impact, 1.0 - .24 * impact))
+func paddle(p: Vector2, width: float, impact: float, slant: float, powers: Dictionary, recoil: float, expiry_pulse: float = 0.0) -> void:
+	var y_sink := 3.2 * impact
+	draw_set_transform(p + Vector2(0.0, y_sink), slant, Vector2(1.0 + .07 * impact, 1.0 - .22 * impact))
 	var has_magnet := powers.has("magnet")
 	var has_rapid := powers.has("rapid")
 	var box_id := "scene/breakout/brk_paddle"
@@ -134,16 +149,31 @@ func paddle(p: Vector2, width: float, impact: float, slant: float, powers: Dicti
 		draw_style_box(box, Rect2(-width, 0.0, width * 2.0, 14.0))
 	else:
 		slab(Rect2(-width, 0.0, width * 2.0, 14.0), Color("c2844d"), 6)
+	# Golden edge-slice tips highlight sharp-angle return zones.
+	for side: float in [-1.0, 1.0]:
+		var ex := (width - 9.0) if side > 0.0 else -width
+		slab(Rect2(ex, 1.6, 9.0, 10.0), Color("ffdf7e", 0.34 + 0.16 * impact), 4)
+		line(Vector2(ex + (7.0 if side > 0.0 else 2.0), 3.0),
+			Vector2(ex + (7.0 if side > 0.0 else 2.0), 10.2), Color("fff6d1", 0.65), 1.4)
+	if expiry_pulse > 0.0:
+		slab(Rect2(-width - 1.5, -1.0, width * 2.0 + 3.0, 15.5), Color("ffdf7e", 0.32 * expiry_pulse), 7)
 	var inlay_id := "scene/breakout/brk_paddle_inlay_magnet" if has_magnet else "scene/breakout/brk_paddle_inlay_leaf"
 	var inlay := Journal.texture(inlay_id)
 	if inlay != null:
 		draw_texture_rect(inlay, Rect2(-10.0, 1.0, 20.0, 10.0), false)
-	if has_rapid and has_magnet:
+	if has_rapid:
 		var cannon := Journal.texture("scene/breakout/brk_paddle_cannon")
-		if cannon != null:
-			for side in [-1.0, 1.0]:
-				var pos := Vector2((width - 8.0) * side - 4.0, 1.0 + recoil * 3.0 - 9.2)
-				draw_texture_rect(cannon, Rect2(pos, Vector2(8.0, 10.0)), false)
+		for side: float in [-1.0, 1.0]:
+			var cx: float = (width - 8.0) * side
+			var cy: float = 1.0 + recoil * 3.2 - 9.2
+			if cannon != null:
+				draw_texture_rect(cannon, Rect2(Vector2(cx - 4.0, cy), Vector2(8.0, 10.0)), false)
+			else:
+				slab(Rect2(cx - 3.0, cy + 1.0, 6.0, 9.0), Color("9466a8"), 2)
+			if recoil > 0.35:
+				var glow_a := (recoil - 0.35) / 0.65
+				draw_circle(Vector2(cx, cy - 1.5), 4.8 * glow_a, Color("f6c2ff", 0.65 * glow_a), true, -1, true)
+				draw_circle(Vector2(cx, cy - 1.5), 2.2 * glow_a, Color("ffffff", 0.92 * glow_a), true, -1, true)
 	draw_set_transform(Vector2.ZERO)
 
 func sparkle(p: Vector2, r: float, tint: Color) -> void:
