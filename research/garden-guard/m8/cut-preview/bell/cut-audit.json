@@ -1,0 +1,543 @@
+{
+  "source": "bell.png",
+  "source_sha256": "d561bbea46b3d2623c25f3f1b0c5ffa6f3b5f2160022a8278bac09cd0418ba15",
+  "source_size": [
+    1247,
+    1261
+  ],
+  "canvas": [
+    128,
+    128
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "method": "alpha128 main connected core, substantial detached pieces preserved, true 2px halo alpha>=28, exact premultiplied area transform, output alpha<4=0",
+  "rows": [
+    {
+      "id": "a1",
+      "uniform_scale": 0.4628925593731418,
+      "max_fit_scale": 0.4788135593220339,
+      "poses": [
+        {
+          "pose": "idle",
+          "source_alpha_bounds": [
+            65,
+            53,
+            261,
+            274
+          ],
+          "source_core_bounds": [
+            66,
+            54,
+            260,
+            274
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            159,
+            274
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.4628925593731418,
+          "file": "a1_idle.png",
+          "pixel_bounds": [
+            20,
+            13,
+            112,
+            116
+          ]
+        },
+        {
+          "pose": "windup",
+          "source_alpha_bounds": [
+            352,
+            37,
+            565,
+            273
+          ],
+          "source_core_bounds": [
+            353,
+            38,
+            564,
+            273
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            465,
+            273
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.4628925593731418,
+          "file": "a1_windup.png",
+          "pixel_bounds": [
+            11,
+            6,
+            111,
+            116
+          ]
+        },
+        {
+          "pose": "release",
+          "source_alpha_bounds": [
+            647,
+            40,
+            881,
+            274
+          ],
+          "source_core_bounds": [
+            647,
+            41,
+            880,
+            273
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            767,
+            273
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.4628925593731418,
+          "file": "a1_release.png",
+          "pixel_bounds": [
+            8,
+            8,
+            117,
+            117
+          ]
+        },
+        {
+          "pose": "death",
+          "source_alpha_bounds": [
+            970,
+            66,
+            1168,
+            274
+          ],
+          "source_core_bounds": [
+            971,
+            67,
+            1168,
+            274
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            1070,
+            274
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.4628925593731418,
+          "file": "a1_death.png",
+          "pixel_bounds": [
+            17,
+            19,
+            110,
+            116
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "uniform_scale": 0.41216216216216217,
+      "max_fit_scale": 0.41216216216216217,
+      "poses": [
+        {
+          "pose": "idle",
+          "source_alpha_bounds": [
+            32,
+            330,
+            296,
+            570
+          ],
+          "source_core_bounds": [
+            33,
+            331,
+            295,
+            570
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            159,
+            570
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.41216216216216217,
+          "file": "a2_idle.png",
+          "pixel_bounds": [
+            11,
+            17,
+            121,
+            116
+          ]
+        },
+        {
+          "pose": "windup",
+          "source_alpha_bounds": [
+            335,
+            318,
+            600,
+            571
+          ],
+          "source_core_bounds": [
+            336,
+            319,
+            599,
+            570
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            467,
+            570
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.41216216216216217,
+          "file": "a2_windup.png",
+          "pixel_bounds": [
+            9,
+            12,
+            119,
+            117
+          ]
+        },
+        {
+          "pose": "release",
+          "source_alpha_bounds": [
+            630,
+            318,
+            915,
+            570
+          ],
+          "source_core_bounds": [
+            631,
+            319,
+            914,
+            570
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            767,
+            570
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.41216216216216217,
+          "file": "a2_release.png",
+          "pixel_bounds": [
+            7,
+            12,
+            125,
+            116
+          ]
+        },
+        {
+          "pose": "death",
+          "source_alpha_bounds": [
+            954,
+            347,
+            1210,
+            570
+          ],
+          "source_core_bounds": [
+            955,
+            348,
+            1209,
+            570
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            1082,
+            570
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.41216216216216217,
+          "file": "a2_death.png",
+          "pixel_bounds": [
+            11,
+            24,
+            117,
+            116
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "uniform_scale": 0.4669421487603306,
+      "max_fit_scale": 0.4669421487603306,
+      "poses": [
+        {
+          "pose": "idle",
+          "source_alpha_bounds": [
+            53,
+            632,
+            264,
+            856
+          ],
+          "source_core_bounds": [
+            54,
+            633,
+            264,
+            855
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            158,
+            855
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.4669421487603306,
+          "file": "b1_idle.png",
+          "pixel_bounds": [
+            15,
+            11,
+            114,
+            117
+          ]
+        },
+        {
+          "pose": "windup",
+          "source_alpha_bounds": [
+            356,
+            618,
+            576,
+            858
+          ],
+          "source_core_bounds": [
+            356,
+            619,
+            575,
+            857
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            469,
+            857
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.4669421487603306,
+          "file": "b1_windup.png",
+          "pixel_bounds": [
+            11,
+            4,
+            114,
+            117
+          ]
+        },
+        {
+          "pose": "release",
+          "source_alpha_bounds": [
+            647,
+            615,
+            875,
+            857
+          ],
+          "source_core_bounds": [
+            648,
+            616,
+            874,
+            857
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            764,
+            857
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.4669421487603306,
+          "file": "b1_release.png",
+          "pixel_bounds": [
+            9,
+            3,
+            116,
+            116
+          ]
+        },
+        {
+          "pose": "death",
+          "source_alpha_bounds": [
+            960,
+            640,
+            1193,
+            855
+          ],
+          "source_core_bounds": [
+            961,
+            640,
+            1192,
+            855
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            1077,
+            855
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.4669421487603306,
+          "file": "b1_death.png",
+          "pixel_bounds": [
+            9,
+            15,
+            119,
+            116
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "uniform_scale": 0.3741721854304636,
+      "max_fit_scale": 0.3741721854304636,
+      "poses": [
+        {
+          "pose": "idle",
+          "source_alpha_bounds": [
+            15,
+            919,
+            289,
+            1204
+          ],
+          "source_core_bounds": [
+            15,
+            919,
+            289,
+            1203
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            151,
+            1203
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.3741721854304636,
+          "file": "b2_idle.png",
+          "pixel_bounds": [
+            13,
+            9,
+            116,
+            117
+          ]
+        },
+        {
+          "pose": "windup",
+          "source_alpha_bounds": [
+            315,
+            906,
+            600,
+            1206
+          ],
+          "source_core_bounds": [
+            316,
+            907,
+            599,
+            1205
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            465,
+            1205
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.3741721854304636,
+          "file": "b2_windup.png",
+          "pixel_bounds": [
+            7,
+            4,
+            115,
+            117
+          ]
+        },
+        {
+          "pose": "release",
+          "source_alpha_bounds": [
+            622,
+            901,
+            912,
+            1204
+          ],
+          "source_core_bounds": [
+            622,
+            901,
+            911,
+            1203
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            768,
+            1203
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.3741721854304636,
+          "file": "b2_release.png",
+          "pixel_bounds": [
+            9,
+            3,
+            118,
+            117
+          ]
+        },
+        {
+          "pose": "death",
+          "source_alpha_bounds": [
+            939,
+            937,
+            1231,
+            1204
+          ],
+          "source_core_bounds": [
+            940,
+            937,
+            1230,
+            1203
+          ],
+          "detached": [],
+          "removed_source_projectiles": [],
+          "source_foot": [
+            1081,
+            1203
+          ],
+          "source_normalization": 1.0,
+          "alternate_source": {},
+          "actual_pixel_scale": 0.3741721854304636,
+          "file": "b2_death.png",
+          "pixel_bounds": [
+            11,
+            16,
+            121,
+            117
+          ]
+        }
+      ]
+    }
+  ]
+}

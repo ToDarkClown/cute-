@@ -1,0 +1,107 @@
+{
+  "kind": "Original image production record, M12 isolated test; no formal art overwrite",
+  "workflow": "Visual reference inspection; image-conditioned new four-form static sheets; internal E0/A1/A2/B1/B2 comparison; ImageGen new key poses conditioned by transparent proxies of the same generated originals. Mechanical alpha cleanup, crops, uniform scale, foot anchor, strip packing. No procedural drawings used for bodies.",
+  "static_sha256": {
+    "corgi": [
+      1582253,
+      "5c1da74ebcc87d26d63cc533b95d75d779a3ae5e6097e6d8a0e4cf017b33f8cc"
+    ],
+    "bell": [
+      1380456,
+      "07a5e216eef02124dc2f482f716007bd3c6ac8b87c723b36f7c1400850f37dc1"
+    ],
+    "fog": [
+      1008960,
+      "f9d3fa5af5fe8c2bd93fe1672b206aaa641be08609ee00846eac0abee746ffa6"
+    ],
+    "mushroom": [
+      1166305,
+      "efe92f393d9c54952f3ab2492c08b051e9abfb548e25a08ff9fda23328a07360"
+    ]
+  },
+  "source_refs": {
+    "corgi": "game/tests/m12_corgi/f1_idle_source.png (approved F1 combat HTML, facing LEFT)",
+    "bell": "game/assets/garden_guard_s5/life/bell/idle.png",
+    "fog": "game/assets/garden_guard_s5/life/fog/idle.png",
+    "mushroom": "game/assets/garden_guard_s5/life/mushroom/idle.png"
+  },
+  "generated_static_sheet_size": [
+    1254,
+    1254
+  ],
+  "layout": [
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+  ],
+  "style_briefs": [
+    [
+      "bell",
+      "A single clean warm cream dumpling mascot with unmistakable oval cocoa dot eyes separated and short small arms/feet; NO anatomical lumps or fleshy bits, extra limbs, repetitive folds, headgears or crowns. Upper left GOLD DUET E1: cheerful upright bouncing little strolling musician carrying twin round golden sleigh bells, split coral ribbon scarf blowing backward; upper right GOLD DUET E2: little forest conductor with broad flowing teal split-tail musician coat, paired gilt bells worn on its two arms, tiny baton accent, arms conducting, daisy-like cravat, dignified tall silhouette. Lower left JADE WATCH E1: grounded little round watch scout, umbrella-shaped jade bell poncho tapering forward, short navy mantle; lower right JADE WATCH E2: compact little knight in one integrated bell-shaped jade tunic with scalloped skirt hem, wide mantle shoulders, one large patinated hollow handbell at its side, stocky dependable silhouette. Expose cream face in all four."
+    ],
+    [
+      "fog",
+      "An adorable airy blue mist spirit, warm dark oval eyes, tiny mouth, cloud outline simplified into few broad curves. NO stacks of lumps/cream-cloud domes, human clothing/arms, chubby flesh, crown. Upper left RAIN E1: one soft compact mist body, umbrella-shaped cobalt cloud arc capping open mist-like fringe, few sapphire raindrops suspended as part of hem. Upper right RAIN E2: canopy-shaped celestial rain manta, broad scalloped cloud wings with much wider silhouette, translucent flowing sheets of water for its lower body, sapphire heart raindrop. Lower left GUST E1: a slender wind sprite with aerodynamic swept-back point and a single tail curling to the right; pale mint/sky blue, wind stripe, lively face pointing left. Lower right GUST E2: swift comet/kite cloud with two long tapered curling wind-ribbon tails, crest swept into a single blade, pale mint highlights, clear diagonal fast silhouette; no animal hair. Face visible in all four; no unconnected visual effects."
+    ],
+    [
+      "mushroom",
+      "Adorable little walking mushroom spirit; exactly two small eyes, two simple hands and two feet. Cap as part of anatomy not a wearable hat. Upper left BOMBARDIER E1: red ochre cap pushed low over one eye with single big warm ivory spot and small star scorch, seed-bomb satchel, cradles one clearly round black/red acorn bomb, compact ready throwing stance. Upper right BOMBARDIER E2: flattened asymmetric scarlet blast-lobed giant cap with a bold stylized concentric ivory star and pale cutting rim forms its swept silhouette, fuse like tiny golden sprout, diagonal leather bomber sling holding one dark acorn bomb, crouched determined shooter. Lower left MYCELIUM E1: translucent teal-green bell-shaped cap with two luminous veined edges, single tender green shoot rising from cap, pleasant cream face, mycelial thread cuffs. Lower right MYCELIUM E2: elegant deep turquoise fan-shaped broad parasol forest spirit canopy rising higher along one side in a large wavy single sweep, one luminous central-vessel-shaped marking reaches down and forms root-like trailing thread feet with a single bud. No dense mushrooms, excessive gills, multiple faces or tiny illegible parts."
+    ]
+  ],
+  "source_art_corgi": {
+    "bump1": "One sprightly streaming double olive leaf cape; little chest plate and yellow flower clasp.",
+    "bump2": "Forest knight long pointed leaf mantle, white bib and gold flower clasp.",
+    "guard1": "Round hand-held leaf buckler, short cape, steady forepaws.",
+    "guard2": "One broad protective leaf grows around the back and spreads in a brace."
+  },
+  "corgi_pose_layout": [
+    "neutral",
+    "breathing/blink",
+    "quick_bite_anticipation",
+    "quick_bite_release",
+    "paw_ready",
+    "paw_reach",
+    "special_prepare",
+    "charge_or_open_shield",
+    "hit_recoil",
+    "knees_fold",
+    "fully_prone",
+    "push_up"
+  ],
+  "corgi_original_sheets": {
+    "corgi": [
+      1582253,
+      "5c1da74ebcc87d26d63cc533b95d75d779a3ae5e6097e6d8a0e4cf017b33f8cc"
+    ],
+    "bell": [
+      1380456,
+      "07a5e216eef02124dc2f482f716007bd3c6ac8b87c723b36f7c1400850f37dc1"
+    ],
+    "fog": [
+      1008960,
+      "f9d3fa5af5fe8c2bd93fe1672b206aaa641be08609ee00846eac0abee746ffa6"
+    ],
+    "mushroom": [
+      1166305,
+      "efe92f393d9c54952f3ab2492c08b051e9abfb548e25a08ff9fda23328a07360"
+    ],
+    "bump1": [
+      1816584,
+      "f695886e63466abd2fc4f0ed03d6640b4f4f8212212971a44a5f352cf3a332c1"
+    ],
+    "bump2": [
+      1631128,
+      "a97ecbea9cb028463106472eb9b632bffb4261d5d6d940119264311bb77ca277"
+    ],
+    "guard1": [
+      1686516,
+      "7657ac32345978d0941b7ac4efe81af7c6297173a8be7b37d11243fd6ccc2b45"
+    ],
+    "guard2": [
+      1617940,
+      "c5482efc1d6d40aa681d41d63464814061803e9a90b0328037a1d2cd6427dc11"
+    ]
+  },
+  "approval": "E0 F1 source approved by producer; new 16 forms are developer self-review, awaiting producer playtest."
+}

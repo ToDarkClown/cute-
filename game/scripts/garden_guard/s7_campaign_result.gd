@@ -212,12 +212,12 @@ static func field_tips(model: Object, b: Dictionary) -> PackedStringArray:
 			var names: Array = config.get("dual", {}).get("names", [])
 			if hp.size() == 2 and hp.count(0) == 1 and names.size() == 2 and str(names[hp.find(0)]).length() <= 8:
 				tips.append("先给%s这一路补个守卫。" % names[hp.find(0)])
-				tips.append("另一边也留个人，别全挪过来。")
+				tips.append("另一筐也要留人。" if model.has_method("m11_active") and model.m11_active() else "另一边也留个人，别全挪过来。")
 			else:
 				tips.append("两只粮筐前都留个守卫。")
 				tips.append("开波前看看哪边来得多，再往那边补人。")
 		"cart_lost":
-			tips.append("先把守卫挪到车子停靠的下一站。")
+			tips.append("提前在下一站附近招募守卫。" if model.has_method("m11_active") and model.m11_active() else "先把守卫挪到车子停靠的下一站。")
 			tips.append("车一停，先打贴着车身的那几只。")
 		"boss_escaped":
 			var spec := Mechanics.boss_definition(config.get("boss", {}).get("id", ""))
@@ -236,7 +236,7 @@ static func field_tips(model: Object, b: Dictionary) -> PackedStringArray:
 				_:
 					tips.append(("首领那条路压力大，可以用豆车补一记。" if model.new_skill_kit() else "等首领走进射程，再用「哨声集火」。") if whistle else "终点前再留个守卫，接住漏过去的。")
 		_:
-			tips.append("把守卫挪近路边，让来客在圈里多走几步。")
+			tips.append("沿路补防，让来客在射程内多走几步。" if model.has_method("m11_active") and model.m11_active() else "把守卫挪近路边，让来客在圈里多走几步。")
 			tips.append("仓库前也留个守卫，拦住漏过去的。")
 	if not b.get("editor_preview", false) and not b.get("growth_preview", false) and model.campaign != null and model.campaign.is_campaign(b.get("level", "")):
 		var growth := _growth_tip(model, b)

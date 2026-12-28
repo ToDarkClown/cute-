@@ -98,6 +98,9 @@ func _trigger(info: Dictionary, key: String, urgent: bool) -> void:
 	else:
 		title = "首领预警"
 		body = "第 %d 波将出现 BOSS「%s」（%d 号口），请提前布防！" % [info.wave, info.name, info.entrance]
+	if app.model.has_method("m67_active") and app.model.m67_active():
+		body="第%d波 · %d号口 · %s  %s"%[info.wave,info.entrance,info.name,app.model.m67_slot.boss_pattern[1]]
+	if app.model.has_method("m11_active") and app.model.m11_active() and ("BOSS" in title):title="首领即将登场！"
 	var dur := 3.2
 	active_alert = {
 		"key": key,
@@ -197,7 +200,7 @@ func _process(dt: float) -> void:
 		if not dismissed_last.is_empty() and wave_num <= info.wave:
 			recall_btn.size = Vector2(106, 26)
 			recall_btn.position = Vector2(20, 72)
-			recall_btn.text = "BOSS 第%d波" % info.wave
+			recall_btn.text = ("首领 · 第%d波" if app.model.has_method("m11_active") and app.model.m11_active() else "BOSS 第%d波") % info.wave
 			recall_btn.show()
 		else:
 			recall_btn.hide()

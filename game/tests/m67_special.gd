@@ -7,6 +7,7 @@ const Rules=preload("res://scripts/garden_guard/s7_2_mechanics.gd")
 const Q06=preload("res://tests/m45_q06.gd")
 const Q07=preload("res://tests/m45_q07.gd")
 const Words=preload("res://tests/m45_goal_words.gd")
+const Effective=preload("res://tests/m45_effective.gd")
 static func xy(k:int)->Array:return [k%15,k/15]
 static func template(stage:Dictionary,c:Dictionary,e:Dictionary)->String:
 	if c.id!=stage.id or e.get("m67",{}).get("identity")!=c.id:return "M67 unsigned stage"
@@ -21,6 +22,8 @@ static func template(stage:Dictionary,c:Dictionary,e:Dictionary)->String:
 		var i:=int(w.wave)-1
 		var native:Dictionary=original_waves[mini(i,original_waves.size()-1)].duplicate(true)
 		native.name=str(w.get("name","第%d波"%int(w.wave)))
+		if "--m9" in OS.get_cmdline_user_args() and not e.get("m9",{}).is_empty():
+			native.wave=int(w.wave)
 		native.spawns=w.spawns.duplicate(true)
 		native.erase("pressure_focus")
 		native.erase("resolved_threat")
@@ -106,6 +109,9 @@ static func finish(stage:Dictionary,layout:Dictionary,special:Dictionary)->Strin
 		"dual":return Q06.finish(stage,layout,special)
 		"escort":
 			if stage.mechanics.escort.get("schedule_mode","")!="seven_waves_four_segments":return "M67 需四段护送"
+			if "--m9" in OS.get_cmdline_user_args():
+				var cfg:Dictionary=stage.mechanics.escort
+				if not cfg.get("m9_extended_escort",false) or not Effective.approx_value(cfg.wave_plan,special.wave_plan):return "M9 护送签名波次未接入"
 			var a:Array=special.get("ambushes",[])
 			for w in stage.waves.size():
 				for r:Dictionary in stage.waves[w].spawns:

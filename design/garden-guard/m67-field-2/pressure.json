@@ -1,0 +1,816 @@
+{
+ "schema": "m67.sluice-paired-wall/1",
+ "scope": "native window, artificial 1000 grain; not an ordinary victory; threshold requires wall and advancing p95, no guarantee for other machines",
+ "runs": [
+  {
+   "guards": 18,
+   "wave": 3,
+   "spawns": 15,
+   "renderer": "Intel(R) Iris(R) Xe Graphics",
+   "viewport": "(1280, 720)",
+   "candidate_id": "Q13-094238f0c459afb2b0",
+   "queue": "2752a3de0845204315c91a034878c80b5b392e23ba3fdb4c5ec1c621d1ae1c9b",
+   "threshold_ms": 33.3,
+   "peak_enemies": 15,
+   "alive_min": 18,
+   "outlet_live_frames": {
+    "0": 275,
+    "1": 64
+   },
+   "transactions": [
+    [
+     "bigmouth",
+     67,
+     2
+    ],
+    [
+     "longneck",
+     52,
+     5
+    ],
+    [
+     "healer",
+     68,
+     2
+    ],
+    [
+     "mushroom",
+     53,
+     6
+    ],
+    [
+     "bell",
+     66,
+     3
+    ],
+    [
+     "fog",
+     51,
+     3
+    ],
+    [
+     "deepseek",
+     82,
+     4
+    ],
+    [
+     "claude",
+     81,
+     4
+    ],
+    [
+     "bigmouth",
+     69,
+     2
+    ],
+    [
+     "longneck",
+     54,
+     5
+    ],
+    [
+     "healer",
+     39,
+     2
+    ],
+    [
+     "mushroom",
+     22,
+     6
+    ],
+    [
+     "bell",
+     70,
+     3
+    ],
+    [
+     "fog",
+     64,
+     3
+    ],
+    [
+     "deepseek",
+     112,
+     4
+    ],
+    [
+     "claude",
+     34,
+     4
+    ],
+    [
+     "bigmouth",
+     111,
+     2
+    ],
+    [
+     "longneck",
+     7,
+     5
+    ]
+   ],
+   "p95_ms": 78.589,
+   "advancing_p95_ms": 80.764,
+   "flower_batch_requested": false,
+   "flower_batch_active": false,
+   "measure_evolution_telemetry": false,
+   "live_frames": 339,
+   "gid": "Q13-A",
+   "enabled": false,
+   "pass_target": false,
+   "evidence": "tmp/checks/m45-Q13-1798298436844791700"
+  },
+  {
+   "guards": 18,
+   "wave": 3,
+   "spawns": 15,
+   "renderer": "Intel(R) Iris(R) Xe Graphics",
+   "viewport": "(1280, 720)",
+   "candidate_id": "Q13-094238f0c459afb2b0",
+   "queue": "2752a3de0845204315c91a034878c80b5b392e23ba3fdb4c5ec1c621d1ae1c9b",
+   "threshold_ms": 33.3,
+   "peak_enemies": 15,
+   "alive_min": 18,
+   "outlet_live_frames": {
+    "0": 443,
+    "1": 107
+   },
+   "transactions": [
+    [
+     "bigmouth",
+     67,
+     2
+    ],
+    [
+     "longneck",
+     52,
+     5
+    ],
+    [
+     "healer",
+     68,
+     2
+    ],
+    [
+     "mushroom",
+     53,
+     6
+    ],
+    [
+     "bell",
+     66,
+     3
+    ],
+    [
+     "fog",
+     51,
+     3
+    ],
+    [
+     "deepseek",
+     82,
+     4
+    ],
+    [
+     "claude",
+     81,
+     4
+    ],
+    [
+     "bigmouth",
+     69,
+     2
+    ],
+    [
+     "longneck",
+     54,
+     5
+    ],
+    [
+     "healer",
+     39,
+     2
+    ],
+    [
+     "mushroom",
+     22,
+     6
+    ],
+    [
+     "bell",
+     70,
+     3
+    ],
+    [
+     "fog",
+     64,
+     3
+    ],
+    [
+     "deepseek",
+     112,
+     4
+    ],
+    [
+     "claude",
+     34,
+     4
+    ],
+    [
+     "bigmouth",
+     111,
+     2
+    ],
+    [
+     "longneck",
+     7,
+     5
+    ]
+   ],
+   "p95_ms": 46.47,
+   "advancing_p95_ms": 47.52,
+   "flower_batch_requested": true,
+   "flower_batch_active": true,
+   "measure_evolution_telemetry": false,
+   "live_frames": 550,
+   "gid": "Q13-A",
+   "enabled": true,
+   "pass_target": false,
+   "evidence": "tmp/checks/m45-Q13-1798298471210492200"
+  },
+  {
+   "guards": 24,
+   "wave": 3,
+   "spawns": 15,
+   "renderer": "Intel(R) Iris(R) Xe Graphics",
+   "viewport": "(1280, 720)",
+   "candidate_id": "Q13-094238f0c459afb2b0",
+   "queue": "2752a3de0845204315c91a034878c80b5b392e23ba3fdb4c5ec1c621d1ae1c9b",
+   "threshold_ms": 41.7,
+   "peak_enemies": 15,
+   "alive_min": 24,
+   "outlet_live_frames": {
+    "0": 423,
+    "1": 108
+   },
+   "transactions": [
+    [
+     "bigmouth",
+     67,
+     2
+    ],
+    [
+     "longneck",
+     52,
+     5
+    ],
+    [
+     "healer",
+     68,
+     2
+    ],
+    [
+     "mushroom",
+     53,
+     6
+    ],
+    [
+     "bell",
+     66,
+     3
+    ],
+    [
+     "fog",
+     51,
+     3
+    ],
+    [
+     "deepseek",
+     82,
+     4
+    ],
+    [
+     "claude",
+     81,
+     4
+    ],
+    [
+     "bigmouth",
+     69,
+     2
+    ],
+    [
+     "longneck",
+     54,
+     5
+    ],
+    [
+     "healer",
+     39,
+     2
+    ],
+    [
+     "mushroom",
+     22,
+     6
+    ],
+    [
+     "bell",
+     70,
+     3
+    ],
+    [
+     "fog",
+     64,
+     3
+    ],
+    [
+     "deepseek",
+     112,
+     4
+    ],
+    [
+     "claude",
+     34,
+     4
+    ],
+    [
+     "bigmouth",
+     111,
+     2
+    ],
+    [
+     "longneck",
+     7,
+     5
+    ],
+    [
+     "healer",
+     8,
+     2
+    ],
+    [
+     "mushroom",
+     6,
+     6
+    ],
+    [
+     "bell",
+     94,
+     3
+    ],
+    [
+     "fog",
+     110,
+     3
+    ],
+    [
+     "deepseek",
+     9,
+     4
+    ],
+    [
+     "claude",
+     19,
+     4
+    ]
+   ],
+   "p95_ms": 44.717,
+   "advancing_p95_ms": 46.814,
+   "flower_batch_requested": true,
+   "flower_batch_active": true,
+   "measure_evolution_telemetry": false,
+   "live_frames": 531,
+   "gid": "Q13-A",
+   "enabled": true,
+   "pass_target": false,
+   "evidence": "tmp/checks/m45-Q13-1798298503624207000"
+  },
+  {
+   "guards": 24,
+   "wave": 3,
+   "spawns": 15,
+   "renderer": "Intel(R) Iris(R) Xe Graphics",
+   "viewport": "(1280, 720)",
+   "candidate_id": "Q13-094238f0c459afb2b0",
+   "queue": "2752a3de0845204315c91a034878c80b5b392e23ba3fdb4c5ec1c621d1ae1c9b",
+   "threshold_ms": 41.7,
+   "peak_enemies": 15,
+   "alive_min": 24,
+   "outlet_live_frames": {
+    "0": 298,
+    "1": 66
+   },
+   "transactions": [
+    [
+     "bigmouth",
+     67,
+     2
+    ],
+    [
+     "longneck",
+     52,
+     5
+    ],
+    [
+     "healer",
+     68,
+     2
+    ],
+    [
+     "mushroom",
+     53,
+     6
+    ],
+    [
+     "bell",
+     66,
+     3
+    ],
+    [
+     "fog",
+     51,
+     3
+    ],
+    [
+     "deepseek",
+     82,
+     4
+    ],
+    [
+     "claude",
+     81,
+     4
+    ],
+    [
+     "bigmouth",
+     69,
+     2
+    ],
+    [
+     "longneck",
+     54,
+     5
+    ],
+    [
+     "healer",
+     39,
+     2
+    ],
+    [
+     "mushroom",
+     22,
+     6
+    ],
+    [
+     "bell",
+     70,
+     3
+    ],
+    [
+     "fog",
+     64,
+     3
+    ],
+    [
+     "deepseek",
+     112,
+     4
+    ],
+    [
+     "claude",
+     34,
+     4
+    ],
+    [
+     "bigmouth",
+     111,
+     2
+    ],
+    [
+     "longneck",
+     7,
+     5
+    ],
+    [
+     "healer",
+     8,
+     2
+    ],
+    [
+     "mushroom",
+     6,
+     6
+    ],
+    [
+     "bell",
+     94,
+     3
+    ],
+    [
+     "fog",
+     110,
+     3
+    ],
+    [
+     "deepseek",
+     9,
+     4
+    ],
+    [
+     "claude",
+     19,
+     4
+    ]
+   ],
+   "p95_ms": 73.066,
+   "advancing_p95_ms": 74.678,
+   "flower_batch_requested": false,
+   "flower_batch_active": false,
+   "measure_evolution_telemetry": false,
+   "live_frames": 364,
+   "gid": "Q13-A",
+   "enabled": false,
+   "pass_target": false,
+   "evidence": "tmp/checks/m45-Q13-1798298535297795400"
+  },
+  {
+   "guards": 18,
+   "wave": 2,
+   "spawns": 17,
+   "renderer": "Intel(R) Iris(R) Xe Graphics",
+   "viewport": "(1280, 720)",
+   "candidate_id": "G143-507840aaf17eee3d8c",
+   "queue": "c8c5d16c2a51a12cbe5bbc419f3103015dde38294c92e0175abc538d584704b3",
+   "threshold_ms": 33.3,
+   "peak_enemies": 15,
+   "alive_min": 18,
+   "outlet_live_frames": {
+    "0": 91,
+    "1": 617
+   },
+   "transactions": [
+    [
+     "bigmouth",
+     82,
+     2
+    ],
+    [
+     "longneck",
+     83,
+     5
+    ],
+    [
+     "healer",
+     50,
+     2
+    ],
+    [
+     "mushroom",
+     80,
+     6
+    ],
+    [
+     "bell",
+     35,
+     3
+    ],
+    [
+     "fog",
+     70,
+     3
+    ],
+    [
+     "deepseek",
+     49,
+     4
+    ],
+    [
+     "claude",
+     112,
+     4
+    ],
+    [
+     "bigmouth",
+     79,
+     2
+    ],
+    [
+     "longneck",
+     113,
+     5
+    ],
+    [
+     "healer",
+     111,
+     2
+    ],
+    [
+     "mushroom",
+     34,
+     6
+    ],
+    [
+     "bell",
+     8,
+     3
+    ],
+    [
+     "fog",
+     114,
+     3
+    ],
+    [
+     "deepseek",
+     71,
+     4
+    ],
+    [
+     "claude",
+     25,
+     4
+    ],
+    [
+     "bigmouth",
+     56,
+     2
+    ],
+    [
+     "longneck",
+     41,
+     5
+    ]
+   ],
+   "p95_ms": 41.029,
+   "advancing_p95_ms": 42.816,
+   "flower_batch_requested": true,
+   "flower_batch_active": true,
+   "measure_evolution_telemetry": false,
+   "live_frames": 708,
+   "gid": "G143",
+   "enabled": true,
+   "pass_target": false,
+   "evidence": "tmp/checks/m67-G143-1798298568260623700"
+  },
+  {
+   "guards": 24,
+   "wave": 2,
+   "spawns": 17,
+   "renderer": "Intel(R) Iris(R) Xe Graphics",
+   "viewport": "(1280, 720)",
+   "candidate_id": "G143-507840aaf17eee3d8c",
+   "queue": "c8c5d16c2a51a12cbe5bbc419f3103015dde38294c92e0175abc538d584704b3",
+   "threshold_ms": 41.7,
+   "peak_enemies": 16,
+   "alive_min": 24,
+   "outlet_live_frames": {
+    "0": 85,
+    "1": 511
+   },
+   "transactions": [
+    [
+     "bigmouth",
+     82,
+     2
+    ],
+    [
+     "longneck",
+     83,
+     5
+    ],
+    [
+     "healer",
+     50,
+     2
+    ],
+    [
+     "mushroom",
+     80,
+     6
+    ],
+    [
+     "bell",
+     35,
+     3
+    ],
+    [
+     "fog",
+     70,
+     3
+    ],
+    [
+     "deepseek",
+     49,
+     4
+    ],
+    [
+     "claude",
+     112,
+     4
+    ],
+    [
+     "bigmouth",
+     79,
+     2
+    ],
+    [
+     "longneck",
+     113,
+     5
+    ],
+    [
+     "healer",
+     111,
+     2
+    ],
+    [
+     "mushroom",
+     34,
+     6
+    ],
+    [
+     "bell",
+     8,
+     3
+    ],
+    [
+     "fog",
+     114,
+     3
+    ],
+    [
+     "deepseek",
+     71,
+     4
+    ],
+    [
+     "claude",
+     25,
+     4
+    ],
+    [
+     "bigmouth",
+     56,
+     2
+    ],
+    [
+     "longneck",
+     41,
+     5
+    ],
+    [
+     "healer",
+     115,
+     2
+    ],
+    [
+     "mushroom",
+     101,
+     6
+    ],
+    [
+     "bell",
+     26,
+     3
+    ],
+    [
+     "fog",
+     116,
+     3
+    ],
+    [
+     "deepseek",
+     62,
+     4
+    ],
+    [
+     "claude",
+     47,
+     4
+    ]
+   ],
+   "p95_ms": 54.762,
+   "advancing_p95_ms": 62.7,
+   "flower_batch_requested": true,
+   "flower_batch_active": true,
+   "measure_evolution_telemetry": false,
+   "live_frames": 596,
+   "gid": "G143",
+   "enabled": true,
+   "pass_target": false,
+   "evidence": "tmp/checks/m67-G143-1798298606427270800"
+  }
+ ],
+ "pairs": [
+  {
+   "gid": "Q13-A",
+   "guards": 18,
+   "matched": true
+  },
+  {
+   "gid": "Q13-A",
+   "guards": 24,
+   "matched": true
+  }
+ ]
+}

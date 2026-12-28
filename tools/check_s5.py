@@ -1056,7 +1056,39 @@ class S5Checker(S4Checker):
   m3c_images,m3c_errors=m3c_registration(self.root)
   for message in m3c_errors:self.error('m3c_trial_registration',message)
   self.require(not((set(approved)|set(trial_images))&set(m3c_images)),'m3c_trial_overlap','M3-C may not replace formal nor four-facing home assets')
-  deployed_images={**approved,**trial_images,**m3c_images}
+  from m8_art_policy import registration as m8_registration
+  m8_images,m8_errors=m8_registration(self.root)
+  for message in m8_errors:self.error('m8_trial_registration',message)
+  self.require(not((set(approved)|set(trial_images)|set(m3c_images))&set(m8_images)),'m8_trial_overlap','M8 may not replace formally approved or any other trial assets')
+  from m9_art_policy import registration as m9_registration
+  m9_images,m9_errors=m9_registration(self.root)
+  for message in m9_errors:self.error('m9_trial_registration',message)
+  self.require(not((set(approved)|set(trial_images)|set(m3c_images)|set(m8_images))&set(m9_images)),'m9_trial_overlap','M9 isolated art may not replace any approved asset')
+  from m10_badges_art_policy import registration as m10_badges_registration
+  m10_badges,m10_badge_errors=m10_badges_registration(self.root)
+  for message in m10_badge_errors:self.error('m10_badges_registration',message)
+  self.require(not((set(approved)|set(trial_images)|set(m3c_images)|set(m8_images)|set(m9_images))&set(m10_badges)),'m10_badges_overlap','M10 trial badges must not replace another approved or trial asset')
+  from m11_art_policy import registration as m11_registration
+  m11_images,m11_errors,m11_audio=m11_registration(self.root)
+  for message in m11_errors:self.error('m11_trial_registration',message)
+  self.require(not((set(approved)|set(trial_images)|set(m3c_images)|set(m8_images)|set(m9_images)|set(m10_badges))&set(m11_images)),'m11_trial_overlap','M11 isolated attack art must not replace previous assets')
+  deployed_images={**approved,**trial_images,**m3c_images,**m8_images,**m9_images,**m10_badges,**m11_images}
+  from m12_asset_guard import registration as m12_registration
+  m12_images,m12_errors,m12_audio=m12_registration(self.root)
+  for message in m12_errors:self.error('m12_trial_registration',message)
+  self.require(not(set(deployed_images)&set(m12_images)),'m12_trial_overlap','M12 isolated art may not replace formal or previous assets')
+  deployed_images.update(m12_images)
+  from m12_v2_asset_guard import registration as m12_v2_registration
+  v2_images,v2_errors=m12_v2_registration(self.root)
+  for message in v2_errors:self.error('m12_v2_trial_registration',message)
+  self.require(not(set(deployed_images)&set(v2_images)),'m12_v2_trial_overlap','M12 V2 images must be separate from all older resources')
+  deployed_images.update(v2_images)
+  if v2_images:self.stages['m12_v2_character_trial']={'status':'checked','images':len(v2_images),'replaced_forms':12,'preserved_bell_forms':4,'shipping':False}
+  if m12_images:self.stages['m12_character_trial']={'status':'checked','images':len(m12_images),'independent_forms':16,'original_one_shots':m12_audio,'shipping':False}
+  if m11_images:self.stages['m11_attack_trial']={'status':'checked','images':len(m11_images),'states':40,'original_one_shots':m11_audio,'shipping':False}
+  if m10_badges:self.stages['m10_badges_trial']={'status':'checked','images':len(m10_badges),'shipping':False}
+  if m9_images:self.stages['m9_fire_trial']={'status':'checked','images':len(m9_images),'shipping':False}
+  if m8_images:self.stages['m8_guard_trial']={'status':'checked','images':len(m8_images),'shipping':False}
   if m3c_images:self.stages['m3c_gemini_v2_trial']={'status':'checked','images':len(m3c_images),'shipping':False}
   if trial_images:self.stages['m32_home_trial']={'status':'checked','images':len(trial_images),'shipping':False}
   refs=set()

@@ -9,6 +9,9 @@ static func percentile(rows:Array)->float:
 	var a:Array=rows.duplicate();a.sort()
 	return a[ceili((a.size()-1)*.95)]
 static func run(t,n:int)->void:
+	if OS.get_environment("M8_REAL_PRESSURE")=="1":
+		await load("res://tests/m8_pressure_probe.gd").run(t,n)
+		return
 	var m=t.app.model;var b:Dictionary=m.state.battle;var v=t.app.main_view
 	var opening:int=b.food;var rows:Array=Shop.free_ids(m)
 	rows.sort_custom(func(a,b_):return G.p(a).distance_squared_to(Vector2(460,292))<G.p(b_).distance_squared_to(Vector2(460,292)))

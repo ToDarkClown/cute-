@@ -131,7 +131,7 @@ static func run(t,c:Dictionary,eff:Dictionary)->Dictionary:
 		var initial_outlet:int=m.Sluice.destination(battle) if bound.sluice else -1
 		var committed:Dictionary={};var jumps:=0;var warned:=0;var seen_switch:=false;var active_outlets:Dictionary={}
 		var switch_plan:Dictionary=m.Sluice.schedule(battle) if bound.sluice else {}
-		for n_tick in range(last+190):
+		for n_tick in range(maxi(last+190,int(switch_plan.get("switch_tick",0))+50)):
 			if battle.phase!="battle":break
 			var tick:int=battle.tick
 			timer.before(m);m.tick();timer.after(m,battle,wi,tick)
@@ -150,7 +150,7 @@ static func run(t,c:Dictionary,eff:Dictionary)->Dictionary:
 		var w:Dictionary=timer.collected().get(wi,{})
 		if w.is_empty():t.verify(false,"missing real W%d entry observer" % (wi+1));continue
 		var direct:Array=w.spawn.filter(func(e):return e.source=="queue")
-		t.verify(direct.size()==legal.size() and w.same_mouth==0 and w.severe_pairs.is_empty() and w.last_spawn==last,"actual W%d arrivals, mouth separation, tail and first-84px assertion" % (wi+1))
+		t.verify(direct.size()==legal.size() and w.same_mouth==0 and w.severe_pairs.is_empty() and not direct.is_empty() and direct[-1].tick==last,"actual W%d arrivals, mouth separation, tail and first-84px assertion" % (wi+1))
 		var wave_row:Dictionary={"wave":wi+1,"actual":direct.size(),"queue":legal.size(),"first_tick":direct[0].tick if not direct.is_empty() else -1,"last_tick":w.last_spawn,"minimum_gap":w.gap_min,"same_mouth":w.same_mouth,"unforced_severe_pairs":w.severe_pairs,"unforced_frames":w.overlap_frames,"external_frames":w.external_frames,"actual_entrance_spawn":direct,"peak":w.peak}
 		if bound.sluice:
 			wave_row.sluice={"schedule":switch_plan,"starting_outlet":initial_outlet,"switch_seen":seen_switch,"warned_ticks":warned,"committed":committed.size(),"active_outlets":active_outlets.keys(),"jumped_after_commit":jumps}

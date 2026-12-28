@@ -2,6 +2,7 @@ extends "res://tests/treasure_model.gd".HuntCombat
 ## Scoped adapter for the real resolver. Extra hits/heals bypass the route dispatch,
 ## not armor, shields, growth, formal metrics or normal treasure protection.
 const LOCAL_FORMS={"deepseek_rebound":"deepseek_fan","deepseek_pool":"deepseek_pool","claude_fold":"claude_fold","claude_trap":"claude_trap","bell_watch":"bell_calm","bell_duet":"bell_resonance"}
+const M8Ranged=preload("res://tests/m8_ranged_routes.gd")
 var held_by:Dictionary={}
 var choosing_attack=false
 const M67Effects=preload("res://tests/m67_evolution_evidence.gd")
@@ -51,11 +52,15 @@ func unit_at(id:int)->Dictionary:
 	if id<0:return {}
 	return m.unit(id)
 
+# Overridden only by the M67/M8 isolated combat model. Both primary and
+# non-recursive derived actions enter this hook exactly once before native armor.
+func m8_adjust_attack(a:Dictionary)->Dictionary:return a
+
 func extra(g:Dictionary,e:Dictionary,raw:int,chains:Dictionary,leg:String="")->int:
 	if raw<=0 or not m.targetable(e):return 0
 	var strike=action(g.id,e.id,raw,g.actor,"route_extra",values(g).damage_type)
 	if leg!="" and t10_paint() and "t10_r2_fx" in m and m.t10_r2_fx:strike.t10_leg=leg
-	var lost:int=super.apply_attack(strike,chains)
+	var lost:int=super.apply_attack(m8_adjust_attack(strike) if m.m8_enabled else strike,chains)
 	if m67_recording():_m67_log().native(m,g,"route_extra","enemy_hp",lost)
 	return lost
 
@@ -117,6 +122,11 @@ func valid_enemies(g:Dictionary)->Array:
 	elif selected=="mushroom_burst":
 		for e in result:
 			if held_by.has(e.id):
+				preferred=e
+				break
+	elif m.m8_enabled and selected=="longneck_snipe" and M8Ranged.can_snipe(self,g) and result.any(func(e):return M8Ranged.windup(self,e)):
+		for e in result:
+			if M8Ranged.windup(self,e):
 				preferred=e
 				break
 	elif (g.attack_count+1)%int(values(g).skill.every_attacks)==0:

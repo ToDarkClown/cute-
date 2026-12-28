@@ -1,0 +1,730 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"actual_actor_stats": {
+			"bell": {
+				"cost": 3,
+				"damage": 0,
+				"high_radius": 175,
+				"hp": 42,
+				"radius": 175,
+				"unlocked": false
+			},
+			"bigmouth": {
+				"cost": 2,
+				"damage": 8,
+				"high_radius": 86,
+				"hp": 78,
+				"radius": 86,
+				"unlocked": true
+			},
+			"claude": {
+				"cost": 5,
+				"damage": 6,
+				"high_radius": 108,
+				"hp": 46,
+				"radius": 108,
+				"unlocked": false
+			},
+			"deepseek": {
+				"cost": 4,
+				"damage": 7,
+				"high_radius": 112,
+				"hp": 46,
+				"radius": 112,
+				"unlocked": false
+			},
+			"fog": {
+				"cost": 3,
+				"damage": 2,
+				"high_radius": 93,
+				"hp": 40,
+				"radius": 93,
+				"unlocked": false
+			},
+			"healer": {
+				"cost": 2,
+				"damage": 0,
+				"high_radius": 176,
+				"hp": 44,
+				"radius": 176,
+				"unlocked": true
+			},
+			"longneck": {
+				"cost": 4,
+				"damage": 8,
+				"high_radius": 100,
+				"hp": 44,
+				"radius": 100,
+				"unlocked": false
+			},
+			"mushroom": {
+				"cost": 6,
+				"damage": 8,
+				"high_radius": 112,
+				"hp": 40,
+				"radius": 112,
+				"unlocked": false
+			}
+		},
+		"bgm": {
+			"loaded": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3",
+			"playing": true,
+			"region": "region-01",
+			"required": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3"
+		},
+		"candidate_id": "G003-4aa0c99f72ed1c6452",
+		"effective_id": "518325a16c171c872a6d3a449e35a21276b9ea9b00b813e81405fed58198a6b8",
+		"growth": {
+			"budget": 0,
+			"id": "A",
+			"includes_defeat_income": false,
+			"includes_garden_income": false,
+			"includes_garden_purchases": false,
+			"includes_replays": false,
+			"income": 3200,
+			"income_source": "sequential_candidate_reward_budget",
+			"label": "自然零天赋",
+			"opening": 6000,
+			"purchases": [],
+			"ranks": {},
+			"remaining": 9200,
+			"simulated_after": 2,
+			"spent": 0,
+			"style": "balanced",
+			"uses_random_game_income": false
+		},
+		"growth_hash": "cea35c7ef4bdc42a4aeda028f7fba0265e898e6b777e203875570dae0409c71e",
+		"id": "G003",
+		"initial_food": 6,
+		"m10": {
+			"base_m9_effective_id": "04e6b726121123c46b374813290c17b2f8fe96869ece2d239be54271a32246da",
+			"early_dual": false,
+			"id": "G003",
+			"old_spacing": false,
+			"producer_sha256": "4c7d8dd1ae42db0b4b967b07dcc09d7796e8ef14ab1a0c185fe12cb59df47be7",
+			"profile_tag": "m10",
+			"schema": "m10.runtime/1",
+			"scripts": {
+				"tests/m10_badges/route_badges.svg": "7f78c5c775336cafd94d5d72a30fb8ce29c621b02d52799e3558309b7dc98973",
+				"tests/m10_burn_ink.gd": "c737b7de50834497482f6a3de317a52dcee62b99fa8dcd607c479023a703829e",
+				"tests/m10_burn_state.gd": "a71b94644b05aa98fb20ab293e3bb70d8db3162643fbe1d5b531ff43dddbe076",
+				"tests/m10_cadence_recorder.gd": "0aa7a83f26ed42d5dee899e1d41c8d0406d6b461d4447994cfec8118f5e78ff9",
+				"tests/m10_campaign_rules.gd": "225a25c8410166f811a09dc86bc516ea9fb505475044987fceb158373c8e4582",
+				"tests/m10_cast_origins.gd": "e20c27ab447829ab1ae8b39b9f849bca51b0f2fe7ce44721db8ea92fe94041f5",
+				"tests/m10_combat.gd": "ade295ade4c204c28af3318e0d5cd7f945508d90dffd9d04df3644d315d6b873",
+				"tests/m10_enemy_hud.gd": "71faeac783b545d3bc8f8bf564e8e0fb4e5f40ee1790fc9b94973eeb3608fcac",
+				"tests/m10_route_badge.gd": "507bdcba56f9091b15bfcdb7491e247e9666b2328a8bfd5f8b816ae96aac7ac0",
+				"tests/m10_spacing.gd": "5b07f00d0e29883df32bdb833c8031a89b6de3d51752899c8fbb7cedf89ac2ca",
+				"tests/m10_spacing_controlled.gd": "a7955b3e7cdee869f9e71ee21dc9d37e9180d7aa688529e3f64d33f9f9f700af",
+				"tests/m10_spacing_metrics.gd": "5d73d7f0227fa592413529e25943806546227c0ea6657ffd7f073f086191cca8",
+				"tests/m2_g134_hud.gd": "5846ddfc5a07910450ce9b10470d0518cc59346113c45ce75d2716bff3da7317",
+				"tests/m67_app.gd": "00a96c1272f74a45070c4ca407fa4793a1bce19e8e244c52d625233f6c9e9be6",
+				"tests/m67_combat.gd": "5d8452f0904967112bb9d183aca4f4c87aeaac6c8f8f04acc8081d1b7771ec1e",
+				"tests/m67_guide.gd": "feb4101f7c94b25d7f84aadfd8b5f9f1e93cdd00f4e950d90a3c8dc5058a1472",
+				"tests/m67_input.gd": "dc5cd59f155b6f1ec70925c03bc08daf61e2c8dd2a11a566fc2782fd94e3c93c",
+				"tests/m67_map_view.gd": "89d8a936c7301fd03335b336eed84304ecb304a2258ac9e595030e2b2860e3e1",
+				"tests/m67_play.gd": "13d052e44cbe2036d8f30f4852a54b0322305ec678c5915de3859a14b864f6b6",
+				"tests/m67_session.gd": "a38743fd56d421556483174f501916a57367db56655a784b05d943e7862ae7e4",
+				"tests/m8_contact_ink.gd": "4aba3011ec550d6b2773bdc0202c2dc035ff7e6dc02d8d200355a2a87f3cac5d",
+				"tests/m8_field_ink.gd": "d9b817dede0c9503d5891cb212ca3ea4dcb35a8b83f4201e5d8bed6f6467a4f8",
+				"tests/m8_fire_field.gd": "eace9a0e7b17d74cefda82e35dedb752668b84000d9fc43d9ef1e5fd6c13a5ce",
+				"tests/m9_campaign_rules.gd": "309fb7ae6e33a88dd0e173abd3341f925b7beb6de47e961d40cc6cdf315e4678",
+				"tests/m9_fire_ink.gd": "fc047a406365df63fec37f080f3bc1566f85b2fd3479ac6ea1d84e648b3da580",
+				"tests/m9_guard_card.gd": "c69eff1297ecbc1fb20cd272d751b75aa2587863cc6777e65d4cb5f3a98fce86",
+				"tests/m9_guard_card_data.gd": "64d0d8823c9b71862dba8b352878a0c221163fe3b034f780cd1c261165b9817d",
+				"tests/m9_guide.gd": "116eb2cadb400f06ca8388be6577f7ac2dbc0910504c584f26fec400dbf4c39c",
+				"tests/rework_campaign_model.gd": "1c0d3fb7302d6143f9a0f6f44a69d6eb46d6bfc8c834e573214d53aa99e37e28",
+				"tests/rework_evolution_vignette.gd": "b8df61f20e6284b3cb67f334aebb7398e791474c388c9d36ef26c288abf91ef6",
+				"tests/rework_ui_marks.gd": "a3f514b624485f8cf489d037b62fd50de43d88b13d1900badb65c04c5f75f9c3"
+			},
+			"wave_index_sha256": "d1955cac8f008ec31f48c492804d636c338de05a0cdc0c0ea6e335ad58023f96",
+			"wave_sha256": "eb8a7b19bde1db39ed7f7ebd8e654eb950d8658fa700514facce9ea4b63c75a6"
+		},
+		"m11": {
+			"base_m10_effective_id": "4923528dad44d0b7b0ea976295c8d6a63210b9bec5e3a9eec02ff2d7218977db",
+			"early_dual": false,
+			"economy": {
+				"active_cost": 2,
+				"cat_cost": 5,
+				"commands_first_cost": 1,
+				"evolution": [
+					4,
+					4
+				],
+				"longneck_cost": 4
+			},
+			"id": "G003",
+			"m10_waves": false,
+			"no_fx": false,
+			"producer_sha256": "5a4c35cc4e91afc8388b40726c50b0584b3586d29fee3d99bfc0aa1b1ea56975",
+			"profile_tag": "m11",
+			"schema": "m11.runtime/1",
+			"scripts": {
+				"scripts/garden_guard/s5_app.gd": "0be7160098e81bc95f3aaec8959a1529dc5ed49af5a05003d4a8139d11d6b913",
+				"scripts/garden_guard/s5_campaign_skills.gd": "17004dc19683a1158a597a907cd839e4c716b66253494dd964bba9155b516547",
+				"scripts/garden_guard/s5_combat_v2.gd": "eb8fcf3ea56e077aac5ca74f7a8b043c77a5d1f040bfdf0952217af1ad72194a",
+				"scripts/garden_guard/s5_field_guide.gd": "51e8acd046b52dff2f3765c006dd891a3c3a64e5ecde8a7291e0dda9cffcc6fd",
+				"scripts/garden_guard/s5_main_view.gd": "667d233dd35086f359760bdefeebf0bd849acb5cab457e08fb28cf60d78df180",
+				"scripts/garden_guard/s5_menus.gd": "67c6fbe19af06396d0476746582c6482c161bac2b0527a790cf73b3345dad6f0",
+				"scripts/garden_guard/s5_model.gd": "a348ce3fa11cc680c6d55e7fa3cea2df2e34f55cebe0cf96a447c779d3fa5292",
+				"scripts/garden_guard/s5_talent_tree.gd": "5b96f0cda47639f453dae02ed0404ebd906219d1671882dcaec27ab120b91b26",
+				"scripts/garden_guard/s7_campaign_result.gd": "e0047b5468682afc2bfcca525236f30f49eccbf44d494a1268144a136e1bfb91",
+				"tests/campaign_codex/book.gd": "2bd56d5e785d4c4b33f253604d52e4a15fd8bd103266bb23daeadf56ff57c668",
+				"tests/campaign_codex/catalog.gd": "dba4f25b50225323afd864c1ac284652a730700055b2663d187f18fddf5eb95d",
+				"tests/campaign_codex/index.json": "2c360c754c3241e0f0ea32f8c38adeb1de678243368445d488d59fc19e37ee0b",
+				"tests/campaign_codex/m11_index.json": "8111c2ea7ade5d914819dc68e4b2710dd5f594b3e131dabb548f61b4d977114e",
+				"tests/campaign_codex/m11_probe.gd": "26a306ec6fe7210a877c0ddd615f37a501eb793aa27461170a0fb53ce92383c2",
+				"tests/campaign_codex/notes.json": "3dd47c07068052998a3e8a3119d4763302810fcc51176b26c3fb561ffc9797af",
+				"tests/campaign_codex/preview.gd": "fa604189b308b25bcc129f09a6ae9b98eee086e8a4421158f574d1bdc4d53256",
+				"tests/campaign_codex/preview.tscn": "b6462cb8e7855b92e14e8c413eca32a87ff38d424462c030bdbf626d7cc69d3d",
+				"tests/campaign_codex/vignette.gd": "fe25bbcd1a96fa9a53218761b23ded1b04e21faef058c8509707d19027ebc081",
+				"tests/m11_attack_adapter.gd": "6becc1d7f02382b1d4f3607138e876149a2f4219a87b1d49edfd0daf222dc9ab",
+				"tests/m11_attack_brush.gd": "76ed396a5e814934377e9219a4775a4941b355bfc7f77dfa4fe380c0b8e9b997",
+				"tests/m11_attack_capture.gd": "605609fc4354d2ee9472cacf3fe7b147762adb3fcae7479b55e8c3e64c568cfe",
+				"tests/m11_attack_gallery.gd": "50eb5fbed699ac72b05f258bf5aab47c92a6eb7f46efed20fafbf92b91e62fc0",
+				"tests/m11_attack_layer.gd": "af27e9a6c1637973d572f62b45e21efea66aa6fd09a3ee29bd2ab7a52fa0a1c1",
+				"tests/m11_audio_bank.gd": "ea6ae3befbae7cc6f2ff8ceaddeedff5a33935a678ce1244eaadfce14a68ae17",
+				"tests/m11_audio_native_tap.gd": "ba27fa768f0225dba02740572ce7e8d97912c9460091e81226985da34f1812d0",
+				"tests/m11_campaign_rules.gd": "e7a38767a7ca8abcbee5809e14a02a41b3ff3ec695958f85dd8f10e342b73f4b",
+				"tests/m11_codex_bridge.gd": "7a0419255080b1e1122a59c030b54887629776e1225ae7c9303b61485276c570",
+				"tests/m11_copy.gd": "65c8898375ebe3513de15e882fbd1eda96281e14a883be686a3b948e1cc43c0a",
+				"tests/m11_fx/attack_atlas.svg": "013ea04927c38eeceaf35fdf4675f6aec788cf487772c52ccd92ecadb0d1e395",
+				"tests/m11_fx_audio/manifest.json": "863512159f648acf43ebf7ff6a024f4ed390222d43b2a8af47b57a071666f14f",
+				"tests/m11_fx_audio/one_shots.wav": "0a7326bded3ab1fafd0d9ecc4eca6853b56992d6232d5f7da00fcb4011c27c0b",
+				"tests/m11_qualification.gd": "642bb6ddbfe88a623375bda6794bb47091f0f4d644bbbf6e3a5db2655397278a",
+				"tests/m11_skill_rules.gd": "693683c942d2ebaeff3c50f749d581980bae82098965d64a3e74524c4410c51b",
+				"tests/m11_sniper.gd": "d837dbca09f615736e55ae93a507e39f0bc812031451c18c2e020bba6098a7b9",
+				"tests/m11_talent_tree.gd": "2daf78d88b178e4314b872cfc54c58cace63232430aa09abec8a1aeefd2a88a2",
+				"tests/m11_unlock_feedback.gd": "59ee2e87f09b1f730f615a374831f86515920b80b8be7dd72c37c07f7b87a734",
+				"tests/m1_g134_view.gd": "e7958ad533b3d116cf466a7904bdff1b4c62a05326e7a5958efcce802b59166e",
+				"tests/m3_map_view.gd": "dc0d851510da6ca13a824f3acf532640e56e9135f4eea3167fc3db29ec19a56f",
+				"tests/m45_boss_alert.gd": "db3bfbe1735c4361e95c61e1a11e3090b9906c9022222fdf25341371b7baf710",
+				"tests/m45_map_view.gd": "1c4a6591a1c5eb3391a6fa66b5c1cc4105e35b7b4d5942a681806d899a9b0be6",
+				"tests/m45_roster_trial.gd": "bc11b58c81385d5c162bd2036541cb5e67cfd036c821070f30acb5887cac108f",
+				"tests/m67_app.gd": "00a96c1272f74a45070c4ca407fa4793a1bce19e8e244c52d625233f6c9e9be6",
+				"tests/m67_boss_counterstrategy.gd": "a568158c237d9a63ab806151b5352d40686624442de36bb52695bdb532edf456",
+				"tests/m67_combat.gd": "5d8452f0904967112bb9d183aca4f4c87aeaac6c8f8f04acc8081d1b7771ec1e",
+				"tests/m67_counterstrategy.gd": "5d57318d3d6a2be29fcbbdb01f7d661d6d720a4b6d6c8cc6f8eab42c05b41dfd",
+				"tests/m67_generic_counterstrategy.gd": "e73b3967bfbfcecea60836e136db05dbda00ebccbad8bdde4a9ba1ad22f21058",
+				"tests/m67_guide.gd": "feb4101f7c94b25d7f84aadfd8b5f9f1e93cdd00f4e950d90a3c8dc5058a1472",
+				"tests/m67_input.gd": "dc5cd59f155b6f1ec70925c03bc08daf61e2c8dd2a11a566fc2782fd94e3c93c",
+				"tests/m67_map_view.gd": "89d8a936c7301fd03335b336eed84304ecb304a2258ac9e595030e2b2860e3e1",
+				"tests/m67_play.gd": "13d052e44cbe2036d8f30f4852a54b0322305ec678c5915de3859a14b864f6b6",
+				"tests/m67_session.gd": "a38743fd56d421556483174f501916a57367db56655a784b05d943e7862ae7e4",
+				"tests/m8_draft_rules.gd": "782064f5d37352bbac66fd48a5aa2317d5d1b35d6f70e63f7de1df4814b30a0a",
+				"tests/m8_ranged_routes.gd": "91652705be07de00880547ec1317b2dc85eb51a7bda64c5b6962ec82f034f19c",
+				"tests/m9_evolution_fx.gd": "40c22ed8f275822b1b2db0ead54f384f0a668fe6ffb5155166f18a5870096c2c",
+				"tests/m9_guard_card.gd": "c69eff1297ecbc1fb20cd272d751b75aa2587863cc6777e65d4cb5f3a98fce86",
+				"tests/m9_guard_card_data.gd": "64d0d8823c9b71862dba8b352878a0c221163fe3b034f780cd1c261165b9817d",
+				"tests/m9_guide.gd": "116eb2cadb400f06ca8388be6577f7ac2dbc0910504c584f26fec400dbf4c39c",
+				"tests/rework_campaign_model.gd": "1c0d3fb7302d6143f9a0f6f44a69d6eb46d6bfc8c834e573214d53aa99e37e28",
+				"tests/rework_route_combat.gd": "82868db9960f0919aa16fb4e435c25bc2bd4fe6b29af1e1d29e1bfc49896abb2",
+				"tests/rework_route_combat_base.gd": "06ba7072847e09d5660558f9658fdbd7e724b2df3165a43ba173c038d749fba5",
+				"tests/rework_t10_fx.gd": "ee2229a787f351d271cd04ed99afb3d2ad862e0d70df69f3150774441f7103bf",
+				"tests/rework_ui.gd": "09474ca7d22025cf607d7bb3fbc632c7db82f63c51dfa9e9a8ca2b2c76aa513c",
+				"tests/rework_ui_menu.gd": "540f6833cab150a777ee3833cfbc318b1ec34dd8b4836245a46f78a841f553be"
+			},
+			"waves": {
+				"direct": 51,
+				"index_sha256": "51ce165713dfe573f5c6abc9366cb987d1680907a1e9a82d8488fc9efcc39258",
+				"mode": "m11-ranged",
+				"queue_sha256": "ee009681374349c0c995b1609508b49fea48d5653d039d7323f35f85ce06a0ba",
+				"revision": "m11.ranged/1.0",
+				"source_wave_sha256": "eb8a7b19bde1db39ed7f7ebd8e654eb950d8658fa700514facce9ea4b63c75a6",
+				"wave_sha256": "d5e04aceffa14c7747608b035938f1428b5eaefa1f54829dd2d72a5b134d1d30",
+				"waves": 5
+			}
+		},
+		"m12": {
+			"base_m11_effective_id": "cee58d29350db860fc1dbe9fc9b4f22146dd3f6ea70c81b0e929ffaaa7e7ef4f",
+			"early_dual": false,
+			"id": "G003",
+			"no_perf": false,
+			"producer_sha256": "237136e0d3e552ac678190e342cbc92a2f5729625ba1536b5097b1c092653e6b",
+			"profile_tag": "m12",
+			"schema": "m12.runtime/1",
+			"scripts": {
+				"scripts/garden_guard/s5_app.gd": "0be7160098e81bc95f3aaec8959a1529dc5ed49af5a05003d4a8139d11d6b913",
+				"scripts/garden_guard/s5_campaign_skills.gd": "17004dc19683a1158a597a907cd839e4c716b66253494dd964bba9155b516547",
+				"scripts/garden_guard/s5_combat_v2.gd": "eb8fcf3ea56e077aac5ca74f7a8b043c77a5d1f040bfdf0952217af1ad72194a",
+				"scripts/garden_guard/s5_field_guide.gd": "51e8acd046b52dff2f3765c006dd891a3c3a64e5ecde8a7291e0dda9cffcc6fd",
+				"scripts/garden_guard/s5_main_view.gd": "667d233dd35086f359760bdefeebf0bd849acb5cab457e08fb28cf60d78df180",
+				"scripts/garden_guard/s5_menus.gd": "67c6fbe19af06396d0476746582c6482c161bac2b0527a790cf73b3345dad6f0",
+				"scripts/garden_guard/s5_model.gd": "a348ce3fa11cc680c6d55e7fa3cea2df2e34f55cebe0cf96a447c779d3fa5292",
+				"scripts/garden_guard/s5_shop_view.gd": "9eadb4dabc37773f56c4b5ff66aa522f98b06931f89fa9c224a2b753eb95f49c",
+				"scripts/garden_guard/s5_talent_tree.gd": "5b96f0cda47639f453dae02ed0404ebd906219d1671882dcaec27ab120b91b26",
+				"scripts/garden_guard/s7_campaign_result.gd": "e0047b5468682afc2bfcca525236f30f49eccbf44d494a1268144a136e1bfb91",
+				"tests/campaign_codex/book.gd": "2bd56d5e785d4c4b33f253604d52e4a15fd8bd103266bb23daeadf56ff57c668",
+				"tests/campaign_codex/catalog.gd": "dba4f25b50225323afd864c1ac284652a730700055b2663d187f18fddf5eb95d",
+				"tests/campaign_codex/index.json": "2c360c754c3241e0f0ea32f8c38adeb1de678243368445d488d59fc19e37ee0b",
+				"tests/campaign_codex/m11_index.json": "8111c2ea7ade5d914819dc68e4b2710dd5f594b3e131dabb548f61b4d977114e",
+				"tests/campaign_codex/m11_probe.gd": "26a306ec6fe7210a877c0ddd615f37a501eb793aa27461170a0fb53ce92383c2",
+				"tests/campaign_codex/notes.json": "3dd47c07068052998a3e8a3119d4763302810fcc51176b26c3fb561ffc9797af",
+				"tests/campaign_codex/preview.gd": "fa604189b308b25bcc129f09a6ae9b98eee086e8a4421158f574d1bdc4d53256",
+				"tests/campaign_codex/preview.tscn": "b6462cb8e7855b92e14e8c413eca32a87ff38d424462c030bdbf626d7cc69d3d",
+				"tests/campaign_codex/vignette.gd": "fe25bbcd1a96fa9a53218761b23ded1b04e21faef058c8509707d19027ebc081",
+				"tests/m10_enemy_hud.gd": "71faeac783b545d3bc8f8bf564e8e0fb4e5f40ee1790fc9b94973eeb3608fcac",
+				"tests/m11_attack_adapter.gd": "6becc1d7f02382b1d4f3607138e876149a2f4219a87b1d49edfd0daf222dc9ab",
+				"tests/m11_attack_brush.gd": "76ed396a5e814934377e9219a4775a4941b355bfc7f77dfa4fe380c0b8e9b997",
+				"tests/m11_attack_capture.gd": "605609fc4354d2ee9472cacf3fe7b147762adb3fcae7479b55e8c3e64c568cfe",
+				"tests/m11_attack_gallery.gd": "50eb5fbed699ac72b05f258bf5aab47c92a6eb7f46efed20fafbf92b91e62fc0",
+				"tests/m11_attack_layer.gd": "af27e9a6c1637973d572f62b45e21efea66aa6fd09a3ee29bd2ab7a52fa0a1c1",
+				"tests/m11_audio_bank.gd": "ea6ae3befbae7cc6f2ff8ceaddeedff5a33935a678ce1244eaadfce14a68ae17",
+				"tests/m11_audio_native_tap.gd": "ba27fa768f0225dba02740572ce7e8d97912c9460091e81226985da34f1812d0",
+				"tests/m11_campaign_rules.gd": "e7a38767a7ca8abcbee5809e14a02a41b3ff3ec695958f85dd8f10e342b73f4b",
+				"tests/m11_codex_bridge.gd": "7a0419255080b1e1122a59c030b54887629776e1225ae7c9303b61485276c570",
+				"tests/m11_copy.gd": "65c8898375ebe3513de15e882fbd1eda96281e14a883be686a3b948e1cc43c0a",
+				"tests/m11_fx/attack_atlas.svg": "013ea04927c38eeceaf35fdf4675f6aec788cf487772c52ccd92ecadb0d1e395",
+				"tests/m11_fx_audio/manifest.json": "863512159f648acf43ebf7ff6a024f4ed390222d43b2a8af47b57a071666f14f",
+				"tests/m11_fx_audio/one_shots.wav": "0a7326bded3ab1fafd0d9ecc4eca6853b56992d6232d5f7da00fcb4011c27c0b",
+				"tests/m11_qualification.gd": "642bb6ddbfe88a623375bda6794bb47091f0f4d644bbbf6e3a5db2655397278a",
+				"tests/m11_skill_rules.gd": "693683c942d2ebaeff3c50f749d581980bae82098965d64a3e74524c4410c51b",
+				"tests/m11_sniper.gd": "d837dbca09f615736e55ae93a507e39f0bc812031451c18c2e020bba6098a7b9",
+				"tests/m11_talent_tree.gd": "2daf78d88b178e4314b872cfc54c58cace63232430aa09abec8a1aeefd2a88a2",
+				"tests/m11_unlock_feedback.gd": "59ee2e87f09b1f730f615a374831f86515920b80b8be7dd72c37c07f7b87a734",
+				"tests/m12_benefit_evidence.gd": "ec4a2f195ce6335a529fa4f0487b7326a651c80c5aba0dce3d0ca38e8ab886ba",
+				"tests/m12_campaign_rules.gd": "01a68bebeb794150ca98d0f6e79017af1362bf30a0ab881200bba3449abadec6",
+				"tests/m12_corgi/battle_bigmouth_garden.png": "ddd5219fecb9b690a7ba2058a254201b98405ffd7ccbe07e70d002ffba465623",
+				"tests/m12_corgi/battle_default.png": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+				"tests/m12_corgi/battle_leaf_mask.png": "bc1abc680451fb2db5bd8fda31909750a0b2cd3de7440506f79ebae5b97b9514",
+				"tests/m12_corgi/bite.wav": "2ab3638035e41a8a10eda3adfaf2bc1d63bf20c207d702f868d448e28008cf98",
+				"tests/m12_corgi/f1_album.png": "3455d12c3a687bc77ee0ced908c392cd628563630fd8832ddd11c1a13175d468",
+				"tests/m12_corgi/f1_idle_source.png": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+				"tests/m12_corgi/life_bigmouth_garden.png": "9ca3f5ca52424dd102043069852e4968684e8997b95da99afed701ff1cad9f92",
+				"tests/m12_corgi/life_default.png": "965ae855afbde26fca48450c3734205c4b8f4846e50406e97c453866ffec3df2",
+				"tests/m12_corgi/life_leaf_mask.png": "792467e8c31e2141598657d594295665eabdc5b6a5548cae6e09b6b3129b29c0",
+				"tests/m12_corgi/paw.wav": "7a339e8d5722c8d845cb41025f48af77df1873a3fb4b985d45c37981a70f5fec",
+				"tests/m12_corgi/source_0.png": "805671a12523ec84bfbfc4a0151af67f80f5f7e9253e8d772d85ef1865172061",
+				"tests/m12_corgi/source_1.png": "c9480b264ae8f13b121a90be21d498709c279d3edfae45a51f12679198c7a481",
+				"tests/m12_corgi_library.gd": "7a1d444880a2f837f9fbc494fcd3d0f90e41631a95fea21249e3c7b082adf61b",
+				"tests/m12_corgi_live.gd": "8b14ac0a31513b549b7f6b3e426c151d44da10d0fcfa18aad7cd43c885ca6854",
+				"tests/m12_corgi_view.gd": "f9da6614d98eb41b97d7fca91df0677c20b53917394694df4a8fe0f1d79f8f8a",
+				"tests/m12_form_view.gd": "16d5aa5b939d6ffc691acc09f46fd67173952a7eda26f1faaa4b4551604a987c",
+				"tests/m12_forms/bell_duet_1_attack.png": "e5b537f8b9395405a0870fb6f4dbb31bc705e6687d42bc31732bf716bd74b586",
+				"tests/m12_forms/bell_duet_1_death.png": "d4b7e07d89188047246e879013a8b961eb7b2a63e094ded6ceab75f63e09a1af",
+				"tests/m12_forms/bell_duet_1_hurt.png": "3d9bb3b202e1e7d2eed695295aa49f88dcf6bf7f8bbe4154ee870215e44dbb91",
+				"tests/m12_forms/bell_duet_1_idle.png": "67a76927ab30ef1c893265ecd1145e76419183f6d3831180fe464df353fd929b",
+				"tests/m12_forms/bell_duet_2_attack.png": "092d6099963ea3a9dd0d24a622ea0d5801af2fc4de5e4f3d012535be0c4aa012",
+				"tests/m12_forms/bell_duet_2_death.png": "4691b4e76b63c8569eab4b418bc263e11ad770f246a35ca69f2a319d618dbd9c",
+				"tests/m12_forms/bell_duet_2_hurt.png": "e710cf3cba4d7b12495fcfdae528d4a77c4154b449c484276aa10f519d00d202",
+				"tests/m12_forms/bell_duet_2_idle.png": "cc35b0e8a1edd66f0aac8afc4b5a640410dcdb927c48ed90b7a67620a9b0baed",
+				"tests/m12_forms/bell_watch_1_attack.png": "747f53ea9777830255fc51731e710b305290269b14aeb05fb0d07cef77724cf6",
+				"tests/m12_forms/bell_watch_1_death.png": "b877fea25da41f89c517cddd64692762d0c1a97bc81b7feef05aaed842368471",
+				"tests/m12_forms/bell_watch_1_hurt.png": "dbc03a6754a4a521adb4c5a2eed50d2becd812bfaff87fc72dbd2f6584b6f7ae",
+				"tests/m12_forms/bell_watch_1_idle.png": "197f88df38ded048eb14274ce6c5ff3c44eadf81bddd50e2a3087fe90c7096bb",
+				"tests/m12_forms/bell_watch_2_attack.png": "c82aba9abd5a68acc7b1bec2902bf4cd38fc65143c12e4103f561fd5985c565b",
+				"tests/m12_forms/bell_watch_2_death.png": "59d018a9909919f305d0160379e2c810f1baf0ba38e59c8a89b5b47a4b1ba9bc",
+				"tests/m12_forms/bell_watch_2_hurt.png": "490658d99d42ffae9bc0d33841688f0f796c06cdba817738bb3d14b661c07209",
+				"tests/m12_forms/bell_watch_2_idle.png": "8da011d25ad12c05ff756610c5f1fe01a40c72c07b1537d50f32e192d14b5ba3",
+				"tests/m12_forms/bigmouth_bump_1_attack.png": "1ce21b75b4b7fa003b89982fad12b92585fe86b818d5418b748621e9a9ab2f14",
+				"tests/m12_forms/bigmouth_bump_1_death.png": "bdc53b184b63add5f6e78e20e1c2b071d236418a7e2a5859d634cc542601e197",
+				"tests/m12_forms/bigmouth_bump_1_hurt.png": "193ecfad50d79fcee9f5a1fb5b64829d60245cec02dc0af8ce7880025d23d8b9",
+				"tests/m12_forms/bigmouth_bump_1_idle.png": "8160e8c30965e4dc703a269c9ad876b675b36ff3b320d5691579c0259929ef85",
+				"tests/m12_forms/bigmouth_bump_1_m12_bite.png": "89aaa597e64d94a63dde8dafe4153a52de1a34dc9177489e9b2e8d4af10e3c78",
+				"tests/m12_forms/bigmouth_bump_1_m12_bump.png": "ea0c7b510c43c28f6445e516b50d4a7906e1a7082bdbea4dbf4b108009f10b78",
+				"tests/m12_forms/bigmouth_bump_1_m12_paw.png": "d88ad051a58fb671b19e5d23678c19f55347677f0f0013d4f99839c183cd544f",
+				"tests/m12_forms/bigmouth_bump_1_recover.png": "38d1ad4c9174cae480a7d63daa417a1a084fa8b0d7bfb5668c7d01e104a9bd03",
+				"tests/m12_forms/bigmouth_bump_2_attack.png": "b9513e40da72aa060969a53c1800264974839c53a7b484db3a1a75e33b5997fe",
+				"tests/m12_forms/bigmouth_bump_2_death.png": "ca720e96c3d93ece22a26a264ced70eb0b7be49183b2ed7bbe30c1ef23b0d890",
+				"tests/m12_forms/bigmouth_bump_2_hurt.png": "fa5041d4609e65daf17c7cdcc4205f520f91568ce505f3f13dc29f5c82823ce5",
+				"tests/m12_forms/bigmouth_bump_2_idle.png": "0d8729ee61c034e7eafeed709cdea5d80ece7c28070b342fc3e908a7882bc6f0",
+				"tests/m12_forms/bigmouth_bump_2_m12_bite.png": "200059eb63aa0ff819c6d625cc16141d95c9219e573db8be7815329368799f5d",
+				"tests/m12_forms/bigmouth_bump_2_m12_bump.png": "6cd466497aa1ae0f284eb2a93f4729f2fb3f1328078c173795aa75823dfda820",
+				"tests/m12_forms/bigmouth_bump_2_m12_paw.png": "77d7f3393dc5714a85dc58aae53443071f6396774a9a50f4fbb1c8705a9a19a4",
+				"tests/m12_forms/bigmouth_bump_2_recover.png": "876a32a28310c8e739dec0ca00b10265fc357f9f9fe7efe800d0de5ff0b40462",
+				"tests/m12_forms/bigmouth_cover_1_attack.png": "16578e94c1416cba752cc7f8addaff19018b41486142a6875a5a2ad3d8b14558",
+				"tests/m12_forms/bigmouth_cover_1_death.png": "0ba268769d504cfea71af012803d4f03dc8c03a535bc6f02ed594232e49b5348",
+				"tests/m12_forms/bigmouth_cover_1_hurt.png": "0abe581aad7399cd6a1f44f9c2d97e4d463d0957685a8a7e0678ace1dd673e44",
+				"tests/m12_forms/bigmouth_cover_1_idle.png": "2952cf3ebf05d7b2de5172006798444a0cce96a7d58e10abc3ca2bdec2e610cd",
+				"tests/m12_forms/bigmouth_cover_1_m12_bite.png": "371bffe26e05ecbcf463e31a6667c622371ada5c0fea0228df4b6b018c0734b8",
+				"tests/m12_forms/bigmouth_cover_1_m12_bump.png": "eb6ff8f22ef0fd0b62e9d8d982883588d3fe58771abb259bb6a78f0009562206",
+				"tests/m12_forms/bigmouth_cover_1_m12_paw.png": "b47c16fe36b325964ceafd629ba28b910af0ccf27bf38ded8e3959b948518d0c",
+				"tests/m12_forms/bigmouth_cover_1_recover.png": "7a64fc208ecbf2e422f25b6ffba712efd97f54c64b348377ba806268ca855332",
+				"tests/m12_forms/bigmouth_cover_2_attack.png": "377c2bbcf81bed474b6272cb31ac2962ee7f6243fa44c2a967833ba382c18773",
+				"tests/m12_forms/bigmouth_cover_2_death.png": "2a447e726c926452cc956c44dc5f7b018add4624f5176c0cb61d1f30b533edab",
+				"tests/m12_forms/bigmouth_cover_2_hurt.png": "ba5478eaea606ade0ec4ca2e36598c640a6eb000e0ac47e1e59c989f21332761",
+				"tests/m12_forms/bigmouth_cover_2_idle.png": "bb905bb4ad6d897f33b126bb3a95849615a2901d64212a38e30b8adc3b1144b9",
+				"tests/m12_forms/bigmouth_cover_2_m12_bite.png": "fe60b36856cfc0dfe8f124a977202b65a5a26acc24307ecf4c8f921ef183604e",
+				"tests/m12_forms/bigmouth_cover_2_m12_bump.png": "f97655f47c5c061bea9f0616d546909bb653a51619505344b8d7d719214b141d",
+				"tests/m12_forms/bigmouth_cover_2_m12_paw.png": "3b534f34b50aa7af02a5b9182a3d982f2f081d2cf1e75ff39c86ddffa6d44a06",
+				"tests/m12_forms/bigmouth_cover_2_recover.png": "47f08c8db1f9953e13c7c228bf0d0cc6f0dd452cc1952c9be385cf412c36e7ba",
+				"tests/m12_forms/fog_corridor_1_attack.png": "8141a35fa5f870b40a24ae898ff9fe02829640b116035394cdbcc371832d5e8c",
+				"tests/m12_forms/fog_corridor_1_death.png": "154bc4ac10593d30fea5ad5f64115cebdc800fb61674bb52555706c5c5d8d913",
+				"tests/m12_forms/fog_corridor_1_hurt.png": "b07d6498675622db266b609118c79952de1584d563d11b97b1fe2003967190ad",
+				"tests/m12_forms/fog_corridor_1_idle.png": "937a5cc998844178d8abe2cc1ee374289cb32a61863786cb0d8c80dd60c749ba",
+				"tests/m12_forms/fog_corridor_2_attack.png": "18d4f5691b6a545cbe81063987a9f147cd4ff685f3a62ac4adf09e5cf2ea1562",
+				"tests/m12_forms/fog_corridor_2_death.png": "cc54fab3b804993e11235a467eeb06bd3881160365985e2d2d58d46e5e8118cb",
+				"tests/m12_forms/fog_corridor_2_hurt.png": "095bc2bcc59f35586056fb3fb2b8b265d37cda512aa1505b17021bc1f765cca5",
+				"tests/m12_forms/fog_corridor_2_idle.png": "45adc9b779f8955ee53165dae4f25671884a0c45a614fa0aa28c1ecbd580bdb0",
+				"tests/m12_forms/fog_runner_1_attack.png": "0b623235b9e9e638d4508a9da04cd12a5ec8a2334de656ac1a0e6f9210a9a3ab",
+				"tests/m12_forms/fog_runner_1_death.png": "8120d3bdfd5c13260247478529a648a995ba767621be7e685b6c4ebeae50baf8",
+				"tests/m12_forms/fog_runner_1_hurt.png": "bda3a971978709bd09bfa7448bbde0f69c0a9e6f841cabbf1040c3083b6535ad",
+				"tests/m12_forms/fog_runner_1_idle.png": "29cf2a904184fd1c41ac1d528da25d9ca5939a2df6ae88c2c8fbc974134cdb78",
+				"tests/m12_forms/fog_runner_2_attack.png": "e9adc5d2854596c4ae663463bb7fa2b41dc0038a92a5c368f6d9540f5d180e8d",
+				"tests/m12_forms/fog_runner_2_death.png": "6cc5d97ea33e9f751753327df817c89be7f3a4cb099581ebe8d5edee207a60b6",
+				"tests/m12_forms/fog_runner_2_hurt.png": "cc736753596fe79b205c4131b273a3b2c2afb9479cdfc8eda76d5bc6943b962c",
+				"tests/m12_forms/fog_runner_2_idle.png": "3364ffd0ed6c699c817d305481ec409ba6885ac58e40fe5a4ca24660b33e96f0",
+				"tests/m12_forms/manifest.json": "8c2f5ce8612f20d2f5ee507924796bb642e3894e7c2880d69f54912f0bf4f44c",
+				"tests/m12_forms/mushroom_burst_1_attack.png": "f9dbb86d6075fcdb67bab9276b0987387c783e4ed7ae0ad29fd60680c6a43e06",
+				"tests/m12_forms/mushroom_burst_1_death.png": "e83065137ad51cd5d712222cbd997ea85573f4c6df3eb47fe07d4f31763285e7",
+				"tests/m12_forms/mushroom_burst_1_hurt.png": "c5e4cfc39212194e33fd65dbc2dc19a590665d66f4d7c1e21906ed04ff6b823e",
+				"tests/m12_forms/mushroom_burst_1_idle.png": "d22d818eb5fb0e225ecaeef0d5282d61677c418617bbdd1670248d72df61bd49",
+				"tests/m12_forms/mushroom_burst_2_attack.png": "daa90fda158f9b36706d13e674212e6fb1d4bf7648858cd44196670006e7c720",
+				"tests/m12_forms/mushroom_burst_2_death.png": "d814d08fd917bf4a6c777d8546c49ecf63a1c3018b324b6818a93ed33b261672",
+				"tests/m12_forms/mushroom_burst_2_hurt.png": "d736a4da63e32e6c1d4d6460dfdc982d2a9618577246f3017509b6d14f85d9dd",
+				"tests/m12_forms/mushroom_burst_2_idle.png": "6632e90ba5533dd8064f9a9f37ffc8d50b60a67a8278377eae4274cc28ba1907",
+				"tests/m12_forms/mushroom_mat_1_attack.png": "6a7ca5c0969947cc49790954c6851d637c502702a83f4599da9794420573b700",
+				"tests/m12_forms/mushroom_mat_1_death.png": "955308244b248aa5ea3b9e79414aac903dcd99f6a809ab2da58aa80f8f2d498d",
+				"tests/m12_forms/mushroom_mat_1_hurt.png": "d8cd35f39143f5cdcba0b7591599bb4075419f1440167ad7f0c1a990f1a0b5b5",
+				"tests/m12_forms/mushroom_mat_1_idle.png": "fa33e96c20191377311106bca9e5474f075694e3152c08e18ea0e0901f4bed6b",
+				"tests/m12_forms/mushroom_mat_2_attack.png": "6b94e48e88e76f64462468396f41fca15c9e9e088b93ffe52429699e03ec79a0",
+				"tests/m12_forms/mushroom_mat_2_death.png": "518c00e49bde2011abb915f0a365193695469f3b8aad7b75b35a04318f5bf586",
+				"tests/m12_forms/mushroom_mat_2_hurt.png": "0374f2888a8a14401863984762063c95d6112816605bf0941dc4442346857931",
+				"tests/m12_forms/mushroom_mat_2_idle.png": "ff8f7eee740350335fb63896c4f37c03c59b6bb9e956e380093b3c381629582a",
+				"tests/m12_forms_gallery.gd": "00641bb5d7ad989566f185838a91507d49d8b03e62bd8b54797e57075b5d0461",
+				"tests/m12_forms_native.gd": "31a79c3692ff42ad8e9996fb0a3f97bb81ca7b92e8aa8823660074906a41e336",
+				"tests/m12_perf_compare.gd": "6575690ddb8cd0e22365654b9f14552976477957f132e80c47a0569d2a9b17db",
+				"tests/m12_perf_flowers.gd": "99fd76b1fe9f7428f269062a2c9b262d003543be87f2e6ad820c4ddf9e5bf32c",
+				"tests/m12_perf_hud.gd": "2fb47ec16aa7d5b4d72a481e5a62ba3ff8402e493ff39d81e6fb6d0e32b60a80",
+				"tests/m12_theme.gd": "f96701e30c85a8f256d4529b34beda6be7a8892c62e007cdcf95118b932b9793",
+				"tests/m12_theme_index.json": "42c7c09c2e067dac9a1ec73c567c57cdb5a7436dcdaef8ccd4cf3cf6f6009cf4",
+				"tests/m1_g134_view.gd": "e7958ad533b3d116cf466a7904bdff1b4c62a05326e7a5958efcce802b59166e",
+				"tests/m32_map_view.gd": "6796baf922a109c2ca8fa160062213434777b268ac6f0da1c891e6f12029338b",
+				"tests/m32_region_scene.gd": "977def13b35e47ad5fe6026c453478913ba32372f9a148cb7f98b4749e7dfc4f",
+				"tests/m3_map_view.gd": "dc0d851510da6ca13a824f3acf532640e56e9135f4eea3167fc3db29ec19a56f",
+				"tests/m45_boss_alert.gd": "db3bfbe1735c4361e95c61e1a11e3090b9906c9022222fdf25341371b7baf710",
+				"tests/m45_catalog.gd": "a23ed067d04d6a1587ebe32bce2495646d50c4f6813d8ef018475ddfe2f8abca",
+				"tests/m45_map_view.gd": "1c4a6591a1c5eb3391a6fa66b5c1cc4105e35b7b4d5942a681806d899a9b0be6",
+				"tests/m45_roster_trial.gd": "bc11b58c81385d5c162bd2036541cb5e67cfd036c821070f30acb5887cac108f",
+				"tests/m67_app.gd": "00a96c1272f74a45070c4ca407fa4793a1bce19e8e244c52d625233f6c9e9be6",
+				"tests/m67_boss_counterstrategy.gd": "a568158c237d9a63ab806151b5352d40686624442de36bb52695bdb532edf456",
+				"tests/m67_combat.gd": "5d8452f0904967112bb9d183aca4f4c87aeaac6c8f8f04acc8081d1b7771ec1e",
+				"tests/m67_counterstrategy.gd": "5d57318d3d6a2be29fcbbdb01f7d661d6d720a4b6d6c8cc6f8eab42c05b41dfd",
+				"tests/m67_evolution_evidence.gd": "70abea3daffb3aba9cf482a6c225b5429ff544a00b8414d85bd45b5ed91a977a",
+				"tests/m67_generic_counterstrategy.gd": "e73b3967bfbfcecea60836e136db05dbda00ebccbad8bdde4a9ba1ad22f21058",
+				"tests/m67_guide.gd": "feb4101f7c94b25d7f84aadfd8b5f9f1e93cdd00f4e950d90a3c8dc5058a1472",
+				"tests/m67_input.gd": "dc5cd59f155b6f1ec70925c03bc08daf61e2c8dd2a11a566fc2782fd94e3c93c",
+				"tests/m67_map_view.gd": "89d8a936c7301fd03335b336eed84304ecb304a2258ac9e595030e2b2860e3e1",
+				"tests/m67_play.gd": "13d052e44cbe2036d8f30f4852a54b0322305ec678c5915de3859a14b864f6b6",
+				"tests/m67_session.gd": "a38743fd56d421556483174f501916a57367db56655a784b05d943e7862ae7e4",
+				"tests/m8_draft_rules.gd": "782064f5d37352bbac66fd48a5aa2317d5d1b35d6f70e63f7de1df4814b30a0a",
+				"tests/m8_fire_rain.gd": "edc1d454cc6101044294489854d6ae4f95c9fe561fab511e22f8752fc7fa704e",
+				"tests/m8_form_view.gd": "64e95e9f63cd2ba03650156fc4117e73875f4ad5de71ac3bb7f34be0b1585a16",
+				"tests/m8_ranged_routes.gd": "91652705be07de00880547ec1317b2dc85eb51a7bda64c5b6962ec82f034f19c",
+				"tests/m8_support.gd": "1d028ab75b7cf8af609144e51886a02ca1896b608d4456610f14f04e75d07cf3",
+				"tests/m9_evolution_fx.gd": "40c22ed8f275822b1b2db0ead54f384f0a668fe6ffb5155166f18a5870096c2c",
+				"tests/m9_guard_card.gd": "c69eff1297ecbc1fb20cd272d751b75aa2587863cc6777e65d4cb5f3a98fce86",
+				"tests/m9_guard_card_data.gd": "64d0d8823c9b71862dba8b352878a0c221163fe3b034f780cd1c261165b9817d",
+				"tests/m9_guide.gd": "116eb2cadb400f06ca8388be6577f7ac2dbc0910504c584f26fec400dbf4c39c",
+				"tests/rework_campaign_model.gd": "1c0d3fb7302d6143f9a0f6f44a69d6eb46d6bfc8c834e573214d53aa99e37e28",
+				"tests/rework_route_combat.gd": "82868db9960f0919aa16fb4e435c25bc2bd4fe6b29af1e1d29e1bfc49896abb2",
+				"tests/rework_route_combat_base.gd": "06ba7072847e09d5660558f9658fdbd7e724b2df3165a43ba173c038d749fba5",
+				"tests/rework_t10_fx.gd": "ee2229a787f351d271cd04ed99afb3d2ad862e0d70df69f3150774441f7103bf",
+				"tests/rework_ui.gd": "09474ca7d22025cf607d7bb3fbc632c7db82f63c51dfa9e9a8ca2b2c76aa513c",
+				"tests/rework_ui_menu.gd": "540f6833cab150a777ee3833cfbc318b1ec34dd8b4836245a46f78a841f553be"
+			}
+		},
+		"m12_theme": {
+			"map": "G003",
+			"mode": "Windows",
+			"ranged_G291_W7": {
+				"armadillo": 4,
+				"chestnut_slinger": 2,
+				"shell_slime": 2,
+				"shell_thrower": 3,
+				"slime": 6,
+				"sprout_slime": 8
+			},
+			"scope": "native visible interaction when non-headless; no victory/defeat injected",
+			"title": "G003 · 小苗长大啦",
+			"wave_count": 5
+		},
+		"m8": {
+			"base_effective_id": "7a4de34375e9d490dba1b159e9a1a15902864783fb0d3a09fa72e4ed4bc04f71",
+			"cards": true,
+			"fx": true,
+			"mat_limit": 2,
+			"mode": "full",
+			"skills": true
+		},
+		"m9": {
+			"early_dual": false,
+			"economy": {
+				"cat_cost": 5,
+				"e1": 4,
+				"e2": 4,
+				"harvest": "unchanged-m8-per-harvest"
+			},
+			"id": "G003",
+			"offer_waves": [
+				1
+			],
+			"old_to_new": {
+				"1": 1,
+				"2": 2
+			},
+			"producer_sha256": "4dc0685a4b2bf61338d068064214a23571482f7fc2d2865b6af764e665501c6a",
+			"profile_tag": "m9",
+			"revision": "m9.rhythm/1.0",
+			"rhythm": [
+				{
+					"direct": 8,
+					"lane_direct": {
+						"0": 4,
+						"1": 4
+					},
+					"name": "开局布防",
+					"old_wave": 1,
+					"purpose": "开局布防 · 清群爽潮",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 138,
+					"wave": 1
+				},
+				{
+					"direct": 10,
+					"lane_direct": {
+						"0": 4,
+						"1": 6
+					},
+					"name": "二线站稳",
+					"old_wave": 2,
+					"purpose": "二线站稳 · 多口轮攻",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 230,
+					"wave": 2
+				},
+				{
+					"direct": 9,
+					"lane_direct": {
+						"0": 5,
+						"1": 4
+					},
+					"name": "田边来客",
+					"old_wave": null,
+					"purpose": "短小编队；留出观察守卫进化和重新布阵的时间。",
+					"role": "lesson",
+					"showcase": false,
+					"tail_tick": 184,
+					"wave": 3
+				},
+				{
+					"direct": 13,
+					"lane_direct": {
+						"0": 5,
+						"1": 8
+					},
+					"name": "满垄丰收",
+					"old_wave": null,
+					"purpose": "轻型怪集中分批涌入主火力区，让已成型的范围阵容打满。",
+					"role": "bloom",
+					"showcase": true,
+					"tail_tick": 322,
+					"wave": 4
+				},
+				{
+					"direct": 11,
+					"lane_direct": {
+						"0": 6,
+						"1": 5
+					},
+					"name": "回弯追逐",
+					"old_wave": null,
+					"purpose": "速度不同的两队在弯道接近，放在折返处的守卫可反复打到。",
+					"role": "bend",
+					"showcase": false,
+					"tail_tick": 230,
+					"wave": 5
+				}
+			],
+			"route_capacity": 1,
+			"schema": "m9.runtime/1",
+			"scripts": {
+				"tests/m3_session.gd": "6a12f46a9d4cb6ea143aaf29f640ade09a6172726bebf17d78909592411dc0e0",
+				"tests/m45_catalog.gd": "a23ed067d04d6a1587ebe32bce2495646d50c4f6813d8ef018475ddfe2f8abca",
+				"tests/m45_effective.gd": "06eb76c8b5abfdfb91d25f1a72ff690648d1680a86560ff2552b70473316affe",
+				"tests/m45_q07.gd": "dd7e35ce2a0bd6caeea6fdfa4e01b191365ad75296640f3ad5f8beedcb4bf3b7",
+				"tests/m67_app.gd": "00a96c1272f74a45070c4ca407fa4793a1bce19e8e244c52d625233f6c9e9be6",
+				"tests/m67_guide.gd": "feb4101f7c94b25d7f84aadfd8b5f9f1e93cdd00f4e950d90a3c8dc5058a1472",
+				"tests/m67_input.gd": "dc5cd59f155b6f1ec70925c03bc08daf61e2c8dd2a11a566fc2782fd94e3c93c",
+				"tests/m67_map_view.gd": "89d8a936c7301fd03335b336eed84304ecb304a2258ac9e595030e2b2860e3e1",
+				"tests/m67_play.gd": "13d052e44cbe2036d8f30f4852a54b0322305ec678c5915de3859a14b864f6b6",
+				"tests/m67_session.gd": "a38743fd56d421556483174f501916a57367db56655a784b05d943e7862ae7e4",
+				"tests/m67_special.gd": "bb1083bf8cdb276823df10362516e39a7db685d4fd2bf6515b9694b93c72e8af",
+				"tests/m8_contact_ink.gd": "4aba3011ec550d6b2773bdc0202c2dc035ff7e6dc02d8d200355a2a87f3cac5d",
+				"tests/m8_field_ink.gd": "d9b817dede0c9503d5891cb212ca3ea4dcb35a8b83f4201e5d8bed6f6467a4f8",
+				"tests/m8_fire_field.gd": "eace9a0e7b17d74cefda82e35dedb752668b84000d9fc43d9ef1e5fd6c13a5ce",
+				"tests/m8_fire_rain.gd": "edc1d454cc6101044294489854d6ae4f95c9fe561fab511e22f8752fc7fa704e",
+				"tests/m9_campaign_rules.gd": "309fb7ae6e33a88dd0e173abd3341f925b7beb6de47e961d40cc6cdf315e4678",
+				"tests/m9_evolution_fx.gd": "40c22ed8f275822b1b2db0ead54f384f0a668fe6ffb5155166f18a5870096c2c",
+				"tests/m9_evolution_ink.gd": "54e332ba2045755bddf22326e9b5a1b4c6a9a143a387f83d903c5c6e8545a4bf",
+				"tests/m9_evolution_wipe.gdshader": "86d1e3d0c07e6f07da719c5193eb3c75fa7f62cd1fe9ff62b89f7c702b000a4e",
+				"tests/m9_fire_ink.gd": "fc047a406365df63fec37f080f3bc1566f85b2fd3479ac6ea1d84e648b3da580",
+				"tests/m9_guard_card.gd": "c69eff1297ecbc1fb20cd272d751b75aa2587863cc6777e65d4cb5f3a98fce86",
+				"tests/m9_guard_card_data.gd": "64d0d8823c9b71862dba8b352878a0c221163fe3b034f780cd1c261165b9817d",
+				"tests/m9_guide.gd": "116eb2cadb400f06ca8388be6577f7ac2dbc0910504c584f26fec400dbf4c39c",
+				"tests/rework_campaign_model.gd": "1c0d3fb7302d6143f9a0f6f44a69d6eb46d6bfc8c834e573214d53aa99e37e28",
+				"tests/rework_t10_fx.gd": "ee2229a787f351d271cd04ed99afb3d2ad862e0d70df69f3150774441f7103bf",
+				"tests/rework_trial_session.gd": "81cfab74a2e762bac410fb1146f5a7b5a33cff19555840f30c62d367a949d2f5",
+				"tests/rework_ui_menu.gd": "540f6833cab150a777ee3833cfbc318b1ec34dd8b4836245a46f78a841f553be"
+			},
+			"source_sha256": "51632bc09190b58c28c23f036586c430dfd90d99bd13418ef2bfe54135c7a904",
+			"wave_index_sha256": "d1955cac8f008ec31f48c492804d636c338de05a0cdc0c0ea6e335ad58023f96",
+			"wave_sha256": "eb8a7b19bde1db39ed7f7ebd8e654eb950d8658fa700514facce9ea4b63c75a6"
+		},
+		"region": "region-01",
+		"scope": "isolated real model",
+		"waves": [
+			8,
+			10,
+			9,
+			13,
+			11
+		]
+	},
+	"steps": [
+		{
+			"check": "M67 actual free army and fixed placement",
+			"ok": true
+		},
+		{
+			"check": "G identity and real visual region",
+			"ok": true
+		},
+		{
+			"check": "native region selects its own BGM stream",
+			"ok": true
+		},
+		{
+			"check": "theme indexes stable 300 candidates",
+			"ok": true
+		},
+		{
+			"check": "mismatched candidate id rejected",
+			"ok": true
+		},
+		{
+			"check": "live stage and campaign entry names aligned",
+			"ok": true
+		},
+		{
+			"check": "real battle HUD uses new name",
+			"ok": true
+		},
+		{
+			"check": "battle sign offers brief on demand",
+			"ok": true
+		},
+		{
+			"check": "display-only wave name G003 W1",
+			"ok": true
+		},
+		{
+			"check": "display-only wave name G003 W2",
+			"ok": true
+		},
+		{
+			"check": "display-only wave name G003 W3",
+			"ok": true
+		},
+		{
+			"check": "display-only wave name G003 W4",
+			"ok": true
+		},
+		{
+			"check": "display-only wave name G003 W5",
+			"ok": true
+		},
+		{
+			"check": "screenshot m12-G003-battle-title",
+			"ok": true
+		},
+		{
+			"check": "original campaign picker displays reviewed title",
+			"ok": true
+		},
+		{
+			"check": "screenshot m12-G003-selection",
+			"ok": true
+		},
+		{
+			"check": "actual G291 preview uses current W7 ranged roster",
+			"ok": true
+		},
+		{
+			"check": "handbook uses same stable level headings",
+			"ok": true
+		},
+		{
+			"check": "handbook player-facing corgi name",
+			"ok": true
+		},
+		{
+			"check": "handbook searchable map name shell_thrower",
+			"ok": true
+		},
+		{
+			"check": "name search resolves current map",
+			"ok": true
+		},
+		{
+			"check": "screenshot m12-G003-shell_thrower-index",
+			"ok": true
+		},
+		{
+			"check": "handbook searchable map name chestnut_slinger",
+			"ok": true
+		},
+		{
+			"check": "name search resolves current map",
+			"ok": true
+		},
+		{
+			"check": "screenshot m12-G003-chestnut_slinger-index",
+			"ok": true
+		},
+		{
+			"check": "1280-normal acknowledgement is fully visible in one line",
+			"ok": true
+		},
+		{
+			"check": "coach instructions remain inside 1280-normal",
+			"ok": true
+		},
+		{
+			"check": "screenshot m12-talent-1280-normal",
+			"ok": true
+		},
+		{
+			"check": "960-normal acknowledgement is fully visible in one line",
+			"ok": true
+		},
+		{
+			"check": "coach instructions remain inside 960-normal",
+			"ok": true
+		},
+		{
+			"check": "screenshot m12-talent-960-normal",
+			"ok": true
+		},
+		{
+			"check": "960-large acknowledgement is fully visible in one line",
+			"ok": true
+		},
+		{
+			"check": "coach instructions remain inside 960-large",
+			"ok": true
+		},
+		{
+			"check": "screenshot m12-talent-960-large",
+			"ok": true
+		},
+		{
+			"check": "display inspection did not debit or start battle",
+			"ok": true
+		}
+	]
+}

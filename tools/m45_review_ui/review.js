@@ -6669,6 +6669,30 @@ async function m67Detail(g,rev=null){
  host.append(el('p','实际逐波：'+(row.wave_totals||[]).join(' / ')+'；封地 '+(row.seals||[]).join('、')+'；优势格 '+(row.advantages||[]).join('、')));
  if(d.command){host.append(el('small','单独试玩须先关闭所有 Godot；以下仅复制命令'), el('code',d.command));}
  else host.append(el('p','尚无可用运行签名：'+(d.unverified_reason||'待集成')));
+ // M9 has a separate signed runtime/receipt domain. Keep the historic review edits
+ // below tied ONLY to M67. A branch review must not appear to launch as M9.
+ if(!rev){
+   const area=el('section');host.append(area);
+   const arm=el('select');
+   for(const [value,label] of [['base','M9 默认1/2/3方向'],['early','M9 G031起双核心对照']]){
+     const opt=el('option',label);opt.value=value;arm.append(opt);
+   }
+   const panel=el('section');area.append(arm,m67Btn('查看 M9 隔离运行签名',async()=>{
+     try{
+       const m9=await api('m9/item',{level:g,profile,early_dual:arm.value==='early'});
+       if(!panel.isConnected)return;
+       const rules=m9.m9, q=m9.candidate;
+       panel.replaceChildren(el('h3','M9 · 只读对照 · '+profile+'档'),
+         el('p',m9.old_wave_count+' → '+q.wave_count+' 波；实际逐波 '+q.wave_totals.join(' / ')+'；方向容量 '+rules.route_capacity+'；萝卜猫 '+m9.native.actors.claude.cost+' 粮；进化 4+4 粮'),
+         el('p','计划选牌：'+(rules.offer_waves.join('、')||'无')+'（实际需有合法伙伴）'),
+         el('small','单独试玩请先关闭 Godot：'),el('code',m9.command));
+       const map=el('canvas');map.width=960;map.height=540;panel.append(map);m67.canvases.set(map,m9.data);drawM67(map,m9.data);
+       m67Details(panel,'M9 生效签名与养成／候选约束',{effective_id:m9.effective_id,runtime:rules,actors:m9.native.actors});
+       m67Details(panel,'M9 实际预定队列和特殊目标',{wave_counts:q.wave_counts,goal:m9.data.goal,wave:m9.data.wave});
+       m67Details(panel,'M9 独立匹配引擎回执（历史未复用、非人工胜率）',m9.receipts);
+     }catch(e){if(panel.isConnected)panel.replaceChildren(el('p','M9 签名读取失败：'+e.message));}
+   }),panel);
+ }
  const r=d.receipts||{};
  const ordered=[['常规自动','routine'],['挑战专项','challenge'],['资源停滞解困：付费/重开（不计胜率）','resource_recovery'],['成长档对照','growth'],['订单专项成长档 A/D（非 C 胜率）','order_budget'],['故意失守','intentional'],['人工富粮压力','pressure'],['原生窗口','native'],['引擎实载（原判定，非通关）','engine_load'],['模型加载/队列','qualification'],['历史/不匹配回执（绝不算当前成绩）','historic'],['未分类','unmatched']];
  for(const [title,key] of ordered){

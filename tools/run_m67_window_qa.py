@@ -4,7 +4,7 @@ from pathlib import Path
 from m67_qa_build import model_build
 from run_m67_qa import BASE,ROOT,read,stamp,write
 from play_m3 import idle
-FIX={"world":"m3c_world_probe","guard-size":"m45_v5_guard_size_probe","tour":"m67_ui_tour","pressure18":"m45_pressure_probe","pressure24":"m45_pressure_probe","teaching":"m67_guide_probe"}
+FIX={"world":"m3c_world_probe","guard-size":"m45_v5_guard_size_probe","leak":"m67_leak_probe","spacing":"m67_spacing_probe","tour":"m67_ui_tour","pressure18":"m45_pressure_probe","pressure24":"m45_pressure_probe","teaching":"m67_guide_probe"}
 def main():
     p=argparse.ArgumentParser();p.add_argument("gid");p.add_argument("check",choices=list(FIX));p.add_argument("--profile",choices=["A","C","D"],default="C")
     a=p.parse_args()

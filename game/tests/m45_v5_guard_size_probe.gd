@@ -6,6 +6,9 @@ const Actor=preload("res://scripts/garden_guard/actor_view.gd")
 const Roster=["deepseek","bigmouth","healer","longneck","mushroom","fog","bell","claude"]
 
 static func gallery(t,actors:Array,profile:Dictionary)->void:
+	if t.app.model.get("m8_enabled")==true and t.app.model.get("m8_fx")==true:
+		await preload("res://tests/m8_native_gallery.gd").gallery(t,profile)
+		return
 	# Two strips at native viewport scale. Real Actor nodes and source animation;
 	# use no Photoshop crops, re-rendered illustrations, or illegal map deployment.
 	var layer:=CanvasLayer.new()
@@ -31,6 +34,37 @@ static func gallery(t,actors:Array,profile:Dictionary)->void:
 			v.reduced_motion=true;v.render_guard();v.set_process(false)
 	await t.frames(3)
 	await t.shot("guard-size-eight-e0-v4-v5-native")
+	if t.app.model.has_method("m67_active"):
+		for child in layer.get_children():child.hide()
+		bg.position=Vector2.ZERO;bg.size=Vector2(1280,720);bg.show()
+		var marks=preload("res://tests/rework_ui_marks.gd")
+		var mantle=preload("res://tests/m67_regalia.gd")
+		for i in 8:
+			var kind:String=Roster[i]
+			var routes:Array=marks.MASTER_LABELS.keys().filter(func(id):return id.begins_with(kind+"_"))
+			for j in 5:
+				var pane:=ColorRect.new()
+				layer.add_child(pane)
+				pane.position=Vector2(32+i*152,30+j*132)
+				pane.size=Vector2(150,130)
+				pane.color=Color("f6edcf") if j==0 else (Color("ffdfb3") if j<=2 else Color("c6e7df"))
+				var v=Actor.new()
+				var stage:=0 if j==0 else 1+(j-1)%2
+				var route:String="" if j==0 else routes[(j-1)/2]
+				pane.add_child(v)
+				v.setup(t.app.art,kind,float(profile.original_sprite_factor)*float(profile.actors[kind].ratio)*float(profile.tier_scale[stage]),true)
+				v.position=Vector2(75,88)
+				v.grounded=true;v.show_bar=false;v.enable_guard_animation();v.finish_battle_sprite({})
+				v.reduced_motion=true;v.render_guard();v.set_process(false)
+				mantle.equip(v,route,stage,false)
+				var caption:=Label.new()
+				caption.add_theme_font_override("font",t.app.ui_theme.default_font)
+				caption.add_theme_color_override("font_color",Color("47332c"))
+				caption.text="E%d "%stage+str(t.app.model.definition(kind).name if j==0 else t.app.model.route_info(route).name)
+				caption.position=Vector2(0,99);caption.size.x=150;caption.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+				pane.add_child(caption)
+		await t.frames(4)
+		await t.shot("eight-routes-native")
 	layer.queue_free();await t.frames(2)
 
 static func find_feet(free:Array)->Array:
@@ -45,6 +79,27 @@ static func find_feet(free:Array)->Array:
 	return []
 
 static func run(t)->void:
+	if OS.get_environment("M10_UI_CAPTURE")=="1":
+		await load("res://tests/m10_evolution_ui_probe.gd").run(t)
+		return
+	if OS.get_environment("M10_BADGE_CAPTURE")=="1":
+		await load("res://tests/m10_badge_probe.gd").run(t)
+		return
+	if t.app.model.has_method("m9_active") and t.app.model.m9_active() and OS.get_environment("M9_FIRE_CAPTURE")=="1":
+		await load("res://tests/m9_fire_native.gd").run(t)
+		return
+	if t.app.model.get("m8_enabled")==true and OS.get_environment("M9_CARD_CAPTURE")=="1":
+		await load("res://tests/m9_card_probe.gd").run(t)
+		return
+	if t.app.model.has_method("m9_active") and t.app.model.m9_active() and OS.get_environment("M9_EVOLUTION_CAPTURE")=="1":
+		await load("res://tests/m9_evolution_probe.gd").run(t)
+		return
+	if t.app.model.get("m8_enabled")==true and OS.get_environment("M8_NATIVE_ROUTES")=="1":
+		await load("res://tests/m8_native_routes_probe.gd").run(t)
+		return
+	if t.app.model.get("m8_enabled")==true and OS.get_environment("M8_NATIVE_ACTION")=="1":
+		await preload("res://tests/m8_native_action_probe.gd").run(t)
+		return
 	var app=t.app;var m=app.model;var v=app.main_view
 	var b:Dictionary=m.state.battle
 	if not v.v5_visual:t.verify(false,"guard-size requires isolated V5");return
@@ -93,6 +148,7 @@ static func run(t)->void:
 	for i in range(4):
 		var id:int=ids[i];var n=v.nodes[id]
 		var expected:float=[1.0,1.08,1.15,1.0][i]
+		if m.get("m8_fx")==true:expected*=float(n.get_meta("m8_visual_fit",1.0))
 		var rec:Dictionary=v.m2_separation.actors[id]
 		t.verify(absf(n.sprite_factor/(float(e0[id])*float(rec.fit))-expected)<.001 and n.position.is_equal_approx(Grid.p(cells[i])),"mixed 2x2 fixed foot, cumulative tier "+str(i))
 		await Grid.tap(t,cells[i]);await t.frames(2)
@@ -101,6 +157,12 @@ static func run(t)->void:
 		t.verify(is_instance_valid(v.guard_tip) and v.guard_tip.visible and v.guard_tip.get_meta("m2_guard_id",-1)==id,"right click correct foot "+str(i))
 		if i==1:
 			await t.shot("guard-size-e1-quote")
+			if m.has_method("m67_active"):
+				for mouse in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:
+					var stock:int=b.food
+					await t.click_point(Vector2(18,18),mouse)
+					t.verify(not is_instance_valid(v.guard_tip) and stock==b.food and not app.modal_open,"consume outside "+str(mouse))
+					await Grid.tap(t,cells[i],MOUSE_BUTTON_RIGHT)
 		v.close_guard_tip()
 	await t.shot("guard-size-2x2-mixed")
 	var before_id:int=ids[2]

@@ -343,6 +343,23 @@ func _draw_spray(root: Vector2, i: int) -> void:
 		draw_circle(top, 0.86, Color(0.69, 0.40, 0.15, 0.96), true, -1.0, true)
 
 
+func disturb_flower(point: Vector2) -> bool:
+	if _flower_perches == 0:
+		return false
+	var moved := false
+	for root in _plants:
+		var bounds := _plant_box(root)
+		if bounds.has_point(point):
+			for i in _visible_insects():
+				if _flights[i].leave_flower(bounds):
+					moved = true
+			break
+	return moved
+
+func disturb(sprite: Sprite2D, owners: Dictionary) -> void:
+	for i in _visible_insects():
+		_flights[i].leave_prop(sprite, owners)
+
 func _visible_insects() -> int:
 	if _reduced:
 		return 0

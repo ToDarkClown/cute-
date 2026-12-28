@@ -9,6 +9,51 @@ const PRICE := 4
 const PANTRY := "rework_pantry"
 const EVENT_CAP := 192
 
+# Only installed by a signed, isolated M8 packet. Legacy/T9/Q/M67 default off.
+# Explicit switch shared by the isolated M9 model, presentation and controlled probes.
+# Older modes never install it.
+var m9_enabled := false
+func m9_active()->bool:return m9_enabled
+# M10 must be installed by signed mission load, or explicitly in its own
+# controlled fixture. Standalone legacy M9 does not silently gain features.
+var m10_enabled := false
+var m10_old_spacing := false
+func m10_active()->bool:return m10_enabled
+# M11 is isolated, installed only by its signed packet.
+var m11_enabled := false
+var m11_fx_enabled := true
+func m11_active()->bool:return m11_enabled
+var m12_enabled:=false
+var m12_performance:=true
+func m12_active()->bool:return m12_enabled
+func m12_perf_enabled()->bool:return m12_active() and m12_performance
+func m10_spacing_enabled()->bool:return m10_active() and not m10_old_spacing
+
+var m8_trial := false
+var m8_enabled := false # combat skills, not presentation or schedule
+var m8_cards := false
+var m8_fx := false
+var m8_mat_limit := 2
+var m8_reach_cache:Dictionary={}
+var _m8_foe_cache:Dictionary={}
+var _m8_foe_key:Array=[]
+const M8Draft=preload("res://tests/m8_draft_rules.gd")
+
+func m8_forecast()->Dictionary:
+	var b:Dictionary=state.battle
+	var key:Array=[b.id,b.wave,b.get("counterraid_choice",""),b.get("sluice_lane",-1)]
+	if key!=_m8_foe_key:
+		_m8_foe_cache=M8Draft.future(self)
+		_m8_foe_key=key
+	return _m8_foe_cache
+
+# The old shield points keep their purchased price/unlock. A point changes
+# total longitudinal fire coverage, never cast radius, tick rate or damage.
+func m8_fire_bonus_px()->int:
+	if not m8_enabled or not active():return 0
+	var b:Dictionary=state.battle
+	return 4*clampi(int("paper_shield" in b.get("upgrades",[]))+int("paper_guard" in b.get("tree",[]))+growth_bonus("seal_shield"),0,4)
+
 var rework_run := ""
 var rework_level := ""
 var t10_growth := false # reversible development preset; off is the T9 single-paid-stage model
@@ -64,6 +109,8 @@ func configure_rework(enabled: bool=true, ledger: Dictionary={}, with_treasure: 
 	rework_level=b.level
 	with_inheritance=carry
 	_catalog=Catalogue.all(t10_growth)
+	if m8_enabled:M8Draft.install(_catalog)
+	if m11_active():preload("res://tests/m11_copy.gd").route_copy(_catalog)
 	var can_seek:bool=(int(str(b.level).substr(1))>3 and data.guardians.any(func(spec):return can_recruit(spec.id))) if t10_r2_hunt else RouteUpgrades.RANGED.any(func(a):return can_recruit(a))
 	if with_treasure and can_seek:
 		points=rework_treasure_sites()
@@ -85,6 +132,7 @@ func configure_rework(enabled: bool=true, ledger: Dictionary={}, with_treasure: 
 	return true
 
 func _clear_local()->void:
+	_m8_foe_key.clear();_m8_foe_cache.clear();m8_reach_cache.clear()
 	chosen_routes={}
 	trained={}
 	_instance_state={}
@@ -140,6 +188,11 @@ func route_event(id:int,kind:String,target:int,point:Vector2,amount:float=0.0)->
 	_serial+=1
 	var b=state.battle
 	var rid=route_for(id)
+	# Actual post-mitigation HP deltas supplied by Fire.note; report persists
+	# through archive/retry even if the short-lived visual event buffer wraps.
+	if m8_enabled and amount>0 and kind in ["fire_impact","fire_tick"]:
+		var key:String="m8_fire_impact_hp" if kind=="fire_impact" else "m8_fire_burn_hp"
+		b.report[key]=int(b.report.get(key,0))+int(amount)
 	var e={"id":id,"kind":kind,"target":target,"point":point,"amount":amount,"tick":b.tick,
 		"wave":b.wave+1,"seq":_serial,"route":rid}
 	if t10_growth:e["tier"]=tier(id)
@@ -279,6 +332,13 @@ func _draft(ids:Array,wave:int)->Array:
 	return out
 
 func _evolution_wave(wave:int,total:int)->bool:
+	if m8_cards and _m8_ordinary_intermission():
+		if wave<1 or wave>=total or chosen_routes.size()>=capacity():return false
+		var times:Array=M8Draft.schedule(total,capacity())
+		var used:int=int(_claimed_sources.get("m8:offered_slots",0))
+		# Only a presented legal evolution choice consumes an opportunity; once
+		# per boundary even if two previously empty windows have accumulated.
+		return used<times.size() and wave>=int(times[used])
 	var slots=mini(capacity(),total-1)
 	if slots<=0:return false
 	if wave==1:return true
@@ -287,6 +347,10 @@ func _evolution_wave(wave:int,total:int)->bool:
 	for k in range(1,slots):
 		if wave==1+roundi(float(k*(total-2))/float(slots-1)):return true
 	return false
+
+func _m8_ordinary_intermission()->bool:
+	# The trial-session override owns the independent CHOICE schedules.
+	return m9_active() or rework_level not in ["G001","G002","G003","G017","G021","G134","G200","G201","G278","G300"]
 
 func offer_info(id:String)->Dictionary:
 	if not active():return {}
@@ -303,7 +367,9 @@ func _valid_ordinary(id:String)->bool:
 	if id=="double_block" and stats("bigmouth").block>=3:return false
 	if id=="repair" and (int(b.goal.hp.min())>=6 if b.goal.kind=="dual" else b.hp>=10):return false
 	if id=="tidal_push" and chosen_routes.get("deepseek")=="deepseek_pool":return false
-	if id=="paper_shield" and chosen_routes.get("claude")=="claude_trap":return false
+	if id=="paper_shield":
+		if m8_enabled and m8_fire_bonus_px()>=16:return false
+		if not m8_enabled and chosen_routes.get("claude")=="claude_trap":return false
 	if id in ["harvest_bonus","harvest_guard"] and not _future_harvest():return false
 	if id=="last_basket" and b.goal.kind!="dual":return false
 	var rarity=lookup(s5.rarities,s5.rarity_by_upgrade.get(id,"common"))
@@ -371,6 +437,7 @@ func choose_balance_upgrade(id:String,source:String)->bool:
 	if custom:
 		if id!=PANTRY:
 			if id not in available_routes():return false
+			if m8_cards and _m8_ordinary_intermission():_claimed_sources["m8:offered_slots"]=int(_claimed_sources.get("m8:offered_slots",0))+1
 			chosen_routes[_catalog[id].actor]=id
 			for g in b.guardians:
 				if g.actor==_catalog[id].actor and g.hp>0:route_event(g.id,"learn_route",g.id,pad_position(g.pad))
@@ -397,7 +464,9 @@ func choose_balance_upgrade(id:String,source:String)->bool:
 func decline_balance_reward(source:String)->bool:
 	if not _live_projection():return super.decline_balance_reward(source)
 	if source!=_offer_source or _claimed_sources.has(source):return false
+	var consumed_draft:bool=m8_cards and _m8_ordinary_intermission() and not _offered_routes.is_empty()
 	if not super.decline_balance_reward(source):return false
+	if consumed_draft:_claimed_sources["m8:offered_slots"]=int(_claimed_sources.get("m8:offered_slots",0))+1
 	_claimed_sources[source]=true
 	_claimed_sources[_wave_receipt()]=true
 	_offer_source=""

@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "source": "Original procedural nonmusical one-shots. No samples or external source. See build_bank.py.",
+  "sample_rate": 24000,
+  "pcm_sha256": "ce7b76cabcf46cd8b17b6a5e13ea1c0508772c4e3043cee86b2ad7b83e4a45b7",
+  "clips": {
+    "launch": {
+      "start": 0,
+      "frames": 3120,
+      "material": "snap"
+    },
+    "charge": {
+      "start": 3120,
+      "frames": 8760,
+      "material": "swell"
+    },
+    "flight": {
+      "start": 11880,
+      "frames": 4032,
+      "material": "air"
+    },
+    "hit": {
+      "start": 15912,
+      "frames": 3312,
+      "material": "tap"
+    },
+    "burst": {
+      "start": 19224,
+      "frames": 7440,
+      "material": "burst"
+    },
+    "pierce": {
+      "start": 26664,
+      "frames": 4848,
+      "material": "cut"
+    },
+    "interrupt": {
+      "start": 31512,
+      "frames": 4872,
+      "material": "break"
+    },
+    "heal": {
+      "start": 36384,
+      "frames": 7800,
+      "material": "water"
+    },
+    "shield": {
+      "start": 44184,
+      "frames": 5328,
+      "material": "shell"
+    },
+    "control": {
+      "start": 49512,
+      "frames": 6384,
+      "material": "air"
+    },
+    "fire": {
+      "start": 55896,
+      "frames": 5904,
+      "material": "ember"
+    },
+    "rain": {
+      "start": 61800,
+      "frames": 6648,
+      "material": "drip"
+    },
+    "buff": {
+      "start": 68448,
+      "frames": 6408,
+      "material": "ring"
+    },
+    "super": {
+      "start": 74856,
+      "frames": 11040,
+      "material": "bloom"
+    },
+    "unlock": {
+      "start": 85896,
+      "frames": 13968,
+      "material": "bloom"
+    },
+    "launch_bigmouth": {
+      "start": 99864,
+      "frames": 2592,
+      "material": "snap"
+    },
+    "launch_healer": {
+      "start": 102456,
+      "frames": 3984,
+      "material": "water"
+    },
+    "launch_fog": {
+      "start": 106440,
+      "frames": 5472,
+      "material": "air"
+    },
+    "launch_bell": {
+      "start": 111912,
+      "frames": 4752,
+      "material": "ring"
+    },
+    "launch_deepseek": {
+      "start": 116664,
+      "frames": 3672,
+      "material": "rubber"
+    },
+    "launch_claude": {
+      "start": 120336,
+      "frames": 3624,
+      "material": "ember"
+    },
+    "launch_longneck": {
+      "start": 123960,
+      "frames": 3648,
+      "material": "cut"
+    },
+    "launch_mushroom": {
+      "start": 127608,
+      "frames": 4008,
+      "material": "rubber"
+    },
+    "hit_bigmouth": {
+      "start": 131616,
+      "frames": 3384,
+      "material": "tap"
+    },
+    "hit_healer": {
+      "start": 135000,
+      "frames": 5376,
+      "material": "water"
+    },
+    "hit_fog": {
+      "start": 140376,
+      "frames": 4800,
+      "material": "drip"
+    },
+    "hit_bell": {
+      "start": 145176,
+      "frames": 4848,
+      "material": "ring"
+    },
+    "hit_deepseek": {
+      "start": 150024,
+      "frames": 3216,
+      "material": "rubber"
+    },
+    "hit_claude": {
+      "start": 153240,
+      "frames": 4704,
+      "material": "ember"
+    },
+    "hit_longneck": {
+      "start": 157944,
+      "frames": 3144,
+      "material": "cut"
+    },
+    "hit_mushroom": {
+      "start": 161088,
+      "frames": 6024,
+      "material": "burst"
+    }
+  }
+}

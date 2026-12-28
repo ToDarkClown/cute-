@@ -1450,7 +1450,7 @@ func reserve_control(e: Dictionary,push: bool) -> void:
 func tool_preview(id: String,point: Vector2,target_id: int) -> Array:
 	var b=m.state.battle
 	if m.new_skill_kit():return m.CampaignSkills.preview(self,id,point,target_id)
-	if b.phase!="battle" or not id in b.tools or not m.tool_open(id) or b.commands_left<=0 or b.food<m.ACTIVE_SKILL_FOOD_COST:return []
+	if b.phase!="battle" or not id in b.tools or not m.tool_open(id) or not m.active_skill_ready_to_pay():return []
 	if id=="whistle_focus":return b.enemies.filter(func(e):return e.id==target_id and m.targetable(e))
 	if id=="radish_aid":return b.guardians.filter(func(g):return g.id==target_id and g.hp>0 and g.hp<m.stats(g.actor).hp)
 	if not point.is_finite() or point.x<0 or point.y<0 or point.x>960 or point.y>540:return []

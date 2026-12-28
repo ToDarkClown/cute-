@@ -1,0 +1,344 @@
+{
+  "schema": "m67.tactical-plan/1",
+  "level": "G041",
+  "candidate_id": "G041-d0992874649d9fa3ed",
+  "effective_id": "e011ae36e6644701e7dda8578cd2bd491b6675f2e8c1c25056d121c21ded9819",
+  "source": "M8 baseline isolation, current signed M67 field-2 combat, no M8 skills or extra grain. Prior six-mouth opener earns full HP but only 96 and 99 survive W1. W2 is 8 sprout, 5 plain, 3 haste, not armor. Compare actual tail splash, actual reblock/fog, or protect W1 survivors with an opening medic. v1-v4 retained; this file proposes strategies, not results.",
+  "variants": [
+    {
+      "name": "tail_splash_w2_before_medic",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "adaptive_fallback": true,
+      "fallback": "guard_screen",
+      "reserve_from_wave": 3,
+      "reserve_health": 3,
+      "waves": {
+        "1": [
+          {
+            "actor": "bigmouth",
+            "cell": 20,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 63,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 24,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 72,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 99,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "mushroom",
+            "cell": 98
+          }
+        ],
+        "3": [
+          {
+            "actor": "healer",
+            "cell": 83
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 95
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 85
+          }
+        ],
+        "4": [
+          {
+            "actor": "deepseek",
+            "cell": 71
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 99
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96
+          }
+        ],
+        "5": [
+          {
+            "actor": "mushroom",
+            "cell": 65
+          },
+          {
+            "actor": "healer",
+            "cell": 84
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "bigmouth",
+          "cell": 96
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 99
+        },
+        {
+          "kind": "facility",
+          "facility_id": "pod_trap",
+          "slot": 1,
+          "cell": 73
+        },
+        {
+          "kind": "facility",
+          "facility_id": "pod_trap",
+          "slot": 0,
+          "cell": 47
+        }
+      ]
+    },
+    {
+      "name": "reblock_both_approaches_fog_tail",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "adaptive_fallback": true,
+      "fallback": "guard_screen",
+      "reserve_from_wave": 3,
+      "reserve_health": 3,
+      "waves": {
+        "1": [
+          {
+            "actor": "bigmouth",
+            "cell": 20,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 63,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 24,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 72,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 99,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "fog",
+            "cell": 98
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 95
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 85
+          }
+        ],
+        "3": [
+          {
+            "actor": "mushroom",
+            "cell": 71
+          },
+          {
+            "actor": "healer",
+            "cell": 83
+          }
+        ],
+        "4": [
+          {
+            "actor": "healer",
+            "cell": 83
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 63
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 72
+          }
+        ],
+        "5": [
+          {
+            "actor": "mushroom",
+            "cell": 65
+          },
+          {
+            "actor": "deepseek",
+            "cell": 70
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "bigmouth",
+          "cell": 96
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 99
+        },
+        {
+          "kind": "facility",
+          "facility_id": "pod_trap",
+          "slot": 1,
+          "cell": 73
+        },
+        {
+          "kind": "facility",
+          "facility_id": "pod_trap",
+          "slot": 0,
+          "cell": 47
+        }
+      ]
+    },
+    {
+      "name": "preserve_mid_rear_with_w1_medic",
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "adaptive_fallback": true,
+      "fallback": "guard_screen",
+      "reserve_from_wave": 3,
+      "reserve_health": 3,
+      "waves": {
+        "1": [
+          {
+            "actor": "bigmouth",
+            "cell": 63,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 95,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 96,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 85,
+            "required": true
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 99,
+            "required": true
+          },
+          {
+            "actor": "healer",
+            "cell": 83,
+            "required": true
+          }
+        ],
+        "2": [
+          {
+            "actor": "mushroom",
+            "cell": 98
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 72
+          }
+        ],
+        "3": [
+          {
+            "actor": "deepseek",
+            "cell": 71
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 64
+          }
+        ],
+        "4": [
+          {
+            "actor": "mushroom",
+            "cell": 65
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 72
+          }
+        ],
+        "5": [
+          {
+            "actor": "fog",
+            "cell": 84
+          },
+          {
+            "kind": "facility",
+            "facility_id": "pod_trap",
+            "slot": 1,
+            "cell": 73
+          }
+        ]
+      },
+      "later": [
+        {
+          "actor": "bigmouth",
+          "cell": 96
+        },
+        {
+          "actor": "bigmouth",
+          "cell": 99
+        },
+        {
+          "kind": "facility",
+          "facility_id": "pod_trap",
+          "slot": 1,
+          "cell": 73
+        },
+        {
+          "kind": "facility",
+          "facility_id": "pod_trap",
+          "slot": 0,
+          "cell": 47
+        }
+      ]
+    }
+  ]
+}

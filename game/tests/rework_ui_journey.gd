@@ -239,16 +239,16 @@ static func exercise(t,id):
 		var queue_size:int=m.wave_queue().size()
 		for step in 5000:
 			if b.phase!="battle":break
-			if n>0 and not cast and step>=320 and b.food>=m.ACTIVE_SKILL_FOOD_COST and not b.enemies.is_empty():
+			if n>0 and not cast and step>=320 and b.food>=m.active_skill_food_cost() and not b.enemies.is_empty():
 				var at:Vector2=m.enemy_position(b.enemies[0])
 				if Rect2(25,20,905,500).has_point(at):
 					var slot:int=b.tools.find("whistle_focus")
 					if slot>=0:
-						var before:int=b.commands_left
+						var before:int=m.active_skill_cast_count() if m.uses_grain_skills() else b.commands_left
 						await t.click_control(app.main_view.tool_buttons[slot])
 						if app.aim_tool=="whistle_focus":
 							await tap_pad(t,at)
-							cast=b.commands_left==before-1 and app.aim_tool==""
+							cast=(m.active_skill_cast_count()==before+1 if m.uses_grain_skills() else b.commands_left==before-1) and app.aim_tool==""
 							if not cast:app.cancel_aim()
 			if b.spawn_cursor>=queue_size-1:
 				# Let the real App clock submit the last events and battle outro, not show_reward().

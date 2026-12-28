@@ -1,0 +1,880 @@
+{
+  "schema": "m12.forms-contribution/1",
+  "generation_method": "built-in ImageGen real 8-pose action sheets, each clipped to original painted alpha, no invented pose",
+  "forms": {
+    "fog_corridor:1": {
+      "actor": "fog",
+      "route": "fog_corridor",
+      "tier": 1,
+      "cell": [
+        128,
+        128
+      ],
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "attack_origin": [
+        64,
+        96
+      ],
+      "hit_anchor": [
+        64,
+        79
+      ],
+      "source_id": "fog_corridor_1",
+      "source_sha256": "23bc7e439472c81b69ea342797d90d027f576d9c669b320969866a604e85d5fc",
+      "source_file": "design/garden-guard/m12/art-sources/fog_actions/fog_corridor_1.png",
+      "idle_opaque_pixels": 5083,
+      "idle_alpha_bounds": [
+        20,
+        24,
+        108,
+        116
+      ],
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms/fog_corridor_1_idle.png",
+          "frames": 2,
+          "fps": 4,
+          "sha256": "937a5cc998844178d8abe2cc1ee374289cb32a61863786cb0d8c80dd60c749ba",
+          "authored_poses": [
+            "idle",
+            "breathe_blink"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_corridor_1",
+              "sha256": "23bc7e439472c81b69ea342797d90d027f576d9c669b320969866a604e85d5fc",
+              "bounds": [
+                91,
+                60,
+                384,
+                366
+              ],
+              "scale_per_form": 0.2994350282485876,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_corridor_1",
+              "sha256": "23bc7e439472c81b69ea342797d90d027f576d9c669b320969866a604e85d5fc",
+              "bounds": [
+                532,
+                53,
+                811,
+                365
+              ],
+              "scale_per_form": 0.2994350282485876,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms/fog_corridor_1_attack.png",
+          "frames": 4,
+          "fps": 8,
+          "sha256": "8141a35fa5f870b40a24ae898ff9fe02829640b116035394cdbcc371832d5e8c",
+          "authored_poses": [
+            "anticipate",
+            "buildup",
+            "release",
+            "recover"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_corridor_1",
+              "sha256": "23bc7e439472c81b69ea342797d90d027f576d9c669b320969866a604e85d5fc",
+              "bounds": [
+                963,
+                63,
+                1252,
+                366
+              ],
+              "scale_per_form": 0.2994350282485876,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_corridor_1",
+              "sha256": "23bc7e439472c81b69ea342797d90d027f576d9c669b320969866a604e85d5fc",
+              "bounds": [
+                1389,
+                81,
+                1697,
+                378
+              ],
+              "scale_per_form": 0.2994350282485876,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_corridor_1",
+              "sha256": "23bc7e439472c81b69ea342797d90d027f576d9c669b320969866a604e85d5fc",
+              "bounds": [
+                58,
+                495,
+                412,
+                805
+              ],
+              "scale_per_form": 0.2994350282485876,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_corridor_1",
+              "sha256": "23bc7e439472c81b69ea342797d90d027f576d9c669b320969866a604e85d5fc",
+              "bounds": [
+                539,
+                498,
+                827,
+                802
+              ],
+              "scale_per_form": 0.2994350282485876,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms/fog_corridor_1_death.png",
+          "frames": 2,
+          "fps": 6,
+          "sha256": "154bc4ac10593d30fea5ad5f64115cebdc800fb61674bb52555706c5c5d8d913",
+          "authored_poses": [
+            "defeat_recoil",
+            "fallen"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_corridor_1",
+              "sha256": "23bc7e439472c81b69ea342797d90d027f576d9c669b320969866a604e85d5fc",
+              "bounds": [
+                972,
+                527,
+                1259,
+                805
+              ],
+              "scale_per_form": 0.2994350282485876,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_corridor_1",
+              "sha256": "23bc7e439472c81b69ea342797d90d027f576d9c669b320969866a604e85d5fc",
+              "bounds": [
+                1403,
+                587,
+                1699,
+                806
+              ],
+              "scale_per_form": 0.2994350282485876,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms/fog_corridor_1_hurt.png",
+          "frames": 1,
+          "fps": 8,
+          "sha256": "b07d6498675622db266b609118c79952de1584d563d11b97b1fe2003967190ad",
+          "authored_poses": [
+            "defeat_recoil_used_as_hurt"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_corridor_1",
+              "sha256": "23bc7e439472c81b69ea342797d90d027f576d9c669b320969866a604e85d5fc",
+              "bounds": [
+                972,
+                527,
+                1259,
+                805
+              ],
+              "scale_per_form": 0.2994350282485876,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "fog_corridor:2": {
+      "actor": "fog",
+      "route": "fog_corridor",
+      "tier": 2,
+      "cell": [
+        128,
+        128
+      ],
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "attack_origin": [
+        64,
+        96
+      ],
+      "hit_anchor": [
+        64,
+        77
+      ],
+      "source_id": "fog_corridor_2",
+      "source_sha256": "8ccdf647b9399594ba9ce140a43782306c075f9d2d1c56d2b0edda5d858d4138",
+      "source_file": "design/garden-guard/m12/art-sources/fog_actions/fog_corridor_2.png",
+      "idle_opaque_pixels": 4640,
+      "idle_alpha_bounds": [
+        11,
+        39,
+        117,
+        116
+      ],
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms/fog_corridor_2_idle.png",
+          "frames": 2,
+          "fps": 4,
+          "sha256": "45adc9b779f8955ee53165dae4f25671884a0c45a614fa0aa28c1ecbd580bdb0",
+          "authored_poses": [
+            "idle",
+            "breathe_blink"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_corridor_2",
+              "sha256": "8ccdf647b9399594ba9ce140a43782306c075f9d2d1c56d2b0edda5d858d4138",
+              "bounds": [
+                50,
+                92,
+                427,
+                365
+              ],
+              "scale_per_form": 0.28087167070217917,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_corridor_2",
+              "sha256": "8ccdf647b9399594ba9ce140a43782306c075f9d2d1c56d2b0edda5d858d4138",
+              "bounds": [
+                503,
+                83,
+                867,
+                363
+              ],
+              "scale_per_form": 0.28087167070217917,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms/fog_corridor_2_attack.png",
+          "frames": 4,
+          "fps": 8,
+          "sha256": "18d4f5691b6a545cbe81063987a9f147cd4ff685f3a62ac4adf09e5cf2ea1562",
+          "authored_poses": [
+            "anticipate",
+            "buildup",
+            "release",
+            "recover"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_corridor_2",
+              "sha256": "8ccdf647b9399594ba9ce140a43782306c075f9d2d1c56d2b0edda5d858d4138",
+              "bounds": [
+                948,
+                96,
+                1256,
+                372
+              ],
+              "scale_per_form": 0.28087167070217917,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_corridor_2",
+              "sha256": "8ccdf647b9399594ba9ce140a43782306c075f9d2d1c56d2b0edda5d858d4138",
+              "bounds": [
+                1383,
+                91,
+                1683,
+                370
+              ],
+              "scale_per_form": 0.28087167070217917,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_corridor_2",
+              "sha256": "8ccdf647b9399594ba9ce140a43782306c075f9d2d1c56d2b0edda5d858d4138",
+              "bounds": [
+                26,
+                487,
+                439,
+                802
+              ],
+              "scale_per_form": 0.28087167070217917,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_corridor_2",
+              "sha256": "8ccdf647b9399594ba9ce140a43782306c075f9d2d1c56d2b0edda5d858d4138",
+              "bounds": [
+                485,
+                512,
+                866,
+                799
+              ],
+              "scale_per_form": 0.28087167070217917,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms/fog_corridor_2_death.png",
+          "frames": 2,
+          "fps": 6,
+          "sha256": "cc54fab3b804993e11235a467eeb06bd3881160365985e2d2d58d46e5e8118cb",
+          "authored_poses": [
+            "defeat_recoil",
+            "fallen"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_corridor_2",
+              "sha256": "8ccdf647b9399594ba9ce140a43782306c075f9d2d1c56d2b0edda5d858d4138",
+              "bounds": [
+                922,
+                543,
+                1269,
+                803
+              ],
+              "scale_per_form": 0.28087167070217917,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_corridor_2",
+              "sha256": "8ccdf647b9399594ba9ce140a43782306c075f9d2d1c56d2b0edda5d858d4138",
+              "bounds": [
+                1344,
+                589,
+                1748,
+                806
+              ],
+              "scale_per_form": 0.28087167070217917,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms/fog_corridor_2_hurt.png",
+          "frames": 1,
+          "fps": 8,
+          "sha256": "095bc2bcc59f35586056fb3fb2b8b265d37cda512aa1505b17021bc1f765cca5",
+          "authored_poses": [
+            "defeat_recoil_used_as_hurt"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_corridor_2",
+              "sha256": "8ccdf647b9399594ba9ce140a43782306c075f9d2d1c56d2b0edda5d858d4138",
+              "bounds": [
+                922,
+                543,
+                1269,
+                803
+              ],
+              "scale_per_form": 0.28087167070217917,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "fog_runner:1": {
+      "actor": "fog",
+      "route": "fog_runner",
+      "tier": 1,
+      "cell": [
+        128,
+        128
+      ],
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "attack_origin": [
+        38,
+        93
+      ],
+      "hit_anchor": [
+        44,
+        92
+      ],
+      "source_id": "fog_runner_1",
+      "source_sha256": "fa3c6d5a9d7e6dc0bef1a0faff3aaa40b20e45939b102a69eb51cb8b8e00ca6e",
+      "source_file": "design/garden-guard/m12/art-sources/fog_actions/fog_runner_1.png",
+      "idle_opaque_pixels": 2681,
+      "idle_alpha_bounds": [
+        20,
+        66,
+        107,
+        116
+      ],
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms/fog_runner_1_idle.png",
+          "frames": 2,
+          "fps": 4,
+          "sha256": "29cf2a904184fd1c41ac1d528da25d9ca5939a2df6ae88c2c8fbc974134cdb78",
+          "authored_poses": [
+            "idle",
+            "breathe_blink"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_runner_1",
+              "sha256": "fa3c6d5a9d7e6dc0bef1a0faff3aaa40b20e45939b102a69eb51cb8b8e00ca6e",
+              "bounds": [
+                72,
+                141,
+                396,
+                327
+              ],
+              "scale_per_form": 0.2683544303797468,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_runner_1",
+              "sha256": "fa3c6d5a9d7e6dc0bef1a0faff3aaa40b20e45939b102a69eb51cb8b8e00ca6e",
+              "bounds": [
+                522,
+                131,
+                830,
+                329
+              ],
+              "scale_per_form": 0.2683544303797468,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms/fog_runner_1_attack.png",
+          "frames": 4,
+          "fps": 8,
+          "sha256": "0b623235b9e9e638d4508a9da04cd12a5ec8a2334de656ac1a0e6f9210a9a3ab",
+          "authored_poses": [
+            "anticipate",
+            "buildup",
+            "release",
+            "recover"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_runner_1",
+              "sha256": "fa3c6d5a9d7e6dc0bef1a0faff3aaa40b20e45939b102a69eb51cb8b8e00ca6e",
+              "bounds": [
+                954,
+                146,
+                1268,
+                335
+              ],
+              "scale_per_form": 0.2683544303797468,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_runner_1",
+              "sha256": "fa3c6d5a9d7e6dc0bef1a0faff3aaa40b20e45939b102a69eb51cb8b8e00ca6e",
+              "bounds": [
+                1405,
+                142,
+                1711,
+                344
+              ],
+              "scale_per_form": 0.2683544303797468,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_runner_1",
+              "sha256": "fa3c6d5a9d7e6dc0bef1a0faff3aaa40b20e45939b102a69eb51cb8b8e00ca6e",
+              "bounds": [
+                24,
+                580,
+                419,
+                762
+              ],
+              "scale_per_form": 0.2683544303797468,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_runner_1",
+              "sha256": "fa3c6d5a9d7e6dc0bef1a0faff3aaa40b20e45939b102a69eb51cb8b8e00ca6e",
+              "bounds": [
+                499,
+                577,
+                848,
+                760
+              ],
+              "scale_per_form": 0.2683544303797468,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms/fog_runner_1_death.png",
+          "frames": 2,
+          "fps": 6,
+          "sha256": "8120d3bdfd5c13260247478529a648a995ba767621be7e685b6c4ebeae50baf8",
+          "authored_poses": [
+            "defeat_recoil",
+            "fallen"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_runner_1",
+              "sha256": "fa3c6d5a9d7e6dc0bef1a0faff3aaa40b20e45939b102a69eb51cb8b8e00ca6e",
+              "bounds": [
+                954,
+                605,
+                1269,
+                772
+              ],
+              "scale_per_form": 0.2683544303797468,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_runner_1",
+              "sha256": "fa3c6d5a9d7e6dc0bef1a0faff3aaa40b20e45939b102a69eb51cb8b8e00ca6e",
+              "bounds": [
+                1390,
+                627,
+                1711,
+                776
+              ],
+              "scale_per_form": 0.2683544303797468,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms/fog_runner_1_hurt.png",
+          "frames": 1,
+          "fps": 8,
+          "sha256": "bda3a971978709bd09bfa7448bbde0f69c0a9e6f841cabbf1040c3083b6535ad",
+          "authored_poses": [
+            "defeat_recoil_used_as_hurt"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_runner_1",
+              "sha256": "fa3c6d5a9d7e6dc0bef1a0faff3aaa40b20e45939b102a69eb51cb8b8e00ca6e",
+              "bounds": [
+                954,
+                605,
+                1269,
+                772
+              ],
+              "scale_per_form": 0.2683544303797468,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "fog_runner:2": {
+      "actor": "fog",
+      "route": "fog_runner",
+      "tier": 2,
+      "cell": [
+        128,
+        128
+      ],
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "attack_origin": [
+        32,
+        93
+      ],
+      "hit_anchor": [
+        43,
+        91
+      ],
+      "source_id": "fog_runner_2",
+      "source_sha256": "f2b72458c0009d3dcf58106f683f7a1122f03cb6a289a319521fbead638e3f46",
+      "source_file": "design/garden-guard/m12/art-sources/fog_actions/fog_runner_2.png",
+      "idle_opaque_pixels": 2982,
+      "idle_alpha_bounds": [
+        14,
+        57,
+        115,
+        116
+      ],
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms/fog_runner_2_idle.png",
+          "frames": 2,
+          "fps": 4,
+          "sha256": "3364ffd0ed6c699c817d305481ec409ba6885ac58e40fe5a4ca24660b33e96f0",
+          "authored_poses": [
+            "idle",
+            "breathe_blink"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_runner_2",
+              "sha256": "f2b72458c0009d3dcf58106f683f7a1122f03cb6a289a319521fbead638e3f46",
+              "bounds": [
+                42,
+                126,
+                406,
+                337
+              ],
+              "scale_per_form": 0.27817745803357313,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_runner_2",
+              "sha256": "f2b72458c0009d3dcf58106f683f7a1122f03cb6a289a319521fbead638e3f46",
+              "bounds": [
+                493,
+                113,
+                839,
+                337
+              ],
+              "scale_per_form": 0.27817745803357313,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms/fog_runner_2_attack.png",
+          "frames": 4,
+          "fps": 8,
+          "sha256": "e9adc5d2854596c4ae663463bb7fa2b41dc0038a92a5c368f6d9540f5d180e8d",
+          "authored_poses": [
+            "anticipate",
+            "buildup",
+            "release",
+            "recover"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_runner_2",
+              "sha256": "f2b72458c0009d3dcf58106f683f7a1122f03cb6a289a319521fbead638e3f46",
+              "bounds": [
+                933,
+                144,
+                1267,
+                338
+              ],
+              "scale_per_form": 0.27817745803357313,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_runner_2",
+              "sha256": "f2b72458c0009d3dcf58106f683f7a1122f03cb6a289a319521fbead638e3f46",
+              "bounds": [
+                1360,
+                127,
+                1734,
+                354
+              ],
+              "scale_per_form": 0.27817745803357313,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_runner_2",
+              "sha256": "f2b72458c0009d3dcf58106f683f7a1122f03cb6a289a319521fbead638e3f46",
+              "bounds": [
+                20,
+                552,
+                437,
+                781
+              ],
+              "scale_per_form": 0.27817745803357313,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_runner_2",
+              "sha256": "f2b72458c0009d3dcf58106f683f7a1122f03cb6a289a319521fbead638e3f46",
+              "bounds": [
+                477,
+                564,
+                850,
+                775
+              ],
+              "scale_per_form": 0.27817745803357313,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms/fog_runner_2_death.png",
+          "frames": 2,
+          "fps": 6,
+          "sha256": "6cc5d97ea33e9f751753327df817c89be7f3a4cb099581ebe8d5edee207a60b6",
+          "authored_poses": [
+            "defeat_recoil",
+            "fallen"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_runner_2",
+              "sha256": "f2b72458c0009d3dcf58106f683f7a1122f03cb6a289a319521fbead638e3f46",
+              "bounds": [
+                915,
+                618,
+                1294,
+                793
+              ],
+              "scale_per_form": 0.27817745803357313,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            },
+            {
+              "source_id": "fog_runner_2",
+              "sha256": "f2b72458c0009d3dcf58106f683f7a1122f03cb6a289a319521fbead638e3f46",
+              "bounds": [
+                1361,
+                643,
+                1741,
+                795
+              ],
+              "scale_per_form": 0.27817745803357313,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms/fog_runner_2_hurt.png",
+          "frames": 1,
+          "fps": 8,
+          "sha256": "cc736753596fe79b205c4131b273a3b2c2afb9479cdfc8eda76d5bc6943b962c",
+          "authored_poses": [
+            "defeat_recoil_used_as_hurt"
+          ],
+          "source_frame_origins": [
+            {
+              "source_id": "fog_runner_2",
+              "sha256": "f2b72458c0009d3dcf58106f683f7a1122f03cb6a289a319521fbead638e3f46",
+              "bounds": [
+                915,
+                618,
+                1294,
+                793
+              ],
+              "scale_per_form": 0.27817745803357313,
+              "atlas_foot": [
+                64,
+                116
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "static_reference_sha256": "4beee64a71c5e70961c38868cbc0f9b04aa4282e3212f88a1f4cfd081069ae6e",
+  "review": "四套身份以母图轮廓为准。每套真实2待机、4施法、2倒地、1受击（受击沿用受挫关键帧，终止姿态不同）。云尾及半透明雨幔真实透明；同套等比例。"
+}

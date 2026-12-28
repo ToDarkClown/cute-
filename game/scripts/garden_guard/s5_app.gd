@@ -2691,6 +2691,10 @@ func on_focus_exited() -> void:
 func use_tool_slot(slot: int) -> void:
 	var slots: Array = model.state.battle.get("tools",[])
 	if slot >= 0 and slot < slots.size():
+		if model.uses_grain_skills() and model.state.battle.phase=="prep" and not (modal_open or small_mode() or arcade_hub_open or card_stage or minimized_to_tray or save_failure or store.blocked):
+			s4_menu.tool_slot_selected=slot
+			s4_menu.tools()
+			return
 		if slots == ["",""] and model.is_balance_v2() and model.state.battle.level == "G003" and not modal_open and not small_mode():
 			if model.state.battle.phase == "battle" and model.state.battle.wave == 0:
 				notify("这个槽还没装技能。守住本波后，可补装顺垄豆车。")
@@ -2711,11 +2715,11 @@ func begin_aim(id: String) -> void:
 		cancel_aim()
 		return
 	var b: Dictionary = model.state.battle
-	if b.commands_left<=0:
+	if not model.active_skill_charges_available():
 		notify("主动技能次数用完了，守住本波后恢复 1 次")
 		return
-	if b.food<model.ACTIVE_SKILL_FOOD_COST:
-		notify("施放主动技能需要 %d 粮" % model.ACTIVE_SKILL_FOOD_COST)
+	if b.food<model.active_skill_food_cost():
+		notify("施放主动技能需要 %d 粮" % model.active_skill_food_cost())
 		return
 	cancel_aim()
 	main_view.cancel_drag()
@@ -2740,8 +2744,8 @@ func aim_click(point: Vector2) -> void:
 	var selected: Dictionary = main_view.skill_aim_pick(point)
 	if selected.is_empty():
 		var b: Dictionary = model.state.battle
-		aim_error = "筹备粮不足" if b.food < model.ACTIVE_SKILL_FOOD_COST else "本波次数已用完" if b.commands_left <= 0 else "附近没有受伤守卫" if aim_tool=="radish_aid" else "这里没有可用目标"
-		if model.new_skill_kit() and b.food>=model.ACTIVE_SKILL_FOOD_COST and b.commands_left>0:
+		aim_error = "筹备粮不足" if b.food < model.active_skill_food_cost() else "本波次数已用完" if not model.active_skill_charges_available() else "附近没有受伤守卫" if aim_tool=="radish_aid" else "这里没有可用目标"
+		if model.new_skill_kit() and model.active_skill_ready_to_pay():
 			aim_error={"whistle_focus":"点有来客的那条路","radish_decoy":"点路旁空地，每次只留一个稻草人","store_bolt":"点受损的仓库、护筐或菜车","quiet_whistle":"附近没有可拦下的招式","grass_hedge":"附近没有可推回的小怪","bean_bomb":"附近没有能加速的攻击守卫"}.get(aim_tool,aim_error)
 			if aim_tool=="store_bolt":
 				var goal: Dictionary=model.CampaignSkills.aim_objective(model,point)
@@ -2760,7 +2764,7 @@ func confirm_aim(p: Vector2, target: int) -> void:
 		if commit("",clip) and is_instance_valid(field_guide):
 			field_guide.finish_skill_practice(true)
 	else:
-		aim_error="没有有效目标 · 筹备粮与次数未消耗"
+		aim_error="没有有效目标 · 未扣粮" if model.uses_grain_skills() else "没有有效目标 · 筹备粮与次数未消耗"
 		main_view.refresh()
 func economy_activity_seconds() -> float:
 	return float(model.state.camp.activity.get("economy_ms", 0.0)) / 1000.0
@@ -4035,9 +4039,9 @@ func confirm_restart(back: Callable = Callable()) -> void:
 	var prefix := ""
 	if model.Balance.upgrades_boss_block(b):
 		prefix = "重开后将使用新版首领破阵规则。\n"
-	confirm_campaign_change("重新开始本关？", retry_current_mission, back if back.is_valid() else cancel, prefix)
+	confirm_campaign_change("重新开始本关？", retry_current_mission, back if back.is_valid() else cancel, prefix, true)
 
-func confirm_campaign_change(title: String, action: Callable, back: Callable, prefix: String = "", switching_level: bool = false) -> void:
+func confirm_campaign_change(title: String, action: Callable, back: Callable, prefix: String = "", primary_confirm: bool = false) -> void:
 	var b: Dictionary = model.state.battle
 	var message := prefix + "确认后将清空本关布阵与波次进度，从第 1 波重新开始（全局成长不受影响）。"
 	if model.defeat_pending():
@@ -4051,13 +4055,13 @@ func confirm_campaign_change(title: String, action: Callable, back: Callable, pr
 	yes.name = "RestartConfirm"
 	var no: Button = s4_menu.menu_button(modal_actions, "取消", back_or_close_modal)
 	no.name = "RestartCancel"
-	if switching_level:
+	if primary_confirm:
 		modal_actions.move_child(yes, -1)
 		yes.theme_type_variation = "JournalPrimaryAction"
 		no.theme_type_variation = "JournalSecondary"
 	else:
 		no.theme_type_variation = "JournalPrimaryAction"
-	focus_result_action.call_deferred(yes if switching_level else no)
+	focus_result_action.call_deferred(yes if primary_confirm else no)
 
 func _finish_defeat() -> void:
 	if model.state.battle.phase != "defeat":

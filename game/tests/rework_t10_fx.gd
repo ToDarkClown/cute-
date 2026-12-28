@@ -1,5 +1,7 @@
 extends Node2D
 ## Optional presentation adapter. Reads committed simulation events; no calls to combat/rewards/RNG.
+const M8Contact=preload("res://tests/m8_contact_ink.gd")
+var m8_ink:=false
 const SkillInk=preload("res://tests/m45_guard_skill_ink.gd")
 var action_ink:=false
 const First=preload("res://tests/rework_t10_fx_first.gd")
@@ -16,7 +18,10 @@ class ChestPass extends Node2D:
 	func _draw():
 		for effect in fx_root.active:
 			if effect.age<0 or not effect.has("chip_style"):continue
-			R2Ink.treasure(self,effect,clampf(float(effect.age)/float(effect.duration),0,1))
+			if effect.get("m8_box",false):
+				M8Contact.draw(self,effect,clampf(float(effect.age)/float(effect.duration),0.,1.))
+			else:
+				R2Ink.treasure(self,effect,clampf(float(effect.age)/float(effect.duration),0,1))
 var chest_pass
 var chips_only:=false
 var presentation_clock:=0.0 # Read-only monotonic clock for native frame evidence.
@@ -33,13 +38,17 @@ var last_sound:Dictionary={}
 var legacy:Array=[]
 var clocks:Dictionary={}
 var contacts=preload("res://tests/rework_r2_contacts.gd").new()
+var m11_adapter:RefCounted
 var last_event_tick:=-1
 var last_event_wave:=-1
 
 func _ready():
 	name="T10GuardianFX"; z_index=5
 	action_ink=SkillInk.elected(app.main_view)
+	m8_ink=app.model.get("m8_enabled")==true and app.model.get("m8_fx")==true
 	more=load("res://tests/rework_t10_fx_more.gd")
+	if app.model.has_method("m11_active") and app.model.m11_active() and app.model.m11_fx_enabled:
+		m11_adapter=preload("res://tests/m11_attack_adapter.gd").new(self)
 	if "t10_r2_hunt" in app.model and app.model.t10_r2_hunt:
 		chest_pass=ChestPass.new();chest_pass.fx_root=self;chest_pass.z_index=8;add_child(chest_pass)
 	reset_cursors()
@@ -50,6 +59,7 @@ func reset_cursors():
 	cursor=int(m.route_events[-1].seq) if not m.route_events.is_empty() else -1
 	chips=m.history.size()
 func reset_view():
+	if m11_adapter!=null:m11_adapter.reset()
 	contacts.clear()
 	active.clear();prior.clear();lob.clear();legacy.clear();last_numbers.clear();clocks.clear()
 	reset_cursors();queue_redraw()
@@ -75,6 +85,15 @@ func coord(id:int,fallback:Vector2)->Vector2:
 	var n=mv.nodes.get(id)
 	return n.position if is_instance_valid(n) else fallback
 func hand(g,actor:String,to:Vector2)->Vector2:
+	# V2 sprites use a measured action anchor in the same 128x128 foot cell.
+	# Convert the rendered (possibly mirrored / flying) source to board space.
+	# This moves VFX only, never the projectile destination, range or scheduled impact.
+	if is_instance_valid(g) and g.has_meta("m12_v2_hand") and is_instance_valid(g.sprite):
+		var sprite:AnimatedSprite2D=g.sprite
+		var point:Vector2=g.get_meta("m12_v2_hand")
+		if sprite.flip_h:point.x=-point.x
+		if sprite.flip_v:point.y=-point.y
+		return g.get_parent().to_local(sprite.to_global(point+sprite.offset))
 	var p:Vector2=g.position if is_instance_valid(g) else to
 	var gr=float(g.ground_y) if is_instance_valid(g) else 0.
 	var hand_scale:float=float(g.sprite_factor)/float(g.get_meta(&"m45_v5_native")) if is_instance_valid(g) and g.has_meta(&"m45_v5_native") else 1.0
@@ -82,6 +101,8 @@ func hand(g,actor:String,to:Vector2)->Vector2:
 		# Registered sprite/pose scale (including costumes), not a shared neck-height offset.
 		var ear:Vector2=g.head_anchor()
 		return ear+Vector2(-5. if to.x<p.x else 5.,6.)*hand_scale
+	if m8_ink and actor=="fog" and is_instance_valid(g) and is_instance_valid(g.sprite):
+		p+=g.sprite.offset*g.sprite.scale
 	var v:Vector2={"mushroom":Vector2(14,-24),"longneck":Vector2(10,-41),"healer":Vector2(12,-32),"bigmouth":Vector2(14,-14),"deepseek":Vector2(13,-21),"claude":Vector2(11,-22),"bell":Vector2(8,-24),"fog":Vector2(4,-20)}.get(actor,Vector2(10,-26))
 	return p+Vector2(v.x*(-1. if to.x<p.x else 1.),v.y)*hand_scale+Vector2(0,gr)
 func add_fx(actor:String,kind:String,a:Vector2,b:Vector2,source_id:int,tag:String="",amount:float=0.,points:Array=[],duration:float=.40,delay:float=0.)->Dictionary:
@@ -104,6 +125,8 @@ func remember_tick(w:int,k:int):
 		last_event_tick=k;last_event_wave=w
 func ingest(ev:Dictionary)->bool:
 	sync_identity()
+	if m11_adapter!=null:m11_adapter.native(ev)
+	if app.model.has_method("m12_active") and app.model.m12_active():load("res://tests/m12_corgi_view.gd").native(app,ev)
 	var m=app.model
 	var mv=app.main_view
 	var id=int(ev.get("from",ev.get("t10_source",-1)))
@@ -116,6 +139,17 @@ func ingest(ev:Dictionary)->bool:
 	var key="%d:%d:%d"%[w,k,id]
 	var p=coord(int(ev.get("to",-1)),Vector2.INF)
 	var handled=false
+	if m8_ink and actor=="claude" and kind=="s5_guard_action" and str(ev.get("action",""))=="attack":
+		return true # Normal guard pose already committed; fire_throw owns the physical missile.
+	if m8_ink and kind=="hit" and str(ev.get("t10_receipt",{}).get("leg","")).begins_with("fire_"):
+		# The real projectile has already landed. Release the damage number, including
+		# a lethal contact, on this tick, not into the old deferred paper-echo queue.
+		var receipt:Dictionary=ev.duplicate(false)
+		receipt.t10_receipt=ev.t10_receipt.duplicate(false)
+		receipt.t10_receipt.leg=""
+		contacts.hit(self,receipt,id,key)
+		legacy.append(ev)
+		return true
 	if kind=="retreat" and m.t10_r2_fx and contacts.keep_terminal(self,ev):
 		legacy.append(ev)
 		return false # S5 clears cast/role warnings normally; only the inherited duplicate fade is suppressed.
@@ -213,11 +247,25 @@ func number(id:int,actor:String,p:Vector2,val:float,positive:bool,delay:float):
 	var key=[wave,tick,id,p,positive]
 	if last_numbers.has(key):
 		var same:Dictionary=last_numbers[key];same.amount+=val;return
-	var item=add_fx(actor,"number",p,p+Vector2(0,-47),id,"heal" if positive else "hit",val,[],.42,delay)
+	var anchor:=p+Vector2(0,-47)
+	if app.model.has_method("m67_active") and app.model.m67_active():
+		# Reserve once at contact scheduling. Only overlapping lifetimes compete.
+		var best:=INF
+		for offset:Vector2 in [Vector2.ZERO,Vector2(-25,-18),Vector2(25,-18),Vector2(0,-36),Vector2(-36,4),Vector2(36,4),Vector2(0,20)]:
+			var slot:Vector2=(p+Vector2(0,-47)+offset).clamp(Vector2(22,23),app.main_view.board.size-Vector2(22,12))
+			var cost:=0.
+			for fx in active:
+				if fx.kind!="number" or fx.age+delay>=fx.duration or fx.age+delay<=-.42:continue
+				var gap:Vector2=(slot-fx.b).abs()
+				cost+=maxf(0,34-gap.x)*maxf(0,19-gap.y)
+			if cost<best:best=cost;anchor=slot
+			if best==0:break
+	var item=add_fx(actor,"number",p,anchor,id,"heal" if positive else "hit",val,[],.42,delay)
 	last_numbers[key]=item
 
 func read_routes():
 	var m=app.model
+	if m.route_events.is_empty() or int(m.route_events[-1].seq)<=cursor:return
 	var rows:Array=[]
 	for j in range(m.route_events.size()-1,-1,-1):
 		var e:Dictionary=m.route_events[j]
@@ -226,12 +274,20 @@ func read_routes():
 	for e in rows:
 		cursor=int(e.seq)
 		var kind=str(e.kind)
-		if kind in ["train","learn_route","relay","rescue"]:continue
 		# On the last settled tick the resolver may already have advanced the wave.
 		if int(e.wave)!=wave+1 and not (int(e.wave)==wave and body.phase!="battle"):continue
+		if m8_ink and e.has("m67_evidence") and int(e.get("tier",0))>0:
+			var event_body=app.main_view.nodes.get(int(e.id))
+			if is_instance_valid(event_body):
+				var registered=event_body.get_node_or_null("M8EvolutionBody")
+				if is_instance_valid(registered):registered.confirmed_branch(e)
+		if kind in ["train","learn_route","relay","rescue"]:continue
 		var id=int(e.id);var g:Dictionary=m.unit(id)
 		var definition:Dictionary=m.route_info(str(e.route))
 		var actor=str(g.get("actor",definition.get("actor","")))
+		if actor=="" and m8_ink:
+			if kind.begins_with("fire_") or kind=="ember_spread":actor="claude"
+			elif kind.begins_with("rain_"):actor="fog"
 		if actor not in FIRST and actor not in EXTRAS:continue
 		var source=app.main_view.nodes.get(id)
 		var b:Vector2=e.point
@@ -240,6 +296,12 @@ func read_routes():
 		# never draw a transfer from an unrelated surviving guardian.
 		var delay=.0;var time=.43;var tag=str(e.route)
 		var key="%d:%d:%d"%[int(e.wave)-1,int(e.tick),id]
+		if m8_ink and kind=="fire_throw" and is_instance_valid(source):a=hand(source,actor,b)
+		if m11_adapter!=null:m11_adapter.route(e,actor,a,b)
+		if app.model.has_method("m12_active") and app.model.m12_active() and actor=="bigmouth":load("res://tests/m12_corgi_view.gd").route(app,e)
+		if m8_ink and M8Contact.add_receipt(self,e,a,b,actor):
+			if kind=="echo":contacts.leg(self,key,e,0.)
+			continue
 		if kind=="pierce":
 			a=prior.get(key,{}).get("point",a)
 			b+=Vector2(0,-17)
@@ -267,6 +329,7 @@ func read_routes():
 			contacts.leg(self,key,e,delay+time*fraction)
 func read_chips():
 	var m=app.model
+	if chips==m.history.size():return
 	if chips>m.history.size():chips=m.history.size()
 	for j in range(chips,m.history.size()):
 		var row=m.history[j]
@@ -281,6 +344,9 @@ func read_chips():
 		var fx=add_fx(actor,"box",launch,p,int(row[3]),str(row[4]),1.,[],.41)
 		if row.size()>=9 and str(row[8]) in ["bite","mist","leaf","resonate","arrow","bomb","bounce","charm"]:
 			fx.chip_style=str(row[8]);fx.chip_remaining=int(row[5]);ledger[-1].chip_style=fx.chip_style
+		if m8_ink and actor=="claude":
+			fx.m8_box=true
+			ledger[-1].m8_box=true
 		fx.radius=27.
 	chips=m.history.size()
 func _process(delta):
@@ -291,20 +357,32 @@ func _process(delta):
 func _process_body(delta):
 	if not is_instance_valid(app) or not is_instance_valid(app.main_view) or app.model.state.battle.is_empty():return
 	sync_identity()
+	if m11_adapter!=null:m11_adapter.sync()
 	if app.paused or app.main_view.presentation_hidden():return
 	if not chips_only:read_routes()
 	read_chips()
 	var had_active=not active.is_empty()
+	var chest_dirty:=false
 	var elapsed=minf(.12,delta)*clampf(float(app.speed),.1,3.)
 	presentation_clock+=elapsed
 	if app.model.t10_r2_fx:contacts.clock(elapsed)
 	for j in range(active.size()-1,-1,-1):
 		var fx:Dictionary=active[j];fx.age+=elapsed
+		if m8_ink and fx.kind=="fire_throw":
+			var shot:Dictionary=app.model.route_runtime_view(int(fx.source)).get("m8_shot",{})
+			if not shot.is_empty() and int(shot.start)==int(fx.get("m8_birth",-1)):
+				fx.b=Vector2(shot.point)
+				var dtick:int=int(app.model.state.battle.tick)-int(shot.start)
+				fx.age=clampf(float(fx.age),dtick*.05,(dtick+1)*.05)
+			else:
+				active.remove_at(j)
+				continue
+		if fx.has("chip_style"):chest_dirty=true
 		if app.model.t10_r2_fx:contacts.advance(self,fx)
 		if fx.has("chip_remaining") and not fx.get("chest_arrived",false) and float(fx.age)>=float(fx.duration)*.62:
 			fx.chest_arrived=true;chest_contact.emit(str(fx.tag),int(fx.chip_remaining))
-		if more and fx.actor=="deepseek":more.impact_sound(self,fx)
-		if fx.kind in ["shot","box"] and fx.actor=="mushroom" and fx.commit and not fx.sounded and fx.age>=fx.duration*.62:
+		if m11_adapter==null and more and fx.actor=="deepseek":more.impact_sound(self,fx)
+		if (m11_adapter==null or fx.kind=="box") and fx.kind in ["shot","box"] and fx.actor=="mushroom" and fx.commit and not fx.sounded and fx.age>=fx.duration*.62:
 			var now=Time.get_ticks_msec()
 			if int(last_sound.get("spore",-1000))+105<now:
 				var pitch:float=[.94,.83,.73][clampi(int(fx.tier),0,2)] if app.model.t10_r2_fx else .84
@@ -316,7 +394,7 @@ func _process_body(delta):
 	if last_numbers.size()>180:last_numbers.clear()
 	if had_active:
 		queue_redraw()
-		if is_instance_valid(chest_pass):chest_pass.queue_redraw()
+		if chest_dirty and is_instance_valid(chest_pass):chest_pass.queue_redraw()
 func _draw():
 	var at:=preload("res://tests/m32_perf_clock.gd").clock()
 	_draw_body()
@@ -325,12 +403,17 @@ func _draw():
 func _draw_body():
 	for fx in active:
 		if fx.age<0.:continue
+		if m11_adapter!=null and m11_adapter.suppress_old(fx):continue
 		var t=clampf(float(fx.age)/float(fx.duration),0,1)
 		if fx.kind=="number":
 			var pos:Vector2=fx.b-Vector2(0,0 if fx.reduced else 9*t);var label=("+" if fx.tag=="heal" else "−")+str(int(fx.amount))
 			var fade=clampf((1.-t)*2.6,0.,1.);var font=app.ui_theme.default_font
 			draw_string_outline(font,pos+Vector2(-25,0),label,HORIZONTAL_ALIGNMENT_CENTER,50,15,3,Color(Color("#fff4d8"),fade))
 			draw_string(font,pos+Vector2(-25,0),label,HORIZONTAL_ALIGNMENT_CENTER,50,15,Color(Color("#42724f") if fx.tag=="heal" else Color("#7d4240"),fade))
+		elif fx.get("m8_event",false):
+			M8Contact.draw(self,fx,t)
+		elif fx.get("m8_box",false):
+			if not is_instance_valid(chest_pass):M8Contact.draw(self,fx,t)
 		elif action_ink and fx.actor=="bigmouth" and fx.kind=="charge":
 			SkillInk.charged_bite(self,fx,t)
 		elif fx.has("chip_style"):

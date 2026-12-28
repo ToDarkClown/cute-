@@ -72,7 +72,7 @@ func genuine_waves_to_boss(m,strategy:Dictionary)->bool:
 			if m.order=="" and tick%35==0:
 				for box:String in ["box","hay","vault"]:
 					if m.left.get(box,0)>0 and m.command_box(b.id,b.wave,box):break
-			if tick%12==0 and b.commands_left>0 and b.food>=m.ACTIVE_SKILL_FOOD_COST and "whistle_focus" in b.tools:
+			if tick%12==0 and m.active_skill_ready_to_pay() and "whistle_focus" in b.tools:
 				var mark:Dictionary={};var progress:=0.4
 				for e:Dictionary in b.enemies:
 					var at:float=float(e.distance)/maxf(1.0,m.path_length(int(e.lane)))
@@ -135,4 +135,17 @@ func run()->void:
 	await fold_and_recall("04-imminent",2)
 	if not failures.is_empty():return
 	opening.alert_events=plaque.alert_history.duplicate(true)
+	if not must(m.start_wave(),"signed boss wave starts"):return
+	app.paused=true
+	var b:Dictionary=m.state.battle
+	for i in 2500:
+		if b.phase!="battle":break
+		m.tick()
+		if b.enemies.any(func(e):return e.get("boss",{}).has("warning")):
+			app.main_view.sync_actors()
+			await frames(3)
+			await shot("05-live-windup")
+			opening.windup_tick=b.tick
+			break
+	verify(opening.has("windup_tick"),"actual warned pattern")
 	write_report(true);quit(0)

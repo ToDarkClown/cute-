@@ -137,7 +137,16 @@ func advance(dt: float) -> void:
 func _quadrant(p: Vector2) -> int:
 	return int(p.x >= 480.0) + 2 * int(p.y >= 270.0)
 
-func _choose_perch() -> int:
+func leave_prop(sprite: Sprite2D, owners: Dictionary) -> bool:
+	if not perched or owners.get(position) != sprite:
+		return false
+	# A large canopy can own several distinct landing points.
+	return _launch(owners, sprite)
+
+func leave_flower(bounds: Rect2) -> bool:
+	return perched and bounds.has_point(position) and _launch()
+
+func _choose_perch(owners: Dictionary, avoid: Sprite2D) -> int:
 	var eligible := PackedInt32Array()
 	var dist_by_index := PackedFloat32Array()
 	dist_by_index.resize(_perches.size())
@@ -145,10 +154,15 @@ func _choose_perch() -> int:
 	var farthest := 0.0
 	for i in range(_perches.size()):
 		# Never the perch underfoot, and no A -> B -> A with a third alternative.
-		if i == _at or (i == _previous and _perches.size() > 2):
+		if i == _at or (avoid != null and owners.get(_perches[i]) == avoid):
 			continue
-		var distance := position.distance_to(_perches[i])
 		eligible.append(i)
+	if eligible.is_empty():
+		return -1
+	if eligible.size() > 1 and eligible.has(_previous):
+		eligible.remove_at(eligible.find(_previous))
+	for i in eligible:
+		var distance := position.distance_to(_perches[i])
 		dist_by_index[i] = distance
 		nearest = minf(nearest, distance)
 		farthest = maxf(farthest, distance)
@@ -203,8 +217,10 @@ func _weighted_perch(pool: PackedInt32Array, distances: PackedFloat32Array, long
 func _inner(p: Vector2) -> Vector2:
 	return Vector2(clampf(p.x, 20.0, 940.0), clampf(p.y, 20.0, 520.0))
 
-func _launch() -> void:
-	_target = _choose_perch()
+func _launch(owners: Dictionary = {}, avoid: Sprite2D = null) -> bool:
+	_target = _choose_perch(owners, avoid)
+	if _target < 0:
+		return false
 	_from = position
 	_to = _perches[_target]
 	var delta := _to - _from
@@ -219,6 +235,7 @@ func _launch() -> void:
 	_current_distance = 0.0
 	heading = (_ctrl_a - _from).angle()
 	perched = false
+	return true
 
 func _sample(fraction: float) -> void:
 	# Smoothstep brings horizontal speed to zero on touchdown rather than loops or snaps.

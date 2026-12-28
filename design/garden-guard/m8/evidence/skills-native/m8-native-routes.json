@@ -1,0 +1,3697 @@
+{
+	"cases": [
+		{
+			"family": "mushroom",
+			"frames": [
+				{
+					"filename": "skill-mushroom_mat-plant-01.png",
+					"goal_s": 0.035,
+					"items": [
+						{
+							"actor": "mushroom",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.33,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "mushroom",
+							"age": -0.0846,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 1
+						},
+						{
+							"actor": "mushroom",
+							"age": -0.0846,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 2
+						},
+						{
+							"actor": "mushroom",
+							"age": -0.0846,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 3
+						},
+						{
+							"actor": "mushroom",
+							"age": -0.0846,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "mat",
+							"scheduled": true,
+							"seq": 4
+						}
+					],
+					"render_frame": 19,
+					"rendered_s": 0.12,
+					"stage": "plant 1",
+					"wall_ms": 55.724
+				},
+				{
+					"filename": "skill-mushroom_mat-plant-02.png",
+					"goal_s": 0.17,
+					"items": [
+						{
+							"actor": "mushroom",
+							"age": 0.179528,
+							"commit": true,
+							"duration": 0.33,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "mushroom",
+							"age": -0.025072,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 1
+						},
+						{
+							"actor": "mushroom",
+							"age": -0.025072,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 2
+						},
+						{
+							"actor": "mushroom",
+							"age": -0.025072,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 3
+						},
+						{
+							"actor": "mushroom",
+							"age": -0.025072,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "mat",
+							"scheduled": true,
+							"seq": 4
+						}
+					],
+					"render_frame": 20,
+					"rendered_s": 0.179528,
+					"stage": "plant 2",
+					"wall_ms": 111.496
+				},
+				{
+					"filename": "skill-mushroom_mat-plant-03.png",
+					"goal_s": 0.35,
+					"items": [
+						{
+							"actor": "mushroom",
+							"age": 0.403158666666667,
+							"commit": true,
+							"duration": 0.33,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.198558666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.198558666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 2
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.198558666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.198558666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "mat",
+							"scheduled": false,
+							"seq": 4
+						}
+					],
+					"render_frame": 24,
+					"rendered_s": 0.403158666666667,
+					"stage": "plant 3",
+					"wall_ms": 328.252
+				},
+				{
+					"filename": "skill-mushroom_mat-blast-01.png",
+					"goal_s": 0.025,
+					"items": [
+						{
+							"actor": "mushroom",
+							"age": 0.523158666666667,
+							"commit": true,
+							"duration": 0.33,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.318558666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.318558666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 2
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.318558666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.318558666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "mat",
+							"scheduled": false,
+							"seq": 4
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.36,
+							"kind": "echo",
+							"scheduled": false,
+							"seq": 5
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 6
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 7
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 8
+						}
+					],
+					"render_frame": 25,
+					"rendered_s": 0.12,
+					"stage": "blast 1",
+					"wall_ms": 54.792
+				},
+				{
+					"filename": "skill-mushroom_mat-blast-02.png",
+					"goal_s": 0.135,
+					"items": [
+						{
+							"actor": "mushroom",
+							"age": 0.376684666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.376684666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 2
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.376684666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.376684666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "mat",
+							"scheduled": false,
+							"seq": 4
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.178126,
+							"commit": true,
+							"duration": 0.36,
+							"kind": "echo",
+							"scheduled": false,
+							"seq": 5
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.178126,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 6
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.178126,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 7
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.178126,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 8
+						}
+					],
+					"render_frame": 26,
+					"rendered_s": 0.178126,
+					"stage": "blast 2",
+					"wall_ms": 108.878
+				},
+				{
+					"filename": "skill-mushroom_mat-blast-03.png",
+					"goal_s": 0.3,
+					"items": [
+						{
+							"actor": "mushroom",
+							"age": 0.344149333333333,
+							"commit": true,
+							"duration": 0.36,
+							"kind": "echo",
+							"scheduled": false,
+							"seq": 5
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.344149333333333,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 6
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.344149333333333,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 7
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.344149333333333,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 8
+						}
+					],
+					"render_frame": 29,
+					"rendered_s": 0.344149333333333,
+					"stage": "blast 3",
+					"wall_ms": 268.164
+				},
+				{
+					"filename": "skill-mushroom_mat-aftershock-01.png",
+					"goal_s": 0.035,
+					"items": [
+						{
+							"actor": "mushroom",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.36,
+							"kind": "echo",
+							"scheduled": false,
+							"seq": 9
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 10
+						}
+					],
+					"render_frame": 30,
+					"rendered_s": 0.12,
+					"stage": "aftershock 1",
+					"wall_ms": 51.706
+				},
+				{
+					"filename": "skill-mushroom_mat-aftershock-02.png",
+					"goal_s": 0.16,
+					"items": [
+						{
+							"actor": "mushroom",
+							"age": 0.175138,
+							"commit": true,
+							"duration": 0.36,
+							"kind": "echo",
+							"scheduled": false,
+							"seq": 9
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.175138,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 10
+						}
+					],
+					"render_frame": 31,
+					"rendered_s": 0.175138,
+					"stage": "aftershock 2",
+					"wall_ms": 105.788
+				},
+				{
+					"filename": "skill-mushroom_mat-aftershock-03.png",
+					"goal_s": 0.31,
+					"items": [
+						{
+							"actor": "mushroom",
+							"age": 0.338624,
+							"commit": true,
+							"duration": 0.36,
+							"kind": "echo",
+							"scheduled": false,
+							"seq": 9
+						},
+						{
+							"actor": "mushroom",
+							"age": 0.338624,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 10
+						}
+					],
+					"render_frame": 34,
+					"rendered_s": 0.338624,
+					"stage": "aftershock 3",
+					"wall_ms": 264.463
+				}
+			],
+			"grain_after_two_payments": 86,
+			"grain_before_two_payments": 94,
+			"level": "G143",
+			"pads": [
+				50
+			],
+			"receipts": [
+				{
+					"dispatched_native_ink": [
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.33,
+							"kind": "shot",
+							"seq": 0
+						},
+						{
+							"age": -0.2046,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 1
+						},
+						{
+							"age": -0.2046,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 2
+						},
+						{
+							"age": -0.2046,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 3
+						},
+						{
+							"age": -0.2046,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "mat",
+							"seq": 4
+						}
+					],
+					"enemy": [
+						[
+							2,
+							"slime",
+							183,
+							608.0,
+							-1,
+							-1
+						],
+						[
+							3,
+							"slime",
+							187,
+							589.0,
+							-1,
+							-1
+						],
+						[
+							4,
+							"slime",
+							187,
+							570.0,
+							-1,
+							-1
+						]
+					],
+					"events": [
+						{
+							"action": "attack",
+							"from": 1,
+							"kind": "s5_guard_action",
+							"position": [
+								340.0,
+								256.0
+							],
+							"tick": 0,
+							"to": 2,
+							"wave": 0
+						},
+						{
+							"from": 1,
+							"kind": "mushroom_attack",
+							"position": [
+								396.0,
+								264.0
+							],
+							"splash_radius": 84.0,
+							"splash_tick": 0
+						},
+						{
+							"amount": 17,
+							"from": 1,
+							"kind": "hit",
+							"splash_landed": true,
+							"splash_tick": 0,
+							"t10_receipt": {
+								"action": "normal",
+								"actor": "mushroom",
+								"guardian_target": false,
+								"hp": 17,
+								"leg": "",
+								"lethal": false,
+								"point": "(396.0, 264.0)",
+								"shield": 0
+							},
+							"to": 2
+						},
+						{
+							"amount": 13,
+							"from": 1,
+							"kind": "hit",
+							"splash_landed": true,
+							"splash_tick": 0,
+							"t10_receipt": {
+								"action": "normal",
+								"actor": "mushroom",
+								"guardian_target": false,
+								"hp": 13,
+								"leg": "",
+								"lethal": false,
+								"point": "(396.0, 283.0)",
+								"shield": 0
+							},
+							"to": 3
+						},
+						{
+							"amount": 13,
+							"from": 1,
+							"kind": "hit",
+							"splash_landed": true,
+							"splash_tick": 0,
+							"t10_receipt": {
+								"action": "normal",
+								"actor": "mushroom",
+								"guardian_target": false,
+								"hp": 13,
+								"leg": "",
+								"lethal": false,
+								"point": "(396.0, 302.0)",
+								"shield": 0
+							},
+							"to": 4
+						}
+					],
+					"friendly": [
+						[
+							1,
+							"mushroom",
+							40,
+							0,
+							40,
+							2
+						]
+					],
+					"stage": "real-bomb-fired",
+					"tick": 0
+				},
+				{
+					"dispatched_native_ink": [
+						{
+							"age": 0.403158666666667,
+							"commit": true,
+							"duration": 0.33,
+							"kind": "shot",
+							"seq": 0
+						},
+						{
+							"age": 0.198558666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 1
+						},
+						{
+							"age": 0.198558666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 2
+						},
+						{
+							"age": 0.198558666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 3
+						},
+						{
+							"age": 0.198558666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "mat",
+							"seq": 4
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.36,
+							"kind": "echo",
+							"seq": 5
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 6
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 7
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 8
+						}
+					],
+					"enemy": [
+						[
+							2,
+							"slime",
+							174,
+							608.0,
+							-1,
+							-1
+						],
+						[
+							3,
+							"slime",
+							178,
+							589.0,
+							-1,
+							-1
+						],
+						[
+							4,
+							"slime",
+							178,
+							570.0,
+							-1,
+							-1
+						]
+					],
+					"events": [
+						{
+							"amount": 9,
+							"from": 1,
+							"kind": "hit",
+							"t10_receipt": {
+								"action": "route_extra",
+								"actor": "mushroom",
+								"guardian_target": false,
+								"hp": 9,
+								"leg": "echo",
+								"lethal": false,
+								"point": "(396.0, 264.0)",
+								"shield": 0
+							},
+							"to": 2
+						},
+						{
+							"amount": 9,
+							"from": 1,
+							"kind": "hit",
+							"t10_receipt": {
+								"action": "route_extra",
+								"actor": "mushroom",
+								"guardian_target": false,
+								"hp": 9,
+								"leg": "echo",
+								"lethal": false,
+								"point": "(396.0, 283.0)",
+								"shield": 0
+							},
+							"to": 3
+						},
+						{
+							"amount": 9,
+							"from": 1,
+							"kind": "hit",
+							"t10_receipt": {
+								"action": "route_extra",
+								"actor": "mushroom",
+								"guardian_target": false,
+								"hp": 9,
+								"leg": "echo",
+								"lethal": false,
+								"point": "(396.0, 302.0)",
+								"shield": 0
+							},
+							"to": 4
+						}
+					],
+					"friendly": [
+						[
+							1,
+							"mushroom",
+							40,
+							0,
+							40,
+							2
+						]
+					],
+					"stage": "real-mature-blast",
+					"tick": 28
+				},
+				{
+					"dispatched_native_ink": [
+						{
+							"age": 0.344149333333333,
+							"commit": true,
+							"duration": 0.36,
+							"kind": "echo",
+							"seq": 5
+						},
+						{
+							"age": 0.344149333333333,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 6
+						},
+						{
+							"age": 0.344149333333333,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 7
+						},
+						{
+							"age": 0.344149333333333,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 8
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.36,
+							"kind": "echo",
+							"seq": 9
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 10
+						}
+					],
+					"enemy": [
+						[
+							2,
+							"slime",
+							174,
+							608.0,
+							-1,
+							-1
+						],
+						[
+							3,
+							"slime",
+							178,
+							589.0,
+							-1,
+							-1
+						],
+						[
+							4,
+							"slime",
+							178,
+							570.0,
+							-1,
+							-1
+						],
+						[
+							5,
+							"slime",
+							191,
+							602.0,
+							-1,
+							-1
+						]
+					],
+					"events": [
+						{
+							"amount": 9,
+							"from": 1,
+							"kind": "hit",
+							"t10_receipt": {
+								"action": "route_extra",
+								"actor": "mushroom",
+								"guardian_target": false,
+								"hp": 9,
+								"leg": "echo",
+								"lethal": false,
+								"point": "(396.0, 270.0)",
+								"shield": 0
+							},
+							"to": 5
+						}
+					],
+					"friendly": [
+						[
+							1,
+							"mushroom",
+							40,
+							0,
+							40,
+							2
+						]
+					],
+					"stage": "real-newcomer-aftershock",
+					"tick": 40
+				},
+				{
+					"actual_route_events": [
+						{
+							"amount": 4.0,
+							"id": 1,
+							"kind": "train",
+							"point": "(340.0, 256.0)",
+							"route": "mushroom_mat",
+							"seq": 1,
+							"target": 1,
+							"tick": 0,
+							"tier": 1,
+							"wave": 1
+						},
+						{
+							"amount": 4.0,
+							"id": 1,
+							"kind": "train",
+							"point": "(340.0, 256.0)",
+							"route": "mushroom_mat",
+							"seq": 2,
+							"target": 1,
+							"tick": 0,
+							"tier": 2,
+							"wave": 1
+						},
+						{
+							"amount": 60.0,
+							"id": 1,
+							"kind": "mat",
+							"m67_evidence": {
+								"effect": "mycelium_zone",
+								"is_paid_effect": false,
+								"observed_tier": 2,
+								"proof": "state_grant",
+								"required_tier": 0,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "pixels",
+								"value": 60.0
+							},
+							"m8_end_tick": 40,
+							"m8_mat_armed": true,
+							"m8_ripe_tick": 28,
+							"point": "(396.0, 264.0)",
+							"route": "mushroom_mat",
+							"seq": 3,
+							"target": 2,
+							"tick": 0,
+							"tier": 2,
+							"wave": 1
+						},
+						{
+							"amount": 27.0,
+							"id": 1,
+							"kind": "echo",
+							"m67_evidence": {
+								"effect": "mature_blast",
+								"is_paid_effect": true,
+								"observed_tier": 2,
+								"proof": "realized",
+								"required_tier": 1,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "enemy_hp",
+								"value": 27.0
+							},
+							"m8_leg": "mature",
+							"m8_targets": [
+								"(396.0, 264.0)",
+								"(396.0, 283.0)",
+								"(396.0, 302.0)"
+							],
+							"m8_victim_ids": [
+								2,
+								3,
+								4
+							],
+							"point": "(396.0, 264.0)",
+							"route": "mushroom_mat",
+							"seq": 4,
+							"target": 2,
+							"tick": 28,
+							"tier": 2,
+							"wave": 1
+						},
+						{
+							"amount": 9.0,
+							"id": 1,
+							"kind": "echo",
+							"m67_evidence": {
+								"effect": "mature_aftershock",
+								"is_paid_effect": true,
+								"observed_tier": 2,
+								"proof": "realized",
+								"required_tier": 2,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "enemy_hp",
+								"value": 9.0
+							},
+							"m8_leg": "aftershock",
+							"m8_targets": [
+								"(396.0, 270.0)"
+							],
+							"m8_victim_ids": [
+								5
+							],
+							"point": "(396.0, 264.0)",
+							"route": "mushroom_mat",
+							"seq": 5,
+							"target": 5,
+							"tick": 40,
+							"tier": 2,
+							"wave": 1
+						}
+					],
+					"result": "echo"
+				}
+			],
+			"route": "mushroom_mat",
+			"tier": 2
+		},
+		{
+			"family": "longneck",
+			"frames": [
+				{
+					"filename": "skill-longneck_snipe-interrupt-01.png",
+					"goal_s": 0.035,
+					"items": [
+						{
+							"actor": "longneck",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.218443460845947,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "longneck",
+							"age": -0.0154349457244873,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 1
+						},
+						{
+							"actor": "longneck",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "interrupt",
+							"scheduled": false,
+							"seq": 2
+						}
+					],
+					"render_frame": 38,
+					"rendered_s": 0.12,
+					"stage": "interrupt 1",
+					"wall_ms": 52.209
+				},
+				{
+					"filename": "skill-longneck_snipe-interrupt-02.png",
+					"goal_s": 0.15,
+					"items": [
+						{
+							"actor": "longneck",
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.218443460845947,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "longneck",
+							"age": 0.0512317209421793,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "longneck",
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "interrupt",
+							"scheduled": false,
+							"seq": 2
+						}
+					],
+					"render_frame": 39,
+					"rendered_s": 0.186666666666667,
+					"stage": "interrupt 2",
+					"wall_ms": 109.074
+				},
+				{
+					"filename": "skill-longneck_snipe-interrupt-03.png",
+					"goal_s": 0.32,
+					"items": [
+						{
+							"actor": "longneck",
+							"age": 0.210235054275512,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "longneck",
+							"age": 0.34567,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "interrupt",
+							"scheduled": false,
+							"seq": 2
+						}
+					],
+					"render_frame": 42,
+					"rendered_s": 0.34567,
+					"stage": "interrupt 3",
+					"wall_ms": 270.172
+				},
+				{
+					"filename": "skill-longneck_snipe-interrupt-04.png",
+					"goal_s": 0.48,
+					"items": [
+						{
+							"actor": "longneck",
+							"age": 0.372735054275512,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 1
+						}
+					],
+					"render_frame": 45,
+					"rendered_s": 0.50817,
+					"stage": "interrupt 4",
+					"wall_ms": 440.145
+				}
+			],
+			"grain_after_two_payments": 87,
+			"grain_before_two_payments": 95,
+			"level": "G143",
+			"pads": [
+				50
+			],
+			"receipts": [
+				{
+					"dispatched_native_ink": [
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.218443460845947,
+							"kind": "shot",
+							"seq": 0
+						},
+						{
+							"age": -0.135434945724487,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 1
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "interrupt",
+							"seq": 2
+						}
+					],
+					"enemy": [
+						[
+							2,
+							"slime",
+							200,
+							618.0,
+							-1,
+							-1
+						],
+						[
+							3,
+							"shell_thrower",
+							183,
+							608.0,
+							-3,
+							-1
+						]
+					],
+					"events": [
+						{
+							"action": "attack",
+							"from": 1,
+							"kind": "s5_guard_action",
+							"position": [
+								340.0,
+								256.0
+							],
+							"tick": 0,
+							"to": 3,
+							"wave": 0
+						},
+						{
+							"amount": 17,
+							"from": 1,
+							"kind": "hit",
+							"t10_receipt": {
+								"action": "normal",
+								"actor": "longneck",
+								"guardian_target": false,
+								"hp": 17,
+								"leg": "",
+								"lethal": false,
+								"point": "(396.0, 264.0)",
+								"shield": 0
+							},
+							"to": 3
+						},
+						{
+							"actor": "shell_thrower",
+							"cast_label": "打断",
+							"duration": 0,
+							"effect": "throw",
+							"from": 3,
+							"kind": "enemy_skill_cue",
+							"phase": "cancel",
+							"position": [
+								396.0,
+								264.0
+							],
+							"source_id": 3,
+							"target_ids": [],
+							"targets": []
+						}
+					],
+					"friendly": [
+						[
+							1,
+							"longneck",
+							44,
+							0,
+							22,
+							3
+						]
+					],
+					"stage": "normal-arrow-interrupts",
+					"tick": 0
+				},
+				{
+					"actual_route_events": [
+						{
+							"amount": 4.0,
+							"id": 1,
+							"kind": "train",
+							"point": "(340.0, 256.0)",
+							"route": "longneck_snipe",
+							"seq": 6,
+							"target": 1,
+							"tick": 0,
+							"tier": 1,
+							"wave": 1
+						},
+						{
+							"amount": 4.0,
+							"id": 1,
+							"kind": "train",
+							"point": "(340.0, 256.0)",
+							"route": "longneck_snipe",
+							"seq": 7,
+							"target": 1,
+							"tick": 0,
+							"tier": 2,
+							"wave": 1
+						},
+						{
+							"amount": 1.0,
+							"id": 1,
+							"kind": "interrupt",
+							"m67_evidence": {
+								"effect": "prelaunch_interrupt",
+								"is_paid_effect": true,
+								"observed_tier": 2,
+								"proof": "realized",
+								"required_tier": 1,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "interrupts",
+								"value": 1.0
+							},
+							"m8_cancelled_cast_tick": 24,
+							"m8_caster": "shell_thrower",
+							"m8_leg": "intercept",
+							"point": "(396.0, 264.0)",
+							"route": "longneck_snipe",
+							"seq": 8,
+							"target": 3,
+							"tick": 0,
+							"tier": 2,
+							"wave": 1
+						}
+					],
+					"result": "interrupt"
+				}
+			],
+			"route": "longneck_snipe",
+			"tier": 2
+		},
+		{
+			"family": "healer",
+			"frames": [
+				{
+					"filename": "skill-healer_relay-relay-01.png",
+					"goal_s": 0.035,
+					"items": [
+						{
+							"actor": "healer",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.34,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "healer",
+							"age": -0.0908,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 1
+						},
+						{
+							"actor": "healer",
+							"age": -0.0908,
+							"commit": true,
+							"duration": 0.27,
+							"kind": "relay",
+							"scheduled": true,
+							"seq": 2
+						},
+						{
+							"actor": "healer",
+							"age": -0.2582,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 3
+						},
+						{
+							"actor": "healer",
+							"age": -0.2582,
+							"commit": true,
+							"duration": 0.27,
+							"kind": "relay",
+							"scheduled": true,
+							"seq": 4
+						},
+						{
+							"actor": "healer",
+							"age": -0.4256,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 5
+						}
+					],
+					"render_frame": 49,
+					"rendered_s": 0.12,
+					"stage": "relay 1",
+					"wall_ms": 504.936
+				},
+				{
+					"filename": "skill-healer_relay-relay-02.png",
+					"goal_s": 0.17,
+					"items": [
+						{
+							"actor": "healer",
+							"age": 0.237720333333334,
+							"commit": true,
+							"duration": 0.34,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "healer",
+							"age": 0.0269203333333337,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "healer",
+							"age": 0.0269203333333337,
+							"commit": true,
+							"duration": 0.27,
+							"kind": "relay",
+							"scheduled": false,
+							"seq": 2
+						},
+						{
+							"actor": "healer",
+							"age": -0.140479666666666,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 3
+						},
+						{
+							"actor": "healer",
+							"age": -0.140479666666666,
+							"commit": true,
+							"duration": 0.27,
+							"kind": "relay",
+							"scheduled": true,
+							"seq": 4
+						},
+						{
+							"actor": "healer",
+							"age": -0.307879666666666,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 5
+						}
+					],
+					"render_frame": 50,
+					"rendered_s": 0.237720333333334,
+					"stage": "relay 2",
+					"wall_ms": 561.663
+				},
+				{
+					"filename": "skill-healer_relay-relay-03.png",
+					"goal_s": 0.3,
+					"items": [
+						{
+							"actor": "healer",
+							"age": 0.304387,
+							"commit": true,
+							"duration": 0.34,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "healer",
+							"age": 0.0935870000000004,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "healer",
+							"age": 0.0935870000000004,
+							"commit": true,
+							"duration": 0.27,
+							"kind": "relay",
+							"scheduled": false,
+							"seq": 2
+						},
+						{
+							"actor": "healer",
+							"age": -0.0738129999999997,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 3
+						},
+						{
+							"actor": "healer",
+							"age": -0.0738129999999997,
+							"commit": true,
+							"duration": 0.27,
+							"kind": "relay",
+							"scheduled": true,
+							"seq": 4
+						},
+						{
+							"actor": "healer",
+							"age": -0.241213,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 5
+						}
+					],
+					"render_frame": 51,
+					"rendered_s": 0.304387,
+					"stage": "relay 3",
+					"wall_ms": 617.388
+				},
+				{
+					"filename": "skill-healer_relay-relay-04.png",
+					"goal_s": 0.45,
+					"items": [
+						{
+							"actor": "healer",
+							"age": 0.253374333333333,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "healer",
+							"age": 0.253374333333333,
+							"commit": true,
+							"duration": 0.27,
+							"kind": "relay",
+							"scheduled": false,
+							"seq": 2
+						},
+						{
+							"actor": "healer",
+							"age": 0.0859743333333334,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "healer",
+							"age": 0.0859743333333334,
+							"commit": true,
+							"duration": 0.27,
+							"kind": "relay",
+							"scheduled": false,
+							"seq": 4
+						},
+						{
+							"actor": "healer",
+							"age": -0.0814256666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 5
+						}
+					],
+					"render_frame": 54,
+					"rendered_s": 0.464174333333333,
+					"stage": "relay 4",
+					"wall_ms": 776.386
+				},
+				{
+					"filename": "skill-healer_relay-relay-05.png",
+					"goal_s": 0.61,
+					"items": [
+						{
+							"actor": "healer",
+							"age": 0.416006,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "healer",
+							"age": 0.248606,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "healer",
+							"age": 0.248606,
+							"commit": true,
+							"duration": 0.27,
+							"kind": "relay",
+							"scheduled": false,
+							"seq": 4
+						},
+						{
+							"actor": "healer",
+							"age": 0.081206,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 5
+						}
+					],
+					"render_frame": 57,
+					"rendered_s": 0.626806,
+					"stage": "relay 5",
+					"wall_ms": 933.082
+				},
+				{
+					"filename": "skill-healer_relay-relay-06.png",
+					"goal_s": 0.77,
+					"items": [
+						{
+							"actor": "healer",
+							"age": 0.404853,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "healer",
+							"age": 0.237453,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 5
+						}
+					],
+					"render_frame": 60,
+					"rendered_s": 0.783053,
+					"stage": "relay 6",
+					"wall_ms": 1089.05
+				}
+			],
+			"grain_after_two_payments": 84,
+			"grain_before_two_payments": 92,
+			"level": "G143",
+			"pads": [
+				50,
+				35,
+				34,
+				49
+			],
+			"receipts": [
+				{
+					"dispatched_native_ink": [
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.34,
+							"kind": "shot",
+							"seq": 0
+						},
+						{
+							"age": -0.2108,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 1
+						},
+						{
+							"age": -0.2108,
+							"commit": true,
+							"duration": 0.27,
+							"kind": "relay",
+							"seq": 2
+						},
+						{
+							"age": -0.3782,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 3
+						},
+						{
+							"age": -0.3782,
+							"commit": true,
+							"duration": 0.27,
+							"kind": "relay",
+							"seq": 4
+						},
+						{
+							"age": -0.5456,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 5
+						}
+					],
+					"enemy": [],
+					"events": [
+						{
+							"amount": 19,
+							"from": 1,
+							"kind": "heal",
+							"snail": false,
+							"to": 2
+						},
+						{
+							"amount": 12,
+							"from": 1,
+							"kind": "heal",
+							"snail": false,
+							"to": 3
+						},
+						{
+							"amount": 8,
+							"from": 1,
+							"kind": "heal",
+							"snail": false,
+							"to": 4
+						}
+					],
+					"friendly": [
+						[
+							1,
+							"healer",
+							50,
+							0,
+							32,
+							2
+						],
+						[
+							2,
+							"bigmouth",
+							82,
+							0,
+							0,
+							-1
+						],
+						[
+							3,
+							"bigmouth",
+							76,
+							0,
+							0,
+							-1
+						],
+						[
+							4,
+							"bigmouth",
+							73,
+							0,
+							0,
+							-1
+						]
+					],
+					"stage": "three-distinct-patients",
+					"tick": 0
+				},
+				{
+					"actual_route_events": [
+						{
+							"amount": 4.0,
+							"id": 1,
+							"kind": "train",
+							"point": "(340.0, 256.0)",
+							"route": "healer_relay",
+							"seq": 9,
+							"target": 1,
+							"tick": 0,
+							"tier": 1,
+							"wave": 1
+						},
+						{
+							"amount": 4.0,
+							"id": 1,
+							"kind": "train",
+							"point": "(340.0, 256.0)",
+							"route": "healer_relay",
+							"seq": 10,
+							"target": 1,
+							"tick": 0,
+							"tier": 2,
+							"wave": 1
+						},
+						{
+							"amount": 12.0,
+							"effect": "paid_relay_second",
+							"id": 1,
+							"kind": "relay",
+							"leg": 2,
+							"m67_evidence": {
+								"effect": "paid_relay_second",
+								"is_paid_effect": true,
+								"leg": 2,
+								"observed_tier": 2,
+								"proof": "realized",
+								"required_tier": 1,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "guard_hp",
+								"value": 12.0
+							},
+							"m8": true,
+							"point": "(284.0, 200.0)",
+							"proof": "realized",
+							"required_tier": 1,
+							"route": "healer_relay",
+							"seq": 11,
+							"t10_src": "(340.0, 186.0)",
+							"target": 3,
+							"tick": 0,
+							"tier": 2,
+							"unit": "guard_hp",
+							"wave": 1
+						},
+						{
+							"amount": 8.0,
+							"effect": "third_target_heal",
+							"id": 1,
+							"kind": "relay",
+							"leg": 3,
+							"m67_evidence": {
+								"effect": "third_target_heal",
+								"is_paid_effect": true,
+								"leg": 3,
+								"observed_tier": 2,
+								"proof": "realized",
+								"required_tier": 2,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "guard_hp",
+								"value": 8.0
+							},
+							"m8": true,
+							"point": "(284.0, 256.0)",
+							"proof": "realized",
+							"required_tier": 2,
+							"route": "healer_relay",
+							"seq": 12,
+							"t10_src": "(284.0, 186.0)",
+							"target": 4,
+							"tick": 0,
+							"tier": 2,
+							"unit": "guard_hp",
+							"wave": 1
+						}
+					],
+					"result": "relay"
+				}
+			],
+			"route": "healer_relay",
+			"tier": 2
+		},
+		{
+			"family": "bigmouth",
+			"frames": [
+				{
+					"filename": "skill-bigmouth_bump-strike-01.png",
+					"goal_s": 0.04,
+					"items": [
+						{
+							"actor": "bigmouth",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.31,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "healer",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.34,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "healer",
+							"age": -0.0908,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 2
+						},
+						{
+							"actor": "bigmouth",
+							"age": -0.0412,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 3
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "charge",
+							"scheduled": false,
+							"seq": 4
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "bump",
+							"scheduled": false,
+							"seq": 5
+						},
+						{
+							"actor": "bigmouth",
+							"age": -0.1595,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 6
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "push",
+							"scheduled": false,
+							"seq": 7
+						}
+					],
+					"render_frame": 64,
+					"rendered_s": 0.12,
+					"stage": "strike 1",
+					"wall_ms": 54.476
+				},
+				{
+					"filename": "skill-bigmouth_bump-strike-02.png",
+					"goal_s": 0.18,
+					"items": [
+						{
+							"actor": "bigmouth",
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.31,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "healer",
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.34,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "healer",
+							"age": -0.0241333333333334,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 2
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.0254666666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "charge",
+							"scheduled": false,
+							"seq": 4
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "bump",
+							"scheduled": false,
+							"seq": 5
+						},
+						{
+							"actor": "bigmouth",
+							"age": -0.0928333333333334,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 6
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "push",
+							"scheduled": false,
+							"seq": 7
+						}
+					],
+					"render_frame": 65,
+					"rendered_s": 0.186666666666667,
+					"stage": "strike 2",
+					"wall_ms": 110.427
+				},
+				{
+					"filename": "skill-bigmouth_bump-push-01.png",
+					"goal_s": 0.04,
+					"items": [
+						{
+							"actor": "bigmouth",
+							"age": 0.306666666666667,
+							"commit": true,
+							"duration": 0.31,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "healer",
+							"age": 0.306666666666667,
+							"commit": true,
+							"duration": 0.34,
+							"kind": "shot",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "healer",
+							"age": 0.0958666666666666,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 2
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.145466666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.306666666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "charge",
+							"scheduled": false,
+							"seq": 4
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.306666666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "bump",
+							"scheduled": false,
+							"seq": 5
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.0271666666666666,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 6
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.306666666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "push",
+							"scheduled": false,
+							"seq": 7
+						}
+					],
+					"render_frame": 66,
+					"rendered_s": 0.12,
+					"stage": "push 1",
+					"wall_ms": 51.322
+				},
+				{
+					"filename": "skill-bigmouth_bump-push-02.png",
+					"goal_s": 0.18,
+					"items": [
+						{
+							"actor": "healer",
+							"age": 0.201367666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 2
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.250967666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.412167666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "charge",
+							"scheduled": false,
+							"seq": 4
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.412167666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "bump",
+							"scheduled": false,
+							"seq": 5
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.132667666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 6
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.412167666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "push",
+							"scheduled": false,
+							"seq": 7
+						}
+					],
+					"render_frame": 68,
+					"rendered_s": 0.225501,
+					"stage": "push 2",
+					"wall_ms": 157.124
+				},
+				{
+					"filename": "skill-bigmouth_bump-push-03.png",
+					"goal_s": 0.34,
+					"items": [
+						{
+							"actor": "healer",
+							"age": 0.368983,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 2
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.418583,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "bigmouth",
+							"age": 0.300283,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 6
+						}
+					],
+					"render_frame": 71,
+					"rendered_s": 0.393116333333333,
+					"stage": "push 3",
+					"wall_ms": 316.136
+				}
+			],
+			"grain_after_two_payments": 88,
+			"grain_before_two_payments": 96,
+			"level": "G143",
+			"pads": [
+				50,
+				35
+			],
+			"receipts": [
+				{
+					"dispatched_native_ink": [
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.31,
+							"kind": "shot",
+							"seq": 0
+						},
+						{
+							"age": -0.1612,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 3
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "charge",
+							"seq": 4
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "bump",
+							"seq": 5
+						},
+						{
+							"age": -0.2795,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 6
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "push",
+							"seq": 7
+						}
+					],
+					"enemy": [
+						[
+							3,
+							"slime",
+							181,
+							608.0,
+							-1,
+							1
+						],
+						[
+							4,
+							"slime",
+							190,
+							550.0,
+							-1,
+							-1
+						]
+					],
+					"events": [
+						{
+							"action": "attack",
+							"from": 1,
+							"kind": "s5_guard_action",
+							"position": [
+								340.0,
+								256.0
+							],
+							"tick": 0,
+							"to": 3,
+							"wave": 0
+						},
+						{
+							"amount": 8,
+							"from": 2,
+							"kind": "heal",
+							"snail": false,
+							"to": 1
+						},
+						{
+							"amount": 19,
+							"from": 1,
+							"kind": "hit",
+							"t10_receipt": {
+								"action": "normal",
+								"actor": "bigmouth",
+								"guardian_target": false,
+								"hp": 19,
+								"leg": "",
+								"lethal": false,
+								"point": "(396.0, 264.0)",
+								"shield": 0
+							},
+							"to": 3
+						},
+						{
+							"amount": 10,
+							"from": 1,
+							"kind": "hit",
+							"t10_receipt": {
+								"action": "route_extra",
+								"actor": "bigmouth",
+								"guardian_target": false,
+								"hp": 10,
+								"leg": "bump",
+								"lethal": false,
+								"point": "(386.0, 312.0)",
+								"shield": 0
+							},
+							"to": 4
+						}
+					],
+					"friendly": [
+						[
+							1,
+							"bigmouth",
+							86,
+							0,
+							21,
+							3
+						],
+						[
+							2,
+							"healer",
+							50,
+							0,
+							32,
+							1
+						]
+					],
+					"stage": "real-heal-and-block-bite",
+					"tick": 0
+				},
+				{
+					"dispatched_native_ink": [
+						{
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.31,
+							"kind": "shot",
+							"seq": 0
+						},
+						{
+							"age": 0.0254666666666667,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 3
+						},
+						{
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "charge",
+							"seq": 4
+						},
+						{
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "bump",
+							"seq": 5
+						},
+						{
+							"age": -0.0928333333333334,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 6
+						},
+						{
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "push",
+							"seq": 7
+						}
+					],
+					"enemy": [
+						[
+							3,
+							"slime",
+							181,
+							608.0,
+							-1,
+							1
+						],
+						[
+							4,
+							"slime",
+							190,
+							502.0,
+							-1,
+							-1
+						]
+					],
+					"events": [],
+					"friendly": [
+						[
+							1,
+							"bigmouth",
+							86,
+							0,
+							21,
+							3
+						],
+						[
+							2,
+							"healer",
+							50,
+							0,
+							32,
+							1
+						]
+					],
+					"stage": "rear-enemy-moved",
+					"tick": 1
+				},
+				{
+					"actual_route_events": [
+						{
+							"amount": 4.0,
+							"id": 1,
+							"kind": "train",
+							"point": "(340.0, 256.0)",
+							"route": "bigmouth_bump",
+							"seq": 13,
+							"target": 1,
+							"tick": 0,
+							"tier": 1,
+							"wave": 1
+						},
+						{
+							"amount": 4.0,
+							"id": 1,
+							"kind": "train",
+							"point": "(340.0, 256.0)",
+							"route": "bigmouth_bump",
+							"seq": 14,
+							"target": 1,
+							"tick": 0,
+							"tier": 2,
+							"wave": 1
+						},
+						{
+							"amount": 1.0,
+							"effect": "bump_ready",
+							"id": 1,
+							"kind": "charge",
+							"m67_evidence": {
+								"effect": "bump_ready",
+								"is_paid_effect": false,
+								"observed_tier": 2,
+								"proof": "state_grant",
+								"required_tier": 0,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "charge",
+								"value": 1.0
+							},
+							"m8": true,
+							"point": "(340.0, 256.0)",
+							"proof": "state_grant",
+							"required_tier": 0,
+							"route": "bigmouth_bump",
+							"seq": 15,
+							"target": 2,
+							"tick": 0,
+							"tier": 2,
+							"unit": "charge",
+							"wave": 1
+						},
+						{
+							"amount": 10.0,
+							"effect": "backline_impact",
+							"id": 1,
+							"kind": "bump",
+							"m67_evidence": {
+								"effect": "backline_impact",
+								"is_paid_effect": false,
+								"observed_tier": 2,
+								"proof": "realized",
+								"required_tier": 0,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "enemy_hp",
+								"value": 10.0
+							},
+							"m8": true,
+							"point": "(386.0, 312.0)",
+							"proof": "realized",
+							"required_tier": 0,
+							"route": "bigmouth_bump",
+							"seq": 16,
+							"t10_src": "(396.0, 264.0)",
+							"target": 4,
+							"tick": 0,
+							"tier": 2,
+							"unit": "enemy_hp",
+							"wave": 1
+						},
+						{
+							"amount": 48.0,
+							"effect": "bump_scheduled",
+							"id": 1,
+							"kind": "push",
+							"m67_evidence": {
+								"effect": "bump_scheduled",
+								"is_paid_effect": true,
+								"observed_tier": 2,
+								"proof": "state_grant",
+								"required_tier": 1,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "pixels",
+								"value": 48.0
+							},
+							"m8": true,
+							"point": "(386.0, 312.0)",
+							"proof": "state_grant",
+							"required_tier": 1,
+							"route": "bigmouth_bump",
+							"seq": 17,
+							"t10_src": "(396.0, 264.0)",
+							"target": 4,
+							"tick": 0,
+							"tier": 2,
+							"unit": "pixels",
+							"wave": 1
+						}
+					],
+					"result": "bump"
+				}
+			],
+			"route": "bigmouth_bump",
+			"tier": 2
+		},
+		{
+			"family": "deepseek",
+			"frames": [
+				{
+					"filename": "skill-deepseek_rebound-launch-01.png",
+					"goal_s": 0.035,
+					"items": [
+						{
+							"actor": "deepseek",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.59,
+							"kind": "skill",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "deepseek",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "push",
+							"scheduled": false,
+							"seq": 1
+						}
+					],
+					"render_frame": 75,
+					"rendered_s": 0.12,
+					"stage": "launch 1",
+					"wall_ms": 51.824
+				},
+				{
+					"filename": "skill-deepseek_rebound-launch-02.png",
+					"goal_s": 0.16,
+					"items": [
+						{
+							"actor": "deepseek",
+							"age": 0.175097,
+							"commit": true,
+							"duration": 0.59,
+							"kind": "skill",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "deepseek",
+							"age": 0.175097,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "push",
+							"scheduled": false,
+							"seq": 1
+						}
+					],
+					"render_frame": 76,
+					"rendered_s": 0.175097,
+					"stage": "launch 2",
+					"wall_ms": 106.136
+				},
+				{
+					"filename": "skill-deepseek_rebound-rebound-01.png",
+					"goal_s": 0.035,
+					"items": [
+						{
+							"actor": "deepseek",
+							"age": 0.295097,
+							"commit": true,
+							"duration": 0.59,
+							"kind": "skill",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "deepseek",
+							"age": 0.295097,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "push",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "deepseek",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "rebound",
+							"scheduled": false,
+							"seq": 2
+						},
+						{
+							"actor": "deepseek",
+							"age": -0.1294,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 3
+						},
+						{
+							"actor": "deepseek",
+							"age": -0.1294,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 4
+						}
+					],
+					"render_frame": 77,
+					"rendered_s": 0.12,
+					"stage": "rebound 1",
+					"wall_ms": 52.615
+				},
+				{
+					"filename": "skill-deepseek_rebound-rebound-02.png",
+					"goal_s": 0.16,
+					"items": [
+						{
+							"actor": "deepseek",
+							"age": 0.361763666666667,
+							"commit": true,
+							"duration": 0.59,
+							"kind": "skill",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "deepseek",
+							"age": 0.361763666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "push",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "deepseek",
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "rebound",
+							"scheduled": false,
+							"seq": 2
+						},
+						{
+							"actor": "deepseek",
+							"age": -0.0627333333333333,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 3
+						},
+						{
+							"actor": "deepseek",
+							"age": -0.0627333333333333,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": true,
+							"seq": 4
+						}
+					],
+					"render_frame": 78,
+					"rendered_s": 0.186666666666667,
+					"stage": "rebound 2",
+					"wall_ms": 108.112
+				},
+				{
+					"filename": "skill-deepseek_rebound-rebound-03.png",
+					"goal_s": 0.31,
+					"items": [
+						{
+							"actor": "deepseek",
+							"age": 0.518198333333333,
+							"commit": true,
+							"duration": 0.59,
+							"kind": "skill",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "deepseek",
+							"age": 0.343101333333333,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "rebound",
+							"scheduled": false,
+							"seq": 2
+						},
+						{
+							"actor": "deepseek",
+							"age": 0.093701333333333,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "deepseek",
+							"age": 0.093701333333333,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 4
+						}
+					],
+					"render_frame": 81,
+					"rendered_s": 0.343101333333333,
+					"stage": "rebound 3",
+					"wall_ms": 272.62
+				},
+				{
+					"filename": "skill-deepseek_rebound-rebound-04.png",
+					"goal_s": 0.48,
+					"items": [
+						{
+							"actor": "deepseek",
+							"age": 0.258217,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "deepseek",
+							"age": 0.258217,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"scheduled": false,
+							"seq": 4
+						}
+					],
+					"render_frame": 84,
+					"rendered_s": 0.507617,
+					"stage": "rebound 4",
+					"wall_ms": 446.972
+				}
+			],
+			"grain_after_two_payments": 88,
+			"grain_before_two_payments": 96,
+			"level": "G143",
+			"pads": [
+				50
+			],
+			"receipts": [
+				{
+					"dispatched_native_ink": [
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.59,
+							"kind": "skill",
+							"seq": 0
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "push",
+							"seq": 1
+						}
+					],
+					"enemy": [
+						[
+							2,
+							"slime",
+							200,
+							608.0,
+							-1,
+							-1
+						],
+						[
+							3,
+							"slime",
+							200,
+							574.0,
+							-1,
+							-1
+						]
+					],
+					"events": [
+						{
+							"action": "skill",
+							"from": 1,
+							"kind": "s5_guard_action",
+							"position": [
+								340.0,
+								256.0
+							],
+							"tick": 0,
+							"to": -1,
+							"wave": 0
+						},
+						{
+							"kind": "s5_tide",
+							"position": [
+								396.0,
+								264.0
+							],
+							"t10_source": 1
+						},
+						{
+							"from": 1,
+							"kind": "s5_skill",
+							"position": [
+								340.0,
+								256.0
+							],
+							"skill": "tidal"
+						}
+					],
+					"friendly": [
+						[
+							1,
+							"deepseek",
+							54,
+							0,
+							0,
+							-1
+						]
+					],
+					"stage": "tidal-reserves-push",
+					"tick": 0
+				},
+				{
+					"dispatched_native_ink": [
+						{
+							"age": 0.175097,
+							"commit": true,
+							"duration": 0.59,
+							"kind": "skill",
+							"seq": 0
+						},
+						{
+							"age": 0.175097,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "push",
+							"seq": 1
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "rebound",
+							"seq": 2
+						},
+						{
+							"age": -0.2494,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 3
+						},
+						{
+							"age": -0.2494,
+							"commit": true,
+							"duration": 0.42,
+							"kind": "number",
+							"seq": 4
+						}
+					],
+					"enemy": [
+						[
+							2,
+							"slime",
+							186,
+							576.0,
+							-1,
+							-1
+						],
+						[
+							3,
+							"slime",
+							186,
+							542.0,
+							-1,
+							-1
+						]
+					],
+					"events": [
+						{
+							"amount": 14,
+							"from": 1,
+							"kind": "hit",
+							"t10_receipt": {
+								"action": "route_extra",
+								"actor": "deepseek",
+								"guardian_target": false,
+								"hp": 14,
+								"leg": "rebound",
+								"lethal": false,
+								"point": "(396.0, 296.0)",
+								"shield": 0
+							},
+							"to": 2
+						},
+						{
+							"amount": 14,
+							"from": 1,
+							"kind": "hit",
+							"t10_receipt": {
+								"action": "route_extra",
+								"actor": "deepseek",
+								"guardian_target": false,
+								"hp": 14,
+								"leg": "rebound",
+								"lethal": false,
+								"point": "(378.0, 312.0)",
+								"shield": 0
+							},
+							"to": 3
+						}
+					],
+					"friendly": [
+						[
+							1,
+							"deepseek",
+							54,
+							0,
+							0,
+							-1
+						]
+					],
+					"stage": "two-real-pushes-and-rebound",
+					"tick": 1
+				},
+				{
+					"actual_route_events": [
+						{
+							"amount": 4.0,
+							"id": 1,
+							"kind": "train",
+							"point": "(340.0, 256.0)",
+							"route": "deepseek_rebound",
+							"seq": 18,
+							"target": 1,
+							"tick": 0,
+							"tier": 1,
+							"wave": 1
+						},
+						{
+							"amount": 4.0,
+							"id": 1,
+							"kind": "train",
+							"point": "(340.0, 256.0)",
+							"route": "deepseek_rebound",
+							"seq": 19,
+							"target": 1,
+							"tick": 0,
+							"tier": 2,
+							"wave": 1
+						},
+						{
+							"amount": 2.0,
+							"id": 1,
+							"kind": "push",
+							"m67_evidence": {
+								"effect": "tidal_push_order",
+								"is_paid_effect": false,
+								"observed_tier": 2,
+								"proof": "scheduled",
+								"required_tier": 0,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "targets",
+								"value": 2.0
+							},
+							"point": "(396.0, 264.0)",
+							"route": "deepseek_rebound",
+							"seq": 20,
+							"target": 2,
+							"tick": 0,
+							"tier": 2,
+							"wave": 1
+						},
+						{
+							"amount": 28.0,
+							"id": 1,
+							"kind": "rebound",
+							"m67_evidence": {
+								"effect": "tidal_rebound_damage",
+								"is_paid_effect": true,
+								"observed_tier": 2,
+								"proof": "realized",
+								"required_tier": 1,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "enemy_hp",
+								"value": 28.0
+							},
+							"point": "(396.0, 296.0)",
+							"route": "deepseek_rebound",
+							"seq": 21,
+							"t10_src": "(396.0, 264.0)",
+							"target": 2,
+							"tick": 1,
+							"tier": 2,
+							"wave": 1
+						}
+					],
+					"result": "rebound"
+				}
+			],
+			"route": "deepseek_rebound",
+			"tier": 2
+		},
+		{
+			"family": "bell",
+			"frames": [
+				{
+					"filename": "skill-bell_watch-cast-01.png",
+					"goal_s": 0.035,
+					"items": [
+						{
+							"actor": "bell",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.61,
+							"kind": "skill",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "bell",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "shield",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "bell",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "shield",
+							"scheduled": false,
+							"seq": 2
+						}
+					],
+					"render_frame": 88,
+					"rendered_s": 0.12,
+					"stage": "cast 1",
+					"wall_ms": 58.346
+				},
+				{
+					"filename": "skill-bell_watch-cast-02.png",
+					"goal_s": 0.16,
+					"items": [
+						{
+							"actor": "bell",
+							"age": 0.188716,
+							"commit": true,
+							"duration": 0.61,
+							"kind": "skill",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "bell",
+							"age": 0.188716,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "shield",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "bell",
+							"age": 0.188716,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "shield",
+							"scheduled": false,
+							"seq": 2
+						}
+					],
+					"render_frame": 89,
+					"rendered_s": 0.188716,
+					"stage": "cast 2",
+					"wall_ms": 117.249
+				},
+				{
+					"filename": "skill-bell_watch-cast-03.png",
+					"goal_s": 0.31,
+					"items": [
+						{
+							"actor": "bell",
+							"age": 0.355427,
+							"commit": true,
+							"duration": 0.61,
+							"kind": "skill",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "bell",
+							"age": 0.355427,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "shield",
+							"scheduled": false,
+							"seq": 1
+						},
+						{
+							"actor": "bell",
+							"age": 0.355427,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "shield",
+							"scheduled": false,
+							"seq": 2
+						}
+					],
+					"render_frame": 92,
+					"rendered_s": 0.355427,
+					"stage": "cast 3",
+					"wall_ms": 283.273
+				},
+				{
+					"filename": "skill-bell_watch-shield-break-01.png",
+					"goal_s": 0.035,
+					"items": [
+						{
+							"actor": "bell",
+							"age": 0.475427,
+							"commit": true,
+							"duration": 0.61,
+							"kind": "skill",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "bell",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.34,
+							"kind": "m8_watch_absorb",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "bell",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.34,
+							"kind": "m8_watch_absorb",
+							"scheduled": false,
+							"seq": 4
+						},
+						{
+							"actor": "bell",
+							"age": 0.12,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "watch",
+							"scheduled": false,
+							"seq": 5
+						}
+					],
+					"render_frame": 93,
+					"rendered_s": 0.12,
+					"stage": "shield-break 1",
+					"wall_ms": 56.22
+				},
+				{
+					"filename": "skill-bell_watch-shield-break-02.png",
+					"goal_s": 0.15,
+					"items": [
+						{
+							"actor": "bell",
+							"age": 0.542093666666666,
+							"commit": true,
+							"duration": 0.61,
+							"kind": "skill",
+							"scheduled": false,
+							"seq": 0
+						},
+						{
+							"actor": "bell",
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.34,
+							"kind": "m8_watch_absorb",
+							"scheduled": false,
+							"seq": 3
+						},
+						{
+							"actor": "bell",
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.34,
+							"kind": "m8_watch_absorb",
+							"scheduled": false,
+							"seq": 4
+						},
+						{
+							"actor": "bell",
+							"age": 0.186666666666667,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "watch",
+							"scheduled": false,
+							"seq": 5
+						}
+					],
+					"render_frame": 94,
+					"rendered_s": 0.186666666666667,
+					"stage": "shield-break 2",
+					"wall_ms": 116.319
+				},
+				{
+					"filename": "skill-bell_watch-shield-break-03.png",
+					"goal_s": 0.31,
+					"items": [
+						{
+							"actor": "bell",
+							"age": 0.350904,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "watch",
+							"scheduled": false,
+							"seq": 5
+						}
+					],
+					"render_frame": 97,
+					"rendered_s": 0.350904,
+					"stage": "shield-break 3",
+					"wall_ms": 283.147
+				}
+			],
+			"grain_after_two_payments": 78,
+			"grain_before_two_payments": 86,
+			"level": "G143",
+			"pads": [
+				50,
+				35,
+				34
+			],
+			"receipts": [
+				{
+					"dispatched_native_ink": [
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.61,
+							"kind": "skill",
+							"seq": 0
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "shield",
+							"seq": 1
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "shield",
+							"seq": 2
+						}
+					],
+					"enemy": [
+						[
+							4,
+							"shell_thrower",
+							200,
+							608.0,
+							-1,
+							-1
+						]
+					],
+					"events": [
+						{
+							"action": "attack",
+							"from": 1,
+							"kind": "s5_guard_action",
+							"position": [
+								340.0,
+								256.0
+							],
+							"tick": 0,
+							"to": -1,
+							"wave": 0
+						},
+						{
+							"effect": "shield",
+							"from": 1,
+							"kind": "bell_pulse",
+							"position": [
+								340.0,
+								256.0
+							],
+							"t10_shield_ids": [
+								2,
+								3
+							],
+							"targets": [
+								2,
+								3
+							]
+						}
+					],
+					"friendly": [
+						[
+							1,
+							"bell",
+							56,
+							0,
+							80,
+							-1
+						],
+						[
+							2,
+							"longneck",
+							44,
+							4,
+							0,
+							-1
+						],
+						[
+							3,
+							"mushroom",
+							40,
+							4,
+							0,
+							-1
+						]
+					],
+					"stage": "real-bell-granted-two-shields",
+					"tick": 0
+				},
+				{
+					"dispatched_native_ink": [
+						{
+							"age": 0.355427,
+							"commit": true,
+							"duration": 0.61,
+							"kind": "skill",
+							"seq": 0
+						},
+						{
+							"age": 0.355427,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "shield",
+							"seq": 1
+						},
+						{
+							"age": 0.355427,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "shield",
+							"seq": 2
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.34,
+							"kind": "m8_watch_absorb",
+							"seq": 3
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.34,
+							"kind": "m8_watch_absorb",
+							"seq": 4
+						},
+						{
+							"age": 0.0,
+							"commit": true,
+							"duration": 0.43,
+							"kind": "watch",
+							"seq": 5
+						}
+					],
+					"enemy": [
+						[
+							4,
+							"shell_thrower",
+							200,
+							608.0,
+							-1,
+							-1
+						]
+					],
+					"events": [
+						{
+							"amount": 0,
+							"from": 4,
+							"kind": "hit",
+							"shield_lost": 3,
+							"t10_receipt": {
+								"action": "throw",
+								"actor": "shell_thrower",
+								"guardian_target": true,
+								"hp": 0,
+								"leg": "",
+								"lethal": false,
+								"point": "(340.0, 200.0)",
+								"shield": 3
+							},
+							"to": 2
+						},
+						{
+							"from": 4,
+							"hp_lost": 0,
+							"kind": "s5_throw_hit",
+							"position": [
+								340.0,
+								200.0
+							],
+							"shield_lost": 3,
+							"to": 2
+						},
+						{
+							"amount": 0,
+							"from": 4,
+							"kind": "hit",
+							"shield_lost": 3,
+							"t10_receipt": {
+								"action": "throw",
+								"actor": "shell_thrower",
+								"guardian_target": true,
+								"hp": 0,
+								"leg": "",
+								"lethal": false,
+								"point": "(284.0, 200.0)",
+								"shield": 3
+							},
+							"to": 3
+						},
+						{
+							"from": 4,
+							"hp_lost": 0,
+							"kind": "s5_throw_hit",
+							"position": [
+								284.0,
+								200.0
+							],
+							"shield_lost": 3,
+							"to": 3
+						}
+					],
+					"friendly": [
+						[
+							1,
+							"bell",
+							56,
+							0,
+							50,
+							-1
+						],
+						[
+							2,
+							"longneck",
+							44,
+							1,
+							0,
+							-1
+						],
+						[
+							3,
+							"mushroom",
+							40,
+							1,
+							0,
+							-1
+						]
+					],
+					"stage": "two-native-shell-hits-shield-absorbed",
+					"tick": 0
+				},
+				{
+					"actual_route_events": [
+						{
+							"amount": 4.0,
+							"id": 1,
+							"kind": "train",
+							"point": "(340.0, 256.0)",
+							"route": "bell_watch",
+							"seq": 22,
+							"target": 1,
+							"tick": 0,
+							"tier": 1,
+							"wave": 1
+						},
+						{
+							"amount": 4.0,
+							"id": 1,
+							"kind": "train",
+							"point": "(340.0, 256.0)",
+							"route": "bell_watch",
+							"seq": 23,
+							"target": 1,
+							"tick": 0,
+							"tier": 2,
+							"wave": 1
+						},
+						{
+							"amount": 4.0,
+							"effect": "watch_shield_gain",
+							"id": 1,
+							"kind": "shield",
+							"m67_evidence": {
+								"effect": "watch_shield_gain",
+								"is_paid_effect": false,
+								"observed_tier": 2,
+								"proof": "state_grant",
+								"required_tier": 0,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "shield_hp",
+								"value": 4.0
+							},
+							"m8": true,
+							"point": "(340.0, 200.0)",
+							"proof": "state_grant",
+							"required_tier": 0,
+							"route": "bell_watch",
+							"seq": 24,
+							"target": 2,
+							"tick": 0,
+							"tier": 2,
+							"unit": "shield_hp",
+							"wave": 1
+						},
+						{
+							"amount": 4.0,
+							"effect": "watch_shield_gain",
+							"id": 1,
+							"kind": "shield",
+							"m67_evidence": {
+								"effect": "watch_shield_gain",
+								"is_paid_effect": false,
+								"observed_tier": 2,
+								"proof": "state_grant",
+								"required_tier": 0,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "shield_hp",
+								"value": 4.0
+							},
+							"m8": true,
+							"point": "(284.0, 200.0)",
+							"proof": "state_grant",
+							"required_tier": 0,
+							"route": "bell_watch",
+							"seq": 25,
+							"target": 3,
+							"tick": 0,
+							"tier": 2,
+							"unit": "shield_hp",
+							"wave": 1
+						},
+						{
+							"amount": 3.0,
+							"effect": "own_watch_shield_absorbed",
+							"id": 1,
+							"kind": "m8_watch_absorb",
+							"m67_evidence": {
+								"effect": "own_watch_shield_absorbed",
+								"is_paid_effect": false,
+								"observed_tier": 2,
+								"proof": "realized",
+								"required_tier": 0,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "shield_hp",
+								"value": 3.0
+							},
+							"m8": true,
+							"point": "(340.0, 200.0)",
+							"proof": "realized",
+							"required_tier": 0,
+							"route": "bell_watch",
+							"seq": 26,
+							"target": 2,
+							"tick": 0,
+							"tier": 2,
+							"unit": "shield_hp",
+							"wave": 1
+						},
+						{
+							"amount": 3.0,
+							"effect": "own_watch_shield_absorbed",
+							"id": 1,
+							"kind": "m8_watch_absorb",
+							"m67_evidence": {
+								"effect": "own_watch_shield_absorbed",
+								"is_paid_effect": false,
+								"observed_tier": 2,
+								"proof": "realized",
+								"required_tier": 0,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "shield_hp",
+								"value": 3.0
+							},
+							"m8": true,
+							"point": "(284.0, 200.0)",
+							"proof": "realized",
+							"required_tier": 0,
+							"route": "bell_watch",
+							"seq": 27,
+							"target": 3,
+							"tick": 0,
+							"tier": 2,
+							"unit": "shield_hp",
+							"wave": 1
+						},
+						{
+							"amount": 30.0,
+							"effect": "watch_advance",
+							"id": 1,
+							"kind": "watch",
+							"m67_evidence": {
+								"effect": "watch_advance",
+								"is_paid_effect": true,
+								"observed_tier": 2,
+								"proof": "realized",
+								"required_tier": 1,
+								"schema": "m8.evolution-evidence/1",
+								"unit": "ticks",
+								"value": 30.0
+							},
+							"m8": true,
+							"point": "(340.0, 256.0)",
+							"proof": "realized",
+							"required_tier": 1,
+							"route": "bell_watch",
+							"seq": 28,
+							"target": 3,
+							"tick": 0,
+							"tier": 2,
+							"unit": "ticks",
+							"wave": 1
+						}
+					],
+					"result": "m8_watch_absorb"
+				}
+			],
+			"route": "bell_watch",
+			"tier": 2
+		}
+	],
+	"scope": "Controlled native signed M8 resolver/action captures; selected branches, diagnostic grain, first enemy location/HP, windup, wounds and clock. Not a natural win, balance or performance sample.",
+	"time_s": 10.26687
+}

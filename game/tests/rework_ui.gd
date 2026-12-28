@@ -130,6 +130,7 @@ func show_outcome(b:Dictionary):
 				note+="\n前哨保护   前哨已退场，本局无额外前哨奖励（仍已守仓通关）"
 		else:
 			note+="\n前哨保护   本局未通关，不发放前哨奖励（+%d 模拟金币），重试可再试"%rew
+	if m.has_method("m11_active") and m.m11_active():note=note.replace("在场已进化","存活且已进化").replace("试玩累计","隔离寻宝累计")
 	result_line=app.s4_menu.text(parent,note,15)
 	result_line.name="ReworkSummary"
 	result_line.add_theme_color_override("font_color",Color("2f6855"))

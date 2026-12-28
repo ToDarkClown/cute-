@@ -156,7 +156,8 @@ func one_attempt(variant:String)->Dictionary:
 		"waves":wave_rows,"spawn_hp_bins":bins,"settlement":{"coins":m.state.profile.coins,"cleared":current_candidate.id in m.state.profile.cleared,"paid_treasure":m.paid}}
 	if m.combat.has_method("m67_contribution_report"):
 		r.evolution_contributions=m.combat.m67_contribution_report()
-		verify(r.evolution_contributions.get("schema","")=="m67.evolution-evidence/1" and r.evolution_contributions.get("violations",[]).is_empty(),"actual evolution receipt valid")
+		var expected_schema:String="m8.evolution-evidence/1" if m.m8_enabled else "m67.evolution-evidence/1"
+		verify(r.evolution_contributions.get("schema","")==expected_schema and r.evolution_contributions.get("violations",[]).is_empty(),"actual evolution receipt valid")
 	if b.phase=="defeat":
 		var failed_wave:int=b.wave
 		var coins:int=m.state.profile.coins

@@ -65,7 +65,9 @@ func _draw():
 	if not m.points.has(key):key=""
 	for id in m.points:item(id,id==key or id==m.order)
 	if app.modal_open:return
-	if key!="" and m.left.has(key) and (hovering or m.order==key or Time.get_ticks_msec()<until):
+	var brief:bool=m.has_method("m67_active") and m.m67_active()
+	if brief:key=preview_key
+	if key!="" and m.left.has(key) and (Time.get_ticks_msec()<until or (not brief and (hovering or m.order==key))):
 		var ready:=0
 		var busy_count:=0
 		for g in b.guardians:
@@ -76,7 +78,7 @@ func _draw():
 			if hovering and not app.paused:draw_arc(m.pad_position(g.pad),24,0,TAU,24,Color("cb966a") if busy_now else Color("469973"),2,true)
 		var caption: String
 		if display_durability(key)==0:caption="已开启"
-		elif Time.get_ticks_msec()<until:caption=message
+		elif Time.get_ticks_msec()<until and not message.is_empty():caption=message
 		elif b.phase=="prep":caption="%s  %d/%d  ·  %d 位可打" % [item_name(key),display_durability(key),m.treasure_life(key),ready]
 		elif ready+busy_count==0:caption=m.reach_hint()
 		else:caption="%s  %d/%d  ·  %s" % [item_name(key),display_durability(key),m.treasure_life(key),"等待守卫回防" if ready==0 else "空闲守卫集火"]
@@ -99,4 +101,7 @@ func midtag(pos:Vector2,s:String):
 	var font=app.ui_theme.default_font
 	var w:float=ceil(font.get_string_size(s,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)+17
 	var where:=Vector2(clampf(pos.x,w*.5+3,960-w*.5-3),clampf(pos.y,17,518))
-	tag(where,s,PAPER,INK,15)
+	var alpha:=1.0
+	if m.has_method("m67_active") and m.m67_active() and not s.begins_with("露出草地"):
+		alpha=clampf(float(until-Time.get_ticks_msec())/280.,0.,1.)
+	tag(where,s,Color(PAPER,alpha),Color(INK,alpha),15)

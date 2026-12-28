@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7085 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://tests/m32_home_art/summer/default/west.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] source_for (res://tests/m32_directional_homes.gd:54)
+       [1] fit (res://tests/m32_directional_homes.gd:124)
+       [2] granary_paint_layout (res://tests/m32_map_view.gd:101)
+       [3] active_granary_layout (res://scripts/garden_guard/s5_main_view.gd:5173)
+       [4] fit_automatic_sluice_hud (res://scripts/garden_guard/s5_main_view.gd:3902)
+       [5] fit_automatic_sluice_hud (res://tests/m32_map_view.gd:265)
+       [6] refresh (res://scripts/garden_guard/s5_main_view.gd:2405)
+       [7] refresh (res://tests/m1_g134_view.gd:246)
+       [8] refresh (res://tests/m3_map_view.gd:185)
+       [9] refresh (res://tests/m32_map_view.gd:305)
+       [10] refresh (res://tests/m45_map_view.gd:296)
+       [11] rebuild (res://scripts/garden_guard/s5_main_view.gd:455)
+       [12] rebuild (res://tests/m1_g134_view.gd:67)
+       [13] setup (res://scripts/garden_guard/s5_main_view.gd:335)
+       [14] setup (res://tests/m1_g134_view.gd:32)
+       [15] setup (res://tests/m3_map_view.gd:35)
+       [16] _ready (res://scripts/garden_guard/s5_app.gd:552)
+       [17] run (res://tests/m67_play.gd:67)

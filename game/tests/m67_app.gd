@@ -2,14 +2,80 @@ extends "res://scripts/garden_guard/app.gd"
 ## Isolated shell: normal game controls, tutorial, result settlement and growth UI.
 ## Only travel between G packets and explicitly isolated checkpoint writes differ.
 var campaign_host
-var m67_page:=0
-var m67_region:=0
+var prior_tutorial:=true
 var m67_plan:Dictionary={}
+var m12_copy_pending:=false
+
+func m12_project_copy()->void:
+	m12_copy_pending=false
+	if model==null or not model.m12_active():return
+	var theme=load("res://tests/m12_theme.gd")
+	if is_instance_valid(root):theme.project_visible_copy(root)
+	if is_instance_valid(companion_window):theme.project_visible_copy(companion_window)
+
+func m12_queue_copy()->void:
+	if model==null or not model.m12_active() or m12_copy_pending:return
+	m12_copy_pending=true
+	call_deferred("m12_project_copy")
+
+func open_modal(title:String,body:String="")->Panel:
+	if model!=null and model.m12_active():
+		var theme=load("res://tests/m12_theme.gd")
+		title=theme.player_copy(title);body=theme.player_copy(body)
+	var panel_:Panel=super.open_modal(title,body)
+	m12_queue_copy()
+	return panel_
+
+func open_content_modal(title:String,dismiss:bool,width:float,fixed_height:float=0.0,journal:bool=false)->VBoxContainer:
+	if model!=null and model.m12_active():title=load("res://tests/m12_theme.gd").player_copy(title)
+	var box:VBoxContainer=super.open_content_modal(title,dismiss,width,fixed_height,journal)
+	m12_queue_copy()
+	return box
+
+func notify(message:String)->void:
+	if model!=null and model.m12_active():message=load("res://tests/m12_theme.gd").player_copy(message)
+	super.notify(message)
+
+func build_battle_result_content(body:VBoxContainer,b:Dictionary,won:bool,retry_number:int)->void:
+	if model!=null and model.m12_active():load("res://tests/m12_theme.gd").result_caption(self,body,b,won)
+	super.build_battle_result_content(body,b,won,retry_number)
+	m12_queue_copy()
+
+
+func confirm_aim(p:Vector2,target:int)->void:
+	var used:bool=aim_tool=="whistle_focus"
+	var count:int=model.active_skill_cast_count() if model.uses_grain_skills() else model.state.battle.commands_left
+	super.confirm_aim(p,target)
+	var committed:bool=model.active_skill_cast_count()>count if model.uses_grain_skills() else model.state.battle.commands_left<count
+	if used and committed and guide_enabled("main"):
+		guide_checkpoint("skill.cast")
+		if campaign_host!=null:campaign_host.save_checkpoint()
+
+func combat_step()->bool:
+	if is_instance_valid(field_guide) and is_same(field_guide.warehouse_hold,model.state.battle) and guide_enabled("main"):
+		paused=true
+		return false
+	var b:Dictionary=model.state.battle
+	var hp:int=b.hp
+	var advanced:=super.combat_step()
+	# The encounter observer can be inactive between two rendered frames.
+	# Stop an accelerated tick loop on the committed loss itself.
+	if b.level=="G001" and b.phase=="battle" and b.hp<hp and not paused and field_guide.check_encounter():return false
+	return advanced
+
+func play_battle_result()->void:
+	var b:Dictionary=model.state.battle
+	if b.level=="G001" and b.phase=="victory" and guide_enabled("main") and not model.read_lessons.has("warehouse") and can_present_battle_result() and not wave_outro_active():
+		field_guide.warehouse_hold=b
+		return
+	super.play_battle_result()
 
 func create_field_guide() -> FieldGuide:
+	if model!=null and model.has_method("m9_active") and model.call("m9_active"):return load("res://tests/m9_guide.gd").new()
 	return preload("res://tests/m67_guide.gd").new()
 
 func guide_open_profile(_created:bool)->void:
+	prior_tutorial=model.state.settings.tutorial
 	guide_flags=FieldGuide.Rules.resume(model.state.settings.get("s5_tutorials",[]))
 	if model.state.settings.tutorial:
 		guide_flags["new"]=true
@@ -21,9 +87,15 @@ func guide_mark(key:String)->void:
 		model.state.settings.s5_tutorials.append("guide1."+key)
 
 func commit(message:String="",sound_name:String="click",refresh_ui:bool=true)->bool:
+	if not prior_tutorial and model.state.settings.tutorial:
+		guide_flags.erase("skip.main")
+		model.state.settings.s5_tutorials.erase("guide1.skip.main")
+		guide_open_profile(false)
+	prior_tutorial=model.state.settings.tutorial
 	guide_observe()
 	var ok:=super.commit(message,sound_name,refresh_ui)
 	if ok and campaign_host!=null:campaign_host.save_checkpoint()
+	if ok:m12_queue_copy()
 	return ok
 
 func _enter_mission(assist:bool,level_id:String,modifier:String,elite:bool)->void:
@@ -31,63 +103,38 @@ func _enter_mission(assist:bool,level_id:String,modifier:String,elite:bool)->voi
 	if campaign_host==null or not model.available_level(level_id):notify("先守住上一关");return
 	campaign_host.travel(level_id)
 
+# M11 handbook uses its own installed bridge; no collection/progress writes.
+func m11_handbook_open()->bool:
+	return model!=null and model.has_method("m11_active") and model.m11_active() and not garden_idle() and not small_mode()
+
+func show_codex()->void:
+	if m11_handbook_open():
+		show_m11_book_with_back(Callable())
+		return
+	super.show_codex()
+
+func make_m11_talent_tree():
+	# M11 only; the original tree owns all purchases and economy checks.
+	return load("res://tests/m11_talent_tree.gd").new()
+
+func show_m11_book_with_back(back:Callable)->void:
+	if m11_handbook_open():load("res://tests/m11_codex_bridge.gd").open(self,back)
+
 func mission_prompt(level_id:String="")->void:
 	if level_id.is_empty() or level_id==model.m3_level_id():super.mission_prompt(level_id);return
 	if not model.available_level(level_id) or not m67_plan.has(level_id):
 		notify("先守住上一关");return
 	var row:Dictionary=m67_plan[level_id]
 	var body:VBoxContainer=s4_menu.page("出征 · "+level_id,false,false,488,true)
-	s4_menu.info_card(body,str(row.title),str(row.region_title)+" · "+str(row.intent))
+	s4_menu.info_card(body,str(row.title),str(row.region_title)+" · "+(str(load("res://tests/m11_copy.gd").mission(model,level_id,row)) if m11_handbook_open() else str(row.intent)))
 	s4_menu.menu_button(modal_actions,"返回",show_levels)
 	var yes:Button=s4_menu.menu_button(modal_actions,"出征",start_configured_mission.bind(false,level_id,"",false))
 	yes.theme_type_variation="JournalPrimaryAction"
 	yes.name="CampaignLevel_"+level_id
 
 func show_levels()->void:
-	if m67_plan.is_empty():
-		var p:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://tests/m67_plan.json"))
-		if p is Dictionary:m67_plan=p.maps
-	if m67_plan.is_empty():return
-	m67_page=clampi((int(model.m3_level_id().substr(1))-1)/10,0,29)
-	m67_show_page(m67_page)
-
-func m67_show_page(page:int)->void:
-	m67_page=clampi(page,0,29)
-	var body:VBoxContainer=s4_menu.page("新版主线 · M6/M7",false,false,626,true)
-	s4_menu.text(body,"隔离进度 · 钱包、天赋及寻宝均独立",14)
-	var details:Dictionary=model.held_candidate
-	var packaged:Dictionary=model.effective_snap
-	s4_menu.text(body,"当前：%s · %s · %s · 来源 %s"%[model.m3_level_id(),str(details.candidate_id),str(details.brief.get("region_title","")),str(details.brief.get("reference",""))],13)
-	s4_menu.text(body,"规则 M6/M7 · 怪潮 "+str(details.versions.get("m67_waves",details.wave.get("revision","当前版本")))+" · "+str(packaged.effective_id).left(10),12)
-	var region:=OptionButton.new()
-	region.name="RegionFilter"
-	var names:=["全部区域","春芽萝卜田","盛夏溪谷","金秋丰收镇","萤火幽林","冬雪山谷","远古萝卜之森"]
-	for i in names.size():region.add_item(names[i],i)
-	region.select(m67_region)
-	region.item_selected.connect(func(index:int):m67_region=index; m67_show_page(0))
-	body.add_child(region)
-	var pages:Array=[]
-	for i in 30:
-		if m67_region==0 or int(m67_plan["G%03d"%(i*10+1)].region_no)==m67_region or int(m67_plan["G%03d"%(i*10+6)].region_no)==m67_region:pages.append(i)
-	if m67_page not in pages:m67_page=pages.front()
-	var chooser:=OptionButton.new()
-	for i:int in pages:chooser.add_item("%03d–%03d"%[i*10+1,i*10+10],i)
-	chooser.select(pages.find(m67_page))
-	chooser.item_selected.connect(func(index:int):m67_show_page(pages[index]))
-	body.add_child(chooser)
-	var start:=m67_page*10+1
-	var done:Array=model.state.profile.cleared
-	for i in range(start,start+10):
-		var gid:="G%03d"%i
-		if not m67_plan.has(gid):continue
-		var row:Dictionary=m67_plan[gid]
-		if m67_region>0 and int(row.region_no)!=m67_region:continue
-		if i==start or i==start+5:s4_menu.text(body,str(row.region_title),14)
-		var btn:Button=s4_menu.menu_button(body,str(row.title)+"  "+("✓" if gid in done else ""),mission_prompt.bind(gid))
-		btn.name="CampaignLevel_"+gid
-		btn.disabled=not model.available_level(gid)
-	s4_menu.menu_button(modal_actions,"回战场",close_modal)
-
+	model.campaign.browsing=true
+	campaign_view.show_levels()
 
 ## In M67 boss maps the battle's warning plaque has priority for its own
 ## top-center strip; achievements still use the existing toast and lifetime.
@@ -157,6 +204,8 @@ func refresh_m67_resource_hint()->void:
 				next="缺守卫与粮，无法开战\n重开本关，或商城水壶收菜"
 			else:
 				next="缺守卫与粮，无法开战\n点击「重新开始本关」"
+	if m11_handbook_open() and not next.is_empty():
+		next=load("res://tests/m11_copy.gd").resource_hint(model,next)
 	if not next.is_empty():
 		if main_view.hint.text!=next:main_view.hint.text=next
 	elif not m67_resource_hint.is_empty() and main_view.hint.text==m67_resource_hint:

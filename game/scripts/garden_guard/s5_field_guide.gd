@@ -267,7 +267,7 @@ func in_modal(b: Dictionary) -> Dictionary:
 		element = app.modal.find_child("RewardCardRow", true, false)
 		if element != null:
 			h = Rules.hint("route.pick","element","流派改造能强化本关守卫或补给，选一张带走吧！",-1,"卡上写着具体效果，只在本关生效，直接点卡选定。")
-	if element == null and b.phase=="prep" and Rules.skill_course(app.model) and (not b.started or app.model.can_fill_intro_skill() or ("whistle_focus" in b.tools and app.guide_seen("skill.equip"))) and app.modal.find_child("BattleSkillConfig",true,false)!=null:
+	if element == null and b.phase=="prep" and Rules.skill_course(app.model) and (app.model.uses_grain_skills() or not b.started or app.model.can_fill_intro_skill() or ("whistle_focus" in b.tools and app.guide_seen("skill.equip"))) and app.modal.find_child("BattleSkillConfig",true,false)!=null:
 		if not app.guide_seen("skill.equip") or "whistle_focus" not in b.tools:
 			element = app.modal.find_child("Equip_whistle_focus",true,false)
 			h = Rules.hint("skill.equip","element","选好 Q 或 W，再点这里装备%s。" % app.model.tool_spec("whistle_focus").name)
@@ -424,6 +424,8 @@ func present_encounter() -> void:
 		var spec: Dictionary=m.Mechanics.boss_spec(b.mechanics.boss,m.Balance.regional_boss_block_mode(b),b.level)
 		name_text=spec.get("name","首领")
 		tip=Encounters.BOSS_COPY[key.trim_prefix("boss.")]
+		if key=="boss.lantern_warden" and m.has_method("m11_active") and m.m11_active() and "low_fog" not in b.get("mechanics",{}).get("rules",[]):
+			tip=tip.trim_prefix("林雾会削弱远程物理攻击。")
 		var mode: String=m.Balance.regional_boss_block_mode(b)
 		if mode=="hold":tip+=" 大嘴能稳稳拦住它。"
 		elif mode=="breakthrough":tip+=" 大嘴能拦住第一下，之后可能破阵。"
@@ -463,7 +465,7 @@ func owns_skill_pause() -> bool:
 func practice_slot() -> int:
 	var b: Dictionary = app.model.state.battle
 	var slot: int = b.tools.find("whistle_focus")
-	if slot < 0 or b.food < app.model.ACTIVE_SKILL_FOOD_COST or b.commands_left<=0 or not app.model.tool_open("whistle_focus"): return -1
+	if slot < 0 or not app.model.active_skill_ready_to_pay() or not app.model.tool_open("whistle_focus"): return -1
 	var target: Dictionary = app.model.quick_tool_target("whistle_focus",Vector2.INF)
 	if target.is_empty() or app.model.tool_preview("whistle_focus",target.point,target.id).is_empty(): return -1
 	return slot
@@ -527,7 +529,7 @@ func preparation(b: Dictionary, selected: String) -> Dictionary:
 			if b.wave == 0 and app.guide_enabled("growth") and not app.guide_seen("growth") and not finished("talent.entry"):
 				return Rules.hint("talent.entry","talent.entry","点开天赋树，看看金币能帮伙伴学些什么。")
 			if not app.guide_seen("skill.cast") and not app.guide_seen("skill.pass"):
-				if (not app.guide_seen("skill.equip") or "whistle_focus" not in b.tools) and app.model.tool_open("whistle_focus") and (not b.started or app.model.can_fill_intro_skill()):
+				if (not app.guide_seen("skill.equip") or "whistle_focus" not in b.tools) and app.model.tool_open("whistle_focus") and (app.model.uses_grain_skills() or not b.started or app.model.can_fill_intro_skill()):
 					if not collapsed.has("skill.menu"):
 						return Rules.hint("skill.menu","skill.menu","上波漏装了？现在可以补装，再打下一波。" if b.started else "点「主动技能」，先装一个技能试试。")
 				elif b.wave == 0 and app.guide_seen("skill.equip"):
@@ -536,7 +538,7 @@ func preparation(b: Dictionary, selected: String) -> Dictionary:
 					if Rules.deployable(app.model,"bigmouth"):
 						return Rules.hint("skill.place","bigmouth","先选大嘴，放上草垫，再开始守护。")
 		if b.level=="G003" and b.wave==1 and app.model.facilities_open() and not finished("facility"):
-			var reserve: int = app.model.ACTIVE_SKILL_FOOD_COST if not app.guide_seen("skill.cast") and "whistle_focus" in b.tools else 0
+			var reserve: int = app.model.active_skill_food_cost() if not app.guide_seen("skill.cast") and "whistle_focus" in b.tools else 0
 			var facility_affordable := Rules.lanes(app.model).any(func(lane): return app.model.facility_quote(lane,"pod_trap") + reserve <= b.food)
 			if facility_affordable:
 				return Rules.hint("facility","facility.menu","这波路上可以布陷阱。点路线设施看看。")

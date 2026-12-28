@@ -153,8 +153,12 @@ static func mismatch(m,snap:Dictionary)->String:
 	var esc_meta:Variant=tv4.get("escort",null)
 	if esc_meta is Dictionary and str(esc_meta.get("mode",""))=="seven_waves_four_segments":
 		var cfg:Dictionary=b.get("mechanics",{}).get("escort",{})
-		if cfg.get("schedule_mode","")!="seven_waves_four_segments" or cfg.get("stops",[]).size()!=4 or cfg.get("wave_plan",[]).size()!=7:
+		var expanded:bool=not snap.get("m9",{}).is_empty() and m.has_method("m9_active") and m.m9_active()
+		var expected_count:int=m.level().waves.size() if expanded else 7
+		if cfg.get("schedule_mode","")!="seven_waves_four_segments" or cfg.get("stops",[]).size()!=4 or cfg.get("wave_plan",[]).size()!=expected_count:
 			return "escort v4 4-segment schedule mismatch"
+		if expanded and (not cfg.get("m9_extended_escort",false) or not approx_value(cfg.wave_plan,esc_meta.wave_plan)):
+			return "M9 escort schedule signature mismatch"
 	for a:Dictionary in n.ambushes:
 		var found:=false
 		for real:Dictionary in lay.get("special",{}).get("ambushes",[]):

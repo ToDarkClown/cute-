@@ -206,7 +206,7 @@ func choose_tools(m,policy:String)->void:
 
 func cast_if_needed(m,wi:int,ticks:int,ledger:Dictionary)->void:
 	var b:Dictionary=m.state.battle
-	if ticks%10!=0 or b.commands_left<=0 or b.food<m.ACTIVE_SKILL_FOOD_COST:return
+	if ticks%10!=0 or not m.active_skill_ready_to_pay():return
 	var before:int=b.food
 	var who:="";var where:=-1
 	# Repair only an actual damaged objective; reserves cannot buy resources.

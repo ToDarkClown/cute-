@@ -204,6 +204,7 @@ func m2_deploy_footer()->void:
 	if app.modal_open or not app.aim_tool.is_empty() or app.small_mode() or not hint.visible or not selected.is_empty():return
 	if m2_open_message_until>Time.get_ticks_msec() and b.phase in ["battle","prep"]:
 		hint.text="金币箱原来那格空出来了\n"+"现在就能布阵" if b.phase=="prep" else "金币箱原来那格空出来了\n下次备战就能布阵"
+		if app.model.has_method("m11_active") and app.model.m11_active():hint.text="宝物已清除，腾出的空地可在备战时布阵。"
 	elif b.phase=="prep" and not m2_picked_once:
 		hint.text="右侧选守卫，再点空草地\n相邻能放，上阵后位置固定"
 

@@ -16,12 +16,13 @@ static func prepare(stage:Dictionary,spec:Dictionary,_opt:Dictionary,special:Dic
 	var rows:Array=special.get("stations",[])
 	var native_road:Array=spec.get("P",[])
 	var lane:int=special.get("lane",-1)
-	if lane!=0 or native_road.size()!=2 or stage.waves.size()!=7:
+	var extended:bool="--m9" in OS.get_cmdline_user_args() and special.get("m9_extended_escort",false) and special.get("m9_schedule_mode","")=="variable_waves_four_drives"
+	if lane!=0 or native_road.size()!=2 or (stage.waves.size()<7 if extended else stage.waves.size()!=7):
 		return "Q07 native route or wave count mismatch"
 	var points:Array=Routes.expand(native_road[lane]);var length:float=float(points.size()-1)*56.0
 	if _is_v4_four_seg(special):
 		var plan:Array=special.get("wave_plan",[])
-		if cfg.hp!=14 or cfg.speed!=58 or rows.size()!=4 or plan.size()!=7:
+		if cfg.hp!=14 or cfg.speed!=58 or rows.size()!=4 or plan.size()!=(stage.waves.size() if extended else 7):
 			return "Q07 v4 4-segment station or wave_plan count mismatch"
 		var next_stops:Array=[];var previous:=0.0
 		for si in rows.size():
@@ -35,14 +36,35 @@ static func prepare(stage:Dictionary,spec:Dictionary,_opt:Dictionary,special:Dic
 			next_stops.append({"progress":float(a.progress),"wait_ticks":int(a.wait_ticks),"name":str(a.name)})
 			previous=dist
 		if not is_equal_approx(previous,length):return "Q07 v4 terminal unload must end at real route end"
+		if extended:
+			var drives:=0
+			var cursor:=0.0
+			for wi:int in plan.size():
+				var step:Dictionary=plan[wi]
+				var ix:int=int(step.get("station_index",-1))
+				var mode:String=str(step.get("mode",""))
+				if int(step.get("wave",-1))!=wi+1 or ix<0 or ix>=4 or not is_equal_approx(float(step.get("from_progress",-1)),cursor):return "M9 escort non-contiguous real schedule"
+				var destination:float=float(next_stops[ix].progress)
+				if not is_equal_approx(float(step.get("to_progress",-1)),destination) or int(step.get("wait_ticks",0))<=0 or int(step.get("depart_delay_ticks",0))<0:return "M9 escort illegal station timing"
+				if mode=="drive":
+					if ix!=drives or destination<=cursor:return "M9 escort repeated or reversed drive"
+					drives+=1
+					cursor=destination
+				elif mode=="hold":
+					if drives<1 or ix!=drives-1 or not is_equal_approx(cursor,destination):return "M9 escort hold is not the current stop"
+				else:return "M9 escort invalid movement mode"
+			if drives!=4 or plan[-1].mode!="drive" or not is_equal_approx(cursor,1.0):return "M9 escort must reach final station on the fourth drive"
+			cfg.m9_extended_escort=true
+			cfg.m9_schedule_mode=special.m9_schedule_mode
 		cfg.lane=lane
 		cfg.stops=next_stops
 		cfg.schedule_mode="seven_waves_four_segments"
 		cfg.wave_plan=plan.duplicate(true)
 		stage.mechanics.briefing="运菜车走四段七波：单波启程进站，双波就地驻守补给，第 7 波冲刺入仓。注意 3 秒伏击预警，提前在下一段路旁布防。"
+		if extended:stage.mechanics.briefing="运菜车全程四段、共%d波。停站时驻守补给，末波冲刺入仓。注意3秒伏击预警，提前在下一段路旁布防。"%plan.size()
 		stage.strategy_hint=stage.mechanics.briefing
 		for wi in plan.size():
-			stage.waves[wi].name=str(plan[wi].get("name","第%d波"%(wi+1)))
+			stage.waves[wi].name=str(plan[wi].get("label" if extended else "name","第%d波"%(wi+1)))
 		return ""
 	# Legacy 7-stop validation path (100% preserved)
 	if cfg.hp!=14 or cfg.speed!=58 or rows.size()!=7:return "Q07 native settings or stage count mismatch"

@@ -3,6 +3,7 @@ extends RefCounted
 ## nominated at the actual successful branch, not inferred from the unit's tier.
 ## V4/V5 historical run receipts remain unchanged unless explicitly observed.
 const VERSION:="m67.evolution-evidence/1"
+const M8_VERSION:="m8.evolution-evidence/1"
 const REQUESTED:=true
 static var asked:bool=OS.get_cmdline_user_args().has("--m67") or OS.get_cmdline_user_args().has("--m67-evolution-evidence")
 # Unique route + presentation kind -> effect / minimum tier / unit / proof.
@@ -81,6 +82,7 @@ func annotate(m,event:Dictionary,details:Dictionary={})->void:
 		var key:String=str(event.get("route",""))+"/"+str(event.kind)
 		unclassified[key]=int(unclassified.get(key,0))+1
 		return
+	if "m8_enabled" in m and m.m8_enabled:row.schema=M8_VERSION
 	event["m67_evidence"]=row.duplicate(true)
 	_ingest(m,event,row)
 
@@ -91,6 +93,7 @@ func direct(m,g:Dictionary,effect:String,target:int,value:float,required:int,uni
 	var e={"id":g.id,"target":target,"route":m.route_for(g.id),"kind":"observation_only","wave":m.state.battle.wave+1,"tick":m.state.battle.tick,"tier":m.tier(g.id),"amount":value}
 	var row:=definition(e,{"effect":effect,"required_tier":required,"unit":unit,"proof":proof})
 	row.merge(details,true)
+	if "m8_enabled" in m and m.m8_enabled:row.schema=M8_VERSION
 	_ingest(m,e,row)
 
 func _add(into:Dictionary,key:String,row:Dictionary)->void:
@@ -105,6 +108,8 @@ func _ingest(_m,event:Dictionary,row:Dictionary)->void:
 		if violations.size()<16:violations.append({"event":event.duplicate(true),"row":row.duplicate(true)})
 		return
 	var key:String="%s/E%d/%s/%s"%[event.route,row.observed_tier,row.effect,row.proof]
+	# Never merge an E0 contact with an E1-only extra on the same paid guard.
+	if battle_ref.get("m12_trial",false):key+="/R%d"%int(row.required_tier)
 	_add(effects,key,row)
 	var wave:Dictionary=by_wave.get_or_add(str(event.wave),{})
 	_add(wave,key,row)
@@ -173,7 +178,7 @@ func resolve_pushes(m,planned:Dictionary)->void:
 
 func report(m)->Dictionary:
 	bind(m)
-	return {"schema":VERSION,"scope":"native observed effects; charge/scheduled/status grants separate; paid effect means explicit conditional branch, not merely a paid guard; ordinary actual HP is not a causal E0/E1 difference; tier-II subset must never be added twice",
+	return {"schema":M8_VERSION if ("m8_enabled" in m and m.m8_enabled) else VERSION,"scope":"native observed effects; charge/scheduled/status grants separate; paid effect means explicit conditional branch, not merely a paid guard; ordinary actual HP is not a causal E0/E1 difference; tier-II subset must never be added twice",
 		"effects":effects.duplicate(true),"by_wave":by_wave.duplicate(true),"native_hp_by_stage":native_hp.duplicate(true),"living_unit_ticks":living_by_tier.duplicate(),
 		"living_by_wave":living_by_wave.duplicate(true),"witnesses":witnesses.duplicate(true),"unclassified":unclassified.duplicate(true),"violations":violations.duplicate(true),
 		"scheduled_push_unresolved":pending_push.size(),"scheduled_push_canceled_or_replaced":pending_canceled}

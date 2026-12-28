@@ -1,4 +1,5 @@
 extends "res://tests/m32_catalog.gd"
+const M9Rules=preload("res://tests/m9_campaign_rules.gd")
 ## Frozen Q candidate -> real campaign overlay. Never pretends to be a P sample.
 const APPROVED={"Q01":"G105","Q02":"G010","Q03":"G134","Q04":"G051","Q05":"G124","Q06":"G278","Q07":"G201","Q08":"G200"}
 const AREAS={"Q01":1,"Q02":2,"Q03":6,"Q04":5,"Q05":2,"Q06":1,"Q07":3,"Q08":4}
@@ -50,7 +51,51 @@ static func inventory(rows:Array,escort:bool=false,keep_lane:bool=false)->Dictio
 		var key:=JSON.stringify(v);result[key]=int(result.get(key,0))+1
 	return result
 
+# The original campaign browser requests maps other than the active packet.
+# Compile those on demand with independent layout caches, never switching the live model.
+var browsing:=false
+var previews:Dictionary={}
 func level(id:String)->Dictionary:
+	if browsing and mainline() and id!=source_id() and positions.has(id):
+		if not previews.has(id):
+			var expanded:bool=not effective_snap.get("m9",{}).is_empty()
+			var c:Dictionary={}
+			if expanded:
+				var projection:Dictionary=M9Rules.load_projection(id)
+				if projection.is_empty():return {}
+				c=integers(projection.candidate)
+			else:c=integers(JSON.parse_string(FileAccess.get_file_as_string("res://tests/m67_frozen/"+id+".json")))
+			if effective_snap.has("m12") and not effective_snap.get("m11",{}).get("m10_waves",false):
+				# Preview the identical signed M11 wave overlay used by M12 play.
+				var wave_path:="res://tests/m11_waves/"+id+".json"
+				var wave_index:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://tests/m11_waves/index.json"))
+				var projected:Variant=JSON.parse_string(FileAccess.get_file_as_string(wave_path))
+				if not wave_index is Dictionary or not projected is Dictionary:return {}
+				var stamp:Dictionary=wave_index.get("levels",{}).get(id,{})
+				if projected.get("id")!=id or stamp.get("sha256")!=FileAccess.get_sha256(wave_path) or projected.get("source_sha256")!=FileAccess.get_sha256("res://tests/m9_waves/"+id+".json"):return {}
+				c.wave=integers(projected.wave)
+			var catalog=get_script().new()
+			catalog.candidate=c
+			catalog.sample=id
+			catalog.free_army=true
+			catalog.band="N"
+			catalog.scenery="B2"
+			var special:Dictionary=c.goal.get("special",{})
+			var raids:Array=[]
+			for marker in special.get("markers",[]):
+				if marker.get("type")!="counterraid_nest":continue
+				for wave in c.wave.waves:
+					for spawn in wave.spawns:
+						if spawn.get("counterraid_group")==marker.id:
+							raids.append({"id":marker.id,"enemy":spawn.enemy,"lane":marker.lane,"wave":wave.wave})
+							break
+			catalog.effective_snap={"m67":{"identity":id},"goal":{"special":special},"native":{"counterraid":raids}}
+			if effective_snap.has("m12"):catalog.effective_snap["m12"]={"preview":true}
+			if expanded:
+				catalog.effective_snap["m9"]={"schema":"m9.runtime/1"}
+				catalog.effective_snap.native["wave_spawns"]=c.wave.waves.map(func(w):return w.spawns)
+			previews[id]=catalog.level(id)
+		return previews[id]
 	if (not mainline() and not approved(str(candidate.get("qid","")))) or id!=source_id():return super.level(id)
 	if not load_error.is_empty():return {}
 	if not layout.is_empty():return layout.get("level",{})
@@ -137,6 +182,12 @@ func level(id:String)->Dictionary:
 	var made:Dictionary=Maps.materialize(raw,sample,true,"B2",spec,additions,opt)
 	if not made.get("validation_errors",[]).is_empty():return fail(str(made.validation_errors))
 	var stage:Dictionary=made.level
+	if mainline():
+		stage.name=brief.title
+		stage.m67_kind=g.kind
+		stage.m67_mouths=r.mouths.size()
+		stage.region_id="region-%02d"%zone
+		stage.note={"boss":"击败首领并守住仓库","harvest":"完成收获目标","escort":"护送菜车入仓","dual":"两只粮筐都要守住","counterraid":"拆窝削减援军","outpost":"守仓并保护前哨","sluice":"留意自动切闸","multilane":"守住多路来客"}.get(g.kind,"守住仓库")
 	stage.m3_free_army=true;stage.m3_lane_labels=made.lane_meta.map(func(a):return a.label)
 	if g.get("kind")=="outpost" and mainline() or origin=="Q02":
 		var scout:Dictionary=g.get("outpost",{})
@@ -187,4 +238,6 @@ func level(id:String)->Dictionary:
 		var refused:String=adapter.finish(stage,made,special)
 		if not refused.is_empty():return fail(refused)
 		made.special=special.duplicate(true)
+	if mainline() and effective_snap.has("m12"):
+		if not load("res://tests/m12_theme.gd").apply_stage(stage,candidate):return fail("M12 关名、波次或候选不符")
 	layout=made;return stage

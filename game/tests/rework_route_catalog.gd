@@ -28,6 +28,7 @@ static func all(include_tier_ii:bool=false)->Dictionary:
 
 static func feasible(m,id:String,prospect:Dictionary={})->bool:
 	if not ROUTES.has(id):return false
+	if m.get("m8_enabled")==true:return preload("res://tests/m8_draft_rules.gd").allows(m,id,prospect)
 	var b=m.state.battle
 	var team=b.get("guardians",[]).filter(func(g):return g.hp>0)
 	if not prospect.is_empty():team.append(prospect) # value object; never deploy or mutate the actual battle

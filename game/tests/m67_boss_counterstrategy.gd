@@ -98,7 +98,7 @@ func one_attempt(variant:String)->Dictionary:
 						boss_record.min_hp=int(e.hp);boss_id=int(e.id)
 					boss_record.min_hp=mini(int(boss_record.min_hp),int(e.hp))
 					boss_record.max_px=maxf(float(boss_record.max_px),float(e.distance))
-			if wi==boss_wave and ticks%8==0 and b.commands_left>0 and b.food>=m.ACTIVE_SKILL_FOOD_COST:
+			if wi==boss_wave and ticks%8==0 and m.active_skill_ready_to_pay():
 				for e:Dictionary in b.enemies:
 					if not e.has("boss"):continue
 					var target:Vector2=m.enemy_position(e)

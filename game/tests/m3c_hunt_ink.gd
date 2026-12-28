@@ -29,6 +29,10 @@ func _exit_tree():
 
 func _ready():
 	super._ready()
+	if m.has_method("m67_active") and m.m67_active():
+		z_index=0
+		var actors:Node=app.main_view.actor_layer
+		if actors.get_parent()==get_parent():get_parent().move_child(self,actors.get_index())
 	region=str(app.main_view.m3c_region())
 	art.prepare(region)
 	initial_claims=m.claimed.duplicate()
@@ -40,6 +44,7 @@ func pick(p,double_click):
 	var key:String=str(at_point(p))
 	var handled:bool=super.pick(p,double_click)
 	if handled and not double_click and key!="" and not app.paused:
+		if m.has_method("m67_active") and m.m67_active():until=Time.get_ticks_msec()+1850
 		if (m.state.battle.phase=="battle" and prior!=m.order and m.order==key) or (m.state.battle.phase=="prep" and preview_key==key):
 			confirmed[key]=elapsed
 			queue_redraw()
@@ -101,7 +106,9 @@ func _process(delta):
 	var quiet:bool=m.state.settings.reduced_motion
 	if old_order!=str(m.order) or old_mod!=app.modal_open or old_phase!=b.phase or old_pause!=app.paused or old_caption!=caption_on or old_quiet!=quiet:
 		dirty=true
-	if old_tick!=b.tick and (hover_id!="" or m.order!=""):dirty=true
+	if m.has_method("m67_active") and m.m67_active():
+		if caption_on and (old_tick!=b.tick or until-Time.get_ticks_msec()<300):dirty=true
+	elif old_tick!=b.tick and (hover_id!="" or m.order!=""):dirty=true
 	old_order=str(m.order);old_mod=app.modal_open;old_phase=str(b.phase);old_pause=app.paused
 	old_tick=int(b.tick);old_caption=caption_on;old_quiet=quiet
 	if dirty:queue_redraw()

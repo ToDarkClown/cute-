@@ -1,0 +1,157 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"candidate_id": "G002-3f273aa1de399a79f5",
+		"cleared": [
+			"G001",
+			"L01"
+		],
+		"counter": 2,
+		"current_checkpoint": "D:/code/rabbit new art/cute-/tmp/checks/m67-m10-G002-1798348956635433800/progress.json",
+		"effective_id": "15479b2f9c80914c592ef8f21cd0764cb684ea6a6f879826c1c043cddeeb0c17",
+		"flags": [
+			"guide1.new",
+			"guide1.skill.manual",
+			"guide1.harvest",
+			"guide1.plant",
+			"guide1.bigmouth",
+			"guide1.M04",
+			"guide1.recall",
+			"guide1.levels.entry",
+			"guide1.lanes"
+		],
+		"id": "G002",
+		"next_sample": "G003",
+		"read": [
+			"levels.entry",
+			"lanes",
+			"range.foot",
+			"recall"
+		],
+		"settled_coins": 9200,
+		"wallet": 7600
+	},
+	"steps": [
+		{
+			"check": "M10 signed live journey",
+			"ok": true
+		},
+		{
+			"check": "M9 signed live journey",
+			"ok": true
+		},
+		{
+			"check": "unskipped first play",
+			"ok": true
+		},
+		{
+			"check": "single button levels.entry",
+			"ok": true
+		},
+		{
+			"check": "readable prompt levels.entry",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-levels.entry",
+			"ok": true
+		},
+		{
+			"check": "dismiss levels.entry",
+			"ok": true
+		},
+		{
+			"check": "real prep 0",
+			"ok": true
+		},
+		{
+			"check": "single button lanes",
+			"ok": true
+		},
+		{
+			"check": "readable prompt lanes",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-lanes",
+			"ok": true
+		},
+		{
+			"check": "dismiss lanes",
+			"ok": true
+		},
+		{
+			"check": "screenshot seed",
+			"ok": true
+		},
+		{
+			"check": "single button range.foot",
+			"ok": true
+		},
+		{
+			"check": "readable prompt range.foot",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-range.foot",
+			"ok": true
+		},
+		{
+			"check": "dismiss range.foot",
+			"ok": true
+		},
+		{
+			"check": "single button recall",
+			"ok": true
+		},
+		{
+			"check": "readable prompt recall",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-recall",
+			"ok": true
+		},
+		{
+			"check": "dismiss recall",
+			"ok": true
+		},
+		{
+			"check": "screenshot recall",
+			"ok": true
+		},
+		{
+			"check": "deliberate confirmed M9 withdrawal",
+			"ok": true
+		},
+		{
+			"check": "screenshot prep-0",
+			"ok": true
+		},
+		{
+			"check": "screenshot after-0",
+			"ok": true
+		},
+		{
+			"check": "real prep 1",
+			"ok": true
+		},
+		{
+			"check": "screenshot prep-1",
+			"ok": true
+		},
+		{
+			"check": "screenshot after-1",
+			"ok": true
+		},
+		{
+			"check": "normal settlement",
+			"ok": true
+		},
+		{
+			"check": "next confirmation",
+			"ok": true
+		}
+	]
+}

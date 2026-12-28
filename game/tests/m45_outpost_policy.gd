@@ -61,7 +61,7 @@ static func protect(t,m,opening:Array,follow:Array,n:int,key:String)->Dictionary
 		while b.phase=="battle" and ticks<8000:
 			# Pay normal active-skill grain only if post-bound enemies are now
 			# approaching and a real cast is available; target their actual point.
-			if b.outpost.hp>0 and "whistle_focus" in b.tools and b.food>=m.ACTIVE_SKILL_FOOD_COST and b.commands_left>0 and ticks-last_skill>=35:
+			if b.outpost.hp>0 and "whistle_focus" in b.tools and m.active_skill_ready_to_pay() and ticks-last_skill>=35:
 				var threats:Array=b.enemies.filter(func(e):return e.lane==b.outpost.lane and e.hp>0 and e.distance>=b.outpost.at-120 and e.distance<=b.outpost.at+6)
 				threats.sort_custom(func(a,z):return a.distance<z.distance)
 				if not threats.is_empty() and (threats.size()>=2 or b.outpost.hp<=20 or (threats[0].distance>=b.outpost.at-50 and threats[0].hp>=20)):

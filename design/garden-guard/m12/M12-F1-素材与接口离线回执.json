@@ -1,0 +1,174 @@
+{
+  "status": "offline_contract_pass",
+  "assumptions": "no claim of actual native gameplay, hats, natural win or performance; runtime tests are separate",
+  "approved_demo_sha256": "dda787c6ae94847ecc1714945413820577be2f54d5ed1513d719793832a05410",
+  "history_demo_sha256": "4506f01e93adaa481234a59f4e61ee25d22e9f747256a18c9d89dc498b8b20cd",
+  "source_png_dimensions": [
+    [
+      1774,
+      887
+    ],
+    [
+      1536,
+      1024
+    ]
+  ],
+  "source_rectangles": [
+    [
+      55,
+      31,
+      365,
+      366
+    ],
+    [
+      477,
+      110,
+      374,
+      288
+    ],
+    [
+      907,
+      79,
+      413,
+      318
+    ],
+    [
+      1358,
+      94,
+      379,
+      303
+    ],
+    [
+      52,
+      481,
+      362,
+      360
+    ],
+    [
+      448,
+      496,
+      415,
+      346
+    ],
+    [
+      902,
+      549,
+      391,
+      291
+    ],
+    [
+      1369,
+      487,
+      368,
+      355
+    ],
+    [
+      785,
+      52,
+      355,
+      238
+    ],
+    [
+      423,
+      98,
+      306,
+      228
+    ]
+  ],
+  "file_sha256": {
+    "battle_bigmouth_garden.png": "ddd5219fecb9b690a7ba2058a254201b98405ffd7ccbe07e70d002ffba465623",
+    "battle_default.png": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+    "battle_leaf_mask.png": "bc1abc680451fb2db5bd8fda31909750a0b2cd3de7440506f79ebae5b97b9514",
+    "bite.wav": "2ab3638035e41a8a10eda3adfaf2bc1d63bf20c207d702f868d448e28008cf98",
+    "f1_album.png": "3455d12c3a687bc77ee0ced908c392cd628563630fd8832ddd11c1a13175d468",
+    "f1_idle_source.png": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+    "life_bigmouth_garden.png": "9ca3f5ca52424dd102043069852e4968684e8997b95da99afed701ff1cad9f92",
+    "life_default.png": "965ae855afbde26fca48450c3734205c4b8f4846e50406e97c453866ffec3df2",
+    "life_leaf_mask.png": "792467e8c31e2141598657d594295665eabdc5b6a5548cae6e09b6b3129b29c0",
+    "paw.wav": "7a339e8d5722c8d845cb41025f48af77df1873a3fb4b985d45c37981a70f5fec",
+    "source_0.png": "805671a12523ec84bfbfc4a0151af67f80f5f7e9253e8d772d85ef1865172061",
+    "source_1.png": "c9480b264ae8f13b121a90be21d498709c279d3edfae45a51f12679198c7a481"
+  },
+  "life_motion_compatibility": {
+    "idle": [
+      4,
+      4.0,
+      true
+    ],
+    "walk": [
+      6,
+      8.0,
+      true
+    ],
+    "pet_start": [
+      2,
+      8.0,
+      false
+    ],
+    "pet_loop": [
+      4,
+      6.0,
+      true
+    ],
+    "pet_end": [
+      2,
+      8.0,
+      false
+    ],
+    "eat": [
+      6,
+      8.0,
+      false
+    ],
+    "play": [
+      6,
+      8.0,
+      true
+    ],
+    "held": [
+      2,
+      4.0,
+      true
+    ],
+    "land": [
+      2,
+      8.0,
+      false
+    ],
+    "drowsy": [
+      4,
+      4.0,
+      true
+    ],
+    "sleep_start": [
+      2,
+      6.0,
+      false
+    ],
+    "sleep_loop": [
+      4,
+      4.0,
+      true
+    ],
+    "wake": [
+      4,
+      8.0,
+      false
+    ],
+    "celebrate": [
+      4,
+      8.0,
+      false
+    ]
+  },
+  "foley_seconds": {
+    "paw": 0.12,
+    "bite": 0.1
+  },
+  "reference_files_by_scope": {
+    "production script": 65,
+    "historical/isolated script": 384,
+    "data": 17
+  },
+  "references": "includes stable identifier references and generic sprite API callsites in all production scripts / isolated scripts / top-level data. Frozen per-level data not repeated; ancestor paths do not imply a menu was played."
+}

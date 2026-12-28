@@ -1,0 +1,936 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"actual_actor_stats": {
+			"bell": {
+				"cost": 3,
+				"damage": 0,
+				"high_radius": 182,
+				"hp": 42,
+				"radius": 182,
+				"unlocked": true
+			},
+			"bigmouth": {
+				"cost": 2,
+				"damage": 11,
+				"high_radius": 94,
+				"hp": 126,
+				"radius": 94,
+				"unlocked": true
+			},
+			"claude": {
+				"cost": 5,
+				"damage": 9,
+				"high_radius": 151,
+				"hp": 46,
+				"radius": 119,
+				"unlocked": true
+			},
+			"deepseek": {
+				"cost": 4,
+				"damage": 10,
+				"high_radius": 155,
+				"hp": 46,
+				"radius": 123,
+				"unlocked": true
+			},
+			"fog": {
+				"cost": 3,
+				"damage": 2,
+				"high_radius": 97,
+				"hp": 40,
+				"radius": 97,
+				"unlocked": true
+			},
+			"healer": {
+				"cost": 2,
+				"damage": 0,
+				"high_radius": 184,
+				"hp": 44,
+				"radius": 184,
+				"unlocked": true
+			},
+			"longneck": {
+				"cost": 4,
+				"damage": 11,
+				"high_radius": 142,
+				"hp": 44,
+				"radius": 110,
+				"unlocked": true
+			},
+			"mushroom": {
+				"cost": 6,
+				"damage": 15,
+				"high_radius": 155,
+				"hp": 40,
+				"radius": 123,
+				"unlocked": true
+			}
+		},
+		"bgm": {
+			"loaded": "res://assets/audio/music/melty_night.mp3",
+			"playing": true,
+			"region": "region-04",
+			"required": "res://assets/audio/music/melty_night.mp3"
+		},
+		"candidate_id": "G291-00452be0fa53766c18",
+		"effective_id": "fc88de03afa6de59f774c7f7f8ebecc3d6086c3955874a7f17dce49881b39aab",
+		"growth": {
+			"budget": 783250,
+			"id": "C",
+			"includes_defeat_income": false,
+			"includes_garden_income": false,
+			"includes_garden_purchases": false,
+			"includes_replays": false,
+			"income": 1500250,
+			"income_source": "sequential_candidate_reward_budget",
+			"label": "自然正常养成 · 均衡",
+			"opening": 6000,
+			"purchases": [
+				{
+					"after": 0,
+					"cost": 1500,
+					"gate": "",
+					"id": "roots",
+					"rank": 1
+				},
+				{
+					"after": 2,
+					"cost": 3000,
+					"gate": "",
+					"id": "watch",
+					"rank": 1
+				},
+				{
+					"after": 7,
+					"cost": 4200,
+					"gate": "G006",
+					"id": "bark",
+					"rank": 1
+				},
+				{
+					"after": 11,
+					"cost": 4500,
+					"gate": "",
+					"id": "paper",
+					"rank": 1
+				},
+				{
+					"after": 16,
+					"cost": 4800,
+					"gate": "G008",
+					"id": "herbs",
+					"rank": 1
+				},
+				{
+					"after": 20,
+					"cost": 5400,
+					"gate": "",
+					"id": "reach",
+					"rank": 1
+				},
+				{
+					"after": 24,
+					"cost": 4500,
+					"gate": "",
+					"id": "orbit",
+					"rank": 1
+				},
+				{
+					"after": 29,
+					"cost": 5400,
+					"gate": "",
+					"id": "commands",
+					"rank": 1
+				},
+				{
+					"after": 32,
+					"cost": 5600,
+					"gate": "G012",
+					"id": "aid",
+					"rank": 1
+				},
+				{
+					"after": 37,
+					"cost": 6500,
+					"gate": "G030",
+					"id": "spore",
+					"rank": 1
+				},
+				{
+					"after": 41,
+					"cost": 7400,
+					"gate": "G018",
+					"id": "sentinel",
+					"rank": 1
+				},
+				{
+					"after": 48,
+					"cost": 9000,
+					"gate": "",
+					"id": "strike",
+					"rank": 1
+				},
+				{
+					"after": 51,
+					"cost": 7500,
+					"gate": "G050",
+					"id": "bark",
+					"rank": 2
+				},
+				{
+					"after": 57,
+					"cost": 8500,
+					"gate": "G050",
+					"id": "herbs",
+					"rank": 2
+				},
+				{
+					"after": 61,
+					"cost": 10000,
+					"gate": "G050",
+					"id": "aid",
+					"rank": 2
+				},
+				{
+					"after": 66,
+					"cost": 9000,
+					"gate": "G065",
+					"id": "watch",
+					"rank": 2
+				},
+				{
+					"after": 71,
+					"cost": 10500,
+					"gate": "G050",
+					"id": "spore",
+					"rank": 2
+				},
+				{
+					"after": 77,
+					"cost": 12000,
+					"gate": "G055",
+					"id": "sentinel",
+					"rank": 2
+				},
+				{
+					"after": 82,
+					"cost": 13500,
+					"gate": "G010",
+					"id": "nurture",
+					"rank": 1
+				},
+				{
+					"after": 88,
+					"cost": 10800,
+					"gate": "G025",
+					"id": "pantry",
+					"rank": 1
+				},
+				{
+					"after": 92,
+					"cost": 12600,
+					"gate": "G040",
+					"id": "harvest_yield",
+					"rank": 1
+				},
+				{
+					"after": 99,
+					"cost": 15000,
+					"gate": "G090",
+					"id": "spec_mushroom",
+					"rank": 1
+				},
+				{
+					"after": 104,
+					"cost": 15300,
+					"gate": "G060",
+					"id": "front_guard",
+					"rank": 1
+				},
+				{
+					"after": 110,
+					"cost": 18900,
+					"gate": "G075",
+					"id": "harvest_shield",
+					"rank": 1
+				},
+				{
+					"after": 118,
+					"cost": 16000,
+					"gate": "G065",
+					"id": "strike",
+					"rank": 2
+				},
+				{
+					"after": 122,
+					"cost": 15000,
+					"gate": "G120",
+					"id": "spec_bigmouth",
+					"rank": 1
+				},
+				{
+					"after": 129,
+					"cost": 15000,
+					"gate": "G125",
+					"id": "spec_claude",
+					"rank": 1
+				},
+				{
+					"after": 135,
+					"cost": 18000,
+					"gate": "G085",
+					"id": "front_guard",
+					"rank": 2
+				},
+				{
+					"after": 140,
+					"cost": 15000,
+					"gate": "G140",
+					"id": "spec_healer",
+					"rank": 1
+				},
+				{
+					"after": 148,
+					"cost": 18000,
+					"gate": "G105",
+					"id": "bark",
+					"rank": 3
+				},
+				{
+					"after": 154,
+					"cost": 19000,
+					"gate": "G105",
+					"id": "herbs",
+					"rank": 3
+				},
+				{
+					"after": 161,
+					"cost": 22500,
+					"gate": "G105",
+					"id": "aid",
+					"rank": 3
+				},
+				{
+					"after": 170,
+					"cost": 26000,
+					"gate": "G160",
+					"id": "spec_mushroom",
+					"rank": 2
+				},
+				{
+					"after": 178,
+					"cost": 24000,
+					"gate": "G105",
+					"id": "spore",
+					"rank": 3
+				},
+				{
+					"after": 186,
+					"cost": 25000,
+					"gate": "G130",
+					"id": "watch",
+					"rank": 3
+				},
+				{
+					"after": 195,
+					"cost": 26000,
+					"gate": "G190",
+					"id": "spec_bigmouth",
+					"rank": 2
+				},
+				{
+					"after": 202,
+					"cost": 26000,
+					"gate": "G195",
+					"id": "spec_claude",
+					"rank": 2
+				},
+				{
+					"after": 212,
+					"cost": 32500,
+					"gate": "G140",
+					"id": "sentinel",
+					"rank": 3
+				},
+				{
+					"after": 220,
+					"cost": 26000,
+					"gate": "G210",
+					"id": "spec_healer",
+					"rank": 2
+				},
+				{
+					"after": 231,
+					"cost": 40000,
+					"gate": "G130",
+					"id": "strike",
+					"rank": 3
+				},
+				{
+					"after": 243,
+					"cost": 38000,
+					"gate": "G180",
+					"id": "bark",
+					"rank": 4
+				},
+				{
+					"after": 254,
+					"cost": 39500,
+					"gate": "G180",
+					"id": "herbs",
+					"rank": 4
+				},
+				{
+					"after": 266,
+					"cost": 42000,
+					"gate": "G180",
+					"id": "aid",
+					"rank": 4
+				},
+				{
+					"after": 278,
+					"cost": 45000,
+					"gate": "G180",
+					"id": "spore",
+					"rank": 4
+				},
+				{
+					"after": 290,
+					"cost": 48000,
+					"gate": "G165",
+					"id": "front_guard",
+					"rank": 3
+				}
+			],
+			"ranks": {
+				"aid": 4,
+				"bark": 4,
+				"commands": 1,
+				"front_guard": 3,
+				"harvest_shield": 1,
+				"harvest_yield": 1,
+				"herbs": 4,
+				"nurture": 1,
+				"orbit": 1,
+				"pantry": 1,
+				"paper": 1,
+				"reach": 1,
+				"roots": 1,
+				"sentinel": 3,
+				"spec_bigmouth": 2,
+				"spec_claude": 2,
+				"spec_healer": 2,
+				"spec_mushroom": 2,
+				"spore": 4,
+				"strike": 3,
+				"watch": 3
+			},
+			"remaining": 724350,
+			"simulated_after": 290,
+			"spent": 781900,
+			"style": "balanced",
+			"uses_random_game_income": false
+		},
+		"growth_hash": "8353e9ce8cc642ee5c6af13300b47da9c7340b79a1dc1b2b1b50ce9a14e284b1",
+		"id": "G291",
+		"initial_food": 19,
+		"m10": {
+			"base_m9_effective_id": "447598f052f9ff9a64b78ac3bbb7068961f08ea0c15ec429e7c57b642a9d7a55",
+			"early_dual": false,
+			"id": "G291",
+			"old_spacing": false,
+			"producer_sha256": "4c7d8dd1ae42db0b4b967b07dcc09d7796e8ef14ab1a0c185fe12cb59df47be7",
+			"profile_tag": "m10",
+			"schema": "m10.runtime/1",
+			"scripts": {
+				"tests/m10_badges/route_badges.svg": "7f78c5c775336cafd94d5d72a30fb8ce29c621b02d52799e3558309b7dc98973",
+				"tests/m10_burn_ink.gd": "c737b7de50834497482f6a3de317a52dcee62b99fa8dcd607c479023a703829e",
+				"tests/m10_burn_state.gd": "a71b94644b05aa98fb20ab293e3bb70d8db3162643fbe1d5b531ff43dddbe076",
+				"tests/m10_cadence_recorder.gd": "0aa7a83f26ed42d5dee899e1d41c8d0406d6b461d4447994cfec8118f5e78ff9",
+				"tests/m10_campaign_rules.gd": "225a25c8410166f811a09dc86bc516ea9fb505475044987fceb158373c8e4582",
+				"tests/m10_cast_origins.gd": "e20c27ab447829ab1ae8b39b9f849bca51b0f2fe7ce44721db8ea92fe94041f5",
+				"tests/m10_combat.gd": "ade295ade4c204c28af3318e0d5cd7f945508d90dffd9d04df3644d315d6b873",
+				"tests/m10_enemy_hud.gd": "71faeac783b545d3bc8f8bf564e8e0fb4e5f40ee1790fc9b94973eeb3608fcac",
+				"tests/m10_route_badge.gd": "507bdcba56f9091b15bfcdb7491e247e9666b2328a8bfd5f8b816ae96aac7ac0",
+				"tests/m10_spacing.gd": "5b07f00d0e29883df32bdb833c8031a89b6de3d51752899c8fbb7cedf89ac2ca",
+				"tests/m10_spacing_controlled.gd": "a7955b3e7cdee869f9e71ee21dc9d37e9180d7aa688529e3f64d33f9f9f700af",
+				"tests/m10_spacing_metrics.gd": "5d73d7f0227fa592413529e25943806546227c0ea6657ffd7f073f086191cca8",
+				"tests/m2_g134_hud.gd": "5846ddfc5a07910450ce9b10470d0518cc59346113c45ce75d2716bff3da7317",
+				"tests/m67_app.gd": "19d07a180520fbfe4244c0a0cec2a895a510ac91995e405c8d8932004db9b959",
+				"tests/m67_combat.gd": "5d8452f0904967112bb9d183aca4f4c87aeaac6c8f8f04acc8081d1b7771ec1e",
+				"tests/m67_guide.gd": "feb4101f7c94b25d7f84aadfd8b5f9f1e93cdd00f4e950d90a3c8dc5058a1472",
+				"tests/m67_input.gd": "dc5cd59f155b6f1ec70925c03bc08daf61e2c8dd2a11a566fc2782fd94e3c93c",
+				"tests/m67_map_view.gd": "886c96aaf3666f3b1b7343dc6fdbcda7761321ac52a371192c2440f7e17130d2",
+				"tests/m67_play.gd": "403c7ba1d3287dfddfb7b081b39e9f05b57fc4fee5fecff8b4c4e0db866da3a0",
+				"tests/m67_session.gd": "4019eca2150b35dbba02b9af2ad5d9027c78ad731c6510958905caa736fafca8",
+				"tests/m8_contact_ink.gd": "4aba3011ec550d6b2773bdc0202c2dc035ff7e6dc02d8d200355a2a87f3cac5d",
+				"tests/m8_field_ink.gd": "d9b817dede0c9503d5891cb212ca3ea4dcb35a8b83f4201e5d8bed6f6467a4f8",
+				"tests/m8_fire_field.gd": "eace9a0e7b17d74cefda82e35dedb752668b84000d9fc43d9ef1e5fd6c13a5ce",
+				"tests/m9_campaign_rules.gd": "309fb7ae6e33a88dd0e173abd3341f925b7beb6de47e961d40cc6cdf315e4678",
+				"tests/m9_fire_ink.gd": "fc047a406365df63fec37f080f3bc1566f85b2fd3479ac6ea1d84e648b3da580",
+				"tests/m9_guard_card.gd": "c69eff1297ecbc1fb20cd272d751b75aa2587863cc6777e65d4cb5f3a98fce86",
+				"tests/m9_guard_card_data.gd": "981a4cb5d53d318a44e0cb22331b69f72eccf6dd4ad1753f9c31d8928dee467e",
+				"tests/m9_guide.gd": "116eb2cadb400f06ca8388be6577f7ac2dbc0910504c584f26fec400dbf4c39c",
+				"tests/rework_campaign_model.gd": "43a7df450ee6d1e9866065b165bc7072bb25ac8a83a1c16d885bff8fd861697c",
+				"tests/rework_evolution_vignette.gd": "b8df61f20e6284b3cb67f334aebb7398e791474c388c9d36ef26c288abf91ef6",
+				"tests/rework_ui_marks.gd": "a3f514b624485f8cf489d037b62fd50de43d88b13d1900badb65c04c5f75f9c3"
+			},
+			"wave_index_sha256": "d1955cac8f008ec31f48c492804d636c338de05a0cdc0c0ea6e335ad58023f96",
+			"wave_sha256": "6f9b0fc7cd4be8d33701c93cd8e2f1bf750ed067445b69cd7560aa4edd768ae3"
+		},
+		"m11": {
+			"base_m10_effective_id": "48b0bfdce8386c915b81d8dd1a3d876995fa9688b52528d2c5148a4fce2ac790",
+			"early_dual": false,
+			"economy": {
+				"active_cost": 2,
+				"cat_cost": 5,
+				"commands_first_cost": 1,
+				"evolution": [
+					4,
+					4
+				],
+				"longneck_cost": 4
+			},
+			"id": "G291",
+			"m10_waves": false,
+			"no_fx": false,
+			"producer_sha256": "5a4c35cc4e91afc8388b40726c50b0584b3586d29fee3d99bfc0aa1b1ea56975",
+			"profile_tag": "m11",
+			"schema": "m11.runtime/1",
+			"scripts": {
+				"scripts/garden_guard/s5_app.gd": "0be7160098e81bc95f3aaec8959a1529dc5ed49af5a05003d4a8139d11d6b913",
+				"scripts/garden_guard/s5_campaign_skills.gd": "17004dc19683a1158a597a907cd839e4c716b66253494dd964bba9155b516547",
+				"scripts/garden_guard/s5_combat_v2.gd": "eb8fcf3ea56e077aac5ca74f7a8b043c77a5d1f040bfdf0952217af1ad72194a",
+				"scripts/garden_guard/s5_field_guide.gd": "51e8acd046b52dff2f3765c006dd891a3c3a64e5ecde8a7291e0dda9cffcc6fd",
+				"scripts/garden_guard/s5_main_view.gd": "667d233dd35086f359760bdefeebf0bd849acb5cab457e08fb28cf60d78df180",
+				"scripts/garden_guard/s5_menus.gd": "67c6fbe19af06396d0476746582c6482c161bac2b0527a790cf73b3345dad6f0",
+				"scripts/garden_guard/s5_model.gd": "a348ce3fa11cc680c6d55e7fa3cea2df2e34f55cebe0cf96a447c779d3fa5292",
+				"scripts/garden_guard/s5_talent_tree.gd": "5b96f0cda47639f453dae02ed0404ebd906219d1671882dcaec27ab120b91b26",
+				"scripts/garden_guard/s7_campaign_result.gd": "e0047b5468682afc2bfcca525236f30f49eccbf44d494a1268144a136e1bfb91",
+				"tests/campaign_codex/book.gd": "04cc8a75f247f60b9188dd4243073fab20ef9ca0fe6255a8a28d9f18d399044b",
+				"tests/campaign_codex/catalog.gd": "df7bb3c7943539e071a56eaf6c0375b7402dc7709b2f784ec39416e1681cf8ef",
+				"tests/campaign_codex/index.json": "2c360c754c3241e0f0ea32f8c38adeb1de678243368445d488d59fc19e37ee0b",
+				"tests/campaign_codex/m11_index.json": "8111c2ea7ade5d914819dc68e4b2710dd5f594b3e131dabb548f61b4d977114e",
+				"tests/campaign_codex/m11_probe.gd": "c08981ba3c488a8f0ffa8ef74ccbf8bf96dfdf5488c0ed21ad8f766e816ff220",
+				"tests/campaign_codex/notes.json": "3dd47c07068052998a3e8a3119d4763302810fcc51176b26c3fb561ffc9797af",
+				"tests/campaign_codex/preview.gd": "fa604189b308b25bcc129f09a6ae9b98eee086e8a4421158f574d1bdc4d53256",
+				"tests/campaign_codex/preview.tscn": "b6462cb8e7855b92e14e8c413eca32a87ff38d424462c030bdbf626d7cc69d3d",
+				"tests/campaign_codex/vignette.gd": "fe25bbcd1a96fa9a53218761b23ded1b04e21faef058c8509707d19027ebc081",
+				"tests/m11_attack_adapter.gd": "6becc1d7f02382b1d4f3607138e876149a2f4219a87b1d49edfd0daf222dc9ab",
+				"tests/m11_attack_brush.gd": "76ed396a5e814934377e9219a4775a4941b355bfc7f77dfa4fe380c0b8e9b997",
+				"tests/m11_attack_capture.gd": "605609fc4354d2ee9472cacf3fe7b147762adb3fcae7479b55e8c3e64c568cfe",
+				"tests/m11_attack_gallery.gd": "50eb5fbed699ac72b05f258bf5aab47c92a6eb7f46efed20fafbf92b91e62fc0",
+				"tests/m11_attack_layer.gd": "af27e9a6c1637973d572f62b45e21efea66aa6fd09a3ee29bd2ab7a52fa0a1c1",
+				"tests/m11_audio_bank.gd": "ea6ae3befbae7cc6f2ff8ceaddeedff5a33935a678ce1244eaadfce14a68ae17",
+				"tests/m11_audio_native_tap.gd": "ba27fa768f0225dba02740572ce7e8d97912c9460091e81226985da34f1812d0",
+				"tests/m11_campaign_rules.gd": "e7a38767a7ca8abcbee5809e14a02a41b3ff3ec695958f85dd8f10e342b73f4b",
+				"tests/m11_codex_bridge.gd": "7a0419255080b1e1122a59c030b54887629776e1225ae7c9303b61485276c570",
+				"tests/m11_copy.gd": "4894219386a09e6bf3c055bef39ae35c5c6e59f1f3bd16bbcb3bd3ce124182a5",
+				"tests/m11_fx/attack_atlas.svg": "013ea04927c38eeceaf35fdf4675f6aec788cf487772c52ccd92ecadb0d1e395",
+				"tests/m11_fx_audio/manifest.json": "863512159f648acf43ebf7ff6a024f4ed390222d43b2a8af47b57a071666f14f",
+				"tests/m11_fx_audio/one_shots.wav": "0a7326bded3ab1fafd0d9ecc4eca6853b56992d6232d5f7da00fcb4011c27c0b",
+				"tests/m11_qualification.gd": "642bb6ddbfe88a623375bda6794bb47091f0f4d644bbbf6e3a5db2655397278a",
+				"tests/m11_skill_rules.gd": "693683c942d2ebaeff3c50f749d581980bae82098965d64a3e74524c4410c51b",
+				"tests/m11_sniper.gd": "d837dbca09f615736e55ae93a507e39f0bc812031451c18c2e020bba6098a7b9",
+				"tests/m11_talent_tree.gd": "e43046b4889ea4e0c854803d4fbfde3d3fbf9537a59c62d5ecaac052413652c3",
+				"tests/m11_unlock_feedback.gd": "59ee2e87f09b1f730f615a374831f86515920b80b8be7dd72c37c07f7b87a734",
+				"tests/m1_g134_view.gd": "e7958ad533b3d116cf466a7904bdff1b4c62a05326e7a5958efcce802b59166e",
+				"tests/m3_map_view.gd": "dc0d851510da6ca13a824f3acf532640e56e9135f4eea3167fc3db29ec19a56f",
+				"tests/m45_boss_alert.gd": "db3bfbe1735c4361e95c61e1a11e3090b9906c9022222fdf25341371b7baf710",
+				"tests/m45_map_view.gd": "1c4a6591a1c5eb3391a6fa66b5c1cc4105e35b7b4d5942a681806d899a9b0be6",
+				"tests/m45_roster_trial.gd": "bc11b58c81385d5c162bd2036541cb5e67cfd036c821070f30acb5887cac108f",
+				"tests/m67_app.gd": "19d07a180520fbfe4244c0a0cec2a895a510ac91995e405c8d8932004db9b959",
+				"tests/m67_boss_counterstrategy.gd": "a568158c237d9a63ab806151b5352d40686624442de36bb52695bdb532edf456",
+				"tests/m67_combat.gd": "5d8452f0904967112bb9d183aca4f4c87aeaac6c8f8f04acc8081d1b7771ec1e",
+				"tests/m67_counterstrategy.gd": "5d57318d3d6a2be29fcbbdb01f7d661d6d720a4b6d6c8cc6f8eab42c05b41dfd",
+				"tests/m67_generic_counterstrategy.gd": "e73b3967bfbfcecea60836e136db05dbda00ebccbad8bdde4a9ba1ad22f21058",
+				"tests/m67_guide.gd": "feb4101f7c94b25d7f84aadfd8b5f9f1e93cdd00f4e950d90a3c8dc5058a1472",
+				"tests/m67_input.gd": "dc5cd59f155b6f1ec70925c03bc08daf61e2c8dd2a11a566fc2782fd94e3c93c",
+				"tests/m67_map_view.gd": "886c96aaf3666f3b1b7343dc6fdbcda7761321ac52a371192c2440f7e17130d2",
+				"tests/m67_play.gd": "403c7ba1d3287dfddfb7b081b39e9f05b57fc4fee5fecff8b4c4e0db866da3a0",
+				"tests/m67_session.gd": "4019eca2150b35dbba02b9af2ad5d9027c78ad731c6510958905caa736fafca8",
+				"tests/m8_draft_rules.gd": "782064f5d37352bbac66fd48a5aa2317d5d1b35d6f70e63f7de1df4814b30a0a",
+				"tests/m8_ranged_routes.gd": "91652705be07de00880547ec1317b2dc85eb51a7bda64c5b6962ec82f034f19c",
+				"tests/m9_evolution_fx.gd": "d70abb47db97cc8fc059955ca6b58afcb1c90360b2291c2811783e80f33bc0a9",
+				"tests/m9_guard_card.gd": "c69eff1297ecbc1fb20cd272d751b75aa2587863cc6777e65d4cb5f3a98fce86",
+				"tests/m9_guard_card_data.gd": "981a4cb5d53d318a44e0cb22331b69f72eccf6dd4ad1753f9c31d8928dee467e",
+				"tests/m9_guide.gd": "116eb2cadb400f06ca8388be6577f7ac2dbc0910504c584f26fec400dbf4c39c",
+				"tests/rework_campaign_model.gd": "43a7df450ee6d1e9866065b165bc7072bb25ac8a83a1c16d885bff8fd861697c",
+				"tests/rework_route_combat.gd": "a8a5f392876a4f2c9f5a3a10583588d61f117ee011e49f0763b457ff6fd76b66",
+				"tests/rework_route_combat_base.gd": "06ba7072847e09d5660558f9658fdbd7e724b2df3165a43ba173c038d749fba5",
+				"tests/rework_t10_fx.gd": "efac5652c702a0bdbf6b930ac8311a4fe4f9222fdcc0b936a17307d413ca4933",
+				"tests/rework_ui.gd": "09474ca7d22025cf607d7bb3fbc632c7db82f63c51dfa9e9a8ca2b2c76aa513c",
+				"tests/rework_ui_menu.gd": "540f6833cab150a777ee3833cfbc318b1ec34dd8b4836245a46f78a841f553be"
+			},
+			"waves": {
+				"direct": 220,
+				"index_sha256": "51ce165713dfe573f5c6abc9366cb987d1680907a1e9a82d8488fc9efcc39258",
+				"mode": "m11-ranged",
+				"queue_sha256": "6d50c9620683d3856544bff014bb2c513fec0eb40f7080309833c083fc9e0290",
+				"revision": "m11.ranged/1.0",
+				"source_wave_sha256": "6f9b0fc7cd4be8d33701c93cd8e2f1bf750ed067445b69cd7560aa4edd768ae3",
+				"wave_sha256": "236bea89527d7e0e20edf5fc73979bfbb029b5341df12dc3945b3d49e43fb233",
+				"waves": 10
+			}
+		},
+		"m8": {
+			"base_effective_id": "548d57acb8b1cd030c2130976b695150811dc0381168b62a140760bff77ba61c",
+			"cards": true,
+			"fx": true,
+			"mat_limit": 2,
+			"mode": "full",
+			"skills": true
+		},
+		"m9": {
+			"early_dual": false,
+			"economy": {
+				"cat_cost": 5,
+				"e1": 4,
+				"e2": 4,
+				"harvest": "unchanged-m8-per-harvest"
+			},
+			"id": "G291",
+			"offer_waves": [
+				1,
+				3,
+				6
+			],
+			"old_to_new": {
+				"1": 1,
+				"2": 2,
+				"3": 4,
+				"4": 6,
+				"5": 8,
+				"6": 10
+			},
+			"producer_sha256": "4dc0685a4b2bf61338d068064214a23571482f7fc2d2865b6af764e665501c6a",
+			"profile_tag": "m9",
+			"revision": "m9.rhythm/1.0",
+			"rhythm": [
+				{
+					"direct": 20,
+					"lane_direct": {
+						"0": 20
+					},
+					"name": "开局布防",
+					"old_wave": 1,
+					"purpose": "开局布防 · 清群爽潮",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 251,
+					"wave": 1
+				},
+				{
+					"direct": 21,
+					"lane_direct": {
+						"0": 21
+					},
+					"name": "二线站稳",
+					"old_wave": 2,
+					"purpose": "二线站稳 · 果壳远投",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 362,
+					"wave": 2
+				},
+				{
+					"direct": 22,
+					"lane_direct": {
+						"0": 22
+					},
+					"name": "援队接阵",
+					"old_wave": null,
+					"purpose": "先遣快怪接后排支援，观察单点集火与前排续航。",
+					"role": "relay",
+					"showcase": false,
+					"tail_tick": 360,
+					"wave": 3
+				},
+				{
+					"direct": 19,
+					"lane_direct": {
+						"0": 19
+					},
+					"name": "原编队实战",
+					"old_wave": 3,
+					"purpose": "原编队实战 · 掘地绕后",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 240,
+					"wave": 4
+				},
+				{
+					"direct": 18,
+					"lane_direct": {
+						"0": 18
+					},
+					"name": "田间空隙",
+					"old_wave": null,
+					"purpose": "两段低压轻兵之间留真实空隙，用于回防、寻宝或恢复。",
+					"role": "breath",
+					"showcase": false,
+					"tail_tick": 297,
+					"wave": 5
+				},
+				{
+					"direct": 21,
+					"lane_direct": {
+						"0": 21
+					},
+					"name": "原编队实战",
+					"old_wave": 4,
+					"purpose": "原编队实战 · 支援混编",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 351,
+					"wave": 6
+				},
+				{
+					"direct": 25,
+					"lane_direct": {
+						"0": 25
+					},
+					"name": "春垄连阵",
+					"old_wave": null,
+					"purpose": "成排编队进入直线，检验穿透与地面持续伤害。",
+					"role": "row",
+					"showcase": true,
+					"tail_tick": 383,
+					"wave": 7
+				},
+				{
+					"direct": 22,
+					"lane_direct": {
+						"0": 22
+					},
+					"name": "原编队实战",
+					"old_wave": 5,
+					"purpose": "原编队实战 · 交错怪潮",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 402,
+					"wave": 8
+				},
+				{
+					"direct": 30,
+					"lane_direct": {
+						"0": 30
+					},
+					"name": "满垄丰收",
+					"old_wave": null,
+					"purpose": "轻型怪集中分批涌入主火力区，让已成型的范围阵容打满。",
+					"role": "bloom",
+					"showcase": true,
+					"tail_tick": 407,
+					"wave": 9
+				},
+				{
+					"direct": 22,
+					"lane_direct": {
+						"0": 22
+					},
+					"name": "最终守护",
+					"old_wave": 6,
+					"purpose": "最终守护 · 高速突破",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 296,
+					"wave": 10
+				}
+			],
+			"route_capacity": 3,
+			"schema": "m9.runtime/1",
+			"scripts": {
+				"tests/m3_session.gd": "6a12f46a9d4cb6ea143aaf29f640ade09a6172726bebf17d78909592411dc0e0",
+				"tests/m45_catalog.gd": "1d6f6ab4099c99085a5016027d5400cdff382f7b33f5f797f47d4e83ed1c0b06",
+				"tests/m45_effective.gd": "06eb76c8b5abfdfb91d25f1a72ff690648d1680a86560ff2552b70473316affe",
+				"tests/m45_q07.gd": "dd7e35ce2a0bd6caeea6fdfa4e01b191365ad75296640f3ad5f8beedcb4bf3b7",
+				"tests/m67_app.gd": "19d07a180520fbfe4244c0a0cec2a895a510ac91995e405c8d8932004db9b959",
+				"tests/m67_guide.gd": "feb4101f7c94b25d7f84aadfd8b5f9f1e93cdd00f4e950d90a3c8dc5058a1472",
+				"tests/m67_input.gd": "dc5cd59f155b6f1ec70925c03bc08daf61e2c8dd2a11a566fc2782fd94e3c93c",
+				"tests/m67_map_view.gd": "886c96aaf3666f3b1b7343dc6fdbcda7761321ac52a371192c2440f7e17130d2",
+				"tests/m67_play.gd": "403c7ba1d3287dfddfb7b081b39e9f05b57fc4fee5fecff8b4c4e0db866da3a0",
+				"tests/m67_session.gd": "4019eca2150b35dbba02b9af2ad5d9027c78ad731c6510958905caa736fafca8",
+				"tests/m67_special.gd": "bb1083bf8cdb276823df10362516e39a7db685d4fd2bf6515b9694b93c72e8af",
+				"tests/m8_contact_ink.gd": "4aba3011ec550d6b2773bdc0202c2dc035ff7e6dc02d8d200355a2a87f3cac5d",
+				"tests/m8_field_ink.gd": "d9b817dede0c9503d5891cb212ca3ea4dcb35a8b83f4201e5d8bed6f6467a4f8",
+				"tests/m8_fire_field.gd": "eace9a0e7b17d74cefda82e35dedb752668b84000d9fc43d9ef1e5fd6c13a5ce",
+				"tests/m8_fire_rain.gd": "56a1b67f7b40dc786a3c48f09cb8db80b700dbbc92d2ad6831eee83842628b45",
+				"tests/m9_campaign_rules.gd": "309fb7ae6e33a88dd0e173abd3341f925b7beb6de47e961d40cc6cdf315e4678",
+				"tests/m9_evolution_fx.gd": "d70abb47db97cc8fc059955ca6b58afcb1c90360b2291c2811783e80f33bc0a9",
+				"tests/m9_evolution_ink.gd": "54e332ba2045755bddf22326e9b5a1b4c6a9a143a387f83d903c5c6e8545a4bf",
+				"tests/m9_evolution_wipe.gdshader": "86d1e3d0c07e6f07da719c5193eb3c75fa7f62cd1fe9ff62b89f7c702b000a4e",
+				"tests/m9_fire_ink.gd": "fc047a406365df63fec37f080f3bc1566f85b2fd3479ac6ea1d84e648b3da580",
+				"tests/m9_guard_card.gd": "c69eff1297ecbc1fb20cd272d751b75aa2587863cc6777e65d4cb5f3a98fce86",
+				"tests/m9_guard_card_data.gd": "981a4cb5d53d318a44e0cb22331b69f72eccf6dd4ad1753f9c31d8928dee467e",
+				"tests/m9_guide.gd": "116eb2cadb400f06ca8388be6577f7ac2dbc0910504c584f26fec400dbf4c39c",
+				"tests/rework_campaign_model.gd": "43a7df450ee6d1e9866065b165bc7072bb25ac8a83a1c16d885bff8fd861697c",
+				"tests/rework_t10_fx.gd": "efac5652c702a0bdbf6b930ac8311a4fe4f9222fdcc0b936a17307d413ca4933",
+				"tests/rework_trial_session.gd": "81cfab74a2e762bac410fb1146f5a7b5a33cff19555840f30c62d367a949d2f5",
+				"tests/rework_ui_menu.gd": "540f6833cab150a777ee3833cfbc318b1ec34dd8b4836245a46f78a841f553be"
+			},
+			"source_sha256": "a6aace8a8b963639372cc30708d8dcb1c95f81af417366e1543c0fd6db361507",
+			"wave_index_sha256": "d1955cac8f008ec31f48c492804d636c338de05a0cdc0c0ea6e335ad58023f96",
+			"wave_sha256": "6f9b0fc7cd4be8d33701c93cd8e2f1bf750ed067445b69cd7560aa4edd768ae3"
+		},
+		"region": "region-04",
+		"scope": "isolated real model",
+		"waves": [
+			20,
+			21,
+			22,
+			19,
+			18,
+			21,
+			25,
+			22,
+			30,
+			22
+		]
+	},
+	"steps": [
+		{
+			"check": "M67 actual free army and fixed placement",
+			"ok": true
+		},
+		{
+			"check": "G identity and real visual region",
+			"ok": true
+		},
+		{
+			"check": "native region selects its own BGM stream",
+			"ok": true
+		},
+		{
+			"check": "two legally bought real mouth defenders",
+			"ok": true
+		},
+		{
+			"check": "stale choice produces no effects",
+			"ok": true
+		},
+		{
+			"check": "screenshot M11-free-choice-before",
+			"ok": true
+		},
+		{
+			"check": "one live visual after click",
+			"ok": true
+		},
+		{
+			"check": "camp fallback iff no deployed counterpart",
+			"ok": true
+		},
+		{
+			"check": "all deployed counterparts simultaneously",
+			"ok": true
+		},
+		{
+			"check": "free choice is not a four-grain stage payment",
+			"ok": true
+		},
+		{
+			"check": "overlay never consumes input",
+			"ok": true
+		},
+		{
+			"check": "screenshot M11-free-choice-all",
+			"ok": true
+		},
+		{
+			"check": "screenshot M11-free-choice-hold",
+			"ok": true
+		},
+		{
+			"check": "repeat pressed stale card never replays",
+			"ok": true
+		},
+		{
+			"check": "real PCM bank available",
+			"ok": true
+		},
+		{
+			"sound_proof": "engine voice scheduling only, not loopback/human listening",
+			"unlock_audio": {
+				"clips": 31,
+				"dropped": {},
+				"last_start_ms": 11784,
+				"loaded": true,
+				"played": {
+					"unlock": 1
+				},
+				"playing": 0,
+				"voices": 8
+			}
+		},
+		{
+			"m11_unlock_native_audio": {
+				"active_stereo_samples": 55118,
+				"discarded_frames": 0,
+				"frames": 139776,
+				"hard_clip_samples": 0,
+				"peak": 0.191351026296616,
+				"rate": 48000,
+				"rms": 0.0140227333964469,
+				"saved": true,
+				"scope": "M11 original in-engine voice stem at unity, before existing game bus; not device output or a listening test"
+			}
+		},
+		{
+			"check": "native original unlock voice nonzero and not clipped",
+			"ok": true
+		},
+		{
+			"check": "expires without extra choices",
+			"ok": true
+		},
+		{
+			"free_choice": {
+				"after_food": 15,
+				"before_food": 15,
+				"ids": [
+					1,
+					2
+				],
+				"legal_options": [
+					"mushroom_burst",
+					"bigmouth_bump"
+				],
+				"route": "bigmouth_bump",
+				"scheduled_wave": 1,
+				"scope": "explicitly staged actual signed first intermission; production candidate filtering, source, menu click and state transaction; NOT a natural W1 win",
+				"source": "mission_1_rework_1"
+			}
+		},
+		{
+			"check": "control 24-actor first direction",
+			"ok": true
+		},
+		{
+			"check": "event and route dedup guard",
+			"ok": true
+		},
+		{
+			"check": "24 dense text boxes stay in board and do not overlap",
+			"ok": true
+		},
+		{
+			"check": "screenshot M11-free-geometry-controlled",
+			"ok": true
+		},
+		{
+			"check": "unknown route rejected",
+			"ok": true
+		},
+		{
+			"check": "empty camp, near-edge, reduced motion",
+			"ok": true
+		},
+		{
+			"check": "screenshot M11-free-camp-controlled",
+			"ok": true
+		}
+	]
+}

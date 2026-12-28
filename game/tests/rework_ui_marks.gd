@@ -25,10 +25,15 @@ var body_cache:Dictionary={}
 var badge_signature:=""
 var dirty:=true
 var marker_geometry:Dictionary={}
+var m10_badge_rects:Dictionary={}
+var m10_badge_routes:Dictionary={}
 # A presentation-only cursor belongs to the run, not to a board node that can
 # be rebuilt during a pick or retry. It never enters simulation or save data.
 var growth_cursor:Dictionary={}
 var available_geometry:Dictionary={}
+var m8_previous_food:=-1
+var m8_previous_harvest:=-1
+var m8_harvest_light:=0.0
 var available_stages:Dictionary={} # purchase represented on each actually drawn arrow
 var growth_feedback:Array=[]
 const PAID_SECONDS:=1.28
@@ -47,6 +52,7 @@ const PAID_LABELS={
 
 const Field=preload("res://tests/m3c_field.gd")
 const SkillInk=preload("res://tests/m45_guard_skill_ink.gd")
+const RouteBadge=preload("res://tests/m10_route_badge.gd")
 var action_ink:=false
 
 func _ready():
@@ -64,6 +70,7 @@ func _process(delta):
 	var b:Dictionary=m.state.battle
 	if bound_id!=str(b.id) or (not is_same(body_cache,b)):
 		bound_id=str(b.id);body_cache=b;spots.clear();growth_feedback.clear();last_seq=-1;last_tick=-1;dirty=true
+		m8_previous_food=-1;m8_previous_harvest=-1;m8_harvest_light=0.
 	if int(b.wave)!=previous_wave or (last_phase=="battle" and b.phase!="battle") or (last_tick>int(b.tick) and int(b.wave)==previous_wave):
 		spots.clear();growth_feedback.clear();dirty=true
 	previous_wave=int(b.wave);last_phase=str(b.phase);last_tick=int(b.tick)
@@ -71,6 +78,14 @@ func _process(delta):
 	var reduced:bool=m.state.settings.reduced_motion
 	var events:Array=m.route_events
 	update_growth(m,b,events,delta)
+	if m.get("m8_fx")==true:
+		var now_food:=int(b.get("food",0))
+		var crops:=int(b.get("harvest_count",0))
+		if m8_previous_food>=0 and m8_previous_food<m.PRICE and now_food>=m.PRICE and crops>m8_previous_harvest and b.phase=="prep":
+			m8_harvest_light=.50
+		if m8_harvest_light>0.:
+			m8_harvest_light=maxf(0.,m8_harvest_light-delta);dirty=true
+		m8_previous_food=now_food;m8_previous_harvest=crops
 	if is_instance_valid(app.main_view) and app.main_view.has_method("m2_enabled") and app.main_view.m2_enabled():
 		dirty=app.main_view.m2_get_hud().refresh(m,app.main_view) or dirty
 	# Fast-forward scripts, retries and speed changes never trigger presentation twice.
@@ -122,6 +137,7 @@ func update_growth(m,b:Dictionary,events:Array,delta:float)->void:
 			if str(e.route)!=m.route_for(int(e.id)):continue
 			var paid:bool=e.kind=="train"
 			if paid and not m.is_trained(int(e.id)):continue
+			if paid and m.get("m8_fx")==true:continue # M8 purchase already has a real card-side receipt.
 			growth_feedback=growth_feedback.filter(func(old):return old.id!=g.id)
 			var tier:int=int(e.get("tier",1)) if paid else 0
 			if paid and m.t10_growth and tier!=m.tier(g.id):continue
@@ -218,11 +234,12 @@ func position_badge(foot:Vector2,taken:Array,guardians:Array,m)->Vector2:
 	return best
 
 func _draw():
-	marker_geometry.clear();available_geometry.clear();available_stages.clear();badge_tiers.clear()
+	marker_geometry.clear();available_geometry.clear();available_stages.clear();badge_tiers.clear();m10_badge_rects.clear();m10_badge_routes.clear()
 	if not is_instance_valid(app) or not app.model.has_method("route_for") or not app.model.active():return
 	var m=app.model
 	var b:Dictionary=m.state.battle
 	var taken:Array=[]
+	var m10:bool=RouteBadge.enabled(m)
 	var dense:bool=is_instance_valid(app.main_view) and app.main_view.has_method("m2_enabled") and bool(app.main_view.m2_enabled())
 	if dense:
 		var hud=app.main_view.m2_get_hud()
@@ -233,6 +250,16 @@ func _draw():
 		if g.hp<=0:continue
 		var rid: String=m.route_for(g.id)
 		if rid.is_empty():continue
+		if m10 and RouteBadge.ICONS.has(rid):
+			var diameter:float=24. if b.phase=="prep" else 20.
+			if m.state.settings.large_text:diameter+=2.
+			var at:=RouteBadge.foot_position(app.main_view,m.pad_position(g.pad),diameter,taken,m)
+			var tier:int=m.tier(g.id)
+			m10_badge_rects[g.id]=RouteBadge.paint(self,at,rid,tier,diameter,bool(read_runtime(m,g.id).get("leaf",false)))
+			m10_badge_routes[g.id]=rid
+			marker_geometry[g.id]=at
+			badge_tiers[g.id]=tier
+			continue
 		var info:Dictionary=m.route_info(rid)
 		var point:=position_badge(m.pad_position(g.pad),taken,b.guardians,m)
 		marker_geometry[g.id]=point
@@ -256,6 +283,32 @@ func _draw():
 			available_geometry[g.id]=at
 			available_stages[g.id]=next_stage
 			draw_arrow(at,next_stage)
+		if m.get("m8_fx")==true:
+			if int(b.food)<int(m.PRICE):
+				# A muted, open chevron signals a learned route, not an affordable action.
+				for g:Dictionary in b.guardians:
+					if not m.eligible(g):continue
+					var tier:int=int(m.tier(g.id))+1
+					var p:Vector2
+					if dense and app.main_view.m2_get_hud().clustered.has(int(g.id)):
+						if m10:continue # M10 density painter already includes the genuine muted offer.
+						var plate:Rect2=app.main_view.m2_get_hud().plates.get(g.id,Rect2())
+						if not plate.has_area():continue
+						p=plate.position+Vector2(43,10)
+					else:p=above(m.pad_position(g.pad),Vector2(16,18),taken,b.guardians,m,true).get_center()
+					for n in tier:
+						var anchor:=p+Vector2(0,n*3.5)
+						var pts:=PackedVector2Array([anchor+Vector2(-3.7,2.),anchor+Vector2(0,-1.8),anchor+Vector2(3.7,2.)])
+						draw_polyline(pts,Color("f2efdd"),3.,true);draw_polyline(pts,Color("939587"),1.45,true)
+			elif m8_harvest_light>0.:
+				var k:=clampf(m8_harvest_light/.50,0.,1.)
+				for p:Vector2 in available_geometry.values():
+					var sheen:=Color("ffe5a3",minf(1.,k*2.))
+					if m.state.settings.reduced_motion:draw_line(p+Vector2(-5,7),p+Vector2(5,7),sheen,1.5,true)
+					else:
+						for sign_x in [-1.,1.]:
+							var v:=Vector2(sign_x,-.45)
+							draw_line(p+v*(7.+(1.-k)*5.),p+v*(10.+(1.-k)*6.),sheen,1.8,true)
 	if b.phase in ["prep","battle"] and not app.modal_open:
 		var reduced:bool=m.state.settings.reduced_motion
 		for fx in growth_feedback:

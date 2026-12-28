@@ -1,0 +1,61 @@
+{
+  "scope": "genuine prior V1 isolated G004 checkpoint copy; V2 default resume, original untouched",
+  "source": "tmp/checks/m12-live-course-1798395672625279500/isolated-progress.json",
+  "source_sha": "e88568f78fbb28614aa66542b2fc46498bfd14939ae83a373a9fed4f1781e70f",
+  "original_still_same": true,
+  "result": [
+    {
+      "folder": "D:/code/rabbit new art/cute-/tmp/checks/m67-m12-G004-1798421522262796700",
+      "ready": {
+        "candidate_id": "G004-f637f7350420a2d064",
+        "cleared": [
+          "G001",
+          "L01",
+          "G002",
+          "L02",
+          "G003",
+          "L03"
+        ],
+        "counter": 6,
+        "effective_id": "7568206678da2ce1ebebb4b633fcc20bedecc423130f697e615871c9f051d676",
+        "id": "G004",
+        "resumed": true,
+        "wallet": 9300
+      },
+      "checks": [
+        {
+          "check": "actual M10 continuation entry",
+          "ok": true
+        },
+        {
+          "check": "M11 persisted real talent purchase",
+          "ok": true
+        },
+        {
+          "check": "persisted tutorial setting",
+          "ok": true
+        },
+        {
+          "check": "persisted known placement and two-stage lessons, not a fabricated read",
+          "ok": true
+        },
+        {
+          "check": "real wallet and campaign progress restore without duplicate payout",
+          "ok": true
+        },
+        {
+          "check": "no old stage units or choices attached",
+          "ok": true
+        },
+        {
+          "check": "G004 remains open and G005 remains unreached",
+          "ok": true
+        },
+        {
+          "check": "screenshot m10-resumed-real-chooser",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

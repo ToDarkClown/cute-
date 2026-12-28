@@ -470,7 +470,11 @@ func talent_tree_status(id: String) -> String:
 	return growth_offer(id).get("reason", "未知天赋")
 
 func growth_offer(id: String) -> Dictionary:
-	return Growth.offer(state.profile, id, preview_growth_after)
+	var offer := Growth.offer(state.profile, id, preview_growth_after)
+	if id == "commands" and uses_grain_skills() and not offer.get("next",{}).is_empty():
+		offer.next=offer.next.duplicate(true)
+		offer.next.text="每关首次成功施放主动技能只花1粮，之后每次2粮。"
+	return offer
 
 func buy_tree_talent(id: String) -> bool:
 	if Growth.items().get(id, {}).get("kind") != "talents":
@@ -815,13 +819,33 @@ func can_fill_intro_skill() -> bool:
 		and "G003" not in state.profile.cleared and "guide1.skill.manual" in state.settings.get("s5_tutorials",[]) \
 		and b.tools == ["",""] and tool_open("whistle_focus") and "whistle_focus" in state.profile.tools
 
+# Compatibility counters are retained for older battle/checkpoint schemas.
+# Only the M11 project experiment ignores them. Successful cast records,
+# never aim previews, select the first-use price for both slots.
+func uses_grain_skills() -> bool:
+	return has_method("m11_active") and bool(call("m11_active"))
+
+func active_skill_cast_count() -> int:
+	return state.battle.get("tool_events", []).size()
+
+func active_skill_food_cost() -> int:
+	if uses_grain_skills() and "commands" in state.battle.get("tree", []) and active_skill_cast_count() == 0:
+		return 1
+	return ACTIVE_SKILL_FOOD_COST
+
+func active_skill_charges_available() -> bool:
+	return uses_grain_skills() or int(state.battle.get("commands_left", 0)) > 0
+
+func active_skill_ready_to_pay() -> bool:
+	return active_skill_charges_available() and int(state.battle.get("food", 0)) >= active_skill_food_cost()
+
 func equip_tools(tools: Array) -> bool:
 	var b=state.battle
 	if not is_s5() or b.phase!="prep" or tools.size()!=2 or (tools[0]!="" and tools[0]==tools[1]):return false
-	if b.started and (not can_fill_intro_skill() or tools not in [["whistle_focus",""],["","whistle_focus"]]):
+	if b.started and not uses_grain_skills() and (not can_fill_intro_skill() or tools not in [["whistle_focus",""],["","whistle_focus"]]):
 		return false
 	for id in tools:
-		if not id is String or (id!="" and (id not in state.profile.tools or (id not in b.tools and not tool_open(id)))):return false
+		if not id is String or (id!="" and (id not in state.profile.tools or ((uses_grain_skills() or id not in b.tools) and not tool_open(id)))):return false
 	b.tools=tools.duplicate();return true
 func facility_position(slot: int) -> Vector2:
 	if not is_s5():return super.facility_position(slot)
@@ -1158,7 +1182,7 @@ func repair(basket: int = -1) -> bool:
 func tool_preview(id: String, p: Vector2, target_id: int = -1) -> Array:
 	if is_balance_v2():return combat.tool_preview(id,p,target_id)
 	var b=state.battle;var tool=lookup(s5.tools,id);var targets=[]
-	if not is_s5() or b.phase!="battle" or not id in b.tools or not tool_open(id) or b.commands_left<=0 or b.food<ACTIVE_SKILL_FOOD_COST:return []
+	if not is_s5() or b.phase!="battle" or not id in b.tools or not tool_open(id) or not active_skill_ready_to_pay():return []
 	if tool.is_empty():return []
 	if id=="whistle_focus":return b.enemies.filter(func(e):return e.id==target_id and targetable(e))
 	if id=="radish_aid":return b.guardians.filter(func(g):return g.id==target_id and g.hp>0 and g.hp<stats(g.actor).hp)
@@ -1172,7 +1196,7 @@ func tool_preview(id: String, p: Vector2, target_id: int = -1) -> Array:
 func quick_tool_target(id: String, cursor: Vector2) -> Dictionary:
 	var b=state.battle
 	var tool=tool_spec(id)
-	if tool.is_empty() or b.phase!="battle" or b.commands_left<=0:return {}
+	if tool.is_empty() or b.phase!="battle" or not active_skill_charges_available():return {}
 	var ally=id=="radish_aid"
 	var best: Dictionary={}
 	var best_score=INF
@@ -1217,6 +1241,7 @@ func tool_radius(id: String) -> float:
 	return radius+12 if id=="bean_bomb" and "bomb_reach" in state.battle.get("tree",[]) else radius
 
 func tool_effect(id: String) -> String:
+	if uses_grain_skills() and id=="radish_decoy":return "点路旁空地放一个临时射手，只守这一路。"
 	if new_skill_kit():return tool_spec(id).get("hint","")
 	var spec: Dictionary=ACTIVE_SKILLS.get(id,{})
 	match id:
@@ -1232,11 +1257,14 @@ func tool_effect(id: String) -> String:
 func record_tool_cast(id: String, targets: Array) -> void:
 	var b=state.battle
 	var event_id=b.id+"_tool_"+str(b.tool_events.size())
-	b.food-=ACTIVE_SKILL_FOOD_COST
-	b.commands_left-=1
+	var paid: int = active_skill_food_cost()
+	b.food-=paid
+	if not uses_grain_skills():b.commands_left-=1
 	b.tool_events.append(event_id)
 	b.report.tool_hits+=targets.size()
-	b.report.commands.append({"id":id,"event_id":event_id,"targets":targets.map(func(e):return e.id),"wave":b.wave,"tick":b.tick})
+	var receipt := {"id":id,"event_id":event_id,"targets":targets.map(func(e):return e.id),"wave":b.wave,"tick":b.tick}
+	if uses_grain_skills():receipt["grain_paid"]=paid
+	b.report.commands.append(receipt)
 	events=[]
 
 func apply_tool_aid(target: Dictionary) -> void:
@@ -1378,7 +1406,8 @@ func finish_wave() -> void:
 	if is_balance_v2():
 		for g in b.guardians:wounds[g.id]=g.hp
 		wave_end_survivors = b.guardians.filter(func(g): return g.hp > 0)
-	b.commands_left=mini(b.tool_capacity,b.commands_left+1);b.seals=[]
+	if not uses_grain_skills():b.commands_left=mini(b.tool_capacity,b.commands_left+1)
+	b.seals=[]
 	if b.wave+1==level().waves.size():
 		if b.goal.kind == "escort" and not is_balance_v2() and not b.goal.cart.arrived and b.goal.cart.hp > 0:
 			# Keep the original S5-1 clear condition for legacy battle snapshots.
