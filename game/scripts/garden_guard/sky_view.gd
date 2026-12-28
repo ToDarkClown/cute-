@@ -181,7 +181,8 @@ func action(id: String, label: String, rect: Rect2, pressed: Callable, primary :
 				button.add_theme_color_override(slot, Color("fff9e9"))
 			button.add_theme_color_override("font_disabled_color", Color("d8cbb8"))
 			button.add_theme_color_override("font_outline_color", Color("7a3b1c"))
-			button.add_theme_constant_override("outline_size", 2)
+			button.add_theme_constant_override("outline_size", 3)
+			button.add_theme_font_override("font", Kit.font(art.font, .6))
 			button.size = rect.size
 			return button
 	var secondary_ok := false
@@ -290,8 +291,9 @@ func draw_route_row(button: Button, skin: Cockpit, number: int, title: String) -
 		HORIZONTAL_ALIGNMENT_CENTER, true)
 	skin.label(title, Rect2(53, 2, n - 137, 34), 17 if large else 15, ink, HORIZONTAL_ALIGNMENT_LEFT, true)
 	var status := "未解锁" if shut else ("已通关" if number < checkpoint() else "可出发")
-	skin.label(status, Rect2(n - 76, 2, 64, 34), 14 if large else 12, Color("526135") if not shut else ink,
-		HORIZONTAL_ALIGNMENT_RIGHT)
+	# 选中行是橙色底，状态字改用深褐，绿字留给浅色行。
+	skin.label(status, Rect2(n - 76, 2, 64, 34), 14 if large else 12,
+		ink if shut or chosen else Color("526135"), HORIZONTAL_ALIGNMENT_RIGHT, chosen)
 
 func choose(stage: int) -> void:
 	selected = stage
@@ -912,4 +914,5 @@ func draw_hud(run: Battle) -> void:
 	var accent := Art.weapon_color(run.weapon).lerp(Cockpit.WARM_WHITE, .35)
 	cockpit.flight_loadout(w_label, run.power, " · ".join(parts), accent, large)
 	var hud := pulse_hud_state(run)
-	cockpit.pulse(hud.bar_units, hud.pips, preview_clock, art.reduced)
+	var pulse_shown: bool = is_instance_valid(super_button) and super_button.visible and not super_button.is_queued_for_deletion()
+	cockpit.pulse(hud.bar_units, hud.pips, preview_clock, art.reduced, pulse_shown)

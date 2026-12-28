@@ -951,14 +951,16 @@ func resource_badge(currency: String, amount: int, animate_gain: bool = false, s
 			resource_badges.remove_child(child)
 			child.queue_free()
 		resource_badges.reparent(host,false)
-	var limit := 1 if in_companion else 3
+	# 主线商城开着时，金币飘字改到标题栏的钱袋旁，不再盖住货架上的商品名。
+	var storefront: Control = shop_view.wallet if not in_companion and shop_open() and is_instance_valid(shop_view.wallet) else null
+	var limit := 1 if in_companion or storefront != null else 3
 	while resource_badges.get_child_count()>=limit:
 		var oldest := resource_badges.get_child(0)
 		resource_badges.remove_child(oldest)
 		oldest.queue_free()
 	resource_badges.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var bounds := slot_area
-	if not in_companion:
+	if not in_companion and storefront == null:
 		bounds = root.get_global_transform().affine_inverse() * main_view.board.get_global_rect()
 	if bounds.has_area():
 		resource_badges.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
@@ -973,11 +975,19 @@ func resource_badge(currency: String, amount: int, animate_gain: bool = false, s
 		slot_stake_badge = value
 	elif cabinet_prize:
 		slot_prize_badge = value
-	value.setup(ui_theme.default_font,currency,amount,in_companion,model.state.settings.large_text,reduced_motion,slot_area.has_area())
+	value.setup(ui_theme.default_font,currency,amount,in_companion or storefront != null,model.state.settings.large_text,reduced_motion,slot_area.has_area())
 	if currency == "粮" and not in_companion and bounds.has_area():
 		var chip := main_view.food_label.get_parent() as Control
 		var center := resource_badges.get_global_transform().affine_inverse() * chip.get_global_rect().get_center()
 		value.anchor_ratio = Vector2(center.x / bounds.size.x, 0.0)
+	elif storefront != null:
+		var purse := resource_badges.get_global_transform().affine_inverse() * storefront.get_global_rect()
+		value.anchor_ratio = Vector2(purse.position.x - 58.0 - value.text_extent.x * .5, purse.get_center().y + 18.0) / resource_badges.size
+	elif host == manage_window and is_instance_valid(manage_center.shop_host) and is_instance_valid(manage_center.shop_host.preview_area):
+		# 小院商城的扣款飘字落在试衣间上方，货架保持可读。
+		var room := resource_badges.get_global_transform().affine_inverse() * (manage_center.shop_host.preview_area as Control).get_global_rect()
+		if room.has_area() and manage_center.shop_host.preview_area.is_visible_in_tree():
+			value.anchor_ratio = Vector2(maxf(room.get_center().x, value.text_extent.x * .5 + 22.0), room.position.y + room.size.y * .36) / resource_badges.size
 	if animate_gain:
 		var label := value.get_node("Value") as Label
 		CoinCount.animate(label, amount, reduced_motion, func(shown: int, _previous: int) -> void:

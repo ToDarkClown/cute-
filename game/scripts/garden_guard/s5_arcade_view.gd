@@ -212,19 +212,22 @@ func setup_marble(a: Dictionary) -> void:
 	marble_audio = MarbleAudio.new()
 	marble_audio.service = app.audio
 	add_child(marble_audio)
-	title_label = app.label(self, Arcade.NAMES[a.kind], Vector2(26, 5), 19)
+	title_label = app.label(self, Arcade.NAMES[a.kind], Vector2(26, 4), 17)
 	title_label.size = Vector2(124, 24)
+	title_label.add_theme_font_override("font", preload("res://scripts/garden_guard/s5_ui_kit.gd").font(app.ui_theme.default_font, .45))
 	title_label.add_theme_color_override("font_color", Journal.INK)
-	status = app.label(self, "", Vector2(26, 28), 12)
+	# 两块名牌的下沿有一道厚边，副标题上移后不再压边。
+	status = app.label(self, "", Vector2(26, 25), 12)
 	status.size = Vector2(124, 16)
 	status.clip_text = true
 	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	status.add_theme_color_override("font_color", Color("6b5a45"))
-	score_label = app.label(self, "", Vector2(374, 5), 19)
+	score_label = app.label(self, "", Vector2(374, 4), 17)
 	score_label.size = Vector2(82, 24)
+	score_label.add_theme_font_override("font", preload("res://scripts/garden_guard/s5_ui_kit.gd").font(app.ui_theme.default_font, .45))
 	score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	score_label.add_theme_color_override("font_color", Journal.INK)
-	detail = app.label(self, "", Vector2(374, 28), 12)
+	detail = app.label(self, "", Vector2(374, 25), 12)
 	detail.size = Vector2(82, 16)
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	detail.add_theme_color_override("font_color", Color("6b5a45"))

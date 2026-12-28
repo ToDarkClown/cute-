@@ -1,0 +1,209 @@
+{
+  "assets": {
+    "back_fence": {
+      "canvas": [
+        640,
+        160
+      ],
+      "consumer": "game/scripts/garden_guard/s6_garden_scene.gd",
+      "sha256": "5ba03f9c6eff9c2ac8c7675a7ddbea87db372803e79a89c2e652693c838c2d19",
+      "source": "research/garden-guard/yard-v3/svg/back_fence.svg",
+      "source_sha256": "9931fca6546a5c7058bea1bd2e8dd4e7ab5e119148d42ec8a1674aa736e6147a",
+      "target": "res://assets/garden_guard/ui/yard_v3/back_fence.png",
+      "token": "yard/back_fence"
+    },
+    "btn_round_garden_hover": {
+      "canvas": [
+        80,
+        84
+      ],
+      "consumer": "game/scripts/garden_guard/s5_companion_view.gd",
+      "sha256": "d0d7b74f246763bcd49dcf34fcebc9ed5732f59f88c975b0b0470d395a942c45",
+      "source": "research/garden-guard/yard-v3/svg/btn_round_garden_hover.svg",
+      "source_sha256": "b9d5dd229732609c13cc9f10b672c5ddc4b74c2580ba66e3d1ba6d82a74929ec",
+      "target": "res://assets/garden_guard/ui/yard_v3/btn_round_garden_hover.png",
+      "token": "btn_round_garden_"
+    },
+    "btn_round_garden_normal": {
+      "canvas": [
+        80,
+        84
+      ],
+      "consumer": "game/scripts/garden_guard/s5_companion_view.gd",
+      "sha256": "b94c3c209a8987a6389ebb973f5089cd427338b8c6864b6712c8044e1c92417e",
+      "source": "research/garden-guard/yard-v3/svg/btn_round_garden_normal.svg",
+      "source_sha256": "373fd93922c20bf3fc132f8e229fa3ab937f99ce9663da563079be2aabd25886",
+      "target": "res://assets/garden_guard/ui/yard_v3/btn_round_garden_normal.png",
+      "token": "btn_round_garden_"
+    },
+    "btn_round_garden_pressed": {
+      "canvas": [
+        80,
+        84
+      ],
+      "consumer": "game/scripts/garden_guard/s5_companion_view.gd",
+      "sha256": "3436f5daa6a473bd8aa435e89adc8e8224bc33a05aa955bccb1a46eb74f1e5cd",
+      "source": "research/garden-guard/yard-v3/svg/btn_round_garden_pressed.svg",
+      "source_sha256": "c51b877e39d9b54da3be13d173b2b04a2154029cedd7b02abea414e4a7287522",
+      "target": "res://assets/garden_guard/ui/yard_v3/btn_round_garden_pressed.png",
+      "token": "btn_round_garden_"
+    },
+    "centre_banner": {
+      "canvas": [
+        1764,
+        152
+      ],
+      "consumer": "game/scripts/garden_guard/s6_manage_center.gd",
+      "sha256": "e3cfb96a8200d4a03b59d6eee2f9f5caac15cc3ff7b1e9609f3230c033d61427",
+      "source": "research/garden-guard/yard-v3/svg/centre_banner.svg",
+      "source_sha256": "96b4a2ee3301a9efaaa31220c4db41ad303e802c5d39f9862c384d338456f749",
+      "target": "res://assets/garden_guard/ui/yard_v3/centre_banner.png",
+      "token": "centre_banner"
+    },
+    "chip_garden_hover": {
+      "canvas": [
+        160,
+        66
+      ],
+      "consumer": "game/scripts/garden_guard/s5_companion_view.gd",
+      "sha256": "47cfc5f5019e02a78fa7a7b5806f93f1e618876f3977890bac4c56afb59edf0c",
+      "source": "research/garden-guard/yard-v3/svg/chip_garden_hover.svg",
+      "source_sha256": "1a4d765e600cc28570b609d46973ff85a7ca3b4ba0f330294c5423bc0c2b1cd6",
+      "target": "res://assets/garden_guard/ui/yard_v3/chip_garden_hover.png",
+      "token": "chip_garden_"
+    },
+    "chip_garden_normal": {
+      "canvas": [
+        160,
+        66
+      ],
+      "consumer": "game/scripts/garden_guard/s5_companion_view.gd",
+      "sha256": "0296a3938050dcf890585740601cd1652ead55cc1ab484748c03acd08e0195b6",
+      "source": "research/garden-guard/yard-v3/svg/chip_garden_normal.svg",
+      "source_sha256": "ed75a75786ca7a00c41a580828cca32565f014fb53ec5564523144f0539d0a83",
+      "target": "res://assets/garden_guard/ui/yard_v3/chip_garden_normal.png",
+      "token": "chip_garden_"
+    },
+    "chip_garden_pressed": {
+      "canvas": [
+        160,
+        66
+      ],
+      "consumer": "game/scripts/garden_guard/s5_companion_view.gd",
+      "sha256": "3e69fd2c244df681bc1c6377546c13798bffd686f9f09229f7750f1b066f11a6",
+      "source": "research/garden-guard/yard-v3/svg/chip_garden_pressed.svg",
+      "source_sha256": "944b36b128ce54249c354dabb9c05014641dfe3d027b7b2893b0600fd063b3d2",
+      "target": "res://assets/garden_guard/ui/yard_v3/chip_garden_pressed.png",
+      "token": "chip_garden_"
+    },
+    "chip_visitor_hover": {
+      "canvas": [
+        160,
+        66
+      ],
+      "consumer": "game/scripts/garden_guard/s5_companion_view.gd",
+      "sha256": "8b89631e47cd4cc91b6a3bf6047075a917a4c042328fc627dd2be5a30a4062e8",
+      "source": "research/garden-guard/yard-v3/svg/chip_visitor_hover.svg",
+      "source_sha256": "6996f80e2b6c3ccbb74d5657048579bfec1fce6c02dbe0fbe39e0a0c8e68ee9e",
+      "target": "res://assets/garden_guard/ui/yard_v3/chip_visitor_hover.png",
+      "token": "chip_visitor_"
+    },
+    "chip_visitor_normal": {
+      "canvas": [
+        160,
+        66
+      ],
+      "consumer": "game/scripts/garden_guard/s5_companion_view.gd",
+      "sha256": "7f01cce246f20468d3c9e23105b25ddb9a0049060f95772a2d3d182b0fa03515",
+      "source": "research/garden-guard/yard-v3/svg/chip_visitor_normal.svg",
+      "source_sha256": "92930d3a14d5520c4dbab83f5e2cd1d47e9674a1ca81efc9e72f0ecb752e64e5",
+      "target": "res://assets/garden_guard/ui/yard_v3/chip_visitor_normal.png",
+      "token": "chip_visitor_"
+    },
+    "chip_visitor_pressed": {
+      "canvas": [
+        160,
+        66
+      ],
+      "consumer": "game/scripts/garden_guard/s5_companion_view.gd",
+      "sha256": "a06930c402f187dd3c3dc65364060046862beb7421e9e33b01ed6c3d33235437",
+      "source": "research/garden-guard/yard-v3/svg/chip_visitor_pressed.svg",
+      "source_sha256": "b23b385ca5677388f89b80a537f62d43df0c918945ab34a1d997cb15ebb32dbb",
+      "target": "res://assets/garden_guard/ui/yard_v3/chip_visitor_pressed.png",
+      "token": "chip_visitor_"
+    },
+    "cottage": {
+      "canvas": [
+        216,
+        196
+      ],
+      "consumer": "game/scripts/garden_guard/s6_garden_scene.gd",
+      "sha256": "c316c1fb5784d75ab54615cf555042474c5c16d6138cdd40c263be4c20a54e0e",
+      "source": "research/garden-guard/yard-v3/svg/cottage.svg",
+      "source_sha256": "cd92d7495d0497ba75a8c608537192d74ec1dcd2270ea9ad1e4578e1be2e0f27",
+      "target": "res://assets/garden_guard/ui/yard_v3/cottage.png",
+      "token": "yard/cottage"
+    },
+    "mailbox": {
+      "canvas": [
+        56,
+        84
+      ],
+      "consumer": "game/scripts/garden_guard/s6_garden_scene.gd",
+      "sha256": "2842c9cd0eae66e738c53c78be7855cdcf99c2a3b12232ae2636414958502063",
+      "source": "research/garden-guard/yard-v3/svg/mailbox.svg",
+      "source_sha256": "4e7cfec27416a111171084884ed7f324553a6b0d9ed755136db2bffc7808d74c",
+      "target": "res://assets/garden_guard/ui/yard_v3/mailbox.png",
+      "token": "yard/mailbox"
+    },
+    "partner_stage": {
+      "canvas": [
+        332,
+        268
+      ],
+      "consumer": "game/scripts/garden_guard/s6_manage_pages.gd",
+      "sha256": "d6066b80fe56798cc58b918729d83e9c4864711c131d57e7f787d5d41f1a82cd",
+      "source": "research/garden-guard/yard-v3/svg/partner_stage.svg",
+      "source_sha256": "df1ef16de4b7b0789c16deebf2041c612aaa16a6aa13357e8fe2b63840c23070",
+      "target": "res://assets/garden_guard/ui/yard_v3/partner_stage.png",
+      "token": "partner_stage"
+    },
+    "sign": {
+      "canvas": [
+        264,
+        236
+      ],
+      "consumer": "game/scripts/garden_guard/s6_garden_scene.gd",
+      "sha256": "5a4621967a7aae815f2eecdc8b532b757f23a045c19e0f0a5b649067a3f2e609",
+      "source": "research/garden-guard/yard-v3/svg/sign.svg",
+      "source_sha256": "ae16f49192eaf6d2d52dc0b040a1f24046b2db3b0c0bcaf8c9e7354dd7a0aa6b",
+      "target": "res://assets/garden_guard/ui/yard_v3/sign.png",
+      "token": "\"sign\""
+    },
+    "sign_hover": {
+      "canvas": [
+        264,
+        236
+      ],
+      "consumer": "game/scripts/garden_guard/s6_garden_scene.gd",
+      "sha256": "f9ead4ede10fcb40c728ce6d7abcccaf642c10bbb5ff71b852e79b410010e27c",
+      "source": "research/garden-guard/yard-v3/svg/sign_hover.svg",
+      "source_sha256": "8fc3cedc2435c02429e97bbbf60742e613cb1476645582c9796a164368c4b726",
+      "target": "res://assets/garden_guard/ui/yard_v3/sign_hover.png",
+      "token": "\"sign_hover\""
+    },
+    "title_plaque": {
+      "canvas": [
+        200,
+        104
+      ],
+      "consumer": "game/scripts/garden_guard/s6_manage_center.gd",
+      "sha256": "67498f8ccd6a084872dac901a01c759a251e3c5ac11d1ab6a1fea7e593779ac3",
+      "source": "research/garden-guard/yard-v3/svg/title_plaque.svg",
+      "source_sha256": "2e32b4931f30f5ca1c85cbb7e270be7ee96b87718d832c975e2f56207393f557",
+      "target": "res://assets/garden_guard/ui/yard_v3/title_plaque.png",
+      "token": "title_plaque"
+    }
+  },
+  "provenance": "Original vector art drawn for this project by Claude at the project owner's request, 2026-12-28. No third-party material."
+}

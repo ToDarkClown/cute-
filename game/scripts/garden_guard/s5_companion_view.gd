@@ -10,6 +10,8 @@ const CabinetSounds = preload("res://scripts/garden_guard/s5_slot_sounds.gd")
 const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 const PetLife = preload("res://scripts/garden_guard/s5_pet_life.gd")
 const GardenScene = preload("res://scripts/garden_guard/s6_garden_scene.gd")
+const CrispBox = preload("res://scripts/garden_guard/s6_crisp_box.gd")
+const YardArt = preload("res://scripts/garden_guard/s6_yard_art.gd")
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const GARDEN_MENU_TIP := "小院管理中心 · 管理田地、查看仓库和伙伴、调整设置"
 class FoodButton extends Button:
@@ -611,28 +613,28 @@ func play_plot_expand() -> void:
 
 func build_garden_overlay() -> void:
 	# Added after the companion sprite so the bar and chips always read on top.
-	garden_menu_button = garden_round_button("", Vector2(436, 8), func() -> void: app.open_manage_center("overview"))
+	garden_menu_button = garden_round_button("", Vector2(438, 8), func() -> void: app.open_manage_center("overview"))
 	garden_menu_button.name = "GardenMenuButton"
 	garden_menu_button.icon = Kit.Journal.texture("color/house")
 	garden_menu_button.expand_icon = true
 	garden_menu_button.flat = false
 	garden_menu_button.tooltip_text = GARDEN_MENU_TIP
 	garden_menu_button.accessibility_name = "小院管理中心"
-	production_button = garden_chip("田地", Vector2(130, 10), func() -> void: app.open_manage_center("planting"), false)
+	production_button = garden_chip("田地", Vector2(159, 4), func() -> void: app.open_manage_center("planting"), false)
 	production_button.name = "ProductionPlots"
 	production_button.tooltip_text = "查看全部地块、扩建与自动种植"
 	production_button.icon = Kit.Journal.texture("color/sickle")
 	production_button.expand_icon = false
 	production_button.add_theme_constant_override("icon_max_width", 15)
-	production_button.add_theme_constant_override("h_separation", 4)
-	visitor_chip = garden_chip("访客", Vector2(130, 40), func() -> void: app.open_manage_center("companions"), true)
+	production_button.add_theme_constant_override("h_separation", 9)
+	visitor_chip = garden_chip("访客", Vector2(159, 32), func() -> void: app.open_manage_center("companions"), true)
 	visitor_chip.name = "GardenVisitor"
 	visitor_chip.icon = Kit.Journal.texture("color/bell")
 	visitor_chip.expand_icon = false
 	visitor_chip.add_theme_constant_override("icon_max_width", 15)
-	visitor_chip.add_theme_constant_override("h_separation", 4)
+	visitor_chip.add_theme_constant_override("h_separation", 9)
 	visitor_chip.visible = false
-	garden_quick_tab = garden_round_button("", Vector2(402, 8), toggle_garden_quick_bar)
+	garden_quick_tab = garden_round_button("", Vector2(393, 8), toggle_garden_quick_bar)
 	garden_quick_tab.name = "GardenQuickTab"
 	garden_quick_tab.tooltip_text = "模式快捷栏 · 悬停展开，快速前往其他模式"
 	garden_quick_tab.accessibility_name = "模式快捷栏"
@@ -640,11 +642,11 @@ func build_garden_overlay() -> void:
 	garden_quick_tab.expand_icon = true
 	var quick_grid := GridContainer.new()
 	quick_grid.columns = 3
-	quick_grid.add_theme_constant_override("h_separation", 4)
-	quick_grid.add_theme_constant_override("v_separation", 3)
+	quick_grid.add_theme_constant_override("h_separation", 9)
+	quick_grid.add_theme_constant_override("v_separation", 9)
 	garden_quick_bar = quick_grid
 	garden_quick_bar.name = "GardenQuickBar"
-	garden_quick_bar.position = Vector2(369, 46)
+	garden_quick_bar.position = Vector2(361, 52)
 	garden_quick_bar.mouse_filter = Control.MOUSE_FILTER_PASS
 	garden_quick_bar.modulate.a = 0.0
 	garden_quick_bar.visible = false
@@ -686,7 +688,7 @@ func garden_round_button(glyph: String, at: Vector2, action: Callable, alias: St
 
 func garden_round_style(state: String) -> StyleBoxTexture:
 	var box := StyleBoxTexture.new()
-	box.texture = Kit.Journal.texture("scene/garden/btn_round_garden_" + state)
+	box.texture = YardArt.texture("btn_round_garden_" + state, "scene/garden/btn_round_garden_" + state)
 	box.expand_margin_left = 3
 	box.expand_margin_top = 3
 	box.expand_margin_right = 3
@@ -710,7 +712,7 @@ func dress_garden_round_button(button: Button) -> void:
 	button.add_theme_stylebox_override("pressed", pressed)
 	button.add_theme_stylebox_override("hover_pressed", pressed)
 	button.add_theme_stylebox_override("focus", hover)
-	button.add_theme_constant_override("icon_max_width", 18)
+	button.add_theme_constant_override("icon_max_width", 19)
 
 func garden_chip(value: String, at: Vector2, action: Callable, visitor: bool = false) -> Button:
 	var button := Button.new()
@@ -719,6 +721,7 @@ func garden_chip(value: String, at: Vector2, action: Callable, visitor: bool = f
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.position = at
 	button.custom_minimum_size = Vector2(0, 25)
+	button.z_index = 13 # In front of the cottage, fence and tree.
 	dress_garden_chip(button, visitor)
 	button.pressed.connect(action)
 	button.mouse_entered.connect(func() -> void: garden_quick_hold = 6.0)
@@ -728,18 +731,26 @@ func garden_chip(value: String, at: Vector2, action: Callable, visitor: bool = f
 
 func dress_garden_chip(button: Button, visitor: bool = false) -> void:
 	button.add_theme_font_size_override("font_size", 13 if not app.model.state.settings.large_text else 15)
-	button.add_theme_color_override("font_color", Kit.INK_SOFT)
+	button.add_theme_font_override("font", Kit.font(app.ui_theme.default_font, .45))
+	button.add_theme_color_override("font_color", Kit.INK)
 	button.add_theme_color_override("font_hover_color", Kit.INK)
-	var stem := "scene/garden/chip_visitor_" if visitor else "scene/garden/chip_garden_"
-	var normal := Kit.Journal.style(stem + "normal")
-	var hover := Kit.Journal.style(stem + "hover")
-	var pressed := Kit.Journal.style(stem + "pressed")
+	button.add_theme_color_override("font_pressed_color", Kit.INK)
+	var normal := garden_chip_style("normal", visitor)
+	var hover := garden_chip_style("hover", visitor)
+	var pressed := garden_chip_style("pressed", visitor)
 	for state in ["normal", "disabled"]:
 		button.add_theme_stylebox_override(state, normal)
 	for state in ["hover", "focus"]:
 		button.add_theme_stylebox_override(state, hover)
 	for state in ["pressed", "hover_pressed"]:
 		button.add_theme_stylebox_override(state, pressed)
+
+func garden_chip_style(state: String, visitor: bool) -> StyleBox:
+	var stem := "scene/garden/chip_visitor_" if visitor else "scene/garden/chip_garden_"
+	var skin := YardArt.texture(stem.get_file() + state)
+	if skin == null:
+		return Kit.Journal.style(stem + state)
+	return CrispBox.make(skin, Vector4(60, 31, 32, 32), Vector4(3, 3, 3, 5), Vector4(4.5, 1, 13, 5))
 
 func toggle_garden_quick_bar() -> void:
 	if not is_instance_valid(garden_quick_bar):

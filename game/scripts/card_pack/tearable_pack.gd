@@ -31,7 +31,7 @@ const SEAM_Y := 52.0
 ## 有美术图时封口线按画上去的撕裂带位置走（美术图 480x680，换算到 240x340 空间）
 const ART_SEAM_Y := {"normal": 62.0, "premium": 26.0, "deluxe": 62.0}
 ## 有美术图时标题落在画好的铭牌里，没有铭牌的档位就不写字
-const ART_TITLE_Y := {"premium": 300.0, "deluxe": 270.0}
+const ART_TITLE_Y := {"normal": 298.0, "premium": 300.0, "deluxe": 270.0}
 const PACK_TITLES := {"normal": "普通田园包", "premium": "高级珍藏包", "deluxe": "豪华典藏包"}
 const SEAM_POINTS := 20
 const SEED := 20261122
@@ -190,7 +190,8 @@ func _build() -> void:
 		title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		title.add_theme_font_override("font",FONT)
 		title.add_theme_font_size_override("font_size",20 if has_art else 27)
-		title.add_theme_color_override("font_color",_style_conf().accent)
+		# 普通包是苔绿封面配黄铜件，铭牌字用淡金，不用它的蓝色光效色。
+		title.add_theme_color_override("font_color", Color("ecdca4") if has_art and style == "normal" else _style_conf().accent)
 		title.add_theme_constant_override("outline_size", 4)
 		title.add_theme_color_override("font_outline_color", Color(0.08, 0.05, 0.03, 0.85))
 		_bottom.add_child(title)

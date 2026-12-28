@@ -4,6 +4,7 @@ from pathlib import Path
 import test_s4_assets as fixtures
 from check_s5 import RUNTIME_RETIREMENT, S5Checker
 from cute_ui_assets import ARCHIVE, POLICY, read_json
+from yard_art_assets import POLICY as YARD_POLICY
 ROOT=fixtures.ROOT
 class S5ProfileTests(unittest.TestCase):
  def setUp(self):
@@ -75,6 +76,8 @@ class S5ProfileTests(unittest.TestCase):
     for rel in (original, f"{ARCHIVE}07-art/{module}/manifest.json"):
      source=self.root/rel;source.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,source)
   sources={row['source'] for row in read_json(ROOT/'tools/policy_garden_guard_s7_2b.json')['images']}
+  sources.add(YARD_POLICY)
+  sources.update(row['source'] for row in read_json(ROOT/YARD_POLICY)['assets'].values())
   sources.update(source['path'] for row in read_json(ROOT/'tools/policy_garden_guard_s7_lobby.json')['images'] for source in row['sources'])
   # The production checker now visits S7 maps, home skins, atmosphere and
   # regional bosses. Copy only their independent policies and source records.
@@ -121,7 +124,11 @@ class S5ProfileTests(unittest.TestCase):
     additions[image['target'].removeprefix('res://')]=image['sha256']
   self.assertEqual(len(additions),13)
   self.assertEqual({path:a.get(path) for path in additions},additions)
-  self.assertEqual(len(a)-len(journal),1517+len(additions))
+  yard={row['target'][6:]:row['sha256'] for row in read_json(ROOT/YARD_POLICY)['assets'].values()}
+  self.assertEqual(c.stages['yard_art'],{'status':'checked','images':17})
+  self.assertEqual({key:a[key] for key in yard},yard)
+  self.assertTrue(yard.keys().isdisjoint(additions))
+  self.assertEqual(len(a.keys()-yard.keys())-len(journal),1517+len(additions))
   self.assertEqual(c.stages['s7_2b_art']['images'],3)
   self.assertEqual(c.stages['s7_4_battle_maps']['images'],319)
   self.assertEqual(c.stages['active_skill_fx']['images'],11)

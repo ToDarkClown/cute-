@@ -419,9 +419,9 @@ func set_coin_balance(coins: int) -> void:
 func _build_backdrop() -> void:
 	var gradient := Gradient.new()
 	# 林中宝库暖褐底色，与 V2 手账卡包界面和主线木/麦色接上。
-	gradient.set_color(0, Color("3c3027"))
-	gradient.set_color(1, Color("18120e"))
-	gradient.add_point(.56, Color("29201a"))
+	gradient.set_color(0, Color("7a5a40"))
+	gradient.set_color(1, Color("3b2a1f"))
+	gradient.add_point(.56, Color("594030"))
 	var texture := GradientTexture2D.new()
 	texture.width = 768
 	texture.height = 432
@@ -548,7 +548,7 @@ func _build_stand_bar() -> void:
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		details_button.add_child(box)
 
-		var title := _label(18, Color("cdbfa2"))
+		var title := _label(18, Color("fbf0d6"))
 		title.text = str(item.get("name", ""))
 		box.add_child(title)
 
@@ -572,12 +572,12 @@ func _build_stand_bar() -> void:
 		coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		line.add_child(coin)
 
-		var rate := _label(12, Color("f0e2bb"))
+		var rate := _label(13, Color("fff4d8"))
 		rate.name = "PackRate"
 		rate.text = "五星 %.1f%%/张 · 本包 %.1f%%" % [100.0 * item.card_five, 100.0 * item.next_five]
 		box.add_child(rate)
 
-		var pity_line := _label(12, Color("e2cf9c"))
+		var pity_line := _label(13, Color("f8e7b8"))
 		pity_line.name = "PackPity"
 		pity_line.text = "保底 %d/%d 包" % [item.missed, item.pity]
 		box.add_child(pity_line)
