@@ -1,0 +1,201 @@
+{
+  "schema": "m67.tactical-plan/1",
+  "level": "G143",
+  "candidate_id": "G143-507840aaf17eee3d8c",
+  "effective_id": "c39b802b82faf289e18df37818dd0f3e7e2e171ed1ca5488fdccd2ad934e41a1",
+  "source": "Baseline placement sequence from normal C supplement_forward_army in tmp/checks/m67-qa/batch-1798279339933907000/m67_qa_runner.json; two counterfactual variants retain the choke-screen and substitute cat/fog, no change in enemy, terrain, placement, input or budget rules. Actual offerings and harvest govern each attempt.",
+  "variants": [
+    {
+      "name": "old_screen_and_cannons",
+      "fallback": "protected_anchor",
+      "adaptive_fallback": false,
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "waves": {
+        "1": [
+          {
+            "actor": "longneck",
+            "cell": 35,
+            "required": false
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 79,
+            "required": false
+          },
+          {
+            "actor": "mushroom",
+            "cell": 80,
+            "required": false
+          },
+          {
+            "actor": "healer",
+            "cell": 50,
+            "required": false
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 73,
+            "required": false
+          }
+        ],
+        "2": [
+          {
+            "actor": "mushroom",
+            "cell": 82,
+            "required": false
+          }
+        ],
+        "3": [
+          {
+            "actor": "bigmouth",
+            "cell": 17,
+            "required": false
+          },
+          {
+            "actor": "longneck",
+            "cell": 26,
+            "required": false
+          }
+        ],
+        "4": [
+          {
+            "actor": "longneck",
+            "cell": 106,
+            "required": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "same_screen_rear_fire_and_cloud",
+      "fallback": "protected_anchor",
+      "adaptive_fallback": false,
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "waves": {
+        "1": [
+          {
+            "actor": "longneck",
+            "cell": 35,
+            "required": false
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 79,
+            "required": false
+          },
+          {
+            "actor": "claude",
+            "cell": 80,
+            "required": false
+          },
+          {
+            "actor": "healer",
+            "cell": 50,
+            "required": false
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 73,
+            "required": false
+          }
+        ],
+        "2": [
+          {
+            "actor": "fog",
+            "cell": 82,
+            "required": false
+          }
+        ],
+        "3": [
+          {
+            "actor": "bigmouth",
+            "cell": 17,
+            "required": false
+          },
+          {
+            "actor": "longneck",
+            "cell": 26,
+            "required": false
+          }
+        ],
+        "4": [
+          {
+            "actor": "longneck",
+            "cell": 106,
+            "required": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "same_opening_later_cloud_and_fire",
+      "fallback": "protected_anchor",
+      "adaptive_fallback": false,
+      "tools": [
+        "store_bolt",
+        "radish_aid"
+      ],
+      "waves": {
+        "1": [
+          {
+            "actor": "longneck",
+            "cell": 35,
+            "required": false
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 79,
+            "required": false
+          },
+          {
+            "actor": "mushroom",
+            "cell": 80,
+            "required": false
+          },
+          {
+            "actor": "healer",
+            "cell": 50,
+            "required": false
+          },
+          {
+            "actor": "bigmouth",
+            "cell": 73,
+            "required": false
+          }
+        ],
+        "2": [
+          {
+            "actor": "fog",
+            "cell": 82,
+            "required": false
+          }
+        ],
+        "3": [
+          {
+            "actor": "bigmouth",
+            "cell": 17,
+            "required": false
+          },
+          {
+            "actor": "claude",
+            "cell": 26,
+            "required": false
+          }
+        ],
+        "4": [
+          {
+            "actor": "longneck",
+            "cell": 106,
+            "required": false
+          }
+        ]
+      }
+    }
+  ]
+}

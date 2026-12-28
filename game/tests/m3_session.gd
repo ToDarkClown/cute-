@@ -104,8 +104,13 @@ func placement_error(actor:String,pad:int,moving_id:int=-1)->String:
 	# free-roster rule here, then S3/S4/S5 still do the one real transaction,
 	# combat initialization, fallen replacement and instance-ID assignment.
 	if moving_id>=0:return "守卫上阵后位置固定"
+	if state.battle.phase!="prep":return "守护进行时不能布阵"
+	return free_army_prep_error(actor,pad)
+
+# Shared read-only next-preparation quote. No phase/state edits; actual
+# placement still requires prep above. M9 reward cards use this same check.
+func free_army_prep_error(actor:String,pad:int)->String:
 	var b:Dictionary=state.battle
-	if b.phase!="prep":return "守护进行时不能布阵"
 	if not can_recruit(actor) or actor not in state.profile.unlocked or definition(actor).is_empty():return "守卫尚未解锁"
 	if pad<0 or pad>=campaign.layout.pad_to_cell.size():return "请选择场内空地" if m3_free_cells()>0 else "没有空地"
 	var cell:int=campaign.layout.pad_to_cell[pad]

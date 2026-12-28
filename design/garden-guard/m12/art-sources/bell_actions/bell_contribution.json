@@ -1,0 +1,1097 @@
+{
+  "scope": "Four different ImageGen-generated 3x3 action sheets conditioned on same approved bell mother art. No synthetic pose or gameplay changes; only alpha noise removal, cell crop, constant scale and common foot alignment. Source frames every 3 poses: real independent idle, casting, and collapse. Engine/native QA pending.",
+  "reference_full_sha256": "07a5e216eef02124dc2f482f716007bd3c6ac8b87c723b36f7c1400850f37dc1",
+  "reference_generation_proxy_sha256": "14638e41e388437a7a167c67693c4a950e90ebb3519d0168671194239fec9c21",
+  "forms": {
+    "bell_duet:1": {
+      "cell": [
+        128,
+        128
+      ],
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "attack_origin": [
+        22,
+        65
+      ],
+      "hit_anchor": [
+        64,
+        64
+      ],
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms/bell_duet_1_idle.png",
+          "frames": 3,
+          "fps": 4,
+          "sha256": "67a76927ab30ef1c893265ecd1145e76419183f6d3831180fe464df353fd929b"
+        },
+        "attack": {
+          "path": "res://tests/m12_forms/bell_duet_1_attack.png",
+          "frames": 3,
+          "fps": 12,
+          "sha256": "e5b537f8b9395405a0870fb6f4dbb31bc705e6687d42bc31732bf716bd74b586"
+        },
+        "death": {
+          "path": "res://tests/m12_forms/bell_duet_1_death.png",
+          "frames": 3,
+          "fps": 9,
+          "sha256": "d4b7e07d89188047246e879013a8b961eb7b2a63e094ded6ceab75f63e09a1af"
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms/bell_duet_1_hurt.png",
+          "frames": 1,
+          "fps": 9,
+          "sha256": "3d9bb3b202e1e7d2eed695295aa49f88dcf6bf7f8bbe4154ee870215e44dbb91"
+        }
+      },
+      "source_file": "design/garden-guard/m12/art-sources/bell_actions/bell_duet_1_source.png",
+      "source_sha256": "2556fc5192d86ccf882cae020e33d28cd8b301e8ff45f2056e27e4fc19bece52"
+    },
+    "bell_duet:2": {
+      "cell": [
+        128,
+        128
+      ],
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "attack_origin": [
+        42,
+        22
+      ],
+      "hit_anchor": [
+        64,
+        64
+      ],
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms/bell_duet_2_idle.png",
+          "frames": 3,
+          "fps": 4,
+          "sha256": "cc35b0e8a1edd66f0aac8afc4b5a640410dcdb927c48ed90b7a67620a9b0baed"
+        },
+        "attack": {
+          "path": "res://tests/m12_forms/bell_duet_2_attack.png",
+          "frames": 3,
+          "fps": 12,
+          "sha256": "092d6099963ea3a9dd0d24a622ea0d5801af2fc4de5e4f3d012535be0c4aa012"
+        },
+        "death": {
+          "path": "res://tests/m12_forms/bell_duet_2_death.png",
+          "frames": 3,
+          "fps": 9,
+          "sha256": "4691b4e76b63c8569eab4b418bc263e11ad770f246a35ca69f2a319d618dbd9c"
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms/bell_duet_2_hurt.png",
+          "frames": 1,
+          "fps": 9,
+          "sha256": "e710cf3cba4d7b12495fcfdae528d4a77c4154b449c484276aa10f519d00d202"
+        }
+      },
+      "source_file": "design/garden-guard/m12/art-sources/bell_actions/bell_duet_2_source.png",
+      "source_sha256": "1713fc7555787ba2ef48b84dac00fff1944f7213aacdbf79479d43223fff06c0"
+    },
+    "bell_watch:1": {
+      "cell": [
+        128,
+        128
+      ],
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "attack_origin": [
+        28,
+        52
+      ],
+      "hit_anchor": [
+        64,
+        64
+      ],
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms/bell_watch_1_idle.png",
+          "frames": 3,
+          "fps": 4,
+          "sha256": "197f88df38ded048eb14274ce6c5ff3c44eadf81bddd50e2a3087fe90c7096bb"
+        },
+        "attack": {
+          "path": "res://tests/m12_forms/bell_watch_1_attack.png",
+          "frames": 3,
+          "fps": 12,
+          "sha256": "747f53ea9777830255fc51731e710b305290269b14aeb05fb0d07cef77724cf6"
+        },
+        "death": {
+          "path": "res://tests/m12_forms/bell_watch_1_death.png",
+          "frames": 3,
+          "fps": 9,
+          "sha256": "b877fea25da41f89c517cddd64692762d0c1a97bc81b7feef05aaed842368471"
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms/bell_watch_1_hurt.png",
+          "frames": 1,
+          "fps": 9,
+          "sha256": "dbc03a6754a4a521adb4c5a2eed50d2becd812bfaff87fc72dbd2f6584b6f7ae"
+        }
+      },
+      "source_file": "design/garden-guard/m12/art-sources/bell_actions/bell_watch_1_source.png",
+      "source_sha256": "2e454f1acc1fbda59f80b60d267aa8e544cb7b29b6176704c1c6cf157aa3bd6a"
+    },
+    "bell_watch:2": {
+      "cell": [
+        128,
+        128
+      ],
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "attack_origin": [
+        24,
+        73
+      ],
+      "hit_anchor": [
+        64,
+        64
+      ],
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms/bell_watch_2_idle.png",
+          "frames": 3,
+          "fps": 4,
+          "sha256": "8da011d25ad12c05ff756610c5f1fe01a40c72c07b1537d50f32e192d14b5ba3"
+        },
+        "attack": {
+          "path": "res://tests/m12_forms/bell_watch_2_attack.png",
+          "frames": 3,
+          "fps": 12,
+          "sha256": "c82aba9abd5a68acc7b1bec2902bf4cd38fc65143c12e4103f561fd5985c565b"
+        },
+        "death": {
+          "path": "res://tests/m12_forms/bell_watch_2_death.png",
+          "frames": 3,
+          "fps": 9,
+          "sha256": "59d018a9909919f305d0160379e2c810f1baf0ba38e59c8a89b5b47a4b1ba9bc"
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms/bell_watch_2_hurt.png",
+          "frames": 1,
+          "fps": 9,
+          "sha256": "490658d99d42ffae9bc0d33841688f0f796c06cdba817738bb3d14b661c07209"
+        }
+      },
+      "source_file": "design/garden-guard/m12/art-sources/bell_actions/bell_watch_2_source.png",
+      "source_sha256": "af298493e767a1de9c3a951c1bd7162969a4062b35c72e5a37ea8ca84a08cab1"
+    }
+  },
+  "source_audit": {
+    "bell_duet_1": {
+      "source": "design/garden-guard/m12/art-sources/bell_actions/bell_duet_1_source.png",
+      "source_sha256": "2556fc5192d86ccf882cae020e33d28cd8b301e8ff45f2056e27e4fc19bece52",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "frames": [
+        {
+          "source_cell": [
+            0,
+            0,
+            418,
+            418
+          ],
+          "alpha_bbox": [
+            91,
+            52,
+            383,
+            352
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.3224932249322493,
+          "dest_bbox": [
+            17,
+            19,
+            111,
+            116
+          ],
+          "sha256_rgba": "e6aad2b3bd44fef3c7b0124120bf764d2d4388fdd6741a4e388527a839b2525d",
+          "pose": "idle/rest"
+        },
+        {
+          "source_cell": [
+            418,
+            0,
+            836,
+            418
+          ],
+          "alpha_bbox": [
+            498,
+            47,
+            781,
+            350
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.3224932249322493,
+          "dest_bbox": [
+            18,
+            18,
+            109,
+            116
+          ],
+          "sha256_rgba": "0bbaea3aa4265fd987c48e856ca81f8556d1833628e225074d65cac48dc72b2f",
+          "pose": "idle/breath"
+        },
+        {
+          "source_cell": [
+            836,
+            0,
+            1254,
+            418
+          ],
+          "alpha_bbox": [
+            897,
+            42,
+            1179,
+            351
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.3224932249322493,
+          "dest_bbox": [
+            18,
+            16,
+            109,
+            116
+          ],
+          "sha256_rgba": "1873e33f95d60f47674940bb670534d5bb92be0c84838573256468ddca3a5a27",
+          "pose": "idle/alert"
+        },
+        {
+          "source_cell": [
+            0,
+            418,
+            418,
+            836
+          ],
+          "alpha_bbox": [
+            64,
+            461,
+            372,
+            757
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.3224932249322493,
+          "dest_bbox": [
+            14,
+            21,
+            113,
+            116
+          ],
+          "sha256_rgba": "47f9dee8898746489e51a94f4a8550c902504777b01a844fa8398d580d40e096",
+          "pose": "attack/windup"
+        },
+        {
+          "source_cell": [
+            418,
+            418,
+            836,
+            836
+          ],
+          "alpha_bbox": [
+            436,
+            444,
+            805,
+            756
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.3224932249322493,
+          "dest_bbox": [
+            4,
+            15,
+            123,
+            116
+          ],
+          "sha256_rgba": "490b5a426a421678e2101c160efaa1d4e543ed8574a5f30f6483401a1ca7c94d",
+          "pose": "attack/release"
+        },
+        {
+          "source_cell": [
+            836,
+            418,
+            1254,
+            836
+          ],
+          "alpha_bbox": [
+            886,
+            459,
+            1189,
+            753
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.3224932249322493,
+          "dest_bbox": [
+            15,
+            21,
+            113,
+            116
+          ],
+          "sha256_rgba": "3335c44f7c96cb01f486147eebe7904829427548a05e359d79795bc8673d0aa2",
+          "pose": "attack/recovery"
+        },
+        {
+          "source_cell": [
+            0,
+            836,
+            418,
+            1254
+          ],
+          "alpha_bbox": [
+            94,
+            869,
+            383,
+            1169
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.3224932249322493,
+          "dest_bbox": [
+            17,
+            19,
+            110,
+            116
+          ],
+          "sha256_rgba": "d12e082454fb7360d2e896fddae96d78e2ddde3e78c00c9f9fe56fc6b9c9e7b9",
+          "pose": "death/hurt"
+        },
+        {
+          "source_cell": [
+            418,
+            836,
+            836,
+            1254
+          ],
+          "alpha_bbox": [
+            487,
+            895,
+            758,
+            1167
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.3224932249322493,
+          "dest_bbox": [
+            20,
+            28,
+            107,
+            116
+          ],
+          "sha256_rgba": "a89ce30ed9f2956971f139972b336863c14567255582f0ac7fe9df3ee3014529",
+          "pose": "death/kneel"
+        },
+        {
+          "source_cell": [
+            836,
+            836,
+            1254,
+            1254
+          ],
+          "alpha_bbox": [
+            851,
+            968,
+            1193,
+            1177
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.3224932249322493,
+          "dest_bbox": [
+            9,
+            49,
+            119,
+            116
+          ],
+          "sha256_rgba": "9ebdbd3f059b702bfabaa2b54cfb06f9a315c3cd2371974c428c459cb1593575",
+          "pose": "death/down"
+        }
+      ]
+    },
+    "bell_duet_2": {
+      "source": "design/garden-guard/m12/art-sources/bell_actions/bell_duet_2_source.png",
+      "source_sha256": "1713fc7555787ba2ef48b84dac00fff1944f7213aacdbf79479d43223fff06c0",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "frames": [
+        {
+          "source_cell": [
+            0,
+            0,
+            418,
+            418
+          ],
+          "alpha_bbox": [
+            92,
+            46,
+            375,
+            364
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.31446540880503143,
+          "dest_bbox": [
+            19,
+            16,
+            108,
+            116
+          ],
+          "sha256_rgba": "8d2f550959cb573762370b434349d0beed082d6303ba6601d9c4fcff321f3167",
+          "pose": "idle/rest"
+        },
+        {
+          "source_cell": [
+            418,
+            0,
+            836,
+            418
+          ],
+          "alpha_bbox": [
+            491,
+            55,
+            769,
+            363
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.31446540880503143,
+          "dest_bbox": [
+            20,
+            19,
+            107,
+            116
+          ],
+          "sha256_rgba": "fc25f0ec707d0ff16bbc7783a4394a6de9aba04079261bce3f5ba004eee3fa5f",
+          "pose": "idle/breath"
+        },
+        {
+          "source_cell": [
+            836,
+            0,
+            1254,
+            418
+          ],
+          "alpha_bbox": [
+            892,
+            46,
+            1181,
+            362
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.31446540880503143,
+          "dest_bbox": [
+            18,
+            17,
+            109,
+            116
+          ],
+          "sha256_rgba": "5ae676d4e822fa6a4b2e88fca7566e3946bd233c69b8c508215724d023511e94",
+          "pose": "idle/alert"
+        },
+        {
+          "source_cell": [
+            0,
+            418,
+            418,
+            836
+          ],
+          "alpha_bbox": [
+            80,
+            476,
+            394,
+            769
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.31446540880503143,
+          "dest_bbox": [
+            14,
+            24,
+            113,
+            116
+          ],
+          "sha256_rgba": "1b1cb937dd0a23d9119f200cf890fda6e0d1ccaa28a79fecc7cfda2336449733",
+          "pose": "attack/windup"
+        },
+        {
+          "source_cell": [
+            418,
+            418,
+            836,
+            836
+          ],
+          "alpha_bbox": [
+            450,
+            450,
+            774,
+            768
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.31446540880503143,
+          "dest_bbox": [
+            13,
+            16,
+            115,
+            116
+          ],
+          "sha256_rgba": "5d1a7a7abcb182e8de1228becaed5a65138a30b3af908abd9ad4fc81eea3ff63",
+          "pose": "attack/release"
+        },
+        {
+          "source_cell": [
+            836,
+            418,
+            1254,
+            836
+          ],
+          "alpha_bbox": [
+            880,
+            447,
+            1170,
+            766
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.31446540880503143,
+          "dest_bbox": [
+            18,
+            16,
+            109,
+            116
+          ],
+          "sha256_rgba": "e1a627cffdfe643f041cf1d44f9bb975201667b9e6b7a9432301a01a0780f9f1",
+          "pose": "attack/recovery"
+        },
+        {
+          "source_cell": [
+            0,
+            836,
+            418,
+            1254
+          ],
+          "alpha_bbox": [
+            88,
+            870,
+            388,
+            1176
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.31446540880503143,
+          "dest_bbox": [
+            17,
+            20,
+            111,
+            116
+          ],
+          "sha256_rgba": "8f7053002c97db3b6cec352af92ed66eeba41fb8f3282a786d12c962a4ddf76d",
+          "pose": "death/hurt"
+        },
+        {
+          "source_cell": [
+            418,
+            836,
+            836,
+            1254
+          ],
+          "alpha_bbox": [
+            471,
+            913,
+            774,
+            1180
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.31446540880503143,
+          "dest_bbox": [
+            16,
+            32,
+            111,
+            116
+          ],
+          "sha256_rgba": "aaf9829a27c197c3e446e7ca6397c59316990b48baebbe08ab2da79e0d689f8c",
+          "pose": "death/kneel"
+        },
+        {
+          "source_cell": [
+            836,
+            836,
+            1254,
+            1254
+          ],
+          "alpha_bbox": [
+            857,
+            968,
+            1228,
+            1174
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.31446540880503143,
+          "dest_bbox": [
+            5,
+            51,
+            122,
+            116
+          ],
+          "sha256_rgba": "9de0388bf9318d46e8b4b7f30451ffee9e3707b0aa1a4385defa89e2404a0882",
+          "pose": "death/down"
+        }
+      ]
+    },
+    "bell_watch_1": {
+      "source": "design/garden-guard/m12/art-sources/bell_actions/bell_watch_1_source.png",
+      "source_sha256": "2e454f1acc1fbda59f80b60d267aa8e544cb7b29b6176704c1c6cf157aa3bd6a",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "frames": [
+        {
+          "source_cell": [
+            0,
+            0,
+            418,
+            418
+          ],
+          "alpha_bbox": [
+            76,
+            32,
+            336,
+            374
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.2881844380403458,
+          "dest_bbox": [
+            26,
+            17,
+            101,
+            116
+          ],
+          "sha256_rgba": "0d6a1bac6ba28d1c0f66121c22caf7e17aeb1513365b2ef081a8825af2f43f0e",
+          "pose": "idle/rest"
+        },
+        {
+          "source_cell": [
+            418,
+            0,
+            836,
+            418
+          ],
+          "alpha_bbox": [
+            494,
+            27,
+            751,
+            374
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.2881844380403458,
+          "dest_bbox": [
+            27,
+            16,
+            101,
+            116
+          ],
+          "sha256_rgba": "3cf25534aabc7a0b6687d604d3d9af79c2e6147d6217d6d1723e8b50f4c91341",
+          "pose": "idle/breath"
+        },
+        {
+          "source_cell": [
+            836,
+            0,
+            1254,
+            418
+          ],
+          "alpha_bbox": [
+            910,
+            27,
+            1172,
+            374
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.2881844380403458,
+          "dest_bbox": [
+            26,
+            16,
+            102,
+            116
+          ],
+          "sha256_rgba": "c5ee93d9576f1c7d7b842d0b2347885c807c4a4d89400dae1e2dc39a7f2a63f5",
+          "pose": "idle/alert"
+        },
+        {
+          "source_cell": [
+            0,
+            418,
+            418,
+            836
+          ],
+          "alpha_bbox": [
+            76,
+            456,
+            360,
+            793
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.2881844380403458,
+          "dest_bbox": [
+            23,
+            19,
+            105,
+            116
+          ],
+          "sha256_rgba": "4600ce2714c009a36a96c76c3dd0bb50efe7ec239a1e638dec11293bfe77bf06",
+          "pose": "attack/windup"
+        },
+        {
+          "source_cell": [
+            418,
+            418,
+            836,
+            836
+          ],
+          "alpha_bbox": [
+            436,
+            442,
+            797,
+            792
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.2881844380403458,
+          "dest_bbox": [
+            12,
+            15,
+            116,
+            116
+          ],
+          "sha256_rgba": "906194bd78e41bc07460a426d2e66c9f866b6a0cd958fb403adade2009db6100",
+          "pose": "attack/release"
+        },
+        {
+          "source_cell": [
+            836,
+            418,
+            1254,
+            836
+          ],
+          "alpha_bbox": [
+            890,
+            447,
+            1182,
+            793
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.2881844380403458,
+          "dest_bbox": [
+            22,
+            16,
+            106,
+            116
+          ],
+          "sha256_rgba": "6c30495918c5fab5ccc0b26c95e67de51766c4110baf32afa06be9dc6b7bf2e4",
+          "pose": "attack/recovery"
+        },
+        {
+          "source_cell": [
+            0,
+            836,
+            418,
+            1254
+          ],
+          "alpha_bbox": [
+            60,
+            864,
+            360,
+            1205
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.2881844380403458,
+          "dest_bbox": [
+            21,
+            18,
+            107,
+            116
+          ],
+          "sha256_rgba": "11f620a3685f0257d4f9602021f46f127c519df0827c1a162b681a1149e4e6f4",
+          "pose": "death/hurt"
+        },
+        {
+          "source_cell": [
+            418,
+            836,
+            836,
+            1254
+          ],
+          "alpha_bbox": [
+            460,
+            926,
+            769,
+            1198
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.2881844380403458,
+          "dest_bbox": [
+            19,
+            38,
+            108,
+            116
+          ],
+          "sha256_rgba": "aa6be17c8bf516fc9112134cd87913404c1bc3272b8e7f317c8be6caf461a5a5",
+          "pose": "death/kneel"
+        },
+        {
+          "source_cell": [
+            836,
+            836,
+            1254,
+            1254
+          ],
+          "alpha_bbox": [
+            843,
+            997,
+            1210,
+            1199
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.2881844380403458,
+          "dest_bbox": [
+            11,
+            58,
+            117,
+            116
+          ],
+          "sha256_rgba": "f510513244d36bafa66820f49d1bc2e1e0a4033efcd84dcd712dd087edce7a33",
+          "pose": "death/down"
+        }
+      ]
+    },
+    "bell_watch_2": {
+      "source": "design/garden-guard/m12/art-sources/bell_actions/bell_watch_2_source.png",
+      "source_sha256": "af298493e767a1de9c3a951c1bd7162969a4062b35c72e5a37ea8ca84a08cab1",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "frames": [
+        {
+          "source_cell": [
+            0,
+            0,
+            418,
+            418
+          ],
+          "alpha_bbox": [
+            49,
+            61,
+            369,
+            373
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.303951367781155,
+          "dest_bbox": [
+            15,
+            21,
+            112,
+            116
+          ],
+          "sha256_rgba": "070de008424494815b5f90c4b2d4c8fb7f99946d95b83a5c87fd6812d966c059",
+          "pose": "idle/rest"
+        },
+        {
+          "source_cell": [
+            418,
+            0,
+            836,
+            418
+          ],
+          "alpha_bbox": [
+            458,
+            61,
+            768,
+            372
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.303951367781155,
+          "dest_bbox": [
+            17,
+            21,
+            111,
+            116
+          ],
+          "sha256_rgba": "92ad4f1f6aeb2b83490a58d9f5a1db47a1e3e90fc7db11b4b0d187727978385c",
+          "pose": "idle/breath"
+        },
+        {
+          "source_cell": [
+            836,
+            0,
+            1254,
+            418
+          ],
+          "alpha_bbox": [
+            852,
+            61,
+            1181,
+            372
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.303951367781155,
+          "dest_bbox": [
+            14,
+            21,
+            114,
+            116
+          ],
+          "sha256_rgba": "17dfbfeafcabdc3685797508682a6243e02b89fba8a9fc30c608a30b0115860e",
+          "pose": "idle/alert"
+        },
+        {
+          "source_cell": [
+            0,
+            418,
+            418,
+            836
+          ],
+          "alpha_bbox": [
+            33,
+            478,
+            377,
+            775
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.303951367781155,
+          "dest_bbox": [
+            11,
+            26,
+            116,
+            116
+          ],
+          "sha256_rgba": "3902721c1b2d4a5d6c59e15472de3398c0544d9bd862df4ae0665dbe03babc03",
+          "pose": "attack/windup"
+        },
+        {
+          "source_cell": [
+            418,
+            418,
+            836,
+            836
+          ],
+          "alpha_bbox": [
+            424,
+            464,
+            794,
+            775
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.303951367781155,
+          "dest_bbox": [
+            8,
+            21,
+            120,
+            116
+          ],
+          "sha256_rgba": "846ae17f3d8fc498b97331b10720756ae4155c830826e8e126797fb0d00c5406",
+          "pose": "attack/release"
+        },
+        {
+          "source_cell": [
+            836,
+            418,
+            1254,
+            836
+          ],
+          "alpha_bbox": [
+            849,
+            468,
+            1194,
+            776
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.303951367781155,
+          "dest_bbox": [
+            11,
+            22,
+            116,
+            116
+          ],
+          "sha256_rgba": "b048799a5c4925560e14729d16fffb6725072375868c93b61edbd803dee64b7c",
+          "pose": "attack/recovery"
+        },
+        {
+          "source_cell": [
+            0,
+            836,
+            418,
+            1254
+          ],
+          "alpha_bbox": [
+            31,
+            880,
+            357,
+            1190
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.303951367781155,
+          "dest_bbox": [
+            14,
+            22,
+            113,
+            116
+          ],
+          "sha256_rgba": "0c9f21301dcd625958a7ae057c352bf43c2f6fdd931f895f567c359afaf31d7e",
+          "pose": "death/hurt"
+        },
+        {
+          "source_cell": [
+            418,
+            836,
+            836,
+            1254
+          ],
+          "alpha_bbox": [
+            418,
+            905,
+            774,
+            1189
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.303951367781155,
+          "dest_bbox": [
+            10,
+            30,
+            118,
+            116
+          ],
+          "sha256_rgba": "ada1c24a95a81973b44e1f2764e43bd475faabecbcaad32e2d7f69ded08c74b4",
+          "pose": "death/kneel"
+        },
+        {
+          "source_cell": [
+            836,
+            836,
+            1254,
+            1254
+          ],
+          "alpha_bbox": [
+            836,
+            961,
+            1212,
+            1191
+          ],
+          "removed_opaque_pct": 0.0,
+          "scale": 0.303951367781155,
+          "dest_bbox": [
+            7,
+            46,
+            121,
+            116
+          ],
+          "sha256_rgba": "e62edb344680dfe5ba3ab2861f5dc8be829d511100448af67433a23486bc3822",
+          "pose": "death/down"
+        }
+      ]
+    }
+  }
+}

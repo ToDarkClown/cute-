@@ -276,6 +276,7 @@ var ground_details: Array[Vector3]=[]
 var entry_details: Array[Vector3]=[]
 var wetland_points: Array[Vector2]=[]
 var decor_nodes: Array[Node2D]=[]
+var _perch_owners: Dictionary = {}
 var decor_shadows: Array[Dictionary]=[]
 var vista_plan: Dictionary = {}
 var vista_ground_nodes: Array[Sprite2D] = []
@@ -348,6 +349,7 @@ func rebuild() -> void:
 	sample_route={}
 	sample_map=""
 	scene_key=""
+	_perch_owners.clear()
 	decor_nodes.clear()
 	decor_shadows.clear()
 	canopy_nodes.clear()
@@ -544,7 +546,10 @@ func build_global_navigation() -> void:
 	Kit.Journal.round_button(help, "color/help", 20)
 	help.focus_mode=Control.FOCUS_ALL
 	help.tooltip_text="帮助 · 操作说明与成就"
-	help.pressed.connect(app.s4_menu.guide)
+	if app.has_method("m11_handbook_open") and app.m11_handbook_open():
+		help.pressed.connect(func():app.s4_menu.guide())
+	else:
+		help.pressed.connect(app.s4_menu.guide)
 	add_child(help)
 
 func build_level_sign() -> void:
@@ -1637,7 +1642,7 @@ func skill_aim_pick(p: Vector2) -> Dictionary:
 	if not app.skill_aim_active() or not aim_point_on_field(p): return {}
 	var m: RefCounted = app.model
 	var b: Dictionary = m.state.battle
-	if b.commands_left<=0 or b.food<m.ACTIVE_SKILL_FOOD_COST: return {}
+	if not m.active_skill_ready_to_pay(): return {}
 	var id: String = app.aim_tool
 	var ally := id=="radish_aid"
 	var single: bool = ally or (id=="whistle_focus" and not m.new_skill_kit())
@@ -1779,7 +1784,16 @@ func _scenery_click(point: Vector2) -> bool:
 		if sprite == null:
 			sprite = scenery_feedback.pick_ground(vista_ground_nodes, at)
 		if sprite != null:
+			if not reduced:
+				if atmosphere_pilot.visible:
+					atmosphere_pilot.disturb(sprite, _perch_owners)
+				if atmosphere_summer_life.visible:
+					atmosphere_summer_life.disturb(sprite, _perch_owners)
+				if is_instance_valid(snowbank):
+					snowbank.disturb(sprite)
 			accepted = scenery_feedback.start_sprite(sprite, reduced)
+		elif not reduced and atmosphere_summer_life.visible and atmosphere_summer_life.disturb_flower(point):
+			accepted = true
 		else:
 			if route_surface.uses_terrain_sprites:
 				return false
@@ -2608,7 +2622,8 @@ func refresh_skills(battle: Dictionary) -> void:
 		skill_icons[i].texture=app.art.texture(spec.get("icon","tools_icon")) if not id.is_empty() else null
 		skill_names[i].text=display_name
 		var left: int=battle.get("commands_left",0)
-		var cost: int=m.ACTIVE_SKILL_FOOD_COST if m.is_s5() else 0
+		var cost: int=m.active_skill_food_cost() if m.is_s5() else 0
+		var by_grain: bool=m.is_s5() and m.uses_grain_skills()
 		var aiming: bool=not id.is_empty() and app.aim_tool==id
 		var enough: bool=not m.is_s5() or battle.food>=cost
 		var unlocked: bool=not m.is_s5() or (not id.is_empty() and m.tool_open(id))
@@ -2617,7 +2632,7 @@ func refresh_skills(battle: Dictionary) -> void:
 		var color := Kit.LEAF_DARK
 		if id.is_empty():
 			state="off"
-			caption="准备时到主动技能装备"
+			caption="点此装备技能" if by_grain and battle.phase=="prep" else "准备时到主动技能装备"
 			color=Kit.INK_MUTED
 		elif not unlocked:
 			state="off"
@@ -2633,9 +2648,9 @@ func refresh_skills(battle: Dictionary) -> void:
 			color=Kit.CLAY_DARK
 		elif battle.phase!="battle":
 			state="off"
-			caption="开战后每次 %d 粮" % cost if battle.phase == "prep" and cost > 0 else "开战后可用"
+			caption="本关首放 1 粮" if by_grain and cost==1 and battle.phase=="prep" else "开战后每次 %d 粮" % cost if battle.phase == "prep" and cost > 0 else "开战后可用"
 			color=Kit.INK_MUTED
-		elif left<=0:
+		elif left<=0 and not by_grain:
 			state="off"
 			caption="本波次数已用完"
 			color=Kit.INK_MUTED
@@ -2644,12 +2659,12 @@ func refresh_skills(battle: Dictionary) -> void:
 			caption="筹备粮不足 · 需 %d" % cost
 			color=Kit.DANGER
 		elif m.is_s5():
-			caption="剩 %d 次 · %d 粮" % [left,cost]
+			caption=("首放 1 粮" if cost==1 else "每次 2 粮") if by_grain else "剩 %d 次 · %d 粮" % [left,cost]
 		skill_states[i].text=caption
 		skill_states[i].add_theme_color_override("font_color",color)
 		skill_names[i].add_theme_color_override("font_color",Kit.LEAF_DARK if focusing else Kit.INK if state in ["ready","aim"] else Kit.INK_MUTED)
 		skill_icons[i].modulate=Color(1,1,1,1) if state in ["ready","aim"] else Color(.78,.75,.70,.8)
-		tool_buttons[i].disabled=not unlocked or battle.phase!="battle" or left<=0 or not enough
+		tool_buttons[i].disabled=not (by_grain and battle.phase=="prep") and (not unlocked or battle.phase!="battle" or (not by_grain and left<=0) or not enough)
 		var instruction := caption
 		if unlocked:
 			instruction = "按 %s 瞄准，在战场上左键释放。右键或 Esc 取消。" % key
@@ -2657,7 +2672,8 @@ func refresh_skills(battle: Dictionary) -> void:
 				instruction = ("按 %s 瞄准，左键点道路。" if m.new_skill_kit() else "按 %s 瞄准，左键集火瞄准点附近最近的来客。") % key
 			elif id == "radish_aid":
 				instruction = "按 %s 瞄准，左键救治瞄准点附近最近的受伤守卫。" % key
-			instruction += "\n消耗 %d 粮和 1 次共享次数。" % cost
+			instruction += ("\n成功释放消耗 %d 粮；有粮即可再次使用。" if by_grain else "\n消耗 %d 粮和 1 次共享次数。") % cost
+		if by_grain and battle.phase=="prep":instruction="点击或按 %s 调整装备；战斗时瞄准释放。" % key
 		tool_buttons[i].tooltip_text = instruction if id.is_empty() else m.tool_effect(id) + "\n" + instruction
 		tool_buttons[i].accessibility_name=display_name+"，"+caption
 		if tool_buttons[i].get_meta("visual_state","")==state:continue
@@ -3062,6 +3078,8 @@ func sync_actors() -> void:
 		var max_hp: float
 		if guardian:
 			view.position = m.pad_position(e.pad)
+			if first_frame and view.guard_animation != null:
+				view.face_nearest_entry(m.map_data().paths)
 			if not guard_max_hp.has(e.actor):
 				guard_max_hp[e.actor] = m.stats(e.actor).hp
 			max_hp = guard_max_hp[e.actor]
@@ -3112,6 +3130,13 @@ func sync_actors() -> void:
 			elif not battle_fx.has_warning(e.id):
 				battle_fx.cast(cast.effect,view.position,28,[],cast.windup*m.STEP,true,e.id,progressed*m.STEP)
 			if first_frame:view.sprite.set_frame_and_progress(progressed*3,0)
+	# Resolve after both sides have moved, even when the target ID is unchanged.
+	for guard in b.guardians:
+		var body: Actor = nodes[guard.id]
+		if body.guard_animation == null or guard.hp <= 0 or guard.target < 0: continue
+		var aim = nodes.get(guard.target)
+		if aim != null and body.presentation_awake:
+			body.face_guard_target(aim.position.x)
 	for id in nodes.keys():
 		if used.has(id):
 			continue
@@ -4488,6 +4513,7 @@ func _atmosphere_prop_footprints() -> Array[Rect2]:
 	return rectangles
 
 func _scenery_perch_points(occupied: PackedVector2Array, goals: Array[Vector2]) -> PackedVector2Array:
+	_perch_owners.clear()
 	# Derive reusable landing spots from the opaque pixels of placed props,
 	# including the painted canopy and roof, not a list of insect patrol pockets.
 	var points := PackedVector2Array()
@@ -4512,6 +4538,7 @@ func _scenery_perch_points(occupied: PackedVector2Array, goals: Array[Vector2]) 
 				if AtmospherePilot._near(point, road_samples, 21.0) or AtmospherePilot._near(point, points, 18.0):
 					continue
 				points.append(point)
+				_perch_owners[point] = sprite
 				placements += 1
 				break
 			if placements >= 2:
@@ -4541,6 +4568,7 @@ func clear_decor() -> void:
 			if node.get_parent() != null:
 				node.get_parent().remove_child(node)
 			node.queue_free()
+	_perch_owners.clear()
 	decor_nodes.clear()
 	decor_shadows.clear()
 	canopy_nodes.clear()

@@ -41,6 +41,8 @@ var shadow_color := Color("536047")
 var sprite_factor := 1.0
 var guard_animation: GuardAnimation
 var landing: AnimatedSprite2D
+var guard_faces_right := false
+
 var deferred_action: StringName
 var deferred_wave := -1
 var deferred_tick := -1
@@ -190,6 +192,37 @@ func set_pose(value: String) -> void:
 		else:
 			sprite.play(value)
 
+func face_nearest_entry(paths: Array) -> void:
+	var nearest := INF
+	for path in paths:
+		if path.is_empty(): continue
+		var entry := Vector2(path[0][0], path[0][1])
+		var distance := position.distance_squared_to(entry)
+		if distance < nearest:
+			nearest = distance
+			guard_faces_right = entry.x > position.x
+	apply_guard_facing()
+
+func face_guard_target(x: float) -> void:
+	if not is_equal_approx(x, position.x):
+		guard_faces_right = x > position.x
+	apply_guard_facing()
+
+func apply_guard_facing() -> void:
+	# The sheets differ in handedness. Mirror only the body, never the HUD.
+	var evolved := bool(get_meta(&"m8_art_ready", false))
+	var native_right: bool = actor == "claude"
+	match actor:
+		"bigmouth": native_right = not evolved
+		"longneck", "fog": native_right = evolved
+		"mushroom": native_right = not evolved and sprite.animation == &"attack"
+		"deepseek": native_right = not evolved or sprite.animation != &"idle"
+	if has_meta(&"m12_v2_body"):
+		native_right=bool(get_meta(&"m12_v2_directions",{}).get(sprite.animation,get_meta(&"m12_v2_native_right")))
+	sprite.flip_h = guard_faces_right != native_right
+	if is_instance_valid(landing):
+		landing.flip_h = guard_faces_right != (actor in ["bigmouth", "claude", "deepseek"])
+
 func enable_guard_animation() -> void:
 	guard_animation = GuardAnimation.new(actor)
 	var config := guard_animation.profile
@@ -198,6 +231,7 @@ func enable_guard_animation() -> void:
 
 func begin_landing(effect: AnimatedSprite2D) -> void:
 	landing = effect
+	apply_guard_facing()
 	var frames := landing.sprite_frames
 	if frames == null or not frames.has_animation(&"land") or frames.get_frame_count(&"land") == 0:
 		end_landing()
@@ -243,12 +277,21 @@ func render_guard() -> void:
 		return
 	# The legacy fog aura sheet fills the whole frame with clouds. The
 	# battlefield uses its existing mist effect around the planted body.
-	if actor == "fog" and clip == &"aura":
+	if actor == "fog" and clip == &"aura" and not has_meta(&"m12_v2_body"):
 		clip = &"idle"
+	# Older art used the same "hurt" track for terminal and ordinary impacts.
+	# V2 has separately drawn tracks. Use the real event/timing without editing the machine.
+	var actual_hurt:bool=false
+	if has_meta(&"m12_v2_body"):
+		if state==&"death":
+			clip=&"death"
+		elif machine.hurt_left>0.0 and state in [&"idle",&"idle_special",&"attack_recovery"]:
+			actual_hurt=true
+			clip=&"hurt"
 	if not frames.has_animation(clip) or frames.get_frame_count(clip) == 0:
 		clip = &"attack" if clip == &"skill" and frames.has_animation(&"attack") else &"idle"
 	var animated_idle := state in [&"idle", &"idle_special", &"spawn"]
-	if animated_idle and frames.has_animation(&"idle") and frames.get_frame_count(&"idle") > 0:
+	if animated_idle and not actual_hurt and frames.has_animation(&"idle") and frames.get_frame_count(&"idle") > 0:
 		set_pose("idle")
 		if not sprite.is_playing():
 			sprite.play(&"idle")
@@ -265,8 +308,10 @@ func render_guard() -> void:
 			&"attack_recovery": frame = roundi(lerpf(impact, last, progress))
 			&"heal", &"skill": frame = roundi(lerpf(impact, last, progress))
 			&"retire", &"death", &"celebrate": frame = roundi(progress * last)
+		if actual_hurt:frame=roundi(clampf(1.-machine.hurt_left/GuardAnimation.HURT_SECONDS,0.,1.)*last)
 		if sprite.frame != frame:
 			sprite.set_frame_and_progress(frame, 0.0)
+	apply_guard_facing()
 	var stretch := 0.0
 	if not reduced_motion:
 		match state:
@@ -291,7 +336,7 @@ func render_guard() -> void:
 	if boost_scale != Vector2.ONE:
 		sprite.scale = Vector2(sprite.scale.x * boost_scale.x, sprite.scale.y * boost_scale.y)
 	var pivot := foot_offset
-	if actor == "fog":
+	if actor == "fog" and not has_meta(&"m12_v2_body"):
 		if clip == &"attack":
 			pivot = 40.0 if sprite.frame == 0 else 58.0
 		elif clip in [&"idle", &"hurt"] and sprite.frame == 1:

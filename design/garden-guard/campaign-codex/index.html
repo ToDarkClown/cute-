@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>守住萝卜田 · 冒险手册</title>
+<style>
+@font-face{font-family:田;src:url('../../../game/assets/fonts/noto_sans_cjk_sc_regular.otf')}
+*{box-sizing:border-box}body{margin:0;color:#533628;background:radial-gradient(ellipse at top,#597357,#243f38 85%);font:16px/1.65 田,"Microsoft Yahei",sans-serif;min-height:100vh;padding:3vh 3vw}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;border-radius:10px;padding:7px 12px;transition:background .16s}
+button:hover{background:#ffe2a4}button:focus-visible,input:focus{outline:3px solid #dd803a;outline-offset:1px}
+header,nav,.line,.flex,.tools{display:flex;align-items:center;gap:9px}header{justify-content:space-between;color:#ffedc3;margin:0 auto 13px;max-width:1180px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1,h2{font-family:KaiTi,STKaiti,serif}h1{font-size:31px;letter-spacing:3px}h2{font-size:34px;line-height:1.35;color:#753921}h3{font-size:17px;color:#a74c27;margin-bottom:4px}
+nav button{background:#563628;border:1px solid #c08c5a;padding:7px 21px;letter-spacing:2px}nav button:hover,nav .on{background:#ffce7d;color:#532e1a}
+main{max-width:1180px;margin:auto;background:repeating-linear-gradient(176deg,#834829 0 6px,#8d502f 8px 13px,#7b4228 15px 18px);padding:17px;border-radius:26px;border:3px solid #4a2c1f;box-shadow:0 8px #422819,0 20px 40px #15221988,inset 0 0 0 3px #aa6940;display:grid;grid-template-columns:27% 73%;min-height:650px}
+aside,article{box-shadow:0 4px 0 #dbae69,0 7px 0 #ad743e;min-width:0}
+aside{background:linear-gradient(90deg,#f6dfac,#ffefc9 85%,#d5ac73);padding:23px 22px 20px 16px;border-radius:15px 5px 5px 15px;position:relative}
+aside:after{content:"";position:absolute;right:-14px;top:11%;width:31px;height:78%;background:repeating-linear-gradient(#65321b 0 2px,#eda957 2px 5px,#9c622f 6px 10px,transparent 11px 16%);pointer-events:none}
+input{border:1px solid #cfac71;background:#fff6dc;border-radius:16px;width:100%;padding:7px 14px}
+#list{overflow:auto;height:526px;margin-top:14px;scrollbar-width:thin;scrollbar-color:#c69960 transparent}
+#list button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;min-height:56px;border-bottom:1px dashed #d4b681;padding:6px 8px}
+#list .on,.on{background:#36654e;color:#fff6d3}
+#list small{opacity:.82;letter-spacing:1px}canvas{display:block;max-width:100%;object-fit:contain}#list canvas{width:50px;height:50px;background:#fff2ce;border-radius:50%}
+article{background:radial-gradient(ellipse at 64% 16%,#fffdf1,#fff2d4 88%,#f2d39c);border-radius:5px 15px 15px 5px;padding:24px 4% 20px;border-left:2px solid #a17142}
+.line{justify-content:space-between;border-bottom:2px solid #cba36a;padding-bottom:10px;margin-bottom:12px}
+small{font-size:14px}.line small,.caption{color:#88613c;letter-spacing:2px}
+.flex{flex-wrap:wrap}.flex button{flex:1;background:#f5ddb0;white-space:nowrap}.flex .on{background:#37634d;box-shadow:inset 0 -3px #254c39}.flex button:hover:not(.on){background:#f7c87d}
+.tools{justify-content:center;gap:4px;margin-top:5px}.tools button{font-size:14px;padding:3px 9px;border:1px solid #cda777;border-radius:16px}
+.scene{position:relative;isolation:isolate;background:radial-gradient(circle at 80% 23%,#fff4c1 0 15px,transparent 16px),linear-gradient(#cce2d5,#ffedb9 68%,#cdd68e 68%);border:2px solid #ae844b;border-radius:82px 82px 18px 18px;overflow:hidden;height:178px;display:grid;place-items:center}
+.scene:before,.scene:after{content:"";background:#9fb574;position:absolute;width:140%;height:50%;border-radius:50%;left:-60%;bottom:-13%;z-index:-1;transform:rotate(12deg);box-shadow:0 -3px #708e58}
+.scene:after{background:#d1d98e;left:12%;bottom:-19%;transform:rotate(-12deg)}
+.scene canvas{height:174px;width:92%;filter:drop-shadow(1px 5px 1px #4e492b35)}
+.hero{display:grid;grid-template-columns:34% 1fr;align-items:center;gap:4%;margin:16px 0}.hero h3{font-size:19px}.stats{color:#345d48;font-weight:bold;margin:5px 0 7px}.caption{font-size:14px;margin:8px 0;letter-spacing:.5px}
+.entry{padding:12px 4px;border-bottom:1px dashed #cfaa6e}.entry strong{color:#a54826;margin-right:16px}.current{background:#ffebbd;border-radius:9px;padding-left:10px}
+.note{background:#e6ecc9;border:1px solid #c7ce9d;border-left:5px solid #61835c;border-radius:10px;padding:12px 17px;margin-top:14px}.note h3{color:#36654e}
+.levels{font-size:14px;line-height:2;max-height:220px;overflow:auto;word-spacing:8px;color:#734c30}
+footer{color:#f7e7bf;text-align:center;font-size:14px;margin-top:21px}
+@media(max-width:840px){body{padding:12px}main{grid-template-columns:1fr;padding:10px}aside:after{display:none}aside{padding:12px}#list{height:auto;display:flex;gap:5px}#list button{white-space:nowrap;width:auto}nav{gap:4px}nav button{padding:5px 9px;font-size:14px}article{padding:20px 14px}.hero{grid-template-columns:1fr;gap:10px}.scene{max-width:260px;margin:auto}h2{font-size:27px}.line small{letter-spacing:0}}
+</style>
+<header><h1>萝卜田 · 冒险手册</h1><nav></nav></header>
+<main><aside><input type=search placeholder="查名字、路线或关卡编号" aria-label="查找条目"><div id=list></div></aside><article></article></main>
+<footer>守住萝卜田　✦　主线 001 — 300　 ·　离线图鉴预览　 ·　不读取存档</footer>
+<script src="preview.js"></script>
+<script src="frost.js"></script>
+<script src="view.js"></script>
+</html>

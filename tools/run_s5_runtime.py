@@ -1,5 +1,5 @@
 """Isolated automated S5 checks. Never use the player's saves; no manual play."""
-import argparse,json,os,time
+import argparse,json,os,time,tempfile
 from contextlib import nullcontext
 from studio_guard import desktop_lock, run_guarded
 from pathlib import Path
@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 DEFAULT_GODOT='E:/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe'
 GODOT=os.environ.get('GODOT_BIN') or DEFAULT_GODOT
 def run(name,visible=False,extra=(),timeout=600,project=None):
- runtime=ROOT/'tmp'/('s5_'+name+'_'+str(time.time_ns()));runtime.mkdir(parents=True);env=dict(os.environ)
+ parent=ROOT/'tmp';parent.mkdir(parents=True,exist_ok=True);runtime=Path(tempfile.mkdtemp(prefix='s5_'+name+'_'+str(time.time_ns())+'_',dir=parent));env=dict(os.environ)
  for key in ['APPDATA','LOCALAPPDATA','TEMP','TMP']:
   p=runtime/key.lower();p.mkdir();env[key]=str(p)
  if name in {'s7_sluice_five_flow_visual','s7_sluice_g152_04_pool_options'}:

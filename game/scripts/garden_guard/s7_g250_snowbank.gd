@@ -564,14 +564,28 @@ func advance(dt: float,awake: bool,reduced: bool,dense: bool) -> void:
 				free.append(idx)
 		if free.is_empty():
 			continue
-		var dest := _choose(animal,free)
-		animal.launch(dest,anchors[animal.here],anchors[dest])
-		near_departures += int(not animal.long_trip)
-		long_departures += int(animal.long_trip)
-		next_launch = clock_s + 1.34
-		active += 1
-		_next_actor = (i+1) % animals.size()
+		_depart(i, free)
 		return
+
+func disturb(sprite: Sprite2D) -> void:
+	var source := targets.find(sprite)
+	if source < 0 or paths[source].is_empty():
+		return
+	# A click skips the idle timer, but still uses the validated shelter links.
+	for i in animals.size():
+		var animal := animals[i]
+		if animal.destination < 0 and animal.here == source:
+			_depart(i, paths[source])
+
+func _depart(i: int, options: PackedInt32Array) -> void:
+	var animal := animals[i]
+	var dest := _choose(animal,options)
+	animal.launch(dest,anchors[animal.here],anchors[dest])
+	near_departures += int(not animal.long_trip)
+	long_departures += int(animal.long_trip)
+	next_launch = clock_s + 1.34
+	active += 1
+	_next_actor = (i+1) % animals.size()
 
 func _draw() -> void:
 	for m in marks:

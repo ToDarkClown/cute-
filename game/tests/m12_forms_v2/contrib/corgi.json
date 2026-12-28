@@ -1,0 +1,3493 @@
+{
+  "version": "m12-corgi-v2",
+  "forms": {
+    "bigmouth_bump:1": {
+      "actor": "bigmouth",
+      "attack_origin": [
+        32,
+        87
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_1_idle.png",
+          "frames": 3,
+          "fps": 8,
+          "durations": [
+            10,
+            1.1,
+            2
+          ],
+          "native_right": false,
+          "sha256": "b48c2ab001c49318f92cbcfa6117f971512e6dcf5cf8aa13602787636586025b",
+          "source_sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+          "source_keyframes": [
+            12,
+            1,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              387,
+              32,
+              679,
+              330
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_1.png",
+              "sha256": "9b40a875c68192a4d0bc19a8873b82076c937b683bad78080bb7fb8c35897a8f",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 1,
+              "crop": [
+                387,
+                32,
+                679,
+                330
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_1.png",
+              "sha256": "9b40a875c68192a4d0bc19a8873b82076c937b683bad78080bb7fb8c35897a8f",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_1_attack.png",
+          "frames": 4,
+          "fps": 10,
+          "durations": [
+            0.55,
+            1,
+            0.5,
+            1.15
+          ],
+          "native_right": false,
+          "sha256": "5f7150c987af03e5916d04458d7ec7f4569336697d74cc6f6985c4a5fb65dc0b",
+          "source_sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+          "source_keyframes": [
+            2,
+            3,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              732,
+              41,
+              1038,
+              330
+            ],
+            [
+              1084,
+              48,
+              1401,
+              330
+            ],
+            [
+              1083,
+              746,
+              1382,
+              1040
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 2,
+              "crop": [
+                732,
+                41,
+                1038,
+                330
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 3,
+              "crop": [
+                1084,
+                48,
+                1401,
+                330
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 11,
+              "crop": [
+                1083,
+                746,
+                1382,
+                1040
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_1.png",
+              "sha256": "9b40a875c68192a4d0bc19a8873b82076c937b683bad78080bb7fb8c35897a8f",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_1_hurt.png",
+          "frames": 3,
+          "fps": 10,
+          "durations": [
+            0.67,
+            0.62,
+            1.01
+          ],
+          "native_right": false,
+          "sha256": "92a0252738361c992302f4042e94935eb0f826e74ab32340fb95af6cc3d1b726",
+          "source_sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+          "source_keyframes": [
+            8,
+            9,
+            12
+          ],
+          "source_crops": [
+            [
+              36,
+              715,
+              340,
+              1038
+            ],
+            [
+              349,
+              733,
+              659,
+              1037
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 8,
+              "crop": [
+                36,
+                715,
+                340,
+                1038
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 9,
+              "crop": [
+                349,
+                733,
+                659,
+                1037
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_1.png",
+              "sha256": "9b40a875c68192a4d0bc19a8873b82076c937b683bad78080bb7fb8c35897a8f",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_1_death.png",
+          "frames": 3,
+          "fps": 9,
+          "durations": [
+            0.65,
+            1,
+            3.5
+          ],
+          "native_right": false,
+          "sha256": "4f5f1e07ebaf88972287e6ca4c4881975a9e9332206fc17ccb64a30ed63b480c",
+          "source_sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+          "source_keyframes": [
+            8,
+            9,
+            10
+          ],
+          "source_crops": [
+            [
+              36,
+              715,
+              340,
+              1038
+            ],
+            [
+              349,
+              733,
+              659,
+              1037
+            ],
+            [
+              679,
+              814,
+              1045,
+              1039
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 8,
+              "crop": [
+                36,
+                715,
+                340,
+                1038
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 9,
+              "crop": [
+                349,
+                733,
+                659,
+                1037
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 10,
+              "crop": [
+                679,
+                814,
+                1045,
+                1039
+              ]
+            }
+          ]
+        },
+        "m12_bite": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_1_m12_bite.png",
+          "frames": 5,
+          "fps": 13,
+          "durations": [
+            0.35,
+            0.65,
+            1,
+            0.55,
+            1.6
+          ],
+          "native_right": false,
+          "sha256": "3392d569e5a3bec67c99e69abd2bda16f8ea47d71f364388971a9e41de37b0bf",
+          "source_sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+          "source_keyframes": [
+            12,
+            2,
+            3,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              732,
+              41,
+              1038,
+              330
+            ],
+            [
+              1084,
+              48,
+              1401,
+              330
+            ],
+            [
+              1083,
+              746,
+              1382,
+              1040
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_1.png",
+              "sha256": "9b40a875c68192a4d0bc19a8873b82076c937b683bad78080bb7fb8c35897a8f",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 2,
+              "crop": [
+                732,
+                41,
+                1038,
+                330
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 3,
+              "crop": [
+                1084,
+                48,
+                1401,
+                330
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 11,
+              "crop": [
+                1083,
+                746,
+                1382,
+                1040
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_1.png",
+              "sha256": "9b40a875c68192a4d0bc19a8873b82076c937b683bad78080bb7fb8c35897a8f",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "m12_paw": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_1_m12_paw.png",
+          "frames": 5,
+          "fps": 13,
+          "durations": [
+            0.36,
+            0.63,
+            1.05,
+            0.45,
+            1.67
+          ],
+          "native_right": false,
+          "sha256": "e7220071eca64a2aaef6209168ae2f7083265849850c4488b6663bde059704ed",
+          "source_sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+          "source_keyframes": [
+            12,
+            4,
+            5,
+            4,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              39,
+              363,
+              330,
+              684
+            ],
+            [
+              357,
+              364,
+              673,
+              686
+            ],
+            [
+              39,
+              363,
+              330,
+              684
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_1.png",
+              "sha256": "9b40a875c68192a4d0bc19a8873b82076c937b683bad78080bb7fb8c35897a8f",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 4,
+              "crop": [
+                39,
+                363,
+                330,
+                684
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 5,
+              "crop": [
+                357,
+                364,
+                673,
+                686
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 4,
+              "crop": [
+                39,
+                363,
+                330,
+                684
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_1.png",
+              "sha256": "9b40a875c68192a4d0bc19a8873b82076c937b683bad78080bb7fb8c35897a8f",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "m12_bump": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_1_m12_bump.png",
+          "frames": 6,
+          "fps": 12,
+          "durations": [
+            0.6,
+            1,
+            0.95,
+            0.45,
+            0.46,
+            1.24
+          ],
+          "native_right": false,
+          "sha256": "422b4fa3c6bbff9d99340058afbde244f1f70d31970bb80f3b2f49906e0c9f6e",
+          "source_sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+          "source_keyframes": [
+            12,
+            6,
+            7,
+            6,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              695,
+              421,
+              1014,
+              686
+            ],
+            [
+              1041,
+              425,
+              1417,
+              676
+            ],
+            [
+              695,
+              421,
+              1014,
+              686
+            ],
+            [
+              1083,
+              746,
+              1382,
+              1040
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_1.png",
+              "sha256": "9b40a875c68192a4d0bc19a8873b82076c937b683bad78080bb7fb8c35897a8f",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 6,
+              "crop": [
+                695,
+                421,
+                1014,
+                686
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 7,
+              "crop": [
+                1041,
+                425,
+                1417,
+                676
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 6,
+              "crop": [
+                695,
+                421,
+                1014,
+                686
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 11,
+              "crop": [
+                1083,
+                746,
+                1382,
+                1040
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_1.png",
+              "sha256": "9b40a875c68192a4d0bc19a8873b82076c937b683bad78080bb7fb8c35897a8f",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "recover": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_1_recover.png",
+          "frames": 3,
+          "fps": 8,
+          "durations": [
+            0.5,
+            1.4,
+            1
+          ],
+          "native_right": false,
+          "sha256": "b2aab78cb74b4420a4e13c2a9814a315c6022f6744fe73bc6520abb518d61e9a",
+          "source_sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+          "source_keyframes": [
+            10,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              679,
+              814,
+              1045,
+              1039
+            ],
+            [
+              1083,
+              746,
+              1382,
+              1040
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 10,
+              "crop": [
+                679,
+                814,
+                1045,
+                1039
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+              "sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+              "frame": 11,
+              "crop": [
+                1083,
+                746,
+                1382,
+                1040
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_1.png",
+              "sha256": "9b40a875c68192a4d0bc19a8873b82076c937b683bad78080bb7fb8c35897a8f",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "hit_anchor": [
+        57,
+        78
+      ],
+      "idle_alpha_bounds": [
+        19,
+        19,
+        109,
+        116
+      ],
+      "idle_opaque_pixels": 5567,
+      "route": "bigmouth_bump",
+      "source_file": "evolution-v2/production/corgi/bigmouth_bump_1_m12v2_actions.png",
+      "source_sha256": "9eb9b8b527f14494f8e68f0f1465776f0dd72d6b316590bcbb96531c422a4db4",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "tier": 1,
+      "name": "反撞护田·一进",
+      "approved_original": "design/garden-guard/m12/evolution-v2/originals/corgi.png",
+      "approved_original_sha256": "f714cdf2629a18cfb2f6e5dc4483e743c5261d1003e1c2fe5d88d3107061f878",
+      "approved_portrait": "design/garden-guard/m12/evolution-v2/portraits/bigmouth_bump_1.png",
+      "approved_portrait_sha256": "19f15de479cd7c45938922360a4dad63383e15ee6fe9f1a48d6b0675133b5a8e",
+      "approved_sprite": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_1.png",
+      "approved_sprite_sha256": "9b40a875c68192a4d0bc19a8873b82076c937b683bad78080bb7fb8c35897a8f",
+      "portrait_texture": "res://tests/m12_forms_v2/bigmouth_bump_1_portrait.png",
+      "portrait_sha256": "19f15de479cd7c45938922360a4dad63383e15ee6fe9f1a48d6b0675133b5a8e",
+      "portrait_texture_sha256": "19f15de479cd7c45938922360a4dad63383e15ee6fe9f1a48d6b0675133b5a8e",
+      "native_right": false,
+      "pose_labels": [
+        "standing",
+        "blink",
+        "open-jaw anticipation",
+        "bite release",
+        "forepaw lift",
+        "paw strike",
+        "brace",
+        "shoulder rush",
+        "impact",
+        "buckled knees",
+        "down",
+        "push up"
+      ],
+      "pose_destination_boxes": [
+        [
+          20,
+          19,
+          87,
+          97
+        ],
+        [
+          20,
+          26,
+          88,
+          90
+        ],
+        [
+          18,
+          29,
+          92,
+          87
+        ],
+        [
+          16,
+          31,
+          95,
+          85
+        ],
+        [
+          20,
+          19,
+          88,
+          97
+        ],
+        [
+          16,
+          19,
+          95,
+          97
+        ],
+        [
+          16,
+          36,
+          96,
+          80
+        ],
+        [
+          8,
+          40,
+          113,
+          76
+        ],
+        [
+          18,
+          19,
+          92,
+          97
+        ],
+        [
+          18,
+          24,
+          93,
+          92
+        ],
+        [
+          9,
+          48,
+          110,
+          68
+        ],
+        [
+          19,
+          27,
+          90,
+          89
+        ]
+      ]
+    },
+    "bigmouth_bump:2": {
+      "actor": "bigmouth",
+      "attack_origin": [
+        32,
+        87
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_2_idle.png",
+          "frames": 3,
+          "fps": 8,
+          "durations": [
+            10,
+            1.1,
+            2
+          ],
+          "native_right": false,
+          "sha256": "f9be49745437a8dc749abe1a55c94c1ac8ff0e7f00cb8561a0c890964add3315",
+          "source_sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+          "source_keyframes": [
+            12,
+            1,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              395,
+              13,
+              710,
+              330
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_2.png",
+              "sha256": "8af12839d37f73e67075b39ca81bc60e01ba46d61d5b052a18f9576547f9d531",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 1,
+              "crop": [
+                395,
+                13,
+                710,
+                330
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_2.png",
+              "sha256": "8af12839d37f73e67075b39ca81bc60e01ba46d61d5b052a18f9576547f9d531",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_2_attack.png",
+          "frames": 4,
+          "fps": 10,
+          "durations": [
+            0.55,
+            1,
+            0.5,
+            1.15
+          ],
+          "native_right": false,
+          "sha256": "f074a60e595d6dc4dc881f1fa161c23b9e5031c32adab1646a42ae6fa31daac9",
+          "source_sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+          "source_keyframes": [
+            2,
+            3,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              747,
+              42,
+              1068,
+              332
+            ],
+            [
+              1100,
+              50,
+              1426,
+              332
+            ],
+            [
+              1099,
+              750,
+              1419,
+              1052
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 2,
+              "crop": [
+                747,
+                42,
+                1068,
+                332
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 3,
+              "crop": [
+                1100,
+                50,
+                1426,
+                332
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 11,
+              "crop": [
+                1099,
+                750,
+                1419,
+                1052
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_2.png",
+              "sha256": "8af12839d37f73e67075b39ca81bc60e01ba46d61d5b052a18f9576547f9d531",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_2_hurt.png",
+          "frames": 3,
+          "fps": 10,
+          "durations": [
+            0.67,
+            0.62,
+            1.01
+          ],
+          "native_right": false,
+          "sha256": "88193060a2ffbfd375f5f941359067cb3444a19241aca80aeb2e8a0fecf93872",
+          "source_sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+          "source_keyframes": [
+            8,
+            9,
+            12
+          ],
+          "source_crops": [
+            [
+              36,
+              734,
+              338,
+              1052
+            ],
+            [
+              362,
+              748,
+              680,
+              1048
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 8,
+              "crop": [
+                36,
+                734,
+                338,
+                1052
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 9,
+              "crop": [
+                362,
+                748,
+                680,
+                1048
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_2.png",
+              "sha256": "8af12839d37f73e67075b39ca81bc60e01ba46d61d5b052a18f9576547f9d531",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_2_death.png",
+          "frames": 3,
+          "fps": 9,
+          "durations": [
+            0.65,
+            1,
+            3.5
+          ],
+          "native_right": false,
+          "sha256": "b8fa6fd10e05fa66a1e5b259f34fbeafaddcd2a51877d2c7801dc8f43c71034a",
+          "source_sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+          "source_keyframes": [
+            8,
+            9,
+            10
+          ],
+          "source_crops": [
+            [
+              36,
+              734,
+              338,
+              1052
+            ],
+            [
+              362,
+              748,
+              680,
+              1048
+            ],
+            [
+              705,
+              799,
+              1077,
+              1047
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 8,
+              "crop": [
+                36,
+                734,
+                338,
+                1052
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 9,
+              "crop": [
+                362,
+                748,
+                680,
+                1048
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 10,
+              "crop": [
+                705,
+                799,
+                1077,
+                1047
+              ]
+            }
+          ]
+        },
+        "m12_bite": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_2_m12_bite.png",
+          "frames": 5,
+          "fps": 13,
+          "durations": [
+            0.35,
+            0.65,
+            1,
+            0.55,
+            1.6
+          ],
+          "native_right": false,
+          "sha256": "3108a3087267ed198d97fe150aa3d63eb224b247fe2e1d79b8eaaaabc65c820b",
+          "source_sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+          "source_keyframes": [
+            12,
+            2,
+            3,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              747,
+              42,
+              1068,
+              332
+            ],
+            [
+              1100,
+              50,
+              1426,
+              332
+            ],
+            [
+              1099,
+              750,
+              1419,
+              1052
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_2.png",
+              "sha256": "8af12839d37f73e67075b39ca81bc60e01ba46d61d5b052a18f9576547f9d531",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 2,
+              "crop": [
+                747,
+                42,
+                1068,
+                332
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 3,
+              "crop": [
+                1100,
+                50,
+                1426,
+                332
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 11,
+              "crop": [
+                1099,
+                750,
+                1419,
+                1052
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_2.png",
+              "sha256": "8af12839d37f73e67075b39ca81bc60e01ba46d61d5b052a18f9576547f9d531",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "m12_paw": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_2_m12_paw.png",
+          "frames": 5,
+          "fps": 13,
+          "durations": [
+            0.36,
+            0.63,
+            1.05,
+            0.45,
+            1.67
+          ],
+          "native_right": false,
+          "sha256": "15d9a0df7111537181418dafc347219c7356a7fa645bcdc418d3c39aed5757bc",
+          "source_sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+          "source_keyframes": [
+            12,
+            4,
+            5,
+            4,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              31,
+              369,
+              346,
+              688
+            ],
+            [
+              370,
+              371,
+              701,
+              688
+            ],
+            [
+              31,
+              369,
+              346,
+              688
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_2.png",
+              "sha256": "8af12839d37f73e67075b39ca81bc60e01ba46d61d5b052a18f9576547f9d531",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 4,
+              "crop": [
+                31,
+                369,
+                346,
+                688
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 5,
+              "crop": [
+                370,
+                371,
+                701,
+                688
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 4,
+              "crop": [
+                31,
+                369,
+                346,
+                688
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_2.png",
+              "sha256": "8af12839d37f73e67075b39ca81bc60e01ba46d61d5b052a18f9576547f9d531",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "m12_bump": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_2_m12_bump.png",
+          "frames": 6,
+          "fps": 12,
+          "durations": [
+            0.6,
+            1,
+            0.95,
+            0.45,
+            0.46,
+            1.24
+          ],
+          "native_right": false,
+          "sha256": "7fa600c3dc6f74ca9b67ac40f6c22491e5f6abb50c6a430c971d4543edbb4f3a",
+          "source_sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+          "source_keyframes": [
+            12,
+            6,
+            7,
+            6,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              719,
+              418,
+              1042,
+              688
+            ],
+            [
+              1058,
+              422,
+              1442,
+              688
+            ],
+            [
+              719,
+              418,
+              1042,
+              688
+            ],
+            [
+              1099,
+              750,
+              1419,
+              1052
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_2.png",
+              "sha256": "8af12839d37f73e67075b39ca81bc60e01ba46d61d5b052a18f9576547f9d531",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 6,
+              "crop": [
+                719,
+                418,
+                1042,
+                688
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 7,
+              "crop": [
+                1058,
+                422,
+                1442,
+                688
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 6,
+              "crop": [
+                719,
+                418,
+                1042,
+                688
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 11,
+              "crop": [
+                1099,
+                750,
+                1419,
+                1052
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_2.png",
+              "sha256": "8af12839d37f73e67075b39ca81bc60e01ba46d61d5b052a18f9576547f9d531",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "recover": {
+          "path": "res://tests/m12_forms_v2/bigmouth_bump_2_recover.png",
+          "frames": 3,
+          "fps": 8,
+          "durations": [
+            0.5,
+            1.4,
+            1
+          ],
+          "native_right": false,
+          "sha256": "1ca3d7e0f4d89c9abe8cce82022e041c7e962d9adbd268f4d2b759fd96225e67",
+          "source_sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+          "source_keyframes": [
+            10,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              705,
+              799,
+              1077,
+              1047
+            ],
+            [
+              1099,
+              750,
+              1419,
+              1052
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 10,
+              "crop": [
+                705,
+                799,
+                1077,
+                1047
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+              "sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+              "frame": 11,
+              "crop": [
+                1099,
+                750,
+                1419,
+                1052
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_2.png",
+              "sha256": "8af12839d37f73e67075b39ca81bc60e01ba46d61d5b052a18f9576547f9d531",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "hit_anchor": [
+        57,
+        78
+      ],
+      "idle_alpha_bounds": [
+        6,
+        10,
+        122,
+        116
+      ],
+      "idle_opaque_pixels": 8538,
+      "route": "bigmouth_bump",
+      "source_file": "evolution-v2/production/corgi/bigmouth_bump_2_m12v2_actions.png",
+      "source_sha256": "8e391745c56e67c78a0043fc2e0c18a26bd87648a127329e74210115438b3f9c",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "tier": 2,
+      "name": "反撞护田·二进",
+      "approved_original": "design/garden-guard/m12/evolution-v2/originals/corgi.png",
+      "approved_original_sha256": "f714cdf2629a18cfb2f6e5dc4483e743c5261d1003e1c2fe5d88d3107061f878",
+      "approved_portrait": "design/garden-guard/m12/evolution-v2/portraits/bigmouth_bump_2.png",
+      "approved_portrait_sha256": "7718c3e99936167ee1014ca229ee0aae4f9294e369e33e400a031e6933a4b648",
+      "approved_sprite": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_2.png",
+      "approved_sprite_sha256": "8af12839d37f73e67075b39ca81bc60e01ba46d61d5b052a18f9576547f9d531",
+      "portrait_texture": "res://tests/m12_forms_v2/bigmouth_bump_2_portrait.png",
+      "portrait_sha256": "7718c3e99936167ee1014ca229ee0aae4f9294e369e33e400a031e6933a4b648",
+      "portrait_texture_sha256": "7718c3e99936167ee1014ca229ee0aae4f9294e369e33e400a031e6933a4b648",
+      "native_right": false,
+      "pose_labels": [
+        "standing",
+        "blink",
+        "open-jaw anticipation",
+        "bite release",
+        "forepaw lift",
+        "paw strike",
+        "brace",
+        "shoulder rush",
+        "impact",
+        "buckled knees",
+        "down",
+        "push up"
+      ],
+      "pose_destination_boxes": [
+        [
+          16,
+          18,
+          97,
+          98
+        ],
+        [
+          15,
+          18,
+          98,
+          98
+        ],
+        [
+          14,
+          26,
+          99,
+          90
+        ],
+        [
+          14,
+          29,
+          101,
+          87
+        ],
+        [
+          15,
+          17,
+          98,
+          99
+        ],
+        [
+          12,
+          18,
+          103,
+          98
+        ],
+        [
+          14,
+          32,
+          100,
+          84
+        ],
+        [
+          4,
+          34,
+          119,
+          82
+        ],
+        [
+          17,
+          17,
+          94,
+          99
+        ],
+        [
+          14,
+          23,
+          99,
+          93
+        ],
+        [
+          6,
+          39,
+          115,
+          77
+        ],
+        [
+          14,
+          22,
+          99,
+          94
+        ]
+      ]
+    },
+    "bigmouth_cover:1": {
+      "actor": "bigmouth",
+      "attack_origin": [
+        32,
+        87
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_1_idle.png",
+          "frames": 3,
+          "fps": 8,
+          "durations": [
+            10,
+            1.1,
+            2
+          ],
+          "native_right": false,
+          "sha256": "d7341eec36559b83bdf8b48b24f67b655f57e04ca1bef4f127ab9dad43864e97",
+          "source_sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+          "source_keyframes": [
+            12,
+            1,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              395,
+              30,
+              674,
+              330
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_1.png",
+              "sha256": "4df6765e5c5a60bfc452f943f285239712537033acf13a26defbe758a36451d0",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 1,
+              "crop": [
+                395,
+                30,
+                674,
+                330
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_1.png",
+              "sha256": "4df6765e5c5a60bfc452f943f285239712537033acf13a26defbe758a36451d0",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_1_attack.png",
+          "frames": 4,
+          "fps": 10,
+          "durations": [
+            0.55,
+            1,
+            0.5,
+            1.15
+          ],
+          "native_right": false,
+          "sha256": "72774405cb7424208698400b77a9d4efaddbf4ccbe7557451c7c757f521fc92a",
+          "source_sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+          "source_keyframes": [
+            2,
+            3,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              740,
+              33,
+              1049,
+              330
+            ],
+            [
+              1097,
+              36,
+              1407,
+              330
+            ],
+            [
+              1095,
+              755,
+              1421,
+              1039
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 2,
+              "crop": [
+                740,
+                33,
+                1049,
+                330
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 3,
+              "crop": [
+                1097,
+                36,
+                1407,
+                330
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 11,
+              "crop": [
+                1095,
+                755,
+                1421,
+                1039
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_1.png",
+              "sha256": "4df6765e5c5a60bfc452f943f285239712537033acf13a26defbe758a36451d0",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_1_hurt.png",
+          "frames": 3,
+          "fps": 10,
+          "durations": [
+            0.67,
+            0.62,
+            1.01
+          ],
+          "native_right": false,
+          "sha256": "a7a4c8816f4ce94e7e5f7e32a920e8a4b51522a1ebf044e846d969e345908ee4",
+          "source_sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+          "source_keyframes": [
+            8,
+            9,
+            12
+          ],
+          "source_crops": [
+            [
+              69,
+              725,
+              319,
+              1045
+            ],
+            [
+              381,
+              729,
+              671,
+              1045
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 8,
+              "crop": [
+                69,
+                725,
+                319,
+                1045
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 9,
+              "crop": [
+                381,
+                729,
+                671,
+                1045
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_1.png",
+              "sha256": "4df6765e5c5a60bfc452f943f285239712537033acf13a26defbe758a36451d0",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_1_death.png",
+          "frames": 3,
+          "fps": 9,
+          "durations": [
+            0.65,
+            1,
+            3.5
+          ],
+          "native_right": false,
+          "sha256": "5ad926c482ce60e668f2faf7e657e60466c74cf48fab175b3e3ae0651eb944bb",
+          "source_sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+          "source_keyframes": [
+            8,
+            9,
+            10
+          ],
+          "source_crops": [
+            [
+              69,
+              725,
+              319,
+              1045
+            ],
+            [
+              381,
+              729,
+              671,
+              1045
+            ],
+            [
+              711,
+              833,
+              1060,
+              1036
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 8,
+              "crop": [
+                69,
+                725,
+                319,
+                1045
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 9,
+              "crop": [
+                381,
+                729,
+                671,
+                1045
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 10,
+              "crop": [
+                711,
+                833,
+                1060,
+                1036
+              ]
+            }
+          ]
+        },
+        "m12_bite": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_1_m12_bite.png",
+          "frames": 5,
+          "fps": 13,
+          "durations": [
+            0.35,
+            0.65,
+            1,
+            0.55,
+            1.6
+          ],
+          "native_right": false,
+          "sha256": "889e67dde42cb449820173114bce36b2ef5d12d0b73b771e19e59432230541dc",
+          "source_sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+          "source_keyframes": [
+            12,
+            2,
+            3,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              740,
+              33,
+              1049,
+              330
+            ],
+            [
+              1097,
+              36,
+              1407,
+              330
+            ],
+            [
+              1095,
+              755,
+              1421,
+              1039
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_1.png",
+              "sha256": "4df6765e5c5a60bfc452f943f285239712537033acf13a26defbe758a36451d0",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 2,
+              "crop": [
+                740,
+                33,
+                1049,
+                330
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 3,
+              "crop": [
+                1097,
+                36,
+                1407,
+                330
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 11,
+              "crop": [
+                1095,
+                755,
+                1421,
+                1039
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_1.png",
+              "sha256": "4df6765e5c5a60bfc452f943f285239712537033acf13a26defbe758a36451d0",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "m12_paw": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_1_m12_paw.png",
+          "frames": 5,
+          "fps": 13,
+          "durations": [
+            0.36,
+            0.63,
+            1.05,
+            0.45,
+            1.67
+          ],
+          "native_right": false,
+          "sha256": "aa0dc89e5192ed3888edbb3d25225029e967558211161dd8b26ef5fdd6a196b7",
+          "source_sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+          "source_keyframes": [
+            12,
+            4,
+            5,
+            4,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              47,
+              368,
+              325,
+              687
+            ],
+            [
+              367,
+              365,
+              682,
+              685
+            ],
+            [
+              47,
+              368,
+              325,
+              687
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_1.png",
+              "sha256": "4df6765e5c5a60bfc452f943f285239712537033acf13a26defbe758a36451d0",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 4,
+              "crop": [
+                47,
+                368,
+                325,
+                687
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 5,
+              "crop": [
+                367,
+                365,
+                682,
+                685
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 4,
+              "crop": [
+                47,
+                368,
+                325,
+                687
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_1.png",
+              "sha256": "4df6765e5c5a60bfc452f943f285239712537033acf13a26defbe758a36451d0",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "m12_bump": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_1_m12_bump.png",
+          "frames": 6,
+          "fps": 12,
+          "durations": [
+            0.6,
+            1,
+            0.95,
+            0.45,
+            0.46,
+            1.24
+          ],
+          "native_right": false,
+          "sha256": "6823d3afa6b2aec17e94ff2052d3f9c73f6db3707d4d0ef746cfaf90198bab4d",
+          "source_sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+          "source_keyframes": [
+            12,
+            6,
+            7,
+            6,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              726,
+              408,
+              1044,
+              687
+            ],
+            [
+              1071,
+              419,
+              1427,
+              679
+            ],
+            [
+              726,
+              408,
+              1044,
+              687
+            ],
+            [
+              1095,
+              755,
+              1421,
+              1039
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_1.png",
+              "sha256": "4df6765e5c5a60bfc452f943f285239712537033acf13a26defbe758a36451d0",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 6,
+              "crop": [
+                726,
+                408,
+                1044,
+                687
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 7,
+              "crop": [
+                1071,
+                419,
+                1427,
+                679
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 6,
+              "crop": [
+                726,
+                408,
+                1044,
+                687
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 11,
+              "crop": [
+                1095,
+                755,
+                1421,
+                1039
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_1.png",
+              "sha256": "4df6765e5c5a60bfc452f943f285239712537033acf13a26defbe758a36451d0",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "recover": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_1_recover.png",
+          "frames": 3,
+          "fps": 8,
+          "durations": [
+            0.5,
+            1.4,
+            1
+          ],
+          "native_right": false,
+          "sha256": "1bea026034e83a5a8532fbdc06529dee622ed7a42634bde735e15eb1aa6e3408",
+          "source_sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+          "source_keyframes": [
+            10,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              711,
+              833,
+              1060,
+              1036
+            ],
+            [
+              1095,
+              755,
+              1421,
+              1039
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 10,
+              "crop": [
+                711,
+                833,
+                1060,
+                1036
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+              "sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+              "frame": 11,
+              "crop": [
+                1095,
+                755,
+                1421,
+                1039
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_1.png",
+              "sha256": "4df6765e5c5a60bfc452f943f285239712537033acf13a26defbe758a36451d0",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "hit_anchor": [
+        57,
+        78
+      ],
+      "idle_alpha_bounds": [
+        20,
+        13,
+        107,
+        116
+      ],
+      "idle_opaque_pixels": 6141,
+      "route": "bigmouth_cover",
+      "source_file": "evolution-v2/production/corgi/bigmouth_cover_1_m12v2_actions.png",
+      "source_sha256": "3910972145310f9e2106dfaba36a1a4067b9cee5d88b48c20741b7c3bebf4b24",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "tier": 1,
+      "name": "替身护卫·一进",
+      "approved_original": "design/garden-guard/m12/evolution-v2/originals/corgi.png",
+      "approved_original_sha256": "f714cdf2629a18cfb2f6e5dc4483e743c5261d1003e1c2fe5d88d3107061f878",
+      "approved_portrait": "design/garden-guard/m12/evolution-v2/portraits/bigmouth_cover_1.png",
+      "approved_portrait_sha256": "0f067bd91edf98f5f968e4155ff625e6ffe2c43a1a8eb9aba3e719a336156fcd",
+      "approved_sprite": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_1.png",
+      "approved_sprite_sha256": "4df6765e5c5a60bfc452f943f285239712537033acf13a26defbe758a36451d0",
+      "portrait_texture": "res://tests/m12_forms_v2/bigmouth_cover_1_portrait.png",
+      "portrait_sha256": "0f067bd91edf98f5f968e4155ff625e6ffe2c43a1a8eb9aba3e719a336156fcd",
+      "portrait_texture_sha256": "0f067bd91edf98f5f968e4155ff625e6ffe2c43a1a8eb9aba3e719a336156fcd",
+      "native_right": false,
+      "pose_labels": [
+        "standing",
+        "blink",
+        "open-jaw anticipation",
+        "bite release",
+        "forepaw lift",
+        "paw strike",
+        "brace",
+        "shoulder rush",
+        "impact",
+        "buckled knees",
+        "down",
+        "push up"
+      ],
+      "pose_destination_boxes": [
+        [
+          20,
+          16,
+          87,
+          100
+        ],
+        [
+          20,
+          22,
+          87,
+          94
+        ],
+        [
+          16,
+          23,
+          96,
+          93
+        ],
+        [
+          15,
+          24,
+          97,
+          92
+        ],
+        [
+          20,
+          17,
+          87,
+          99
+        ],
+        [
+          14,
+          16,
+          98,
+          100
+        ],
+        [
+          14,
+          29,
+          99,
+          87
+        ],
+        [
+          8,
+          35,
+          111,
+          81
+        ],
+        [
+          24,
+          16,
+          78,
+          100
+        ],
+        [
+          18,
+          17,
+          90,
+          99
+        ],
+        [
+          9,
+          53,
+          109,
+          63
+        ],
+        [
+          12,
+          27,
+          102,
+          89
+        ]
+      ]
+    },
+    "bigmouth_cover:2": {
+      "actor": "bigmouth",
+      "attack_origin": [
+        32,
+        87
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_2_idle.png",
+          "frames": 3,
+          "fps": 8,
+          "durations": [
+            10,
+            1.1,
+            2
+          ],
+          "native_right": false,
+          "sha256": "97e65e5ca16e40016652fed3343c97a54f1fe16fe5b1f469f564d6e9a27e9e92",
+          "source_sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+          "source_keyframes": [
+            12,
+            1,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              415,
+              16,
+              702,
+              318
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_2.png",
+              "sha256": "deed28e30876f484231c5b84aa8486e2c920b277ac52a3166e43e8a69e7fa093",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 1,
+              "crop": [
+                415,
+                16,
+                702,
+                318
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_2.png",
+              "sha256": "deed28e30876f484231c5b84aa8486e2c920b277ac52a3166e43e8a69e7fa093",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_2_attack.png",
+          "frames": 4,
+          "fps": 10,
+          "durations": [
+            0.55,
+            1,
+            0.5,
+            1.15
+          ],
+          "native_right": false,
+          "sha256": "e93831a86d15894ea811221e259e6f9a1213f25d6b40debd8002da223a914c8a",
+          "source_sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+          "source_keyframes": [
+            2,
+            3,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              780,
+              37,
+              1065,
+              319
+            ],
+            [
+              1128,
+              52,
+              1428,
+              318
+            ],
+            [
+              1117,
+              765,
+              1427,
+              1036
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 2,
+              "crop": [
+                780,
+                37,
+                1065,
+                319
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 3,
+              "crop": [
+                1128,
+                52,
+                1428,
+                318
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 11,
+              "crop": [
+                1117,
+                765,
+                1427,
+                1036
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_2.png",
+              "sha256": "deed28e30876f484231c5b84aa8486e2c920b277ac52a3166e43e8a69e7fa093",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_2_hurt.png",
+          "frames": 3,
+          "fps": 10,
+          "durations": [
+            0.67,
+            0.62,
+            1.01
+          ],
+          "native_right": false,
+          "sha256": "c97c132902d7fc64f135fa853439a5e0a81c7cd2c14d8d1db580c681cfab5bd4",
+          "source_sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+          "source_keyframes": [
+            8,
+            9,
+            12
+          ],
+          "source_crops": [
+            [
+              46,
+              731,
+              341,
+              1038
+            ],
+            [
+              392,
+              749,
+              698,
+              1044
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 8,
+              "crop": [
+                46,
+                731,
+                341,
+                1038
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 9,
+              "crop": [
+                392,
+                749,
+                698,
+                1044
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_2.png",
+              "sha256": "deed28e30876f484231c5b84aa8486e2c920b277ac52a3166e43e8a69e7fa093",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_2_death.png",
+          "frames": 3,
+          "fps": 9,
+          "durations": [
+            0.65,
+            1,
+            3.5
+          ],
+          "native_right": false,
+          "sha256": "2f1db141af7280841bbdd13972897de0aabd0eaf90607fff507baf425eddb0a6",
+          "source_sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+          "source_keyframes": [
+            8,
+            9,
+            10
+          ],
+          "source_crops": [
+            [
+              46,
+              731,
+              341,
+              1038
+            ],
+            [
+              392,
+              749,
+              698,
+              1044
+            ],
+            [
+              723,
+              820,
+              1078,
+              1037
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 8,
+              "crop": [
+                46,
+                731,
+                341,
+                1038
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 9,
+              "crop": [
+                392,
+                749,
+                698,
+                1044
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 10,
+              "crop": [
+                723,
+                820,
+                1078,
+                1037
+              ]
+            }
+          ]
+        },
+        "m12_bite": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_2_m12_bite.png",
+          "frames": 5,
+          "fps": 13,
+          "durations": [
+            0.35,
+            0.65,
+            1,
+            0.55,
+            1.6
+          ],
+          "native_right": false,
+          "sha256": "81238f3bf445bf77ece209228b08ac0f96818e3b046351af8591fa203b55a692",
+          "source_sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+          "source_keyframes": [
+            12,
+            2,
+            3,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              780,
+              37,
+              1065,
+              319
+            ],
+            [
+              1128,
+              52,
+              1428,
+              318
+            ],
+            [
+              1117,
+              765,
+              1427,
+              1036
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_2.png",
+              "sha256": "deed28e30876f484231c5b84aa8486e2c920b277ac52a3166e43e8a69e7fa093",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 2,
+              "crop": [
+                780,
+                37,
+                1065,
+                319
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 3,
+              "crop": [
+                1128,
+                52,
+                1428,
+                318
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 11,
+              "crop": [
+                1117,
+                765,
+                1427,
+                1036
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_2.png",
+              "sha256": "deed28e30876f484231c5b84aa8486e2c920b277ac52a3166e43e8a69e7fa093",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "m12_paw": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_2_m12_paw.png",
+          "frames": 5,
+          "fps": 13,
+          "durations": [
+            0.36,
+            0.63,
+            1.05,
+            0.45,
+            1.67
+          ],
+          "native_right": false,
+          "sha256": "5307d3fb50edb79b731c00e8470bdc96258185f9872435552f27f2875b2f175d",
+          "source_sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+          "source_keyframes": [
+            12,
+            4,
+            5,
+            4,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              51,
+              367,
+              338,
+              680
+            ],
+            [
+              378,
+              366,
+              705,
+              680
+            ],
+            [
+              51,
+              367,
+              338,
+              680
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_2.png",
+              "sha256": "deed28e30876f484231c5b84aa8486e2c920b277ac52a3166e43e8a69e7fa093",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 4,
+              "crop": [
+                51,
+                367,
+                338,
+                680
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 5,
+              "crop": [
+                378,
+                366,
+                705,
+                680
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 4,
+              "crop": [
+                51,
+                367,
+                338,
+                680
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_2.png",
+              "sha256": "deed28e30876f484231c5b84aa8486e2c920b277ac52a3166e43e8a69e7fa093",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "m12_bump": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_2_m12_bump.png",
+          "frames": 6,
+          "fps": 12,
+          "durations": [
+            0.6,
+            1,
+            0.95,
+            0.45,
+            0.46,
+            1.24
+          ],
+          "native_right": false,
+          "sha256": "5eee570a17133a4f9c70f409f45280801b8e3393725e49d75c3f5ed8f3d0dbf4",
+          "source_sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+          "source_keyframes": [
+            12,
+            6,
+            7,
+            6,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              0,
+              0,
+              128,
+              128
+            ],
+            [
+              746,
+              426,
+              1063,
+              679
+            ],
+            [
+              1087,
+              434,
+              1432,
+              679
+            ],
+            [
+              746,
+              426,
+              1063,
+              679
+            ],
+            [
+              1117,
+              765,
+              1427,
+              1036
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_2.png",
+              "sha256": "deed28e30876f484231c5b84aa8486e2c920b277ac52a3166e43e8a69e7fa093",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 6,
+              "crop": [
+                746,
+                426,
+                1063,
+                679
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 7,
+              "crop": [
+                1087,
+                434,
+                1432,
+                679
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 6,
+              "crop": [
+                746,
+                426,
+                1063,
+                679
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 11,
+              "crop": [
+                1117,
+                765,
+                1427,
+                1036
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_2.png",
+              "sha256": "deed28e30876f484231c5b84aa8486e2c920b277ac52a3166e43e8a69e7fa093",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        "recover": {
+          "path": "res://tests/m12_forms_v2/bigmouth_cover_2_recover.png",
+          "frames": 3,
+          "fps": 8,
+          "durations": [
+            0.5,
+            1.4,
+            1
+          ],
+          "native_right": false,
+          "sha256": "ef64e203b67b075a4f4aa2cc6d50885037bf602587e7c9fab9bb55374b5a58d8",
+          "source_sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+          "source_keyframes": [
+            10,
+            11,
+            12
+          ],
+          "source_crops": [
+            [
+              723,
+              820,
+              1078,
+              1037
+            ],
+            [
+              1117,
+              765,
+              1427,
+              1036
+            ],
+            [
+              0,
+              0,
+              128,
+              128
+            ]
+          ],
+          "source_frames": [
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 10,
+              "crop": [
+                723,
+                820,
+                1078,
+                1037
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+              "sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+              "frame": 11,
+              "crop": [
+                1117,
+                765,
+                1427,
+                1036
+              ]
+            },
+            {
+              "file": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_2.png",
+              "sha256": "deed28e30876f484231c5b84aa8486e2c920b277ac52a3166e43e8a69e7fa093",
+              "frame": 0,
+              "crop": [
+                0,
+                0,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      },
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "hit_anchor": [
+        57,
+        78
+      ],
+      "idle_alpha_bounds": [
+        9,
+        7,
+        119,
+        116
+      ],
+      "idle_opaque_pixels": 7935,
+      "route": "bigmouth_cover",
+      "source_file": "evolution-v2/production/corgi/bigmouth_cover_2_m12v2_actions.png",
+      "source_sha256": "3cd9048c89dd7e2862fba5e2d0f8a3e435c407dc8eda68ed6da5ed247b02c747",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "tier": 2,
+      "name": "替身护卫·二进",
+      "approved_original": "design/garden-guard/m12/evolution-v2/originals/corgi.png",
+      "approved_original_sha256": "f714cdf2629a18cfb2f6e5dc4483e743c5261d1003e1c2fe5d88d3107061f878",
+      "approved_portrait": "design/garden-guard/m12/evolution-v2/portraits/bigmouth_cover_2.png",
+      "approved_portrait_sha256": "834566ef7c7b9a03c94898f49a031f2dc7d7fcb0e2be8d52d8a5741d90fd458a",
+      "approved_sprite": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_2.png",
+      "approved_sprite_sha256": "deed28e30876f484231c5b84aa8486e2c920b277ac52a3166e43e8a69e7fa093",
+      "portrait_texture": "res://tests/m12_forms_v2/bigmouth_cover_2_portrait.png",
+      "portrait_sha256": "834566ef7c7b9a03c94898f49a031f2dc7d7fcb0e2be8d52d8a5741d90fd458a",
+      "portrait_texture_sha256": "834566ef7c7b9a03c94898f49a031f2dc7d7fcb0e2be8d52d8a5741d90fd458a",
+      "native_right": false,
+      "pose_labels": [
+        "standing",
+        "blink",
+        "open-jaw anticipation",
+        "bite release",
+        "forepaw lift",
+        "paw strike",
+        "brace",
+        "shoulder rush",
+        "impact",
+        "buckled knees",
+        "down",
+        "push up"
+      ],
+      "pose_destination_boxes": [
+        [
+          16,
+          13,
+          96,
+          103
+        ],
+        [
+          16,
+          15,
+          96,
+          101
+        ],
+        [
+          16,
+          21,
+          96,
+          95
+        ],
+        [
+          14,
+          27,
+          101,
+          89
+        ],
+        [
+          16,
+          11,
+          96,
+          105
+        ],
+        [
+          9,
+          11,
+          110,
+          105
+        ],
+        [
+          11,
+          31,
+          106,
+          85
+        ],
+        [
+          6,
+          34,
+          116,
+          82
+        ],
+        [
+          14,
+          13,
+          99,
+          103
+        ],
+        [
+          12,
+          17,
+          103,
+          99
+        ],
+        [
+          4,
+          43,
+          119,
+          73
+        ],
+        [
+          12,
+          25,
+          104,
+          91
+        ]
+      ]
+    }
+  }
+}

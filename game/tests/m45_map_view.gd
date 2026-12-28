@@ -182,7 +182,8 @@ func refresh_phase_tag(battle:Dictionary)->void:
 	var stops:Array=cfg.stops
 	var sidx:int=int(plan.station_index)
 	var mode:String=str(plan.mode)
-	var wn:int=mini(int(battle.wave)+1,7)
+	var m11:bool=app.model.has_method("m11_active") and bool(app.model.m11_active())
+	var wn:int=int(battle.wave)+1 if m11 else mini(int(battle.wave)+1,7)
 	var stop_name:String=str(stops[sidx].name) if sidx<stops.size() else ""
 	var lane:int=int(cfg.lane)
 	var target_dist:float=app.model.path_length(lane)*float(plan.to_progress)
@@ -203,6 +204,11 @@ func refresh_phase_tag(battle:Dictionary)->void:
 	else:
 		status_line="第 %d/7 波 · 驶向第 %d 站"%[wn,sidx+1]
 		detail_line=("本波冲刺入仓卸货 · 终仓也要守" if sidx==stops.size()-1 else "进站停靠 · %s（下波就地驻守补给）"%stop_name)
+	var current_plan:=[]
+	if m11:
+		current_plan=preload("res://tests/m11_copy.gd").escort_lines(battle,plan,stops,cfg,battle.goal.cart.arrived)
+		status_line=current_plan[0]
+		detail_line=current_plan[1]
 	if is_instance_valid(objective_hud) and objective_hud.visible:
 		if objective_hud.status!=status_line or objective_hud.detail!=detail_line:
 			objective_hud.status=status_line
@@ -213,6 +219,10 @@ func refresh_phase_tag(battle:Dictionary)->void:
 			phase_goal.text="驻守第%d/4站 · %d位守卫覆盖"%[sidx+1,cover]
 		else:
 			phase_goal.text="驶向第%d/4站 · %d位守卫覆盖"%[sidx+1,cover]
+		if m11:
+			phase_goal.tooltip_text="%s\n%s\n%s"%[status_line,detail_line,current_plan[2]]
+			phase_goal.accessibility_description=phase_goal.tooltip_text
+			return
 		phase_goal.tooltip_text="%s\n%s\n4段7波护送：第1/3/5/7波行进，第2/4/6波驻守补给。"%[status_line,detail_line]
 
 func draw_escort_road_marks()->void:

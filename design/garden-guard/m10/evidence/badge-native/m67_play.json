@@ -1,0 +1,1836 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"actual_actor_stats": {
+			"bell": {
+				"cost": 3,
+				"damage": 0,
+				"high_radius": 182,
+				"hp": 42,
+				"radius": 182,
+				"unlocked": true
+			},
+			"bigmouth": {
+				"cost": 2,
+				"damage": 10,
+				"high_radius": 94,
+				"hp": 108,
+				"radius": 94,
+				"unlocked": true
+			},
+			"claude": {
+				"cost": 5,
+				"damage": 8,
+				"high_radius": 151,
+				"hp": 46,
+				"radius": 119,
+				"unlocked": true
+			},
+			"deepseek": {
+				"cost": 4,
+				"damage": 9,
+				"high_radius": 155,
+				"hp": 46,
+				"radius": 123,
+				"unlocked": true
+			},
+			"fog": {
+				"cost": 3,
+				"damage": 2,
+				"high_radius": 97,
+				"hp": 40,
+				"radius": 97,
+				"unlocked": true
+			},
+			"healer": {
+				"cost": 2,
+				"damage": 0,
+				"high_radius": 184,
+				"hp": 44,
+				"radius": 184,
+				"unlocked": true
+			},
+			"longneck": {
+				"cost": 5,
+				"damage": 10,
+				"high_radius": 142,
+				"hp": 44,
+				"radius": 110,
+				"unlocked": true
+			},
+			"mushroom": {
+				"cost": 6,
+				"damage": 12,
+				"high_radius": 155,
+				"hp": 40,
+				"radius": 123,
+				"unlocked": true
+			}
+		},
+		"bgm": {
+			"loaded": "res://assets/audio/music/constellation_journey.mp3",
+			"playing": true,
+			"region": "region-02",
+			"required": "res://assets/audio/music/constellation_journey.mp3"
+		},
+		"candidate_id": "G143-507840aaf17eee3d8c",
+		"effective_id": "36ad7794ef9a07c545f67607c911629bc8545b27ca09834a3e7514b7020ba936",
+		"growth": {
+			"budget": 290030,
+			"id": "C",
+			"includes_defeat_income": false,
+			"includes_garden_income": false,
+			"includes_garden_purchases": false,
+			"includes_replays": false,
+			"income": 551750,
+			"income_source": "sequential_candidate_reward_budget",
+			"label": "自然正常养成 · 均衡",
+			"opening": 6000,
+			"purchases": [
+				{
+					"after": 0,
+					"cost": 1500,
+					"gate": "",
+					"id": "roots",
+					"rank": 1
+				},
+				{
+					"after": 2,
+					"cost": 3000,
+					"gate": "",
+					"id": "watch",
+					"rank": 1
+				},
+				{
+					"after": 7,
+					"cost": 4200,
+					"gate": "G006",
+					"id": "bark",
+					"rank": 1
+				},
+				{
+					"after": 11,
+					"cost": 4500,
+					"gate": "",
+					"id": "paper",
+					"rank": 1
+				},
+				{
+					"after": 16,
+					"cost": 4800,
+					"gate": "G008",
+					"id": "herbs",
+					"rank": 1
+				},
+				{
+					"after": 20,
+					"cost": 5400,
+					"gate": "",
+					"id": "reach",
+					"rank": 1
+				},
+				{
+					"after": 24,
+					"cost": 4500,
+					"gate": "",
+					"id": "orbit",
+					"rank": 1
+				},
+				{
+					"after": 29,
+					"cost": 5400,
+					"gate": "",
+					"id": "commands",
+					"rank": 1
+				},
+				{
+					"after": 32,
+					"cost": 5600,
+					"gate": "G012",
+					"id": "aid",
+					"rank": 1
+				},
+				{
+					"after": 37,
+					"cost": 6500,
+					"gate": "G030",
+					"id": "spore",
+					"rank": 1
+				},
+				{
+					"after": 41,
+					"cost": 7400,
+					"gate": "G018",
+					"id": "sentinel",
+					"rank": 1
+				},
+				{
+					"after": 48,
+					"cost": 9000,
+					"gate": "",
+					"id": "strike",
+					"rank": 1
+				},
+				{
+					"after": 51,
+					"cost": 7500,
+					"gate": "G050",
+					"id": "bark",
+					"rank": 2
+				},
+				{
+					"after": 57,
+					"cost": 8500,
+					"gate": "G050",
+					"id": "herbs",
+					"rank": 2
+				},
+				{
+					"after": 61,
+					"cost": 10000,
+					"gate": "G050",
+					"id": "aid",
+					"rank": 2
+				},
+				{
+					"after": 66,
+					"cost": 9000,
+					"gate": "G065",
+					"id": "watch",
+					"rank": 2
+				},
+				{
+					"after": 71,
+					"cost": 10500,
+					"gate": "G050",
+					"id": "spore",
+					"rank": 2
+				},
+				{
+					"after": 77,
+					"cost": 12000,
+					"gate": "G055",
+					"id": "sentinel",
+					"rank": 2
+				},
+				{
+					"after": 82,
+					"cost": 13500,
+					"gate": "G010",
+					"id": "nurture",
+					"rank": 1
+				},
+				{
+					"after": 88,
+					"cost": 10800,
+					"gate": "G025",
+					"id": "pantry",
+					"rank": 1
+				},
+				{
+					"after": 92,
+					"cost": 12600,
+					"gate": "G040",
+					"id": "harvest_yield",
+					"rank": 1
+				},
+				{
+					"after": 99,
+					"cost": 15000,
+					"gate": "G090",
+					"id": "spec_mushroom",
+					"rank": 1
+				},
+				{
+					"after": 104,
+					"cost": 15300,
+					"gate": "G060",
+					"id": "front_guard",
+					"rank": 1
+				},
+				{
+					"after": 110,
+					"cost": 18900,
+					"gate": "G075",
+					"id": "harvest_shield",
+					"rank": 1
+				},
+				{
+					"after": 118,
+					"cost": 16000,
+					"gate": "G065",
+					"id": "strike",
+					"rank": 2
+				},
+				{
+					"after": 122,
+					"cost": 15000,
+					"gate": "G120",
+					"id": "spec_bigmouth",
+					"rank": 1
+				},
+				{
+					"after": 129,
+					"cost": 15000,
+					"gate": "G125",
+					"id": "spec_claude",
+					"rank": 1
+				},
+				{
+					"after": 135,
+					"cost": 18000,
+					"gate": "G085",
+					"id": "front_guard",
+					"rank": 2
+				},
+				{
+					"after": 140,
+					"cost": 15000,
+					"gate": "G140",
+					"id": "spec_healer",
+					"rank": 1
+				}
+			],
+			"ranks": {
+				"aid": 2,
+				"bark": 2,
+				"commands": 1,
+				"front_guard": 2,
+				"harvest_shield": 1,
+				"harvest_yield": 1,
+				"herbs": 2,
+				"nurture": 1,
+				"orbit": 1,
+				"pantry": 1,
+				"paper": 1,
+				"reach": 1,
+				"roots": 1,
+				"sentinel": 2,
+				"spec_bigmouth": 1,
+				"spec_claude": 1,
+				"spec_healer": 1,
+				"spec_mushroom": 1,
+				"spore": 2,
+				"strike": 2,
+				"watch": 2
+			},
+			"remaining": 273350,
+			"simulated_after": 142,
+			"spent": 284400,
+			"style": "balanced",
+			"uses_random_game_income": false
+		},
+		"growth_hash": "fb00262674180e133c6b65921c2bf8e7e9c4f0c24ec42e25c8df96792ba8021a",
+		"id": "G143",
+		"initial_food": 13,
+		"m10": {
+			"base_m9_effective_id": "2a1e75db5b7ec83cf55bab12a626f0ea2bcac268e16f4eb6ab088404a63a5092",
+			"early_dual": false,
+			"id": "G143",
+			"old_spacing": false,
+			"producer_sha256": "4c7d8dd1ae42db0b4b967b07dcc09d7796e8ef14ab1a0c185fe12cb59df47be7",
+			"profile_tag": "m10",
+			"schema": "m10.runtime/1",
+			"scripts": {
+				"tests/m10_badges/route_badges.svg": "7f78c5c775336cafd94d5d72a30fb8ce29c621b02d52799e3558309b7dc98973",
+				"tests/m10_burn_ink.gd": "c737b7de50834497482f6a3de317a52dcee62b99fa8dcd607c479023a703829e",
+				"tests/m10_burn_state.gd": "a71b94644b05aa98fb20ab293e3bb70d8db3162643fbe1d5b531ff43dddbe076",
+				"tests/m10_cadence_recorder.gd": "0aa7a83f26ed42d5dee899e1d41c8d0406d6b461d4447994cfec8118f5e78ff9",
+				"tests/m10_campaign_rules.gd": "225a25c8410166f811a09dc86bc516ea9fb505475044987fceb158373c8e4582",
+				"tests/m10_cast_origins.gd": "e20c27ab447829ab1ae8b39b9f849bca51b0f2fe7ce44721db8ea92fe94041f5",
+				"tests/m10_combat.gd": "ed058f01b903fa023b950668ad3a23c773893b42aaf7affad4b2b40743861dd0",
+				"tests/m10_enemy_hud.gd": "30862d4c4d36c1bd73cf981858f5b2e2b0fe8a2f619096d0509d902318c1bbeb",
+				"tests/m10_route_badge.gd": "507bdcba56f9091b15bfcdb7491e247e9666b2328a8bfd5f8b816ae96aac7ac0",
+				"tests/m10_spacing.gd": "86cd02e84c7fc42c951033f3e2c7645dd96673111c424f802faca194c98b6f0b",
+				"tests/m10_spacing_controlled.gd": "a7955b3e7cdee869f9e71ee21dc9d37e9180d7aa688529e3f64d33f9f9f700af",
+				"tests/m10_spacing_metrics.gd": "9bd6ed174bada488d6eb6b86a07a2e3eeb4367be828785d7165724f2e783f628",
+				"tests/m2_g134_hud.gd": "5846ddfc5a07910450ce9b10470d0518cc59346113c45ce75d2716bff3da7317",
+				"tests/m67_app.gd": "8a4512498ca3a99824eecae77bcfc40da9232e05dc28ce8ebdbb8056d4e1a542",
+				"tests/m67_combat.gd": "b2ed4fa0b6c5bad9b650becdfd261ac051daaa4ef93351a68cb336cc30682bf9",
+				"tests/m67_guide.gd": "feb4101f7c94b25d7f84aadfd8b5f9f1e93cdd00f4e950d90a3c8dc5058a1472",
+				"tests/m67_input.gd": "dc5cd59f155b6f1ec70925c03bc08daf61e2c8dd2a11a566fc2782fd94e3c93c",
+				"tests/m67_map_view.gd": "c674453a2df0315e989584acf391388e07ad41b8180358245174a91f8a5c44df",
+				"tests/m67_play.gd": "139c8d5ca9a4f5da4fee49f45a664020249ebaf4ee12d467233bb02542970f76",
+				"tests/m67_session.gd": "baf0319eabf0e13ec3be641f32e9669eafc342aae45d870d7ed8718cf240449b",
+				"tests/m8_contact_ink.gd": "4aba3011ec550d6b2773bdc0202c2dc035ff7e6dc02d8d200355a2a87f3cac5d",
+				"tests/m8_field_ink.gd": "d9b817dede0c9503d5891cb212ca3ea4dcb35a8b83f4201e5d8bed6f6467a4f8",
+				"tests/m8_fire_field.gd": "eace9a0e7b17d74cefda82e35dedb752668b84000d9fc43d9ef1e5fd6c13a5ce",
+				"tests/m9_campaign_rules.gd": "309fb7ae6e33a88dd0e173abd3341f925b7beb6de47e961d40cc6cdf315e4678",
+				"tests/m9_fire_ink.gd": "fc047a406365df63fec37f080f3bc1566f85b2fd3479ac6ea1d84e648b3da580",
+				"tests/m9_guard_card.gd": "bb5678a6d0a9cd16812ba80db373a79cbcd6f633f53f9f73f61845628a3f494e",
+				"tests/m9_guard_card_data.gd": "c914c2fd14cb241e085cef5909c319f7559e692e1dfdda9cf01639d013401723",
+				"tests/m9_guide.gd": "08d0dec0fb498c16c568f172b03a22cf3d76040c0d45fd2167a3f9b33f006ad7",
+				"tests/rework_campaign_model.gd": "9258c7aa2e0a6c4670ab94ecc107327bf69bbdb21fd6788132dafc4baa51911d",
+				"tests/rework_evolution_vignette.gd": "b8df61f20e6284b3cb67f334aebb7398e791474c388c9d36ef26c288abf91ef6",
+				"tests/rework_ui_marks.gd": "a3f514b624485f8cf489d037b62fd50de43d88b13d1900badb65c04c5f75f9c3"
+			},
+			"wave_index_sha256": "d1955cac8f008ec31f48c492804d636c338de05a0cdc0c0ea6e335ad58023f96",
+			"wave_sha256": "27172645a836cc4c087b8a4f5f5361c88e921f0331101083c098cc5cb37d6bec"
+		},
+		"m8": {
+			"base_effective_id": "3cdc0c011713addd6981e8c14e3624aa9feb37cab156a1b241313e95ed8365cc",
+			"cards": true,
+			"fx": true,
+			"mat_limit": 2,
+			"mode": "full",
+			"skills": true
+		},
+		"m9": {
+			"early_dual": false,
+			"economy": {
+				"cat_cost": 5,
+				"e1": 4,
+				"e2": 4,
+				"harvest": "unchanged-m8-per-harvest"
+			},
+			"id": "G143",
+			"offer_waves": [
+				1,
+				3
+			],
+			"old_to_new": {
+				"1": 1,
+				"2": 2,
+				"3": 6,
+				"4": 10
+			},
+			"producer_sha256": "4dc0685a4b2bf61338d068064214a23571482f7fc2d2865b6af764e665501c6a",
+			"profile_tag": "m9",
+			"revision": "m9.rhythm/1.0",
+			"rhythm": [
+				{
+					"direct": 16,
+					"lane_direct": {
+						"0": 8,
+						"1": 8
+					},
+					"name": "开局布防",
+					"old_wave": 1,
+					"purpose": "开局布防 · 交错怪潮",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 135,
+					"wave": 1
+				},
+				{
+					"direct": 17,
+					"lane_direct": {
+						"0": 6,
+						"1": 11
+					},
+					"name": "二线站稳",
+					"old_wave": 2,
+					"purpose": "二线站稳 · 多口轮攻",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 150,
+					"wave": 2
+				},
+				{
+					"direct": 23,
+					"lane_direct": {
+						"0": 15,
+						"1": 8
+					},
+					"name": "两翼接力",
+					"old_wave": null,
+					"purpose": "第一入口吸引火力，第二入口后发，留粮补另一岸。",
+					"role": "flank",
+					"showcase": false,
+					"tail_tick": 192,
+					"wave": 3
+				},
+				{
+					"direct": 25,
+					"lane_direct": {
+						"0": 11,
+						"1": 14
+					},
+					"name": "春垄连阵",
+					"old_wave": null,
+					"purpose": "成排编队进入直线，检验穿透与地面持续伤害。",
+					"role": "row",
+					"showcase": true,
+					"tail_tick": 207,
+					"wave": 4
+				},
+				{
+					"direct": 17,
+					"lane_direct": {
+						"0": 9,
+						"1": 8
+					},
+					"name": "田间空隙",
+					"old_wave": null,
+					"purpose": "两段低压轻兵之间留真实空隙，用于回防、寻宝或恢复。",
+					"role": "breath",
+					"showcase": false,
+					"tail_tick": 197,
+					"wave": 5
+				},
+				{
+					"direct": 20,
+					"lane_direct": {
+						"0": 12,
+						"1": 8
+					},
+					"name": "原编队实战",
+					"old_wave": 3,
+					"purpose": "原编队实战 · 多口轮攻",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 182,
+					"wave": 6
+				},
+				{
+					"direct": 23,
+					"lane_direct": {
+						"0": 12,
+						"1": 11
+					},
+					"name": "远火穿插",
+					"old_wave": null,
+					"purpose": "耐打先锋先入场，再让烤栗与果壳穿插，考验后排与治疗。",
+					"role": "embers",
+					"showcase": false,
+					"tail_tick": 210,
+					"wave": 7
+				},
+				{
+					"direct": 22,
+					"lane_direct": {
+						"0": 9,
+						"1": 13
+					},
+					"name": "重壳掩护",
+					"old_wave": null,
+					"purpose": "重壳与远程编队错身；点掉后排比继续打壳更合算。",
+					"role": "screen",
+					"showcase": false,
+					"tail_tick": 186,
+					"wave": 8
+				},
+				{
+					"direct": 28,
+					"lane_direct": {
+						"0": 16,
+						"1": 12
+					},
+					"name": "满垄丰收",
+					"old_wave": null,
+					"purpose": "轻型怪集中分批涌入主火力区，让已成型的范围阵容打满。",
+					"role": "bloom",
+					"showcase": true,
+					"tail_tick": 210,
+					"wave": 9
+				},
+				{
+					"direct": 20,
+					"lane_direct": {
+						"0": 10,
+						"1": 10
+					},
+					"name": "最终守护",
+					"old_wave": 4,
+					"purpose": "最终守护 · 果壳远投",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 167,
+					"wave": 10
+				}
+			],
+			"route_capacity": 2,
+			"schema": "m9.runtime/1",
+			"scripts": {
+				"tests/m3_session.gd": "6a12f46a9d4cb6ea143aaf29f640ade09a6172726bebf17d78909592411dc0e0",
+				"tests/m45_catalog.gd": "1d6f6ab4099c99085a5016027d5400cdff382f7b33f5f797f47d4e83ed1c0b06",
+				"tests/m45_effective.gd": "06eb76c8b5abfdfb91d25f1a72ff690648d1680a86560ff2552b70473316affe",
+				"tests/m45_q07.gd": "dd7e35ce2a0bd6caeea6fdfa4e01b191365ad75296640f3ad5f8beedcb4bf3b7",
+				"tests/m67_app.gd": "8a4512498ca3a99824eecae77bcfc40da9232e05dc28ce8ebdbb8056d4e1a542",
+				"tests/m67_guide.gd": "feb4101f7c94b25d7f84aadfd8b5f9f1e93cdd00f4e950d90a3c8dc5058a1472",
+				"tests/m67_input.gd": "dc5cd59f155b6f1ec70925c03bc08daf61e2c8dd2a11a566fc2782fd94e3c93c",
+				"tests/m67_map_view.gd": "c674453a2df0315e989584acf391388e07ad41b8180358245174a91f8a5c44df",
+				"tests/m67_play.gd": "139c8d5ca9a4f5da4fee49f45a664020249ebaf4ee12d467233bb02542970f76",
+				"tests/m67_session.gd": "baf0319eabf0e13ec3be641f32e9669eafc342aae45d870d7ed8718cf240449b",
+				"tests/m67_special.gd": "bb1083bf8cdb276823df10362516e39a7db685d4fd2bf6515b9694b93c72e8af",
+				"tests/m8_contact_ink.gd": "4aba3011ec550d6b2773bdc0202c2dc035ff7e6dc02d8d200355a2a87f3cac5d",
+				"tests/m8_field_ink.gd": "d9b817dede0c9503d5891cb212ca3ea4dcb35a8b83f4201e5d8bed6f6467a4f8",
+				"tests/m8_fire_field.gd": "eace9a0e7b17d74cefda82e35dedb752668b84000d9fc43d9ef1e5fd6c13a5ce",
+				"tests/m8_fire_rain.gd": "56a1b67f7b40dc786a3c48f09cb8db80b700dbbc92d2ad6831eee83842628b45",
+				"tests/m9_campaign_rules.gd": "309fb7ae6e33a88dd0e173abd3341f925b7beb6de47e961d40cc6cdf315e4678",
+				"tests/m9_evolution_fx.gd": "e2d6f5921ac4200d61116aae54277b57231454d5c241cb35b51dbb7415ca1328",
+				"tests/m9_evolution_ink.gd": "54e332ba2045755bddf22326e9b5a1b4c6a9a143a387f83d903c5c6e8545a4bf",
+				"tests/m9_evolution_wipe.gdshader": "86d1e3d0c07e6f07da719c5193eb3c75fa7f62cd1fe9ff62b89f7c702b000a4e",
+				"tests/m9_fire_ink.gd": "fc047a406365df63fec37f080f3bc1566f85b2fd3479ac6ea1d84e648b3da580",
+				"tests/m9_guard_card.gd": "bb5678a6d0a9cd16812ba80db373a79cbcd6f633f53f9f73f61845628a3f494e",
+				"tests/m9_guard_card_data.gd": "c914c2fd14cb241e085cef5909c319f7559e692e1dfdda9cf01639d013401723",
+				"tests/m9_guide.gd": "08d0dec0fb498c16c568f172b03a22cf3d76040c0d45fd2167a3f9b33f006ad7",
+				"tests/rework_campaign_model.gd": "9258c7aa2e0a6c4670ab94ecc107327bf69bbdb21fd6788132dafc4baa51911d",
+				"tests/rework_t10_fx.gd": "ed12d68e8ae4c9326fc469b797e608e910b74166127b5315d3b26ba5eb767826",
+				"tests/rework_trial_session.gd": "81cfab74a2e762bac410fb1146f5a7b5a33cff19555840f30c62d367a949d2f5",
+				"tests/rework_ui_menu.gd": "e110dd30cf9f44a8422ba57f5d026244b61cd3411ec9d1f7a5d159e8c3936f54"
+			},
+			"source_sha256": "4be54a866301d5d2a86c50155c71abdd06b08c040629afff3deaf28b9509705d",
+			"wave_index_sha256": "d1955cac8f008ec31f48c492804d636c338de05a0cdc0c0ea6e335ad58023f96",
+			"wave_sha256": "27172645a836cc4c087b8a4f5f5361c88e921f0331101083c098cc5cb37d6bec"
+		},
+		"region": "region-02",
+		"scope": "isolated real model",
+		"waves": [
+			16,
+			17,
+			23,
+			25,
+			17,
+			20,
+			23,
+			22,
+			28,
+			20
+		]
+	},
+	"steps": [
+		{
+			"check": "M67 actual free army and fixed placement",
+			"ok": true
+		},
+		{
+			"check": "G identity and real visual region",
+			"ok": true
+		},
+		{
+			"check": "native region selects its own BGM stream",
+			"ok": true
+		},
+		{
+			"check": "original self-contained M10 route atlas loaded",
+			"ok": true
+		},
+		{
+			"check": "real free placement cells 18",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee bigmouth",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee healer",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 2/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee fog",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 3/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 3/2",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee bell",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee deepseek",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 5/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee claude",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 6/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 6/2",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee longneck",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee mushroom",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 8/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee bigmouth",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 9/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 9/2",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee healer",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee fog",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 11/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee bell",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 12/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 12/2",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee deepseek",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee claude",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 14/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee longneck",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 15/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 15/2",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee mushroom",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee bigmouth",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 17/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee healer",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 18/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 18/2",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 1 bigmouth_bump",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep affordable real chevron 1",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 2 healer_relay",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep affordable real chevron 2",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 3 fog_corridor",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 4 bell_duet",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep affordable real chevron 4",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 5 deepseek_rebound",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep affordable real chevron 5",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 6 claude_fold",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 7 longneck_pierce",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep affordable real chevron 7",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 8 mushroom_burst",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep affordable real chevron 8",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 9 bigmouth_bump",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 10 healer_relay",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep affordable real chevron 10",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 11 fog_corridor",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep affordable real chevron 11",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 12 bell_duet",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 13 deepseek_rebound",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep affordable real chevron 13",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 14 claude_fold",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep affordable real chevron 14",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 15 longneck_pierce",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 16 mushroom_burst",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep affordable real chevron 16",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 17 bigmouth_bump",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep affordable real chevron 17",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep true route and rank 18 healer_relay",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep genuine badge rectangles avoid their own health bars",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-prep dense and native solitary paths both exercised",
+			"ok": true
+		},
+		{
+			"check": "screenshot M10-badges-18-prep",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep bigmouth_bump",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep healer_relay",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep fog_corridor",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep bell_duet",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep deepseek_rebound",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep claude_fold",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep longneck_pierce",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep mushroom_burst",
+			"ok": true
+		},
+		{
+			"check": "native foot range unchanged",
+			"ok": true
+		},
+		{
+			"check": "native right foot card unchanged",
+			"ok": true
+		},
+		{
+			"check": "actual start-button wave M10-badges-18",
+			"ok": true
+		},
+		{
+			"check": "native genuine wave with live enemy",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 1 bigmouth_bump",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 2 healer_relay",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 3 fog_corridor",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 4 bell_duet",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 5 deepseek_rebound",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 6 claude_fold",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 7 longneck_pierce",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 8 mushroom_burst",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 9 bigmouth_bump",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 10 healer_relay",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 11 fog_corridor",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 12 bell_duet",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 13 deepseek_rebound",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 14 claude_fold",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 15 longneck_pierce",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 16 mushroom_burst",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 17 bigmouth_bump",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat true route and rank 18 healer_relay",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat genuine badge rectangles avoid their own health bars",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-18-combat dense and native solitary paths both exercised",
+			"ok": true
+		},
+		{
+			"check": "screenshot M10-badges-18-combat",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle bigmouth_bump",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle healer_relay",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle fog_corridor",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle bell_duet",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle deepseek_rebound",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle claude_fold",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle longneck_pierce",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle mushroom_burst",
+			"ok": true
+		},
+		{
+			"check": "real free placement cells 24",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee bigmouth",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee healer",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 2/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee fog",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 3/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 3/2",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee bell",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee deepseek",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 5/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee claude",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 6/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 6/2",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee longneck",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee mushroom",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 8/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee bigmouth",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 9/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 9/2",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee healer",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee fog",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 11/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee bell",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 12/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 12/2",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee deepseek",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee claude",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 14/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee longneck",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 15/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 15/2",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee mushroom",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee bigmouth",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 17/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee healer",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 18/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 18/2",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee fog",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee bell",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 20/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee deepseek",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 21/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 21/2",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee claude",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee longneck",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 23/1",
+			"ok": true
+		},
+		{
+			"check": "actual recruit fee mushroom",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 24/1",
+			"ok": true
+		},
+		{
+			"check": "one receipt and one debit 24/2",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 1 bigmouth_cover",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 1",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 2 healer_leaf",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 2",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 3 fog_runner",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 4 bell_watch",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 4",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 5 deepseek_pool",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 5",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 6 claude_trap",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 7 longneck_snipe",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 7",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 8 mushroom_mat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 8",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 9 bigmouth_cover",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 10 healer_leaf",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 10",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 11 fog_runner",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 11",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 12 bell_watch",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 13 deepseek_pool",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 13",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 14 claude_trap",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 14",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 15 longneck_snipe",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 16 mushroom_mat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 16",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 17 bigmouth_cover",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 17",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 18 healer_leaf",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 19 fog_runner",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 19",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 20 bell_watch",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 20",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 21 deepseek_pool",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 22 claude_trap",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 22",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 23 longneck_snipe",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep affordable real chevron 23",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep true route and rank 24 mushroom_mat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep genuine badge rectangles avoid their own health bars",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-prep dense and native solitary paths both exercised",
+			"ok": true
+		},
+		{
+			"check": "screenshot M10-badges-24-prep",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep bigmouth_cover",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep healer_leaf",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep fog_runner",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep bell_watch",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep deepseek_pool",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep claude_trap",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep longneck_snipe",
+			"ok": true
+		},
+		{
+			"check": "native route crop prep mushroom_mat",
+			"ok": true
+		},
+		{
+			"check": "native foot range unchanged",
+			"ok": true
+		},
+		{
+			"check": "native right foot card unchanged",
+			"ok": true
+		},
+		{
+			"check": "actual start-button wave M10-badges-24",
+			"ok": true
+		},
+		{
+			"check": "native genuine wave with live enemy",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 1 bigmouth_cover",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 2 healer_leaf",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 3 fog_runner",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 4 bell_watch",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 5 deepseek_pool",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 6 claude_trap",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 7 longneck_snipe",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 8 mushroom_mat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 9 bigmouth_cover",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 10 healer_leaf",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 11 fog_runner",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 12 bell_watch",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 13 deepseek_pool",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 14 claude_trap",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 15 longneck_snipe",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 16 mushroom_mat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 17 bigmouth_cover",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 18 healer_leaf",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 19 fog_runner",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 20 bell_watch",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 21 deepseek_pool",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 22 claude_trap",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 23 longneck_snipe",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat true route and rank 24 mushroom_mat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat no purchase arrow during combat",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat genuine badge rectangles avoid their own health bars",
+			"ok": true
+		},
+		{
+			"check": "M10-badges-24-combat dense and native solitary paths both exercised",
+			"ok": true
+		},
+		{
+			"check": "screenshot M10-badges-24-combat",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle bigmouth_cover",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle healer_leaf",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle fog_runner",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle bell_watch",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle deepseek_pool",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle claude_trap",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle longneck_snipe",
+			"ok": true
+		},
+		{
+			"check": "native route crop battle mushroom_mat",
+			"ok": true
+		},
+		{
+			"check": "both real formation display fixtures completed",
+			"ok": true
+		},
+		{
+			"m10_route_badges": [
+				{
+					"group": 0,
+					"native_scope": "controlled directions and grain; genuine paid instances and first-wave ticks",
+					"receipts": 18,
+					"records": [
+						{
+							"compact": 17,
+							"drawn": 18,
+							"ordinary": 1,
+							"overlap_face_pairs": 1,
+							"own_health_overlaps": 0,
+							"stage": "M10-badges-18-prep"
+						},
+						{
+							"compact": 17,
+							"drawn": 18,
+							"ordinary": 1,
+							"overlap_face_pairs": 0,
+							"own_health_overlaps": 0,
+							"stage": "M10-badges-18-combat"
+						}
+					],
+					"size": 18
+				},
+				{
+					"group": 1,
+					"native_scope": "controlled directions and grain; genuine paid instances and first-wave ticks",
+					"receipts": 24,
+					"records": [
+						{
+							"compact": 23,
+							"drawn": 24,
+							"ordinary": 1,
+							"overlap_face_pairs": 0,
+							"own_health_overlaps": 0,
+							"stage": "M10-badges-24-prep"
+						},
+						{
+							"compact": 23,
+							"drawn": 24,
+							"ordinary": 1,
+							"overlap_face_pairs": 0,
+							"own_health_overlaps": 0,
+							"stage": "M10-badges-24-combat"
+						}
+					],
+					"size": 24
+				}
+			],
+			"scope": "16 route icons, preparation and battle crops, 18 and 24 legal dense+isolated guards; not normal-grain or performance evidence"
+		}
+	]
+}

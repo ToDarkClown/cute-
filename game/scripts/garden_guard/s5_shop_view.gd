@@ -407,6 +407,9 @@ func drag_preview(event: InputEvent) -> void:
 		preview_panel.global_position = point
 
 func target_name(id: String) -> String:
+	# Only the signed M12 isolated client renames the existing wardrobe target.
+	# Its metadata, ownership, purchase and equip keys remain bigmouth.
+	if id=="bigmouth" and app.model.has_method("m12_active") and app.model.m12_active():return "菜叶柯基"
 	if id==app.model.Balance.CHESTNUT:return app.model.Balance.chestnut().enemy.name
 	if id==app.model.Balance.SHELL_THROWER:return app.model.Balance.shell_thrower().enemy.name
 	if id in app.model.Balance.SUPPORT_ENEMIES:return app.model.Balance.support().enemies[id].name

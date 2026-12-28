@@ -14,6 +14,24 @@ from m45_trial_v5 import SOURCES,BASE
 from m45_trial_v4 import RULES_V4_PATH
 FROZEN=ROOT/"game/tests/m67_frozen"
 
+# Stage-specific overlay. Frozen enemy, spawn and map records stay byte-identical.
+PATTERNS = {
+    "G025": ["pulse","震地·远程避开近圈",112],
+    "G050": ["heal","回春·蓄力时集火",0],
+    "G075": ["rush","鼓舞·优先清援军",175],
+    "G100": ["back","飞石·保护远端",42],
+    "G125": ["guard","护幕·清除近卫",175],
+    "G150": ["chorus","汲取·先清小怪",175],
+    "G156": ["cluster","落岩·分散站位",90],
+    "G178": ["frost","冰震·远程接应",124],
+    "G200": ["ring","外环·贴身避开",172],
+    "G225": ["cross","十字·错行布阵",26],
+    "G250": ["silence","寒域·分开输出",114],
+    "G266": ["escort","疾行·控住领队",175],
+    "G285": ["bloom","共生·清怪断疗",175],
+    "G300": ["storm","雷暴·分散或集火",108],
+}
+
 def prepare(candidate,profile="C",progress=None):
     c=deepcopy(candidate);gid=c["id"];g=c["goal"];r=c["route"];sc=c["scene"];s=deepcopy(g.get("special",{}))
     if not re.fullmatch(r"G(?:00[1-9]|0[1-9]\d|[12]\d\d|300)",gid) or c["qid"]!=gid or c["brief"]["source"]!=gid:raise ValueError("invalid G identity")
@@ -59,6 +77,8 @@ def prepare(candidate,profile="C",progress=None):
     reference_growth=growth["maps"][gid]["levels"].get(profile,{})
     m={"schema":"m67.campaign/1","identity":gid,"region":c["brief"]["region"],"region_no":c["brief"]["region_no"],"growth_profile":profile,"prior_count":int(gid[1:])-1,"progress":progress,"growth_hash":digest({"profile":profile,"progress":progress,"reference":reference_growth,"prior":int(gid[1:])-1}),"growth_plan":reference_growth,"growth_source_sha256":sha256(growth_file.read_bytes()).hexdigest(),
        "runtime_rules_sha256":sha256(Path(__file__).read_bytes()).hexdigest()}
+    m.update(revision="field-2",boss_pattern=PATTERNS.get(gid,[]),
+             combat_sha256=sha256((BASE/"m67_combat.gd").read_bytes()).hexdigest())
     out={"schema":"m45.trial-v5/5.0","base_schema":"m45.trial-v4/4.0","profile":"m67","range_mode":"trial_60","source_candidate_digest":digest(c),"candidate_id":c["candidate_id"],"qid":gid,"id":gid,"native":native,"goal":{"special":s},"wave":{"waves":ws},"scene":{"free_cells":pads},"trial_v4":tv4,"trial_v5":v5,"m67":m,"rules_sha256":sha256(POLICY_PATH.read_bytes()).hexdigest(),"v4_rules_sha256":sha256(RULES_V4_PATH.read_bytes()).hexdigest(),"report":c.get("report",{})}
     out["effective_id"]=digest(out)
     return c,out

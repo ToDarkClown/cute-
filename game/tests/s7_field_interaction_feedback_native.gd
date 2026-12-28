@@ -110,8 +110,8 @@ func ui_feedback() -> void:
 		await frames(10);await photo("g253-water-middle")
 	app.confirm_restart()
 	await frames(6)
-	var cancel:=get_button("RestartCancel")
-	check(cancel!=null and cancel.theme_type_variation=="JournalPrimaryAction" and (cancel.has_focus() or not render),"deliberate restart still defaults to cancel")
+	var confirm:=get_button("RestartConfirm")
+	check(confirm!=null and confirm.theme_type_variation=="JournalPrimaryAction" and (confirm.has_focus() or not render),"restart defaults to confirm")
 
 func run() -> void:
 	var args:=OS.get_cmdline_user_args()

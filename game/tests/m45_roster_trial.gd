@@ -339,7 +339,7 @@ static func run_profile(t, c: Dictionary, profile: Dictionary) -> Dictionary:
 					if q.is_empty():
 						continue
 					var cost := int(m.PRICE)
-					if b.food < cost:
+					if b.food < cost + maxi(0,int(profile.get("evo_reserve",0))):
 						continue
 					var before_f: int = b.food
 					if m.train(q):
@@ -471,11 +471,11 @@ static func run_profile(t, c: Dictionary, profile: Dictionary) -> Dictionary:
 					if int(e.hp) < int(e.max_hp) and boss_first_hit < 0:
 						boss_first_hit = ticks
 					# Use normal paid whistle_focus on boss when affordable and available
-					if "whistle_focus" in b.tools and b.commands_left > 0 and b.food >= m.ACTIVE_SKILL_FOOD_COST and b.get("focus_until", 0) <= b.tick and boss_first_hit >= 0:
+					if "whistle_focus" in b.tools and m.active_skill_ready_to_pay() and b.get("focus_until", 0) <= b.tick and boss_first_hit >= 0:
 						var prior: int = b.food
 						m.use_tool("whistle_focus", m.enemy_position(e), e.id)
 						tool_spend += prior-int(b.food)
-			if field_tools and ticks%12==0 and b.commands_left>0 and b.food>=m.ACTIVE_SKILL_FOOD_COST:
+			if field_tools and ticks%12==0 and m.active_skill_ready_to_pay():
 				var before_tool:int=b.food
 				var used:=""
 				if "store_bolt" in b.tools and b.goal.kind=="dual":

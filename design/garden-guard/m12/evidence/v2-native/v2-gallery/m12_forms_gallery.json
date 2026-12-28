@@ -1,0 +1,107 @@
+{
+	"actors": [
+		"bigmouth",
+		"bell",
+		"fog",
+		"mushroom",
+		"healer",
+		"longneck",
+		"deepseek",
+		"claude"
+	],
+	"complete": true,
+	"eight_routes": [
+		[
+			"bigmouth_bump",
+			"bigmouth_cover"
+		],
+		[
+			"bell_duet",
+			"bell_watch"
+		],
+		[
+			"fog_corridor",
+			"fog_runner"
+		],
+		[
+			"mushroom_burst",
+			"mushroom_mat"
+		]
+	],
+	"failures": [],
+	"four_actors": [
+		"bigmouth",
+		"bell",
+		"fog",
+		"mushroom"
+	],
+	"pictures": [
+		"M12-forms-idle-0.png",
+		"M12-forms-idle-1.png",
+		"M12-forms-idle-2.png",
+		"M12-forms-attack-0.png",
+		"M12-forms-attack-1.png",
+		"M12-forms-attack-2.png",
+		"M12-forms-hurt-0.png",
+		"M12-forms-hurt-1.png",
+		"M12-forms-hurt-2.png",
+		"M12-forms-death-0.png",
+		"M12-forms-death-1.png",
+		"M12-forms-death-2.png",
+		"M12-forms-page2-idle-0.png",
+		"M12-forms-page2-idle-1.png",
+		"M12-forms-page2-idle-2.png",
+		"M12-forms-page2-attack-0.png",
+		"M12-forms-page2-attack-1.png",
+		"M12-forms-page2-attack-2.png",
+		"M12-forms-page2-hurt-0.png",
+		"M12-forms-page2-hurt-1.png",
+		"M12-forms-page2-hurt-2.png",
+		"M12-forms-page2-death-0.png",
+		"M12-forms-page2-death-1.png",
+		"M12-forms-page2-death-2.png",
+		"M12-F1-life-idle.png",
+		"M12-F1-life-walk.png",
+		"M12-F1-life-eat.png",
+		"M12-F1-life-sleep_loop.png",
+		"M12-F1-life-pet_loop.png",
+		"M12-F1-life-play.png"
+	],
+	"routes": [
+		[
+			"bigmouth_bump",
+			"bigmouth_cover"
+		],
+		[
+			"bell_duet",
+			"bell_watch"
+		],
+		[
+			"fog_corridor",
+			"fog_runner"
+		],
+		[
+			"mushroom_burst",
+			"mushroom_mat"
+		],
+		[
+			"healer_relay",
+			"healer_leaf"
+		],
+		[
+			"longneck_pierce",
+			"longneck_snipe"
+		],
+		[
+			"deepseek_rebound",
+			"deepseek_pool"
+		],
+		[
+			"claude_fold",
+			"claude_trap"
+		]
+	],
+	"scope": "controlled native gallery; no combat, saves or purchases",
+	"states": 40,
+	"v2": true
+}

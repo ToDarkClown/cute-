@@ -74,7 +74,7 @@ func _consume_slot()->void:
 			return
 
 func _is_t10_draft_boundary()->bool:
-	return t10_waves and WaveOverlay.CHOICE.has(rework_level) and _live_projection() and _evolution_wave(state.battle.wave,level().waves.size())
+	return not m9_active() and t10_waves and WaveOverlay.CHOICE.has(rework_level) and _live_projection() and _evolution_wave(state.battle.wave,level().waves.size())
 
 func choose_balance_upgrade(id:String,source:String)->bool:
 	var due := _is_t10_draft_boundary()

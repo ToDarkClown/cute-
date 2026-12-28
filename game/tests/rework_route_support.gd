@@ -1,6 +1,7 @@
 extends "res://tests/rework_route_combat_base.gd"
 ## Real support casts; work is keyed to the performing guardian, not its pad.
 const RouteBook=preload("res://tests/rework_route_catalog.gd")
+const M8Support=preload("res://tests/m8_support.gd")
 var paper_caster:Dictionary={}
 var capture_bells=false
 var bell_shields:Dictionary={}
@@ -97,6 +98,9 @@ func settle_heals(heals:Array)->void:
 		var target=unit_at(event.to)
 		if g.get("actor")!="healer" or target.is_empty() or target.id==g.id:continue
 		if m67_recording():_m67_log().native(m,g,"primary","guard_hp",int(event.amount))
+		if M8Support.on(self):
+			M8Support.on_heal(self,g,target,int(event.amount))
+			continue
 		if route(target)=="bigmouth_bump" and not rt(target).get("leaf",false):
 			rt(target)["leaf"]=true
 			cue(target,"charge",g,pad(target),1)
@@ -116,6 +120,9 @@ func settle_heals(heals:Array)->void:
 func guardians(attacks:Array,heals:Array)->void:
 	super.guardians(attacks,heals)
 	if not m.active():return
+	if M8Support.on(self):
+		M8Support.idle_leaf(self)
+		return
 	var b=m.state.battle
 	for g in b.guardians:
 		if g.actor!="healer" or route(g)!="healer_leaf" or not ready(g):continue
@@ -129,6 +136,10 @@ func guardians(attacks:Array,heals:Array)->void:
 		if r.idle>=40:
 			r.leaf=true
 			cue(g,"charge",g,pad(g),1)
+
+func settle_seed_projectiles(chains:Dictionary)->void:
+	super.settle_seed_projectiles(chains)
+	if M8Support.on(self):M8Support.redirect_chestnuts(self)
 
 func rescue_candidate(target:Dictionary,attack:Dictionary)->Dictionary:
 	if target.is_empty() or target.hp<=0:return {}
@@ -227,6 +238,9 @@ func pass_shield(target:Dictionary,source_id:int)->void:
 			return
 
 func bells()->void:
+	if M8Support.on(self):
+		M8Support.bells(self)
+		return
 	var n=m.events.size()
 	capture_bells=m.active()
 	bell_shields.clear()
@@ -248,6 +262,9 @@ func bells()->void:
 				if key=="bell_watch" and got>0 and not target.is_empty():cue(g,"shield",target,pad(target),got)
 
 func play_beat(who:Dictionary)->void:
+	if M8Support.on(self):
+		M8Support.real_action(self,who)
+		return
 	var b=m.state.battle
 	for g in b.guardians:
 		if g.actor!="bell" or not ready(g) or route(g)!="bell_duet" or not available(g):continue

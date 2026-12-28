@@ -1,0 +1,81 @@
+{
+  "bigmouth": {
+    "verified": true,
+    "creator": "DOT root — built-in ImageGen",
+    "source_kind": "AI-generated original 4×4 character poses",
+    "permission_basis": "project owner requested M8 original art creation using authorized project references; isolated development only, commercial release review pending",
+    "reference_scope": "game/assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_idle.png",
+    "sha256": "a3967e79c68223cdfb867dfd499b50e2bd9806a451da88efc71bb94cfc5f0a07"
+  },
+  "healer": {
+    "verified": true,
+    "creator": "DOT root image-generation work",
+    "source_kind": "AI-generated unique 4x4 character poses",
+    "permission_basis": "project owner requested M8 original art creation; isolated development use only, no commercial-rights determination claimed",
+    "reference_scope": "authorized game character design references; no external source claim",
+    "sha256": "63540390f436252a258bc204ca16a462aefe5e1ac10634bb49adf00864b203b8"
+  },
+  "fog": {
+    "verified": true,
+    "creator": "DOT root — built-in ImageGen",
+    "source_kind": "AI-generated original 4×4 character poses",
+    "permission_basis": "project owner requested M8 original art creation using authorized project references; isolated development only, commercial release review pending",
+    "reference_scope": "game/assets/brown_bunny/Creatures Animated/Fog/Fog_idle.png",
+    "sha256": "eae40efedb32b2c16a96c161e16a37b6450f3580da48dbb5ab46589344a26fd1"
+  },
+  "bell": {
+    "verified": true,
+    "creator": "DOT root — built-in ImageGen",
+    "source_kind": "AI-generated original 4×4 character poses",
+    "permission_basis": "project owner requested M8 original art creation using authorized project references; isolated development only, commercial release review pending",
+    "reference_scope": "game/assets/garden_guard_s3/actors/bell/idle.png",
+    "sha256": "d561bbea46b3d2623c25f3f1b0c5ffa6f3b5f2160022a8278bac09cd0418ba15"
+  },
+  "deepseek": {
+    "verified": true,
+    "creator": "DOT root image-generation work",
+    "source_kind": "AI-generated unique 4x4 character poses",
+    "permission_basis": "project owner requested M8 original art creation; isolated development use only, no commercial-rights determination claimed",
+    "reference_scope": "authorized game character design references; no external source claim",
+    "sha256": "e5671c5ca8986b8aee3a97c94aa9e8dce72d1b058d889487470e027a21046177"
+  },
+  "claude": {
+    "verified": true,
+    "creator": "DOT root — built-in ImageGen",
+    "source_kind": "AI-generated original 4×4 character poses",
+    "permission_basis": "project owner requested M8 original art creation using authorized project references; isolated development only, commercial release review pending",
+    "reference_scope": "game/assets/garden_guard_s5/battle/claude/idle.png",
+    "sha256": "47375d3ca0e3ec3d475c54a558d62c58f8ab68c5141ee370f1ed8cd8eef51b7d",
+    "supplemental_sources": [
+      {
+        "verified": true,
+        "creator": "DOT root — built-in ImageGen",
+        "source_kind": "AI-generated original 2×2 recumbent cat terminal forms (A1,A2,B1,B2)",
+        "permission_basis": "project owner requested M8 new art; isolated development only, commercial release review pending",
+        "reference_scope": "main generated claude.png (SHA listed above), project cat design",
+        "path": "source-variants/root/claude_death.png",
+        "sha256": "8fb02de12d4454e3509dc533d54b6d1deb31eb9ab2546d98fe1b5de48aab00a2",
+        "size": [
+          1536,
+          1024
+        ]
+      }
+    ]
+  },
+  "longneck": {
+    "verified": true,
+    "creator": "DOT root — built-in ImageGen",
+    "source_kind": "AI-generated original 4×4 character poses",
+    "permission_basis": "project owner requested M8 original art creation using authorized project references; isolated development only, commercial release review pending",
+    "reference_scope": "game/assets/brown_bunny/Creatures Animated/Long neck/LongNeck_idle.png",
+    "sha256": "0b2a9f6086f866ae79df35b5eb6fd6715e33d43c36b7a777d6e548825c509f7e"
+  },
+  "mushroom": {
+    "verified": true,
+    "creator": "DOT root — built-in ImageGen",
+    "source_kind": "AI-generated original 4×4 character poses",
+    "permission_basis": "project owner requested M8 original art creation using authorized project references; isolated development only, commercial release review pending",
+    "reference_scope": "game/assets/garden_guard_s3/actors/mushroom/idle.png",
+    "sha256": "7bebdb44158524534183d955664cef9850770132db4ca4c8792520c1374e981e"
+  }
+}

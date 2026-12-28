@@ -126,7 +126,7 @@ static func plan(c: RefCounted, id: String, p: Vector2, target: int) -> Dictiona
 	var m: RefCounted = c.m
 	var b: Dictionary = m.state.battle
 	if not CARDS.has(id) or b.phase!="battle" or not id in b.tools or not m.tool_open(id) \
-			or b.commands_left<=0 or b.food<m.ACTIVE_SKILL_FOOD_COST:
+			or not m.active_skill_ready_to_pay():
 		return {}
 	if not p.is_finite() or not Rect2(0,0,961,541).has_point(p):return {}
 	var units: Array = []

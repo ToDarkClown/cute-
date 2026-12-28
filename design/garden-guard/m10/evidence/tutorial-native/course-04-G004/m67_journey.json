@@ -1,0 +1,88 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"candidate_id": "G004-f637f7350420a2d064",
+		"cleared": [
+			"G001",
+			"L01",
+			"G002",
+			"L02",
+			"G003",
+			"L03"
+		],
+		"counter": 4,
+		"effective_id": "3157b5e9abca7931842d5d2d5d339ab7b22108ca48a2cc0d587edd87752bcef5",
+		"id": "G004",
+		"read": [
+			"longneck"
+		],
+		"wallet": 9300
+	},
+	"steps": [
+		{
+			"check": "M10 signed live journey",
+			"ok": true
+		},
+		{
+			"check": "M9 signed live journey",
+			"ok": true
+		},
+		{
+			"check": "unskipped first play",
+			"ok": true
+		},
+		{
+			"check": "single button longneck",
+			"ok": true
+		},
+		{
+			"check": "readable prompt longneck",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-longneck",
+			"ok": true
+		},
+		{
+			"check": "dismiss longneck",
+			"ok": true
+		},
+		{
+			"check": "screenshot levels",
+			"ok": true
+		},
+		{
+			"check": "screenshot chapter-3",
+			"ok": true
+		},
+		{
+			"check": "locked G031",
+			"ok": true
+		},
+		{
+			"check": "screenshot chapter-5",
+			"ok": true
+		},
+		{
+			"check": "locked G051",
+			"ok": true
+		},
+		{
+			"check": "screenshot chapter-14",
+			"ok": true
+		},
+		{
+			"check": "locked G141",
+			"ok": true
+		},
+		{
+			"check": "screenshot chapter-29",
+			"ok": true
+		},
+		{
+			"check": "locked G291",
+			"ok": true
+		}
+	]
+}

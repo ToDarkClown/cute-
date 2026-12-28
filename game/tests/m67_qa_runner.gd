@@ -84,6 +84,7 @@ func normal_attempt(p:Dictionary)->Dictionary:
 			var proof:Dictionary=last_model.combat.m67_contribution_report()
 			r["evolution_contributions"]=proof
 			verify(proof.get("violations",[]).is_empty(),"real conditional evolution measurements keep proof boundaries")
+		r["patterns"]=last_model.pattern_log.duplicate(true)
 		r["settlement"]={"coins":int(last_model.state.profile.coins),"cleared":current_job.level in last_model.state.profile.cleared,"quoted":b.get("economy_quote",{}).duplicate(true),"paid_treasure":last_model.paid}
 		if b.goal.kind=="orders" or b.get("mechanics",{}).has("orders"):r["orders"]=b.goal.duplicate(true)
 		if r.outcome in ["victory","defeat"]:
@@ -158,6 +159,15 @@ func run()->void:
 				e["region"]=probe.m1_layout().get("region")
 				e["native_wave_count"]=probe.level().waves.size()
 				e["loaded"]=true
+				if not job.qualify and not job.combat and not job.intentional:
+					var signed:Array=current_effective.native.wave_spawns
+					var counts:Array=[]
+					for wi in signed.size():
+						preload("res://tests/m45_qualification.gd").selected_wave_boundary(probe,wi)
+						var queue:Array=probe.wave_queue()
+						verify(queue==signed[wi] and (job.level in ["G001","G002","G003"] or queue.size()>=15),"actual queue "+str(wi+1))
+						counts.append(queue.size())
+					e.queue_counts=counts
 				if bool(job.get("qualify",false)):e["qualification"]=Qual.run(self,current_candidate,current_effective)
 				if bool(job.get("combat",true)):
 					var number:=str(job.level).trim_prefix("G").to_int()

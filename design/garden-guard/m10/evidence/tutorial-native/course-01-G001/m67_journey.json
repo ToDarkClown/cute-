@@ -1,0 +1,232 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"candidate_id": "G001-6ffab6003361b40514",
+		"cleared": [],
+		"counter": 1,
+		"current_checkpoint": "D:/code/rabbit new art/cute-/tmp/checks/m67-m10-G001-1798348933994616600/progress.json",
+		"effective_id": "fb5bc7bf0d89d321bce99c21013bfbf58d3f48f5f413bf8ea238266b818c450c",
+		"flags": [
+			"guide1.new",
+			"guide1.skill.manual",
+			"guide1.harvest",
+			"guide1.plant",
+			"guide1.bigmouth",
+			"guide1.M04"
+		],
+		"id": "G001",
+		"next_sample": "G002",
+		"read": [
+			"harvest",
+			"plant",
+			"M02",
+			"M03",
+			"M05",
+			"heal",
+			"prep.start",
+			"warehouse",
+			"M06"
+		],
+		"settled_coins": 7600,
+		"wallet": 6000
+	},
+	"steps": [
+		{
+			"check": "M10 signed live journey",
+			"ok": true
+		},
+		{
+			"check": "M9 signed live journey",
+			"ok": true
+		},
+		{
+			"check": "unskipped first play",
+			"ok": true
+		},
+		{
+			"check": "single button harvest",
+			"ok": true
+		},
+		{
+			"check": "readable prompt harvest",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-harvest",
+			"ok": true
+		},
+		{
+			"check": "dismiss harvest",
+			"ok": true
+		},
+		{
+			"check": "real prep 0",
+			"ok": true
+		},
+		{
+			"check": "single button plant",
+			"ok": true
+		},
+		{
+			"check": "readable prompt plant",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-plant",
+			"ok": true
+		},
+		{
+			"check": "dismiss plant",
+			"ok": true
+		},
+		{
+			"check": "screenshot seed",
+			"ok": true
+		},
+		{
+			"check": "single button M02",
+			"ok": true
+		},
+		{
+			"check": "readable prompt M02",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-M02",
+			"ok": true
+		},
+		{
+			"check": "dismiss M02",
+			"ok": true
+		},
+		{
+			"check": "single button M03",
+			"ok": true
+		},
+		{
+			"check": "readable prompt M03",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-M03",
+			"ok": true
+		},
+		{
+			"check": "dismiss M03",
+			"ok": true
+		},
+		{
+			"check": "screenshot prep-0",
+			"ok": true
+		},
+		{
+			"check": "screenshot after-0",
+			"ok": true
+		},
+		{
+			"check": "real prep 1",
+			"ok": true
+		},
+		{
+			"check": "single button M05",
+			"ok": true
+		},
+		{
+			"check": "readable prompt M05",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-M05",
+			"ok": true
+		},
+		{
+			"check": "dismiss M05",
+			"ok": true
+		},
+		{
+			"check": "single button heal",
+			"ok": true
+		},
+		{
+			"check": "readable prompt heal",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-heal",
+			"ok": true
+		},
+		{
+			"check": "dismiss heal",
+			"ok": true
+		},
+		{
+			"check": "single button prep.start",
+			"ok": true
+		},
+		{
+			"check": "readable prompt prep.start",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-prep.start",
+			"ok": true
+		},
+		{
+			"check": "dismiss prep.start",
+			"ok": true
+		},
+		{
+			"check": "screenshot prep-1",
+			"ok": true
+		},
+		{
+			"check": "single button warehouse",
+			"ok": true
+		},
+		{
+			"check": "readable prompt warehouse",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-warehouse",
+			"ok": true
+		},
+		{
+			"check": "dismiss warehouse",
+			"ok": true
+		},
+		{
+			"check": "no replay of warehouse hit",
+			"ok": true
+		},
+		{
+			"check": "screenshot after-1",
+			"ok": true
+		},
+		{
+			"check": "normal settlement",
+			"ok": true
+		},
+		{
+			"check": "single button M06",
+			"ok": true
+		},
+		{
+			"check": "readable prompt M06",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-M06",
+			"ok": true
+		},
+		{
+			"check": "dismiss M06",
+			"ok": true
+		},
+		{
+			"check": "next confirmation",
+			"ok": true
+		}
+	]
+}

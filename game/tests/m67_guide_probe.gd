@@ -37,7 +37,7 @@ static func run(t)->void:
 	var gid_before:=str(m.m3_level_id())
 	var account:Dictionary=m.state.profile.duplicate(true)
 	app.show_levels()
-	t.verify(app.modal.find_child("RegionFilter",true,false)!=null and app.modal.find_child("CampaignLevel_"+gid,true,false)!=null,"real chapter/region browser")
+	t.verify(app.modal.find_child("CampaignGrid",true,false)!=null and app.modal.find_child("CampaignLevel_"+gid,true,false)!=null,"real chapter/region browser")
 	app.close_modal();app.clear_notice();await t.frames(7)
 	if gid=="G001":
 		await lesson(t,"harvest")
@@ -65,6 +65,12 @@ static func run(t)->void:
 	await t.click_control(actor)
 	if gid=="G001":await lesson(t,"M02")
 	var rec:Dictionary=Rules.recommend(m,"bigmouth",Rules.lanes(m))
+	if gid=="G001":rec.pad=g.opening_pad()
+	if gid=="G003" and g.has_method("m10_first_bigmouth") and g.m10_first_bigmouth(b):
+		rec.pad=g.m10_opening_pad()
+		await lesson(t,"m10.opening")
+		t.verify(m.m1_cell_at(m.pad_position(rec.pad))==53 and g.preparation(b,"bigmouth").get("index",-1)==rec.pad,"actual M10 first foot at merge uses same recommendation")
+		t.opening.merge_foot={"cell":m.m1_cell_at(m.pad_position(rec.pad)),"pad":rec.pad,"anchor":str(g.anchor)}
 	if rec.pad<0:t.verify(false,"no legal actual route recommendation");return
 	var point:Vector2=v.board.get_global_transform_with_canvas()*m.pad_position(rec.pad)
 	await t.click_point(point);app.clear_notice()

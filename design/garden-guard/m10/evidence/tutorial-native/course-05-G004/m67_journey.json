@@ -1,0 +1,50 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"candidate_id": "G004-f637f7350420a2d064",
+		"cleared": [
+			"G001",
+			"L01",
+			"G002",
+			"L02",
+			"G003",
+			"L03"
+		],
+		"counter": 5,
+		"effective_id": "ff45673ae68ee0a10b832c31b1f37281ebb40924dbdaf92770ab53e2caf916f5",
+		"id": "G004",
+		"resumed": true,
+		"wallet": 9300
+	},
+	"steps": [
+		{
+			"check": "actual M10 continuation entry",
+			"ok": true
+		},
+		{
+			"check": "persisted tutorial setting",
+			"ok": true
+		},
+		{
+			"check": "persisted known placement and two-stage lessons, not a fabricated read",
+			"ok": true
+		},
+		{
+			"check": "real wallet and campaign progress restore without duplicate payout",
+			"ok": true
+		},
+		{
+			"check": "no old stage units or choices attached",
+			"ok": true
+		},
+		{
+			"check": "G004 remains open and G005 remains unreached",
+			"ok": true
+		},
+		{
+			"check": "screenshot m10-resumed-real-chooser",
+			"ok": true
+		}
+	]
+}

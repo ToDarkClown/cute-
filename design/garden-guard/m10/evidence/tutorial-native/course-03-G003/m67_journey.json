@@ -1,0 +1,1373 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"candidate_id": "G003-4aa0c99f72ed1c6452",
+		"cleared": [
+			"G001",
+			"L01",
+			"G002",
+			"L02"
+		],
+		"counter": 3,
+		"current_checkpoint": "D:/code/rabbit new art/cute-/tmp/checks/m67-m10-G003-1798348980091668600/progress.json",
+		"effective_id": "ebff7d76a5c1c88f3ef6c605aad9b72f327fdae377a08280e3c079d19c29e3d5",
+		"first_bigmouth": {
+			"anchor": "[P: (489.0, 323.0), S: (62.0, 46.0)]",
+			"cell": 53,
+			"coach": "m10.opening",
+			"pad": 35,
+			"visible": true
+		},
+		"flags": [
+			"guide1.new",
+			"guide1.skill.manual",
+			"guide1.harvest",
+			"guide1.plant",
+			"guide1.bigmouth",
+			"guide1.M04",
+			"guide1.recall",
+			"guide1.levels.entry",
+			"guide1.lanes",
+			"guide1.talent.entry",
+			"guide1.growth",
+			"guide1.skill.equip",
+			"guide1.whistle_focus",
+			"guide1.skill.cast",
+			"guide1.route.pick",
+			"guide1.heal",
+			"guide1.heal.start"
+		],
+		"id": "G003",
+		"m9_teaching": {
+			"actual_post_E1_hp": true,
+			"crop_cycles": [
+				{
+					"before_wave": 2,
+					"food": 8,
+					"plots": [
+						0,
+						0
+					],
+					"replanted": 2
+				},
+				{
+					"before_wave": 3,
+					"food": 2,
+					"plots": [
+						0,
+						0
+					],
+					"replanted": 2
+				},
+				{
+					"before_wave": 4,
+					"food": 4,
+					"plots": [
+						0,
+						0
+					],
+					"replanted": 2
+				},
+				{
+					"before_wave": 5,
+					"food": 2,
+					"plots": [
+						0,
+						0
+					],
+					"replanted": 2
+				}
+			],
+			"drafts": [
+				{
+					"candidates": [
+						"healer_leaf",
+						"bigmouth_bump"
+					],
+					"food_after": 6,
+					"food_before": 6,
+					"free": true,
+					"selected": "bigmouth_bump",
+					"wave_completed": 1
+				}
+			],
+			"lines": [
+				{
+					"food": 8,
+					"plots": [
+						0,
+						0
+					],
+					"units": [
+						{
+							"actor": "bigmouth",
+							"hp": 78,
+							"id": 1,
+							"pad": 35,
+							"tier": 0
+						}
+					],
+					"wave": 1
+				},
+				{
+					"food": 0,
+					"plots": [
+						0,
+						0
+					],
+					"units": [
+						{
+							"actor": "bigmouth",
+							"hp": 51,
+							"id": 1,
+							"pad": 35,
+							"tier": 1
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 78,
+							"id": 10,
+							"pad": 28,
+							"tier": 0
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 11,
+							"pad": 34,
+							"tier": 0
+						}
+					],
+					"wave": 2
+				},
+				{
+					"food": 2,
+					"plots": [
+						0,
+						0
+					],
+					"units": [
+						{
+							"actor": "bigmouth",
+							"hp": 78,
+							"id": 1,
+							"pad": 35,
+							"tier": 1
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 78,
+							"id": 10,
+							"pad": 28,
+							"tier": 0
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 11,
+							"pad": 34,
+							"tier": 0
+						}
+					],
+					"wave": 3
+				},
+				{
+					"food": 0,
+					"plots": [
+						0,
+						0
+					],
+					"units": [
+						{
+							"actor": "bigmouth",
+							"hp": 78,
+							"id": 1,
+							"pad": 35,
+							"tier": 2
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 78,
+							"id": 10,
+							"pad": 28,
+							"tier": 0
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 11,
+							"pad": 34,
+							"tier": 0
+						}
+					],
+					"wave": 4
+				},
+				{
+					"food": 0,
+					"plots": [
+						0,
+						0
+					],
+					"units": [
+						{
+							"actor": "bigmouth",
+							"hp": 78,
+							"id": 1,
+							"pad": 35,
+							"tier": 2
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 75,
+							"id": 10,
+							"pad": 28,
+							"tier": 0
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 11,
+							"pad": 34,
+							"tier": 0
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 78,
+							"id": 44,
+							"pad": 29,
+							"tier": 0
+						}
+					],
+					"wave": 5
+				}
+			],
+			"payments": [
+				{
+					"actor": "bigmouth",
+					"before_wave": 2,
+					"food_after": 4,
+					"food_before": 8,
+					"route": "bigmouth_bump",
+					"tier_after": 1,
+					"tier_before": 0,
+					"uid": 1,
+					"verified_sprite": true,
+					"visible_form": "bigmouth_bump:1"
+				},
+				{
+					"actor": "bigmouth",
+					"before_wave": 4,
+					"food_after": 0,
+					"food_before": 4,
+					"route": "bigmouth_bump",
+					"tier_after": 2,
+					"tier_before": 1,
+					"uid": 1,
+					"verified_sprite": true,
+					"visible_form": "bigmouth_bump:2"
+				}
+			],
+			"scope": "native controls, normal grain; scripted inputs, not human QA",
+			"waves": [
+				{
+					"effects": {},
+					"food": 6,
+					"hp": 6,
+					"live_stage_ticks": [
+						653,
+						0,
+						0
+					],
+					"native_hp_cumulative": {
+						"bigmouth/E0//normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 11,
+							"quantity": 79,
+							"route": "",
+							"tier": 0,
+							"unit": "enemy_hp"
+						}
+					},
+					"wave": 1
+				},
+				{
+					"effects": {
+						"bigmouth_bump/E0/backline_impact/realized": {
+							"effect": "backline_impact",
+							"events": 2,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 0,
+							"proof": "realized",
+							"quantity": 8.0,
+							"required_tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth_bump/E0/bump_ready/state_grant": {
+							"effect": "bump_ready",
+							"events": 3,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 0,
+							"proof": "state_grant",
+							"quantity": 3.0,
+							"required_tier": 0,
+							"unit": "charge"
+						},
+						"bigmouth_bump/E1/backline_impact/realized": {
+							"effect": "backline_impact",
+							"events": 8,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 1,
+							"proof": "realized",
+							"quantity": 47.0,
+							"required_tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth_bump/E1/bump_ready/state_grant": {
+							"effect": "bump_ready",
+							"events": 9,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 1,
+							"proof": "state_grant",
+							"quantity": 9.0,
+							"required_tier": 0,
+							"unit": "charge"
+						},
+						"bigmouth_bump/E1/bump_scheduled/state_grant": {
+							"effect": "bump_scheduled",
+							"events": 1,
+							"is_paid_effect": true,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 1,
+							"proof": "state_grant",
+							"quantity": 32.0,
+							"required_tier": 1,
+							"unit": "pixels"
+						},
+						"bigmouth_bump/E1/reflect_push_landed/realized": {
+							"effect": "reflect_push_landed",
+							"events": 1,
+							"is_paid_effect": true,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 1,
+							"proof": "realized",
+							"quantity": 32.0,
+							"required_tier": 1,
+							"unit": "pixels"
+						}
+					},
+					"food": 0,
+					"hp": 6,
+					"live_stage_ticks": [
+						1310,
+						655,
+						0
+					],
+					"native_hp_cumulative": {
+						"bigmouth/E0//normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 11,
+							"quantity": 79,
+							"route": "",
+							"tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E0/bigmouth_bump/normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 13,
+							"quantity": 81,
+							"route": "bigmouth_bump",
+							"tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E0/bigmouth_bump/route_extra/enemy_hp": {
+							"action": "route_extra",
+							"actor": "bigmouth",
+							"events": 2,
+							"quantity": 8,
+							"route": "bigmouth_bump",
+							"tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E1/bigmouth_bump/normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 17,
+							"quantity": 140,
+							"route": "bigmouth_bump",
+							"tier": 1,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E1/bigmouth_bump/route_extra/enemy_hp": {
+							"action": "route_extra",
+							"actor": "bigmouth",
+							"events": 8,
+							"quantity": 47,
+							"route": "bigmouth_bump",
+							"tier": 1,
+							"unit": "enemy_hp"
+						},
+						"healer/E0//primary/guard_hp": {
+							"action": "primary",
+							"actor": "healer",
+							"events": 19,
+							"quantity": 92,
+							"route": "",
+							"tier": 0,
+							"unit": "guard_hp"
+						}
+					},
+					"wave": 2
+				},
+				{
+					"effects": {
+						"bigmouth_bump/E0/backline_impact/realized": {
+							"effect": "backline_impact",
+							"events": 6,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 0,
+							"proof": "realized",
+							"quantity": 30.0,
+							"required_tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth_bump/E0/bump_ready/state_grant": {
+							"effect": "bump_ready",
+							"events": 7,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 0,
+							"proof": "state_grant",
+							"quantity": 7.0,
+							"required_tier": 0,
+							"unit": "charge"
+						},
+						"bigmouth_bump/E1/backline_impact/realized": {
+							"effect": "backline_impact",
+							"events": 1,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 1,
+							"proof": "realized",
+							"quantity": 7.0,
+							"required_tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth_bump/E1/bump_ready/state_grant": {
+							"effect": "bump_ready",
+							"events": 1,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 1,
+							"proof": "state_grant",
+							"quantity": 1.0,
+							"required_tier": 0,
+							"unit": "charge"
+						},
+						"bigmouth_bump/E1/bump_scheduled/state_grant": {
+							"effect": "bump_scheduled",
+							"events": 1,
+							"is_paid_effect": true,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 1,
+							"proof": "state_grant",
+							"quantity": 32.0,
+							"required_tier": 1,
+							"unit": "pixels"
+						},
+						"bigmouth_bump/E1/reflect_push_landed/realized": {
+							"effect": "reflect_push_landed",
+							"events": 1,
+							"is_paid_effect": true,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 1,
+							"proof": "realized",
+							"quantity": 32.0,
+							"required_tier": 1,
+							"unit": "pixels"
+						}
+					},
+					"food": 2,
+					"hp": 8,
+					"live_stage_ticks": [
+						1088,
+						544,
+						0
+					],
+					"native_hp_cumulative": {
+						"bigmouth/E0//normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 11,
+							"quantity": 79,
+							"route": "",
+							"tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E0/bigmouth_bump/normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 27,
+							"quantity": 189,
+							"route": "bigmouth_bump",
+							"tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E0/bigmouth_bump/route_extra/enemy_hp": {
+							"action": "route_extra",
+							"actor": "bigmouth",
+							"events": 8,
+							"quantity": 38,
+							"route": "bigmouth_bump",
+							"tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E1/bigmouth_bump/normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 26,
+							"quantity": 245,
+							"route": "bigmouth_bump",
+							"tier": 1,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E1/bigmouth_bump/route_extra/enemy_hp": {
+							"action": "route_extra",
+							"actor": "bigmouth",
+							"events": 9,
+							"quantity": 54,
+							"route": "bigmouth_bump",
+							"tier": 1,
+							"unit": "enemy_hp"
+						},
+						"healer/E0//primary/guard_hp": {
+							"action": "primary",
+							"actor": "healer",
+							"events": 27,
+							"quantity": 127,
+							"route": "",
+							"tier": 0,
+							"unit": "guard_hp"
+						}
+					},
+					"wave": 3
+				},
+				{
+					"effects": {
+						"bigmouth_bump/E0/backline_impact/realized": {
+							"effect": "backline_impact",
+							"events": 3,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 0,
+							"proof": "realized",
+							"quantity": 14.0,
+							"required_tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth_bump/E0/bump_ready/state_grant": {
+							"effect": "bump_ready",
+							"events": 3,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 0,
+							"proof": "state_grant",
+							"quantity": 3.0,
+							"required_tier": 0,
+							"unit": "charge"
+						},
+						"bigmouth_bump/E2/backline_impact/realized": {
+							"effect": "backline_impact",
+							"events": 3,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 2,
+							"proof": "realized",
+							"quantity": 26.0,
+							"required_tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth_bump/E2/bump_ready/state_grant": {
+							"effect": "bump_ready",
+							"events": 4,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 2,
+							"proof": "state_grant",
+							"quantity": 4.0,
+							"required_tier": 0,
+							"unit": "charge"
+						},
+						"bigmouth_bump/E2/bump_scheduled/state_grant": {
+							"effect": "bump_scheduled",
+							"events": 2,
+							"is_paid_effect": true,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 2,
+							"proof": "state_grant",
+							"quantity": 96.0,
+							"required_tier": 1,
+							"unit": "pixels"
+						},
+						"bigmouth_bump/E2/reflect_push_landed/realized": {
+							"effect": "reflect_push_landed",
+							"events": 2,
+							"is_paid_effect": true,
+							"master_extra_same_unit": 32.0,
+							"observed_tier": 2,
+							"proof": "realized",
+							"quantity": 96.0,
+							"required_tier": 1,
+							"unit": "pixels"
+						}
+					},
+					"food": 0,
+					"hp": 8,
+					"live_stage_ticks": [
+						1336,
+						0,
+						668
+					],
+					"native_hp_cumulative": {
+						"bigmouth/E0//normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 11,
+							"quantity": 79,
+							"route": "",
+							"tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E0/bigmouth_bump/normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 45,
+							"quantity": 326,
+							"route": "bigmouth_bump",
+							"tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E0/bigmouth_bump/route_extra/enemy_hp": {
+							"action": "route_extra",
+							"actor": "bigmouth",
+							"events": 11,
+							"quantity": 52,
+							"route": "bigmouth_bump",
+							"tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E1/bigmouth_bump/normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 26,
+							"quantity": 245,
+							"route": "bigmouth_bump",
+							"tier": 1,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E1/bigmouth_bump/route_extra/enemy_hp": {
+							"action": "route_extra",
+							"actor": "bigmouth",
+							"events": 9,
+							"quantity": 54,
+							"route": "bigmouth_bump",
+							"tier": 1,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E2/bigmouth_bump/normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 14,
+							"quantity": 193,
+							"route": "bigmouth_bump",
+							"tier": 2,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E2/bigmouth_bump/route_extra/enemy_hp": {
+							"action": "route_extra",
+							"actor": "bigmouth",
+							"events": 3,
+							"quantity": 26,
+							"route": "bigmouth_bump",
+							"tier": 2,
+							"unit": "enemy_hp"
+						},
+						"healer/E0//primary/guard_hp": {
+							"action": "primary",
+							"actor": "healer",
+							"events": 40,
+							"quantity": 189,
+							"route": "",
+							"tier": 0,
+							"unit": "guard_hp"
+						}
+					},
+					"wave": 4
+				},
+				{
+					"effects": {
+						"bigmouth_bump/E0/backline_impact/realized": {
+							"effect": "backline_impact",
+							"events": 8,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 0,
+							"proof": "realized",
+							"quantity": 40.0,
+							"required_tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth_bump/E0/bump_ready/state_grant": {
+							"effect": "bump_ready",
+							"events": 9,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 0,
+							"proof": "state_grant",
+							"quantity": 9.0,
+							"required_tier": 0,
+							"unit": "charge"
+						},
+						"bigmouth_bump/E2/backline_impact/realized": {
+							"effect": "backline_impact",
+							"events": 1,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 2,
+							"proof": "realized",
+							"quantity": 8.0,
+							"required_tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth_bump/E2/bump_ready/state_grant": {
+							"effect": "bump_ready",
+							"events": 2,
+							"is_paid_effect": false,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 2,
+							"proof": "state_grant",
+							"quantity": 2.0,
+							"required_tier": 0,
+							"unit": "charge"
+						},
+						"bigmouth_bump/E2/bump_scheduled/state_grant": {
+							"effect": "bump_scheduled",
+							"events": 1,
+							"is_paid_effect": true,
+							"master_extra_same_unit": 0.0,
+							"observed_tier": 2,
+							"proof": "state_grant",
+							"quantity": 48.0,
+							"required_tier": 1,
+							"unit": "pixels"
+						},
+						"bigmouth_bump/E2/reflect_push_landed/realized": {
+							"effect": "reflect_push_landed",
+							"events": 1,
+							"is_paid_effect": true,
+							"master_extra_same_unit": 16.0,
+							"observed_tier": 2,
+							"proof": "realized",
+							"quantity": 48.0,
+							"required_tier": 1,
+							"unit": "pixels"
+						}
+					},
+					"food": 0,
+					"hp": 8,
+					"live_stage_ticks": [
+						1515,
+						0,
+						505
+					],
+					"native_hp_cumulative": {
+						"bigmouth/E0//normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 11,
+							"quantity": 79,
+							"route": "",
+							"tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E0/bigmouth_bump/normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 70,
+							"quantity": 506,
+							"route": "bigmouth_bump",
+							"tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E0/bigmouth_bump/route_extra/enemy_hp": {
+							"action": "route_extra",
+							"actor": "bigmouth",
+							"events": 19,
+							"quantity": 92,
+							"route": "bigmouth_bump",
+							"tier": 0,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E1/bigmouth_bump/normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 26,
+							"quantity": 245,
+							"route": "bigmouth_bump",
+							"tier": 1,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E1/bigmouth_bump/route_extra/enemy_hp": {
+							"action": "route_extra",
+							"actor": "bigmouth",
+							"events": 9,
+							"quantity": 54,
+							"route": "bigmouth_bump",
+							"tier": 1,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E2/bigmouth_bump/normal/enemy_hp": {
+							"action": "normal",
+							"actor": "bigmouth",
+							"events": 26,
+							"quantity": 331,
+							"route": "bigmouth_bump",
+							"tier": 2,
+							"unit": "enemy_hp"
+						},
+						"bigmouth/E2/bigmouth_bump/route_extra/enemy_hp": {
+							"action": "route_extra",
+							"actor": "bigmouth",
+							"events": 4,
+							"quantity": 34,
+							"route": "bigmouth_bump",
+							"tier": 2,
+							"unit": "enemy_hp"
+						},
+						"healer/E0//primary/guard_hp": {
+							"action": "primary",
+							"actor": "healer",
+							"events": 52,
+							"quantity": 254,
+							"route": "",
+							"tier": 0,
+							"unit": "guard_hp"
+						}
+					},
+					"wave": 5
+				}
+			]
+		},
+		"next_sample": "G004",
+		"read": [
+			"talent.entry",
+			"skill.menu",
+			"skill.equip",
+			"skill.ready",
+			"skill.place",
+			"m10.opening",
+			"skill.start",
+			"m9.pick",
+			"m9.pay1",
+			"m9.replant",
+			"m9.watch",
+			"heal.start",
+			"m9.fought",
+			"m9.save",
+			"m9.harvest",
+			"m9.pay2",
+			"m9.free",
+			"leafy"
+		],
+		"settled_coins": 9300,
+		"tier": 2,
+		"upgrade": 1500,
+		"wallet": 9200
+	},
+	"steps": [
+		{
+			"check": "M10 signed live journey",
+			"ok": true
+		},
+		{
+			"check": "M9 signed live journey",
+			"ok": true
+		},
+		{
+			"check": "unskipped first play",
+			"ok": true
+		},
+		{
+			"check": "single button talent.entry",
+			"ok": true
+		},
+		{
+			"check": "readable prompt talent.entry",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-talent.entry",
+			"ok": true
+		},
+		{
+			"check": "dismiss talent.entry",
+			"ok": true
+		},
+		{
+			"check": "screenshot talent",
+			"ok": true
+		},
+		{
+			"check": "single button skill.menu",
+			"ok": true
+		},
+		{
+			"check": "readable prompt skill.menu",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-skill.menu",
+			"ok": true
+		},
+		{
+			"check": "dismiss skill.menu",
+			"ok": true
+		},
+		{
+			"check": "single button skill.equip",
+			"ok": true
+		},
+		{
+			"check": "readable prompt skill.equip",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-skill.equip",
+			"ok": true
+		},
+		{
+			"check": "dismiss skill.equip",
+			"ok": true
+		},
+		{
+			"check": "single button skill.ready",
+			"ok": true
+		},
+		{
+			"check": "readable prompt skill.ready",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-skill.ready",
+			"ok": true
+		},
+		{
+			"check": "dismiss skill.ready",
+			"ok": true
+		},
+		{
+			"check": "equipped",
+			"ok": true
+		},
+		{
+			"check": "real prep 0",
+			"ok": true
+		},
+		{
+			"check": "single button skill.place",
+			"ok": true
+		},
+		{
+			"check": "readable prompt skill.place",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-skill.place",
+			"ok": true
+		},
+		{
+			"check": "dismiss skill.place",
+			"ok": true
+		},
+		{
+			"check": "screenshot seed",
+			"ok": true
+		},
+		{
+			"check": "M10 preferred valid first bigmouth cell",
+			"ok": true
+		},
+		{
+			"check": "actual recommendation resolves required foot",
+			"ok": true
+		},
+		{
+			"check": "visible actual coach and highlight share the recommended foot",
+			"ok": true
+		},
+		{
+			"check": "screenshot m10-first-merge",
+			"ok": true
+		},
+		{
+			"check": "single button m10.opening",
+			"ok": true
+		},
+		{
+			"check": "readable prompt m10.opening",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-m10.opening",
+			"ok": true
+		},
+		{
+			"check": "dismiss m10.opening",
+			"ok": true
+		},
+		{
+			"check": "actual coach dismissal persisted before placement",
+			"ok": true
+		},
+		{
+			"check": "native first bigmouth deployed at actual merge foot",
+			"ok": true
+		},
+		{
+			"check": "single button skill.start",
+			"ok": true
+		},
+		{
+			"check": "readable prompt skill.start",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-skill.start",
+			"ok": true
+		},
+		{
+			"check": "dismiss skill.start",
+			"ok": true
+		},
+		{
+			"check": "screenshot prep-0",
+			"ok": true
+		},
+		{
+			"check": "screenshot aim",
+			"ok": true
+		},
+		{
+			"check": "actual shot",
+			"ok": true
+		},
+		{
+			"check": "single button m9.pick",
+			"ok": true
+		},
+		{
+			"check": "readable prompt m9.pick",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-m9.pick",
+			"ok": true
+		},
+		{
+			"check": "dismiss m9.pick",
+			"ok": true
+		},
+		{
+			"check": "only actual legal draft cards",
+			"ok": true
+		},
+		{
+			"check": "screenshot m9-free-draft",
+			"ok": true
+		},
+		{
+			"check": "free route real selected; food unchanged",
+			"ok": true
+		},
+		{
+			"check": "screenshot after-0",
+			"ok": true
+		},
+		{
+			"check": "real prep 1",
+			"ok": true
+		},
+		{
+			"check": "single button m9.pay1",
+			"ok": true
+		},
+		{
+			"check": "readable prompt m9.pay1",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-m9.pay1",
+			"ok": true
+		},
+		{
+			"check": "dismiss m9.pay1",
+			"ok": true
+		},
+		{
+			"check": "single button m9.replant",
+			"ok": true
+		},
+		{
+			"check": "readable prompt m9.replant",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-m9.replant",
+			"ok": true
+		},
+		{
+			"check": "dismiss m9.replant",
+			"ok": true
+		},
+		{
+			"check": "same individual paid exactly four; direction unchanged",
+			"ok": true
+		},
+		{
+			"check": "rendered matching independently produced form bigmouth_bump:1",
+			"ok": true
+		},
+		{
+			"check": "screenshot paid-0",
+			"ok": true
+		},
+		{
+			"check": "single button m9.watch",
+			"ok": true
+		},
+		{
+			"check": "readable prompt m9.watch",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-m9.watch",
+			"ok": true
+		},
+		{
+			"check": "dismiss m9.watch",
+			"ok": true
+		},
+		{
+			"check": "paid from actual card",
+			"ok": true
+		},
+		{
+			"check": "single button heal.start",
+			"ok": true
+		},
+		{
+			"check": "readable prompt heal.start",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-heal.start",
+			"ok": true
+		},
+		{
+			"check": "dismiss heal.start",
+			"ok": true
+		},
+		{
+			"check": "screenshot prep-1",
+			"ok": true
+		},
+		{
+			"check": "screenshot after-1",
+			"ok": true
+		},
+		{
+			"check": "real prep 2",
+			"ok": true
+		},
+		{
+			"check": "single button m9.fought",
+			"ok": true
+		},
+		{
+			"check": "readable prompt m9.fought",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-m9.fought",
+			"ok": true
+		},
+		{
+			"check": "dismiss m9.fought",
+			"ok": true
+		},
+		{
+			"check": "single button m9.save",
+			"ok": true
+		},
+		{
+			"check": "readable prompt m9.save",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-m9.save",
+			"ok": true
+		},
+		{
+			"check": "dismiss m9.save",
+			"ok": true
+		},
+		{
+			"check": "paid from actual card",
+			"ok": true
+		},
+		{
+			"check": "screenshot prep-2",
+			"ok": true
+		},
+		{
+			"check": "screenshot after-2",
+			"ok": true
+		},
+		{
+			"check": "real prep 3",
+			"ok": true
+		},
+		{
+			"check": "single button m9.harvest",
+			"ok": true
+		},
+		{
+			"check": "readable prompt m9.harvest",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-m9.harvest",
+			"ok": true
+		},
+		{
+			"check": "dismiss m9.harvest",
+			"ok": true
+		},
+		{
+			"check": "single button m9.pay2",
+			"ok": true
+		},
+		{
+			"check": "readable prompt m9.pay2",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-m9.pay2",
+			"ok": true
+		},
+		{
+			"check": "dismiss m9.pay2",
+			"ok": true
+		},
+		{
+			"check": "same individual paid exactly four; direction unchanged",
+			"ok": true
+		},
+		{
+			"check": "rendered matching independently produced form bigmouth_bump:2",
+			"ok": true
+		},
+		{
+			"check": "screenshot paid-0",
+			"ok": true
+		},
+		{
+			"check": "single button m9.free",
+			"ok": true
+		},
+		{
+			"check": "readable prompt m9.free",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-m9.free",
+			"ok": true
+		},
+		{
+			"check": "dismiss m9.free",
+			"ok": true
+		},
+		{
+			"check": "paid from actual card",
+			"ok": true
+		},
+		{
+			"check": "screenshot prep-3",
+			"ok": true
+		},
+		{
+			"check": "screenshot after-3",
+			"ok": true
+		},
+		{
+			"check": "real prep 4",
+			"ok": true
+		},
+		{
+			"check": "single button leafy",
+			"ok": true
+		},
+		{
+			"check": "readable prompt leafy",
+			"ok": true
+		},
+		{
+			"check": "screenshot read-leafy",
+			"ok": true
+		},
+		{
+			"check": "dismiss leafy",
+			"ok": true
+		},
+		{
+			"check": "paid from actual card",
+			"ok": true
+		},
+		{
+			"check": "screenshot prep-4",
+			"ok": true
+		},
+		{
+			"check": "screenshot after-4",
+			"ok": true
+		},
+		{
+			"check": "normal settlement",
+			"ok": true
+		},
+		{
+			"check": "authored course, no repeated direction",
+			"ok": true
+		},
+		{
+			"check": "E1 real combat before E2, autonomy before finish",
+			"ok": true
+		},
+		{
+			"check": "E1 guard actually damaged or healed in first combat after purchase (not proof of paid conditional branch)",
+			"ok": true
+		},
+		{
+			"check": "next confirmation",
+			"ok": true
+		}
+	]
+}

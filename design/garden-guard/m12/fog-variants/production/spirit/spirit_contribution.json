@@ -1,0 +1,1549 @@
+{
+  "forms": {
+    "fog_corridor:1": {
+      "actor": "fog",
+      "approved_original": "design/garden-guard/m12/fog-variants/originals/spirit.png",
+      "approved_original_sha256": "589a1d5a2f730737028bf4260bf9779e9db2663e50e1742d0ff0b9dec84ed0fd",
+      "approved_portrait": "design/garden-guard/m12/fog-variants/portraits/spirit_fog_corridor_1.png",
+      "approved_portrait_sha256": "08d8c88352fc9e8011da855e8c303f2f15176be504bfb206f673f525140dfc61",
+      "approved_sprite": "design/garden-guard/m12/fog-variants/sprites/spirit_fog_corridor_1.png",
+      "approved_sprite_sha256": "dd84c40b36d2a5dfd1e668c6ee8041b6327ef59398790f265fa199d5b23767ff",
+      "attack_origin": [
+        64,
+        96
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "clips": {
+        "attack": {
+          "authored_poses": [
+            "prepare",
+            "draw-in",
+            "cast-release-left",
+            "follow-through"
+          ],
+          "fps": 8,
+          "frames": 4,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_corridor_1_attack.png",
+          "sha256": "8fc9b27cc568e7acae529fe95b9b4409410c38ab999c69769d728f8b0e0e6c21",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2440318302387268,
+              "bounds": [
+                27,
+                18,
+                416,
+                395
+              ],
+              "frame_sha256": "d483226582264f94520ab27fc9601d0a9f19b2656103e45f78d5960d5fe2951c",
+              "placement": [
+                16,
+                24,
+                95,
+                92
+              ],
+              "scale_per_form": 0.2440318302387268,
+              "sha256": "998870a6a0794288a3968331119a8feabdeb0ce640e221f72aec8958a7b6d198",
+              "source_crop_rgba_sha256": "00325997022e93a5445997919a04250b83a707fca0e00b8a488ffb0bee9a7b50",
+              "source_id": "fog_corridor_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2440318302387268,
+              "bounds": [
+                943,
+                37,
+                1277,
+                395
+              ],
+              "frame_sha256": "a5c7b92658429b34e8a99ed86877629fd65c7dc6ff2eb4c63aee282d4f73005f",
+              "placement": [
+                23,
+                29,
+                82,
+                87
+              ],
+              "scale_per_form": 0.2440318302387268,
+              "sha256": "998870a6a0794288a3968331119a8feabdeb0ce640e221f72aec8958a7b6d198",
+              "source_crop_rgba_sha256": "de7d93255d23014dcfd84bf501240e887fd6af6ace1700bd7d84bbacfc838cc6",
+              "source_id": "fog_corridor_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2440318302387268,
+              "bounds": [
+                1328,
+                24,
+                1748,
+                385
+              ],
+              "frame_sha256": "8476f3ff93fa24fc80c934a8e3424c393094e910683b00ab638e1f07583906a1",
+              "placement": [
+                13,
+                26,
+                102,
+                88
+              ],
+              "scale_per_form": 0.2440318302387268,
+              "sha256": "998870a6a0794288a3968331119a8feabdeb0ce640e221f72aec8958a7b6d198",
+              "source_crop_rgba_sha256": "282fd8fe71fb2bc71f729e716f656c4dbe030d049194047b0eb5f63fa559b6bb",
+              "source_id": "fog_corridor_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2440318302387268,
+              "bounds": [
+                42,
+                463,
+                413,
+                833
+              ],
+              "frame_sha256": "770621ea020542d6aba81578886a6c868aaf7f8c6fa7e5eea56b41c3fc05dd50",
+              "placement": [
+                18,
+                26,
+                91,
+                90
+              ],
+              "scale_per_form": 0.2440318302387268,
+              "sha256": "998870a6a0794288a3968331119a8feabdeb0ce640e221f72aec8958a7b6d198",
+              "source_crop_rgba_sha256": "a52c180a659f0aaae126d4a3093c2044c6cd89acc3574de1f5002e6bff0ebf1c",
+              "source_id": "fog_corridor_1"
+            }
+          ]
+        },
+        "death": {
+          "authored_poses": [
+            "lose-balance",
+            "turn-and-fall",
+            "settled-down"
+          ],
+          "fps": 6,
+          "frames": 3,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_corridor_1_death.png",
+          "sha256": "a6cac052d8355920b626ec76127562fcb3f76df89de72df051cedd2afc537cf7",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2440318302387268,
+              "bounds": [
+                461,
+                460,
+                864,
+                804
+              ],
+              "frame_sha256": "a1149123c46d592c2b07ed4cd2923bf031c59388fe65524e65f4fa1f5209bdc1",
+              "placement": [
+                15,
+                30,
+                98,
+                84
+              ],
+              "scale_per_form": 0.2440318302387268,
+              "sha256": "998870a6a0794288a3968331119a8feabdeb0ce640e221f72aec8958a7b6d198",
+              "source_crop_rgba_sha256": "5c06716a4f6597920cb768377e96f047b4f6ad79a48f224e01c157426ae62064",
+              "source_id": "fog_corridor_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2440318302387268,
+              "bounds": [
+                930,
+                477,
+                1281,
+                839
+              ],
+              "frame_sha256": "a554d1e9cd162b5cdb65423c8e1884bc79d6e4b9048495fe0366c976b5657fa0",
+              "placement": [
+                21,
+                28,
+                86,
+                88
+              ],
+              "scale_per_form": 0.2440318302387268,
+              "sha256": "998870a6a0794288a3968331119a8feabdeb0ce640e221f72aec8958a7b6d198",
+              "source_crop_rgba_sha256": "b32363cbd693b9c51d7bdd2350c735f8d44dc424944d5b2bccfe4f2d475f18d1",
+              "source_id": "fog_corridor_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2440318302387268,
+              "bounds": [
+                1364,
+                514,
+                1731,
+                839
+              ],
+              "frame_sha256": "dd6fe8e2b1d76ac9a613727d7af3f869d6d0b2505de9df975c1895189fb834dd",
+              "placement": [
+                19,
+                38,
+                90,
+                79
+              ],
+              "scale_per_form": 0.2440318302387268,
+              "sha256": "998870a6a0794288a3968331119a8feabdeb0ce640e221f72aec8958a7b6d198",
+              "source_crop_rgba_sha256": "f687a38971cdccce04d37070061d0674fba7edaa76584caf8308ad47a4c30a8a",
+              "source_id": "fog_corridor_1"
+            }
+          ]
+        },
+        "hurt": {
+          "authored_poses": [
+            "checked-recoil",
+            "regain-posture"
+          ],
+          "fps": 9,
+          "frames": 2,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_corridor_1_hurt.png",
+          "sha256": "b49a3a3d45ae69ccd5efe9a6250defed1ffad80e89e650b921aac80c0b6a71db",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2440318302387268,
+              "bounds": [
+                461,
+                460,
+                864,
+                804
+              ],
+              "frame_sha256": "a1149123c46d592c2b07ed4cd2923bf031c59388fe65524e65f4fa1f5209bdc1",
+              "placement": [
+                15,
+                30,
+                98,
+                84
+              ],
+              "scale_per_form": 0.2440318302387268,
+              "sha256": "998870a6a0794288a3968331119a8feabdeb0ce640e221f72aec8958a7b6d198",
+              "source_crop_rgba_sha256": "5c06716a4f6597920cb768377e96f047b4f6ad79a48f224e01c157426ae62064",
+              "source_id": "fog_corridor_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2440318302387268,
+              "bounds": [
+                42,
+                463,
+                413,
+                833
+              ],
+              "frame_sha256": "770621ea020542d6aba81578886a6c868aaf7f8c6fa7e5eea56b41c3fc05dd50",
+              "placement": [
+                18,
+                26,
+                91,
+                90
+              ],
+              "scale_per_form": 0.2440318302387268,
+              "sha256": "998870a6a0794288a3968331119a8feabdeb0ce640e221f72aec8958a7b6d198",
+              "source_crop_rgba_sha256": "a52c180a659f0aaae126d4a3093c2044c6cd89acc3574de1f5002e6bff0ebf1c",
+              "source_id": "fog_corridor_1"
+            }
+          ]
+        },
+        "idle": {
+          "authored_poses": [
+            "approved-rest",
+            "breath-eye-curl",
+            "soft-release"
+          ],
+          "fps": 3,
+          "frames": 3,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_corridor_1_idle.png",
+          "sha256": "5ac75c01809a7a4afc1893fe43c8ef11c769666f6b421b3dd79007473b6193fe",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "bounds": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "frame_sha256": "58a07013ff1dec78d56ad245853c04ab7d1aa8f9134a7c1e3f8233c725191b49",
+              "scale_per_form": 1.0,
+              "sha256": "dd84c40b36d2a5dfd1e668c6ee8041b6327ef59398790f265fa199d5b23767ff",
+              "source_crop_rgba_sha256": "58a07013ff1dec78d56ad245853c04ab7d1aa8f9134a7c1e3f8233c725191b49",
+              "source_id": "spirit_fog_corridor_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2440318302387268,
+              "bounds": [
+                481,
+                17,
+                855,
+                388
+              ],
+              "frame_sha256": "58cbee190705983eb7578c386f1b05e9f07aa0260e92b169a23f1c21f4267d73",
+              "placement": [
+                18,
+                25,
+                91,
+                91
+              ],
+              "scale_per_form": 0.2440318302387268,
+              "sha256": "998870a6a0794288a3968331119a8feabdeb0ce640e221f72aec8958a7b6d198",
+              "source_crop_rgba_sha256": "6103971f56ccf19578403ba4fe7fde080fd3e8420cd21a475598851e69d26c31",
+              "source_id": "fog_corridor_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2440318302387268,
+              "bounds": [
+                27,
+                18,
+                416,
+                395
+              ],
+              "frame_sha256": "d483226582264f94520ab27fc9601d0a9f19b2656103e45f78d5960d5fe2951c",
+              "placement": [
+                16,
+                24,
+                95,
+                92
+              ],
+              "scale_per_form": 0.2440318302387268,
+              "sha256": "998870a6a0794288a3968331119a8feabdeb0ce640e221f72aec8958a7b6d198",
+              "source_crop_rgba_sha256": "00325997022e93a5445997919a04250b83a707fca0e00b8a488ffb0bee9a7b50",
+              "source_id": "fog_corridor_1"
+            }
+          ]
+        }
+      },
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "hit_anchor": [
+        64,
+        79
+      ],
+      "idle_alpha_bounds": [
+        15,
+        24,
+        112,
+        116
+      ],
+      "idle_opaque_pixels": 5072,
+      "name": "云中雨龙",
+      "native_right": false,
+      "portrait_texture": "res://tests/m12_forms_v2/fog_corridor_1_portrait.png",
+      "portrait_texture_sha256": "08d8c88352fc9e8011da855e8c303f2f15176be504bfb206f673f525140dfc61",
+      "route": "fog_corridor",
+      "source_file": "fog-variants/production/spirit/fog_corridor_1.png",
+      "source_id": "fog_corridor_1",
+      "source_matte": "original alpha",
+      "source_sha256": "998870a6a0794288a3968331119a8feabdeb0ce640e221f72aec8958a7b6d198",
+      "source_size": [
+        1774,
+        887
+      ],
+      "tier": 1
+    },
+    "fog_corridor:2": {
+      "actor": "fog",
+      "approved_original": "design/garden-guard/m12/fog-variants/originals/spirit.png",
+      "approved_original_sha256": "589a1d5a2f730737028bf4260bf9779e9db2663e50e1742d0ff0b9dec84ed0fd",
+      "approved_portrait": "design/garden-guard/m12/fog-variants/portraits/spirit_fog_corridor_2.png",
+      "approved_portrait_sha256": "f24f3c4a70b4229a1efa9e15532aef159cd8f40646d31cd751ce8607b3215c38",
+      "approved_sprite": "design/garden-guard/m12/fog-variants/sprites/spirit_fog_corridor_2.png",
+      "approved_sprite_sha256": "dcb7e3d9b5ce799710da47821199be5b5122b56357a73dd7b5c76b1453d47567",
+      "attack_origin": [
+        64,
+        96
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "clips": {
+        "attack": {
+          "authored_poses": [
+            "prepare",
+            "draw-in",
+            "cast-release-left",
+            "follow-through"
+          ],
+          "fps": 8,
+          "frames": 4,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_corridor_2_attack.png",
+          "sha256": "582a0616eb70187c4235e4b5b1ca1b7c3a177c47adb6f2d4e861a4e142d031a2",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2804532577903683,
+              "bounds": [
+                22,
+                31,
+                425,
+                384
+              ],
+              "frame_sha256": "3bea80cb84020226a7c4c4d794034297ad5204d388d89431a4cdff03080650ec",
+              "placement": [
+                7,
+                17,
+                113,
+                99
+              ],
+              "scale_per_form": 0.2804532577903683,
+              "sha256": "c0f219d68b9a7874f1385b2c4a4dc23e3b7808d89224fac7ce855046fc7b96bc",
+              "source_crop_rgba_sha256": "9f573d370ddfd388e0bc14c1d1a35ee8d86b244eae9b13eac432c5dca890b43b",
+              "source_id": "fog_corridor_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2804532577903683,
+              "bounds": [
+                931,
+                36,
+                1304,
+                380
+              ],
+              "frame_sha256": "b970c82b846ef62fad89b37ef028c2fa39d2dd62fba151f63c1e1e255349959c",
+              "placement": [
+                11,
+                20,
+                105,
+                96
+              ],
+              "scale_per_form": 0.2804532577903683,
+              "sha256": "c0f219d68b9a7874f1385b2c4a4dc23e3b7808d89224fac7ce855046fc7b96bc",
+              "source_crop_rgba_sha256": "f53bb810af8bf44a24f2ebf03cfd806fcf69728cf6ac6d18007a8fb9289f21a2",
+              "source_id": "fog_corridor_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2804532577903683,
+              "bounds": [
+                1333,
+                34,
+                1763,
+                382
+              ],
+              "frame_sha256": "115d5fb6aff6e678579a57136700824824bb0ced430a35be4fc2a58c95b21fc3",
+              "placement": [
+                3,
+                16,
+                121,
+                98
+              ],
+              "scale_per_form": 0.2804532577903683,
+              "sha256": "c0f219d68b9a7874f1385b2c4a4dc23e3b7808d89224fac7ce855046fc7b96bc",
+              "source_crop_rgba_sha256": "4b15275e628a43e9ebef819a00976efddf2a5ea62f2943dd292706b898cd7a1f",
+              "source_id": "fog_corridor_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2804532577903683,
+              "bounds": [
+                18,
+                471,
+                429,
+                820
+              ],
+              "frame_sha256": "5de71379551b17a9f92884d35a09d62376761123e5a8d1bbeced468ce9c35da8",
+              "placement": [
+                6,
+                18,
+                115,
+                98
+              ],
+              "scale_per_form": 0.2804532577903683,
+              "sha256": "c0f219d68b9a7874f1385b2c4a4dc23e3b7808d89224fac7ce855046fc7b96bc",
+              "source_crop_rgba_sha256": "e702c70f3cb92470cf49279e1c2fa7decfbe34da20503602939f5a38fe402e11",
+              "source_id": "fog_corridor_2"
+            }
+          ]
+        },
+        "death": {
+          "authored_poses": [
+            "lose-balance",
+            "turn-and-fall",
+            "settled-down"
+          ],
+          "fps": 6,
+          "frames": 3,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_corridor_2_death.png",
+          "sha256": "c4fd41e5307dfdd562ba6e22c07cd75a4fddc2e2d62c7f5d53bbb374b4554ad5",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2804532577903683,
+              "bounds": [
+                466,
+                476,
+                874,
+                793
+              ],
+              "frame_sha256": "9622173922ea1916570b5d4d88b7b521c3afa11c1647df2c662085a1f964f84b",
+              "placement": [
+                7,
+                25,
+                114,
+                89
+              ],
+              "scale_per_form": 0.2804532577903683,
+              "sha256": "c0f219d68b9a7874f1385b2c4a4dc23e3b7808d89224fac7ce855046fc7b96bc",
+              "source_crop_rgba_sha256": "3062389e3c6d285f6809478a49b8510c11d9afa9847e01568210ec6bc3c8ebaf",
+              "source_id": "fog_corridor_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2804532577903683,
+              "bounds": [
+                903,
+                470,
+                1313,
+                829
+              ],
+              "frame_sha256": "549c46612f44ce95e640b163fba3ffc7cdc5514bafd996a875fe3da3bd933d2b",
+              "placement": [
+                6,
+                15,
+                115,
+                101
+              ],
+              "scale_per_form": 0.2804532577903683,
+              "sha256": "c0f219d68b9a7874f1385b2c4a4dc23e3b7808d89224fac7ce855046fc7b96bc",
+              "source_crop_rgba_sha256": "65cb2784cb84877adf8a6cfa229e9b2df30b963375d93e44f9dd80d274d054d3",
+              "source_id": "fog_corridor_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2804532577903683,
+              "bounds": [
+                1345,
+                504,
+                1758,
+                832
+              ],
+              "frame_sha256": "2777c7da37f22c6c0d4a0d2feec69a3a9981eea7f5b2bf3a320a77b1b97adfe6",
+              "placement": [
+                6,
+                25,
+                116,
+                92
+              ],
+              "scale_per_form": 0.2804532577903683,
+              "sha256": "c0f219d68b9a7874f1385b2c4a4dc23e3b7808d89224fac7ce855046fc7b96bc",
+              "source_crop_rgba_sha256": "b8351137127bf7988eae7a3b32cf9bd1c13b9c9710e3eae6b873f78a177ef6b1",
+              "source_id": "fog_corridor_2"
+            }
+          ]
+        },
+        "hurt": {
+          "authored_poses": [
+            "checked-recoil",
+            "regain-posture"
+          ],
+          "fps": 9,
+          "frames": 2,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_corridor_2_hurt.png",
+          "sha256": "192e12c15d2eeb586ee049390502f066dbc4849aa47263cd8a180b7190fcb012",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2804532577903683,
+              "bounds": [
+                466,
+                476,
+                874,
+                793
+              ],
+              "frame_sha256": "9622173922ea1916570b5d4d88b7b521c3afa11c1647df2c662085a1f964f84b",
+              "placement": [
+                7,
+                25,
+                114,
+                89
+              ],
+              "scale_per_form": 0.2804532577903683,
+              "sha256": "c0f219d68b9a7874f1385b2c4a4dc23e3b7808d89224fac7ce855046fc7b96bc",
+              "source_crop_rgba_sha256": "3062389e3c6d285f6809478a49b8510c11d9afa9847e01568210ec6bc3c8ebaf",
+              "source_id": "fog_corridor_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2804532577903683,
+              "bounds": [
+                18,
+                471,
+                429,
+                820
+              ],
+              "frame_sha256": "5de71379551b17a9f92884d35a09d62376761123e5a8d1bbeced468ce9c35da8",
+              "placement": [
+                6,
+                18,
+                115,
+                98
+              ],
+              "scale_per_form": 0.2804532577903683,
+              "sha256": "c0f219d68b9a7874f1385b2c4a4dc23e3b7808d89224fac7ce855046fc7b96bc",
+              "source_crop_rgba_sha256": "e702c70f3cb92470cf49279e1c2fa7decfbe34da20503602939f5a38fe402e11",
+              "source_id": "fog_corridor_2"
+            }
+          ]
+        },
+        "idle": {
+          "authored_poses": [
+            "approved-rest",
+            "breath-eye-curl",
+            "soft-release"
+          ],
+          "fps": 3,
+          "frames": 3,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_corridor_2_idle.png",
+          "sha256": "784b6cbe3fd63825f66d93f3ff6070bcdcfa0db367565302ba2e98d5726fd5d6",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "bounds": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "frame_sha256": "858a093efd42e4650e11addb46fc7afa86efa16e4f374f85b7de3ebde33cd5b9",
+              "scale_per_form": 1.0,
+              "sha256": "dcb7e3d9b5ce799710da47821199be5b5122b56357a73dd7b5c76b1453d47567",
+              "source_crop_rgba_sha256": "858a093efd42e4650e11addb46fc7afa86efa16e4f374f85b7de3ebde33cd5b9",
+              "source_id": "spirit_fog_corridor_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2804532577903683,
+              "bounds": [
+                461,
+                15,
+                860,
+                370
+              ],
+              "frame_sha256": "593a3b9f7986166e91bb90c7036b426de3a38501f0d04cb58f2467aa7eda39cb",
+              "placement": [
+                8,
+                16,
+                112,
+                100
+              ],
+              "scale_per_form": 0.2804532577903683,
+              "sha256": "c0f219d68b9a7874f1385b2c4a4dc23e3b7808d89224fac7ce855046fc7b96bc",
+              "source_crop_rgba_sha256": "2b1118b459fb24c236656173774884a156502c9567245a6001ca91354308e72e",
+              "source_id": "fog_corridor_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.2804532577903683,
+              "bounds": [
+                22,
+                31,
+                425,
+                384
+              ],
+              "frame_sha256": "3bea80cb84020226a7c4c4d794034297ad5204d388d89431a4cdff03080650ec",
+              "placement": [
+                7,
+                17,
+                113,
+                99
+              ],
+              "scale_per_form": 0.2804532577903683,
+              "sha256": "c0f219d68b9a7874f1385b2c4a4dc23e3b7808d89224fac7ce855046fc7b96bc",
+              "source_crop_rgba_sha256": "9f573d370ddfd388e0bc14c1d1a35ee8d86b244eae9b13eac432c5dca890b43b",
+              "source_id": "fog_corridor_2"
+            }
+          ]
+        }
+      },
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "hit_anchor": [
+        64,
+        77
+      ],
+      "idle_alpha_bounds": [
+        4,
+        17,
+        124,
+        116
+      ],
+      "idle_opaque_pixels": 6625,
+      "name": "云中雨龙",
+      "native_right": false,
+      "portrait_texture": "res://tests/m12_forms_v2/fog_corridor_2_portrait.png",
+      "portrait_texture_sha256": "f24f3c4a70b4229a1efa9e15532aef159cd8f40646d31cd751ce8607b3215c38",
+      "route": "fog_corridor",
+      "source_file": "fog-variants/production/spirit/fog_corridor_2.png",
+      "source_id": "fog_corridor_2",
+      "source_matte": "edge-connected light paper",
+      "source_sha256": "c0f219d68b9a7874f1385b2c4a4dc23e3b7808d89224fac7ce855046fc7b96bc",
+      "source_size": [
+        1774,
+        887
+      ],
+      "tier": 2
+    },
+    "fog_runner:1": {
+      "actor": "fog",
+      "approved_original": "design/garden-guard/m12/fog-variants/originals/spirit.png",
+      "approved_original_sha256": "589a1d5a2f730737028bf4260bf9779e9db2663e50e1742d0ff0b9dec84ed0fd",
+      "approved_portrait": "design/garden-guard/m12/fog-variants/portraits/spirit_fog_runner_1.png",
+      "approved_portrait_sha256": "4a761a72da900243320e3ee8ba3e530146d93c3185e310c2228da9d7bbd66a05",
+      "approved_sprite": "design/garden-guard/m12/fog-variants/sprites/spirit_fog_runner_1.png",
+      "approved_sprite_sha256": "c3f0f79d9133a17fca78101b20fe34e36ffefdffaab8ef9158bc4ea33491bdf6",
+      "attack_origin": [
+        38,
+        93
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "clips": {
+        "attack": {
+          "authored_poses": [
+            "prepare",
+            "draw-in",
+            "cast-release-left",
+            "follow-through"
+          ],
+          "fps": 8,
+          "frames": 4,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_runner_1_attack.png",
+          "sha256": "bc2a5ea73e881f732152579db2030cd27400da6983d2395cb45fcc768f2070ee",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.24050632911392406,
+              "bounds": [
+                19,
+                54,
+                419,
+                370
+              ],
+              "frame_sha256": "ec794a84215304df726dde29cdf22e46a4c05a1aa7e249e971018921234abddc",
+              "placement": [
+                16,
+                40,
+                96,
+                76
+              ],
+              "scale_per_form": 0.24050632911392406,
+              "sha256": "da8a7f5c18a91f5e97699d41718da44d2f08bce954142621f9a43adf44cf035c",
+              "source_crop_rgba_sha256": "fcdda9e76d0764548991f8b781b1d80cf124b023f19864411d5e15facbc0f069",
+              "source_id": "fog_runner_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.24050632911392406,
+              "bounds": [
+                931,
+                72,
+                1292,
+                375
+              ],
+              "frame_sha256": "ae2d78f4275f2833f971bcbed62f3555d9f76e9f37fa55adbddb5e7d8665367e",
+              "placement": [
+                20,
+                43,
+                87,
+                73
+              ],
+              "scale_per_form": 0.24050632911392406,
+              "sha256": "da8a7f5c18a91f5e97699d41718da44d2f08bce954142621f9a43adf44cf035c",
+              "source_crop_rgba_sha256": "9ab013e23dd9a552cb779ae1f48a4384ad4dd8fe488ae8d8648783b862dd0a62",
+              "source_id": "fog_runner_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.24050632911392406,
+              "bounds": [
+                1335,
+                66,
+                1755,
+                378
+              ],
+              "frame_sha256": "1bba4f8fa364058d4936b982f95ae8ce1b842efd4d70c1d8aa3e1db6d3bb8952",
+              "placement": [
+                13,
+                39,
+                101,
+                75
+              ],
+              "scale_per_form": 0.24050632911392406,
+              "sha256": "da8a7f5c18a91f5e97699d41718da44d2f08bce954142621f9a43adf44cf035c",
+              "source_crop_rgba_sha256": "5b08aa86fb49d3ba66227f6fb289991ebcc2c1c22d36aacf87af3f1a0c8a1933",
+              "source_id": "fog_runner_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.24050632911392406,
+              "bounds": [
+                14,
+                487,
+                435,
+                820
+              ],
+              "frame_sha256": "c8a30b43f36a5a59d11abbab94dae0bbde8e2cdf4a6218ae678c9640be16c95d",
+              "placement": [
+                13,
+                36,
+                101,
+                80
+              ],
+              "scale_per_form": 0.24050632911392406,
+              "sha256": "da8a7f5c18a91f5e97699d41718da44d2f08bce954142621f9a43adf44cf035c",
+              "source_crop_rgba_sha256": "05d34ce609c0274e0e6862475cb2223a9285ea99a9d1070b714d9c8ca05b5e9d",
+              "source_id": "fog_runner_1"
+            }
+          ]
+        },
+        "death": {
+          "authored_poses": [
+            "lose-balance",
+            "turn-and-fall",
+            "settled-down"
+          ],
+          "fps": 6,
+          "frames": 3,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_runner_1_death.png",
+          "sha256": "49a7636888dd6547e5f52e1fb8d44673b592595ab13c237c641fc8d7c008ec6a",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.24050632911392406,
+              "bounds": [
+                458,
+                487,
+                873,
+                815
+              ],
+              "frame_sha256": "6699b2259d2b3d824d73c929c6b6ace9d8f21a25e7f089322f3b91ad6a40e21b",
+              "placement": [
+                14,
+                35,
+                100,
+                79
+              ],
+              "scale_per_form": 0.24050632911392406,
+              "sha256": "da8a7f5c18a91f5e97699d41718da44d2f08bce954142621f9a43adf44cf035c",
+              "source_crop_rgba_sha256": "968e6b794b00ad7c5101cd82fe546d168d8597841d24e44aee968852fcac672c",
+              "source_id": "fog_runner_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.24050632911392406,
+              "bounds": [
+                918,
+                494,
+                1305,
+                832
+              ],
+              "frame_sha256": "67e3a37ead2b76d312b6e63aa4e7755a3024e8cd0ead7a95db24df2dbb3d2aaa",
+              "placement": [
+                17,
+                35,
+                93,
+                81
+              ],
+              "scale_per_form": 0.24050632911392406,
+              "sha256": "da8a7f5c18a91f5e97699d41718da44d2f08bce954142621f9a43adf44cf035c",
+              "source_crop_rgba_sha256": "2ed57f71df8cf2b63457a902a76942c7cbf38464f9d40834462a33052dd8015d",
+              "source_id": "fog_runner_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.24050632911392406,
+              "bounds": [
+                1341,
+                561,
+                1760,
+                839
+              ],
+              "frame_sha256": "0dc353a7dcd81280425032d23d3da78c49214d3cb507bbe0210833f0489f7078",
+              "placement": [
+                13,
+                50,
+                101,
+                67
+              ],
+              "scale_per_form": 0.24050632911392406,
+              "sha256": "da8a7f5c18a91f5e97699d41718da44d2f08bce954142621f9a43adf44cf035c",
+              "source_crop_rgba_sha256": "8d3f48eb93c84c8577dc07a4a4b3327a32870ac23467c9aea2d467ee2ac90c4e",
+              "source_id": "fog_runner_1"
+            }
+          ]
+        },
+        "hurt": {
+          "authored_poses": [
+            "checked-recoil",
+            "regain-posture"
+          ],
+          "fps": 9,
+          "frames": 2,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_runner_1_hurt.png",
+          "sha256": "eaf4532aaf449219d1b611a64f873356aa039b0e80ce7d4cb9572ace89a0dbc3",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.24050632911392406,
+              "bounds": [
+                458,
+                487,
+                873,
+                815
+              ],
+              "frame_sha256": "6699b2259d2b3d824d73c929c6b6ace9d8f21a25e7f089322f3b91ad6a40e21b",
+              "placement": [
+                14,
+                35,
+                100,
+                79
+              ],
+              "scale_per_form": 0.24050632911392406,
+              "sha256": "da8a7f5c18a91f5e97699d41718da44d2f08bce954142621f9a43adf44cf035c",
+              "source_crop_rgba_sha256": "968e6b794b00ad7c5101cd82fe546d168d8597841d24e44aee968852fcac672c",
+              "source_id": "fog_runner_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.24050632911392406,
+              "bounds": [
+                14,
+                487,
+                435,
+                820
+              ],
+              "frame_sha256": "c8a30b43f36a5a59d11abbab94dae0bbde8e2cdf4a6218ae678c9640be16c95d",
+              "placement": [
+                13,
+                36,
+                101,
+                80
+              ],
+              "scale_per_form": 0.24050632911392406,
+              "sha256": "da8a7f5c18a91f5e97699d41718da44d2f08bce954142621f9a43adf44cf035c",
+              "source_crop_rgba_sha256": "05d34ce609c0274e0e6862475cb2223a9285ea99a9d1070b714d9c8ca05b5e9d",
+              "source_id": "fog_runner_1"
+            }
+          ]
+        },
+        "idle": {
+          "authored_poses": [
+            "approved-rest",
+            "breath-eye-curl",
+            "soft-release"
+          ],
+          "fps": 3,
+          "frames": 3,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_runner_1_idle.png",
+          "sha256": "362244ce4ee104f921c8f0b7f90760ac7956add358252141034047a6ac07383c",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "bounds": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "frame_sha256": "93b06e8ad9c2b955c4208f681e89f3cf66432895f28665885f069b4890658282",
+              "scale_per_form": 1.0,
+              "sha256": "c3f0f79d9133a17fca78101b20fe34e36ffefdffaab8ef9158bc4ea33491bdf6",
+              "source_crop_rgba_sha256": "93b06e8ad9c2b955c4208f681e89f3cf66432895f28665885f069b4890658282",
+              "source_id": "spirit_fog_runner_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.24050632911392406,
+              "bounds": [
+                462,
+                45,
+                861,
+                364
+              ],
+              "frame_sha256": "ccebd82c25c085937201b2d17125c78f4209f6d475b2d3d816bb3c0670ceb304",
+              "placement": [
+                16,
+                39,
+                96,
+                77
+              ],
+              "scale_per_form": 0.24050632911392406,
+              "sha256": "da8a7f5c18a91f5e97699d41718da44d2f08bce954142621f9a43adf44cf035c",
+              "source_crop_rgba_sha256": "149a751c38172e92cc63553a453ee8daf3735814db12bfa186f0f256d46546f6",
+              "source_id": "fog_runner_1"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.24050632911392406,
+              "bounds": [
+                19,
+                54,
+                419,
+                370
+              ],
+              "frame_sha256": "ec794a84215304df726dde29cdf22e46a4c05a1aa7e249e971018921234abddc",
+              "placement": [
+                16,
+                40,
+                96,
+                76
+              ],
+              "scale_per_form": 0.24050632911392406,
+              "sha256": "da8a7f5c18a91f5e97699d41718da44d2f08bce954142621f9a43adf44cf035c",
+              "source_crop_rgba_sha256": "fcdda9e76d0764548991f8b781b1d80cf124b023f19864411d5e15facbc0f069",
+              "source_id": "fog_runner_1"
+            }
+          ]
+        }
+      },
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "hit_anchor": [
+        44,
+        92
+      ],
+      "idle_alpha_bounds": [
+        14,
+        40,
+        114,
+        116
+      ],
+      "idle_opaque_pixels": 5507,
+      "name": "御风白虎",
+      "native_right": false,
+      "portrait_texture": "res://tests/m12_forms_v2/fog_runner_1_portrait.png",
+      "portrait_texture_sha256": "4a761a72da900243320e3ee8ba3e530146d93c3185e310c2228da9d7bbd66a05",
+      "route": "fog_runner",
+      "source_file": "fog-variants/production/spirit/fog_runner_1.png",
+      "source_id": "fog_runner_1",
+      "source_matte": "original alpha",
+      "source_sha256": "da8a7f5c18a91f5e97699d41718da44d2f08bce954142621f9a43adf44cf035c",
+      "source_size": [
+        1774,
+        887
+      ],
+      "tier": 1
+    },
+    "fog_runner:2": {
+      "actor": "fog",
+      "approved_original": "design/garden-guard/m12/fog-variants/originals/spirit.png",
+      "approved_original_sha256": "589a1d5a2f730737028bf4260bf9779e9db2663e50e1742d0ff0b9dec84ed0fd",
+      "approved_portrait": "design/garden-guard/m12/fog-variants/portraits/spirit_fog_runner_2.png",
+      "approved_portrait_sha256": "a8ecae76126b5245b53e41d4fff4a9c4abaa8d5d5fc57d70b8cf9da7cee11906",
+      "approved_sprite": "design/garden-guard/m12/fog-variants/sprites/spirit_fog_runner_2.png",
+      "approved_sprite_sha256": "eb97c8585b029a7a12a21da5c0def28a4e17ab2d6d297fb30997e30e389f1aee",
+      "attack_origin": [
+        32,
+        93
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "clips": {
+        "attack": {
+          "authored_poses": [
+            "prepare",
+            "draw-in",
+            "cast-release-left",
+            "follow-through"
+          ],
+          "fps": 8,
+          "frames": 4,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_runner_2_attack.png",
+          "sha256": "7efa0414775c088def0ad68eb96ba500d596f48988ba93ef0c71670eccd27952",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.27507163323782235,
+              "bounds": [
+                15,
+                33,
+                428,
+                382
+              ],
+              "frame_sha256": "94e35dba15e803b80e96594d73ec1eaa650536e548169e06ffd70c0eefddcc53",
+              "placement": [
+                7,
+                20,
+                114,
+                96
+              ],
+              "scale_per_form": 0.27507163323782235,
+              "sha256": "ea4d7fe96785e2c8641561b72a3c8303739004e40bb1c026a94220b720d32549",
+              "source_crop_rgba_sha256": "53632887ba19e3e146c05d9e8b27128d101064594ebc8faea7618d2ddd6b487e",
+              "source_id": "fog_runner_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.27507163323782235,
+              "bounds": [
+                931,
+                43,
+                1302,
+                369
+              ],
+              "frame_sha256": "2792a8decfd7951aae796b84995620e1ad86ec2b61606bb5a062ecc4bafe72e6",
+              "placement": [
+                13,
+                26,
+                102,
+                90
+              ],
+              "scale_per_form": 0.27507163323782235,
+              "sha256": "ea4d7fe96785e2c8641561b72a3c8303739004e40bb1c026a94220b720d32549",
+              "source_crop_rgba_sha256": "88a0dcb92de4b9e06415782d5305c159b3708baf9174865ce7cab2f69c800527",
+              "source_id": "fog_runner_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.27507163323782235,
+              "bounds": [
+                1288,
+                48,
+                1761,
+                382
+              ],
+              "frame_sha256": "b7b898a9047063c909990ec9f7307e04cba8fdd75aa4a3e7ecab2aea086b4cce",
+              "placement": [
+                2,
+                26,
+                124,
+                88
+              ],
+              "scale_per_form": 0.26215644820295986,
+              "sha256": "ea4d7fe96785e2c8641561b72a3c8303739004e40bb1c026a94220b720d32549",
+              "source_crop_rgba_sha256": "3bdd412ad3556a3fe4fdd066c047a9c78159634734ed1d57586e0811876f658b",
+              "source_id": "fog_runner_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.27507163323782235,
+              "bounds": [
+                10,
+                483,
+                434,
+                822
+              ],
+              "frame_sha256": "680607d238c9ec52316f7108683b996a89a7af0860b369937a06dc540b18a398",
+              "placement": [
+                5,
+                23,
+                117,
+                93
+              ],
+              "scale_per_form": 0.27507163323782235,
+              "sha256": "ea4d7fe96785e2c8641561b72a3c8303739004e40bb1c026a94220b720d32549",
+              "source_crop_rgba_sha256": "07de8a0e91051099ea608d82c6818b7711886012bc6d4b3ce3e4c935a1353f5f",
+              "source_id": "fog_runner_2"
+            }
+          ]
+        },
+        "death": {
+          "authored_poses": [
+            "lose-balance",
+            "turn-and-fall",
+            "settled-down"
+          ],
+          "fps": 6,
+          "frames": 3,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_runner_2_death.png",
+          "sha256": "637433e1b7658233148a4e8c5f9fe3b038985116b4b3b78b1818c32fdbb82e3c",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.27507163323782235,
+              "bounds": [
+                444,
+                472,
+                888,
+                824
+              ],
+              "frame_sha256": "b9a007ce416f96d9b89c593c7f35efe52ee78affa42425ad498ec3ae9c0f32e3",
+              "placement": [
+                3,
+                17,
+                122,
+                97
+              ],
+              "scale_per_form": 0.27507163323782235,
+              "sha256": "ea4d7fe96785e2c8641561b72a3c8303739004e40bb1c026a94220b720d32549",
+              "source_crop_rgba_sha256": "5e0beeccabf8d1fbf77a6c77f34312220bd2c14e4628efc3ab5aa7e169c72810",
+              "source_id": "fog_runner_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.27507163323782235,
+              "bounds": [
+                911,
+                497,
+                1315,
+                849
+              ],
+              "frame_sha256": "ce88ca9f3ead37e76f446eecbed09148a98ce0bafdc065560bd03b3e36323b5c",
+              "placement": [
+                8,
+                19,
+                111,
+                97
+              ],
+              "scale_per_form": 0.27507163323782235,
+              "sha256": "ea4d7fe96785e2c8641561b72a3c8303739004e40bb1c026a94220b720d32549",
+              "source_crop_rgba_sha256": "c506ca6d7c5eb054f4ebc3fd03b778cf2e84ed4de3c60014d5f8396c21b65602",
+              "source_id": "fog_runner_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.27507163323782235,
+              "bounds": [
+                1334,
+                502,
+                1765,
+                841
+              ],
+              "frame_sha256": "d696233042be099e8f12503cd0384b2fb2e128b26a84a9014d2440b1ec98edeb",
+              "placement": [
+                4,
+                24,
+                119,
+                93
+              ],
+              "scale_per_form": 0.27507163323782235,
+              "sha256": "ea4d7fe96785e2c8641561b72a3c8303739004e40bb1c026a94220b720d32549",
+              "source_crop_rgba_sha256": "0033eb2f1894e2ff4c608a87c9568703afd18ee4c83419b9825b47939854516d",
+              "source_id": "fog_runner_2"
+            }
+          ]
+        },
+        "hurt": {
+          "authored_poses": [
+            "checked-recoil",
+            "regain-posture"
+          ],
+          "fps": 9,
+          "frames": 2,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_runner_2_hurt.png",
+          "sha256": "ac70fc94fbb75361771357f752ceda7a4970ade6f6c5eea2ff7408798b954a99",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.27507163323782235,
+              "bounds": [
+                444,
+                472,
+                888,
+                824
+              ],
+              "frame_sha256": "b9a007ce416f96d9b89c593c7f35efe52ee78affa42425ad498ec3ae9c0f32e3",
+              "placement": [
+                3,
+                17,
+                122,
+                97
+              ],
+              "scale_per_form": 0.27507163323782235,
+              "sha256": "ea4d7fe96785e2c8641561b72a3c8303739004e40bb1c026a94220b720d32549",
+              "source_crop_rgba_sha256": "5e0beeccabf8d1fbf77a6c77f34312220bd2c14e4628efc3ab5aa7e169c72810",
+              "source_id": "fog_runner_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.27507163323782235,
+              "bounds": [
+                10,
+                483,
+                434,
+                822
+              ],
+              "frame_sha256": "680607d238c9ec52316f7108683b996a89a7af0860b369937a06dc540b18a398",
+              "placement": [
+                5,
+                23,
+                117,
+                93
+              ],
+              "scale_per_form": 0.27507163323782235,
+              "sha256": "ea4d7fe96785e2c8641561b72a3c8303739004e40bb1c026a94220b720d32549",
+              "source_crop_rgba_sha256": "07de8a0e91051099ea608d82c6818b7711886012bc6d4b3ce3e4c935a1353f5f",
+              "source_id": "fog_runner_2"
+            }
+          ]
+        },
+        "idle": {
+          "authored_poses": [
+            "approved-rest",
+            "breath-eye-curl",
+            "soft-release"
+          ],
+          "fps": 3,
+          "frames": 3,
+          "native_right": false,
+          "path": "res://tests/m12_forms_v2/fog_runner_2_idle.png",
+          "sha256": "3b8cce54140e464834c0897ee561af5ad3fa0e3afbd89268ecabf1714ccfc54f",
+          "source_frame_origins": [
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "bounds": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "frame_sha256": "4825315d48297d68143d1e6f99572ada9531d2fc8e65556bec4bbeb41a651019",
+              "scale_per_form": 1.0,
+              "sha256": "eb97c8585b029a7a12a21da5c0def28a4e17ab2d6d297fb30997e30e389f1aee",
+              "source_crop_rgba_sha256": "4825315d48297d68143d1e6f99572ada9531d2fc8e65556bec4bbeb41a651019",
+              "source_id": "spirit_fog_runner_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.27507163323782235,
+              "bounds": [
+                452,
+                32,
+                871,
+                372
+              ],
+              "frame_sha256": "5df3f5ace82a07ed6b8a3db2d7de9a18ec5398be01516a501afc0e4c8466e2ef",
+              "placement": [
+                6,
+                22,
+                115,
+                94
+              ],
+              "scale_per_form": 0.27507163323782235,
+              "sha256": "ea4d7fe96785e2c8641561b72a3c8303739004e40bb1c026a94220b720d32549",
+              "source_crop_rgba_sha256": "c3d5fb2f55018498ba30026ecc897169a3949a4f5a558dc106c99b23a351fad4",
+              "source_id": "fog_runner_2"
+            },
+            {
+              "atlas_foot": [
+                64,
+                116
+              ],
+              "base_scale": 0.27507163323782235,
+              "bounds": [
+                15,
+                33,
+                428,
+                382
+              ],
+              "frame_sha256": "94e35dba15e803b80e96594d73ec1eaa650536e548169e06ffd70c0eefddcc53",
+              "placement": [
+                7,
+                20,
+                114,
+                96
+              ],
+              "scale_per_form": 0.27507163323782235,
+              "sha256": "ea4d7fe96785e2c8641561b72a3c8303739004e40bb1c026a94220b720d32549",
+              "source_crop_rgba_sha256": "53632887ba19e3e146c05d9e8b27128d101064594ebc8faea7618d2ddd6b487e",
+              "source_id": "fog_runner_2"
+            }
+          ]
+        }
+      },
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "hit_anchor": [
+        43,
+        91
+      ],
+      "idle_alpha_bounds": [
+        4,
+        20,
+        124,
+        116
+      ],
+      "idle_opaque_pixels": 7981,
+      "name": "御风白虎",
+      "native_right": false,
+      "portrait_texture": "res://tests/m12_forms_v2/fog_runner_2_portrait.png",
+      "portrait_texture_sha256": "a8ecae76126b5245b53e41d4fff4a9c4abaa8d5d5fc57d70b8cf9da7cee11906",
+      "route": "fog_runner",
+      "source_file": "fog-variants/production/spirit/fog_runner_2.png",
+      "source_id": "fog_runner_2",
+      "source_matte": "original alpha",
+      "source_sha256": "ea4d7fe96785e2c8641561b72a3c8303739004e40bb1c026a94220b720d32549",
+      "source_size": [
+        1774,
+        887
+      ],
+      "tier": 2
+    }
+  },
+  "version": "m12-v2-spirit-c"
+}

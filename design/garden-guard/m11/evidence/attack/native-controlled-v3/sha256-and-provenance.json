@@ -1,0 +1,86 @@
+{
+  "provenance": "controlled real native rendering, not a natural fight",
+  "raw_capture": "tmp\\checks\\m11-fx-1798374142504371800",
+  "contract": "tmp\\checks\\m11-fx-1798374141402709800",
+  "frame_grid": [
+    5,
+    4
+  ],
+  "raw": [
+    {
+      "name": "fx-controlled-00-bigmouth.png",
+      "bytes": 124986,
+      "sha256": "914686a7da56aecf9c905b789df93a99c4295860e99d7218b15f323fc3681176"
+    },
+    {
+      "name": "fx-controlled-01-healer.png",
+      "bytes": 185874,
+      "sha256": "5f50110e804be52aabb65d11944c17db9b2cdeb26a99296c87b845127b163932"
+    },
+    {
+      "name": "fx-controlled-02-fog.png",
+      "bytes": 133187,
+      "sha256": "642471f80965c792ba59cbad5fbd8971c97bcda3efb7097f3aee9bcc2c8bab16"
+    },
+    {
+      "name": "fx-controlled-03-bell.png",
+      "bytes": 204923,
+      "sha256": "653ecfac20d0352b3d990512383df3c4891ab22369cb947c8c980590e4b55bb3"
+    },
+    {
+      "name": "fx-controlled-04-deepseek.png",
+      "bytes": 176469,
+      "sha256": "9fca68ddeb10d3bc9c01676527f086be4f4533adf558a64dbfd0b09ae84141c4"
+    },
+    {
+      "name": "fx-controlled-05-claude.png",
+      "bytes": 165505,
+      "sha256": "44006367944c70f1be4328e20bfb4b75fbfc26129bf7a46e0867ba3c707808f7"
+    },
+    {
+      "name": "fx-controlled-06-longneck.png",
+      "bytes": 131383,
+      "sha256": "66b3eb36833d0b6c224d7d087a70c0c3170a8f4b10cadb464ed2de9c59f89723"
+    },
+    {
+      "name": "fx-controlled-07-mushroom.png",
+      "bytes": 191412,
+      "sha256": "eb1e70bce62082c41bf2174148b222c27d265762d99e81080103c0a758f0559a"
+    },
+    {
+      "name": "native-controlled-window-claude.png",
+      "bytes": 65864,
+      "sha256": "de97f0110751d54749b422dc2b9e8dad5ce85732082ee15e38832f8a9e579669"
+    },
+    {
+      "name": "native-controlled-window-longneck.png",
+      "bytes": 63180,
+      "sha256": "9f0739b43434907a918bd83e6feadbcfd4bb87a2a79c5f5ef01fb369ef18b750"
+    },
+    {
+      "name": "native-controlled-window-mushroom.png",
+      "bytes": 71603,
+      "sha256": "4dd8d99541a69165b6b035ac36b4b2a4cda6592b93a96cbfe8892d190438d4f0"
+    },
+    {
+      "name": "contract.json",
+      "bytes": 233,
+      "sha256": "63a1918845c9cf285d3ac74d9f3f66828bcc1c643ec71b52d324f2fdc23bbc71"
+    },
+    {
+      "name": "contract.engine.log",
+      "bytes": 75,
+      "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c"
+    },
+    {
+      "name": "capture.json",
+      "bytes": 475,
+      "sha256": "0e15f8ef615f78d92e25c8127181890a93ab88c4ce65c8d345087a5b3c21e6b3"
+    },
+    {
+      "name": "capture.engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    }
+  ]
+}

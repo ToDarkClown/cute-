@@ -1,6 +1,18 @@
 extends "res://scripts/garden_guard/s5_menus.gd"
 ## Presentation adapter installed only by the isolated campaign launcher.
 
+func guide()->void:
+	super.guide()
+	if not app.has_method("m11_handbook_open") or not app.m11_handbook_open() or app.small_mode() or app.garden_idle():return
+	var entry:=menu_button(app.modal_actions,"伙伴与来客图鉴",app.show_m11_book_with_back.bind(_m11_back_to_guide))
+	entry.name="M11HandbookReference"
+	entry.tooltip_text="查看守卫、来客、首领和关卡机制"
+	entry.accessibility_description=entry.tooltip_text
+
+func _m11_back_to_guide()->void:
+	guide()
+	_report_focus.call_deferred(app.modal_actions.get_node_or_null("M11HandbookReference"))
+
 func experimental() -> bool:
 	return app.model.has_method("offer_info") and app.model.active()
 
@@ -16,6 +28,9 @@ func custom_detail(id: String) -> Dictionary:
 
 func info_card(parent:Container,title:String,description:String,icon:Texture2D=null,tint:Color=Color("fff9eb"),vertical_padding:int=12,detail_ink:Color=Color("665447"),journal_id:String="")->VBoxContainer:
 	var m=app.model
+	if parent.name=="GuideReview" and m.has_method("m11_active") and m.m11_active():
+		var pair:Array=preload("res://tests/m11_copy.gd").guide_card(title,description)
+		title=pair[0];description=pair[1]
 	if parent.name=="GuideReview" and m.has_method("m2_fixed_formation") and m.m2_fixed_formation():
 		if title=="换位和撤回":
 			title="上阵和撤回"
@@ -24,7 +39,42 @@ func info_card(parent:Container,title:String,description:String,icon:Texture2D=n
 			description=description.replace("来路旁的草垫","空草地")
 	return super.info_card(parent,title,description,icon,tint,vertical_padding,detail_ink,journal_id)
 
+func _report_metrics(grid:GridContainer,title:String,report:Dictionary,metrics:Dictionary)->void:
+	# Preserve historical reports opened from either launcher. A battle report
+	# with landed fire damage owns its actual delta; never infer damage from casts.
+	if metrics.has("seal_shield") and (report.has("m8_fire_impact_hp") or report.has("m8_fire_burn_hp") or (experimental() and app.model.m8_enabled and report==app.model.state.battle.get("report",{}))):
+		var active_metrics:=metrics.duplicate()
+		active_metrics.erase("seal_shield");active_metrics.erase("seal_absorbed")
+		active_metrics["m8_fire_impact_hp"]="火萝卜直击实伤";active_metrics["m8_fire_burn_hp"]="地火和余烬实伤"
+		super._report_metrics(grid,title,report,active_metrics)
+	else:super._report_metrics(grid,title,report,metrics)
+
+func talents(back:Callable=Callable(),back_label:String="返回挑战重打",initial:String="",read_only:bool=false)->void:
+	if not experimental() or not app.model.m8_enabled:
+		super.talents(back,back_label,initial,read_only);return
+	if read_only and not app.small_mode():app.dismiss_resource_floats()
+	var heading:String="天赋预览" if read_only else "萝卜天赋树"
+	var dismiss:bool=not back.is_valid()
+	var body:VBoxContainer=page(heading,false,dismiss) if app.small_mode() else app.open_content_modal(heading,dismiss,1192,660,true)
+	var tree=(load("res://tests/m11_talent_tree.gd").new() if app.model.has_method("m11_active") and app.model.m11_active() else preload("res://tests/m8_talent_tree.gd").new())
+	body.add_child(tree);tree.setup(app,initial,read_only)
+	if back.is_valid():
+		app.modal_back=back
+		var btn:=menu_button(app.modal_actions,back_label,app.back_or_close_modal)
+		btn.name="TalentReturn";_focus_talent_return.call_deferred(btn)
+
 func preview(id: String, kind: String) -> Dictionary:
+	if id=="thick_fog" and app.model.has_method("m11_active") and app.model.m11_active():
+		var spec:=super.preview(id,kind)
+		spec.change="薄雾减速提升至30%，不改变降雨减速。"
+		spec.limit=""
+		return spec
+	if experimental() and app.model.m8_enabled and id in ["paper_shield","paper_range"]:
+		var spec:=super.preview(id,kind)
+		spec.title="火垄添薪" if id=="paper_shield" else "投火更远"
+		spec.change="同路火区总长 +4 像素" if id=="paper_shield" else "火萝卜基础投掷距离 +30"
+		spec.limit="所有火区长度加成合计最多 +16；不多算灼烧跳数。" if id=="paper_shield" else "实际射程含地形和进化，左键查看。"
+		return spec
 	var item := custom_detail(id)
 	if item.is_empty():
 		if experimental() and app.model.RouteUpgrades.CARDS.has(id):
@@ -40,6 +90,9 @@ func preview(id: String, kind: String) -> Dictionary:
 		"actor":actor,"icon":"supply_satchel" if actor.is_empty() else ""}
 
 func chosen_reward_detail(id: String,kind:String)->Dictionary:
+	if app.model.has_method("m11_active") and app.model.m11_active() and id in ["paper_shield","paper_range","thick_fog"]:
+		var same:=preview(id,kind)
+		return {"title":same.title,"effect":same.change,"tip":same.get("limit",""),"actor":same.actor,"icon":same.icon}
 	var item := custom_detail(id)
 	if item.is_empty():
 		return super.chosen_reward_detail(id,"form" if experimental() and app.model.RouteUpgrades.CARDS.has(id) else kind)
@@ -96,7 +149,7 @@ func reward()->void:
 		return
 	if app.modal_open and is_instance_valid(app.content_body) and app.content_body.name=="EvolutionDraft" and app.content_body.get_meta("source","")==source:return
 	var width:=minf(930.0,maxf(550.0,opts.size()*284.0+48))
-	var body:VBoxContainer=app.open_content_modal("伙伴进化",false,width)
+	var body:VBoxContainer=app.open_content_modal("选择进化方向" if m.has_method("m11_active") and m.m11_active() else "伙伴进化",false,width)
 	body.name="EvolutionDraft"
 	body.set_meta("source",source)
 	# Keep the actual journal modal lifecycle and keyboard layer; dress only its content.
@@ -181,8 +234,8 @@ func hero(body:VBoxContainer,wave:int)->void:
 	col.add_theme_constant_override("separation",-3)
 	row.add_child(col)
 	draft_label(col,"守住了第 %d 波"%wave,13,Color("e1d2a6"))
-	draft_label(col,"伙伴进化",29,Color("fff3cf"),true)
-	var rule:=draft_label(row,"选一个方向，全场同类立即学会。\n备战时可为单只守卫花粮进化。",16,Color("f6ebd3"))
+	draft_label(col,"选择进化方向" if app.model.has_method("m11_active") and app.model.m11_active() else "伙伴进化",29,Color("fff3cf"),true)
+	var rule:=draft_label(row,"免费选一个方向，本局同类守卫共享。\n备战时可逐只花粮进化。" if app.model.has_method("m11_active") and app.model.m11_active() else "选一个方向，全场同类立即学会。\n备战时可为单只守卫花粮进化。",16,Color("f6ebd3"))
 	rule.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	rule.size_flags_vertical=Control.SIZE_SHRINK_CENTER
 
@@ -193,7 +246,7 @@ func evolution_card(row:HBoxContainer,id:String,i:int,animate:bool,single:bool)-
 	var on_field:bool=m.state.battle.guardians.any(func(g):return g.actor==actor and g.hp>0)
 	var actor_name:=str(m.definition(actor).name)
 	var status:="已上阵" if on_field else "可招募 · %d粮"%int(m.definition(actor).cost)
-	var line:=str(FRONT.get(id,data.base))
+	var line:=("选中即得："+str(data.base)+"\n4粮进化："+str(data.up)) if m.get("m8_enabled")==true else str(FRONT.get(id,data.base))
 	var card:=Button.new()
 	card.name="EvolutionCard_"+id
 	card.clip_contents=true
@@ -226,7 +279,12 @@ func evolution_card(row:HBoxContainer,id:String,i:int,animate:bool,single:bool)-
 	who.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	draft_label(top,status,13,Color("446244") if on_field else Color("7a5839"))
 	var art:=Vignette.new()
-	art.configure(app.art,actor,i,animate)
+	art.configure(app.art,actor,i,animate,m.has_method("m10_active") and m.m10_active())
+	var shape_key:=id+":1"
+	if m.has_method("m12_active") and m.m12_active() and load("res://tests/m12_form_view.gd").is_v2_key(shape_key):
+		art.body_picture=load("res://tests/m12_form_view.gd").approved_portrait(shape_key)
+		art.set_meta("m12_preview_form",shape_key)
+	art.name="EvolutionVignette"
 	col.add_child(art)
 	var title:=draft_label(col,str(data.name),23,Color("3c3827"),true)
 	title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -299,9 +357,11 @@ func select_evolution(id:String,source:String)->void:
 		app.main_view.emit_battle_feedback({"kind":"upgrade_selected","upgrade":id,"source":source})
 	if mark_guide:app.guide_mark("route.pick")
 	for card in app.reward_buttons:card.disabled=true
-	var note:="" if not id.is_empty() else "已跳过本次进化"
+	var note:="" if not id.is_empty() else ("已放弃本次选方向" if m.has_method("m11_active") and m.m11_active() else "已跳过本次进化")
 	if not app.commit(note,"order"):return
 	app.close_modal()
+	if not id.is_empty() and m.has_method("m11_active") and m.m11_active() and app.main_view.has_method("m11_show_direction"):
+		app.main_view.m11_show_direction(id,source)
 	if b.phase=="reward":reward()
 	elif b.phase in ["victory","defeat"]:app.play_battle_result()
 
@@ -309,6 +369,9 @@ func guard_tip_extra(g:Dictionary,box:VBoxContainer,actions:HBoxContainer)->void
 	if not experimental(): return
 	var m=app.model
 	var rid: String=m.route_for(g.id)
+	if m.has_method("m67_active") and m.m67_active():
+		compact_card(g,rid,box,actions)
+		return
 	if rid.is_empty():return
 	var route:Dictionary=m.route_info(rid)
 	if route.is_empty():return
@@ -330,6 +393,39 @@ func guard_tip_extra(g:Dictionary,box:VBoxContainer,actions:HBoxContainer)->void
 	buy.name="Train"
 	buy.theme_type_variation="JournalPrimaryAction"
 	buy.tooltip_text=("还差 %d 粮。"% -left) if left<0 else "只进化这一只；花后余 %d 粮。不回血，撤回不退粮。"%left
+
+func compact_card(g:Dictionary,rid:String,box:VBoxContainer,actions:HBoxContainer)->void:
+	var m=app.model
+	var tier:int=m.tier(g.id)
+	var title:Label=box.get_child(0)
+	box.add_theme_constant_override("separation",3)
+	title.text+="  ·  "+["基础","一进","二进"][tier]
+	var tip:Control=box.get_parent()
+	tip.custom_minimum_size.x=384 if m.state.settings.large_text else 342
+	var r:Dictionary=m.route_info(rid) if not rid.is_empty() else {}
+	var effect:String=str(app.main_view.guard_combat_description(g.actor,m.guardian_stats(g))).get_slice("\n",1)
+	if not r.is_empty():
+		title.text+="  "+str(r.name)
+		effect=str([r.base,r.up,r.up2][tier])
+	var line:=text(box,effect.get_slice("。",0),14)
+	line.name="CurrentEffect"
+	line.tooltip_text=effect
+	line.clip_text=true
+	line.autowrap_mode=TextServer.AUTOWRAP_OFF
+	line.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	if r.is_empty() or tier>=2 or m.state.battle.phase!="prep":return
+	var ticket:Array=m.quote(g.id)
+	if ticket.is_empty():return
+	var missing:int=m.PRICE-m.state.battle.food
+	if m.get("m8_enabled")==true:
+		var next_line:=text(box,("4粮进化：" if tier==0 else "4粮二进：")+str(r.up if tier==0 else r.up2).get_slice("。",0),14)
+		next_line.name="M8EvolutionPreview"
+		next_line.modulate=Color("476345") if missing<=0 else Color("8d593c")
+		next_line.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var buy:Button=menu_button(actions,("4粮进化" if tier==0 else "4粮二次进化") if missing<=0 else "差%d粮"%missing,train_tier.bind(ticket,actions),"",missing>0)
+	buy.name="Train"
+	buy.tooltip_text=m.v5_evolution_quote_line(g,tier)+"\n"+str(r.up if tier==0 else r.up2)+"\n"+str(r.base)
+	buy.accessibility_description=buy.tooltip_text
 
 func train_one(ticket:Array)->void:
 	if not experimental() or not app.model.train(ticket):return
@@ -428,14 +524,21 @@ func train_tier(ticket:Array,actions:HBoxContainer)->void:
 	if not m.train(ticket):
 		if m.state.battle.phase=="prep":guardian(g)
 		return
+	var m8_card_rect:Rect2=tip.get_rect()
 	var fence:=EvolutionFence.new()
 	fence.prior_button=hit
 	app.add_child(fence)
 	app.main_view.close_guard_tip()
 	if not app.commit("","order"):return
+	if m.get("m8_fx")==true and app.main_view.has_method("show_m8_receipt"):
+		app.main_view.show_m8_receipt(m8_card_rect,m.route_for(g.id),m.tier(g.id))
 	if m.state.battle.phase=="prep" and not app.modal_open and not m.unit(g.id).is_empty():guardian(g)
 
 func guardian(g:Dictionary)->void:
+	if app.model.has_method("m9_active") and app.model.m9_active():
+		var card:=preload("res://tests/m9_guard_card.gd").new()
+		card.build(self,g)
+		return
 	super.guardian(g)
 	var view=app.main_view
 	if not view.has_method("m2_enabled") or not view.m2_enabled() or not is_instance_valid(view.guard_tip):return
@@ -445,6 +548,9 @@ func guardian(g:Dictionary)->void:
 	var update:=func():
 		original.call()
 		if is_instance_valid(tip) and is_instance_valid(view.guard_tip) and view.guard_tip==tip:
+			if app.model.has_method("m67_active") and app.model.m67_active():
+				var stats:Label=tip.get_child(0).get_child(1)
+				stats.text=stats.text.replace("\n","   ").replace("    ","  ").replace("每 ","").replace(" 秒","秒")
 			view.m2_get_hud().fit_card(view,g,tip)
 	view.guard_tip_update=update
 	update.call()

@@ -1,0 +1,1400 @@
+{
+  "forms": {
+    "bigmouth_bump:1": {
+      "cell": [
+        128,
+        128
+      ],
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "attack_origin": [
+        32,
+        87
+      ],
+      "hit_anchor": [
+        57,
+        78
+      ],
+      "idle_opaque_pixels": 5366,
+      "idle_alpha_bounds": [
+        15,
+        28,
+        112,
+        116
+      ],
+      "actor": "bigmouth",
+      "route": "bigmouth_bump",
+      "tier": 1,
+      "source_size": [
+        1448,
+        1086
+      ],
+      "source_sha256": "f695886e63466abd2fc4f0ed03d6640b4f4f8212212971a44a5f352cf3a332c1",
+      "source_file": "art-sources/corgi_actions/corgi_action_bump1.png",
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms/bigmouth_bump_1_idle.png",
+          "frames": 2,
+          "fps": 8,
+          "durations": [
+            10,
+            1
+          ],
+          "sha256": "8160e8c30965e4dc703a269c9ad876b675b36ff3b320d5691579c0259929ef85",
+          "source_keyframes": [
+            0,
+            1
+          ],
+          "source_sha256": "f695886e63466abd2fc4f0ed03d6640b4f4f8212212971a44a5f352cf3a332c1",
+          "source_crops": [
+            [
+              53,
+              54,
+              338,
+              313
+            ],
+            [
+              404,
+              59,
+              690,
+              313
+            ]
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms/bigmouth_bump_1_attack.png",
+          "frames": 3,
+          "fps": 10,
+          "durations": [
+            0.65,
+            1.05,
+            1.5
+          ],
+          "sha256": "1ce21b75b4b7fa003b89982fad12b92585fe86b818d5418b748621e9a9ab2f14",
+          "source_keyframes": [
+            2,
+            3,
+            0
+          ],
+          "source_sha256": "f695886e63466abd2fc4f0ed03d6640b4f4f8212212971a44a5f352cf3a332c1",
+          "source_crops": [
+            [
+              752,
+              82,
+              1047,
+              315
+            ],
+            [
+              1097,
+              105,
+              1408,
+              316
+            ],
+            [
+              53,
+              54,
+              338,
+              313
+            ]
+          ]
+        },
+        "m12_bite": {
+          "path": "res://tests/m12_forms/bigmouth_bump_1_m12_bite.png",
+          "frames": 4,
+          "fps": 13,
+          "durations": [
+            0.4,
+            0.8,
+            1.1,
+            1.86
+          ],
+          "sha256": "89aaa597e64d94a63dde8dafe4153a52de1a34dc9177489e9b2e8d4af10e3c78",
+          "source_keyframes": [
+            0,
+            2,
+            3,
+            0
+          ],
+          "source_sha256": "f695886e63466abd2fc4f0ed03d6640b4f4f8212212971a44a5f352cf3a332c1",
+          "source_crops": [
+            [
+              53,
+              54,
+              338,
+              313
+            ],
+            [
+              752,
+              82,
+              1047,
+              315
+            ],
+            [
+              1097,
+              105,
+              1408,
+              316
+            ],
+            [
+              53,
+              54,
+              338,
+              313
+            ]
+          ]
+        },
+        "m12_paw": {
+          "path": "res://tests/m12_forms/bigmouth_bump_1_m12_paw.png",
+          "frames": 4,
+          "fps": 13,
+          "durations": [
+            0.4,
+            0.8,
+            1.1,
+            1.86
+          ],
+          "sha256": "d88ad051a58fb671b19e5d23678c19f55347677f0f0013d4f99839c183cd544f",
+          "source_keyframes": [
+            0,
+            4,
+            5,
+            0
+          ],
+          "source_sha256": "f695886e63466abd2fc4f0ed03d6640b4f4f8212212971a44a5f352cf3a332c1",
+          "source_crops": [
+            [
+              53,
+              54,
+              338,
+              313
+            ],
+            [
+              55,
+              427,
+              337,
+              667
+            ],
+            [
+              377,
+              421,
+              685,
+              668
+            ],
+            [
+              53,
+              54,
+              338,
+              313
+            ]
+          ]
+        },
+        "m12_bump": {
+          "path": "res://tests/m12_forms/bigmouth_bump_1_m12_bump.png",
+          "frames": 5,
+          "fps": 12,
+          "durations": [
+            0.6,
+            1.1,
+            1.15,
+            0.55,
+            1.3
+          ],
+          "sha256": "ea0c7b510c43c28f6445e516b50d4a7906e1a7082bdbea4dbf4b108009f10b78",
+          "source_keyframes": [
+            0,
+            6,
+            7,
+            6,
+            0
+          ],
+          "source_sha256": "f695886e63466abd2fc4f0ed03d6640b4f4f8212212971a44a5f352cf3a332c1",
+          "source_crops": [
+            [
+              53,
+              54,
+              338,
+              313
+            ],
+            [
+              734,
+              447,
+              1038,
+              667
+            ],
+            [
+              1086,
+              431,
+              1435,
+              647
+            ],
+            [
+              734,
+              447,
+              1038,
+              667
+            ],
+            [
+              53,
+              54,
+              338,
+              313
+            ]
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms/bigmouth_bump_1_hurt.png",
+          "frames": 2,
+          "fps": 10,
+          "durations": [
+            0.7,
+            1.6
+          ],
+          "sha256": "193ecfad50d79fcee9f5a1fb5b64829d60245cec02dc0af8ce7880025d23d8b9",
+          "source_keyframes": [
+            8,
+            0
+          ],
+          "source_sha256": "f695886e63466abd2fc4f0ed03d6640b4f4f8212212971a44a5f352cf3a332c1",
+          "source_crops": [
+            [
+              54,
+              754,
+              341,
+              1023
+            ],
+            [
+              53,
+              54,
+              338,
+              313
+            ]
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms/bigmouth_bump_1_death.png",
+          "frames": 3,
+          "fps": 9,
+          "durations": [
+            0.6,
+            1,
+            3.5
+          ],
+          "sha256": "bdc53b184b63add5f6e78e20e1c2b071d236418a7e2a5859d634cc542601e197",
+          "source_keyframes": [
+            8,
+            9,
+            10
+          ],
+          "source_sha256": "f695886e63466abd2fc4f0ed03d6640b4f4f8212212971a44a5f352cf3a332c1",
+          "source_crops": [
+            [
+              54,
+              754,
+              341,
+              1023
+            ],
+            [
+              378,
+              802,
+              681,
+              1027
+            ],
+            [
+              724,
+              884,
+              1050,
+              1032
+            ]
+          ]
+        },
+        "recover": {
+          "path": "res://tests/m12_forms/bigmouth_bump_1_recover.png",
+          "frames": 3,
+          "fps": 8,
+          "durations": [
+            0.5,
+            1.4,
+            1.0
+          ],
+          "sha256": "38d1ad4c9174cae480a7d63daa417a1a084fa8b0d7bfb5668c7d01e104a9bd03",
+          "source_keyframes": [
+            10,
+            11,
+            0
+          ],
+          "source_sha256": "f695886e63466abd2fc4f0ed03d6640b4f4f8212212971a44a5f352cf3a332c1",
+          "source_crops": [
+            [
+              724,
+              884,
+              1050,
+              1032
+            ],
+            [
+              1101,
+              816,
+              1409,
+              1028
+            ],
+            [
+              53,
+              54,
+              338,
+              313
+            ]
+          ]
+        }
+      }
+    },
+    "bigmouth_bump:2": {
+      "cell": [
+        128,
+        128
+      ],
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "attack_origin": [
+        32,
+        87
+      ],
+      "hit_anchor": [
+        57,
+        78
+      ],
+      "idle_opaque_pixels": 4785,
+      "idle_alpha_bounds": [
+        14,
+        35,
+        113,
+        116
+      ],
+      "actor": "bigmouth",
+      "route": "bigmouth_bump",
+      "tier": 2,
+      "source_size": [
+        1448,
+        1086
+      ],
+      "source_sha256": "a97ecbea9cb028463106472eb9b632bffb4261d5d6d940119264311bb77ca277",
+      "source_file": "art-sources/corgi_actions/corgi_action_bump2.png",
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms/bigmouth_bump_2_idle.png",
+          "frames": 2,
+          "fps": 8,
+          "durations": [
+            10,
+            1
+          ],
+          "sha256": "0d8729ee61c034e7eafeed709cdea5d80ece7c28070b342fc3e908a7882bc6f0",
+          "source_keyframes": [
+            0,
+            1
+          ],
+          "source_sha256": "a97ecbea9cb028463106472eb9b632bffb4261d5d6d940119264311bb77ca277",
+          "source_crops": [
+            [
+              52,
+              67,
+              362,
+              322
+            ],
+            [
+              399,
+              82,
+              711,
+              322
+            ]
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms/bigmouth_bump_2_attack.png",
+          "frames": 3,
+          "fps": 10,
+          "durations": [
+            0.65,
+            1.05,
+            1.5
+          ],
+          "sha256": "b9513e40da72aa060969a53c1800264974839c53a7b484db3a1a75e33b5997fe",
+          "source_keyframes": [
+            2,
+            3,
+            0
+          ],
+          "source_sha256": "a97ecbea9cb028463106472eb9b632bffb4261d5d6d940119264311bb77ca277",
+          "source_crops": [
+            [
+              738,
+              109,
+              1050,
+              324
+            ],
+            [
+              1086,
+              136,
+              1420,
+              325
+            ],
+            [
+              52,
+              67,
+              362,
+              322
+            ]
+          ]
+        },
+        "m12_bite": {
+          "path": "res://tests/m12_forms/bigmouth_bump_2_m12_bite.png",
+          "frames": 4,
+          "fps": 13,
+          "durations": [
+            0.4,
+            0.8,
+            1.1,
+            1.86
+          ],
+          "sha256": "200059eb63aa0ff819c6d625cc16141d95c9219e573db8be7815329368799f5d",
+          "source_keyframes": [
+            0,
+            2,
+            3,
+            0
+          ],
+          "source_sha256": "a97ecbea9cb028463106472eb9b632bffb4261d5d6d940119264311bb77ca277",
+          "source_crops": [
+            [
+              52,
+              67,
+              362,
+              322
+            ],
+            [
+              738,
+              109,
+              1050,
+              324
+            ],
+            [
+              1086,
+              136,
+              1420,
+              325
+            ],
+            [
+              52,
+              67,
+              362,
+              322
+            ]
+          ]
+        },
+        "m12_paw": {
+          "path": "res://tests/m12_forms/bigmouth_bump_2_m12_paw.png",
+          "frames": 4,
+          "fps": 13,
+          "durations": [
+            0.4,
+            0.8,
+            1.1,
+            1.86
+          ],
+          "sha256": "77d7f3393dc5714a85dc58aae53443071f6396774a9a50f4fbb1c8705a9a19a4",
+          "source_keyframes": [
+            0,
+            4,
+            5,
+            0
+          ],
+          "source_sha256": "a97ecbea9cb028463106472eb9b632bffb4261d5d6d940119264311bb77ca277",
+          "source_crops": [
+            [
+              52,
+              67,
+              362,
+              322
+            ],
+            [
+              48,
+              427,
+              349,
+              671
+            ],
+            [
+              362,
+              421,
+              704,
+              670
+            ],
+            [
+              52,
+              67,
+              362,
+              322
+            ]
+          ]
+        },
+        "m12_bump": {
+          "path": "res://tests/m12_forms/bigmouth_bump_2_m12_bump.png",
+          "frames": 5,
+          "fps": 12,
+          "durations": [
+            0.6,
+            1.1,
+            1.15,
+            0.55,
+            1.3
+          ],
+          "sha256": "6cd466497aa1ae0f284eb2a93f4729f2fb3f1328078c173795aa75823dfda820",
+          "source_keyframes": [
+            0,
+            6,
+            7,
+            6,
+            0
+          ],
+          "source_sha256": "a97ecbea9cb028463106472eb9b632bffb4261d5d6d940119264311bb77ca277",
+          "source_crops": [
+            [
+              52,
+              67,
+              362,
+              322
+            ],
+            [
+              724,
+              452,
+              1044,
+              670
+            ],
+            [
+              1086,
+              453,
+              1432,
+              648
+            ],
+            [
+              724,
+              452,
+              1044,
+              670
+            ],
+            [
+              52,
+              67,
+              362,
+              322
+            ]
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms/bigmouth_bump_2_hurt.png",
+          "frames": 2,
+          "fps": 10,
+          "durations": [
+            0.7,
+            1.6
+          ],
+          "sha256": "fa5041d4609e65daf17c7cdcc4205f520f91568ce505f3f13dc29f5c82823ce5",
+          "source_keyframes": [
+            8,
+            0
+          ],
+          "source_sha256": "a97ecbea9cb028463106472eb9b632bffb4261d5d6d940119264311bb77ca277",
+          "source_crops": [
+            [
+              56,
+              747,
+              347,
+              1011
+            ],
+            [
+              52,
+              67,
+              362,
+              322
+            ]
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms/bigmouth_bump_2_death.png",
+          "frames": 3,
+          "fps": 9,
+          "durations": [
+            0.6,
+            1,
+            3.5
+          ],
+          "sha256": "ca720e96c3d93ece22a26a264ced70eb0b7be49183b2ed7bbe30c1ef23b0d890",
+          "source_keyframes": [
+            8,
+            9,
+            10
+          ],
+          "source_sha256": "a97ecbea9cb028463106472eb9b632bffb4261d5d6d940119264311bb77ca277",
+          "source_crops": [
+            [
+              56,
+              747,
+              347,
+              1011
+            ],
+            [
+              376,
+              789,
+              674,
+              1009
+            ],
+            [
+              724,
+              860,
+              1059,
+              1011
+            ]
+          ]
+        },
+        "recover": {
+          "path": "res://tests/m12_forms/bigmouth_bump_2_recover.png",
+          "frames": 3,
+          "fps": 8,
+          "durations": [
+            0.5,
+            1.4,
+            1.0
+          ],
+          "sha256": "876a32a28310c8e739dec0ca00b10265fc357f9f9fe7efe800d0de5ff0b40462",
+          "source_keyframes": [
+            10,
+            11,
+            0
+          ],
+          "source_sha256": "a97ecbea9cb028463106472eb9b632bffb4261d5d6d940119264311bb77ca277",
+          "source_crops": [
+            [
+              724,
+              860,
+              1059,
+              1011
+            ],
+            [
+              1089,
+              819,
+              1418,
+              1009
+            ],
+            [
+              52,
+              67,
+              362,
+              322
+            ]
+          ]
+        }
+      }
+    },
+    "bigmouth_cover:1": {
+      "cell": [
+        128,
+        128
+      ],
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "attack_origin": [
+        32,
+        87
+      ],
+      "hit_anchor": [
+        57,
+        78
+      ],
+      "idle_opaque_pixels": 6055,
+      "idle_alpha_bounds": [
+        18,
+        16,
+        109,
+        116
+      ],
+      "actor": "bigmouth",
+      "route": "bigmouth_cover",
+      "tier": 1,
+      "source_size": [
+        1448,
+        1086
+      ],
+      "source_sha256": "7657ac32345978d0941b7ac4efe81af7c6297173a8be7b37d11243fd6ccc2b45",
+      "source_file": "art-sources/corgi_actions/corgi_action_guard1.png",
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms/bigmouth_cover_1_idle.png",
+          "frames": 2,
+          "fps": 8,
+          "durations": [
+            10,
+            1
+          ],
+          "sha256": "2952cf3ebf05d7b2de5172006798444a0cce96a7d58e10abc3ca2bdec2e610cd",
+          "source_keyframes": [
+            0,
+            1
+          ],
+          "source_sha256": "7657ac32345978d0941b7ac4efe81af7c6297173a8be7b37d11243fd6ccc2b45",
+          "source_crops": [
+            [
+              79,
+              40,
+              354,
+              341
+            ],
+            [
+              430,
+              48,
+              699,
+              339
+            ]
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms/bigmouth_cover_1_attack.png",
+          "frames": 3,
+          "fps": 10,
+          "durations": [
+            0.65,
+            1.05,
+            1.5
+          ],
+          "sha256": "16578e94c1416cba752cc7f8addaff19018b41486142a6875a5a2ad3d8b14558",
+          "source_keyframes": [
+            2,
+            3,
+            0
+          ],
+          "source_sha256": "7657ac32345978d0941b7ac4efe81af7c6297173a8be7b37d11243fd6ccc2b45",
+          "source_crops": [
+            [
+              750,
+              73,
+              1044,
+              338
+            ],
+            [
+              1086,
+              83,
+              1392,
+              338
+            ],
+            [
+              79,
+              40,
+              354,
+              341
+            ]
+          ]
+        },
+        "m12_bite": {
+          "path": "res://tests/m12_forms/bigmouth_cover_1_m12_bite.png",
+          "frames": 4,
+          "fps": 13,
+          "durations": [
+            0.4,
+            0.8,
+            1.1,
+            1.86
+          ],
+          "sha256": "371bffe26e05ecbcf463e31a6667c622371ada5c0fea0228df4b6b018c0734b8",
+          "source_keyframes": [
+            0,
+            2,
+            3,
+            0
+          ],
+          "source_sha256": "7657ac32345978d0941b7ac4efe81af7c6297173a8be7b37d11243fd6ccc2b45",
+          "source_crops": [
+            [
+              79,
+              40,
+              354,
+              341
+            ],
+            [
+              750,
+              73,
+              1044,
+              338
+            ],
+            [
+              1086,
+              83,
+              1392,
+              338
+            ],
+            [
+              79,
+              40,
+              354,
+              341
+            ]
+          ]
+        },
+        "m12_paw": {
+          "path": "res://tests/m12_forms/bigmouth_cover_1_m12_paw.png",
+          "frames": 4,
+          "fps": 13,
+          "durations": [
+            0.4,
+            0.8,
+            1.1,
+            1.86
+          ],
+          "sha256": "b47c16fe36b325964ceafd629ba28b910af0ccf27bf38ded8e3959b948518d0c",
+          "source_keyframes": [
+            0,
+            4,
+            5,
+            0
+          ],
+          "source_sha256": "7657ac32345978d0941b7ac4efe81af7c6297173a8be7b37d11243fd6ccc2b45",
+          "source_crops": [
+            [
+              79,
+              40,
+              354,
+              341
+            ],
+            [
+              69,
+              404,
+              355,
+              686
+            ],
+            [
+              385,
+              401,
+              694,
+              681
+            ],
+            [
+              79,
+              40,
+              354,
+              341
+            ]
+          ]
+        },
+        "m12_bump": {
+          "path": "res://tests/m12_forms/bigmouth_cover_1_m12_bump.png",
+          "frames": 5,
+          "fps": 12,
+          "durations": [
+            0.6,
+            1.1,
+            1.15,
+            0.55,
+            1.3
+          ],
+          "sha256": "eb6ff8f22ef0fd0b62e9d8d982883588d3fe58771abb259bb6a78f0009562206",
+          "source_keyframes": [
+            0,
+            6,
+            7,
+            6,
+            0
+          ],
+          "source_sha256": "7657ac32345978d0941b7ac4efe81af7c6297173a8be7b37d11243fd6ccc2b45",
+          "source_crops": [
+            [
+              79,
+              40,
+              354,
+              341
+            ],
+            [
+              728,
+              401,
+              1048,
+              683
+            ],
+            [
+              1088,
+              391,
+              1410,
+              682
+            ],
+            [
+              728,
+              401,
+              1048,
+              683
+            ],
+            [
+              79,
+              40,
+              354,
+              341
+            ]
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms/bigmouth_cover_1_hurt.png",
+          "frames": 2,
+          "fps": 10,
+          "durations": [
+            0.7,
+            1.6
+          ],
+          "sha256": "0abe581aad7399cd6a1f44f9c2d97e4d463d0957685a8a7e0678ace1dd673e44",
+          "source_keyframes": [
+            8,
+            0
+          ],
+          "source_sha256": "7657ac32345978d0941b7ac4efe81af7c6297173a8be7b37d11243fd6ccc2b45",
+          "source_crops": [
+            [
+              68,
+              737,
+              335,
+              1031
+            ],
+            [
+              79,
+              40,
+              354,
+              341
+            ]
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms/bigmouth_cover_1_death.png",
+          "frames": 3,
+          "fps": 9,
+          "durations": [
+            0.6,
+            1,
+            3.5
+          ],
+          "sha256": "0ba268769d504cfea71af012803d4f03dc8c03a535bc6f02ed594232e49b5348",
+          "source_keyframes": [
+            8,
+            9,
+            10
+          ],
+          "source_sha256": "7657ac32345978d0941b7ac4efe81af7c6297173a8be7b37d11243fd6ccc2b45",
+          "source_crops": [
+            [
+              68,
+              737,
+              335,
+              1031
+            ],
+            [
+              398,
+              780,
+              679,
+              1036
+            ],
+            [
+              724,
+              860,
+              1048,
+              1035
+            ]
+          ]
+        },
+        "recover": {
+          "path": "res://tests/m12_forms/bigmouth_cover_1_recover.png",
+          "frames": 3,
+          "fps": 8,
+          "durations": [
+            0.5,
+            1.4,
+            1.0
+          ],
+          "sha256": "7a64fc208ecbf2e422f25b6ffba712efd97f54c64b348377ba806268ca855332",
+          "source_keyframes": [
+            10,
+            11,
+            0
+          ],
+          "source_sha256": "7657ac32345978d0941b7ac4efe81af7c6297173a8be7b37d11243fd6ccc2b45",
+          "source_crops": [
+            [
+              724,
+              860,
+              1048,
+              1035
+            ],
+            [
+              1102,
+              795,
+              1396,
+              1036
+            ],
+            [
+              79,
+              40,
+              354,
+              341
+            ]
+          ]
+        }
+      }
+    },
+    "bigmouth_cover:2": {
+      "cell": [
+        128,
+        128
+      ],
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "attack_origin": [
+        32,
+        87
+      ],
+      "hit_anchor": [
+        57,
+        78
+      ],
+      "idle_opaque_pixels": 6885,
+      "idle_alpha_bounds": [
+        14,
+        22,
+        113,
+        116
+      ],
+      "actor": "bigmouth",
+      "route": "bigmouth_cover",
+      "tier": 2,
+      "source_size": [
+        1448,
+        1086
+      ],
+      "source_sha256": "c5482efc1d6d40aa681d41d63464814061803e9a90b0328037a1d2cd6427dc11",
+      "source_file": "art-sources/corgi_actions/corgi_action_guard2.png",
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms/bigmouth_cover_2_idle.png",
+          "frames": 2,
+          "fps": 8,
+          "durations": [
+            10,
+            1
+          ],
+          "sha256": "bb905bb4ad6d897f33b126bb3a95849615a2901d64212a38e30b8adc3b1144b9",
+          "source_keyframes": [
+            0,
+            1
+          ],
+          "source_sha256": "c5482efc1d6d40aa681d41d63464814061803e9a90b0328037a1d2cd6427dc11",
+          "source_crops": [
+            [
+              53,
+              61,
+              334,
+              328
+            ],
+            [
+              409,
+              77,
+              695,
+              328
+            ]
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms/bigmouth_cover_2_attack.png",
+          "frames": 3,
+          "fps": 10,
+          "durations": [
+            0.65,
+            1.05,
+            1.5
+          ],
+          "sha256": "377c2bbcf81bed474b6272cb31ac2962ee7f6243fa44c2a967833ba382c18773",
+          "source_keyframes": [
+            2,
+            3,
+            0
+          ],
+          "source_sha256": "c5482efc1d6d40aa681d41d63464814061803e9a90b0328037a1d2cd6427dc11",
+          "source_crops": [
+            [
+              747,
+              112,
+              1049,
+              333
+            ],
+            [
+              1093,
+              123,
+              1409,
+              332
+            ],
+            [
+              53,
+              61,
+              334,
+              328
+            ]
+          ]
+        },
+        "m12_bite": {
+          "path": "res://tests/m12_forms/bigmouth_cover_2_m12_bite.png",
+          "frames": 4,
+          "fps": 13,
+          "durations": [
+            0.4,
+            0.8,
+            1.1,
+            1.86
+          ],
+          "sha256": "fe60b36856cfc0dfe8f124a977202b65a5a26acc24307ecf4c8f921ef183604e",
+          "source_keyframes": [
+            0,
+            2,
+            3,
+            0
+          ],
+          "source_sha256": "c5482efc1d6d40aa681d41d63464814061803e9a90b0328037a1d2cd6427dc11",
+          "source_crops": [
+            [
+              53,
+              61,
+              334,
+              328
+            ],
+            [
+              747,
+              112,
+              1049,
+              333
+            ],
+            [
+              1093,
+              123,
+              1409,
+              332
+            ],
+            [
+              53,
+              61,
+              334,
+              328
+            ]
+          ]
+        },
+        "m12_paw": {
+          "path": "res://tests/m12_forms/bigmouth_cover_2_m12_paw.png",
+          "frames": 4,
+          "fps": 13,
+          "durations": [
+            0.4,
+            0.8,
+            1.1,
+            1.86
+          ],
+          "sha256": "3b534f34b50aa7af02a5b9182a3d982f2f081d2cf1e75ff39c86ddffa6d44a06",
+          "source_keyframes": [
+            0,
+            4,
+            5,
+            0
+          ],
+          "source_sha256": "c5482efc1d6d40aa681d41d63464814061803e9a90b0328037a1d2cd6427dc11",
+          "source_crops": [
+            [
+              53,
+              61,
+              334,
+              328
+            ],
+            [
+              51,
+              425,
+              339,
+              680
+            ],
+            [
+              381,
+              420,
+              693,
+              680
+            ],
+            [
+              53,
+              61,
+              334,
+              328
+            ]
+          ]
+        },
+        "m12_bump": {
+          "path": "res://tests/m12_forms/bigmouth_cover_2_m12_bump.png",
+          "frames": 5,
+          "fps": 12,
+          "durations": [
+            0.6,
+            1.1,
+            1.15,
+            0.55,
+            1.3
+          ],
+          "sha256": "f97655f47c5c061bea9f0616d546909bb653a51619505344b8d7d719214b141d",
+          "source_keyframes": [
+            0,
+            6,
+            7,
+            6,
+            0
+          ],
+          "source_sha256": "c5482efc1d6d40aa681d41d63464814061803e9a90b0328037a1d2cd6427dc11",
+          "source_crops": [
+            [
+              53,
+              61,
+              334,
+              328
+            ],
+            [
+              744,
+              424,
+              1062,
+              680
+            ],
+            [
+              1105,
+              404,
+              1415,
+              680
+            ],
+            [
+              744,
+              424,
+              1062,
+              680
+            ],
+            [
+              53,
+              61,
+              334,
+              328
+            ]
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms/bigmouth_cover_2_hurt.png",
+          "frames": 2,
+          "fps": 10,
+          "durations": [
+            0.7,
+            1.6
+          ],
+          "sha256": "ba5478eaea606ade0ec4ca2e36598c640a6eb000e0ac47e1e59c989f21332761",
+          "source_keyframes": [
+            8,
+            0
+          ],
+          "source_sha256": "c5482efc1d6d40aa681d41d63464814061803e9a90b0328037a1d2cd6427dc11",
+          "source_crops": [
+            [
+              58,
+              751,
+              342,
+              1026
+            ],
+            [
+              53,
+              61,
+              334,
+              328
+            ]
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms/bigmouth_cover_2_death.png",
+          "frames": 3,
+          "fps": 9,
+          "durations": [
+            0.6,
+            1,
+            3.5
+          ],
+          "sha256": "2a447e726c926452cc956c44dc5f7b018add4624f5176c0cb61d1f30b533edab",
+          "source_keyframes": [
+            8,
+            9,
+            10
+          ],
+          "source_sha256": "c5482efc1d6d40aa681d41d63464814061803e9a90b0328037a1d2cd6427dc11",
+          "source_crops": [
+            [
+              58,
+              751,
+              342,
+              1026
+            ],
+            [
+              392,
+              809,
+              695,
+              1028
+            ],
+            [
+              730,
+              825,
+              1057,
+              1031
+            ]
+          ]
+        },
+        "recover": {
+          "path": "res://tests/m12_forms/bigmouth_cover_2_recover.png",
+          "frames": 3,
+          "fps": 8,
+          "durations": [
+            0.5,
+            1.4,
+            1.0
+          ],
+          "sha256": "47f08c8db1f9953e13c7c228bf0d0cc6f0dd452cc1952c9be385cf412c36e7ba",
+          "source_keyframes": [
+            10,
+            11,
+            0
+          ],
+          "source_sha256": "c5482efc1d6d40aa681d41d63464814061803e9a90b0328037a1d2cd6427dc11",
+          "source_crops": [
+            [
+              730,
+              825,
+              1057,
+              1031
+            ],
+            [
+              1098,
+              819,
+              1413,
+              1027
+            ],
+            [
+              53,
+              61,
+              334,
+              328
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

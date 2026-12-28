@@ -140,7 +140,12 @@ func restart_safety() -> bool:
 	var snapshot := b.duplicate(true)
 	if not await press("BattleRestart"):
 		return false
-	check(selected >= 0 and button("RestartCancel") != null and button("RestartCancel").has_focus(), "preparation restart defaults to Cancel")
+	var confirm := button("RestartConfirm")
+	var cancel := button("RestartCancel")
+	check(selected >= 0 and confirm != null and confirm.has_focus(), "preparation restart defaults to Confirm")
+	check(confirm != null and cancel != null and confirm.global_position.x >= cancel.get_global_rect().end.x
+		and confirm.theme_type_variation == "JournalPrimaryAction" and cancel.theme_type_variation == "JournalSecondary",
+		"restart shows secondary Cancel on left and primary Confirm on right")
 	check("清空本关布阵与波次进度" in text_on_sheet() and "全局成长不受影响" in text_on_sheet(), "explicit cost and preserved global progress")
 	await key(KEY_ESCAPE)
 	check(not app.modal_open and selected == view.selected_guard_id and b == snapshot and view.restart_button.has_focus(), "Escape restores selection, focus and deployment")

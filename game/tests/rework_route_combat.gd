@@ -1,6 +1,23 @@
 extends "res://tests/rework_route_support.gd"
 ## Primary actions enter exactly once. Derived actions bypass this dispatcher.
+const M8FireRain=preload("res://tests/m8_fire_rain.gd")
+const M12Benefit=preload("res://tests/m12_benefit_evidence.gd")
+var _m12_pool_frames:Array=[]
 var redirected_hits:Array=[]
+
+func fog_fields()->void:
+	if m.m8_enabled and m.active():
+		M8FireRain.step(self)
+	else:super.fog_fields()
+
+func paper(g:Dictionary)->void:
+	if m.m8_enabled and m.active():return
+	super.paper(g)
+
+func settle_throws(chains:Dictionary)->void:
+	if M8Ranged.M11Sniper.active(self) and m.active():M8Ranged.M11Sniper.settle(self,chains)
+	super.settle_throws(chains)
+	if m.m8_enabled and m.active():M8Ranged.mats(self,chains)
 
 func settle_seed_projectiles(chains:Dictionary)->void:
 	if not m.active():
@@ -26,6 +43,15 @@ func settle_seed_projectiles(chains:Dictionary)->void:
 	redirected_hits.clear()
 
 func hit_throw(source:int,actor:String,raw:int,target:Dictionary,chains:Dictionary)->int:
+	if M8Support.on(self):
+		if actor==Balance.SHELL_THROWER:
+			var protector:Dictionary=M8Support.cover_for(self,target,false)
+			if not protector.is_empty():
+				var actual:int=super.hit_throw(source,actor,raw,protector,chains)
+				M8Support.cover_hit(self,protector,target,actual,source)
+				redirected_hits.append({"source":source,"intended":target.id,"protector":protector.id,"lost":actual})
+				return actual
+		return super.hit_throw(source,actor,raw,target,chains)
 	if not m.active() or actor!=Balance.SHELL_THROWER:return super.hit_throw(source,actor,raw,target,chains)
 	var b=m.state.battle
 	for g in b.guardians:
@@ -55,8 +81,18 @@ func hit_throw(source:int,actor:String,raw:int,target:Dictionary,chains:Dictiona
 
 func apply_attack(a:Dictionary,chains:Dictionary)->int:
 	if not m.active():return super.apply_attack(a,chains)
+	if m.m8_enabled and a.actor=="claude" and a.kind=="normal" and a.get("primary",false):
+		return M8FireRain.launch(self,a)
 	var guard=unit_at(a.to)
 	if not guard.is_empty():
+		if M8Support.on(self):
+			var ticket:Dictionary=M8Support.before_hit(self,guard,a)
+			var logging:bool=M12Benefit.enabled(self) and not guard.get("shield_pools",{}).is_empty()
+			var pools:Dictionary=M12Benefit.shield_snapshot(self,guard) if logging else {}
+			var received:int=super.apply_attack(a,chains)
+			if not pools.is_empty():M12Benefit.shield_settled(self,guard,pools)
+			M8Support.after_hit(self,guard,a,ticket,received)
+			return received
 		var before_shield:int=guard.get("shield_pools",{}).get("seal",{}).get("amount",0)
 		var layers:Array=rt(guard).get("fold_layers",[]) if before_shield>0 else []
 		var saver=rescue_candidate(guard,a)
@@ -74,7 +110,7 @@ func apply_attack(a:Dictionary,chains:Dictionary)->int:
 		if before_shield>0 and not layers.is_empty():break_paper(guard,layers,before_shield-guard.shield_pools.get("seal",{}).get("amount",0))
 		if result>0:watch_hurt(guard)
 		return result
-	var lost=super.apply_attack(a,chains)
+	var lost=super.apply_attack(m8_adjust_attack(a) if m.m8_enabled else a,chains)
 	if m67_recording() and lost>0:_m67_log().native(m,unit_at(a.from),str(a.kind),"enemy_hp",lost)
 	if lost<=0 or a.kind!="normal" or not a.get("primary",false):return lost
 	var g=unit_at(a.from)
@@ -83,7 +119,8 @@ func apply_attack(a:Dictionary,chains:Dictionary)->int:
 	play_beat(g)
 	match route(g):
 		"bigmouth_bump":
-			if rt(g).get("leaf",false) and held_by.get(front.id,-1)==g.id:bump(g,front,chains)
+			if M8Support.on(self):M8Support.bite(self,g,front,chains)
+			elif rt(g).get("leaf",false) and held_by.get(front.id,-1)==g.id:bump(g,front,chains)
 		"mushroom_burst":
 			if held_by.has(front.id):
 				cue(g,"burst",front,pos(front),lost)
@@ -92,7 +129,9 @@ func apply_attack(a:Dictionary,chains:Dictionary)->int:
 		"longneck_pierce":
 			if a.get("visual","")=="power_shot":pierce(g,front,chains)
 		"longneck_snipe":
-			if a.get("visual","")=="power_shot" and (front.get("throw_at",-1)>=0 or front.get("ember_at",-1)>=0 or front.get("cast_at",-1)>=0):
+			if m.m8_enabled:
+				M8Ranged.snipe(self,g,front,lost,a.get("visual","")=="power_shot")
+			elif a.get("visual","")=="power_shot" and (front.get("throw_at",-1)>=0 or front.get("ember_at",-1)>=0 or front.get("cast_at",-1)>=0):
 				cue(g,"aim",front,pos(front),lost)
 				var interrupted=int(rt(g).get("interrupts",0))
 				if available(g) and front.hp>0 and front.actor==Balance.SHELL_THROWER and front.throw_at>=0:
@@ -179,6 +218,9 @@ func zone_for(g:Dictionary,kind:String)->Dictionary:
 	return {}
 
 func mat(g:Dictionary,front:Dictionary,chains:Dictionary)->void:
+	if m.m8_enabled:
+		M8Ranged.plant(self,g,front)
+		return
 	var b=m.state.battle
 	var prev=zone_for(g,"mycelium")
 	var p=pos(front)
@@ -235,6 +277,7 @@ func move_enemies()->void:
 		if e.push_at==b.tick:before[e.id]=e.distance
 	var record_moves:bool=m67_recording()
 	var pending:Dictionary=_m67_log().before_pushes(m) if record_moves else {}
+	if record_moves and b.get("m12_trial",false) and not b.zones.is_empty():_m12_pool_frames=M12Benefit.pool_before(self)
 	super.move_enemies()
 	if record_moves:_m67_log().resolve_pushes(m,pending)
 	for g in b.guardians:
@@ -269,13 +312,20 @@ func move_enemies()->void:
 				var inside=pos(e).distance_to(p)<=pool.radius
 				if not inside and follow.inside.has(e.id) and e.distance>follow.at:
 					var to=m.enemy_position({"lane":e.lane,"distance":minf(m.path_length(e.lane),follow.at+(88 if mastered(g) else 64))})
+					if record_moves and b.get("m12_trial",false):pool.m12_old_pool={"point":p,"until":int(pool.until)}
 					pool.x=to.x
 					pool.y=to.y
+					if m.m8_enabled:
+						pool.until=maxi(int(pool.until),int(b.tick)+(24 if mastered(g) else 16))
+						follow.end=pool.until
 					consume(g)
 					var granted:float=minf(88.0 if mastered(g) else 64.0,maxf(0.0,m.path_length(e.lane)-follow.at))
 					var meta:Dictionary={"effect":"tidal_relocation","required_tier":1,"unit":"pixels","proof":"state_grant"}
 					if mastered(g):meta.master_extra=maxf(0.0,granted-64.0)
 					cue(g,"pool",e,to,granted,meta)
+					if m.m8_enabled:
+						m.route_events.back()["m8_leg"]="roll"
+						m.route_events.back()["m8_end_tick"]=pool.until
 					if t10_paint():
 						m.route_events.back()["t10_src"]=p
 						m.route_events.back()["t10_points"]=[p,to]

@@ -1,0 +1,65 @@
+{
+  "kind": "offline-data-audit-only",
+  "wave_registry_sha256": "51ce165713dfe573f5c6abc9366cb987d1680907a1e9a82d8488fc9efcc39258",
+  "handbook_sha256": "8111c2ea7ade5d914819dc68e4b2710dd5f594b3e131dabb548f61b4d977114e",
+  "maps": 300,
+  "waves": 2652,
+  "pre_nest_choice_direct": 52442,
+  "enemy_counts": {
+    "slime": 14957,
+    "armadillo": 9830,
+    "wind_hare": 6079,
+    "shell_thrower": 3323,
+    "shell_slime": 5436,
+    "roller": 3320,
+    "chestnut_slinger": 3185,
+    "clover_medic": 465,
+    "sprout_slime": 3893,
+    "burrow_mole": 904,
+    "herb_snail": 718,
+    "brass_beetle": 332
+  },
+  "ranged_examples": {
+    "G006": {
+      "shell_thrower": [
+        2,
+        5,
+        6
+      ],
+      "chestnut_slinger": []
+    },
+    "G291": {
+      "shell_thrower": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "chestnut_slinger": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  },
+  "boss_nodes": 14,
+  "mechanisms": 13,
+  "legacy_single_mouth_alternating_all_waves": [],
+  "G057_drive_waves": [
+    1,
+    3,
+    6,
+    8
+  ]
+}

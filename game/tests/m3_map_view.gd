@@ -191,6 +191,12 @@ func refresh()->void:
 	if m.m3_free_army():
 		hud.text="守卫 %d · 空地 %d"%[m.state.battle.guardians.size(),m.m3_free_cells()]
 		hud.tooltip_text="在场守卫和能立即布阵的空地；招募只看解锁、空地和备粮。"
+		if m.has_method("m11_active") and m.m11_active():
+			var fallen:int=m.state.battle.guardians.filter(func(g):return g.hp<=0).size()
+			hud.text="在场%d（倒地%d） · 空地%d"%[m.state.battle.guardians.size(),fallen,m.m3_free_cells()]
+			if is_instance_valid(hint) and ("换位" in hint.text or "移动守卫" in hint.text):
+				hint.text="守卫位置固定。"+("备战时可撤回再招募。" if m.state.battle.phase=="prep" else "左键看范围，右键看属性。")
+
 		hud.add_theme_color_override("font_color",Kit.LEAF_DARK)
 	if is_instance_valid(m3_switch):
 		m3_switch.visible=m.state.battle.phase=="prep" and not app.small_mode()

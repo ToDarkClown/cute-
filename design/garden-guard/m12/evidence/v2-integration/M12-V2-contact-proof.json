@@ -1,0 +1,283 @@
+{
+  "kind": "offline compiled sprite atlas contact only",
+  "manifest_sha256": "991cf7efb12dd8c9c51532f558f1ec3b09e04158f7e007c44d75df00e67f5d0f",
+  "image_sha256": "6c34596ee5e7229d03373e19d6191d57bff4990562b8f389c2983f03a1035f2f",
+  "rows": [
+    {
+      "form": "bigmouth_bump:1",
+      "pose_frames": {
+        "idle": [
+          0,
+          1
+        ],
+        "attack": [
+          0,
+          1,
+          3
+        ],
+        "hurt": [
+          0,
+          2
+        ],
+        "death": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose_frames": {
+        "idle": [
+          0,
+          1
+        ],
+        "attack": [
+          0,
+          1,
+          3
+        ],
+        "hurt": [
+          0,
+          2
+        ],
+        "death": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose_frames": {
+        "idle": [
+          0,
+          1
+        ],
+        "attack": [
+          0,
+          1,
+          3
+        ],
+        "hurt": [
+          0,
+          2
+        ],
+        "death": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose_frames": {
+        "idle": [
+          0,
+          1
+        ],
+        "attack": [
+          0,
+          1,
+          3
+        ],
+        "hurt": [
+          0,
+          2
+        ],
+        "death": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "form": "mushroom_burst:1",
+      "pose_frames": {
+        "idle": [
+          0,
+          1
+        ],
+        "attack": [
+          0,
+          1,
+          2
+        ],
+        "hurt": [
+          0,
+          1
+        ],
+        "death": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "form": "mushroom_burst:2",
+      "pose_frames": {
+        "idle": [
+          0,
+          1
+        ],
+        "attack": [
+          0,
+          1,
+          2
+        ],
+        "hurt": [
+          0,
+          1
+        ],
+        "death": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "form": "mushroom_mat:1",
+      "pose_frames": {
+        "idle": [
+          0,
+          1
+        ],
+        "attack": [
+          0,
+          1,
+          2
+        ],
+        "hurt": [
+          0,
+          1
+        ],
+        "death": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "form": "mushroom_mat:2",
+      "pose_frames": {
+        "idle": [
+          0,
+          1
+        ],
+        "attack": [
+          0,
+          1,
+          2
+        ],
+        "hurt": [
+          0,
+          1
+        ],
+        "death": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "form": "fog_corridor:1",
+      "pose_frames": {
+        "idle": [
+          0,
+          1
+        ],
+        "attack": [
+          0,
+          2,
+          3
+        ],
+        "hurt": [
+          0,
+          1
+        ],
+        "death": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "form": "fog_corridor:2",
+      "pose_frames": {
+        "idle": [
+          0,
+          1
+        ],
+        "attack": [
+          0,
+          2,
+          3
+        ],
+        "hurt": [
+          0,
+          1
+        ],
+        "death": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "form": "fog_runner:1",
+      "pose_frames": {
+        "idle": [
+          0,
+          1
+        ],
+        "attack": [
+          0,
+          2,
+          3
+        ],
+        "hurt": [
+          0,
+          1
+        ],
+        "death": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "form": "fog_runner:2",
+      "pose_frames": {
+        "idle": [
+          0,
+          1
+        ],
+        "attack": [
+          0,
+          2,
+          3
+        ],
+        "hurt": [
+          0,
+          1
+        ],
+        "death": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ]
+}

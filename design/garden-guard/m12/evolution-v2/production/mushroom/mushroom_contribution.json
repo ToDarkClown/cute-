@@ -1,0 +1,2076 @@
+{
+  "forms": {
+    "mushroom_burst:1": {
+      "actor": "mushroom",
+      "route": "mushroom_burst",
+      "tier": 1,
+      "name": "爆破菇",
+      "native_right": false,
+      "cell": [
+        128,
+        128
+      ],
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "hit_anchor": [
+        64,
+        83
+      ],
+      "attack_origin": [
+        27,
+        76
+      ],
+      "approved_original": "design/garden-guard/m12/evolution-v2/originals/mushroom.png",
+      "approved_original_sha256": "0ccaab721722cb7d97b48dba60bf99299ff17dadd9d85de37d22d790fa4b2cd7",
+      "approved_portrait": "design/garden-guard/m12/evolution-v2/portraits/mushroom_burst_1.png",
+      "approved_portrait_sha256": "ab1a2f95335a62829d978c6e2647575ad36f72d1f938d3fe266c7bf6691ea71d",
+      "approved_sprite": "design/garden-guard/m12/evolution-v2/sprites/mushroom_burst_1.png",
+      "approved_sprite_sha256": "7b9a451b232dbe10eb80842ce00ed94f6adfa707114e0fc9576709aeeade7e48",
+      "portrait_texture": "res://tests/m12_forms_v2/mushroom_burst_1_portrait.png",
+      "portrait_texture_sha256": "ab1a2f95335a62829d978c6e2647575ad36f72d1f938d3fe266c7bf6691ea71d",
+      "source_file": "design/garden-guard/m12/evolution-v2/production/mushroom/mushroom_burst_1_sheet.png",
+      "source_sha256": "2a9cfa1a90d2d9ef89cd513a693dcaef857f7b5dc301a769537138b9980293ce",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_method": "Four separately reference-conditioned body-animation sheets generated from the project-approved transparent mushroom portraits. Only selection, antialias edge cleaning and proportional registration; no source or runtime image redrawing by the registration code.",
+      "idle_opaque_pixels": 5165,
+      "idle_alpha_bounds": [
+        26,
+        12,
+        102,
+        116
+      ],
+      "all_frames_independent": true,
+      "scale_per_row": [
+        0.27296587926509186,
+        0.27296587926509186,
+        0.27296587926509186
+      ],
+      "pose_audit": "Authored poses; frame 1 is the exact owner-approved project sprite. Hurt uses the authored face-shielding flinch and the distinct open-eyed recovery posture also used as attack follow-through; the first pose starts the death sequence. No duplicate frames within any clip.",
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms_v2/mushroom_burst_1_idle.png",
+          "frames": 3,
+          "fps": 4,
+          "authored_poses": [
+            "approved_idle",
+            "blink",
+            "alert"
+          ],
+          "sha256": "522e7de98082988ffc0cb6cd1344cf9701997699c16ce0d30bcccaebb190a616",
+          "source_indices": [
+            1,
+            2,
+            3
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "7b9a451b232dbe10eb80842ce00ed94f6adfa707114e0fc9576709aeeade7e48",
+              "source_frame": 1,
+              "source_core_bbox": [
+                26,
+                12,
+                102,
+                116
+              ],
+              "source_crop": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "source_foot": [
+                64,
+                116
+              ],
+              "frame_bbox": [
+                26,
+                12,
+                102,
+                116
+              ],
+              "scale": 1.0,
+              "frame_sha256": "7d31d8116976695b3bc50ca165566070f779dac42ffdf374cb14d5b7cb62990a",
+              "approved_sprite": "design/garden-guard/m12/evolution-v2/sprites/mushroom_burst_1.png"
+            },
+            {
+              "source_sha256": "2a9cfa1a90d2d9ef89cd513a693dcaef857f7b5dc301a769537138b9980293ce",
+              "source_frame": 2,
+              "source_core_bbox": [
+                480,
+                17,
+                751,
+                391
+              ],
+              "source_crop": [
+                471,
+                8,
+                760,
+                400
+              ],
+              "source_foot": [
+                602.0,
+                391.0
+              ],
+              "frame_bbox": [
+                28,
+                13,
+                103,
+                116
+              ],
+              "scale": 0.27296587926509186,
+              "frame_sha256": "79b93f8bbc0eff5e93f7f328617cd3734511a8446e758b3a400311d4b053ec86",
+              "crop_to_frame": [
+                26,
+                11,
+                79,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "2a9cfa1a90d2d9ef89cd513a693dcaef857f7b5dc301a769537138b9980293ce",
+              "source_frame": 3,
+              "source_core_bbox": [
+                889,
+                5,
+                1158,
+                389
+              ],
+              "source_crop": [
+                880,
+                0,
+                1167,
+                398
+              ],
+              "source_foot": [
+                1014.0,
+                389.0
+              ],
+              "frame_bbox": [
+                27,
+                10,
+                101,
+                116
+              ],
+              "scale": 0.27296587926509186,
+              "frame_sha256": "b038678c6dedada53d0ef1a03890a17a8b100044d49a4deeb5dbc9ccd35c2743",
+              "crop_to_frame": [
+                25,
+                9,
+                78,
+                109
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms_v2/mushroom_burst_1_attack.png",
+          "frames": 3,
+          "fps": 8,
+          "authored_poses": [
+            "windup",
+            "release",
+            "follow_through"
+          ],
+          "sha256": "f35af9f1bd0328b74d2ea70c918a83e137874f7f6b0c8bb5436e98becd1c2a36",
+          "source_indices": [
+            4,
+            5,
+            6
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "2a9cfa1a90d2d9ef89cd513a693dcaef857f7b5dc301a769537138b9980293ce",
+              "source_frame": 4,
+              "source_core_bbox": [
+                68,
+                426,
+                335,
+                802
+              ],
+              "source_crop": [
+                59,
+                417,
+                344,
+                811
+              ],
+              "source_foot": [
+                217.0,
+                802.0
+              ],
+              "frame_bbox": [
+                20,
+                12,
+                94,
+                116
+              ],
+              "scale": 0.27296587926509186,
+              "frame_sha256": "823ecf45c1c163cb01f166965b436cbb4f91bc9cb65229d0775caad6aecff218",
+              "crop_to_frame": [
+                18,
+                10,
+                78,
+                108
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "2a9cfa1a90d2d9ef89cd513a693dcaef857f7b5dc301a769537138b9980293ce",
+              "source_frame": 5,
+              "source_core_bbox": [
+                506,
+                423,
+                773,
+                800
+              ],
+              "source_crop": [
+                497,
+                414,
+                782,
+                809
+              ],
+              "source_foot": [
+                648.0,
+                800.0
+              ],
+              "frame_bbox": [
+                22,
+                12,
+                96,
+                116
+              ],
+              "scale": 0.27296587926509186,
+              "frame_sha256": "12b7e03086deb09c0ff788c74033e2fb76f2e9cabc1b7266800c6053dea33f86",
+              "crop_to_frame": [
+                20,
+                10,
+                78,
+                108
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "2a9cfa1a90d2d9ef89cd513a693dcaef857f7b5dc301a769537138b9980293ce",
+              "source_frame": 6,
+              "source_core_bbox": [
+                897,
+                426,
+                1164,
+                801
+              ],
+              "source_crop": [
+                888,
+                417,
+                1173,
+                810
+              ],
+              "source_foot": [
+                1032.0,
+                801.0
+              ],
+              "frame_bbox": [
+                24,
+                13,
+                98,
+                116
+              ],
+              "scale": 0.27296587926509186,
+              "frame_sha256": "0fb572cdc3e3b55e1511d345cdb0aed72dd0d799f0dda7c6ef61dabe59f4ba1d",
+              "crop_to_frame": [
+                22,
+                11,
+                78,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms_v2/mushroom_burst_1_hurt.png",
+          "frames": 2,
+          "fps": 12,
+          "authored_poses": [
+            "recoil",
+            "return_to_guard"
+          ],
+          "sha256": "29dc7b59ae9d239fc1b1cb1581107c13552b0d2056e1156ffdf5a7f20bb389ee",
+          "source_indices": [
+            7,
+            6
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "2a9cfa1a90d2d9ef89cd513a693dcaef857f7b5dc301a769537138b9980293ce",
+              "source_frame": 7,
+              "source_core_bbox": [
+                70,
+                849,
+                348,
+                1223
+              ],
+              "source_crop": [
+                61,
+                840,
+                357,
+                1232
+              ],
+              "source_foot": [
+                224.0,
+                1223.0
+              ],
+              "frame_bbox": [
+                19,
+                13,
+                96,
+                116
+              ],
+              "scale": 0.27296587926509186,
+              "frame_sha256": "f0d21c536760cd6be2f5c51760ae794c9d8a9ea06c19bf6679edce951a6d7ac2",
+              "crop_to_frame": [
+                17,
+                11,
+                81,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "2a9cfa1a90d2d9ef89cd513a693dcaef857f7b5dc301a769537138b9980293ce",
+              "source_frame": 6,
+              "source_core_bbox": [
+                897,
+                426,
+                1164,
+                801
+              ],
+              "source_crop": [
+                888,
+                417,
+                1173,
+                810
+              ],
+              "source_foot": [
+                1032.0,
+                801.0
+              ],
+              "frame_bbox": [
+                24,
+                13,
+                98,
+                116
+              ],
+              "scale": 0.27296587926509186,
+              "frame_sha256": "0fb572cdc3e3b55e1511d345cdb0aed72dd0d799f0dda7c6ef61dabe59f4ba1d",
+              "crop_to_frame": [
+                22,
+                11,
+                78,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms_v2/mushroom_burst_1_death.png",
+          "frames": 3,
+          "fps": 6,
+          "authored_poses": [
+            "impact",
+            "kneel",
+            "fallen"
+          ],
+          "sha256": "01ef6fc3a975fd4e6b6b9ca66d9cf96c1e3811b37d8b00c01253b5710845ef60",
+          "source_indices": [
+            7,
+            8,
+            9
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "2a9cfa1a90d2d9ef89cd513a693dcaef857f7b5dc301a769537138b9980293ce",
+              "source_frame": 7,
+              "source_core_bbox": [
+                70,
+                849,
+                348,
+                1223
+              ],
+              "source_crop": [
+                61,
+                840,
+                357,
+                1232
+              ],
+              "source_foot": [
+                224.0,
+                1223.0
+              ],
+              "frame_bbox": [
+                19,
+                13,
+                96,
+                116
+              ],
+              "scale": 0.27296587926509186,
+              "frame_sha256": "f0d21c536760cd6be2f5c51760ae794c9d8a9ea06c19bf6679edce951a6d7ac2",
+              "crop_to_frame": [
+                17,
+                11,
+                81,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "2a9cfa1a90d2d9ef89cd513a693dcaef857f7b5dc301a769537138b9980293ce",
+              "source_frame": 8,
+              "source_core_bbox": [
+                453,
+                878,
+                738,
+                1220
+              ],
+              "source_crop": [
+                444,
+                869,
+                747,
+                1229
+              ],
+              "source_foot": [
+                612.0,
+                1220.0
+              ],
+              "frame_bbox": [
+                18,
+                22,
+                97,
+                116
+              ],
+              "scale": 0.27296587926509186,
+              "frame_sha256": "05e49a7952d8912db5ae11857f4b1821f252a7dab5a6f4a1301010fe9e9e262f",
+              "crop_to_frame": [
+                16,
+                20,
+                83,
+                98
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "2a9cfa1a90d2d9ef89cd513a693dcaef857f7b5dc301a769537138b9980293ce",
+              "source_frame": 9,
+              "source_core_bbox": [
+                832,
+                977,
+                1201,
+                1220
+              ],
+              "source_crop": [
+                823,
+                968,
+                1210,
+                1229
+              ],
+              "source_foot": [
+                987.0,
+                1220.0
+              ],
+              "frame_bbox": [
+                19,
+                49,
+                121,
+                116
+              ],
+              "scale": 0.27296587926509186,
+              "frame_sha256": "777e29f271299327b40b10b1d3637494ac07250c73a3237406232ae9771a26eb",
+              "crop_to_frame": [
+                17,
+                47,
+                106,
+                71
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        }
+      }
+    },
+    "mushroom_burst:2": {
+      "actor": "mushroom",
+      "route": "mushroom_burst",
+      "tier": 2,
+      "name": "爆破菇",
+      "native_right": false,
+      "cell": [
+        128,
+        128
+      ],
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "hit_anchor": [
+        64,
+        83
+      ],
+      "attack_origin": [
+        22,
+        77
+      ],
+      "approved_original": "design/garden-guard/m12/evolution-v2/originals/mushroom.png",
+      "approved_original_sha256": "0ccaab721722cb7d97b48dba60bf99299ff17dadd9d85de37d22d790fa4b2cd7",
+      "approved_portrait": "design/garden-guard/m12/evolution-v2/portraits/mushroom_burst_2.png",
+      "approved_portrait_sha256": "32938613716783541a5763235142b7d8050c52538ecf7b868eab207670b50aa8",
+      "approved_sprite": "design/garden-guard/m12/evolution-v2/sprites/mushroom_burst_2.png",
+      "approved_sprite_sha256": "7aab56c9f833dc7baad539a5d3ff271c747347c27bf7e0349e7042248fed2524",
+      "portrait_texture": "res://tests/m12_forms_v2/mushroom_burst_2_portrait.png",
+      "portrait_texture_sha256": "32938613716783541a5763235142b7d8050c52538ecf7b868eab207670b50aa8",
+      "source_file": "design/garden-guard/m12/evolution-v2/production/mushroom/mushroom_burst_2_sheet.png",
+      "source_sha256": "3fdc2c7a6895dcb52326f6b526b5ced411db01a9d0b9e24fb5537fd31f40edd1",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_method": "Four separately reference-conditioned body-animation sheets generated from the project-approved transparent mushroom portraits. Only selection, antialias edge cleaning and proportional registration; no source or runtime image redrawing by the registration code.",
+      "idle_opaque_pixels": 7541,
+      "idle_alpha_bounds": [
+        10,
+        8,
+        118,
+        116
+      ],
+      "all_frames_independent": true,
+      "scale_per_row": [
+        0.2849604221635884,
+        0.2849604221635884,
+        0.2849604221635884
+      ],
+      "pose_audit": "Authored poses; frame 1 is the exact owner-approved project sprite. Hurt uses the authored face-shielding flinch and the distinct open-eyed recovery posture also used as attack follow-through; the first pose starts the death sequence. No duplicate frames within any clip.",
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms_v2/mushroom_burst_2_idle.png",
+          "frames": 3,
+          "fps": 4,
+          "authored_poses": [
+            "approved_idle",
+            "blink",
+            "alert"
+          ],
+          "sha256": "cf878da2dc24763dcf4c86331251ee1fd38e293357a925823e1c6773f18518f5",
+          "source_indices": [
+            1,
+            2,
+            3
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "7aab56c9f833dc7baad539a5d3ff271c747347c27bf7e0349e7042248fed2524",
+              "source_frame": 1,
+              "source_core_bbox": [
+                10,
+                8,
+                118,
+                116
+              ],
+              "source_crop": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "source_foot": [
+                64,
+                116
+              ],
+              "frame_bbox": [
+                10,
+                8,
+                118,
+                116
+              ],
+              "scale": 1.0,
+              "frame_sha256": "6cfa650636b95bf47396478d1fabc5664cee660488c61e770b106dd0e076c250",
+              "approved_sprite": "design/garden-guard/m12/evolution-v2/sprites/mushroom_burst_2.png"
+            },
+            {
+              "source_sha256": "3fdc2c7a6895dcb52326f6b526b5ced411db01a9d0b9e24fb5537fd31f40edd1",
+              "source_frame": 2,
+              "source_core_bbox": [
+                465,
+                18,
+                798,
+                398
+              ],
+              "source_crop": [
+                456,
+                9,
+                807,
+                407
+              ],
+              "source_foot": [
+                591.0,
+                398.0
+              ],
+              "frame_bbox": [
+                16,
+                7,
+                112,
+                116
+              ],
+              "scale": 0.2849604221635884,
+              "frame_sha256": "2e373c3f357c69bde40ada22773b70d056248dd2b90629a694bbfd6b136c366a",
+              "crop_to_frame": [
+                14,
+                5,
+                100,
+                113
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "3fdc2c7a6895dcb52326f6b526b5ced411db01a9d0b9e24fb5537fd31f40edd1",
+              "source_frame": 3,
+              "source_core_bbox": [
+                885,
+                26,
+                1216,
+                398
+              ],
+              "source_crop": [
+                876,
+                17,
+                1225,
+                407
+              ],
+              "source_foot": [
+                1009.0,
+                398.0
+              ],
+              "frame_bbox": [
+                17,
+                9,
+                112,
+                116
+              ],
+              "scale": 0.2849604221635884,
+              "frame_sha256": "4c363236de966e0be63d9e55270c83355083a2c519db04b2146fe9655a743ae2",
+              "crop_to_frame": [
+                15,
+                7,
+                99,
+                111
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms_v2/mushroom_burst_2_attack.png",
+          "frames": 3,
+          "fps": 8,
+          "authored_poses": [
+            "windup",
+            "release",
+            "follow_through"
+          ],
+          "sha256": "197a52e57b28ed7fc190bb612ac8fe5377e86480eeaa726a0401abdae94b0147",
+          "source_indices": [
+            4,
+            5,
+            6
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "3fdc2c7a6895dcb52326f6b526b5ced411db01a9d0b9e24fb5537fd31f40edd1",
+              "source_frame": 4,
+              "source_core_bbox": [
+                31,
+                445,
+                371,
+                803
+              ],
+              "source_crop": [
+                22,
+                436,
+                380,
+                812
+              ],
+              "source_foot": [
+                173.0,
+                803.0
+              ],
+              "frame_bbox": [
+                11,
+                13,
+                109,
+                116
+              ],
+              "scale": 0.2849604221635884,
+              "frame_sha256": "4f3aa02f0a91ae2388dd13d05d16fbd56462062a32a44cdaa63d6e99ff5b8bf6",
+              "crop_to_frame": [
+                9,
+                11,
+                102,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "3fdc2c7a6895dcb52326f6b526b5ced411db01a9d0b9e24fb5537fd31f40edd1",
+              "source_frame": 5,
+              "source_core_bbox": [
+                461,
+                448,
+                818,
+                802
+              ],
+              "source_crop": [
+                452,
+                439,
+                827,
+                811
+              ],
+              "source_foot": [
+                592.0,
+                802.0
+              ],
+              "frame_bbox": [
+                15,
+                14,
+                118,
+                116
+              ],
+              "scale": 0.2849604221635884,
+              "frame_sha256": "12deb9c8e8e5d72facfc2604dcffc09002f03589fd1475650d7330f3a291cabb",
+              "crop_to_frame": [
+                13,
+                12,
+                107,
+                106
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "3fdc2c7a6895dcb52326f6b526b5ced411db01a9d0b9e24fb5537fd31f40edd1",
+              "source_frame": 6,
+              "source_core_bbox": [
+                891,
+                440,
+                1228,
+                802
+              ],
+              "source_crop": [
+                882,
+                431,
+                1237,
+                811
+              ],
+              "source_foot": [
+                1030.0,
+                802.0
+              ],
+              "frame_bbox": [
+                12,
+                12,
+                109,
+                116
+              ],
+              "scale": 0.2849604221635884,
+              "frame_sha256": "e1b47e8ca4e85fdf178b6876e91290b82b205d68f2f40896187b1f299ab6ed09",
+              "crop_to_frame": [
+                10,
+                10,
+                101,
+                108
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms_v2/mushroom_burst_2_hurt.png",
+          "frames": 2,
+          "fps": 12,
+          "authored_poses": [
+            "recoil",
+            "return_to_guard"
+          ],
+          "sha256": "1e51d9a37e908108dde58ec69fca43af1f0a62d21da1cd21106a7029c046bde4",
+          "source_indices": [
+            7,
+            6
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "3fdc2c7a6895dcb52326f6b526b5ced411db01a9d0b9e24fb5537fd31f40edd1",
+              "source_frame": 7,
+              "source_core_bbox": [
+                47,
+                864,
+                385,
+                1222
+              ],
+              "source_crop": [
+                38,
+                855,
+                394,
+                1231
+              ],
+              "source_foot": [
+                181.0,
+                1222.0
+              ],
+              "frame_bbox": [
+                14,
+                13,
+                111,
+                116
+              ],
+              "scale": 0.2849604221635884,
+              "frame_sha256": "ce4137953419d35a1dbe5136c055ec007402177a415cd176cdadb96d71f45200",
+              "crop_to_frame": [
+                12,
+                11,
+                101,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "3fdc2c7a6895dcb52326f6b526b5ced411db01a9d0b9e24fb5537fd31f40edd1",
+              "source_frame": 6,
+              "source_core_bbox": [
+                891,
+                440,
+                1228,
+                802
+              ],
+              "source_crop": [
+                882,
+                431,
+                1237,
+                811
+              ],
+              "source_foot": [
+                1030.0,
+                802.0
+              ],
+              "frame_bbox": [
+                12,
+                12,
+                109,
+                116
+              ],
+              "scale": 0.2849604221635884,
+              "frame_sha256": "e1b47e8ca4e85fdf178b6876e91290b82b205d68f2f40896187b1f299ab6ed09",
+              "crop_to_frame": [
+                10,
+                10,
+                101,
+                108
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms_v2/mushroom_burst_2_death.png",
+          "frames": 3,
+          "fps": 6,
+          "authored_poses": [
+            "impact",
+            "kneel",
+            "fallen"
+          ],
+          "sha256": "d19e6be1559a4e73afad8b7b63161e3db92bf5a57b53a050294ada9c47059bb1",
+          "source_indices": [
+            7,
+            8,
+            9
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "3fdc2c7a6895dcb52326f6b526b5ced411db01a9d0b9e24fb5537fd31f40edd1",
+              "source_frame": 7,
+              "source_core_bbox": [
+                47,
+                864,
+                385,
+                1222
+              ],
+              "source_crop": [
+                38,
+                855,
+                394,
+                1231
+              ],
+              "source_foot": [
+                181.0,
+                1222.0
+              ],
+              "frame_bbox": [
+                14,
+                13,
+                111,
+                116
+              ],
+              "scale": 0.2849604221635884,
+              "frame_sha256": "ce4137953419d35a1dbe5136c055ec007402177a415cd176cdadb96d71f45200",
+              "crop_to_frame": [
+                12,
+                11,
+                101,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "3fdc2c7a6895dcb52326f6b526b5ced411db01a9d0b9e24fb5537fd31f40edd1",
+              "source_frame": 8,
+              "source_core_bbox": [
+                435,
+                904,
+                803,
+                1221
+              ],
+              "source_crop": [
+                426,
+                895,
+                812,
+                1230
+              ],
+              "source_foot": [
+                613.0,
+                1221.0
+              ],
+              "frame_bbox": [
+                2,
+                25,
+                108,
+                116
+              ],
+              "scale": 0.2849604221635884,
+              "frame_sha256": "a4bb9eaa04f54390f5403041bcfcc2d4aaaad046d5dff412b6c053844e04e3bc",
+              "crop_to_frame": [
+                0,
+                23,
+                110,
+                95
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "3fdc2c7a6895dcb52326f6b526b5ced411db01a9d0b9e24fb5537fd31f40edd1",
+              "source_frame": 9,
+              "source_core_bbox": [
+                837,
+                973,
+                1235,
+                1218
+              ],
+              "source_crop": [
+                828,
+                964,
+                1244,
+                1227
+              ],
+              "source_foot": [
+                1017.0,
+                1218.0
+              ],
+              "frame_bbox": [
+                2,
+                45,
+                117,
+                116
+              ],
+              "scale": 0.2849604221635884,
+              "frame_sha256": "5ea699c27473cb5ae44bcf0dc6846c851c6957614592fc832e5cb7e4990a2e18",
+              "crop_to_frame": [
+                0,
+                43,
+                119,
+                75
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        }
+      }
+    },
+    "mushroom_mat:1": {
+      "actor": "mushroom",
+      "route": "mushroom_mat",
+      "tier": 1,
+      "name": "森林菌灵",
+      "native_right": false,
+      "cell": [
+        128,
+        128
+      ],
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "hit_anchor": [
+        64,
+        83
+      ],
+      "attack_origin": [
+        22,
+        80
+      ],
+      "approved_original": "design/garden-guard/m12/evolution-v2/originals/mushroom.png",
+      "approved_original_sha256": "0ccaab721722cb7d97b48dba60bf99299ff17dadd9d85de37d22d790fa4b2cd7",
+      "approved_portrait": "design/garden-guard/m12/evolution-v2/portraits/mushroom_mat_1.png",
+      "approved_portrait_sha256": "86cfdb8683b3403d48afd018f8a17d62048de52d8f8b951a35ecf613622af0c1",
+      "approved_sprite": "design/garden-guard/m12/evolution-v2/sprites/mushroom_mat_1.png",
+      "approved_sprite_sha256": "4b6eff43a876eebea3989da49e8f32ef93bc084431761832a42283fd2ac413ec",
+      "portrait_texture": "res://tests/m12_forms_v2/mushroom_mat_1_portrait.png",
+      "portrait_texture_sha256": "86cfdb8683b3403d48afd018f8a17d62048de52d8f8b951a35ecf613622af0c1",
+      "source_file": "design/garden-guard/m12/evolution-v2/production/mushroom/mushroom_mat_1_sheet.png",
+      "source_sha256": "e792153c4074a519e2b3b169d838375cde8f5f11962babbe09d3416ef07f1f6b",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_method": "Four separately reference-conditioned body-animation sheets generated from the project-approved transparent mushroom portraits. Only selection, antialias edge cleaning and proportional registration; no source or runtime image redrawing by the registration code.",
+      "idle_opaque_pixels": 5119,
+      "idle_alpha_bounds": [
+        26,
+        19,
+        102,
+        116
+      ],
+      "all_frames_independent": true,
+      "scale_per_row": [
+        0.25866666666666666,
+        0.25866666666666666,
+        0.25866666666666666
+      ],
+      "pose_audit": "Authored poses; frame 1 is the exact owner-approved project sprite. Hurt uses the authored face-shielding flinch and the distinct open-eyed recovery posture also used as attack follow-through; the first pose starts the death sequence. No duplicate frames within any clip.",
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms_v2/mushroom_mat_1_idle.png",
+          "frames": 3,
+          "fps": 4,
+          "authored_poses": [
+            "approved_idle",
+            "blink",
+            "alert"
+          ],
+          "sha256": "9d83258b7057282a2d5bb41b30dc7ca9d5c46d2a50c273f345a694c109d46dc9",
+          "source_indices": [
+            1,
+            2,
+            3
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "4b6eff43a876eebea3989da49e8f32ef93bc084431761832a42283fd2ac413ec",
+              "source_frame": 1,
+              "source_core_bbox": [
+                26,
+                19,
+                102,
+                116
+              ],
+              "source_crop": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "source_foot": [
+                64,
+                116
+              ],
+              "frame_bbox": [
+                26,
+                19,
+                102,
+                116
+              ],
+              "scale": 1.0,
+              "frame_sha256": "9b3ba616660a2fe8d8d3fbf9b707018fe5107311a086cd8f569d15208efd41c4",
+              "approved_sprite": "design/garden-guard/m12/evolution-v2/sprites/mushroom_mat_1.png"
+            },
+            {
+              "source_sha256": "e792153c4074a519e2b3b169d838375cde8f5f11962babbe09d3416ef07f1f6b",
+              "source_frame": 2,
+              "source_core_bbox": [
+                470,
+                11,
+                757,
+                386
+              ],
+              "source_crop": [
+                461,
+                2,
+                766,
+                395
+              ],
+              "source_foot": [
+                603.0,
+                386.0
+              ],
+              "frame_bbox": [
+                27,
+                18,
+                102,
+                116
+              ],
+              "scale": 0.25866666666666666,
+              "frame_sha256": "d2f9a10ea5dcd7536b79aedede210964fb61ef523fd11052033ff8220171b2ec",
+              "crop_to_frame": [
+                25,
+                16,
+                79,
+                102
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "e792153c4074a519e2b3b169d838375cde8f5f11962babbe09d3416ef07f1f6b",
+              "source_frame": 3,
+              "source_core_bbox": [
+                879,
+                7,
+                1162,
+                386
+              ],
+              "source_crop": [
+                870,
+                0,
+                1171,
+                395
+              ],
+              "source_foot": [
+                1006.0,
+                386.0
+              ],
+              "frame_bbox": [
+                29,
+                17,
+                103,
+                116
+              ],
+              "scale": 0.25866666666666666,
+              "frame_sha256": "da15e04dabb4c2efcb3f6fa3e4cc21e70ad9f759a2f7bb502fcd4a95ee0b1c2e",
+              "crop_to_frame": [
+                27,
+                16,
+                78,
+                102
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms_v2/mushroom_mat_1_attack.png",
+          "frames": 3,
+          "fps": 8,
+          "authored_poses": [
+            "windup",
+            "sow",
+            "follow_through"
+          ],
+          "sha256": "f5d9c5d29496ee2a2498086e42c999155da71ea5074a3a5af5fb5ce7e335ad68",
+          "source_indices": [
+            4,
+            5,
+            6
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "e792153c4074a519e2b3b169d838375cde8f5f11962babbe09d3416ef07f1f6b",
+              "source_frame": 4,
+              "source_core_bbox": [
+                49,
+                433,
+                351,
+                803
+              ],
+              "source_crop": [
+                40,
+                424,
+                360,
+                812
+              ],
+              "source_foot": [
+                194.0,
+                803.0
+              ],
+              "frame_bbox": [
+                24,
+                20,
+                103,
+                116
+              ],
+              "scale": 0.25866666666666666,
+              "frame_sha256": "f51d99fc0045c06b44e206b0e3f74b634aea75bcca2f2b9506b24535e087ec7c",
+              "crop_to_frame": [
+                22,
+                18,
+                83,
+                100
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "e792153c4074a519e2b3b169d838375cde8f5f11962babbe09d3416ef07f1f6b",
+              "source_frame": 5,
+              "source_core_bbox": [
+                466,
+                431,
+                776,
+                806
+              ],
+              "source_crop": [
+                457,
+                422,
+                785,
+                815
+              ],
+              "source_foot": [
+                641.0,
+                806.0
+              ],
+              "frame_bbox": [
+                16,
+                18,
+                97,
+                116
+              ],
+              "scale": 0.25866666666666666,
+              "frame_sha256": "8987dff81161d987efd44d52523bf060bab80596ded160f327c862c9809dcd82",
+              "crop_to_frame": [
+                14,
+                16,
+                85,
+                102
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "e792153c4074a519e2b3b169d838375cde8f5f11962babbe09d3416ef07f1f6b",
+              "source_frame": 6,
+              "source_core_bbox": [
+                893,
+                429,
+                1179,
+                802
+              ],
+              "source_crop": [
+                884,
+                420,
+                1188,
+                811
+              ],
+              "source_foot": [
+                1031.0,
+                802.0
+              ],
+              "frame_bbox": [
+                26,
+                19,
+                101,
+                116
+              ],
+              "scale": 0.25866666666666666,
+              "frame_sha256": "bb80af705af48826047412d673bea03745e2121a71bb86769098b03f17f864fd",
+              "crop_to_frame": [
+                24,
+                17,
+                79,
+                101
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms_v2/mushroom_mat_1_hurt.png",
+          "frames": 2,
+          "fps": 12,
+          "authored_poses": [
+            "recoil",
+            "return_to_guard"
+          ],
+          "sha256": "7a9c81b4a30a182611fc224f00e2e88b88f9348cda1c202de5084c55f711197b",
+          "source_indices": [
+            7,
+            6
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "e792153c4074a519e2b3b169d838375cde8f5f11962babbe09d3416ef07f1f6b",
+              "source_frame": 7,
+              "source_core_bbox": [
+                64,
+                842,
+                366,
+                1215
+              ],
+              "source_crop": [
+                55,
+                833,
+                375,
+                1224
+              ],
+              "source_foot": [
+                249.0,
+                1215.0
+              ],
+              "frame_bbox": [
+                14,
+                19,
+                93,
+                116
+              ],
+              "scale": 0.25866666666666666,
+              "frame_sha256": "98df3f330f1bb0d275abcc8bb0518ee754d02416d000c88355acc75ed1a25e70",
+              "crop_to_frame": [
+                12,
+                17,
+                83,
+                101
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "e792153c4074a519e2b3b169d838375cde8f5f11962babbe09d3416ef07f1f6b",
+              "source_frame": 6,
+              "source_core_bbox": [
+                893,
+                429,
+                1179,
+                802
+              ],
+              "source_crop": [
+                884,
+                420,
+                1188,
+                811
+              ],
+              "source_foot": [
+                1031.0,
+                802.0
+              ],
+              "frame_bbox": [
+                26,
+                19,
+                101,
+                116
+              ],
+              "scale": 0.25866666666666666,
+              "frame_sha256": "bb80af705af48826047412d673bea03745e2121a71bb86769098b03f17f864fd",
+              "crop_to_frame": [
+                24,
+                17,
+                79,
+                101
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms_v2/mushroom_mat_1_death.png",
+          "frames": 3,
+          "fps": 6,
+          "authored_poses": [
+            "impact",
+            "kneel",
+            "fallen"
+          ],
+          "sha256": "dabcdf5ec0ae1de29ff40a5d58be0780d1dace2d2da451269cce349074dd9599",
+          "source_indices": [
+            7,
+            8,
+            9
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "e792153c4074a519e2b3b169d838375cde8f5f11962babbe09d3416ef07f1f6b",
+              "source_frame": 7,
+              "source_core_bbox": [
+                64,
+                842,
+                366,
+                1215
+              ],
+              "source_crop": [
+                55,
+                833,
+                375,
+                1224
+              ],
+              "source_foot": [
+                249.0,
+                1215.0
+              ],
+              "frame_bbox": [
+                14,
+                19,
+                93,
+                116
+              ],
+              "scale": 0.25866666666666666,
+              "frame_sha256": "98df3f330f1bb0d275abcc8bb0518ee754d02416d000c88355acc75ed1a25e70",
+              "crop_to_frame": [
+                12,
+                17,
+                83,
+                101
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "e792153c4074a519e2b3b169d838375cde8f5f11962babbe09d3416ef07f1f6b",
+              "source_frame": 8,
+              "source_core_bbox": [
+                449,
+                878,
+                749,
+                1212
+              ],
+              "source_crop": [
+                440,
+                869,
+                758,
+                1221
+              ],
+              "source_foot": [
+                621.0,
+                1212.0
+              ],
+              "frame_bbox": [
+                17,
+                29,
+                95,
+                116
+              ],
+              "scale": 0.25866666666666666,
+              "frame_sha256": "863d3873c533779c9c352150b82002c655b6fcd1a15478bfd6fb3a29e0ea0a2e",
+              "crop_to_frame": [
+                15,
+                27,
+                82,
+                91
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "e792153c4074a519e2b3b169d838375cde8f5f11962babbe09d3416ef07f1f6b",
+              "source_frame": 9,
+              "source_core_bbox": [
+                824,
+                943,
+                1217,
+                1221
+              ],
+              "source_crop": [
+                815,
+                934,
+                1226,
+                1230
+              ],
+              "source_foot": [
+                924.0,
+                1221.0
+              ],
+              "frame_bbox": [
+                24,
+                43,
+                126,
+                116
+              ],
+              "scale": 0.25866666666666666,
+              "frame_sha256": "2a665b057c5eb259502a8d6998e149c1e8e739c75c831d34261b9d438b3e9937",
+              "crop_to_frame": [
+                22,
+                41,
+                106,
+                77
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        }
+      }
+    },
+    "mushroom_mat:2": {
+      "actor": "mushroom",
+      "route": "mushroom_mat",
+      "tier": 2,
+      "name": "森林菌灵",
+      "native_right": false,
+      "cell": [
+        128,
+        128
+      ],
+      "foot": 52,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "hit_anchor": [
+        64,
+        83
+      ],
+      "attack_origin": [
+        11,
+        78
+      ],
+      "approved_original": "design/garden-guard/m12/evolution-v2/originals/mushroom.png",
+      "approved_original_sha256": "0ccaab721722cb7d97b48dba60bf99299ff17dadd9d85de37d22d790fa4b2cd7",
+      "approved_portrait": "design/garden-guard/m12/evolution-v2/portraits/mushroom_mat_2.png",
+      "approved_portrait_sha256": "f230af8968e72bf3da3bdadcf7cdf7a197de8def7b160d4a30106df8e73a300f",
+      "approved_sprite": "design/garden-guard/m12/evolution-v2/sprites/mushroom_mat_2.png",
+      "approved_sprite_sha256": "2d9ceb9f9259d24cb77e13efe0abbf712f1e1db3e7e005d64e76c4b29322ae9f",
+      "portrait_texture": "res://tests/m12_forms_v2/mushroom_mat_2_portrait.png",
+      "portrait_texture_sha256": "f230af8968e72bf3da3bdadcf7cdf7a197de8def7b160d4a30106df8e73a300f",
+      "source_file": "design/garden-guard/m12/evolution-v2/production/mushroom/mushroom_mat_2_sheet.png",
+      "source_sha256": "2eeb1d1ddab4b6003d3ad236e5efa9a3eff58d3b75c01970d78f76bc8758fd57",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_method": "Four separately reference-conditioned body-animation sheets generated from the project-approved transparent mushroom portraits. Only selection, antialias edge cleaning and proportional registration; no source or runtime image redrawing by the registration code.",
+      "idle_opaque_pixels": 8276,
+      "idle_alpha_bounds": [
+        5,
+        11,
+        123,
+        116
+      ],
+      "all_frames_independent": true,
+      "scale_per_row": [
+        0.3020304568527919,
+        0.3020304568527919,
+        0.3020304568527919
+      ],
+      "pose_audit": "Authored poses; frame 1 is the exact owner-approved project sprite. Hurt uses the authored face-shielding flinch and the distinct open-eyed recovery posture also used as attack follow-through; the first pose starts the death sequence. No duplicate frames within any clip.",
+      "clips": {
+        "idle": {
+          "path": "res://tests/m12_forms_v2/mushroom_mat_2_idle.png",
+          "frames": 3,
+          "fps": 4,
+          "authored_poses": [
+            "approved_idle",
+            "blink",
+            "alert"
+          ],
+          "sha256": "7ea6b07dae765dfcf203a850281024d78914bd94ef6c3d7590d747de184e0c46",
+          "source_indices": [
+            1,
+            2,
+            3
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "2d9ceb9f9259d24cb77e13efe0abbf712f1e1db3e7e005d64e76c4b29322ae9f",
+              "source_frame": 1,
+              "source_core_bbox": [
+                5,
+                11,
+                123,
+                116
+              ],
+              "source_crop": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "source_foot": [
+                64,
+                116
+              ],
+              "frame_bbox": [
+                5,
+                11,
+                123,
+                116
+              ],
+              "scale": 1.0,
+              "frame_sha256": "e56ca55fdef2d8755059f6bc52145cdae39365698174f9eb6a4a12ca054408bf",
+              "approved_sprite": "design/garden-guard/m12/evolution-v2/sprites/mushroom_mat_2.png"
+            },
+            {
+              "source_sha256": "2eeb1d1ddab4b6003d3ad236e5efa9a3eff58d3b75c01970d78f76bc8758fd57",
+              "source_frame": 2,
+              "source_core_bbox": [
+                443,
+                33,
+                807,
+                371
+              ],
+              "source_crop": [
+                434,
+                24,
+                816,
+                380
+              ],
+              "source_foot": [
+                623.0,
+                371.0
+              ],
+              "frame_bbox": [
+                7,
+                12,
+                118,
+                116
+              ],
+              "scale": 0.3020304568527919,
+              "frame_sha256": "9d4b1e92fe831fdd9818d6c25b2a597684bbd99d1e2f8c2ea7dbab7fd1a69484",
+              "crop_to_frame": [
+                5,
+                10,
+                115,
+                108
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "2eeb1d1ddab4b6003d3ad236e5efa9a3eff58d3b75c01970d78f76bc8758fd57",
+              "source_frame": 3,
+              "source_core_bbox": [
+                848,
+                28,
+                1221,
+                372
+              ],
+              "source_crop": [
+                839,
+                19,
+                1230,
+                381
+              ],
+              "source_foot": [
+                1030.0,
+                372.0
+              ],
+              "frame_bbox": [
+                7,
+                11,
+                121,
+                116
+              ],
+              "scale": 0.3020304568527919,
+              "frame_sha256": "d91326f629e746cebada07fcda299115d36dc7f44d5f7b1af2e144f8e7a2b6a5",
+              "crop_to_frame": [
+                5,
+                9,
+                118,
+                109
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        },
+        "attack": {
+          "path": "res://tests/m12_forms_v2/mushroom_mat_2_attack.png",
+          "frames": 3,
+          "fps": 8,
+          "authored_poses": [
+            "windup",
+            "sow",
+            "follow_through"
+          ],
+          "sha256": "fc35c3a1be7c2614f03454467fb5a0c5226b37f883d4b7205de83fc5b4785b96",
+          "source_indices": [
+            4,
+            5,
+            6
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "2eeb1d1ddab4b6003d3ad236e5efa9a3eff58d3b75c01970d78f76bc8758fd57",
+              "source_frame": 4,
+              "source_core_bbox": [
+                30,
+                441,
+                395,
+                777
+              ],
+              "source_crop": [
+                21,
+                432,
+                404,
+                786
+              ],
+              "source_foot": [
+                213.0,
+                777.0
+              ],
+              "frame_bbox": [
+                6,
+                13,
+                118,
+                116
+              ],
+              "scale": 0.3020304568527919,
+              "frame_sha256": "b9be65dddf39efbaa519d856ff2a102815cf4f79400042a2da748ee3d622336f",
+              "crop_to_frame": [
+                4,
+                11,
+                116,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "2eeb1d1ddab4b6003d3ad236e5efa9a3eff58d3b75c01970d78f76bc8758fd57",
+              "source_frame": 5,
+              "source_core_bbox": [
+                445,
+                441,
+                824,
+                776
+              ],
+              "source_crop": [
+                436,
+                432,
+                833,
+                785
+              ],
+              "source_foot": [
+                643.0,
+                776.0
+              ],
+              "frame_bbox": [
+                2,
+                13,
+                118,
+                116
+              ],
+              "scale": 0.3020304568527919,
+              "frame_sha256": "10c0e91644a41b8f8d69143e3fb04c2a93eb468c49dab786183d643df3011c99",
+              "crop_to_frame": [
+                0,
+                11,
+                120,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "2eeb1d1ddab4b6003d3ad236e5efa9a3eff58d3b75c01970d78f76bc8758fd57",
+              "source_frame": 6,
+              "source_core_bbox": [
+                850,
+                439,
+                1244,
+                775
+              ],
+              "source_crop": [
+                841,
+                430,
+                1253,
+                784
+              ],
+              "source_foot": [
+                1052.0,
+                775.0
+              ],
+              "frame_bbox": [
+                2,
+                13,
+                122,
+                116
+              ],
+              "scale": 0.3020304568527919,
+              "frame_sha256": "aac7f389379c3be378873a4819b2debd089cec35cbb457b356e7aaafdeb92ff2",
+              "crop_to_frame": [
+                0,
+                11,
+                124,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        },
+        "hurt": {
+          "path": "res://tests/m12_forms_v2/mushroom_mat_2_hurt.png",
+          "frames": 2,
+          "fps": 12,
+          "authored_poses": [
+            "recoil",
+            "return_to_guard"
+          ],
+          "sha256": "956330411b224bbcdb19260f6a3756de87176f83dd78cb011b4273555d947d15",
+          "source_indices": [
+            7,
+            6
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "2eeb1d1ddab4b6003d3ad236e5efa9a3eff58d3b75c01970d78f76bc8758fd57",
+              "source_frame": 7,
+              "source_core_bbox": [
+                42,
+                861,
+                403,
+                1198
+              ],
+              "source_crop": [
+                33,
+                852,
+                412,
+                1207
+              ],
+              "source_foot": [
+                220.5,
+                1198.0
+              ],
+              "frame_bbox": [
+                8,
+                13,
+                118,
+                116
+              ],
+              "scale": 0.3020304568527919,
+              "frame_sha256": "cd7023518cc55f54824dccd4c30cc32c976ba4b7e9fb0f6613c23e72bbd41170",
+              "crop_to_frame": [
+                6,
+                11,
+                114,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "2eeb1d1ddab4b6003d3ad236e5efa9a3eff58d3b75c01970d78f76bc8758fd57",
+              "source_frame": 6,
+              "source_core_bbox": [
+                850,
+                439,
+                1244,
+                775
+              ],
+              "source_crop": [
+                841,
+                430,
+                1253,
+                784
+              ],
+              "source_foot": [
+                1052.0,
+                775.0
+              ],
+              "frame_bbox": [
+                2,
+                13,
+                122,
+                116
+              ],
+              "scale": 0.3020304568527919,
+              "frame_sha256": "aac7f389379c3be378873a4819b2debd089cec35cbb457b356e7aaafdeb92ff2",
+              "crop_to_frame": [
+                0,
+                11,
+                124,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        },
+        "death": {
+          "path": "res://tests/m12_forms_v2/mushroom_mat_2_death.png",
+          "frames": 3,
+          "fps": 6,
+          "authored_poses": [
+            "impact",
+            "kneel",
+            "fallen"
+          ],
+          "sha256": "6ac52d68a912a5f44b45709692f759ff37d52846df481df383cc145ef2eea01a",
+          "source_indices": [
+            7,
+            8,
+            9
+          ],
+          "native_right": false,
+          "origin": [
+            {
+              "source_sha256": "2eeb1d1ddab4b6003d3ad236e5efa9a3eff58d3b75c01970d78f76bc8758fd57",
+              "source_frame": 7,
+              "source_core_bbox": [
+                42,
+                861,
+                403,
+                1198
+              ],
+              "source_crop": [
+                33,
+                852,
+                412,
+                1207
+              ],
+              "source_foot": [
+                220.5,
+                1198.0
+              ],
+              "frame_bbox": [
+                8,
+                13,
+                118,
+                116
+              ],
+              "scale": 0.3020304568527919,
+              "frame_sha256": "cd7023518cc55f54824dccd4c30cc32c976ba4b7e9fb0f6613c23e72bbd41170",
+              "crop_to_frame": [
+                6,
+                11,
+                114,
+                107
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "2eeb1d1ddab4b6003d3ad236e5efa9a3eff58d3b75c01970d78f76bc8758fd57",
+              "source_frame": 8,
+              "source_core_bbox": [
+                435,
+                896,
+                805,
+                1204
+              ],
+              "source_crop": [
+                426,
+                887,
+                814,
+                1213
+              ],
+              "source_foot": [
+                614.0,
+                1204.0
+              ],
+              "frame_bbox": [
+                8,
+                22,
+                121,
+                116
+              ],
+              "scale": 0.3020304568527919,
+              "frame_sha256": "08b0ceb31417b9f10e5a1a15f0c366fc8f0e202a140f6b063910b4e135f772ea",
+              "crop_to_frame": [
+                6,
+                20,
+                117,
+                98
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            },
+            {
+              "source_sha256": "2eeb1d1ddab4b6003d3ad236e5efa9a3eff58d3b75c01970d78f76bc8758fd57",
+              "source_frame": 9,
+              "source_core_bbox": [
+                833,
+                968,
+                1221,
+                1204
+              ],
+              "source_crop": [
+                824,
+                959,
+                1230,
+                1213
+              ],
+              "source_foot": [
+                1021.0,
+                1204.0
+              ],
+              "frame_bbox": [
+                5,
+                43,
+                124,
+                116
+              ],
+              "scale": 0.3020304568527919,
+              "frame_sha256": "abd2389d0437730cd53b34a55565756a3cd8b343be6099323bf39066d4170a20",
+              "crop_to_frame": [
+                3,
+                41,
+                123,
+                77
+              ],
+              "component_alpha": 140,
+              "alpha_halo": 5
+            }
+          ]
+        }
+      }
+    }
+  }
+}

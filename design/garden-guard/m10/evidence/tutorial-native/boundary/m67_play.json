@@ -1,0 +1,646 @@
+{
+	"complete": true,
+	"failures": [],
+	"ready": {
+		"actual_actor_stats": {
+			"bell": {
+				"cost": 3,
+				"damage": 0,
+				"high_radius": 182,
+				"hp": 42,
+				"radius": 182,
+				"unlocked": false
+			},
+			"bigmouth": {
+				"cost": 2,
+				"damage": 9,
+				"high_radius": 94,
+				"hp": 78,
+				"radius": 94,
+				"unlocked": true
+			},
+			"claude": {
+				"cost": 5,
+				"damage": 6,
+				"high_radius": 112,
+				"hp": 46,
+				"radius": 112,
+				"unlocked": false
+			},
+			"deepseek": {
+				"cost": 4,
+				"damage": 7,
+				"high_radius": 116,
+				"hp": 46,
+				"radius": 116,
+				"unlocked": false
+			},
+			"fog": {
+				"cost": 3,
+				"damage": 2,
+				"high_radius": 97,
+				"hp": 40,
+				"radius": 97,
+				"unlocked": false
+			},
+			"healer": {
+				"cost": 2,
+				"damage": 0,
+				"high_radius": 184,
+				"hp": 44,
+				"radius": 184,
+				"unlocked": true
+			},
+			"longneck": {
+				"cost": 5,
+				"damage": 8,
+				"high_radius": 104,
+				"hp": 44,
+				"radius": 104,
+				"unlocked": false
+			},
+			"mushroom": {
+				"cost": 6,
+				"damage": 8,
+				"high_radius": 116,
+				"hp": 40,
+				"radius": 116,
+				"unlocked": false
+			}
+		},
+		"bgm": {
+			"loaded": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3",
+			"playing": true,
+			"region": "region-01",
+			"required": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3"
+		},
+		"candidate_id": "G003-4aa0c99f72ed1c6452",
+		"casualty": {
+			"attack": 4,
+			"enemy": "slime",
+			"hits": 16,
+			"hp_after": 0,
+			"scope": "controlled repeated actual enemy normal attacks (not natural wave performance)",
+			"uid": 1
+		},
+		"effective_id": "fa7e485c83037a9216da2630f4d8cc0d8cd5b312c7bcd0e2acc3888e3d71213d",
+		"first_encounters": [],
+		"growth": {
+			"budget": 4784,
+			"id": "C",
+			"includes_defeat_income": false,
+			"includes_garden_income": false,
+			"includes_garden_purchases": false,
+			"includes_replays": false,
+			"income": 3200,
+			"income_source": "sequential_candidate_reward_budget",
+			"label": "自然正常养成 · 均衡",
+			"opening": 6000,
+			"purchases": [
+				{
+					"after": 0,
+					"cost": 1500,
+					"gate": "",
+					"id": "roots",
+					"rank": 1
+				},
+				{
+					"after": 2,
+					"cost": 3000,
+					"gate": "",
+					"id": "watch",
+					"rank": 1
+				}
+			],
+			"ranks": {
+				"roots": 1,
+				"watch": 1
+			},
+			"remaining": 4700,
+			"simulated_after": 2,
+			"spent": 4500,
+			"style": "balanced",
+			"uses_random_game_income": false
+		},
+		"growth_hash": "157533c83d70757350774e0f9151bad2f0af9a56b308e322984c1a6a9be094d1",
+		"id": "G003",
+		"initial_food": 6,
+		"m10": {
+			"base_m9_effective_id": "cfb39b908475592fde039e658f16a7760e9633d6a94eec21f830a72515d7391f",
+			"early_dual": false,
+			"id": "G003",
+			"old_spacing": false,
+			"producer_sha256": "4c7d8dd1ae42db0b4b967b07dcc09d7796e8ef14ab1a0c185fe12cb59df47be7",
+			"profile_tag": "m10",
+			"schema": "m10.runtime/1",
+			"scripts": {
+				"tests/m10_badges/route_badges.svg": "7f78c5c775336cafd94d5d72a30fb8ce29c621b02d52799e3558309b7dc98973",
+				"tests/m10_burn_ink.gd": "c737b7de50834497482f6a3de317a52dcee62b99fa8dcd607c479023a703829e",
+				"tests/m10_burn_state.gd": "a71b94644b05aa98fb20ab293e3bb70d8db3162643fbe1d5b531ff43dddbe076",
+				"tests/m10_cadence_recorder.gd": "0aa7a83f26ed42d5dee899e1d41c8d0406d6b461d4447994cfec8118f5e78ff9",
+				"tests/m10_campaign_rules.gd": "225a25c8410166f811a09dc86bc516ea9fb505475044987fceb158373c8e4582",
+				"tests/m10_cast_origins.gd": "e20c27ab447829ab1ae8b39b9f849bca51b0f2fe7ce44721db8ea92fe94041f5",
+				"tests/m10_combat.gd": "ade295ade4c204c28af3318e0d5cd7f945508d90dffd9d04df3644d315d6b873",
+				"tests/m10_enemy_hud.gd": "71faeac783b545d3bc8f8bf564e8e0fb4e5f40ee1790fc9b94973eeb3608fcac",
+				"tests/m10_route_badge.gd": "507bdcba56f9091b15bfcdb7491e247e9666b2328a8bfd5f8b816ae96aac7ac0",
+				"tests/m10_spacing.gd": "5b07f00d0e29883df32bdb833c8031a89b6de3d51752899c8fbb7cedf89ac2ca",
+				"tests/m10_spacing_controlled.gd": "a7955b3e7cdee869f9e71ee21dc9d37e9180d7aa688529e3f64d33f9f9f700af",
+				"tests/m10_spacing_metrics.gd": "5d73d7f0227fa592413529e25943806546227c0ea6657ffd7f073f086191cca8",
+				"tests/m2_g134_hud.gd": "5846ddfc5a07910450ce9b10470d0518cc59346113c45ce75d2716bff3da7317",
+				"tests/m67_app.gd": "8a4512498ca3a99824eecae77bcfc40da9232e05dc28ce8ebdbb8056d4e1a542",
+				"tests/m67_combat.gd": "5d8452f0904967112bb9d183aca4f4c87aeaac6c8f8f04acc8081d1b7771ec1e",
+				"tests/m67_guide.gd": "feb4101f7c94b25d7f84aadfd8b5f9f1e93cdd00f4e950d90a3c8dc5058a1472",
+				"tests/m67_input.gd": "dc5cd59f155b6f1ec70925c03bc08daf61e2c8dd2a11a566fc2782fd94e3c93c",
+				"tests/m67_map_view.gd": "b00548353402aaeae7ebe5f7188d1d4082a71ab4dc642c22c1684737f5dbf1da",
+				"tests/m67_play.gd": "139c8d5ca9a4f5da4fee49f45a664020249ebaf4ee12d467233bb02542970f76",
+				"tests/m67_session.gd": "baf0319eabf0e13ec3be641f32e9669eafc342aae45d870d7ed8718cf240449b",
+				"tests/m8_contact_ink.gd": "4aba3011ec550d6b2773bdc0202c2dc035ff7e6dc02d8d200355a2a87f3cac5d",
+				"tests/m8_field_ink.gd": "d9b817dede0c9503d5891cb212ca3ea4dcb35a8b83f4201e5d8bed6f6467a4f8",
+				"tests/m8_fire_field.gd": "eace9a0e7b17d74cefda82e35dedb752668b84000d9fc43d9ef1e5fd6c13a5ce",
+				"tests/m9_campaign_rules.gd": "309fb7ae6e33a88dd0e173abd3341f925b7beb6de47e961d40cc6cdf315e4678",
+				"tests/m9_fire_ink.gd": "fc047a406365df63fec37f080f3bc1566f85b2fd3479ac6ea1d84e648b3da580",
+				"tests/m9_guard_card.gd": "bb5678a6d0a9cd16812ba80db373a79cbcd6f633f53f9f73f61845628a3f494e",
+				"tests/m9_guard_card_data.gd": "c914c2fd14cb241e085cef5909c319f7559e692e1dfdda9cf01639d013401723",
+				"tests/m9_guide.gd": "ac75692f52731f2d6292e9ce92ccf357138ee5d7ed00d7d388392e42bcd011a9",
+				"tests/rework_campaign_model.gd": "9258c7aa2e0a6c4670ab94ecc107327bf69bbdb21fd6788132dafc4baa51911d",
+				"tests/rework_evolution_vignette.gd": "b8df61f20e6284b3cb67f334aebb7398e791474c388c9d36ef26c288abf91ef6",
+				"tests/rework_ui_marks.gd": "a3f514b624485f8cf489d037b62fd50de43d88b13d1900badb65c04c5f75f9c3"
+			},
+			"wave_index_sha256": "d1955cac8f008ec31f48c492804d636c338de05a0cdc0c0ea6e335ad58023f96",
+			"wave_sha256": "eb8a7b19bde1db39ed7f7ebd8e654eb950d8658fa700514facce9ea4b63c75a6"
+		},
+		"m8": {
+			"base_effective_id": "b15aac5b8128e1a9187642e0ccf796b5bbec9b46903be2f92053093519065199",
+			"cards": true,
+			"fx": true,
+			"mat_limit": 2,
+			"mode": "full",
+			"skills": true
+		},
+		"m9": {
+			"early_dual": false,
+			"economy": {
+				"cat_cost": 5,
+				"e1": 4,
+				"e2": 4,
+				"harvest": "unchanged-m8-per-harvest"
+			},
+			"id": "G003",
+			"offer_waves": [
+				1
+			],
+			"old_to_new": {
+				"1": 1,
+				"2": 2
+			},
+			"producer_sha256": "4dc0685a4b2bf61338d068064214a23571482f7fc2d2865b6af764e665501c6a",
+			"profile_tag": "m9",
+			"revision": "m9.rhythm/1.0",
+			"rhythm": [
+				{
+					"direct": 8,
+					"lane_direct": {
+						"0": 4,
+						"1": 4
+					},
+					"name": "开局布防",
+					"old_wave": 1,
+					"purpose": "开局布防 · 清群爽潮",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 138,
+					"wave": 1
+				},
+				{
+					"direct": 10,
+					"lane_direct": {
+						"0": 4,
+						"1": 6
+					},
+					"name": "二线站稳",
+					"old_wave": 2,
+					"purpose": "二线站稳 · 多口轮攻",
+					"role": "original",
+					"showcase": false,
+					"tail_tick": 230,
+					"wave": 2
+				},
+				{
+					"direct": 9,
+					"lane_direct": {
+						"0": 5,
+						"1": 4
+					},
+					"name": "田边来客",
+					"old_wave": null,
+					"purpose": "短小编队；留出观察守卫进化和重新布阵的时间。",
+					"role": "lesson",
+					"showcase": false,
+					"tail_tick": 184,
+					"wave": 3
+				},
+				{
+					"direct": 13,
+					"lane_direct": {
+						"0": 5,
+						"1": 8
+					},
+					"name": "满垄丰收",
+					"old_wave": null,
+					"purpose": "轻型怪集中分批涌入主火力区，让已成型的范围阵容打满。",
+					"role": "bloom",
+					"showcase": true,
+					"tail_tick": 322,
+					"wave": 4
+				},
+				{
+					"direct": 11,
+					"lane_direct": {
+						"0": 6,
+						"1": 5
+					},
+					"name": "回弯追逐",
+					"old_wave": null,
+					"purpose": "速度不同的两队在弯道接近，放在折返处的守卫可反复打到。",
+					"role": "bend",
+					"showcase": false,
+					"tail_tick": 230,
+					"wave": 5
+				}
+			],
+			"route_capacity": 1,
+			"schema": "m9.runtime/1",
+			"scripts": {
+				"tests/m3_session.gd": "6a12f46a9d4cb6ea143aaf29f640ade09a6172726bebf17d78909592411dc0e0",
+				"tests/m45_catalog.gd": "1d6f6ab4099c99085a5016027d5400cdff382f7b33f5f797f47d4e83ed1c0b06",
+				"tests/m45_effective.gd": "06eb76c8b5abfdfb91d25f1a72ff690648d1680a86560ff2552b70473316affe",
+				"tests/m45_q07.gd": "dd7e35ce2a0bd6caeea6fdfa4e01b191365ad75296640f3ad5f8beedcb4bf3b7",
+				"tests/m67_app.gd": "8a4512498ca3a99824eecae77bcfc40da9232e05dc28ce8ebdbb8056d4e1a542",
+				"tests/m67_guide.gd": "feb4101f7c94b25d7f84aadfd8b5f9f1e93cdd00f4e950d90a3c8dc5058a1472",
+				"tests/m67_input.gd": "dc5cd59f155b6f1ec70925c03bc08daf61e2c8dd2a11a566fc2782fd94e3c93c",
+				"tests/m67_map_view.gd": "b00548353402aaeae7ebe5f7188d1d4082a71ab4dc642c22c1684737f5dbf1da",
+				"tests/m67_play.gd": "139c8d5ca9a4f5da4fee49f45a664020249ebaf4ee12d467233bb02542970f76",
+				"tests/m67_session.gd": "baf0319eabf0e13ec3be641f32e9669eafc342aae45d870d7ed8718cf240449b",
+				"tests/m67_special.gd": "bb1083bf8cdb276823df10362516e39a7db685d4fd2bf6515b9694b93c72e8af",
+				"tests/m8_contact_ink.gd": "4aba3011ec550d6b2773bdc0202c2dc035ff7e6dc02d8d200355a2a87f3cac5d",
+				"tests/m8_field_ink.gd": "d9b817dede0c9503d5891cb212ca3ea4dcb35a8b83f4201e5d8bed6f6467a4f8",
+				"tests/m8_fire_field.gd": "eace9a0e7b17d74cefda82e35dedb752668b84000d9fc43d9ef1e5fd6c13a5ce",
+				"tests/m8_fire_rain.gd": "56a1b67f7b40dc786a3c48f09cb8db80b700dbbc92d2ad6831eee83842628b45",
+				"tests/m9_campaign_rules.gd": "309fb7ae6e33a88dd0e173abd3341f925b7beb6de47e961d40cc6cdf315e4678",
+				"tests/m9_evolution_fx.gd": "e2d6f5921ac4200d61116aae54277b57231454d5c241cb35b51dbb7415ca1328",
+				"tests/m9_evolution_ink.gd": "54e332ba2045755bddf22326e9b5a1b4c6a9a143a387f83d903c5c6e8545a4bf",
+				"tests/m9_evolution_wipe.gdshader": "86d1e3d0c07e6f07da719c5193eb3c75fa7f62cd1fe9ff62b89f7c702b000a4e",
+				"tests/m9_fire_ink.gd": "fc047a406365df63fec37f080f3bc1566f85b2fd3479ac6ea1d84e648b3da580",
+				"tests/m9_guard_card.gd": "bb5678a6d0a9cd16812ba80db373a79cbcd6f633f53f9f73f61845628a3f494e",
+				"tests/m9_guard_card_data.gd": "c914c2fd14cb241e085cef5909c319f7559e692e1dfdda9cf01639d013401723",
+				"tests/m9_guide.gd": "ac75692f52731f2d6292e9ce92ccf357138ee5d7ed00d7d388392e42bcd011a9",
+				"tests/rework_campaign_model.gd": "9258c7aa2e0a6c4670ab94ecc107327bf69bbdb21fd6788132dafc4baa51911d",
+				"tests/rework_t10_fx.gd": "ed12d68e8ae4c9326fc469b797e608e910b74166127b5315d3b26ba5eb767826",
+				"tests/rework_trial_session.gd": "81cfab74a2e762bac410fb1146f5a7b5a33cff19555840f30c62d367a949d2f5",
+				"tests/rework_ui_menu.gd": "e110dd30cf9f44a8422ba57f5d026244b61cd3411ec9d1f7a5d159e8c3936f54"
+			},
+			"source_sha256": "51632bc09190b58c28c23f036586c430dfd90d99bd13418ef2bfe54135c7a904",
+			"wave_index_sha256": "d1955cac8f008ec31f48c492804d636c338de05a0cdc0c0ea6e335ad58023f96",
+			"wave_sha256": "eb8a7b19bde1db39ed7f7ebd8e654eb950d8658fa700514facce9ea4b63c75a6"
+		},
+		"m9_teaching": {
+			"drafts": [
+				{
+					"candidates": [
+						"bigmouth_bump",
+						"healer_leaf"
+					],
+					"food_after": 6,
+					"food_before": 6,
+					"free": true,
+					"selected": "bigmouth_bump",
+					"wave_completed": 1
+				}
+			],
+			"payments": [
+				{
+					"actor": "bigmouth",
+					"before_wave": 2,
+					"food_after": 2,
+					"food_before": 6,
+					"route": "bigmouth_bump",
+					"tier_after": 1,
+					"tier_before": 0,
+					"uid": 1,
+					"verified_sprite": true,
+					"visible_form": "bigmouth_bump:1"
+				}
+			],
+			"scope": "native controls, normal grain; scripted inputs, not human QA",
+			"waves": []
+		},
+		"merge_foot": {
+			"anchor": "[P: (489.0, 323.0), S: (62.0, 46.0)]",
+			"cell": 53,
+			"pad": 35
+		},
+		"post_casualty_supply": {
+			"choice": "SupplyCard_bite",
+			"food_after": 2,
+			"phase_after": "prep",
+			"source": "mission_2_rework_2"
+		},
+		"region": "region-01",
+		"scope": "isolated real model",
+		"tutorial_steps": [
+			{
+				"anchor": "[P: (910.0, 15.0), S: (84.0, 42.0)]",
+				"got": "talent.entry",
+				"text": "打开天赋树，双击可学天赋，花金币升级。",
+				"want": "talent.entry"
+			},
+			{
+				"anchor": "[P: (380.0, 641.0), S: (140.0, 50.0)]",
+				"got": "skill.menu",
+				"text": "点「主动技能」，先装一个技能试试。",
+				"want": "skill.menu"
+			},
+			{
+				"anchor": "[P: (223.0, 374.0), S: (186.0, 38.0)]",
+				"got": "skill.equip",
+				"text": "选好 Q 或 W，再点这里装备顺垄豆车。",
+				"want": "skill.equip"
+			},
+			{
+				"anchor": "[P: (489.0, 323.0), S: (62.0, 46.0)]",
+				"got": "m10.opening",
+				"text": "把大嘴放在汇合处旁，守住两条来路。位置仍可自由选。",
+				"want": "m10.opening"
+			}
+		],
+		"waves": [
+			8,
+			10,
+			9,
+			13,
+			11
+		]
+	},
+	"steps": [
+		{
+			"check": "M67 actual free army and fixed placement",
+			"ok": true
+		},
+		{
+			"check": "G identity and real visual region",
+			"ok": true
+		},
+		{
+			"check": "native region selects its own BGM stream",
+			"ok": true
+		},
+		{
+			"check": "M10 signed G003 five-wave fixture",
+			"ok": true
+		},
+		{
+			"check": "actual early G tutorial",
+			"ok": true
+		},
+		{
+			"check": "real chapter/region browser",
+			"ok": true
+		},
+		{
+			"check": "guide talent.entry got talent.entry",
+			"ok": true
+		},
+		{
+			"check": "screenshot guide_talent_entry",
+			"ok": true
+		},
+		{
+			"check": "talent tree opened",
+			"ok": true
+		},
+		{
+			"check": "guide skill.menu got skill.menu",
+			"ok": true
+		},
+		{
+			"check": "screenshot guide_skill_menu",
+			"ok": true
+		},
+		{
+			"check": "clickable ActiveSkillsButton",
+			"ok": true
+		},
+		{
+			"check": "guide skill.equip got skill.equip",
+			"ok": true
+		},
+		{
+			"check": "screenshot guide_skill_equip",
+			"ok": true
+		},
+		{
+			"check": "clickable Equip_whistle_focus",
+			"ok": true
+		},
+		{
+			"check": "actual equip",
+			"ok": true
+		},
+		{
+			"check": "guide m10.opening got m10.opening",
+			"ok": true
+		},
+		{
+			"check": "screenshot guide_m10_opening",
+			"ok": true
+		},
+		{
+			"check": "actual M10 first foot at merge uses same recommendation",
+			"ok": true
+		},
+		{
+			"check": "placement anchored to actual map",
+			"ok": true
+		},
+		{
+			"check": "real start",
+			"ok": true
+		},
+		{
+			"check": "screenshot guide_aim_pause",
+			"ok": true
+		},
+		{
+			"check": "key aims, no early fire",
+			"ok": true
+		},
+		{
+			"check": "mouse confirmation casts and resumes",
+			"ok": true
+		},
+		{
+			"check": "G003 actual skill lesson completes",
+			"ok": true
+		},
+		{
+			"check": "did not synthesize clears for input walkthrough",
+			"ok": true
+		},
+		{
+			"check": "screenshot guide_final",
+			"ok": true
+		},
+		{
+			"check": "reachable EvolutionLater",
+			"ok": true
+		},
+		{
+			"check": "later leaves actual offer, funds and decision unchanged",
+			"ok": true
+		},
+		{
+			"check": "screenshot m10-choice-deferred",
+			"ok": true
+		},
+		{
+			"check": "resuming deferred offer uses same source and candidates",
+			"ok": true
+		},
+		{
+			"check": "reachable SkipEvolution",
+			"ok": true
+		},
+		{
+			"check": "real abandonment returns prep with no paid/free hidden choice",
+			"ok": true
+		},
+		{
+			"check": "screenshot m10-abandoned-free-course",
+			"ok": true
+		},
+		{
+			"check": "real tutorial setting present",
+			"ok": true
+		},
+		{
+			"check": "tutorial switch persisted=false",
+			"ok": true
+		},
+		{
+			"check": "disabled coach owns no pause",
+			"ok": true
+		},
+		{
+			"check": "turning guide off does not consume or modify the battle",
+			"ok": true
+		},
+		{
+			"check": "real tutorial setting present",
+			"ok": true
+		},
+		{
+			"check": "tutorial switch persisted=true",
+			"ok": true
+		},
+		{
+			"check": "existing chapter skip state releases coach (API; no separate skip button in M10)",
+			"ok": true
+		},
+		{
+			"check": "real tutorial setting present",
+			"ok": true
+		},
+		{
+			"check": "tutorial switch persisted=false",
+			"ok": true
+		},
+		{
+			"check": "disabled coach owns no pause",
+			"ok": true
+		},
+		{
+			"check": "real tutorial setting present",
+			"ok": true
+		},
+		{
+			"check": "tutorial switch persisted=true",
+			"ok": true
+		},
+		{
+			"check": "real settings reopen guide after skip",
+			"ok": true
+		},
+		{
+			"check": "reachable RestartConfirm",
+			"ok": true
+		},
+		{
+			"check": "native confirmed restart removes old guard, route, and stage",
+			"ok": true
+		},
+		{
+			"check": "after restart same recommended junction remains legal",
+			"ok": true
+		},
+		{
+			"check": "real paid backup defender for casualty fixture",
+			"ok": true
+		},
+		{
+			"check": "only actual legal draft cards",
+			"ok": true
+		},
+		{
+			"check": "screenshot m9-free-draft",
+			"ok": true
+		},
+		{
+			"check": "free route real selected; food unchanged",
+			"ok": true
+		},
+		{
+			"check": "after restart real shared direction selected for casualty fixture",
+			"ok": true
+		},
+		{
+			"check": "legal quote for target casualty",
+			"ok": true
+		},
+		{
+			"check": "same individual paid exactly four; direction unchanged",
+			"ok": true
+		},
+		{
+			"check": "rendered matching independently produced form bigmouth_bump:1",
+			"ok": true
+		},
+		{
+			"check": "actual combat resolver kills target and target is not evolvable",
+			"ok": true
+		},
+		{
+			"check": "screenshot m10-casualty-actual-supply",
+			"ok": true
+		},
+		{
+			"check": "real post-casualty reward resolved by valid native choice",
+			"ok": true
+		},
+		{
+			"check": "fallen instance survives in board as a valid replacement space",
+			"ok": true
+		},
+		{
+			"check": "real replacement gets shared free direction, not a paid tier",
+			"ok": true
+		},
+		{
+			"check": "casualty and pending teaching do not block legal next wave",
+			"ok": true
+		},
+		{
+			"check": "screenshot m10-actual-replacement",
+			"ok": true
+		}
+	]
+}

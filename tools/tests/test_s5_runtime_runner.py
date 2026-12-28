@@ -51,7 +51,8 @@ class RuntimeReportPathTests(unittest.TestCase):
                 kwargs["logfile"].touch()
                 return 0
 
-            with patch.object(run_s5_runtime, "run_guarded", side_effect=engine):
+            with patch.object(run_s5_runtime, "run_guarded", side_effect=engine), \
+                    patch.object(run_s5_runtime.time, "time_ns", return_value=123456789):
                 for _ in range(2):
                     run_s5_runtime.run("s5_pinball_shots", extra=["--test-user"])
             self.assertEqual(len(paths), 8)

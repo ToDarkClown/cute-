@@ -22,6 +22,7 @@ const RED=Color("ff9b73")
 const STATUS={"frozen":"冻","held":"缚","attack_down":"缓攻","brace":"撑","attack_up":"奋","move_down":"缓","move_up":"疾"}
 
 const Field=preload("res://tests/m3c_field.gd")
+const RouteBadge=preload("res://tests/m10_route_badge.gd")
 
 func hazards(view)->Array[Rect2]:
 	var r:Array[Rect2]=[]
@@ -51,7 +52,8 @@ func hazards(view)->Array[Rect2]:
 func refresh(m,view)->bool:
 	var started:=M32Perf.clock()
 	var next:Dictionary={}
-	var keys:Array=[view.board.size,bool(m.state.settings.large_text)]
+	var m10:bool=RouteBadge.enabled(m)
+	var keys:Array=[view.board.size,bool(m.state.settings.large_text),m10]
 	var b:Dictionary=m.state.battle
 	# Compact only touching units. A solitary/removed-neighbor guard keeps the
 	# original R2 crest, arrow, palette and full animation.
@@ -95,6 +97,9 @@ func refresh(m,view)->bool:
 		var has_geometry:bool=view.m2_separation.samples.has(id)
 		keys.append([id,foot,has_geometry])
 		next[id]=[pct,shield,mark,tier,ready,debuff,focus==id,g.hp<=0,charged]
+		if m10:
+			var offer:int=tier+1 if b.phase=="prep" and not view.app.modal_open and m.eligible(g) else 0
+			next[id].append_array([rid,offer])
 	if keys!=old_layout:
 		old_layout=keys;plates.clear();placement_runs+=1
 		var used:Array[Rect2]=hazards(view)
@@ -112,7 +117,7 @@ func refresh(m,view)->bool:
 			if not clustered.has(int(g.id)):continue
 			var foot:Vector2=m.pad_position(g.pad)
 			var w:=52.0
-			var extent:=Vector2(w,23)
+			var extent:=Vector2(w,28. if m10 else 23.)
 			var best:=Rect2()
 			var score:=INF
 			# Above/below the own heel, never beside an unrelated unit or at a
@@ -129,6 +134,9 @@ func refresh(m,view)->bool:
 				for face in faces:
 					cost+=r.intersection(face).get_area()*.65
 					cost+=bar.intersection(face.grow(2)).get_area()*6.0
+					if m10:
+						var route_box:=Rect2(r.position+Vector2(13,7),Vector2(26,19))
+						cost+=route_box.intersection(face.grow(1)).get_area()*8.0
 				if cost<score:best=r;score=cost
 			plates[g.id]=best;used.append(best)
 		old_state={}
@@ -140,6 +148,7 @@ func refresh(m,view)->bool:
 
 func paint(canvas,view,taken:Array)->void:
 	var large:bool=view.app.model.state.settings.large_text
+	var m10:bool=RouteBadge.enabled(view.app.model)
 	var font:Font=view.app.ui_theme.default_font
 	var fs:int=13 if large else 12
 	for id in display:
@@ -166,6 +175,36 @@ func paint(canvas,view,taken:Array)->void:
 			canvas.draw_colored_polygon(armor,MINT);armor.append(armor[0]);canvas.draw_polyline(armor,DARK,1,true)
 		if not has_tag:
 			taken.append(Rect2(a-Vector2(2,4),Vector2(w+6,8)))
+			continue
+		if m10 and not fallen and row.size()>10 and RouteBadge.ICONS.has(str(row[9])):
+			# The new route shape occupies the former text row, beneath the
+			# same real HP bar. No background text plate, no new Control.
+			var phase:String=str(view.app.model.state.battle.phase)
+			var offer:int=int(row[10])
+			var arrow:int=int(row[4])
+			var aff:=arrow>0
+			var status:String=str(row[5])
+			var size_:float=(20. if phase=="prep" or large else 18.)
+			var pt:=Vector2(center.x-(10. if not status.is_empty() else (5. if offer>0 else 0.)),p.position.y+16.)
+			var badge_box:=RouteBadge.paint(canvas,pt,str(row[9]),int(row[3]),size_,bool(row[8]))
+			canvas.marker_geometry[id]=pt
+			canvas.badge_tiers[id]=int(row[3])
+			canvas.m10_badge_rects[id]=badge_box
+			canvas.m10_badge_routes[id]=str(row[9])
+			if offer>0:
+				var chevron_at:=Vector2(center.x+18.,p.position.y+13.)
+				RouteBadge.chevron(canvas,chevron_at,offer,aff)
+				if aff:
+					canvas.available_geometry[id]=chevron_at
+					canvas.available_stages[id]=arrow
+			if not status.is_empty():
+				# Preserve actual status summaries; route identity no longer
+				# consumes those characters. A cream outline reads over terrain.
+				var tx:=pt+Vector2(size_*.5+3.,4.)
+				var max_w:float=maxf(5.,p.end.x-tx.x-(10. if offer>0 else 1.))
+				canvas.draw_string_outline(font,tx,status,HORIZONTAL_ALIGNMENT_CENTER,max_w,fs,3,Color("fff0d3"))
+				canvas.draw_string(font,tx,status,HORIZONTAL_ALIGNMENT_CENTER,max_w,fs,INK)
+			taken.append(p)
 			continue
 		var badge:String=str(row[2]).left(1)
 		var code:String=["","Ⅰ","Ⅱ"][clampi(int(row[3]),0,2)] if not badge.is_empty() else ""

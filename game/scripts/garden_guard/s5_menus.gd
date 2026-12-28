@@ -608,11 +608,17 @@ func tools() -> void:
 	if not m.is_s5():
 		text(body,"新出征后可装备主动技能。")
 		return
-	var fill_intro: bool = m.can_fill_intro_skill()
-	var editable: bool = b.phase=="prep" and (not b.started or fill_intro)
+	var by_grain: bool=m.uses_grain_skills()
+	var fill_intro: bool = not by_grain and m.can_fill_intro_skill()
+	var editable: bool = b.phase=="prep" and (by_grain or not b.started or fill_intro)
 	var slot_note := "先选槽位，再选技能" if editable else "交战中的配装不可更改，下次出征可调整"
 	if fill_intro: slot_note = "刚才没装备？这次备战可补装顺垄豆车，不消耗粮或次数。"
-	text(body,"Q/W 或点击技能槽进入瞄准。左键选择战场位置或有效目标，右键或 Esc 取消。成功释放才消耗 %d 粮和 1 次共享次数。\n剩余 %d/%d 次，每守住一波恢复 1 次。%s" % [m.ACTIVE_SKILL_FOOD_COST,b.commands_left,b.tool_capacity,slot_note])
+	if by_grain:slot_note="准备时可换装、清空，不消耗粮。" if editable else "战斗中不能换装，下一波准备时可调整。"
+	if by_grain:
+		var price_note:String="本关首放1粮，之后每次2粮" if m.active_skill_food_cost()==1 else "成功释放每次花2粮"
+		text(body,"Q/W 或点击技能槽进入瞄准。左键选有效目标，右键或 Esc 取消。%s；有粮即可继续使用。\n%s" % [price_note,slot_note])
+	else:
+		text(body,"Q/W 或点击技能槽进入瞄准。左键选择战场位置或有效目标，右键或 Esc 取消。成功释放才消耗 %d 粮和 1 次共享次数。\n剩余 %d/%d 次，每守住一波恢复 1 次。%s" % [m.ACTIVE_SKILL_FOOD_COST,b.commands_left,b.tool_capacity,slot_note])
 	var teaching: bool = app.guide_enabled("main") and app.FieldGuide.Rules.skill_course(m)
 	var slots=card_grid(card_section(body,"施放槽位"),2,true)
 	for i in range(2):
@@ -648,7 +654,7 @@ func tools() -> void:
 		else:
 			unlock_hint="在天赋树解锁" if t.id in ["bean_bomb","grass_hedge"] else "通关 %s 解锁" % m.campaign.progression.tools_after.get(t.id,t.unlock_after)
 		var action=unlock_hint if not unlocked else "已装备 · "+("Q" if equipped==0 else "W") if equipped>=0 else "装备"
-		if unlocked and equipped>=0 and equipped!=tool_slot_selected and not b.started:action="与 %s 槽交换" % ("Q" if equipped==0 else "W")
+		if unlocked and equipped>=0 and equipped!=tool_slot_selected and (by_grain or not b.started):action="与 %s 槽交换" % ("Q" if equipped==0 else "W")
 		var permitted: bool = editable and (not fill_intro or t.id == "whistle_focus")
 		var confirm_current: bool = teaching and t.id=="whistle_focus" and equipped==tool_slot_selected and not app.guide_seen("skill.equip")
 		if confirm_current: action="使用本配置"
@@ -816,7 +822,7 @@ func talents(back: Callable = Callable(), back_label: String = "返回挑战重�
 	var title := "天赋预览" if read_only else "萝卜天赋树"
 	var dismiss := not back.is_valid()
 	var body: VBoxContainer = page(title, false, dismiss) if app.small_mode() else app.open_content_modal(title, dismiss, 1192, 660, true)
-	var tree := TalentTree.new()
+	var tree:TalentTree=app.make_m11_talent_tree() if app.has_method("m11_handbook_open") and app.m11_handbook_open() and app.has_method("make_m11_talent_tree") else TalentTree.new()
 	body.add_child(tree)
 	tree.setup(app, initial, read_only)
 	if back.is_valid():
@@ -878,7 +884,11 @@ func card_dex(back: Callable = Callable()) -> void:
 	elif back.is_valid():
 		_report_back("返回成就", back)
 	if not compact:
-		menu_button(app.modal_actions, "战斗资料", app.show_codex)
+		if app.has_method("m11_handbook_open") and app.m11_handbook_open():
+			var reference:=menu_button(app.modal_actions,"战斗资料",app.show_m11_book_with_back.bind(_restore_card_dex_reference.bind(back)))
+			reference.name="CardDexReference"
+		else:
+			menu_button(app.modal_actions, "战斗资料", app.show_codex)
 	var book := DexBook.new()
 	book.skin = "companion" if compact else "main"
 	book.profile = app.model.state.profile
@@ -910,7 +920,7 @@ func command_targets(id: String) -> void:
 	var m=app.model;var b=m.state.battle
 	if not m.is_s4() or b.phase!="battle":app.notify("新规则战斗中才能使用指令");return
 	app.paused=true;app.accumulator=0
-	var body=page("选目标 · 剩余共享 %d次 · Esc取消" % b.commands_left)
+	var body=page(("选目标 · 消耗 %d 粮 · Esc取消" % m.active_skill_food_cost()) if m.uses_grain_skills() else "选目标 · 剩余共享 %d次 · Esc取消" % b.commands_left)
 	info_card(body,"当前保持暂停","施放后仍保持暂停，点「继续守护」即可恢复。哨声只对守卫射程内的目标生效。")
 	var entities: Array = b.enemies if id=="whistle_focus" else b.guardians.duplicate()
 	if id != "whistle_focus":
@@ -925,7 +935,7 @@ func command_targets(id: String) -> void:
 		var card=info_card(grid,spec.name+" #%d" % e.id,"生命 %d · %s" % [e.hp,"可选目标" if valid else "当前不可选"],app.art.portrait(e.actor))
 		choice(card,"选择目标",func():
 			if m.command(id,e.id):app.commit("指令已生效","focus_whistle" if id=="whistle_focus" else "aid_pop");app.present_events();app.close_modal()
-			else:app.notify("目标无效或次数已用完"),"",not valid or b.commands_left<=0)
+			else:app.notify("目标无效或筹备粮不足" if m.uses_grain_skills() else "目标无效或次数已用完"),"",not valid or not m.active_skill_charges_available())
 
 func decor(slot: String) -> void:
 	var m=app.model;var body=page(DECOR_POSITIONS[slot] + "挂饰")
@@ -1575,7 +1585,15 @@ func battle_info(back: Callable = Callable()) -> void:
 	report_body(details, report, goal, battle)
 	data.folded = special
 
+func _restore_card_dex_reference(back:Callable)->void:
+	card_dex(back)
+	var ref:=app.modal_actions.get_node_or_null("CardDexReference") as Control
+	if ref!=null:_report_focus.call_deferred(ref)
+
 func _battle_reference(back: Callable) -> void:
+	if app.has_method("m11_handbook_open") and app.m11_handbook_open():
+		app.show_m11_book_with_back(_restore_battle_info.bind(back))
+		return
 	var label := "返回本关机制" if MechanismUI.active(app.model.state.battle.get("mechanics", {})) else "返回本局信息"
 	var body := page("伙伴与来客图鉴", false, true, 800)
 	_report_back(label, _restore_battle_info.bind(back))

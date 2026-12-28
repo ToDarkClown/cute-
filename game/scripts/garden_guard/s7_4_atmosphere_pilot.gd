@@ -369,6 +369,16 @@ func _draw_forest() -> void:
 			scenery_feedback.register_flat(key, torch_atlas, dst, src)
 			glow = scenery_feedback.flat_brightness(key)
 		draw_texture_rect_region(torch_atlas, dst, src, Color(glow, glow, glow))
+func disturb(sprite: Sprite2D, owners: Dictionary) -> void:
+	if reduced:
+		return
+	if mode == "spring" and not dense:
+		for insect in butterfly_tracks:
+			insect.leave_prop(sprite, owners)
+	elif mode == "forest":
+		for i in mini(firefly_tracks.size(), 6 if dense else FIREFLIES):
+			firefly_tracks[i].leave_prop(sprite, owners)
+
 func _draw_insects() -> void:
 	if mode == "forest":
 		for i in range(mini(flies.size(), 6 if dense or reduced else FIREFLIES)):

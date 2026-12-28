@@ -48,7 +48,16 @@ static func run(t)->void:
 	await t.shot("05-range")
 	await G.tap(t,int(unit.cell),MOUSE_BUTTON_RIGHT)
 	t.verify(is_instance_valid(v.guard_tip) and v.guard_tip.visible,"actual right attribute card")
-	await t.shot("06-guard");v.close_guard_tip()
+	await t.shot("06-guard")
+	if m.m67_active():
+		var paid:int=b.food
+		for mouse in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:
+			if mouse==MOUSE_BUTTON_RIGHT:await G.tap(t,int(unit.cell),MOUSE_BUTTON_RIGHT)
+			t.verify(is_instance_valid(v.guard_tip),"card open before outside click")
+			var plot:Control=v.plot_buttons[0]
+			await t.click_point(plot.get_global_transform_with_canvas()*(plot.size*.5),mouse)
+			t.verify(not is_instance_valid(v.guard_tip) and not t.app.modal_open and paid==b.food and b.guardians.size()==1,"consume outside click "+str(mouse))
+	else:v.close_guard_tip()
 	if not lay.seals.is_empty():
 		scope.seal="not_tested_remaining_opening_food_below_2"
 		if b.food>=2:
@@ -82,3 +91,12 @@ static func run(t)->void:
 	scope.battle="started";scope.treasure="hit" if hit else "failed_to_hit"
 	t.observations.append({"treasure":key,"foot":unit.cell,"hp_before":hp,"actual_hp":m.left[key],"wave":b.wave+1,"tick":b.tick})
 	await t.shot("08-treasure-hit")
+	var ink:Control=v.board.find_child("ReworkTreasure",true,false) as Control
+	if ink!=null:
+		var deadline:int=ink.until
+		var order:String=m.order
+		while Time.get_ticks_msec()<deadline+150:await t.frames(2)
+		t.verify(ink.until==deadline and not ink.old_caption,"hover and hits do not extend caption")
+		t.verify(m.order==order or m.left[key]<=0,"dismissal preserves focus until destruction")
+		t.opening.tour.expiry={"deadline":deadline,"at":Time.get_ticks_msec(),"order":m.order,"hp":m.left[key]}
+		await t.shot("09-treasure-expired")

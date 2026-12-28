@@ -25,11 +25,13 @@ def validate(plan,gid,c,e):
                 assert set(a.get("alive_all",[]))<=cells and set(a.get("dead_any",[]))<=cells
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("level");p.add_argument("--version",type=int,default=1);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("level");p.add_argument("--version",type=int,default=1);p.add_argument("--m8-baseline",action="store_true",help="G041 only: signed original-combat M8 comparison plan");a=p.parse_args()
     if not qa.play_m3.idle():raise RuntimeError("Godot already active")
     gid=a.level.upper()
     if not re.fullmatch(r"G\d{3}",gid) or not 1<=int(gid[1:])<=300 or a.version<1:raise ValueError("G001...G300 version")
-    src=qa.ROOT/"tools/m67_tactical_plans"/(f"{gid}-v{a.version}.json")
+    if a.m8_baseline and (gid!="G041" or a.version!=1):raise ValueError("M8 baseline plan only accepts G041, without a version override")
+    name="G041-m8-baseline-plan.json" if a.m8_baseline else f"{gid}-v{a.version}.json"
+    src=qa.ROOT/"tools/m67_tactical_plans"/name
     if src.is_symlink() or not src.is_file():raise ValueError("missing locally approved versioned tactical draft")
     d=qa.ROOT/"tmp/checks"/("m67-specialized-"+gid+"-"+str(time.time_ns()));d.mkdir()
     c,e,cs,es=qa.write_packet(gid,d,"C")

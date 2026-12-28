@@ -1,0 +1,263 @@
+{
+  "scope": "offline original PCM reproducibility, uniqueness, endpoints, headroom, fixed eight admitted voices / 24 simultaneous requests; not a listener or engine mix",
+  "clips": 31,
+  "frames": 167112,
+  "pcm_sha256": "ce7b76cabcf46cd8b17b6a5e13ea1c0508772c4e3043cee86b2ad7b83e4a45b7",
+  "simultaneous_mix_peaks": [
+    0.34072,
+    0.30958,
+    0.28238
+  ],
+  "sample_clips": 0,
+  "bank_linear_pcm_upper_bound_not_device_output": 0.80017,
+  "assets": [
+    {
+      "cue": "launch",
+      "milliseconds": 130.0,
+      "peak": 0.5798,
+      "rms": 0.0675,
+      "dc": 7.3e-05,
+      "signature": "b68c2b94521f2d0629884f64e147ad8c6d362034b6af6ead25c1dc2a62e0961f"
+    },
+    {
+      "cue": "charge",
+      "milliseconds": 365.0,
+      "peak": 0.5798,
+      "rms": 0.1303,
+      "dc": -4.7e-05,
+      "signature": "9d873176377f68e81517b1636c8ac231e120ae9d772bdc38c4f4644027395568"
+    },
+    {
+      "cue": "flight",
+      "milliseconds": 168.0,
+      "peak": 0.5798,
+      "rms": 0.1471,
+      "dc": -3.2e-05,
+      "signature": "7649ed079634a9ffdfccc3d4eb261f052b9da3b04684d8822cd92467282c88c4"
+    },
+    {
+      "cue": "hit",
+      "milliseconds": 138.0,
+      "peak": 0.5798,
+      "rms": 0.0722,
+      "dc": -0.000189,
+      "signature": "86bda775a25cd3210a6f45142d48b2f6060ceb8e9a1ba3442d9ac5f41aeb18aa"
+    },
+    {
+      "cue": "burst",
+      "milliseconds": 310.0,
+      "peak": 0.5798,
+      "rms": 0.0705,
+      "dc": 0.000609,
+      "signature": "241442d632858092b0cd9cccbe983fc4817ec13dc6d18cd3b0df2ed56d42193a"
+    },
+    {
+      "cue": "pierce",
+      "milliseconds": 202.0,
+      "peak": 0.5798,
+      "rms": 0.0782,
+      "dc": 3e-06,
+      "signature": "26fc1a22b166527e62ad544d83671f810e77faac049ac554ca7663bdc397f6d1"
+    },
+    {
+      "cue": "interrupt",
+      "milliseconds": 203.0,
+      "peak": 0.5798,
+      "rms": 0.0936,
+      "dc": 0.000268,
+      "signature": "916946796ff15312ca3dd59df5e1f17ca7526bb1b36aa6baf1296768b1dd4528"
+    },
+    {
+      "cue": "heal",
+      "milliseconds": 325.0,
+      "peak": 0.5798,
+      "rms": 0.08,
+      "dc": -2.9e-05,
+      "signature": "ff48b68ee36f3179afb60d8094fec2092dd00a5aebfb11644637ce89c23157d4"
+    },
+    {
+      "cue": "shield",
+      "milliseconds": 222.0,
+      "peak": 0.5798,
+      "rms": 0.0886,
+      "dc": -3.9e-05,
+      "signature": "ce2d548b55d1522e4c947e448a1f847c506bc31f89f78f8170016557aa6ad598"
+    },
+    {
+      "cue": "control",
+      "milliseconds": 266.0,
+      "peak": 0.5798,
+      "rms": 0.1704,
+      "dc": 0.00012,
+      "signature": "8ff68f74ffd96613fc1eba4cc043ae54dda389059995e693e83da3c2435ed8d1"
+    },
+    {
+      "cue": "fire",
+      "milliseconds": 246.0,
+      "peak": 0.5798,
+      "rms": 0.0688,
+      "dc": -0.000398,
+      "signature": "2fecd8374399d6ca5d8c3bcfafc96e80b54dcebd4ce261719ee7c0e0ba9f46fd"
+    },
+    {
+      "cue": "rain",
+      "milliseconds": 277.0,
+      "peak": 0.5798,
+      "rms": 0.0734,
+      "dc": 9.5e-05,
+      "signature": "84ba39116ae2d5e226fe93f9e61f937854334ec18fdfc580e1e83c291be1a5c3"
+    },
+    {
+      "cue": "buff",
+      "milliseconds": 267.0,
+      "peak": 0.5798,
+      "rms": 0.0896,
+      "dc": -4.7e-05,
+      "signature": "0016328600fc788645f7a9e58426ea11875b5e2f00415bf62b0d9bd5a85e57cb"
+    },
+    {
+      "cue": "super",
+      "milliseconds": 460.0,
+      "peak": 0.5798,
+      "rms": 0.0922,
+      "dc": 3e-05,
+      "signature": "11ce5bd76c387bdb46d8ddbf4aad366aa5785afc2b92642e716a370ffe10d3a6"
+    },
+    {
+      "cue": "unlock",
+      "milliseconds": 582.0,
+      "peak": 0.5798,
+      "rms": 0.0951,
+      "dc": 1.6e-05,
+      "signature": "9e1e71329469798b8bf676728c8471f3248a682348fb10131d5812cea1c5102d"
+    },
+    {
+      "cue": "launch_bigmouth",
+      "milliseconds": 108.0,
+      "peak": 0.5798,
+      "rms": 0.0867,
+      "dc": -0.000656,
+      "signature": "56250a6b85fe5a539de8e6d4746fc4d6f1962e4f21f46bd03bd98116147fa5aa"
+    },
+    {
+      "cue": "launch_healer",
+      "milliseconds": 166.0,
+      "peak": 0.5798,
+      "rms": 0.0973,
+      "dc": 8.3e-05,
+      "signature": "a258ccf18c690c261e4233b682eaf57eeb9780ae1a0eb600e3ad43f642f8eeae"
+    },
+    {
+      "cue": "launch_fog",
+      "milliseconds": 228.0,
+      "peak": 0.5798,
+      "rms": 0.1572,
+      "dc": 7e-06,
+      "signature": "126233182a67503696f687bf7a14b82f19879b5f624d0a7baecf7e7bd2d64866"
+    },
+    {
+      "cue": "launch_bell",
+      "milliseconds": 198.0,
+      "peak": 0.5798,
+      "rms": 0.0931,
+      "dc": 4.5e-05,
+      "signature": "759fe66723a60922004e50c01ba2de3f9fb60f59d564e428f062877aedeaec2a"
+    },
+    {
+      "cue": "launch_deepseek",
+      "milliseconds": 153.0,
+      "peak": 0.5798,
+      "rms": 0.0801,
+      "dc": 6.3e-05,
+      "signature": "3378775f246af1c68ed3ccbb49b471e0b4176026fdd0ad24e398e37968682935"
+    },
+    {
+      "cue": "launch_claude",
+      "milliseconds": 151.0,
+      "peak": 0.5798,
+      "rms": 0.0929,
+      "dc": -7e-05,
+      "signature": "a054802d3954083de5810373eb91e256821afd5c9889991339510998032f99a2"
+    },
+    {
+      "cue": "launch_longneck",
+      "milliseconds": 152.0,
+      "peak": 0.5798,
+      "rms": 0.0981,
+      "dc": -0.000151,
+      "signature": "c8f39e4ef51550577d5c2e9c6ede17ab12dd812e1f36fa6a266be2d97edbd94c"
+    },
+    {
+      "cue": "launch_mushroom",
+      "milliseconds": 167.0,
+      "peak": 0.5798,
+      "rms": 0.0705,
+      "dc": -0.000314,
+      "signature": "439135d0fb9c88b2bf564f640119f0868851cbeaac736c34c78b554dfa429ee5"
+    },
+    {
+      "cue": "hit_bigmouth",
+      "milliseconds": 141.0,
+      "peak": 0.5798,
+      "rms": 0.0759,
+      "dc": 0.000126,
+      "signature": "08c9db3e696159462b8ba5d64b812f6b477b0d9710e6680376bce9d2af605faf"
+    },
+    {
+      "cue": "hit_healer",
+      "milliseconds": 224.0,
+      "peak": 0.5798,
+      "rms": 0.1013,
+      "dc": 0.000119,
+      "signature": "76d6c83579f6716f743f4830a4893a1bb37757299f4f355556fde652cecb5a66"
+    },
+    {
+      "cue": "hit_fog",
+      "milliseconds": 200.0,
+      "peak": 0.5798,
+      "rms": 0.078,
+      "dc": 5.3e-05,
+      "signature": "506e7caeffd1c2bbab756c621a20797993109eb3d5f448193c630255eb013dbd"
+    },
+    {
+      "cue": "hit_bell",
+      "milliseconds": 202.0,
+      "peak": 0.5798,
+      "rms": 0.0914,
+      "dc": -7.1e-05,
+      "signature": "e093175662237d235c80056837b8b80e8f2f7d9ef3eb325527aa70bc84975ebd"
+    },
+    {
+      "cue": "hit_deepseek",
+      "milliseconds": 134.0,
+      "peak": 0.5798,
+      "rms": 0.0923,
+      "dc": 0.000328,
+      "signature": "86fd0d6ff891729471b44677f6b7b256ffe3622f46a32091c85288a3edd25710"
+    },
+    {
+      "cue": "hit_claude",
+      "milliseconds": 196.0,
+      "peak": 0.5798,
+      "rms": 0.0706,
+      "dc": 0.000187,
+      "signature": "04544f0e74a6b15001a0b550a281c1da5252492999811fa092606bbdf6dfed0e"
+    },
+    {
+      "cue": "hit_longneck",
+      "milliseconds": 131.0,
+      "peak": 0.5798,
+      "rms": 0.0893,
+      "dc": -0.000104,
+      "signature": "d2ec1893f5d0b82ccca44bf34a913635382d186143afab3397c80acaa6633ba2"
+    },
+    {
+      "cue": "hit_mushroom",
+      "milliseconds": 251.0,
+      "peak": 0.5798,
+      "rms": 0.0743,
+      "dc": 5.4e-05,
+      "signature": "55542095e8b299600af629a09e248d9f1f03fa80c4bc16a2b180fe8b5e4a31a2"
+    }
+  ]
+}

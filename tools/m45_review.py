@@ -316,7 +316,8 @@ class Handler(BaseHTTPRequestHandler):
             d=json.loads(self.rfile.read(n));st=self.server.studio
             if not isinstance(d,dict):raise ValueError('请求格式有误')
             p=urlsplit(self.path).path
-            if p=='/api/m67/item':out=self.server.m67.item(d.get('level'),d.get('profile','C'),d.get('revision'))
+            if p=='/api/m9/item':out=__import__('m9_review').item(d.get('level'),d.get('profile','C'),d.get('early_dual',False))
+            elif p=='/api/m67/item':out=self.server.m67.item(d.get('level'),d.get('profile','C'),d.get('revision'))
             elif p=='/api/m67/note':out=self.server.m67.note(d.get('level'),d.get('revision'),d.get('verdict'),d.get('comment',''),d.get('profile','C'),d.get('expected_sha'),d.get('expected_effective'))
             elif p=='/api/m67/select':out=self.server.m67.select(d.get('level'),d.get('revision'))
             elif p=='/api/m67/checkpoint':out=self.server.m67.checkpoint(d.get('label'))

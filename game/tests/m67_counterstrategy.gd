@@ -185,7 +185,7 @@ func one_attempt(variant:String)->Dictionary:
 					SpawnProof.observe(m,b,e,bins)
 					seen[e.id]=true
 			# Full first-wave investment in defense, never spends six on focus.
-			if wi>0 and ticks%12==0 and "store_bolt" in b.tools and b.commands_left>0 and b.food>=m.ACTIVE_SKILL_FOOD_COST:
+			if wi>0 and ticks%12==0 and "store_bolt" in b.tools and m.active_skill_ready_to_pay():
 				var k:=weak_lane(b)
 				var hp:int=int(b.goal.hp[k]) if b.goal.kind=="dual" else int(b.hp)
 				if hp<=2:

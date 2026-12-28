@@ -244,7 +244,7 @@ static func prep(m: RefCounted, selected: String, done: Callable) -> Dictionary:
 	if b.level == "G006" and b.wave == 1 and not done.call("thrower"):
 		for spawn in m.wave_queue():
 			if spawn.enemy == "shell_thrower":
-				var can_focus: bool = "whistle_focus" in b.tools and m.tool_open("whistle_focus") and b.food >= m.ACTIVE_SKILL_FOOD_COST and b.commands_left > 0
+				var can_focus: bool = "whistle_focus" in b.tools and m.tool_open("whistle_focus") and m.active_skill_ready_to_pay()
 				return hint("thrower","entry",("投手会打后排，等它上路，试试顺垄豆车。" if m.new_skill_kit() else "投手会打后排，开波后试试哨声集火。") if can_focus else "投手会打后排，留心这一路。",spawn.lane)
 	# Teach the starter harvest before the healer offer can monopolise
 	# the same preparation window. Do not wait for leafy seeds to unlock.
@@ -296,7 +296,7 @@ static func skill_course(m: RefCounted) -> bool:
 
 static func skill(m: RefCounted, done: Callable) -> Dictionary:
 	var b: Dictionary = m.state.battle
-	if b.level in m.state.profile.cleared or b.commands_left <= 0 or b.food < m.ACTIVE_SKILL_FOOD_COST: return {}
+	if b.level in m.state.profile.cleared or not m.active_skill_ready_to_pay(): return {}
 	for id in ["whistle_focus","radish_aid"]:
 		if done.call(id) or not id in b.tools or not m.tool_open(id): continue
 		var target: Dictionary = m.quick_tool_target(id,Vector2.INF)

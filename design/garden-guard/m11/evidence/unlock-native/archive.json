@@ -1,0 +1,111 @@
+{
+  "source": "tmp/checks/m67-m11-G291-1798374249602024200",
+  "evidence_scope": "Developer original native window, explicitly staged first signed intermission with real legal menu transaction; dense/no-target geometry alone is a controlled projection. PCM capture covers only new audio stem before game output bus, not a listener or BGM combined recording.",
+  "steps": 27,
+  "assertions": 24,
+  "failures": [],
+  "warnings": 1,
+  "reported_audio": {
+    "m11_unlock_native_audio": {
+      "active_stereo_samples": 55118,
+      "discarded_frames": 0,
+      "frames": 139776,
+      "hard_clip_samples": 0,
+      "peak": 0.191351026296616,
+      "rate": 48000,
+      "rms": 0.0140227333964469,
+      "saved": true,
+      "scope": "M11 original in-engine voice stem at unity, before existing game bus; not device output or a listening test"
+    }
+  },
+  "decoded_audio": {
+    "channels": 2,
+    "sample_width": 2,
+    "rate": 48000,
+    "frames": 139776,
+    "duration_s": 2.912,
+    "peak": 0.19134521484375,
+    "rms": 0.01402226172026978,
+    "hard_clip_samples": 0
+  },
+  "identity": {
+    "free_choice": {
+      "after_food": 15,
+      "before_food": 15,
+      "ids": [
+        1,
+        2
+      ],
+      "legal_options": [
+        "mushroom_burst",
+        "bigmouth_bump"
+      ],
+      "route": "bigmouth_bump",
+      "scheduled_wave": 1,
+      "scope": "explicitly staged actual signed first intermission; production candidate filtering, source, menu click and state transaction; NOT a natural W1 win",
+      "source": "mission_1_rework_1"
+    }
+  },
+  "sha256": {
+    "candidate.json": {
+      "sha256": "6753d182b761bf004fc2d306593a624ee3489c6215dce96b49750e42ab7fdbaf",
+      "bytes": 94863
+    },
+    "effective.json": {
+      "sha256": "a7ebaace60cddb0e417f7cd27cd6c7fac3b7c41391088359cdfac5ed7e3b983c",
+      "bytes": 105060
+    },
+    "M11-free-camp-controlled.png": {
+      "sha256": "07f948c14dd16fd992e60bdfad2f6143f9298d001ecdc09efe4b6056ccea8c76",
+      "bytes": 1101345,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "M11-free-choice-all.png": {
+      "sha256": "efb60a8c4b91b7183666b7074adb776fe70f9165ce2731a73d54dea1425001de",
+      "bytes": 1105761,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "M11-free-choice-before.png": {
+      "sha256": "22b1992dd78f20e3f428a297180c8e23a3f4d12eee410d34aa84d23f28fab186",
+      "bytes": 652418,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "M11-free-choice-hold.png": {
+      "sha256": "8a5fb4a4bb440eef371ea7e08bc7e3275293b39641720b3c2245e4c98f9a3290",
+      "bytes": 1103275,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "M11-free-choice-sfx.wav": {
+      "sha256": "f595a8aca306d6ed9e96d6339c2b88c55de89e31d1668c900044d3843008565a",
+      "bytes": 559148
+    },
+    "M11-free-geometry-controlled.png": {
+      "sha256": "1de499820a52b1636cb8d3030428abf22a94da4100ac77c073277bcb55668c6d",
+      "bytes": 1097797,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    "m67_play.engine.log": {
+      "sha256": "abe494c1f9e35dcceb132384a315bd9a06385d8b59f37f8b88e97b88cfcef95d",
+      "bytes": 1633
+    },
+    "m67_play.json": {
+      "sha256": "6c90632a407e5dbe27b79308c08ee4f5633fc1e80f6e37a31247484a4e996463",
+      "bytes": 27913
+    }
+  }
+}

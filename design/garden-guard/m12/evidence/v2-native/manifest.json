@@ -1,0 +1,922 @@
+{
+  "v2-gallery/M12-F1-life-eat.png": {
+    "sha256": "57f7f10b772293f1c53adaa4b2e620ebd04f4b7d3fbcc6d231d808cc918acd42",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-F1-life-eat.png"
+  },
+  "v2-gallery/M12-F1-life-idle.png": {
+    "sha256": "a7a8899b11abe24c63d1f85469ee7341176df18f7cf8d233d052e20a362af4e1",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-F1-life-idle.png"
+  },
+  "v2-gallery/M12-F1-life-pet_loop.png": {
+    "sha256": "d2d5e532edba5bdb39a0bffc9839a16bb4fb308157c73e8f4dbba6b1caa8908d",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-F1-life-pet_loop.png"
+  },
+  "v2-gallery/M12-F1-life-play.png": {
+    "sha256": "5765c76c715b60d63a9d934ff302c1f17d3f43b12de7422e1ba4978783f1d9ee",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-F1-life-play.png"
+  },
+  "v2-gallery/M12-F1-life-sleep_loop.png": {
+    "sha256": "a351bc5dee68b1122995933562c2ddfca55c79a0dba3a867cc602b7764861569",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-F1-life-sleep_loop.png"
+  },
+  "v2-gallery/M12-F1-life-walk.png": {
+    "sha256": "ab2f1fbb11c51c9ec21d2fa3a1c10eff4f2463b8f9820fef18ccdb4c0c15d5ea",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-F1-life-walk.png"
+  },
+  "v2-gallery/M12-forms-attack-0.png": {
+    "sha256": "6f437277ba48a31e9828ab9dfa2031a9d384ff86a0a7acae08c7c2012e925da7",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-attack-0.png"
+  },
+  "v2-gallery/M12-forms-attack-1.png": {
+    "sha256": "946225896b2b451adf903a5147a6eed425515389136d4507268c365146573cc9",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-attack-1.png"
+  },
+  "v2-gallery/M12-forms-attack-2.png": {
+    "sha256": "f6f7e8d8f542c25c4a84f0285f668439888c46e728a750dfc26f2398b4950d49",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-attack-2.png"
+  },
+  "v2-gallery/M12-forms-death-0.png": {
+    "sha256": "a0b5a291b56fe0edd21cc4dc15431e9a94b32e7afcac682e69f35129e6251441",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-death-0.png"
+  },
+  "v2-gallery/M12-forms-death-1.png": {
+    "sha256": "9dbfb1f1eb14db004e7540a544c6e8915539d1ff27f83c78445c7cfce250f3bd",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-death-1.png"
+  },
+  "v2-gallery/M12-forms-death-2.png": {
+    "sha256": "4a2161eadc6e68bfc601e0b924fcfb138fbe20e2698f0904aaa5ccda7e1fbbbd",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-death-2.png"
+  },
+  "v2-gallery/M12-forms-hurt-0.png": {
+    "sha256": "1cc048e91140e7b2d5efedf14fc5aa1f6609bb00b14c0fe7b4c33be4d4d0f3e3",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-hurt-0.png"
+  },
+  "v2-gallery/M12-forms-hurt-1.png": {
+    "sha256": "b309f2d60ef161a6d301d4666686fc05ab4f9aac9dc8a1d65d26a9cabc3411d5",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-hurt-1.png"
+  },
+  "v2-gallery/M12-forms-hurt-2.png": {
+    "sha256": "0d8b4b4ed3f0e5b512eb1a188fd8372e6782bff6984c7fe7f25b44d8592bd97e",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-hurt-2.png"
+  },
+  "v2-gallery/M12-forms-idle-0.png": {
+    "sha256": "cf226285ca7941b3b4d5aecbe7319761e79181aedadc1c39f4b0a40c1476246b",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-idle-0.png"
+  },
+  "v2-gallery/M12-forms-idle-1.png": {
+    "sha256": "2b7d54289e5e77fc098936b6f5bd001dff2e8f066955e1e539c313f70543d5ba",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-idle-1.png"
+  },
+  "v2-gallery/M12-forms-idle-2.png": {
+    "sha256": "83ed942ac263b2878875fac0c855d8b5db2fdf3e82028f0c53726599e7ea59f3",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-idle-2.png"
+  },
+  "v2-gallery/M12-forms-page2-attack-0.png": {
+    "sha256": "c619b9fb9504cfc4df7aa12cab9850b3d24c2bee8687d8d90894468d85867ea7",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-page2-attack-0.png"
+  },
+  "v2-gallery/M12-forms-page2-attack-1.png": {
+    "sha256": "5ebad14e7e50948a1812ce090568c93a3421c5703efa79e1ff955ac7a0881850",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-page2-attack-1.png"
+  },
+  "v2-gallery/M12-forms-page2-attack-2.png": {
+    "sha256": "f39ab094114e707efc7d6ed0e4c45277145909c716b88e7c6543f04f7274d78b",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-page2-attack-2.png"
+  },
+  "v2-gallery/M12-forms-page2-death-0.png": {
+    "sha256": "08de9888bb8c10f22d9325c778f142e6a1a90f4fa2663f5f5f58218990d644a8",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-page2-death-0.png"
+  },
+  "v2-gallery/M12-forms-page2-death-1.png": {
+    "sha256": "e0c357e6e541938d810e3eaba5ebc0411c8bd0e770d1beca3f82458ad490421f",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-page2-death-1.png"
+  },
+  "v2-gallery/M12-forms-page2-death-2.png": {
+    "sha256": "e0c357e6e541938d810e3eaba5ebc0411c8bd0e770d1beca3f82458ad490421f",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-page2-death-2.png"
+  },
+  "v2-gallery/M12-forms-page2-hurt-0.png": {
+    "sha256": "8b28323ae27ea51b71f765715b8cc01f3fc447966c9b082b296a43ee4ad41c9a",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-page2-hurt-0.png"
+  },
+  "v2-gallery/M12-forms-page2-hurt-1.png": {
+    "sha256": "7608cb054ae9985b7fffd5541a2af43ff35de788967147250db225996e5cff61",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-page2-hurt-1.png"
+  },
+  "v2-gallery/M12-forms-page2-hurt-2.png": {
+    "sha256": "7608cb054ae9985b7fffd5541a2af43ff35de788967147250db225996e5cff61",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-page2-hurt-2.png"
+  },
+  "v2-gallery/M12-forms-page2-idle-0.png": {
+    "sha256": "8c37bc28716d81700d85350d449b1c0aabb37caef1c4016b3b14cbc0ecd3f947",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-page2-idle-0.png"
+  },
+  "v2-gallery/M12-forms-page2-idle-1.png": {
+    "sha256": "87d12280e33422d7aff10455d0f160ffb194f91d1d5fa4ae86efffe43892f7ad",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-page2-idle-1.png"
+  },
+  "v2-gallery/M12-forms-page2-idle-2.png": {
+    "sha256": "47cfb157f0d6429575fd41a6dce610a913b7def0d6c81deecc7c98604bec4e26",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/M12-forms-page2-idle-2.png"
+  },
+  "v2-gallery/m12_forms_gallery.engine.log": {
+    "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/m12_forms_gallery.engine.log"
+  },
+  "v2-gallery/m12_forms_gallery.json": {
+    "sha256": "5154457f6e87fe4714904133fe659fa99399c07ee20575efe348edd490f29c0e",
+    "source": "tmp/checks/m12-forms-native-1798418824150367400/m12_forms_gallery.json"
+  },
+  "paid-a/candidate.json": {
+    "sha256": "8c61b99dde0a4c950cbe9f90c07695dff2b99ee8d6b52586be060090b7202065",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/candidate.json"
+  },
+  "paid-a/effective.json": {
+    "sha256": "2d2e8d25679d001962162f36cd89d914938d70839aba49dc3a5a8a5c197f2b75",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/effective.json"
+  },
+  "paid-a/m12-bell_duet-1-0.png": {
+    "sha256": "ebc89f104f780892129c3e08faa1fe6571fa740adb6e6d5166115c8544e80f16",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bell_duet-1-0.png"
+  },
+  "paid-a/m12-bell_duet-1-1.png": {
+    "sha256": "ea3e2282d0458abd04ccc05b163965b22bb8f99656465195c76ea32719042560",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bell_duet-1-1.png"
+  },
+  "paid-a/m12-bell_duet-1-2.png": {
+    "sha256": "ae71b1a9b23f291ebfd7749a8a4ba447b892b4460ebd42f163aacf8bc70b0f1f",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bell_duet-1-2.png"
+  },
+  "paid-a/m12-bell_duet-1-3.png": {
+    "sha256": "a02fd8b11bbd20521b91cbe19d216d954b29d310a76d6a845a015729e7d4984b",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bell_duet-1-3.png"
+  },
+  "paid-a/m12-bell_duet-2-0.png": {
+    "sha256": "d62a3f12bca31a0003e873d617eeb979b6b68a8a4ed37d37d3c495348c1c2b30",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bell_duet-2-0.png"
+  },
+  "paid-a/m12-bell_duet-2-1.png": {
+    "sha256": "66ea6f7447a4e5e836c85dc37020aad4e99a49b86e36c709ca6383378c6cce79",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bell_duet-2-1.png"
+  },
+  "paid-a/m12-bell_duet-2-2.png": {
+    "sha256": "05b02b44bbbe204b0f26ec73842d2692f94d564bce31d3547c1e10fed04d824f",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bell_duet-2-2.png"
+  },
+  "paid-a/m12-bell_duet-2-3.png": {
+    "sha256": "043b81ff853c3686fd7452951014f5ef11179ccdcfd82997a9f77196d3a6b056",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bell_duet-2-3.png"
+  },
+  "paid-a/m12-bigmouth_bump-1-0.png": {
+    "sha256": "3bfea930f9dcee71013ab7533830f4e1c29b74854224f84d2efb6310dd4f3ff3",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bigmouth_bump-1-0.png"
+  },
+  "paid-a/m12-bigmouth_bump-1-1.png": {
+    "sha256": "0d73ed99b65f903646ddbb28ca8cb6b940f8c31f2d5f6b9891277c60c7294a96",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bigmouth_bump-1-1.png"
+  },
+  "paid-a/m12-bigmouth_bump-1-2.png": {
+    "sha256": "39ecf53f1d78525fa6710c92792fe3aa9bf15e5b1cd32e2b63bdec9b12f6730a",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bigmouth_bump-1-2.png"
+  },
+  "paid-a/m12-bigmouth_bump-1-3.png": {
+    "sha256": "cd05c3917675e341f99136ea93acc61c3328e69b37dbc52014a2538131eaf4c6",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bigmouth_bump-1-3.png"
+  },
+  "paid-a/m12-bigmouth_bump-2-0.png": {
+    "sha256": "36f6a71c677b3953615b3b13f7f93ad8142550202a96f2af02b85e9b069116c5",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bigmouth_bump-2-0.png"
+  },
+  "paid-a/m12-bigmouth_bump-2-1.png": {
+    "sha256": "e9f1d26db0e263d21ce46e0e91b54480ad993541cb701e51fee1f32daef7e0ad",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bigmouth_bump-2-1.png"
+  },
+  "paid-a/m12-bigmouth_bump-2-2.png": {
+    "sha256": "2ff5496a37c7cba0f9692afffa6f9d8ee8f0249c4fb0f5a4b2bd5a296cd484b1",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bigmouth_bump-2-2.png"
+  },
+  "paid-a/m12-bigmouth_bump-2-3.png": {
+    "sha256": "6828a8cc323a18cf44d22db2151f7ac1087470ade5c169f487f8f5562aeed338",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-bigmouth_bump-2-3.png"
+  },
+  "paid-a/m12-fog_corridor-1-0.png": {
+    "sha256": "e491be482907033d0b1d6543ca6a9058a54a6f61a7eba53850c8dd47f48b6e3c",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-fog_corridor-1-0.png"
+  },
+  "paid-a/m12-fog_corridor-1-1.png": {
+    "sha256": "25026f14bfd3697f63c3d1af4a97429d24618f5bdbab3e696e24b9cfc1628b07",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-fog_corridor-1-1.png"
+  },
+  "paid-a/m12-fog_corridor-1-2.png": {
+    "sha256": "3cfaa0f8dae7e9e24d38efce2869869271d8895d47c9da4c04c0c5c9df41db92",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-fog_corridor-1-2.png"
+  },
+  "paid-a/m12-fog_corridor-1-3.png": {
+    "sha256": "f0afa8ec90d03845770443e46813f806bca78ec7bc54cdd9a5569505fb41782c",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-fog_corridor-1-3.png"
+  },
+  "paid-a/m12-fog_corridor-2-0.png": {
+    "sha256": "e971c077ade32ad27e9dadfa6e22d601a9ec094c9f428f17b98d17d75774ed9c",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-fog_corridor-2-0.png"
+  },
+  "paid-a/m12-fog_corridor-2-1.png": {
+    "sha256": "777a008108eaa3f377f428689aef730f455305ff5cff795669565934f53deeb4",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-fog_corridor-2-1.png"
+  },
+  "paid-a/m12-fog_corridor-2-2.png": {
+    "sha256": "d80f265e76bf1889bebe7916a5c9761311d8eba0be2df77154599db078209b23",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-fog_corridor-2-2.png"
+  },
+  "paid-a/m12-fog_corridor-2-3.png": {
+    "sha256": "5d78b59afc55d1b3609e2333f3e171704e10f9a13e2c302304c981d0faf2351d",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-fog_corridor-2-3.png"
+  },
+  "paid-a/m12-mushroom_burst-1-0.png": {
+    "sha256": "c7949be3615e0c7160ad92407712710466f0e4d5957ef6bc497503ca81aed721",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-mushroom_burst-1-0.png"
+  },
+  "paid-a/m12-mushroom_burst-1-1.png": {
+    "sha256": "245f8c2cbaa0f23d3daca76c3a0709f3629513f68df6451dfcebd9af78234be9",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-mushroom_burst-1-1.png"
+  },
+  "paid-a/m12-mushroom_burst-1-2.png": {
+    "sha256": "7a81371dcea329e261f6ef9d0eb468be750ed65852ae04e95b29df7aaf1d3b75",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-mushroom_burst-1-2.png"
+  },
+  "paid-a/m12-mushroom_burst-1-3.png": {
+    "sha256": "ba705bd3bbe68236d2e8ea2e7069cad336dd8875b1e9b6874c3b7bd4eb45ee58",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-mushroom_burst-1-3.png"
+  },
+  "paid-a/m12-mushroom_burst-2-0.png": {
+    "sha256": "d30af14b2a58037767e7d23279cf2c38ef317238eecad205723844df3221b17e",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-mushroom_burst-2-0.png"
+  },
+  "paid-a/m12-mushroom_burst-2-1.png": {
+    "sha256": "3ec9f7cc547cd2467664d1cc8390b849549a08915255ef37e29b1bc781cf7d23",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-mushroom_burst-2-1.png"
+  },
+  "paid-a/m12-mushroom_burst-2-2.png": {
+    "sha256": "5eda82a917d4e867810c90465ca8091ac0f9dbdad1859549f777c0a1ba429efe",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-mushroom_burst-2-2.png"
+  },
+  "paid-a/m12-mushroom_burst-2-3.png": {
+    "sha256": "dd08cb7755ffd6d97d00225d0cb92712d094aa4ae20e698a6f0e6e9dbcd4947c",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-mushroom_burst-2-3.png"
+  },
+  "paid-a/m12-native-e0.png": {
+    "sha256": "37ed77d2eda7ffe0db8de5789da9a4ff9a70a26c94bbe031a9645f643e4d9f25",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-native-e0.png"
+  },
+  "paid-a/m12-native-start.png": {
+    "sha256": "26033c559f72067a0bf482e336710d228e4e23b2df8a3edfbe351df72d6f230b",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m12-native-start.png"
+  },
+  "paid-a/m67_play.engine.log": {
+    "sha256": "17b24c3e24133b373aa42acb6ddd750379862e429780a0c75c11ae3f96925a79",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m67_play.engine.log"
+  },
+  "paid-a/m67_play.json": {
+    "sha256": "1ef5bfa6138b8945b7c81c4f51b6a22e689b4072508e045fb7eec5143bf0828e",
+    "source": "tmp/checks/m67-m12-G143-1798418857410801700/m67_play.json"
+  },
+  "paid-b/candidate.json": {
+    "sha256": "8c61b99dde0a4c950cbe9f90c07695dff2b99ee8d6b52586be060090b7202065",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/candidate.json"
+  },
+  "paid-b/effective.json": {
+    "sha256": "2d2e8d25679d001962162f36cd89d914938d70839aba49dc3a5a8a5c197f2b75",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/effective.json"
+  },
+  "paid-b/m12-bell_watch-1-0.png": {
+    "sha256": "ce9210b69bad13afef82e6ac212be73278739b07a537cfa9b1abfc2e64f838d6",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bell_watch-1-0.png"
+  },
+  "paid-b/m12-bell_watch-1-1.png": {
+    "sha256": "9a02bcbdfe9d18f5ce96852bf599d54c88874bf3255d9d4ee995244dd318f7f6",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bell_watch-1-1.png"
+  },
+  "paid-b/m12-bell_watch-1-2.png": {
+    "sha256": "e2c110c5ba4cc54408e5dc0f0ed0843e04db13c2a616f39fb36abf8adcbfef4e",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bell_watch-1-2.png"
+  },
+  "paid-b/m12-bell_watch-1-3.png": {
+    "sha256": "3268054a18262ef70321d13195eee102ce6d33905f53ba245fd13612cbdf02e4",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bell_watch-1-3.png"
+  },
+  "paid-b/m12-bell_watch-2-0.png": {
+    "sha256": "351bae4281dd00d1a7375eed7f7409ef6738715f6c61ca5a7d2ccfe2876b3fc2",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bell_watch-2-0.png"
+  },
+  "paid-b/m12-bell_watch-2-1.png": {
+    "sha256": "d8e666ea10229c7e109b67dcbb32568210ee9076bc36e5a2e47b269739baf9a4",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bell_watch-2-1.png"
+  },
+  "paid-b/m12-bell_watch-2-2.png": {
+    "sha256": "f609539e4e0e443404de556056d87ca2333cf343103ad613bb936732b9bc695c",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bell_watch-2-2.png"
+  },
+  "paid-b/m12-bell_watch-2-3.png": {
+    "sha256": "74677a818b7dbfe330b608ff5d98bf0e0932dfcf35c287dfee9f2582a7653a69",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bell_watch-2-3.png"
+  },
+  "paid-b/m12-bigmouth_cover-1-0.png": {
+    "sha256": "4171fead60ff1eb96d68037e8bfc0dd82c02c5b978a2b3b23e9ab1af4d513d86",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bigmouth_cover-1-0.png"
+  },
+  "paid-b/m12-bigmouth_cover-1-1.png": {
+    "sha256": "4b49c3b41b1decd95e5cfb02cc43fd9664d97289e9a874fcd4f58d982421eb33",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bigmouth_cover-1-1.png"
+  },
+  "paid-b/m12-bigmouth_cover-1-2.png": {
+    "sha256": "3e63c5a68ca17e1e642a6db500d1d124d5bc9eab735d5f43f4d876a34341df31",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bigmouth_cover-1-2.png"
+  },
+  "paid-b/m12-bigmouth_cover-1-3.png": {
+    "sha256": "70e5ce7dada6526dcb2e89ab9df92e414b4616171d295412030fe309520363a6",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bigmouth_cover-1-3.png"
+  },
+  "paid-b/m12-bigmouth_cover-2-0.png": {
+    "sha256": "bc90b8c805fa007db2c04950990b9aaad1f0b3757f23a36401e4a61028614b3c",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bigmouth_cover-2-0.png"
+  },
+  "paid-b/m12-bigmouth_cover-2-1.png": {
+    "sha256": "d47116d23540510fc7a0af94311027412b2f09033b45a6fc9145356b43417e8a",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bigmouth_cover-2-1.png"
+  },
+  "paid-b/m12-bigmouth_cover-2-2.png": {
+    "sha256": "5e0edf00fe91654985f194733e7b919e8c59aa85c7d6c25cd0cef7f389a03438",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bigmouth_cover-2-2.png"
+  },
+  "paid-b/m12-bigmouth_cover-2-3.png": {
+    "sha256": "0190c08b954a3de09fb195bb8f137131e2909f894e9cb3dab00bd1418ef04c7b",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-bigmouth_cover-2-3.png"
+  },
+  "paid-b/m12-fog_runner-1-0.png": {
+    "sha256": "88b368b0212461d7ab907f00d00036ec5f85db8afd1693907d61d26d87a107ba",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-fog_runner-1-0.png"
+  },
+  "paid-b/m12-fog_runner-1-1.png": {
+    "sha256": "0dea9385397125849d9d2d417913d6d4dc6cc596d236a8677a974e83d3e61287",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-fog_runner-1-1.png"
+  },
+  "paid-b/m12-fog_runner-1-2.png": {
+    "sha256": "7cad9492f076a168f16e9e3c162541c8a3a340bf197a71fe129e8f90eb03ab3f",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-fog_runner-1-2.png"
+  },
+  "paid-b/m12-fog_runner-1-3.png": {
+    "sha256": "b1de9fe503c2c580c74802cf4232c05ab9e4a889278f93109431ed8d9da0cc8c",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-fog_runner-1-3.png"
+  },
+  "paid-b/m12-fog_runner-2-0.png": {
+    "sha256": "69271fe28214e5664f44cb64e2e4a255808163cc6b1076f47f3797dca886fe7e",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-fog_runner-2-0.png"
+  },
+  "paid-b/m12-fog_runner-2-1.png": {
+    "sha256": "8762dc2b70b97d6ad93b20ec7a6051c96a5f44f86c2b757e3d81c742d37e4394",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-fog_runner-2-1.png"
+  },
+  "paid-b/m12-fog_runner-2-2.png": {
+    "sha256": "011566d3757526a5f7b64bb25d8bdd87598bb5b418d5bc1f4cc69161727fd07f",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-fog_runner-2-2.png"
+  },
+  "paid-b/m12-fog_runner-2-3.png": {
+    "sha256": "a605834e3f501f542c9fc4759716e5f9516df366edf9d7546be4bf795b2dc5c5",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-fog_runner-2-3.png"
+  },
+  "paid-b/m12-mushroom_mat-1-0.png": {
+    "sha256": "ca573c089e8d415f8f7951a7591f20129886eb142cc6fca44283899a573c6073",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-mushroom_mat-1-0.png"
+  },
+  "paid-b/m12-mushroom_mat-1-1.png": {
+    "sha256": "c2e12d4ef5e71435d0529795eca11c0784a8ebfffa888196dec6f0df1d5b971a",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-mushroom_mat-1-1.png"
+  },
+  "paid-b/m12-mushroom_mat-1-2.png": {
+    "sha256": "de64ea72cc7da7e1a61a12a9abbb438903027a9b4a54f736e8c5072a3b3c92ca",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-mushroom_mat-1-2.png"
+  },
+  "paid-b/m12-mushroom_mat-1-3.png": {
+    "sha256": "794b92f3f28b81ae7cedb3dc40bd0a78910d49a0d348323ca98814edbfe931b6",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-mushroom_mat-1-3.png"
+  },
+  "paid-b/m12-mushroom_mat-2-0.png": {
+    "sha256": "9ce45a72f6d75ecea35a8cb444e77d685c6578a9c7e8253c2544552bfe9f37df",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-mushroom_mat-2-0.png"
+  },
+  "paid-b/m12-mushroom_mat-2-1.png": {
+    "sha256": "ef9f69ed826b4bfc6b7e748c82c2aaa4eda06a66b207ef0c0cd1404be1903f01",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-mushroom_mat-2-1.png"
+  },
+  "paid-b/m12-mushroom_mat-2-2.png": {
+    "sha256": "f0333df3fe7c52d126f3bf2a76175062c9d21d4a144564d7320796dde18bf787",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-mushroom_mat-2-2.png"
+  },
+  "paid-b/m12-mushroom_mat-2-3.png": {
+    "sha256": "e4b0fe60848dd18624bdf10c23b90f5989956d257fcc84084d7e627fc650397d",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-mushroom_mat-2-3.png"
+  },
+  "paid-b/m12-native-e0.png": {
+    "sha256": "0c20dc4aba6e03eb86be0fd1fb3aadac50b1d1a1bfd1d4adc75e87ef9560189d",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-native-e0.png"
+  },
+  "paid-b/m12-native-start.png": {
+    "sha256": "7138189770e0aae67304679a6d2bb30ea35fbb85ab260b7b2c7e2be9ba117e0b",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m12-native-start.png"
+  },
+  "paid-b/m67_play.engine.log": {
+    "sha256": "17b24c3e24133b373aa42acb6ddd750379862e429780a0c75c11ae3f96925a79",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m67_play.engine.log"
+  },
+  "paid-b/m67_play.json": {
+    "sha256": "1cfb21381a6e23c7005f30459e4dec03adb28520789e0e92b9963dd06aea24de",
+    "source": "tmp/checks/m67-m12-G143-1798418904356794400/m67_play.json"
+  },
+  "live-a/candidate.json": {
+    "sha256": "8c61b99dde0a4c950cbe9f90c07695dff2b99ee8d6b52586be060090b7202065",
+    "source": "tmp/checks/m67-m12-G143-1798418935722175000/candidate.json"
+  },
+  "live-a/effective.json": {
+    "sha256": "2d2e8d25679d001962162f36cd89d914938d70839aba49dc3a5a8a5c197f2b75",
+    "source": "tmp/checks/m67-m12-G143-1798418935722175000/effective.json"
+  },
+  "live-a/m12-v2-live-0-end.png": {
+    "sha256": "41c9558254c4caae2c0060844fb3e9114764b6c2819ea68b11e0c364c08bbd9f",
+    "source": "tmp/checks/m67-m12-G143-1798418935722175000/m12-v2-live-0-end.png"
+  },
+  "live-a/m12-v2-live-0-prep.png": {
+    "sha256": "63fe5886bb5e372631431842d8f25efbe2e04f86d8f1e6d33ad981819a6c794e",
+    "source": "tmp/checks/m67-m12-G143-1798418935722175000/m12-v2-live-0-prep.png"
+  },
+  "live-a/m12-v2-live-bigmouth_bump-1-t18.png": {
+    "sha256": "bcbb9396a153a3083eb9c82060a62e4dc89716452b173e690b164242c2c025ca",
+    "source": "tmp/checks/m67-m12-G143-1798418935722175000/m12-v2-live-bigmouth_bump-1-t18.png"
+  },
+  "live-a/m12-v2-live-bigmouth_bump-2-t5.png": {
+    "sha256": "dc201f726acaa954959db16c5f1b4fca14a4de31435514f9b6b274da14c6d462",
+    "source": "tmp/checks/m67-m12-G143-1798418935722175000/m12-v2-live-bigmouth_bump-2-t5.png"
+  },
+  "live-a/m12-v2-live-fog_corridor-1-t122.png": {
+    "sha256": "7d94f2ddbcc3b10e88c82d482879aff7e6a54fc03c893c8a9dff0ea1c96448b6",
+    "source": "tmp/checks/m67-m12-G143-1798418935722175000/m12-v2-live-fog_corridor-1-t122.png"
+  },
+  "live-a/m12-v2-live-fog_corridor-2-t23.png": {
+    "sha256": "aecfbb0b902ae92e71a3ebf7277d7b4c8df2d2fce2e96319002dd8982cfda959",
+    "source": "tmp/checks/m67-m12-G143-1798418935722175000/m12-v2-live-fog_corridor-2-t23.png"
+  },
+  "live-a/m12-v2-live-mushroom_burst-1-t127.png": {
+    "sha256": "7163898e873ddcc7a27093da3c9da7ff982ae2c6de556265cf6586cffcb681ea",
+    "source": "tmp/checks/m67-m12-G143-1798418935722175000/m12-v2-live-mushroom_burst-1-t127.png"
+  },
+  "live-a/m12-v2-live-mushroom_burst-2-t48.png": {
+    "sha256": "a7470b44e93f4cf8736b9eabf1f223754b06fb2d5c67ee89e00a93c62f060546",
+    "source": "tmp/checks/m67-m12-G143-1798418935722175000/m12-v2-live-mushroom_burst-2-t48.png"
+  },
+  "live-a/m67_play.engine.log": {
+    "sha256": "17b24c3e24133b373aa42acb6ddd750379862e429780a0c75c11ae3f96925a79",
+    "source": "tmp/checks/m67-m12-G143-1798418935722175000/m67_play.engine.log"
+  },
+  "live-a/m67_play.json": {
+    "sha256": "cbf91d77cf4cfb04d97c553e0e10e93fb2b7655d998caf33d3cab537728f91e3",
+    "source": "tmp/checks/m67-m12-G143-1798418935722175000/m67_play.json"
+  },
+  "live-b/candidate.json": {
+    "sha256": "8c61b99dde0a4c950cbe9f90c07695dff2b99ee8d6b52586be060090b7202065",
+    "source": "tmp/checks/m67-m12-G143-1798418957605087400/candidate.json"
+  },
+  "live-b/effective.json": {
+    "sha256": "2d2e8d25679d001962162f36cd89d914938d70839aba49dc3a5a8a5c197f2b75",
+    "source": "tmp/checks/m67-m12-G143-1798418957605087400/effective.json"
+  },
+  "live-b/m12-v2-live-1-end.png": {
+    "sha256": "fb4808a61dbad77572829b8acc37b343c7e214a9a894ac961c1addb17529c4c0",
+    "source": "tmp/checks/m67-m12-G143-1798418957605087400/m12-v2-live-1-end.png"
+  },
+  "live-b/m12-v2-live-1-prep.png": {
+    "sha256": "c36a01a1829d0461b7e2d2e2341f1aa3574a32cef7be9d8b7471151979286554",
+    "source": "tmp/checks/m67-m12-G143-1798418957605087400/m12-v2-live-1-prep.png"
+  },
+  "live-b/m12-v2-live-bigmouth_cover-1-t18.png": {
+    "sha256": "10ce9dae54f0106319360d34fb213991ad0e36001d73dbb040d1905e68b0d7fa",
+    "source": "tmp/checks/m67-m12-G143-1798418957605087400/m12-v2-live-bigmouth_cover-1-t18.png"
+  },
+  "live-b/m12-v2-live-bigmouth_cover-2-t5.png": {
+    "sha256": "22c1432062069d445510a79e735337312d39da3835b40817386227d3a65cfbe7",
+    "source": "tmp/checks/m67-m12-G143-1798418957605087400/m12-v2-live-bigmouth_cover-2-t5.png"
+  },
+  "live-b/m12-v2-live-fog_runner-1-t122.png": {
+    "sha256": "de7f3102d6501c17ed85aac62c346291f4f0d0e405d8f5cf4a0289940d61e82d",
+    "source": "tmp/checks/m67-m12-G143-1798418957605087400/m12-v2-live-fog_runner-1-t122.png"
+  },
+  "live-b/m12-v2-live-fog_runner-2-t23.png": {
+    "sha256": "ef2cadf02562f27be6f689005a2c3057eb6dec1c34290ea0fdc8d1a316863846",
+    "source": "tmp/checks/m67-m12-G143-1798418957605087400/m12-v2-live-fog_runner-2-t23.png"
+  },
+  "live-b/m12-v2-live-mushroom_mat-1-t127.png": {
+    "sha256": "dcb6cb16a21df90ea64bf2641e9326241db4feaf31c4c08eca203c3f54d34178",
+    "source": "tmp/checks/m67-m12-G143-1798418957605087400/m12-v2-live-mushroom_mat-1-t127.png"
+  },
+  "live-b/m12-v2-live-mushroom_mat-2-t48.png": {
+    "sha256": "3e2bffe9e00184885529777e00935248300d7110997ec2d9585570adec89f7e3",
+    "source": "tmp/checks/m67-m12-G143-1798418957605087400/m12-v2-live-mushroom_mat-2-t48.png"
+  },
+  "live-b/m67_play.engine.log": {
+    "sha256": "17b24c3e24133b373aa42acb6ddd750379862e429780a0c75c11ae3f96925a79",
+    "source": "tmp/checks/m67-m12-G143-1798418957605087400/m67_play.engine.log"
+  },
+  "live-b/m67_play.json": {
+    "sha256": "5000973ef190249ae312e7d0c0eb3160ffe64f54d2de5a4cf3fed7077a79b1b7",
+    "source": "tmp/checks/m67-m12-G143-1798418957605087400/m67_play.json"
+  },
+  "codex/candidate.json": {
+    "sha256": "6753d182b761bf004fc2d306593a624ee3489c6215dce96b49750e42ab7fdbaf",
+    "source": "tmp/checks/m67-m12-G291-1798419003391638900/candidate.json"
+  },
+  "codex/effective.json": {
+    "sha256": "165afdb5efb16e55716c4b5d83dd43102193152499b2d91cd6f464dc2f09dfd0",
+    "source": "tmp/checks/m67-m12-G291-1798419003391638900/effective.json"
+  },
+  "codex/m11-book-1280-large.png": {
+    "sha256": "e280f48118477d4d6220ccd2732309b3f1f54a633ca3d48c599c845a5de92d01",
+    "source": "tmp/checks/m67-m12-G291-1798419003391638900/m11-book-1280-large.png"
+  },
+  "codex/m11-book-960-large.png": {
+    "sha256": "64e956c93557b58b0710cf2c784a0dd6d8781ab1a4a9a6c0170aec022f06b4ab",
+    "source": "tmp/checks/m67-m12-G291-1798419003391638900/m11-book-960-large.png"
+  },
+  "codex/m11-book-960-normal.png": {
+    "sha256": "e9ae122bde1695ab57ac2bb86fdb8f8915445003e868fba75dc385efdfbe6905",
+    "source": "tmp/checks/m67-m12-G291-1798419003391638900/m11-book-960-normal.png"
+  },
+  "codex/m11-book-enemy-search.png": {
+    "sha256": "2f41a9047f57c6b98a80a178294971e81ae7f9cc10f23273ad223210b3edad0c",
+    "source": "tmp/checks/m67-m12-G291-1798419003391638900/m11-book-enemy-search.png"
+  },
+  "codex/m11-book-guard-evolved.png": {
+    "sha256": "4637e035cc074a148370d336d37f664284f19b4fddc6258e059092ae929dba64",
+    "source": "tmp/checks/m67-m12-G291-1798419003391638900/m11-book-guard-evolved.png"
+  },
+  "codex/m11-book-live-combat-modal.png": {
+    "sha256": "d2e9f2f94520098e1b7e1d805186e037bc08abd700955f0ad6f91ae2daf641cf",
+    "source": "tmp/checks/m67-m12-G291-1798419003391638900/m11-book-live-combat-modal.png"
+  },
+  "codex/m11-book-live-combat-still-paused.png": {
+    "sha256": "117278fcdcebfee870b4338d8fa7f3e7e7482ca82ffff2c4ed67b93671b09341",
+    "source": "tmp/checks/m67-m12-G291-1798419003391638900/m11-book-live-combat-still-paused.png"
+  },
+  "codex/m67_play.engine.log": {
+    "sha256": "4c94b39436bcbfdf63228d6cff0f65763440deb84ad8f2c80d5c98f92c6beb31",
+    "source": "tmp/checks/m67-m12-G291-1798419003391638900/m67_play.engine.log"
+  },
+  "codex/m67_play.json": {
+    "sha256": "5571ce3e42229eaf56db7ffa52669a1df89f02ef5c9008dcaeed09f544ff8c9f",
+    "source": "tmp/checks/m67-m12-G291-1798419003391638900/m67_play.json"
+  },
+  "card/candidate.json": {
+    "sha256": "6753d182b761bf004fc2d306593a624ee3489c6215dce96b49750e42ab7fdbaf",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/candidate.json"
+  },
+  "card/effective.json": {
+    "sha256": "165afdb5efb16e55716c4b5d83dd43102193152499b2d91cd6f464dc2f09dfd0",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/effective.json"
+  },
+  "card/M10-draft-00.png": {
+    "sha256": "d58612f4670000d2135b22378518f4ef5d3c90d016594b028f7d2eeee35b327a",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/M10-draft-00.png"
+  },
+  "card/M10-draft-01.png": {
+    "sha256": "d0984c29a3ce70b6c99188ca1649cf3031f167e0b81f44e275d1591a94c64e94",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/M10-draft-01.png"
+  },
+  "card/M10-draft-02.png": {
+    "sha256": "f01fda7792863fd172caa419e68c1c537404597ef5d1ff438109c8d45e665bed",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/M10-draft-02.png"
+  },
+  "card/M10-draft-03.png": {
+    "sha256": "45f5d913fc1aa9a1baac3ffb1ac003fcb77789e5577a119a337dab44df5accdc",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/M10-draft-03.png"
+  },
+  "card/M10-draft-04.png": {
+    "sha256": "54e0e2909456b6559269830150201a9b6e8cfb2d6199aa87a82351833086c6cf",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/M10-draft-04.png"
+  },
+  "card/M10-draft-05.png": {
+    "sha256": "e529f11d6a22fd4b0d25a680045a7da8b10c1b70a59225d97f50d022638c9d32",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/M10-draft-05.png"
+  },
+  "card/M10-evolve-complete.png": {
+    "sha256": "9bb9cccaeb629c2336d43d86ce8a556a68aebdd97ee50455548495557fe40eb6",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/M10-evolve-complete.png"
+  },
+  "card/M10-evolve-rich.png": {
+    "sha256": "07ee9b30e6fdf459b79212e81a0be66cdf295228c61865adb779477948892f60",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/M10-evolve-rich.png"
+  },
+  "card/M10-price-E1-disabled.png": {
+    "sha256": "bbc0a0bffdc16df44594af156d2bc4437c9c10cff2eaafed57559cb200e36056",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/M10-price-E1-disabled.png"
+  },
+  "card/M10-price-E1-enabled.png": {
+    "sha256": "1b6a11ad10f20966220bbfa1ad01e150a08d182a2d06df740a9c7aa6143c3634",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/M10-price-E1-enabled.png"
+  },
+  "card/M10-price-E2-disabled.png": {
+    "sha256": "c65605782049ae2d8a425d11ad9db47f7c207bedc59b81b89b6a78faa9896cdf",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/M10-price-E2-disabled.png"
+  },
+  "card/M10-price-E2-enabled.png": {
+    "sha256": "e4d9b4a19da4f6e3c812e4d0661d57e7cd5059205ad900f56cfef285917e60db",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/M10-price-E2-enabled.png"
+  },
+  "card/m67_play.engine.log": {
+    "sha256": "4c94b39436bcbfdf63228d6cff0f65763440deb84ad8f2c80d5c98f92c6beb31",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/m67_play.engine.log"
+  },
+  "card/m67_play.json": {
+    "sha256": "729731bf0ad84cfcfd22d933ce52869b94f148f6a4b0418dfb09ccd16b102f9c",
+    "source": "tmp/checks/m67-m12-G291-1798419178131746600/m67_play.json"
+  },
+  "v1-paid-a/candidate.json": {
+    "sha256": "8c61b99dde0a4c950cbe9f90c07695dff2b99ee8d6b52586be060090b7202065",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/candidate.json"
+  },
+  "v1-paid-a/effective.json": {
+    "sha256": "2d2e8d25679d001962162f36cd89d914938d70839aba49dc3a5a8a5c197f2b75",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/effective.json"
+  },
+  "v1-paid-a/m12-bell_duet-1-0.png": {
+    "sha256": "38bfb4ad07a3155ad5b2adc92491b4e2cc8edaef6af81b5a24997a9882f8f364",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bell_duet-1-0.png"
+  },
+  "v1-paid-a/m12-bell_duet-1-1.png": {
+    "sha256": "b6c6d73dae5ef9008f94bacb846577e7b019c329fa0e8b86117a36371da93a99",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bell_duet-1-1.png"
+  },
+  "v1-paid-a/m12-bell_duet-1-2.png": {
+    "sha256": "0b293f1bb6e577e9ad19867f76753e9653551573e7929f6ef24b1ae72c3c92eb",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bell_duet-1-2.png"
+  },
+  "v1-paid-a/m12-bell_duet-1-3.png": {
+    "sha256": "aa1c7462614340e58a6b6770e1aa80db678f6abc047ae8c9bc964ab89c13e8f8",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bell_duet-1-3.png"
+  },
+  "v1-paid-a/m12-bell_duet-2-0.png": {
+    "sha256": "83f329db841920fca013dc9a0b5f80c1afc623fb6793bef977c1bb668c580810",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bell_duet-2-0.png"
+  },
+  "v1-paid-a/m12-bell_duet-2-1.png": {
+    "sha256": "ec6ee10b4837b3efd40592d006085333d88863e9faf39ec1520a7c32f834e11b",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bell_duet-2-1.png"
+  },
+  "v1-paid-a/m12-bell_duet-2-2.png": {
+    "sha256": "9780efdd68b22182e437df8eaf5cae98495aeddd4b689c1ec1fa238b3f7d48c0",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bell_duet-2-2.png"
+  },
+  "v1-paid-a/m12-bell_duet-2-3.png": {
+    "sha256": "4ffabd4978c1d8816d17158227bdc73af8ed3f0d2511b716eb343a4b609d2d87",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bell_duet-2-3.png"
+  },
+  "v1-paid-a/m12-bigmouth_bump-1-0.png": {
+    "sha256": "b8cb714d4fcca4d249bbd98714ef19c6dfed4ccd922a6eafb80eebc027334e0b",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bigmouth_bump-1-0.png"
+  },
+  "v1-paid-a/m12-bigmouth_bump-1-1.png": {
+    "sha256": "bea0162ac251290e1aaf4dc5a2af81cbd08c8e70b8af591b5590df887633c976",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bigmouth_bump-1-1.png"
+  },
+  "v1-paid-a/m12-bigmouth_bump-1-2.png": {
+    "sha256": "909525896232b5737db7233e79eae327785ed9a19ddf44d8e602b4cef1a958f1",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bigmouth_bump-1-2.png"
+  },
+  "v1-paid-a/m12-bigmouth_bump-1-3.png": {
+    "sha256": "6df00ded474979fe758f5474cff3be251a91c2c700d834f2301ba5a3770d8ead",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bigmouth_bump-1-3.png"
+  },
+  "v1-paid-a/m12-bigmouth_bump-2-0.png": {
+    "sha256": "c23416bd502cf26bc459c93049d94ec8c989d9efab7a853a7c8b732642ccea23",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bigmouth_bump-2-0.png"
+  },
+  "v1-paid-a/m12-bigmouth_bump-2-1.png": {
+    "sha256": "ee6a9cf5729901c28abd9ad18d06407fb09462b80a712851bb37b6b88863ca77",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bigmouth_bump-2-1.png"
+  },
+  "v1-paid-a/m12-bigmouth_bump-2-2.png": {
+    "sha256": "3836fe00b7d73ef1b086a1204e131a3bc3170dea5bcfbf7085b433aabc3649d2",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bigmouth_bump-2-2.png"
+  },
+  "v1-paid-a/m12-bigmouth_bump-2-3.png": {
+    "sha256": "afa862b22c22b1f98dee8c5fa446c4abaf981e9d4b977312d2ccf6a07c31d3db",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-bigmouth_bump-2-3.png"
+  },
+  "v1-paid-a/m12-fog_corridor-1-0.png": {
+    "sha256": "bbcddac4f306e203733dd26811b964abe4478b9b6ed998672b53288f75460446",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-fog_corridor-1-0.png"
+  },
+  "v1-paid-a/m12-fog_corridor-1-1.png": {
+    "sha256": "021df87b48d78f41abca4f71e85a562a58d5ad801485912bdbab19abb67fffe8",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-fog_corridor-1-1.png"
+  },
+  "v1-paid-a/m12-fog_corridor-1-2.png": {
+    "sha256": "333eb59347d86411cb70d496ad4029d582025e6b06330416335274649192e6ae",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-fog_corridor-1-2.png"
+  },
+  "v1-paid-a/m12-fog_corridor-1-3.png": {
+    "sha256": "35b14dad947b0987adc74bde5f2709473010612e2f054f362a5627574ccc0b10",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-fog_corridor-1-3.png"
+  },
+  "v1-paid-a/m12-fog_corridor-2-0.png": {
+    "sha256": "b31d6059c52fe8721ebc020a1251c42790b03b9149fe508fed589c06145983ea",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-fog_corridor-2-0.png"
+  },
+  "v1-paid-a/m12-fog_corridor-2-1.png": {
+    "sha256": "fb533cde655da1f9608978cc63ce243f6f6055488f9d767df6c44d05d841c408",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-fog_corridor-2-1.png"
+  },
+  "v1-paid-a/m12-fog_corridor-2-2.png": {
+    "sha256": "c16d4bb55abb7d18e8f4b16b30380bef43a364c7948a858a5084d9d68642b7de",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-fog_corridor-2-2.png"
+  },
+  "v1-paid-a/m12-fog_corridor-2-3.png": {
+    "sha256": "369d9c9b56860f011eb741f9d9ee940bb7ed1d61d8746bf24a2e3203db5a24ed",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-fog_corridor-2-3.png"
+  },
+  "v1-paid-a/m12-mushroom_burst-1-0.png": {
+    "sha256": "ae4e1a9e17f23099fff862ff191a4c4258133b3ee2a017acc5c824afdbf8a8f4",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-mushroom_burst-1-0.png"
+  },
+  "v1-paid-a/m12-mushroom_burst-1-1.png": {
+    "sha256": "b8da7d1da35c3bb51478dfd715800a689794be2625a8c586e8acd4ac28aad368",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-mushroom_burst-1-1.png"
+  },
+  "v1-paid-a/m12-mushroom_burst-1-2.png": {
+    "sha256": "22df0be7bcb51db88850dc73ae09ac8806776cd9f8ba49914be30b933a65c4e2",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-mushroom_burst-1-2.png"
+  },
+  "v1-paid-a/m12-mushroom_burst-1-3.png": {
+    "sha256": "6d57b80083f6aeca04b258168a2ea9a759a4ecc23bff278f13c4e2413b225443",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-mushroom_burst-1-3.png"
+  },
+  "v1-paid-a/m12-mushroom_burst-2-0.png": {
+    "sha256": "eadc87c66677054f8bd312ab0619c59c3a5ddf64990574e37788dde7f5c115ce",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-mushroom_burst-2-0.png"
+  },
+  "v1-paid-a/m12-mushroom_burst-2-1.png": {
+    "sha256": "25fc1086ebc8a5c8c3e7ecd3896057700e1a234a424ab155f26ae878f0494b67",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-mushroom_burst-2-1.png"
+  },
+  "v1-paid-a/m12-mushroom_burst-2-2.png": {
+    "sha256": "aae159b7f24c2d4579d32cb01cb01f7128a5c965c45c2b9f36d4d311ea9f214b",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-mushroom_burst-2-2.png"
+  },
+  "v1-paid-a/m12-mushroom_burst-2-3.png": {
+    "sha256": "8c9394ee981c7262dc7156712db8a268fe08b9f62dbdad84e84a144a61cbf331",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-mushroom_burst-2-3.png"
+  },
+  "v1-paid-a/m12-native-e0.png": {
+    "sha256": "f483dc1359ced63becab4c7c3789a1c58b5a2e7d504db1c46bd0da597259a09f",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-native-e0.png"
+  },
+  "v1-paid-a/m12-native-start.png": {
+    "sha256": "f774c6e0683b455061213db4f90a8bd1ecd6aecb1c3c27923c676824bf7968b4",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m12-native-start.png"
+  },
+  "v1-paid-a/m67_play.engine.log": {
+    "sha256": "17b24c3e24133b373aa42acb6ddd750379862e429780a0c75c11ae3f96925a79",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m67_play.engine.log"
+  },
+  "v1-paid-a/m67_play.json": {
+    "sha256": "2164fe63cac51b1e605569f83d678379e07566747bd199c7c960512efdd00f51",
+    "source": "tmp/checks/m67-m12-G143-1798419203769868500/m67_play.json"
+  },
+  "v1-gallery/M12-F1-life-eat.png": {
+    "sha256": "843a7a3d82801c5818748a3889cfd91a2941d379ede6ff40db9ef556f7427278",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-F1-life-eat.png"
+  },
+  "v1-gallery/M12-F1-life-idle.png": {
+    "sha256": "fff3c15c7cfaea1b1c4e018aa2b19d6ef517812aea23da3623ca81dd44017491",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-F1-life-idle.png"
+  },
+  "v1-gallery/M12-F1-life-pet_loop.png": {
+    "sha256": "8fac68cb5d14e3fd6d3fbf940f42ec7682ec67a9944f29a1e57ac14500ee257d",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-F1-life-pet_loop.png"
+  },
+  "v1-gallery/M12-F1-life-play.png": {
+    "sha256": "00d0a204e0dc1936eba2d638d1b4ad58b8f8f69cc88df83a43d7c312bc386cb5",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-F1-life-play.png"
+  },
+  "v1-gallery/M12-F1-life-sleep_loop.png": {
+    "sha256": "a71754563f8c21722bc09d72488115151fcd9edbb538add2c0ffad38dcd0947b",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-F1-life-sleep_loop.png"
+  },
+  "v1-gallery/M12-F1-life-walk.png": {
+    "sha256": "5500dc0e1100ba4a9ba766fa59ba7928a307c726e76279558eb68da5698f9b73",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-F1-life-walk.png"
+  },
+  "v1-gallery/M12-forms-attack-0.png": {
+    "sha256": "193e9ace6bb55d890f3e1df077455d6c1179591f5c85d7d0abb60dd7135cbc57",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-forms-attack-0.png"
+  },
+  "v1-gallery/M12-forms-attack-1.png": {
+    "sha256": "383f2ac8f054c20fa1d094c73276ece4730cfd0709977444fc40f6f1ad553b9e",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-forms-attack-1.png"
+  },
+  "v1-gallery/M12-forms-attack-2.png": {
+    "sha256": "3e4c0e6eba50d2b6aa0b32b4a30705c7205ca2a34dad98dc2c0783cf4a196bee",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-forms-attack-2.png"
+  },
+  "v1-gallery/M12-forms-death-0.png": {
+    "sha256": "efa72e013c035caa26bb666cd893d2357ea197c65deae3dfe955d92cbf633a17",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-forms-death-0.png"
+  },
+  "v1-gallery/M12-forms-death-1.png": {
+    "sha256": "fbadf17fc10a2b0a81b7436f1e10471571d188e6915486bcbc14406fededc6d8",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-forms-death-1.png"
+  },
+  "v1-gallery/M12-forms-death-2.png": {
+    "sha256": "73536d521b87a320195a73a2924997b24497fc302f432a4c16beb11a39c42ab0",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-forms-death-2.png"
+  },
+  "v1-gallery/M12-forms-hurt-0.png": {
+    "sha256": "1150cb45ecbe285347f70d61e77718101a1628ab31c2709610ebebd0793af619",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-forms-hurt-0.png"
+  },
+  "v1-gallery/M12-forms-hurt-1.png": {
+    "sha256": "ca34527cef09a6b0872546e9855bd6e01d0221540c95500e85209bc588ee9993",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-forms-hurt-1.png"
+  },
+  "v1-gallery/M12-forms-hurt-2.png": {
+    "sha256": "fda14acb5f123c4381435ed78cacfd4486b3938b8f246a591546f5e06e61f241",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-forms-hurt-2.png"
+  },
+  "v1-gallery/M12-forms-idle-0.png": {
+    "sha256": "1279fdfb8027fbf291a05207487b36289978a72a71628bfd3f46d3c6cff32728",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-forms-idle-0.png"
+  },
+  "v1-gallery/M12-forms-idle-1.png": {
+    "sha256": "f58d7818d0319968239c415abe4fae22ebfa9e28929b98d8a596bf510dfdfabe",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-forms-idle-1.png"
+  },
+  "v1-gallery/M12-forms-idle-2.png": {
+    "sha256": "cd24b6b28da83c2bb6553300d18dab0ff6c53a25a12b1768edadf798465573b9",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/M12-forms-idle-2.png"
+  },
+  "v1-gallery/m12_forms_gallery.engine.log": {
+    "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/m12_forms_gallery.engine.log"
+  },
+  "v1-gallery/m12_forms_gallery.json": {
+    "sha256": "363ed3c26c5e6109368061d6ce434d78b02a6a06896ece888d6374f6d58263cc",
+    "source": "tmp/checks/m12-forms-native-1798419234964281500/m12_forms_gallery.json"
+  },
+  "v1-resume-raw/candidate.json": {
+    "sha256": "7ea74b87a0bcd37dffabe4bab692aed0829f02cb7c6f5c8d2d2b6c84bea516de",
+    "source": "tmp/checks/m67-m12-G004-1798419262521904000/candidate.json"
+  },
+  "v1-resume-raw/effective.json": {
+    "sha256": "944cc860ea06b0f11ca563f80dc1367c4773370031c67d3c5d702af2a598cb70",
+    "source": "tmp/checks/m67-m12-G004-1798419262521904000/effective.json"
+  },
+  "v1-resume-raw/m10-resumed-real-chooser.png": {
+    "sha256": "7c94c6cb79e330aa9d05a020e8336de8a0de7998cd48cd9ec487aaeb82a4de3d",
+    "source": "tmp/checks/m67-m12-G004-1798419262521904000/m10-resumed-real-chooser.png"
+  },
+  "v1-resume-raw/m67_journey.engine.log": {
+    "sha256": "053db7eead64d3387ed08af04bcf6d00bc22c7b18769d55282da06ca71b2a6e6",
+    "source": "tmp/checks/m67-m12-G004-1798419262521904000/m67_journey.engine.log"
+  },
+  "v1-resume-raw/m67_journey.json": {
+    "sha256": "08047db4003d8275597c13327c64f324a16a7dde3736c92b430afacab15cfe95",
+    "source": "tmp/checks/m67-m12-G004-1798419262521904000/m67_journey.json"
+  },
+  "v1-resume-raw/m67_play.json": {
+    "sha256": "08047db4003d8275597c13327c64f324a16a7dde3736c92b430afacab15cfe95",
+    "source": "tmp/checks/m67-m12-G004-1798419262521904000/m67_play.json"
+  },
+  "v1-resume-final/resume.json": {
+    "sha256": "737e8924a5f39b8f4a54b5f5bd9e10af036486c9f2625be3e2440bf8836317c7",
+    "source": "tmp/checks/m12-v2-v1-resume-1798421521760029800/resume.json"
+  },
+  "v1-resume-final/candidate.json": {
+    "sha256": "7ea74b87a0bcd37dffabe4bab692aed0829f02cb7c6f5c8d2d2b6c84bea516de",
+    "source": "tmp/checks/m67-m12-G004-1798421522262796700/candidate.json"
+  },
+  "v1-resume-final/effective.json": {
+    "sha256": "944cc860ea06b0f11ca563f80dc1367c4773370031c67d3c5d702af2a598cb70",
+    "source": "tmp/checks/m67-m12-G004-1798421522262796700/effective.json"
+  },
+  "v1-resume-final/m10-resumed-real-chooser.png": {
+    "sha256": "05e10c2b0cd5cdc1e195fb13369493534afbf32b224730bf12dbd9ed46d44d28",
+    "source": "tmp/checks/m67-m12-G004-1798421522262796700/m10-resumed-real-chooser.png"
+  },
+  "v1-resume-final/m67_journey.engine.log": {
+    "sha256": "053db7eead64d3387ed08af04bcf6d00bc22c7b18769d55282da06ca71b2a6e6",
+    "source": "tmp/checks/m67-m12-G004-1798421522262796700/m67_journey.engine.log"
+  },
+  "v1-resume-final/m67_journey.json": {
+    "sha256": "08047db4003d8275597c13327c64f324a16a7dde3736c92b430afacab15cfe95",
+    "source": "tmp/checks/m67-m12-G004-1798421522262796700/m67_journey.json"
+  },
+  "v1-resume-final/m67_play.json": {
+    "sha256": "08047db4003d8275597c13327c64f324a16a7dde3736c92b430afacab15cfe95",
+    "source": "tmp/checks/m67-m12-G004-1798421522262796700/m67_play.json"
+  }
+}
