@@ -5,6 +5,7 @@ from check_s4 import S4Checker
 from reviewed_s7_content import matches_receipt
 from check_assets import IMAGE_SUFFIXES,TEXT_SUFFIXES,exact_file,image_metadata,sha
 from cute_ui_assets import check_cute_ui
+from yard_art_assets import check_yard_art
 
 # Original art/voice policies remain frozen. Only these files move outside res://.
 RUNTIME_RETIREMENT = 'research/garden-guard/retired-runtime-20261215'
@@ -106,6 +107,7 @@ class S5Checker(S4Checker):
   self.check_s7_2b_art(approved)
   self.check_cabinet_art(approved)
   check_cute_ui(self, approved)
+  check_yard_art(self, approved)
   self.check_s7_4_battle_maps(approved)
   self.check_s7_4_landmark_homes(approved)
   self.check_s7_4_atmosphere(approved)

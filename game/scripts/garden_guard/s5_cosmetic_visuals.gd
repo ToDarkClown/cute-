@@ -193,7 +193,9 @@ func item_texture(id: String) -> Texture2D:
 # Only the removable slots use trimmed art. Each source (including an individual
 # atlas frame) is stable in the visual library across fitting-room refreshes.
 func fitting_icon(id: String) -> Texture2D:
-	var source := item_texture(id)
+	return trimmed_icon(item_texture(id))
+
+func trimmed_icon(source: Texture2D) -> Texture2D:
 	if source == null:
 		return null
 	if not fitting_icons.has(source):

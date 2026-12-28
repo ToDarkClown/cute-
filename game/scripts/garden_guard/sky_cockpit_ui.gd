@@ -179,8 +179,11 @@ func boss(name: String, phase: int, count: int, ratio: float, thresholds: Array,
 	if opening > 0:
 		panel.draw_rect(Rect2(r.position - Vector2(0, 2), Vector2(r.size.x * opening, 1)), BRASS)
 
-func pulse(units: float, actual: int, clock: float = 0.0, reduced: bool = false) -> void:
-	if actual >= 5:
+## 过关结算时脉冲按钮不在场，不能再画发光框，只留一行安静的占位字。
+func pulse(units: float, actual: int, clock: float = 0.0, reduced: bool = false, button_shown: bool = true) -> void:
+	if not button_shown:
+		label("脉冲待命", PULSE, 12, Color(LT, .6), HORIZONTAL_ALIGNMENT_CENTER)
+	elif actual >= 5:
 		var glow_a := .55 if reduced else (.45 + .35 * sin(clock * 7.5))
 		panel.draw_rect(PULSE.grow(2.0), Color("ffe382", glow_a), false, 2.0)
 	for i in 5:

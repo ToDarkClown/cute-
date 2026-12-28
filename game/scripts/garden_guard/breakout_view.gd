@@ -470,8 +470,9 @@ func draw_special_brick_fx(a: Dictionary, s: Dictionary) -> void:
 				line(c, c + Vector2(corner[2]), col, 1.8)
 
 func draw_header(a: Dictionary) -> void:
-	text_at("弹球消砖", Vector2(25, 30.5), 21, Color("8a5530", 0.72), false, bold_font)
-	text_at("弹球消砖", Vector2(24, 29), 21, Color("fff8e8"), false, bold_font)
+	# 浅木底上用深褐字加一道奶油高光，像烙在木牌上，远看也清楚。
+	text_at("弹球消砖", Vector2(25, 30.2), 21, Color("fff3d6", 0.85), false, bold_font)
+	text_at("弹球消砖", Vector2(24, 29), 21, Color("5b3423"), false, bold_font)
 	var step: int = int(a.stage)
 	var headline := "第 %d 关 · %s" % [step, stage_name]
 	# The board number gives a small hop when a new one opens.
@@ -480,8 +481,8 @@ func draw_header(a: Dictionary) -> void:
 	var score_px := roundi((16.0 if score_text.length() > 6 else 20.0) * (1.0 + .10 * score_pop))
 	if font.get_string_size(headline, HORIZONTAL_ALIGNMENT_LEFT, -1, headline_px).x > 119.0:
 		headline = "第 %d 关" % step
-	text_at(headline, Vector2(26, 48), headline_px, Color("5b3d27", 0.55))
-	text_at(headline, Vector2(25, 47), headline_px, Color("fff1d0"))
+	text_at(headline, Vector2(25.6, 47.8), headline_px, Color("fff3d6", 0.7))
+	text_at(headline, Vector2(25, 47), headline_px, Color("6b4227"))
 	text_at("分数", Vector2(206, 23), 9, MUTED, true)
 	text_at(score_text, Vector2(206, 45), score_px, INK, true, bold_font)
 	if a.combo >= 2:

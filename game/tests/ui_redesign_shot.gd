@@ -147,9 +147,9 @@ func run() -> void:
 		if hit == null:
 			failures.append("missing card " + id)
 			continue
-		var motion := InputEventMouseMotion.new()
-		motion.position = hit.get_global_rect().get_center()
-		root.push_input(motion, true)
+		var hover_motion := InputEventMouseMotion.new()
+		hover_motion.position = hit.get_global_rect().get_center()
+		root.push_input(hover_motion, true)
 		await create_timer(.4).timeout
 		await shot("12_hub_hover_" + id)
 	app.arcade_hub.scroll.scroll_vertical = 0

@@ -9,7 +9,18 @@ extends Control
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Journal = Kit.Journal
 const Pages = preload("res://scripts/garden_guard/s6_manage_pages.gd")
+const CrispBox = preload("res://scripts/garden_guard/s6_crisp_box.gd")
+const YardArt = preload("res://scripts/garden_guard/s6_yard_art.gd")
 const DESIGN := Vector2(900, 640)
+## 卡片与小标题的四种底色：叶绿、麦黄、玫红、天蓝。
+const TONES := {
+	"leaf": [Color("eef6dc"), Color("a9c886")],
+	"wheat": [Color("fdf0cf"), Color("e3bd78")],
+	"rose": [Color("fde8e3"), Color("e6aaa0")],
+	"sky": [Color("e4f2f3"), Color("9cc5cd")],
+}
+const SECTION_TONES := {"paw": "wheat", "heart": "rose", "bell": "sky", "sickle": "leaf", "bowl": "wheat",
+	"trophy": "wheat", "book": "sky", "camera": "sky", "shop": "rose"}
 
 const PAGES := [
 	{"id": "overview", "label": "小院总览", "icon": "house"},
@@ -27,6 +38,8 @@ var window: Window
 var pages: RefCounted
 var page_id := "overview"
 var page_title: Label
+var title_icon: TextureRect
+var nav_fonts: Array[Font] = []
 var wallet: Label
 var nav_buttons: Dictionary = {}
 var content: VBoxContainer
@@ -60,6 +73,18 @@ func build() -> void:
 	backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
 	Journal.apply_surface(backdrop, "panel_paper")
 	add_child(backdrop)
+	# 顶栏是一幅小院远景，标题牌、钱袋和窗口按钮都摆在这幅画上。
+	var banner := TextureRect.new()
+	banner.name = "Banner"
+	banner.texture = YardArt.texture("centre_banner")
+	banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(banner)
+	banner.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	banner.offset_left = 8
+	banner.offset_right = -8
+	banner.offset_top = 7
+	banner.offset_bottom = 83
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -73,7 +98,10 @@ func build() -> void:
 	margin.add_child(column)
 
 	column.add_child(build_header())
-	column.add_child(separator())
+	var turf := Control.new()
+	turf.custom_minimum_size.y = 8
+	turf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(turf)
 	var body := HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 12)
@@ -109,15 +137,26 @@ func icon_plate(id: String, tile: String, extent: Vector2, glyph_inset: int = 7)
 
 func build_header() -> Control:
 	var header := HBoxContainer.new()
-	header.custom_minimum_size.y = 44
+	header.custom_minimum_size.y = 54
 	header.add_theme_constant_override("separation", 10)
-	header.add_child(icon_plate("color/sprout", "tile_leaf", Vector2(38, 38)))
+	var plaque := PanelContainer.new()
+	plaque.name = "TitlePlaque"
+	plaque.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	plaque.add_theme_stylebox_override("panel", CrispBox.make(YardArt.texture("title_plaque"),
+		Vector4(44, 42, 44, 50), Vector4(2, 2, 2, 5), Vector4(13, 4, 20, 6)))
+	header.add_child(plaque)
+	var plaque_row := HBoxContainer.new()
+	plaque_row.add_theme_constant_override("separation", 7)
+	plaque.add_child(plaque_row)
+	title_icon = glyph("color/sprout", Vector2(26, 26))
+	plaque_row.add_child(title_icon)
 	page_title = Label.new()
 	page_title.name = "ManageTitle"
 	page_title.text = "小院总览"
 	page_title.theme_type_variation = "HeroTitle"
 	page_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	header.add_child(page_title)
+	page_title.add_theme_font_size_override("font_size", 22 + text_step())
+	plaque_row.add_child(page_title)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -174,13 +213,19 @@ func build_nav() -> Control:
 	nav_style.content_margin_bottom = 9
 	panel.add_theme_stylebox_override("panel", nav_style)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 3)
+	column.add_theme_constant_override("separation", 5)
 	panel.add_child(column)
+	nav_fonts = [Kit.font(app.ui_theme.default_font, .25), Kit.font(app.ui_theme.default_font, .8)]
 	var quiet := StyleBoxEmpty.new()
 	quiet.set_content_margin(SIDE_LEFT, 12)
 	quiet.set_content_margin(SIDE_RIGHT, 12)
 	quiet.set_content_margin(SIDE_TOP, 6)
 	quiet.set_content_margin(SIDE_BOTTOM, 6)
+	var selected_style := Journal.style("btn_primary_normal").duplicate() as StyleBoxTexture
+	selected_style.content_margin_left = 12
+	selected_style.content_margin_right = 12
+	selected_style.content_margin_top = 6
+	selected_style.content_margin_bottom = 6
 	for entry in PAGES:
 		var button := Button.new()
 		button.name = "Nav_" + String(entry.id)
@@ -195,11 +240,6 @@ func build_nav() -> Control:
 		button.expand_icon = true
 		button.add_theme_constant_override("icon_max_width", 22)
 		button.toggle_mode = true
-		var selected_style := Journal.style("btn_primary_normal").duplicate() as StyleBoxTexture
-		selected_style.content_margin_left = 12
-		selected_style.content_margin_right = 12
-		selected_style.content_margin_top = 6
-		selected_style.content_margin_bottom = 6
 		button.add_theme_stylebox_override("pressed", selected_style)
 		button.add_theme_stylebox_override("hover_pressed", selected_style)
 		button.add_theme_color_override("font_pressed_color", Color("fff7df"))
@@ -243,6 +283,21 @@ func build_nav() -> Control:
 	hint_pad.add_child(hint_row)
 	column.add_child(hint_pad)
 	return panel
+
+func tone_box(tone: String, radius: int = 14, padding: Vector4 = Vector4(12, 10, 12, 12)) -> StyleBoxFlat:
+	var pair: Array = TONES.get(tone, TONES.leaf)
+	var box := StyleBoxFlat.new()
+	box.bg_color = pair[0]
+	box.border_color = pair[1]
+	box.set_border_width_all(2)
+	box.border_width_bottom = 4
+	box.set_corner_radius_all(radius)
+	box.corner_detail = 10
+	box.content_margin_left = padding.x
+	box.content_margin_top = padding.y
+	box.content_margin_right = padding.z
+	box.content_margin_bottom = padding.w
+	return box
 
 func build_content() -> Control:
 	body_host = PanelContainer.new()
@@ -335,10 +390,14 @@ func open_page(id: String, plot_index: int = -1) -> void:
 	page_id = id
 	for key in nav_buttons:
 		nav_buttons[key].set_pressed_no_signal(key == id)
+		nav_buttons[key].add_theme_font_override("font", nav_fonts[1 if key == id else 0])
+		nav_buttons[key].add_theme_font_size_override("font_size", 15 + text_step())
+	page_title.add_theme_font_size_override("font_size", 22 + text_step())
 	var label := "小院总览"
 	for entry in PAGES:
 		if String(entry.id) == id:
 			label = String(entry.label)
+			title_icon.texture = Journal.texture("color/" + String(entry.icon))
 	page_title.text = label
 	scroll.visible = id != "shop"
 	shop_slot.visible = id == "shop"
@@ -407,12 +466,19 @@ func section(parent: Container, title: String, icon: String = "") -> VBoxContain
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 7)
 	column.add_child(head)
+	var ribbon := PanelContainer.new()
+	ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ribbon.add_theme_stylebox_override("panel", tone_box(SECTION_TONES.get(icon, "leaf"), 12, Vector4(9, 2, 13, 4)))
+	head.add_child(ribbon)
+	var ribbon_row := HBoxContainer.new()
+	ribbon_row.add_theme_constant_override("separation", 6)
+	ribbon.add_child(ribbon_row)
 	if not icon.is_empty():
-		head.add_child(glyph("color/" + icon, Vector2(20, 20)))
+		ribbon_row.add_child(glyph("color/" + icon, Vector2(20, 20)))
 	var heading := Label.new()
 	heading.text = title
 	heading.theme_type_variation = "SectionTitle"
-	head.add_child(heading)
+	ribbon_row.add_child(heading)
 	var rail := Panel.new()
 	rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rail.custom_minimum_size = Vector2(1, 4)
@@ -444,10 +510,11 @@ func card(parent: Container, title: String, detail: String = "", icon: Texture2D
 			resolved_id = "panel_card_hover"
 	Journal.apply_surface(surface, resolved_id)
 	var pad := MarginContainer.new()
+	# 卡片贴图自带一圈内容边距，这里只补差值，避免双层留白把标题挤到换行。
 	for side in ["left", "right"]:
-		pad.add_theme_constant_override("margin_" + side, padding + 2)
+		pad.add_theme_constant_override("margin_" + side, maxi(0, padding - 8))
 	for side in ["top", "bottom"]:
-		pad.add_theme_constant_override("margin_" + side, padding)
+		pad.add_theme_constant_override("margin_" + side, maxi(0, padding - 9))
 	surface.add_child(pad)
 	parent.add_child(surface)
 	var column := VBoxContainer.new()

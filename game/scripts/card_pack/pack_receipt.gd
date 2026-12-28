@@ -113,17 +113,18 @@ static func place_mat(world: Control) -> void:
 	mat.offset_top = 128
 	mat.offset_bottom = -20
 	var felt := StyleBoxFlat.new()
-	felt.bg_color = Color("1c3832")
+	# 桌布从冷墨绿换成苔绿，和小院、商城的草木色接上；仍够深，稀有卡的光效照样亮。
+	felt.bg_color = Color("3d5a3c")
 	felt.set_corner_radius_all(18)
-	felt.shadow_color = Color("100d0add")
+	felt.shadow_color = Color("2a1c12aa")
 	felt.shadow_size = 10
 	felt.shadow_offset = Vector2(0, 4)
 	mat.add_theme_stylebox_override("panel", felt)
 	# A soft pool of light on the felt, not a tint over the card art.
 	var light := GradientTexture2D.new()
 	light.gradient = Gradient.new()
-	light.gradient.set_color(0, Color("7aa67899"))
-	light.gradient.set_color(1, Color("7aa67800"))
+	light.gradient.set_color(0, Color("a9c08366"))
+	light.gradient.set_color(1, Color("a9c08300"))
 	light.width = 384
 	light.height = 192
 	light.fill = GradientTexture2D.FILL_RADIAL

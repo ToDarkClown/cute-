@@ -19,6 +19,17 @@ const PREVIEW_SECONDS := {
 	"interrupt": 0.76, "curl": 1.10, "curled": 1.15, "aura": 1.25,
 }
 const PREVIEW_SETTLE := 0.18
+## 货架展台按品类换一层柔和布色：浅色的光效装扮不再糊进米白卡片。
+const STAGE_TINTS := {
+	"hat": Color("f6e5bf"), "hair": Color("f6dcd0"), "aura": Color("b4cdc6"),
+	"color": Color("e1ebcb"), "skin": Color("e1ebcb"),
+}
+const STAGE_DEFAULT := Color("efe1c4")
+## 这些光效的图标只有四角的小颗粒，单独摆放几乎看不见，所以围着角色一起展示。
+const RING_EFFECTS := ["dew_charms", "seed_sparks", "petal_drift"]
+## 裁掉图标透明边需要读一次像素，按帧分摊，打开商城时不会卡住。
+const TRIM_BUDGET_USEC := 4000
+const BUNTING := [Color("e8b5a8"), Color("f1d28c"), Color("bcd39b"), Color("aed0d2")]
 ## Browse products and preview a draft before saving an outfit.
 var app: Node
 var target = "bigmouth"
@@ -67,6 +78,9 @@ var previously_previewed_scene = false
 var filters: HBoxContainer
 var small_fitting: PanelContainer
 var embedded := false
+var fitting_backdrop: Panel
+var stage_styles: Dictionary = {}
+var pending_art: Array = []
 
 func box(color: Color, border: Color = Color("d7c7a9")) -> StyleBoxFlat:
 	var style = StyleBoxFlat.new()
@@ -139,22 +153,30 @@ func setup(controller: Node) -> void:
 	var panel = PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	surface(panel, "panel_paper")
+	panel.draw.connect(draw_awning.bind(panel))
 	content.add_child(panel)
 	var shop = column(panel)
 	shop.add_theme_constant_override("separation", 7 if small else 8)
 	if not embedded:
 		var heading = row(shop)
+		heading.add_child(sign_icon("color/shop", 28))
 		var title = label(heading, "装扮商城", 26)
+		title.add_theme_font_override("font", bold(.5))
 		if small: app.enable_window_drag(title)
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var coin := TextureRect.new()
-		coin.texture = Journal.texture("color/coin")
-		coin.custom_minimum_size = Vector2(20, 20)
-		coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		heading.add_child(coin)
-		wallet = label(heading, "", 20)
+		var purse := PanelContainer.new()
+		var purse_style := Journal.style("res_slot").duplicate() as StyleBoxTexture
+		purse_style.content_margin_left = 12
+		purse_style.content_margin_right = 16
+		purse_style.content_margin_top = 3
+		purse_style.content_margin_bottom = 4
+		purse.add_theme_stylebox_override("panel", purse_style)
+		purse.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		heading.add_child(purse)
+		var purse_row := row(purse)
+		purse_row.add_theme_constant_override("separation", 6)
+		purse_row.add_child(sign_icon("color/coin", 22))
+		wallet = label(purse_row, "", 20)
 		wallet.add_theme_color_override("font_color", Kit.COIN_INK)
 		var close_button := Journal.close_button(app.close_modal)
 		close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -239,12 +261,11 @@ func setup(controller: Node) -> void:
 	var shop_rule := Journal.fixed_art("rule_dashed", Vector2(1, Journal.visible_size("rule_dashed").y))
 	shop_rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	shop.add_child(shop_rule)
-	var transaction: Container = column(shop) if embedded else shop
+	# 小院商城把说明和按钮并成一行，省下的高度全部留给货架。
 	var transaction_row := HBoxContainer.new()
 	transaction_row.add_theme_constant_override("separation", 6 if embedded else 10)
 	transaction_row.custom_minimum_size.y = 40
-	if not embedded:
-		transaction.add_child(transaction_row)
+	shop.add_child(transaction_row)
 	shortage_help = PanelContainer.new()
 	shortage_help.custom_minimum_size = Vector2(26, 26)
 	shortage_help.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -260,17 +281,15 @@ func setup(controller: Node) -> void:
 	help_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shortage_help.add_child(help_icon)
 	set_shortage_help("")
-	var message = column(transaction if embedded else transaction_row)
+	var message = column(transaction_row)
 	message.alignment = BoxContainer.ALIGNMENT_CENTER
-	detail = label(message, "选择一件装扮试穿", 17)
+	detail = label(message, "选择一件装扮试穿", 14 if embedded else 17)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if embedded:
-		detail.custom_minimum_size.y = 38
 		detail.max_lines_visible = 2
 		detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		transaction.add_child(transaction_row)
 	default_button = button(transaction_row, "恢复默认", restore_default)
-	default_button.custom_minimum_size = Vector2(96, 38)
+	default_button.custom_minimum_size = Vector2(76 if embedded else 96, 38)
 	default_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	default_button.add_theme_font_size_override("font_size", 13 + (2 if app.model.state.settings.large_text else 0))
 	for state in Journal.STATES:
@@ -285,7 +304,9 @@ func setup(controller: Node) -> void:
 	default_button.tooltip_text = "卸下当前装扮，恢复默认外观（免费）"
 	default_button.visible = false
 	action_button = button(transaction_row, "选择一件装扮", primary_action, true)
-	action_button.custom_minimum_size = Vector2(145 if embedded else 224, 40)
+	action_button.custom_minimum_size = Vector2(132 if embedded else 224, 40)
+	if embedded:
+		action_button.add_theme_font_size_override("font_size", 15 + (2 if app.model.state.settings.large_text else 0))
 	action_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	action_button.disabled = true
 	buy_button = action_button
@@ -306,7 +327,12 @@ func build_preview(parent: Node) -> void:
 	dock.add_child(preview_panel)
 	preview_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var body = column(preview_panel)
-	var title = label(body, "试衣间", 23)
+	var title_row := row(body)
+	title_row.add_theme_constant_override("separation", 7)
+	title_row.add_child(sign_icon("color/shirt", 22 if embedded else 25))
+	var title = label(title_row, "试衣间", 20 if embedded else 23)
+	title.add_theme_font_override("font", bold(.45))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if not embedded:
 		title.tooltip_text = "拖动标题可移动试衣间"
 		title.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -324,6 +350,8 @@ func build_preview(parent: Node) -> void:
 	var backdrop = Panel.new()
 	surface(backdrop, "panel_well")
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	backdrop.draw.connect(draw_fitting_room.bind(backdrop))
+	fitting_backdrop = backdrop
 	preview_area.add_child(backdrop)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	preview_sprite = AnimatedSprite2D.new()
@@ -366,10 +394,10 @@ func build_fitting_controls(body: VBoxContainer) -> void:
 	reset_button = button(compare_row, "还原", reset_preview)
 	reset_button.tooltip_text = "撤销本次试穿，恢复正式搭配"
 	for control in [clip_picker, compare_button, reset_button]:
-		control.custom_minimum_size.y = 34
+		control.custom_minimum_size.y = 36
 	for control in [compare_button, reset_button]:
 		control.size_flags_horizontal = Control.SIZE_EXPAND_FILL if embedded else Control.SIZE_SHRINK_BEGIN
-		control.add_theme_font_size_override("font_size", 13 + (2 if app.model.state.settings.large_text else 0))
+		control.add_theme_font_size_override("font_size", 14 + (2 if app.model.state.settings.large_text else 0))
 		for state in Journal.STATES:
 			var skin := Journal.style("btn_secondary_" + state)
 			if skin != null:
@@ -503,7 +531,9 @@ func refresh() -> void:
 	if wallet != null:
 		wallet.text = "%s 金币" % app.model.Economy.format(profile.coins)
 	var old_scroll = scroll.scroll_vertical
+	pending_art.clear()
 	for child in grid.get_children(): grid.remove_child(child); child.queue_free()
+	grid.columns = 2 if small or embedded else 3
 	if scope == "toys":
 		refresh_toys(profile)
 		return
@@ -528,9 +558,9 @@ func refresh() -> void:
 			return a.exchange.amount < b.exchange.amount if a.has("exchange") else a.price < b.price)
 	if get_meta("sort", 0) == 2: visible_items.sort_custom(func(a,b): return (a.id in owned) and not (b.id in owned))
 	var formal = app.model.cosmetic_shop.outfit(profile, target)
-	for item in visible_items: build_tile(item, owned, formal)
+	for item in visible_items: build_tile(item, owned, formal, visible_items.size() < grid.columns)
 	if visible_items.is_empty():
-		label(grid, "没有符合筛选条件的装扮", 17)
+		show_empty_shelf()
 	refresh_fitting_controls(formal, owned)
 	refresh_purchase(profile, owned)
 	scroll.set_deferred("scroll_vertical", old_scroll)
@@ -553,30 +583,35 @@ func refresh_toys(profile: Dictionary) -> void:
 		tile.accessibility_name = item.name
 		grid.add_child(tile)
 		var content := column(tile)
+		content.add_theme_constant_override("separation", 6)
 		content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		content.offset_left = 10
-		content.offset_right = -10
-		content.offset_top = 8
+		content.offset_left = 9
+		content.offset_right = -9
+		content.offset_top = 9
 		content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var stage := product_stage(content, "hat" if is_water else "color", Vector2(0, 70 if small else 80 if embedded else 98))
+		stage.size_flags_vertical = Control.SIZE_FILL
+		var icon: Control
 		if is_water:
-			var icon := preload("res://scripts/garden_guard/s7_water_can_icon.gd").new()
-			icon.custom_minimum_size.y = 70
-			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			content.add_child(icon)
+			icon = preload("res://scripts/garden_guard/s7_water_can_icon.gd").new()
 		else:
-			var icon := CompanionToy.new()
-			icon.kind = id
-			icon.custom_minimum_size.y = 70
-			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			content.add_child(icon)
-		label(content, item.name, 18).mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var toy := CompanionToy.new()
+			toy.kind = id
+			icon = toy
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stage.add_child(icon)
+		icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		icon.offset_top = 11
+		icon.offset_bottom = -11
+		var toy_name := label(content, item.name, 18)
+		toy_name.add_theme_font_override("font", bold(.35))
+		toy_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var description := label(content, item.description, 15)
 		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		description.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var price := label(content, "已拥有 · 永久" if id in owned else "%s 金币 · 永久" % app.model.Economy.format(item.price), 15)
 		if is_water:
-			price.text = "6,000 金币 · 单次"
-			label(content, "持有 %d 份" % water.stock(profile), 14).mouse_filter = Control.MOUSE_FILTER_IGNORE
+			price.text = "6,000 金币 · 单次 · 持有 %d 份" % water.stock(profile)
 		if id not in owned:
 			price.add_theme_color_override("font_color", Kit.COIN_INK)
 		price.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -760,9 +795,11 @@ func populate_clips() -> void:
 			clip_picker.set_item_metadata(clip_picker.item_count-1, variant)
 			if variant == scene_variant: clip_picker.select(clip_picker.item_count-1)
 		clip_picker.visible = not variants.is_empty()
+		stretch_compare_buttons(not clip_picker.visible)
 		clip_picker.tooltip_text = "预览物件状态"
 		return
 	clip_picker.show()
+	stretch_compare_buttons(false)
 	clip_picker.tooltip_text = "预览角色动作"
 	var sprite = preview_actor_sprite()
 	if not is_instance_valid(sprite) or sprite.sprite_frames == null: return
@@ -778,47 +815,250 @@ func populate_clips() -> void:
 		clip_picker.set_item_metadata(clip_picker.item_count - 1, str(clip))
 	sync_clip_label()
 
-func build_tile(item: Dictionary, owned: Array, formal: Dictionary) -> void:
+## 主线商城是竖排陈列卡；小院货架矮，改成左图右文的横排卡，同屏能多看两行。
+func build_tile(item: Dictionary, owned: Array, formal: Dictionary, sparse := false) -> void:
 	var tile = Button.new()
 	tile.name = "Product_" + item.id
-	tile.custom_minimum_size = Vector2(145 if embedded else 150 if small else 175, 190)
+	tile.custom_minimum_size = Vector2(145 if embedded else 150 if small else 175, 94 if embedded else 190)
 	tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if sparse:
+		# 只有一两件时保持正常卡片宽度，不把一张卡拉成整行。
+		tile.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		tile.custom_minimum_size.x = 196 if embedded or small else 250
 	var focused_item = selected.get("id") == item.id
 	dress_tile(tile, focused_item)
 	grid.add_child(tile)
-	var content = column(tile)
+	var content: BoxContainer = row(tile) if embedded else column(tile)
 	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	content.offset_left = 10
-	content.offset_top = 8
-	content.offset_right = -10
-	content.offset_bottom = -8
+	content.offset_left = 8 if embedded else 9
+	content.offset_top = 8 if embedded else 9
+	content.offset_right = -6 if embedded else -9
+	content.offset_bottom = -9 if embedded else -10
+	content.add_theme_constant_override("separation", 7 if embedded else 4)
 	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var picture = TextureRect.new()
-	picture.texture = app.cosmetic_visuals.item_texture(item.id)
-	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	picture.custom_minimum_size = Vector2(100, 96)
-	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	content.add_child(picture)
-	var name_label = label(content, item.name, 17)
+	var stage := product_stage(content, str(item.get("kind", "")), Vector2(76, 0) if embedded else Vector2(0, 100))
+	if item.id in RING_EFFECTS:
+		var model_frames: SpriteFrames = app.cosmetic_visuals.frames(target, preview_context(), {})
+		if model_frames != null and model_frames.has_animation("idle"):
+			var wearer := stage_picture(stage, 17 if embedded else 20)
+			set_trimmed_art(wearer, model_frames.get_frame_texture("idle", 0))
+		stage_picture(stage, 4).texture = app.cosmetic_visuals.item_texture(item.id)
+	else:
+		set_trimmed_art(stage_picture(stage, 5 if embedded and is_scene_target() else 9), app.cosmetic_visuals.item_texture(item.id))
+	var copy: VBoxContainer = column(content) if embedded else content
+	if embedded:
+		copy.alignment = BoxContainer.ALIGNMENT_CENTER
+		copy.add_theme_constant_override("separation", 3)
+		copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var name_label = label(copy, item.name, 16 if embedded else 17)
+	name_label.add_theme_font_override("font", bold(.35))
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var price_text = "已拥有" if item.id in owned else app.model.cosmetic_shop.price_text(item)
+	var is_owned: bool = item.id in owned
+	var coin_price: bool = not is_owned and not item.has("exchange") and not item.has("token")
+	var price_text: String = "已拥有" if is_owned else app.model.cosmetic_shop.price_text(item)
 	if target == "scene_home" and not str(item.get("region_name", "")).is_empty():
 		price_text = str(item.region_name) + " · " + price_text
+	var price_row := row(copy)
+	price_row.add_theme_constant_override("separation", 5)
+	price_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if is_owned or (coin_price and not embedded):
+		price_row.add_child(sign_icon("badge_check" if is_owned else "color/coin", 17))
+	var price = label(price_row, price_text, 14 if embedded else 15)
+	price.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	price.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if coin_price:
+		price.add_theme_color_override("font_color", Kit.COIN_INK)
+	elif is_owned:
+		price.add_theme_color_override("font_color", Kit.LEAF_DARK)
+	price.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var state_text := ""
 	var shown_outfit = formal if comparing else draft()
 	if shown_outfit.get(item.slot) == item.id:
-		price_text += " · " + ("已搭配" if formal.get(item.slot) == item.id else "试穿中")
-	var price = label(content, price_text, 15)
-	if item.id not in owned and not item.has("exchange") and not item.has("token"):
-		price.add_theme_color_override("font_color", Kit.COIN_INK)
-	price.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		state_text = "已搭配" if formal.get(item.slot) == item.id else "试穿中"
+		var pill := state_pill(state_text, "pill_leaf" if state_text == "已搭配" else "pill_wheat")
+		if embedded:
+			copy.add_child(pill)
+		else:
+			pill.position = Vector2(4, 4)
+			stage.add_child(pill)
+	tile.accessibility_name = "%s，%s%s" % [item.name, price_text, "，" + state_text if not state_text.is_empty() else ""]
 	tile.pressed.connect(func():
 		selected = item
 		comparing = false
 		clear_transaction_notice()
 		draft()[item.slot] = item.id
 		refresh())
+
+func show_empty_shelf() -> void:
+	grid.columns = 1
+	var note := column(grid)
+	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	note.add_theme_constant_override("separation", 8)
+	var gap := Control.new()
+	gap.custom_minimum_size.y = 24 if embedded or small else 96
+	note.add_child(gap)
+	var hanger := sign_icon("color/shirt", 56)
+	hanger.modulate = Color(1, 1, 1, .55)
+	note.add_child(hanger)
+	var words := label(note, "没有符合筛选条件的装扮", 17)
+	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	words.add_theme_color_override("font_color", Kit.INK_SOFT)
+
+func bold(weight: float) -> Font:
+	return Kit.font(app.ui_theme.default_font, weight)
+
+func sign_icon(id: String, px: int) -> TextureRect:
+	var icon := TextureRect.new()
+	icon.texture = Journal.texture(id)
+	icon.custom_minimum_size = Vector2(px, px)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return icon
+
+func product_stage(parent: Node, kind: String, extent: Vector2) -> Panel:
+	if not stage_styles.has(kind):
+		var tint: Color = STAGE_TINTS.get(kind, STAGE_DEFAULT)
+		var cloth := StyleBoxFlat.new()
+		cloth.bg_color = tint
+		cloth.border_color = tint.darkened(.13)
+		cloth.set_border_width_all(1)
+		cloth.set_corner_radius_all(9)
+		stage_styles[kind] = cloth
+	var stage := Panel.new()
+	stage.name = "Stage"
+	stage.custom_minimum_size = extent
+	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_theme_stylebox_override("panel", stage_styles[kind])
+	stage.draw.connect(draw_stage_floor.bind(stage))
+	parent.add_child(stage)
+	return stage
+
+## 展台中间一圈柔光加一道落影，让小图标有落脚点。
+func draw_stage_floor(stage: Panel) -> void:
+	var extent := stage.size
+	var glow := minf(extent.x, extent.y) * .46
+	stage.draw_circle(extent * .5, glow, Color(1.0, .99, .94, .30), true, -1, true)
+	stage.draw_set_transform(Vector2(extent.x * .5, extent.y - 11.0), 0.0, Vector2(1.0, .17))
+	stage.draw_circle(Vector2.ZERO, glow * .92, Color(.36, .24, .13, .13), true, -1, true)
+	stage.draw_set_transform(Vector2.ZERO)
+
+func stage_picture(stage: Panel, inset: int) -> TextureRect:
+	var picture := TextureRect.new()
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(picture)
+	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	picture.offset_left = inset
+	picture.offset_top = inset
+	picture.offset_right = -inset
+	picture.offset_bottom = -inset
+	return picture
+
+## 先按原图显示，再在随后几帧换成裁掉透明边的版本；裁好的图由装扮库缓存。
+func set_trimmed_art(picture: TextureRect, source: Texture2D) -> void:
+	picture.texture = source
+	if source == null:
+		return
+	var ready_icons: Dictionary = app.cosmetic_visuals.fitting_icons
+	if ready_icons.has(source):
+		picture.texture = ready_icons[source]
+	else:
+		pending_art.append([picture, source])
+
+func trim_pending_art() -> void:
+	var started := Time.get_ticks_usec()
+	while not pending_art.is_empty():
+		var job: Array = pending_art.pop_front()
+		if is_instance_valid(job[0]):
+			job[0].texture = app.cosmetic_visuals.trimmed_icon(job[1])
+		if Time.get_ticks_usec() - started > TRIM_BUDGET_USEC:
+			return
+
+func state_pill(text: String, skin: String) -> Label:
+	var pill := Label.new()
+	pill.name = "StatePill"
+	pill.text = text
+	pill.add_theme_font_size_override("font_size", 12 + (2 if app.model.state.settings.large_text else 0))
+	pill.add_theme_color_override("font_color", Kit.INK)
+	pill.add_theme_stylebox_override("normal", Journal.style(skin))
+	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	return pill
+
+func stretch_compare_buttons(alone: bool) -> void:
+	for control in [compare_button, reset_button]:
+		control.size_flags_horizontal = Control.SIZE_EXPAND_FILL if embedded or alone else Control.SIZE_SHRINK_BEGIN
+
+## 商城面板顶上的小摊布棚，画在面板边缘的留白里，不占排版高度。
+func draw_awning(canvas: Control) -> void:
+	var depth := 11.0 if embedded or small else 14.0
+	var left := 15.0
+	var width := canvas.size.x - left * 2.0
+	if width < 120.0:
+		return
+	var count := maxi(5, roundi(width / 30.0))
+	if count % 2 == 0:
+		count += 1
+	var step := width / count
+	var top := 3.0
+	var fold := top + depth * .42
+	for i in range(count):
+		var center := Vector2(left + step * (i + .5), fold)
+		var hem := PackedVector2Array()
+		for k in range(11):
+			var angle := PI * k / 10.0
+			hem.append(center + Vector2(cos(angle) * step * .5, sin(angle) * depth * .58))
+		var cloth := PackedVector2Array([Vector2(center.x - step * .5, top), Vector2(center.x + step * .5, top)])
+		cloth.append_array(hem)
+		canvas.draw_colored_polygon(cloth, Color("bad294") if i % 2 == 0 else Color("fffaf0"))
+		canvas.draw_polyline(hem, Color("a8845b"), 1.2, true)
+	canvas.draw_line(Vector2(left - 2.0, top), Vector2(left + width + 2.0, top), Color("9a7650"), 2.6, true)
+
+## 试衣间：木地板、一块圆毯和一串小旗，角色不再悬在空白底板上。
+func draw_fitting_room(canvas: Panel) -> void:
+	var extent := canvas.size
+	var ratio := .66 if embedded else 1.0
+	var middle := extent * .5
+	var floor_top := roundf(middle.y + 40.0 * ratio)
+	if floor_top < extent.y - 12.0:
+		var boards := StyleBoxFlat.new()
+		boards.bg_color = Color("e6cfa4")
+		boards.border_color = Color("c9a979")
+		boards.border_width_top = 2
+		boards.corner_radius_bottom_left = 11
+		boards.corner_radius_bottom_right = 11
+		canvas.draw_style_box(boards, Rect2(2, floor_top, extent.x - 4, extent.y - floor_top - 2))
+		for i in range(1, 5):
+			var seam := floor_top + (extent.y - floor_top) * pow(i / 5.0, 1.35)
+			canvas.draw_line(Vector2(6, seam), Vector2(extent.x - 6, seam), Color("cfb183", .55), 1.0, true)
+	if not is_scene_target():
+		var rug := minf(106.0 * ratio, extent.x * .43)
+		canvas.draw_set_transform(Vector2(middle.x, middle.y + 90.0 * ratio), 0.0, Vector2(1.0, .25))
+		canvas.draw_circle(Vector2.ZERO, rug, Color("8aa86d"), true, -1, true)
+		canvas.draw_circle(Vector2.ZERO, rug * .94, Color("c4d9a6"), true, -1, true)
+		canvas.draw_circle(Vector2.ZERO, rug * .74, Color("f4edd2"), true, -1, true)
+		canvas.draw_circle(Vector2.ZERO, rug * .68, Color("d6e5bd"), true, -1, true)
+		canvas.draw_set_transform(Vector2.ZERO)
+	var flags := 5 if embedded else 7
+	var cord := PackedVector2Array()
+	for i in range(25):
+		var along := i / 24.0
+		cord.append(Vector2(lerpf(4.0, extent.x - 4.0, along), 9.0 + 17.0 * ratio * 4.0 * along * (1.0 - along)))
+	canvas.draw_polyline(cord, Color("9a7650"), 1.4, true)
+	for i in range(flags):
+		var at := (i + .5) / flags
+		var knot := Vector2(lerpf(4.0, extent.x - 4.0, at), 9.0 + 17.0 * ratio * 4.0 * at * (1.0 - at))
+		var half := 9.5 * ratio + 1.0
+		var flag := PackedVector2Array([knot + Vector2(-half, 0), knot + Vector2(half, 0), knot + Vector2(0, half * 2.0)])
+		canvas.draw_colored_polygon(flag, BUNTING[i % BUNTING.size()])
+		flag.append(flag[0])
+		canvas.draw_polyline(flag, Color("9a7650"), 1.2, true)
 
 func preview_context() -> String:
 	return "life" if target in app.model.cosmetic_shop.guardians else "battle"
@@ -841,6 +1081,8 @@ func make_scene_preview(parent: Node) -> TextureRect:
 
 func refresh_preview() -> void:
 	var scene = is_scene_target()
+	if is_instance_valid(fitting_backdrop):
+		fitting_backdrop.queue_redraw()
 	var live: bool = small
 	if not live:
 		scene_preview.visible = scene
@@ -984,6 +1226,7 @@ func sync_clip_label() -> void:
 
 func _process(delta: float) -> void:
 	if not active: return
+	trim_pending_art()
 	if preview_hold > 0.0:
 		preview_hold = maxf(0.0, preview_hold - minf(delta, 0.05))
 		if preview_hold == 0.0:

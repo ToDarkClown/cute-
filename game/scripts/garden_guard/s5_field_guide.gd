@@ -783,7 +783,7 @@ func layout_hint(value: String, large: bool, rect: Rect2, target: String) -> voi
 	var right := Vector2(rect.end.x+18,y)
 	var options := [above,below,left,right]
 	if garden:
-		options = [left,above,below,right] if current=="garden.pet" else [above,below,right,left]
+		options = [left,above,below,right] if current=="garden.pet" else [below,right,above,left] # 气泡让开院门招牌和小屋。
 	elif current=="M04": options = [below,above,right,left]
 	elif current=="heal.pad":
 		options = [below,above,right,left]

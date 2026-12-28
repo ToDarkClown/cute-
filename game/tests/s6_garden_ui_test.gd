@@ -132,7 +132,7 @@ func geometry_test() -> void:
 	for point in contour:
 		safe = safe and point.is_finite() and Rect2(Vector2.ZERO, scene.CANVAS + Vector2.ONE).has_point(point)
 	check(safe, "viewport coordinates are bounded before reaching Windows")
-	for point in [Vector2(1, 1), Vector2(125, 19), Vector2(300, 15), Vector2(477, 295)]:
+	for point in [Vector2(1, 1), Vector2(18, 19), Vector2(300, 15), Vector2(477, 295)]:
 		check(not Geometry2D.is_point_in_polygon(point, contour), "desktop gap: %s" % point)
 	for point in [Vector2(68, 30), Vector2(199, 20), Vector2(434, 18), Vector2(90, 160), Vector2(392, 210)]:
 		check(Geometry2D.is_point_in_polygon(point, contour), "interactive surface: %s" % point)
@@ -161,7 +161,7 @@ func garden_test() -> void:
 	# The input region follows the island, not the whole transparent window.
 	var polygon: PackedVector2Array = scene.input_polygon()
 	check(polygon.size() > 8, "the diorama exposes a closed hit region")
-	for point in [Vector2(1, 1), Vector2(125, 19), Vector2(300, 15), Vector2(477, 295)]:
+	for point in [Vector2(1, 1), Vector2(18, 19), Vector2(300, 15), Vector2(477, 295)]:
 		check(not Geometry2D.is_point_in_polygon(point, polygon), "open desktop gap stays transparent: %s" % point)
 	for control: Control in [app.desktop_view.garden_menu_button, app.desktop_view.production_button, scene.beds[0]]:
 		check(Geometry2D.is_point_in_polygon(control.get_rect().get_center(), polygon), "painted control remains in the native hit shape")
@@ -532,6 +532,11 @@ func lifecycle_test() -> void:
 	for mode in ["garden", "pet", "garden", "typing", "garden"]:
 		app.switch_mode(mode)
 		await frames(8)
+		# Native typing input can still be starting after eight rendered frames.
+		if mode == "typing":
+			var deadline: int = Time.get_ticks_msec() + app.TYPING_STARTUP_TIMEOUT_MS + 500
+			while not is_instance_valid(app.desktop_view.typing_view) and Time.get_ticks_msec() < deadline:
+				await process_frame
 		if mode == "garden":
 			check(m.state.mode == mode and Engine.max_fps == 60, "switch restores selected garden cap")
 			continue
@@ -548,9 +553,12 @@ func lifecycle_test() -> void:
 		m.state.settings.pet_low_power = true
 		if mode == "typing":
 			var view: Control = app.desktop_view.typing_view
-			view.reset()
-			for _i in 8:
-				view.advance(.09, Vector2(115,110), false)
+			if is_instance_valid(view):
+				view.reset()
+				for _i in 8:
+					view.advance(.09, Vector2(115,110), false)
+			else:
+				check(false, "typing view did not initialize before the startup deadline")
 		else:
 			app.desktop_view.pet_life.interrupt()
 		app.update_garden_presentation()

@@ -8,6 +8,7 @@ extends Control
 
 const Bed = preload("res://scripts/garden_guard/s6_plot_bed.gd")
 const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
+const YardArt = preload("res://scripts/garden_guard/s6_yard_art.gd")
 
 const CANVAS := Vector2(480, 300)
 const ISLAND_CENTER := Vector2(240, 176)
@@ -22,8 +23,12 @@ const PLOT_SLOTS := [Rect2(34, 132, 112, 56), Rect2(172, 132, 112, 56),
 	Rect2(34, 200, 112, 56), Rect2(172, 200, 112, 56)]
 const REST_MAT := Rect2(346, 202, 92, 44)
 const COMPANION_FOOT := Vector2(392, 238)
-const SIGN_BOARD := Rect2(18, 14, 101, 34)
-const SIGN_FEET := [Vector2(38, 126), Vector2(95, 106)]
+## 院门招牌：两根门柱跨在小路起点两侧，木牌挂在瓦檐下。
+const SIGN_ART := Rect2(24, 0, 132, 118)
+const SIGN_BOARD := Rect2(35, 34, 110, 34)
+const COTTAGE_FOOT := Vector2(252, 129)
+const COTTAGE_WIDTH := 94.0
+const FENCE_ART := Rect2(140, 40, 320, 80)
 # Aliases are registered S5 scene textures. The reward identifiers remain in camp.theme.
 const THEME_SCENERY := {
 	"bigmouth": ["meadow", "fruit", "flower", "fence", "bucket", Color("f3c8aa"), Color("bc806a")],
@@ -55,6 +60,7 @@ var charms: Array[TextureRect] = []
 var sway: Array[Dictionary] = []
 var shadows: Array = []
 var butterflies: Array = []
+var smoke: Array[Control] = []
 var leaf: TextureRect
 var leaf_clock := 24.0
 var ambient_time := 0.0
@@ -177,6 +183,7 @@ func build() -> void:
 		return
 	built = true
 	sign = build_sign()
+	sign.z_index = 2
 	add_child(sign)
 	build_beds()
 	build_ambient()
@@ -190,11 +197,15 @@ func build_sign() -> Control:
 	title_label = Label.new()
 	title_label.name = "GardenTitle"
 	title_label.text = "萝卜小院"
-	title_label.position = SIGN_BOARD.position + Vector2(17, 4)
-	title_label.size = Vector2(72, 25)
+	# 小萝卜趴在木牌左边，文字让开它，落在奶油色牌面的正中。
+	title_label.position = SIGN_BOARD.position + Vector2(13, 3)
+	if YardArt.texture("sign") == null:
+		title_label.position.y = 7.0 # The older sign has its board at the top.
+	title_label.size = Vector2(84, 27)
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	title_label.add_theme_font_size_override("font_size", 17)
+	title_label.add_theme_font_size_override("font_size", 18)
+	title_label.add_theme_font_override("font", preload("res://scripts/garden_guard/s5_ui_kit.gd").font(app.ui_theme.default_font, .9))
 	title_label.add_theme_color_override("font_color", Color("4a3221"))
 	title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(title_label)
@@ -205,7 +216,7 @@ func build_sign() -> Control:
 		charm.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		charm.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		charm.size = Vector2(19, 21)
-		charm.position = Vector2(24 + i * 29, SIGN_BOARD.end.y + 2)
+		charm.position = Vector2(SIGN_BOARD.get_center().x - 9.5 + (i - 1) * 25, SIGN_BOARD.end.y + 2)
 		charm.pivot_offset = Vector2(9, 0)
 		charm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		charm.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -219,12 +230,12 @@ func set_sign_hovered(hovered: bool) -> void:
 	sign.queue_redraw()
 
 func draw_sign(holder: Control) -> void:
-	var tex := Journal.texture("scene/garden/sign_hover" if sign_hovered else "scene/garden/sign")
+	var tex := YardArt.texture("sign_hover", "scene/garden/sign_hover") if sign_hovered else YardArt.texture("sign", "scene/garden/sign")
 	if tex != null:
-		holder.draw_texture_rect(tex, Rect2(14, 10, 110, 122), false)
+		holder.draw_texture_rect(tex, SIGN_ART, false)
 
 func prop(scene_id: String, foot: Vector2, width: float, layer: int, flip: bool = false, tint: Color = Color.WHITE) -> TextureRect:
-	var texture: Texture2D = Journal.texture(scene_id)
+	var texture: Texture2D = YardArt.texture(scene_id.trim_prefix("yard/")) if scene_id.begins_with("yard/") else Journal.texture(scene_id)
 	var node := TextureRect.new()
 	node.texture = texture
 	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -254,6 +265,12 @@ func swaying(node: Control, amplitude: float, speed: float, phase: float) -> voi
 
 func build_decor() -> void:
 	var scenery: Array = theme_settings if not theme_settings.is_empty() else ["meadow", "fruit", "flower", "fence", "barrel", Color.WHITE, Color("c08f5f")]
+	# 后排：白栅栏沿远岸围起院子，小屋压在栅栏前，信箱守在门边。
+	var fence := prop("yard/back_fence", Vector2(FENCE_ART.get_center().x, FENCE_ART.end.y), FENCE_ART.size.x, 1)
+	shadows.pop_back()
+	fence.position = FENCE_ART.position
+	prop("yard/cottage", COTTAGE_FOOT, COTTAGE_WIDTH, 2)
+	prop("yard/mailbox", Vector2(168, 122), 23, 4)
 	var tree := prop("scene/garden/tree_" + scenery[1], Vector2(358, 135), 103 if scenery[1] == "tall" else 112, 3)
 	tree.pivot_offset = Vector2(tree.size.x * .5, tree.size.y)
 	swaying(tree, .010, .5, .4)
@@ -261,10 +278,10 @@ func build_decor() -> void:
 	prop("scene/garden/bush_" + scenery[2], Vector2(318, 258), 46, 4)
 	prop("scene/garden/fern", Vector2(338, 270), 40, 4, true)
 	prop("scene/garden/prop_" + scenery[3], Vector2(414, 190), 58, 2)
-	prop("scene/garden/prop_stones", Vector2(106, 98), 30, 4)
-	prop("scene/garden/prop_stones", Vector2(330, 232), 24, 4, true)
-	prop("scene/garden/prop_" + scenery[4], Vector2(300, 150), 34, 5)
-	prop("scene/garden/prop_bucket", Vector2(36, 186), 26, 5)
+	prop("scene/garden/prop_stones", Vector2(190, 118), 24, 3)
+	prop("scene/garden/prop_stones", Vector2(304, 212), 24, 4, true)
+	prop("scene/garden/prop_" + scenery[4], Vector2(304, 146), 30, 5)
+	prop("scene/garden/prop_bucket", Vector2(328, 152), 22, 5)
 	prop("scene/garden/flower_patch", Vector2(250, 268), 38, 5)
 	prop("scene/garden/flower_patch", Vector2(74, 266), 32, 5, true)
 	# The rest mat is part of the scene, not a card; the companion stands on it.
@@ -275,11 +292,11 @@ func build_decor() -> void:
 	# Grass tufts along the shore; some of them breathe with the wind.
 	var spots := [[62, 268, 26.0], [126, 272, 24.0], [196, 274, 22.0], [246, 270, 26.0],
 		[288, 262, 24.0], [396, 268, 22.0], [438, 252, 22.0], [30, 130, 20.0],
-		[104, 86, 18.0], [158, 82, 16.0], [214, 76, 15.0], [268, 70, 16.0],
-		[318, 66, 14.0], [368, 68, 16.0], [416, 80, 15.0]]
+		[150, 102, 17.0], [186, 88, 15.0], [312, 82, 14.0], [404, 84, 15.0], [440, 100, 15.0]]
 	var k := 0
 	for spot in spots:
-		var tuft := prop("scene/garden/grass_tuft", Vector2(spot[0], spot[1]), float(spot[2]), 6)
+		# 远岸的草在树后面，近岸的草才压在最前。
+		var tuft := prop("scene/garden/grass_tuft", Vector2(spot[0], spot[1]), float(spot[2]), 1 if spot[1] < 104 else 6)
 		if k % 2 == 0:
 			swaying(tuft, .035, 1.1, float(k) * 1.3)
 		k += 1
@@ -307,6 +324,18 @@ func build_ambient() -> void:
 		fly.draw.connect(paint_butterfly.bind(fly, i))
 		add_child(fly)
 		butterflies.append({"node": fly, "phase": float(i) * 2.1, "speed": .16 + .05 * float(i)})
+	for i in range(3):
+		var puff := Control.new()
+		puff.name = "Smoke%d" % i
+		puff.size = Vector2(12, 12)
+		puff.pivot_offset = Vector2(6, 6)
+		puff.z_index = 2
+		puff.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		puff.draw.connect(func() -> void:
+			puff.draw_circle(Vector2(6, 6), 5.2, Color("fffaf0"), true, -1.0, true))
+		add_child(puff)
+		smoke.append(puff)
+	place_smoke(0.0)
 	leaf = TextureRect.new()
 	leaf.name = "FallingLeaf"
 	leaf.texture = art.texture("crop_leafy")
@@ -347,7 +376,7 @@ func refresh() -> void:
 		bed.refresh()
 	if large_title != app.model.state.settings.large_text:
 		large_title = app.model.state.settings.large_text
-		title_label.add_theme_font_size_override("font_size", 18 if large_title else 16)
+		title_label.add_theme_font_size_override("font_size", 19 if large_title else 18)
 	if charms.size() == 3:
 		for i in range(3):
 			var alias := String(camp.decor_slots.get(["A", "B", "C"][i], ""))
@@ -400,6 +429,7 @@ func _process(dt: float) -> void:
 			var t: float = ambient_time * fly.speed + fly.phase
 			node.position = Vector2(186 + 104 * sin(t * .9), 118 + 24 * sin(t * 1.7)) - node.size * .5
 			node.scale = Vector2(1.0, .7 + .5 * absf(sin(t * 5.2)))
+		place_smoke(ambient_time)
 		if leaf_clock > 0.0:
 			leaf_clock -= dt
 			if leaf_clock <= 0.0:
@@ -415,6 +445,15 @@ func _process(dt: float) -> void:
 			item.node.rotation = item.node.get_meta("sway_base", 0.0)
 		leaf.hide()
 	reduced_ambient = reduced or app.modal_open
+
+## 烟囱口的三团炊烟，只移动、缩放和淡出，不重绘。
+func place_smoke(time: float) -> void:
+	var mouth := COTTAGE_FOOT + Vector2(21.5, -80)
+	for i in smoke.size():
+		var t := fposmod(time * .16 + float(i) / 3.0, 1.0)
+		smoke[i].position = mouth + Vector2(sin(t * 5.0) * 2.4 + t * 5.0, -t * 17.0) - Vector2(6, 6)
+		smoke[i].scale = Vector2.ONE * lerpf(.38, .95, t)
+		smoke[i].modulate.a = .75 * sin(PI * clampf(t * .92 + .08, 0.0, 1.0))
 
 func start_leaf_fall() -> void:
 	leaf.visible = true
@@ -518,23 +557,27 @@ func outline_with_overlays(overlays: Array[Rect2]) -> PackedVector2Array:
 	if hit_top.is_empty():
 		prepare_hit_outline()
 	var regions: Array[Rect2] = [
-		SIGN_BOARD.grow(4),
-		Rect2(22, SIGN_BOARD.end.y - 2, 84, 26), # Hanging charms.
-		Rect2(35, SIGN_BOARD.end.y - 6, 10, 70), # Left wooden post.
-		Rect2(90, SIGN_BOARD.end.y - 6, 10, 60), # Right wooden post.
+		SIGN_ART, # Gate roof, board, posts and hanging charms.
+		Rect2(203, 26, 98, 100), # Cottage and chimney smoke.
 		Rect2(304, 21, 109, 116), # Tree canopy and trunk.
-		Rect2(399, 4, 76, 43), # Mode tab and management button.
+		Rect2(387, 3, 89, 44), # Mode tab and management button.
 	]
 	regions.append_array(overlays)
 	var polygon := PackedVector2Array()
 	for x in hit_top.size():
 		var y := hit_top[x]
+		if x >= FENCE_ART.position.x and x <= FENCE_ART.end.x:
+			y -= 10.0 # Picket tips stand above the shoreline.
 		for rect in regions:
 			if x >= rect.position.x and x <= rect.end.x:
 				y = minf(y, rect.position.y)
 		append_outline_point(polygon, Vector2(x, clampf(y, 0.0, CANVAS.y)))
 	for x in range(hit_bottom.size() - 1, -1, -1):
-		append_outline_point(polygon, Vector2(x, clampf(hit_bottom[x], 0.0, CANVAS.y)))
+		var low := hit_bottom[x]
+		for rect in overlays:
+			if x >= rect.position.x and x <= rect.end.x:
+				low = maxf(low, rect.end.y)
+		append_outline_point(polygon, Vector2(x, clampf(low, 0.0, CANVAS.y)))
 	return polygon
 
 static func append_outline_point(polygon: PackedVector2Array, point: Vector2) -> void:

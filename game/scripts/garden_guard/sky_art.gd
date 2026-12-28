@@ -245,6 +245,9 @@ func combat(run: RefCounted) -> void:
 func draw_arena_banner(run: RefCounted) -> void:
 	if run.banner_left <= 0.0 or run.banner.is_empty():
 		return
+	# 过关后由结算卡报喜，横幅不再从卡片后面透出来。
+	if run.phase == "won":
+		return
 	var frac := clampf(run.banner_left / maxf(.1, run.banner_max), 0.0, 1.0)
 	var alpha := minf(1.0, frac * 3.5) * minf(1.0, (1.0 - frac) * 7.5 + .25)
 	var strip := Rect2(FIELD.position.x + 12, 224, FIELD.size.x - 24, 34)
