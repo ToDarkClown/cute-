@@ -30,4 +30,3 @@ def main():
   print(r['mode'],r['spacing'],r['push_observed'],r['pending'],[(x['severe_pair_frames'],x['episodes_8_ticks'],x['peak_severe_run']) for x in r['receipt']['waves'].values()])
  print(d)
 if __name__=='__main__':main()
-

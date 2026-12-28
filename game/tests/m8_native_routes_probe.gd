@@ -212,4 +212,3 @@ static func run(t)->void:
 	var out:=FileAccess.open(t.report_path.get_base_dir().path_join("m8-native-routes.json"),FileAccess.WRITE)
 	t.verify(out!=null,"write native route receipts")
 	if out:out.store_string(JSON.stringify(receipt,"\t"));out.close()
-

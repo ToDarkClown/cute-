@@ -52,7 +52,7 @@ func load_qualification(m,job:Dictionary)->Dictionary:
 			if q.has("boss") and q.boss:
 				boss_count+=1;boss_wave=wi+1
 		counts.append(queue.size())
-	# A boss flag is also present in the signed native queue; special metadata 
+	# A boss flag is also present in the signed native queue; special metadata
 	# checks use the actual runtime mechanics, never static labels as wins.
 	if b.get("mechanics",{}).has("boss"):
 		verify(boss_count==1 and boss_wave==total-1,"exactly one boss at penultimate wave")
@@ -113,4 +113,3 @@ func run()->void:
 		print("M9 ",rows.size(),"/",manifest.jobs.size()," ",job.tag," loaded=",e.get("loaded",false)," gates=",e.gate_failures.size()," result=",e.get("result",{}).get("outcome","-"))
 		await process_frame
 	save_receipt(true);quit(0)
-

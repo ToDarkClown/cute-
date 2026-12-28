@@ -115,7 +115,7 @@ def make(gid):
             gap=min((abs(i-j) for j in chosen),default=N)
             return min(3,gap)*.27+priority[i]+(.5 if i and not any(j for j in chosen) else 0)
         failed=set()
-        for i in sorted(chosen): 
+        for i in sorted(chosen):
             lim=mn+rng.randrange(mx-mn+1);changes+=add_to(ws[i],o["rhythm"][i],gid,n,ctx,lim)
         while len(chosen)<wanted or not any(i>0 and worst_ordinary(ws[i]) for i in chosen):
             possible=set(range(N))-chosen-failed
@@ -217,4 +217,3 @@ def main():
     emit(DOC/"M11-300关远程怪潮逐关签名表.csv",b.getvalue().encode("utf-8-sig"),args.write)
     print(json.dumps(info,ensure_ascii=False))
 if __name__=="__main__": main()
-

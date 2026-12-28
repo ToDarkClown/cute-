@@ -27,4 +27,3 @@ func on_spawn(b:Dictionary,e:Dictionary,m)->void:
 		if prev.gate==gate:w.same_mouth+=1
 		else:w.cross_mouth+=1
 	w.spawn.append(data)
-

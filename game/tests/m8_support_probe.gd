@@ -228,4 +228,3 @@ func run():
 	file.close()
 	print("M8 support: ",assertions," checks, ",failures.size()," failed")
 	quit(int(not failures.is_empty()))
-

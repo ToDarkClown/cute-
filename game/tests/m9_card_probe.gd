@@ -85,4 +85,3 @@ static func run(t)->void:
 	t.observations.append({"native_card_version":"M9","controlled":true,"base_rect":str(prect),"small_rect":str(rect),"stage":m.tier(g.id),"tested_clicks":"left range, right card, external left/right, failed/success/terminal, recall arming","scope":"controlled UI not campaign win"})
 
 static func root_resize(t,p:Vector2i)->void:t.root.size=p
-

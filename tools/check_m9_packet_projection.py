@@ -30,4 +30,3 @@ def audit():
  if '--record' in sys.argv:(DOC/'m9-m67-base-projection-offline.json').write_bytes(compact(doc))
  print(dict(result),'failures',failed[:6]);return bool(failed)
 if __name__=='__main__':raise SystemExit(audit())
-

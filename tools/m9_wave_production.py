@@ -130,4 +130,3 @@ def main():
   print(json.dumps(meta['totals'],ensure_ascii=False))
  else:print(' '.join(gids),newwaves,'waves',direct,'direct')
 if __name__=='__main__':main()
-

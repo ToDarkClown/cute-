@@ -31,4 +31,3 @@ class M10TrialBadgeRegistration(unittest.TestCase):
     def test_source_drift(self):
         self.src.write_bytes(self.src.read_bytes()+b" ")
         a,e=policy.registration(self.root);self.assertFalse(a);self.assertTrue(e)
-

@@ -115,4 +115,3 @@ func run()->void:
 		await process_frame
 	save_receipt(true)
 	quit(0)
-

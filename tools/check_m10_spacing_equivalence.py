@@ -59,4 +59,3 @@ def main():
         "matched":common,"differences":len(failures),"examples":failures[:20],**sources},ensure_ascii=False))
     return bool(failures)
 if __name__=="__main__":raise SystemExit(main())
-

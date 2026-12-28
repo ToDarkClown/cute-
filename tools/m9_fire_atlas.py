@@ -51,4 +51,3 @@ def svg():
 if __name__=="__main__":
     OUT.parent.mkdir(parents=True,exist_ok=True)
     OUT.write_text(svg(),encoding="utf-8",newline="\n")
-

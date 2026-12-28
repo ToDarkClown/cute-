@@ -117,4 +117,3 @@ function render(){
 }
 $('input').oninput=list;
 openTab(0);
-

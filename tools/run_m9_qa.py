@@ -65,4 +65,3 @@ def main():
     print("INDEX",index,flush=True)
     print("FOLDERS",json.dumps(run(jobs,a.chunk,index),ensure_ascii=False),flush=True)
 if __name__=="__main__":main()
-

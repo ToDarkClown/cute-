@@ -135,4 +135,3 @@ func run():
 	if f==null:quit(2);return
 	f.store_string(JSON.stringify({"scope":"M10 read-only visual projection on controlled real combat, not human review","assertions":assertions,"failures":failures,"traces":traces},"\t"))
 	f.close();quit(int(not failures.is_empty()))
-

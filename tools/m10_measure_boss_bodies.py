@@ -17,4 +17,3 @@ for level,width in WIDTH.items():
         print(level,clip,iw,ih,size)
 print("G250 uses authored oval/polygon bounds; no image approximation from texture.")
 print("Other boss ActorView 1.02 / ordinary .68 = 1.5.")
-

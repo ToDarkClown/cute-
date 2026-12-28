@@ -131,4 +131,3 @@ def main():
     (DOC/"M9-待项目方真人验证关卡清单.md").write_text("\n".join(fail)+"\n",encoding="utf8")
     print(json.dumps({"load":len(l),"qualify":len(q),"battles":len(good),"wins":sum(x['outcome']=='victory' for x in good),"strategic_fails":len(pending),"technical_issues":len(bad)},ensure_ascii=False))
 if __name__=="__main__":main()
-

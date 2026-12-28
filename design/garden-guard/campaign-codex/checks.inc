@@ -45,6 +45,3 @@
   if(!d.querySelector('article').innerText.includes('火垄') || /纸盾|纸叶|护盾/.test(d.querySelector('article').innerText))failures.push('cat');
   document.title='RESULT '+JSON.stringify([count,imgs.length,failures]);
 }</script></html>
-
-
-

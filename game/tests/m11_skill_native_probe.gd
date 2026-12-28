@@ -153,4 +153,3 @@ static func run(t)->void:
 	await t.shot("m11_skill_native_later_prep")
 	await close(t)
 	t.opening["m11_skill_native"]={"scope":"controlled native input; synthetic grain, talent, wounds and drained queue; not a played win or owner QA","commands":b.report.commands.duplicate(true),"wave":int(b.wave),"food":int(b.food),"tools":b.tools.duplicate(),"paused_tick":frozen_tick,"resumed_tick":before_resume}
-

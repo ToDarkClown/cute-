@@ -94,4 +94,3 @@ func run()->void:
 	if f:
 		f.store_string(JSON.stringify({"scope":"controlled real movement, synthetic status and birth positions, not a win or actual full battle","failures":fail,"runs":rows},"\t"));f.close()
 	quit(1 if not fail.is_empty() else 0)
-

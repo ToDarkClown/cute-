@@ -86,4 +86,3 @@ func observe(m,before:Dictionary)->void:
 func receipt()->Dictionary:
 	return {"method":"projected nontransparent-core intersection / smaller body's area, fixed 20 Hz; severe >58%; consecutive 8/20 ticks counted; categories overlap; regional boss alpha core, G250 static authored silhouette; animation extremes estimated",
 		"peak":peak_positions,"waves":waves.duplicate(true)}
-

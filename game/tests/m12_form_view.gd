@@ -98,4 +98,3 @@ static func portrait(key:String, pose:String="idle", frame_index:int=0) -> Textu
 	if f==null or not f.has_animation(pose): return null
 	var n:=f.get_frame_count(pose)
 	return f.get_frame_texture(pose,clampi(frame_index,0,n-1)) if n>0 else null
-

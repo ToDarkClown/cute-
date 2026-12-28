@@ -22,4 +22,3 @@ func _draw() -> void:
 		draw_line(foot,foot+Vector2(-3,-9),Color("789252"),2,true)
 		draw_line(foot,foot+Vector2(4,-6),Color("789252"),2,true)
 		draw_circle(foot+Vector2(-3,-10),3,Color("fff9dc"),true,-1,true)
-

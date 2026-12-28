@@ -83,4 +83,3 @@ def main():
  else:assert out.read_text('utf-8')==e,'manifest drift'
  print('M12_FORMS_VALID',len(forms),len(checks),sum(x[2] for x in checks),SH(out))
 if __name__=='__main__':main()
-

@@ -104,4 +104,3 @@ func run()->void:
 		print("M11 ",rows.size(),"/",manifest.jobs.size()," ",job.tag," loaded=",e.get("loaded",false)," gates=",e.gate_failures.size()," result=",e.get("result",{}).get("outcome","-"))
 		await process_frame
 	save_receipt(true);quit(0)
-

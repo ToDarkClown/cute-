@@ -99,4 +99,3 @@ func dismiss_coach()->void:
 	if app.campaign_host!=null:app.campaign_host.save_checkpoint()
 	if is_instance_valid(coach):coach.hide()
 	if is_instance_valid(ring):ring.hide()
-

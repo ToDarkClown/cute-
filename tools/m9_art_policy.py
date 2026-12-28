@@ -32,4 +32,3 @@ def registration(root):
         return {REL:ART_HASH},[]
     except (OSError, ValueError, ET.ParseError) as exc:
         return {},[str(exc)]
-

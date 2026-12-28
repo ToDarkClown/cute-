@@ -50,4 +50,3 @@ static func run(t)->void:
 		"natural_real_pulse_frames":actual_pulse_frames,"ground_example":first,
 		"left_example":carrying,"afterburn_example":extra,"transfer_example":transfer,
 		"scope":"same real native M9 film under signed M10; controlled E2 not natural victory; no new damage; each body row drawn once"}})
-

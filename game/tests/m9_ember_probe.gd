@@ -78,4 +78,3 @@ func run():
 	if f==null:quit(2);return
 	f.store_string(JSON.stringify({"scope":"controlled-real-combat, isolated, not normal food or a window test","assertions":assertions,"failures":failures,"traces":traces},"\t"))
 	f.close();quit(int(not failures.is_empty()))
-

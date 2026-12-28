@@ -44,4 +44,3 @@ func _verify(book: Book) -> void:
 		errors.append("missing evolution frames")
 	print("Campaign codex errors ", errors)
 	get_tree().quit(0 if errors.is_empty() else 1)
-

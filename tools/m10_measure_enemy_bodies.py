@@ -60,4 +60,3 @@ def main():
    acc.append(measure(rgba_crop(src[k],x,y,w,h),.68*(128/192 if name in ['clover_medic','wind_hare','brass_beetle','frost_moth'] else 1)))
   print(name,acc,tuple(round(statistics.median(v[i] for v in acc),1) for i in range(2)))
 if __name__=='__main__':main()
-

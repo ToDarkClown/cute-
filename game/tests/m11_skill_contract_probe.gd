@@ -147,4 +147,3 @@ func run()->void:
 	out.store_string(JSON.stringify({"scope":"controlled signed Godot battle model; synthetic coin-independent grain/wounds/terminal, not a natural win or player QA","id":c.id,"checks":log_rows,"failures":failures},"\t"))
 	out.close()
 	quit(0 if failures.is_empty() else 1)
-

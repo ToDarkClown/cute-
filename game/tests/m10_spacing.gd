@@ -270,4 +270,3 @@ static func settle(m,before:Dictionary)->void:
 		row.p=center+next
 		row.center=center
 		add(grid,row.p,row)
-

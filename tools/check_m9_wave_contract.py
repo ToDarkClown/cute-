@@ -92,4 +92,3 @@ if __name__=='__main__':
  if '--record' in sys.argv:f.write_bytes(b)
  elif f.exists() and b!=f.read_bytes():raise SystemExit('Current receipt differs, compare before replacing M9 evidence')
  print(json.dumps({k:v for k,v in o.items() if k not in ('maps','model','scope')},ensure_ascii=False))
-

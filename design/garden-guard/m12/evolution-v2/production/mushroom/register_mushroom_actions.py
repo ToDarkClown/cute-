@@ -60,4 +60,3 @@ def sel_frames(n,wanted,out):
 if __name__=='__main__':
  out=base/'registered';out.mkdir(exist_ok=True)
  for i,n in enumerate(names):sel_frames(n,target[i],out)
-

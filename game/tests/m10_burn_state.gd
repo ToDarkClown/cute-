@@ -102,4 +102,3 @@ func sync(m,live:Dictionary)->Dictionary:
 		var row:Dictionary=rows[id]
 		row.mode="mixed" if row.burn and row.ember else ("burn" if row.burn else ("ember" if row.ember else "pulse"))
 	return rows
-

@@ -108,4 +108,3 @@ def new_wave(d,wi,total,role,ref,pp):
  if not cap['accepted']:raise ValueError((d['id'],wi,cap['witness']))
  w['capacity']=cap
  return w
-

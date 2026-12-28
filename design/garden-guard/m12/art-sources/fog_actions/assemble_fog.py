@@ -69,4 +69,3 @@ for j,(route,tier,orig,hit) in enumerate([('fog_corridor',1,[64,96],[64,79]),('f
     forms[f'{route}:{tier}']=record
 (root/'fog_contribution.json').write_text(json.dumps({'schema':'m12.forms-contribution/1','generation_method':'built-in ImageGen real 8-pose action sheets, each clipped to original painted alpha, no invented pose','forms':forms},ensure_ascii=False,indent=2),encoding='utf8')
 preview.save(root/'fog_contact.png',optimize=True)
-

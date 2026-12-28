@@ -116,4 +116,3 @@ static func run(t)->void:
 	app.set_process(false);app.paused=false;app.speed=1.
 	for route in ["claude_fold","claude_trap"]:await controlled(t,route)
 	app.paused=paused;app.speed=speed;app.set_process(was)
-

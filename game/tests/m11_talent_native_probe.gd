@@ -57,4 +57,3 @@ static func run(t)->void:
 	t.verify(app.modal.find_child("M11TalentTargetRing",true,false)==null,"already purchased learner not prompted or debited again")
 	app.close_modal()
 	t.opening["m11_talent"]={"scope":("native live G001/G002-cleared progression" if continued else "controlled quick native UI; not continued progression")+"; not project owner QA","id":key,"price":recommended.cost,"coins_before":purse,"coins_after":m.state.profile.coins,"rank_before":rank,"rank_after":m.growth_offer(key).rank}
-

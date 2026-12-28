@@ -141,4 +141,3 @@ static func run(t)->void:
 		app.paused=false
 	t.opening.m10_spacing_window={"formation":formation,"old_spacing":not m.m10_spacing_enabled(),"runs":result,"scope":"real normal C start and native UI clock; exact spawn-tick states compared, screenshots sample nearest displayed frame; not victory or full performance benchmark"}
 	await t.frames(2)
-

@@ -116,4 +116,3 @@ for row,ident in enumerate(ids):
 contact.save(prod/"M12-V2-corgi-pose-contact.png",optimize=True)
 dump(data/"contrib/corgi.json",{"version":"m12-corgi-v2","forms":forms})
 print("Verified approved idle and recovery pixels, exact portraits, all 32 clips. Offline only.")
-

@@ -56,4 +56,3 @@ def main():
     jobs=[dict(level=g,profile=f,rules=r,policy=k,roster=a.roster,mat_limit=a.mat_limit,qualify=a.qualify,intentional=a.intentional,load_only=a.load_only) for g in gids for f in a.profiles for r in a.rules for k in a.policies]
     print("FOLDERS",json.dumps(run(jobs,a.chunk),ensure_ascii=False),flush=True)
 if __name__=="__main__":main()
-

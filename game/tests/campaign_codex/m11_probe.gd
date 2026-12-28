@@ -258,4 +258,3 @@ static func battle_check(app,folder:String,out:Dictionary)->void:
 	if not app.paused or b.tick!=held or b.phase!="battle":out.errors.append("manual pause not preserved on dismissal")
 	if m.state.profile.coins!=coins or app.speed!=speed_before:out.errors.append("active combat book changed wallet or speed")
 	await snapshot(app,folder,"live-combat-still-paused",out)
-

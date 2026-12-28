@@ -95,4 +95,3 @@ def main():
         if bs:output(bs,f"M12-{arm.upper()}远程实战独立复核.csv")
     print(json.dumps(stats,ensure_ascii=False))
 if __name__=="__main__":main()
-
