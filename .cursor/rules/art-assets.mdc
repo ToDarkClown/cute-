@@ -23,7 +23,7 @@ alwaysApply: true
 - 原包没有完整新场地、道路、仓库、桌边岛和全部图标；按31项新美术清单制作成品，不用文字牌或灰盒替代。新图完成后登记来源、画布、哈希和许可。
 - UI_Icon1 是锁，UI_Icon2 是水滴，UI_Icon3 是镰刀；不用金币表示补给。装饰 Control 使用 mouse_filter=IGNORE，无效操作不播放成功反馈。
 - 待复用输入素材在 `research/shared-assets/`，许可见同层 `README.md`；S1 按 manifest 复制到游戏 fonts/audio 目录，不引用研究目录。
-- 涉及素材或工程变更后执行 `tools/check.ps1`；新工程和可玩交付必须加 `-RequireGame` 并完成 Godot 资源检查。
+- 按根目录 AGENTS.md 选择测试范围。非大型变更只做相关专项，除非用户特别要求全量。常规打包核对实际产物、许可、启动及指定功能。
 - 当前默认检查 garden_guard/S3：68 PNG、42 SVG、39动画115帧（含2特效），独立基线 tools/policy_garden_guard_s3.json；S1／S2及历史基线冻结保留。S3实际登记与图像生成原始、提示词在 research/garden-guard/ 对应 s3 文件与目录。修改 profile 必须通过 Python 故障回归和真实 Godot 资源测试，不放宽旧基线。
 - 静态检查不代替实际画面、中文容量、拖放、穿透、存档恢复和 Windows 独立运行验收。
 

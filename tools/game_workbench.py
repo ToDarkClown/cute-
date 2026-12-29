@@ -23,6 +23,8 @@ from run_s5_runtime import DEFAULT_GODOT, ROOT
 from workbench_jobs import process_memory, sha256, source_identity
 from workbench_pages import Pages, atomic_json
 from workbench_trials import CampaignTrials
+import workbench_formal as Formal
+from play_level import idle as formal_idle
 
 
 TOOLS = ROOT / "tools"
@@ -52,10 +54,7 @@ CHECKS = {
 GROUPS = {"quick":"快速检查", "full":"S5 完整回归", "maps":"地图专项", "desktop":"窗口与小游戏",
           "combat":"战斗专项", "legacy":"迁移与旧版", "release_preflight":"源码发布前检查",
           "import":"导入 Godot 资源", "assets":"素材与数据检查"}
-GOALS = {
-    "survive": "守住仓库", "harvest": "收获 2 株并守住",
-    "escort": "护送运菜车", "dual": "守住双粮筐",
-}
+GOALS = {**Formal.GOALS, "survive":"守住仓库"}
 
 
 def read_json(path):
@@ -324,15 +323,15 @@ class Workbench:
         actions = ttk.Frame(right)
         actions.pack(fill="x", pady=(10, 0))
         self.level_actions = [
-            ttk.Button(actions, text="验证游玩", command=lambda: self.launch_level(False)),
-            ttk.Button(actions, text="打开编辑器", command=lambda: self.launch_level(True)),
-            ttk.Button(actions, text="草稿差异", command=self.show_map_diff),
-            ttk.Button(actions, text="导出草稿", command=self.export_map),
+            ttk.Button(actions, text="新版试玩", command=lambda: self.launch_level(False)),
+            ttk.Button(actions, text="旧版编辑器", command=lambda: self.launch_level(True)),
+            ttk.Button(actions, text="旧草稿差异", command=self.show_map_diff),
+            ttk.Button(actions, text="旧草稿导出", command=self.export_map),
         ]
         for button in self.level_actions:
             button.pack(side="left", padx=(0, 8))
         ttk.Button(actions, text="刷新关卡", command=self.reload_campaign).pack(side="right")
-        ttk.Button(actions, text="批量校验", command=lambda: self.launch_runtime("地图批量校验", {"action":"validate"})).pack(side="right", padx=5)
+        ttk.Button(actions, text="新版目录校验", command=self.validate_formal_catalog).pack(side="right", padx=5)
         ttk.Button(actions, text="收藏 / 取消", command=self.toggle_favorite).pack(side="right")
 
     def update_scene_fields(self, _event=None):
@@ -402,28 +401,11 @@ class Workbench:
 
         def load_catalog():
             try:
-                entries = [(row, path) for _, _, row, path in catalog_entries(WORLD, GAME)]
-                catalog_paths = {row["id"]: path for row, path in entries}
-                try:
-                    levels, growth = runtime_campaign()
-                    origin = "内置关卡"
-                except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError):
-                    levels = {
-                        row["id"]: {**read_json(path), "content_revision": row["revision"],
-                                    "unlock_after": row.get("unlock_after"),
-                                    **({"map": row["theme"]} if "theme" in row else {})}
-                        for row, path in entries
-                    }
-                    growth, origin = {}, "内置地图底稿"
+                levels, catalog_paths = Formal.catalog(GAME)
+                growth, origin = {}, Formal.LABEL
+                # Historic draft files belong to S7 geometry. Never merge into
+                # the signed current catalog or use them to launch the player.
                 overrides = {}
-                try:
-                    if OVERRIDES.is_file():
-                        saved = read_json(OVERRIDES)
-                        if saved["version"] == 1 and isinstance(saved["maps"], dict):
-                            overrides = {level_id: level for level_id, level in saved["maps"].items()
-                                         if level_id in levels and previewable_level(level, level_id)}
-                except (OSError, ValueError, KeyError, TypeError):
-                    pass
                 results.put((catalog_paths, levels, growth, origin, overrides))
             except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
                 results.put(error)
@@ -492,7 +474,7 @@ class Workbench:
             paths = level["recipe"]["variants"][0]["paths"]
             origin = "工作台自定义关卡" if level_id in self.overrides else self.builtin_origin
             self.level_title.configure(text=f"{level_id} · {level['name']}")
-            self.level_info.configure(text=f"{len(paths)} 路 · {len(level['waves'])} 波 · {GOALS[level['goal']]} · {origin}")
+            self.level_info.configure(text=f"{len(paths)} 路 · {len(level['waves'])} 波 · {GOALS[level['goal']]} · {origin} · {level.get('region', '')}")
         else:
             self.level_title.configure(text="无匹配关卡")
             self.level_info.configure(text="")
@@ -541,14 +523,42 @@ class Workbench:
             for cell in recipe["pad_cells"]:
                 x, y = position(cell)
                 self.map.create_oval(x - 4, y - 4, x + 4, y + 4, fill="#a7b979", outline="#65734f")
+            for key, color, mark in (("seals","#8c8071","×"), ("treasure_cells","#b97e29","□")):
+                for cell in level.get(key, []):
+                    x,y = position(cell)
+                    self.map.create_text(x,y,text=mark,fill=color)
+
+    def historical_growth(self):
+        if not self.growth_items:
+            if self.process is not None:
+                raise ValueError('先关闭当前游戏，再读取历史成长目录。')
+            _, self.growth_items = runtime_campaign()
+        return self.growth_items
+
+    def validate_formal_catalog(self):
+        try:
+            levels, _ = Formal.catalog(GAME)
+            total=sum(len(level["waves"]) for level in levels.values())
+            self.status.set(f"新版目录签名校验通过 · {len(levels)}关 · {total}波（非通关测试）")
+        except (OSError,ValueError,KeyError,TypeError) as error:
+            self.status.set(f"新版目录校验失败 · {error}")
+
+    def historical_drafts(self):
+        if not OVERRIDES.is_file():
+            return {}
+        saved=read_json(OVERRIDES)
+        return saved.get("maps",{}) if saved.get("version")==1 else {}
 
     def show_map_diff(self):
         level = self.selected_level()
-        if level not in self.overrides:
-            self.status.set("所选关卡使用内置地图。")
+        draft=self.historical_drafts().get(level)
+        if not previewable_level(draft,level):
+            self.status.set("此关无有效旧版草稿。新版正式图只读。")
             return
-        before = json.dumps(self.levels[level], ensure_ascii=False, indent=2, sort_keys=True)
-        after = json.dumps(self.overrides[level], ensure_ascii=False, indent=2, sort_keys=True)
+        path=next((path for _,_,row,path in catalog_entries(WORLD,GAME) if row["id"]==level),None)
+        if path is None:return
+        before = json.dumps(read_json(path), ensure_ascii=False, indent=2, sort_keys=True)
+        after = json.dumps(draft, ensure_ascii=False, indent=2, sort_keys=True)
         diff = "\n".join(difflib.unified_diff(before.splitlines(), after.splitlines(),
                                               fromfile=f"{level} 内置", tofile=f"{level} 草稿", lineterm=""))
         popup = tk.Toplevel(self.window)
@@ -596,13 +606,14 @@ class Workbench:
         level = self.selected_level()
         if level is None:
             return
-        if level not in self.overrides:
-            self.status.set("此关卡没有已保存的草稿。")
+        draft=self.historical_drafts().get(level)
+        if not previewable_level(draft,level):
+            self.status.set("此关卡没有已保存的旧版草稿。")
             return
         path = filedialog.asksaveasfilename(parent=self.window, defaultextension=".json",
                                             initialfile=f"{level.lower()}_draft.json")
         if path:
-            write_json(Path(path), self.overrides[level])
+            write_json(Path(path), draft)
 
     def launch_scene(self):
         try:
@@ -617,14 +628,15 @@ class Workbench:
     def launch_level(self, editor):
         self.launch_preview("主战场", self.selected_level(), self.size.get(), self.large_text.get(), editor)
 
-    def launch_preview(self, mode, level, size, large_text, editor=False, *, starting_coins=None):
+    def launch_preview(self, mode, level, size, large_text, editor=False, *, starting_coins=None, unlock="all"):
         if mode == "主战场" and level not in self.levels:
             self.status.set("请选择有效的主线关卡编号。")
             return
-        title = f"地图编辑器 · {level}" if editor else f"{mode} · {level}" if mode == "主战场" else mode
+        title = f"旧版地图编辑器 · {level}" if editor else f"新版正式版 · {mode} · {level}"
         self.launch_runtime(title, {
             "action":"preview", "level":level or "G001", "mode":{"主战场":"main", "小院":"garden", "桌宠":"pet"}[mode],
-            "wave":1, "phase":"prep", "unlock":"all", "large":large_text, "editor":editor,
+            "wave":1, "phase":"prep", "unlock":unlock, "large":large_text, "editor":editor,
+            "revision":"legacy" if editor else "signed-player",
             **({"starting_coins":starting_coins} if starting_coins is not None else {}),
             **({"extent":[int(part) for part in size.split("×")]} if mode == "主战场" else {}),
         })
@@ -661,8 +673,14 @@ class Workbench:
 
     def launch_runtime(self, title, options, source_run=None):
         action = options["action"]
+        if action == "formal_preview" or (action == "preview" and options.get("revision") != "legacy" and not options.get("editor")):
+            options = Formal.preview_options(options)
+            self.start(title if title.startswith("新版") else "新版正式版 · " + title,
+                       lambda godot, run: Formal.command(godot, GAME, run, options),
+                       "runtime", runtime=options, source_run=source_run)
+            return
         if action == "campaign_trial":
-            self.start(title, lambda godot, run: trial_command(godot, run, options),
+            self.start("历史 S7 · " + title, lambda godot, run: trial_command(godot, run, options),
                        action, runtime=options, source_run=source_run)
             return
         if action not in {"preview", "performance", "simulate", "validate", "save", "fixture"}:
@@ -677,7 +695,7 @@ class Workbench:
             command = [godot, "--path", str(GAME), "--script", str(TOOLS / "workbench_runtime.gd")]
             if action in {"simulate", "validate", "save", "fixture"}:
                 command.append("--headless")
-            command += ["--", str(run / "report.json"), str(config), "--preview"]
+            command += ["--", str(run / "report.json"), str(config), "--preview", "--test-user"]
             if options.get("large"):
                 command.append("--qa-large-text")
             if options.get("mode", "main") == "main" and options.get("extent"):
@@ -686,13 +704,18 @@ class Workbench:
                     raise ValueError("主战场尺寸至少为 1280×720。")
                 command.extend(["--qa-size", f"{w}x{h}"])
             return command
-        self.start(title, build, "runtime", runtime=options, source_run=source_run)
+        self.start("历史 S7 · " + title, build, "runtime", runtime=options, source_run=source_run)
 
     def repeat_run(self, folder, record):
         if record.get("runtime", {}).get("action") == "fixture":
             self.pages.make_sample(record["runtime"]["kind"])
         elif record.get("runtime"):
-            self.launch_runtime(record["title"], record["runtime"], folder)
+            runtime=dict(record["runtime"])
+            # Historic logs predate the revision field; replay them explicitly as
+            # historical rather than silently substituting different game data.
+            if runtime.get("action")=="preview" and "revision" not in runtime:
+                runtime["revision"]="legacy"
+            self.launch_runtime(record["title"], runtime, folder)
         elif record.get("suite"):
             self.launch_suite(record["suite"])
         elif record.get("artifact"):
@@ -714,12 +737,17 @@ class Workbench:
                 shutil.copyfile(OVERRIDES, target)
             return
         ids = runtime.get("levels", [runtime.get("level")])
-        maps = {level: self.overrides.get(level, self.levels[level]) for level in ids if level in self.levels}
+        legacy = {row["id"]:read_json(path) for _,_,row,path in catalog_entries(WORLD,GAME) if row["id"] in ids}
+        draft = {}
+        if OVERRIDES.is_file():
+            saved = read_json(OVERRIDES)
+            draft = saved.get("maps",{}) if saved.get("version")==1 else {}
+        maps = {level:draft.get(level,legacy[level]) for level in legacy if previewable_level(draft.get(level,legacy[level]),level)}
         if maps:
             atomic_json(target, {"version":1, "maps":maps})
 
     def send_command(self, action, value=None):
-        if self.process is None or self.record.get("runtime", {}).get("action") not in {"preview", "performance", "campaign_trial"}:
+        if self.process is None or self.record.get("runtime", {}).get("action") not in {"preview", "formal_preview", "performance", "campaign_trial"}:
             self.status.set("请先打开精确预览场景。")
             return
         atomic_json(self.log.parent / "command.json", {"id":str(time.time_ns()), "action":action, "value":value})
@@ -730,7 +758,7 @@ class Workbench:
         if self.process is None:
             self.status.set("当前没有可取消的任务。")
             return
-        if self.record.get("runtime", {}).get("action") in {"preview", "campaign_trial"}:
+        if self.record.get("runtime", {}).get("action") in {"preview", "formal_preview", "campaign_trial"}:
             self.send_command("close")
             return
         if messagebox.askyesno("取消运行", "取消当前任务及其子进程？", parent=self.window):
@@ -756,6 +784,8 @@ class Workbench:
         try:
             godot = "" if artifact else find_godot()
             self.process_slot.enter_context(game_slot(artifact["exe"] if artifact else godot))
+            if runtime and runtime["action"]=="formal_preview" and not formal_idle():
+                raise RuntimeError("已有游戏或 Godot 正在使用桌面，本次未开始。")
             run = WORK / "runs" / f"{time.time_ns()}_{check or 'preview'}"
             run.mkdir(parents=True)
             command = build_command(godot, run) if runtime or suite else build_command(godot)
@@ -764,19 +794,21 @@ class Workbench:
             log = run / "run.log"
             env = {**os.environ, "GODOT_BIN": godot, "PYTHONIOENCODING": "utf-8"}
             env["GARDEN_GUARD_REPORT_DIR"] = str(run)
-            if runtime and runtime["action"] == "campaign_trial":
+            if runtime and runtime["action"] == "formal_preview":
+                env = {**Formal.environment(run), "GODOT_BIN":godot, "PYTHONIOENCODING":"utf-8",
+                       "GARDEN_GUARD_REPORT_DIR":str(run)}
+            elif runtime and runtime["action"] == "campaign_trial":
                 env.update(isolated_trial_environment(run))
             elif runtime or artifact:
-                profile = PROFILE
-                if artifact or source_run is not None or runtime["action"] == "save":
-                    profile = run / "profile"
+                profile = run / "profile"
                 if runtime and runtime["action"] != "save":
                     map_snapshot = run / "maps_snapshot.json"
                     self.snapshot_maps(map_snapshot, runtime, source_run)
-                    if source_run is not None and map_snapshot.is_file():
+                    old_map = map_snapshot if source_run is not None else OVERRIDES
+                    if old_map.is_file():
                         dest = profile / OVERRIDES.relative_to(PROFILE)
                         dest.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copyfile(map_snapshot, dest)
+                        shutil.copyfile(old_map, dest)
                 for key in ("APPDATA", "LOCALAPPDATA", "TEMP", "TMP"):
                     folder = profile / key.lower()
                     folder.mkdir(parents=True, exist_ok=True)
@@ -834,7 +866,7 @@ class Workbench:
                 counters = process_memory(self.process.pid)
                 if counters:
                     self.memory_samples.append({"seconds":round(time.monotonic() - self.started_monotonic, 2), **counters})
-            if self.active_check not in {"art", "suite", "archive", "campaign_trial"} and self.record["runtime"].get("action") != "preview":
+            if self.active_check not in {"art", "suite", "archive", "campaign_trial"} and self.record["runtime"].get("action") not in {"preview", "formal_preview"}:
                 seconds = time.monotonic() - self.started_monotonic
                 limit = max(1300, self.record["runtime"].get("seconds", 0) + 45)
                 if seconds > limit and not self.stop_reason:
@@ -862,6 +894,19 @@ class Workbench:
         missing_report = action and not report_path.is_file()
         result = self.stop_reason or ("失败" if code or fatal or missing_report else "通过")
         self.record.update(state=result, exit=code, seconds=round(time.monotonic() - self.started_monotonic, 2))
+        if result=="通过" and action=="preview" and self.record["runtime"].get("editor") and not self.record.get("replay_of"):
+            selected=self.record["runtime"].get("level")
+            saved=self.log.parent / "profile" / OVERRIDES.relative_to(PROFILE)
+            try:
+                if saved.is_file():
+                    draft=read_json(saved).get("maps",{}).get(selected)
+                    if previewable_level(draft,selected):
+                        old=self.historical_drafts()
+                        old[selected]=draft
+                        OVERRIDES.parent.mkdir(parents=True,exist_ok=True)
+                        write_json(OVERRIDES,{"version":1,"maps":old})
+            except (OSError,ValueError,TypeError) as error:
+                self.record["draft_copy_error"]=str(error)
         if action == "save":
             sample = Path(self.record["runtime"]["sample"])
             self.record["sample_unchanged"] = sample.is_file() and sha256(sample) == self.record["runtime"]["sha256"]

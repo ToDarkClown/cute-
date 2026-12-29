@@ -4,6 +4,7 @@ import argparse,gzip,hashlib,json,os,re,shutil,sys,uuid
 from pathlib import Path
 import play_m14 as play
 import license_registry as licenses
+import opentracks_release as music
 from studio_guard import desktop_lock,run_guarded
 from check_assets import engine_errors
 from m14_pck_inventory import audit,forbidden
@@ -20,11 +21,10 @@ def preflight():
     excluded=set()
     for rule in re.findall(r'(?m)^exclude_filter="([^"]*)"',(GAME/'export_presets.cfg').read_text('utf8')):
         excluded.update(x.strip() for x in rule.split(',') if '*' not in x)
-    forbidden_bgm=[c for c in manifest['components'] if c['id']=='opentracks-sweet-shade' and ('正式 Windows 导出排除' in c['scope'])]
-    spring='assets/audio/music/sweet_shade_in_summer_noon.mp3'
-    if forbidden_bgm:excluded.add(spring)
+    risk.extend(music.problems(manifest, required=True))
     proof['source_exclusions']=sorted(excluded)
-    proof['rights_primary']={'registry':'licenses/manifest.json','entry':forbidden_bgm,'license':'licenses/OpenTracks-Sweet-Shade.md','license_sha256':sh(R/'licenses/OpenTracks-Sweet-Shade.md'),'preset_sha256':sh(GAME/'export_presets.cfg')}
+    proof['rights_primary']=dict(policy=music.POLICY, tracks=music.tracks(),
+        terms_sha256=sh(GAME/music.TERMS), preset_sha256=sh(GAME/'export_presets.cfg'))
     registry=rj(GAME/'data/m14/index.json');required_bgm={};actual_gids=[]
     for gid,row in sorted(registry['maps'].items()):
         mp=GAME/row['map']['path'][6:]
@@ -35,6 +35,7 @@ def preflight():
     if actual_gids!=['G%03d'%i for i in range(1,301)]:risk.append('effective 300-map roster incomplete')
     conflicts={k:v for k,v in required_bgm.items() if k in excluded}
     proof['actual_bgm_from_gzipped_maps']={k:len(v) for k,v in required_bgm.items()}
+    if set(required_bgm)-{t['file'][6:] for t in music.tracks()}:risk.append('unregistered map soundtrack')
     proof['rights_conflicts']=conflicts
     if conflicts:risk.append('required current map BGM intersects standing Windows license exclusions; no silent fallback or unauthorized inclusion')
     missing_bgm=[k for k in required_bgm if not (GAME/k).is_file()]
@@ -52,7 +53,9 @@ def select():
     """Historical *pack* positives only for shared legacy art; new production registries/closure supply current additions."""
     old=rj(OLD/'evidence/b/candidate-pck-directory.json')
     prior=set(old['entries'])
-    negatives=set(old['logical_exclusions_checked'])
+    music.require_inputs()
+    approved={t['file'][6:] for t in music.tracks()}
+    negatives=set(old['logical_exclusions_checked'])-approved
     rs=rj(D/'M14-resource-allowlist.json');items={};pending=[];scanned=set()
     def add(path,why):
         s=path.replace('res://','',1)
@@ -61,6 +64,8 @@ def select():
         if forbidden(s) or s in negatives or not f.is_file():return False
         if s not in items:items[s]=why;pending.append(s)
         return True
+    for path in sorted(approved | {music.TERMS, music.GATE}):
+        if not add(path,'current OpenTracks agreement and approved BGM'):raise ValueError('blocked music input '+path)
     for row in rs['files']:
         if not add(row['path'],'M14 approved resource registry') or sh(GAME/row['path'][6:])!=row['sha256']:raise ValueError('approved resource missing/blocked '+row['path'])
     add(play.SCENE,'normal candidate entry')
@@ -117,12 +122,20 @@ def build(root,report):
     for row in wh:
         src=play.clean(GAME/row['path']);dest=proj/row['path'];dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dest)
         if sh(dest)!=row['sha256']:raise ValueError('dirty copy drift '+row['path'])
-    ps=(GAME/'project.godot').read_text('utf8').replace('res://scenes/garden_guard/app.tscn',play.SCENE).replace('GardenGuardS1',play.NAMESPACE)
+    # Historical candidate comparison only: stage its OWN scene and save namespace.
+    ps=(GAME/'project.godot').read_text('utf8')
+    ps=re.sub(r'(?m)^run/main_scene="[^"]+"$',lambda _:f'run/main_scene="{play.SCENE}"',ps,count=1)
+    ps=re.sub(r'(?m)^config/custom_user_dir_name="[^"]+"$',lambda _:f'config/custom_user_dir_name="{play.NAMESPACE}"',ps,count=1)
     if play.SCENE not in ps or 'GardenGuardS1' in ps or 'config/use_custom_user_dir=true' not in ps:raise ValueError('wrong candidate startup/namespace')
     (proj/'project.godot').write_text(ps,'utf8')
     p=(GAME/'export_presets.cfg').read_text('utf8')
     p=re.sub(r'(?m)^name=".*"',f'name="{PRESET}"',p,count=1)
     p=re.sub(r'(?m)^custom_template/(release|debug)="[^"]*"',lambda m:'custom_template/'+m[1]+'="'+(TEMPLATE/('windows_'+m[1]+'_x86_64.exe')).as_posix()+'"',p)
+    # This deliberately historical staging tree has its own positively selected
+    # contents. It must not reuse the canonical player's scene selection.
+    p=re.sub(r'(?m)^export_filter=.*$', 'export_filter="all_resources"',p)
+    p=re.sub(r'(?m)^export_files=.*\n?', '',p)
+    p=re.sub(r'(?m)^exclude_filter="([^"]*)"',lambda m:'exclude_filter="'+','.join(x for x in m[1].split(',') if x.strip()!=play.SCENE[6:])+'"',p)
     # Cold tree contains only the validated positive input set; include non-ResourceLoader data as exact classes.
     p=re.sub(r'(?m)^include_filter=.*','include_filter="*.json,*.bin,*.txt,*.md"',p)
     p=re.sub(r'(?m)^export_path=.*','export_path=""',p)
@@ -140,6 +153,7 @@ def build(root,report):
     licenses.stage_licenses(output);lr=licenses.check_staged(output)
     if not lr['ok']:raise ValueError(lr)
     pack=audit(exe.with_suffix('.pck'),wh)
+    music.check_pack(exe.with_suffix('.pck'),pack['entries'])
     pack['exe_sha256']=sh(exe);pack['pck_sha256']=sh(exe.with_suffix('.pck'))
     dll=output/'typing_capture.dll'
     if not dll.is_file() or sh(dll)!=sh(GAME/'native/windows/typing_capture.dll'):pack['ok']=False;pack['missing'].append('separate typing_capture.dll')

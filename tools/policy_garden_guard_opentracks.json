@@ -1,7 +1,14 @@
 {
-  "provenance": "2026-12-15 至 16 · 用户提供的 OpenTracks 原音，限游戏配乐",
+  "provenance": "本地 OpenTracks 原音（含 22409），限游戏配乐",
   "license": "OpenTracks Audio Source Usage License",
   "tracks": [
+    {
+      "id": "opentracks-sweet-shade",
+      "source": "https://opentracks.com/en/bgm/detail/22409",
+      "mode": "spring",
+      "file": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3",
+      "sha256": "e3c9ef2492f4a26c2aec7b4a6bfed5bffef70cd8d4edb06381803b1132133c21"
+    },
     {
       "id": "opentracks-becoming",
       "source": "https://opentracks.com/en/bgm/detail/24135",

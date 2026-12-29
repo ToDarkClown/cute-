@@ -19,12 +19,21 @@ func _initialize():
 	call_deferred("run")
 
 func boot():
-	var host=Entry.instantiate()
+	var scene:PackedScene=Entry
+	if "--m15-formal-qa" in OS.get_cmdline_user_args():
+		scene=load(str(ProjectSettings.get_setting("application/run/main_scene"))) as PackedScene
+		if scene==null or scene.resource_path!="res://scenes/garden_guard/campaign.tscn":
+			record(false,"formal entry must be current canonical campaign scene")
+			return null
+	var host=scene.instantiate()
 	root.add_child(host)
 	for i in 180:
 		await process_frame
 		if host.blocked:break
-		if host.opened and not host.loading and is_instance_valid(host.app) and host.store.revision>0:return host
+		if host.opened and not host.loading and is_instance_valid(host.app) and host.store.revision>0:
+			if "--m15-formal-qa" in OS.get_cmdline_user_args() and not record(host.store.player_profile,"card cabinet uses formal bank"):
+				host.free();return null
+			return host
 	record(false,"actual candidate ready",host.last_error)
 	host.free()
 	return null

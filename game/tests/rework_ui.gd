@@ -113,13 +113,16 @@ func show_outcome(b:Dictionary):
 	var note:String="本局未选方向" if names.is_empty() else "%s  ·  在场已进化 %d 位" % ["、".join(names),trained]
 	if not names.is_empty() and "training_receipts" in m:
 		note+="（本局进化 %d 次）" % m.training_receipts.size()
-	if m.hunt_active():
+	var real_wallet:bool=m.has_method("m14_pending")
+	if m.hunt_active() and not real_wallet:
 		note+="\n寻宝   "+("本次新获 %d 模拟金币（不进正式钱包）" % int(m.paid) if b.phase=="victory" else "本局不计收益，重试可再寻宝")
 		if b.phase=="victory" and m.has_method("session_coins"):note+=" · 试玩累计 %d" % int(m.session_coins())
 	if b.has("outpost") and m.has_method("outpost_reward_status"):
 		var ost:Dictionary=m.outpost_reward_status()
 		var rew:int=int(ost.get("reward",0))
-		if b.phase=="victory":
+		if real_wallet:
+			note+="\n前哨保护   "+preload("res://scripts/garden_guard/campaign_player_words.gd").outpost_result(b.phase=="victory",b.get("m14_reward_receipt",{}),ost)
+		elif b.phase=="victory":
 			if int(ost.get("settled_award",0))>0:
 				note+="\n前哨保护   前哨存活，本次额外获得 +%d 模拟金币（隔离试玩预览，不进正式钱包）"%int(ost.settled_award)
 			elif bool(ost.get("alive",false)) and bool(ost.get("claimed",false)):

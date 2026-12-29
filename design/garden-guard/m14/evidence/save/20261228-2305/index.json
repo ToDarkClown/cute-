@@ -1,0 +1,68 @@
+{
+  "scope": "Five real serial native headless Godot processes. Source candidate, --test-user; two controlled OS-level terminations of child processes, not system power loss or visible/player QA. Source signatures cover these six save/fixture files only.",
+  "head_at_test": "2b02815295e071e0056d6719b81aba5b97eeebab",
+  "origin": "tmp/checks/m14-save-cold-f25dfb8121a2470e8926d845ffbd9888",
+  "totals": {
+    "path": 19,
+    "matrix": 20,
+    "cold": 8,
+    "failure": 0
+  },
+  "files": [
+    {
+      "file": "summary.json",
+      "sha256": "62e6e03660e30320b6613f063ed4fd0ec9f1c96aa32aac1ca9ed4a052a660ead",
+      "bytes": 13022
+    },
+    {
+      "file": "paths/result.json",
+      "sha256": "9102ca1fd2e95befd4a3fff2b622680c7f475ccce7613eea774be293a45d00a8",
+      "bytes": 1807
+    },
+    {
+      "file": "paths/engine.log",
+      "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c",
+      "bytes": 75
+    },
+    {
+      "file": "matrix/result.json",
+      "sha256": "ef04b376d136b114998d2a6033d88aebf8c107e6d85ea49b7d68b2f3bbd4f1eb",
+      "bytes": 2283
+    },
+    {
+      "file": "matrix/engine.log",
+      "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c",
+      "bytes": 75
+    },
+    {
+      "file": "seed/result.json",
+      "sha256": "a00143fa0a7b1cccc4ccc13e179f8934cc3af804083134edacac77e424c2af11",
+      "bytes": 465
+    },
+    {
+      "file": "seed/engine.log",
+      "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c",
+      "bytes": 75
+    },
+    {
+      "file": "interrupted/result.json",
+      "sha256": "4ee9ae6b24e2f809ef6b2a0f17a0f86353eea927255d6eac07bee48adbb99ec8",
+      "bytes": 488
+    },
+    {
+      "file": "interrupted/engine.log",
+      "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c",
+      "bytes": 75
+    },
+    {
+      "file": "verify/result.json",
+      "sha256": "5b18d574a4b8ff0a5080ec1d209fb15b5c36b57d32750ce480516756a2161836",
+      "bytes": 438
+    },
+    {
+      "file": "verify/engine.log",
+      "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c",
+      "bytes": 75
+    }
+  ]
+}

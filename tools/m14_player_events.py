@@ -16,7 +16,7 @@ func install_combat_observer(observer:RefCounted)->void:
         s=fn(s,'m67_recording','''func m67_recording()->bool:
 	if _m14_observer!=null:return true
 	var b:Dictionary=m.state.battle
-	return b.get("level","")=="G003" and not "G003" in m.state.profile.cleared and m.state.settings.get("tutorial",true)''')
+	return b.get("level","")=="G003" and not "G003" in m.state.profile.cleared''')
         s=s.replace('if _m67_book==null:_m67_book=M67Effects.new()','if _m14_observer!=null:return _m14_observer\n\tif _m67_book==null:_m67_book=M67Effects.new()')
         s=s.replace('if m67_recording() and not m.route_events.is_empty():_m67_log().annotate(m,m.route_events.back(),details)','''if not m.route_events.is_empty():
 		if m67_recording():_m67_log().annotate(m,m.route_events.back(),details)

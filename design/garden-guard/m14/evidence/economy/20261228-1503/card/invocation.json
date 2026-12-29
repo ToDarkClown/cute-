@@ -1,0 +1,22 @@
+{
+  "kind": "controlled Godot business API",
+  "script": "m14_card_probe",
+  "argv": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-card-de1654f745ef46c89dd8197866fb437d\\godot.log",
+    "--script",
+    "res://tests/m14_card_probe.gd",
+    "--",
+    "--test-user"
+  ],
+  "isolation": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-card-de1654f745ef46c89dd8197866fb437d\\appdata",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-card-de1654f745ef46c89dd8197866fb437d\\localappdata",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-card-de1654f745ef46c89dd8197866fb437d\\temp",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-card-de1654f745ef46c89dd8197866fb437d\\tmp"
+  }
+}

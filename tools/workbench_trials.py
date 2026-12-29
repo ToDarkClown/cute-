@@ -75,7 +75,7 @@ class CampaignTrials:
         self.last = None
         self.last_report = None
         self.page = ttk.Frame(tabs, padding=14)
-        tabs.add(self.page, text="主线机制试炼")
+        tabs.add(self.page, text="历史 S7 机制试炼")
         self.page.columnconfigure(0, weight=1)
         self.page.rowconfigure(2, weight=1)
         self.build_filters()
@@ -169,7 +169,7 @@ class CampaignTrials:
         self.buttons(bar, [("载入", self.load_preset), ("保存…", self.save_preset), ("恢复关卡默认", self.reset),
                            ("自定义天赋…", lambda: self.edit_ranks("talents", "talent_ranks")),
                            ("自定义专精…", lambda: self.edit_ranks("partners", "partner_ranks"))])
-        self.buttons(self.strip(6), [("启动关卡", lambda: self.launch("battle")), ("隔离主界面", lambda: self.launch("main")),
+        self.buttons(self.strip(6), [("新版试玩所选关", self.launch_current), ("历史试炼", lambda: self.launch("battle")), ("隔离主界面", lambda: self.launch("main")),
                                     ("天赋树", lambda: self.launch("talents")), ("伙伴专精", lambda: self.launch("partners")),
                                     ("小院建设", lambda: self.launch("garden")), ("同配置再挑战", self.relaunch)])
         self.buttons(self.strip(7), [("最近战斗报告", self.open_report), ("打开关卡配置", self.open_level),
@@ -296,7 +296,7 @@ class CampaignTrials:
         self.preset.set(name.strip())
 
     def edit_ranks(self, kind, field):
-        registry = getattr(self.app, "growth_items", {})
+        registry = self.app.historical_growth()
         items = {key: item for key, item in registry.items() if item["kind"] == kind}
         if not items:
             raise ValueError("当前成长目录尚未加载。请关闭游戏，再从「主线」刷新关卡。")
@@ -346,6 +346,12 @@ class CampaignTrials:
         chooser.bind("<<ComboboxSelected>>", set_rank)
         self.buttons(row, [("应用等级", confirm), ("取消", popup.destroy)])
         table.selection_set(next(iter(items)))
+
+    def launch_current(self):
+        row=self.selected()
+        if row["id"] not in self.app.levels:
+            raise ValueError("此历史样板没有新版对应关卡")
+        self.app.launch_preview("主战场",row["id"],self.app.size.get(),self.app.large_text.get(),unlock="progress")
 
     def launch(self, target):
         row = self.selected()

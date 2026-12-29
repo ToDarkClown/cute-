@@ -1,0 +1,1024 @@
+{
+  "schema": "m15.qa.evidence.archive/1",
+  "scope": "test observations only, no banks or media source, no build, original raw receipts including failures",
+  "archive": "formal-player-journey-evidence.zip",
+  "files": [
+    {
+      "path": "m15-player-after-switch-6530093af9fd494c956edceee90279c1/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "m15-player-after-switch-6530093af9fd494c956edceee90279c1/G002-reopened-main.png",
+      "bytes": 1814494,
+      "sha256": "199395cc9b03e2657c545b55c083590017814e3bc2ea84f88ab9fa026394c73a"
+    },
+    {
+      "path": "m15-player-after-switch-6530093af9fd494c956edceee90279c1/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "m15-player-after-switch-6530093af9fd494c956edceee90279c1/input.json",
+      "bytes": 1477,
+      "sha256": "6f0b46c9a848fdbeaf3dd3a959ffde442e3a62764df4f588685d595e620154b7"
+    },
+    {
+      "path": "m15-player-after-switch-6530093af9fd494c956edceee90279c1/native.json",
+      "bytes": 26165,
+      "sha256": "46c14affd26983ef7f800d5c62e3228bc96f655bf4deb2cd4e3c7544f35d2414"
+    },
+    {
+      "path": "m15-player-after-switch-6530093af9fd494c956edceee90279c1/verdict.json",
+      "bytes": 1905,
+      "sha256": "164f2465e564bc069c80ec17eb853473f6ace852e07fcdcfb640e841ace21fdf"
+    },
+    {
+      "path": "m15-player-course-382491cd5c6d48c188515bd7f90301a2/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "m15-player-course-382491cd5c6d48c188515bd7f90301a2/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "m15-player-course-382491cd5c6d48c188515bd7f90301a2/input.json",
+      "bytes": 1218,
+      "sha256": "c39b98946156341e8b71e72a8bd2a563b7d1128b8c7c092aaaadbb057522e28c"
+    },
+    {
+      "path": "m15-player-course-382491cd5c6d48c188515bd7f90301a2/native.json",
+      "bytes": 458,
+      "sha256": "f7cf550c571eae2c8bd1cc54d962c03457cf13c1f34a48d1c54947d18d4fdb13"
+    },
+    {
+      "path": "m15-player-course-382491cd5c6d48c188515bd7f90301a2/verdict.json",
+      "bytes": 1703,
+      "sha256": "93be3c37eaf30d6a1fbc5edf3aebd5e6aa3b926c22dcdae99f2d6b560e1b4369"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/actual-minigame.png",
+      "bytes": 1015181,
+      "sha256": "f52a10decab63b2bf8c9d61b677b7f832bbae1a9b3ffeae778ce7c51a7481988"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-after-0.png",
+      "bytes": 1838239,
+      "sha256": "9a9457ab2feb95ccbf05072578fca4fe6f44ed6d5daa4e51e7aeac36203de1ec"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-after-1.png",
+      "bytes": 1526712,
+      "sha256": "eaf5883839d69091b738b910eccdfe33a024d02f5ee931cb33d2b281e2081f47"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-first-recruit-instruction.png",
+      "bytes": 1801733,
+      "sha256": "9cf36b6cdc8538eff2be46c84acaf9659c17d5bfbafc9a66079dcc3bbf8514b4"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-prep-0.png",
+      "bytes": 1849615,
+      "sha256": "10e739595be46a906b5f8b53c44612f5b73a918eb5e0dcb5cebcb9f9f659ac22"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-prep-1.png",
+      "bytes": 1849463,
+      "sha256": "872746bf41d276c0fcb3d1714afaca592a3c1d20bb237fe75d6ddac750fdc94b"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-read-harvest.png",
+      "bytes": 1816217,
+      "sha256": "c94ddc174dcd0a049e9619bb11b92771a484ad789f3f9cdc709c6d3d2cdbfccc"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-read-heal.png",
+      "bytes": 1815736,
+      "sha256": "1cdaa2d22b5184ee6921e12583014c4bf144e701bc7b811d866e2bf206f1a792"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-read-M02.png",
+      "bytes": 1797126,
+      "sha256": "1ec291d7e8437cc645e99c149a94bc82bb51bd7c1a05acd925889bc4c5363136"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-read-M03.png",
+      "bytes": 1834956,
+      "sha256": "f66c6f87fc1e20526343701bc5a0196e830bc3ad99511cfa9d9f49a0ab70f23d"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-read-M05.png",
+      "bytes": 1837930,
+      "sha256": "18447cb0565b0a305244450022e749cff05533ddebc8e4de1ed41b5122f43455"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-read-M06.png",
+      "bytes": 1526712,
+      "sha256": "eaf5883839d69091b738b910eccdfe33a024d02f5ee931cb33d2b281e2081f47"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-read-plant.png",
+      "bytes": 1825765,
+      "sha256": "c6d099a0d1740366736e47d4df852f23a6a1b2404e6089cc0129c8a467a92ec1"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-read-prep.start.png",
+      "bytes": 1837373,
+      "sha256": "322d13d55b165aef9f430e07258a6f1ee1192d96a94974d732b697937440458c"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-read-warehouse.png",
+      "bytes": 1832711,
+      "sha256": "ba1db0722dc825504cf2e10858c38a9c903ee3150521319fe6244c0f86e0c312"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G001-seed.png",
+      "bytes": 1571478,
+      "sha256": "6bfa1e5af2c2174926e8341614f2829c7cf10d350851b3e7e0e7f921ad1afee6"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G002-after-0.png",
+      "bytes": 1833659,
+      "sha256": "c5202e5260a033992f5bbd42a1bf867953881ed5ac8504ce7b987fb75d39bbdf"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G002-after-1.png",
+      "bytes": 1552257,
+      "sha256": "a33979c97d153e3d9c456ee8f21ea81617ec1ae3d12b1417a63fd71a5c9711ab"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G002-prep-0.png",
+      "bytes": 1817712,
+      "sha256": "4946ea91e30fe3e53d6dd1eddcab8f7ec5a41b95f1c4cbde1447d0cc73938d14"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G002-prep-1.png",
+      "bytes": 1813278,
+      "sha256": "3abd18a51f35104c413c264d287a7ffb077638ed1525e7534908fdb81876486d"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G002-read-lanes.png",
+      "bytes": 1776959,
+      "sha256": "371a73169ea5bc06d3db2a2fdd068196e15cfb3746856a4165351ddb268a8bbc"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G002-read-levels.entry.png",
+      "bytes": 1775692,
+      "sha256": "5b8ac5088638125b00124a5f74e19871523f98a51b147b2e55066311e1e5bb98"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G002-read-range.foot.png",
+      "bytes": 1789271,
+      "sha256": "9b3693e219b24b2927b23e920e1be60d6300581e4e391dbff7024f85ecd8627d"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G002-read-recall.png",
+      "bytes": 1797782,
+      "sha256": "faddf88337d6c8118d86abb62a88d4723fe14f6db1a88a56e30e6c46185a7bbc"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G002-recall.png",
+      "bytes": 1726726,
+      "sha256": "922b75d970958b8b8277eabf648979271aae05d5ebe52d7fe8f35c870292690f"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G002-seed.png",
+      "bytes": 1556745,
+      "sha256": "ca19093037d3da5559a21102e4b4d5e8a9aa9858a52e92cc0faa59b2c91f1a7d"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-after-0.png",
+      "bytes": 1795615,
+      "sha256": "758cce98b4bce9f109add68f1a6789c1658b39d633f69c5c2c5ddc59a156d322"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-after-1.png",
+      "bytes": 1836618,
+      "sha256": "f916cef6b1a63881f3923f122c64b4ebbaf77c304cf9800ed56cf0d75b6576b4"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-after-2.png",
+      "bytes": 1838103,
+      "sha256": "b9e3b0dee3d2f6ce4dedb4ea81d2060f553f834bba139f9c8872726eab089182"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-after-3.png",
+      "bytes": 1826433,
+      "sha256": "fabdfff84bb01703bb877ea67f9b91c55ab88922efda6ebb944ca0df09f26f83"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-after-4.png",
+      "bytes": 1572970,
+      "sha256": "0ddadbd9e50e99afc1647437e3b2b036408e374b26f25481c3a378174887ea5d"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-aim.png",
+      "bytes": 1832245,
+      "sha256": "8aba49e5256a9fb6a3c7245ad910c0f8e0b049b82f0ee1896d813531eeea4059"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-m10-first-merge.png",
+      "bytes": 1804880,
+      "sha256": "c36615b2423824487eee58ad67b2c272e5db98fb2aa20460478f3c7415742235"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-m11_g003_talent_before.png",
+      "bytes": 915707,
+      "sha256": "132d9e005851c9a9134d9d8f466915db8f35eaabfa2763c3f80d3230f6939d62"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-m11_g003_talent_bought.png",
+      "bytes": 929954,
+      "sha256": "40941a98091ab4ceab74b89209524c025e5b82086b39c455929619abd789324d"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-m9-free-draft.png",
+      "bytes": 980050,
+      "sha256": "cf98e7deacab9f14257c0dc8567587f85cc9374255897a23edceb0d5505ee0b7"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-paid-0.png",
+      "bytes": 1804651,
+      "sha256": "2da7a2101bad565549ca870cb0eb83541763fb97852b29a4023b472494085de0"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-prep-0.png",
+      "bytes": 1816926,
+      "sha256": "98824a1f9e1e8aedac1e0675cf403fa2c89c45818ea7a9bc025085a346d8b269"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-prep-1.png",
+      "bytes": 1821008,
+      "sha256": "4f7d606b1eb6160e27349170180f489b9ca632ba8ef3bd1903014d9923861e5f"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-prep-2.png",
+      "bytes": 1830473,
+      "sha256": "2a40216da5c53e49d7d2c51bd0c15ab25c6463399583aacb9594c640d11cdf8a"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-prep-3.png",
+      "bytes": 1831628,
+      "sha256": "b2c559d806f4286c186f81f933bc4ca31c08576388eef03d4cc593b6b3f68ab9"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-prep-4.png",
+      "bytes": 1835169,
+      "sha256": "9f6286f42b0905d9c9e61802ab4dee41d7d02d85db05f139b192abedbfeccdc9"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-heal.start.png",
+      "bytes": 1815878,
+      "sha256": "1b96ce15341bcfa6373b059a718218687a5a09ea6a2f4203958adaa6b70da928"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-leafy.png",
+      "bytes": 1791581,
+      "sha256": "d00813647ffb40d9386e284e2379253a313e1beece0c6cf935f2be23bad010d5"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-m10.opening.png",
+      "bytes": 1805420,
+      "sha256": "ed589c05ec8dea6326817823678e47ca530239b5cf5a43d2ac3817064fb59e63"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-m9.fought.png",
+      "bytes": 1798037,
+      "sha256": "a4b13ed3196f229322f71319d91bd71672018a5829606f06a462afca74e52dfd"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-m9.free.png",
+      "bytes": 1805912,
+      "sha256": "4dfc95f57bb2fafc4a6b616240ca9088789f19ebbdac6fe79420bb0d46888287"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-m9.harvest.png",
+      "bytes": 1781737,
+      "sha256": "61d6da3ef634a16aeecef1b219f49cd91c46ab13c9bd7225592e3b6e8e4b9cfd"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-m9.pay1.png",
+      "bytes": 1796101,
+      "sha256": "769385ac624579b960589eb6531c41d658a442de2386d08cf581e9dfb93f471c"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-m9.pay2.png",
+      "bytes": 1814474,
+      "sha256": "890e3fa78893abd5f03490a702e24dcf07e0d64c0402337709ee91a31b1825fb"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-m9.pick.png",
+      "bytes": 977197,
+      "sha256": "853cc54657020b77efccc70f39290f2e5cde9424b5c915acb0dc667ede689b9e"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-m9.replant.png",
+      "bytes": 1791780,
+      "sha256": "5b5df7ee23a5e851bc6a720907ad15e893806239e04fcd82530d42109b7fac0c"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-m9.save.png",
+      "bytes": 1794766,
+      "sha256": "fbfe15e12abe953c8bcbf469a36c377476c95254c69742bf7bfdd040c454a46c"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-m9.watch.png",
+      "bytes": 1797674,
+      "sha256": "6a2a8f3220f6f54fda94ff9c1c3e9019baca79255d96e58fa0d1d7fdc1adafc7"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-skill.equip.png",
+      "bytes": 1642955,
+      "sha256": "d4fc3e5e2a74785c6983c406b7e40d0efc7b31e6516f0883149cab78fd4e6d63"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-skill.place.png",
+      "bytes": 1790010,
+      "sha256": "08c83e3fbedd5b228c3b6f7eb19b7a4cd4f991a2030a5e082456e7cb3e78e0dd"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-skill.ready.png",
+      "bytes": 1621224,
+      "sha256": "a7e3ab37ce5c4bea218100f8ca5e00eb850163864ddecb4bf5d20e92c34bd706"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-read-skill.start.png",
+      "bytes": 1813795,
+      "sha256": "d7dba04a165364c194935bb63ad1d234c5deef573b90ce651abbe627c9c60ecd"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G003-seed.png",
+      "bytes": 1604202,
+      "sha256": "9565c7890933998df512c37e253beda425a80207d68b7cacc543a532b2e69238"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G004-g004-codex-boss.png",
+      "bytes": 275153,
+      "sha256": "b0ce6cc5fb3a93e899a433504b336b590d0c3d441be235f170f99eb8dfd75bf8"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G004-g004-codex.png",
+      "bytes": 349854,
+      "sha256": "5f79043ec2404484a77a9f9559788ff89285dd1d30e82fd355f0eddcca5d75cf"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G004-g004-selector.png",
+      "bytes": 1727806,
+      "sha256": "e13dc465549ff79d510235b9a1fbec3f00b2fa62a790e53ec5d5ae40c960c34f"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G004-pack-paid.png",
+      "bytes": 544809,
+      "sha256": "b13c64698b1b6eb4dd3da7bc8880303fa8b4102a5281bf043e20ca84e550c07a"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G004-pack-settled.png",
+      "bytes": 1116922,
+      "sha256": "5b5523b9df17da4ff9d8751185a32ee6c1f9077e6c141e347879dbb9e84940b4"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/G004-shop-equipped.png",
+      "bytes": 1346849,
+      "sha256": "b965d8a3c8f47b387986decd99db7be619ed9bf8f5bf4e7b601570e1a1eeed24"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/input.json",
+      "bytes": 1218,
+      "sha256": "45ce1772027d23de268b6b988c12251b02a794ca301d85a09ee788e7e6f1906d"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/mode-garden.png",
+      "bytes": 644989,
+      "sha256": "a7464eb9f573a4be7c653b064d7b6d804b8af8b425cffd16e81c20960f5d7e2a"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/mode-main.png",
+      "bytes": 1799961,
+      "sha256": "ec39e2f754724e4700b6153531101173b579f5876d430848c7564113b2340702"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/mode-pet.png",
+      "bytes": 42214,
+      "sha256": "44bd14fcc4961eca6e9653dcb663265cb14c0de50411b8049f92ad5ecc38a3ab"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/native.json",
+      "bytes": 83252,
+      "sha256": "7de0d9201c079fe45b46394d13bdc799529a4a5718cfc20cc582a20e9bb68c21"
+    },
+    {
+      "path": "m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/verdict.json",
+      "bytes": 1647,
+      "sha256": "a87e3750aeeafd76f9d541a5e410ffedee8c7a1aa96f7bbcf55faed053096939"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/actual-minigame.png",
+      "bytes": 1015087,
+      "sha256": "d4ba63bcb8419dfe82ebbff498879c26acd6e1852cfbe45e23587358b20daf86"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-after-0.png",
+      "bytes": 1838054,
+      "sha256": "f449f077bf2f6bf6c811e6d4c01be2754d63149abfa138c122b27627efa57c5a"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-after-1.png",
+      "bytes": 1523247,
+      "sha256": "2d8dcb1084db9cc4f8929daf8540877fb84e261380107d83d05699deb44dc488"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-prep-0.png",
+      "bytes": 1848482,
+      "sha256": "89b1e886ab7abef053d8f29ab3a9d7a081eebf01c310d00fac851058b5574834"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-prep-1.png",
+      "bytes": 1850474,
+      "sha256": "9497a8c2f6b7468b2307b2118e9959ef36b0a37db78b6e487b270447e2382dd1"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-read-harvest.png",
+      "bytes": 1816204,
+      "sha256": "6cdd9f61cf3c18aca77f2c1fe49a5461d8e572541b4ffe95feab5eea51c34817"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-read-heal.png",
+      "bytes": 1815630,
+      "sha256": "6089a5aa16968540ab247318bacaca8b7dd69a5331870bf1ee6b8d7cd644ba10"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-read-M02.png",
+      "bytes": 1797660,
+      "sha256": "34a84dd796936bd4c446156fb2a52a332c90d7e09aa9a7f813de3f7fc547bb5c"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-read-M03.png",
+      "bytes": 1833640,
+      "sha256": "a9988037ddf0b020f30fbc20b7a548d998633539442cbd40ba53217391f2d263"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-read-M05.png",
+      "bytes": 1838106,
+      "sha256": "4a8263333cb06063e3753edf628e6c2fb11f44a9a47ae1051f09e16e68adc3a0"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-read-M06.png",
+      "bytes": 1523247,
+      "sha256": "2d8dcb1084db9cc4f8929daf8540877fb84e261380107d83d05699deb44dc488"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-read-plant.png",
+      "bytes": 1826005,
+      "sha256": "c934a38a28796ce49173118a4576605250e5943c03d0203bb1a360fa1040950c"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-read-prep.start.png",
+      "bytes": 1837588,
+      "sha256": "784e360a6ed62475782d2e8b5af07dc754aef8f7ab8aabe4982014e163600817"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-read-warehouse.png",
+      "bytes": 1832703,
+      "sha256": "083f172b132ea2136e701f463dad2d03020170af9bb1b19c97c5bcf8b4592ae7"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G001-seed.png",
+      "bytes": 1571615,
+      "sha256": "c9a9759ee8e7de9984eed8fe32fd9fe74979460b25268cae8c95f863371f8a38"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G002-after-0.png",
+      "bytes": 1833762,
+      "sha256": "43690c21a3ba39a3264534e627195b48278a3d6dd7f42fa4f57c4b9d9bc31809"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G002-after-1.png",
+      "bytes": 1552304,
+      "sha256": "ea1997221c5114820c9658f212c3dfcb66daf2f41e7fe6447245864f633c78e6"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G002-prep-0.png",
+      "bytes": 1817537,
+      "sha256": "4beac393d4077136b03daa869f9daa68adda6164923a1da3f22047836c285006"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G002-prep-1.png",
+      "bytes": 1813335,
+      "sha256": "7fb1c7cbf398ddf4845c2c1e8c07dba0cba157ff7d920446300629a1def0705f"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G002-read-lanes.png",
+      "bytes": 1776959,
+      "sha256": "32bea22ef41c5012addeb0486d53f2f890b514ecffb28592af6cafcde7f1859b"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G002-read-levels.entry.png",
+      "bytes": 1775706,
+      "sha256": "9f8d3fb80e3f41795b4e9e340ecdbb4a77198926f23856f3eef0d9f8d31ea5d7"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G002-read-range.foot.png",
+      "bytes": 1788907,
+      "sha256": "c15c4de6f323913d7f866c62a2c18ab59c9cc749d0775f772d7fd3cb2e78ce4a"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G002-read-recall.png",
+      "bytes": 1797872,
+      "sha256": "972b1cc2933f24c3fcae23b19c7864c638665236ec370845ae132084e7552bec"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G002-recall.png",
+      "bytes": 1726758,
+      "sha256": "479e86b51466f21f028089e639bc211bcd745e98ab81f3b7588ca6f96ce12528"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G002-seed.png",
+      "bytes": 1556541,
+      "sha256": "5aaec4fabd73b37424cffae6a68458ce631aa574d00829d1f99604f1e6d8467a"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-after-0.png",
+      "bytes": 1795740,
+      "sha256": "9d254b1db4288f6698674df4a0bb02fc617b1c0ad3fcaebdffc20f90f4b59f6e"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-after-1.png",
+      "bytes": 1836504,
+      "sha256": "360c0bef6660df3da299c671d78995e83912b7078ddbba84969f3b42a8cc34db"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-after-2.png",
+      "bytes": 1838498,
+      "sha256": "a459998c1a217620093eaf0398c6a7c5b6c7273294650cc50c24c77c28974fe8"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-after-3.png",
+      "bytes": 1825731,
+      "sha256": "9dd687307ed1f38c7fc9c35aed0a17d87d0596b3b313109fef3107070ac2f5f5"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-after-4.png",
+      "bytes": 1572946,
+      "sha256": "0726c88ce8803e76a7aa87b5ee47443b2f51a8c60bb4c047da35b7be2e13aa2c"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-aim.png",
+      "bytes": 1832282,
+      "sha256": "330d7f4827a33a19f41ce9505d1befea34e56862b3a388c50690ce9f307dcd76"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-m10-first-merge.png",
+      "bytes": 1804861,
+      "sha256": "cbfd2db9eb86aa0db20102bffe4826f310126da432336e5861a5df4da870c04b"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-m11_g003_talent_before.png",
+      "bytes": 915707,
+      "sha256": "132d9e005851c9a9134d9d8f466915db8f35eaabfa2763c3f80d3230f6939d62"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-m11_g003_talent_bought.png",
+      "bytes": 929954,
+      "sha256": "40941a98091ab4ceab74b89209524c025e5b82086b39c455929619abd789324d"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-m9-free-draft.png",
+      "bytes": 979845,
+      "sha256": "242800503a0a9035684b3f719799951d3f1ea9bb5bc12acb5277af3fa623628b"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-paid-0.png",
+      "bytes": 1804274,
+      "sha256": "2789584d2bcf8aecedf63b33cc127d796f7969de4adf98b1949a0c5ab0d240a0"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-prep-0.png",
+      "bytes": 1817012,
+      "sha256": "501e40cb45728583179a270fbb490a77d55a97514bd1bf339977ce1572f1c327"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-prep-1.png",
+      "bytes": 1821366,
+      "sha256": "8d3f124ed4f5ae017e997c28c37b648218650751decd249ab981e6cd10b27f2c"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-prep-2.png",
+      "bytes": 1830382,
+      "sha256": "b2b626d74b20f7b807994908ebe87313cc11e560f5b452d219d6ffd8a7cbc14c"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-prep-3.png",
+      "bytes": 1831827,
+      "sha256": "c014d2b0601db37ac10938b2ec158b09db6b345efbbe01a8d0e5d623f49a034e"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-prep-4.png",
+      "bytes": 1835642,
+      "sha256": "13222092471a85ad6146670ba0e3cd9deb8d62fb5ddf57e838d254cf1e5cc6ad"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-heal.start.png",
+      "bytes": 1816025,
+      "sha256": "f8dc1aca202ecdea975d6febed5fc3ed43a5669d870b921c4d8a96ccb218eb43"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-leafy.png",
+      "bytes": 1791675,
+      "sha256": "e952c327ab76625d9c1e9d8f4b5f00f18f092e5af378c845967c3b2c42fffa37"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-m10.opening.png",
+      "bytes": 1805418,
+      "sha256": "fbc2ea912df170292143305d80276a44955d894955f83ee894679414b14afd18"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-m9.fought.png",
+      "bytes": 1798155,
+      "sha256": "a6ccc38d10e7b5e7cd39d3c937d78afdf8be9ffff1e816d3a6191a419e1aac19"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-m9.free.png",
+      "bytes": 1805442,
+      "sha256": "ded7d02c44dd2683494fec4b43845259bc78ffaf776a05dc6cc8ac0c22c1b58c"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-m9.harvest.png",
+      "bytes": 1781677,
+      "sha256": "aeefe6e1de65407a202644ae4f851af13e8c5691694e23a102791f54af68b56a"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-m9.pay1.png",
+      "bytes": 1796206,
+      "sha256": "c09702f85c2178e25145eacffe0153ba6a19f22ca63f60d943416f8dfb508a2e"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-m9.pay2.png",
+      "bytes": 1814242,
+      "sha256": "11a23dad133081fd54d6b533ffb4ae17db0f9385cdadf7b26fdaa7a9a093fc06"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-m9.pick.png",
+      "bytes": 977229,
+      "sha256": "6a0b256c94c08540e883aff283d6e59f387f9a57d9f2213d047326bafe2d519b"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-m9.replant.png",
+      "bytes": 1791719,
+      "sha256": "e92c166a7bbd5158628320d515f770269cd17c8e905c73086eefea11997db9ff"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-m9.save.png",
+      "bytes": 1795020,
+      "sha256": "1ed71debc465cc9bad4dc0879abfba62e81f94a6896b583bdcab3d537ff7d965"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-m9.watch.png",
+      "bytes": 1797343,
+      "sha256": "9873bca36649aa075dfe1f84d19b16d733c0b56e3bea4988b7b30006d9b4ca3a"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-skill.equip.png",
+      "bytes": 1642962,
+      "sha256": "bba1cd49ccf6bf1e3c9581c33e9997b4dfd1a927cdf97ce02f94751f194a4044"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-skill.place.png",
+      "bytes": 1790222,
+      "sha256": "a923c5a488e76869ddca020ddbb4fdec1bdee72158d34300d0e79d2f441eda2b"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-skill.ready.png",
+      "bytes": 1621195,
+      "sha256": "236f3ffb54b070e0ee415469b220842f792488a147beedb81be10bd435fa1ed1"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-read-skill.start.png",
+      "bytes": 1813698,
+      "sha256": "c8262998d8a9e7b63ef864c6a15960b561a74bf491f1b4b651f431fd202d513e"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G003-seed.png",
+      "bytes": 1604191,
+      "sha256": "3da2a1edd32d48c8209a5285a93b3ab2b8d9e304201cc146fdc143cebe94fcf5"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G004-g004-codex-boss.png",
+      "bytes": 275153,
+      "sha256": "b0ce6cc5fb3a93e899a433504b336b590d0c3d441be235f170f99eb8dfd75bf8"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G004-g004-codex.png",
+      "bytes": 349854,
+      "sha256": "5f79043ec2404484a77a9f9559788ff89285dd1d30e82fd355f0eddcca5d75cf"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G004-g004-selector.png",
+      "bytes": 1727814,
+      "sha256": "498155ccb4ea50299639e6754bc7b0fdac80e7e3e0cf0f92aad8e87d3fbeb8dd"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G004-pack-paid.png",
+      "bytes": 544794,
+      "sha256": "66f37a86aa38b8a6f803a045b767a42b5a7b5bd2f0b2ee5032bf8cecc9e527a7"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G004-pack-settled.png",
+      "bytes": 1120586,
+      "sha256": "96ccc24fc1b01361e24a4915d90c94c09a9cb51da6e0c94b55f2f68464f3911c"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/G004-shop-equipped.png",
+      "bytes": 1346807,
+      "sha256": "5c22d945a1387a0cf9429c9d6eb7ed2a655130f76f7ee09ceb87908d38700fd0"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/input.json",
+      "bytes": 1218,
+      "sha256": "5230123ca744f32fabf7eeea2f55b6eadb5adedfef664c0ead923de337a1b386"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/mode-garden.png",
+      "bytes": 644992,
+      "sha256": "94bda30adaaa764eca80fe66fc91ed1a254d6c826f7aecc1a219e2dfe998876c"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/mode-main.png",
+      "bytes": 1800509,
+      "sha256": "8882e7a0c7b53cd683c610d6ac354460118cce63da0f800a720b682f18910b90"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/mode-pet.png",
+      "bytes": 42214,
+      "sha256": "44bd14fcc4961eca6e9653dcb663265cb14c0de50411b8049f92ad5ecc38a3ab"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/native.json",
+      "bytes": 82915,
+      "sha256": "cb3dbc551a03c4096e23238e4ce76e88effc024eadb00330c14c709b6b5f5e3d"
+    },
+    {
+      "path": "m15-player-course-e55c00242f59435383b048c42e82fc60/verdict.json",
+      "bytes": 1790,
+      "sha256": "a110ce057bb5350ec67afaea92cffae99989f6b9fdebadc9bdb97c31a77abdaf"
+    },
+    {
+      "path": "m15-player-gate-212a455775c445fd989820d7eb6f4f5b/client.png",
+      "bytes": 112499,
+      "sha256": "7b74e6b151e315026e692392915ed45934037f33598d7d07107ffabaee7a3035"
+    },
+    {
+      "path": "m15-player-gate-212a455775c445fd989820d7eb6f4f5b/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "m15-player-gate-212a455775c445fd989820d7eb6f4f5b/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "m15-player-gate-212a455775c445fd989820d7eb6f4f5b/input.json",
+      "bytes": 1088,
+      "sha256": "59abef8d78106ff6f6a563768c8d310a20b0edea9d6b6be04c89834b6f3a8d7d"
+    },
+    {
+      "path": "m15-player-gate-212a455775c445fd989820d7eb6f4f5b/verdict.json",
+      "bytes": 1434,
+      "sha256": "ddc43500460cf286167360a20cae090806afe5d249a8f38ad949e5f4980c21e4"
+    },
+    {
+      "path": "m15-player-gate-3595e5cf904e4adaa28d2e71997ad390/client.png",
+      "bytes": 112473,
+      "sha256": "ea821c95094f895491337cc78e3bb5a0721712a5278176f0affb74b3ff3114f4"
+    },
+    {
+      "path": "m15-player-gate-3595e5cf904e4adaa28d2e71997ad390/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "m15-player-gate-3595e5cf904e4adaa28d2e71997ad390/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "m15-player-gate-3595e5cf904e4adaa28d2e71997ad390/input.json",
+      "bytes": 1088,
+      "sha256": "5366e95c2a0da687dbbbe0349d5762f28e17f061e3b9d1dcf99c823dcba30351"
+    },
+    {
+      "path": "m15-player-gate-3595e5cf904e4adaa28d2e71997ad390/verdict.json",
+      "bytes": 1442,
+      "sha256": "9710bcb8733c9d6b66f6848d24a54ab435742e60fd631740ce50d45f3f5b5142"
+    },
+    {
+      "path": "m15-player-gate-f0d099668e584a6dacfa42a60db5d355/client.png",
+      "bytes": 112473,
+      "sha256": "ea821c95094f895491337cc78e3bb5a0721712a5278176f0affb74b3ff3114f4"
+    },
+    {
+      "path": "m15-player-gate-f0d099668e584a6dacfa42a60db5d355/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "m15-player-gate-f0d099668e584a6dacfa42a60db5d355/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "m15-player-gate-f0d099668e584a6dacfa42a60db5d355/input.json",
+      "bytes": 1088,
+      "sha256": "0d547bc8fb21a4f65f1733a5ddaddb9908950a4e5e44666cfdafe665d7ff43cc"
+    },
+    {
+      "path": "m15-player-gate-f0d099668e584a6dacfa42a60db5d355/stopped.json",
+      "bytes": 1139,
+      "sha256": "98de98049a5793c53acd307f48723b6937dd587466908d90f7d56bdecef5cfc5"
+    },
+    {
+      "path": "m15-player-loss-0585c00cea8d4e33bd4a420c49bf7d36/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "m15-player-loss-0585c00cea8d4e33bd4a420c49bf7d36/G002-replay-after-retry.png",
+      "bytes": 1832370,
+      "sha256": "ee7100f9577dd176dc76a7319813517599d9745b0065ff7138aafa2f7fb734b6"
+    },
+    {
+      "path": "m15-player-loss-0585c00cea8d4e33bd4a420c49bf7d36/G004-natural-loss.png",
+      "bytes": 1580631,
+      "sha256": "69fdcf6cc1da19fa1f4427a5fba247d7761ad73ab4c077fbf44fb91a178477a9"
+    },
+    {
+      "path": "m15-player-loss-0585c00cea8d4e33bd4a420c49bf7d36/G004-retry-boundary.png",
+      "bytes": 993637,
+      "sha256": "c95a90d871f432a8a57b4d53b54ca20e7dabfe7d478c53a9ea6e576a4b9a9927"
+    },
+    {
+      "path": "m15-player-loss-0585c00cea8d4e33bd4a420c49bf7d36/G004-retry-preparation.png",
+      "bytes": 1803694,
+      "sha256": "ee7c689e845ff01f4cf6168a251237073340268f870bf161794cdb1f3d78ca90"
+    },
+    {
+      "path": "m15-player-loss-0585c00cea8d4e33bd4a420c49bf7d36/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "m15-player-loss-0585c00cea8d4e33bd4a420c49bf7d36/input.json",
+      "bytes": 1423,
+      "sha256": "68b243ba4ca06cfdc90d75b3e2106cf093b0697d4b2e8bbf1b2e8c35bb1239bb"
+    },
+    {
+      "path": "m15-player-loss-0585c00cea8d4e33bd4a420c49bf7d36/native.json",
+      "bytes": 27999,
+      "sha256": "177769b10342b33bce60b13978dc02dffb0694236ed975456ad8858c9bbac69d"
+    },
+    {
+      "path": "m15-player-loss-0585c00cea8d4e33bd4a420c49bf7d36/verdict.json",
+      "bytes": 1851,
+      "sha256": "8a122c6ddc6198e4d77d23fc8528fb200dcdb4982938955745e39b3b0b831085"
+    },
+    {
+      "path": "m15-player-modes-111450557a7a475db5897ca2d864212f/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "m15-player-modes-111450557a7a475db5897ca2d864212f/G004-returned-after-three-rounds.png",
+      "bytes": 1792329,
+      "sha256": "1bc50feea91a2891030fe30530850a42e90c878997ba3ccc1bb23b148d804144"
+    },
+    {
+      "path": "m15-player-modes-111450557a7a475db5897ca2d864212f/G004-sidebar-after-garden.png",
+      "bytes": 1845216,
+      "sha256": "b35837abff3a154d7271f0d70472503955c2700d2a8a1bb9f555830216177949"
+    },
+    {
+      "path": "m15-player-modes-111450557a7a475db5897ca2d864212f/G004-sidebar-after-seed.png",
+      "bytes": 1840368,
+      "sha256": "f1c2d7c0f7062d146947c23681d85e8cc38ebb9aaa20a7169236bfbf0af4adb5"
+    },
+    {
+      "path": "m15-player-modes-111450557a7a475db5897ca2d864212f/G004-sidebar-after-shop.png",
+      "bytes": 1791805,
+      "sha256": "28b8ac0fa7473cdade9fa14420d530f26079b379a038c45103b3b4f414526aa4"
+    },
+    {
+      "path": "m15-player-modes-111450557a7a475db5897ca2d864212f/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "m15-player-modes-111450557a7a475db5897ca2d864212f/input.json",
+      "bytes": 1430,
+      "sha256": "ecd4802490a69131a3ef158e5fe4ad8a0aba98a06f737394a72d86e65b8cb517"
+    },
+    {
+      "path": "m15-player-modes-111450557a7a475db5897ca2d864212f/native.json",
+      "bytes": 31691,
+      "sha256": "0dc62716fc1ca96c29d070ceb12bcaee741c5affc9b89e2506d73117fb037917"
+    },
+    {
+      "path": "m15-player-modes-111450557a7a475db5897ca2d864212f/seed-catch.png",
+      "bytes": 1134991,
+      "sha256": "eb05635437e8de807bc7a65bd15eb4d94cffe54dd79075fd6eb6b00ec572bec2"
+    },
+    {
+      "path": "m15-player-modes-111450557a7a475db5897ca2d864212f/verdict.json",
+      "bytes": 1858,
+      "sha256": "50ae26294047e3e729b39fed1d721f8ee8923f1d100e01c177e11186d3d38525"
+    },
+    {
+      "path": "m15-player-modes-111450557a7a475db5897ca2d864212f/warm-garden.png",
+      "bytes": 695594,
+      "sha256": "5c74c6d0b8276a23cf33b2e6c51e0e1486df80f3dbb7a2bf390670d62deaf445"
+    },
+    {
+      "path": "m15-player-modes-111450557a7a475db5897ca2d864212f/warm-pet.png",
+      "bytes": 52963,
+      "sha256": "3780fb62c7884701501f2eb0e2084a6ec170e1b4d6550c2426554f64f30ffa64"
+    },
+    {
+      "path": "m15-player-plain-addd1249fee34756aba1d5c12f04956b/client.png",
+      "bytes": 1712724,
+      "sha256": "547a5ec39c472a6d32790c2ea854065901dc367c45326011b123d0e4b4bb5bec"
+    },
+    {
+      "path": "m15-player-plain-addd1249fee34756aba1d5c12f04956b/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "m15-player-plain-addd1249fee34756aba1d5c12f04956b/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "m15-player-plain-addd1249fee34756aba1d5c12f04956b/input.json",
+      "bytes": 1351,
+      "sha256": "c61791d3c456693d0cf3e94064d31b8bdd34a7de63be7c1f3ebfe26b1ebae3aa"
+    },
+    {
+      "path": "m15-player-plain-addd1249fee34756aba1d5c12f04956b/verdict.json",
+      "bytes": 1969,
+      "sha256": "d4b6de04fd918d5b9d9a32bd9257c39c15d05128f12ad241b1f7a10426a848fb"
+    },
+    {
+      "path": "m15-player-resume-8265430b1d044c439a8a9a6dc8b481d6/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "m15-player-resume-8265430b1d044c439a8a9a6dc8b481d6/G004-reopened-main.png",
+      "bytes": 1791385,
+      "sha256": "10c216e4d4c5ef4b4fe6c0198c194403e75ab247396fb03815eecc72318ea24a"
+    },
+    {
+      "path": "m15-player-resume-8265430b1d044c439a8a9a6dc8b481d6/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "m15-player-resume-8265430b1d044c439a8a9a6dc8b481d6/input.json",
+      "bytes": 1437,
+      "sha256": "8dd3ca0314ebcf198176ee9887c0b84d01c8ef285587ce14bc8b62e75eb2f685"
+    },
+    {
+      "path": "m15-player-resume-8265430b1d044c439a8a9a6dc8b481d6/native.json",
+      "bytes": 26568,
+      "sha256": "8bea4e36e9da074077701c23c11a5525c6da89532fdd6f49c9e1c7460c966e06"
+    },
+    {
+      "path": "m15-player-resume-8265430b1d044c439a8a9a6dc8b481d6/verdict.json",
+      "bytes": 1865,
+      "sha256": "c0cda41932b805fbe9c14fbdfe382d83c1750feb146904223f0d619435bbb6cb"
+    }
+  ],
+  "size": 236334270,
+  "sha256": "94f4ac546ed133444ec5633f39432a0e596d957733e3516a28702231fa6adf09"
+}

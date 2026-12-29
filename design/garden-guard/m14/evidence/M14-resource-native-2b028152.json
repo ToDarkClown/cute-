@@ -1,0 +1,390 @@
+{
+  "schema": "m14.native-resource-evidence/1",
+  "head": "2b02815295e071e0056d6719b81aba5b97eeebab",
+  "purpose": "Godot source project actual loader; not standalone PCK or human play/QA",
+  "pass_all": true,
+  "checks": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "rc": 0,
+  "qualification": {
+    "direct_before_choice": 52442,
+    "evolved_forms": 32,
+    "home_faces": 124,
+    "map_packets": 300,
+    "native_clips": 128,
+    "native_portraits": 12,
+    "ok": true,
+    "scope": "source project / resource loader; not player wins, independent PCK or human QA",
+    "waves": 2652
+  },
+  "source_sha256": {
+    "game/tests/m14_resource_probe.gd": "fb52166b24d091bf91c8a758df3ef70a7572dda30e60b23c57dd5c8b7ca2257e",
+    "game/scripts/garden_guard/m14/resource_catalog.gd": "b41d50f4838ec21bfd615a7bedbb69c4c867251360565237e5fe06450c508e78",
+    "game/scripts/garden_guard/m14/resource_stamp.gd": "f559f05dc30f0f03edb9a0cbd263708fccccfe67c7b4751a2c2482306ecc525a",
+    "game/data/m14/index.json": "0945aae32f2151c77129d51258b15a7d63fc96346f10cd3a1bf6322679e4c927",
+    "design/garden-guard/m14/evidence/M14-resource-allowlist.json": "630913ed30d841d18e3d1b8321202bd168510eaed75c07742b70c4f706181ca6"
+  },
+  "sources_unchanged": true,
+  "idle_after": true,
+  "log": "tmp\\checks\\m14-resource-native-1fa881b8d6f7400991a25055a001cdc1\\engine.log",
+  "log_sha256": "3612abf292005190f62f3414c26a30f6585682bf5c4a4babd8333a008c23b1a5",
+  "fresh_four_dirs": {
+    "APPDATA": "tmp\\checks\\m14-resource-native-1fa881b8d6f7400991a25055a001cdc1\\appdata",
+    "LOCALAPPDATA": "tmp\\checks\\m14-resource-native-1fa881b8d6f7400991a25055a001cdc1\\localappdata",
+    "TEMP": "tmp\\checks\\m14-resource-native-1fa881b8d6f7400991a25055a001cdc1\\temp",
+    "TMP": "tmp\\checks\\m14-resource-native-1fa881b8d6f7400991a25055a001cdc1\\tmp"
+  },
+  "runner_args": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--accessibility",
+    "disabled",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--script",
+    "res://tests/m14_resource_probe.gd",
+    "--",
+    "--test-user"
+  ],
+  "qa_type": "OS-native Godot headless, actual source-project engine resource loading only",
+  "selection": {
+    "snapshot": "2026-12-28T23:07:54.248631+08:00",
+    "positive_inputs_pre_stage": 7718,
+    "isolated_resource_allowlist": 1277,
+    "yard_v3": {
+      "assets/garden_guard/ui/yard_v3/back_fence.png": {
+        "path": "assets/garden_guard/ui/yard_v3/back_fence.png",
+        "sha256": "5ba03f9c6eff9c2ac8c7675a7ddbea87db372803e79a89c2e652693c838c2d19",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/back_fence.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/back_fence.png.import",
+        "sha256": "4d5d09b05f3398090297849187622e26075b6a1ceba5c38a1a4a321dfbadda30",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/back_fence.png"
+      },
+      "assets/garden_guard/ui/yard_v3/btn_round_garden_hover.png": {
+        "path": "assets/garden_guard/ui/yard_v3/btn_round_garden_hover.png",
+        "sha256": "d0d7b74f246763bcd49dcf34fcebc9ed5732f59f88c975b0b0470d395a942c45",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/btn_round_garden_hover.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/btn_round_garden_hover.png.import",
+        "sha256": "94b49095c74efb6633d0f9f01732034e40435115a5230688eb82bc552d5fdc7b",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/btn_round_garden_hover.png"
+      },
+      "assets/garden_guard/ui/yard_v3/btn_round_garden_normal.png": {
+        "path": "assets/garden_guard/ui/yard_v3/btn_round_garden_normal.png",
+        "sha256": "b94c3c209a8987a6389ebb973f5089cd427338b8c6864b6712c8044e1c92417e",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/btn_round_garden_normal.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/btn_round_garden_normal.png.import",
+        "sha256": "d93c0209871b49c07cfeb2d21302c969b294a4bcbde0c116176e9288cc24f2da",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/btn_round_garden_normal.png"
+      },
+      "assets/garden_guard/ui/yard_v3/btn_round_garden_pressed.png": {
+        "path": "assets/garden_guard/ui/yard_v3/btn_round_garden_pressed.png",
+        "sha256": "3436f5daa6a473bd8aa435e89adc8e8224bc33a05aa955bccb1a46eb74f1e5cd",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/btn_round_garden_pressed.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/btn_round_garden_pressed.png.import",
+        "sha256": "140825035ece48cf29502ac98c18edc3a85b7b14091e2c56288cbe531cb8975c",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/btn_round_garden_pressed.png"
+      },
+      "assets/garden_guard/ui/yard_v3/centre_banner.png": {
+        "path": "assets/garden_guard/ui/yard_v3/centre_banner.png",
+        "sha256": "e3cfb96a8200d4a03b59d6eee2f9f5caac15cc3ff7b1e9609f3230c033d61427",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/centre_banner.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/centre_banner.png.import",
+        "sha256": "c88ee4b02b738d3bef96a1846d6c908c8bbfe29bb01823f857767e6a7b669b74",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/centre_banner.png"
+      },
+      "assets/garden_guard/ui/yard_v3/chip_garden_hover.png": {
+        "path": "assets/garden_guard/ui/yard_v3/chip_garden_hover.png",
+        "sha256": "47cfc5f5019e02a78fa7a7b5806f93f1e618876f3977890bac4c56afb59edf0c",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/chip_garden_hover.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/chip_garden_hover.png.import",
+        "sha256": "86844984c7a5db6a31983590785b9477c8e4133261183456da4e20683e60edcf",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/chip_garden_hover.png"
+      },
+      "assets/garden_guard/ui/yard_v3/chip_garden_normal.png": {
+        "path": "assets/garden_guard/ui/yard_v3/chip_garden_normal.png",
+        "sha256": "0296a3938050dcf890585740601cd1652ead55cc1ab484748c03acd08e0195b6",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/chip_garden_normal.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/chip_garden_normal.png.import",
+        "sha256": "37a09e7f72a083ef33fc0a35c4c9c6a1ce474cd86af8f6d9fd76ac60799e1005",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/chip_garden_normal.png"
+      },
+      "assets/garden_guard/ui/yard_v3/chip_garden_pressed.png": {
+        "path": "assets/garden_guard/ui/yard_v3/chip_garden_pressed.png",
+        "sha256": "3e69fd2c244df681bc1c6377546c13798bffd686f9f09229f7750f1b066f11a6",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/chip_garden_pressed.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/chip_garden_pressed.png.import",
+        "sha256": "48ee6c54443ef2917bd978492944b26f4d69d1c8cc5b8abb2c93f1558a70c8c3",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/chip_garden_pressed.png"
+      },
+      "assets/garden_guard/ui/yard_v3/chip_visitor_hover.png": {
+        "path": "assets/garden_guard/ui/yard_v3/chip_visitor_hover.png",
+        "sha256": "8b89631e47cd4cc91b6a3bf6047075a917a4c042328fc627dd2be5a30a4062e8",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/chip_visitor_hover.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/chip_visitor_hover.png.import",
+        "sha256": "959b66e9ea6d38f19ea7785e3127b810d85fd4fc2ef4575463863e8d703f95e6",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/chip_visitor_hover.png"
+      },
+      "assets/garden_guard/ui/yard_v3/chip_visitor_normal.png": {
+        "path": "assets/garden_guard/ui/yard_v3/chip_visitor_normal.png",
+        "sha256": "7f01cce246f20468d3c9e23105b25ddb9a0049060f95772a2d3d182b0fa03515",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/chip_visitor_normal.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/chip_visitor_normal.png.import",
+        "sha256": "c5122ecfa95c041e7f04e3d0d52d8556bbc301baf4faa3d8c4d123a3cbc00e9d",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/chip_visitor_normal.png"
+      },
+      "assets/garden_guard/ui/yard_v3/chip_visitor_pressed.png": {
+        "path": "assets/garden_guard/ui/yard_v3/chip_visitor_pressed.png",
+        "sha256": "a06930c402f187dd3c3dc65364060046862beb7421e9e33b01ed6c3d33235437",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/chip_visitor_pressed.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/chip_visitor_pressed.png.import",
+        "sha256": "0a2a477b4c263d0bca7605e4a67ba71b957acaab41cbc47894f62628a0af6e99",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/chip_visitor_pressed.png"
+      },
+      "assets/garden_guard/ui/yard_v3/cottage.png": {
+        "path": "assets/garden_guard/ui/yard_v3/cottage.png",
+        "sha256": "c316c1fb5784d75ab54615cf555042474c5c16d6138cdd40c263be4c20a54e0e",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/cottage.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/cottage.png.import",
+        "sha256": "6aed4436b6c57c54badb2539d2cea5ba2aa1af42b750bb5652cea3699d3d9c3e",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/cottage.png"
+      },
+      "assets/garden_guard/ui/yard_v3/mailbox.png": {
+        "path": "assets/garden_guard/ui/yard_v3/mailbox.png",
+        "sha256": "2842c9cd0eae66e738c53c78be7855cdcf99c2a3b12232ae2636414958502063",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/mailbox.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/mailbox.png.import",
+        "sha256": "8cd64cc1810d7cccc43a742adfc6fba18ab96ce79d020835d672ef27715d9aea",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/mailbox.png"
+      },
+      "assets/garden_guard/ui/yard_v3/partner_stage.png": {
+        "path": "assets/garden_guard/ui/yard_v3/partner_stage.png",
+        "sha256": "d6066b80fe56798cc58b918729d83e9c4864711c131d57e7f787d5d41f1a82cd",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/partner_stage.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/partner_stage.png.import",
+        "sha256": "47864999d9df397f0281ce02c7933797dd546b6e0dc6e8456e81760274f7907b",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/partner_stage.png"
+      },
+      "assets/garden_guard/ui/yard_v3/sign.png": {
+        "path": "assets/garden_guard/ui/yard_v3/sign.png",
+        "sha256": "5a4621967a7aae815f2eecdc8b532b757f23a045c19e0f0a5b649067a3f2e609",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/sign.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/sign.png.import",
+        "sha256": "7155d5de16f19280304fd8e84b389cbb52a4e9d26b9b66460ee2aae19674be96",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/sign.png"
+      },
+      "assets/garden_guard/ui/yard_v3/sign_hover.png": {
+        "path": "assets/garden_guard/ui/yard_v3/sign_hover.png",
+        "sha256": "f9ead4ede10fcb40c728ce6d7abcccaf642c10bbb5ff71b852e79b410010e27c",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/sign_hover.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/sign_hover.png.import",
+        "sha256": "07dab4e813c6d8a864a7ed99862a1d82957fdb73f96d678d7865eeb163565515",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/sign_hover.png"
+      },
+      "assets/garden_guard/ui/yard_v3/title_plaque.png": {
+        "path": "assets/garden_guard/ui/yard_v3/title_plaque.png",
+        "sha256": "67498f8ccd6a084872dac901a01c759a251e3c5ac11d1ab6a1fea7e593779ac3",
+        "origin": "transitive dependency: scripts/garden_guard/s6_yard_art.gd"
+      },
+      "assets/garden_guard/ui/yard_v3/title_plaque.png.import": {
+        "path": "assets/garden_guard/ui/yard_v3/title_plaque.png.import",
+        "sha256": "f379350d225f91ff65646e589602cb127d7987c9bc861be296c9b3e2030bad75",
+        "origin": "Godot import/UID input for assets/garden_guard/ui/yard_v3/title_plaque.png"
+      }
+    },
+    "OpenTracks_and_gate": {
+      "assets/audio/music/answer_quizman.mp3": {
+        "path": "assets/audio/music/answer_quizman.mp3",
+        "sha256": "a43e71fe928cbbe5d8c81ff1930ddd2889dcaf1e7321a88c4bae5dbf1d10061a",
+        "origin": "current OpenTracks agreement and approved BGM"
+      },
+      "assets/audio/music/constellation_journey.mp3": {
+        "path": "assets/audio/music/constellation_journey.mp3",
+        "sha256": "6d6483dfceb91372d3cd6d6fbc8fe04e467d631afadeb05532de61b8e0d043b4",
+        "origin": "current OpenTracks agreement and approved BGM"
+      },
+      "assets/audio/music/dappled_afternoon.mp3": {
+        "path": "assets/audio/music/dappled_afternoon.mp3",
+        "sha256": "f21ca3a77991476e5f3e8234e8516c36fca0d9adb822370298def1d3e272a91a",
+        "origin": "current OpenTracks agreement and approved BGM"
+      },
+      "assets/audio/music/hidden_land.mp3": {
+        "path": "assets/audio/music/hidden_land.mp3",
+        "sha256": "fc6a7502ec8ffb455f5b7c1c6ebf8f51beb135f76bb605d6f37a2feaf07902bc",
+        "origin": "current OpenTracks agreement and approved BGM"
+      },
+      "assets/audio/music/margaret.mp3": {
+        "path": "assets/audio/music/margaret.mp3",
+        "sha256": "3ec2c05f2a1223af9e50001cbff9938c805b5f68c14f15433efdf2573bdc3a22",
+        "origin": "current OpenTracks agreement and approved BGM"
+      },
+      "assets/audio/music/melty_night.mp3": {
+        "path": "assets/audio/music/melty_night.mp3",
+        "sha256": "e092cf3e6ade24392d82c265ea094689d5a4d310b836ce47a8eb1bbf54610fc1",
+        "origin": "current OpenTracks agreement and approved BGM"
+      },
+      "assets/audio/music/snow_puppet.mp3": {
+        "path": "assets/audio/music/snow_puppet.mp3",
+        "sha256": "370d804855615f9436ac9b3e393aac16acd0f92c35a27c4ae755ac5b0a5905d4",
+        "origin": "current OpenTracks agreement and approved BGM"
+      },
+      "assets/audio/music/sunset.mp3": {
+        "path": "assets/audio/music/sunset.mp3",
+        "sha256": "ba33e0ef435d4526373fed5b467a0aa54cfe3d299209c7a815d0753c732e2507",
+        "origin": "current OpenTracks agreement and approved BGM"
+      },
+      "assets/audio/music/sweet_shade_in_summer_noon.mp3": {
+        "path": "assets/audio/music/sweet_shade_in_summer_noon.mp3",
+        "sha256": "e3c9ef2492f4a26c2aec7b4a6bfed5bffef70cd8d4edb06381803b1132133c21",
+        "origin": "current OpenTracks agreement and approved BGM"
+      },
+      "assets/audio/music/the_slow_art_of_becoming.mp3": {
+        "path": "assets/audio/music/the_slow_art_of_becoming.mp3",
+        "sha256": "e1160460517fc6ecb278bd9a675e875149da2633f4990dfcf763ca6dcc263550",
+        "origin": "current OpenTracks agreement and approved BGM"
+      },
+      "assets/audio/music/tokotoko_kids.mp3": {
+        "path": "assets/audio/music/tokotoko_kids.mp3",
+        "sha256": "4dc9c7931d7b3448dc74713cf5a059f583082b8d02fffc551cad4a5c9bf29532",
+        "origin": "current OpenTracks agreement and approved BGM"
+      },
+      "data/opentracks_terms.txt": {
+        "path": "data/opentracks_terms.txt",
+        "sha256": "81e29c57071aec3c3cf06e269911225b44bcb06cee0ddccea796a864d63c0880",
+        "origin": "current OpenTracks agreement and approved BGM"
+      },
+      "scripts/garden_guard/audio_terms.gd": {
+        "path": "scripts/garden_guard/audio_terms.gd",
+        "sha256": "72cf0582e10c712807a57e11f9b9d615b9364f6d649aa4c6c257987a29f3ab44",
+        "origin": "current OpenTracks agreement and approved BGM"
+      }
+    },
+    "changed_shared_scripts": {
+      "scripts/card_pack/card_pack_opening.gd": {
+        "path": "scripts/card_pack/card_pack_opening.gd",
+        "sha256": "48874be0c6055072c61c6a2caaea6b98ab5f4429b224fc17e1ad112ee149f204",
+        "origin": "transitive dependency: scripts/garden_guard/m14/generated/core/candidate_base.gd"
+      },
+      "scripts/card_pack/pack_receipt.gd": {
+        "path": "scripts/card_pack/pack_receipt.gd",
+        "sha256": "efc08a59bec70dd888a1ace445f1be4957c23bb641c481e09c13143f4a8a7753",
+        "origin": "transitive dependency: scripts/card_pack/card_pack_opening.gd"
+      },
+      "scripts/card_pack/tearable_pack.gd": {
+        "path": "scripts/card_pack/tearable_pack.gd",
+        "sha256": "c0c69006ea38fc5c3f4a8bbd7aadabf91c07c93b87536dd4d58c81ea955f81c8",
+        "origin": "transitive dependency: scripts/card_pack/card_pack_opening.gd"
+      },
+      "scripts/garden_guard/breakout_view.gd": {
+        "path": "scripts/garden_guard/breakout_view.gd",
+        "sha256": "075beab9ca144c8edb2bcc527bd889f31045439aa80bf4adf7cc505cd3b50211",
+        "origin": "transitive dependency: scripts/garden_guard/s5_arcade_view.gd"
+      },
+      "scripts/garden_guard/s5_app.gd": null,
+      "scripts/garden_guard/s5_arcade_view.gd": {
+        "path": "scripts/garden_guard/s5_arcade_view.gd",
+        "sha256": "3091316623f31876ac34edc0ba905fd0cc7b391b1c5bc62451872aee2d94322f",
+        "origin": "transitive dependency: scripts/garden_guard/m14/generated/core/candidate_base.gd"
+      },
+      "scripts/garden_guard/s5_companion_view.gd": {
+        "path": "scripts/garden_guard/s5_companion_view.gd",
+        "sha256": "252541f2b238a9928cedbbe609a8e436c8ee86a5c854006b827149e9cbb6bc01",
+        "origin": "transitive dependency: scripts/garden_guard/m14/generated/core/candidate_base.gd"
+      },
+      "scripts/garden_guard/s5_cosmetic_visuals.gd": {
+        "path": "scripts/garden_guard/s5_cosmetic_visuals.gd",
+        "sha256": "ad4d6e996eca835685dc531009de52f3c5e81f4ca76ce77998b55d27aae68ffa",
+        "origin": "transitive dependency: scripts/garden_guard/m14/generated/core/candidate_base.gd"
+      },
+      "scripts/garden_guard/s5_field_guide.gd": {
+        "path": "scripts/garden_guard/s5_field_guide.gd",
+        "sha256": "c9f1581b1a6e8c5d1e0a56f22dc8f6aab8dee4d440c33c1e4f72c83ca1cd9315",
+        "origin": "transitive dependency: scripts/garden_guard/m14/generated/core/m67_guide.gd"
+      },
+      "scripts/garden_guard/s5_shop_view.gd": {
+        "path": "scripts/garden_guard/s5_shop_view.gd",
+        "sha256": "d720483a3fab9fb830e00e112cf0dcc2c50ab8f4617a9783aa76cf3a263969a4",
+        "origin": "transitive dependency: scripts/garden_guard/m14/generated/core/candidate_base.gd"
+      },
+      "scripts/garden_guard/s6_crisp_box.gd": {
+        "path": "scripts/garden_guard/s6_crisp_box.gd",
+        "sha256": "113169b2674300acce22301b765ea767916f5da89358e84c51475243d45ba2d0",
+        "origin": "transitive dependency: scripts/garden_guard/s6_manage_center.gd"
+      },
+      "scripts/garden_guard/s6_garden_scene.gd": {
+        "path": "scripts/garden_guard/s6_garden_scene.gd",
+        "sha256": "e81c4958c9d65c1042cc0e6eab34c1a436649403a2f2b05e9f8822d394071b0f",
+        "origin": "transitive dependency: scripts/garden_guard/s5_companion_view.gd"
+      },
+      "scripts/garden_guard/s6_manage_center.gd": {
+        "path": "scripts/garden_guard/s6_manage_center.gd",
+        "sha256": "8879cbeaf12505b5ddd1796fc1cb009a4c3e26bdebe786734cd49b44fdbb306b",
+        "origin": "transitive dependency: scripts/garden_guard/m14/generated/core/candidate_base.gd"
+      },
+      "scripts/garden_guard/s6_manage_pages.gd": {
+        "path": "scripts/garden_guard/s6_manage_pages.gd",
+        "sha256": "82d4a7691a5ee2158e3cd4781b5afae52248b00c18d57de4dac95144bb89c28e",
+        "origin": "transitive dependency: scripts/garden_guard/s6_manage_center.gd"
+      },
+      "scripts/garden_guard/s6_yard_art.gd": {
+        "path": "scripts/garden_guard/s6_yard_art.gd",
+        "sha256": "e9c2a8ca6ccdfc2a60d0c3427c9e7c804ccd3a3356d33aa300dd24d185309714",
+        "origin": "transitive dependency: scripts/garden_guard/s6_manage_center.gd"
+      },
+      "scripts/garden_guard/sky_art.gd": {
+        "path": "scripts/garden_guard/sky_art.gd",
+        "sha256": "50a0a86f0107023f07444a303a5e77a4d6102387060583adc4eb40ac684ca56a",
+        "origin": "transitive dependency: scripts/garden_guard/s5_arcade_registry.gd"
+      },
+      "scripts/garden_guard/sky_cockpit_ui.gd": {
+        "path": "scripts/garden_guard/sky_cockpit_ui.gd",
+        "sha256": "aa6dbbafec1b83e931c272de10f7cb311bacd4a3e28212ba848f4b1bc206cb28",
+        "origin": "transitive dependency: scripts/garden_guard/sky_view.gd"
+      },
+      "scripts/garden_guard/sky_view.gd": {
+        "path": "scripts/garden_guard/sky_view.gd",
+        "sha256": "902e4700a125faecc536845d74511a677579dcc2ecf6608da26b4ef3c5635ea0",
+        "origin": "transitive dependency: scripts/garden_guard/s5_companion_view.gd"
+      }
+    },
+    "direct_base_omission": "s5_app is projected into candidate_base; scene flows and fresh PCK must be independently verified",
+    "not_an_export": true
+  },
+  "log_text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nM14_RESOURCE_QUALIFICATION {\"direct_before_choice\":52442,\"evolved_forms\":32,\"home_faces\":124,\"map_packets\":300,\"native_clips\":128,\"native_portraits\":12,\"ok\":true,\"scope\":\"source project / resource loader; not player wins, independent PCK or human QA\",\"waves\":2652}"
+}

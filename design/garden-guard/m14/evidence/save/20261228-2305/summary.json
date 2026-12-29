@@ -1,0 +1,362 @@
+{
+  "signatures_before": {
+    "game/scripts/garden_guard/m14/save_store.gd": "17dc59683e60fd9d08041bab32c0099a651af7eb5ec6003638f9975e747b6068",
+    "game/scripts/garden_guard/m14/save_path.gd": "ba51be5b213efb13025695efa0153dfe226554c88bd6f3c4dc2fdde06e26bd26",
+    "game/scripts/garden_guard/m14/save_io.gd": "4c026faac96dae98aade5dd87091787fce4029a63901d9a96ca5f2079de2281a",
+    "game/scripts/garden_guard/m14/reward_book.gd": "02cee09d524b7e06781e91933446a3e2cf30631cb2dd708dda9819b5a982cee4",
+    "game/tests/m14_save_probe.gd": "740b4f6d3840c4f5b32f8a227d62a8f1d2a430897e3b901aeb826d243760174a",
+    "tools/check_m14_save.py": "fefbf17479dc3d42397f5ebc6e8a607fc843070b5c69f706068e48e352571714"
+  },
+  "signatures_after": {
+    "game/scripts/garden_guard/m14/save_store.gd": "17dc59683e60fd9d08041bab32c0099a651af7eb5ec6003638f9975e747b6068",
+    "game/scripts/garden_guard/m14/save_path.gd": "ba51be5b213efb13025695efa0153dfe226554c88bd6f3c4dc2fdde06e26bd26",
+    "game/scripts/garden_guard/m14/save_io.gd": "4c026faac96dae98aade5dd87091787fce4029a63901d9a96ca5f2079de2281a",
+    "game/scripts/garden_guard/m14/reward_book.gd": "02cee09d524b7e06781e91933446a3e2cf30631cb2dd708dda9819b5a982cee4",
+    "game/tests/m14_save_probe.gd": "740b4f6d3840c4f5b32f8a227d62a8f1d2a430897e3b901aeb826d243760174a",
+    "tools/check_m14_save.py": "fefbf17479dc3d42397f5ebc6e8a607fc843070b5c69f706068e48e352571714"
+  },
+  "cases": [
+    {
+      "phase": "paths",
+      "killed": false,
+      "code": 0,
+      "receipt": {
+        "cases": [
+          {
+            "case": "four distinct accepted",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse duplicate: APPDATA as LOCALAPPDATA",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse duplicate: APPDATA as TEMP",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse duplicate: APPDATA as TMP",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse missing APPDATA",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse duplicate: LOCALAPPDATA as APPDATA",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse duplicate: LOCALAPPDATA as TEMP",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse duplicate: LOCALAPPDATA as TMP",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse missing LOCALAPPDATA",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse duplicate: TEMP as APPDATA",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse duplicate: TEMP as LOCALAPPDATA",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse duplicate: TEMP as TMP",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse missing TEMP",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse duplicate: TMP as APPDATA",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse duplicate: TMP as LOCALAPPDATA",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse duplicate: TMP as TEMP",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse missing TMP",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse different temporary parent",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "refuse unmarked explicit profile",
+            "detail": null,
+            "ok": true
+          }
+        ],
+        "done": true,
+        "failures": [],
+        "native_pid": 25540,
+        "revision": 0,
+        "root": "",
+        "schema": "m14.save.probe/1"
+      },
+      "isolated": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\paths\\appdata",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\paths\\localappdata",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\paths\\temp",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\paths\\tmp"
+      }
+    },
+    {
+      "phase": "matrix",
+      "killed": false,
+      "code": 0,
+      "receipt": {
+        "cases": [
+          {
+            "case": "exclusive candidate slot",
+            "detail": "",
+            "ok": true
+          },
+          {
+            "case": "new slot",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "real fresh S5 profile -> committed generation",
+            "detail": "",
+            "ok": true
+          },
+          {
+            "case": "no duplicate save/exit",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "concurrent open denied",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "affordable real cosmetic",
+            "detail": "bigmouth_palette",
+            "ok": true
+          },
+          {
+            "case": "purchase failure rolls back coins and item",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "natural shop purchase + equip commits both",
+            "detail": "bigmouth_palette",
+            "ok": true
+          },
+          {
+            "case": "uncompleted battle excluded",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "injected write leaves both committed banks byte-identical",
+            "detail": "存档暂存写入失败，请检查磁盘空间；先前进度未更改。",
+            "ok": true
+          },
+          {
+            "case": "injected truncated leaves both committed banks byte-identical",
+            "detail": "新存档未通过回读校验，先前进度未更改。",
+            "ok": true
+          },
+          {
+            "case": "injected publish leaves both committed banks byte-identical",
+            "detail": "暂存文件未能发布，先前进度未更改。",
+            "ok": true
+          },
+          {
+            "case": "unfinished valid .new ignored",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "all asset classes commit",
+            "detail": "",
+            "ok": true
+          },
+          {
+            "case": "full typed roundtrip and ledger alias",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "invalid newest -> previous valid revision and warning",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "two corrupt copies fail closed",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "future format never downgraded",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "backup corruption warns but keeps healthy latest",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "incomplete schema rejected",
+            "detail": null,
+            "ok": true
+          }
+        ],
+        "done": true,
+        "failures": [],
+        "native_pid": 9028,
+        "revision": 3,
+        "root": "D:/code/rabbit new art/cute-/tmp/m14-profiles/profile-1b32957e339148438e76f7f3637795dd/players/slot-main",
+        "schema": "m14.save.probe/1"
+      },
+      "isolated": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\matrix\\appdata",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\matrix\\localappdata",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\matrix\\temp",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\matrix\\tmp"
+      }
+    },
+    {
+      "phase": "seed",
+      "killed": true,
+      "code": 1,
+      "receipt": {
+        "cases": [
+          {
+            "case": "exclusive candidate slot",
+            "detail": "",
+            "ok": true
+          },
+          {
+            "case": "cold new",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "published before abrupt kill",
+            "detail": null,
+            "ok": true
+          }
+        ],
+        "done": false,
+        "failures": [],
+        "native_pid": 30960,
+        "revision": 2,
+        "root": "D:/code/rabbit new art/cute-/tmp/m14-profiles/profile-f68aa69686424d8abe09237593b04359/players/slot-main",
+        "schema": "m14.save.probe/1"
+      },
+      "isolated": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\seed\\appdata",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\seed\\localappdata",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\seed\\temp",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\seed\\tmp"
+      }
+    },
+    {
+      "phase": "interrupted",
+      "killed": true,
+      "code": 1,
+      "receipt": {
+        "cases": [
+          {
+            "case": "exclusive candidate slot",
+            "detail": "",
+            "ok": true
+          },
+          {
+            "case": "reopen successful transaction",
+            "detail": null,
+            "ok": true
+          },
+          {
+            "case": "unpublished valid staged bytes",
+            "detail": null,
+            "ok": true
+          }
+        ],
+        "done": false,
+        "failures": [],
+        "native_pid": 18696,
+        "revision": 2,
+        "root": "D:/code/rabbit new art/cute-/tmp/m14-profiles/profile-f68aa69686424d8abe09237593b04359/players/slot-main",
+        "schema": "m14.save.probe/1"
+      },
+      "isolated": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\interrupted\\appdata",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\interrupted\\localappdata",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\interrupted\\temp",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\interrupted\\tmp"
+      }
+    },
+    {
+      "phase": "verify",
+      "killed": false,
+      "code": 0,
+      "receipt": {
+        "cases": [
+          {
+            "case": "exclusive candidate slot",
+            "detail": "",
+            "ok": true
+          },
+          {
+            "case": "OS kill after staged transaction recovered previous full generation",
+            "detail": null,
+            "ok": true
+          }
+        ],
+        "done": true,
+        "failures": [],
+        "native_pid": 24296,
+        "revision": 2,
+        "root": "D:/code/rabbit new art/cute-/tmp/m14-profiles/profile-f68aa69686424d8abe09237593b04359/players/slot-main",
+        "schema": "m14.save.probe/1"
+      },
+      "isolated": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\verify\\appdata",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\verify\\localappdata",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\verify\\temp",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-save-cold-f25dfb8121a2470e8926d845ffbd9888\\verify\\tmp"
+      }
+    }
+  ],
+  "shared_root": "D:\\code\\rabbit new art\\cute-\\tmp\\m14-profiles\\profile-f68aa69686424d8abe09237593b04359",
+  "type": "native headless OS process death; no player QA"
+}

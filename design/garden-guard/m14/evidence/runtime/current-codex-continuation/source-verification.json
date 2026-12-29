@@ -1,0 +1,144 @@
+{
+  "scope": "offline actual compressed candidate registry qualification; final native continuation / codex verification belongs to journey runner",
+  "projection_sha256": "a57983e0a46999e70b8972d5bd340056d6de4261abc4ef384bd2c0c57c2f3114",
+  "projection_modules": 148,
+  "missing": [],
+  "forbidden": [],
+  "closure_count": 421,
+  "new_changed_scripts_since_event_split": [
+    "scripts/garden_guard/m14/factory.gd",
+    "scripts/garden_guard/m14/generated/core/campaign_codex/catalog.gd",
+    "scripts/garden_guard/m14/generated/core/candidate_canvas.gd",
+    "scripts/garden_guard/m14/generated/core/m67_evolution_evidence.gd",
+    "scripts/garden_guard/m14/player.gd",
+    "scripts/garden_guard/m14/render.gd"
+  ],
+  "boss_map_rows": [
+    {
+      "id": "G025",
+      "boss": "iron_shell",
+      "hp": 270,
+      "wave": 7,
+      "lane": 0,
+      "cleanup": 8,
+      "map_sha256": "5343a14381bea444cd7ec1c9ed2104badf3de973f6c3df77ee904d8144c69655"
+    },
+    {
+      "id": "G050",
+      "boss": "iron_shell",
+      "hp": 310,
+      "wave": 7,
+      "lane": 0,
+      "cleanup": 8,
+      "map_sha256": "6d511e2f391fc19a19420ce807f76d27e0f49681d501d958eafb9c63a8affc68"
+    },
+    {
+      "id": "G075",
+      "boss": "bramble_caller",
+      "hp": 485,
+      "wave": 8,
+      "lane": 0,
+      "cleanup": 9,
+      "map_sha256": "bcf675b57cddd078eb6f979f96241eac4201a4dbc4f822a15c7040e1dfad3323"
+    },
+    {
+      "id": "G100",
+      "boss": "furrow_ram",
+      "hp": 610,
+      "wave": 8,
+      "lane": 0,
+      "cleanup": 9,
+      "map_sha256": "7d65027f930de4d134a29b9d5f8e4a29911e160a826dda398bb49180a56b696b"
+    },
+    {
+      "id": "G125",
+      "boss": "lantern_warden",
+      "hp": 944,
+      "wave": 9,
+      "lane": 0,
+      "cleanup": 10,
+      "map_sha256": "03166b1a58ffb75e1b6b9ea6c8d6001ddce89bd677c6bc3899bf3d60bac4b8f8"
+    },
+    {
+      "id": "G150",
+      "boss": "bramble_caller",
+      "hp": 790,
+      "wave": 9,
+      "lane": 0,
+      "cleanup": 10,
+      "map_sha256": "7565ee6a2ec1e02102a6fc98714eed8fecf232d3cdf010e33e0703f49b449098"
+    },
+    {
+      "id": "G156",
+      "boss": "furrow_ram",
+      "hp": 660,
+      "wave": 9,
+      "lane": 0,
+      "cleanup": 10,
+      "map_sha256": "93210cd7d2c8d9ce5014369123e0562146379fb342ba33f74c98fd9614eae5cf"
+    },
+    {
+      "id": "G178",
+      "boss": "frost_ram",
+      "hp": 800,
+      "wave": 9,
+      "lane": 0,
+      "cleanup": 10,
+      "map_sha256": "d835419327e9858caa0747ba80c195716edf86ca3bc5443107d250e29a6237bd"
+    },
+    {
+      "id": "G200",
+      "boss": "lantern_warden",
+      "hp": 944,
+      "wave": 9,
+      "lane": 0,
+      "cleanup": 10,
+      "map_sha256": "91f671aecbe1a2590a8c50c5ebd413c4219b21ffd6cd2d63530d49f1b1bb38ac"
+    },
+    {
+      "id": "G225",
+      "boss": "furrow_ram",
+      "hp": 930,
+      "wave": 11,
+      "lane": 0,
+      "cleanup": 12,
+      "map_sha256": "716f859372ece073f76a029243c1a38e2b62cf3997aeb6b0f3d705b94758e3f6"
+    },
+    {
+      "id": "G250",
+      "boss": "frost_ram",
+      "hp": 810,
+      "wave": 11,
+      "lane": 0,
+      "cleanup": 12,
+      "map_sha256": "f88e1cde81a4216fb01c508e5b73043a48f4b8038676fcadeecf54132d0c1a30"
+    },
+    {
+      "id": "G266",
+      "boss": "bramble_caller",
+      "hp": 1080,
+      "wave": 11,
+      "lane": 0,
+      "cleanup": 12,
+      "map_sha256": "83835bcc67c09f796e1835af656c7072ded32ecf542a78da9f309093eb8cc401"
+    },
+    {
+      "id": "G285",
+      "boss": "root_caller",
+      "hp": 1110,
+      "wave": 11,
+      "lane": 0,
+      "cleanup": 12,
+      "map_sha256": "b9e76742c12f786a1f41daf583fa15991f6ffa57266bfe04dc5e15249a079932"
+    },
+    {
+      "id": "G300",
+      "boss": "root_caller",
+      "hp": 1050,
+      "wave": 12,
+      "lane": 0,
+      "cleanup": 13,
+      "map_sha256": "d5e60bd7d6103942fd53791d2b3fe5f90d47b2c5ddb505e1b343df40cbe423dd"
+    }
+  ]
+}

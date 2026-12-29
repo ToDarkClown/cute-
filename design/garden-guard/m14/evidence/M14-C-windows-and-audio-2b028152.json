@@ -1,0 +1,124 @@
+{
+  "schema": "m14.installed-candidate/2",
+  "package_sha256": "e5d71b814d19d7713fa7e484ecb4afc0b3408aeed8d46ed062a58142a78a4c5b",
+  "exe_sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+  "pcm_bgm_probe": {
+    "verification": "D:\\GG-M14-20261228-C\\evidence\\packed-bgm-f30b0f29b4ad40a1814c4b8168f1070f\\verification.json",
+    "hash": "7271955cd7333c7fa7055cb045326a80631f69598ccf12aa6a446ec5bbc0ade2",
+    "actual_hash": "d7bef0c6acefc4bb417b7597f33c8e9c08b7e7609d7a1f8fc0190cfb68cb0d98",
+    "result": {
+      "exit_code": 0,
+      "errors": [],
+      "notes": [],
+      "pck_sha256": "e5d71b814d19d7713fa7e484ecb4afc0b3408aeed8d46ed062a58142a78a4c5b",
+      "streams": 11,
+      "ok": true,
+      "corgi": 2,
+      "effects": 31
+    }
+  },
+  "windows_proof": {
+    "verification": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\verification.json",
+    "hash": "ea5d63514a5ecacb1b7d90426c256466c084b767f7fe532e0039557d7756bbe6",
+    "cases": [
+      {
+        "case": "first-refuse",
+        "title": "守住萝卜田与桌边团子兔",
+        "before": {},
+        "after": {},
+        "untouched_legacy": true,
+        "engine_errors": [],
+        "input": "decline only",
+        "screenshot_sha256": "ea821c95094f895491337cc78e3bb5a0721712a5278176f0affb74b3ff3114f4",
+        "explicit_dev_slot": true,
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "case": "fresh-reopen",
+        "title": "守住萝卜田与桌边团子兔",
+        "before": {},
+        "after": {},
+        "untouched_legacy": true,
+        "engine_errors": [],
+        "input": "decline only",
+        "screenshot_sha256": "ea821c95094f895491337cc78e3bb5a0721712a5278176f0affb74b3ff3114f4",
+        "explicit_dev_slot": true,
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "case": "qa-post-consent",
+        "title": "守住萝卜田 · G001 · 初守萝卜仓",
+        "before": {},
+        "after": {
+          "state.a": "b023e9082a7e22183a40808a55a495c40f7c0dd53caefc3ec382efa718303757",
+          "state.b": "58e3696faebdb16f8ff958c22421eb89fec4d8d875994e51a14dedf138507b65"
+        },
+        "untouched_legacy": true,
+        "engine_errors": [],
+        "input": "close only",
+        "screenshot_sha256": "67fd8240601050672184d2c2cc9d36046a2b8dcf8818fd23068c6feb4ab9e200",
+        "explicit_dev_slot": true,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "case": "qa-post-consent-resume",
+        "title": "守住萝卜田 · G001 · 初守萝卜仓",
+        "before": {
+          "state.a": "b023e9082a7e22183a40808a55a495c40f7c0dd53caefc3ec382efa718303757",
+          "state.b": "58e3696faebdb16f8ff958c22421eb89fec4d8d875994e51a14dedf138507b65"
+        },
+        "after": {
+          "state.a": "11823003ca16f64ba5c7347f4d4550d8a924ea452c9ab46f59827fa324f68f5e",
+          "state.b": "58e3696faebdb16f8ff958c22421eb89fec4d8d875994e51a14dedf138507b65"
+        },
+        "untouched_legacy": true,
+        "engine_errors": [],
+        "input": "close only",
+        "screenshot_sha256": "e4a19483ce5d6d38e872fa36413780a1bee09df7e48812b5a3dca2e95b6b122d",
+        "explicit_dev_slot": true,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "case": "qa-g004-source-reopen",
+        "title": "守住萝卜田 · G004 · 梨园绕圈圈",
+        "before": {
+          "state.a": "87fa6874e115a859f5c586fea07e4b6b441efbc17e116fcc832fe70ddf59e532",
+          "state.b": "a266850128efe524ebcf09e2ed31b1c6cafde216f120342dc0288391e0d19e20"
+        },
+        "after": {
+          "state.a": "87fa6874e115a859f5c586fea07e4b6b441efbc17e116fcc832fe70ddf59e532",
+          "state.b": "9eccc2f1aeb26d2f826116e36df37a82f7bf5e1da746080c00fa0054b6ac7427"
+        },
+        "untouched_legacy": true,
+        "engine_errors": [],
+        "input": "close only",
+        "screenshot_sha256": "5e43c916ae42c8f0b4df288b45a8c0588f7e30a848f794303457c0224642e436",
+        "explicit_dev_slot": true,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "case": "qa-default-no-slot",
+        "title": "守住萝卜田 · G001 · 初守萝卜仓",
+        "before": {},
+        "after": {
+          "state.a": "fa4f939b6165b7f4f4fda3b78c6cd729b710f36d679fc65bd842d0588cdf057e",
+          "state.b": "104a3ff42c7e7852a8993ea12d5d430816e28b5d2e77f0cbec4947d20c74dae2"
+        },
+        "untouched_legacy": true,
+        "engine_errors": [],
+        "input": "close only",
+        "screenshot_sha256": "67fd8240601050672184d2c2cc9d36046a2b8dcf8818fd23068c6feb4ab9e200",
+        "explicit_dev_slot": false,
+        "width": 1600,
+        "height": 900
+      }
+    ]
+  },
+  "human_acceptance": false,
+  "production_release": false
+}

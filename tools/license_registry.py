@@ -276,6 +276,8 @@ def validate_manifest(manifest: dict | None = None) -> dict:
         if not path.exists():
             errors.append(f"missing required document: {path.relative_to(ROOT)}")
 
+    import opentracks_release
+    errors.extend(opentracks_release.problems(data))
     supporting = data.get("supporting_files", []) or []
     for relative in supporting:
         if not _path_exists(relative):
@@ -335,6 +337,8 @@ def stage_licenses(output: Path, allow_blocked: bool = False) -> dict:
         )
 
     output.mkdir(parents=True, exist_ok=True)
+    from opentracks_release import GAME, TERMS
+    shutil.copy2(GAME / TERMS, output / "AUDIO-TERMS.txt")
     shutil.copy2(NOTICES_PATH, output / "THIRD-PARTY-NOTICES.txt")
     shutil.copy2(REFERENCES_PATH, output / "THIRD-PARTY-REFERENCES.md")
 
@@ -407,6 +411,13 @@ def check_staged(output: Path, commercial: bool = True) -> dict:
     if not output.exists():
         raise LicenseError(f"staged folder does not exist: {output}")
 
+    from opentracks_release import GAME, TERMS
+    for loose in output.rglob("*"):
+        if loose.is_file() and loose.suffix.lower() in (".mp3", ".mp3str"):
+            errors.append(f"loose soundtrack in release folder: {loose.name}")
+    terms = output / "AUDIO-TERMS.txt"
+    if not terms.is_file() or terms.read_bytes() != (GAME / TERMS).read_bytes():
+        errors.append("staged audio terms missing or changed")
     for name in ("THIRD-PARTY-NOTICES.txt", "THIRD-PARTY-REFERENCES.md", "licenses/README.md", "licenses/COMPONENTS.txt"):
         if not (output / name).exists():
             errors.append(f"staged folder missing {name}")
@@ -422,6 +433,9 @@ def check_staged(output: Path, commercial: bool = True) -> dict:
         target = output / component["license_file"]
         if not target.exists():
             errors.append(f"staged folder missing license for {component['id']}: {component['license_file']}")
+
+        elif component["id"].startswith("opentracks-") and sha256(target) != sha256(_resolve(component["license_file"])):
+            errors.append(f"staged music license differs: {component['id']}")
 
     for relative in manifest.get("supporting_files", []) or []:
         if not (output / relative).exists():

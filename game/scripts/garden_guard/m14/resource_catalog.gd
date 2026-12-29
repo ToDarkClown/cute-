@@ -34,7 +34,7 @@ static func verify_registry() -> bool:
 	if not v is Dictionary or v.get("schema") != "garden-guard.player-resources/1" or not v.get("maps") is Dictionary or v.maps.size()!=300 or not v.get("homes") is Dictionary or v.homes.size()!=31:
 		_reject("资源目录版本或项目数量不符")
 		return false
-	if not _verify_runtime(v):
+	if not (_verify_formal_package(v) if Engine.has_meta("garden_guard_player") and OS.has_feature("template") else _verify_runtime(v)):
 		return false
 	_registry = v
 	last_error = ""
@@ -79,6 +79,38 @@ static func _verify_runtime(v: Dictionary) -> bool:
 	for r: Dictionary in v.get("runtime",{}).values():
 		if str(r.path).ends_with(".gdshader") and not ResourceLoader.exists(str(r.path),"Shader"):
 			_reject("运行着色器缺失 "+str(r.path).get_file())
+			return false
+	return true
+
+static func _verify_formal_package(v:Dictionary)->bool:
+	# Source play validates source bytes; only export templates use this seal.
+	# It is built from real native imports, never trusted from an unpinned manifest.
+	var stamp=preload("res://scripts/garden_guard/player_media_stamp.gd")
+	var path:="res://data/campaign/player_media.bin"
+	if not _match_file(path,stamp.SIZE,stamp.SHA):
+		_reject("发行媒体清单缺失或损坏")
+		return false
+	var manifest:Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not manifest is Dictionary or manifest.get("schema")!="m14.packed-media/1" or not manifest.get("bytes") is Dictionary or manifest.bytes.is_empty() or not manifest.get("media") is Dictionary:
+		_reject("发行媒体清单无效")
+		return false
+	for target:String in manifest.bytes:
+		var row:Array=manifest.bytes[target]
+		if row.size()!=2 or not _match_file(target,int(row[0]),str(row[1])):
+			_reject("发行资源缺失或损坏："+target.get_file())
+			return false
+	for key:String in manifest.media:
+		var targets:Array=manifest.media[key]
+		if targets.is_empty() or not ResourceLoader.exists(key):
+			_reject("发行资源导入关系缺失："+key.get_file())
+			return false
+		for target:String in targets:
+			if not manifest.bytes.has(target):
+				_reject("发行资源没有受签章保护："+key.get_file())
+				return false
+	for r:Dictionary in v.get("runtime",{}).values():
+		if str(r.path).ends_with(".gdshader") and not ResourceLoader.exists(str(r.path),"Shader"):
+			_reject("运行着色器缺失："+str(r.path).get_file())
 			return false
 	return true
 

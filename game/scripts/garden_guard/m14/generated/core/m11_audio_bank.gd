@@ -2,7 +2,7 @@ extends Node
 
 ## M11 visible-view only. The single committed event consumer owns calls to cue().
 ## This object never owns music, changes a user bus, or affects model outcomes.
-const WAVE:="res://data/m14/runtime/m11_fx_audio/one_shots.wav"
+const WAVE:="res://data/m14/runtime/m11_fx_audio/one_shots.bin"
 const REGISTRY:="res://data/m14/runtime/m11_fx_audio/manifest.json"
 const GAPS:={"launch":52,"charge":120,"flight":143,"hit":56,"burst":98,"pierce":95,"interrupt":105,"heal":119,"shield":110,"control":140,"fire":125,"rain":150,"buff":150,"super":180,"unlock":240}
 const GAINS:={"launch":.15,"charge":.19,"flight":.095,"hit":.18,"burst":.28,"pierce":.24,"interrupt":.27,"heal":.225,"shield":.25,"control":.20,"fire":.18,"rain":.17,"buff":.19,"super":.29,"unlock":.33}
@@ -64,6 +64,9 @@ func _load_pcm()->bool:
 			length=qty
 		cursor=at+qty+(qty%2)
 	if start<0 or sample_rate!=24000 or sample_rate!=int(registry.get("sample_rate",0)):return _bad_bank("missing PCM/rate mismatch")
+	var pcm:=b.slice(start,start+length)
+	var pcm_digest:=HashingContext.new()
+	if pcm_digest.start(HashingContext.HASH_SHA256)!=OK or pcm_digest.update(pcm)!=OK or pcm_digest.finish().hex_encode()!=str(registry.get("pcm_sha256","")):return _bad_bank("PCM digest mismatch")
 	var entries:Dictionary=registry.get("clips",{})
 	var parsed:Dictionary={}
 	for k in entries:

@@ -1,0 +1,129 @@
+{
+  "schema": "m14.candidate-preflight/1",
+  "can_build_complete": true,
+  "blocking": [],
+  "evidence": {
+    "licenses": {
+      "ok": true,
+      "components": 23,
+      "cleared": 23,
+      "blockers": 0,
+      "warnings": [],
+      "errors": []
+    },
+    "review_items": 4,
+    "source_exclusions": [
+      "assets/garden_guard/s5_fruit_kit/result_blank.png"
+    ],
+    "rights_primary": {
+      "policy": "tools/policy_garden_guard_opentracks.json",
+      "tracks": [
+        {
+          "id": "opentracks-sweet-shade",
+          "source": "https://opentracks.com/en/bgm/detail/22409",
+          "mode": "spring",
+          "file": "res://assets/audio/music/sweet_shade_in_summer_noon.mp3",
+          "sha256": "e3c9ef2492f4a26c2aec7b4a6bfed5bffef70cd8d4edb06381803b1132133c21"
+        },
+        {
+          "id": "opentracks-becoming",
+          "source": "https://opentracks.com/en/bgm/detail/24135",
+          "track": 1,
+          "mode": "garden",
+          "file": "res://assets/audio/music/the_slow_art_of_becoming.mp3",
+          "sha256": "e1160460517fc6ecb278bd9a675e875149da2633f4990dfcf763ca6dcc263550"
+        },
+        {
+          "id": "opentracks-dappled-afternoon",
+          "source": "https://opentracks.com/en/bgm/detail/24105",
+          "mode": "garden",
+          "file": "res://assets/audio/music/dappled_afternoon.mp3",
+          "sha256": "f21ca3a77991476e5f3e8234e8516c36fca0d9adb822370298def1d3e272a91a"
+        },
+        {
+          "id": "opentracks-margaret",
+          "source": "https://opentracks.com/en/bgm/detail/24146",
+          "mode": "main",
+          "file": "res://assets/audio/music/margaret.mp3",
+          "sha256": "3ec2c05f2a1223af9e50001cbff9938c805b5f68c14f15433efdf2573bdc3a22"
+        },
+        {
+          "id": "opentracks-snow-puppet",
+          "source": "https://opentracks.com/en/bgm/detail/23973",
+          "mode": "main",
+          "scene": "snow",
+          "file": "res://assets/audio/music/snow_puppet.mp3",
+          "sha256": "370d804855615f9436ac9b3e393aac16acd0f92c35a27c4ae755ac5b0a5905d4"
+        },
+        {
+          "id": "opentracks-constellation-journey",
+          "source": "https://opentracks.com/en/bgm/detail/24095",
+          "mode": "main",
+          "scene": "summer",
+          "file": "res://assets/audio/music/constellation_journey.mp3",
+          "sha256": "6d6483dfceb91372d3cd6d6fbc8fe04e467d631afadeb05532de61b8e0d043b4"
+        },
+        {
+          "id": "opentracks-answer-quizman",
+          "source": "https://opentracks.com/en/bgm/detail/23958",
+          "mode": "main",
+          "scene": "boss",
+          "file": "res://assets/audio/music/answer_quizman.mp3",
+          "sha256": "a43e71fe928cbbe5d8c81ff1930ddd2889dcaf1e7321a88c4bae5dbf1d10061a"
+        },
+        {
+          "id": "opentracks-sunset",
+          "source": "https://opentracks.com/bgm/detail/23634",
+          "mode": "main",
+          "scene": "autumn",
+          "file": "res://assets/audio/music/sunset.mp3",
+          "sha256": "ba33e0ef435d4526373fed5b467a0aa54cfe3d299209c7a815d0753c732e2507"
+        },
+        {
+          "id": "opentracks-melty-night",
+          "source": "https://opentracks.com/bgm/detail/22744",
+          "mode": "main",
+          "scene": "forest",
+          "file": "res://assets/audio/music/melty_night.mp3",
+          "sha256": "e092cf3e6ade24392d82c265ea094689d5a4d310b836ce47a8eb1bbf54610fc1"
+        },
+        {
+          "id": "opentracks-hidden-land",
+          "source": "https://opentracks.com/bgm/detail/21845",
+          "mode": "main",
+          "scene": "ancient",
+          "file": "res://assets/audio/music/hidden_land.mp3",
+          "sha256": "fc6a7502ec8ffb455f5b7c1c6ebf8f51beb135f76bb605d6f37a2feaf07902bc"
+        },
+        {
+          "id": "opentracks-tokotoko-kids",
+          "source": "https://opentracks.com/bgm/detail/23333",
+          "mode": "main",
+          "scene": "lobby",
+          "file": "res://assets/audio/music/tokotoko_kids.mp3",
+          "sha256": "4dc9c7931d7b3448dc74713cf5a059f583082b8d02fffc551cad4a5c9bf29532"
+        }
+      ],
+      "terms_sha256": "81e29c57071aec3c3cf06e269911225b44bcb06cee0ddccea796a864d63c0880",
+      "preset_sha256": "7d39fc44d592be19e536e9d92cab635a15e69025c330f897ae5761b4e2094247"
+    },
+    "actual_bgm_from_gzipped_maps": {
+      "assets/audio/music/sweet_shade_in_summer_noon.mp3": 50,
+      "assets/audio/music/constellation_journey.mp3": 50,
+      "assets/audio/music/sunset.mp3": 50,
+      "assets/audio/music/melty_night.mp3": 50,
+      "assets/audio/music/snow_puppet.mp3": 50,
+      "assets/audio/music/hidden_land.mp3": 50
+    },
+    "rights_conflicts": {},
+    "template_receipt": {
+      "version": "4.7.2.stable",
+      "receipt": "D:\\GG-Candidate-20261215-2221\\template-inputs\\receipt-full-verified.json",
+      "member_sha256_verified": {
+        "windows_release_x86_64.exe": true,
+        "windows_debug_x86_64.exe": true
+      }
+    }
+  },
+  "scope": "verified local inputs only; no distribution, export or real-player save"
+}

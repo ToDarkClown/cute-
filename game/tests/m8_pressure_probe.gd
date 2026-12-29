@@ -180,7 +180,9 @@ static func run(t,n:int,qa_projection:Dictionary={})->void:
 	# Keep them on. Legacy historical probe disables extra telemetry; identify
 	# that distinction instead of passing a different-feature pair as identical.
 	var evidence_script=qa_projection.get("evidence",preload("res://tests/m67_evolution_evidence.gd"))
-	var telemetry:bool=evidence_script.asked
+	# M14 production always emits the player cue annotations without the old QA flag.
+	# In older runs preserve the historical telemetry flag as before.
+	var telemetry:bool=bool(qa_projection["player_cue_annotations"]) if qa_projection.has("player_cue_annotations") else evidence_script.asked
 	var perf_meter=qa_projection.get("meter",Perf)
 	perf_meter.measured=profile;perf_meter.reset()
 	while b.phase=="battle" and Time.get_ticks_msec()-start<budget_ms:

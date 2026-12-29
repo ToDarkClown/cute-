@@ -147,7 +147,7 @@ class Pages:
                      ("素材与数据检查", lambda: self.app.launch_suite("assets")),
                      ("打开工作台数据", lambda: self.app.open_path(self.work)))
         row = self.row(self.home)
-        self.buttons(row, ("重开最近现场", self.reopen_latest), ("重跑上次失败", self.retry_latest_failure),
+        self.buttons(row, ("新版新档试玩", lambda: self.app.launch_preview("主战场","G001",self.app.size.get(),self.app.large_text.get(),unlock="fresh")), ("按原版本重开现场", self.reopen_latest), ("重跑上次失败", self.retry_latest_failure),
                      ("备份预设和地图", self.backup_workspace), ("清理运行记录", self.clean_runs))
         row = self.row(self.home)
         self.favorite, self.favorite_box = self.combo(row, "收藏关卡", [""])
@@ -215,7 +215,7 @@ class Pages:
         for folder, data in islice(history(self.work), 7):
             state = "已中断" if data.get("state") == "运行中" and folder != active else data.get("state")
             recent.append(f"{state} · {data.get('title', folder.name)}")
-        return (f"当前源码 · S5 {version[1] if version else ''}\n{self.game}\n"
+        return (f"当前源码 · 新版正式主线（300关）{version[1] if version else ''}\n{self.game}\n"
                 f"Godot {version_out} · {age}\n{engine}\n\n"
                 f"Git  {git['branch']}  {git['revision'][:12]}\n{git['changes'] or '工作区无改动'}\n\n"
                 f"工作台目录\n{self.work}\n\n"
@@ -223,7 +223,7 @@ class Pages:
 
     def reopen_latest(self):
         for folder, data in history(self.work):
-            if data.get("runtime", {}).get("action") == "preview":
+            if data.get("runtime", {}).get("action") in {"preview","formal_preview"}:
                 self.app.repeat_run(folder, data)
                 return
         self.app.status.set("暂无可以重开的场景。")
@@ -288,6 +288,7 @@ class Pages:
 
     def build_lab(self):
         page = self.page("精确复现与模拟")
+        self.lab_revision, _ = self.combo(self.row(page), "运行版本", ["新版正式","历史 S7（直达与旧模拟）"], width=24)
         row = self.row(page)
         self.lab_mode, _ = self.combo(row, "窗口", ["主战场", "小院", "桌宠", *ARCADE])
         self.lab_level = self.entry(row, "关卡", "G001", 7)
@@ -295,7 +296,7 @@ class Pages:
         self.lab_phase, _ = self.combo(row, "阶段", PHASES, width=6)
         self.lab_unlock, _ = self.combo(row, "进度", UNLOCKS, width=10)
         row = self.row(page)
-        self.lab_seed = self.entry(row, "随机种子", "20261119", 12)
+        self.lab_seed = self.entry(row, "旧版随机种子", "20261119", 12)
         self.lab_size = self.entry(row, "尺寸", "默认", 11)
         self.lab_large = tk.BooleanVar()
         ttk.Checkbutton(row, text="大字号", variable=self.lab_large).pack(side="left", padx=6)
@@ -330,7 +331,7 @@ class Pages:
         ttk.Label(row, text="涵盖超级大奖、开火车、大三元、小三元。1 为原概率，10000 每轮必出其中一种。").pack(side="left", padx=6)
         ttk.Label(page, text="尺寸例如 1600x900。小院和桌宠按宽度保持比例。截图为游戏画面，原生边框见窗口专项。").pack(anchor="w")
         self.lab_report = detail_panel(page)
-        show(self.lab_report, "单关支持内容目录中的主线关和经典关编号。模拟使用正式模型，按所选策略布阵。\n"
+        show(self.lab_report, "新版正式使用签名地图及原随机规则，从第1波真实备战开始；旧版种子、波次直达、固定守位阵容、模拟和旧性能采样须明确选择历史 S7。\n"
              "桌宠程序控制可在工作台触发。战斗继续运行时可切回游戏窗口。")
 
     def scene_options(self):
@@ -343,7 +344,7 @@ class Pages:
         seed = int(self.lab_seed.get())
         if not 1 <= wave <= 12 or not 0 <= seed <= 0xffffffff:
             raise ValueError("波次需在 1–12，种子需在 0–4294967295。")
-        opts = {"action":"preview", "level":level, "wave":wave, "phase":phase, "seed":seed,
+        opts = {"action":"preview", "revision":"legacy" if self.lab_revision.get().startswith("历史") else "signed-player", "level":level, "wave":wave, "phase":phase, "seed":seed,
                 "unlock":UNLOCKS[self.lab_unlock.get()], "strategy":int(self.lab_strategy.get()),
                 "mode":{"主战场":"main", "桌宠":"pet"}.get(mode, "garden"),
                 "activity":ARCADE.get(mode, ""), "actor":"" if self.lab_actor.get() == "默认" else self.lab_actor.get(),
@@ -385,6 +386,8 @@ class Pages:
             self.app.launch_runtime("导入场景预设", options)
 
     def simulate(self):
+        if not self.lab_revision.get().startswith("历史"):
+            raise ValueError("旧策略模拟仅供历史 S7 对照，请先明确选择历史版本。")
         opts = self.scene_options()
         level = opts["level"]
         scope = self.lab_scope.get()
@@ -399,6 +402,8 @@ class Pages:
         self.app.launch_runtime("战斗模拟 · " + scope, {**opts, "action":"simulate", "levels":levels})
 
     def profile(self):
+        if not self.lab_revision.get().startswith("历史"):
+            raise ValueError("此旧性能夹具仅供历史 S7 对照；新版可从正式试玩现场验证。")
         duration = int(self.lab_duration.get())
         if not 3 <= duration <= 3600:
             raise ValueError("性能采样时长需在 3–3600 秒。")
@@ -414,7 +419,7 @@ class Pages:
         if scenario in presets:
             opts = {"level":"G001", "mode":"main", "phase":"prep", "wave":1, "unlock":"all",
                     "seed":20261119, "direct_wave":True, **presets[scenario]}
-        self.app.launch_runtime("性能采样 · " + scenario, {**opts, "action":"performance",
+        self.app.launch_runtime("历史性能采样 · " + scenario, {**opts, "revision":"legacy", "action":"performance",
                                           "seconds":duration, "start_paused":False})
 
     def open_active(self):

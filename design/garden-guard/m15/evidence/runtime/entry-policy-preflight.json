@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-29T02:17:56.270521+00:00",
+  "kind": "no-engine source inputs / launch dry-run, no real profile, no new package",
+  "checks": [
+    {
+      "argv": [
+        "cmd",
+        "/d",
+        "/c",
+        "play.cmd",
+        "--show-entry"
+      ],
+      "code": 0,
+      "output": "Project: \"D:\\code\\rabbit new art\\cute-\\game\"\r\nEngine: \"D:\\godot\\Godot_v4.7.2-stable_win64_console.exe\""
+    },
+    {
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/play_level.py",
+        "G143",
+        "--prepare-only"
+      ],
+      "code": 0,
+      "output": "G143 独立测试档，不影响正常游戏。 D:\\code\\rabbit new art\\cute-\\tmp\\checks\\isolated-level-a5d3c6b795ae402eb0cb351234ffe1c4",
+      "receipt": {
+        "type": "isolated normal-growth C fixture, not natural",
+        "gid": "G143",
+        "scene": "res://tests/campaign_level_host.tscn",
+        "env": {
+          "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\isolated-level-a5d3c6b795ae402eb0cb351234ffe1c4\\appdata",
+          "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\isolated-level-a5d3c6b795ae402eb0cb351234ffe1c4\\localappdata",
+          "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\isolated-level-a5d3c6b795ae402eb0cb351234ffe1c4\\temp",
+          "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\isolated-level-a5d3c6b795ae402eb0cb351234ffe1c4\\tmp"
+        }
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/play_level.py",
+        "--fresh",
+        "--prepare-only"
+      ],
+      "code": 0,
+      "output": "G001 独立测试档，不影响正常游戏。 D:\\code\\rabbit new art\\cute-\\tmp\\checks\\isolated-level-2425a43c652f4192a366a907d57d450f",
+      "receipt": {
+        "type": "fresh natural isolated",
+        "gid": "G001",
+        "scene": "project default",
+        "env": {
+          "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\isolated-level-2425a43c652f4192a366a907d57d450f\\appdata",
+          "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\isolated-level-2425a43c652f4192a366a907d57d450f\\localappdata",
+          "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\isolated-level-2425a43c652f4192a366a907d57d450f\\temp",
+          "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\isolated-level-2425a43c652f4192a366a907d57d450f\\tmp"
+        }
+      }
+    },
+    {
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/tests/test_m15_player_inputs.py",
+        "-v"
+      ],
+      "code": 0,
+      "output": "test_actual_imported_media_shape_and_source_preset (__main__.FormalPlayerInputs.test_actual_imported_media_shape_and_source_preset) ... ok\r\ntest_preset_rejects_unreviewed_and_ambiguous_selection (__main__.FormalPlayerInputs.test_preset_rejects_unreviewed_and_ambiguous_selection) ... ok\r\ntest_reviewed_source_origin (__main__.FormalPlayerInputs.test_reviewed_source_origin) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 3 tests in 0.923s\r\n\r\nOK"
+    },
+    {
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m15_export_policy.py"
+      ],
+      "code": 0,
+      "output": "{\r\n  \"files\": 7720,\r\n  \"resources\": 2984,\r\n  \"raw\": 1826,\r\n  \"imported_logical\": 527,\r\n  \"actual_media_targets\": 547,\r\n  \"media_sha256\": \"aaefa9ab10d746635de30f3dccadd174b4c8f0b803c29cb5623c24ddbd36e603\",\r\n  \"preset_sha256\": \"7bb38f69f255a46d43ffb94ead477a8a6e39aeb6cd2a093bfb4c2234327ca343\",\r\n  \"policy_sha256\": \"be8ee27c0372d9a149de27a3e3d484c271dd1459e2a3f0f377bb0765754e7d8e\"\r\n}"
+    }
+  ],
+  "ok": true
+}

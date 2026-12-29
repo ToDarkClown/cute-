@@ -1,0 +1,19 @@
+{
+  "schema": "m15.engineering-interruption/1",
+  "utc_observed": "2026-12-29T03:13:44.899887+00:00",
+  "completed_test_lines": 267,
+  "counts": {
+    "ok": 262,
+    "ERROR": 5
+  },
+  "unfinished_last_test": "test_hd_missing_clip (test_s5_assets.S5ProfileTests.test_hd_missing_clip) ... ",
+  "has_terminal_summary": false,
+  "last_original_process_ids": [
+    15300,
+    30056
+  ],
+  "process_ids_still_present": [],
+  "connection_interruption": "executor unavailable and tool session ended; original processes absent after successful reconnection",
+  "original_log_sha256": "0d8380d80bc8a66921aa397df1350d8220d4b0570dd2e29ac50df83948bffe31",
+  "original_receipt_unchanged": true
+}

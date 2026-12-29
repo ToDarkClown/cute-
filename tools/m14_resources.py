@@ -1,7 +1,7 @@
 """Build ONLY signed, offline-derived player data for M14. No Godot/user directory access."""
 from pathlib import Path
 from hashlib import sha256
-import argparse,csv,collections,functools,gzip,io,json,re,struct,zlib
+import argparse,csv,collections,functools,gzip,io,json,re,struct,zlib,wave
 ROOT=Path(__file__).resolve().parents[1]; GAME=ROOT/'game'; OLD=GAME/'tests'; OUT=GAME/'data/m14'
 DOC=ROOT/'design/garden-guard/m14/evidence'; M13=GAME/'data/m13'; REVIEW=ROOT/'design/garden-guard/m13-review'
 PREFIX='res://data/m14/runtime/'
@@ -50,6 +50,21 @@ class Builder:
             if '[params]' not in out or ('.godot/imported/' in out and new not in out) or src in out:raise ValueError(('import remap',name))
             fp=OUT/'runtime'/(name+'.import');self.sync(fp,out.encode('utf8'))
             self.options[dst]={'path':dst+'.import','sha256':h(fp.read_bytes()),'bytes':fp.stat().st_size,'uid':u,'params_sha256':h(out[out.index('[params]'):].encode())}
+    def raw_wav(self,name,kind):
+        # Player loaders need original PCM frames; Godot import normally replaces
+        # a WAV with a compressed .sample. Preserve the accepted bytes under a
+        # transport-only extension and sign them like every other player file.
+        p=OLD/name
+        if '..' in Path(name).parts or not p.resolve().is_relative_to(OLD.resolve()) or p.suffix!='.wav':raise ValueError(name)
+        b=p.read_bytes()
+        with wave.open(io.BytesIO(b),'rb') as f:
+            if (f.getnchannels(),f.getsampwidth(),f.getframerate(),f.getcomptype())!=(1,2,24000,'NONE'):raise ValueError('invalid original PCM '+name)
+            pcm=f.readframes(f.getnframes())
+        if name=='m11_fx_audio/one_shots.wav':
+            manifest=read(p.with_name('manifest.json'))
+            if manifest['pcm_sha256']!=h(pcm) or manifest['sample_rate']!=24000 or len(manifest['clips'])!=31:raise ValueError('original bank did not match M11 manifest')
+            if any(int(c['start'])<0 or int(c['frames'])<=0 or 2*(int(c['start'])+int(c['frames']))>len(pcm) for c in manifest['clips'].values()):raise ValueError('bank clip bounds')
+        self.runtime[name]=self.emit((OUT/'runtime'/name).with_suffix('.bin'),b,kind,p)
     def make_forms(self):
         groups={'m8_forms':16,'m12_forms':4,'m12_forms_v2':12}
         sources={g:read(OLD/g/'manifest.json') for g in groups}
@@ -85,10 +100,12 @@ class Builder:
         self.asset('m3c_art/index.json',canon(rewrite(art)),'B2-registry')
         for name in ('campaign_codex/index.json','campaign_codex/m11_index.json','campaign_codex/notes.json','m11_fx_audio/manifest.json','m12_theme_index.json','m67_growth.json','m67_plan.json','m45_effective_rules.json','m45_trial_v4_rules.json','m45_v5_growth_rules.json','m45_v5_guard_scale.json','m45_v5_reward_rules.json','m32_home_body_sizes.json'):
             self.asset(name,canon(rewrite(read(OLD/name))),'business-table')
-        for name in ('m10_badges/route_badges.svg','m11_fx/attack_atlas.svg','m11_fx_audio/one_shots.wav','m2_g134_outline.gdshader','m9_evolution_wipe.gdshader','m9_fire/fire_atlas.svg'):
+        for name in ('m10_badges/route_badges.svg','m11_fx/attack_atlas.svg','m2_g134_outline.gdshader','m9_evolution_wipe.gdshader','m9_fire/fire_atlas.svg'):
             self.asset(name,kind='effect-resource')
-        for name in ('battle_default.png','life_default.png','battle_leaf_mask.png','life_leaf_mask.png','battle_bigmouth_garden.png','life_bigmouth_garden.png','f1_album.png','f1_idle_source.png','bite.wav','paw.wav'):
+        for name in ('battle_default.png','life_default.png','battle_leaf_mask.png','life_leaf_mask.png','battle_bigmouth_garden.png','life_bigmouth_garden.png','f1_album.png','f1_idle_source.png'):
             self.asset('m12_corgi/'+name,kind='F1-business')
+        self.raw_wav('m11_fx_audio/one_shots.wav','raw-effect-wav')
+        for name in ('bite.wav','paw.wav'):self.raw_wav('m12_corgi/'+name,'raw-effect-wav')
     def make_homes(self):
         idx=read(M13/'homes/index.json')['inputs'];sizes=read(OLD/'m32_home_body_sizes.json')['skins']
         for n,r in sorted(idx.items()):

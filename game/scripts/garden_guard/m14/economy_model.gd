@@ -1,4 +1,4 @@
-extends "res://scripts/garden_guard/m14/generated/session.gd"
+extends "res://scripts/garden_guard/m14/performance_geometry.gd"
 ## Candidate-only adapter. Progress, camp, achievements and all mode assets remain
 ## the real model objects. No wallet is copied out to an alternative economy.
 const RewardBook = preload("res://scripts/garden_guard/m14/reward_book.gd")
@@ -133,7 +133,7 @@ func _mark_paid_boxes(book:Dictionary,completed:Array)->Array:
 
 func commit_economy(before:Dictionary)->bool:
 	if _m14_saving:return _reject_commit(before,"上笔交易尚未完成")
-	if not economy_persist.is_valid():return _reject_commit(before,"尚未连接候选存档，交易已撤销")
+	if not economy_persist.is_valid():return _reject_commit(before,"尚未连接存档，交易已撤销")
 	var p:Dictionary=state.profile
 	var book:=RewardBook.ensure(p)
 	if not _m14_register_rows(before,book):return _reject_commit(before,"交易记录重复或不完整，未扣费")

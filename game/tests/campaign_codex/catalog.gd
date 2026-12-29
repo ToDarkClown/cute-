@@ -167,7 +167,12 @@ func bind_m11(m)->void:
 		if is_m12:
 			if row.id=="dual":row.detail="依两筐实际位置分别标为左筐、右筐或上筐、下筐。任一耗尽即失守；两筐都要保护。"
 			if row.id=="escort":row.detail="按本关实际波次计划护送菜车，分段前进或驻守。通关还需守住仓库。"
-			if row.id=="outpost":row.detail="守住仓库即可通关；保护前哨并通关额外获1000模拟金币，不能重复领取。它波后自行恢复，医师无法治疗它。"
+			if row.id=="outpost":
+				var reward:=int(preload("res://tests/m45_treasure_reward.gd").policy().outpost.survive_and_win)
+				row.detail=(preload("res://scripts/garden_guard/campaign_player_words.gd").outpost_rule(reward) if m.has_method("m14_pending") else "守住仓库即可通关；保护前哨并通关额外获%d模拟金币，不能重复领取。"%reward)+"前哨波后自行恢复，医师无法治疗。"
+			if row.id=="hunt" and m.t10_r2_hunt:
+				row.detail="点宝物，让够得到它的空闲守卫帮忙。柯基要贴近，医师和铃铛会优先照顾队友。胜利后结算奖励。"
+				row.tip="宝物碎了就能腾出空地；大件占四格。"
 			row.detail=load("res://tests/m12_theme.gd").player_copy(row.detail)
 			row.tip=load("res://tests/m12_theme.gd").player_copy(row.tip)
 	if is_m12:

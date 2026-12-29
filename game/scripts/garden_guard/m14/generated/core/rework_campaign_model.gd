@@ -112,6 +112,12 @@ func configure_rework(enabled: bool=true, ledger: Dictionary={}, with_treasure: 
 	_catalog=Catalogue.all(t10_growth)
 	if m8_enabled:M8Draft.install(_catalog)
 	if m11_active():preload("res://scripts/garden_guard/m14/generated/core/m11_copy.gd").route_copy(_catalog)
+	if m12_active():
+		# Finalize display fields after all route overlays, once per run. IDs,
+		# targeting/trigger rules, prices, receipts and payload fields stay intact.
+		for route:Dictionary in _catalog.values():
+			for field:String in ["name","base","up","up2"]:
+				if route.has(field):route[field]=preload("res://scripts/garden_guard/campaign_player_words.gd").guardian_copy(str(route[field]))
 	var can_seek:bool=(int(str(b.level).substr(1))>3 and data.guardians.any(func(spec):return can_recruit(spec.id))) if t10_r2_hunt else RouteUpgrades.RANGED.any(func(a):return can_recruit(a))
 	if with_treasure and can_seek:
 		points=rework_treasure_sites()

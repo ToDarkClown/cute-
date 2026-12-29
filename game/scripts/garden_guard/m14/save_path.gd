@@ -1,6 +1,7 @@
 extends RefCounted
 
 const NAMESPACE:="GardenGuardCandidateM14"
+const PLAYER_NAMESPACE:="GardenGuard"
 const MARKER:=".m14-isolated-profile-root"
 
 static func norm(raw:String)->String:
@@ -24,13 +25,23 @@ static func redirected(path:String)->bool:
 		here=parent
 	return false
 
-static func roots()->Dictionary:
+static func roots(player_profile:bool=false)->Dictionary:
+	var namespace_name:String=PLAYER_NAMESPACE if player_profile else NAMESPACE
 	var explicit:=OS.get_environment("GG_M14_PROFILE_ROOT")
 	var isolated:bool="--test-user" in OS.get_cmdline_user_args()
 	var current:=norm(ProjectSettings.globalize_path("user://"))
+	if player_profile:
+		if not explicit.is_empty() or not OS.get_environment("GG_M14_SLOT").is_empty():
+			return {"error":"正式存档不接受外部档位重定向。"}
+		if not bool(ProjectSettings.get_setting("application/config/use_custom_user_dir",false)) or str(ProjectSettings.get_setting("application/config/custom_user_dir_name",""))!=PLAYER_NAMESPACE or current.get_file()!=PLAYER_NAMESPACE:
+			return {"error":"游戏存档目录与应用配置不符，未读取或更改其他资料。"}
+		# The terms receipt is read before a bank exists. Never follow a redirect
+		# in that path, even when the four sandbox parents or namespace are valid.
+		if redirected(current) or redirected(current.path_join("audio_terms.sha256")):
+			return {"error":"存档目录或音乐条款记录被重定向，未打开其他资料。"}
 	if not isolated:
-		if not explicit.is_empty() or not bool(ProjectSettings.get_setting("application/config/use_custom_user_dir",false)) or str(ProjectSettings.get_setting("application/config/custom_user_dir_name",""))!=NAMESPACE or current.get_file()!=NAMESPACE:
-			return {"error":"候选版本要求独立存档目录，未访问其他资料。"}
+		if not explicit.is_empty() or not bool(ProjectSettings.get_setting("application/config/use_custom_user_dir",false)) or str(ProjectSettings.get_setting("application/config/custom_user_dir_name",""))!=namespace_name or current.get_file()!=namespace_name:
+			return {"error":"需要独立存档目录，未访问其他资料。"}
 		return {"path":current}
 	var siblings:Dictionary={}
 	var values:Array[String]=[]
@@ -48,7 +59,10 @@ static func roots()->Dictionary:
 	# the actual user's normal roaming/local app and temp roots.
 	if siblings.size()!=1 or unique.size()!=4:
 		return {"error":"测试目录不符合隔离约定。"}
-	if explicit.is_empty():return {"path":values[0].path_join(NAMESPACE)}
+	if explicit.is_empty():
+		var target:=values[0].path_join(namespace_name)
+		if player_profile and current.nocasecmp_to(target)!=0:return {"error":"未进入本次专用的隔离存档目录。"}
+		return {"path":target}
 	var p:=norm(explicit)
 	if not p.is_absolute_path() or redirected(p):
 		return {"error":"拒绝重定向或相对的测试档。"}

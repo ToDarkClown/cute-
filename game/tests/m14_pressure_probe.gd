@@ -74,14 +74,14 @@ static func run(t,n:int)->void:
 	var app=t.app
 	var m=app.model
 	var v=app.main_view
-	var expected:bool=OS.get_environment("M14_PERF_RENDER")!="0"
+	var expected:bool=OS.get_environment("M14_PERF_RENDER")=="1"
 	t.verify(str(m.get_script().resource_path).begins_with("res://scripts/garden_guard/m14/") and v.get_script().resource_path=="res://scripts/garden_guard/m14/render_view.gd","Actual isolated M14 session and map presenter, not legacy M13")
 	t.verify(v.m14_enabled==expected and n in [18,24] and m.m3_level_id()=="G143","Requested M14 presenter arm and G143 population")
 	if v.get_script().resource_path!="res://scripts/garden_guard/m14/render_view.gd" or v.m14_enabled!=expected:return
 	var pre:=monitors()
 	var watch:=Stages.new();watch.model=m;watch.process_priority=100
 	t.root.add_child(watch)
-	var context:Dictionary={"painter":Core+"m12_perf_flowers.gd","evidence":load(Core+"m67_evolution_evidence.gd"),"meter":load(Core+"m32_perf_clock.gd"),"assets":assets}
+	var context:Dictionary={"painter":Core+"m12_perf_flowers.gd","evidence":load(Core+"m67_evolution_evidence.gd"),"player_cue_annotations":true,"meter":load(Core+"m32_perf_clock.gd"),"assets":assets}
 	await Base.run(t,n,context)
 	var trajectories:=watch.signatures.duplicate()
 	var phases:=watch.frame_rows.duplicate()

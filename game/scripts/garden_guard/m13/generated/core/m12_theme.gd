@@ -86,7 +86,11 @@ static func objective(gid:String)->String:
 			return "全程%d站，共%d波；第%s波行车，其余波驻站或清尾，保护菜车并守住仓库。"%[int(s.stations),row.wave_names.size(),"、".join(drives)]
 		"boss":
 			return "第%d波迎战首领，第%d波清尾；击败首领并守住仓库。"%[int(row.special.boss_wave),int(row.special.cleanup_wave)]
-		"outpost":return "守住仓库即可通关；前哨存活并通关额外获得1000模拟金币，按首次领取规则结算。"
+		"outpost":
+			var reward:=int(preload("res://scripts/garden_guard/m13/generated/core/m45_treasure_reward.gd").policy().outpost.survive_and_win)
+			if Engine.get_meta("garden_guard_m14_campaign",false)==true:
+				return preload("res://scripts/garden_guard/campaign_player_words.gd").outpost_rule(reward)
+			return "守住仓库即可通关；前哨存活并通关额外获得%d模拟金币，按首次领取规则结算。"%reward
 		"counterraid":return "第一波后选一处窝断援，该路对应援军不再出现；仍需守住仓库。"
 		"sluice":return "自动水闸改变来路，留意切换预警与浅水减速；守住仓库。"
 		"harvest":return "完成本关实际收获或交货目标，同时守住仓库。"
@@ -139,7 +143,7 @@ static func result_caption(app,body,b:Dictionary,won:bool)->void:
 			body.add_child(preview)
 
 static func player_copy(value:String)->String:
-	return value.replace("大嘴守卫","菜叶柯基").replace("大嘴","柯基")
+	return preload("res://scripts/garden_guard/campaign_player_words.gd").guardian_copy(value)
 
 static func project_popup_copy(menu:PopupMenu)->void:
 	# Popup windows are normally hidden until the user opens a dropdown.

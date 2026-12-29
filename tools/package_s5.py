@@ -1,4 +1,5 @@
 """Package source-bound S5 and verify fresh/S4 saves in extracted standalone EXE."""
+import opentracks_release as music
 import argparse,json,os,shutil,subprocess,time,zipfile
 from pathlib import Path
 from export_s3 import ROOT,sources,sha
@@ -10,10 +11,13 @@ def execute(cmd,env,log,cwd=None):
  r=subprocess.run(cmd,env=env,cwd=cwd,capture_output=True,text=True,encoding='utf8',errors='replace',timeout=90);out=r.stdout+r.stderr;log.write_text(out,'utf8');fatal,notes=engine_errors(out);assert not r.returncode and not fatal,(cmd,out[-4000:]);return notes
 def independent(folder,tag):
  root=ROOT/'tmp'/('s5_independent_'+tag+'_'+str(time.time_ns()));root.mkdir(parents=True);env=dict(os.environ)
- for key in ['APPDATA','LOCALAPPDATA']:
-  p=root/key.lower();p.mkdir();env[key]=str(p)
- save=root/'appdata/GardenGuardS1/test_garden_guard_s5/save.json';save.parent.mkdir(parents=True);checks={}
+ checks={}
  for case in ['fresh','s4_migration']:
+  for key in ['APPDATA','LOCALAPPDATA','TEMP','TMP']:
+   p=root/case/key.lower();p.mkdir(parents=True);env[key]=str(p)
+  save=root/case/'appdata/GardenGuardS1/test_garden_guard_s5/save.json'
+  music.seed_smoke_receipt(save.parent.parent)
+  save.parent.mkdir()
   if case=='s4_migration':original=(ROOT/'tmp/checks/s4_migration_fixture.json').read_bytes();save.write_bytes(original);before=json.loads(original)
   execute([str(folder/'GardenGuard.exe'),'--log-file',str(root/(case+'.log')),'--','--smoke-test','--test-user'],env,root/(case+'_console.log'),folder)
   fatal,notes=engine_errors((root/(case+'.log')).read_text('utf8'));assert not fatal,fatal
@@ -76,8 +80,10 @@ def main(fix1=False,fix2=False,fix3=False,fix4=False,fix5=False,fix6=False):
  if fix6:
   p=ROOT/'builds/garden_guard_s5_fix5_windows.zip';digest=p.with_suffix('.zip.sha256').read_text('ascii').split()[0];assert sha(p)==digest;frozen[p.name]=digest
  output=ROOT/'builds'/release_name;output.mkdir(parents=True,exist_ok=True)
+ music.require_inputs()
  stage_licenses(output)
  for name in receipt['binaries']:shutil.copy2(native/name,output/name)
+ music.check_pack(output/'GardenGuard.pck')
  shutil.copy2(native/'export_receipt.json',output/'export_receipt.json')
  licenses=output/'licenses';licenses.mkdir(exist_ok=True)
  for src,name in [('research/shared-assets/fonts/OFL.txt','Noto-CJK-OFL.txt'),('research/brown-bunny/SOURCE.md','Brown-Bunny-original-registration.md'),('research/garden-guard/s5/art_direction.md','S5-character-direction.md'),('tools/policy_garden_guard_s5.json','policy_garden_guard_s5.json')]:shutil.copy2(ROOT/src,licenses/name)

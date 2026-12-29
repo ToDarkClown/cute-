@@ -32,6 +32,11 @@ func target_rect(h:Dictionary)->Rect2:
 	if h.id=="warehouse":return point_rect(h.position,Vector2(62,55))
 	return super.target_rect(h)
 
+func guide_words(value:String)->String:
+	if app.model.has_method("m12_active") and app.model.m12_active():
+		return preload("res://scripts/garden_guard/campaign_player_words.gd").guardian_copy(value)
+	return super.guide_words(value)
+
 func layout_hint(value:String,large:bool,rect:Rect2,target:String)->void:
 	# Use the below-first placement during the centre-screen coin award.
 	if current=="warehouse" and app.model.state.battle.phase=="victory":

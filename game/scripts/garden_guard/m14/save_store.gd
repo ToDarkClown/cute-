@@ -6,10 +6,13 @@ const RewardBook=preload("res://scripts/garden_guard/m14/reward_book.gd")
 const Paths=preload("res://scripts/garden_guard/m14/save_path.gd")
 const NativeIO=preload("res://scripts/garden_guard/m14/save_io.gd")
 const MAGIC:="GGM14SAV"
+const PLAYER_MAGIC:="GGPLAYER"
 const FORMAT:=1
 const SCHEMA:="garden-guard.player/1"
 const LIMIT:=32*1024*1024
 const BANKS:=["state.a","state.b"]
+# Host-selected identity, never selected by the command line or an imported account.
+var player_profile:bool=false
 var io=NativeIO.new()
 var error:String=""
 var warning:String=""
@@ -50,7 +53,7 @@ static func _hash(data:PackedByteArray)->PackedByteArray:
 func _encode(p:Dictionary,seq:int)->PackedByteArray:
 	var body:=var_to_bytes({"slot":slot_id,"revision":seq,"payload":p})
 	if body.is_empty() or body.size()+44>LIMIT:return PackedByteArray()
-	var data:=MAGIC.to_ascii_buffer()
+	var data:PackedByteArray=(PLAYER_MAGIC if player_profile else MAGIC).to_ascii_buffer()
 	data.resize(12)
 	data.encode_u32(8,FORMAT)
 	var digest:=_hash(body)
@@ -67,7 +70,7 @@ func _read(path:String)->Dictionary:
 	if size<45 or size>LIMIT:return {"kind":"corrupt"}
 	var data:=f.get_buffer(size)
 	f.close()
-	if data.size()!=size or data.slice(0,8).get_string_from_ascii()!=MAGIC:return {"kind":"corrupt"}
+	if data.size()!=size or data.slice(0,8).get_string_from_ascii()!=(PLAYER_MAGIC if player_profile else MAGIC):return {"kind":"corrupt"}
 	var version:=data.decode_u32(8)
 	if version!=FORMAT:return {"kind":"future" if version>FORMAT else "corrupt"}
 	var body:=data.slice(44)
@@ -101,9 +104,9 @@ func _fail_open(message:String)->Dictionary:
 func open_slot(slot:String="main")->Dictionary:
 	close_slot();error="";warning=""
 	var override_slot:=OS.get_environment("GG_M14_SLOT")
-	if slot=="main" and not override_slot.is_empty() and "--test-user" in OS.get_cmdline_user_args():slot=override_slot
+	if not player_profile and slot=="main" and not override_slot.is_empty() and "--test-user" in OS.get_cmdline_user_args():slot=override_slot
 	if not Paths.named_slot(slot):return _fail_open("无效的玩家档位。")
-	var root:Dictionary=Paths.roots()
+	var root:Dictionary=Paths.roots(player_profile)
 	if root.has("error"):return _fail_open(root.error)
 	slot_id=slot;folder=str(root.path).path_join("players").path_join("slot-"+slot)
 	if Paths.redirected(folder) or DirAccess.make_dir_recursive_absolute(folder)!=OK:return _fail_open("无法创建独立玩家目录。")

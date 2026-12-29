@@ -1,0 +1,42 @@
+[CHECKED] source_catalog: {"status": "checked", "images": 148, "adopted": 46}
+[CHECKED] document: {"status": "checked", "rows": 148}
+[CHECKED] garden_guard_profile: {"status": "checked", "images": 1988, "baseline_images": 400, "hd_images": 28, "shop_images": 449, "sky_images": 24, "pet_furniture_images": 5, "typing_images": 42, "card_pack_images": 4, "garden_crop_images": 6, "revised_meal_images": 1, "thrower_images": 12, "radish_cat_idle_images": 2, "battle_support_images": 60, "png": 1608, "svg": 380, "resources": 59, "animations": 387, "frames": 3419}
+[CHECKED] shop: {"status": "checked", "images": 162, "png": 144, "svg": 18, "resources": 6, "animations": 48, "frames": 169, "body_poses": 338, "head_poses": 300, "products": 18}
+[CHECKED] shop_expansion: {"status": "checked", "products": 33, "targets": 12, "poses": 508}
+[CHECKED] shop_disguises: {"status": "checked", "products": 4, "images": 120, "resources": 8, "animations": 80, "frames": 312}
+[CHECKED] scene_shop: {"status": "checked", "products": 20, "images": 32}
+[CHECKED] scene_models: {"status": "checked", "products": 24, "images": 37}
+[CHECKED] s6_typing_art: {"status": "checked", "images": 29}
+[CHECKED] card_pack: {"status": "checked", "images": 4}
+[CHECKED] s7_lobby_art: {"status": "checked", "images": 11}
+[CHECKED] scene_art: {"status": "checked", "images": 40}
+[CHECKED] arcade_covers: {"status": "checked", "images": 9}
+[CHECKED] battle_polish: {"status": "checked", "images": 5}
+[CHECKED] seed_v2: {"status": "checked", "images": 19}
+[CHECKED] s7_2b_art: {"status": "checked", "images": 3}
+[CHECKED] cabinet_art: {"status": "checked", "fruit_images": 99, "reel_images": 36, "reference_images": 85, "archived_reference_images": 84}
+[CHECKED] cute_ui: {"status": "checked", "images": 441}
+[CHECKED] yard_art: {"status": "checked", "images": 17}
+[CHECKED] s7_4_battle_maps: {"status": "checked", "batch": "C", "images": 319}
+[CHECKED] s7_4_landmark_homes: {"status": "checked", "skins": 31, "images": 62}
+[CHECKED] s7_4_atmosphere: {"status": "checked", "images": 10}
+[CHECKED] s7_5b_regional_boss_art: {"status": "checked", "images": 9}
+[CHECKED] active_skill_fx: {"status": "checked", "images": 11, "frames": 177, "skill_effects": 7, "sounds": 9}
+[CHECKED] m14_candidate_media: {"status": "checked", "images": 396, "stage_only_references": 1, "scope": "source candidate; actual packed deployment verified separately"}
+[CHECKED] m12_v2_character_trial: {"status": "checked", "images": 76, "replaced_forms": 12, "preserved_bell_forms": 4, "shipping": false}
+[CHECKED] m12_character_trial: {"status": "checked", "images": 90, "independent_forms": 16, "original_one_shots": 2, "shipping": false}
+[CHECKED] m11_attack_trial: {"status": "checked", "images": 1, "states": 40, "original_one_shots": 31, "shipping": false}
+[CHECKED] m10_badges_trial: {"status": "checked", "images": 1, "shipping": false}
+[CHECKED] m9_fire_trial: {"status": "checked", "images": 1, "shipping": false}
+[CHECKED] m8_guard_trial: {"status": "checked", "images": 96, "shipping": false}
+[CHECKED] m3c_gemini_v2_trial: {"status": "checked", "images": 245, "shipping": false}
+[CHECKED] m32_home_trial: {"status": "checked", "images": 124, "shipping": false}
+[CHECKED] game: {"status": "checked", "images": 1988, "literal_references": 5939}
+[CHECKED] godot: {"status": "checked", "animations": 387, "frames": 3419, "environment_notes": []}
+PASS (only the listed checked stages)
+OK  third-party licenses
+  components: 23
+  cleared:    23
+  blockers:   0
+  review:     4
+{"complete": true, "assertions": 2626, "failures": [], "levels": 100, "waves": 516, "direct_count_range": [2, 38], "max_potential_entities": 45, "same_time_first_spawns": 1, "scope": "installed data, identities and numeric invariants; gameplay requires Godot trajectory reports"}

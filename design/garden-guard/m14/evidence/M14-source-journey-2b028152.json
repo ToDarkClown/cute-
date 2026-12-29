@@ -1,0 +1,176 @@
+{
+  "schema": "m14.journey-native/1",
+  "scope": "Real source Windows input; source final gameplay prior to the separately isolated C package audio-only release fix; not human QA, not an installed 3-win replay. Open raw paths for all events.",
+  "cases": {
+    "course": {
+      "raw": "tmp/checks/m14-native-course-48ca779a66814bbba4c294493d69a0d8",
+      "receipt_sha256": "1b3caa9c211e126715066cb992feaffbeee5df670121e08fa3034ccd22cf040d",
+      "verdict_sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8",
+      "verified_assertions": 245,
+      "native_window_frames": {
+        "actual-minigame.png": "4856f2e36635aa4623de1c13f122166faf0d84338008b209b1a8aa8fc374434b",
+        "after-0.png": "f9280c0aa1a7c5c47f1b009e4d835638336903c3133c61bb4caeee1473ce8122",
+        "after-1.png": "e7e1395c13331896ffdd1576aa31ee71aa8867a603b3a4980202c58f0652789b",
+        "after-2.png": "7e937ef8aa1aa60acbd47bdeae11747eb2a88faaab7318db16689ef16ac40880",
+        "after-3.png": "f181cdf3b37e716894e66e427eea6820f02073e1cd92654eb5b3e8c585a263b5",
+        "after-4.png": "b40afe4c04dae33abbb9be47a0111eeacd21ad7bc6c90f8baa0d2f07dc780cbe",
+        "aim.png": "8afca03ea721d92d836eca0052185a0d07b0acb8cbd3b74ec01762857622a188",
+        "g004-codex-boss.png": "39a6fda8045dfcbe3f1459cc19f237f8d0b0ae6a5cb609c3dcd94d329114a628",
+        "g004-codex.png": "5f12514c5a927f3553f58bdc5cf5fbe310b9952a3adf4264ef633af341280d0d",
+        "g004-selector.png": "9363de49f45d309c5946a5b876958d15a3c62605f5a25560e143b8eee52b8eba",
+        "m10-first-merge.png": "09dac5c87a7b16db262c2d8b1068a65d5bfe438fb6e7425d89a874e36acc2374",
+        "m11_g003_talent_before.png": "816299a0d477c5593a7da3813b95407c6bd4f3350ae07efccabad751eb644f1e",
+        "m11_g003_talent_bought.png": "f40fb1ea2f18f7903e330fc3e330f538e246f6fe811a4f26658e7a7a65d6d50d",
+        "m9-free-draft.png": "9162313b504cb6696617abd5208755ac0561d725dccc7ee511bb69e6fbcbed30",
+        "mode-garden.png": "f7c58fac018af6a8149e4cab568f61be9caec97ad9665ac0b1edff06d7f8ca62",
+        "mode-main.png": "c54622af61a4ede8c88d2b75aa0d0d512549d3f9f9d2fe70c5d5a0c12bdd8b3d",
+        "mode-pet.png": "44bd14fcc4961eca6e9653dcb663265cb14c0de50411b8049f92ad5ecc38a3ab",
+        "pack-paid.png": "0db309676be58369497ce93084fc79c6b784d3633d7fa7bbb8e1a1b821710d94",
+        "pack-settled.png": "ccf348608eb7a756095580cb268c93cda42f9543692e8db9f16866720108057d",
+        "paid-0.png": "42cd5b7f529008f803894f8c900d08fd120ee1424ceb5b0048d62453ef7ee8d2",
+        "prep-0.png": "ecda1de0aba17a9804fe101b9d8f213c60286d6d658dd74e5969b715df79ff70",
+        "prep-1.png": "6267fb2588198604e9ba14919dda122db9547839f565eba0510175bfe5aa13dc",
+        "prep-2.png": "2a2ce6dff689c2469df0f63852ac9361984e17c6a5b0cb057c2ac502ccd94af0",
+        "prep-3.png": "59af8f9f44c29cca7a507461310f12565d092e3c1c471d2b58f4da48417b5279",
+        "prep-4.png": "9a07646355e550514cdebb9b2806f4543508d4f544840b4481c6c07ce6daa728",
+        "read-harvest.png": "0ea35b42c33bfaff7a8d49a8b32d437c626de100e081bcc21f907a825a0b1cb1",
+        "read-heal.pad.png": "22e146ed4a75c0ac59f3d398299bc5b93c352834f95413343a9d9b36dc95a81e",
+        "read-heal.start.png": "4d118fa1adeb77f190237f75223370bbfd7c2be1d5728a250f0bef897a1d49f5",
+        "read-lanes.png": "7ff5df0c92d170423b093c373eab595249d9767ede4fa7b45932c00189a6ffcd",
+        "read-leafy.png": "00059c2a13534009b716edea9594a625ac53ea1934f84ade06afc74085a4d08a",
+        "read-levels.entry.png": "821dbea9d1251f28dc871f967742149a759546be4a1c08f4fb610853f655ed65",
+        "read-M02.png": "23e13361fdf162c1d79ff5e3352ba05533b05fa0fd4f902e0580b90ebdc557de",
+        "read-M03.png": "3c75f026f6452a34973ea538856b00cd7321f4af298bb25c85a88e72313df2cd",
+        "read-M05.png": "51bec6891f85ac57bd18dec8ca601e7cbd1681d039b161ebe65a1696ad110ee6",
+        "read-M06.png": "e48e1e50fcb45d9fdfcfb686b866ad56b497ea241d6654e639f1ac7f044c3174",
+        "read-m10.opening.png": "12b4c397a8b2ebb582c2bc05cf3c6ea790e260a28d642cd78532d1f81ba3c5f7",
+        "read-m9.fought.png": "3bc60035668520b7f5031139ee636120b62cb099c86e6218db1a785f7cda35b1",
+        "read-m9.free.png": "c32747fb7a78f1a19f923f538880575d1ad75452c30c0b08cad7ede41c3e05b2",
+        "read-m9.harvest.png": "672d54a09caef66b912bbf3c73fbd8f8d90f51a0a7217b3226a5405f4c6b1dfa",
+        "read-m9.pay1.png": "bafa4eac8765d52b854e6d438b68e4847008621aeeecca135d65029476e02905",
+        "read-m9.pay2.png": "3c45b09ffcf2253dde9f99d93bcf5809e20040d48a9dd17dc4e516be65c19112",
+        "read-m9.pick.png": "f6481bf8fe4a99f6154f34e158998a3aedf06f9db71c04bed7e5612b1601be2a",
+        "read-m9.replant.png": "34d5c0780113a74772e291df885f1c108b2eeae54a7b534d96d05d522d55c95f",
+        "read-m9.save.png": "77a37bf9fe43c3d4c718355f64483c970066cbeaeb7d9a8838122448c9d55e5e",
+        "read-m9.watch.png": "c3cb4fd776e4a45f1bb4d827c95d05d3edcb4b248e0a181072ecde4131caf432",
+        "read-plant.png": "c667f7b0a5a955c5a723bab94b4470482b24d0c6679740e8ca9c9baac51b6a5a",
+        "read-prep.start.png": "a6e6cc46e1e337a32b4e0bbae5430d13646e54fe64be2a810168ba8b73bbf008",
+        "read-range.foot.png": "1dcdb96566e9da6181e5f264e073ab0456ef7c281098c925ed22e45c69a708ec",
+        "read-recall.png": "7ce09f312a222058f301ab8ed6f359e5fdfc664a14f729775a317f7fb63f9516",
+        "read-skill.equip.png": "53d584e065584a19d0f60568481ab2e7c30fac40e4c61dd2430d6d3fa08320e1",
+        "read-skill.place.png": "d9ba95e11b2e26cd1a14acdcdbc7d99c632484857f00347c2bea03783b7fb014",
+        "read-skill.ready.png": "e3c6ad3d4cfb3b977e1e1e4b21ed28ef59334fe5d53c5f71590fcf963d03da6f",
+        "read-skill.start.png": "0ba675ea637e1a1c3e2496c65531fe160b9a3377a52c2e34fa270c1f4ff90fa7",
+        "read-warehouse.png": "167c083453e74db4e8b1d790c34d82852886b97472f98c28a983aff8212592e6",
+        "recall.png": "4a7dfbae1eb20a444b7d40eca9bb2132899354d68a3cfa3ad89fa729d37bd495",
+        "seed.png": "f1d36f46cc9e01c47224df7880808dd69e37589fd10832e8bcd58bc30a9e99f3",
+        "shop-equipped.png": "6216560904f44ec7234a3628041eb2b81ecdafd1e06ae0e5d1f1fc5d15ba8164"
+      },
+      "facts": {
+        "initial_wallet": 6000,
+        "native_modes": {
+          "actual-minigame": {
+            "pixels": "(960, 800)",
+            "sampled_visible_colors": 112,
+            "title": "陪伴团子桌宠",
+            "used": "[P: (0, 0), S: (960, 800)]"
+          },
+          "mode-garden": {
+            "pixels": "(960, 600)",
+            "sampled_visible_colors": 128,
+            "title": "陪伴团子桌宠",
+            "used": "[P: (0, 3), S: (945, 591)]"
+          },
+          "mode-main": {
+            "pixels": "(1600, 900)",
+            "sampled_visible_colors": 126,
+            "title": "守住萝卜田 · G004 · 梨园绕圈圈",
+            "used": "[P: (0, 0), S: (1600, 900)]"
+          },
+          "mode-pet": {
+            "pixels": "(472, 400)",
+            "sampled_visible_colors": 107,
+            "title": "陪伴团子桌宠",
+            "used": "[P: (119, 170), S: (172, 182)]"
+          }
+        },
+        "card_pack": {
+          "counter": 1,
+          "paid": 1900,
+          "wallet_after": 3800,
+          "wallet_before": 3900
+        },
+        "natural_purchase": {
+          "actor": "bigmouth",
+          "after": 3900,
+          "before": 9300,
+          "id": "straw_hat",
+          "price": 5400
+        },
+        "handbook_boss_entries": 14,
+        "settled_coins": 9300,
+        "m11_talent_provenance": {
+          "continued": true,
+          "quick": false
+        },
+        "tier": 2
+      }
+    },
+    "resume": {
+      "raw": "tmp/checks/m14-native-resume-85c760ca0160427e97df7fdc6fc4f5ff",
+      "receipt_sha256": "161acb6d0e1e3e43ad22b0e4cce00913edd592e9690a1232db7e0e24f5f2c7d5",
+      "verdict_sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8",
+      "verified_assertions": 6,
+      "native_window_frames": {
+        "reopened-main.png": "62ac3ace5e2717d2056b61b0e02f771e10c222754899ba516e2045efe08780b1"
+      },
+      "facts": {}
+    },
+    "loss": {
+      "raw": "tmp/checks/m14-native-loss-198809e993814db38ba0711feffad0f4",
+      "receipt_sha256": "911bdd96a93791bb72dbc669ec2c280b936bca387529256a0feae088c12b333f",
+      "verdict_sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8",
+      "verified_assertions": 12,
+      "native_window_frames": {
+        "natural-loss.png": "784edb20d24ae1716e19c92dc95f0f7faadebc94430a226ab6a0aef613f4f30f",
+        "retry-boundary.png": "9cb1e85d2ccce5b2a649b7072509318dd4d4a90b28ba40763e12a0843b5a4503",
+        "retry-preparation.png": "00ddc784d10326f7bdc82bbfc34998462bcfd870b733c0bbdf74e7ad0a875baf"
+      },
+      "facts": {
+        "retry": {
+          "after_choice": {
+            "coins": 3800,
+            "phase": "prep",
+            "wave": 1
+          },
+          "coins": 3800,
+          "error": "",
+          "expected_food": 4,
+          "expected_hp": 2,
+          "expected_phase": "reward",
+          "food": 4,
+          "guide": "",
+          "guide_after": "",
+          "hp": 2,
+          "label": "重打第 2 波",
+          "modal": true,
+          "phase": "reward",
+          "prior_coins": 3800,
+          "prior_hp": 0,
+          "prior_wave": 1,
+          "wave": 1
+        },
+        "weak_initial": {
+          "food": 4,
+          "guardians": [
+            {
+              "actor": "bigmouth",
+              "id": 1,
+              "pad": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

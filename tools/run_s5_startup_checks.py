@@ -20,6 +20,8 @@ def native_probe(executable, runtime, mode, launch, fixture):
         folder.mkdir()
         env[key] = str(folder)
     save = Path(env['APPDATA']) / 'GardenGuardS1/test_garden_guard_s5/save.json'
+    from opentracks_release import seed_smoke_receipt
+    seed_smoke_receipt(save.parent.parent)
     if mode != 'fresh':
         save.parent.mkdir(parents=True)
         save.write_bytes(fixture.read_bytes())

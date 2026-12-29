@@ -1,0 +1,86 @@
+{
+  "source": "tmp/checks/m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0",
+  "raw_sha256": {
+    "native.json": "7de0d9201c079fe45b46394d13bdc799529a4a5718cfc20cc582a20e9bb68c21",
+    "verdict.json": "a87e3750aeeafd76f9d541a5e410ffedee8c7a1aa96f7bbcf55faed053096939"
+  },
+  "evidence_kind": "native current source / actual battle accelerated / fresh natural economy / not human acceptance / synthetic terms receipt",
+  "assertions": 286,
+  "failures": [],
+  "entry": {
+    "isolated_expected": "D:/code/rabbit new art/cute-/tmp/checks/m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/appdata/GardenGuard",
+    "namespace": "GardenGuard",
+    "old_override_absent": true,
+    "scene": "res://scenes/garden_guard/campaign.tscn",
+    "user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m15-player-course-3b9572fdfa714d04a23fc4a2d53019a0/appdata/GardenGuard"
+  },
+  "initial_coins": 6000,
+  "stages": [
+    {
+      "played": "G001",
+      "before": 6000,
+      "after": 7600,
+      "continued_to": "G002"
+    },
+    {
+      "played": "G002",
+      "before": 7600,
+      "after": 9200,
+      "continued_to": "G003"
+    },
+    {
+      "played": "G003",
+      "before": 9200,
+      "after": 9300,
+      "continued_to": "G004"
+    }
+  ],
+  "talent": {
+    "coins_after": 7700,
+    "coins_before": 9200,
+    "id": "roots",
+    "price": 1500,
+    "rank_after": 1,
+    "rank_before": 0,
+    "scope": "native live G001/G002-cleared progression; not project owner QA"
+  },
+  "evolution": [
+    {
+      "actor": "bigmouth",
+      "uid": 1,
+      "tier_before": 0,
+      "tier_after": 1,
+      "food_before": 8,
+      "food_after": 4,
+      "before_wave": 2,
+      "verified_sprite": true
+    },
+    {
+      "actor": "bigmouth",
+      "uid": 1,
+      "tier_before": 1,
+      "tier_after": 2,
+      "food_before": 4,
+      "food_after": 0,
+      "before_wave": 4,
+      "verified_sprite": true
+    }
+  ],
+  "costume": {
+    "actor": "bigmouth",
+    "after": 3900,
+    "before": 9300,
+    "id": "straw_hat",
+    "price": 5400
+  },
+  "card_pack": {
+    "counter": 1,
+    "paid": 1900,
+    "wallet_after": 3800,
+    "wallet_before": 3900
+  },
+  "exit": {
+    "level": "G004",
+    "coins": 3800
+  }
+}

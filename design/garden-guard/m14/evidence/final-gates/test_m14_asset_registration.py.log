@@ -1,0 +1,23 @@
+test_changed_payload_inside_valid_pck (test_m14_asset_registration.ActualDeploymentGate.test_changed_payload_inside_valid_pck) ... ok
+test_forged_deployment_manifest_inside_valid_pck (test_m14_asset_registration.ActualDeploymentGate.test_forged_deployment_manifest_inside_valid_pck) ... ok
+test_missing_payload_inside_valid_pck (test_m14_asset_registration.ActualDeploymentGate.test_missing_payload_inside_valid_pck) ... ok
+test_real_recomputed_stage_matches_pack (test_m14_asset_registration.ActualDeploymentGate.test_real_recomputed_stage_matches_pack) ... ok
+test_staged_manifest_stamp_tampering (test_m14_asset_registration.ActualDeploymentGate.test_staged_manifest_stamp_tampering) ... ok
+test_duplicate_manifest_entry (test_m14_asset_registration.M14Registration.test_duplicate_manifest_entry) ... ok
+test_exact_independent_asset (test_m14_asset_registration.M14Registration.test_exact_independent_asset) ... ok
+test_extra_media (test_m14_asset_registration.M14Registration.test_extra_media) ... ok
+test_missing_required_source_template (test_m14_asset_registration.M14Registration.test_missing_required_source_template) ... ok
+test_no_prior_approval (test_m14_asset_registration.M14Registration.test_no_prior_approval) ... ok
+test_old_fixture_has_no_candidate (test_m14_asset_registration.M14Registration.test_old_fixture_has_no_candidate) ... ok
+test_same_count_but_different_approved_set_is_not_accepted (test_m14_asset_registration.M14Registration.test_same_count_but_different_approved_set_is_not_accepted) ... ok
+test_self_sealed_changed_deployment_guard (test_m14_asset_registration.M14Registration.test_self_sealed_changed_deployment_guard) ... ok
+test_self_sealed_changed_import_options (test_m14_asset_registration.M14Registration.test_self_sealed_changed_import_options) ... ok
+test_self_sealed_forged_image_even_if_source_also_changed (test_m14_asset_registration.M14Registration.test_self_sealed_forged_image_even_if_source_also_changed) ... ok
+test_self_sealed_wrong_source_template (test_m14_asset_registration.M14Registration.test_self_sealed_wrong_source_template) ... ok
+test_source_only_must_not_have_fake_generated_file (test_m14_asset_registration.M14Registration.test_source_only_must_not_have_fake_generated_file) ... ok
+test_wrong_original_binding (test_m14_asset_registration.M14Registration.test_wrong_original_binding) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.492s
+
+OK

@@ -1,0 +1,120 @@
+{
+  "scope": "Original native business API receipts, not a second execution on 23:05 HEAD. Original wallet/card invocation files do not record a source snapshot SHA: contents hashes authenticate the archived receipts only; never backfill source signature from current files. Prior failed receipts are explicitly excluded from pass count.",
+  "groups": {
+    "wallet": {
+      "origin": "tmp/checks/m14-wallet-dec49f0b2dd5424e97ca40771bc6ef16",
+      "files": [
+        {
+          "file": "invocation.json",
+          "sha256": "3f239793ca81b1a3ae5991d5e189469beb0b8f288ddc40f8b1e6567ade9177a3",
+          "bytes": 942
+        },
+        {
+          "file": "exit.json",
+          "sha256": "bb4b0fa4d213d756bb8e2266d20b81e5db340a3e307c9810f4583b02d7b70997",
+          "bytes": 105
+        },
+        {
+          "file": "engine.log",
+          "sha256": "53b275d55df031e6cb4471f5550e9cbb309af85ae9a70e0142afdca2a709e2eb",
+          "bytes": 107
+        },
+        {
+          "file": "godot.log",
+          "sha256": "6efbf346ffa9e995389f22a567e290714bb05332e3cc1df2cd03b1c0d36d8315",
+          "bytes": 104
+        },
+        {
+          "file": "wallet.json",
+          "sha256": "a34eb665f7b123947c56af2ef61a2640423dc4af790dce762ee441b887738a59",
+          "bytes": 18567
+        }
+      ]
+    },
+    "card": {
+      "origin": "tmp/checks/m14-card-de1654f745ef46c89dd8197866fb437d",
+      "files": [
+        {
+          "file": "invocation.json",
+          "sha256": "079131d3a9b7925f508ca6bf9e9daac8e854a50e3a32735a55be6964cb0c36e3",
+          "bytes": 928
+        },
+        {
+          "file": "exit.json",
+          "sha256": "bb4b0fa4d213d756bb8e2266d20b81e5db340a3e307c9810f4583b02d7b70997",
+          "bytes": 105
+        },
+        {
+          "file": "engine.log",
+          "sha256": "a44b2091f8fd8e2f2ad4cd312a8647afe55bf266472445d09c05cf386157ebdc",
+          "bytes": 101
+        },
+        {
+          "file": "godot.log",
+          "sha256": "7dde4351bc6327f45100d609b974255789f71b1a613942740b82d1a6ecec7e5a",
+          "bytes": 98
+        },
+        {
+          "file": "card.json",
+          "sha256": "2292b91cfa2e62614697a1fe861f2a89febcff70d6d673bc9e779e37f5bb975d",
+          "bytes": 3520
+        }
+      ]
+    },
+    "prior-false-green": {
+      "origin": "tmp/checks/m14-wallet-dd8334c3b4744743b0288b0ffdeb4fe4",
+      "files": [
+        {
+          "file": "invocation.json",
+          "sha256": "f2abc1d51070d9436dbaed2296b57e9b13d8c11fd021340b303ee1b58da3eefc",
+          "bytes": 942
+        },
+        {
+          "file": "exit.json",
+          "sha256": "c0f94052c707fd195f1a9236f5b368ca97be8e9d4df7e257bb54243c8146ac91",
+          "bytes": 411
+        },
+        {
+          "file": "engine.log",
+          "sha256": "74b8263ec1527e4e75d12128cc307b11e01628e18e9a3aae0e61f36b412506aa",
+          "bytes": 685
+        },
+        {
+          "file": "godot.log",
+          "sha256": "6f8d36e41ee4e4d6c66c3da4c7b2c1dfd9880fdd315cb0411b4c7f8fa48949f2",
+          "bytes": 425
+        },
+        {
+          "file": "wallet.json",
+          "sha256": "b6aad1fb3bd6bf284487fe0c2e5b0dec5a2da0777ed9b6036f9edc4d82823662",
+          "bytes": 15931
+        }
+      ]
+    },
+    "prior-first-failed": {
+      "origin": "tmp/checks/m14-wallet-e76616076988489ebe7967baa272a193",
+      "files": [
+        {
+          "file": "invocation.json",
+          "sha256": "e9274834d5956bc72b5da3c1159819743f2ff13a8282963e66adfc77b3539f67",
+          "bytes": 942
+        },
+        {
+          "file": "exit.json",
+          "sha256": "9dd0581652cb2cecde8a30fd1e53e614d3cb663958ce8f1002a7c6add9dc62f2",
+          "bytes": 617
+        },
+        {
+          "file": "engine.log",
+          "sha256": "ee270c89355d477721a9f841908ac0bf5ac1d19dd309d5fba8447830dedf8d3e",
+          "bytes": 437
+        },
+        {
+          "file": "godot.log",
+          "sha256": "2539c12f45f8df0f37816babd0c75dc418c3347585d26c96b8d96ac4f4afa997",
+          "bytes": 431
+        }
+      ]
+    }
+  }
+}

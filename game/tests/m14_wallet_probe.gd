@@ -248,6 +248,7 @@ func capped_outpost()->void:
 func _initialize()->void:
 	if DisplayServer.get_name()!="headless" or "--test-user" not in OS.get_cmdline_user_args():
 		quit(2);return
+	disk.player_profile="--m15-formal-qa" in OS.get_cmdline_user_args()
 	Engine.set_meta("garden_guard_m14_campaign",true)
 	call_deferred("run")
 

@@ -18,6 +18,10 @@
 | `Arcade-Bubbles-MIT.txt` | godot_bubbleshooter（Civax） | MIT |
 | `Arcade-Breakout-MIT.txt` | godot-breakout（Mads） | MIT |
 | `Shapita-Foil-MIT.txt` | Card Shop Lite 两份 Shader | MIT |
+| `OpenTracks-21845.md` | 秘境の地及全曲共用的日文音源许可原文 | OpenTracks 自定义许可 |
+| `OpenTracks-22744.md` | 萤火幽林 | OpenTracks 自定义许可 |
+| `OpenTracks-23333.md` | 游乐园大厅 | OpenTracks 自定义许可 |
+| `OpenTracks-23634.md` | 金秋丰收镇 | OpenTracks 自定义许可 |
 | `OpenTracks-Sweet-Shade.md` | Sweet Shade in Summer Noon | OpenTracks 自定义许可 |
 | `OpenTracks-24105.md` | Dappled Afternoon · 小院第二首轮播曲 | OpenTracks 自定义许可 |
 | `OpenTracks-24146.md` | Margaret · 主线整备阶段配乐 | OpenTracks 自定义许可 |

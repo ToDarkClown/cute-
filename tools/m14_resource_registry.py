@@ -4,7 +4,9 @@ python -B -X utf8 tools/m14_resource_registry.py --write ; repeat without --writ
 """
 from m14_resources import *
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--write',action='store_true');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--write',action='store_true');ap.add_argument('--formal',action='store_true',help='M15: store offline evidence separately from historic C');a=ap.parse_args()
+    dest=ROOT/'design/garden-guard/m15/evidence/resources' if a.formal else DOC
+    rev='M15' if a.formal else 'M14'
     reg=Builder(a.write);reg.make_runtime();reg.make_homes();reg.make_maps()
     index={'schema':'garden-guard.player-resources/1','maps':reg.maps,'homes':reg.homes,'runtime':reg.runtime,'world_assets':sorted(reg.world_edges)}
     b=canon(index);meta=reg.emit(OUT/'index.json',b,'release-index')
@@ -28,8 +30,8 @@ def main():
     counts=dict(collections.Counter(x[0] for x in dyn))
     if len(inv)!=393 or len(dyn)!=250:raise ValueError('Historical baseline moved; inspect changed audit input')
     details={'schema':'m14.development-resource-disposition/1','historical_runtime_rows':len(inv),'literal':sum(x['literal_player_edge'] for x in inv),'witness_only':sum(not x['literal_player_edge'] for x in inv),'rows':inv,'historical_dynamic_sites':[{'category':x[0],'file':x[1],'line':x[2],'operation':x[3]} for x in dyn],'dynamic_groups':counts,'sources':reg.witness,'active_poses':reg.formlog,'scope':'Resource inventory; runtime script and IO decisions are independently verified by the code audit.'}
-    reg.sync(DOC/'M14-resource-provenance.json',canon(details))
-    reg.sync(DOC/'M14-resource-allowlist.json',canon({'schema':'m14.release-resource-inputs/1','coverage':'M14 player data + resource catalog only; union with host dependency closure, engine imports, legally cleared existing assets and required license files','files':[reg.whitelist[n] for n in sorted(reg.whitelist)],'import_inputs':list(reg.options.values())}))
+    reg.sync(dest/(rev+'-resource-provenance.json'),canon(details))
+    reg.sync(dest/(rev+'-resource-allowlist.json'),canon({'schema':'m14.release-resource-inputs/1','coverage':'M14 player data + resource catalog only; union with host dependency closure, engine imports, legally cleared existing assets and required license files','files':[reg.whitelist[n] for n in sorted(reg.whitelist)],'import_inputs':list(reg.options.values())}))
     stats={'schema':'m14.resource-production/1','maps':len(reg.maps),'warehouses':len(reg.homes),'faces':sum(map(len,reg.homes.values())),'unique_runtime_resources':len(reg.runtime),'resource_sha256':meta['sha256'],'waves':sum(x['waves'] for x in reg.maps.values()),'direct_before_player_choices':sum(x['direct_before_choices'] for x in reg.maps.values()),'active_forms':len(reg.formlog),'active_pose_sheets':sum(len(x['clips']) for x in reg.formlog.values()),'categories':dict(collections.Counter(x['kind'] for x in reg.whitelist.values())),'offline_only':True}
-    reg.sync(DOC/'M14-resource-summary.json',canon(stats));print(json.dumps(stats,ensure_ascii=True))
+    reg.sync(dest/(rev+'-resource-summary.json'),canon(stats));print(json.dumps(stats,ensure_ascii=True))
 if __name__=='__main__':main()

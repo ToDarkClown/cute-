@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-28",
   "project": "守住萝卜田与桌边团子兔",
   "release_target": "Steam Windows 商业发行，闭源",
   "policy": {
@@ -342,7 +342,7 @@
       "license": "OpenTracks Audio Source Usage License（自定义）",
       "license_file": "licenses/OpenTracks-Sweet-Shade.md",
       "pck_path": null,
-      "scope": "可选本地主线背景音乐。正式 Windows 导出排除本曲，待发行侧保护措施确认后另行评估。",
+      "scope": "春区主线背景音乐，限游戏导入资源，禁止单独分发。",
       "local_files": [
         "game/scripts/garden_guard/audio_service.gd"
       ],
@@ -666,6 +666,12 @@
       "required_action": "按批次绑定模型、日期、条款版本与输入；在 Steam Content Survey 中如实申报预生成图像。"
     }
   ],
+  "opentracks": {
+    "policy": "tools/policy_garden_guard_opentracks.json",
+    "terms": "data/opentracks_terms.txt",
+    "license_text": "licenses/OpenTracks-21845.md",
+    "distribution": "imported_bgm_with_terms"
+  },
   "supporting_files": [
     "licenses/KuroCat-source.md",
     "licenses/Radish-Sky-sources.md",

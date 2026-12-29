@@ -46,9 +46,9 @@ S7 萝卜游乐园源码、功能及美术开发结束。后续仅接受明确 B
 - 修改素材登记、Godot 工程、资源或导入流程前，阅读 `.cursor/rules/art-assets.mdc` 和 `tools/README.md`。
 - 新用途以 `design/garden-guard/asset_plan.json` 为方案依据；状态为 proposed 的计划不是导入许可。S1 须建立独立的实际登记、审核基线与新增美术清单。
 
-- 每次涉及素材或工程的修改后，运行 `powershell -NoProfile -File tools/check.ps1`；存在工程时必须包含 Godot 资源检查。
-- 新建工程或交付可玩版本时运行 `tools/check.ps1 -RequireGame`；缺少工程或引擎检查失败都不得作为通过。
-- 修改检查器后运行 `python -m unittest discover -s tools/tests -v`，并用本机 Godot 运行 `tools/test_godot_checker.py --godot <引擎路径>`。
+- 测试范围（2026-12-28）：非大型改动默认只跑受影响的专项。配置、文案、局部修复、单个检查器修改及常规打包不自动触发全量。只有大型改动或用户明确特别要求时才跑全量，用户明确限定测试范围时以当次要求为准。适用于 Python 全量发现、全工程联合检查及整套 Godot 回归，优先于其他文件中的旧默认规则。
+- 按变更选择对应的单元测试、Godot 资源或运行检查。打包仍须核对实际产物、许可、启动与本次指定功能。未跑的项目不得标为通过。测试隔离、进程串行和异常停止约束不变。
+- 大型改动需要全量时，工程检查使用 tools/check.ps1（新工程或可玩交付加 -RequireGame），Python 使用 python -m unittest discover -s tools/tests -v，检查器回归使用 tools/test_godot_checker.py --godot <引擎路径>。
 - 源素材与 ZIP 保持不变。不要混入其他作者素材，不把备用、预览或排除文件直接复制进工程；按新方案逐项审核。
 - 业务状态先提交再播放表现；任何动画、粒子或跳过动画都不得重复扣粮、入库、结算伤害、发奖或推进种植。
 - 默认 Godot Standard、GDScript、Compatibility，工程放 `game/`。本方案已授权布阵守护与桌边陪伴；不扩展到探索、繁殖、联网或未列出的内容。

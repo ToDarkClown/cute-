@@ -6,6 +6,8 @@ extends Control
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Scout = preload("res://scripts/garden_guard/s7_frontline_outpost.gd")
 
+const PlayerWords = preload("res://scripts/garden_guard/campaign_player_words.gd")
+
 var app: Node
 var current_battle_id := ""
 var pinned := false
@@ -160,7 +162,9 @@ func _process(dt: float) -> void:
 		pill_btn.position = pr.position
 		pill_btn.size = pr.size
 		var reward := int(st.get("reward", 0))
-		if not alive:
+		if m.has_method("m14_pending"):
+			pill_btn.text = PlayerWords.outpost_banner(st)[0]
+		elif not alive:
 			pill_btn.text = "前哨已退场 · 守仓仍可通关"
 		elif bool(st.get("claimed", false)):
 			pill_btn.text = "前哨 %d/%d · 本档已领" % [int(st.hp), int(st.max_hp)]
@@ -210,7 +214,10 @@ func _draw() -> void:
 		var title: String
 		var line1: String
 		var line2: String
-		if not alive:
+		if app.model.has_method("m14_pending"):
+			var live:=PlayerWords.outpost_banner(st)
+			title=live[1];line1=live[2];line2=live[3]
+		elif not alive:
 			title = "前哨已退场 · 本局无前哨保护奖励"
 			line1 = "本局通关不再额外发放 +%d 模拟金币；守住仓库仍可通关" % reward
 			line2 = "隔离试玩预览（不影响正式钱包）· 重开可再次尝试保全前哨"

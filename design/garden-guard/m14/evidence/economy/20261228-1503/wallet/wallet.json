@@ -1,0 +1,884 @@
+{
+  "case_type": "real Godot business APIs / controlled battle terminal and boundary balances; not player or independent QA",
+  "checks": [
+    {
+      "case": "normal",
+      "details": "",
+      "name": "new isolated disk slot",
+      "ok": true
+    },
+    {
+      "case": "normal",
+      "name": "real map treasure",
+      "ok": true
+    },
+    {
+      "case": "normal",
+      "details": [
+        94,
+        95,
+        109,
+        110
+      ],
+      "name": "G143 real 2x2 cache, single award",
+      "ok": true
+    },
+    {
+      "case": "normal",
+      "details": "",
+      "name": "victory committed",
+      "ok": true
+    },
+    {
+      "case": "normal",
+      "name": "display equals actual credit",
+      "ok": true
+    },
+    {
+      "case": "normal",
+      "details": [
+        "box",
+        398
+      ],
+      "name": "conservation and frozen cache price",
+      "ok": true
+    },
+    {
+      "case": "normal",
+      "name": "one durable transaction for wallet + progress + box",
+      "ok": true
+    },
+    {
+      "case": "normal",
+      "name": "clear retained at cap",
+      "ok": true
+    },
+    {
+      "case": "normal",
+      "name": "no false fully-claimed flag",
+      "ok": true
+    },
+    {
+      "case": "normal",
+      "name": "double settle rejected",
+      "ok": true
+    },
+    {
+      "case": "normal",
+      "name": "issuer ledger passes validation",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "details": "",
+      "name": "new isolated disk slot",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "real map treasure",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "details": [
+        94,
+        95,
+        109,
+        110
+      ],
+      "name": "G143 real 2x2 cache, single award",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "details": "",
+      "name": "victory committed",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "display equals actual credit",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "details": [
+        "box",
+        398
+      ],
+      "name": "conservation and frozen cache price",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "one durable transaction for wallet + progress + box",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "clear retained at cap",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "no false fully-claimed flag",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "double settle rejected",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "issuer ledger passes validation",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "details": "",
+      "name": "disk reopen",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "pending survived genuine close/reopen",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "full wallet manual retry does not consume entitlement",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "partial redemption equals new capacity",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "all remaining rewards redeemed once",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "paid cache is now claimed",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "details": "",
+      "name": "disk reopen",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "no second credit after reopen",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "legitimate replay only, cannot farm cache",
+      "ok": true
+    },
+    {
+      "case": "one-free",
+      "name": "replay cannot overfill wallet",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "details": "",
+      "name": "new isolated disk slot",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "real map treasure",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "details": [
+        94,
+        95,
+        109,
+        110
+      ],
+      "name": "G143 real 2x2 cache, single award",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "details": "",
+      "name": "victory committed",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "display equals actual credit",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "details": [
+        "box",
+        398
+      ],
+      "name": "conservation and frozen cache price",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "one durable transaction for wallet + progress + box",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "clear retained at cap",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "no false fully-claimed flag",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "double settle rejected",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "issuer ledger passes validation",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "details": "",
+      "name": "disk reopen",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "pending survived genuine close/reopen",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "full wallet manual retry does not consume entitlement",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "partial redemption equals new capacity",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "all remaining rewards redeemed once",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "paid cache is now claimed",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "details": "",
+      "name": "disk reopen",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "no second credit after reopen",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "legitimate replay only, cannot farm cache",
+      "ok": true
+    },
+    {
+      "case": "at-cap",
+      "name": "replay cannot overfill wallet",
+      "ok": true
+    },
+    {
+      "case": "exact",
+      "details": "",
+      "name": "new isolated disk slot",
+      "ok": true
+    },
+    {
+      "case": "exact",
+      "name": "real map treasure",
+      "ok": true
+    },
+    {
+      "case": "exact",
+      "details": [
+        94,
+        95,
+        109,
+        110
+      ],
+      "name": "G143 real 2x2 cache, single award",
+      "ok": true
+    },
+    {
+      "case": "exact",
+      "details": "",
+      "name": "victory committed",
+      "ok": true
+    },
+    {
+      "case": "exact",
+      "name": "display equals actual credit",
+      "ok": true
+    },
+    {
+      "case": "exact",
+      "details": [
+        "box",
+        398
+      ],
+      "name": "conservation and frozen cache price",
+      "ok": true
+    },
+    {
+      "case": "exact",
+      "name": "one durable transaction for wallet + progress + box",
+      "ok": true
+    },
+    {
+      "case": "exact",
+      "name": "clear retained at cap",
+      "ok": true
+    },
+    {
+      "case": "exact",
+      "name": "no false fully-claimed flag",
+      "ok": true
+    },
+    {
+      "case": "exact",
+      "name": "double settle rejected",
+      "ok": true
+    },
+    {
+      "case": "exact",
+      "name": "issuer ledger passes validation",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "details": "",
+      "name": "new isolated disk slot",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "real map treasure",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "details": [
+        94,
+        95,
+        109,
+        110
+      ],
+      "name": "G143 real 2x2 cache, single award",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "details": "",
+      "name": "victory committed",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "display equals actual credit",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "details": [
+        "box",
+        398
+      ],
+      "name": "conservation and frozen cache price",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "one durable transaction for wallet + progress + box",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "clear retained at cap",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "no false fully-claimed flag",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "double settle rejected",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "issuer ledger passes validation",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "details": "",
+      "name": "disk reopen",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "pending survived genuine close/reopen",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "full wallet manual retry does not consume entitlement",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "partial redemption equals new capacity",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "all remaining rewards redeemed once",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "paid cache is now claimed",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "details": "",
+      "name": "disk reopen",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "no second credit after reopen",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "legitimate replay only, cannot farm cache",
+      "ok": true
+    },
+    {
+      "case": "partial-box",
+      "name": "replay cannot overfill wallet",
+      "ok": true
+    },
+    {
+      "case": "recovery",
+      "details": "",
+      "name": "new isolated disk slot",
+      "ok": true
+    },
+    {
+      "case": "recovery",
+      "name": "defeat cannot post broken cache",
+      "ok": true
+    },
+    {
+      "case": "recovery",
+      "name": "persist preceding state",
+      "ok": true
+    },
+    {
+      "case": "recovery",
+      "name": "publish fault rejects entire win",
+      "ok": true
+    },
+    {
+      "case": "recovery",
+      "name": "wallet, progress, achievements and box rolled back together",
+      "ok": true
+    },
+    {
+      "case": "recovery",
+      "name": "retry after failed write credits once",
+      "ok": true
+    },
+    {
+      "case": "recovery",
+      "name": "first original transaction accepted",
+      "ok": true
+    },
+    {
+      "case": "recovery",
+      "name": "132 genuine wallet rows, batch 0",
+      "ok": true
+    },
+    {
+      "case": "recovery",
+      "name": "132 genuine wallet rows, batch 1",
+      "ok": true
+    },
+    {
+      "case": "recovery",
+      "details": "",
+      "name": "disk reopen",
+      "ok": true
+    },
+    {
+      "case": "recovery",
+      "name": "original short wallet ledger rotated",
+      "ok": true
+    },
+    {
+      "case": "recovery",
+      "name": "durable duplicate rejected beyond 256 with memory rollback",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "details": "",
+      "name": "new isolated disk slot",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "name": "campaign income posted",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "details": {
+        "active": false,
+        "can_afford": true,
+        "gate": "",
+        "gate_open": true,
+        "has_parent": true,
+        "inherited": false,
+        "maxed": false,
+        "maximum": 1,
+        "next": {
+          "cost": 1500,
+          "effects": {},
+          "gate": "",
+          "text": "所有守卫的作用范围 +8。"
+        },
+        "price": 1500,
+        "rank": 0,
+        "ready": true,
+        "reason": ""
+      },
+      "name": "victory makes unaffordable talent affordable",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "name": "talent paid from campaign wallet",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "details": "",
+      "name": "disk reopen",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "details": {
+        "actor": "bigmouth",
+        "arcane_resist_pct": 0,
+        "armor": 0,
+        "attack_rate": 1.0,
+        "block": 1,
+        "cost": 2,
+        "damage": 8,
+        "damage_type": "physical",
+        "hp": 78,
+        "id": "bigmouth",
+        "interval_multiplier_applied": 1.0,
+        "interval_ticks": 21,
+        "name": "菜叶柯基",
+        "physical_resist_pct": 15,
+        "push": 48,
+        "radius": 94,
+        "role": "拦截／承伤",
+        "seal_shield": 5,
+        "skill": {
+          "cooldown_ticks": 160,
+          "damage_reduction_pct": 30,
+          "duration_ticks": 40,
+          "id": "brace",
+          "name": "护田架势",
+          "trigger": "至少阻挡1名敌人且生命低于60%时自动触发；进波首次就绪；减伤在抗性后按整数四舍五入。"
+        },
+        "strength": "把两只怪留在远程火力内；配医师承接持续压力。",
+        "weakness": "单体输出和短射程；群怪溢出、鼹鼠绕行、三名以上攻击者仍需群攻处理。"
+      },
+      "name": "purchased talent applied to next battle snapshot",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "name": "next campaign income available to shop",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "name": "shop purchase + equip committed together",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "details": "clover_pin",
+      "name": "one affordable canonical hat equipped",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "name": "enter actual arcade activity",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "details": 120,
+      "name": "game result reached campaign wallet",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "name": "reopened result does not pay twice",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "details": "白萝卜 +1 · 获得金币 +160",
+      "name": "garden harvest enters same wallet",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "details": "",
+      "name": "disk reopen",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "name": "balance, cosmetic and garden/pet state survived close and reopen",
+      "ok": true
+    },
+    {
+      "case": "crossmode",
+      "name": "equipped item survives across views",
+      "ok": true
+    },
+    {
+      "case": "outpost",
+      "details": "",
+      "name": "new isolated disk slot",
+      "ok": true
+    },
+    {
+      "case": "outpost",
+      "name": "actual outpost bound",
+      "ok": true
+    },
+    {
+      "case": "outpost",
+      "name": "protected outpost victory",
+      "ok": true
+    },
+    {
+      "case": "outpost",
+      "details": {
+        "all_pending": 0,
+        "applied": 3800,
+        "awards": [
+          "win/mission_1/base",
+          "outpost/G041"
+        ],
+        "parts": {
+          "base": {
+            "applied": 2800,
+            "pending": 0,
+            "quoted": 2800
+          },
+          "outpost": {
+            "applied": 1000,
+            "pending": 0,
+            "quoted": 1000
+          }
+        },
+        "pending": 0,
+        "quoted": 3800,
+        "treasure_applied": 0,
+        "treasure_quoted": 0
+      },
+      "name": "outpost 1000, included exactly once",
+      "ok": true
+    },
+    {
+      "case": "outpost",
+      "details": "",
+      "name": "disk reopen",
+      "ok": true
+    },
+    {
+      "case": "outpost",
+      "name": "replay does not pay second outpost",
+      "ok": true
+    },
+    {
+      "case": "outpost-full",
+      "details": "",
+      "name": "new isolated disk slot",
+      "ok": true
+    },
+    {
+      "case": "outpost-full",
+      "name": "protected outpost at cap keeps clear",
+      "ok": true
+    },
+    {
+      "case": "outpost-full",
+      "name": "unpaid outpost entitlement reserved, not claimed",
+      "ok": true
+    },
+    {
+      "case": "outpost-full",
+      "details": "",
+      "name": "disk reopen",
+      "ok": true
+    },
+    {
+      "case": "outpost-full",
+      "name": "protected outpost recovered at true amount",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "rows": {
+    "at-cap": {
+      "all_pending": 4748,
+      "applied": 0,
+      "awards": [
+        "win/mission_1/base",
+        "treasure/G143/box"
+      ],
+      "parts": {
+        "base": {
+          "applied": 0,
+          "pending": 4350,
+          "quoted": 4350
+        }
+      },
+      "pending": 4748,
+      "quoted": 4748,
+      "treasure_applied": 0,
+      "treasure_quoted": 398
+    },
+    "cross": {
+      "after_garden_arcade": 5677,
+      "after_talent": 4747,
+      "after_victory": 6247,
+      "box": "box",
+      "hat": "clover_pin",
+      "initial": 1499,
+      "talent_price": 1500
+    },
+    "exact": {
+      "all_pending": 0,
+      "applied": 4748,
+      "awards": [
+        "win/mission_1/base",
+        "treasure/G143/box"
+      ],
+      "parts": {
+        "base": {
+          "applied": 4350,
+          "pending": 0,
+          "quoted": 4350
+        }
+      },
+      "pending": 0,
+      "quoted": 4748,
+      "treasure_applied": 398,
+      "treasure_quoted": 398
+    },
+    "normal": {
+      "all_pending": 0,
+      "applied": 4748,
+      "awards": [
+        "win/mission_1/base",
+        "treasure/G143/box"
+      ],
+      "parts": {
+        "base": {
+          "applied": 4350,
+          "pending": 0,
+          "quoted": 4350
+        }
+      },
+      "pending": 0,
+      "quoted": 4748,
+      "treasure_applied": 398,
+      "treasure_quoted": 398
+    },
+    "one-free": {
+      "all_pending": 4747,
+      "applied": 1,
+      "awards": [
+        "win/mission_1/base",
+        "treasure/G143/box"
+      ],
+      "parts": {
+        "base": {
+          "applied": 1,
+          "pending": 4349,
+          "quoted": 4350
+        }
+      },
+      "pending": 4747,
+      "quoted": 4748,
+      "treasure_applied": 0,
+      "treasure_quoted": 398
+    },
+    "partial-box": {
+      "all_pending": 397,
+      "applied": 4351,
+      "awards": [
+        "win/mission_1/base",
+        "treasure/G143/box"
+      ],
+      "parts": {
+        "base": {
+          "applied": 4350,
+          "pending": 0,
+          "quoted": 4350
+        }
+      },
+      "pending": 397,
+      "quoted": 4748,
+      "treasure_applied": 1,
+      "treasure_quoted": 398
+    }
+  }
+}

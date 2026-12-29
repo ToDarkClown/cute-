@@ -1,0 +1,579 @@
+{
+  "before": true,
+  "errors": [],
+  "records": [
+    {
+      "case": "G001-normal",
+      "dpi": 192,
+      "nodes": {
+        "@Button@53": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            997.0,
+            171.0,
+            144.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Button@58": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            1147.0,
+            171.0,
+            144.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Button@63": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            997.0,
+            239.0,
+            144.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Button@68": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            1147.0,
+            239.0,
+            144.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Button@73": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            997.0,
+            307.0,
+            144.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Button@78": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            1147.0,
+            307.0,
+            144.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Button@83": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            997.0,
+            375.0,
+            144.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Button@88": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            1147.0,
+            375.0,
+            144.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Control@34": {
+          "min": [
+            0.0,
+            0.0
+          ],
+          "rect": [
+            12.0,
+            90.0,
+            960.0,
+            540.0
+          ]
+        },
+        "BattleFacilities": {
+          "min": [
+            64.0,
+            30.0
+          ],
+          "rect": [
+            1147.0,
+            600.0,
+            151.0,
+            30.0
+          ],
+          "text": "路线设施"
+        },
+        "BattleInfo": {
+          "min": [
+            82.0,
+            38.0
+          ],
+          "rect": [
+            1216.0,
+            90.0,
+            82.0,
+            38.0
+          ],
+          "text": "本局信息"
+        },
+        "BattleSidebar": {
+          "min": [
+            308.0,
+            540.0
+          ],
+          "rect": [
+            990.0,
+            90.0,
+            308.0,
+            540.0
+          ]
+        },
+        "GuardCapacity": {
+          "min": [
+            147.0,
+            21.0
+          ],
+          "rect": [
+            1053.0,
+            143.0,
+            147.0,
+            21.0
+          ],
+          "text": "在场0（倒地0） · 空地64"
+        },
+        "GuardRosterHeader": {
+          "min": [
+            294.0,
+            22.0
+          ],
+          "rect": [
+            997.0,
+            143.0,
+            294.0,
+            22.0
+          ]
+        },
+        "GuardRosterPanel": {
+          "min": [
+            308.0,
+            308.0
+          ],
+          "rect": [
+            990.0,
+            136.0,
+            308.0,
+            308.0
+          ]
+        },
+        "MainFarm": {
+          "min": [
+            0.0,
+            140.0
+          ],
+          "rect": [
+            990.0,
+            452.0,
+            308.0,
+            140.0
+          ]
+        },
+        "Plot1": {
+          "min": [
+            0.0,
+            0.0
+          ],
+          "rect": [
+            1000.0,
+            482.0,
+            120.0,
+            100.0
+          ],
+          "text": ""
+        },
+        "Plot2": {
+          "min": [
+            0.0,
+            0.0
+          ],
+          "rect": [
+            1126.0,
+            482.0,
+            120.0,
+            100.0
+          ],
+          "text": ""
+        },
+        "RosterPhaseTag": {
+          "min": [
+            85.0,
+            19.0
+          ],
+          "rect": [
+            1206.0,
+            144.0,
+            85.0,
+            19.0
+          ],
+          "text": "备战期 · 可招募"
+        },
+        "WaveForecast": {
+          "min": [
+            114.0,
+            38.0
+          ],
+          "rect": [
+            990.0,
+            90.0,
+            220.0,
+            38.0
+          ],
+          "text": "第 1/2 波 · 2 只 ›"
+        }
+      },
+      "viewport": [
+        0.0,
+        0.0,
+        1280.0,
+        720.0
+      ],
+      "violations": [
+        "BattleSidebar outside sidebar",
+        "RosterPhaseTag outside sidebar",
+        "GuardRosterPanel outside sidebar",
+        "GuardRosterHeader outside sidebar",
+        "BattleInfo outside sidebar",
+        "MainFarm outside sidebar",
+        "BattleFacilities outside sidebar",
+        "@Button@58 outside sidebar",
+        "@Button@68 outside sidebar",
+        "@Button@78 outside sidebar",
+        "@Button@88 outside sidebar",
+        "sidebar changed"
+      ],
+      "window": [
+        1600.0,
+        900.0
+      ],
+      "window_mode": 0
+    },
+    {
+      "case": "G001-large",
+      "dpi": 192,
+      "nodes": {
+        "@Button@225": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            997.0,
+            172.0,
+            167.0,
+            63.0
+          ],
+          "text": ""
+        },
+        "@Button@230": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            1170.0,
+            172.0,
+            167.0,
+            63.0
+          ],
+          "text": ""
+        },
+        "@Button@235": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            997.0,
+            241.0,
+            167.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Button@240": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            1170.0,
+            241.0,
+            167.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Button@245": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            997.0,
+            309.0,
+            167.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Button@250": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            1170.0,
+            309.0,
+            167.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Button@255": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            997.0,
+            377.0,
+            167.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Button@260": {
+          "min": [
+            0.0,
+            62.0
+          ],
+          "rect": [
+            1170.0,
+            377.0,
+            167.0,
+            62.0
+          ],
+          "text": ""
+        },
+        "@Control@206": {
+          "min": [
+            0.0,
+            0.0
+          ],
+          "rect": [
+            12.0,
+            90.0,
+            960.0,
+            540.0
+          ]
+        },
+        "BattleFacilities": {
+          "min": [
+            72.0,
+            30.0
+          ],
+          "rect": [
+            1170.0,
+            600.0,
+            174.0,
+            30.0
+          ],
+          "text": "路线设施"
+        },
+        "BattleInfo": {
+          "min": [
+            82.0,
+            38.0
+          ],
+          "rect": [
+            1262.0,
+            90.0,
+            82.0,
+            38.0
+          ],
+          "text": "本局信息"
+        },
+        "BattleSidebar": {
+          "min": [
+            354.0,
+            539.0
+          ],
+          "rect": [
+            990.0,
+            90.0,
+            354.0,
+            540.0
+          ]
+        },
+        "GuardCapacity": {
+          "min": [
+            170.0,
+            24.0
+          ],
+          "rect": [
+            1061.0,
+            142.0,
+            170.0,
+            24.0
+          ],
+          "text": "在场0（倒地0） · 空地64"
+        },
+        "GuardRosterHeader": {
+          "min": [
+            340.0,
+            24.0
+          ],
+          "rect": [
+            997.0,
+            142.0,
+            340.0,
+            24.0
+          ]
+        },
+        "GuardRosterPanel": {
+          "min": [
+            354.0,
+            310.0
+          ],
+          "rect": [
+            990.0,
+            135.0,
+            354.0,
+            311.0
+          ]
+        },
+        "MainFarm": {
+          "min": [
+            0.0,
+            140.0
+          ],
+          "rect": [
+            990.0,
+            453.0,
+            354.0,
+            140.0
+          ]
+        },
+        "Plot1": {
+          "min": [
+            0.0,
+            0.0
+          ],
+          "rect": [
+            1000.0,
+            483.0,
+            120.0,
+            100.0
+          ],
+          "text": ""
+        },
+        "Plot2": {
+          "min": [
+            0.0,
+            0.0
+          ],
+          "rect": [
+            1126.0,
+            483.0,
+            120.0,
+            100.0
+          ],
+          "text": ""
+        },
+        "RosterPhaseTag": {
+          "min": [
+            100.0,
+            22.0
+          ],
+          "rect": [
+            1237.0,
+            143.0,
+            100.0,
+            22.0
+          ],
+          "text": "备战期 · 可招募"
+        },
+        "WaveForecast": {
+          "min": [
+            129.0,
+            38.0
+          ],
+          "rect": [
+            990.0,
+            90.0,
+            266.0,
+            38.0
+          ],
+          "text": "第 1/2 波 · 2 只 ›"
+        }
+      },
+      "viewport": [
+        0.0,
+        0.0,
+        1280.0,
+        720.0
+      ],
+      "violations": [
+        "BattleSidebar outside sidebar",
+        "RosterPhaseTag outside sidebar",
+        "GuardRosterPanel outside sidebar",
+        "GuardRosterHeader outside sidebar",
+        "BattleInfo outside sidebar",
+        "MainFarm outside sidebar",
+        "BattleFacilities outside sidebar",
+        "@Button@230 outside sidebar",
+        "@Button@240 outside sidebar",
+        "@Button@250 outside sidebar",
+        "@Button@260 outside sidebar",
+        "sidebar changed"
+      ],
+      "window": [
+        1600.0,
+        900.0
+      ],
+      "window_mode": 0
+    }
+  ],
+  "schema": "m15.control-geometry/1"
+}

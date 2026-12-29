@@ -1,0 +1,105 @@
+{
+	"cases": [
+		{
+			"case": "four distinct accepted",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse duplicate: APPDATA as LOCALAPPDATA",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse duplicate: APPDATA as TEMP",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse duplicate: APPDATA as TMP",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse missing APPDATA",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse duplicate: LOCALAPPDATA as APPDATA",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse duplicate: LOCALAPPDATA as TEMP",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse duplicate: LOCALAPPDATA as TMP",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse missing LOCALAPPDATA",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse duplicate: TEMP as APPDATA",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse duplicate: TEMP as LOCALAPPDATA",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse duplicate: TEMP as TMP",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse missing TEMP",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse duplicate: TMP as APPDATA",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse duplicate: TMP as LOCALAPPDATA",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse duplicate: TMP as TEMP",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse missing TMP",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse different temporary parent",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "refuse unmarked explicit profile",
+			"detail": null,
+			"ok": true
+		}
+	],
+	"done": true,
+	"failures": [],
+	"native_pid": 25540,
+	"revision": 0,
+	"root": "",
+	"schema": "m14.save.probe/1"
+}

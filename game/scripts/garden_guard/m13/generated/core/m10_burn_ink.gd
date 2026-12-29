@@ -91,4 +91,3 @@ func injury(foot:Vector2,edge:float,h:float,w:float,age:int,after:bool,calm:bool
 		if after and not calm:
 			var p2:=p+Vector2(side*3.5,-h*.24)
 			Art.tile(self,3,2,p2,Vector2(5.5,7.5),alpha*.78,side*.30)
-

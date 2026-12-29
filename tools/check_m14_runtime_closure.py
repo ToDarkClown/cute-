@@ -2,12 +2,18 @@
 This is a static inventory, not an execution trace or a licensing approval.
 """
 from pathlib import Path
-import re,json,csv,hashlib,collections
+import argparse,re,json,csv,hashlib,collections
 R=Path(__file__).resolve().parents[1];G=R/"game";D=R/"design/garden-guard"
 OLD=D/"m13-review";NEW=D/"m14/evidence/runtime"
-def run(out=NEW):
+def run(out=NEW,formal=False):
     out.mkdir(exist_ok=True,parents=True)
     entry='scenes/garden_guard/m14_candidate.tscn'
+    if formal:
+        settings=(G/'project.godot').read_text('utf8')
+        [actual]=re.findall(r'(?m)^run/main_scene="res://([^"]+)"$',settings)
+        if actual!='scenes/garden_guard/campaign.tscn':
+            raise ValueError('unexpected formal main_scene: '+actual)
+        entry=actual
     stack=[entry];seen=set();forbidden=[];missing=[]
     while stack:
         f=stack.pop()
@@ -24,9 +30,11 @@ def run(out=NEW):
                 else:stack.append(child)
     with (OLD/"M13-runtime.csv").open(encoding='utf-8-sig') as fp:records=list(csv.reader(fp))[1:]
     outrows=[]
+    registered=json.loads((G/"data/m14/index.json").read_bytes())["runtime"]
     for p,reachable,sig in records:
         rel=p.removeprefix('tests/');path='data/m14/runtime/'+rel;src='scripts/garden_guard/m14/generated/core/'+rel
-        if (G/path).is_file():status='内置批准素材或业务数据';dest=path
+        if rel in registered:status="内置批准素材或业务数据（当前资源登记路径）";dest=registered[rel]["path"].removeprefix("res://")
+        elif (G/path).is_file():status='内置批准素材或业务数据';dest=path
         elif (G/src).is_file():status='离线复产GDScript';dest=src
         elif rel.startswith(('m12_forms/','m8_forms/')) and re.search(r'/(?:bigmouth_(?:cover|bump)|fog_(?:corridor|runner)|mushroom_(?:mat|burst))_[12]_',rel):status='已确认V2本体替换，禁止打包旧版本/回退';dest='data/m14/runtime/m12_forms_v2/manifest.json'
         elif rel.startswith(('m8_forms/bell_duet_','m8_forms/bell_watch_')):status='铃铛四形使用仍然获批的M12版本而非旧M8';dest='data/m14/runtime/m12_forms/manifest.json'
@@ -57,8 +65,12 @@ def run(out=NEW):
         elif '哈希' in group:status='历史源哈希不在运行期重算；Catalog/Stamps验证实际文件'
         ds.append([group,orig,lineno,call,path if present else '',path in seen,status])
     with (out/'dynamic-register.csv').open('w',encoding='utf-8-sig',newline='') as f:csv.writer(f).writerows([['M13分类','原文件','行','原调用','新路径','新字面闭包','迁移处置（非行为证据）']]+ds)
-    summary=dict(schema='gg.m14.literal-audit/1',entry=entry,count=len(seen),forbidden=forbidden,missing=missing,old_source_witness=len(outrows),dynamic_reviewed=len(ds),dynamic_classes=dict(collections.Counter(x[0] for x in ds)),excluded_or_unresolved=[r[0] for r in outrows if r[3].startswith('非随包路径')],files={s:hashlib.sha256((G/s).read_bytes()).hexdigest() for s in sorted(seen) if (G/s).exists()})
+    summary=dict(schema=('gg.formal.literal-audit/1' if formal else 'gg.m14.literal-audit/1'),entry=entry,count=len(seen),forbidden=forbidden,missing=missing,old_source_witness=len(outrows),dynamic_reviewed=len(ds),dynamic_classes=dict(collections.Counter(x[0] for x in ds)),excluded_or_unresolved=[r[0] for r in outrows if r[3].startswith('非随包路径')],files={s:hashlib.sha256((G/s).read_bytes()).hexdigest() for s in sorted(seen) if (G/s).exists()})
     (out/'closure.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print({k:v for k,v in summary.items() if k not in ('files','dynamic_classes','excluded_or_unresolved')});print('residual:',summary['excluded_or_unresolved'])
     return int(bool(forbidden or missing))
-if __name__=='__main__':raise SystemExit(run())
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--formal',action='store_true',help='start from current normal game scene; writes only M15 receipts')
+    args=parser.parse_args()
+    raise SystemExit(run(D/'m15/evidence/runtime' if args.formal else NEW,formal=args.formal))

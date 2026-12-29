@@ -24,7 +24,12 @@ var rows:Array=[]
 var failures:Array=[]
 var report:String=""
 var m=Actor.new()
-var store=Store.new()
+var store=make_store()
+func formal_mode()->bool:return "--m15-formal-qa" in OS.get_cmdline_user_args()
+func make_store():
+	var result=Store.new()
+	result.player_profile=formal_mode()
+	return result
 func _initialize()->void:call_deferred("run")
 func check(name:String,ok:bool,detail:Variant=null)->bool:
 	rows.append({"case":name,"ok":ok,"detail":detail})
@@ -40,6 +45,8 @@ func run()->void:
 	if not check("exclusive candidate slot",opened.ok,opened.error):finish();return
 	if phase!="matrix":cold(phase,opened);return
 	if not check("new slot",not opened.exists):finish();return
+	if formal_mode():
+		check("formal bank isolated namespace",store.folder.replace("\\","/").contains("/GardenGuard/players/slot-main"))
 	var baseline:Dictionary=store.snapshot(m,"G001")
 	if not check("real fresh S5 profile -> committed generation",store.commit_model(m,"G001"),store.error):finish();return
 	check("no duplicate save/exit",store.commit_model(m,"G001") and store.revision==1)
@@ -47,7 +54,17 @@ func run()->void:
 	var a:=dir.path_join("state.a")
 	var b:=dir.path_join("state.b")
 	var fresh_bytes:=FileAccess.get_file_as_bytes(a)
-	var second=Store.new()
+	if formal_mode():
+		check("formal bank magic",fresh_bytes.slice(0,8).get_string_from_ascii()==Store.PLAYER_MAGIC)
+		var old_format:=fresh_bytes.duplicate()
+		var old_magic:PackedByteArray=Store.MAGIC.to_ascii_buffer()
+		for i in old_magic.size():old_format[i]=old_magic[i]
+		var old_path:=dir.path_join("candidate-magic-test.bin")
+		var old_io=IO.new();old_io.write_temp(old_path,old_format)
+		check("candidate bank rejected by formal reader",store._read(old_path).kind=="corrupt")
+		var other=Store.new();other.slot_id=store.slot_id
+		check("formal bank rejected by candidate reader",other._read(a).kind=="corrupt")
+	var second=make_store()
 	check("concurrent open denied",not second.open_slot().ok)
 	m.economy_persist=func():return store.commit_model(m,m.gid)
 	var cash:int=m.state.profile.coins
@@ -78,7 +95,7 @@ func run()->void:
 	for kind in ["write","truncated","publish"]:
 		f.mode=kind;store.io=f
 		check("injected "+kind+" leaves both committed banks byte-identical",not store.commit_model(m,"G001") and store.revision==2 and FileAccess.get_file_as_bytes(a)==fresh_bytes and FileAccess.get_file_as_bytes(b)==good_b,store.error)
-	store.close_slot();store=Store.new();opened=store.open_slot()
+	store.close_slot();store=make_store();opened=store.open_slot()
 	check("unfinished valid .new ignored",opened.ok and opened.revision==2 and opened.payload==bought)
 	check("all asset classes commit",store.commit_model(m,"G001"),store.error)
 	store.close_slot();opened=store.open_slot()
@@ -107,20 +124,20 @@ func path_cases()->void:
 	var names:=["APPDATA","LOCALAPPDATA","TEMP","TMP"]
 	var paths:Dictionary={}
 	for k:String in names:paths[k]=OS.get_environment(k)
-	check("four distinct accepted",not Store.Paths.roots().has("error"))
+	check("four distinct accepted",not Store.Paths.roots(formal_mode()).has("error"))
 	for i in names.size():
 		for j in names.size():
 			if i==j:continue
 			OS.set_environment(names[j],paths[names[i]])
-			check("refuse duplicate: "+names[i]+" as "+names[j],Store.Paths.roots().has("error"))
+			check("refuse duplicate: "+names[i]+" as "+names[j],Store.Paths.roots(formal_mode()).has("error"))
 			OS.set_environment(names[j],paths[names[j]])
-		OS.unset_environment(names[i]);check("refuse missing "+names[i],Store.Paths.roots().has("error"));OS.set_environment(names[i],paths[names[i]])
+		OS.unset_environment(names[i]);check("refuse missing "+names[i],Store.Paths.roots(formal_mode()).has("error"));OS.set_environment(names[i],paths[names[i]])
 	var base:String=paths.APPDATA.get_base_dir()
 	var sibling:String=base.path_join("other/tmp")
 	DirAccess.make_dir_recursive_absolute(sibling);OS.set_environment("TMP",sibling)
-	check("refuse different temporary parent",Store.Paths.roots().has("error"));OS.set_environment("TMP",paths.TMP)
+	check("refuse different temporary parent",Store.Paths.roots(formal_mode()).has("error"));OS.set_environment("TMP",paths.TMP)
 	OS.set_environment("GG_M14_PROFILE_ROOT",base.path_join("missing-marker"))
-	check("refuse unmarked explicit profile",Store.Paths.roots().has("error"))
+	check("refuse unmarked explicit profile",Store.Paths.roots(formal_mode()).has("error"))
 	OS.unset_environment("GG_M14_PROFILE_ROOT")
 	finish()
 func cold(phase:String,opened:Dictionary)->void:

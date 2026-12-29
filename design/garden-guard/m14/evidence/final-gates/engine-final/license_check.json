@@ -1,0 +1,100 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "components": 23,
+  "cleared": 23,
+  "blockers": 0,
+  "review_items": 4,
+  "license_files": [
+    "licenses/Anormal-VFX-Pix-MIT.txt",
+    "licenses/Arcade-Breakout-MIT.txt",
+    "licenses/Arcade-Bubbles-MIT.txt",
+    "licenses/Brown-Bunny-source.md",
+    "licenses/Godot-Slot-Machine-MIT.txt",
+    "licenses/Godot-and-third-party.txt",
+    "licenses/Kokoro-Apache-2.0.txt",
+    "licenses/KuroCat-MIT.txt",
+    "licenses/Noto-CJK-OFL.txt",
+    "licenses/OpenTracks-21845.md",
+    "licenses/OpenTracks-22744.md",
+    "licenses/OpenTracks-23333.md",
+    "licenses/OpenTracks-23634.md",
+    "licenses/OpenTracks-23958.md",
+    "licenses/OpenTracks-23973.md",
+    "licenses/OpenTracks-24095.md",
+    "licenses/OpenTracks-24105.md",
+    "licenses/OpenTracks-24146.md",
+    "licenses/OpenTracks-Becoming.md",
+    "licenses/OpenTracks-Sweet-Shade.md",
+    "licenses/Pinhead-MIT.txt",
+    "licenses/Shapita-Foil-MIT.txt",
+    "licenses/Skill-Tree-Kit-MIT.txt"
+  ],
+  "markers_found": {
+    "BennyTheHeal": [
+      "game/scripts/garden_guard/s5_talent_tree.gd"
+    ],
+    "CadanoX": [
+      "game/scripts/garden_guard/s5_slot_view.gd"
+    ],
+    "Civax": [
+      "game/scripts/garden_guard/s5_arcade_view.gd"
+    ],
+    "Godot-Slot-Machine": [
+      "game/scripts/garden_guard/s5_slot_view.gd"
+    ],
+    "Haiyoooo": [
+      "game/scripts/garden_guard/m14/generated/core/candidate_canvas.gd",
+      "game/scripts/garden_guard/s4_app_base.gd"
+    ],
+    "KuroCat": [
+      "game/data/s5_typing_keyboard.json",
+      "game/scripts/garden_guard/s5_typing_gaze.gdshader",
+      "game/scripts/garden_guard/s5_typing_view.gd"
+    ],
+    "Shapita": [
+      "game/scripts/card_pack/shaders/holographic_foil.gdshader",
+      "game/scripts/card_pack/shaders/rays.gdshader"
+    ],
+    "Skill Tree Kit": [
+      "game/scripts/garden_guard/s5_talent_tree.gd"
+    ],
+    "dappled_afternoon.mp3": [
+      "game/scripts/garden_guard/audio_service.gd"
+    ],
+    "mads-fs": [
+      "game/scripts/garden_guard/s5_arcade_deluxe.gd"
+    ],
+    "margaret.mp3": [
+      "game/scripts/garden_guard/audio_service.gd"
+    ],
+    "sweet_shade": [
+      "game/data/m13/catalog.json",
+      "game/data/m14/index.json",
+      "game/data/m14/runtime/m67_plan.json",
+      "game/scripts/garden_guard/audio_service.gd"
+    ],
+    "the_slow_art_of_becoming": [
+      "game/scripts/garden_guard/audio_service.gd"
+    ]
+  },
+  "export_patterns": [
+    "data/opentracks_terms.txt",
+    "data/*.json",
+    "data/s7_vistas/*.json",
+    "data/campaign100/*.json",
+    "data/campaign_s7/**/*.json",
+    "data/campaign_s7/*.json",
+    "data/s2_frozen/*.json",
+    "data/s3_frozen/*.json",
+    "data/s4_frozen/*.json",
+    "assets/fonts/OFL.txt",
+    "assets/garden_guard_s5_typing/KUROCAT-LICENSE.txt",
+    "scripts/garden_guard/SKILL-TREE-KIT-LICENSE.txt",
+    "scripts/garden_guard/GODOT-SLOT-MACHINE-LICENSE.txt",
+    "scripts/garden_guard/PINHEAD-LICENSE.txt",
+    "scripts/card_pack/Shapita-Foil-MIT.txt",
+    "assets/garden_guard_s5_sky/LICENSES.md"
+  ]
+}

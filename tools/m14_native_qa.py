@@ -8,7 +8,8 @@ def once(task,count,render,slot,timeout,expected=None):
     if not P.idle():raise RuntimeError('运行中有Godot；本次不开第二个进程')
     root=P.clean(P.R/'tmp/checks'/('m14-native-'+task+'-'+uuid.uuid4().hex));root.mkdir(parents=True)
     env=P.isolated(root)
-    env.update(GG_M14_PROFILE_ROOT=str(slot),GG_M14_SLOT='main',GG_M14_EVIDENCE=str(root),M14_PERF_RENDER=str(render))
+    env.update(GG_M14_PROFILE_ROOT=str(slot),GG_M14_SLOT='main',GG_M14_EVIDENCE=str(root))
+    if render is not None:env['M14_PERF_RENDER']=str(render)
     pressure=task=='pressure'
     if expected:
         e=P.clean(expected)
@@ -31,7 +32,7 @@ def once(task,count,render,slot,timeout,expected=None):
 def main(argv=None):
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('task',choices=('pressure','opening','course','resume','loss','assets'))
-    a.add_argument('--count',type=int,choices=(18,24),default=18);a.add_argument('--render',type=int,choices=(0,1),default=1)
+    a.add_argument('--count',type=int,choices=(18,24),default=18);a.add_argument('--render',type=int,choices=(0,1),default=None)
     a.add_argument('--slot',help='existing generated profile-<uuid> under tmp/m14-profiles; never points to user files')
     a.add_argument('--expected',type=Path,help='prior native.json for assets/reopen proof; never drives a player save')
     a.add_argument('--timeout',type=int,default=290)

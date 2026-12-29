@@ -474,4 +474,3 @@ func combat_step() -> bool:
 	return true
 
 func capture_evidence()->void:pass
-

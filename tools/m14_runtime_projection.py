@@ -3,6 +3,7 @@ Produces an isolated source tree. Check mode recomputes every byte without editi
 """
 from pathlib import Path
 import argparse, hashlib, re
+from m14_player_events import promote
 R=Path(__file__).resolve().parents[1]
 B=R/'game/scripts/garden_guard'
 OLD=B/'m13/generated'
@@ -115,6 +116,10 @@ def edit(name,s):
     if name=='m45_effective.gd':
         fun('cli_range_mode','static func cli_range_mode()->String:return "trial_60"')
         fun('read_snapshot','')
+    if name=='catalog.gd' and 'Rules.load_projection(gid)' in s:
+        # The handbook must describe the very map the player runs, not an
+        # unavailable historical M9 projection. Do not expose a fixture adapter.
+        s=s.replace('var projection := Rules.load_projection(gid)', 'var map_data := preload("'+CAT+'").read_map(gid)').replace('if projection.is_empty():','if map_data.is_empty():').replace('projection.candidate.goal.special','map_data.goal.special')
     if name=='m9_campaign_rules.gd':
         s=s[:s.index('static func load_projection')];s=re.sub(r'^const (BASE|WAVES|Effective)=.*\n','',s,flags=re.M)
     if name in ('m10_campaign_rules.gd','m11_campaign_rules.gd','m12_campaign_rules.gd'):
@@ -150,6 +155,17 @@ def extras(name,s):
         s=s.replace('"res://data/m14/runtime/m32_home_art/"','"res://data/m14/homes/"').replace('prefix+word+".png"','prefix+word+".bin"')
     if name=="m8_form_view.gd":
         s=s.replace("or not FileAccess.file_exists(path):","or not (ResourceLoader.exists(path) or FileAccess.file_exists(path)):")
+    if name=='m11_audio_bank.gd':
+        # This bank slices original PCM frames, not Godot's imported compressed resource.
+        s=s.replace('m11_fx_audio/one_shots.wav','m11_fx_audio/one_shots.bin')
+        s=s.replace('var entries:Dictionary=registry.get("clips",{})','''var pcm:=b.slice(start,start+length)
+\tvar pcm_digest:=HashingContext.new()
+\tif pcm_digest.start(HashingContext.HASH_SHA256)!=OK or pcm_digest.update(pcm)!=OK or pcm_digest.finish().hex_encode()!=str(registry.get("pcm_sha256","")):return _bad_bank("PCM digest mismatch")
+\tvar entries:Dictionary=registry.get("clips",{})''')
+    if name=='m12_corgi_view.gd':
+        s=s.replace('Art.BASE+k+".wav"','Art.BASE+k+".bin"')
+        s=s.replace('AudioStreamWAV.load_from_file(path)','AudioStreamWAV.load_from_buffer(FileAccess.get_file_as_bytes(path))')
+        s=s.replace('if stream==null:return','if stream==null or stream.mix_rate!=24000 or stream.stereo or stream.format!=AudioStreamWAV.FORMAT_16_BITS:\n   push_error("M14 F1 foley: invalid PCM "+k);return')
     if name=="m67_app.gd":
         s+='\nfunc result_coins(battle:Dictionary)->int:\n\tif battle.has("m14_reward_receipt"):return int(battle.m14_reward_receipt.get("applied",0))\n\treturn super.result_coins(battle)\n'
     if name=="session.gd":
@@ -166,7 +182,7 @@ def run(check):
     out=[];diff=[]
     for rel,src in sorted(sources().items()):
         dest=OUT/rel
-        result=extras(rel.name,edit(rel.name,src.read_text(encoding='utf-8'))).encode('utf-8')
+        result=(promote(rel.name,extras(rel.name,edit(rel.name,src.read_text(encoding='utf-8'))),fn).rstrip()+'\n').encode('utf-8')
         if not dest.exists() or dest.read_bytes()!=result:
             if check:diff.append(str(rel))
             else:

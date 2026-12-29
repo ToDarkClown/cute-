@@ -174,4 +174,3 @@ static func relay(c:CanvasItem,a:Vector2,b:Vector2,t:float,calm:bool)->void:
 	if not calm:
 		tile(c,3,2,trail[2],Vector2(5.,7.),.78*fade,.5)
 		tile(c,3,2,trail[0]+Vector2(1.,2.),Vector2(3.,4.),.55*fade,-.12)
-

@@ -31,10 +31,12 @@ def bad(label,f,log):
     raise ValueError('incorrectly accepted '+label)
 def stats(seq):return {'p50':round(statistics.median(seq),3),'p95':round(sorted(seq)[int(.95*(len(seq)-1))],3),'n':len(seq)}
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--evidence',action='store_true');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--evidence',action='store_true');ap.add_argument('--formal',action='store_true',help='verify formal M15 evidence without reading/writing historical C registers');args=ap.parse_args()
+    dest=ROOT/'design/garden-guard/m15/evidence/resources' if args.formal else DOC
+    rev='M15' if args.formal else 'M14'
     index_bytes=(OUT/'index.json').read_bytes(); stamp=(GAME/'scripts/garden_guard/m14/resource_stamp.gd').read_text('utf8')
     tag=re.search(r'const SHA := "([a-f0-9]{64})"',stamp).group(1);size=int(re.search(r'const SIZE := (\d+)',stamp).group(1))
-    idx=decoded_index(index_bytes,tag,size); entries=read(DOC/'M14-resource-allowlist.json');witness=read(DOC/'M14-resource-provenance.json')
+    idx=decoded_index(index_bytes,tag,size); entries=read(dest/(rev+'-resource-allowlist.json'));witness=read(dest/(rev+'-resource-provenance.json'))
     for m in entries['files']+entries.get('import_inputs',[]):
         check_data((GAME/m['path'][6:]).read_bytes(),m)
     bads=[];bad('missing data',lambda:(OUT/'levels/__missing__.bin').read_bytes(),bads)
@@ -93,6 +95,6 @@ def main():
             homesizes[0]+=oldfile.stat().st_size;homesizes[1]+=len(b);faces+=1
     assert waves==2652 and faces==124 and direct==52442
     out={'schema':'m14.resource-offline-evidence/1','candidate_index':tag,'frozen_maps':len(idx['maps']),'waves':waves,'direct_before_choice':direct,'regions':dict(themes),'kinds':dict(kinds),'warehouse_faces':faces,'failure_cases_rejected':bads,'release_paths_verified':len(entries['files']),'input_import_options':len(entries['import_inputs']),'counts_only_resource_scope':True,'format':{'comparison':'same machine sequential, warm local Python decoder; NOT Godot or GPU samples. Actual PCK not measured here.','M13_map_HEX_tres_bytes':old_sum,'M14_map_bin_bytes':new_sum,'M13_home_HEX_tres_bytes':homesizes[0],'M14_home_PNG_bin_bytes':homesizes[1],'M13_map_ms':stats(old_t),'M14_map_ms':stats(new_t),'M13_selected_map_peak_python_bytes':max(old_b),'M14_selected_map_peak_python_bytes':max(new_b),'M14_live_packet_total_bytes':sum(r['packet']['bytes'] for r in idx['maps'].values())}}
-    if args.evidence:(DOC/'M14-resource-offline-audit.json').write_bytes(canon(out))
+    if args.evidence:(dest/(rev+'-resource-offline-audit.json')).write_bytes(canon(out))
     print(json.dumps(out,ensure_ascii=False))
 if __name__=='__main__':main()

@@ -188,20 +188,35 @@ func refresh()->void:
 	var m=app.model
 	if is_instance_valid(hint) and hint.text.contains("右键守卫查看属性"):
 		hint.text=hint.text.replace("右键守卫查看属性 / 移除","左键看范围 · 右键查看属性").replace("右键守卫查看属性","左键看范围 · 右键查看属性")
-	if m.m3_free_army():
-		hud.text="守卫 %d · 空地 %d"%[m.state.battle.guardians.size(),m.m3_free_cells()]
-		hud.tooltip_text="在场守卫和能立即布阵的空地；招募只看解锁、空地和备粮。"
-		if m.has_method("m11_active") and m.m11_active():
-			var fallen:int=m.state.battle.guardians.filter(func(g):return g.hp<=0).size()
-			hud.text="在场%d（倒地%d） · 空地%d"%[m.state.battle.guardians.size(),fallen,m.m3_free_cells()]
-			if is_instance_valid(hint) and ("换位" in hint.text or "移动守卫" in hint.text):
-				hint.text="守卫位置固定。"+("备战时可撤回再招募。" if m.state.battle.phase=="prep" else "左键看范围，右键看属性。")
-
-		hud.add_theme_color_override("font_color",Kit.LEAF_DARK)
+	if m.m3_free_army() and m.has_method("m11_active") and m.m11_active() and is_instance_valid(hint) and ("换位" in hint.text or "移动守卫" in hint.text):
+		hint.text="守卫位置固定。"+("备战时可撤回再招募。" if m.state.battle.phase=="prep" else "左键看范围，右键看属性。")
 	if is_instance_valid(m3_switch):
 		m3_switch.visible=m.state.battle.phase=="prep" and not app.small_mode()
 		if (not m3_switch.visible or not selected.is_empty()) and preview_mode!="scene":m3_preview("scene")
 	if is_instance_valid(m3_ink) and preview_mode!="scene":m3_ink.queue_redraw()
+
+func refresh_roster_header(battle:Dictionary)->void:
+	var m=app.model
+	if not m1_on() or not m.m3_free_army():
+		super.refresh_roster_header(battle);return
+	var units:int=battle.guardians.size()
+	var free:int=m.m3_free_cells()
+	var prep:bool=battle.phase=="prep"
+	var stage_text:="备战" if prep else "战斗中"
+	var stage_tip:="备战：有空地和足够备粮即可招募已解锁守卫。" if prep else "战斗中：本波结束后可再次招募。"
+	var fallen:=0
+	if m.has_method("m11_active") and m.m11_active():
+		for guard in battle.guardians:
+			if guard.hp<=0:fallen+=1
+	# The battlefield and command button already show the phase. Casualties take
+	# priority in the status chip; its accessible description still gives BOTH.
+	# Even the largest 15×8 army fits at large text size without ellipsis or clipping.
+	if fallen>0:
+		stage_text="倒地%d"%fallen
+		stage_tip+=" 在场数包含%d名倒地守卫；备战时可在原位补招。"%fallen
+	set_roster_labels("在场%d · 空地%d"%[units,free],
+		"已部署%d名守卫%s，可立即布阵的空地有%d格。"%[units,"（含%d名倒地）"%fallen if fallen>0 else "",free],
+		Kit.LEAF_DARK,stage_text,stage_tip,Kit.CLAY_DARK if fallen>0 or not prep else Kit.LEAF_DARK)
 
 func refresh_level_sign()->void:
 	if not m1_on() or not is_instance_valid(level_name):

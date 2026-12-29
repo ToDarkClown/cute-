@@ -1,0 +1,41 @@
+{
+  "scope": "offline display-data equality, resource bytes and code bindings only; not native interaction, human QA or 300 wins",
+  "generated_checked": true,
+  "map_names": 300,
+  "wave_titles": 2652,
+  "historical_copy_ids": 62,
+  "historical_entry_matrix_rows": 292,
+  "actors_routes": {
+    "claude": 4,
+    "deepseek": 4,
+    "healer": 4,
+    "longneck": 4,
+    "bell": 4,
+    "bigmouth": 4,
+    "fog": 4,
+    "mushroom": 4
+  },
+  "evolved_forms": 32,
+  "motion_strips_checked": 128,
+  "approved_portraits_checked": 12,
+  "previous_binding_groups": [
+    "model_aim_decoy",
+    "preview_decoy",
+    "cat_talent",
+    "cat_fog",
+    "tool_count",
+    "new_maps",
+    "evolution"
+  ],
+  "source_files_checked": [
+    "m67_guide.gd",
+    "m12_theme.gd",
+    "m45_outpost_banner.gd",
+    "rework_ui.gd",
+    "m2_g134_recommend.gd",
+    "rework_campaign_model.gd",
+    "treasure_model.gd",
+    "campaign_codex/catalog.gd"
+  ],
+  "errors": []
+}

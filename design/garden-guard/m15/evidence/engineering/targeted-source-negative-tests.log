@@ -1,0 +1,24 @@
+test_debug_scene_not_selectable (test_m15_formal_gate.FormalGateMutation.test_debug_scene_not_selectable) ... ok
+test_dropped_imported_gate_is_rejected (test_m15_formal_gate.FormalGateMutation.test_dropped_imported_gate_is_rejected) ... ok
+test_duplicate_and_case_alias (test_m15_formal_gate.FormalGateMutation.test_duplicate_and_case_alias) ... ok
+test_entry_must_activate_guard (test_m15_formal_gate.FormalGateMutation.test_entry_must_activate_guard) ... ok
+test_extra_loose_include_not_admitted (test_m15_formal_gate.FormalGateMutation.test_extra_loose_include_not_admitted) ... ok
+test_live_formal_and_candidate_have_independent_guards (test_m15_formal_gate.FormalGateMutation.test_live_formal_and_candidate_have_independent_guards) ... ok
+test_preset_actual_passes (test_m15_formal_gate.FormalGateMutation.test_preset_actual_passes) ... ok
+test_reconstructed_exact_historical_provenance (test_m15_formal_gate.FormalGateMutation.test_reconstructed_exact_historical_provenance) ... ok
+test_unapproved_same_cardinality (test_m15_formal_gate.FormalGateMutation.test_unapproved_same_cardinality) ... ok
+test_formal_tree_cannot_borrow_archived_witnesses (test_m15_formal_gate.WitnessGeneration.test_formal_tree_cannot_borrow_archived_witnesses) ... ok
+test_bad_mode_or_no_terms (test_m15_music_preset.FormalMusicSelection.test_bad_mode_or_no_terms) ... ok
+test_duplicate_key_or_case_alias (test_m15_music_preset.FormalMusicSelection.test_duplicate_key_or_case_alias) ... ok
+test_exact (test_m15_music_preset.FormalMusicSelection.test_exact) ... ok
+test_legacy_historical_preset (test_m15_music_preset.FormalMusicSelection.test_legacy_historical_preset) ... ok
+test_loss_of_one_song_is_not_fixed_by_second_preset (test_m15_music_preset.FormalMusicSelection.test_loss_of_one_song_is_not_fixed_by_second_preset) ... ok
+test_malformed_paths_and_wildcards (test_m15_music_preset.FormalMusicSelection.test_malformed_paths_and_wildcards) ... ok
+test_missing_gate (test_m15_music_preset.FormalMusicSelection.test_missing_gate) ... ok
+test_no_raw_music_loose (test_m15_music_preset.FormalMusicSelection.test_no_raw_music_loose) ... ok
+test_no_wildcard_raw (test_m15_music_preset.FormalMusicSelection.test_no_wildcard_raw) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.627s
+
+OK

@@ -255,4 +255,3 @@ func purchase()->void:
 		if is_instance_valid(withdraw):withdraw.disabled=true
 		note.text="本次已扣粮，但未完成保存。请勿重复支付。";note.show();return
 	v.close_guard_tip();evolve.present(app,guard.id,before)
-

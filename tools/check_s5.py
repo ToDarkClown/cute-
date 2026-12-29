@@ -1042,7 +1042,7 @@ class S5Checker(S4Checker):
   retired_paths={retired_planter[6:],retired_root_bun[6:],*(path[6:] for path in retired_typing)}
   # AudioService uses its built-in music when the licensed local MP3 is absent.
   # Its optional import is checked by the license registry when supplied.
-  optional_music={'res://assets/audio/music/sweet_shade_in_summer_noon.mp3'}
+  optional_music=set()
   for track in self.load('tools/policy_garden_guard_opentracks.json')['tracks']:
    path=track['file']
    optional_music.add(path)
@@ -1085,6 +1085,12 @@ class S5Checker(S4Checker):
   for message in v2_errors:self.error('m12_v2_trial_registration',message)
   self.require(not(set(deployed_images)&set(v2_images)),'m12_v2_trial_overlap','M12 V2 images must be separate from all older resources')
   deployed_images.update(v2_images)
+  from m14_asset_registration import registration as m14_registration
+  m14_images,m14_stage_refs,m14_errors=m14_registration(self.root,deployed_images)
+  for message in m14_errors:self.error('m14_candidate_registration',message)
+  self.require(not(set(deployed_images)&set(m14_images)),'m14_candidate_overlap','M14 must only relocate independently approved assets; never override an earlier registration')
+  deployed_images.update(m14_images)
+  if m14_images:self.stages['m14_candidate_media']={'status':'checked','images':len(m14_images),'stage_only_references':len(m14_stage_refs),'scope':'source candidate; actual packed deployment verified separately'}
   if v2_images:self.stages['m12_v2_character_trial']={'status':'checked','images':len(v2_images),'replaced_forms':12,'preserved_bell_forms':4,'shipping':False}
   if m12_images:self.stages['m12_character_trial']={'status':'checked','images':len(m12_images),'independent_forms':16,'original_one_shots':m12_audio,'shipping':False}
   if m11_images:self.stages['m11_attack_trial']={'status':'checked','images':len(m11_images),'states':40,'original_one_shots':m11_audio,'shipping':False}
@@ -1109,8 +1115,11 @@ class S5Checker(S4Checker):
      if '%' in path or path.endswith('/') or path=='res://assets/audio/':continue
      if (relative=='scripts/garden_guard/audio_service.gd' and path in optional_music
          and not (game/path[6:]).exists()):continue
-     try:exact_file(game,path[6:])
-     except ValueError as exc:self.error('missing_reference',str(exc))
+     # The explicit M14 stage-only contract is independently checked above.
+     # No other missing literal path is permitted.
+     if (relative,path) not in m14_stage_refs:
+      try:exact_file(game,path[6:])
+      except ValueError as exc:self.error('missing_reference',str(exc))
      refs.add(path[6:])
   for path in approved:
    if path not in retired_paths and path not in self.cabinet_reference_art:

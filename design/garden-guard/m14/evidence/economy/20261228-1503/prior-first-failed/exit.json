@@ -1,0 +1,11 @@
+{
+  "exit": 1,
+  "engine_errors": [
+    "SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)",
+    "ERROR: Failed to load script \"res://tests/m14_wallet_probe.gd\" with error \"Parse error\".",
+    "SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)",
+    "ERROR: Failed to load script \"res://tests/m14_wallet_probe.gd\" with error \"Parse error\"."
+  ],
+  "environment_errors": [],
+  "business_assertions_ok": false
+}

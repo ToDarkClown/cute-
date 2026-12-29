@@ -1,0 +1,879 @@
+{
+  "files": [
+    {
+      "path": "tmp/checks/m14-native-pressure-05614247fd67416f84b0e688a33b509e/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "cded3b1ed33de6bf966af86b96b49370a3993550f5a93b102746a0337920236c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-05614247fd67416f84b0e688a33b509e/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-05614247fd67416f84b0e688a33b509e/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-05614247fd67416f84b0e688a33b509e/input.json",
+      "bytes": 1078,
+      "sha256": "051334e0023613e8c3e7202f4895bd137df10ce475a5ee82538da14deabf3de7"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-05614247fd67416f84b0e688a33b509e/M14-native-freeze-A.png",
+      "bytes": 1924137,
+      "sha256": "71c3a73701553eeb11444d4ef5f66741f83bb8d742da8686f99e1a64eaa50fe6"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-05614247fd67416f84b0e688a33b509e/M14-native-freeze-B.png",
+      "bytes": 1924137,
+      "sha256": "71c3a73701553eeb11444d4ef5f66741f83bb8d742da8686f99e1a64eaa50fe6"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-05614247fd67416f84b0e688a33b509e/native.json",
+      "bytes": 494398,
+      "sha256": "75a8962f5dc5acaae549625ce50e4bb568a159b960623b34f794752c0e90dc6c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-05614247fd67416f84b0e688a33b509e/pressure-24-m8-combat.png",
+      "bytes": 1924137,
+      "sha256": "71c3a73701553eeb11444d4ef5f66741f83bb8d742da8686f99e1a64eaa50fe6"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-05614247fd67416f84b0e688a33b509e/pressure-24-m8-prep.png",
+      "bytes": 1932076,
+      "sha256": "9a3d15b89d5c0a1361c14ed169354913e43822656f04401443d50b1a3686d507"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-05614247fd67416f84b0e688a33b509e/verdict.json",
+      "bytes": 123,
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-13a525a4215b463da00b18074823fb95/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "cded3b1ed33de6bf966af86b96b49370a3993550f5a93b102746a0337920236c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-13a525a4215b463da00b18074823fb95/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-13a525a4215b463da00b18074823fb95/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-13a525a4215b463da00b18074823fb95/input.json",
+      "bytes": 1078,
+      "sha256": "2ccade5a19c490f3dd5bf61ada059837ec922aa7b2ab49c6a3f02592abd7863e"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-13a525a4215b463da00b18074823fb95/M14-native-freeze-A.png",
+      "bytes": 1911526,
+      "sha256": "dabfeeb9da520fcd1a547c9e64dc8ab0d91f54ca5c8195992bb4adba87bf9c6e"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-13a525a4215b463da00b18074823fb95/M14-native-freeze-B.png",
+      "bytes": 1911526,
+      "sha256": "dabfeeb9da520fcd1a547c9e64dc8ab0d91f54ca5c8195992bb4adba87bf9c6e"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-13a525a4215b463da00b18074823fb95/native.json",
+      "bytes": 575641,
+      "sha256": "2ab02eb1c48becdf1f7ebb4305d3e7e27bc3b884ad6ae1bdf0efd512331b1526"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-13a525a4215b463da00b18074823fb95/pressure-18-m8-combat.png",
+      "bytes": 1911526,
+      "sha256": "dabfeeb9da520fcd1a547c9e64dc8ab0d91f54ca5c8195992bb4adba87bf9c6e"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-13a525a4215b463da00b18074823fb95/pressure-18-m8-prep.png",
+      "bytes": 1914035,
+      "sha256": "01de8e17b79f73fc04044d09cdd5b2091db703b53d8926f4f7c85c1d386359cd"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-13a525a4215b463da00b18074823fb95/verdict.json",
+      "bytes": 123,
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-1c4545fe9de249389c755b118bbbe13b/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "cded3b1ed33de6bf966af86b96b49370a3993550f5a93b102746a0337920236c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-1c4545fe9de249389c755b118bbbe13b/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-1c4545fe9de249389c755b118bbbe13b/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-1c4545fe9de249389c755b118bbbe13b/input.json",
+      "bytes": 1078,
+      "sha256": "408e6c494e1b002923198da63f457e3c0a29e77ae56c851d632ab47fcb80655c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-1c4545fe9de249389c755b118bbbe13b/M14-native-freeze-A.png",
+      "bytes": 1924628,
+      "sha256": "59c1b6a5daf96a6c48775cfd1ae366b8c0988a0ed4c9dba9b5a17e5091b74e95"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-1c4545fe9de249389c755b118bbbe13b/M14-native-freeze-B.png",
+      "bytes": 1924628,
+      "sha256": "59c1b6a5daf96a6c48775cfd1ae366b8c0988a0ed4c9dba9b5a17e5091b74e95"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-1c4545fe9de249389c755b118bbbe13b/native.json",
+      "bytes": 514685,
+      "sha256": "15712c60a45d14861237be8cb607ca9ce7cacf67bcdbb4acbf2840c0f13cef3f"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-1c4545fe9de249389c755b118bbbe13b/pressure-24-m8-combat.png",
+      "bytes": 1924628,
+      "sha256": "59c1b6a5daf96a6c48775cfd1ae366b8c0988a0ed4c9dba9b5a17e5091b74e95"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-1c4545fe9de249389c755b118bbbe13b/pressure-24-m8-prep.png",
+      "bytes": 1932053,
+      "sha256": "a132a82959abb375ce0ccdf684798481c451b5c486c05ae0159cb86668fa7964"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-1c4545fe9de249389c755b118bbbe13b/verdict.json",
+      "bytes": 123,
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-268c661afd8e43db88f88709931a7574/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "cded3b1ed33de6bf966af86b96b49370a3993550f5a93b102746a0337920236c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-268c661afd8e43db88f88709931a7574/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-268c661afd8e43db88f88709931a7574/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-268c661afd8e43db88f88709931a7574/input.json",
+      "bytes": 1078,
+      "sha256": "818f712f31d17b9d855036bef5e9671b4595b8a523927f4f3427765a59a2620c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-268c661afd8e43db88f88709931a7574/M14-native-freeze-A.png",
+      "bytes": 1924105,
+      "sha256": "1e3219ed59ddb20504996006ab4eeb6de24fabb283f179c3d7fea46be85e28d8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-268c661afd8e43db88f88709931a7574/M14-native-freeze-B.png",
+      "bytes": 1924105,
+      "sha256": "1e3219ed59ddb20504996006ab4eeb6de24fabb283f179c3d7fea46be85e28d8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-268c661afd8e43db88f88709931a7574/native.json",
+      "bytes": 537712,
+      "sha256": "51fc0a5a9b7f6705b65dd9cf4d6cbdf28d3edffbdc41b066a57b73d83012454b"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-268c661afd8e43db88f88709931a7574/pressure-24-m8-combat.png",
+      "bytes": 1924105,
+      "sha256": "1e3219ed59ddb20504996006ab4eeb6de24fabb283f179c3d7fea46be85e28d8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-268c661afd8e43db88f88709931a7574/pressure-24-m8-prep.png",
+      "bytes": 1931689,
+      "sha256": "8fe9bb3cbf9b2f871e782f237b98269a9681bdc9acc85a49d536d82b364714a1"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-268c661afd8e43db88f88709931a7574/verdict.json",
+      "bytes": 123,
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-29063c78af044cd6978b18a3c5109208/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "cded3b1ed33de6bf966af86b96b49370a3993550f5a93b102746a0337920236c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-29063c78af044cd6978b18a3c5109208/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-29063c78af044cd6978b18a3c5109208/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-29063c78af044cd6978b18a3c5109208/input.json",
+      "bytes": 1078,
+      "sha256": "7de14cb427651f743e2ded19c51bf3762dbd5a6884066135be3a3bb49215965b"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-29063c78af044cd6978b18a3c5109208/M14-native-freeze-A.png",
+      "bytes": 1911216,
+      "sha256": "ce92762caa8bcbcf605df8ee2b162153ec600a2820811d211222e4bfbcb286c1"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-29063c78af044cd6978b18a3c5109208/M14-native-freeze-B.png",
+      "bytes": 1911216,
+      "sha256": "ce92762caa8bcbcf605df8ee2b162153ec600a2820811d211222e4bfbcb286c1"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-29063c78af044cd6978b18a3c5109208/native.json",
+      "bytes": 532123,
+      "sha256": "aea9ce0bff2fc7b01ba9f0237236b92009294ef7534adfc86fbfc862cfb000b9"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-29063c78af044cd6978b18a3c5109208/pressure-18-m8-combat.png",
+      "bytes": 1911216,
+      "sha256": "ce92762caa8bcbcf605df8ee2b162153ec600a2820811d211222e4bfbcb286c1"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-29063c78af044cd6978b18a3c5109208/pressure-18-m8-prep.png",
+      "bytes": 1914138,
+      "sha256": "b3c2e63fa0e71d732e6a7c21fc165710bfb080f1c13293b49682d3bb50585e64"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-29063c78af044cd6978b18a3c5109208/verdict.json",
+      "bytes": 123,
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-3e31fb9091c54948a7d8e26ed009c996/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "cded3b1ed33de6bf966af86b96b49370a3993550f5a93b102746a0337920236c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-3e31fb9091c54948a7d8e26ed009c996/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-3e31fb9091c54948a7d8e26ed009c996/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-3e31fb9091c54948a7d8e26ed009c996/input.json",
+      "bytes": 1078,
+      "sha256": "aeb5d8b135f5a350d26a76721dfd4fe1c73523405c39e81c74edcd9cb8f71bab"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-3e31fb9091c54948a7d8e26ed009c996/M14-native-freeze-A.png",
+      "bytes": 1947179,
+      "sha256": "46f3b396190525bb9b8287d164b4f96c03d5637ac396a63accb6109e604f889b"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-3e31fb9091c54948a7d8e26ed009c996/M14-native-freeze-B.png",
+      "bytes": 1947179,
+      "sha256": "46f3b396190525bb9b8287d164b4f96c03d5637ac396a63accb6109e604f889b"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-3e31fb9091c54948a7d8e26ed009c996/native.json",
+      "bytes": 500427,
+      "sha256": "e444caf04daafb1cad0a76c956987c103fbd51e8c76a6b1d72567c1547dda316"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-3e31fb9091c54948a7d8e26ed009c996/pressure-24-m8-combat.png",
+      "bytes": 1947179,
+      "sha256": "46f3b396190525bb9b8287d164b4f96c03d5637ac396a63accb6109e604f889b"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-3e31fb9091c54948a7d8e26ed009c996/pressure-24-m8-prep.png",
+      "bytes": 1956383,
+      "sha256": "c782a99dd270deab265ac9045d664f36a6b1ed74f0533128a69daa0ac1c7811a"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-3e31fb9091c54948a7d8e26ed009c996/verdict.json",
+      "bytes": 123,
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-4add37e7905b4b9d9ead2cd03964f0bf/engine.log",
+      "bytes": 537,
+      "sha256": "c1751f3f3f8ff4420cd69875478d7e4f52def3228d5989b866390092c43a4c06"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-4add37e7905b4b9d9ead2cd03964f0bf/godot.log",
+      "bytes": 528,
+      "sha256": "ee238d30192a86be9747876e4562ccfb74d26acc156f3362e50b6fc236b12d81"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-4add37e7905b4b9d9ead2cd03964f0bf/input.json",
+      "bytes": 1078,
+      "sha256": "445bf094b3ef4f484a85acc2df80bab862bf1037fd97dbb8d3e78106e6abb98f"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-4add37e7905b4b9d9ead2cd03964f0bf/native.json",
+      "bytes": 313,
+      "sha256": "0299bee3af3f24bad0c1c45afa3c1a6160a52512b4a6d8a12c4e23f00c18086b"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-4add37e7905b4b9d9ead2cd03964f0bf/verdict.json",
+      "bytes": 276,
+      "sha256": "7dbf2b98360f5e0e22ad1fd5af509afdaa9339b5b133b9d99df5e8a8a9eb7349"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-7082669846b04dedac7f9c0291d6915f/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "cded3b1ed33de6bf966af86b96b49370a3993550f5a93b102746a0337920236c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-7082669846b04dedac7f9c0291d6915f/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-7082669846b04dedac7f9c0291d6915f/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-7082669846b04dedac7f9c0291d6915f/input.json",
+      "bytes": 1078,
+      "sha256": "322d0a568133ed45602ffeccc5bc460d112223ec33313b91ac8dff290dc3cbe9"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-7082669846b04dedac7f9c0291d6915f/M14-native-freeze-A.png",
+      "bytes": 1947127,
+      "sha256": "9030e6b44ea2c58b99a98e668774498e9cfe373f5dc756c135d620beab492513"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-7082669846b04dedac7f9c0291d6915f/M14-native-freeze-B.png",
+      "bytes": 1947127,
+      "sha256": "9030e6b44ea2c58b99a98e668774498e9cfe373f5dc756c135d620beab492513"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-7082669846b04dedac7f9c0291d6915f/native.json",
+      "bytes": 558158,
+      "sha256": "9d5d832423e649619525459f517a328dc41fe17065407e7f7becce99da9ffc16"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-7082669846b04dedac7f9c0291d6915f/pressure-24-m8-combat.png",
+      "bytes": 1947127,
+      "sha256": "9030e6b44ea2c58b99a98e668774498e9cfe373f5dc756c135d620beab492513"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-7082669846b04dedac7f9c0291d6915f/pressure-24-m8-prep.png",
+      "bytes": 1955591,
+      "sha256": "bc27734691174b1cd3cb4d35c63cf45e2020c2bd0e4f3e3657e7b2f654969724"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-7082669846b04dedac7f9c0291d6915f/verdict.json",
+      "bytes": 123,
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-89e03a1a00d447b1a374a8f011d01ece/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "cded3b1ed33de6bf966af86b96b49370a3993550f5a93b102746a0337920236c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-89e03a1a00d447b1a374a8f011d01ece/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-89e03a1a00d447b1a374a8f011d01ece/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-89e03a1a00d447b1a374a8f011d01ece/input.json",
+      "bytes": 1078,
+      "sha256": "972a980e38a2e7f7d23eaa45201f347d5e9d3a1f95ddc4ed2ab9039f3aaf3698"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-89e03a1a00d447b1a374a8f011d01ece/M14-native-freeze-A.png",
+      "bytes": 1923905,
+      "sha256": "6aead56ff271edb6447a178bf5cbf211d96691f9e772fefe00bc210745400f14"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-89e03a1a00d447b1a374a8f011d01ece/M14-native-freeze-B.png",
+      "bytes": 1923905,
+      "sha256": "6aead56ff271edb6447a178bf5cbf211d96691f9e772fefe00bc210745400f14"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-89e03a1a00d447b1a374a8f011d01ece/native.json",
+      "bytes": 554190,
+      "sha256": "95bbca0cc8c5db97c84da9e62537fadce14515fe9dd014b82cdbf044da1a7aa2"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-89e03a1a00d447b1a374a8f011d01ece/pressure-24-m8-combat.png",
+      "bytes": 1923905,
+      "sha256": "6aead56ff271edb6447a178bf5cbf211d96691f9e772fefe00bc210745400f14"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-89e03a1a00d447b1a374a8f011d01ece/pressure-24-m8-prep.png",
+      "bytes": 1931662,
+      "sha256": "4a9d96aac0b23194c01c76d6f4299c734accd1c6b87e3fb0950e623f1de93859"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-89e03a1a00d447b1a374a8f011d01ece/verdict.json",
+      "bytes": 123,
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-9844faffa0de426d8541b18eaf9d6453/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "cded3b1ed33de6bf966af86b96b49370a3993550f5a93b102746a0337920236c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-9844faffa0de426d8541b18eaf9d6453/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-9844faffa0de426d8541b18eaf9d6453/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-9844faffa0de426d8541b18eaf9d6453/input.json",
+      "bytes": 1078,
+      "sha256": "540e820982730cc23ed44f41b9537f389596e22e36e16320d59e2a1bc6fe9a7d"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-9844faffa0de426d8541b18eaf9d6453/M14-native-freeze-A.png",
+      "bytes": 1911044,
+      "sha256": "791a09d03344833ffe15dcbb7b37c7d198fe45ee015cede17f26b7620edd9b4f"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-9844faffa0de426d8541b18eaf9d6453/M14-native-freeze-B.png",
+      "bytes": 1911044,
+      "sha256": "791a09d03344833ffe15dcbb7b37c7d198fe45ee015cede17f26b7620edd9b4f"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-9844faffa0de426d8541b18eaf9d6453/native.json",
+      "bytes": 560871,
+      "sha256": "2cb7ecfbe9a154bb89e68f189bc22133ac8b314032ea0913fe6c979523c67021"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-9844faffa0de426d8541b18eaf9d6453/pressure-18-m8-combat.png",
+      "bytes": 1911044,
+      "sha256": "791a09d03344833ffe15dcbb7b37c7d198fe45ee015cede17f26b7620edd9b4f"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-9844faffa0de426d8541b18eaf9d6453/pressure-18-m8-prep.png",
+      "bytes": 1914678,
+      "sha256": "946acd0bae02eb92e65c4edbd36a40fac104b76351eaeded88f5b7bd7936c97a"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-9844faffa0de426d8541b18eaf9d6453/verdict.json",
+      "bytes": 123,
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-98ad4ff6f3604c42a6a4288a8cc99bc4/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "cded3b1ed33de6bf966af86b96b49370a3993550f5a93b102746a0337920236c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-98ad4ff6f3604c42a6a4288a8cc99bc4/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-98ad4ff6f3604c42a6a4288a8cc99bc4/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-98ad4ff6f3604c42a6a4288a8cc99bc4/input.json",
+      "bytes": 1078,
+      "sha256": "7a5a55969662337d447426b09d37ab8a5bfbeffa2ed717fd84803ab47f2aea9c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-98ad4ff6f3604c42a6a4288a8cc99bc4/M14-native-freeze-A.png",
+      "bytes": 1910936,
+      "sha256": "48f3fbac63b6920842aabb8eb9f57730ec26fe5d2fe7dfda02ebec43b9b9bf78"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-98ad4ff6f3604c42a6a4288a8cc99bc4/M14-native-freeze-B.png",
+      "bytes": 1910936,
+      "sha256": "48f3fbac63b6920842aabb8eb9f57730ec26fe5d2fe7dfda02ebec43b9b9bf78"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-98ad4ff6f3604c42a6a4288a8cc99bc4/native.json",
+      "bytes": 516348,
+      "sha256": "560c2e4c9bd6932bea677cf670db0d07f5088cda547baf2c585b3867a53410bb"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-98ad4ff6f3604c42a6a4288a8cc99bc4/pressure-18-m8-combat.png",
+      "bytes": 1910936,
+      "sha256": "48f3fbac63b6920842aabb8eb9f57730ec26fe5d2fe7dfda02ebec43b9b9bf78"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-98ad4ff6f3604c42a6a4288a8cc99bc4/pressure-18-m8-prep.png",
+      "bytes": 1913880,
+      "sha256": "479dfce688a1d3ee98b1035629f18eed304794477dff83e845a779ccda5c15c2"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-98ad4ff6f3604c42a6a4288a8cc99bc4/verdict.json",
+      "bytes": 123,
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-d0ac9d8d25924fb1be0a3b65caf8d9e5/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "cded3b1ed33de6bf966af86b96b49370a3993550f5a93b102746a0337920236c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-d0ac9d8d25924fb1be0a3b65caf8d9e5/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-d0ac9d8d25924fb1be0a3b65caf8d9e5/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-d0ac9d8d25924fb1be0a3b65caf8d9e5/input.json",
+      "bytes": 1078,
+      "sha256": "c8507716a3be6325644cebd098e7074ba5ea4a87579a729e9f2897b09d95bc53"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-d0ac9d8d25924fb1be0a3b65caf8d9e5/M14-native-freeze-A.png",
+      "bytes": 1920448,
+      "sha256": "deddd1026348b68ba39db81cf0e959f17a511e7c0ab29df8bffe1e1884a20a39"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-d0ac9d8d25924fb1be0a3b65caf8d9e5/M14-native-freeze-B.png",
+      "bytes": 1920448,
+      "sha256": "deddd1026348b68ba39db81cf0e959f17a511e7c0ab29df8bffe1e1884a20a39"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-d0ac9d8d25924fb1be0a3b65caf8d9e5/native.json",
+      "bytes": 608405,
+      "sha256": "1d54037a9232be3219009c44462825453ffada8c6ddcae280961e3f72b4029ea"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-d0ac9d8d25924fb1be0a3b65caf8d9e5/pressure-18-m8-combat.png",
+      "bytes": 1920448,
+      "sha256": "deddd1026348b68ba39db81cf0e959f17a511e7c0ab29df8bffe1e1884a20a39"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-d0ac9d8d25924fb1be0a3b65caf8d9e5/pressure-18-m8-prep.png",
+      "bytes": 1932964,
+      "sha256": "87c66aea8d0ad765e72cb644362cf7bc7dc63d28350998865ba5f08b20d3e08f"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-d0ac9d8d25924fb1be0a3b65caf8d9e5/verdict.json",
+      "bytes": 123,
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02b979702a14b2787404abf8d770a9c/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "cded3b1ed33de6bf966af86b96b49370a3993550f5a93b102746a0337920236c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02b979702a14b2787404abf8d770a9c/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02b979702a14b2787404abf8d770a9c/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02b979702a14b2787404abf8d770a9c/input.json",
+      "bytes": 1078,
+      "sha256": "6b175d84c4be0f8b8d9904520262c078bddc3e2110cf2ee36dc3baada0bc1d2f"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02b979702a14b2787404abf8d770a9c/M14-native-freeze-A.png",
+      "bytes": 1920231,
+      "sha256": "2ecb6a7cd8f06ec4155a1d568147bca379c2c900fba91b9d95e7808bd1752df3"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02b979702a14b2787404abf8d770a9c/M14-native-freeze-B.png",
+      "bytes": 1920231,
+      "sha256": "2ecb6a7cd8f06ec4155a1d568147bca379c2c900fba91b9d95e7808bd1752df3"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02b979702a14b2787404abf8d770a9c/native.json",
+      "bytes": 580702,
+      "sha256": "11320b37c3fd4b10ce04141478ac2aaa3a3e81f4972241d08bb123a4a0181f50"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02b979702a14b2787404abf8d770a9c/pressure-18-m8-combat.png",
+      "bytes": 1920231,
+      "sha256": "2ecb6a7cd8f06ec4155a1d568147bca379c2c900fba91b9d95e7808bd1752df3"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02b979702a14b2787404abf8d770a9c/pressure-18-m8-prep.png",
+      "bytes": 1933035,
+      "sha256": "ce2694173f110d2c6218622e3e88d5d55d792381366eac7fdfeb1fb7433327d6"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02b979702a14b2787404abf8d770a9c/verdict.json",
+      "bytes": 123,
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02bf72434f34b038429c96c50313d12/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "cded3b1ed33de6bf966af86b96b49370a3993550f5a93b102746a0337920236c"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02bf72434f34b038429c96c50313d12/engine.log",
+      "bytes": 616,
+      "sha256": "4c6a783cd593a2dedca236d7a49140f116de1495c457067d075ec598b83c6200"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02bf72434f34b038429c96c50313d12/godot.log",
+      "bytes": 606,
+      "sha256": "4337e56e9505a29981f7d42719e1df51dace9a0dc96d20183296effe0ea628c4"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02bf72434f34b038429c96c50313d12/input.json",
+      "bytes": 1078,
+      "sha256": "14bf2f9059d68e5c006c5f29dce465b631a651315b63d136eccff75ade031425"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02bf72434f34b038429c96c50313d12/M14-native-freeze-A.png",
+      "bytes": 1919498,
+      "sha256": "5df86880498ae4bc79c3f511d92c143c73e969f69892b3a2e87d8200aac7dac6"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02bf72434f34b038429c96c50313d12/M14-native-freeze-B.png",
+      "bytes": 1919498,
+      "sha256": "5df86880498ae4bc79c3f511d92c143c73e969f69892b3a2e87d8200aac7dac6"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02bf72434f34b038429c96c50313d12/native.json",
+      "bytes": 10156,
+      "sha256": "011e1bef777f163b448494196d127392961863248e39a0fedc591eaac5d66086"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02bf72434f34b038429c96c50313d12/pressure-18-m8-prep.png",
+      "bytes": 1913924,
+      "sha256": "4da7de8afde6cb9640d3e4960dda6ee569f3dbbee7be09a469c3aad39a692482"
+    },
+    {
+      "path": "tmp/checks/m14-native-pressure-f02bf72434f34b038429c96c50313d12/verdict.json",
+      "bytes": 328,
+      "sha256": "1736f0710f6cc3606a50580580205ae6db8a16324f6bac3ea9d7bc0e4d251454"
+    },
+    {
+      "path": "tmp/checks/m14-perf-1798470585367491500/signature.json",
+      "bytes": 51110,
+      "sha256": "b75e777db81d6b8b9edcf6a198d4f6b83fcc6e5f157d33b8b38c4f8665f4832f"
+    },
+    {
+      "path": "tmp/checks/m14-perf-1798470585367491500/summary.json",
+      "bytes": 4637,
+      "sha256": "b487002f41d6515000de0020bafd67714634065d91651aac29776bd4f0a59570"
+    },
+    {
+      "path": "tmp/checks/m14-perf-1798470695973532400/signature.json",
+      "bytes": 51110,
+      "sha256": "61a1ecb47f8d926c2af44d8279dea5bbaf917cd4a2152fd3214fe2e81183147d"
+    },
+    {
+      "path": "tmp/checks/m14-perf-1798470695973532400/summary.json",
+      "bytes": 93142,
+      "sha256": "31a517474b957a992efee54c7c9de7293c78a23c34e6a7b358882b663e4ef617"
+    },
+    {
+      "path": "tmp/checks/m14-perf-1798471194220365800/signature.json",
+      "bytes": 51110,
+      "sha256": "61a1ecb47f8d926c2af44d8279dea5bbaf917cd4a2152fd3214fe2e81183147d"
+    },
+    {
+      "path": "tmp/checks/m14-perf-1798471194220365800/summary.json",
+      "bytes": 23990,
+      "sha256": "7ff4a818ffb199d24914ed238257c393f89485349f9c4d4dc6e9af65f653c71e"
+    },
+    {
+      "path": "tmp/checks/m14-perf-1798471299150026100/signature.json",
+      "bytes": 51110,
+      "sha256": "61a1ecb47f8d926c2af44d8279dea5bbaf917cd4a2152fd3214fe2e81183147d"
+    },
+    {
+      "path": "tmp/checks/m14-perf-1798471299150026100/summary.json",
+      "bytes": 22771,
+      "sha256": "e8b71fd24c5d8d72bdc79425702e1ba111534c9184009d8b80bbe2024f358ead"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G017-d29fa049612845aa9795eeccb77c0576/dev-C-qualification.json",
+      "bytes": 502,
+      "sha256": "225dcf00142bc5e9e3635e66ba5c23fe3aff6cefefaab55fa0824c28a7df80ef"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G017-d29fa049612845aa9795eeccb77c0576/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G017-d29fa049612845aa9795eeccb77c0576/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G017-d29fa049612845aa9795eeccb77c0576/input.json",
+      "bytes": 1001,
+      "sha256": "d50a066af9056033a0096d7e5bde56a37ddd516996cd27cecb113d1b02efb038"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G017-d29fa049612845aa9795eeccb77c0576/M14-G017-actual.png",
+      "bytes": 1674911,
+      "sha256": "0270dac0d346dcd2276e647d5aa49194597b8dcd6a7c3917d389fe44f2c7fb53"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G017-d29fa049612845aa9795eeccb77c0576/native.json",
+      "bytes": 31554,
+      "sha256": "c608d4f4c400627b7acb0cca4d187376cf8729210b11bd9e9040b1a7848a95e5"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G017-d29fa049612845aa9795eeccb77c0576/verdict.json",
+      "bytes": 104,
+      "sha256": "8dee32bda40adf75acb07033ece1a4f7b4580591d0bd8f66792ebf349d3362e6"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G200-24c6be5f4a1141cbb0a33c8078639a12/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "4380c47fae848f746a7f88021ebe9a45b3aea6babdd3a16accf7aa80e90f3183"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G200-24c6be5f4a1141cbb0a33c8078639a12/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G200-24c6be5f4a1141cbb0a33c8078639a12/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G200-24c6be5f4a1141cbb0a33c8078639a12/input.json",
+      "bytes": 1001,
+      "sha256": "c864b21e4f003af1450a6b5111326117d9f19fd1ea6292c850f31551c5bad53b"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G200-24c6be5f4a1141cbb0a33c8078639a12/M14-G200-actual.png",
+      "bytes": 1685694,
+      "sha256": "50e148278647391eb871db7f13eba1a3d917a56ce909f3a335f35b6d2fd5905a"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G200-24c6be5f4a1141cbb0a33c8078639a12/native.json",
+      "bytes": 55023,
+      "sha256": "f998424057ad58c777297cba66761a966e2e765248feabddea2233f3c6d94041"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G200-24c6be5f4a1141cbb0a33c8078639a12/verdict.json",
+      "bytes": 104,
+      "sha256": "8dee32bda40adf75acb07033ece1a4f7b4580591d0bd8f66792ebf349d3362e6"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G201-411f75795f3649edbcac4c9f86e2c605/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "a085767295f0f03f1ce2d6e49c859ff75a95b410febe8317d836088eba5a59f1"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G201-411f75795f3649edbcac4c9f86e2c605/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G201-411f75795f3649edbcac4c9f86e2c605/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G201-411f75795f3649edbcac4c9f86e2c605/input.json",
+      "bytes": 1001,
+      "sha256": "6824f8d34dccb197cc7391ed3ce9e18097c55f6e089bfb67880c361877a8efe3"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G201-411f75795f3649edbcac4c9f86e2c605/M14-G201-actual.png",
+      "bytes": 1920333,
+      "sha256": "faf634cdcda27f437127f446a48714ee9151f204f05560c4c8be832c1d147f7d"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G201-411f75795f3649edbcac4c9f86e2c605/native.json",
+      "bytes": 31021,
+      "sha256": "b0045649ded80bc2d443f1845988586f852a61c12884c29ca7d3de9e5a250e63"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G201-411f75795f3649edbcac4c9f86e2c605/verdict.json",
+      "bytes": 104,
+      "sha256": "8dee32bda40adf75acb07033ece1a4f7b4580591d0bd8f66792ebf349d3362e6"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G299-d5988a0c11dd448683cfcaf5ea445759/dev-C-qualification.json",
+      "bytes": 1170,
+      "sha256": "eadbba9acb1c55a2abba1db5f33f95bafec5935b19c7a44a8a58d30e674a6fbb"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G299-d5988a0c11dd448683cfcaf5ea445759/engine.log",
+      "bytes": 184,
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G299-d5988a0c11dd448683cfcaf5ea445759/godot.log",
+      "bytes": 181,
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G299-d5988a0c11dd448683cfcaf5ea445759/input.json",
+      "bytes": 1001,
+      "sha256": "2f46d3ba9bdbae783237afd68f5843d2984eae798df51ca906d9d4beb2ab171e"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G299-d5988a0c11dd448683cfcaf5ea445759/M14-G299-actual.png",
+      "bytes": 1948937,
+      "sha256": "c0a65daf6768afec6fe06fd689217339a905649b1eb0200c3ef06548e70b024a"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G299-d5988a0c11dd448683cfcaf5ea445759/native.json",
+      "bytes": 31639,
+      "sha256": "868b8329ef75d95d38d57afe18a25437e701b81b1bf3b53631311ba445f0f444"
+    },
+    {
+      "path": "tmp/checks/m14-scene-G299-d5988a0c11dd448683cfcaf5ea445759/verdict.json",
+      "bytes": 104,
+      "sha256": "8dee32bda40adf75acb07033ece1a4f7b4580591d0bd8f66792ebf349d3362e6"
+    }
+  ],
+  "source_dirs": [
+    "tmp/checks/m14-native-pressure-05614247fd67416f84b0e688a33b509e",
+    "tmp/checks/m14-native-pressure-13a525a4215b463da00b18074823fb95",
+    "tmp/checks/m14-native-pressure-1c4545fe9de249389c755b118bbbe13b",
+    "tmp/checks/m14-native-pressure-268c661afd8e43db88f88709931a7574",
+    "tmp/checks/m14-native-pressure-29063c78af044cd6978b18a3c5109208",
+    "tmp/checks/m14-native-pressure-3e31fb9091c54948a7d8e26ed009c996",
+    "tmp/checks/m14-native-pressure-4add37e7905b4b9d9ead2cd03964f0bf",
+    "tmp/checks/m14-native-pressure-7082669846b04dedac7f9c0291d6915f",
+    "tmp/checks/m14-native-pressure-89e03a1a00d447b1a374a8f011d01ece",
+    "tmp/checks/m14-native-pressure-9844faffa0de426d8541b18eaf9d6453",
+    "tmp/checks/m14-native-pressure-98ad4ff6f3604c42a6a4288a8cc99bc4",
+    "tmp/checks/m14-native-pressure-d0ac9d8d25924fb1be0a3b65caf8d9e5",
+    "tmp/checks/m14-native-pressure-f02b979702a14b2787404abf8d770a9c",
+    "tmp/checks/m14-native-pressure-f02bf72434f34b038429c96c50313d12",
+    "tmp/checks/m14-perf-1798470585367491500",
+    "tmp/checks/m14-perf-1798470695973532400",
+    "tmp/checks/m14-perf-1798471194220365800",
+    "tmp/checks/m14-perf-1798471299150026100",
+    "tmp/checks/m14-scene-G017-d29fa049612845aa9795eeccb77c0576",
+    "tmp/checks/m14-scene-G200-24c6be5f4a1141cbb0a33c8078639a12",
+    "tmp/checks/m14-scene-G201-411f75795f3649edbcac4c9f86e2c605",
+    "tmp/checks/m14-scene-G299-d5988a0c11dd448683cfcaf5ea445759"
+  ],
+  "scope": "Native pressure and representative sample logs/screenshots, with historical QA failures retained. Not true release package or raw game save."
+}

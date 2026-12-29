@@ -14,7 +14,7 @@
 
 OpenTracks 音频许可允许个人和企业、商业和非商业使用，作为其他主内容的背景音乐（BGM）嵌入作品。许可不收取使用费，也不要求显示版权声明或署名。作曲者可以另附条件，但本站的“禁止用途”优先。
 
-本项目将本曲作为可选的本地主线背景音乐。源码签出不含音源，主线会使用项目自有背景音乐。提供授权原音源并完成 Godot 导入后，可以在开发预览中使用该曲。
+源码仓库不分发原音。春区使用本曲，完整构建必须有登记的本地音源。
 
 ## 必须遵守的限制
 
@@ -28,8 +28,8 @@ OpenTracks 音频许可允许个人和企业、商业和非商业使用，作为
 
 - `game/assets/audio/music/sweet_shade_in_summer_noon.mp3`（开发音源，已在 `.gitignore` 中排除）
 - `game/assets/audio/music/sweet_shade_in_summer_noon.mp3.import`（Godot 导入记录）
-- 开发预览通过 Godot 的 `AudioStreamMP3` 播放。正式 Windows 导出预设排除这首曲目。
+- 开发预览通过 Godot 的 `AudioStreamMP3` 播放。发行仅包含 Godot 导入资源。
 
 ## 发行注意
 
-当前 Windows 导出使用 `encrypt_pck=false`。若重新考虑发行此曲，先核对音源防提取措施。上游说明提供了系统受限时的替代条件，包括在游戏使用条款中禁止提取后另用、要求用户遵守并处理违规。发布时也要检查实际包内容。 [OpenTracks 游戏嵌入说明](https://opentracks.com/help/articles/game_trpg/#15)
+2026-12-28 起与另外十首共用发行检查。标准模板和现有资源签名管线不提供专用加密，按[游戏嵌入说明](https://opentracks.com/help/articles/game_trpg/)的技术受限条件执行。要求玩家确认随包 AUDIO-TERMS.txt，核实违规后须实际处理。共用许可原文见 OpenTracks-21845.md 下半部分。发行前复核实际包与执行条件。

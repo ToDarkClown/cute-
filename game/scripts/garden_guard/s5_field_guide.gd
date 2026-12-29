@@ -447,7 +447,7 @@ func present_encounter() -> void:
 	encounter_copy.position=Vector2(79,43)
 	encounter_copy.size=Vector2(width-91,height-83)
 	encounter_copy.add_theme_font_size_override("font_size",17 if large else 16)
-	encounter_copy.text=tip
+	encounter_copy.text=guide_words(tip)
 	encounter_count.position=Vector2(17,height-33)
 	encounter_count.add_theme_font_size_override("font_size",14 if large else 13)
 	encounter_count.text="战斗暂停" if encounters.pending.size()==1 else "战斗暂停 · %d位来客" % encounters.pending.size()
@@ -725,9 +725,15 @@ func present(h: Dictionary,dt: float) -> void:
 		nod_time = maxf(nod_time-dt,0)
 		portrait.position.y = 14 if reduced else 14 + 4*sin(nod_time*PI/.38)
 
+# Called at the actual display boundary, before manual font measurement/wrapping;
+# raw_copy remains the source stamp so a renamed label is not relaid-out every frame.
+func guide_words(value:String)->String:
+	return value
+
 func layout_hint(value: String, large: bool, rect: Rect2, target: String) -> void:
 	anchor = rect
 	raw_copy = value
+	value = guide_words(value)
 	last_size = size
 	last_large = large
 	var px := (16 if large else 14) if garden else (20 if large else 18)

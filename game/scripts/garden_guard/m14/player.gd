@@ -20,11 +20,23 @@ var scheduled:=false
 var last_error:=""
 var _last_snapshot:Dictionary={}
 var _saved_warning:=""
+# The plain campaign scene opts into its permanent namespace. Historical
+# probes/candidate hosts keep their original identity and cannot open that bank.
+func uses_player_profile()->bool:return false
+
 func _enter_tree()->void:
+	store.player_profile=uses_player_profile()
 	Engine.set_meta("garden_guard_m14_campaign",true)
 func _exit_tree()->void:
 	Engine.remove_meta("garden_guard_m14_campaign")
 func _ready()->void:
+	# Reject invalid launcher paths BEFORE even looking for the terms receipt.
+	if uses_player_profile():
+		var trusted:Dictionary=store.Paths.roots(true)
+		if trusted.has("error"):fail_closed(str(trusted.error));return
+	if uses_player_profile() or OS.has_feature("template"):
+		if not await preload("res://scripts/garden_guard/audio_terms.gd").new().confirm(self):
+			return
 	call_deferred("_boot")
 func _boot()->void:
 	var opened_slot:Dictionary=store.open_slot("main")
@@ -41,7 +53,7 @@ func _restore_or_seed(model,snapshot:Dictionary,_gid:String)->bool:
 func _mount(gid:String,snapshot:Dictionary,offer_continue:bool)->void:
 	loading=true;scheduled=false
 	var restore:=func(model,g:String)->bool:return _restore_or_seed(model,snapshot,g)
-	var next_model=Factory.build(gid,restore)
+	var next_model=Factory.build(gid,restore,offer_continue and not snapshot.is_empty())
 	if next_model==null:fail_closed(Factory.last_error);return
 	var plan:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://data/m14/runtime/m67_plan.json"))
 	if not plan is Dictionary or not plan.get("maps") is Dictionary or not ThemeM12.apply_plan(plan.maps,next_model.held_candidate):
@@ -115,7 +127,7 @@ func _flush_queued()->void:
 		app.save_failure=true;app.if_storage_error()
 func fail_closed(reason:String)->void:
 	blocked=true;loading=false;last_error=reason
-	push_error("M14: "+reason)
+	push_error("Campaign: "+reason)
 	if is_instance_valid(app):app.set_process(false);app.set_process_input(false)
 	var dialog:=AcceptDialog.new()
 	dialog.title="无法继续游戏";dialog.dialog_text=reason+"\n未覆盖存档，请关闭游戏后检查资源或存档。"

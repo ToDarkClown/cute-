@@ -100,7 +100,8 @@ class LicenseRegistryTests(unittest.TestCase):
         self.assertIn('scripts/garden_guard/PINHEAD-LICENSE.txt', preset)
         self.assertIn('assets/garden_guard_s5_typing/KUROCAT-LICENSE.txt', preset)
         exclude = next(line for line in preset.splitlines() if line.startswith('exclude_filter='))
-        self.assertIn('assets/audio/music/sweet_shade_in_summer_noon.mp3', exclude)
+        self.assertNotIn('assets/audio/music/sweet_shade_in_summer_noon.mp3', exclude)
+        self.assertIn('data/opentracks_terms.txt', self.report['export_patterns'])
 
 
 if __name__ == '__main__':

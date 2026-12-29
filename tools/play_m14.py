@@ -50,11 +50,11 @@ def engine():
         if s and Path(s).is_file():return str(Path(s).resolve())
     raise FileNotFoundError('未找到 Godot 4.7.2 Standard；可设置 GODOT_BIN。')
 def menu():
-    print('守住萝卜田 · M14 开发试玩（非玩家界面）\n1 继续上次 / 首次新建\n2 另开新档（保留旧槽）\n3 指定关卡（独立 C 档）\n4 性能旧路径对照（独立 C 档）\n5 M13 隔离旧版\n0 退出')
+    print('守住萝卜田 · M14 开发试玩（非玩家界面）\n1 继续上次 / 首次新建\n2 另开新档（保留旧槽）\n3 指定关卡（独立 C 档）\n4 实验呈现缓存 B 对照（独立 C 档）\n5 M13 隔离旧版\n0 退出')
     pick=input('选择 [1]：').strip() or '1'
     if pick=='1':return ['--continue']
     if pick=='2':return ['--new']
-    if pick in ('3','4'):return [gid(input('关号 [G143]：').strip() or 'G143')]+(['--perf-original'] if pick=='4' else [])
+    if pick in ('3','4'):return [gid(input('关号 [G143]：').strip() or 'G143')]+(['--perf-render'] if pick=='4' else [])
     if pick=='5':return ['--m13',gid(input('M13 对照关号 [G001]：').strip() or 'G001')]
     if pick=='0':return None
     raise ValueError('无效选择')
@@ -66,10 +66,10 @@ def main(argv=None):
     a=argparse.ArgumentParser(description=__doc__);a.add_argument('level',nargs='?',type=gid)
     g=a.add_mutually_exclusive_group()
     for flag in ('new','continue','m13'):g.add_argument('--'+flag,action='store_true',dest='resume' if flag=='continue' else flag)
-    a.add_argument('--perf-original',action='store_true');a.add_argument('--prepare-only',action='store_true',help='只检查入口、独立档与命令，不开游戏或替换继续档指针')
+    perf=a.add_mutually_exclusive_group();perf.add_argument('--perf-original',action='store_true',help='明确使用默认保守A（兼容旧参数）');perf.add_argument('--perf-render',action='store_true',help='明确启用M14实验缓存B');a.add_argument('--prepare-only',action='store_true',help='只检查入口、独立档与命令，不开游戏或替换继续档指针')
     q=a.parse_args(argv)
     if q.level and (q.new or q.resume):a.error('指定关卡是独立 C 档，不写入连续进度')
-    if q.perf_original and (not q.level or q.m13):a.error('旧性能路径只支持 M14 独立 C 档关号')
+    if (q.perf_original or q.perf_render) and (not q.level or q.m13):a.error('性能对照只支持 M14 独立 C 档关号')
     if q.m13:return subprocess.call([sys.executable,'-B','-X','utf8',str(R/'tools/play_m13.py'),q.level or 'G001',*(['--prepare-only'] if q.prepare_only else [])],cwd=R)
     if not q.prepare_only and not idle():raise RuntimeError('已有游戏或 Godot 在运行，未启动第二个窗口。')
     root=clean(R/'tmp/checks'/('m14-play-'+uuid.uuid4().hex));root.mkdir(parents=True)
@@ -77,12 +77,12 @@ def main(argv=None):
     slot=new_slot() if q.level or q.new else current() or new_slot()
     env.update(GG_M14_PROFILE_ROOT=str(slot),GG_M14_SLOT='main',GG_M14_EVIDENCE=str(root))
     if q.level:env['GG_M14_DEV_LEVEL']=q.level
-    if q.perf_original:env['M14_PERF_RENDER']='0'
+    if q.perf_original or q.perf_render:env['M14_PERF_RENDER']='1' if q.perf_render else '0'
     scene=QA_SCENE if q.level else SCENE
     if not (PROJECT/scene[6:]).is_file():raise FileNotFoundError('候选入口尚未生成：'+scene)
     logfile=root/'engine.log'
     cmd=[engine(),'--path',str(PROJECT),'--log-file',str(root/'godot.log'),scene,'--','--test-user']
-    write_json(root/'launch.json',dict(schema='gg.m14.launch/1',scene=scene,scope='synthetic-C' if q.level else 'natural-isolated',level=q.level,slot=str(slot),profile_slot='main',old_performance=q.perf_original,environment={k:env[k] for k in ('APPDATA','LOCALAPPDATA','TEMP','TMP')},argv=cmd))
+    write_json(root/'launch.json',dict(schema='gg.m14.launch/1',scene=scene,scope='synthetic-C' if q.level else 'natural-isolated',level=q.level,slot=str(slot),profile_slot='main',old_performance=not q.perf_render,render_arm='B' if q.perf_render else 'A',environment={k:env[k] for k in ('APPDATA','LOCALAPPDATA','TEMP','TMP')},argv=cmd))
     print('隔离开发入口：',scene,'\n候选档：',slot,'\n日志：',root,flush=True)
     if q.prepare_only:return 0
     with desktop_lock():

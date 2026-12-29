@@ -1,0 +1,187 @@
+{
+  "checks": [
+    {
+      "details": "",
+      "label": "campaign victory credited in actual app",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "native arcade cabinet opened",
+      "ok": true
+    },
+    {
+      "details": "",
+      "label": "native pack 0 bought",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "single paid pack while pending",
+      "ok": true
+    },
+    {
+      "details": [
+        "burrow_mole",
+        1,
+        true,
+        300
+      ],
+      "label": "canonical payout and collection",
+      "ok": true
+    },
+    {
+      "details": [
+        "mushroom",
+        1,
+        true,
+        300
+      ],
+      "label": "canonical payout and collection",
+      "ok": true
+    },
+    {
+      "details": [
+        "fog",
+        2,
+        true,
+        600
+      ],
+      "label": "canonical payout and collection",
+      "ok": true
+    },
+    {
+      "details": [
+        "deepseek",
+        3,
+        true,
+        750
+      ],
+      "label": "canonical payout and collection",
+      "ok": true
+    },
+    {
+      "details": [
+        "bell",
+        1,
+        true,
+        300
+      ],
+      "label": "canonical payout and collection",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "actual save before opening pack",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "new candidate scene loaded pending pack + identical wallet",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "native arcade cabinet opened",
+      "ok": true
+    },
+    {
+      "details": 2250,
+      "label": "actual cabinet return in campaign wallet",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "already returned pack cannot pay twice",
+      "ok": true
+    },
+    {
+      "details": "",
+      "label": "native pack 1 bought",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "single paid pack while pending",
+      "ok": true
+    },
+    {
+      "details": [
+        "slime",
+        1,
+        true,
+        300
+      ],
+      "label": "canonical payout and collection",
+      "ok": true
+    },
+    {
+      "details": [
+        "roller",
+        1,
+        true,
+        300
+      ],
+      "label": "canonical payout and collection",
+      "ok": true
+    },
+    {
+      "details": [
+        "bell",
+        1,
+        false,
+        200
+      ],
+      "label": "canonical payout and collection",
+      "ok": true
+    },
+    {
+      "details": [
+        "shell_slime",
+        2,
+        true,
+        600
+      ],
+      "label": "canonical payout and collection",
+      "ok": true
+    },
+    {
+      "details": [
+        "mushroom",
+        2,
+        true,
+        600
+      ],
+      "label": "canonical payout and collection",
+      "ok": true
+    },
+    {
+      "details": 2000,
+      "label": "actual cabinet return in campaign wallet",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "already returned pack cannot pay twice",
+      "ok": true
+    },
+    {
+      "details": {
+        "duplicates": 1,
+        "first": 9
+      },
+      "label": "both old and new collection cells observed",
+      "ok": true
+    },
+    {
+      "details": {
+        "before_packs": 7600,
+        "current": 8050
+      },
+      "label": "return to main and re-open preserves actual balance & collection",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "scope": "native app + cabinet GDScript in headless Godot, forced campaign victory only; not visual evaluation"
+}

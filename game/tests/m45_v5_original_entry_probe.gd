@@ -1,5 +1,6 @@
 extends SceneTree
-## Starts ProjectSettings' real entry scene with no Q arguments. The isolated user is empty.
+## The historical S5 entry remains directly testable after M15's formal cutover.
+## Its complete original ruleset assertions stay unchanged; M15 has a separate default-entry probe.
 var failures:Array=[]
 func note(ok:bool,msg:String)->void:
 	if not ok:
@@ -14,7 +15,7 @@ func run()->void:
 		var path:=OS.get_environment(key).replace("\\","/")
 		if parent_dir=="":parent_dir=path.get_base_dir()
 		if path.get_base_dir()!=parent_dir or not parent_dir.get_file().begins_with("s5_m45_v5_original_entry_probe_") or path.get_file().to_upper()!=key:quit(2);return
-	var scene_path:String=ProjectSettings.get_setting("application/run/main_scene","")
+	var scene_path:="res://scenes/garden_guard/app.tscn"
 	var scene:Node=load(scene_path).instantiate()
 	root.add_child(scene)
 	for _i in 4:await process_frame

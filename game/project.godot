@@ -3,9 +3,9 @@ config_version=5
 [application]
 config/name="守住萝卜田与桌边团子兔"
 config/version="1.4.1"
-run/main_scene="res://scenes/garden_guard/app.tscn"
+run/main_scene="res://scenes/garden_guard/campaign.tscn"
 config/use_custom_user_dir=true
-config/custom_user_dir_name="GardenGuardS1"
+config/custom_user_dir_name="GardenGuard"
 
 [display]
 window/size/viewport_width=1280

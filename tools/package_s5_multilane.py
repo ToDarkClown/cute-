@@ -1,4 +1,5 @@
 """Export and verify the S5 simultaneous-path revision without replacing earlier releases."""
+import opentracks_release as music
 import json
 import os
 import shutil
@@ -61,6 +62,7 @@ def main(campaign100=False, arcade=False, project=None):
         folder = native / key.lower()
         folder.mkdir()
         env[key] = str(folder)
+    music.require_inputs()
     snapshot = sources(project)
     command = [GODOT, '--headless', '--path', str(project), '--export-release', 'Windows S5', str(native / 'GardenGuard.exe')]
     result = subprocess.run(command, env=env, capture_output=True, text=True, encoding='utf8', errors='replace', timeout=240)
@@ -76,6 +78,7 @@ def main(campaign100=False, arcade=False, project=None):
     stage_licenses(output)
     for name in binaries:
         shutil.copy2(native / name, output / name)
+    music.check_pack(output / "GardenGuard.pck")
     dump(output / 'export_receipt.json', receipt)
 
     validation = output / 'validation'

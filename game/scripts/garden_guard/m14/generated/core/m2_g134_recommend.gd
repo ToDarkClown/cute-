@@ -45,6 +45,7 @@ func for_actor(m,actor:String)->Array:
 		if g.hp<=0:continue
 		team.append({"actor":g.actor,"guard":g,"pos":m.pad_position(g.pad),"fires":float(m.guardian_stats(g).get("damage",0))>0,"r":float(m.guardian_stats(g).radius),"hp":float(g.hp)/maxf(1.,m.guardian_stats(g).hp),"tier":m.tier(g.id)})
 	var route:String=str(m.chosen_routes.get(actor,""))
+	var fire_cat:bool=actor=="claude" and m.get("m8_enabled")==true
 	var stamp:=[lay.revision,b.id,b.wave,b.phase,b.food,actor,route,team_key,m.GrainPads.sealed(b).duplicate(),m.left.duplicate(),m._revision]
 	if _key==stamp:return _result
 	_key=stamp;_result=[];_geometry(lay)
@@ -122,7 +123,7 @@ func for_actor(m,actor:String)->Array:
 				_offer(opts,c,-1,"chorus","铃声能照应 %d 位伙伴"%eligible.size(),3.6+minf(4.,eligible.size())+.25*carry)
 				if route=="bell_watch" and shield_gap>0:_offer(opts,c,-1,"shields","守望铃能护住缺盾伙伴",5.+minf(4.,shield_gap)+wounds)
 				elif carry>0:_offer(opts,c,-1,"veterans","让主力伙伴一起赶节拍",4.4+minf(3.,carry)+(.6 if route=="bell_duet" else 0.))
-		if actor=="claude" and route!="claude_trap" and not near.is_empty():
+		if actor=="claude" and not fire_cat and route!="claude_trap" and not near.is_empty():
 			_offer(opts,c,-1,"shield","纸阵能护住身边的伙伴",3.7+minf(2.,shield_gap)+.25*carry+(1.5 if route=="claude_fold" else 0.))
 		var useful_road:=0
 		for l in _paths.size():
@@ -181,7 +182,10 @@ func for_actor(m,actor:String)->Array:
 						_offer(opts,c,l,"rear"+suffix,"能守住"+name+"后半段" if furthest>.5 else "能压住"+name+"来客",base+furthest)
 						if push>0:_offer(opts,c,l,"rebound","推回后仍在队友火力里",base+1.1+1.3*float(push)/n+(.7 if route=="deepseek_rebound" else 0.))
 				"claude":
-					if route!="claude_fold":_offer(opts,c,l,"paper"+suffix,"纸带能照住"+name+"来路",base+minf(1.3,n/13.)+(.75 if route=="claude_trap" else 0.))
+					if fire_cat:
+						# Ground fire needs reachable road, not allies to shield.
+						_offer(opts,c,l,"fire"+suffix,"火萝卜能在"+name+"来路上铺火",base+minf(1.3,longest/13.)+(.75 if route=="claude_fold" and longest>=8 else 0.))
+					elif route!="claude_fold":_offer(opts,c,l,"paper"+suffix,"纸带能照住"+name+"来路",base+minf(1.3,n/13.)+(.75 if route=="claude_trap" else 0.))
 		var boxes:=0
 		for k in m.points:
 			if m.left.get(k,0)>0 and m.covers(prospective,k):boxes+=1
@@ -189,4 +193,7 @@ func for_actor(m,actor:String)->Array:
 			var coverage:=minf(1.,float(near.size())/3.) if role_support else minf(1.,float(useful_road)/28.)
 			_offer(opts,c,-1,"cache","也够得到未打破的金币箱",2.+minf(2.,boxes)+.6*coverage)
 	_result=_unique(opts)
+	if m.has_method("m12_active") and m.m12_active():
+		for row:Dictionary in _result:
+			row.reason=preload("res://scripts/garden_guard/campaign_player_words.gd").guardian_copy(str(row.reason))
 	return _result

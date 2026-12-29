@@ -5,9 +5,8 @@ Does not import, export or grant any asset licence. New stage only.
 import argparse,configparser,hashlib,json,re
 from pathlib import Path
 from m14_resources import GAME,canon,h
-def stage_stamp(stage,write=False):
-    game=stage.resolve()
-    if game==GAME.resolve() or GAME.resolve().is_relative_to(game) or not(game/'project.godot').is_file():raise ValueError('A separate candidate stage with project.godot is required, NEVER canonical game/')
+def media_bytes(game):
+    """Read-only scan of REAL native importer remaps and payloads."""
     ix=json.loads((game/'data/m14/index.json').read_bytes())
     want=set(a['path'] for a in ix['runtime'].values())|set(ix.get('world_assets',[]))
     checks={};media={};missing=[];checkedraw=0
@@ -29,7 +28,15 @@ def stage_stamp(stage,write=False):
             b=p.read_bytes();checks[path]=[len(b),h(b)];checkedraw+=1
         elif p.suffix.lower() not in {'.gdshader'}:raise ValueError(('unknown asset import contract',path))
     if missing:raise ValueError(('missing required registered asset',len(missing),missing[:12]))
-    dest=game/'data/m14/deployed.json';b=canon({'schema':'m14.packed-media/1','media':media,'bytes':checks})
+    if not media or not checks:raise ValueError('No imported deployment media found')
+    b=canon({'schema':'m14.packed-media/1','media':media,'bytes':checks})
+    return b,media,checks,checkedraw
+
+def stage_stamp(stage,write=False):
+    game=stage.resolve()
+    if game==GAME.resolve() or GAME.resolve().is_relative_to(game) or not(game/'project.godot').is_file():raise ValueError('A separate candidate stage with project.godot is required, NEVER canonical game/')
+    b,media,checks,checkedraw=media_bytes(game)
+    dest=game/'data/m14/deployed.json'
     stamp=game/'scripts/garden_guard/m14/deployment_stamp.gd'
     text=('extends RefCounted\n## Stage signature produced after real engine import.\nconst BUILT := true\nconst SIZE := %d\nconst SHA := "%s"\n'%(len(b),h(b))).encode()
     for f,v in ((dest,b),(stamp,text)):

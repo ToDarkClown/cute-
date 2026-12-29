@@ -1,0 +1,148 @@
+{
+  "schema": "m14.final-package/1",
+  "matches_current": true,
+  "location": "D:\\GG-M14-20261228-B\\萝卜田 M14 & 本地候选\\GardenGuardCandidateM14.exe",
+  "pck_sha256": "e56ac61d76db2412dbd86c1771cec0468f412c06e1ba9d6a5bd8efb900b0987f",
+  "exe_sha256": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+  "entries": 7766,
+  "source_inputs": 7718,
+  "stage_input_diff": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "actual_yard_assets": {
+    "back_fence": {
+      "registered": "assets/garden_guard/ui/yard_v3/back_fence.png",
+      "source_sha256": "5ba03f9c6eff9c2ac8c7675a7ddbea87db372803e79a89c2e652693c838c2d19",
+      "packed": {
+        ".godot/imported/back_fence.png-cc667d7d29888656bb1d0c8b4da72fcd.ctex": "5a7e9f94299788d5fbf58e891b5b75f01d0ef6fa3628080d4852ebeed00d914b"
+      }
+    },
+    "btn_round_garden_hover": {
+      "registered": "assets/garden_guard/ui/yard_v3/btn_round_garden_hover.png",
+      "source_sha256": "d0d7b74f246763bcd49dcf34fcebc9ed5732f59f88c975b0b0470d395a942c45",
+      "packed": {
+        ".godot/imported/btn_round_garden_hover.png-3360dc7376fcfe7032e2bfb7ac014c1f.ctex": "6112710c652c0bb9b8417572fd6b74bd24d710b560cecb8e3396ed3d9f8e2915"
+      }
+    },
+    "btn_round_garden_normal": {
+      "registered": "assets/garden_guard/ui/yard_v3/btn_round_garden_normal.png",
+      "source_sha256": "b94c3c209a8987a6389ebb973f5089cd427338b8c6864b6712c8044e1c92417e",
+      "packed": {
+        ".godot/imported/btn_round_garden_normal.png-423af1e91a122129e3e55bcd8b5c4d02.ctex": "e5b0cee089dfac3c7b779285266cf3437ad67d96b0dd4316818e7654f870ee4f"
+      }
+    },
+    "btn_round_garden_pressed": {
+      "registered": "assets/garden_guard/ui/yard_v3/btn_round_garden_pressed.png",
+      "source_sha256": "3436f5daa6a473bd8aa435e89adc8e8224bc33a05aa955bccb1a46eb74f1e5cd",
+      "packed": {
+        ".godot/imported/btn_round_garden_pressed.png-3911190e0cf56d5c889dbdf318b33e32.ctex": "3e5ca8f0651574b78885e86aaed7a73a82f50649a8a3eb77ef884ef9e71a179f"
+      }
+    },
+    "centre_banner": {
+      "registered": "assets/garden_guard/ui/yard_v3/centre_banner.png",
+      "source_sha256": "e3cfb96a8200d4a03b59d6eee2f9f5caac15cc3ff7b1e9609f3230c033d61427",
+      "packed": {
+        ".godot/imported/centre_banner.png-aca1f983133c42af5165eae8a9343725.ctex": "f030fb7864fdb31c68723e760e6c515f2a24b396e0c45c309d46a24b96875022"
+      }
+    },
+    "chip_garden_hover": {
+      "registered": "assets/garden_guard/ui/yard_v3/chip_garden_hover.png",
+      "source_sha256": "47cfc5f5019e02a78fa7a7b5806f93f1e618876f3977890bac4c56afb59edf0c",
+      "packed": {
+        ".godot/imported/chip_garden_hover.png-3b9daf46589591f9db08b59dc83f4412.ctex": "8edc82420163e290897fc9b0a327c348ac851f48341fdffee7acf2ecfdb9d7b5"
+      }
+    },
+    "chip_garden_normal": {
+      "registered": "assets/garden_guard/ui/yard_v3/chip_garden_normal.png",
+      "source_sha256": "0296a3938050dcf890585740601cd1652ead55cc1ab484748c03acd08e0195b6",
+      "packed": {
+        ".godot/imported/chip_garden_normal.png-d2444bccf0febfac482378d6e4fdbcad.ctex": "60af7b13efb9e436f766c2faee1ecd866cc73c2fce3ba694d656bde7e963aa01"
+      }
+    },
+    "chip_garden_pressed": {
+      "registered": "assets/garden_guard/ui/yard_v3/chip_garden_pressed.png",
+      "source_sha256": "3e69fd2c244df681bc1c6377546c13798bffd686f9f09229f7750f1b066f11a6",
+      "packed": {
+        ".godot/imported/chip_garden_pressed.png-a7bd0aa403d9acad2bcc96abf7684265.ctex": "1bdb4ca566b6204927048efd3e18eac87082943c34face5106bcd82ccbb742a8"
+      }
+    },
+    "chip_visitor_hover": {
+      "registered": "assets/garden_guard/ui/yard_v3/chip_visitor_hover.png",
+      "source_sha256": "8b89631e47cd4cc91b6a3bf6047075a917a4c042328fc627dd2be5a30a4062e8",
+      "packed": {
+        ".godot/imported/chip_visitor_hover.png-7fd37df12631a519197b56fe3af8710c.ctex": "b073a003080a4ade02f58604b0fce3bdda4d3c1e339244e6837918fde48e9aa5"
+      }
+    },
+    "chip_visitor_normal": {
+      "registered": "assets/garden_guard/ui/yard_v3/chip_visitor_normal.png",
+      "source_sha256": "7f01cce246f20468d3c9e23105b25ddb9a0049060f95772a2d3d182b0fa03515",
+      "packed": {
+        ".godot/imported/chip_visitor_normal.png-e00641ee716e6c346e007e6900fa510f.ctex": "57b2a65e2b2a9609c01d986cc4974bd33a7c637d78d3a23cf17272d241460cd9"
+      }
+    },
+    "chip_visitor_pressed": {
+      "registered": "assets/garden_guard/ui/yard_v3/chip_visitor_pressed.png",
+      "source_sha256": "a06930c402f187dd3c3dc65364060046862beb7421e9e33b01ed6c3d33235437",
+      "packed": {
+        ".godot/imported/chip_visitor_pressed.png-cdce7f701220622f6a8cd2d3557c5879.ctex": "39f366809c7ad4df304b9c0a4b608ec3b9beddec19d4ef87a061f402deabb4e3"
+      }
+    },
+    "cottage": {
+      "registered": "assets/garden_guard/ui/yard_v3/cottage.png",
+      "source_sha256": "c316c1fb5784d75ab54615cf555042474c5c16d6138cdd40c263be4c20a54e0e",
+      "packed": {
+        ".godot/imported/cottage.png-aac493705115d2ab991058341a46fd92.ctex": "c443f70f9759f18beb781ee7edea7ea61b44709f6a3d6f57757ec94f4b107d85"
+      }
+    },
+    "mailbox": {
+      "registered": "assets/garden_guard/ui/yard_v3/mailbox.png",
+      "source_sha256": "2842c9cd0eae66e738c53c78be7855cdcf99c2a3b12232ae2636414958502063",
+      "packed": {
+        ".godot/imported/mailbox.png-296de2f7b8aedb6eae5a231c6a22235b.ctex": "e18d5c5df2f9ff2a8ae8b04cd3aeaf3705e82a1da7e97965dc45c159d3bfdc26"
+      }
+    },
+    "partner_stage": {
+      "registered": "assets/garden_guard/ui/yard_v3/partner_stage.png",
+      "source_sha256": "d6066b80fe56798cc58b918729d83e9c4864711c131d57e7f787d5d41f1a82cd",
+      "packed": {
+        ".godot/imported/partner_stage.png-b4903717c3c2e7eb75d2aca062808497.ctex": "3ac3c36076139b330bc9eccce2027cacb871533fc7c0c734aece9ef6930d8106"
+      }
+    },
+    "sign": {
+      "registered": "assets/garden_guard/ui/yard_v3/sign.png",
+      "source_sha256": "5a4621967a7aae815f2eecdc8b532b757f23a045c19e0f0a5b649067a3f2e609",
+      "packed": {
+        ".godot/imported/sign.png-872357b67367b8f1f8bbf82faefd5866.ctex": "2b83baf226c2936f1b322b03ef98164129d00da37f5c58c4b59520ded7a56e12"
+      }
+    },
+    "sign_hover": {
+      "registered": "assets/garden_guard/ui/yard_v3/sign_hover.png",
+      "source_sha256": "f9ead4ede10fcb40c728ce6d7abcccaf642c10bbb5ff71b852e79b410010e27c",
+      "packed": {
+        ".godot/imported/sign_hover.png-154f657a1a593daf3d193125d01d0515.ctex": "a6185d3d0c386c58f89cb2bd57d9eef7f30cd6af65cf92ee5ac93fc06a33056e"
+      }
+    },
+    "title_plaque": {
+      "registered": "assets/garden_guard/ui/yard_v3/title_plaque.png",
+      "source_sha256": "67498f8ccd6a084872dac901a01c759a251e3c5ac11d1ab6a1fea7e593779ac3",
+      "packed": {
+        ".godot/imported/title_plaque.png-d285fdeccf07e07c2469dc9d38fc6b07.ctex": "10dc85f8927afb7648fe9582dff9bd257ab6aa51d1614a583c4a539039deeee0"
+      }
+    }
+  },
+  "staged_license": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "components": 23,
+    "commercial": true,
+    "output": "D:\\GG-M14-20261228-B\\萝卜田 M14 & 本地候选"
+  },
+  "actual_streams": 11,
+  "candidate_maps": 300,
+  "staged_entry": "res://scenes/garden_guard/m14_candidate.tscn",
+  "namespace": "GardenGuardCandidateM14",
+  "scope": "local packaged assets and current-source identity, not proof of scene playback, human acceptance or public release"
+}

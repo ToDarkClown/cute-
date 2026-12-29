@@ -1,0 +1,130 @@
+{
+  "schema": "m15.engineering-receipt/1",
+  "suite": "native",
+  "subset": "",
+  "head": "2b02815295e071e0056d6719b81aba5b97eeebab",
+  "source_before": "591a8eb720cba192619e7141e2715523e190121675f8e301090fa8f4e09dd6d3",
+  "gates": [
+    {
+      "name": "formal-default",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/run_s5_runtime.py",
+        "m15_formal_entry_probe",
+        "--timeout",
+        "90"
+      ],
+      "exit": 0,
+      "aborted": "",
+      "engine_exited": true,
+      "seconds": 7.734,
+      "log": "design/garden-guard/m15/evidence/engineering/20261229-104043-33cf9f3865/formal-default.log",
+      "log_sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+    },
+    {
+      "name": "archived-s5",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/run_s5_runtime.py",
+        "m45_v5_original_entry_probe",
+        "--timeout",
+        "65"
+      ],
+      "exit": 0,
+      "aborted": "",
+      "engine_exited": true,
+      "seconds": 5.813,
+      "log": "design/garden-guard/m15/evidence/engineering/20261229-104043-33cf9f3865/archived-s5.log",
+      "log_sha256": "99a1f5c05f8b42a98c1353a644c0527b7fbdebfb7a944acd272ccf7d46cc34a6"
+    },
+    {
+      "name": "v4-escort",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/play_m45.py",
+        "Q18-A",
+        "--v4",
+        "--build",
+        "--qualify"
+      ],
+      "exit": 0,
+      "aborted": "",
+      "engine_exited": true,
+      "seconds": 12.188,
+      "log": "design/garden-guard/m15/evidence/engineering/20261229-104043-33cf9f3865/v4-escort.log",
+      "log_sha256": "2bde51716c947b1b6d329393095c46d71fb684887804b5edab2cb85d84c06d49"
+    },
+    {
+      "name": "v4-boss",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/play_m45.py",
+        "Q08-A",
+        "--v4",
+        "--build"
+      ],
+      "exit": 0,
+      "aborted": "",
+      "engine_exited": true,
+      "seconds": 7.0,
+      "log": "design/garden-guard/m15/evidence/engineering/20261229-104043-33cf9f3865/v4-boss.log",
+      "log_sha256": "951116448fdbbe5b4a8af58246531e6898fdc89637e3b06c81742b9bf66d4a48"
+    },
+    {
+      "name": "godot-fixture",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/test_godot_checker.py",
+        "--godot",
+        "D:\\godot\\Godot_v4.7.2-stable_win64_console.exe"
+      ],
+      "exit": 0,
+      "aborted": "",
+      "engine_exited": true,
+      "seconds": 86.828,
+      "log": "design/garden-guard/m15/evidence/engineering/20261229-104043-33cf9f3865/godot-fixture.log",
+      "log_sha256": "8ed1944108fd05afdb03157ed49a0fe5ed6bea119c56dd6103e9bfe410ebf969"
+    },
+    {
+      "name": "project",
+      "argv": [
+        "powershell",
+        "-NoProfile",
+        "-File",
+        "tools/check.ps1",
+        "-RequireGame",
+        "-Godot",
+        "D:\\godot\\Godot_v4.7.2-stable_win64_console.exe",
+        "-Python",
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-Report",
+        "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m15\\evidence\\engineering\\20261229-104043-33cf9f3865\\asset_check.json"
+      ],
+      "exit": 0,
+      "aborted": "",
+      "engine_exited": true,
+      "seconds": 178.343,
+      "log": "design/garden-guard/m15/evidence/engineering/20261229-104043-33cf9f3865/project.log",
+      "log_sha256": "27fe5c17c36cf9365776e790f02dec616ded9ea4f1f47d6e32579e73589608c2"
+    }
+  ],
+  "category": "developer-operated local engineering verification; not project-owner play or independent QA",
+  "source_after": "591a8eb720cba192619e7141e2715523e190121675f8e301090fa8f4e09dd6d3",
+  "same_source": true,
+  "passed": true
+}

@@ -1,0 +1,683 @@
+{
+  "scope": "Actual test-only source and independently installed C evidence. Excludes actual profile bytes, system directories, PCK/EXE/audio.",
+  "files": [
+    {
+      "source": "D:\\GG-M14-20261228-C\\evidence\\packed-bgm-f30b0f29b4ad40a1814c4b8168f1070f\\actual.json",
+      "archive": "installed/audio/actual.json",
+      "sha256": "d7bef0c6acefc4bb417b7597f33c8e9c08b7e7609d7a1f8fc0190cfb68cb0d98",
+      "bytes": 5483
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\evidence\\packed-bgm-f30b0f29b4ad40a1814c4b8168f1070f\\godot.log",
+      "archive": "installed/audio/godot.log",
+      "sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e",
+      "bytes": 73
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\evidence\\packed-bgm-f30b0f29b4ad40a1814c4b8168f1070f\\stdout.log",
+      "archive": "installed/audio/stdout.log",
+      "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c",
+      "bytes": 75
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\evidence\\packed-bgm-f30b0f29b4ad40a1814c4b8168f1070f\\verification.json",
+      "archive": "installed/audio/verification.json",
+      "sha256": "7271955cd7333c7fa7055cb045326a80631f69598ccf12aa6a446ec5bbc0ade2",
+      "bytes": 206
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\evidence\\actual-packed-files.json",
+      "archive": "installed/build/actual-packed-files.json",
+      "sha256": "00a51913737b6c494502a75dd9a5f36e79bdb663a3c989a4de0540eef7ff154e",
+      "bytes": 2039355
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\evidence\\cold-import\\godot.log",
+      "archive": "installed/build/cold-import/godot.log",
+      "sha256": "1dc7760e4c2c9c03119ee102cf17b249da1626b41c1a667b609168d331e1ad05",
+      "bytes": 383695
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\evidence\\cold-import\\stdout.log",
+      "archive": "installed/build/cold-import/stdout.log",
+      "sha256": "a1925ec6f71c09de9163a4a1afa1e10bd2b1ede92f65e18ca618412fe993a075",
+      "bytes": 572607
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\evidence\\cold-import\\verification.json",
+      "archive": "installed/build/cold-import/verification.json",
+      "sha256": "f4415224898cb976f18f95126a1f532e3930730df8ee5a31c7986b383a10d46f",
+      "bytes": 62
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\evidence\\export\\godot.log",
+      "archive": "installed/build/export/godot.log",
+      "sha256": "985a840349d5b900d94598cb310584d5aa03d29ff5c25afaca586245b503db58",
+      "bytes": 837838
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\evidence\\export\\stdout.log",
+      "archive": "installed/build/export/stdout.log",
+      "sha256": "a8703fc1da87673df1a84dfabefa825f54cfe01d85b68b7960f7c0a01b094786",
+      "bytes": 1024394
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\evidence\\export\\verification.json",
+      "archive": "installed/build/export/verification.json",
+      "sha256": "f4415224898cb976f18f95126a1f532e3930730df8ee5a31c7986b383a10d46f",
+      "bytes": 62
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\evidence\\selected-inputs.json",
+      "archive": "installed/build/selected-inputs.json",
+      "sha256": "d1d891dcc8d38cca0576f3cb2497acc65250eaa2e5805a80f457e9b001ca3503",
+      "bytes": 1936447
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\first-refuse\\client.png",
+      "archive": "installed/windows/first-refuse/client.png",
+      "sha256": "ea821c95094f895491337cc78e3bb5a0721712a5278176f0affb74b3ff3114f4",
+      "bytes": 112473
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\first-refuse\\godot.log",
+      "archive": "installed/windows/first-refuse/godot.log",
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+      "bytes": 181
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\first-refuse\\stdout.log",
+      "archive": "installed/windows/first-refuse/stdout.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "bytes": 184
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\first-refuse\\verification.json",
+      "archive": "installed/windows/first-refuse/verification.json",
+      "sha256": "91719ccc4adbb977e449cb3e4cf49fcc9090209ffa723165893ad35e8a07dfe9",
+      "bytes": 1742
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\fresh-reopen\\client.png",
+      "archive": "installed/windows/fresh-reopen/client.png",
+      "sha256": "ea821c95094f895491337cc78e3bb5a0721712a5278176f0affb74b3ff3114f4",
+      "bytes": 112473
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\fresh-reopen\\godot.log",
+      "archive": "installed/windows/fresh-reopen/godot.log",
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+      "bytes": 181
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\fresh-reopen\\stdout.log",
+      "archive": "installed/windows/fresh-reopen/stdout.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "bytes": 184
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\fresh-reopen\\verification.json",
+      "archive": "installed/windows/fresh-reopen/verification.json",
+      "sha256": "5e044990cafcb089305967b8b178c76947cce948d62d92c42d9db996dea7eb01",
+      "bytes": 1742
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-default-no-slot\\client.png",
+      "archive": "installed/windows/qa-default-no-slot/client.png",
+      "sha256": "67fd8240601050672184d2c2cc9d36046a2b8dcf8818fd23068c6feb4ab9e200",
+      "bytes": 2087279
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-default-no-slot\\godot.log",
+      "archive": "installed/windows/qa-default-no-slot/godot.log",
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+      "bytes": 181
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-default-no-slot\\stdout.log",
+      "archive": "installed/windows/qa-default-no-slot/stdout.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "bytes": 184
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-default-no-slot\\verification.json",
+      "archive": "installed/windows/qa-default-no-slot/verification.json",
+      "sha256": "41fb49b4af254b743322c9fb81302d08198ec0377c9782100a54d0ff374d3523",
+      "bytes": 2035
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-g004-source-reopen\\client.png",
+      "archive": "installed/windows/qa-g004-source-reopen/client.png",
+      "sha256": "5e43c916ae42c8f0b4df288b45a8c0588f7e30a848f794303457c0224642e436",
+      "bytes": 1694473
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-g004-source-reopen\\godot.log",
+      "archive": "installed/windows/qa-g004-source-reopen/godot.log",
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+      "bytes": 181
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-g004-source-reopen\\stdout.log",
+      "archive": "installed/windows/qa-g004-source-reopen/stdout.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "bytes": 184
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-g004-source-reopen\\verification.json",
+      "archive": "installed/windows/qa-g004-source-reopen/verification.json",
+      "sha256": "ad1d9a00cbc33fd856663dcfc976b68855b264ce529d68e07316b3aef16eb5b4",
+      "bytes": 2681
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-post-consent-resume\\client.png",
+      "archive": "installed/windows/qa-post-consent-resume/client.png",
+      "sha256": "e4a19483ce5d6d38e872fa36413780a1bee09df7e48812b5a3dca2e95b6b122d",
+      "bytes": 1677099
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-post-consent-resume\\godot.log",
+      "archive": "installed/windows/qa-post-consent-resume/godot.log",
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+      "bytes": 181
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-post-consent-resume\\stdout.log",
+      "archive": "installed/windows/qa-post-consent-resume/stdout.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "bytes": 184
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-post-consent-resume\\verification.json",
+      "archive": "installed/windows/qa-post-consent-resume/verification.json",
+      "sha256": "5f58170157c26538f2b5879f2dfc3b25bb6eb8b23b030363d09300d4044cc15e",
+      "bytes": 2236
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-post-consent\\client.png",
+      "archive": "installed/windows/qa-post-consent/client.png",
+      "sha256": "67fd8240601050672184d2c2cc9d36046a2b8dcf8818fd23068c6feb4ab9e200",
+      "bytes": 2087279
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-post-consent\\godot.log",
+      "archive": "installed/windows/qa-post-consent/godot.log",
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+      "bytes": 181
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-post-consent\\stdout.log",
+      "archive": "installed/windows/qa-post-consent/stdout.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "bytes": 184
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\qa-post-consent\\verification.json",
+      "archive": "installed/windows/qa-post-consent/verification.json",
+      "sha256": "de6e9f624b439e56830649977c856273ac9c313a6d7d2b1c723a7c7c1d1ebe47",
+      "bytes": 2023
+    },
+    {
+      "source": "D:\\GG-M14-20261228-C\\standalone-evidence-b75e00058b40490192d8194c2c16ed83\\verification.json",
+      "archive": "installed/windows/verification.json",
+      "sha256": "ea5d63514a5ecacb1b7d90426c256466c084b767f7fe532e0039557d7756bbe6",
+      "bytes": 13902
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\actual-minigame.png",
+      "archive": "source/course/actual-minigame.png",
+      "sha256": "90b732afbe1a96e648a83ded8369033b79496a5cb3d13c44ee4ea2514a1ca6b2",
+      "bytes": 1015127
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\after-0.png",
+      "archive": "source/course/after-0.png",
+      "sha256": "88ae449543155fa55f3c7fd9704c32a041169e5561b380a7089c5b0c0292d381",
+      "bytes": 1772303
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\after-1.png",
+      "archive": "source/course/after-1.png",
+      "sha256": "4b97976dea27f6c7ede7fa8d090bef76540bb6164a311bbdd9295519fedcd70b",
+      "bytes": 1814712
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\after-2.png",
+      "archive": "source/course/after-2.png",
+      "sha256": "f609954d42ebae7db8d2a8a6d077ae72d0ad371a293a3b88b4e3c1d396858a5f",
+      "bytes": 1815241
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\after-3.png",
+      "archive": "source/course/after-3.png",
+      "sha256": "7ff205e0b75d7afe1705a884d75ae54f123c18acfc60bc046a5dd4a9a66f78a6",
+      "bytes": 1804118
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\after-4.png",
+      "archive": "source/course/after-4.png",
+      "sha256": "127d4ee7e3edefcb8a40e5565295748775f84a6e1e69f439214a75dc849ebeb6",
+      "bytes": 1571113
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\aim.png",
+      "archive": "source/course/aim.png",
+      "sha256": "ef33040845e10d11dc02c43242f73558a58d0e2b4819dedda2856c6adafe63cb",
+      "bytes": 1827537
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\engine.log",
+      "archive": "source/course/engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "bytes": 184
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\g004-codex-boss.png",
+      "archive": "source/course/g004-codex-boss.png",
+      "sha256": "39a6fda8045dfcbe3f1459cc19f237f8d0b0ae6a5cb609c3dcd94d329114a628",
+      "bytes": 293951
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\g004-codex.png",
+      "archive": "source/course/g004-codex.png",
+      "sha256": "5f12514c5a927f3553f58bdc5cf5fbe310b9952a3adf4264ef633af341280d0d",
+      "bytes": 368743
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\g004-selector.png",
+      "archive": "source/course/g004-selector.png",
+      "sha256": "517a57ea709b34b919adf35d6bace802609908c006baeb6470d30ae6ec4d81a3",
+      "bytes": 1749489
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\godot.log",
+      "archive": "source/course/godot.log",
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+      "bytes": 181
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\input.json",
+      "archive": "source/course/input.json",
+      "sha256": "8209463a43462bb8b0aaaba401538f69a617d50a51f468c5fa99d099a2894ea6",
+      "bytes": 1054
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\m10-first-merge.png",
+      "archive": "source/course/m10-first-merge.png",
+      "sha256": "e0bc8339a63c8699bdba6aec390482d93b83328cd3509e4f39caee8e610fea21",
+      "bytes": 1783782
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\m11_g003_talent_before.png",
+      "archive": "source/course/m11_g003_talent_before.png",
+      "sha256": "816299a0d477c5593a7da3813b95407c6bd4f3350ae07efccabad751eb644f1e",
+      "bytes": 937596
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\m11_g003_talent_bought.png",
+      "archive": "source/course/m11_g003_talent_bought.png",
+      "sha256": "f40fb1ea2f18f7903e330fc3e330f538e246f6fe811a4f26658e7a7a65d6d50d",
+      "bytes": 951721
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\m9-free-draft.png",
+      "archive": "source/course/m9-free-draft.png",
+      "sha256": "163f3b2ecd22e4947b422735a16c87a0e5fbeccff4b273346191a5138d69c8e2",
+      "bytes": 974902
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\mode-garden.png",
+      "archive": "source/course/mode-garden.png",
+      "sha256": "36b65dede473266cec4e0b4b1f7a899e4ac6497e1f4ba16eb4998fca2795aee1",
+      "bytes": 644915
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\mode-main.png",
+      "archive": "source/course/mode-main.png",
+      "sha256": "5aac43687a40cb633abd0fce1a7f4e8a4c9d603f2cf92b9bc2f0743bb9434991",
+      "bytes": 1782678
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\mode-pet.png",
+      "archive": "source/course/mode-pet.png",
+      "sha256": "05764df0d8d313f878538fa8c30509169236173d2d06993952b12570aff94850",
+      "bytes": 42212
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\native.json",
+      "archive": "source/course/native.json",
+      "sha256": "43f5f14931b20c4982db6edab49ee52a5790f95e44d2487cbbfac4bd34442ec1",
+      "bytes": 75863
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\pack-paid.png",
+      "archive": "source/course/pack-paid.png",
+      "sha256": "0fe0b253316d2f55bc0721f1b77bb6a115abfe279fd372f569fa720071154feb",
+      "bytes": 544952
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\pack-settled.png",
+      "archive": "source/course/pack-settled.png",
+      "sha256": "bb753f61667c3c678daf5f6c025fd77833279156ca6ff1d48e3254febb876dab",
+      "bytes": 1128382
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\paid-0.png",
+      "archive": "source/course/paid-0.png",
+      "sha256": "0045f967f9612d9b5bfe3ba73ca6f78bb9c6a2927d96b04613a031995e16f9a0",
+      "bytes": 1780456
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\prep-0.png",
+      "archive": "source/course/prep-0.png",
+      "sha256": "6c3f88df1763d4c77248b699a9e34658328aad457ed3485e6f10c187f08d820c",
+      "bytes": 1791937
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\prep-1.png",
+      "archive": "source/course/prep-1.png",
+      "sha256": "7d83bc223cd05c1fd2c80f1946083b0fdeedd39a0359eaa8f21792b2254bfea1",
+      "bytes": 1796711
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\prep-2.png",
+      "archive": "source/course/prep-2.png",
+      "sha256": "da8177f0d68f93d17e252ab90fd004f463c2ca76e87ccee1a41687f227d335c4",
+      "bytes": 1806421
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\prep-3.png",
+      "archive": "source/course/prep-3.png",
+      "sha256": "ecbe4111816eb9d1ee43ca7be15437b8e012d2a540f8a39d1ec330a4ecb9c846",
+      "bytes": 1807119
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\prep-4.png",
+      "archive": "source/course/prep-4.png",
+      "sha256": "a4c3c9b063b9e0dddaa401ccb5de421b12655c2a7f12377fef9c88035182a901",
+      "bytes": 1812349
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-M02.png",
+      "archive": "source/course/read-M02.png",
+      "sha256": "42790ce904689c51d355ce69ef75b1477003b95c725caedbbbfe4753a8553300",
+      "bytes": 1776733
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-M03.png",
+      "archive": "source/course/read-M03.png",
+      "sha256": "bf50e3cb40a72a75b3bb3e572588b9826d06776f036460c75e559ebfeb17cb24",
+      "bytes": 1808955
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-M05.png",
+      "archive": "source/course/read-M05.png",
+      "sha256": "bd0bc4e9d6fd38a854c39294dfc0bea9e160df84d655293ceb84369210eacaaf",
+      "bytes": 1813804
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-M06.png",
+      "archive": "source/course/read-M06.png",
+      "sha256": "a4d91da2a8129c966b1763bba7570c5886368f77d355686810bcba63a0d8dcf1",
+      "bytes": 1521450
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-harvest.png",
+      "archive": "source/course/read-harvest.png",
+      "sha256": "329b02b20107d43eaf3b69c29b99515152ff58059170ecc315d1f4f0f1ad6770",
+      "bytes": 1793034
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-heal.pad.png",
+      "archive": "source/course/read-heal.pad.png",
+      "sha256": "f8eae48e87487a95d71006976fc1ee8d3577dc3b7490245862c5989ec28a14c0",
+      "bytes": 1764726
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-heal.start.png",
+      "archive": "source/course/read-heal.start.png",
+      "sha256": "dbf3ea0dfa4eaddabae9d9f1af87026504eddbe189324a57889d304f1e676155",
+      "bytes": 1788470
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-lanes.png",
+      "archive": "source/course/read-lanes.png",
+      "sha256": "8fde7d2bd59a51dbef9bee17d2682408035551e085e9dbfac1a8aff89c2271b6",
+      "bytes": 1753208
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-leafy.png",
+      "archive": "source/course/read-leafy.png",
+      "sha256": "baccb90078d45285fd5c59ad885f7a672c49944d5777751e401a87b52633826b",
+      "bytes": 1770090
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-levels.entry.png",
+      "archive": "source/course/read-levels.entry.png",
+      "sha256": "ec430e2e876084409229bc29a34ad15c9a26f0b0fa5975c054ac16e7bc4a2a33",
+      "bytes": 1753266
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-m10.opening.png",
+      "archive": "source/course/read-m10.opening.png",
+      "sha256": "6ad7b01b0cbf1d34e4b0c9672f1b0c4720f87d3f14099bb9bb0a4813596868b3",
+      "bytes": 1784685
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-m9.fought.png",
+      "archive": "source/course/read-m9.fought.png",
+      "sha256": "561e5b6568cd4ea5eabd8c8a653841521e4a3f0920e14ace78bcde483e29d006",
+      "bytes": 1775642
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-m9.free.png",
+      "archive": "source/course/read-m9.free.png",
+      "sha256": "af80769a1faf002717b76a4afa31fa9ece5ae6478626a93f56cb710351cdfd94",
+      "bytes": 1781427
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-m9.harvest.png",
+      "archive": "source/course/read-m9.harvest.png",
+      "sha256": "a6b2e392eb8c7dc2399833e419b32eb8161753801b217d3143396c0411f508d0",
+      "bytes": 1760634
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-m9.pay1.png",
+      "archive": "source/course/read-m9.pay1.png",
+      "sha256": "e7c8307b6b0ad5522e647fee38c61c7ba12b2c4a73f73d3686f2c23500f4afa8",
+      "bytes": 1773401
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-m9.pay2.png",
+      "archive": "source/course/read-m9.pay2.png",
+      "sha256": "4000cac44d9721d6e6a7a4e250ce46b1ed4ead886d7f654100107229620cf42b",
+      "bytes": 1790775
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-m9.pick.png",
+      "archive": "source/course/read-m9.pick.png",
+      "sha256": "7ffbc6dae52662663cd5eadeb21d81e61b5643821dfbdb1754added052006d1e",
+      "bytes": 977703
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-m9.replant.png",
+      "archive": "source/course/read-m9.replant.png",
+      "sha256": "e6254129e881a2373c509c3102b2ad776cfc4468206ad8b64497f81a47495c61",
+      "bytes": 1770476
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-m9.save.png",
+      "archive": "source/course/read-m9.save.png",
+      "sha256": "2b6f7dc14f0a31a52ca59de0f68f6812abbbaf64fd63f775f7a3ae62650169d0",
+      "bytes": 1774287
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-m9.watch.png",
+      "archive": "source/course/read-m9.watch.png",
+      "sha256": "a4f8d466ed3682fcfea06b7b1bee5a669eb5986f62007e1eca6ece3b9f699b0b",
+      "bytes": 1772626
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-plant.png",
+      "archive": "source/course/read-plant.png",
+      "sha256": "26117334379a4340a2e9c6360360c1b395806b37ddf86b642d2a6419073d211c",
+      "bytes": 1802433
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-prep.start.png",
+      "archive": "source/course/read-prep.start.png",
+      "sha256": "9d5c057713730c7f26593bf8486847be6d2a488cefabdf1cc85e67c16c00b862",
+      "bytes": 1817593
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-range.foot.png",
+      "archive": "source/course/read-range.foot.png",
+      "sha256": "5db09a1674e7c0e4f1848f7c66c3a13afbabef555e01ba9b637243ed41513f1f",
+      "bytes": 1765004
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-recall.png",
+      "archive": "source/course/read-recall.png",
+      "sha256": "5f50b605ddcfc68f0e5005061030e1f00f766a5cc7106c395cc7cd81bced8fc6",
+      "bytes": 1773869
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-skill.equip.png",
+      "archive": "source/course/read-skill.equip.png",
+      "sha256": "e404e8e6c1a51983c1c386e24e443dbeefc0ff838d32aedeb407e2fd1dd8d3c1",
+      "bytes": 1643443
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-skill.place.png",
+      "archive": "source/course/read-skill.place.png",
+      "sha256": "d7a15ea7a25e71f04e247339559451ffb05dcf31a634b24465b624aeb25bd7d2",
+      "bytes": 1767014
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-skill.ready.png",
+      "archive": "source/course/read-skill.ready.png",
+      "sha256": "8ca79ec7b8f71d6329a8866d362ae3eecac092099ef88a8762cc9edea3b1dab7",
+      "bytes": 1620748
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-skill.start.png",
+      "archive": "source/course/read-skill.start.png",
+      "sha256": "2a5921224007d3a480a6529866f67246a534f7d6bfa0bd06bbf2883b1d7f1cc1",
+      "bytes": 1788366
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\read-warehouse.png",
+      "archive": "source/course/read-warehouse.png",
+      "sha256": "d8037fab38f7b01ac9ce3e49ff9b119ccf0566490f9b2936242a41d2194cfbff",
+      "bytes": 1829303
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\recall.png",
+      "archive": "source/course/recall.png",
+      "sha256": "f9be142efd895c1f4f243b86ae4f12531ab4f6f57c699a02db6dbeebd411cd55",
+      "bytes": 1702602
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\seed.png",
+      "archive": "source/course/seed.png",
+      "sha256": "53c68bd0cb32913c84b0ec84d54c364657d339a0870f0d6ac81f148964785b2c",
+      "bytes": 1585786
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\shop-equipped.png",
+      "archive": "source/course/shop-equipped.png",
+      "sha256": "38d06ae9f7561efb08fa5937d0473f790d4d13813c033b448c7fd7f3533a996c",
+      "bytes": 1370073
+    },
+    {
+      "source": "tmp\\checks\\m14-native-course-efb464f1d7124344ac99446d0b60d4d3\\verdict.json",
+      "archive": "source/course/verdict.json",
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8",
+      "bytes": 123
+    },
+    {
+      "source": "tmp\\checks\\m14-native-loss-808310eb8113444db7516a1ca278a636\\engine.log",
+      "archive": "source/loss/engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "bytes": 184
+    },
+    {
+      "source": "tmp\\checks\\m14-native-loss-808310eb8113444db7516a1ca278a636\\godot.log",
+      "archive": "source/loss/godot.log",
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+      "bytes": 181
+    },
+    {
+      "source": "tmp\\checks\\m14-native-loss-808310eb8113444db7516a1ca278a636\\input.json",
+      "archive": "source/loss/input.json",
+      "sha256": "4392244e92b8193a990770dc65c8e8433ad5981b798f337a3b78ee22da446c96",
+      "bytes": 1042
+    },
+    {
+      "source": "tmp\\checks\\m14-native-loss-808310eb8113444db7516a1ca278a636\\native.json",
+      "archive": "source/loss/native.json",
+      "sha256": "5fb5b238ae32f57a178fc05f31187c8dc8e0416d3da8577ccc94020c588f2a0d",
+      "bytes": 2617
+    },
+    {
+      "source": "tmp\\checks\\m14-native-loss-808310eb8113444db7516a1ca278a636\\natural-loss.png",
+      "archive": "source/loss/natural-loss.png",
+      "sha256": "df4b7157eb0f7d717db3410be6f767981c2df737a33f3690c9d86d6a1b08fa5f",
+      "bytes": 1589074
+    },
+    {
+      "source": "tmp\\checks\\m14-native-loss-808310eb8113444db7516a1ca278a636\\retry-boundary.png",
+      "archive": "source/loss/retry-boundary.png",
+      "sha256": "e685e2569526b9e9be83107588fc65920b8fce9c0453af771f49b8afe8d12791",
+      "bytes": 1000842
+    },
+    {
+      "source": "tmp\\checks\\m14-native-loss-808310eb8113444db7516a1ca278a636\\retry-preparation.png",
+      "archive": "source/loss/retry-preparation.png",
+      "sha256": "97e855b38058e9a7d38ef9d2d7af54fca3ff1e40ed38792beee7d8223c732481",
+      "bytes": 1786761
+    },
+    {
+      "source": "tmp\\checks\\m14-native-loss-808310eb8113444db7516a1ca278a636\\verdict.json",
+      "archive": "source/loss/verdict.json",
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8",
+      "bytes": 123
+    },
+    {
+      "source": "tmp\\checks\\m14-native-resume-e54e8d04e42143b8a4e8ec5bd4fa4508\\engine.log",
+      "archive": "source/resume/engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "bytes": 184
+    },
+    {
+      "source": "tmp\\checks\\m14-native-resume-e54e8d04e42143b8a4e8ec5bd4fa4508\\godot.log",
+      "archive": "source/resume/godot.log",
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+      "bytes": 181
+    },
+    {
+      "source": "tmp\\checks\\m14-native-resume-e54e8d04e42143b8a4e8ec5bd4fa4508\\input.json",
+      "archive": "source/resume/input.json",
+      "sha256": "3998418954a5f03d925e2967520f7b3dc1b64f4cfbaed4c4d11f0d39e6261d73",
+      "bytes": 1054
+    },
+    {
+      "source": "tmp\\checks\\m14-native-resume-e54e8d04e42143b8a4e8ec5bd4fa4508\\native.json",
+      "archive": "source/resume/native.json",
+      "sha256": "fa787f8033db534944addde7a378e4709b442a87662fc0e3d90cc0c233d5e237",
+      "bytes": 25409
+    },
+    {
+      "source": "tmp\\checks\\m14-native-resume-e54e8d04e42143b8a4e8ec5bd4fa4508\\reopened-main.png",
+      "archive": "source/resume/reopened-main.png",
+      "sha256": "9c77e74ef0eb6447c3ae01939512eca6316530fc370e401d75d3601a96ac3d44",
+      "bytes": 1773393
+    },
+    {
+      "source": "tmp\\checks\\m14-native-resume-e54e8d04e42143b8a4e8ec5bd4fa4508\\verdict.json",
+      "archive": "source/resume/verdict.json",
+      "sha256": "658ff8d40b371614fa6cfbd375f40b73073b672388817bb3cf26ab2aa5bc32e8",
+      "bytes": 123
+    }
+  ]
+}

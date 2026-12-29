@@ -1,5 +1,23 @@
 extends RefCounted
 ## Isolated native acceptance: click real controls; never credit, unlock, change health or force victory.
+static func mode_shot(t,label:String)->void:
+	var w:Window=t.app.current_window()
+	if not require_(t,is_instance_valid(w) and w.visible,"actual mode window visible "+label):return
+	await RenderingServer.frame_post_draw
+	var pixels:=w.get_texture().get_image()
+	var colors:Dictionary={}
+	if pixels!=null and not pixels.is_empty():
+		for y in range(1,pixels.get_height(),4):
+			for x in range(1,pixels.get_width(),4):
+				var c:=pixels.get_pixel(x,y)
+				if c.a>.2:colors[c.to_rgba32()]=true
+			if colors.size()>96:break
+	var useful:bool=colors.size()>30 and pixels.get_used_rect().has_area()
+	t.verify(useful,"nonblank actual mode rendering "+label)
+	if not useful:return
+	var saved:=pixels.save_png(t.report_path.get_base_dir().path_join(label+".png"))
+	t.verify(saved==OK,"saved visible mode window "+label)
+	t.opening.get_or_add("native_modes",{})[label]={"title":w.title,"pixels":str(pixels.get_size()),"used":str(pixels.get_used_rect()),"sampled_visible_colors":colors.size()}
 static func monitors(t,label:String)->void:
 	await t.frames(5)
 	var p="res://tests/m14_pressure_probe.gd"
@@ -20,7 +38,17 @@ static func compare_assets(t)->void:
 	if not require_(t,old is Dictionary and old.get("complete",false) and old.ready.has("outgoing"),"previous receipt without failure"):return
 	var expected:Dictionary=old.ready.outgoing
 	keep_snapshot(t,"reopened")
-	var new_value:Dictionary=t.opening.reopened
+	# The driver receipt went through JSON. Compare the fresh native values in the
+	# same domain (Godot parses JSON numbers as floats) rather than declaring every
+	# integer wallet/speed/rank different. Keep the raw reopening snapshot intact.
+	var new_value:Dictionary=JSON.parse_string(JSON.stringify(t.opening.reopened))
+	var old_settings:Dictionary=expected.get("settings",{})
+	var new_settings:Dictionary=new_value.get("settings",{})
+	if not old_settings.has("typing_window") and new_settings.has("typing_window") and old_settings.has("companion_window") and new_settings.typing_window==old_settings.companion_window:
+		# The untouched, not-yet-opened typing window has exactly the prior shared
+		# companion geometry as its inherited default. Never ignore changed geometry.
+		t.opening["materialized_default"]={"field":"settings.typing_window","from":"settings.companion_window","value":new_settings.typing_window.duplicate(true)}
+		new_settings.erase("typing_window")
 	var differences:Array=[]
 	for k in expected:
 		if var_to_str(expected[k])==var_to_str(new_value.get(k)):continue
@@ -43,7 +71,22 @@ static func cross_mode(t)->void:
 	var locked:=app.modal.find_child("CampaignLevel_G005",true,false) as Button
 	t.verify(current!=null and not current.disabled and locked!=null and locked.disabled,"campaign selector preserves actual reachability")
 	await t.shot("g004-selector");app.close_modal()
-	app.show_codex();await t.frames(5);t.verify(app.modal_open,"real game codex available");await t.shot("g004-codex");app.close_modal()
+	app.show_codex();await t.frames(5)
+	var book=app.modal.find_child("AdventureHandbook",true,false)
+	t.verify(app.modal_open and is_instance_valid(book) and is_instance_valid(book.finder) and book.finder.is_visible_in_tree() and is_instance_valid(book.list) and book.list.get_child_count()>0,"actual handbook and populated page visible")
+	await t.shot("g004-codex")
+	if is_instance_valid(book) and is_instance_valid(book.ribbon):
+		var boss_tab:Button
+		for button in book.ribbon.find_children("*","Button",true,false):
+			if button.text.begins_with(book.TABS[2]):boss_tab=button;break
+		if require_(t,is_instance_valid(boss_tab) and not boss_tab.disabled,"actual boss tab accessible"):
+			await t.click_control(boss_tab);await t.frames(3)
+			t.verify(book.tab==2 and book.entries.size()==book.catalog.tabs[2].size() and not book.entries.is_empty(),"packaged map projections populated real boss tab")
+			if not book.entries.is_empty():
+				await t.click_control(book.entries[0]);await t.frames(3)
+			t.opening["handbook_boss_entries"]=book.entries.size()
+			await t.shot("g004-codex-boss")
+	app.close_modal()
 	var shop_button:=app.main_view.find_child("CosmeticShopButton",true,false) as Button
 	if not require_(t,is_instance_valid(shop_button) and shop_button.is_visible_in_tree(),"store reachable from main navigation"):return
 	await t.click_control(shop_button)
@@ -79,14 +122,14 @@ static func cross_mode(t)->void:
 	for mode:String in ["garden","pet","main"]:
 		app.switch_mode(mode);await t.frames(7)
 		t.verify(m.state.mode==mode and m.cosmetic_shop.outfit(p,actor).head==best,"same visible/account wardrobe on "+mode)
-		await t.shot("mode-"+mode)
+		await mode_shot(t,"mode-"+mode)
 	await monitors(t,"warm_main")
 	app.open_arcade_hub();await t.frames(9)
 	var pea:Button=app.arcade_hub.find_child("Arcade_play_pea",true,false)
 	if not require_(t,is_instance_valid(pea) and not pea.disabled,"minigame available in actual amusement park"):return
 	await t.click_control(pea);await t.frames(14)
 	t.verify(app.desktop_view.activity_open(),"seed catching actually entered")
-	await t.shot("actual-minigame")
+	await mode_shot(t,"actual-minigame")
 	if app.desktop_view.activity_open():app.desktop_view.exit_activity()
 	await t.frames(9)
 	t.verify(app.arcade_hub_open,"minigame returned to park")
@@ -133,12 +176,13 @@ static func loss(t)->void:
 	var v=t.app.main_view
 	var btn:Button
 	for button in v.guard_buttons:
-		if button.actor_id=="healer":btn=button
-	if not require_(t,is_instance_valid(btn) and not btn.disabled,"healer available"):return
+		if button.actor_id=="bigmouth":btn=button
+	if not require_(t,is_instance_valid(btn) and not btn.disabled,"legal basic attacking guard available"):return
 	await t.click_control(btn)
-	for index in m.level().pads.size():
-		if m.placement_error("healer",index).is_empty():
+	for index in m.map_data().pads.size():
+		if m.placement_error("bigmouth",index).is_empty():
 			await t.click_point(v.board.get_global_transform_with_canvas()*m.pad_position(index));break
+	t.opening["weak_initial"]={"food":b.food,"guardians":b.guardians.map(func(unit):return {"actor":unit.actor,"id":unit.id,"pad":unit.pad})}
 	if not require_(t,m.can_start(),"legal weak deployment can start"):return
 	for i in m.level().waves.size():
 		if b.phase!="prep":break
@@ -151,6 +195,18 @@ static func loss(t)->void:
 	var old_wave:int=b.wave
 	if not require_(t,is_instance_valid(retry) and retry.is_visible_in_tree() and not retry.disabled,"actual result panel offers retrying failed wave"):return
 	var before:int=m.state.profile.coins
+	var checkpoint:Dictionary=preload("res://scripts/garden_guard/s7_wave_checkpoint.gd").decode(m,b)
+	if not require_(t,not checkpoint.is_empty() and int(checkpoint.wave)==old_wave,"actual pre-wave checkpoint belongs to the failed wave"):return
+	t.opening["retry"]={"label":retry.text,"expected_phase":checkpoint.phase,"prior_wave":old_wave,"prior_hp":b.hp,"prior_coins":before,"expected_hp":checkpoint.hp,"expected_food":checkpoint.food,"guide":t.app.field_guide.current}
 	await t.click_control(retry);await t.frames(12)
 	t.app=t.host.app
-	t.verify(t.app.model.state.battle.wave==old_wave and t.app.model.state.battle.phase=="prep" and t.app.model.state.profile.coins==before,"retry restores real failed wave without a repeated payout")
+	var restored:Dictionary=t.app.model.state.battle
+	var out:Dictionary=t.opening.retry
+	out.merge({"phase":restored.phase,"wave":restored.wave,"hp":restored.hp,"food":restored.food,"coins":m.state.profile.coins,"modal":t.app.modal_open,"error":m.last_error,"guide_after":t.app.field_guide.current})
+	await t.shot("retry-boundary")
+	if not require_(t,restored.phase==checkpoint.phase and restored.wave==old_wave and restored.hp==checkpoint.hp and restored.food==checkpoint.food and m.state.profile.coins==before,"retry restores exact real pre-choice or preparation boundary without repeat payout"):return
+	if restored.phase=="reward":
+		await t.wait_for_ready(old_wave-1)
+	out["after_choice"]={"phase":m.state.battle.phase,"wave":m.state.battle.wave,"coins":m.state.profile.coins}
+	t.verify(m.state.battle.phase=="prep" and m.state.battle.wave==old_wave and m.state.profile.coins==before,"ordinary in-game choice returns to same wave preparation with unchanged wallet")
+	await t.shot("retry-preparation")

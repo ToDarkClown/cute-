@@ -167,7 +167,8 @@ func bell_needed(team:Array,calm:bool)->bool:
 	return false
 
 func reach_hint()->String:
-	return "把守卫放近一点 · 大嘴要贴近宝物" if t10_r2_hunt else "需要射程内的远程守卫"
+	if not t10_r2_hunt:return "需要射程内的远程守卫"
+	return "把守卫放近一点 · %s要贴近宝物"%str(definition("bigmouth").name)
 
 func occupied(g):
 	var b=state.battle

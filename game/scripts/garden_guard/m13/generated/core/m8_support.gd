@@ -392,4 +392,3 @@ static func real_action(c,who:Dictionary)->void:
 		emit(c,g,"duet",who,c.pad(who),saved,{"effect":"duet_advance","required_tier":2 if r.duet_count>1 else 1,"proof":"realized","unit":"ticks"})
 		c.m.route_events.back()["t10_points"]=duo.map(func(o):return c.pad(o)-Vector2(0,18))
 		break
-

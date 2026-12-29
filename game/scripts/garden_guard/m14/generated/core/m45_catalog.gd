@@ -8,11 +8,8 @@ const ADAPTERS={"Q04":"m45_q04","Q05":"m45_q05_gate","Q06":"m45_q06","Q07":"m45_
 const TITLES={"Q01":"春芽萝卜田","Q02":"盛夏溪谷","Q03":"远古萝卜之森"}
 # Shared immutable per-brief declarations. Historical Q01-Q08 remain independent.
 static var production_registry:Dictionary={}
-static func record(q:String)->Dictionary:
-	if production_registry.is_empty():
-		var v:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://data/m14/runtime/m45_batch3_briefs.json"))
-		if v is Dictionary:production_registry=v
-	return production_registry.get(q,{})
+static func record(_q:String)->Dictionary:return {}
+
 static func approved(q:String)->bool:return APPROVED.has(q) or not record(q).is_empty()
 static func reference_key(q:String)->String:return q if APPROVED.has(q) else str(record(q).get("reference",""))
 static func base_id(q:String)->String:return APPROVED.get(reference_key(q),"")

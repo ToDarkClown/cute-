@@ -1,0 +1,25 @@
+{
+	"cases": [
+		{
+			"case": "exclusive candidate slot",
+			"detail": "",
+			"ok": true
+		},
+		{
+			"case": "reopen successful transaction",
+			"detail": null,
+			"ok": true
+		},
+		{
+			"case": "unpublished valid staged bytes",
+			"detail": null,
+			"ok": true
+		}
+	],
+	"done": false,
+	"failures": [],
+	"native_pid": 18696,
+	"revision": 2,
+	"root": "D:/code/rabbit new art/cute-/tmp/m14-profiles/profile-f68aa69686424d8abe09237593b04359/players/slot-main",
+	"schema": "m14.save.probe/1"
+}

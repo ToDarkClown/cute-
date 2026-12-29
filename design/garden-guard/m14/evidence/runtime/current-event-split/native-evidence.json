@@ -1,0 +1,144 @@
+{
+  "head": "2b02815295e071e0056d6719b81aba5b97eeebab",
+  "dirty_tree": true,
+  "kind": "development-source: controlled native / actual new G001 startup only",
+  "projection_modules": 148,
+  "projection_sha256": "9ae1d82bedf0a3b911f0733ae37add1d500fb869d6b344b25ad50b30f981d812",
+  "closure": {
+    "files": 421,
+    "old_files": 418,
+    "added": [
+      "scripts/garden_guard/audio_terms.gd",
+      "scripts/garden_guard/s6_crisp_box.gd",
+      "scripts/garden_guard/s6_yard_art.gd"
+    ],
+    "removed": [],
+    "forbidden": [],
+    "missing": [],
+    "manifest_sha256": "fbab16367d7e8a1872abd860c09f20d09d5a9af613ae4c822ad1cbecfa128b48"
+  },
+  "events": {
+    "source_dir": "tmp/checks/m14-events-129a11a050304073b31cf35d986de501",
+    "invocation": {
+      "argv": [
+        "D:\\godot\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "D:\\code\\rabbit new art\\cute-\\game",
+        "--log-file",
+        "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-events-129a11a050304073b31cf35d986de501\\godot.log",
+        "--script",
+        "res://tests/m14_event_split_probe.gd",
+        "--",
+        "--test-user"
+      ],
+      "dirs": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-events-129a11a050304073b31cf35d986de501\\appdata",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-events-129a11a050304073b31cf35d986de501\\localappdata",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-events-129a11a050304073b31cf35d986de501\\temp",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-events-129a11a050304073b31cf35d986de501\\tmp"
+      },
+      "scope": "source/headless - not human, window or independent PCK"
+    },
+    "verdict": {
+      "ok": true,
+      "exit": 0,
+      "errors": [],
+      "environment": [],
+      "receipt": {
+        "assertions": 273,
+        "cues_compared": 261,
+        "failures": [],
+        "ok": true,
+        "scope": "controlled native branch payloads and new-game G001 factory; not human play or PCK"
+      },
+      "save_files": [],
+      "exited": true
+    },
+    "raw": {
+      "engine.log": {
+        "bytes": 248,
+        "sha256": "d43c12a6b8c6854c763091e8f771dcf66488a0c43c65ebf341084a3b5f494112"
+      },
+      "events.json": {
+        "bytes": 176,
+        "sha256": "b76ae3984c418d1faafaeeffafbad4f8d88cbccb028aaa798aaab6afedadd6cf"
+      },
+      "godot.log": {
+        "bytes": 245,
+        "sha256": "d13e9c90ff91527528307f6df2f1720a7581d5a51b44a89360988f5fe1f1c76f"
+      },
+      "invocation.json": {
+        "bytes": 935,
+        "sha256": "7b1a75be1988240db7d21ad5ab9371cffbc1710602620c85643c0c14bc86fa53"
+      },
+      "verdict.json": {
+        "bytes": 321,
+        "sha256": "aa1b03fdf0ab71487c56d5ec730e833548fc76661c72c26c6195238453180a3e"
+      }
+    }
+  },
+  "g001": {
+    "source_dir": "tmp/checks/m14-startup-34da867efcee49cd861bd132747bea17",
+    "invocation": {
+      "argv": [
+        "D:\\godot\\Godot_v4.7.2-stable_win64_console.exe",
+        "--headless",
+        "--path",
+        "D:\\code\\rabbit new art\\cute-\\game",
+        "--log-file",
+        "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-startup-34da867efcee49cd861bd132747bea17\\godot.log",
+        "res://scenes/garden_guard/m14_candidate.tscn",
+        "--quit-after",
+        "45",
+        "--",
+        "--test-user"
+      ],
+      "dirs": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-startup-34da867efcee49cd861bd132747bea17\\appdata",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-startup-34da867efcee49cd861bd132747bea17\\localappdata",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-startup-34da867efcee49cd861bd132747bea17\\temp",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m14-startup-34da867efcee49cd861bd132747bea17\\tmp"
+      },
+      "scope": "source/headless - not human, window or independent PCK"
+    },
+    "verdict": {
+      "ok": true,
+      "exit": 0,
+      "errors": [],
+      "environment": [],
+      "receipt": {},
+      "save_files": [
+        "appdata\\GardenGuardCandidateM14\\players\\slot-main\\state.a"
+      ],
+      "exited": true
+    },
+    "raw": {
+      "engine.log": {
+        "bytes": 75,
+        "sha256": "83cf0b082206af2aa236c83064fbcfa76be1e00a4aa3558574b2f65965d9481c"
+      },
+      "godot.log": {
+        "bytes": 73,
+        "sha256": "6d1c065383a27c36804949b6ffa4b09714470b112e5dacc0bd5aeb7b9c147c4e"
+      },
+      "invocation.json": {
+        "bytes": 963,
+        "sha256": "b687f169fd19800040e3e96529529b38203cd7fdcd9ac812d087356641ea8343"
+      },
+      "verdict.json": {
+        "bytes": 202,
+        "sha256": "d6fefa4e0f1d11ab9b110d5a62c2539d3db6fccca1b85a6b0c164c411459f2b6"
+      }
+    }
+  },
+  "sources": {
+    "tools/m14_player_events.py": "be2e6096c723893893cdc6cbddc57f0302e3afd29ecb98261dcefe520cf01446",
+    "tools/m14_runtime_projection.py": "2c98c9e1679e3e7689f55d8e4c37932173169518fb3b30eb59c3735e0e5d4b64",
+    "tools/check_m14_event_split.py": "41c8b314a5f2a929b38aef08637094564b81efafbe301b8dd7c059ee471086dc",
+    "game/tests/m14_event_split_probe.gd": "a2b91d7f86469972c58d51df9d2733508f8e204d0c70146acc0b2a2e4b3f1bff",
+    "game/scripts/garden_guard/m14/player.gd": "2c6883f1bf0c822cfa5e9f71fb4856d3fe35faf882b5fc1fae8ff63c1988946a",
+    "game/scripts/garden_guard/m14/generated/core/m67_evolution_evidence.gd": "c8b7846e72801440dffee1ad9d326b38b2e30be5185e90421c9e02cfc6f9640c",
+    "game/scripts/garden_guard/m14/generated/core/rework_route_combat_base.gd": "f43b99036940c46fdde32e31349a7cafd2c57e183575cccb1990d8c318b18d89"
+  }
+}

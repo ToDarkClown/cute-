@@ -3,6 +3,7 @@ extends "res://tests/m14_native_driver.gd"
 const M9GuideQA=preload("res://tests/m9_guide_probe.gd")
 const Teaching=preload("res://scripts/garden_guard/s5_onboarding.gd")
 const Actions=preload("res://tests/m14_player_actions.gd")
+const CandidateEvidence=preload("res://tests/m14_course_evidence.gd")
 var m9_course:=true
 func observe_game()->void:
 	var m=app.model
@@ -14,6 +15,7 @@ func observe_game()->void:
 			if not require_(host.current==id and not m.state.profile.cleared.has(id),"first-play "+id):return
 			opening.get_or_add("milestones",[]).append("enter-"+id)
 			write_report(false)
+			if id=="G003":CandidateEvidence.listen(m)
 			var before=FP(m)
 			await course(m,app.main_view,m.state.battle)
 			if not failures.is_empty():return
@@ -224,7 +226,7 @@ func course(m,v,b:Dictionary)->void:
 				var before_route:String=m.route_for(g.id)
 				if m9_course and wi==1 and was>0:break # Separate paid stages by a real combat wave.
 				await click_control(buy)
-				if m9_course and id=="G003":await M9GuideQA.paid(self,g.id,food,was,before_route)
+				if m9_course and id=="G003":await CandidateEvidence.paid(self,g.id,food,was,before_route)
 				await shot("paid-"+str(j))
 				opening["tier"]=m.tier(g.id)
 			v.close_guard_tip()

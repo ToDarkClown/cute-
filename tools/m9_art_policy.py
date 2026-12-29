@@ -8,6 +8,13 @@ REL="tests/m9_fire/fire_atlas.svg"
 SOURCE="tools/m9_fire_atlas.py"
 ART_HASH="7e89582cb11befe4ed79800c1413dc4300cd4a68c689b3e5cdea24cfe907d791"
 SOURCE_HASH="6a73f8a228808956a8fcf7030ce9f19314bca649d1e44847db20fd6dd073d01b"
+# b2d8ae8a removed exactly one final LF from the authored generator.
+# Both identities are fixed; no generic newline/whitespace normalization.
+MERGED_SOURCE_HASH="96951a325840b98f5adc715a71e8fec5f129bae840fdacfdf948dd02d9d4f0e6"
+
+def valid_source(gen):
+    digest=sha256(gen).hexdigest()
+    return digest==SOURCE_HASH or (digest==MERGED_SOURCE_HASH and sha256(gen+b"\n").hexdigest()==SOURCE_HASH)
 
 def registration(root):
     root=Path(root);game=root/"game";folder=game/"tests/m9_fire"
@@ -16,7 +23,7 @@ def registration(root):
     try:
         raw=exact_file(game,REL).read_bytes()
         gen=exact_file(root,SOURCE).read_bytes()
-        if sha256(raw).hexdigest()!=ART_HASH or sha256(gen).hexdigest()!=SOURCE_HASH:
+        if sha256(raw).hexdigest()!=ART_HASH or not valid_source(gen):
             raise ValueError("M9 isolated original atlas or authoring source hash changed")
         svg=ET.fromstring(raw)
         if svg.tag!="{http://www.w3.org/2000/svg}svg" or svg.attrib.get("width")!="512" or svg.attrib.get("height")!="192" or svg.attrib.get("viewBox")!="0 0 512 192":

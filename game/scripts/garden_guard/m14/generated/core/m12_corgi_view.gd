@@ -247,9 +247,10 @@ func foley(k:String)->void:
  var now:=Time.get_ticks_msec()
  if now-int(sfx_last.get(k,-9999))<55:return
  if not voices.has(k):
-  var path:=Art.BASE+k+".wav"
-  var stream:=AudioStreamWAV.load_from_file(path)
-  if stream==null:return
+  var path:=Art.BASE+k+".bin"
+  var stream:=AudioStreamWAV.load_from_buffer(FileAccess.get_file_as_bytes(path))
+  if stream==null or stream.mix_rate!=24000 or stream.stereo or stream.format!=AudioStreamWAV.FORMAT_16_BITS:
+   push_error("M14 F1 foley: invalid PCM "+k);return
   voices[k]=stream
  if audio_player==null:
   audio_player=AudioStreamPlayer.new();audio_player.max_polyphony=1;add_child(audio_player)

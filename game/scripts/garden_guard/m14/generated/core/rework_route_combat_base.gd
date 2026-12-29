@@ -8,9 +8,16 @@ var held_by:Dictionary={}
 var choosing_attack=false
 const M67Effects=preload("res://scripts/garden_guard/m14/generated/core/m67_evolution_evidence.gd")
 var _m67_book
+var _m14_observer:RefCounted
+func install_combat_observer(observer:RefCounted)->void:
+	_m14_observer=observer
 func m67_recording()->bool:
-	return M67Effects.asked and M67Effects.elected(m)
+	if _m14_observer!=null:return true
+	var b:Dictionary=m.state.battle
+	return b.get("level","")=="G003" and not "G003" in m.state.profile.cleared
+
 func _m67_log():
+	if _m14_observer!=null:return _m14_observer
 	if _m67_book==null:_m67_book=M67Effects.new()
 	return _m67_book
 func m67_contribution_report()->Dictionary:
@@ -42,7 +49,9 @@ func consume(g:Dictionary)->void:
 
 func cue(g:Dictionary,kind:String,target:Dictionary,point:Vector2,amount:float=0,details:Dictionary={})->void:
 	m.route_event(g.id,kind,target.get("id",-1),point,amount)
-	if m67_recording() and not m.route_events.is_empty():_m67_log().annotate(m,m.route_events.back(),details)
+	if not m.route_events.is_empty():
+		if m67_recording():_m67_log().annotate(m,m.route_events.back(),details)
+		else:M67Effects.emit_player_cue(m,m.route_events.back(),details)
 
 func enemy(id:int)->Dictionary:
 	for e in m.state.battle.enemies:

@@ -1901,12 +1901,17 @@ func build_sidebar() -> void:
 	head.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	roster_box.add_child(head)
 	var head_title: Label = app.label(head,"守卫营帐",Vector2.ZERO,13)
+	head_title.name="GuardRosterTitle"
 	head_title.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
 	head_title.add_theme_color_override("font_color",Kit.INK)
 	head_title.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	hud=app.label(head,"",Vector2.ZERO,11)
 	hud.name="GuardCapacity"
-	hud.add_theme_stylebox_override("normal", Kit.Journal.style("pill_muted"))
+	var count_skin := Kit.Journal.style("pill_muted").duplicate() as StyleBoxTexture
+	count_skin.content_margin_left = 4
+	count_skin.content_margin_right = 4
+	hud.add_theme_stylebox_override("normal", count_skin)
+	hud.mouse_filter = Control.MOUSE_FILTER_PASS
 	hud.add_theme_color_override("font_color", Kit.INK_SOFT)
 	hud.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	hud.tooltip_text="已上场守卫 / 本关守卫上限"
@@ -1916,6 +1921,7 @@ func build_sidebar() -> void:
 	head.add_child(head_gap)
 	roster_tag = app.label(head,"",Vector2.ZERO,10)
 	roster_tag.name="RosterPhaseTag"
+	roster_tag.mouse_filter=Control.MOUSE_FILTER_PASS
 	var phase_skin := Kit.Journal.style("pill_leaf").duplicate() as StyleBoxTexture
 	phase_skin.content_margin_left = 5
 	phase_skin.content_margin_right = 5
@@ -2368,10 +2374,7 @@ func refresh() -> void:
 	sync_goal_health()
 	if selected_guard_id>=0 and not b.guardians.any(func(g):return g.id==selected_guard_id and g.pad==selected_pad):
 		cancel_drag()
-	var cap: int = m.team_cap()
-	var count: int = b.guardians.size()
-	hud.text="守卫 %d/%d" % [count, cap]
-	hud.add_theme_color_override("font_color", Kit.CLAY_DARK if count >= cap else Kit.LEAF_DARK)
+	refresh_roster_header(b)
 	food_label.text="%d" % b.food
 	var coin_text: String = m.Economy.format(m.state.profile.coins)
 	if coin_label.text != coin_text:
@@ -2849,13 +2852,33 @@ func show_guard_preview(actor: String, back: Callable = Callable()) -> void:
 	close.focus_previous = close.get_path()
 	close.grab_focus()
 
+# The header is a single 252px row, not a free-width status paragraph.
+# Derived campaign views supply their own recruitment rules once; do not apply the
+# legacy count/phase strings first, as that would repeatedly invalidate this VBox.
+func refresh_roster_header(battle: Dictionary) -> void:
+	var cap:int=app.model.team_cap()
+	var count:int=battle.guardians.size()
+	var prep:bool=battle.phase=="prep"
+	set_roster_labels("守卫 %d/%d" % [count,cap], "已上场守卫 / 本关守卫上限",
+		Kit.CLAY_DARK if count>=cap else Kit.LEAF_DARK,
+		"备战期 · 可招募" if prep else "战斗中不可招募",
+		"准备阶段可招募和调整守位。" if prep else "本波结束后才能再次布阵；点击场上伙伴可查看范围。",
+		Kit.LEAF_DARK if prep else Kit.CLAY_DARK)
+
+func set_roster_labels(count_text:String,count_tip:String,count_ink:Color,status_text:String,status_tip:String,status_ink:Color)->void:
+	if hud.text!=count_text:hud.text=count_text
+	if hud.tooltip_text!=count_tip:
+		hud.tooltip_text=count_tip;hud.accessibility_description=count_tip
+	if hud.get_theme_color("font_color")!=count_ink:hud.add_theme_color_override("font_color",count_ink)
+	if roster_tag.text!=status_text:roster_tag.text=status_text
+	if roster_tag.tooltip_text!=status_tip:
+		roster_tag.tooltip_text=status_tip;roster_tag.accessibility_description=status_tip
+	if roster_tag.get_theme_color("font_color")!=status_ink:roster_tag.add_theme_color_override("font_color",status_ink)
+
 func refresh_recruit_cards(battle: Dictionary) -> void:
 	if roster_tag==null:return
 	var m=app.model
 	var prep: bool=battle.phase=="prep"
-	roster_tag.text="备战期 · 可招募" if prep else "战斗中不可招募"
-	roster_tag.add_theme_color_override("font_color",Kit.LEAF_DARK if prep else Kit.CLAY_DARK)
-	roster_tag.tooltip_text="准备阶段可招募和调整守位。" if prep else "本波结束后进入准备阶段才能再次布阵；点击场上伙伴可查看范围。"
 	var profile: Dictionary = m.state.profile
 	var permissions: Array = profile.get("campaign_recruits", profile.unlocked)
 	var profile_key := hash([permissions, profile.cleared.size(), profile.coins, profile.get("growth_ranks", {}),

@@ -2,12 +2,12 @@
 import hashlib, json, re, struct
 from pathlib import Path, PurePosixPath
 BAD_DIRS={'tests','test','tools','design','tmp','qa','evidence','.git','__pycache__','m45_frozen','m67_frozen','m9_waves'}
-BAD_FILE={'demo.tscn','card_preview.gd','build_fruit_audio.gd','sweet_shade_in_summer_noon.mp3','result_blank.png'}
+BAD_FILE={'demo.tscn','card_preview.gd','build_fruit_audio.gd','result_blank.png'}
 def forbidden(path):
     s=path.lower();parts=PurePosixPath(s).parts
     if set(parts)&BAD_DIRS or s.startswith(('data/m13/','scripts/garden_guard/m13/')):return True
     if any((x in BAD_FILE or any(x==f+ext for f in BAD_FILE for ext in ('.remap','.import','.gdc')) or x.endswith(('.py','.pyc','.ps1','.cmd','.cpp','.zip','.mdmp','.bak')) or 'journey_probe' in x or x in ('card_preview.gdc','build_fruit_audio.gdc')) for x in parts):return True
-    if any(n in s for n in ('-demo.scn','sweet_shade_in_summer_noon.mp3-','result_blank.png-')):return True
+    if any(n in s for n in ('-demo.scn','result_blank.png-')):return True
     return False
 def exact(f,n):
     d=f.read(n)
@@ -52,6 +52,7 @@ def audit(path,inputs):
         if ext in ('.uid','.gdextension','.dll'):continue
         # Importer sidecars map to current actual internal targets; don't accept just a suffix hit.
         if s.endswith('.import'):continue
+        if s.lower().endswith('.mp3') and s in rows:leaks.append(s)
         choices=[x for x in (s,s+'.remap',s+'.import') if x in rows]
         if not choices:missing.append(s);continue
         for x in choices:

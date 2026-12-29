@@ -1,0 +1,211 @@
+{
+  "scope": "offline exact bytes, signed registry and source production; not packed native playback",
+  "bank": {
+    "m11_fx_audio/one_shots.wav": {
+      "path": "res://data/m14/runtime/m11_fx_audio/one_shots.bin",
+      "raw_bytes": 334268,
+      "raw_sha256": "0a7326bded3ab1fafd0d9ecc4eca6853b56992d6232d5f7da00fcb4011c27c0b",
+      "pcm_frames": 167112,
+      "pcm_sha256": "ce7b76cabcf46cd8b17b6a5e13ea1c0508772c4e3043cee86b2ad7b83e4a45b7",
+      "rate": 24000,
+      "sample_width": 2,
+      "channels": 1,
+      "source_file": "game/tests/m11_fx_audio/one_shots.wav",
+      "producer": "game/tests/m11_fx_audio/build_bank.py",
+      "clips": {
+        "buff": {
+          "offset_frames": 68448,
+          "frames": 6408,
+          "pcm_sha256": "0016328600fc788645f7a9e58426ea11875b5e2f00415bf62b0d9bd5a85e57cb"
+        },
+        "burst": {
+          "offset_frames": 19224,
+          "frames": 7440,
+          "pcm_sha256": "241442d632858092b0cd9cccbe983fc4817ec13dc6d18cd3b0df2ed56d42193a"
+        },
+        "charge": {
+          "offset_frames": 3120,
+          "frames": 8760,
+          "pcm_sha256": "9d873176377f68e81517b1636c8ac231e120ae9d772bdc38c4f4644027395568"
+        },
+        "control": {
+          "offset_frames": 49512,
+          "frames": 6384,
+          "pcm_sha256": "8ff68f74ffd96613fc1eba4cc043ae54dda389059995e693e83da3c2435ed8d1"
+        },
+        "fire": {
+          "offset_frames": 55896,
+          "frames": 5904,
+          "pcm_sha256": "2fecd8374399d6ca5d8c3bcfafc96e80b54dcebd4ce261719ee7c0e0ba9f46fd"
+        },
+        "flight": {
+          "offset_frames": 11880,
+          "frames": 4032,
+          "pcm_sha256": "7649ed079634a9ffdfccc3d4eb261f052b9da3b04684d8822cd92467282c88c4"
+        },
+        "heal": {
+          "offset_frames": 36384,
+          "frames": 7800,
+          "pcm_sha256": "ff48b68ee36f3179afb60d8094fec2092dd00a5aebfb11644637ce89c23157d4"
+        },
+        "hit": {
+          "offset_frames": 15912,
+          "frames": 3312,
+          "pcm_sha256": "86bda775a25cd3210a6f45142d48b2f6060ceb8e9a1ba3442d9ac5f41aeb18aa"
+        },
+        "hit_bell": {
+          "offset_frames": 145176,
+          "frames": 4848,
+          "pcm_sha256": "e093175662237d235c80056837b8b80e8f2f7d9ef3eb325527aa70bc84975ebd"
+        },
+        "hit_bigmouth": {
+          "offset_frames": 131616,
+          "frames": 3384,
+          "pcm_sha256": "08c9db3e696159462b8ba5d64b812f6b477b0d9710e6680376bce9d2af605faf"
+        },
+        "hit_claude": {
+          "offset_frames": 153240,
+          "frames": 4704,
+          "pcm_sha256": "04544f0e74a6b15001a0b550a281c1da5252492999811fa092606bbdf6dfed0e"
+        },
+        "hit_deepseek": {
+          "offset_frames": 150024,
+          "frames": 3216,
+          "pcm_sha256": "86fd0d6ff891729471b44677f6b7b256ffe3622f46a32091c85288a3edd25710"
+        },
+        "hit_fog": {
+          "offset_frames": 140376,
+          "frames": 4800,
+          "pcm_sha256": "506e7caeffd1c2bbab756c621a20797993109eb3d5f448193c630255eb013dbd"
+        },
+        "hit_healer": {
+          "offset_frames": 135000,
+          "frames": 5376,
+          "pcm_sha256": "76d6c83579f6716f743f4830a4893a1bb37757299f4f355556fde652cecb5a66"
+        },
+        "hit_longneck": {
+          "offset_frames": 157944,
+          "frames": 3144,
+          "pcm_sha256": "d2ec1893f5d0b82ccca44bf34a913635382d186143afab3397c80acaa6633ba2"
+        },
+        "hit_mushroom": {
+          "offset_frames": 161088,
+          "frames": 6024,
+          "pcm_sha256": "55542095e8b299600af629a09e248d9f1f03fa80c4bc16a2b180fe8b5e4a31a2"
+        },
+        "interrupt": {
+          "offset_frames": 31512,
+          "frames": 4872,
+          "pcm_sha256": "916946796ff15312ca3dd59df5e1f17ca7526bb1b36aa6baf1296768b1dd4528"
+        },
+        "launch": {
+          "offset_frames": 0,
+          "frames": 3120,
+          "pcm_sha256": "b68c2b94521f2d0629884f64e147ad8c6d362034b6af6ead25c1dc2a62e0961f"
+        },
+        "launch_bell": {
+          "offset_frames": 111912,
+          "frames": 4752,
+          "pcm_sha256": "759fe66723a60922004e50c01ba2de3f9fb60f59d564e428f062877aedeaec2a"
+        },
+        "launch_bigmouth": {
+          "offset_frames": 99864,
+          "frames": 2592,
+          "pcm_sha256": "56250a6b85fe5a539de8e6d4746fc4d6f1962e4f21f46bd03bd98116147fa5aa"
+        },
+        "launch_claude": {
+          "offset_frames": 120336,
+          "frames": 3624,
+          "pcm_sha256": "a054802d3954083de5810373eb91e256821afd5c9889991339510998032f99a2"
+        },
+        "launch_deepseek": {
+          "offset_frames": 116664,
+          "frames": 3672,
+          "pcm_sha256": "3378775f246af1c68ed3ccbb49b471e0b4176026fdd0ad24e398e37968682935"
+        },
+        "launch_fog": {
+          "offset_frames": 106440,
+          "frames": 5472,
+          "pcm_sha256": "126233182a67503696f687bf7a14b82f19879b5f624d0a7baecf7e7bd2d64866"
+        },
+        "launch_healer": {
+          "offset_frames": 102456,
+          "frames": 3984,
+          "pcm_sha256": "a258ccf18c690c261e4233b682eaf57eeb9780ae1a0eb600e3ad43f642f8eeae"
+        },
+        "launch_longneck": {
+          "offset_frames": 123960,
+          "frames": 3648,
+          "pcm_sha256": "c8f39e4ef51550577d5c2e9c6ede17ab12dd812e1f36fa6a266be2d97edbd94c"
+        },
+        "launch_mushroom": {
+          "offset_frames": 127608,
+          "frames": 4008,
+          "pcm_sha256": "439135d0fb9c88b2bf564f640119f0868851cbeaac736c34c78b554dfa429ee5"
+        },
+        "pierce": {
+          "offset_frames": 26664,
+          "frames": 4848,
+          "pcm_sha256": "26fc1a22b166527e62ad544d83671f810e77faac049ac554ca7663bdc397f6d1"
+        },
+        "rain": {
+          "offset_frames": 61800,
+          "frames": 6648,
+          "pcm_sha256": "84ba39116ae2d5e226fe93f9e61f937854334ec18fdfc580e1e83c291be1a5c3"
+        },
+        "shield": {
+          "offset_frames": 44184,
+          "frames": 5328,
+          "pcm_sha256": "ce2d548b55d1522e4c947e448a1f847c506bc31f89f78f8170016557aa6ad598"
+        },
+        "super": {
+          "offset_frames": 74856,
+          "frames": 11040,
+          "pcm_sha256": "11ce5bd76c387bdb46d8ddbf4aad366aa5785afc2b92642e716a370ffe10d3a6"
+        },
+        "unlock": {
+          "offset_frames": 85896,
+          "frames": 13968,
+          "pcm_sha256": "9e1e71329469798b8bf676728c8471f3248a682348fb10131d5812cea1c5102d"
+        }
+      }
+    },
+    "m12_corgi/bite.wav": {
+      "path": "res://data/m14/runtime/m12_corgi/bite.bin",
+      "raw_bytes": 4844,
+      "raw_sha256": "2ab3638035e41a8a10eda3adfaf2bc1d63bf20c207d702f868d448e28008cf98",
+      "pcm_frames": 2400,
+      "pcm_sha256": "86b6b3fb7c73025bbc89f0f4ba719d2d5d713dc683b0cb84fdd1b661da78e139",
+      "rate": 24000,
+      "sample_width": 2,
+      "channels": 1,
+      "source_file": "game/tests/m12_corgi/bite.wav",
+      "producer": "tools/m12_corgi_foley.py"
+    },
+    "m12_corgi/paw.wav": {
+      "path": "res://data/m14/runtime/m12_corgi/paw.bin",
+      "raw_bytes": 5804,
+      "raw_sha256": "7a339e8d5722c8d845cb41025f48af77df1873a3fb4b985d45c37981a70f5fec",
+      "pcm_frames": 2880,
+      "pcm_sha256": "54c545f6dc61e373aea4def3b9935e9d8558ee2fab732c51063bd0d7e54b466c",
+      "rate": 24000,
+      "sample_width": 2,
+      "channels": 1,
+      "source_file": "game/tests/m12_corgi/paw.wav",
+      "producer": "tools/m12_corgi_foley.py"
+    }
+  },
+  "registry_sha256": "1d340b4b5ae0b49c15da46680f193a893d317ed5e23750f29d5e95a9a90ddd68",
+  "release_inputs": 1277,
+  "import_options": 396,
+  "projection_sha256": "6cff4efa5bf2e04e477f89e170af0926ea3ad2eba0f2da22174143862c269004",
+  "map_bytes_unchanged": 300,
+  "packet_normalized_business_equal": 300,
+  "packet_changed_identity": 300,
+  "excluded_only_identity_fields": [
+    "effective_id",
+    "m10.base_m9_effective_id",
+    "m11.base_m10_effective_id",
+    "m12.base_m11_effective_id"
+  ]
+}

@@ -57,7 +57,7 @@ def main():
         assert good['ok'], json.dumps(good,ensure_ascii=False,indent=2)
         assert good['stages']['godot']['animations']==21 and good['stages']['godot']['frames']==61
         print('PASS: new S1 21-clip / 61-frame resources and runtime accepted')
-        regression=source/'tmp/checks';regression.mkdir(exist_ok=True)
+        regression=Path(os.environ.get('GARDEN_GUARD_REPORT_DIR') or source/'tmp/checks').resolve();regression.mkdir(parents=True,exist_ok=True)
         for script,headless,report in [('model_test.gd',True,'s1_model_regression.json'),('app_test.gd',False,'s1_app_regression.json')]:
             if args.headless_only and not headless:
                 print('SKIP: frozen S1 native app test (--headless-only)')
