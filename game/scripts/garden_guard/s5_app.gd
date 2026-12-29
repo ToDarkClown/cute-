@@ -34,6 +34,7 @@ const CardCollection=preload("res://scripts/garden_guard/s5_card_collection.gd")
 const CARD_OPENING = "res://scripts/card_pack/card_pack_opening.gd"
 const MAIN_CANVAS := Vector2i(1280, 720)
 const MAIN_MIN_SIZE := Vector2i(960, 540)
+var automatic_main_extent := Vector2i.ZERO
 const DeskSpace = preload("res://scripts/garden_guard/s6_desktop_space.gd")
 const DeskFurniture = preload("res://scripts/garden_guard/s6_desktop_furniture.gd")
 var desk_furniture := DeskFurniture.new(self)
@@ -234,7 +235,7 @@ func set_typing_tone(tone: String) -> bool:
 	if not typing_mode() or tone not in Model.TYPING_TONES:
 		return false
 	var settings: Dictionary = model.state.settings
-	var previous: String = settings.get("typing_tone", "off")
+	var previous: String = settings.get("typing_tone", "keyboard")
 	if tone == previous:
 		return false
 	settings.typing_tone = tone
@@ -250,10 +251,10 @@ func stop_typing_tone() -> void:
 
 func play_typing_tone() -> void:
 	# One anonymous beat at most per input batch. No key or chord reaches the voice.
-	var tone: String = model.state.settings.get("typing_tone", "off")
+	var tone: String = model.state.settings.get("typing_tone", "keyboard")
 	if tone == "off" or not typing_mode() or not typing_listening or modal_open or minimized_to_tray or overlay_hidden:
 		return
-	if DisplayServer.get_name() == "headless" or not is_instance_valid(audio) or audio.window_scope != "typing":
+	if not is_instance_valid(audio) or audio.window_scope != "typing":
 		return
 	if audio.arcade_active or audio.playback_muted() or effective_volume("typing") <= 0.0:
 		return
@@ -400,7 +401,7 @@ func _ready() -> void:
 	# TypingInput.set_active(true) launches on demand. A non-typing boot
 	# needs no waiting capture worker.
 	cosmetic_visuals=CosmeticVisuals.new(art)
-	get_tree().auto_accept_quit=false;get_window().title="守住萝卜田";get_window().min_size=MAIN_MIN_SIZE
+	get_tree().auto_accept_quit=false;get_window().title="守住萝卜田";get_window().min_size=main_minimum_extent()
 	var args=OS.get_cmdline_user_args();preview="--preview" in args
 	if "--test-user" in args:store.folder="user://test_garden_guard_s5"
 	model.allow_campaign_defeat_rewards = not (preview or "--test-user" in args)
@@ -616,17 +617,7 @@ func _ready() -> void:
 		else:
 			win.size_changed.connect(on_main_window_resized)
 			win.close_requested.connect(quit_game)
-	if model.state.settings.has("main_window"):
-		var w=model.state.settings.main_window;main_size=Vector2i(w.size[0],w.size[1]);main_position=Vector2i(w.position[0],w.position[1])
-	# Upgrade the old tiny defaults once; later user sizes remain saved.
-	if model.state.settings.get("window_size_revision",0)<1:
-		main_size=Vector2i(1600,900)
-		model.state.settings.garden_scale=2.0
-		model.state.settings.pet_scale=2.0
-		model.state.settings.arcade_scale=1.5
-		model.state.settings.window_size_revision=1
-	if not model.state.settings.has("typing_scale"):
-		model.state.settings.typing_scale=companion_scale("pet")
+	initialize_window_preferences()
 	if preview and "--qa-all" in args:
 		model.state.profile.unlocked=model.s5.companions.duplicate();model.state.profile.crops=model.data.crops.map(func(spec):return spec.id);model.state.profile.third_plot=true
 		for l in model.data.levels:
@@ -1183,21 +1174,91 @@ func restore_from_tray() -> void:
 	hidden_arcade_position = null
 	minimized_to_tray=false;companion_minimized=false;apply_mode(opening_position)
 	if not small_mode():get_window().grab_focus()
-func companion_scale(mode: String) -> float:
-	var settings=model.state.settings
-	match mode:
-		"garden": return float(settings.get("garden_scale",settings.desktop_scale))
-		"pet": return float(settings.get("pet_scale",1.5 if settings.pet_large else 1.0))
-		"typing": return float(settings.get("typing_scale",companion_scale("pet")))
-	return 1.0
+func initialize_window_preferences() -> void:
+	var settings: Dictionary = model.state.settings
+	var revision: int = int(settings.get("window_size_revision", 0))
+	var saved: Dictionary = settings.get("main_window", {})
+	var extent := DeskSpace.read_point(saved.get("size"), Vector2i.ZERO)
+	if saved.has("position") and DisplayServer.get_name() != "headless":
+		var previous_at := DeskSpace.read_point(saved.position, get_window().position)
+		var monitor := DeskSpace.screen_for(previous_at)
+		if get_window().current_screen != monitor:get_window().current_screen=monitor
+		get_window().min_size=main_minimum_extent()
+	var stock_main := extent == Vector2i(1600, 900)
+	if revision < 2:
+		# V1 wrote literal defaults even without user input. Only recognizable
+		# defaults become adaptive; preserve every other custom slider/drag.
+		if revision == 0:
+			if not settings.has("pet_scale") and bool(settings.get("pet_large",false)):settings.pet_scale=1.5
+			if not settings.has("garden_scale") and not is_equal_approx(float(settings.get("desktop_scale",1.0)),1.0):settings.garden_scale=settings.desktop_scale
+		if not settings.has("typing_scale") and settings.has("pet_scale"):
+			settings.typing_scale = settings.pet_scale
+		for mode in ["pet", "typing", "garden"]:
+			var key: String = mode + "_scale"
+			if is_equal_approx(float(settings.get(key, 2.0)), 2.0):
+				settings.erase(key)
+		var prior_window: Dictionary = settings.get("companion_window", {})
+		var prior_area: Array = prior_window.get("screen", [])
+		var old_work := Vector2i(int(prior_area[2]), int(prior_area[3])) if prior_area.size() == 4 else Vector2i.ZERO
+		var sizes: Dictionary = settings.get("arcade_window_sizes", {})
+		if not bool(settings.get("arcade_scale_manual", false)) and is_equal_approx(float(settings.get("arcade_scale", 1.5)), 1.5):
+			for key in sizes.keys():
+				var parts := str(key).trim_prefix("(").trim_suffix(")").split(",")
+				if parts.size() != 2:continue
+				var canvas := Vector2i(int(parts[0]),int(parts[1]))
+				if canvas.x <= 0 or canvas.y <= 0:continue
+				var old := 2.0 if canvas == ArcadeRegistry.ACTIVITY_CANVAS else 1.5
+				if old_work.x > 0 and old_work.y > 0:
+					if canvas == ArcadeRegistry.ACTIVITY_CANVAS:
+						old = clampf(arcade_scale_for(old_work-Vector2i(32,32),canvas),1.5,2.0)
+					old = minf(old,arcade_scale_for(old_work,canvas))
+				if DeskSpace.read_point(sizes[key],Vector2i.ZERO) == Vector2i((Vector2(canvas)*old).round()):
+					sizes.erase(key)
+		settings.window_size_revision = 2
+	if extent == Vector2i.ZERO or (revision < 2 and stock_main) or bool(saved.get("auto_size", false)):
+		automatic_main_extent = main_window_extent(DeskSpace.initial_window_scale("main", MAIN_CANVAS, main_window_limit()))
+		main_size = automatic_main_extent
+		# Persist the auto/custom distinction even when the next save happens
+		# from a parked main window (pet or typing startup).
+		if not saved.is_empty():saved.auto_size=true
+		var area := DisplayServer.screen_get_usable_rect(get_window().current_screen)
+		main_position = DeskSpace.read_point(saved.get("position"), area.get_center()-automatic_main_extent/2)
+	else:
+		automatic_main_extent = Vector2i.ZERO
+		main_size = extent
+		main_position = DeskSpace.read_point(saved.get("position"), main_position)
+
+func companion_scale(mode: String, area: Vector2i = Vector2i.ZERO, logical: Vector2i = Vector2i.ZERO) -> float:
+	if not mode in ["garden", "pet", "typing"]:return 1.0
+	var key := mode + "_scale"
+	if model.state.settings.has(key):return float(model.state.settings[key])
+	if area.x <= 0 or area.y <= 0:
+		var screen := companion_window.current_screen if is_instance_valid(companion_window) and companion_window.visible else get_window().current_screen
+		area = DisplayServer.screen_get_usable_rect(screen).size
+	if logical.x <= 0 or logical.y <= 0:
+		logical = Vector2i(480,300) if mode == "garden" else desktop_view.PetLife.CANVAS if mode == "pet" else desktop_view.TypingView.CANVAS
+		if mode=="typing" and is_instance_valid(desktop_view.typing_view):logical = desktop_view.typing_view.canvas
+	return DeskSpace.initial_window_scale(mode,logical,area)
 
 func set_companion_scale(mode: String, value: float) -> void:
 	if not mode in ["garden","pet","typing"] or not is_finite(value):return
-	var next := snappedf(clampf(value,.75 if mode=="garden" else .5,2.0 if mode=="garden" else 3.0),.05)
-	if is_equal_approx(next,companion_scale(mode)):return
-	model.state.settings[mode+"_scale"]=next
+	var next := snappedf(clampf(value,.75 if mode=="garden" else .5,16.0),.05)
+	var key := mode + "_scale"
+	if model.state.settings.has(key) and is_equal_approx(next,float(model.state.settings[key])):return
+	model.state.settings[key]=next
 	if model.state.mode==mode and not minimized_to_tray and not desktop_view.activity_open():resize_companion()
 	commit("", "")
+
+func reset_window_size(mode: String) -> void:
+	if mode=="main":
+		automatic_main_extent = main_window_extent(DeskSpace.initial_window_scale("main", MAIN_CANVAS, main_window_limit()))
+		set_main_window_scale(main_window_scale(automatic_main_extent), true)
+		remember_window()
+		request_save()
+	elif mode in ["garden","pet","typing"]:
+		model.state.settings.erase(mode+"_scale")
+		if model.state.mode==mode and not minimized_to_tray and not desktop_view.activity_open():resize_companion()
+		commit("", "")
 
 func main_window_chrome() -> Vector2i:
 	var chrome := Vector2i(16, 40)
@@ -1213,20 +1274,24 @@ func main_window_chrome() -> Vector2i:
 func main_window_limit() -> Vector2i:
 	var area := DisplayServer.screen_get_usable_rect(get_window().current_screen)
 	if not area.has_area():return Vector2i(1600,900)
-	return (area.size - main_window_chrome()).clamp(MAIN_MIN_SIZE, Vector2i(16384, 16384))
+	return (area.size - main_window_chrome()).clamp(Vector2i.ONE, Vector2i(16384,16384))
+
+func main_minimum_extent() -> Vector2i:
+	return Vector2i((Vector2(MAIN_CANVAS)*minf(.75,main_window_scale(main_window_limit()))).floor()).max(Vector2i.ONE)
 
 func main_window_scale(extent: Vector2i) -> float:
 	return minf(extent.x/float(MAIN_CANVAS.x),extent.y/float(MAIN_CANVAS.y))
 
 func main_window_extent(factor: float) -> Vector2i:
 	var limit := main_window_limit()
-	var min_factor := main_window_scale(MAIN_MIN_SIZE)
+	var min_factor := minf(.75,main_window_scale(limit))
 	var max_factor := maxf(min_factor, main_window_scale(limit))
 	return Vector2i((Vector2(MAIN_CANVAS) * clampf(factor, min_factor, max_factor)).round())
 
 func main_window_is_proportional(extent: Vector2i) -> bool:
 	var limit := main_window_limit()
-	if extent.x < MAIN_MIN_SIZE.x or extent.y < MAIN_MIN_SIZE.y or extent.x > limit.x or extent.y > limit.y:
+	var floor_size := Vector2i((Vector2(MAIN_CANVAS)*minf(.75,main_window_scale(limit))).floor()).max(Vector2i.ONE)
+	if extent.x < floor_size.x or extent.y < floor_size.y or extent.x > limit.x or extent.y > limit.y:
 		return false
 	var want := float(MAIN_CANVAS.x) / float(MAIN_CANVAS.y)
 	return absf(float(extent.x) - float(extent.y) * want) <= 1.5
@@ -1381,7 +1446,8 @@ func guard_main_geometry(dt: float) -> void:
 			return
 	apply_main_aspect()
 
-func set_main_window_scale(value: float) -> void:
+func set_main_window_scale(value: float, automatic: bool = false) -> void:
+	if not automatic:automatic_main_extent = Vector2i.ZERO
 	var main := get_window()
 	var extent := main_window_extent(value)
 	if main.mode==Window.MODE_WINDOWED and main.size==extent:return
@@ -1400,11 +1466,11 @@ func set_main_window_scale(value: float) -> void:
 	main_aspect_guarding = false
 	commit("", "")
 func arcade_scale() -> float:
-	return clampf(float(model.state.settings.get("arcade_scale",1.5)),.6,2.5)
+	return clampf(float(model.state.settings.get("arcade_scale",1.5)),.6,16.0)
 func adjust_arcade_scale(amount: float) -> void:
 	if not small_mode() or not desktop_view.activity_open():return
 	var current := arcade_scale_for(companion_window.size, companion_window.content_scale_size)
-	var next := snappedf(clampf(current + amount, .6, 2.5), .05)
+	var next := snappedf(clampf(current + amount, .6, 16.0), .05)
 	if is_equal_approx(next, current):return
 	model.state.settings.arcade_scale=next
 	model.state.settings.arcade_scale_manual=true
@@ -1416,18 +1482,14 @@ func arcade_scale_for(extent: Vector2i, logical: Vector2i) -> float:
 	return minf(extent.x / float(logical.x), extent.y / float(logical.y))
 
 func arcade_extent(logical: Vector2i, factor: float, screen_size: Vector2i) -> Vector2i:
-	var limit := minf(2.5, arcade_scale_for(screen_size, logical)) if screen_size.x > 0 and screen_size.y > 0 else 2.5
+	var limit := minf(16.0, arcade_scale_for(screen_size, logical)) if screen_size.x > 0 and screen_size.y > 0 else 16.0
 	return Vector2i((Vector2(logical) * clampf(factor, minf(.6, limit), limit)).round())
 
 # 目标窗口尺寸：优先沿用上次拖动结果，比例对不上时退回等比尺寸。
 func arcade_target_extent(logical: Vector2i, area: Vector2i) -> Vector2i:
 	var factor := arcade_scale()
-	# Only the five small, landscape cabinets need an enlarged first launch.
-	# Honor custom scales (including a manually chosen 1.5), then exact saved dimensions.
-	if logical == ArcadeRegistry.ACTIVITY_CANVAS and is_equal_approx(factor, 1.5) and not bool(model.state.settings.get("arcade_scale_manual", false)):
-		factor = 2.0
-		if area.x > 0 and area.y > 0:
-			factor = clampf(arcade_scale_for(area - Vector2i(32, 32), logical), 1.5, 2.0)
+	if not bool(model.state.settings.get("arcade_scale_manual", false)) and is_equal_approx(factor, 1.5):
+		factor = DeskSpace.initial_window_scale("arcade",logical,area)
 	var extent := arcade_extent(logical, factor, area)
 	var saved_extent: Array = model.state.settings.get("arcade_window_sizes", {}).get(str(logical), [])
 	# 存档里若留了 0×0 / 极小尺寸（比如窗口最小化时被记下），直接忽略，避免把窗口缩没。
@@ -1436,7 +1498,7 @@ func arcade_target_extent(logical: Vector2i, area: Vector2i) -> Vector2i:
 		extent = arcade_extent(logical, arcade_scale_for(saved_size, logical), area)
 		# Preserve rounding from a previous drag. Older wide windows are fitted to the cabinet.
 		if (extent - saved_size).abs().length_squared() <= 1:
-			extent = saved_size.clamp(companion_window.min_size, arcade_extent(logical, 2.5, area))
+			extent = saved_size.clamp(companion_window.min_size, arcade_extent(logical, 16.0, area))
 	return extent
 
 # 画布锚点与偏移一次性写死，不依赖容器预设：
@@ -1496,6 +1558,10 @@ func remember_arcade_size() -> void:
 			arcade_aspect_queued = true
 			call_deferred("apply_arcade_aspect")
 		return
+	# Applying an automatically chosen size is not a manual drag.
+	if arcade_resize_initial_size == Vector2i.ZERO and not model.state.settings.get("arcade_window_sizes",{}).has(str(logical)):
+		var work := DisplayServer.screen_get_usable_rect(companion_window.current_screen).size
+		if extent == arcade_target_extent(logical, work):return
 	var sizes: Dictionary=model.state.settings.get("arcade_window_sizes",{})
 	sizes[str(logical)]=[extent.x,extent.y]
 	model.state.settings.arcade_window_sizes=sizes
@@ -1675,6 +1741,7 @@ func remember_window() -> void:
 			record.margins = DeskSpace.write_point(area.end - home_at - recorded_size)
 		model.state.settings[key] = record
 		return
+	if not small_mode():record.auto_size = automatic_main_extent != Vector2i.ZERO and (automatic_main_extent-recorded_size).abs().length_squared() <= 1
 	model.state.settings["companion_window" if small_mode() else "main_window"]=record
 
 func desktop_overlay() -> bool:
@@ -1723,7 +1790,7 @@ func update_overlay_environment() -> void:
 		if work.has_area() and work != overlay_work_area:
 			overlay_work_area = work
 			var logical := companion_window.content_scale_size
-			var scale_factor := minf(companion_scale(model.state.mode), arcade_scale_for(work.size, logical))
+			var scale_factor := minf(companion_scale(model.state.mode,work.size,logical), arcade_scale_for(work.size, logical))
 			if companion_window.size != Vector2i(Vector2(logical) * scale_factor):
 				resize_companion()
 		clamp_window()
@@ -2523,7 +2590,7 @@ func apply_mode(opening_position: Variant = null) -> void:
 			var extent := arcade_target_extent(logical, area.size)
 			if win.size!=extent:win.size=extent
 		else:
-			var factor := companion_scale(model.state.mode)
+			var factor := companion_scale(model.state.mode,area.size,logical)
 			if area.has_area():
 				factor = minf(factor, arcade_scale_for(area.size, logical))
 			var extent := Vector2i(Vector2(logical) * factor)
@@ -2610,6 +2677,8 @@ func clamp_window() -> void:
 	if not area.has_area():return
 	if win.mode==Window.MODE_MINIMIZED:return
 	if not small_mode():
+		var floor_size := main_minimum_extent()
+		if win.min_size != floor_size:win.min_size = floor_size
 		clamp_main_window_to_screen(win)
 		return
 	# Keep the arcade resize grip on screen even when opening from a pet near the edge.
@@ -3384,7 +3453,8 @@ func place_companion_menu() -> void:
 	var area := DisplayServer.screen_get_usable_rect(screen)
 	if area.size.x<=0 or area.size.y<=0:
 		area=Rect2i(0,0,1280,720)
-	var scale := minf(1.25,minf(area.size.x/float(menu_width+48),area.size.y/360.0))
+	var owner_scale := arcade_scale_for(companion_window.size,companion_window.content_scale_size) if companion_window.content_scale_size.x > 0 and companion_window.content_scale_size.y > 0 else 1.0
+	var scale := DeskSpace.menu_owner_scale(owner_scale,area.size,menu_width)
 	var desired_height := mini(menu_fitted_height, menu_height) if menu_fitted_height > 0 else menu_height
 	if compact_menu and not is_instance_valid(companion_menu_scroll):
 		scale = minf(scale, area.size.y / float(desired_height))
@@ -4170,7 +4240,10 @@ func build_window_size_control(body: Container, mode: String, title_size: int = 
 	slider.name = mode+"_scale_slider"
 	slider.accessibility_name = title
 	slider.min_value = .75 if mode in ["main","garden"] else .5
-	slider.max_value = main_window_scale(main_window_limit()) if mode=="main" else 2.0 if mode=="garden" else 3.0
+	var mode_canvas: Vector2i = Vector2i(480,300) if mode=="garden" else desktop_view.TypingView.CANVAS if mode=="typing" else desktop_view.PetLife.CANVAS
+	if mode=="typing" and is_instance_valid(desktop_view.typing_view):mode_canvas=desktop_view.typing_view.canvas
+	var work := DisplayServer.screen_get_usable_rect(current_window().current_screen).size
+	slider.max_value = main_window_scale(main_window_limit()) if mode=="main" else minf(16.0,arcade_scale_for(work,mode_canvas)) if work.x>0 and work.y>0 else 4.0
 	slider.step = .05
 	var current_extent: Vector2i = get_window().size if get_window().mode==Window.MODE_WINDOWED else main_size
 	slider.set_value_no_signal(main_window_scale(current_extent) if mode=="main" else companion_scale(mode))
@@ -4282,8 +4355,7 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 		build_window_size_control(sizes, model.state.mode, 18, false)
 		s4_menu.choice(sizes,"恢复默认大小",func():
 			var mode: String = model.state.mode
-			if mode=="main":set_main_window_scale(1.25)
-			else:set_companion_scale(mode,2.0)
+			reset_window_size(mode)
 			open_settings())
 		var display: Container = s4_menu.card_grid(windows, 2)
 		settings_toggle(display,"大字号","large_text","放大界面文字，长内容可滚动查看。")
@@ -4362,8 +4434,7 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 	reset_size.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	reset_size.pressed.connect(func():
 		var mode: String = model.state.mode
-		if mode=="main":set_main_window_scale(1.25)
-		else:set_companion_scale(mode,2.0)
+		reset_window_size(mode)
 		open_settings())
 	size_inline.add_child(reset_size)
 	settings_toggle(windows_card, "大字号", "large_text", "放大界面文字，长内容可滚动查看。", "mono/textsize", "tile_wheat", true)
@@ -4843,8 +4914,7 @@ func place_manage_window() -> void:
 	if area.size.x <= 0 or area.size.y <= 0:
 		area = Rect2i(0, 0, 1280, 720)
 	# Preserve the 900×640 design while fitting the owner monitor work area.
-	var factor := minf(area.size.x / 940.0, area.size.y / 700.0)
-	factor = minf(1.35, maxf(.1, floorf(factor * 20.0) / 20.0))
+	var factor := DeskSpace.initial_window_scale("manage",Vector2i(900,640),area.size)
 	var extent := Vector2i((Vector2(900, 640) * factor).floor())
 	if manage_window.content_scale_size != Vector2i(900, 640):
 		manage_window.content_scale_size = Vector2i(900, 640)

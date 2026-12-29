@@ -93,7 +93,7 @@ func verify_thresholds(logbook: Calls) -> void:
 	for dpi in [96,120,144,168,192,240]:
 		var px := roundi(4.0 * float(dpi) / 96.0)
 		manager._set_display_dpi(dpi)
-		check(is_equal_approx(manager.factor,1.45 * minf(2.0,float(dpi)/96.0)),"art multiplier and 2x cap remain independent")
+		check(is_equal_approx(manager.factor,manager.ART_SCALE),"same world-size furniture at every monitor DPI")
 		for x in [0,1,3,px-1,px,px+1,-px,-px-1,36]:
 			var label := "dpi=%d delta=%d " % [dpi,x]
 			place_at(id)

@@ -34,12 +34,12 @@ PROFILE = WORK / "profile"
 PRESETS_FILE = WORK / "presets.json"
 WORLD = GAME / "data/campaign_s7/world.json"
 OVERRIDES = PROFILE / "appdata/GardenGuardS1/garden_guard_campaign/maps.json"
-MODES = ("主战场", "小院", "桌宠")
-SIZES = ("1600×900", "1280×720", "1440×900", "1920×1080")
+MODES = ("主战场", "小院", "桌宠", "打字")
+SIZES = ("跟随屏幕", "1600×900", "1280×720", "1440×900", "1920×1080")
 MAX_STARTING_COINS = 1_000_000_000
 PRESETS = {
     "主战场 · G001": (MODES[0], "G001", SIZES[0], False),
-    "主战场 · G071 · 大字号": (MODES[0], "G071", SIZES[1], True),
+    "主战场 · G071 · 大字号": (MODES[0], "G071", "1280×720", True),
     "小院 · 960×600": (MODES[1], "G001", SIZES[0], False),
     "桌宠 · 320×384": (MODES[2], "G001", SIZES[0], False),
 }
@@ -340,8 +340,9 @@ class Workbench:
             field.configure(state="readonly" if main else "disabled")
         self.scene_hint.set({
             "主战场": "尺寸超出屏幕可用区域时，游戏会自动收缩。",
-            "小院": "使用游戏默认的小院尺寸 960×600。",
-            "桌宠": "使用游戏默认的桌宠尺寸 320×384。",
+            "小院": "初始尺寸随当前屏幕可用区域。",
+            "桌宠": "初始尺寸随当前屏幕；菜单同步。",
+            "打字": "初始尺寸随当前屏幕；机械键盘音效。",
         }[self.mode.get()])
 
     def apply_preset(self, _event=None):
@@ -634,11 +635,11 @@ class Workbench:
             return
         title = f"旧版地图编辑器 · {level}" if editor else f"新版正式版 · {mode} · {level}"
         self.launch_runtime(title, {
-            "action":"preview", "level":level or "G001", "mode":{"主战场":"main", "小院":"garden", "桌宠":"pet"}[mode],
+            "action":"preview", "level":level or "G001", "mode":{"主战场":"main", "小院":"garden", "桌宠":"pet", "打字":"typing"}[mode],
             "wave":1, "phase":"prep", "unlock":unlock, "large":large_text, "editor":editor,
             "revision":"legacy" if editor else "signed-player",
             **({"starting_coins":starting_coins} if starting_coins is not None else {}),
-            **({"extent":[int(part) for part in size.split("×")]} if mode == "主战场" else {}),
+            **({"extent":[int(part) for part in size.split("×")]} if mode == "主战场" and size != "跟随屏幕" else {}),
         })
 
     def run_check(self):

@@ -1,0 +1,48 @@
+{
+  "assertions": 65,
+  "facts": {
+    "bell": {
+      "body": "(78.07079, 103.752)",
+      "pet_zoom": 2.0,
+      "sofa_ratio": 1.74841313235404
+    },
+    "bigmouth": {
+      "body": "(90.0, 90.0)",
+      "feeding_frame_facings": 12,
+      "pet_zoom": 2.0,
+      "sofa_ratio": 1.51666666666667
+    },
+    "claude": {
+      "body": "(89.44272, 90.56075)",
+      "pet_zoom": 2.0,
+      "sofa_ratio": 1.52611640478099
+    },
+    "deepseek": {
+      "body": "(73.07999, 104.4)",
+      "pet_zoom": 2.0,
+      "sofa_ratio": 1.86781624015098
+    },
+    "fog": {
+      "body": "(105.7865, 76.5693)",
+      "pet_zoom": 2.0,
+      "sofa_ratio": 1.29033441773961
+    },
+    "healer": {
+      "body": "(91.08, 93.84)",
+      "pet_zoom": 2.0,
+      "sofa_ratio": 1.49868244681412
+    },
+    "longneck": {
+      "body": "(83.6602, 96.82024)",
+      "pet_zoom": 2.0,
+      "sofa_ratio": 1.63160017181143
+    },
+    "mushroom": {
+      "body": "(97.52, 92.92)",
+      "pet_zoom": 2.0,
+      "sofa_ratio": 1.39971281808636
+    }
+  },
+  "failures": [],
+  "scope": "headless actual formal main + controlled role and furniture ownership; no real user save, native image or independent QA"
+}

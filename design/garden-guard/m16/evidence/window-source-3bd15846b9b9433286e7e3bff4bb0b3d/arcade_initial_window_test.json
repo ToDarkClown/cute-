@@ -1,0 +1,78 @@
+{
+	"checks": 155,
+	"failures": [],
+	"samples": {
+		"play_ball": {
+			"embedded": true,
+			"embedding_canvas": "[P: (0.0, 0.0), S: (1280.0, 875.0)]",
+			"initial": "(973, 811)",
+			"logical": "(480, 400)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(766.2375, 733.955)"
+		},
+		"play_bubble": {
+			"embedded": true,
+			"embedding_canvas": "[P: (0.0, 0.0), S: (1280.0, 875.0)]",
+			"initial": "(973, 811)",
+			"logical": "(480, 400)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(853.4021, 44.605)"
+		},
+		"play_fruit": {
+			"embedded": true,
+			"embedding_canvas": "[P: (0.0, 0.0), S: (1280.0, 949.0)]",
+			"initial": "(1140, 885)",
+			"logical": "(760, 590)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(1014.0, 72.0)"
+		},
+		"play_marble": {
+			"embedded": true,
+			"embedding_canvas": "[P: (0.0, 0.0), S: (1280.0, 875.0)]",
+			"initial": "(973, 811)",
+			"logical": "(480, 400)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(766.2375, 749.1612)"
+		},
+		"play_pack": {
+			"embedded": false,
+			"embedding_canvas": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+			"initial": "(1600, 900)",
+			"logical": "(1280, 720)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(1355.0, 51.25)"
+		},
+		"play_pea": {
+			"embedded": true,
+			"embedding_canvas": "[P: (0.0, 0.0), S: (1280.0, 875.0)]",
+			"initial": "(973, 811)",
+			"logical": "(480, 400)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(794.6167, 750.175)"
+		},
+		"play_pinball": {
+			"embedded": true,
+			"embedding_canvas": "[P: (0.0, 0.0), S: (1280.0, 875.0)]",
+			"initial": "(973, 811)",
+			"logical": "(480, 400)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(754.075, 752.2025)"
+		},
+		"play_sky": {
+			"embedded": true,
+			"embedding_canvas": "[P: (0.0, 0.0), S: (1280.0, 979.0)]",
+			"initial": "(600, 915)",
+			"logical": "(400, 610)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(493.5, 47.25)"
+		},
+		"play_slots": {
+			"embedded": true,
+			"embedding_canvas": "[P: (0.0, 0.0), S: (1280.0, 1104.0)]",
+			"initial": "(1098, 1040)",
+			"logical": "(760, 720)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(976.6421, 69.33333)"
+		}
+	}
+}

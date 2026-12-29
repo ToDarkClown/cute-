@@ -59,6 +59,46 @@ const FURNITURE_FIT := {
 	"deepseek": {"footprint": 39.0, "body": Vector2(72, 93), "seat": Vector2(0, 0), "rest": Vector2(0, 0), "pad_margin": 52.0, "arc": Vector2(.34, 14), "exit": Vector2(.31, 8), "shadow": 20.0, "lip": 0.5},
 	"mushroom": {"footprint": 55.0, "body": Vector2(109, 104), "seat": Vector2(-1, 0), "rest": Vector2(-2, 0), "pad_margin": 63.0, "arc": Vector2(.38, 13), "exit": Vector2(.35, 8), "shadow": 26.0, "lip": 0.0},
 }
+# Measured idle alpha bounds (>48/255), expressed in a 128px life cell.
+# Use one world unit for all furniture. Preserve species silhouettes (tall neck,
+# broad fog), and never scale a furnishing again just because the pet changed.
+const LIFE_BODY := {
+	"bigmouth": Vector2(84,84), "healer": Vector2(99,102), "longneck": Vector2(89,103),
+	"fog": Vector2(105,76), "mushroom": Vector2(106,101), "bell": Vector2(76,101),
+	"deepseek": Vector2(63,90), "claude": Vector2(80,81),
+}
+static func life_multiplier(actor: String, art) -> float:
+	if not LIFE_BODY.has(actor) or not art.has_method("m16_life_active") or not art.m16_life_active():
+		return 1.0
+	var extent: Vector2 = LIFE_BODY[actor]
+	return clampf(90.0 / sqrt(extent.x * extent.y), .92, 1.16)
+
+# Character geometry is expressed in the authored 128-unit cell, not the
+# physical HD atlas dimensions. Mirroring and node transforms must agree with
+# the actual frame that is on screen, including pickup tilt and breathing.
+static func mouth_global(actor: String, body: AnimatedSprite2D, art) -> Vector2:
+	if not is_instance_valid(body) or body.sprite_frames == null or not body.sprite_frames.has_animation(body.animation) or body.sprite_frames.get_frame_count(body.animation) <= body.frame:
+		return Vector2.INF
+	var tex: Texture2D = body.sprite_frames.get_frame_texture(body.animation, body.frame)
+	if tex == null:
+		return Vector2.INF
+	var landmark := Vector2.INF
+	if art.has_method("m16_life_active") and art.m16_life_active():
+		landmark = art.m16_life_anchor(actor, String(body.animation), body.frame, "mouth")
+	if not landmark.is_finite():
+		landmark = Vector2(ACTORS[actor].mouth) + Vector2(0, 47.5 if actor in ["claude","deepseek"] else 48.0)
+	var local := landmark * tex.get_size() / 128.0
+	if body.flip_h: local.x = -local.x
+	if body.flip_v: local.y = -local.y
+	if not body.centered: local += tex.get_size() * .5
+	return body.to_global(local + body.offset)
+
+static func rest_foot(actor: String, art) -> float:
+	if actor == "bigmouth" and art.has_method("m16_life_active") and art.m16_life_active():
+		var p: Vector2 = art.m16_life_anchor(actor, "idle", 0, "foot")
+		if p.is_finite(): return p.y
+	return 47.5 if actor in ["deepseek","claude"] else 48.0
+
 const FURNITURE_ART := {
 	"cushion": {"texture": "s5_pet_cushion", "back": "s5_pet_cushion_back", "front": "s5_pet_cushion_front",
 		"size": Vector2(105, 49), "ground": Vector2(.5, .90), "seat": Vector2(.50, .56),

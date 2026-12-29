@@ -1085,6 +1085,12 @@ class S5Checker(S4Checker):
   for message in v2_errors:self.error('m12_v2_trial_registration',message)
   self.require(not(set(deployed_images)&set(v2_images)),'m12_v2_trial_overlap','M12 V2 images must be separate from all older resources')
   deployed_images.update(v2_images)
+  from m16_asset_guard import registration as m16_registration
+  m16_images,m16_errors=m16_registration(self.root)
+  for message in m16_errors:self.error('m16_original_art_registration',message)
+  self.require(not(set(deployed_images)&set(m16_images)),'m16_art_overlap','M16 original art must use independent paths')
+  deployed_images.update(m16_images)
+  if m16_images:self.stages['m16_original_art']={'status':'checked','images':len(m16_images),'scope':'independent user-requested art'}
   from m14_asset_registration import registration as m14_registration
   m14_images,m14_stage_refs,m14_errors=m14_registration(self.root,deployed_images)
   for message in m14_errors:self.error('m14_candidate_registration',message)

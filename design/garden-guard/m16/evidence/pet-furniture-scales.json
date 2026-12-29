@@ -1,0 +1,185 @@
+{
+  "method": "Offline original PNG RGBA scanlines, alpha>48. No upscaling of pictures for measurement. Sorted by source idle identity; ratio = opaque cushion width / opaque pet width, not frame/window width. Other actions and skins may differ. Does not replace native screenshot or feeding checks.",
+  "corgi_source": "M12 F1 source; new atlas pending independent measurement",
+  "sofa_image_px": [
+    512,
+    240
+  ],
+  "sofa_box": [
+    22,
+    11,
+    489,
+    227
+  ],
+  "new_sofa_opaque_width": 124.503,
+  "rows": {
+    "bigmouth": {
+      "reference": "game\\tests\\m12_corgi\\life_default.png",
+      "sha256": "965ae855afbde26fca48450c3734205c4b8f4846e50406e97c453866ffec3df2",
+      "idle_frame": 0,
+      "alpha_box": [
+        21,
+        30,
+        105,
+        114
+      ],
+      "old_size": [
+        84.0,
+        84.0
+      ],
+      "new_size": [
+        90.0,
+        90.0
+      ],
+      "ratio_old_192dpi": 3.306,
+      "ratio_new_all_dpi": 1.383
+    },
+    "healer": {
+      "reference": "game\\assets\\garden_guard_s5\\life\\healer\\idle.png",
+      "sha256": "c790040624de2cc64a9c311d4996f496dbb20c994b4f2db9b6ae2b60e08a33b5",
+      "idle_frame": 0,
+      "alpha_box": [
+        14,
+        10,
+        113,
+        112
+      ],
+      "old_size": [
+        99.0,
+        102.0
+      ],
+      "new_size": [
+        91.08,
+        93.84
+      ],
+      "ratio_old_192dpi": 2.805,
+      "ratio_new_all_dpi": 1.367
+    },
+    "longneck": {
+      "reference": "game\\assets\\garden_guard_s5\\life\\longneck\\idle.png",
+      "sha256": "2426b86125a5230c990511f5fc6fbb5c918bd70ff8cd3c07c53a974433aca463",
+      "idle_frame": 0,
+      "alpha_box": [
+        19,
+        9,
+        108,
+        112
+      ],
+      "old_size": [
+        89.0,
+        103.0
+      ],
+      "new_size": [
+        83.66,
+        96.82
+      ],
+      "ratio_old_192dpi": 3.121,
+      "ratio_new_all_dpi": 1.488
+    },
+    "fog": {
+      "reference": "game\\assets\\garden_guard_s5\\life\\fog\\idle.png",
+      "sha256": "f4fcebdd4f3d4583fd454d1cad4d5579bb7c62a7e0ddc6f1c31a762fe4591739",
+      "idle_frame": 0,
+      "alpha_box": [
+        11,
+        36,
+        116,
+        112
+      ],
+      "old_size": [
+        105.0,
+        76.0
+      ],
+      "new_size": [
+        105.79,
+        76.57
+      ],
+      "ratio_old_192dpi": 2.645,
+      "ratio_new_all_dpi": 1.177
+    },
+    "mushroom": {
+      "reference": "game\\assets\\garden_guard_s5\\life\\mushroom\\idle.png",
+      "sha256": "285051db3028b48c49b8a8dd1fce8dfb7ac2ba08aa5513fab32cad7d7ec9688d",
+      "idle_frame": 0,
+      "alpha_box": [
+        11,
+        11,
+        117,
+        112
+      ],
+      "old_size": [
+        106.0,
+        101.0
+      ],
+      "new_size": [
+        97.52,
+        92.92
+      ],
+      "ratio_old_192dpi": 2.62,
+      "ratio_new_all_dpi": 1.277
+    },
+    "bell": {
+      "reference": "game\\assets\\garden_guard_s5\\life\\bell\\idle.png",
+      "sha256": "124c59dbde126c3292e00b16cf36c646f6b51146d3342feb46cf509b34aa16a5",
+      "idle_frame": 0,
+      "alpha_box": [
+        26,
+        11,
+        102,
+        112
+      ],
+      "old_size": [
+        76.0,
+        101.0
+      ],
+      "new_size": [
+        78.07,
+        103.75
+      ],
+      "ratio_old_192dpi": 3.654,
+      "ratio_new_all_dpi": 1.595
+    },
+    "deepseek": {
+      "reference": "game\\assets\\garden_guard_s5\\life_hd\\deepseek\\idle.png",
+      "sha256": "4b12e4b8c4e2ed042f92b7112d9b4ba49c9fba38e1b2f76a5950a1b2ce612102",
+      "idle_frame": 1,
+      "alpha_box": [
+        130,
+        86,
+        382,
+        446
+      ],
+      "old_size": [
+        63.0,
+        90.0
+      ],
+      "new_size": [
+        73.08,
+        104.4
+      ],
+      "ratio_old_192dpi": 4.409,
+      "ratio_new_all_dpi": 1.704
+    },
+    "claude": {
+      "reference": "game\\assets\\garden_guard_s5\\life_hd\\claude\\idle.png",
+      "sha256": "947aa8950f923fff3839161d0df06ce7e5ab9575bbb2a3adaed10ff457881f15",
+      "idle_frame": 1,
+      "alpha_box": [
+        96,
+        122,
+        416,
+        446
+      ],
+      "old_size": [
+        80.0,
+        81.0
+      ],
+      "new_size": [
+        89.44,
+        90.56
+      ],
+      "ratio_old_192dpi": 3.472,
+      "ratio_new_all_dpi": 1.392
+    }
+  }
+}

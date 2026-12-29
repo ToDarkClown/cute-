@@ -9,6 +9,7 @@ const NoticeStyle=preload("res://scripts/garden_guard/s5_notice_style.gd")
 const CabinetSounds = preload("res://scripts/garden_guard/s5_slot_sounds.gd")
 const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 const PetLife = preload("res://scripts/garden_guard/s5_pet_life.gd")
+const PetProfiles = preload("res://scripts/garden_guard/s5_pet_profiles.gd")
 const GardenScene = preload("res://scripts/garden_guard/s6_garden_scene.gd")
 const CrispBox = preload("res://scripts/garden_guard/s6_crisp_box.gd")
 const YardArt = preload("res://scripts/garden_guard/s6_yard_art.gd")
@@ -135,7 +136,14 @@ class ReactionOverlay extends Control:
 					extent = 18.0 * (1.0 - smoothstep(.19, .96, elapsed))
 					draw_texture_rect(food, Rect2(center - Vector2.ONE * extent * .5, Vector2.ONE * extent), false)
 				else:
-					draw_texture_rect(food, Rect2(foot + contact + Vector2(drift, 0) - Vector2.ONE * extent * .5, Vector2.ONE * extent), false)
+					var center: Vector2 = foot + contact + Vector2(drift, 0)
+					if is_instance_valid(owner_view.sprite) and owner_view.app.art.has_method("m16_life_active") and owner_view.app.art.m16_life_active():
+						var at := PetProfiles.mouth_global(actor, owner_view.sprite, owner_view.app.art)
+						if at.is_finite():
+							center = get_global_transform().affine_inverse() * at
+							extent *= 1.0 - smoothstep(.26, .94, float(c.life_elapsed))
+					if extent > .01:
+						draw_texture_rect(food, Rect2(center - Vector2.ONE * extent * .5, Vector2.ONE * extent), false)
 		elif not desktop and (c.life_clip == "play" or owner_view.favorite_celebration()):
 			var color := Color("5a8647") if actor == "healer" else Color("ab7339")
 			if actor == "bell":
@@ -559,7 +567,7 @@ func rebuild() -> void:
 	if activity and c.activity.kind!="play_pea":return
 	sprite=AnimatedSprite2D.new();var actor=c.selected_companion_id
 	if app.art.config.get("life",{}).has(actor) and ResourceLoader.exists(app.art.config.life[actor]):sprite.sprite_frames=app.art.life_frames(actor)
-	sprite.position=foot_position()-Vector2(0,24 if activity else 42 if garden else 48);sprite.scale=Vector2.ONE*(.45 if activity else .7 if result else garden_actor_scale(actor) if garden else 1.0)*app.art.life_render_scale(actor);sprite.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+	sprite.position=foot_position()-Vector2(0,24 if activity else 42 if garden else 48);sprite.scale=Vector2.ONE*(.45 if activity else .7 if result else garden_actor_scale(actor) if garden else PetProfiles.life_multiplier(actor, app.art))*app.art.life_render_scale(actor);sprite.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	if not activity and not result and not garden:
 		pet_life = PetLife.new()
 		pet_life.name = "DesktopPet"
@@ -584,7 +592,8 @@ func rebuild() -> void:
 			garden_guide.setup(app,true)
 
 func garden_actor_scale(actor: String) -> float:
-	return .77 if actor in ["longneck", "mushroom", "claude"] else .79 if actor in ["bell", "deepseek"] else .81
+	var world_scale := .77 if actor in ["longneck", "mushroom", "claude"] else .79 if actor in ["bell", "deepseek"] else .81
+	return world_scale * PetProfiles.life_multiplier(actor, app.art)
 
 func build_garden() -> void:
 	# The diorama owns the island, the beds and the ambient motion. Only the
@@ -866,7 +875,11 @@ func update_pet_facing(_dt: float) -> void:
 
 func update_reaction_pose() -> void:
 	var c: Dictionary = app.model.state.camp
-	sprite.position = foot_position() - Vector2(0, 42 if app.model.state.mode == "garden" else 48)
+	var actor: String = c.selected_companion_id
+	var rest_y := 42.0 if app.model.state.mode == "garden" else 48.0
+	if app.model.state.mode == "garden" and app.art.has_method("m16_life_active") and app.art.m16_life_active():
+		rest_y = PetProfiles.rest_foot(actor, app.art) * garden_actor_scale(actor)
+	sprite.position = foot_position() - Vector2(0, rest_y)
 	sprite.rotation = 0.0
 	if app.model.state.settings.reduced_motion:
 		return
@@ -1084,7 +1097,7 @@ func update_ambient(dt: float) -> void:
 		encounter_delay = 55.0
 		encounter_sprite = AnimatedSprite2D.new()
 		encounter_sprite.sprite_frames = app.art.life_frames(neighbor)
-		encounter_sprite.scale = Vector2.ONE * .77 * app.art.life_render_scale(neighbor)
+		encounter_sprite.scale = Vector2.ONE * .77 * PetProfiles.life_multiplier(neighbor, app.art) * app.art.life_render_scale(neighbor)
 		encounter_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		add_child(encounter_sprite)
 		encounter_sprite.play("pet_end" if c.selected_companion_id == "bell" else "idle")

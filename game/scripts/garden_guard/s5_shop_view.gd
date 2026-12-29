@@ -4,6 +4,7 @@ const Journal = Kit.Journal
 const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 const LandmarkHomes = preload("res://scripts/garden_guard/s7_4_landmark_homes.gd")
 const BasketTerminal = preload("res://scripts/garden_guard/s7_basket_terminal.gd")
+const Wardrobe16=preload("res://scripts/garden_guard/m16_wardrobe.gd")
 const COIN_SOURCE_HINT = "通关或在小院收菜可获得金币。"
 const STILL_ACTION := ""
 # Minimum seconds per authored cycle, local to the fitting room. A two-frame
@@ -465,7 +466,10 @@ func sync_category_picker() -> void:
 		category_picker.visible = true
 		return
 	category_picker.tooltip_text = "装扮分类"
+	var hide_hat:bool=Wardrobe16.active() and target not in Wardrobe16.HAT_WEARERS
+	if hide_hat and category=="hat":category="all"
 	for entry in [["全部" if embedded else "全部分类", "all"], ["帽子", "hat"], ["发饰", "hair"], ["光环", "aura"], ["配色", "color"], ["服装", "skin"]]:
+		if hide_hat and entry[1]=="hat":continue
 		category_picker.add_item(entry[0])
 		category_picker.set_item_metadata(category_picker.item_count - 1, entry[1])
 	for i in range(category_picker.item_count):

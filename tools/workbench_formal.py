@@ -95,7 +95,7 @@ def preview_options(options):
         raise ValueError("自然新档仅从 G001 开始。")
     if options.get("fruit_special_multiplier",1) != 1:
         raise ValueError("新版保持正式概率；倍率测试仅在历史工具中使用。")
-    if options.get("mode","main") not in ("main","garden","pet"):
+    if options.get("mode","main") not in ("main","garden","pet","typing"):
         raise ValueError("未知场景")
     extent = options.get("extent")
     if extent and (len(extent)!=2 or any(type(v) is not int or v<80 or v>8192 for v in extent)):

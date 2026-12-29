@@ -39,3 +39,19 @@ static func read_point(value: Variant, fallback: Vector2i) -> Vector2i:
 
 static func write_point(point: Vector2i) -> Array:
 	return [point.x, point.y]
+
+# Geometry is in the same work-area coordinate space as Window.size. Applying the
+# Windows DPI multiplier again would double-scale on 150%/200% monitors.
+static func initial_window_scale(kind: String, logical: Vector2i, available: Vector2i) -> float:
+	var area := available if available.x > 0 and available.y > 0 else Vector2i(1920, 1040)
+	var proportion: float = {"main": .88, "garden": .57, "pet": .38, "typing": .43, "arcade": .78, "manage": .84}.get(kind, .78)
+	var fit := minf(float(area.x) / maxi(1,logical.x), float(area.y) / maxi(1,logical.y))
+	var readable: float = {"main":1.25, "garden":2.0, "pet":2.0, "typing":2.0, "arcade":1.5, "manage":1.35}.get(kind,1.0)
+	if kind=="arcade" and logical==Vector2i(480,400):
+		# Small laptops already used almost their full height for these five cabinets.
+		readable = clampf(minf((area.x-32)/480.0, (area.y-32)/400.0),1.5,2.0)
+	return minf(fit, maxf(readable,fit*proportion))
+
+static func menu_owner_scale(render_scale: float, area: Vector2i, logical_width: float) -> float:
+	# Menu typography and hitboxes grow in one canvas, not independently.
+	return minf(clampf(render_scale * .64, .80, 16.0), minf(area.x / maxf(logical_width + 24.0, 1.0), area.y / 340.0))

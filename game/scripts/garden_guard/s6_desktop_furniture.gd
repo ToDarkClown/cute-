@@ -3,7 +3,7 @@ extends RefCounted
 const Space = preload("res://scripts/garden_guard/s6_desktop_space.gd")
 const Profiles = preload("res://scripts/garden_guard/s5_pet_profiles.gd")
 const Toy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
-const ART_SCALE := 1.45
+const ART_SCALE := 1.30 # 136.5-unit sofa, relative to a ~90-unit companion
 const CLICK_RADIUS := 4.0 # logical screen pixels, independent of art and pet size
 const ART := {
 	"cushion": ["s5_pet_cushion", Vector2i(105, 49)],
@@ -135,10 +135,10 @@ func cancel_target(id: String) -> void:
 		rolled = ""
 
 func _set_display_dpi(dpi: int, pet_zoom: float = 1.0) -> void:
-	# Convert the gesture once, independent of the art's 1.45x size and
-	# 2x texture cap. A headless display may not supply any DPI.
+	# Pointer deltas need OS DPI conversion. Art already shares the pet window's
+	# logical-to-screen transform; multiplying by OS DPI again dwarfs the pet.
 	pointer_scale = float(dpi) / 96.0 if dpi > 0 else 1.0
-	factor = clampf(pointer_scale, 1.0, 2.0) * ART_SCALE * pet_zoom
+	factor = ART_SCALE * pet_zoom
 
 func sync(active: bool) -> void:
 	if not active:

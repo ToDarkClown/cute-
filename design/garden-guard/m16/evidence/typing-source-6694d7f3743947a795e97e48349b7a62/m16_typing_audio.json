@@ -1,0 +1,142 @@
+{
+  "assertions": 34,
+  "failures": [],
+  "rows": [
+    {
+      "case": "formal snapshot accepted",
+      "ok": true
+    },
+    {
+      "case": "old stock pair -> one-time mechanical on; original snapshot untouched",
+      "ok": true
+    },
+    {
+      "case": "explicit silence survives next formal restore",
+      "ok": true
+    },
+    {
+      "case": "custom settings preserved: { \"typing_tone\": \"paw\" }",
+      "ok": true
+    },
+    {
+      "case": "custom settings preserved: { \"typing_mute\": false }",
+      "ok": true
+    },
+    {
+      "case": "custom settings preserved: { \"typing_volume\": 0.0 }",
+      "ok": true
+    },
+    {
+      "case": "custom settings preserved: { \"typing_volume\": 0.41 }",
+      "ok": true
+    },
+    {
+      "case": "global mute untouched",
+      "ok": true
+    },
+    {
+      "case": "original 37ms mono 24k non-looping transient, nonzero, no clipping",
+      "ok": true
+    },
+    {
+      "case": "garden started before typing",
+      "ok": true
+    },
+    {
+      "case": "typing idles silent while submix remains audible",
+      "ok": true
+    },
+    {
+      "case": "claude: actual rig entered",
+      "ok": true
+    },
+    {
+      "case": "claude: fresh down -> mechanical key",
+      "ok": true
+    },
+    {
+      "case": "claude: held repeat silent",
+      "ok": true
+    },
+    {
+      "case": "claude: up and mouse silent",
+      "ok": true
+    },
+    {
+      "case": "fog: actual rig entered",
+      "ok": true
+    },
+    {
+      "case": "fog: fresh down -> mechanical key",
+      "ok": true
+    },
+    {
+      "case": "fog: held repeat silent",
+      "ok": true
+    },
+    {
+      "case": "fog: up and mouse silent",
+      "ok": true
+    },
+    {
+      "case": "deepseek: actual rig entered",
+      "ok": true
+    },
+    {
+      "case": "deepseek: fresh down -> mechanical key",
+      "ok": true
+    },
+    {
+      "case": "deepseek: held repeat silent",
+      "ok": true
+    },
+    {
+      "case": "deepseek: up and mouse silent",
+      "ok": true
+    },
+    {
+      "case": "contact in feedback mode true",
+      "ok": true
+    },
+    {
+      "case": "repeat in feedback mode true",
+      "ok": true
+    },
+    {
+      "case": "release in feedback mode true",
+      "ok": true
+    },
+    {
+      "case": "contact in feedback mode false",
+      "ok": true
+    },
+    {
+      "case": "repeat in feedback mode false",
+      "ok": true
+    },
+    {
+      "case": "release in feedback mode false",
+      "ok": true
+    },
+    {
+      "case": "local mute",
+      "ok": true
+    },
+    {
+      "case": "global mute",
+      "ok": true
+    },
+    {
+      "case": "zero gain",
+      "ok": true
+    },
+    {
+      "case": "no concurrent pileup from a burst",
+      "ok": true
+    },
+    {
+      "case": "main region selected and audible after typing",
+      "ok": true
+    }
+  ]
+}

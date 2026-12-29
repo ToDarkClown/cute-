@@ -3,6 +3,7 @@ extends SceneTree
 ## four-directory test sandbox or a marked shared development slot.
 const Store=preload("res://scripts/garden_guard/m14/save_store.gd")
 const IO=preload("res://scripts/garden_guard/m14/save_io.gd")
+const Wardrobe16=preload("res://scripts/garden_guard/m16_wardrobe.gd")
 class Actor extends "res://scripts/garden_guard/model.gd":
 	var gid:="G001"
 	var read_lessons:Dictionary={}
@@ -41,8 +42,12 @@ func run()->void:
 	report=args[0]
 	if args.size()>2 and args[1]=="paths":path_cases();return
 	var phase:="matrix" if args.size()==2 else str(args[1])
+	if phase.begins_with("wardrobe-"):
+		if not formal_mode() or (Wardrobe16.active()!=(phase!="wardrobe-seed")) or phase not in ["wardrobe-seed","wardrobe-upgrade","wardrobe-reopen"]:
+			quit(2);return
 	var opened=store.open_slot()
 	if not check("exclusive candidate slot",opened.ok,opened.error):finish();return
+	if phase.begins_with("wardrobe-"):wardrobe(phase,opened);return
 	if phase!="matrix":cold(phase,opened);return
 	if not check("new slot",not opened.exists):finish();return
 	if formal_mode():
@@ -120,6 +125,46 @@ func run()->void:
 	var malformed:=next.duplicate(true);malformed.erase("tools")
 	check("incomplete schema rejected",not store.commit_payload(malformed))
 	finish()
+# Independent synthetic compatibility matrix, never folded into a natural G004 run.
+# Seed an old-style *paid* hat through the previous model, then restart using
+# the new catalogue. The test runner copies only its own verified bank bytes
+# into an entirely new four-directory sibling sandbox before the next process.
+func wardrobe(phase:String,opened:Dictionary)->void:
+	var shop=m.cosmetic_shop
+	m.economy_persist=func():return store.commit_model(m,m.gid)
+	if phase=="wardrobe-seed":
+		if not check("legacy policy and previously empty bank",not Wardrobe16.active() and not opened.exists and store.commit_model(m,"G001")):finish();return
+		# Named controlled budget, not natural growth or player money.
+		var initial:int=m.state.profile.coins
+		m.add_coins(10000)
+		if not check("isolated synthetic budget credited and persisted",m.state.profile.coins==initial+10000):finish();return
+		var old_price:int=shop.by_id.straw_hat.price
+		var cash:int=m.state.profile.coins
+		if not check("real legacy hat purchase/equip and exact debit",m.buy_and_equip_cosmetic("straw_hat","bigmouth",{"head":"straw_hat"}).is_empty() and m.state.profile.coins==cash-old_price):finish();return
+		var p:Dictionary=m.state.profile
+		if not check("same owned hat fitted on second allowed actor",shop.apply_outfit(p,"claude",{"head":"straw_hat"}).is_empty() and store.commit_model(m,"G001")):finish();return
+		check("seed paid history and both legitimate outfits",p.cosmetics.owned==["straw_hat"] and shop.outfit(p,"claude").get("head","")=="straw_hat" and shop.validate(p)=="",p.duplicate(true))
+	else:
+		if not check("cold bank and M16 live policy",opened.exists and Wardrobe16.active() and store.apply_persistent(m,opened.payload)):finish();return
+		var p:Dictionary=m.state.profile
+		var cash:int=p.coins
+		check("legacy purchase and raw cross-actor wardrobe survive cold load",p.cosmetics.owned.has("straw_hat") and p.cosmetics.equipped.claude.head=="straw_hat" and shop.validate(p)=="")
+		check("retired cap is not visible on cat or sellable",shop.outfit(p,"claude").get("head","")=="" and shop.by_id.straw_hat.targets.is_empty() and not shop.by_id.straw_hat in shop.items)
+		check("visible projection does not edit stored purchases or equipment",p==opened.payload.profile)
+		if phase=="wardrobe-upgrade":
+			check("cold old corgi wore hat but new policy no longer paints it",p.cosmetics.equipped.bigmouth.head=="straw_hat" and shop.outfit(p,"bigmouth").get("head","")=="")
+			var snapshot:Dictionary=store.snapshot(m,"G001")
+			check("no purchase or outfit can reintroduce retired hat",not m.buy_and_equip_cosmetic("straw_hat","bigmouth",{"head":"straw_hat"}).is_empty() and not shop.apply_outfit(p,"bigmouth",{"head":"straw_hat"}).is_empty() and store.snapshot(m,"G001")==snapshot)
+			var price:int=shop.by_id[Wardrobe16.CUFF].price
+			if not check("real new ear cuff transaction takes single exact debit",m.buy_and_equip_cosmetic(Wardrobe16.CUFF,"bigmouth",{"head":Wardrobe16.CUFF}).is_empty() and m.state.profile.coins==cash-price,price):finish();return
+			p=m.state.profile
+			check("new item applied without removing historical purchases",p.cosmetics.owned==["straw_hat",Wardrobe16.CUFF] and shop.outfit(p,"bigmouth").get("head","")==Wardrobe16.CUFF and p.cosmetics.equipped.claude.head=="straw_hat" and shop.validate(p)=="")
+		else:
+			check("independent cold read of both acquisitions and current ear cuff",p.cosmetics.owned==["straw_hat",Wardrobe16.CUFF] and shop.outfit(p,"bigmouth").get("head","")==Wardrobe16.CUFF and p==opened.payload.profile)
+			check("actual wallet records each new and old acquisition once",p.economy.recent.filter(func(r):return r.get("tx_id","")=="shop/straw_hat").size()==1 and p.economy.recent.filter(func(r):return r.get("tx_id","")=="shop/"+Wardrobe16.CUFF).size()==1,p.economy.duplicate(true))
+		check("profile for cold equivalence",shop.validate(p)=="",p.duplicate(true))
+	finish()
+
 func path_cases()->void:
 	var names:=["APPDATA","LOCALAPPDATA","TEMP","TMP"]
 	var paths:Dictionary={}

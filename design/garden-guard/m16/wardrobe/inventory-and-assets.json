@@ -1,0 +1,437 @@
+{
+  "archive_skus": 29,
+  "fully_retired_skus": 20,
+  "published_skus": 9,
+  "matrix": [
+    {
+      "actor": "bigmouth",
+      "old_hats": [
+        "straw_hat",
+        "night_cap",
+        "oat_bucket",
+        "berry_beret",
+        "moon_cap",
+        "beet_tophat"
+      ],
+      "live_hats": [],
+      "pins": [
+        "sprout_clip",
+        "flower_clip",
+        "clover_pin",
+        "berry_pin",
+        "moon_barrette",
+        "m16_folded_leaf_cuff"
+      ],
+      "orbit": [
+        "fireflies",
+        "falling_leaves",
+        "bubbles",
+        "paper_ring",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "claude",
+      "old_hats": [
+        "straw_hat",
+        "beet_tophat",
+        "daisy_bonnet",
+        "harbor_cap",
+        "chestnut_cap"
+      ],
+      "live_hats": [],
+      "pins": [
+        "sprout_clip",
+        "paper_bow",
+        "flower_clip",
+        "ribbon_clip",
+        "petal_pin",
+        "fern_barrette",
+        "m16_folded_leaf_cuff"
+      ],
+      "orbit": [
+        "fireflies",
+        "falling_leaves",
+        "bubbles",
+        "paper_ring",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "slime",
+      "old_hats": [
+        "leaf_cap",
+        "chestnut_cap",
+        "orchard_cap",
+        "tulip_hat",
+        "winter_beanie"
+      ],
+      "live_hats": [],
+      "pins": [
+        "clover_pin",
+        "star_pin",
+        "shell_ornament"
+      ],
+      "orbit": [
+        "fireflies",
+        "falling_leaves",
+        "bubbles",
+        "paper_ring",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "armadillo",
+      "old_hats": [
+        "oat_bucket",
+        "berry_beret",
+        "moon_cap",
+        "winter_beanie"
+      ],
+      "live_hats": [],
+      "pins": [],
+      "orbit": [
+        "fireflies",
+        "falling_leaves",
+        "bubbles",
+        "paper_ring",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "healer",
+      "old_hats": [
+        "healer_fieldwear",
+        "moon_cap",
+        "beet_tophat",
+        "daisy_bonnet",
+        "harbor_cap"
+      ],
+      "live_hats": [],
+      "pins": [
+        "berry_pin",
+        "moon_barrette",
+        "ribbon_clip"
+      ],
+      "orbit": [
+        "dew_charms",
+        "seed_sparks",
+        "petal_drift",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "longneck",
+      "old_hats": [
+        "longneck_fieldwear",
+        "harbor_cap",
+        "chestnut_cap",
+        "orchard_cap",
+        "tulip_hat"
+      ],
+      "live_hats": [
+        "longneck_fieldwear",
+        "harbor_cap",
+        "chestnut_cap",
+        "orchard_cap",
+        "tulip_hat"
+      ],
+      "pins": [
+        "petal_pin",
+        "fern_barrette",
+        "star_pin"
+      ],
+      "orbit": [
+        "dew_charms",
+        "seed_sparks",
+        "petal_drift",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "fog",
+      "old_hats": [
+        "fog_fieldwear",
+        "oat_bucket",
+        "berry_beret",
+        "tulip_hat",
+        "winter_beanie"
+      ],
+      "live_hats": [
+        "fog_fieldwear",
+        "oat_bucket",
+        "berry_beret",
+        "tulip_hat",
+        "winter_beanie"
+      ],
+      "pins": [
+        "clover_pin",
+        "berry_pin",
+        "shell_ornament"
+      ],
+      "orbit": [
+        "dew_charms",
+        "seed_sparks",
+        "petal_drift",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "mushroom",
+      "old_hats": [
+        "mushroom_fieldwear",
+        "berry_beret",
+        "moon_cap",
+        "beet_tophat",
+        "daisy_bonnet"
+      ],
+      "live_hats": [],
+      "pins": [
+        "moon_barrette",
+        "ribbon_clip",
+        "petal_pin"
+      ],
+      "orbit": [
+        "dew_charms",
+        "seed_sparks",
+        "petal_drift",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "bell",
+      "old_hats": [
+        "bell_fieldwear",
+        "daisy_bonnet",
+        "harbor_cap",
+        "chestnut_cap",
+        "orchard_cap"
+      ],
+      "live_hats": [],
+      "pins": [
+        "fern_barrette",
+        "star_pin",
+        "shell_ornament"
+      ],
+      "orbit": [
+        "dew_charms",
+        "seed_sparks",
+        "petal_drift",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "old_hats": [
+        "deepseek_fieldwear",
+        "oat_bucket",
+        "orchard_cap",
+        "tulip_hat",
+        "winter_beanie"
+      ],
+      "live_hats": [],
+      "pins": [
+        "clover_pin",
+        "berry_pin",
+        "moon_barrette"
+      ],
+      "orbit": [
+        "dew_charms",
+        "seed_sparks",
+        "petal_drift",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "shell_slime",
+      "old_hats": [
+        "shell_slime_fieldwear",
+        "oat_bucket",
+        "berry_beret",
+        "moon_cap",
+        "beet_tophat"
+      ],
+      "live_hats": [],
+      "pins": [
+        "ribbon_clip",
+        "petal_pin",
+        "fern_barrette"
+      ],
+      "orbit": [
+        "dew_charms",
+        "seed_sparks",
+        "petal_drift",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "roller",
+      "old_hats": [
+        "roller_fieldwear",
+        "beet_tophat",
+        "daisy_bonnet",
+        "harbor_cap",
+        "chestnut_cap"
+      ],
+      "live_hats": [],
+      "pins": [],
+      "orbit": [
+        "dew_charms",
+        "seed_sparks",
+        "petal_drift",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "sprout_slime",
+      "old_hats": [
+        "sprout_slime_fieldwear",
+        "chestnut_cap",
+        "orchard_cap",
+        "tulip_hat",
+        "winter_beanie"
+      ],
+      "live_hats": [],
+      "pins": [
+        "clover_pin",
+        "star_pin",
+        "shell_ornament"
+      ],
+      "orbit": [
+        "dew_charms",
+        "seed_sparks",
+        "petal_drift",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "herb_snail",
+      "old_hats": [
+        "herb_snail_fieldwear",
+        "oat_bucket",
+        "berry_beret",
+        "moon_cap",
+        "winter_beanie"
+      ],
+      "live_hats": [],
+      "pins": [
+        "berry_pin",
+        "moon_barrette",
+        "ribbon_clip"
+      ],
+      "orbit": [
+        "dew_charms",
+        "seed_sparks",
+        "petal_drift",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "burrow_mole",
+      "old_hats": [
+        "burrow_mole_fieldwear",
+        "moon_cap",
+        "beet_tophat",
+        "daisy_bonnet",
+        "harbor_cap"
+      ],
+      "live_hats": [],
+      "pins": [
+        "petal_pin",
+        "fern_barrette",
+        "star_pin"
+      ],
+      "orbit": [
+        "dew_charms",
+        "seed_sparks",
+        "petal_drift",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "slimelet",
+      "old_hats": [
+        "slimelet_fieldwear",
+        "harbor_cap",
+        "chestnut_cap",
+        "orchard_cap",
+        "tulip_hat"
+      ],
+      "live_hats": [],
+      "pins": [
+        "clover_pin",
+        "berry_pin",
+        "shell_ornament"
+      ],
+      "orbit": [
+        "dew_charms",
+        "seed_sparks",
+        "petal_drift",
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "shell_thrower",
+      "old_hats": [
+        "shell_thrower_acorn_hat",
+        "shell_thrower_sun_hat",
+        "shell_thrower_court_cap",
+        "shell_thrower_night_cap"
+      ],
+      "live_hats": [],
+      "pins": [],
+      "orbit": [
+        "m16_paper_moth"
+      ]
+    },
+    {
+      "actor": "chestnut_slinger",
+      "old_hats": [],
+      "live_hats": [],
+      "pins": [],
+      "orbit": []
+    },
+    {
+      "actor": "clover_medic",
+      "old_hats": [],
+      "live_hats": [],
+      "pins": [],
+      "orbit": []
+    },
+    {
+      "actor": "wind_hare",
+      "old_hats": [],
+      "live_hats": [],
+      "pins": [],
+      "orbit": []
+    },
+    {
+      "actor": "brass_beetle",
+      "old_hats": [],
+      "live_hats": [],
+      "pins": [],
+      "orbit": []
+    },
+    {
+      "actor": "frost_moth",
+      "old_hats": [],
+      "live_hats": [],
+      "pins": [],
+      "orbit": []
+    }
+  ],
+  "assets": {
+    "folded_leaf_cuff.svg": {
+      "sha256": "d4063dfca8560f2d4fb7d8418899a27c810bc761538bbebbacc808d95d579cf7",
+      "source": "M16, original inline vector geometry; no fonts, external links or third-party inputs."
+    },
+    "paper_moth.svg": {
+      "sha256": "53ca9c08d2b58db8de8060a90642a1c89753f13b734245faf8605db45054768e",
+      "source": "M16, original inline vector geometry; no fonts, external links or third-party inputs."
+    }
+  },
+  "anchor_opaque_probe": {
+    "battle_base_and_garden": 56,
+    "measure": "ear attachments on nontransparent F1 art; not a visual acceptance or a real-window receipt"
+  }
+}

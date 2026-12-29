@@ -11,6 +11,7 @@ import json
 import re
 from pathlib import Path
 from m14_pck_inventory import forbidden
+import m16_player_delta as m16
 from opentracks_release import GATE, TERMS, main_preset, selected_paths
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -66,7 +67,8 @@ def check(root=ROOT):
     game=root/'game'
     active_loaders((game/'scripts/garden_guard/m14/resource_catalog.gd').read_text('utf8'),(game/'scripts/garden_guard/campaign.gd').read_text('utf8'))
     rows=(root/'tools/policy_m15_player_inputs.txt').read_text('utf8').splitlines()
-    names=positive_names(rows)
+    positive_names(rows)
+    names=set(m16.current_names(root))
     physical=(game/'project.godot').read_text('utf8')
     require(field(physical,'run/main_scene')=='res://'+OFFICIAL and field(physical,'config/custom_user_dir_name')=='GardenGuard' and 'config/use_custom_user_dir=true' in physical.splitlines(),"unapproved main scene, save namespace or historical fallback")
     cfg=(game/'export_presets.cfg').read_text('utf8')
@@ -86,7 +88,8 @@ def check(root=ROOT):
     seal=json.loads(data); im=seal['media']; bs=seal['bytes']
     want=set(r['path'] for r in idx['runtime'].values())|set(idx['world_assets'])
     originals={s for s in want if s.endswith(('.png','.svg','.wav','.ogg','.mp3','.webp','.ttf','.otf'))}
-    require(set(im)==originals and len(im)==527,"imported logical media set differs")
+    require(set(im)==originals,"imported logical media set differs")
+    m16.verify_media(im,bs,root)
     actual={s for s in want if s.endswith(('.json','.bin'))}
     for uri,targets in im.items():
         side=game/(uri[6:]+'.import')
@@ -94,7 +97,7 @@ def check(root=ROOT):
         refs=sorted(set(re.findall(r'(?m)^path(?:\.[\w.-]+)?\s*=\s*"(res://\.godot/imported/[^"]+)"$',dep)))
         require(bool(refs) and refs==targets,"missing/changed engine remap "+uri)
         actual.update(refs)
-    require(set(bs)==actual and len(bs)==547 and RAW in raw,"incomplete real imported/raw target set")
+    require(set(bs)==actual and RAW in raw,"incomplete real imported/raw target set")
     checked_bytes=0
     for uri,(n,h) in bs.items():
         f=game/uri[6:]
@@ -107,7 +110,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--evidence',action='store_true')
     args=p.parse_args();res=check()
     if args.evidence:
-        path=ROOT/'design/garden-guard/m15/evidence/engineering/formal-source-qualification.json'
+        path=ROOT/('design/garden-guard/m16/evidence/engineering/formal-source-qualification.json' if m16.active() else 'design/garden-guard/m15/evidence/engineering/formal-source-qualification.json')
         path.parent.mkdir(exist_ok=True,parents=True)
         path.write_text(json.dumps(res,indent=2,ensure_ascii=False)+'\n','utf8')
     print(json.dumps({k:v for k,v in res.items() if k!='full_source_code'},ensure_ascii=False))

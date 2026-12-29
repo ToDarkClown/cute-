@@ -1,4 +1,5 @@
 extends RefCounted
+const Wardrobe16 = preload("res://scripts/garden_guard/m16_wardrobe.gd")
 ## Isolated native acceptance: click real controls; never credit, unlock, change health or force victory.
 static func mode_shot(t,label:String)->void:
 	var w:Window=t.app.current_window()
@@ -58,6 +59,10 @@ static func compare_assets(t)->void:
 					if str(k)+"."+str(j) not in differences:differences.append(str(k)+"."+str(j))
 		elif JSON.stringify(new_value.get(k))!=JSON.stringify(expected[k]):differences.append(k)
 	t.opening["reopened_differences"]=differences
+	if Wardrobe16.active() and old.ready.get("natural_purchase",{}).get("id","")==Wardrobe16.CUFF:
+		var paid:Dictionary=old.ready.natural_purchase
+		var profile:Dictionary=t.app.model.state.profile
+		t.verify(Wardrobe16.CUFF in profile.cosmetics.owned and t.app.model.cosmetic_shop.outfit(profile,paid.actor).get("head","")==Wardrobe16.CUFF,"actual M16 bought ear cuff remains worn after cold restart")
 	t.verify(differences.is_empty(),"same player: complete inventory/settings/progression/treasures/talents after process restart")
 	await t.shot("reopened-main")
 static func cross_mode(t)->void:
@@ -95,17 +100,25 @@ static func cross_mode(t)->void:
 		await t.frames(2)
 	if not require_(t,app.shop_open() and is_instance_valid(app.shop_view),"real shop loaded"):return
 	var shop=app.shop_view
+	var modern:=Wardrobe16.active()
+	if modern:
+		t.verify(shop.target=="bigmouth","actual M16 fittings use the starting corgi")
+		t.verify(shop.grid.find_child("Product_straw_hat",true,false)==null and shop.grid.find_child("Product_night_cap",true,false)==null,"retired corgi hats do not appear in actual stock")
+		t.verify(m.cosmetic_shop.by_id.straw_hat.targets.is_empty() and m.cosmetic_shop.by_id.night_cap.targets.is_empty(),"withdrawn legacy corgi hats stay registered but cannot sell")
 	var best=""
 	var price:=2147483647
 	var tile:Control
 	for cell in shop.grid.get_children():
 		var key:=str(cell.name).trim_prefix("Product_")
 		var item:Dictionary=m.cosmetic_shop.by_id.get(key,{})
-		if item.get("kind","")!="hat" or key in p.cosmetics.owned or item.has("exchange") or item.has("token"):continue
+		# The real player store no longer sells hats on the corgi in M16.
+		# Historical candidate/source runs must still buy their real legacy hat.
+		var intended:bool=key==Wardrobe16.CUFF if modern else item.get("kind","")=="hat"
+		if not intended or key in p.cosmetics.owned or item.has("exchange") or item.has("token"):continue
 		var cost:=int(item.get("price",-1))
 		if cost>0 and cost<price and cost<=int(p.coins):
 			best=key;price=cost;tile=cell
-	if not require_(t,is_instance_valid(tile),"affordable genuine guardian hat from natural G004 income"):return
+	if not require_(t,is_instance_valid(tile),("affordable actual M16 ear cuff from natural G004 income" if modern else "affordable genuine guardian hat from natural G004 income")):return
 	var before:=int(p.coins)
 	var ancestor:Node=tile.get_parent()
 	while ancestor!=null and not ancestor is ScrollContainer:ancestor=ancestor.get_parent()
@@ -113,11 +126,11 @@ static func cross_mode(t)->void:
 	await t.click_control(tile);await t.frames(5)
 	if not require_(t,not shop.buy_button.disabled,"real purchase control enabled"):return
 	await t.click_control(shop.action_button);await t.frames(5)
-	t.verify(best in p.cosmetics.owned and int(p.coins)==before-price,"actual hat ownership and exact single debit")
+	t.verify(best in p.cosmetics.owned and int(p.coins)==before-price,("actual ear cuff ownership and exact single debit" if modern else "actual hat ownership and exact single debit"))
 	# Current player storefront buys and equips atomically with one button.
 	var actor:=str(shop.target)
 	t.verify(m.cosmetic_shop.outfit(p,actor).head==best,"equipped on actual selected guardian")
-	t.opening["natural_purchase"]={"id":best,"actor":actor,"price":price,"before":before,"after":p.coins}
+	t.opening["natural_purchase"]={"id":best,"actor":actor,"price":price,"before":before,"after":p.coins,"policy":"M16" if modern else "legacy"}
 	await t.shot("shop-equipped");app.close_modal()
 	for mode:String in ["garden","pet","main"]:
 		app.switch_mode(mode);await t.frames(7)

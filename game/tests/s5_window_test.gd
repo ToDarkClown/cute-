@@ -231,7 +231,8 @@ func run() -> void:
 	await check_boss_key()
 	check(app.tray_menu.is_valid() and NativeMenu.get_item_count(app.tray_menu)==7,"tray offers restore, four modes, size and quit")
 	check(app.tray.icon==app.art.texture("crop_daikon"),"tray reuses approved radish icon")
-	check(app.companion_scale("garden")==2 and app.companion_scale("pet")==2,"fresh startup uses the revised readable window defaults")
+	var fresh_work:Vector2i=DisplayServer.screen_get_usable_rect(root.current_screen).size
+	check(is_equal_approx(app.companion_scale("garden"),app.DeskSpace.initial_window_scale("garden",Vector2i(480,300),fresh_work)) and is_equal_approx(app.companion_scale("pet"),app.DeskSpace.initial_window_scale("pet",app.desktop_view.PetLife.CANVAS,fresh_work)),"fresh startup fits both companion canvases to actual monitor")
 	var battle=app.model.state.battle.duplicate(true)
 	for mode in ["garden","pet","garden","pet"]:
 		app.switch_mode(mode);await frames();sample(mode)
@@ -381,7 +382,7 @@ func run() -> void:
 	app.close_modal()
 	app.switch_mode("pet");await frames();sample("main_to_pet")
 	check(app.companion_window.size==Vector2i(Vector2(app.desktop_view.PetLife.CANVAS) * 1.9),"mode switch restores saved pet scale")
-	app.set_companion_scale("pet",999);check(app.companion_scale("pet")==3,"pet maximum bounded")
+	app.set_companion_scale("pet",999);check(app.companion_scale("pet")==16 and app.companion_window.size.y<=DisplayServer.screen_get_usable_rect(app.companion_window.current_screen).size.y,"saved preference bounded and rendered viewport fits usable monitor")
 	app.set_companion_scale("garden",0);check(app.companion_scale("garden")==.75,"garden minimum bounded")
 	app.set_companion_scale("pet",1.75);app.set_companion_scale("garden",1.25);app.set_companion_scale("typing",.85)
 	var store=Store.new();store.folder="user://window_sizes";check(store.save(app.model.state),"new sizes save without relaxing legacy validation: "+store.error)
@@ -396,9 +397,9 @@ func run() -> void:
 	check(store.save(legacy_shortcut),"legacy Esc setting remains readable")
 	var migrated=store.load_state()
 	check(migrated!=null and migrated.settings.get("boss_key")==[KEY_Q,2],"saved Esc boss key migrates to Alt+Q")
-	var bad=app.model.state.duplicate(true);bad.settings.pet_scale=4;check(not store.valid(bad),"oversized saved scale rejected")
+	var bad=app.model.state.duplicate(true);bad.settings.pet_scale=17;check(not store.valid(bad),"oversized saved scale rejected")
 	var old=app.model.state.duplicate(true);old.settings.erase("pet_scale");old.settings.erase("garden_scale");old.settings.erase("typing_scale");check(store.valid(old),"old S5 saves remain accepted")
-	app.model.state=old;app.model.state.settings.pet_large=true;app.model.state.settings.desktop_scale=1.5
+	app.model.state=old;app.model.state.settings.pet_large=true;app.model.state.settings.desktop_scale=1.5;app.model.state.settings.window_size_revision=0;app.initialize_window_preferences()
 	check(app.companion_scale("pet")==1.5 and app.companion_scale("garden")==1.5,"legacy large settings are honored")
 	app.audio.stop_all();var f=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE);f.store_string(JSON.stringify({"assertions":assertions,"failures":failures,"native_samples":native_samples},"\t"));f.close();print(JSON.stringify({"assertions":assertions,"failures":failures}));quit(0 if failures.is_empty() else 1)
 func _initialize() -> void:call_deferred("run")

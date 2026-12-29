@@ -16,6 +16,7 @@ var expansion_targets: Dictionary
 var expansion_poses: Dictionary
 var scene_targets: Dictionary
 var extra_poses: Dictionary = {}
+var m16_battle_pins: Dictionary = {}
 var hat_fit: Dictionary
 var hat_reference_scales: Dictionary = {}
 
@@ -119,6 +120,7 @@ func _init(library: RefCounted = null) -> void:
 	var battle_support: Dictionary=Shop.Balance.support()
 	config.frames.merge(battle_support.get("frames", {}))
 	config.items.merge(battle_support.get("visuals", {}))
+	if Shop.Wardrobe16.active():config.items.merge(Shop.Wardrobe16.visuals())
 	config.poses.merge(battle_support.get("poses", {}))
 	var hat_poses: Dictionary = config.poses.duplicate()
 	hat_poses.merge(expansion_poses)
@@ -380,6 +382,8 @@ func set_body_frames(sprite: AnimatedSprite2D, resource: SpriteFrames) -> void:
 
 func equip_accessories(rig: Node2D, actor: String, key: String, outfit: Dictionary) -> void:
 	var id: String = outfit.get("head", "")
+	if Shop.Wardrobe16.active() and actor not in Shop.Wardrobe16.HAT_WEARERS and (hat_fit.hats.has(id) or id in Shop.Wardrobe16.SUPPORT_HATS):
+		id="" # Defensive: old/in-memory fitting-room drafts cannot draw a retired hat.
 	var fit: Dictionary = config.items.get(id, {}).get("fit", {}).get(actor, {})
 	var head := equipment_texture(id)
 	var aura := equipment_texture(outfit.get("aura", ""))
@@ -387,6 +391,17 @@ func equip_accessories(rig: Node2D, actor: String, key: String, outfit: Dictiona
 	var hat: Dictionary = hat_fit.hats.get(id, {})
 	var tweaks := head_fit(key, id)
 	if hat.is_empty():
+		if Shop.Wardrobe16.active() and actor=="bigmouth" and get_meta("m12_f1_installed",false) and head!=null:
+			# F1 HD life rig supplies measured ear roots per frame. Actual F1 battle
+			# cells use their own landmarks. No legacy crown offsets or tilted brims.
+			var points:Dictionary={}
+			if key.ends_with("/battle"):
+				var frames:SpriteFrames=rig.body.sprite_frames
+				if not m16_battle_pins.has(frames):
+					m16_battle_pins[frames]=Shop.Wardrobe16.battle_ear_tracks(frames)
+				points=m16_battle_pins[frames]
+			_equip_fitted(rig,head,aura,Vector2.ZERO,clampf(scale_factor,.20,.34),Vector2.ZERO,points,{}, {})
+			return
 		var offset: Array = fit.get("offset", [0, 0])
 		var attachment := Vector2(offset[0], offset[1])
 		# Claude's pins and bows sit at the left ear base on the authored head poses.

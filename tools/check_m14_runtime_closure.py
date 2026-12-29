@@ -72,5 +72,6 @@ def run(out=NEW,formal=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--formal',action='store_true',help='start from current normal game scene; writes only M15 receipts')
-    args=parser.parse_args()
-    raise SystemExit(run(D/'m15/evidence/runtime' if args.formal else NEW,formal=args.formal))
+    parser.add_argument('--m16',action='store_true',help='M16 formal current source receipts');args=parser.parse_args()
+    if args.m16 and args.formal:parser.error('Choose one receipt revision')
+    raise SystemExit(run(D/'m16/evidence/runtime' if args.m16 else D/'m15/evidence/runtime' if args.formal else NEW,formal=args.formal or args.m16))

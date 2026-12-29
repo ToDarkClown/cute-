@@ -45,8 +45,17 @@ class FormalPlayerInputs(unittest.TestCase):
 
     def test_actual_imported_media_shape_and_source_preset(self):
         info=policy.verify(write=False)
-        self.assertEqual((info["imported_logical"],info["actual_media_targets"]),(527,547))
         media=json.loads((policy.GAME/policy.MEDIA).read_bytes())
+        if policy.m16.active():
+            approved=policy.m16.policy()
+            old=json.loads((policy.ROOT/policy.m16.SEAL).read_bytes())
+            self.assertEqual((len(old["media"]),len(old["bytes"])),(527,547))
+            self.assertEqual(set(media["media"])-set(old["media"]),set(approved["new_logical_media"]))
+            policy.m16.verify_media(media["media"],media["bytes"])
+            self.assertEqual(info["imported_logical"],527+len(approved["new_logical_media"]))
+            self.assertEqual(info["actual_media_targets"],len(media["bytes"]))
+        else:
+            self.assertEqual((info["imported_logical"],info["actual_media_targets"]),(527,547))
         self.assertEqual(set(k for destinations in media["media"].values() for k in destinations)-set(media["bytes"]),set())
         self.assertTrue(all(a[0]>0 and len(a[1])==64 for a in media["bytes"].values()))
 

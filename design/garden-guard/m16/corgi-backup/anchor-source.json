@@ -1,0 +1,604 @@
+{
+  "new_source_sha": "ac80ac09245953b91220ad339801b1523f6115c5b20a0e063afd6b96b69ebeba",
+  "rows": 4,
+  "count": 22,
+  "poses": [
+    {
+      "crop": [
+        59,
+        36,
+        358,
+        358
+      ],
+      "id": 0,
+      "body": [
+        84.0,
+        84.0
+      ],
+      "scale": 0.7039106145251397,
+      "source": "game/tests/m12_corgi/source_0.png",
+      "ear_root": [
+        0.47,
+        -11.41
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -25.81,
+        8.53
+      ]
+    },
+    {
+      "crop": [
+        481,
+        115,
+        364,
+        280
+      ],
+      "id": 1,
+      "body": [
+        85.41,
+        65.7
+      ],
+      "scale": 0.7039106145251397,
+      "source": "game/tests/m12_corgi/source_0.png",
+      "ear_root": [
+        -3.75,
+        6.89
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -28.86,
+        26.83
+      ]
+    },
+    {
+      "crop": [
+        911,
+        84,
+        406,
+        308
+      ],
+      "id": 2,
+      "body": [
+        95.26,
+        72.27
+      ],
+      "scale": 0.7039106145251397,
+      "source": "game/tests/m12_corgi/source_0.png",
+      "ear_root": [
+        -3.52,
+        -4.14
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -34.96,
+        16.27
+      ]
+    },
+    {
+      "crop": [
+        1362,
+        97,
+        369,
+        295
+      ],
+      "id": 3,
+      "body": [
+        86.58,
+        69.22
+      ],
+      "scale": 0.7039106145251397,
+      "source": "game/tests/m12_corgi/source_0.png",
+      "ear_root": [
+        0.82,
+        -0.62
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -30.85,
+        20.73
+      ]
+    },
+    {
+      "crop": [
+        56,
+        484,
+        354,
+        353
+      ],
+      "id": 4,
+      "body": [
+        83.06,
+        82.83
+      ],
+      "scale": 0.7039106145251397,
+      "source": "game/tests/m12_corgi/source_0.png",
+      "ear_root": [
+        -0.47,
+        -12.12
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -24.87,
+        10.64
+      ]
+    },
+    {
+      "crop": [
+        451,
+        502,
+        405,
+        336
+      ],
+      "id": 5,
+      "body": [
+        95.03,
+        78.84
+      ],
+      "scale": 0.7039106145251397,
+      "source": "game/tests/m12_corgi/source_0.png",
+      "ear_root": [
+        -1.06,
+        -7.19
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -26.16,
+        15.1
+      ]
+    },
+    {
+      "crop": [
+        910,
+        554,
+        378,
+        284
+      ],
+      "id": 6,
+      "body": [
+        88.69,
+        66.64
+      ],
+      "scale": 0.7039106145251397,
+      "source": "game/tests/m12_corgi/source_0.png",
+      "ear_root": [
+        -2.11,
+        2.2
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -26.51,
+        37.86
+      ]
+    },
+    {
+      "crop": [
+        1373,
+        492,
+        359,
+        347
+      ],
+      "id": 7,
+      "body": [
+        84.23,
+        81.42
+      ],
+      "scale": 0.7039106145251397,
+      "source": "game/tests/m12_corgi/source_0.png",
+      "ear_root": [
+        -2.93,
+        -10.01
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -28.04,
+        12.28
+      ]
+    },
+    {
+      "crop": [
+        786,
+        54,
+        352,
+        234
+      ],
+      "id": 8,
+      "body": [
+        90.85,
+        60.4
+      ],
+      "scale": 0.7743016759776538,
+      "source": "game/tests/m12_corgi/source_1.png",
+      "ear_root": [
+        -2.06,
+        -0.65
+      ],
+      "foot": [
+        0,
+        44.0
+      ],
+      "mouth": [
+        -36.13,
+        11.74
+      ]
+    },
+    {
+      "crop": [
+        424,
+        99,
+        302,
+        224
+      ],
+      "id": 9,
+      "body": [
+        77.95,
+        57.81
+      ],
+      "scale": 0.7743016759776538,
+      "source": "game/tests/m12_corgi/source_1.png",
+      "ear_root": [
+        1.55,
+        15.64
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -21.68,
+        31.13
+      ]
+    },
+    {
+      "crop": [
+        27,
+        8,
+        310,
+        320
+      ],
+      "id": 10,
+      "body": [
+        81.38,
+        84.0
+      ],
+      "scale": 0.7875,
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png",
+      "ear_root": [
+        0.26,
+        -7.27
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -25.99,
+        7.42
+      ]
+    },
+    {
+      "crop": [
+        390,
+        8,
+        306,
+        320
+      ],
+      "id": 11,
+      "body": [
+        80.33,
+        84.0
+      ],
+      "scale": 0.7875,
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png",
+      "ear_root": [
+        0.52,
+        -7.27
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -24.94,
+        7.42
+      ]
+    },
+    {
+      "crop": [
+        752,
+        8,
+        305,
+        320
+      ],
+      "id": 12,
+      "body": [
+        80.06,
+        84.0
+      ],
+      "scale": 0.7875,
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png",
+      "ear_root": [
+        0.92,
+        -7.27
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -24.81,
+        7.42
+      ]
+    },
+    {
+      "crop": [
+        1114,
+        8,
+        307,
+        321
+      ],
+      "id": 13,
+      "body": [
+        80.59,
+        84.26
+      ],
+      "scale": 0.7875,
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png",
+      "ear_root": [
+        0.66,
+        -7.54
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -24.81,
+        7.16
+      ]
+    },
+    {
+      "crop": [
+        18,
+        393,
+        320,
+        266
+      ],
+      "id": 14,
+      "body": [
+        84.0,
+        69.83
+      ],
+      "scale": 0.7875,
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png",
+      "ear_root": [
+        -0.26,
+        5.06
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -25.99,
+        23.17
+      ]
+    },
+    {
+      "crop": [
+        377,
+        404,
+        330,
+        259
+      ],
+      "id": 15,
+      "body": [
+        86.62,
+        67.99
+      ],
+      "scale": 0.7875,
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png",
+      "ear_root": [
+        -0.79,
+        7.16
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -26.51,
+        23.96
+      ]
+    },
+    {
+      "crop": [
+        741,
+        404,
+        329,
+        253
+      ],
+      "id": 16,
+      "body": [
+        86.36,
+        66.41
+      ],
+      "scale": 0.7875,
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png",
+      "ear_root": [
+        -1.18,
+        9.26
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -26.91,
+        24.49
+      ]
+    },
+    {
+      "crop": [
+        1104,
+        407,
+        326,
+        257
+      ],
+      "id": 17,
+      "body": [
+        85.57,
+        67.46
+      ],
+      "scale": 0.7875,
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png",
+      "ear_root": [
+        -1.05,
+        7.42
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -26.77,
+        23.17
+      ]
+    },
+    {
+      "crop": [
+        26,
+        765,
+        319,
+        286
+      ],
+      "id": 18,
+      "body": [
+        83.74,
+        75.08
+      ],
+      "scale": 0.7875,
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png",
+      "ear_root": [
+        -4.33,
+        1.91
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -23.76,
+        31.05
+      ]
+    },
+    {
+      "crop": [
+        381,
+        744,
+        325,
+        307
+      ],
+      "id": 19,
+      "body": [
+        85.31,
+        80.59
+      ],
+      "scale": 0.7875,
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png",
+      "ear_root": [
+        0.39,
+        -5.17
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -26.38,
+        10.84
+      ]
+    },
+    {
+      "crop": [
+        745,
+        737,
+        321,
+        314
+      ],
+      "id": 20,
+      "body": [
+        84.26,
+        82.42
+      ],
+      "scale": 0.7875,
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png",
+      "ear_root": [
+        -0.39,
+        -6.49
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -28.22,
+        9.79
+      ]
+    },
+    {
+      "crop": [
+        1105,
+        745,
+        324,
+        306
+      ],
+      "id": 21,
+      "body": [
+        85.05,
+        80.33
+      ],
+      "scale": 0.7875,
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png",
+      "ear_root": [
+        0.26,
+        -4.39
+      ],
+      "foot": [
+        0,
+        51.0
+      ],
+      "mouth": [
+        -27.04,
+        11.1
+      ]
+    }
+  ],
+  "cols": 7,
+  "cell": 384,
+  "method": "M16 independent ImageGen 12 poses and ten HD F1 authored source pose crops. Keep principal connected alpha body + 3px edge; preserve body and shape; common scale and grounded foot; no rotation/scaling of low-res stand to fabricate actions."
+}

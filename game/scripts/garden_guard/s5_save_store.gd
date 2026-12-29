@@ -136,6 +136,7 @@ func valid_serial(value: Variant) -> bool:
 		validation_defaults.settings.erase("typing_feedback_level")
 		validation_defaults.settings.erase("typing_desk_theme")
 		validation_defaults.settings.erase("typing_tone")
+		validation_defaults.settings.erase("typing_click_defaults_applied")
 		validation_defaults.settings.erase("s5_tutorials")
 		validation_defaults.settings.erase("s5_enemy_encounters")
 	if not preload("res://scripts/garden_guard/s5_onboarding.gd").valid_list(s.settings.get("s5_tutorials",[])):
@@ -406,7 +407,7 @@ func valid_serial(value: Variant) -> bool:
 	for key in ["auto_aim_pause","easy_play","pet_large"]:
 		if not s.settings[key] is bool:return reject("设置类型错误")
 	for key in ["garden_scale","pet_scale","typing_scale"]:
-		if s.settings.has(key) and not number(s.settings[key],.75 if key=="garden_scale" else .5,2 if key=="garden_scale" else 3):return reject("窗口缩放越界")
+		if s.settings.has(key) and not number(s.settings[key],.75 if key=="garden_scale" else .5,16.0):return reject("窗口缩放越界")
 	if s.settings.has("garden_fps") and not (number(s.settings.garden_fps, 30, 60) and s.settings.garden_fps in [30, 60]):
 		return reject("小院帧率设置无效")
 	if s.settings.has("typing_actor") and s.settings.typing_actor not in ["deepseek", "claude"]:return reject("旧打字角色设置无效")
@@ -418,6 +419,7 @@ func valid_serial(value: Variant) -> bool:
 		return reject("打字桌面主题无效")
 	if s.settings.has("typing_tone") and (not s.settings.typing_tone is String or s.settings.typing_tone not in Model5.TYPING_TONES):
 		return reject("敲键音色无效")
+	if s.settings.has("typing_click_defaults_applied") and not s.settings.typing_click_defaults_applied is bool:return reject("Invalid typing audio preference version")
 	if s.settings.has("typing_key_feedback") and not s.settings.typing_key_feedback is bool:return reject("打字键位反馈设置无效")
 	if s.settings.has("order_intro_seen") and not s.settings.order_intro_seen is bool:return reject("订单引导设置无效")
 	for key in ["pet_locked", "typing_locked", "pet_low_power", "pet_fullscreen_hide", "focus_reminder"]:
@@ -429,7 +431,7 @@ func valid_serial(value: Variant) -> bool:
 		if s.settings.has(key) and not s.settings[key] is Dictionary:
 			return reject("桌宠窗口设置无效")
 	if s.settings.has("boss_key") and not BossKey.valid(s.settings.boss_key):return reject("老板键设置无效")
-	if s.settings.has("arcade_scale") and not number(s.settings.arcade_scale,.6,2.5):return reject("小游戏窗口缩放越界")
+	if s.settings.has("arcade_scale") and not number(s.settings.arcade_scale,.6,16.0):return reject("小游戏窗口缩放越界")
 	for key in ["garden_volume", "pet_volume", "typing_volume"]:
 		if s.settings.has(key) and not number(s.settings[key], 0.0, 1.0):
 			return reject("窗口音量越界")

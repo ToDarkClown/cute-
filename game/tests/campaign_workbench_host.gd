@@ -26,7 +26,7 @@ func _ready()->void:
 
 func os_has_bad_options()->bool:
 	var amount:Variant=options.get("starting_coins")
-	return (amount!=null and (not (amount is int or amount is float) or int(amount)!=amount or amount<0 or amount>1000000000)) or not options.get("mode","main") in ["main","garden","pet"]
+	return (amount!=null and (not (amount is int or amount is float) or int(amount)!=amount or amount<0 or amount>1000000000)) or not options.get("mode","main") in ["main","garden","pet","typing"]
 
 func _restore_or_seed(model,snapshot:Dictionary,gid:String)->bool:
 	if ready_report or not snapshot.is_empty():return super._restore_or_seed(model,snapshot,gid)
@@ -48,7 +48,7 @@ func _restore_or_seed(model,snapshot:Dictionary,gid:String)->bool:
 	if options.has("extent") and options.get("mode","main")=="main":
 		var size_pair:Array=options.extent
 		if size_pair.size()!=2 or int(size_pair[0])<1280 or int(size_pair[1])<720:return false
-		model.state.settings.window_size_revision=1
+		model.state.settings.window_size_revision=2
 		model.state.settings.main_window={"size":[int(size_pair[0]),int(size_pair[1])],"position":[0,0]}
 	return true
 

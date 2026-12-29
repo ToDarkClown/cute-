@@ -356,7 +356,8 @@ class CampaignTrials:
     def launch(self, target):
         row = self.selected()
         options = trial_options(row, self.settings(), target=target)
-        options["extent"] = [int(part) for part in self.app.size.get().split("×")]
+        if self.app.size.get() != "跟随屏幕":
+            options["extent"] = [int(part) for part in self.app.size.get().split("×")]
         options["large"] = self.app.large_text.get()
         self.start(options)
 

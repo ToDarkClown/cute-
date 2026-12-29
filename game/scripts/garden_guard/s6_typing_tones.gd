@@ -2,10 +2,11 @@ extends AudioStreamPlayer
 ## S6 typing only. One short mono voice, no key codes, file I/O or input subscription.
 ## All four transients are synthesized here once per selected finish.
 const RATE := 24000
-const MIN_GAP_MS := 86
-const LENGTH_MS := {"keyboard": 58, "paw": 68, "bubble": 76, "feather": 78}
+const MIN_GAP_MS := 32
+const LENGTH_MS := {"keyboard": 37, "paw": 68, "bubble": 76, "feather": 78}
 var prepared := ""
 var next_at := 0
+var key_variant := 0
 
 func _init() -> void:
 	max_polyphony = 1
@@ -19,6 +20,13 @@ func tap(tone: String, target: StringName) -> void:
 	if prepared != tone:
 		stream = build(tone)
 		prepared = tone
+	# Four tiny variations simulate different keycaps, independent of identity,
+	# hand, elapsed text or scan code. No random stream/copy per key.
+	if tone == "keyboard":
+		pitch_scale = [1.0, .964, 1.028, .989][key_variant]
+		key_variant = (key_variant + 1) % 4
+	else:
+		pitch_scale = 1.0
 	bus = target
 	next_at = now + MIN_GAP_MS
 	play()
@@ -45,12 +53,13 @@ static func build(tone: String) -> AudioStreamWAV:
 		var y := 0.0
 		match tone:
 			"keyboard":
-				# A damped wooden bottom-out, then a much softer return.
-				phase += TAU * (360.0 + 180.0 * exp(-t * 220.0)) / RATE
-				y = (.33 * sin(phase) + .12 * sin(phase * 2.23) + .31 * high) * exp(-t * 110.0)
-				if t > .017:
-					var tail := t - .017
-					y += (.16 * sin(TAU * 670.0 * tail) + .14 * high) * smoothstep(0.0, .002, tail) * exp(-tail * 114.0)
+				# Original dry switch: contact leaf snap, then keycap + plate
+				# bottom-out. Very short, broadband and non-tonal; no BGM tail.
+				var snap := (.47 * (sample - high) + .18 * sin(TAU * 2980.0 * t)) * exp(-t * 610.0)
+				var impact := maxf(0.0, t - .0034)
+				var cap := (.32 * sin(TAU * 617.0 * impact) + .17 * sin(TAU * 1627.0 * impact) + .18 * high) * exp(-impact * 195.0)
+				var plate := .14 * sin(TAU * 223.0 * impact) * exp(-impact * 103.0)
+				y = snap + (cap + plate) * smoothstep(0.0, .0009, impact)
 			"paw":
 				# Rounded contact: low body, felt, no sharp high click.
 				phase += TAU * (137.0 + 104.0 * exp(-t * 108.0)) / RATE

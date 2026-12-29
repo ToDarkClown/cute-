@@ -1,6 +1,7 @@
 extends "res://scripts/garden_guard/art_library.gd"
 ## Isolated M12 library; no changes to wardrobe ownership, receipts, save keys or user profile.
 const Identity13 = preload("res://scripts/garden_guard/m13_identity.gd")
+const Life16 = preload("res://tests/m16_corgi_life.gd")
 # Display capability stays on this isolated art instance, never on shared save/config data.
 var _m13_arcade_names := Identity13.active() and "--m12-art-v1" not in OS.get_cmdline_user_args()
 
@@ -69,6 +70,7 @@ const SAMPLES:=[[0,0,0,0],[1,-1,0,0],[2,-4,0,-2],[3,-2,0,-1],[4,0,0,0],[5,-4,0,2
 const LIFE_SEQS:={"idle":[0,7,0,18],"walk":[0,16,18,17,0,16],"pet_start":[0,20],"pet_loop":[7,21,7,26],"pet_end":[21,0],"eat":[0,1,2,3,7,0],"play":[17,24,25,5,19,0],"held":[20,21],"land":[17,0],"drowsy":[0,7,21,22],"sleep_start":[22,12],"sleep_loop":[12,12,11,12],"wake":[12,11,1,0],"celebrate":[0,25,17,0]}
 const LIFE_FPS:={"idle":4.,"walk":8.,"pet_start":8.,"pet_loop":6.,"pet_end":8.,"eat":8.,"play":8.,"held":4.,"land":8.,"drowsy":4.,"sleep_start":6.,"sleep_loop":4.,"wake":8.,"celebrate":8.}
 static func seq(context:String,clip:String)->Array:
+ if context=="life" and Life16.active():return Life16.SEQUENCES[clip]
  if context=="life" and LIFE_SEQS.has(clip):return LIFE_SEQS[clip]
  return SEQS[clip]
 static var atlas_cache:Dictionary={}
@@ -84,7 +86,7 @@ static func texture_safely(path:String)->Texture2D:
    tex=ImageTexture.create_from_image(im)
    # This real decoded texture must also satisfy the app's threaded warm-up queue,
    # which queries ResourceLoader.has_cached(path), not our visual dictionary.
-   if path.begins_with(BASE) and not ResourceLoader.has_cached(path):tex.take_over_path(path)
+   if (path.begins_with(BASE) or path.begins_with(Life16.BASE)) and not ResourceLoader.has_cached(path):tex.take_over_path(path)
   else:push_error("F1 PNG decode failed (%d): %s"%[err,path])
  if tex==null:return null
  atlas_cache[path]=tex
@@ -92,15 +94,21 @@ static func texture_safely(path:String)->Texture2D:
 static func frame_set(context:String="battle",skin:String="default")->SpriteFrames:
  var look:="bigmouth_garden" if skin=="bigmouth_garden" else "default"
  var k:=context+"_"+look
- if packed.has(k):return packed[k]
- var tex:=texture_safely(BASE+k+".png")
- if tex==null or tex.get_size()!=Vector2(896,512):return null
+ var hd:=context=="life" and Life16.active()
+ var cache_key:=k+"@m16" if hd else k
+ if packed.has(cache_key):return packed[cache_key]
+ var cell:int=Life16.CELL if hd else 128
+ var cols:int=Life16.COLS if hd else 7
+ var count:int=Life16.COUNT if hd else 28
+ var dir:String=Life16.BASE if hd else BASE
+ var tex:=texture_safely(dir+k+".png")
+ if tex==null or tex.get_size()!=Vector2(cols*cell,4*cell):return null
  var frames_out:=SpriteFrames.new()
  frames_out.remove_animation(&"default")
  var cells:Array[AtlasTexture]=[]
- for i in 28:
+ for i in count:
   var frame:=AtlasTexture.new()
-  frame.atlas=tex;frame.region=Rect2((i%7)*128,(i/7)*128,128,128);frame.filter_clip=true;cells.append(frame)
+  frame.atlas=tex;frame.region=Rect2((i%cols)*cell,(i/cols)*cell,cell,cell);frame.filter_clip=true;cells.append(frame)
  for name_:String in SEQS:
   var clip:StringName=StringName(name_)
   frames_out.add_animation(clip)
@@ -110,7 +118,7 @@ static func frame_set(context:String="battle",skin:String="default")->SpriteFram
    frames_out.set_animation_speed(clip,float(LIFE_FPS[name_]))
    frames_out.set_animation_loop(clip,name_ in ["idle","walk","pet_loop","play","held","drowsy","sleep_loop"])
   for id:int in seq(context,name_):frames_out.add_frame(clip,cells[id])
- packed[k]=frames_out
+ packed[cache_key]=frames_out
  return frames_out
 func actor_frames(id:String)->SpriteFrames:
  if id=="bigmouth":return frame_set("battle")
@@ -122,8 +130,13 @@ func life_frames(id:String)->SpriteFrames:
  if id=="bigmouth":return frame_set("life")
  return super.life_frames(id)
 func life_render_scale(id:String)->float:
- if id=="bigmouth":return 1.
+ if id=="bigmouth":return 128.0/float(Life16.CELL) if Life16.active() else 1.
  return super.life_render_scale(id)
+func m16_life_active()->bool:
+ return Life16.active()
+func m16_life_anchor(actor:String,clip:String,frame:int,what:String)->Vector2:
+ if actor!="bigmouth" or not Life16.active():return Vector2.INF
+ return Life16.anchor(clip,frame,what)
 func texture(alias:String)->Texture2D:
  if alias=="s4_photo_bigmouth":return texture_safely(BASE+"f1_album.png")
  var cx:="";var clip:=""
@@ -133,18 +146,23 @@ func texture(alias:String)->Texture2D:
  elif alias.begins_with("s5_life_bigmouth_"):
   cx="life";clip=alias.trim_prefix("s5_life_bigmouth_")
  if cx!="" and SEQS.has(clip):
-  if textures.has(alias):return textures[alias]
-  var src:=texture_safely(BASE+cx+"_default.png")
+  var hd:=cx=="life" and Life16.active()
+  var cache_key:=alias+"@m16" if hd else alias
+  if textures.has(cache_key):return textures[cache_key]
+  var cell:int=Life16.CELL if hd else 128
+  var cols:int=Life16.COLS if hd else 7
+  var dir:String=Life16.BASE if hd else BASE
+  var src:=texture_safely(dir+cx+"_default.png")
   if src==null:return null
   var im:=src.get_image()
   if im==null:return null
   var ids:Array=seq(cx,clip)
-  var strip:=Image.create(ids.size()*128,128,false,Image.FORMAT_RGBA8)
+  var strip:=Image.create(ids.size()*cell,cell,false,Image.FORMAT_RGBA8)
   if im.is_compressed():im.decompress()
   if im.get_format()!=Image.FORMAT_RGBA8:im.convert(Image.FORMAT_RGBA8)
   for i in ids.size():
-   var f:int=int(ids[i]);strip.blit_rect(im,Rect2i((f%7)*128,(f/7)*128,128,128),Vector2i(i*128,0))
-  var out:=ImageTexture.create_from_image(strip);textures[alias]=out;return out
+   var f:int=int(ids[i]);strip.blit_rect(im,Rect2i((f%cols)*cell,(f/cols)*cell,cell,cell),Vector2i(i*cell,0))
+  var out:=ImageTexture.create_from_image(strip);textures[cache_key]=out;return out
  return super.texture(alias)
 func portrait(id:String)->Texture2D:
  if id=="bigmouth":return texture_safely(BASE+"f1_idle_source.png")
@@ -155,7 +173,7 @@ func card_portrait(id:String)->Texture2D:
 func life_paths(id:String)->Array:
  if id=="bigmouth":
   frame_set("life")
-  return [BASE+"life_default.png"]
+  return [Life16.BASE+"life_default.png"] if Life16.active() else [BASE+"life_default.png"]
  return super.life_paths(id)
 func battle_paths(id:String)->Array:
  if id=="bigmouth":
@@ -163,6 +181,7 @@ func battle_paths(id:String)->Array:
   return [BASE+"battle_default.png"]
  return super.battle_paths(id)
 static func pose_points(context:String)->Dictionary:
+ if context=="life" and Life16.active():return Life16.wardrobe_points()
  var out:Dictionary={}
  for clip:String in SEQS:
   var indexed:Dictionary={}
@@ -178,10 +197,11 @@ static func pose_points(context:String)->Dictionary:
   out[clip]=indexed
  return out
 func install_wardrobe(v)->void:
- if v==null or v.get_meta(&"m12_f1_installed",false):return
+ if v==null:return
+ if v.get_meta(&"m12_f1_installed",false) and v.get_meta(&"m16_life_installed",false)==Life16.active():return
  for context:String in ["life","battle"]:
   var poses:=pose_points(context)
-  var mask_path:=BASE+context+"_leaf_mask.png"
+  var mask_path:=(Life16.BASE if context=="life" and Life16.active() else BASE)+context+"_leaf_mask.png"
   var mask:=texture_safely(mask_path)
   if mask!=null:v.cache[mask_path]=mask
   for skin:String in ["default","bigmouth_garden"]:
@@ -195,3 +215,4 @@ func install_wardrobe(v)->void:
    v.hat_reference_scales[k]=1.
   v.head_fits["bigmouth/*/"+context]={"hats":{"width":43.,"rotation_deg":-2.,"offset":[0,-2],"crowns":{}},"pins":{"base_offset":[-2,4]}}
  v.set_meta(&"m12_f1_installed",true)
+ v.set_meta(&"m16_life_installed",Life16.active())

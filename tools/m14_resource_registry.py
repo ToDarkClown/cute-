@@ -4,10 +4,12 @@ python -B -X utf8 tools/m14_resource_registry.py --write ; repeat without --writ
 """
 from m14_resources import *
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--write',action='store_true');ap.add_argument('--formal',action='store_true',help='M15: store offline evidence separately from historic C');a=ap.parse_args()
-    dest=ROOT/'design/garden-guard/m15/evidence/resources' if a.formal else DOC
-    rev='M15' if a.formal else 'M14'
-    reg=Builder(a.write);reg.make_runtime();reg.make_homes();reg.make_maps()
+    ap=argparse.ArgumentParser();ap.add_argument('--write',action='store_true');ap.add_argument('--formal',action='store_true',help='M15: store offline evidence separately from historic C');ap.add_argument('--m16',action='store_true',help='M16: new independent verification receipts');a=ap.parse_args()
+    if a.m16 and a.formal:ap.error('Choose one receipt revision')
+    if a.write and not a.m16:ap.error('M16 producer must not overwrite historical M14/M15 evidence')
+    dest=ROOT/'design/garden-guard/m16/evidence/resources' if a.m16 else ROOT/'design/garden-guard/m15/evidence/resources' if a.formal else DOC
+    rev='M16' if a.m16 else 'M15' if a.formal else 'M14'
+    reg=Builder(a.write,m16=a.m16);reg.make_runtime();reg.make_homes();reg.make_maps()
     index={'schema':'garden-guard.player-resources/1','maps':reg.maps,'homes':reg.homes,'runtime':reg.runtime,'world_assets':sorted(reg.world_edges)}
     b=canon(index);meta=reg.emit(OUT/'index.json',b,'release-index')
     stamp=GAME/'scripts/garden_guard/m14/resource_stamp.gd'

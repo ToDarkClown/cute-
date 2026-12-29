@@ -101,7 +101,10 @@ def registration(root, approved):
     try:
         project = game / "project.godot"
         formal = project.is_file() and 'run/main_scene="res://scenes/garden_guard/campaign.tscn"' in project.read_text("utf8").splitlines()
-        prefix = "design/garden-guard/m15/evidence/resources/M15" if formal else REVIEW+"M14"
+        from m16_player_delta import active as m16_active, policy as m16_policy
+        newest = formal and m16_active(root)
+        if newest:m16_policy(root)
+        prefix = "design/garden-guard/m16/evidence/resources/M16" if newest else "design/garden-guard/m15/evidence/resources/M15" if formal else REVIEW+"M14"
         allow = document(exact_file(root, prefix+"-resource-allowlist.json").read_bytes())
         provenance = document(exact_file(root, prefix+"-resource-provenance.json").read_bytes())
         need(allow["schema"]=="m14.release-resource-inputs/1"
@@ -119,13 +122,16 @@ def registration(root, approved):
         # Exact current media set, not a wildcard extension to any formal asset directory.
         image_rows = {name: row for name, row in index["runtime"].items()
                       if Path(name).suffix.lower() in IMAGE_SUFFIXES}
-        need(collections.Counter(r["kind"] for r in image_rows.values())==EXPECTED_KINDS,
-             "M14 approved media class/cardinality changed")
-        paths = {PREFIX + name for name in image_rows}
+        expected_kinds=dict(EXPECTED_KINDS)
+        if newest:expected_kinds.update({"m16-HD-life":3,"m16-original-wardrobe":2})
+        need(collections.Counter(r["kind"] for r in image_rows.values())==expected_kinds,
+             "Approved media class/cardinality changed")
+        paths = {PREFIX + name for name,row in image_rows.items() if row["kind"]!="m16-original-wardrobe"}
+        all_paths={row["path"] for row in image_rows.values()}
         listed = {p for p in files if p.startswith("res://data/m14/")
                   and Path(p).suffix.lower() in IMAGE_SUFFIXES}
         need(paths == listed, "M14 image allowlist/index differ")
-        side_paths = {p+".import" for p in paths}
+        side_paths = {p+".import" for p in all_paths}
         imported_images = {p for p in import_inputs if
                            Path(p.removesuffix(".import")).suffix.lower() in IMAGE_SUFFIXES}
         need(side_paths == imported_images, "M14 image import inputs do not match index")
@@ -134,6 +140,25 @@ def registration(root, approved):
         media = {}
         uids = set()
         for name, row in sorted(image_rows.items()):
+            if row["kind"]=="m16-original-wardrobe":
+                need(newest,"M16 art not active")
+                dest=row["path"]
+                need(dest=="res://assets/garden_guard_m16_wardrobe/"+Path(name).name
+                     and row==files[dest], "M16 wardrobe runtime entry mismatch")
+                origin=provenance["sources"][dest]
+                want=row["sha256"]
+                need(origin["file"]=="game/"+dest[6:] and origin["sha256"]==want==approved.get(dest[6:]),
+                     "M16 wardrobe lacks independent art approval")
+                matching(game,row)
+                side=import_inputs[dest+".import"]
+                text=matching(game,side).decode("utf8")
+                uid=re.search(r'(?m)^uid="(uid://[a-z0-9]+)"$',text)
+                need(uid is not None and uid[1]==side["uid"] and uid[1] not in uids
+                     and f'source_file="{dest}"' in text and "[params]" in text
+                     and sha(text[text.index("[params]"):].encode())==side["params_sha256"], "M16 direct import mismatch")
+                uids.add(uid[1])
+                # Direct approved wardrobe asset already accounted for in source art.
+                continue
             dest = PREFIX + name
             source = "tests/" + name
             need(row["path"] == dest and row == files[dest], "M14 relocated entry mismatch: " + name)
@@ -154,7 +179,8 @@ def registration(root, approved):
         on_disk = {p.relative_to(game).as_posix() for p in (game/"data/m14").rglob("*")
                    if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES}
         need(set(media)==on_disk, "M14 undeclared/missing candidate media")
-        need(image_set_sha(media)==EXPECTED_IMAGE_SET_SHA, "M14 exact approved image set changed")
+        original={k:v for k,v in media.items() if not k.startswith("data/m14/runtime/m16_corgi_life/")}
+        need(image_set_sha(original)==EXPECTED_IMAGE_SET_SHA, "M14 exact approved image set changed")
         stage_refs = verify_source_stage_contract(game, files)
         return media, stage_refs, []
     except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as e:

@@ -1,0 +1,390 @@
+{
+  "scope": "Offline independent size oracle. Executes Python-translated pure GDScript sizing expressions; not a native Godot test or platform DPI reading. Uses assumed native chrome 16 x 40 for main/card; real decorations measured by app.",
+  "source_sha256": "7b63e20308884e196f0b292fb6dff4d37306f24a867a8952b3412802ffb7700a",
+  "checks": 206,
+  "passed": true,
+  "menu_scale_2x_4x": [
+    1.28,
+    2.56
+  ],
+  "work_areas": {
+    "720x500": {
+      "main": [
+        704,
+        396
+      ],
+      "card_pack": [
+        704,
+        396
+      ],
+      "garden": [
+        720,
+        450
+      ],
+      "pet": [
+        472,
+        400
+      ],
+      "typing_default_canvas": [
+        475,
+        500
+      ],
+      "five_compact_cabinets": [
+        600,
+        500
+      ],
+      "reels": [
+        528,
+        500
+      ],
+      "fruit": [
+        644,
+        500
+      ],
+      "shooter": [
+        328,
+        500
+      ],
+      "garden_management": [
+        703,
+        500
+      ]
+    },
+    "1024x600": {
+      "main": [
+        996,
+        560
+      ],
+      "card_pack": [
+        996,
+        560
+      ],
+      "garden": [
+        960,
+        600
+      ],
+      "pet": [
+        472,
+        400
+      ],
+      "typing_default_canvas": [
+        536,
+        564
+      ],
+      "five_compact_cabinets": [
+        720,
+        600
+      ],
+      "reels": [
+        633,
+        600
+      ],
+      "fruit": [
+        773,
+        600
+      ],
+      "shooter": [
+        393,
+        600
+      ],
+      "garden_management": [
+        844,
+        600
+      ]
+    },
+    "1280x688": {
+      "main": [
+        1152,
+        648
+      ],
+      "card_pack": [
+        1152,
+        648
+      ],
+      "garden": [
+        960,
+        600
+      ],
+      "pet": [
+        472,
+        400
+      ],
+      "typing_default_canvas": [
+        536,
+        564
+      ],
+      "five_compact_cabinets": [
+        787,
+        656
+      ],
+      "reels": [
+        726,
+        688
+      ],
+      "fruit": [
+        886,
+        688
+      ],
+      "shooter": [
+        451,
+        688
+      ],
+      "garden_management": [
+        968,
+        688
+      ]
+    },
+    "1366x728": {
+      "main": [
+        1223,
+        688
+      ],
+      "card_pack": [
+        1223,
+        688
+      ],
+      "garden": [
+        960,
+        600
+      ],
+      "pet": [
+        472,
+        400
+      ],
+      "typing_default_canvas": [
+        536,
+        564
+      ],
+      "five_compact_cabinets": [
+        835,
+        696
+      ],
+      "reels": [
+        768,
+        728
+      ],
+      "fruit": [
+        938,
+        728
+      ],
+      "shooter": [
+        477,
+        728
+      ],
+      "garden_management": [
+        1024,
+        728
+      ]
+    },
+    "1920x1040": {
+      "main": [
+        1600,
+        900
+      ],
+      "card_pack": [
+        1600,
+        900
+      ],
+      "garden": [
+        960,
+        600
+      ],
+      "pet": [
+        472,
+        400
+      ],
+      "typing_default_canvas": [
+        536,
+        564
+      ],
+      "five_compact_cabinets": [
+        973,
+        811
+      ],
+      "reels": [
+        1098,
+        1040
+      ],
+      "fruit": [
+        1140,
+        885
+      ],
+      "shooter": [
+        600,
+        915
+      ],
+      "garden_management": [
+        1229,
+        874
+      ]
+    },
+    "3072x1840": {
+      "main": [
+        2689,
+        1513
+      ],
+      "card_pack": [
+        2689,
+        1513
+      ],
+      "garden": [
+        1678,
+        1049
+      ],
+      "pet": [
+        825,
+        699
+      ],
+      "typing_default_canvas": [
+        752,
+        791
+      ],
+      "five_compact_cabinets": [
+        1722,
+        1435
+      ],
+      "reels": [
+        1515,
+        1435
+      ],
+      "fruit": [
+        1849,
+        1435
+      ],
+      "shooter": [
+        941,
+        1435
+      ],
+      "garden_management": [
+        2174,
+        1546
+      ]
+    },
+    "3072x1864": {
+      "main": [
+        2689,
+        1513
+      ],
+      "card_pack": [
+        2689,
+        1513
+      ],
+      "garden": [
+        1700,
+        1062
+      ],
+      "pet": [
+        836,
+        708
+      ],
+      "typing_default_canvas": [
+        762,
+        802
+      ],
+      "five_compact_cabinets": [
+        1745,
+        1454
+      ],
+      "reels": [
+        1535,
+        1454
+      ],
+      "fruit": [
+        1873,
+        1454
+      ],
+      "shooter": [
+        953,
+        1454
+      ],
+      "garden_management": [
+        2202,
+        1566
+      ]
+    },
+    "3840x2080": {
+      "main": [
+        3191,
+        1795
+      ],
+      "card_pack": [
+        3191,
+        1795
+      ],
+      "garden": [
+        1897,
+        1186
+      ],
+      "pet": [
+        933,
+        790
+      ],
+      "typing_default_canvas": [
+        850,
+        894
+      ],
+      "five_compact_cabinets": [
+        1947,
+        1622
+      ],
+      "reels": [
+        1713,
+        1622
+      ],
+      "fruit": [
+        2090,
+        1622
+      ],
+      "shooter": [
+        1064,
+        1622
+      ],
+      "garden_management": [
+        2457,
+        1747
+      ]
+    },
+    "1080x1840": {
+      "main": [
+        1064,
+        599
+      ],
+      "card_pack": [
+        1064,
+        599
+      ],
+      "garden": [
+        960,
+        600
+      ],
+      "pet": [
+        472,
+        400
+      ],
+      "typing_default_canvas": [
+        536,
+        564
+      ],
+      "five_compact_cabinets": [
+        960,
+        800
+      ],
+      "reels": [
+        1080,
+        1023
+      ],
+      "fruit": [
+        1080,
+        838
+      ],
+      "shooter": [
+        842,
+        1285
+      ],
+      "garden_management": [
+        1080,
+        768
+      ]
+    }
+  }
+}

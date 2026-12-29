@@ -289,6 +289,21 @@ func migrate(old: Dictionary) -> Dictionary:
 	preserve_campaign_permissions(s.profile)
 	install_campaign_recruits(s.profile)
 	return s
+# Only an old, uncustomised pair is promoted. Never reset preferences on a
+# later load, even if the user chooses the old factory combination again.
+static func install_typing_click_defaults(settings: Dictionary) -> void:
+	if not settings.get("typing_click_defaults_applied", false):
+		var original_gain := float(settings.get("volume", .65))
+		var gain := float(settings.get("typing_volume", original_gain))
+		if settings.get("typing_mute", true) and settings.get("typing_tone", "off") == "off" and gain > 0.0 and (is_equal_approx(gain, .65) or is_equal_approx(gain, original_gain)):
+			settings.typing_mute = false
+			settings.typing_tone = "keyboard"
+		settings.typing_click_defaults_applied = true
+	if not settings.has("typing_mute"):
+		settings.typing_mute = false
+	if not settings.has("typing_tone"):
+		settings.typing_tone = "keyboard"
+
 func migrate_settings(settings: Dictionary) -> void:
 	if not settings.has("s5_tutorials"): settings.s5_tutorials = []
 	if not settings.has("s5_enemy_encounters"):settings.s5_enemy_encounters=[]
@@ -297,8 +312,7 @@ func migrate_settings(settings: Dictionary) -> void:
 			settings[key] = settings.volume
 	if not settings.has("pet_mute"):
 		settings.pet_mute = settings.camp_mute
-	if not settings.has("typing_mute"):
-		settings.typing_mute = true
+	install_typing_click_defaults(settings)
 	if not settings.has("global_mute"):
 		settings.global_mute = false
 	# The retired rig stored its own selection. The current picker persists
@@ -310,9 +324,6 @@ func migrate_settings(settings: Dictionary) -> void:
 		settings.typing_feedback_level = "standard"
 	if not settings.has("typing_desk_theme"):
 		settings.typing_desk_theme = "wood"
-	# Even a previously unmuted desktop must not start making new sounds.
-	if not settings.has("typing_tone"):
-		settings.typing_tone = "off"
 	if settings.get("boss_key") == BossKey.LEGACY_DEFAULT:
 		settings.boss_key = BossKey.DEFAULT.duplicate()
 

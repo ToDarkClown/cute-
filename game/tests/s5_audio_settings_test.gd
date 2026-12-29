@@ -204,7 +204,12 @@ func run() -> void:
 	app.switch_mode("typing")
 	app.s4_menu.pet_menu_ui().settings()
 	var typing := app.companion_menu.find_child("PetVolumeSlider", true, false) as HSlider
-	check(slider_is(typing, 0.0, false), "Typing keeps its independent default mute")
+	check(slider_is(typing, .65, true) and app.model.state.settings.typing_tone == "keyboard",
+		"Typing starts with independent key sounds, not ambient music")
+	app.audio._process(1.0)
+	check(window_music_silenced(app.audio), "Typing keeps every BGM voice stopped even with its own bus audible")
+	app.set_audio_mute("typing_mute", true)
+	check(slider_is(typing, 0.0, false), "Typing retains its independent mute control")
 	app.set_audio_mute("typing_mute", false)
 	typing.value = .24
 	check(slider_is(typing, .24, true) and bus_has_gain(window_bus, .24), "Typing adjusts its own gain")

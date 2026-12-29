@@ -68,7 +68,7 @@ var lobby_open := false:
 			lobby_music.volume_db = -80
 			lobby_music.bus = window_bus()
 			add_child(lobby_music)
-			if not arcade_active and DisplayServer.get_name() != "headless":
+			if not window_bgm_suppressed() and DisplayServer.get_name() != "headless":
 				lobby_music.play()
 var arcade_active := false
 var arcade_gain := -1.0
@@ -184,10 +184,10 @@ func _process(dt: float) -> void:
 			stop_outcome()
 	var duck := current == "result" and not ending_fade
 	duck_db = move_toward(duck_db, -11.0 if duck else 0.0, dt * (105.0 if duck else 30.0))
-	var quiet: bool = arcade_active or (main_story_active and lobby_open) or (desktop and desktop_mute)
+	var quiet: bool = window_bgm_suppressed() or (main_story_active and lobby_open) or (desktop and desktop_mute)
 	var fade_speed := 150.0 if current == "result" else 90.0
 	if lobby_music != null:
-		var in_lobby := main_story_active and lobby_open and not arcade_active
+		var in_lobby := main_story_active and lobby_open and not window_bgm_suppressed()
 		lobby_music.volume_db = move_toward(lobby_music.volume_db, target if in_lobby else -80.0, dt * fade_speed)
 		# A paused Godot voice is not playing, but still owns its playback.
 		if lobby_music.has_stream_playback():
@@ -308,6 +308,9 @@ func route_music_players() -> void:
 		music.bus = bus
 
 func select_garden_loop(scope: String) -> void:
+	# Typing has no soundtrack: do not select/start a substitute garden loop.
+	if scope == "typing":
+		return
 	var next: AudioStream = default_garden_loop
 	if scope == "garden":
 		if courtyard_playlist.is_empty():
@@ -350,11 +353,15 @@ func remember_courtyard_position() -> void:
 	if courtyard_track != null and garden.stream == courtyard_track and garden.playing:
 		courtyard_position = fposmod(garden.get_playback_position(), courtyard_track.get_length())
 
+func window_bgm_suppressed() -> bool:
+	return arcade_active or window_scope == "typing"
+
 func sync_window_music() -> void:
-	if arcade_active:
+	var suppress := window_bgm_suppressed()
+	if suppress:
 		remember_courtyard_position()
 	for music in music_players():
-		if arcade_active:
+		if suppress:
 			music.volume_db = -80
 			if music.has_stream_playback():
 				music.stop()
@@ -369,12 +376,15 @@ func set_window_mix(scope: String, gain: float, muted: bool) -> void:
 		output_muted = muted
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(OUTPUT_BUS), muted)
 	if window_scope != scope:
+		var typing_transition := scope == "typing" or window_scope == "typing"
 		window_scope = scope
 		select_garden_loop(scope)
 		if arcade_active:
 			route_music_players()
 		else:
 			route_shared_players()
+		if typing_transition:
+			sync_window_music()
 	if window_gain != gain:
 		window_gain = gain
 		set_bus_mix(WINDOW_BUS, gain, gain <= 0.0)

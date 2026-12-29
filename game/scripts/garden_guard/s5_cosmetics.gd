@@ -5,6 +5,8 @@ const ARCADE_TOKENS := {
 	"play_ball": {"name": "砖阵徽章", "game": "弹球消砖", "score": 60, "item": "scene_plot_sundial", "cost": 2},
 	"play_pinball": {"name": "花灯徽章", "game": "花园弹珠台", "score": 150, "item": "scene_cart_bicycle", "cost": 2},
 }
+const Wardrobe16 = preload("res://scripts/garden_guard/m16_wardrobe.gd")
+var archive_targets:Dictionary = {}
 const TOKEN_LIMIT := 9999
 const SLOTS = ["skin", "head", "color", "aura"]
 const TARGETS = ["bigmouth", "claude", "slime", "armadillo"]
@@ -73,6 +75,15 @@ func _init() -> void:
 	for id in second_collection.targets:
 		targets.append(id)
 		if second_collection.targets[id].guardian: guardians.append(id)
+	if Wardrobe16.active():
+		items.append_array(Wardrobe16.items())
+		# by_id retains unavailable IDs for ownership/legacy loadout validation;
+		# the live targets drive both the shop and small desktop dressing room.
+		for i in items.size():
+			var legacy:Dictionary=items[i]
+			if Wardrobe16.is_hat(legacy):
+				archive_targets[legacy.id]=legacy.targets.duplicate()
+				items[i]=Wardrobe16.storefront(legacy)
 	for item in items:
 		if Garden.EXCHANGES.has(item.id):
 			item.exchange = Garden.EXCHANGES[item.id]
@@ -82,6 +93,8 @@ func _init() -> void:
 	for item in items:
 		if not item.has("exchange") and not item.has("token") and not bool(item.get("fixed_price", false)):
 			item.price = Wallet.Rules.shop_price(int(item.price), item.kind)
+	if Wardrobe16.active():
+		items=items.filter(func(row):return not row.targets.is_empty())
 
 static func install(profile: Dictionary) -> void:
 	if not profile.has("cosmetics"):
@@ -153,7 +166,8 @@ func validate_loadout(profile: Dictionary, target: String, outfit: Variant, allo
 			return "外观槽位或商品无效"
 		var item = by_id[id]
 		var legacy_slot = allow_legacy_slot and slot == "skin" and replaced_fieldwear.has(id)
-		if (item.slot != slot and not legacy_slot) or not target in item.targets:
+		var valid_targets:Array=archive_targets.get(id,item.targets) if allow_legacy_slot else item.targets
+		if (item.slot != slot and not legacy_slot) or not target in valid_targets:
 			return "外观与角色不兼容"
 		if not id in profile.get("cosmetics", {}).get("owned", []):
 			return "搭配中有尚未购买的商品"
@@ -189,6 +203,8 @@ func purchase(profile: Dictionary, id: String, materials: Dictionary = {}) -> St
 	if not problem.is_empty():
 		return problem
 	var item = by_id[id]
+	if item.targets.is_empty():
+		return "这件帽子已停止出售"
 	if item.targets == [Balance.CHESTNUT] and not target_visible(Balance.CHESTNUT):
 		return "这件装扮的素材还未就绪"
 	if item.targets.all(func(target): return target in guardians and not target in profile.get("unlocked", [])):
@@ -223,6 +239,13 @@ func apply_outfit(profile: Dictionary, target: String, outfit: Dictionary) -> St
 	return ""
 
 func outfit(profile: Dictionary, target: String) -> Dictionary:
+	var result:=_read_historical_outfit(profile,target)
+	var id:String=str(result.get("head",""))
+	if archive_targets.has(id) and target not in by_id[id].targets:
+		result.erase("head")
+	return result
+
+func _read_historical_outfit(profile: Dictionary, target: String) -> Dictionary:
 	var result: Dictionary = profile.get("cosmetics", {}).get("equipped", {}).get(target, {}).duplicate(true)
 	var old_item = result.get("skin", "")
 	if target == "scene_home" and old_item in RETIRED_HOMES:
@@ -238,4 +261,4 @@ func migrate_fieldwear(profile: Dictionary) -> void:
 	if old_home in RETIRED_HOMES and old_home in profile.cosmetics.owned:
 		profile.cosmetics.retired_home_skin = old_home
 	for target in profile.cosmetics.equipped:
-		profile.cosmetics.equipped[target] = outfit(profile, target)
+		profile.cosmetics.equipped[target] = _read_historical_outfit(profile, target)

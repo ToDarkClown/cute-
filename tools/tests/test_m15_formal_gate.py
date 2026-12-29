@@ -11,6 +11,7 @@ class FormalGateMutation(TestCase):
     def setUpClass(cls):
         cls.rows=(ROOT/'tools/policy_m15_player_inputs.txt').read_text('utf8').splitlines()
         cls.names=set(cls.rows)
+        cls.active_names=set(gate.m16.current_names(ROOT))
         cls.preset=(ROOT/'game/export_presets.cfg').read_text('utf8')
         cls.loader=(ROOT/'game/scripts/garden_guard/m14/resource_catalog.gd').read_text('utf8')
         cls.entry=(ROOT/'game/scripts/garden_guard/campaign.gd').read_text('utf8')
@@ -25,12 +26,12 @@ class FormalGateMutation(TestCase):
     def test_debug_scene_not_selectable(self):
         with self.assertRaises(ValueError):gate.positive_names(self.rows+[gate.HIST])
     def test_preset_actual_passes(self):
-        selected,raw=gate.preset_matches(self.preset,self.names)
+        selected,raw=gate.preset_matches(self.preset,self.active_names)
         self.assertIn(gate.GATE,selected);self.assertIn(gate.TERMS,raw)
     def test_extra_loose_include_not_admitted(self):
-        with self.assertRaises(ValueError):gate.preset_matches(self.preset.replace('include_filter="','include_filter="assets/*,',1),self.names)
+        with self.assertRaises(ValueError):gate.preset_matches(self.preset.replace('include_filter="','include_filter="assets/*,',1),self.active_names)
     def test_dropped_imported_gate_is_rejected(self):
-        with self.assertRaises(ValueError):gate.preset_matches(self.preset.replace('"res://'+gate.GATE+'"','"res://scripts/garden_guard/unreviewed.gd"',1),self.names)
+        with self.assertRaises(ValueError):gate.preset_matches(self.preset.replace('"res://'+gate.GATE+'"','"res://scripts/garden_guard/unreviewed.gd"',1),self.active_names)
     def test_live_formal_and_candidate_have_independent_guards(self):
         gate.active_loaders(self.loader,self.entry)
         for edit in ('_verify_formal_package(v) if', 'OS.has_feature("template")', 'stamp.SIZE,stamp.SHA', 'if not Deployment.BUILT:'):

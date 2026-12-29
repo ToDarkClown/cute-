@@ -1,0 +1,65 @@
+{
+	"checks": 139,
+	"failures": [
+		"play_pea: volume icon opens",
+		"play_marble: volume icon opens",
+		"play_ball: volume icon opens",
+		"play_pinball: volume icon opens"
+	],
+	"samples": {
+		"play_ball": {
+			"initial": "(973, 811)",
+			"logical": "(480, 400)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(766.2375, 733.955)"
+		},
+		"play_bubble": {
+			"initial": "(973, 811)",
+			"logical": "(480, 400)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(853.4021, 44.605)"
+		},
+		"play_fruit": {
+			"initial": "(1140, 885)",
+			"logical": "(760, 590)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(1014.0, 72.0)"
+		},
+		"play_marble": {
+			"initial": "(973, 811)",
+			"logical": "(480, 400)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(766.2375, 749.1612)"
+		},
+		"play_pack": {
+			"initial": "(1600, 900)",
+			"logical": "(1280, 720)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(1355.0, 51.25)"
+		},
+		"play_pea": {
+			"initial": "(973, 811)",
+			"logical": "(480, 400)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(794.6167, 750.175)"
+		},
+		"play_pinball": {
+			"initial": "(973, 811)",
+			"logical": "(480, 400)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(754.075, 752.2025)"
+		},
+		"play_sky": {
+			"initial": "(600, 915)",
+			"logical": "(400, 610)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(493.5, 47.25)"
+		},
+		"play_slots": {
+			"initial": "(1098, 1040)",
+			"logical": "(760, 720)",
+			"screen_work_area": "[P: (0, 0), S: (0, 0)]",
+			"volume_center_px": "(976.6421, 69.33333)"
+		}
+	}
+}

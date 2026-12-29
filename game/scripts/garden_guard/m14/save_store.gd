@@ -173,6 +173,8 @@ func apply_persistent(model,payload:Dictionary)->bool:
 	if not valid(payload):return _reject("无法还原玩家资料。")
 	model.state.profile=payload.profile.duplicate(true)
 	model.state.settings=payload.settings.duplicate(true)
+	# This host restores snapshots directly rather than via the S5 migrator.
+	preload("res://scripts/garden_guard/model.gd").install_typing_click_defaults(model.state.settings)
 	model.state.camp=payload.camp.duplicate(true)
 	model.state.mission_counter=payload.mission_counter
 	model.read_lessons=payload.read_lessons.duplicate(true)

@@ -11,7 +11,7 @@ OUT=B/'m14/generated'
 CORE='res://scripts/garden_guard/m14/generated/core/'
 CAT='res://scripts/garden_guard/m14/resource_catalog.gd'
 DATA='res://data/m14/runtime/'
-EXTRA=['m8_form_view','m12_form_view','m12_corgi_library','m32_perf_clock']
+EXTRA=['m8_form_view','m12_form_view','m12_corgi_library','m32_perf_clock','m16_corgi_life']
 def cut(s,start,end,new):
     a=s.index(start);b=s.index(end,a+len(start));return s[:a]+new+s[b:]
 def fn(s,n,new):

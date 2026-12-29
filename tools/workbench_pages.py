@@ -290,7 +290,7 @@ class Pages:
         page = self.page("精确复现与模拟")
         self.lab_revision, _ = self.combo(self.row(page), "运行版本", ["新版正式","历史 S7（直达与旧模拟）"], width=24)
         row = self.row(page)
-        self.lab_mode, _ = self.combo(row, "窗口", ["主战场", "小院", "桌宠", *ARCADE])
+        self.lab_mode, _ = self.combo(row, "窗口", ["主战场", "小院", "桌宠", "打字", *ARCADE])
         self.lab_level = self.entry(row, "关卡", "G001", 7)
         self.lab_wave = self.entry(row, "波次", "1", 4)
         self.lab_phase, _ = self.combo(row, "阶段", PHASES, width=6)
@@ -346,7 +346,7 @@ class Pages:
             raise ValueError("波次需在 1–12，种子需在 0–4294967295。")
         opts = {"action":"preview", "revision":"legacy" if self.lab_revision.get().startswith("历史") else "signed-player", "level":level, "wave":wave, "phase":phase, "seed":seed,
                 "unlock":UNLOCKS[self.lab_unlock.get()], "strategy":int(self.lab_strategy.get()),
-                "mode":{"主战场":"main", "桌宠":"pet"}.get(mode, "garden"),
+                "mode":{"主战场":"main", "桌宠":"pet", "打字":"typing"}.get(mode, "garden"),
                 "activity":ARCADE.get(mode, ""), "actor":"" if self.lab_actor.get() == "默认" else self.lab_actor.get(),
                 "clip":self.lab_clip.get().strip(), "notice":self.lab_notice.get(), "capture":True,
                 "large":self.lab_large.get(), "lineup":[], "direct_wave":self.lab_direct.get()}

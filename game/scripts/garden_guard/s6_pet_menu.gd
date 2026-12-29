@@ -81,7 +81,7 @@ func show_typing() -> void:
 	_gap(body, 10)
 	app.build_window_size_control(body, "typing", 13, true)
 	_gap(body, 8)
-	_toggle_row(body, "静音", bool(app.model.state.settings.get("typing_mute", true)), _set_mute)
+	_toggle_row(body, "静音", bool(app.model.state.settings.get("typing_mute", false)), _set_mute)
 	_gap(body, 6)
 	if _typing_choices().size() >= 2:
 		_row(body, "color/swap", "更换伙伴", typing_companions)
@@ -185,7 +185,7 @@ func settings() -> void:
 	reset.add_theme_font_size_override("font_size", 11 + (2 if app.model.state.settings.large_text else 0))
 	_style(reset, Color.TRANSPARENT, Color("f3e6cd"), Color("ead8b8"), Color.TRANSPARENT, 8)
 	reset.pressed.connect(func() -> void:
-		app.set_companion_scale(size_mode, 2.0)
+		app.reset_window_size(size_mode)
 		settings())
 	var shortcuts := _hbox(body, 6)
 	reset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -225,7 +225,7 @@ func settings() -> void:
 	app.bind_volume_slider(volume, caption, size_mode, "打字模式音量" if app.typing_mode() else "桌宠音量")
 	Kit.Journal.dress_slider(volume)
 	var mute_key := "typing_mute" if app.typing_mode() else "pet_mute"
-	_toggle_row(body, "静音", bool(settings.get(mute_key, true)), func(on: bool) -> void:
+	_toggle_row(body, "静音", bool(settings.get(mute_key, not app.typing_mode())), func(on: bool) -> void:
 		app.set_audio_mute(mute_key, on)
 		settings())
 	_toggle_row(body, "减少动作", bool(settings.reduced_motion), func(on: bool) -> void:
@@ -270,9 +270,9 @@ func settings() -> void:
 		_section(body, "敲键音色 · 跟随打字音量和静音")
 		var tone_row := _hbox(body, 4)
 		tone_row.name = "TypingTone"
-		for entry in [["off", "关闭"], ["keyboard", "柔和键盘"], ["paw", "肉垫"], ["bubble", "泡泡"], ["feather", "羽毛"]]:
+		for entry in [["off", "关闭"], ["keyboard", "机械键盘"], ["paw", "肉垫"], ["bubble", "泡泡"], ["feather", "羽毛"]]:
 			var tone: String = entry[0]
-			var current: bool = settings.get("typing_tone", "off") == tone
+			var current: bool = settings.get("typing_tone", "keyboard") == tone
 			var sound := _segment(tone_row, entry[1], current, func() -> void:
 				if app.set_typing_tone(tone):
 					settings())

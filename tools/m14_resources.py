@@ -20,8 +20,8 @@ def rewrite(o):
     if isinstance(o,dict):return {k:rewrite(v) for k,v in o.items() if k not in {'source_frames'} and not(k=='source_path' and isinstance(v,str) and (v.startswith(('design/','tools/','res://data/campaign_s7/'))))}
     return o
 class Builder:
-    def __init__(self,write):
-        self.write=write;self.whitelist={};self.witness={};self.runtime={};self.maps={};self.homes={};self.world_edges=set();self.options={}
+    def __init__(self,write,m16=False):
+        self.m16=m16;self.write=write;self.whitelist={};self.witness={};self.runtime={};self.maps={};self.homes={};self.world_edges=set();self.options={}
     def sync(self,p,b):
         if p.is_file() and p.read_bytes()==b:return
         if not self.write:raise ValueError('resource absent or differs: '+str(p))
@@ -104,6 +104,20 @@ class Builder:
             self.asset(name,kind='effect-resource')
         for name in ('battle_default.png','life_default.png','battle_leaf_mask.png','life_leaf_mask.png','battle_bigmouth_garden.png','life_bigmouth_garden.png','f1_album.png','f1_idle_source.png'):
             self.asset('m12_corgi/'+name,kind='F1-business')
+        if self.m16:
+            # Explicit M16 user-approved independent life art and wardrobe (old M12 art unchanged).
+            for name in ('life_default.png','life_bigmouth_garden.png','life_leaf_mask.png'):
+                self.asset('m16_corgi_life/'+name,kind='m16-HD-life')
+            for name in ('folded_leaf_cuff.svg','paper_moth.svg'):
+                p=GAME/'assets/garden_guard_m16_wardrobe'/name
+                b=p.read_bytes()
+                meta=self.emit(p,b,'m16-original-wardrobe',p)
+                self.runtime['m16_wardrobe/'+name]=meta
+                side=p.with_suffix(p.suffix+'.import')
+                a=side.read_text('utf8')
+                uid=re.search(r'(?m)^uid="(uid://[a-z0-9]+)"$',a)
+                if not uid or '[params]' not in a or f'source_file="{meta["path"]}"' not in a:raise ValueError('M16 wardrobe import mismatch '+name)
+                self.options[meta['path']]={'path':meta['path']+'.import','sha256':h(side.read_bytes()),'bytes':side.stat().st_size,'uid':uid[1],'params_sha256':h(a[a.index('[params]'):].encode())}
         self.raw_wav('m11_fx_audio/one_shots.wav','raw-effect-wav')
         for name in ('bite.wav','paw.wav'):self.raw_wav('m12_corgi/'+name,'raw-effect-wav')
     def make_homes(self):

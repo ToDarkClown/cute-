@@ -10,6 +10,7 @@ import re
 from m14_deployment_stamp import media_bytes
 from m14_pck_inventory import forbidden
 from m14_resources import GAME, ROOT, h
+import m16_player_delta as m16
 
 LIST = ROOT / "tools/policy_m15_player_inputs.txt"
 PRESET = GAME / "export_presets.cfg"
@@ -50,8 +51,7 @@ def source_rows():
 
 def media_seal():
     raw, media, items, _ = media_bytes(GAME)
-    if (len(media), len(items)) != (527, 547):
-        raise ValueError("Current signed M14 source registry requires 527 logical media and 547 actual payloads")
+    m16.verify_media(media,items)
     stamp = ('extends RefCounted\n## Positive current Windows importer-output seal. Generated offline.\n'
              f'const SIZE := {len(raw)}\nconst SHA := "{h(raw)}"\n').encode()
     return raw, stamp, len(media), len(items)
@@ -80,7 +80,8 @@ def update(path, expected, write):
     path.write_bytes(expected)
 
 def verify(write=False):
-    files,resource,raw=source_rows()
+    files=m16.current_names()
+    resource,raw=split(files)
     manifest,stamp,logical,packed=media_seal()
     update(GAME/MEDIA,manifest,write);update(GAME/STAMP,stamp,write)
     for name in files:
@@ -101,7 +102,7 @@ def verify(write=False):
     update(PRESET,expected,write)
     return dict(files=len(files),resources=len(resource),raw=len(raw),imported_logical=logical,
                 actual_media_targets=packed,media_sha256=h(manifest),preset_sha256=h(expected),
-                policy_sha256=h(LIST.read_bytes()))
+                policy_sha256=h(LIST.read_bytes()),m16_policy_sha256=h((ROOT/m16.POLICY).read_bytes()) if m16.active() else None)
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)

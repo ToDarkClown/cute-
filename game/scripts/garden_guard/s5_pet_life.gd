@@ -288,7 +288,7 @@ func sync_body() -> void:
 	var move_clip := walk_clip()
 	var age: float = camp.life_elapsed
 	var reduced: bool = app.model.state.settings.reduced_motion
-	var anchor_y := 47.5 if body.scale.y < .5 else 48.0
+	var anchor_y := Profiles.rest_foot(actor, app.art) * Profiles.life_multiplier(actor, app.art)
 	if clip_name == &"held":
 		reaction_frame(clip_name, age, reduced)
 	elif clip_name == &"wake" and not app.model.camp_goals.affection_pose.is_empty():
@@ -351,6 +351,12 @@ func sync_body() -> void:
 		if state == "idle" and blink_left > 0 and not reduced:
 			index = visual.blink
 		still(&"idle", index)
+	# Contact poses rest on this seat's real surface. Do not pin a walk, hop or
+	# carried animation: their authored lift is deliberate.
+	if actor == "bigmouth" and app.art.has_method("m16_life_active") and app.art.m16_life_active() and body.animation in [&"sleep_loop", &"sleep_start", &"eat"]:
+		var sole: Vector2 = app.art.m16_life_anchor(actor, String(body.animation), body.frame, "foot")
+		if sole.is_finite():
+			anchor_y = sole.y * Profiles.life_multiplier(actor, app.art)
 	body.position.y = -anchor_y
 
 func setup(controller: Node, sprite: AnimatedSprite2D, origin: Vector2) -> void:
@@ -365,7 +371,17 @@ func setup(controller: Node, sprite: AnimatedSprite2D, origin: Vector2) -> void:
 	config = Profiles.ACTORS[actor].duplicate()
 	personality = Profiles.PERSONALITY[actor]
 	visual = Profiles.DESK_ART[actor].duplicate()
-	fit = Profiles.FURNITURE_FIT[actor]
+	fit = Profiles.FURNITURE_FIT[actor].duplicate()
+	var scale_to_world := Profiles.life_multiplier(actor, app.art)
+	if app.art.has_method("m16_life_active") and app.art.m16_life_active():
+		fit.body = Vector2(Profiles.LIFE_BODY[actor]) * scale_to_world
+		if actor == "bigmouth": # F1 paws are narrower than the retired broad shield.
+			fit.footprint = 56.0
+			fit.shadow = 24.0
+		fit.footprint *= scale_to_world
+		fit.shadow *= scale_to_world
+		visual.paw *= scale_to_world
+		config.head *= scale_to_world
 	config.breath = visual.breath
 	config.period = visual.period
 	Profiles.install(camp)
@@ -1040,10 +1056,13 @@ func finish_food() -> void:
 	idle()
 
 func food_contact() -> Vector2:
-	var mouth: Vector2 = config.mouth
-	if motion.body.flip_h:
-		mouth.x = -mouth.x
-	return foot() + mouth
+	var body: AnimatedSprite2D = motion.body
+	var point := Profiles.mouth_global(actor, body, app.art)
+	if point.is_finite():
+		return to_local(point)
+	var fallback: Vector2 = config.mouth
+	if body.flip_h: fallback.x = -fallback.x
+	return foot() + fallback
 
 func fed(id: String) -> void:
 	var contact := food_contact()
@@ -1899,7 +1918,10 @@ func ball_pose() -> void:
 
 func ball_edge_px(bounds: Rect2) -> float:
 	var scale_px: float = app.desktop_view.window_factor()
+	scale_px *= Profiles.life_multiplier(actor, app.art)
 	var span := bounds.size.x / scale_px
+	if actor == "bigmouth" and app.art.has_method("m16_life_active") and app.art.m16_life_active():
+		return fit.body.x * .47 * app.desktop_view.window_factor()
 	if actor not in BALL_EDGE:
 		return float(fit.body.x) * .44 * scale_px
 	var shape: Array = BALL_EDGE[actor]

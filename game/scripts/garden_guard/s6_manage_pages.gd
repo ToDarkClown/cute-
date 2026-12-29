@@ -1262,7 +1262,7 @@ func settings() -> void:
 	Journal.dress_slider(size_slider)
 	size_slider.name = "garden_scale_slider"
 	var reset := page_small(size_row, "恢复默认大小", func() -> void:
-		app.set_companion_scale("garden", 2.0)
+		app.reset_window_size("garden")
 		center.open_page("settings"))
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	settings_toggle(window_card, "大字号", "large_text", "放大文字，长内容可滚动。", "color/textsize", "tile_wheat", true)

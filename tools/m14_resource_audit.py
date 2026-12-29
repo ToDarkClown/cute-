@@ -31,9 +31,10 @@ def bad(label,f,log):
     raise ValueError('incorrectly accepted '+label)
 def stats(seq):return {'p50':round(statistics.median(seq),3),'p95':round(sorted(seq)[int(.95*(len(seq)-1))],3),'n':len(seq)}
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--evidence',action='store_true');ap.add_argument('--formal',action='store_true',help='verify formal M15 evidence without reading/writing historical C registers');args=ap.parse_args()
-    dest=ROOT/'design/garden-guard/m15/evidence/resources' if args.formal else DOC
-    rev='M15' if args.formal else 'M14'
+    ap=argparse.ArgumentParser();ap.add_argument('--evidence',action='store_true');ap.add_argument('--formal',action='store_true',help='verify formal M15 evidence without reading/writing historical C registers');ap.add_argument('--m16',action='store_true');args=ap.parse_args()
+    if args.m16 and args.formal:ap.error('Choose one receipt revision')
+    dest=ROOT/'design/garden-guard/m16/evidence/resources' if args.m16 else ROOT/'design/garden-guard/m15/evidence/resources' if args.formal else DOC
+    rev='M16' if args.m16 else 'M15' if args.formal else 'M14'
     index_bytes=(OUT/'index.json').read_bytes(); stamp=(GAME/'scripts/garden_guard/m14/resource_stamp.gd').read_text('utf8')
     tag=re.search(r'const SHA := "([a-f0-9]{64})"',stamp).group(1);size=int(re.search(r'const SIZE := (\d+)',stamp).group(1))
     idx=decoded_index(index_bytes,tag,size); entries=read(dest/(rev+'-resource-allowlist.json'));witness=read(dest/(rev+'-resource-provenance.json'))
