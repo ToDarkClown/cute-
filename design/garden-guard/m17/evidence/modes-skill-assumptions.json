@@ -1,0 +1,575 @@
+{
+  "N": 512,
+  "weights": {
+    "novice": [
+      0.7,
+      0.27,
+      0.03
+    ],
+    "ordinary": [
+      0.25,
+      0.6,
+      0.15
+    ],
+    "expert": [
+      0.05,
+      0.35,
+      0.6
+    ]
+  },
+  "samples": {
+    "play_pea": [
+      [
+        90,
+        100,
+        0
+      ],
+      [
+        90,
+        260,
+        0
+      ],
+      [
+        90,
+        500,
+        0
+      ]
+    ],
+    "play_ball": [
+      [
+        22,
+        12,
+        0
+      ],
+      [
+        75,
+        110,
+        1
+      ],
+      [
+        240,
+        500,
+        3
+      ]
+    ],
+    "play_bubble": [
+      [
+        25,
+        20,
+        0
+      ],
+      [
+        85,
+        240,
+        1
+      ],
+      [
+        240,
+        1600,
+        3
+      ]
+    ],
+    "play_marble": [
+      [
+        28,
+        70,
+        0
+      ],
+      [
+        95,
+        500,
+        1
+      ],
+      [
+        240,
+        2600,
+        2
+      ]
+    ],
+    "play_pinball": [
+      [
+        25,
+        7,
+        0
+      ],
+      [
+        120,
+        105,
+        0
+      ],
+      [
+        300,
+        480,
+        0
+      ]
+    ],
+    "play_sky": [
+      [
+        22,
+        42,
+        0
+      ],
+      [
+        100,
+        420,
+        1
+      ],
+      [
+        200,
+        2400,
+        1
+      ]
+    ]
+  },
+  "seed": 20261229,
+  "scope": "信用为假设，非玩家实测；相同卡点内均匀分配信用与有效时间，未覆盖关内极端集中得分。",
+  "rounds": [
+    {
+      "id": "play_ball",
+      "name": "弹球消砖",
+      "kind": "skill",
+      "entry_fee": 0,
+      "repeatable": true,
+      "daily_limit": null,
+      "case": "一小时普通情景；不计首过里程碑，未完成局不兑现",
+      "net_per_hour_p10": 30043.6,
+      "net_per_hour_p50": 32017.0,
+      "net_per_hour_p90": 33944.3,
+      "profiles": {
+        "novice": {
+          "p10": 18692.6,
+          "p50": 21626.0,
+          "p90": 24638.0,
+          "mean": 21652.55,
+          "sd": 2252.69,
+          "min": 15857,
+          "max": 27733,
+          "mean_completed_sessions": 72.56
+        },
+        "ordinary": {
+          "p10": 30043.6,
+          "p50": 32017.0,
+          "p90": 33944.3,
+          "mean": 31983.09,
+          "sd": 1512.14,
+          "min": 27919,
+          "max": 37045,
+          "mean_completed_sessions": 38.17
+        },
+        "expert": {
+          "p10": 34740.8,
+          "p50": 36414.0,
+          "p90": 38049.7,
+          "mean": 36454.16,
+          "sd": 1239.47,
+          "min": 33199,
+          "max": 39607,
+          "mean_completed_sessions": 19.48
+        }
+      },
+      "coefficient": [
+        3,
+        1
+      ],
+      "clear": 400,
+      "boss": 0,
+      "cap_per_active_minute": 900,
+      "session_samples": [
+        [
+          22,
+          12,
+          0
+        ],
+        [
+          75,
+          110,
+          1
+        ],
+        [
+          240,
+          500,
+          3
+        ]
+      ],
+      "upfront_cost": 0,
+      "source": "game/scripts/garden_guard/economy/arcade_registry.gd:22–68"
+    },
+    {
+      "id": "play_bubble",
+      "name": "田园泡泡龙",
+      "kind": "skill",
+      "entry_fee": 0,
+      "repeatable": true,
+      "daily_limit": null,
+      "case": "一小时普通情景；不计首过里程碑，未完成局不兑现",
+      "net_per_hour_p10": 29198.9,
+      "net_per_hour_p50": 32630.0,
+      "net_per_hour_p90": 36234.4,
+      "profiles": {
+        "novice": {
+          "p10": 16927.3,
+          "p50": 20327.5,
+          "p90": 24298.4,
+          "mean": 20389.06,
+          "sd": 2887.34,
+          "min": 13302,
+          "max": 30292,
+          "mean_completed_sessions": 66.0
+        },
+        "ordinary": {
+          "p10": 29198.9,
+          "p50": 32630.0,
+          "p90": 36234.4,
+          "mean": 32762.09,
+          "sd": 2798.15,
+          "min": 25506,
+          "max": 42696,
+          "mean_completed_sessions": 35.67
+        },
+        "expert": {
+          "p10": 40570.3,
+          "p50": 43446.5,
+          "p90": 45805.6,
+          "mean": 43235.06,
+          "sd": 2065.92,
+          "min": 36618,
+          "max": 47992,
+          "mean_completed_sessions": 19.25
+        }
+      },
+      "coefficient": [
+        3,
+        2
+      ],
+      "clear": 350,
+      "boss": 0,
+      "cap_per_active_minute": 900,
+      "session_samples": [
+        [
+          25,
+          20,
+          0
+        ],
+        [
+          85,
+          240,
+          1
+        ],
+        [
+          240,
+          1600,
+          3
+        ]
+      ],
+      "upfront_cost": 0,
+      "source": "game/scripts/garden_guard/economy/arcade_registry.gd:22–68"
+    },
+    {
+      "id": "play_marble",
+      "name": "连珠小径",
+      "kind": "skill",
+      "entry_fee": 0,
+      "repeatable": true,
+      "daily_limit": null,
+      "case": "一小时普通情景；不计首过里程碑，未完成局不兑现",
+      "net_per_hour_p10": 20110.8,
+      "net_per_hour_p50": 21869.5,
+      "net_per_hour_p90": 23507.5,
+      "profiles": {
+        "novice": {
+          "p10": 12613.5,
+          "p50": 14774.5,
+          "p90": 16904.1,
+          "mean": 14755.66,
+          "sd": 1672.22,
+          "min": 9598,
+          "max": 20532,
+          "mean_completed_sessions": 60.23
+        },
+        "ordinary": {
+          "p10": 20110.8,
+          "p50": 21869.5,
+          "p90": 23507.5,
+          "mean": 21824.47,
+          "sd": 1285.97,
+          "min": 17855,
+          "max": 25450,
+          "mean_completed_sessions": 33.4
+        },
+        "expert": {
+          "p10": 25024.9,
+          "p50": 26325.0,
+          "p90": 27715.9,
+          "mean": 26320.81,
+          "sd": 1022.23,
+          "min": 23647,
+          "max": 29449,
+          "mean_completed_sessions": 18.76
+        }
+      },
+      "coefficient": [
+        1,
+        2
+      ],
+      "clear": 350,
+      "boss": 0,
+      "cap_per_active_minute": 900,
+      "session_samples": [
+        [
+          28,
+          70,
+          0
+        ],
+        [
+          95,
+          500,
+          1
+        ],
+        [
+          240,
+          2600,
+          2
+        ]
+      ],
+      "upfront_cost": 0,
+      "source": "game/scripts/garden_guard/economy/arcade_registry.gd:22–68"
+    },
+    {
+      "id": "play_pea",
+      "name": "接种子",
+      "kind": "skill",
+      "entry_fee": 0,
+      "repeatable": true,
+      "daily_limit": null,
+      "case": "一小时普通情景；不计首过里程碑，未完成局不兑现",
+      "net_per_hour_p10": 37462.5,
+      "net_per_hour_p50": 40175.0,
+      "net_per_hour_p90": 42961.5,
+      "profiles": {
+        "novice": {
+          "p10": 24045.5,
+          "p50": 27085.0,
+          "p90": 29762.5,
+          "mean": 26976.93,
+          "sd": 2194.04,
+          "min": 21910,
+          "max": 33220,
+          "mean_completed_sessions": 37
+        },
+        "ordinary": {
+          "p10": 37462.5,
+          "p50": 40175.0,
+          "p90": 42961.5,
+          "mean": 40169.99,
+          "sd": 2037.08,
+          "min": 34675,
+          "max": 45205,
+          "mean_completed_sessions": 37
+        },
+        "expert": {
+          "p10": 45456.0,
+          "p50": 47225.0,
+          "p90": 48648.5,
+          "mean": 47138.91,
+          "sd": 1191.64,
+          "min": 43445,
+          "max": 49770,
+          "mean_completed_sessions": 37
+        }
+      },
+      "coefficient": [
+        5,
+        1
+      ],
+      "clear": 0,
+      "boss": 0,
+      "cap_per_active_minute": 900,
+      "session_samples": [
+        [
+          90,
+          100,
+          0
+        ],
+        [
+          90,
+          260,
+          0
+        ],
+        [
+          90,
+          500,
+          0
+        ]
+      ],
+      "upfront_cost": 0,
+      "source": "game/scripts/garden_guard/economy/arcade_registry.gd:22–68"
+    },
+    {
+      "id": "play_pinball",
+      "name": "花园弹珠台",
+      "kind": "skill",
+      "entry_fee": 0,
+      "repeatable": true,
+      "daily_limit": null,
+      "case": "一小时普通情景；不计首过里程碑，未完成局不兑现",
+      "net_per_hour_p10": 24846.4,
+      "net_per_hour_p50": 28715.5,
+      "net_per_hour_p90": 32999.1,
+      "profiles": {
+        "novice": {
+          "p10": 16906.4,
+          "p50": 19748.0,
+          "p90": 24194.4,
+          "mean": 20183.02,
+          "sd": 2779.96,
+          "min": 13792,
+          "max": 28048,
+          "mean_completed_sessions": 54.74
+        },
+        "ordinary": {
+          "p10": 24846.4,
+          "p50": 28715.5,
+          "p90": 32999.1,
+          "mean": 28768.85,
+          "sd": 3026.59,
+          "min": 21480,
+          "max": 36576,
+          "mean_completed_sessions": 27.4
+        },
+        "expert": {
+          "p10": 35446.8,
+          "p50": 38571.5,
+          "p90": 41808.4,
+          "mean": 38591.69,
+          "sd": 2441.51,
+          "min": 30600,
+          "max": 46263,
+          "mean_completed_sessions": 15.05
+        }
+      },
+      "coefficient": [
+        8,
+        1
+      ],
+      "clear": 0,
+      "boss": 0,
+      "cap_per_active_minute": 900,
+      "session_samples": [
+        [
+          25,
+          7,
+          0
+        ],
+        [
+          120,
+          105,
+          0
+        ],
+        [
+          300,
+          480,
+          0
+        ]
+      ],
+      "upfront_cost": 0,
+      "source": "game/scripts/garden_guard/economy/arcade_registry.gd:22–68"
+    },
+    {
+      "id": "play_sky",
+      "name": "萝卜空战",
+      "kind": "skill",
+      "entry_fee": 0,
+      "repeatable": true,
+      "daily_limit": null,
+      "case": "一小时普通情景；不计首过里程碑，未完成局不兑现",
+      "net_per_hour_p10": 23237.1,
+      "net_per_hour_p50": 24400.5,
+      "net_per_hour_p90": 25755.6,
+      "profiles": {
+        "novice": {
+          "p10": 15049.6,
+          "p50": 17061.5,
+          "p90": 19155.6,
+          "mean": 17073.74,
+          "sd": 1555.16,
+          "min": 11744,
+          "max": 21640,
+          "mean_completed_sessions": 65.47
+        },
+        "ordinary": {
+          "p10": 23237.1,
+          "p50": 24400.5,
+          "p90": 25755.6,
+          "mean": 24432.23,
+          "sd": 1046.92,
+          "min": 21087,
+          "max": 28169,
+          "mean_completed_sessions": 34.85
+        },
+        "expert": {
+          "p10": 26580.7,
+          "p50": 27871.0,
+          "p90": 29038.0,
+          "mean": 27822.02,
+          "sd": 938.17,
+          "min": 24965,
+          "max": 30879,
+          "mean_completed_sessions": 21.62
+        }
+      },
+      "coefficient": [
+        1,
+        2
+      ],
+      "clear": 500,
+      "boss": 200,
+      "cap_per_active_minute": 900,
+      "session_samples": [
+        [
+          22,
+          42,
+          0
+        ],
+        [
+          100,
+          420,
+          1
+        ],
+        [
+          200,
+          2400,
+          1
+        ]
+      ],
+      "upfront_cost": 0,
+      "source": "game/scripts/garden_guard/economy/arcade_registry.gd:22–68"
+    }
+  ],
+  "fruit_rtp_single": [
+    1.0535443319963405,
+    1.0535336372316664,
+    1.0535412156478954,
+    1.0535389593660922,
+    1.0535366493562253,
+    1.0535396731186992,
+    1.053531931143684,
+    1.0535335261669967
+  ],
+  "fruit_rtp_eight_min": 1.0482527250621918,
+  "fruit_rtp_eight_max": 1.047505384494741,
+  "reels_counts": {
+    "8": 3,
+    "5": 48,
+    "6": 24,
+    "4": 150,
+    "3": 648,
+    "2": 3036,
+    "1": 8472,
+    "0": 7302
+  },
+  "packs_rtp_repeat": {
+    "deluxe": 0.8963811068458531,
+    "normal": 0.9434314121635536,
+    "premium": 0.9105756016572314
+  }
+}

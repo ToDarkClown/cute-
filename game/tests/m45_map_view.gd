@@ -343,6 +343,9 @@ func sync_guard_animation(view:Actor,entity:Dictionary,battle:Dictionary,first_f
 			var original:float=float(view.get_meta(&"m45_v5_native",view.sprite_factor))
 			var base:float=original*float(v5_guard_profile.actors[entity.actor].ratio)
 			var stage:float=float(v5_guard_profile.tier_scale[tier])
+			# Combat art only. Never change the foot cell, range, blocking or UI metrics.
+			if tier==0 and entity.actor=="bigmouth" and app.model.has_method("m12_active") and app.model.m12_active() and preload("res://scripts/garden_guard/m16r_corgi_impact.gd").active():
+				stage*=preload("res://scripts/garden_guard/m16r_corgi_impact.gd").E0_BATTLE_SCALE
 			view.set_meta(&"m45_v5_native",original)
 			view.set_meta(&"m45_v5_rest",base)
 			view.set_meta(&"m45_v5_stage",stage)

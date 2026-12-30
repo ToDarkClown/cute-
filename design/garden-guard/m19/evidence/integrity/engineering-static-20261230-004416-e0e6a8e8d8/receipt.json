@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "same_source": true,
+  "pre": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+  "post": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+  "gates": [
+    {
+      "gate": "docs",
+      "exit": 0,
+      "seconds": 0.062,
+      "log": "docs.log",
+      "log_sha256": "abdc0b2d9707731637407f8fd9accbdab682258181787efe1a697cbf8a92a2f3",
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-94fccfb269b746269a44f0db96c06c26\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-94fccfb269b746269a44f0db96c06c26\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-94fccfb269b746269a44f0db96c06c26\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-94fccfb269b746269a44f0db96c06c26\\TMP"
+      },
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "design/garden-guard/validate_plan.py"
+      ]
+    },
+    {
+      "gate": "protected",
+      "exit": 0,
+      "seconds": 0.203,
+      "log": "protected.log",
+      "log_sha256": "a5e2ce2003636906b2e365486f7f92687a8a72b9b3f47a9119d85fb69d662023",
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-5f343a7876454f7ebe8994bf64bc73b0\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-5f343a7876454f7ebe8994bf64bc73b0\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-5f343a7876454f7ebe8994bf64bc73b0\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-5f343a7876454f7ebe8994bf64bc73b0\\TMP"
+      },
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m19_acceptance.py",
+        "protect"
+      ]
+    }
+  ],
+  "scope": "Offline source + document checks, not native or release approval"
+}

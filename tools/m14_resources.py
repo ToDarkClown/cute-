@@ -20,8 +20,8 @@ def rewrite(o):
     if isinstance(o,dict):return {k:rewrite(v) for k,v in o.items() if k not in {'source_frames'} and not(k=='source_path' and isinstance(v,str) and (v.startswith(('design/','tools/','res://data/campaign_s7/'))))}
     return o
 class Builder:
-    def __init__(self,write,m16=False):
-        self.m16=m16;self.write=write;self.whitelist={};self.witness={};self.runtime={};self.maps={};self.homes={};self.world_edges=set();self.options={}
+    def __init__(self,write,m16=False,m16r=False):
+        self.m16=m16 or m16r;self.m16r=m16r;self.write=write;self.whitelist={};self.witness={};self.runtime={};self.maps={};self.homes={};self.world_edges=set();self.options={}
     def sync(self,p,b):
         if p.is_file() and p.read_bytes()==b:return
         if not self.write:raise ValueError('resource absent or differs: '+str(p))
@@ -118,6 +118,25 @@ class Builder:
                 uid=re.search(r'(?m)^uid="(uid://[a-z0-9]+)"$',a)
                 if not uid or '[params]' not in a or f'source_file="{meta["path"]}"' not in a:raise ValueError('M16 wardrobe import mismatch '+name)
                 self.options[meta['path']]={'path':meta['path']+'.import','sha256':h(side.read_bytes()),'bytes':side.stat().st_size,'uid':uid[1],'params_sha256':h(a[a.index('[params]'):].encode())}
+        if self.m16r:
+            from m16r_player_delta import art_registration, IMAGES
+            approved,errors=art_registration(ROOT)
+            if errors or set(approved)!=IMAGES:raise ValueError(('revision art approval',errors))
+            folder='m16r_corgi';reg=read(OLD/folder/'manifest.json')
+            expected={f'bigmouth_{branch}:{tier}' for branch in ('bump','cover') for tier in (1,2)}
+            if set(reg['forms'])!=expected:raise ValueError('M16R exactly four evolved corgi forms')
+            observed=set();self.revision_formlog={}
+            for key,form in sorted(reg['forms'].items()):
+                self.revision_formlog[key]={'folder':folder,'clips':{}}
+                if set(form['clips'])!={'idle','strike'}:raise ValueError('M16R dedicated idle/strike clips only')
+                for pose,clip in sorted(form['clips'].items()):
+                    path=clip['path'].removeprefix('res://tests/');src=OLD/path
+                    if src.relative_to(GAME).as_posix() not in approved or path in observed:raise ValueError(('M16R clip outside roster',key,pose,path))
+                    b=src.read_bytes();w,k=struct.unpack('>II',b[16:24]);n=int(clip['frames'])
+                    if n<2 or w!=128*n or k!=128 or not (0<float(clip['fps'])<=60):raise ValueError(('M16R clip size/count/fps',key,pose))
+                    self.asset(path,b,'m16r-corgi-atlas');observed.add(path);self.revision_formlog[key]['clips'][pose]=h(b)
+            if {'tests/'+n for n in observed}!=IMAGES:raise ValueError('M16R incomplete atlas registration')
+            self.asset(folder+'/manifest.json',canon(rewrite(reg)),'m16r-corgi-registry')
         self.raw_wav('m11_fx_audio/one_shots.wav','raw-effect-wav')
         for name in ('bite.wav','paw.wav'):self.raw_wav('m12_corgi/'+name,'raw-effect-wav')
     def make_homes(self):
@@ -141,6 +160,10 @@ class Builder:
             b=canonical(c);m=M13/'maps'/(gid+'.map.gz')
             if h(b)!=reg['map_sha256'] or gzip.decompress(m.read_bytes())!=b:raise ValueError('map mismatch '+gid)
             if p['m67']['growth_profile']!='live' or p['m67']['progress'] is not None:raise ValueError('non-live '+gid)
+            derived=None
+            if self.m16r and gid=='G003':
+                from m16_tutorial_patch import project
+                derived=project(c,p)
             # Remove ONLY prelaunch/developer evidence. Keep every business field and event.
             script_evidence={k:h(canon(p[k]['scripts'])) for k in ('m8','m9','m10','m11','m12')}
             for k in script_evidence:p[k].pop('scripts')
@@ -161,5 +184,9 @@ class Builder:
             pm=self.emit(OUT/'levels'/(gid+'.packet.bin'),pb,'packet-gzip')
             self.witness[pm['path']]={'original_effective_id':p['effective_id'],'script_sets':script_evidence,'map_sha256':reg['map_sha256']}
             self.maps[gid]={'map':dict(cm,expanded=cl),'packet':dict(pm,expanded=pl),'id':gid,'candidate_id':reg['candidate_id'],'name':reg['name'],'kind':reg['kind'],'region':reg['region'],'bgm':reg['bgm'],'waves':reg['waves'],'direct_before_choices':reg['direct_before_choices']}
+            if derived is not None:
+                self.maps[gid]['waves']=len(derived['counts'])
+                self.maps[gid]['direct_before_choices']=sum(derived['counts'])
+                self.witness[pm['path']].update(original_effective_id=derived['original_effective_id'],tutorial_derived_id=p['effective_id'],tutorial_queue_sha256=derived['queue_sha256'])
             if ix%25==0:print('compiled',ix,flush=True)
         if len(catalog)!=300:raise ValueError('maps count')

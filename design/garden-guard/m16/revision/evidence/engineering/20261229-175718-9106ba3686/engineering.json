@@ -1,0 +1,80 @@
+{
+  "schema": "m15.engineering-receipt/1",
+  "suite": "static",
+  "subset": "",
+  "head": "ec50f1d2e46ab4aa8f1b27e75bc6b07952c3c941",
+  "source_before": "cf7e9f4c1b79e38293f6eb1869aca92ed5f15ffeebe233b0c101fbad4e6de273",
+  "gates": [
+    {
+      "name": "strict-license",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/check_licenses.py",
+        "--report",
+        "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m16\\revision\\evidence\\engineering\\20261229-175718-9106ba3686\\license_check_strict.json"
+      ],
+      "exit": 0,
+      "aborted": "",
+      "engine_exited": true,
+      "seconds": 1.75,
+      "log": "design/garden-guard/m16/revision/evidence/engineering/20261229-175718-9106ba3686/strict-license.log",
+      "log_sha256": "f247a5d13c81c274c596424fdea55c82a3e5134e814ab2ac45a962bbd21dc8e3"
+    },
+    {
+      "name": "document",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "design/garden-guard/validate_plan.py"
+      ],
+      "exit": 0,
+      "aborted": "",
+      "engine_exited": true,
+      "seconds": 0.297,
+      "log": "design/garden-guard/m16/revision/evidence/engineering/20261229-175718-9106ba3686/document.log",
+      "log_sha256": "abdc0b2d9707731637407f8fd9accbdab682258181787efe1a697cbf8a92a2f3"
+    },
+    {
+      "name": "formal-source",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/check_m15_formal.py",
+        "--evidence"
+      ],
+      "exit": 0,
+      "aborted": "",
+      "engine_exited": true,
+      "seconds": 1.015,
+      "log": "design/garden-guard/m16/revision/evidence/engineering/20261229-175718-9106ba3686/formal-source.log",
+      "log_sha256": "e10b8e4137650a1bd84c1a10c5874028d87b39d71dbb4d169fae01b138e84a5f"
+    },
+    {
+      "name": "positive-producer",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m15_export_policy.py"
+      ],
+      "exit": 0,
+      "aborted": "",
+      "engine_exited": true,
+      "seconds": 1.0,
+      "log": "design/garden-guard/m16/revision/evidence/engineering/20261229-175718-9106ba3686/positive-producer.log",
+      "log_sha256": "5ade3f8a95510e13fb76a4a1285ad613783dddfe138c3a89580cc53f71aaf5b6"
+    }
+  ],
+  "category": "developer-operated local engineering verification; not project-owner play or independent QA",
+  "source_after": "cf7e9f4c1b79e38293f6eb1869aca92ed5f15ffeebe233b0c101fbad4e6de273",
+  "same_source": true,
+  "passed": true
+}

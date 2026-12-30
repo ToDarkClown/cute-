@@ -28,6 +28,9 @@ const Actor=preload("res://scripts/garden_guard/actor_view.gd")
 const CastOrigins=preload("res://scripts/garden_guard/s7_cast_origins.gd")
 const BattleFX=preload("res://scripts/garden_guard/s5_battle_fx.gd")
 const ActiveSkillFX=preload("res://scripts/garden_guard/s5_active_skill_fx.gd")
+const FunShop18=preload("res://scripts/garden_guard/m18_fun_shop.gd")
+const AbstractSkins18=preload("res://scripts/garden_guard/m18_abstract_skins.gd")
+const BattleFlair18=preload("res://scripts/garden_guard/m18_battle_flair.gd")
 const MistField=preload("res://scripts/garden_guard/s5_mist_field.gd")
 const GoalHealth=preload("res://scripts/garden_guard/s5_goal_health.gd")
 const BasketTerminal = preload("res://scripts/garden_guard/s7_basket_terminal.gd")
@@ -156,6 +159,8 @@ var objective_hud: Control
 var escort_cart: Node2D
 var cast_origins: Node2D
 var battle_fx: Node2D
+var ko_overlay: Node2D
+var _leaked_enemy_ids: Dictionary = {}
 var active_skill_fx: ActiveSkillFX
 var mist_field
 var mist_signature := ""
@@ -894,6 +899,10 @@ func build_battlefield() -> void:
 	battle_fx.z_index=2
 	board.add_child(battle_fx)
 	battle_fx.setup_spore_floor(actor_layer)
+	ko_overlay=BattleFlair18.KOOverlay.new()
+	ko_overlay.name="M18KOOverlay"
+	ko_overlay.z_index=4
+	board.add_child(ko_overlay)
 	cast_origins=CastOrigins.new()
 	cast_origins.font=app.ui_theme.default_font
 	cast_origins.actor_nodes=nodes
@@ -3101,6 +3110,12 @@ func sync_actors() -> void:
 		var rig = view.sprite.get_meta("cosmetic_rig", null) if view.sprite.has_meta("cosmetic_rig") else null
 		if is_instance_valid(rig):
 			rig.presentation_paused = not awake
+			var compact_fx: bool = bool(m.state.settings.get("battle_cosmetic_fx_compact", false))
+			var denom := maxf(1.0, float(e.get("max_hp", 1)))
+			var ratio := clampf(float(e.hp) / denom, 0.0, 1.0)
+			if guardian and guard_max_hp.has(e.actor):
+				ratio = clampf(float(e.hp) / maxf(1.0, float(guard_max_hp[e.actor])), 0.0, 1.0)
+			rig.set_m18_combat_context(ratio, true, compact_fx, b.enemies.size() > 14)
 		view.visible=e.hp>0
 		if not guardian and m.is_s5():cast_origins.sync_role(e,int(b.tick),b.has("sluice_auto") and e.get("slow",0.0)>0.0 and e.get("burrow_state","")!="underground")
 		var max_hp: float
@@ -3180,6 +3195,11 @@ func sync_actors() -> void:
 			view.combat_speed = app.speed
 			if not view.reduced_motion and view.guard_animation.progress() < 1.0:
 				continue
+		if view.guard_animation == null and not _leaked_enemy_ids.has(id) and b.phase == "battle" and not presentation_hidden() and is_instance_valid(ko_overlay):
+			var ko_skin := FunShop18.global_equipped(m.state.profile, "ko_fx")
+			if not ko_skin.is_empty():
+				ko_overlay.spawn_ko(ko_skin, view.position, m.state.settings.reduced_motion)
+		_leaked_enemy_ids.erase(id)
 		view.queue_free()
 		nodes.erase(id)
 		cast_origins.roles.erase(id);cast_origins.queue_redraw()
@@ -3398,6 +3418,8 @@ func present(event: Dictionary) -> void:
 				tween.tween_property(number,"position:y",number.position.y-18,.55)
 			tween.finished.connect(number.queue_free)
 	if event.kind=="leak":
+		if event.has("enemy_id"):
+			_leaked_enemy_ids[int(event.enemy_id)] = true
 		present_last_arrival(event)
 		granary_hit(event)
 	var id={"s5_tide":"fx_tide_wave","s5_seal":"fx_paper_seal"}.get(event.kind,"")
@@ -3463,6 +3485,9 @@ func clear_battle_transients() -> void:
 	battle_fx.bursts.clear()
 	battle_fx.redraw_spore_ground()
 	battle_fx.shots = battle_fx.shots.filter(func(s):return not s.has("splash_tick"))
+	if is_instance_valid(ko_overlay):
+		ko_overlay.clear()
+	_leaked_enemy_ids.clear()
 	if is_instance_valid(cast_origins):cast_origins.reset()
 	if is_instance_valid(active_skill_fx): active_skill_fx.clear()
 	skill_shake.clear()
@@ -3806,9 +3831,12 @@ func _process(dt: float) -> void:
 	sync_goal_health()
 	for bar in goal_health.values():bar.advance(dt,app.model.state.settings.reduced_motion)
 	battle_fx.reduced_motion=app.model.state.settings.reduced_motion
+	battle_fx.custom_projectile_skin=FunShop18.global_equipped(app.model.state.profile, "projectile_fx")
 	sync_mist(awake)
 	if awake:
 		battle_fx.advance(dt * app.speed)
+		if is_instance_valid(ko_overlay):
+			ko_overlay.advance(dt * app.speed)
 		if is_instance_valid(cast_origins) and (not cast_origins.cues.is_empty() or not cast_origins.roles.is_empty()):
 			var battle_now: Dictionary=app.model.state.battle
 			var keep_clear: Array[Rect2]=[]
@@ -5855,8 +5883,12 @@ func _draw() -> void:
 			var home_spec := active_granary_spec()
 			var home_layout := granary_paint_layout(home_spec, logic_entry)
 			var home_alias := str(home_spec.get("battle_alias", home_spec.get("skin_id", "")))
-			var home_tex: Texture2D = home_layout.get("tex",app.art.texture(home_alias))
 			var damage := clampf(1.0 - float(b.hp) / 10.0, 0.0, 1.0)
+			var home_tex: Texture2D
+			if bool(home_spec.get("m18_global", false)):
+				home_tex = AbstractSkins18.scene_texture(home_alias, "damaged" if damage >= 0.5 else "default")
+			else:
+				home_tex = home_layout.get("tex",app.art.texture(home_alias))
 			var wobble := Vector2.ZERO
 			if granary_shake > 0.0 and not m.state.settings.reduced_motion:
 				var strength: float = 3.4 * (granary_shake / .30)

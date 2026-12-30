@@ -1,0 +1,99 @@
+{
+  "schema": "gg.m16-player-delta/1",
+  "m15_policy_sha": "be8ee27c0372d9a149de27a3e3d484c271dd1459e2a3f0f377bb0765754e7d8e",
+  "m15_media_sha": "aaefa9ab10d746635de30f3dccadd174b4c8f0b803c29cb5623c24ddbd36e603",
+  "additions": [
+    {
+      "path": "assets/garden_guard_m16_wardrobe/folded_leaf_cuff.svg",
+      "sha256": "d4063dfca8560f2d4fb7d8418899a27c810bc761538bbebbacc808d95d579cf7",
+      "kind": "M16 new original art",
+      "origin": "policy_m16_assets.json and actual M16 Godot import"
+    },
+    {
+      "path": "assets/garden_guard_m16_wardrobe/folded_leaf_cuff.svg.import",
+      "sha256": "42df83c829cd9c4052c91d2bbaa107687cee60fe1942e353f467bb0bdd922a87",
+      "kind": "native import settings",
+      "origin": "policy_m16_assets.json and actual M16 Godot import"
+    },
+    {
+      "path": "assets/garden_guard_m16_wardrobe/paper_moth.svg",
+      "sha256": "53ca9c08d2b58db8de8060a90642a1c89753f13b734245faf8605db45054768e",
+      "kind": "M16 new original art",
+      "origin": "policy_m16_assets.json and actual M16 Godot import"
+    },
+    {
+      "path": "assets/garden_guard_m16_wardrobe/paper_moth.svg.import",
+      "sha256": "d1e4987aeb4413040614b2cc881619cdb574891b5f872b74ad4ebea72ba934c6",
+      "kind": "native import settings",
+      "origin": "policy_m16_assets.json and actual M16 Godot import"
+    },
+    {
+      "path": "data/m14/runtime/m16_corgi_life/life_bigmouth_garden.png",
+      "sha256": "6586001afddee4b1679855b63960efd4d0d71773983e326ec6720a79998d90c3",
+      "kind": "M16 new original art",
+      "origin": "policy_m16_assets.json and actual M16 Godot import"
+    },
+    {
+      "path": "data/m14/runtime/m16_corgi_life/life_bigmouth_garden.png.import",
+      "sha256": "4f20c5ad25a84aa06bd5de54de12924face26908e61c2a04d58f3171c35c114a",
+      "kind": "native import settings",
+      "origin": "policy_m16_assets.json and actual M16 Godot import"
+    },
+    {
+      "path": "data/m14/runtime/m16_corgi_life/life_default.png",
+      "sha256": "0676a6c407217a15c9f00850ab234f12dae70e1ef4275d00f367fc0d0e51f68c",
+      "kind": "M16 new original art",
+      "origin": "policy_m16_assets.json and actual M16 Godot import"
+    },
+    {
+      "path": "data/m14/runtime/m16_corgi_life/life_default.png.import",
+      "sha256": "a4c279afb572f1eaadd0c040ca4128a964beb54e8aee02b6778d1795c5061d68",
+      "kind": "native import settings",
+      "origin": "policy_m16_assets.json and actual M16 Godot import"
+    },
+    {
+      "path": "data/m14/runtime/m16_corgi_life/life_leaf_mask.png",
+      "sha256": "5b03447c8abbc76e813eeeb13cc5dbe15a64901414bff76cdb789edbe6630ff2",
+      "kind": "M16 new original art",
+      "origin": "policy_m16_assets.json and actual M16 Godot import"
+    },
+    {
+      "path": "data/m14/runtime/m16_corgi_life/life_leaf_mask.png.import",
+      "sha256": "9a2a76961e98f1085d5800b0c124d982627b251c9c8d7dfd431b5041ebf0e09a",
+      "kind": "native import settings",
+      "origin": "policy_m16_assets.json and actual M16 Godot import"
+    },
+    {
+      "path": "scripts/garden_guard/m14/generated/core/m16_corgi_life.gd",
+      "sha256": "cd7cf7d1da1f62af855429e9d8969689ea64f6635e2fdce497fe7b34239e380b",
+      "kind": "M16 live implementation",
+      "origin": "M16 deterministic life source projection"
+    },
+    {
+      "path": "scripts/garden_guard/m14/generated/core/m16_corgi_life.gd.uid",
+      "sha256": "41e897d5027d540bbc3905cc12eb56e4ad76c9195fc6c31ed9171fbfa20df2bf",
+      "kind": "native script UID",
+      "origin": "M16 deterministic life source projection"
+    },
+    {
+      "path": "scripts/garden_guard/m16_wardrobe.gd",
+      "sha256": "ec262e88756117e363e9cbce4bd01e92bb248f5c1a9714113614d1e71c67392a",
+      "kind": "M16 live implementation",
+      "origin": "M16 wardrobe source"
+    },
+    {
+      "path": "scripts/garden_guard/m16_wardrobe.gd.uid",
+      "sha256": "bb14241d8a176231a6dd29106536b5fd9289ffa2a3e0d81970fbb1f3bd154485",
+      "kind": "native script UID",
+      "origin": "M16 wardrobe source"
+    }
+  ],
+  "new_logical_media": [
+    "res://assets/garden_guard_m16_wardrobe/folded_leaf_cuff.svg",
+    "res://assets/garden_guard_m16_wardrobe/paper_moth.svg",
+    "res://data/m14/runtime/m16_corgi_life/life_bigmouth_garden.png",
+    "res://data/m14/runtime/m16_corgi_life/life_default.png",
+    "res://data/m14/runtime/m16_corgi_life/life_leaf_mask.png"
+  ],
+  "new_raw_media": []
+}

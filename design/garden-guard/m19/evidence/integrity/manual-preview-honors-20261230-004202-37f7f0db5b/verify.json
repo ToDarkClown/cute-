@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "source_before": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+  "source_after": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+  "engine_exited": true,
+  "checks": {
+    "checks": [
+      {
+        "actual": 1,
+        "expected": 1,
+        "ok": true,
+        "source": "honors"
+      },
+      {
+        "actual": 5,
+        "expected": 5,
+        "ok": true,
+        "source": "materials"
+      },
+      {
+        "actual": 1,
+        "expected": 1,
+        "ok": true,
+        "source": "honors"
+      },
+      {
+        "actual": 1,
+        "expected": 1,
+        "ok": true,
+        "source": "collection"
+      }
+    ],
+    "ok": true,
+    "scope": "same manual preview and stand, no account mutation from fixtures"
+  },
+  "scope": "Actual interactive launcher, developer smoke branch; no hardware or player testing"
+}

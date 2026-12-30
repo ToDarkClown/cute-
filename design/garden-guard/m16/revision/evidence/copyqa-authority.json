@@ -1,0 +1,27 @@
+{
+  "scope": "Python source and frozen-authority checks only, not Godot or QA gameplay",
+  "checks": {
+    "bump-formal-descriptions-and-authored-strike-agree": true,
+    "cover-formal-descriptions-and-authored-strike-agree": true,
+    "canonical-route-overrides-after-m11": true,
+    "same-data-on-choice-and-hover": true,
+    "help-and-codex-pair": true,
+    "paid-confirmation-after-legacy-fallback": true,
+    "art-list-real-clips-not-placeholder": true,
+    "historic-evolution-copy-preserved": true,
+    "no-business-inventory-or-economy-table-writes": true,
+    "qa-profile-isolated-no-hand-authored-hits": true,
+    "launcher-single-guarded-and-fresh": true,
+    "field-observer-reconciles-actual-HP-and-contacts": true
+  },
+  "sha256": {
+    "game/scripts/garden_guard/campaign_player_words.gd": "1aa13e2bc7bd7578bb710aceb15203a80b684792ecf8454e551e2c33edc1ea97",
+    "game/tests/rework_campaign_model.gd": "ebe35fa2b98c025d0542b17f1702527a08bb9ac40f59a656ffa44d55a1feace1",
+    "game/tests/m8_draft_rules.gd": "8d37c925b723b3ce40be0dbacd816a20c39fd7cbd298625ad21a166d44d4db1c",
+    "game/tests/m9_evolution_fx.gd": "1bcad4393129772e2ac02a3632f599b9c8244e4026a0245dcdb59657f3c4d247",
+    "game/tests/campaign_codex/catalog.gd": "dbef9291d44c760c15607eba18ab97aee1f4460f0272beb36e61af73fb187b7b",
+    "game/tests/campaign_codex/book.gd": "e23a30f2ba730f5c74fbd2eea79ace7562ccec13f3b673cc2186858ed31e1d06",
+    "game/tests/m16r_corgi_field_qa.gd": "8dc72132d1911f0c68c8802a51e77b3d7822c66f6c7b90711ef2d5de343524da",
+    "tools/m16r_corgi_field_qa.py": "6cd97f549ecf9cddb747d3b8bcd5ff087207c35620f28a47a626c9f91a582493"
+  }
+}

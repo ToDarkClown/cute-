@@ -112,6 +112,8 @@ func configure_rework(enabled: bool=true, ledger: Dictionary={}, with_treasure: 
 	_catalog=Catalogue.all(t10_growth)
 	if m8_enabled:M8Draft.install(_catalog)
 	if m11_active():preload("res://scripts/garden_guard/m14/generated/core/m11_copy.gd").route_copy(_catalog)
+	if m8_enabled and bool(Engine.get_meta("garden_guard_player",false)):
+		preload("res://scripts/garden_guard/campaign_player_words.gd").install_corgi_routes(_catalog)
 	if m12_active():
 		# Finalize display fields after all route overlays, once per run. IDs,
 		# targeting/trigger rules, prices, receipts and payload fields stay intact.

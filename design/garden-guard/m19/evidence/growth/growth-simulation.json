@@ -1,0 +1,56 @@
+{
+  "schema": "m19.matched-growth/1",
+  "g300_p50": {
+    "pre": {
+      "A": {
+        "samples": 48,
+        "hours": 41.1509,
+        "talent_pct": 83.61,
+        "talent_ranks": 102.0,
+        "balance": 72229.0,
+        "sku_count": 16.0,
+        "spend_shop": 148350.0
+      },
+      "B": {
+        "samples": 48,
+        "hours": 92.9347,
+        "talent_pct": 76.23,
+        "talent_ranks": 93.0,
+        "balance": 206852.0,
+        "sku_count": 79.0,
+        "spend_shop": 767900.0
+      }
+    },
+    "m19": {
+      "A": {
+        "samples": 48,
+        "hours": 41.1509,
+        "talent_pct": 88.52,
+        "talent_ranks": 108.0,
+        "balance": 59846.0,
+        "sku_count": 16.0,
+        "spend_shop": 148350.0
+      },
+      "B": {
+        "samples": 48,
+        "hours": 92.9347,
+        "talent_pct": 79.51,
+        "talent_ranks": 97.0,
+        "balance": 203305.0,
+        "sku_count": 79.0,
+        "spend_shop": 767900.0
+      }
+    }
+  },
+  "replicates": 192,
+  "seed": 171225,
+  "input_hashes": {
+    "design/garden-guard/m17/data/campaign.json": "26023e0fda7f94efaf4a8424abb3f7a5df1a871845e2c49a8a8e39aec9558575",
+    "design/garden-guard/m17/data/growth.json": "967012473bca32d6549e0b7365fbec19db019020a2cff9d49901881917b90180",
+    "design/garden-guard/m17/data/modes.json": "e26956593fc5ca6c8ae173460f0f2510eb92944bcc63726758e3a64f55acc4ca",
+    "design/garden-guard/m17/economy-simulator/engine.py": "91bc504e60c5a8d4f84059ce7df8610b81c85e53af336bdb300311d42367a2e0",
+    "design/garden-guard/m17/economy-simulator/run.py": "4cd03d366ac9db4bb73d939313640d575a05e0ce85b0220cd076a39538e234ff",
+    "design/garden-guard/m17/economy-simulator/assumptions.json": "2e951b929772cac682db852ead16a47069cf156549349bf1f1d827d4525487af"
+  },
+  "limits": "Fixed M17 catalogue (M16; excludes changing M18 stock). Fixed battle failure assumptions; not player behavior, victory rate or a prediction of actual spend."
+}

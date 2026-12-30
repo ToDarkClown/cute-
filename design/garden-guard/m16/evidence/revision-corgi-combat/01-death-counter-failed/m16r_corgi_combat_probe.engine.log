@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: revived guardian starts over
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_campaign_test.gd:10)
+       [1] contact_case (res://tests/m16r_corgi_combat_probe.gd:67)
+       [2] run (res://tests/m16r_corgi_combat_probe.gd:126)
+ERROR: revived guardian starts over
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_campaign_test.gd:10)
+       [1] contact_case (res://tests/m16r_corgi_combat_probe.gd:67)
+       [2] run (res://tests/m16r_corgi_combat_probe.gd:126)
+ERROR: revived guardian starts over
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_campaign_test.gd:10)
+       [1] contact_case (res://tests/m16r_corgi_combat_probe.gd:67)
+       [2] run (res://tests/m16r_corgi_combat_probe.gd:126)
+ERROR: revived guardian starts over
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_campaign_test.gd:10)
+       [1] contact_case (res://tests/m16r_corgi_combat_probe.gd:67)
+       [2] run (res://tests/m16r_corgi_combat_probe.gd:126)
+M16r corgi resolver: 210 assertions, failures=["revived guardian starts over", "revived guardian starts over", "revived guardian starts over", "revived guardian starts over"]

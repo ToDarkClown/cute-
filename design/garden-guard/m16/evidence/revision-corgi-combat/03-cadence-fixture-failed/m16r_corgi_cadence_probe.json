@@ -1,0 +1,106 @@
+{
+	"assertions": 359,
+	"failures": [],
+	"schema": "m16r.corgi-cadence/1",
+	"source": "controlled battle 180 actual ticks each; grouping models gameplay, not native frame pacing or human play",
+	"traces": [
+		{
+			"branch": "bigmouth_bump",
+			"normal": {
+				"attack_ticks": [
+					0,
+					21,
+					42,
+					63,
+					84,
+					105,
+					126,
+					147,
+					168
+				],
+				"interval": 21,
+				"lost": 114,
+				"third_ticks": [
+					42,
+					105,
+					168
+				],
+				"tick_span": 180
+			},
+			"speed_buff": {
+				"attack_ticks": [
+					0,
+					15,
+					30,
+					45,
+					60,
+					75,
+					90,
+					105,
+					120,
+					135,
+					150,
+					165
+				],
+				"interval": 15,
+				"lost": 152,
+				"third_ticks": [
+					30,
+					75,
+					120,
+					165
+				],
+				"tick_span": 180
+			}
+		},
+		{
+			"branch": "bigmouth_cover",
+			"normal": {
+				"attack_ticks": [
+					0,
+					21,
+					42,
+					63,
+					84,
+					105,
+					126,
+					147,
+					168
+				],
+				"interval": 21,
+				"lost": 102,
+				"third_ticks": [
+					42,
+					105,
+					168
+				],
+				"tick_span": 180
+			},
+			"speed_buff": {
+				"attack_ticks": [
+					0,
+					15,
+					30,
+					45,
+					60,
+					75,
+					90,
+					105,
+					120,
+					135,
+					150,
+					165
+				],
+				"interval": 15,
+				"lost": 136,
+				"third_ticks": [
+					30,
+					75,
+					120,
+					165
+				],
+				"tick_span": 180
+			}
+		}
+	]
+}

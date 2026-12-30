@@ -1,5 +1,6 @@
 extends "res://scripts/garden_guard/s4_frozen/camp_goals.gd"
 const PetProfiles = preload("res://scripts/garden_guard/s5_pet_profiles.gd")
+const FunShop18 = preload("res://scripts/garden_guard/m18_fun_shop.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
 const Levels=preload("res://scripts/garden_guard/s5_procedural_levels.gd")
@@ -160,13 +161,22 @@ func take_photo(actor: String) -> bool:
 		c.companion_affection.photos.append(actor)
 	return true
 
+func toy_catalog() -> Dictionary:
+	if not FunShop18.active():
+		return TOYS
+	var all := TOYS.duplicate(true)
+	all.merge(FunShop18.EXTRA_TOYS, true)
+	return all
+
 func buy_toy(id: String) -> String:
-	if not TOYS.has(id):
+	var catalog := toy_catalog()
+	if not catalog.has(id):
 		return "找不到这件玩具"
 	var collection: Array = m.state.camp.companion_affection.toys
 	if id in collection:
 		return "已经拥有这件玩具"
-	var cost := Economy.shop_price(TOYS[id].price)
+	var entry: Dictionary = catalog[id]
+	var cost: int = int(entry.price) if bool(entry.get("fixed_price", false)) else Economy.shop_price(entry.price)
 	if m.state.profile.coins < cost:
 		m.report_economy_rejection("funds")
 		return "还差 %s 金币" % Economy.format(cost - m.state.profile.coins)
@@ -177,12 +187,16 @@ func buy_toy(id: String) -> String:
 	return "" if m.commit_economy(before) else m.last_error
 
 func buy_furniture(id: String) -> String:
-	if id not in ["cushion", "plant", "music_box", "bowl"]:
+	var allowed := ["cushion", "plant", "music_box", "bowl"]
+	if FunShop18.active():
+		allowed.append_array(FunShop18.EXTRA_FURNITURE.keys())
+	if id not in allowed:
 		return "找不到这件家具"
 	var owned: Array = m.state.camp.pet_life.furniture
 	if id in owned:
 		return "已经拥有这件家具"
-	var cost := Economy.shop_price(PetProfiles.FURNITURE[id].price)
+	var entry: Dictionary = FunShop18.EXTRA_FURNITURE[id] if FunShop18.EXTRA_FURNITURE.has(id) else PetProfiles.FURNITURE[id]
+	var cost: int = int(entry.price) if bool(entry.get("fixed_price", false)) else Economy.shop_price(entry.price)
 	if m.state.profile.coins < cost:
 		m.report_economy_rejection("funds")
 		return "还差 %s 金币" % Economy.format(cost - m.state.profile.coins)

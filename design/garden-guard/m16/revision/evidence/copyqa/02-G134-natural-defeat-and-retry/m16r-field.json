@@ -1,0 +1,583 @@
+{
+  "checks": [
+    {
+      "id": "fresh disposable player slot",
+      "ok": true
+    },
+    {
+      "id": "official isolated C progression at G134",
+      "observed": {
+        "actual_balance": 259350,
+        "actual_ranks": {
+          "aid": 2,
+          "bark": 2,
+          "commands": 1,
+          "front_guard": 1,
+          "harvest_shield": 1,
+          "harvest_yield": 1,
+          "herbs": 2,
+          "nurture": 1,
+          "orbit": 1,
+          "pantry": 1,
+          "paper": 1,
+          "reach": 1,
+          "roots": 1,
+          "sentinel": 2,
+          "spec_bigmouth": 1,
+          "spec_claude": 1,
+          "spec_mushroom": 1,
+          "spore": 2,
+          "strike": 2,
+          "watch": 2
+        },
+        "actual_spent": 251400,
+        "available": true,
+        "exact": true,
+        "expected_balance": 259350.0,
+        "expected_ranks": {
+          "aid": 2.0,
+          "bark": 2.0,
+          "commands": 1.0,
+          "front_guard": 1.0,
+          "harvest_shield": 1.0,
+          "harvest_yield": 1.0,
+          "herbs": 2.0,
+          "nurture": 1.0,
+          "orbit": 1.0,
+          "pantry": 1.0,
+          "paper": 1.0,
+          "reach": 1.0,
+          "roots": 1.0,
+          "sentinel": 2.0,
+          "spec_bigmouth": 1.0,
+          "spec_claude": 1.0,
+          "spec_mushroom": 1.0,
+          "spore": 2.0,
+          "strike": 2.0,
+          "watch": 2.0
+        },
+        "expected_spent": 251400.0,
+        "fixture": "separate-C",
+        "gid": "G134",
+        "model_error": "",
+        "predecessors": 133,
+        "store_error": "",
+        "store_revision": 160
+      },
+      "ok": true
+    },
+    {
+      "id": "complete real battle settlement",
+      "observed": "defeat",
+      "ok": true
+    },
+    {
+      "id": "real independent four-grain corgi payments",
+      "observed": [],
+      "ok": false
+    },
+    {
+      "id": "confirmed third hits during real combat",
+      "observed": {},
+      "ok": false
+    },
+    {
+      "id": "ordinary damage not double-counted; third-hit contacts agree with actual HP settlement",
+      "observed": [
+        0,
+        0
+      ],
+      "ok": false
+    },
+    {
+      "id": "real defeat, exact native boundary and preserved isolated profile",
+      "observed": {
+        "actual_failed_wave": 1,
+        "actual_wave": 1,
+        "allowed": true,
+        "applied": true,
+        "checkpoint_bound": true,
+        "checkpoint_checksum": "edb6ad45563067a5707853dd74a3a3f271dff997d13789a2eedc363bd186bd52",
+        "checkpoint_wave": 1,
+        "cleared_unchanged": true,
+        "coins_unchanged": true,
+        "exact_boundary": true,
+        "expected_native": true,
+        "failed_wave": 1,
+        "field_matches": {
+          "commands_left": true,
+          "food": true,
+          "goal": true,
+          "grown_waves": true,
+          "guardian_next_id": true,
+          "guardians": true,
+          "hp": true,
+          "plot_crops": true,
+          "plots": true
+        },
+        "final_harvest_grace": false,
+        "goal_kind": "survive",
+        "goal_result": "pending",
+        "native_retry_number": 1,
+        "native_wave_count": 10,
+        "ordinary_defeat": true,
+        "pass": true,
+        "phase": "prep",
+        "profile_safe": true,
+        "same_snapshot": true,
+        "terminal_cursor": 0,
+        "terminal_phase": "defeat",
+        "valid_terminal": true
+      },
+      "ok": true
+    },
+    {
+      "id": "no failed-wave third-hit counters survive a retry",
+      "observed": [],
+      "ok": true
+    }
+  ],
+  "failures": [
+    {
+      "id": "real independent four-grain corgi payments",
+      "observed": [],
+      "ok": false
+    },
+    {
+      "id": "confirmed third hits during real combat",
+      "observed": {},
+      "ok": false
+    },
+    {
+      "id": "ordinary damage not double-counted; third-hit contacts agree with actual HP settlement",
+      "observed": [
+        0,
+        0
+      ],
+      "ok": false
+    }
+  ],
+  "mode": "field",
+  "run": {
+    "actual_hp_and_shields": {
+      "by_form": {},
+      "distinct_third_hits": 0,
+      "first_actual_hits": [],
+      "own_bash_shield_absorbed": 0,
+      "scope": "primary HP includes the basic attack; do not add it to ordinary attack damage. Shield granted and absorbed are different."
+    },
+    "growth": {
+      "actual_balance": 259350,
+      "actual_ranks": {
+        "aid": 2,
+        "bark": 2,
+        "commands": 1,
+        "front_guard": 1,
+        "harvest_shield": 1,
+        "harvest_yield": 1,
+        "herbs": 2,
+        "nurture": 1,
+        "orbit": 1,
+        "pantry": 1,
+        "paper": 1,
+        "reach": 1,
+        "roots": 1,
+        "sentinel": 2,
+        "spec_bigmouth": 1,
+        "spec_claude": 1,
+        "spec_mushroom": 1,
+        "spore": 2,
+        "strike": 2,
+        "watch": 2
+      },
+      "actual_spent": 251400,
+      "available": true,
+      "exact": true,
+      "expected_balance": 259350.0,
+      "expected_ranks": {
+        "aid": 2.0,
+        "bark": 2.0,
+        "commands": 1.0,
+        "front_guard": 1.0,
+        "harvest_shield": 1.0,
+        "harvest_yield": 1.0,
+        "herbs": 2.0,
+        "nurture": 1.0,
+        "orbit": 1.0,
+        "pantry": 1.0,
+        "paper": 1.0,
+        "reach": 1.0,
+        "roots": 1.0,
+        "sentinel": 2.0,
+        "spec_bigmouth": 1.0,
+        "spec_claude": 1.0,
+        "spec_mushroom": 1.0,
+        "spore": 2.0,
+        "strike": 2.0,
+        "watch": 2.0
+      },
+      "expected_spent": 251400.0,
+      "fixture": "separate-C",
+      "gid": "G134",
+      "model_error": "",
+      "predecessors": 133,
+      "store_error": "",
+      "store_revision": 160
+    },
+    "map": "G134",
+    "opening": {
+      "draw_seed": 3004922021,
+      "goal": "survive",
+      "grain": 10,
+      "hp": 10
+    },
+    "realized_special": {},
+    "result": {
+      "actual_bell_speedup_targets": {},
+      "challenge_paid_casts": [
+        [
+          1,
+          252,
+          "whistle_focus",
+          1
+        ],
+        [
+          1,
+          264,
+          "whistle_focus",
+          2
+        ],
+        [
+          1,
+          276,
+          "whistle_focus",
+          2
+        ],
+        [
+          1,
+          288,
+          "whistle_focus",
+          2
+        ],
+        [
+          1,
+          300,
+          "whistle_focus",
+          2
+        ]
+      ],
+      "chosen_routes": {},
+      "e1_count": 0,
+      "e1_first_wave": -1,
+      "e2_count": 0,
+      "e2_first_wave": -1,
+      "enemy_threats": {
+        "armadillo": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 1,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 1,
+          "warnings": 0
+        },
+        "brass_beetle": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 3,
+          "warnings": 0
+        },
+        "chestnut_slinger": {
+          "burrows": 0,
+          "ember_guard_hp": 43,
+          "ember_hits": 8,
+          "leaks": 1,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 2,
+          "warnings": 8
+        },
+        "shell_slime": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 4,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 6,
+          "warnings": 0
+        },
+        "shell_thrower": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 15,
+          "shell_guard_hp": 147,
+          "spawned": 2,
+          "warnings": 15
+        },
+        "slime": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 2,
+          "warnings": 0
+        }
+      },
+      "evolutions": [],
+      "first_3_spends": [
+        [
+          1,
+          "recruit",
+          "bigmouth@68",
+          2,
+          13
+        ],
+        [
+          1,
+          "recruit",
+          "healer@97",
+          2,
+          11
+        ],
+        [
+          1,
+          "recruit",
+          "bigmouth@22",
+          2,
+          9
+        ]
+      ],
+      "first_affordable_wave": -1,
+      "food_end": 0,
+      "guardian_metrics": {
+        "bigmouth": {
+          "blocks": 10,
+          "damage": 377,
+          "heals": 0,
+          "hits": 61,
+          "pushes": 0,
+          "real_hp_damage": 347,
+          "shield_damage": 0,
+          "shields": 0,
+          "slows": 0
+        },
+        "healer": {
+          "blocks": 0,
+          "damage": 0,
+          "heals": 55,
+          "hits": 0,
+          "pushes": 0,
+          "real_hp_damage": 0,
+          "shield_damage": 0,
+          "shields": 0,
+          "slows": 0
+        }
+      },
+      "hp": 0,
+      "id": "G134",
+      "leaks_total": 6,
+      "paid_treasure": 0,
+      "phase": "defeat",
+      "placements": [
+        [
+          1,
+          "bigmouth",
+          68,
+          true,
+          2
+        ],
+        [
+          1,
+          "healer",
+          97,
+          false,
+          2
+        ],
+        [
+          1,
+          "bigmouth",
+          22,
+          false,
+          2
+        ]
+      ],
+      "profile": "corgi-field-free-choice",
+      "qid": "G134",
+      "range_mode": "trial_60",
+      "route_totals": {},
+      "route_triggers_by_tier": {},
+      "spawn_hp_bins": {
+        "opening/ordinary": {
+          "first": {
+            "actor": "slime",
+            "actual_max": 25,
+            "armor": 0,
+            "base": 25,
+            "expected_max": 25,
+            "first_seen_hp": 25,
+            "id": 4,
+            "native_before_scaling": 25,
+            "origin": "ordinary",
+            "passed": true,
+            "tick": 1,
+            "wave": 1
+          },
+          "mismatches": 0,
+          "seen": 4
+        },
+        "opening/ordinary/armor": {
+          "first": {
+            "actor": "shell_slime",
+            "actual_max": 55,
+            "armor": 58,
+            "base": 55,
+            "expected_max": 55,
+            "first_seen_hp": 55,
+            "id": 5,
+            "native_before_scaling": 55,
+            "origin": "ordinary",
+            "passed": true,
+            "tick": 1,
+            "wave": 1
+          },
+          "mismatches": 0,
+          "seen": 12
+        }
+      },
+      "special_goal": {
+        "kind": "survive"
+      },
+      "tier_unit_ticks": [
+        2092,
+        0,
+        0
+      ],
+      "treasures_broken": [],
+      "unseals": [],
+      "waves": [
+        {
+          "food": 0,
+          "hp": 0,
+          "kills": 10,
+          "leaks": 6,
+          "ledger": {
+            "E1": 0,
+            "E2": 0,
+            "closing": 0,
+            "deployed_cells": 0,
+            "harvest": 5,
+            "harvest_receipts": [
+              {
+                "base": 5,
+                "bonus": 1,
+                "displayed": 5,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 4,
+                "net": 5,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 0,
+                "quoted": 5,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 1
+              }
+            ],
+            "harvest_skipped": false,
+            "opening": 10,
+            "other_net": 0,
+            "recruit": 6,
+            "tools": 9,
+            "unseal": 0
+          },
+          "phase": "defeat",
+          "rewards": [],
+          "ticks": 1837,
+          "wave": 1
+        }
+      ],
+      "waves_cleared": 1
+    },
+    "retry": {
+      "actual_failed_wave": 1,
+      "actual_wave": 1,
+      "allowed": true,
+      "applied": true,
+      "checkpoint_bound": true,
+      "checkpoint_checksum": "edb6ad45563067a5707853dd74a3a3f271dff997d13789a2eedc363bd186bd52",
+      "checkpoint_wave": 1,
+      "cleared_unchanged": true,
+      "coins_unchanged": true,
+      "exact_boundary": true,
+      "expected_native": true,
+      "failed_wave": 1,
+      "field_matches": {
+        "commands_left": true,
+        "food": true,
+        "goal": true,
+        "grown_waves": true,
+        "guardian_next_id": true,
+        "guardians": true,
+        "hp": true,
+        "plot_crops": true,
+        "plots": true
+      },
+      "final_harvest_grace": false,
+      "goal_kind": "survive",
+      "goal_result": "pending",
+      "native_retry_number": 1,
+      "native_wave_count": 10,
+      "ordinary_defeat": true,
+      "pass": true,
+      "phase": "prep",
+      "profile_safe": true,
+      "same_snapshot": true,
+      "terminal_cursor": 0,
+      "terminal_phase": "defeat",
+      "valid_terminal": true
+    },
+    "strategy": {
+      "budget_policy": "each_wave",
+      "evo_reserve": 0,
+      "field_tools": true,
+      "focus_only": true,
+      "name": "corgi-field-free-choice",
+      "opening_cap": 3,
+      "requires": [],
+      "roster": [
+        "bigmouth",
+        "healer",
+        "bigmouth",
+        "longneck",
+        "bigmouth",
+        "mushroom"
+      ],
+      "routes": [
+        "bigmouth_bump",
+        "bigmouth_cover"
+      ],
+      "style": "forward"
+    }
+  },
+  "schema": "m16r.corgi-qa/1",
+  "scope": "formal production module headless, C historical progression via actual ledger and no injected battle resources; no visible UI, personal save or human result"
+}

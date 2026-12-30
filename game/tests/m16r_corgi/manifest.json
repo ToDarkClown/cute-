@@ -1,0 +1,506 @@
+{
+  "schema": "garden-guard.m16r.corgi-battle/1",
+  "version": "M16R-corgi-grounded-1",
+  "forms": {
+    "bigmouth_bump:1": {
+      "id": "bigmouth_bump_1",
+      "native_right": false,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "frame_size": [
+        128,
+        128
+      ],
+      "idle_opaque_pixels": 6131,
+      "idle_alpha_bounds": [
+        18,
+        16,
+        109,
+        116
+      ],
+      "approved_portrait_sha256": "19f15de479cd7c45938922360a4dad63383e15ee6fe9f1a48d6b0675133b5a8e",
+      "clips": {
+        "idle": {
+          "path": "res://tests/m16r_corgi/bigmouth_bump_1_idle.png",
+          "frames": 4,
+          "fps": 5,
+          "durations": [
+            7.5,
+            2.4,
+            0.65,
+            3.1
+          ],
+          "native_right": false,
+          "foot_anchor": [
+            64,
+            116
+          ],
+          "frame_size": [
+            128,
+            128
+          ],
+          "contact_anchors": [
+            [
+              49,
+              85
+            ],
+            [
+              49,
+              84
+            ],
+            [
+              48,
+              86
+            ],
+            [
+              49,
+              86
+            ]
+          ],
+          "sha256": "76f0b525a58695d4eee6e7d67992d4f59ab432907030610924d139d7d82f49ab",
+          "pose_labels": [
+            "rest",
+            "inhale",
+            "blink",
+            "settle"
+          ]
+        },
+        "strike": {
+          "path": "res://tests/m16r_corgi/bigmouth_bump_1_strike.png",
+          "frames": 6,
+          "fps": 14,
+          "durations": [
+            0.47,
+            1.01,
+            1.15,
+            0.9,
+            0.72,
+            1.05
+          ],
+          "native_right": false,
+          "foot_anchor": [
+            64,
+            116
+          ],
+          "frame_size": [
+            128,
+            128
+          ],
+          "contact_anchors": [
+            [
+              49,
+              85
+            ],
+            [
+              48,
+              88
+            ],
+            [
+              44,
+              91
+            ],
+            [
+              45,
+              88
+            ],
+            [
+              49,
+              87
+            ],
+            [
+              49,
+              85
+            ]
+          ],
+          "sha256": "81adef73326ff8674d411cb124fb94c9bc5f5d6bd7e765ba0253faab7e2c940e",
+          "pose_labels": [
+            "rest",
+            "brace",
+            "contact",
+            "follow",
+            "recover",
+            "rest"
+          ],
+          "contact_frame": 2
+        }
+      }
+    },
+    "bigmouth_bump:2": {
+      "id": "bigmouth_bump_2",
+      "native_right": false,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "frame_size": [
+        128,
+        128
+      ],
+      "idle_opaque_pixels": 6847,
+      "idle_alpha_bounds": [
+        15,
+        18,
+        113,
+        116
+      ],
+      "approved_portrait_sha256": "7718c3e99936167ee1014ca229ee0aae4f9294e369e33e400a031e6933a4b648",
+      "clips": {
+        "idle": {
+          "path": "res://tests/m16r_corgi/bigmouth_bump_2_idle.png",
+          "frames": 4,
+          "fps": 5,
+          "durations": [
+            7.5,
+            2.4,
+            0.65,
+            3.1
+          ],
+          "native_right": false,
+          "foot_anchor": [
+            64,
+            116
+          ],
+          "frame_size": [
+            128,
+            128
+          ],
+          "contact_anchors": [
+            [
+              53,
+              89
+            ],
+            [
+              52,
+              88
+            ],
+            [
+              53,
+              90
+            ],
+            [
+              53,
+              89
+            ]
+          ],
+          "sha256": "517da17c01d0fcc009c5337fa949979442874e48fcc76ea682d538197407770a",
+          "pose_labels": [
+            "rest",
+            "inhale",
+            "blink",
+            "settle"
+          ]
+        },
+        "strike": {
+          "path": "res://tests/m16r_corgi/bigmouth_bump_2_strike.png",
+          "frames": 6,
+          "fps": 14,
+          "durations": [
+            0.47,
+            1.01,
+            1.15,
+            0.9,
+            0.72,
+            1.05
+          ],
+          "native_right": false,
+          "foot_anchor": [
+            64,
+            116
+          ],
+          "frame_size": [
+            128,
+            128
+          ],
+          "contact_anchors": [
+            [
+              53,
+              89
+            ],
+            [
+              46,
+              92
+            ],
+            [
+              48,
+              88
+            ],
+            [
+              48,
+              90
+            ],
+            [
+              50,
+              88
+            ],
+            [
+              53,
+              89
+            ]
+          ],
+          "sha256": "c6a8e1f42265bd016facbd648682c8d9c43796dff24692e10650af8f8990a9bc",
+          "pose_labels": [
+            "rest",
+            "brace",
+            "contact",
+            "follow",
+            "recover",
+            "rest"
+          ],
+          "contact_frame": 2
+        }
+      }
+    },
+    "bigmouth_cover:1": {
+      "id": "bigmouth_cover_1",
+      "native_right": false,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "frame_size": [
+        128,
+        128
+      ],
+      "idle_opaque_pixels": 6098,
+      "idle_alpha_bounds": [
+        21,
+        14,
+        106,
+        116
+      ],
+      "approved_portrait_sha256": "0f067bd91edf98f5f968e4155ff625e6ffe2c43a1a8eb9aba3e719a336156fcd",
+      "clips": {
+        "idle": {
+          "path": "res://tests/m16r_corgi/bigmouth_cover_1_idle.png",
+          "frames": 4,
+          "fps": 5,
+          "durations": [
+            7.5,
+            2.4,
+            0.65,
+            3.1
+          ],
+          "native_right": false,
+          "foot_anchor": [
+            64,
+            116
+          ],
+          "frame_size": [
+            128,
+            128
+          ],
+          "contact_anchors": [
+            [
+              77,
+              86
+            ],
+            [
+              78,
+              85
+            ],
+            [
+              78,
+              87
+            ],
+            [
+              77,
+              85
+            ]
+          ],
+          "sha256": "28418bff9de0e435599ac2d804d8f81fe952f98124e0296785c7bd6b1aed527a",
+          "pose_labels": [
+            "rest",
+            "inhale",
+            "blink",
+            "settle"
+          ]
+        },
+        "strike": {
+          "path": "res://tests/m16r_corgi/bigmouth_cover_1_strike.png",
+          "frames": 6,
+          "fps": 14,
+          "durations": [
+            0.47,
+            1.01,
+            1.15,
+            0.9,
+            0.72,
+            1.05
+          ],
+          "native_right": false,
+          "foot_anchor": [
+            64,
+            116
+          ],
+          "frame_size": [
+            128,
+            128
+          ],
+          "contact_anchors": [
+            [
+              77,
+              86
+            ],
+            [
+              26,
+              94
+            ],
+            [
+              17,
+              82
+            ],
+            [
+              23,
+              90
+            ],
+            [
+              34,
+              88
+            ],
+            [
+              77,
+              86
+            ]
+          ],
+          "sha256": "9d842b2a7b95c567c9e0f3fc30164daba0580dcd686f6c6da1bc2ec5c42c0856",
+          "pose_labels": [
+            "rest",
+            "brace",
+            "contact",
+            "follow",
+            "recover",
+            "rest"
+          ],
+          "contact_frame": 2
+        }
+      }
+    },
+    "bigmouth_cover:2": {
+      "id": "bigmouth_cover_2",
+      "native_right": false,
+      "foot_anchor": [
+        64,
+        116
+      ],
+      "frame_size": [
+        128,
+        128
+      ],
+      "idle_opaque_pixels": 7374,
+      "idle_alpha_bounds": [
+        11,
+        9,
+        117,
+        116
+      ],
+      "approved_portrait_sha256": "834566ef7c7b9a03c94898f49a031f2dc7d7fcb0e2be8d52d8a5741d90fd458a",
+      "clips": {
+        "idle": {
+          "path": "res://tests/m16r_corgi/bigmouth_cover_2_idle.png",
+          "frames": 4,
+          "fps": 5,
+          "durations": [
+            7.5,
+            2.4,
+            0.65,
+            3.1
+          ],
+          "native_right": false,
+          "foot_anchor": [
+            64,
+            116
+          ],
+          "frame_size": [
+            128,
+            128
+          ],
+          "contact_anchors": [
+            [
+              80,
+              79
+            ],
+            [
+              80,
+              78
+            ],
+            [
+              79,
+              79
+            ],
+            [
+              80,
+              79
+            ]
+          ],
+          "sha256": "b6351c74da8d54fa3fe1bd75b40f337570830dda56c9172e87fb54a8ce0db33d",
+          "pose_labels": [
+            "rest",
+            "inhale",
+            "blink",
+            "settle"
+          ]
+        },
+        "strike": {
+          "path": "res://tests/m16r_corgi/bigmouth_cover_2_strike.png",
+          "frames": 6,
+          "fps": 14,
+          "durations": [
+            0.47,
+            1.01,
+            1.15,
+            0.9,
+            0.72,
+            1.05
+          ],
+          "native_right": false,
+          "foot_anchor": [
+            64,
+            116
+          ],
+          "frame_size": [
+            128,
+            128
+          ],
+          "contact_anchors": [
+            [
+              80,
+              79
+            ],
+            [
+              28,
+              95
+            ],
+            [
+              19,
+              91
+            ],
+            [
+              23,
+              90
+            ],
+            [
+              29,
+              89
+            ],
+            [
+              80,
+              79
+            ]
+          ],
+          "sha256": "67c545174094d13433a6d2a6890e9adc6a248a036621a1b95edf8eaee16eb555",
+          "pose_labels": [
+            "rest",
+            "brace",
+            "contact",
+            "follow",
+            "recover",
+            "rest"
+          ],
+          "contact_frame": 2
+        }
+      }
+    }
+  }
+}

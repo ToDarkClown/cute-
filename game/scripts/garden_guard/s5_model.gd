@@ -368,23 +368,28 @@ func add_coins(amount: int) -> void:
 	if result.ok:
 		commit_economy(before)
 
-## Buy one cosmetic and put it on in a single transaction. The purchase and the
-## outfit change share one snapshot, so a failed apply or a failed save leaves
-## neither the wallet nor the worn look half-updated.
 func buy_and_equip_cosmetic(id: String, target: String, outfit: Dictionary) -> String:
-	var item: Dictionary = cosmetic_shop.by_id.get(id, {})
-	if item.is_empty() or target not in item.targets or outfit.get(item.slot) != id:
-		return "请先选择要换上的装扮"
+	return buy_and_equip_set([id], target, outfit)
+
+## One persistence boundary for every currency and the resulting outfit.
+func buy_and_equip_set(ids: Array, target: String, outfit: Dictionary) -> String:
+	if ids.is_empty() or (target in cosmetic_shop.guardians and target not in state.profile.unlocked):
+		return "请先选择已解锁的角色和装扮"
 	var before := state.duplicate(true)
-	var problem: String = cosmetic_shop.purchase(state.profile, id, state.camp.materials)
-	if not problem.is_empty():
-		if economy_dev != null and problem != "购买未完成":
-			report_economy_rejection("purchase_blocked")
-		return problem
-	problem = cosmetic_shop.apply_outfit(state.profile, target, outfit)
-	if not problem.is_empty():
+	for id in ids:
+		var item: Dictionary = cosmetic_shop.by_id.get(id, {})
+		var problem := "请先选择要换上的装扮"
+		if not item.is_empty() and target in item.targets and outfit.get(item.slot) == id:
+			problem = cosmetic_shop.purchase(state.profile, id, state.camp.materials)
+		if not problem.is_empty():
+			rollback_economy(before)
+			if economy_dev != null and problem != "购买未完成":
+				report_economy_rejection("purchase_blocked")
+			return problem
+	var error: String = cosmetic_shop.apply_outfit(state.profile, target, outfit)
+	if not error.is_empty():
 		rollback_economy(before)
-		return problem
+		return error
 	return "" if commit_economy(before) else last_error
 
 func buy_cosmetic(id: String) -> String:

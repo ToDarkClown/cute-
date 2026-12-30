@@ -1,0 +1,355 @@
+{
+  "scope": "Static authoritative-source/metadata checks only; no simulated or live Godot actions.",
+  "baseline": "ec50f1d2e46ab4aa8f1b27e75bc6b07952c3c941",
+  "checks": [
+    {
+      "name": "existing 3 pack styles",
+      "ok": true
+    },
+    {
+      "name": "deluxe/price",
+      "ok": true,
+      "actual": 7900
+    },
+    {
+      "name": "deluxe/weights",
+      "ok": true,
+      "actual": [
+        630,
+        252,
+        88,
+        20,
+        10
+      ]
+    },
+    {
+      "name": "deluxe/pity",
+      "ok": true,
+      "actual": 14
+    },
+    {
+      "name": "deluxe/pay",
+      "ok": true,
+      "actual": [
+        600,
+        800,
+        1200,
+        3400,
+        34000
+      ]
+    },
+    {
+      "name": "deluxe/name",
+      "ok": true,
+      "actual": "豪华卡包"
+    },
+    {
+      "name": "normal/price",
+      "ok": true,
+      "actual": 1900
+    },
+    {
+      "name": "normal/weights",
+      "ok": true,
+      "actual": [
+        665,
+        265,
+        50,
+        16,
+        4
+      ]
+    },
+    {
+      "name": "normal/pity",
+      "ok": true,
+      "actual": 25
+    },
+    {
+      "name": "normal/pay",
+      "ok": true,
+      "actual": [
+        200,
+        400,
+        500,
+        1400,
+        6800
+      ]
+    },
+    {
+      "name": "normal/name",
+      "ok": true,
+      "actual": "普通卡包"
+    },
+    {
+      "name": "premium/price",
+      "ok": true,
+      "actual": 3900
+    },
+    {
+      "name": "premium/weights",
+      "ok": true,
+      "actual": [
+        648,
+        252,
+        72,
+        22,
+        6
+      ]
+    },
+    {
+      "name": "premium/pity",
+      "ok": true,
+      "actual": 20
+    },
+    {
+      "name": "premium/pay",
+      "ok": true,
+      "actual": [
+        300,
+        600,
+        1100,
+        3000,
+        16400
+      ]
+    },
+    {
+      "name": "premium/name",
+      "ok": true,
+      "actual": "高级卡包"
+    },
+    {
+      "name": "opening",
+      "ok": true,
+      "actual": 6000.0
+    },
+    {
+      "name": "card_page_per_star",
+      "ok": true,
+      "actual": 2000.0
+    },
+    {
+      "name": "card_rules",
+      "ok": true,
+      "actual": {
+        "cards_per_pack": 5,
+        "floor_star": 2,
+        "first_copy": [
+          3,
+          2
+        ],
+        "page_size": 9
+      }
+    },
+    {
+      "name": "untouched authoritative catalog",
+      "ok": true,
+      "sha256": "f9e46bf1cb571167dc32d7719525ebfcd02faebb664873880535363888377b62"
+    },
+    {
+      "name": "untouched authoritative collect",
+      "ok": true,
+      "sha256": "a27bd023ef5a18e5f496e7fa9f0932fcb0e783734aed40093f4fdc8d85e26f2b"
+    },
+    {
+      "name": "untouched authoritative roll_star",
+      "ok": true,
+      "sha256": "683646530d3b30c41046357475dc55a05529182194d24754593d0680561cf3be"
+    },
+    {
+      "name": "untouched authoritative roll_pack_detail",
+      "ok": true,
+      "sha256": "1a3ca761387c85a677a22df14509a1f702b1519f2a01c940a37bd806ba6cc262"
+    },
+    {
+      "name": "untouched authoritative pity_after",
+      "ok": true,
+      "sha256": "2b8074e9edf72355a995f593a713f490601aae4fcff77d46bc949ad9b3cc4ef0"
+    },
+    {
+      "name": "untouched authoritative card_payout",
+      "ok": true,
+      "sha256": "3a7ee8442f015aa71bad06b8cff887f6cd5929d24708327ba64305075e2185d2"
+    },
+    {
+      "name": "untouched authoritative page_reward",
+      "ok": true,
+      "sha256": "7891b437e8c1108b86f1e46eadbb4c944d8fa17db045fde970190dd3c917d6e1"
+    },
+    {
+      "name": "untouched authoritative page_complete",
+      "ok": true,
+      "sha256": "490052a805c7acce76a387c3003bb11e26113cf93a30321ff4742ae71b119c32"
+    },
+    {
+      "name": "untouched authoritative pending_record",
+      "ok": true,
+      "sha256": "2f03708aabf5c61a326d23667e6a28f8b6dbe19c3932979a6f928134c089802c"
+    },
+    {
+      "name": "untouched authoritative pending_total",
+      "ok": true,
+      "sha256": "06a7633c0359017930f07d589519f88ad665334c46fedfc42964d881dbe064ba"
+    },
+    {
+      "name": "untouched authoritative restore_pending",
+      "ok": true,
+      "sha256": "9f5eac5fb5aa8e55841d3f29b8f1f073607212dedc441484c8813e842bdafdb0"
+    },
+    {
+      "name": "untouched authoritative valid_pending",
+      "ok": true,
+      "sha256": "bb92a81d6904b0597cb5c9420eae6c230d80b3f5ccb14db81fd6e68f4d95a049"
+    },
+    {
+      "name": "untouched authoritative settle_card_pack",
+      "ok": true,
+      "sha256": "80d153e9f45ef439f7ef6d11091b7d019f2b5b02f96aade99f1ff5530fc7deea"
+    },
+    {
+      "name": "untouched authoritative mark_card_dex_pages_viewed",
+      "ok": true,
+      "sha256": "4426680fb67e8e41da2439e7c76f8a8525c4ec4a6db4521e715ee2f44a1d2071"
+    },
+    {
+      "name": "untouched authoritative credit",
+      "ok": true,
+      "sha256": "f9047f94055ecb7103c3868c88bb500ff04df8c927b4f6803cd67a7f286af704"
+    },
+    {
+      "name": "untouched authoritative spend",
+      "ok": true,
+      "sha256": "6ba1bf4e074a7e65129f0a9b9b60d146eace7b004fb4d78a627f4c1e307cd582"
+    },
+    {
+      "name": "authoritative transaction and M19 mark precede presentation",
+      "ok": true,
+      "sequence": [
+        "flush_save()",
+        "model.Wallet.spend",
+        "CardCollection.collect",
+        "CardCollection.pending_record",
+        ".record_purchase(profile, payload)",
+        "model.commit_economy(before)",
+        "return {\"payload\":payload}"
+      ]
+    },
+    {
+      "name": "mark module has no currency/economy/file/engine action",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://assets/fonts/noto_sans_cjk_sc_regular.otf",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/card_pack/card_data.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/card_pack/card_view.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/card_pack/coin_icon.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/card_pack/m19_pack_notes.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/card_pack/m19_pack_view.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/card_pack/pack_audio.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/card_pack/pack_receipt.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/card_pack/rarity_reveal.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/card_pack/reward_particles.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/card_pack/reward_style.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/card_pack/shaders/result_light.gdshader",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/card_pack/tearable_pack.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/garden_guard/economy/rules.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/garden_guard/m19/album_marks.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/garden_guard/m19/collection_book.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/garden_guard/s5_card_dex_book.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/garden_guard/s5_coin_count.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/garden_guard/s5_notice_style.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/garden_guard/s5_resource_float.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/garden_guard/s5_reward_text.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/garden_guard/s5_slot_sounds.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency card_pack_opening.gd -> res://scripts/garden_guard/s5_ui_kit.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency m19_pack_notes.gd -> res://assets/fonts/noto_sans_cjk_sc_regular.otf",
+      "ok": true
+    },
+    {
+      "name": "dependency m19_pack_notes.gd -> res://scripts/garden_guard/s5_card_collection.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency m19_pack_view.gd -> res://scripts/card_pack/m19_pack_notes.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency m19_pack_view.gd -> res://scripts/garden_guard/m19/card_face.gd",
+      "ok": true
+    },
+    {
+      "name": "dependency album_marks.gd -> res://scripts/garden_guard/s5_card_collection.gd",
+      "ok": true
+    }
+  ],
+  "passed": 65,
+  "failed": 0
+}

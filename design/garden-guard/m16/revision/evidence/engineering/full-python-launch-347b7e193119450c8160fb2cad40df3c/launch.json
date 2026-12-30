@@ -1,0 +1,7 @@
+{
+  "scope": "full discovery with guarded own child; no actual game save or release output",
+  "started": "2026-12-29T17:57:36.9162028+08:00",
+  "command": "python -B -X utf8 tools/check_m15_engineering.py --m16r python",
+  "expected_final_formal_identity": "5d28a985e11d6ab1390037fe91f20c09648d3ec5727aefa3382fc1dfaf551b3a",
+  "pid": 32532
+}

@@ -1,0 +1,23 @@
+{
+  "command": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--headless",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-import-79587d24cd834cd784bd2935e393e9e5",
+    "--import",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\binding-import-20261230-002622-704c2657f6\\godot.log",
+    "--",
+    "--test-user"
+  ],
+  "isolation": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-322ad8e30f3b4af6b3ce04af0d266168\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-322ad8e30f3b4af6b3ce04af0d266168\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-322ad8e30f3b4af6b3ce04af0d266168\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-322ad8e30f3b4af6b3ce04af0d266168\\TMP"
+  },
+  "inputs": {
+    "assets/garden_guard/m19_album/linen_folio.svg": "64582de6730a75ee5084abc2eab3db96f0b647504340c0b2512e86eb3b251de0"
+  },
+  "scope": "bounded standalone native importer; no production project scan"
+}

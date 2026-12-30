@@ -1,0 +1,156 @@
+test_explicit_roster (__main__.M19Exact.test_explicit_roster) ... ok
+test_mutated_signed_image_refused (__main__.M19Exact.test_mutated_signed_image_refused) ... ok
+test_no_project_metadata_in_new_inputs (__main__.M19Exact.test_no_project_metadata_in_new_inputs) ... ok
+test_source_roster_never_drops_historical (__main__.M19Exact.test_source_roster_never_drops_historical) ... ok
+test_actual_imported_media_shape_and_source_preset (test_m15_player_inputs.FormalPlayerInputs.test_actual_imported_media_shape_and_source_preset) ... ERROR
+test_preset_rejects_unreviewed_and_ambiguous_selection (test_m15_player_inputs.FormalPlayerInputs.test_preset_rejects_unreviewed_and_ambiguous_selection) ... ok
+test_reviewed_source_origin (test_m15_player_inputs.FormalPlayerInputs.test_reviewed_source_origin) ... ok
+test_terms_open_after_formal_namespace_validation (test_m15_player_inputs.FormalPlayerInputs.test_terms_open_after_formal_namespace_validation) ... ok
+test_debug_scene_not_selectable (test_m15_formal_gate.FormalGateMutation.test_debug_scene_not_selectable) ... ok
+test_dropped_imported_gate_is_rejected (test_m15_formal_gate.FormalGateMutation.test_dropped_imported_gate_is_rejected) ... ok
+test_duplicate_and_case_alias (test_m15_formal_gate.FormalGateMutation.test_duplicate_and_case_alias) ... ok
+test_entry_must_activate_guard (test_m15_formal_gate.FormalGateMutation.test_entry_must_activate_guard) ... ok
+test_extra_loose_include_not_admitted (test_m15_formal_gate.FormalGateMutation.test_extra_loose_include_not_admitted) ... ok
+test_live_formal_and_candidate_have_independent_guards (test_m15_formal_gate.FormalGateMutation.test_live_formal_and_candidate_have_independent_guards) ... ok
+test_preset_actual_passes (test_m15_formal_gate.FormalGateMutation.test_preset_actual_passes) ... ok
+test_reconstructed_exact_historical_provenance (test_m15_formal_gate.FormalGateMutation.test_reconstructed_exact_historical_provenance) ... ok
+test_unapproved_same_cardinality (test_m15_formal_gate.FormalGateMutation.test_unapproved_same_cardinality) ... ok
+test_formal_tree_cannot_borrow_archived_witnesses (test_m15_formal_gate.WitnessGeneration.test_formal_tree_cannot_borrow_archived_witnesses) ... ok
+test_bad_mode_or_no_terms (test_m15_music_preset.FormalMusicSelection.test_bad_mode_or_no_terms) ... ok
+test_duplicate_key_or_case_alias (test_m15_music_preset.FormalMusicSelection.test_duplicate_key_or_case_alias) ... ok
+test_exact (test_m15_music_preset.FormalMusicSelection.test_exact) ... ok
+test_legacy_historical_preset (test_m15_music_preset.FormalMusicSelection.test_legacy_historical_preset) ... ok
+test_loss_of_one_song_is_not_fixed_by_second_preset (test_m15_music_preset.FormalMusicSelection.test_loss_of_one_song_is_not_fixed_by_second_preset) ... ok
+test_malformed_paths_and_wildcards (test_m15_music_preset.FormalMusicSelection.test_malformed_paths_and_wildcards) ... ok
+test_missing_gate (test_m15_music_preset.FormalMusicSelection.test_missing_gate) ... ok
+test_no_raw_music_loose (test_m15_music_preset.FormalMusicSelection.test_no_raw_music_loose) ... ok
+test_no_wildcard_raw (test_m15_music_preset.FormalMusicSelection.test_no_wildcard_raw) ... ok
+test_active_exact (test_m16_player_delta.M16Delta.test_active_exact) ... FAIL
+test_historical_policy_remains_exact (test_m16_player_delta.M16Delta.test_historical_policy_remains_exact) ... ok
+test_reject_tampered_addition_and_old_media (test_m16_player_delta.M16Delta.test_reject_tampered_addition_and_old_media) ... ok
+test_historical_sources_and_complete_delta (test_m16r_player_delta.M16RDelta.test_historical_sources_and_complete_delta) ... FAIL
+test_reject_missing_new_logical_or_raw (test_m16r_player_delta.M16RDelta.test_reject_missing_new_logical_or_raw) ... ok
+test_reject_prior_byte_change (test_m16r_player_delta.M16RDelta.test_reject_prior_byte_change) ... ok
+test_reject_smuggled_logical_or_physical_file (test_m16r_player_delta.M16RDelta.test_reject_smuggled_logical_or_physical_file) ... ok
+test_commercial_staging_rejects_unresolved_file (test_license_registry.LicenseRegistryTests.test_commercial_staging_rejects_unresolved_file) ... ok
+test_every_in_pck_license_is_exported (test_license_registry.LicenseRegistryTests.test_every_in_pck_license_is_exported) ... ok
+test_export_preset_keeps_notice_filters (test_license_registry.LicenseRegistryTests.test_export_preset_keeps_notice_filters) ... ok
+test_manifest_is_structurally_valid (test_license_registry.LicenseRegistryTests.test_manifest_is_structurally_valid) ... ok
+test_notices_mention_every_cleared_component (test_license_registry.LicenseRegistryTests.test_notices_mention_every_cleared_component) ... ok
+test_optional_music_with_source_requires_godot_import (test_license_registry.LicenseRegistryTests.test_optional_music_with_source_requires_godot_import) ... ok
+test_pinhead_archived_and_pck_copies_match (test_license_registry.LicenseRegistryTests.test_pinhead_archived_and_pck_copies_match) ... ok
+test_strict_staging_allows_cleared_manifest (test_license_registry.LicenseRegistryTests.test_strict_staging_allows_cleared_manifest) ... ok
+test_authored_stagger_cannot_be_replaced_with_simultaneous (test_s5_balance_data.BalanceDataTests.test_authored_stagger_cannot_be_replaced_with_simultaneous) ... ok
+test_enemy_resistance_drift_rejected (test_s5_balance_data.BalanceDataTests.test_enemy_resistance_drift_rejected) ... ok
+test_guardian_stat_drift_rejected (test_s5_balance_data.BalanceDataTests.test_guardian_stat_drift_rejected) ... ok
+test_reviewed_runtime_passes (test_s5_balance_data.BalanceDataTests.test_reviewed_runtime_passes) ... ok
+test_unknown_revision_rejected (test_s5_balance_data.BalanceDataTests.test_unknown_revision_rejected) ... ok
+test_unmapped_talent_rejected (test_s5_balance_data.BalanceDataTests.test_unmapped_talent_rejected) ... ok
+
+======================================================================
+ERROR: test_actual_imported_media_shape_and_source_preset (test_m15_player_inputs.FormalPlayerInputs.test_actual_imported_media_shape_and_source_preset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_m15_player_inputs.py", line 47, in test_actual_imported_media_shape_and_source_preset
+    info=policy.verify(write=False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\m15_export_policy.py", line 100, in verify
+    raise ValueError(f"Unregistered literal code dependency {name} -> {path}")
+ValueError: Unregistered literal code dependency scripts/garden_guard/audio_service.gd -> scripts/garden_guard/m18_sound_packs.gd
+
+======================================================================
+FAIL: test_active_exact (test_m16_player_delta.M16Delta.test_active_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_m16_player_delta.py", line 41, in test_active_exact
+    self.assertEqual(set(m.current_names())-baseline,{x["path"] for x in d["additions"]}|({x["path"] for x in rev["additions"]} if rev else set()))
+AssertionError: Items in the first set but not the second:
+'assets/garden_guard/m19_album/sun_observatory.svg.import'
+'assets/garden_guard/m19_album/linen_folio.svg'
+'scripts/garden_guard/m19/honor_illustration.gd'
+'scripts/garden_guard/m19/album_marks.gd.uid'
+'scripts/garden_guard/m19/honor_model.gd.uid'
+'assets/garden_guard/m19_album/sun_observatory.svg'
+'assets/garden_guard/m19_album/garden_back.svg.import'
+'scripts/garden_guard/m19/album_marks.gd'
+'scripts/garden_guard/m19/honor_book.gd.uid'
+'assets/garden_guard/m19_album/field_note.svg.import'
+'scripts/garden_guard/m19/honor_index.gd.uid'
+'assets/garden_guard/m19_album/rose_theatre.svg.import'
+'scripts/garden_guard/m19/honor_illustration.gd.uid'
+'scripts/card_pack/m19_pack_view.gd.uid'
+'scripts/garden_guard/m19/card_face.gd.uid'
+'scripts/garden_guard/m19/honor_book.gd'
+'assets/garden_guard/m19_album/glasshouse.svg'
+'assets/garden_guard/m19_album/herbarium.svg'
+'scripts/garden_guard/m19/honor_components.gd.uid'
+'assets/garden_guard/m19_album/garden_back.svg'
+'scripts/garden_guard/m19/honor_model.gd'
+'scripts/garden_guard/m19/honor_index.gd'
+'scripts/card_pack/m19_pack_notes.gd'
+'scripts/garden_guard/m19/card_face.gd'
+'assets/garden_guard/m19_album/glasshouse.svg.import'
+'assets/garden_guard/m19_album/herbarium.svg.import'
+'assets/garden_guard/m19_album/linen_folio.svg.import'
+'scripts/garden_guard/m19/collection_navigation.gd.uid'
+'assets/garden_guard/m19_album/field_note.svg'
+'assets/garden_guard/m19_album/rose_theatre.svg'
+'scripts/garden_guard/m19/honors.gd'
+'scripts/garden_guard/m19/collection_book.gd.uid'
+'scripts/garden_guard/m19/honor_components.gd'
+'scripts/garden_guard/m19/collection_book.gd'
+'scripts/card_pack/m19_pack_notes.gd.uid'
+'scripts/card_pack/m19_pack_view.gd'
+'scripts/garden_guard/m19/collection_navigation.gd'
+'scripts/garden_guard/m19/honors.gd.uid'
+
+======================================================================
+FAIL: test_historical_sources_and_complete_delta (test_m16r_player_delta.M16RDelta.test_historical_sources_and_complete_delta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\tests\test_m16r_player_delta.py", line 18, in test_historical_sources_and_complete_delta
+    self.assertEqual(set(old.current_names(ROOT))-set(self.prior),{r['path'] for r in self.d['additions']})
+AssertionError: Items in the first set but not the second:
+'assets/garden_guard/m19_album/sun_observatory.svg.import'
+'assets/garden_guard/m19_album/linen_folio.svg'
+'scripts/garden_guard/m19/honor_illustration.gd'
+'scripts/garden_guard/m19/album_marks.gd.uid'
+'scripts/garden_guard/m19/honor_model.gd.uid'
+'assets/garden_guard/m19_album/sun_observatory.svg'
+'assets/garden_guard/m19_album/garden_back.svg.import'
+'scripts/garden_guard/m19/album_marks.gd'
+'scripts/garden_guard/m19/honor_book.gd.uid'
+'assets/garden_guard/m19_album/field_note.svg.import'
+'scripts/garden_guard/m19/honor_index.gd.uid'
+'assets/garden_guard/m19_album/rose_theatre.svg.import'
+'scripts/garden_guard/m19/honor_illustration.gd.uid'
+'scripts/card_pack/m19_pack_view.gd.uid'
+'scripts/garden_guard/m19/card_face.gd.uid'
+'scripts/garden_guard/m19/honor_book.gd'
+'assets/garden_guard/m19_album/glasshouse.svg'
+'assets/garden_guard/m19_album/herbarium.svg'
+'scripts/garden_guard/m19/honor_components.gd.uid'
+'assets/garden_guard/m19_album/garden_back.svg'
+'scripts/garden_guard/m19/honor_model.gd'
+'scripts/garden_guard/m19/honor_index.gd'
+'scripts/card_pack/m19_pack_notes.gd'
+'scripts/garden_guard/m19/card_face.gd'
+'assets/garden_guard/m19_album/glasshouse.svg.import'
+'assets/garden_guard/m19_album/herbarium.svg.import'
+'assets/garden_guard/m19_album/linen_folio.svg.import'
+'scripts/garden_guard/m19/collection_navigation.gd.uid'
+'assets/garden_guard/m19_album/field_note.svg'
+'assets/garden_guard/m19_album/rose_theatre.svg'
+'scripts/garden_guard/m19/honors.gd'
+'scripts/garden_guard/m19/collection_book.gd.uid'
+'scripts/garden_guard/m19/honor_components.gd'
+'scripts/garden_guard/m19/collection_book.gd'
+'scripts/card_pack/m19_pack_notes.gd.uid'
+'scripts/card_pack/m19_pack_view.gd'
+'scripts/garden_guard/m19/collection_navigation.gd'
+'scripts/garden_guard/m19/honors.gd.uid'
+
+----------------------------------------------------------------------
+Ran 48 tests in 13.397s
+
+FAILED (failures=2, errors=1)

@@ -1,0 +1,17 @@
+{
+  "start_available_mib": 6137,
+  "case": "after",
+  "command": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m16r-shop-after-2feb68f11bd847eabb689b773f73f2d1\\godot.log",
+    "--script",
+    "res://tests/m16r_shop_input.gd",
+    "--",
+    "--test-user",
+    "--qa=after"
+  ],
+  "resume_source": null
+}

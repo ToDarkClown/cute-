@@ -140,6 +140,30 @@ def alias_map():
                 walk(v, f"{prefix}[{i}]")
 
     walk(lib)
+    # Mirror m18_abstract_skins.gd's ID-based PNG loader. Do not count
+    # unlisted directories, drafts, or unsupported variants as references.
+    catalog = ROOT / "game/data/m18_fun_shop.json"
+    if catalog.is_file():
+        data = json.loads(catalog.read_text(encoding="utf-8"))
+        for item in data["items"]:
+            key = item["id"]
+            kind = item.get("asset_kind")
+            if kind == "actor_skin":
+                folder = f"skins/{key}"
+                names = ["thumb", "battle"]
+                if item["targets"][0] in {"bigmouth", "claude", "healer", "longneck",
+                                          "fog", "mushroom", "bell", "deepseek"}:
+                    names.append("life")
+            elif kind == "scene_seed":
+                folder, names = f"scenes/{key}", ["thumb", "daikon", "leafy", "edamame"]
+            elif kind in ("scene_home", "scene_prop"):
+                folder, names = f"scenes/{key}", ["thumb", "default"]
+                if item["targets"][0] in ("scene_home", "scene_basket", "scene_cart"):
+                    names.append("damaged")
+            else:
+                folder, names = "icons", [key]
+            for name in names:
+                pairs[f"res://assets/garden_guard_m18_shop/{folder}/{name}.png"].append(key)
     return pairs
 
 
@@ -341,7 +365,7 @@ def main():
     add("| 素材地址 | `res://assets/…` 运行时路径 |")
     add("| 素材种类 | 位图 / 矢量图 / 动画资源 / 音频 / 字体 / 着色器 / 数据 / 许可说明 |")
     add("| 使用中（直接引用） | `game/scripts`、`game/scenes`、`game/data`、`game/tests`、`game/project.godot`、`.tres` 内出现该 `res://` 路径 |")
-    add("| 使用中·映射表 | 路径登记在 `game/data/art_library.json` 或 `game/data/s8_cute_ui.json`，由运行时按 ID 解析；没有静态路径调用点，可能经拼装 ID 访问 |")
+    add("| 使用中·映射表 | 由 `game/data/art_library.json`、`game/data/s8_cute_ui.json` 或 `game/data/m18_fun_shop.json` 中的 ID 解析，包含按商品槽位拼接的 PNG 路径 |")
     add("| 使用中·音频名 | 按名称拼接路径的 wav，例如公用音效表及 `s5_slot_sounds.gd::train_track` 按档位加载的 24 段派奖音轨 |")
     add("| 未使用 | 三种都不成立：代码、数据、映射表、动画资源均无引用 |")
     add("| 非素材 | 许可原文、纯数据文件等，不计入素材总数与使用率 |")
@@ -462,8 +486,8 @@ def main():
         hit = [d for d in known_dirs if d != "(根)" and d in row["text"]]
         add(f"| `{row['file']}` | {row['count']} | {', '.join(hit) or '—'} | {row['provenance'] or '—'} | {row['license'] or '—'} |")
     add("")
-    add("另有两份运行时映射不作为素材台账：`game/data/art_library.json`（别名 → 资源，840 条纹理别名）"
-        "与 `game/data/s8_cute_ui.json`（小院手账 UI 控件 → 切图）。")
+    add("三份运行时映射分别为 `game/data/art_library.json`（资源别名）、"
+        "`game/data/s8_cute_ui.json`（小院手账控件）和 `game/data/m18_fun_shop.json`（商城商品）。")
     add("")
     add("## 八、维护")
     add("")

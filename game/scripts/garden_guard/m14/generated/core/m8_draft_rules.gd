@@ -114,6 +114,12 @@ static func allows(m,id:String,prospect:Dictionary)->bool:
 		for lane:int in forecast:
 			if not lane_reach(m,g,lane):continue
 			var counts:Dictionary=forecast[lane]
+			# A paid third hit now works even on the only target, without a
+			# healer, thrower, or ally. Still reject allies with no reachable
+			# lane or no actual future enemies. Archived rules remain unchanged.
+			if actor=="bigmouth" and id in ["bigmouth_bump","bigmouth_cover"] and bool(Engine.get_meta("garden_guard_player",false)):
+				if counts.get("_total",0)>0:return true
+				continue
 			match id:
 				"bigmouth_bump","longneck_pierce","deepseek_rebound","deepseek_pool":
 					if counts.get("_total",0)>=2:return true

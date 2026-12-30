@@ -1,0 +1,6093 @@
+{
+ "schema": "m17.growth.1",
+ "core_definition": "Seven generalist nodes; core_rank_limit 1 for foundation; core all ranks for mature core. Not all combat growth.",
+ "talents": [
+  {
+   "id": "watch",
+   "name": "守望",
+   "category": "talents",
+   "costs": [
+    3000,
+    9000,
+    25000
+   ],
+   "gates": [
+    0,
+    65,
+    130
+   ],
+   "unlock_level": 0,
+   "prereqs": [
+    "roots"
+   ],
+   "core": true,
+   "core_rank_limit": 1,
+   "rank_cap": 3,
+   "cost_total": 37000,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:13",
+   "effects": [
+    {
+     "text": "菜叶柯基基础普通伤害 +15%，医师每次治疗 +1。",
+     "delta": {
+      "bigmouth_damage_pct": 15,
+      "healer_heal": 1
+     }
+    },
+    {
+     "text": "菜叶柯基普通伤害 +1，医师每次治疗 +1",
+     "delta": {
+      "bigmouth_damage": 1,
+      "healer_heal": 1
+     }
+    },
+    {
+     "text": "菜叶柯基普通伤害 +1，医师每次治疗 +1",
+     "delta": {
+      "bigmouth_damage": 1,
+      "healer_heal": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "strike",
+   "name": "强韧枝芽",
+   "category": "talents",
+   "costs": [
+    9000,
+    16000,
+    40000
+   ],
+   "gates": [
+    0,
+    65,
+    130
+   ],
+   "unlock_level": 0,
+   "prereqs": [
+    "reach"
+   ],
+   "core": true,
+   "core_rank_limit": 1,
+   "rank_cap": 3,
+   "cost_total": 65000,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:17",
+   "effects": [
+    {
+     "text": "长颈、蘑菇、鸡太美和萝卜猫的基础普通伤害 +15%。",
+     "delta": {
+      "ranged_damage_pct": 15
+     }
+    },
+    {
+     "text": "长颈、蘑菇、鸡太美和萝卜猫普通伤害 +1",
+     "delta": {
+      "ranged_damage": 1
+     }
+    },
+    {
+     "text": "长颈、蘑菇、鸡太美和萝卜猫普通伤害 +1",
+     "delta": {
+      "ranged_damage": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "signal",
+   "name": "长鸣哨",
+   "category": "talents",
+   "costs": [
+    13500,
+    18000,
+    42000
+   ],
+   "gates": [
+    10,
+    70,
+    150
+   ],
+   "unlock_level": 10,
+   "prereqs": [
+    "hedge"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 73500,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:22",
+   "effects": [
+    {
+     "text": "顺垄豆车每次碰撞的物理伤害 +4。",
+     "delta": {
+      "whistle_damage": 4
+     }
+    },
+    {
+     "text": "顺垄豆车每次碰撞额外伤害+4（不是旧单目标哨击）。",
+     "delta": {
+      "whistle_damage": 4
+     }
+    },
+    {
+     "text": "顺垄豆车每次碰撞额外伤害+4（不是旧单目标哨击）。",
+     "delta": {
+      "whistle_damage": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "bomb_force",
+   "name": "饱豆",
+   "category": "talents",
+   "costs": [
+    8100,
+    14000,
+    38000
+   ],
+   "gates": [
+    10,
+    60,
+    140
+   ],
+   "unlock_level": 10,
+   "prereqs": [
+    "bomb"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 60100,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:26",
+   "effects": [
+    {
+     "text": "开工鼓加速额外 +3 tick（0.15秒），共同额外上限24 tick；不是爆炸伤害。",
+     "delta": {
+      "drum_duration_ticks": 3
+     }
+    },
+    {
+     "text": "开工鼓加速额外 +3 tick（0.15秒），共同额外上限24 tick；不是爆炸伤害。",
+     "delta": {
+      "drum_duration_ticks": 3
+     }
+    },
+    {
+     "text": "开工鼓加速额外 +3 tick（0.15秒），共同额外上限24 tick；不是爆炸伤害。",
+     "delta": {
+      "drum_duration_ticks": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "tide_damage",
+   "name": "跳投",
+   "category": "talents",
+   "costs": [
+    10800,
+    15000,
+    42000
+   ],
+   "gates": [
+    45,
+    70,
+    145
+   ],
+   "unlock_level": 45,
+   "prereqs": [
+    "tide_reach"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 67800,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:27",
+   "effects": [
+    {
+     "text": "鸡太美的基础普通伤害 +15%。",
+     "delta": {
+      "deepseek_damage_pct": 15
+     }
+    },
+    {
+     "text": "鸡太美普通伤害 +1",
+     "delta": {
+      "deepseek_damage": 1
+     }
+    },
+    {
+     "text": "鸡太美普通伤害 +1",
+     "delta": {
+      "deepseek_damage": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "tide_health",
+   "name": "稳脚",
+   "category": "talents",
+   "costs": [
+    12600,
+    16000,
+    43000
+   ],
+   "gates": [
+    50,
+    75,
+    155
+   ],
+   "unlock_level": 50,
+   "prereqs": [
+    "tide_damage"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 71600,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:32",
+   "effects": [
+    {
+     "text": "鸡太美的生命上限 +8。",
+     "delta": {
+      "deepseek_hp": 8
+     }
+    },
+    {
+     "text": "鸡太美生命上限 +8",
+     "delta": {
+      "deepseek_hp": 8
+     }
+    },
+    {
+     "text": "鸡太美生命上限 +8",
+     "delta": {
+      "deepseek_hp": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "paper_damage",
+   "name": "烈果",
+   "category": "talents",
+   "costs": [
+    12600,
+    16000,
+    44000
+   ],
+   "gates": [
+    70,
+    85,
+    160
+   ],
+   "unlock_level": 70,
+   "prereqs": [
+    "paper_guard"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 72600,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:33",
+   "effects": [
+    {
+     "text": "萝卜猫的基础普通伤害 +15%。",
+     "delta": {
+      "claude_damage_pct": 15
+     }
+    },
+    {
+     "text": "萝卜猫普通伤害 +1",
+     "delta": {
+      "claude_damage": 1
+     }
+    },
+    {
+     "text": "萝卜猫普通伤害 +1",
+     "delta": {
+      "claude_damage": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "paper_health",
+   "name": "耐火绒",
+   "category": "talents",
+   "costs": [
+    15300,
+    17500,
+    46000
+   ],
+   "gates": [
+    75,
+    90,
+    170
+   ],
+   "unlock_level": 75,
+   "prereqs": [
+    "paper_damage"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 78800,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:38",
+   "effects": [
+    {
+     "text": "萝卜猫的生命上限 +8。",
+     "delta": {
+      "claude_hp": 8
+     }
+    },
+    {
+     "text": "萝卜猫生命上限 +8",
+     "delta": {
+      "claude_hp": 8
+     }
+    },
+    {
+     "text": "萝卜猫生命上限 +8",
+     "delta": {
+      "claude_hp": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "front_guard",
+   "name": "壮身",
+   "category": "talents",
+   "costs": [
+    15300,
+    18000,
+    48000
+   ],
+   "gates": [
+    60,
+    85,
+    165
+   ],
+   "unlock_level": 60,
+   "prereqs": [
+    "harvest_yield"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 81300,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:39",
+   "effects": [
+    {
+     "text": "菜叶柯基的生命上限 +12。",
+     "delta": {
+      "bigmouth_hp": 12
+     }
+    },
+    {
+     "text": "菜叶柯基生命上限 +10",
+     "delta": {
+      "bigmouth_hp": 10
+     }
+    },
+    {
+     "text": "菜叶柯基生命上限 +10",
+     "delta": {
+      "bigmouth_hp": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "bomb_finish",
+   "name": "熟豆",
+   "category": "talents",
+   "costs": [
+    12600,
+    18000,
+    48000
+   ],
+   "gates": [
+    40,
+    85,
+    175
+   ],
+   "unlock_level": 40,
+   "prereqs": [
+    "bomb_reach"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 78600,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:35",
+   "effects": [
+    {
+     "text": "开工鼓加速额外 +3 tick（0.15秒），共同额外上限24 tick；不是爆炸伤害。",
+     "delta": {
+      "drum_duration_ticks": 3
+     }
+    },
+    {
+     "text": "开工鼓加速额外 +3 tick（0.15秒），共同额外上限24 tick；不是爆炸伤害。",
+     "delta": {
+      "drum_duration_ticks": 3
+     }
+    },
+    {
+     "text": "开工鼓加速额外 +3 tick（0.15秒），共同额外上限24 tick；不是爆炸伤害。",
+     "delta": {
+      "drum_duration_ticks": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "bark",
+   "name": "硬皮",
+   "category": "talents",
+   "costs": [
+    4200,
+    7500,
+    18000,
+    38000,
+    72000
+   ],
+   "gates": [
+    6,
+    50,
+    105,
+    180,
+    250
+   ],
+   "unlock_level": 6,
+   "prereqs": [
+    "watch"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 5,
+   "cost_total": 139700,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:206",
+   "effects": [
+    {
+     "text": "菜叶柯基生命上限 +4",
+     "delta": {
+      "bigmouth_hp": 4
+     }
+    },
+    {
+     "text": "菜叶柯基生命上限 +4",
+     "delta": {
+      "bigmouth_hp": 4
+     }
+    },
+    {
+     "text": "菜叶柯基生命上限 +4",
+     "delta": {
+      "bigmouth_hp": 4
+     }
+    },
+    {
+     "text": "菜叶柯基生命上限 +4",
+     "delta": {
+      "bigmouth_hp": 4
+     }
+    },
+    {
+     "text": "菜叶柯基生命上限 +4",
+     "delta": {
+      "bigmouth_hp": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "herbs",
+   "name": "常备药",
+   "category": "talents",
+   "costs": [
+    4800,
+    8500,
+    19000,
+    39500,
+    74000
+   ],
+   "gates": [
+    8,
+    50,
+    105,
+    180,
+    250
+   ],
+   "unlock_level": 8,
+   "prereqs": [
+    "watch"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 5,
+   "cost_total": 145800,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:253",
+   "effects": [
+    {
+     "text": "医师每次治疗 +1",
+     "delta": {
+      "healer_heal": 1
+     }
+    },
+    {
+     "text": "医师每次治疗 +1",
+     "delta": {
+      "healer_heal": 1
+     }
+    },
+    {
+     "text": "医师每次治疗 +1",
+     "delta": {
+      "healer_heal": 1
+     }
+    },
+    {
+     "text": "医师每次治疗 +1",
+     "delta": {
+      "healer_heal": 1
+     }
+    },
+    {
+     "text": "医师每次治疗 +1",
+     "delta": {
+      "healer_heal": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "fog_body",
+   "name": "凝雾",
+   "category": "talents",
+   "costs": [
+    6000,
+    10500,
+    24500
+   ],
+   "gates": [
+    15,
+    65,
+    130
+   ],
+   "unlock_level": 15,
+   "prereqs": [
+    "watch"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 41000,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:300",
+   "effects": [
+    {
+     "text": "雾团生命上限 +8",
+     "delta": {
+      "fog_hp": 8
+     }
+    },
+    {
+     "text": "雾团生命上限 +8",
+     "delta": {
+      "fog_hp": 8
+     }
+    },
+    {
+     "text": "雾团生命上限 +8",
+     "delta": {
+      "fog_hp": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "spore",
+   "name": "饱孢",
+   "category": "talents",
+   "costs": [
+    6500,
+    10500,
+    24000,
+    45000,
+    78000
+   ],
+   "gates": [
+    30,
+    50,
+    105,
+    180,
+    250
+   ],
+   "unlock_level": 30,
+   "prereqs": [
+    "reach"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 5,
+   "cost_total": 164000,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:331",
+   "effects": [
+    {
+     "text": "蘑菇主目标普通伤害 +1（溅射伤害同步按比例提升）",
+     "delta": {
+      "mushroom_damage": 1
+     }
+    },
+    {
+     "text": "蘑菇主目标普通伤害 +1（溅射伤害同步按比例提升）",
+     "delta": {
+      "mushroom_damage": 1
+     }
+    },
+    {
+     "text": "蘑菇主目标普通伤害 +1（溅射伤害同步按比例提升）",
+     "delta": {
+      "mushroom_damage": 1
+     }
+    },
+    {
+     "text": "蘑菇主目标普通伤害 +1（溅射伤害同步按比例提升）",
+     "delta": {
+      "mushroom_damage": 1
+     }
+    },
+    {
+     "text": "蘑菇主目标普通伤害 +1（溅射伤害同步按比例提升）",
+     "delta": {
+      "mushroom_damage": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sentinel",
+   "name": "叶刃打磨",
+   "category": "talents",
+   "costs": [
+    7400,
+    12000,
+    32500
+   ],
+   "gates": [
+    18,
+    55,
+    140
+   ],
+   "unlock_level": 18,
+   "prereqs": [
+    "reach"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 51900,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:378",
+   "effects": [
+    {
+     "text": "长颈攻击物抗 ≥30% 的来客时，最终伤害 +1",
+     "delta": {
+      "longneck_armor_damage": 1
+     }
+    },
+    {
+     "text": "长颈攻击物抗 ≥30% 的来客时，最终伤害 +1",
+     "delta": {
+      "longneck_armor_damage": 1
+     }
+    },
+    {
+     "text": "长颈攻击物抗 ≥30% 的来客时，最终伤害 +1",
+     "delta": {
+      "longneck_armor_damage": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "chime",
+   "name": "稳铃",
+   "category": "talents",
+   "costs": [
+    7200,
+    12000,
+    28000
+   ],
+   "gates": [
+    80,
+    90,
+    130
+   ],
+   "unlock_level": 80,
+   "prereqs": [
+    "watch"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 47200,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:409",
+   "effects": [
+    {
+     "text": "铃铛生命上限 +8",
+     "delta": {
+      "bell_hp": 8
+     }
+    },
+    {
+     "text": "铃铛生命上限 +8",
+     "delta": {
+      "bell_hp": 8
+     }
+    },
+    {
+     "text": "铃铛生命上限 +8",
+     "delta": {
+      "bell_hp": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "aid",
+   "name": "药囊加量",
+   "category": "talents",
+   "costs": [
+    5600,
+    10000,
+    22500,
+    42000,
+    77000
+   ],
+   "gates": [
+    12,
+    50,
+    105,
+    180,
+    250
+   ],
+   "unlock_level": 12,
+   "prereqs": [
+    "commands"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 5,
+   "cost_total": 157100,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:440",
+   "effects": [
+    {
+     "text": "萝卜急救治疗 +4",
+     "delta": {
+      "aid_heal": 4
+     }
+    },
+    {
+     "text": "萝卜急救治疗 +4",
+     "delta": {
+      "aid_heal": 4
+     }
+    },
+    {
+     "text": "萝卜急救治疗 +4",
+     "delta": {
+      "aid_heal": 4
+     }
+    },
+    {
+     "text": "萝卜急救治疗 +4",
+     "delta": {
+      "aid_heal": 4
+     }
+    },
+    {
+     "text": "萝卜急救治疗 +4",
+     "delta": {
+      "aid_heal": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "pod",
+   "name": "爆荚加料",
+   "category": "talents",
+   "costs": [
+    6500,
+    12000,
+    30000
+   ],
+   "gates": [
+    20,
+    60,
+    150
+   ],
+   "unlock_level": 20,
+   "prereqs": [
+    "commands"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 48500,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:487",
+   "effects": [
+    {
+     "text": "豆荚陷阱伤害 +3",
+     "delta": {
+      "pod_damage": 3
+     }
+    },
+    {
+     "text": "豆荚陷阱伤害 +3",
+     "delta": {
+      "pod_damage": 3
+     }
+    },
+    {
+     "text": "豆荚陷阱伤害 +3",
+     "delta": {
+      "pod_damage": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "trap",
+   "name": "粗根绳",
+   "category": "talents",
+   "costs": [
+    8000,
+    14000,
+    36000
+   ],
+   "gates": [
+    28,
+    75,
+    165
+   ],
+   "unlock_level": 28,
+   "prereqs": [
+    "hedge"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 58000,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:518",
+   "effects": [
+    {
+     "text": "藤根陷阱减速延长 0.2 秒",
+     "delta": {
+      "trap_ticks": 4
+     }
+    },
+    {
+     "text": "藤根陷阱减速延长 0.2 秒",
+     "delta": {
+      "trap_ticks": 4
+     }
+    },
+    {
+     "text": "藤根陷阱减速延长 0.2 秒",
+     "delta": {
+      "trap_ticks": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "care",
+   "name": "田间整备",
+   "category": "talents",
+   "costs": [
+    10000,
+    16000,
+    39000
+   ],
+   "gates": [
+    35,
+    75,
+    155
+   ],
+   "unlock_level": 35,
+   "prereqs": [
+    "nurture"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 65000,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:549",
+   "effects": [
+    {
+     "text": "准备期收获后，下次普通行动冷却缩短 0.1 秒",
+     "delta": {
+      "harvest_recovery": 2
+     }
+    },
+    {
+     "text": "准备期收获后，下次普通行动冷却缩短 0.1 秒",
+     "delta": {
+      "harvest_recovery": 2
+     }
+    },
+    {
+     "text": "准备期收获后，下次普通行动冷却缩短 0.1 秒",
+     "delta": {
+      "harvest_recovery": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "fog_stable",
+   "name": "护雾",
+   "category": "talents",
+   "costs": [
+    9800,
+    16500,
+    42500
+   ],
+   "gates": [
+    42,
+    90,
+    180
+   ],
+   "unlock_level": 42,
+   "prereqs": [
+    "fog_body"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 68800,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:580",
+   "effects": [
+    {
+     "text": "雾团生命上限 +6",
+     "delta": {
+      "fog_hp": 6
+     }
+    },
+    {
+     "text": "雾团生命上限 +6",
+     "delta": {
+      "fog_hp": 6
+     }
+    },
+    {
+     "text": "雾团生命上限 +6",
+     "delta": {
+      "fog_hp": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "chime_stable",
+   "name": "铃绳",
+   "category": "talents",
+   "costs": [
+    10500,
+    17000,
+    44000
+   ],
+   "gates": [
+    85,
+    95,
+    185
+   ],
+   "unlock_level": 85,
+   "prereqs": [
+    "chime"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 71500,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:611",
+   "effects": [
+    {
+     "text": "铃铛生命上限 +6",
+     "delta": {
+      "bell_hp": 6
+     }
+    },
+    {
+     "text": "铃铛生命上限 +6",
+     "delta": {
+      "bell_hp": 6
+     }
+    },
+    {
+     "text": "铃铛生命上限 +6",
+     "delta": {
+      "bell_hp": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "healer_body",
+   "name": "药圃步法",
+   "category": "talents",
+   "costs": [
+    8500,
+    14500,
+    35000
+   ],
+   "gates": [
+    31,
+    80,
+    165
+   ],
+   "unlock_level": 31,
+   "prereqs": [
+    "herbs"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 58000,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:642",
+   "effects": [
+    {
+     "text": "医师生命上限 +6",
+     "delta": {
+      "healer_hp": 6
+     }
+    },
+    {
+     "text": "医师生命上限 +6",
+     "delta": {
+      "healer_hp": 6
+     }
+    },
+    {
+     "text": "医师生命上限 +6",
+     "delta": {
+      "healer_hp": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "claude_body",
+   "name": "厚纸背衬",
+   "category": "talents",
+   "costs": [
+    9400,
+    16000,
+    38500
+   ],
+   "gates": [
+    60,
+    85,
+    170
+   ],
+   "unlock_level": 60,
+   "prereqs": [
+    "paper"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 63900,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:673",
+   "effects": [
+    {
+     "text": "萝卜猫生命上限 +6",
+     "delta": {
+      "claude_hp": 6
+     }
+    },
+    {
+     "text": "萝卜猫生命上限 +6",
+     "delta": {
+      "claude_hp": 6
+     }
+    },
+    {
+     "text": "萝卜猫生命上限 +6",
+     "delta": {
+      "claude_hp": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "roots",
+   "name": "扎根",
+   "category": "talents",
+   "costs": [
+    1500
+   ],
+   "gates": [
+    0
+   ],
+   "unlock_level": 0,
+   "prereqs": [],
+   "core": true,
+   "core_rank_limit": 1,
+   "rank_cap": 1,
+   "cost_total": 1500,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:12",
+   "effects": [
+    {
+     "text": "所有守卫的作用范围 +8。",
+     "delta": {
+      "radius": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "orbit",
+   "name": "球场来客",
+   "category": "talents",
+   "costs": [
+    4500
+   ],
+   "gates": [
+    0
+   ],
+   "unlock_level": 0,
+   "prereqs": [
+    "watch"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 1,
+   "cost_total": 4500,
+   "actor": "deepseek",
+   "source": "game/scripts/garden_guard/s5_progress.gd:14",
+   "effects": [
+    {
+     "text": "解锁鸡太美到小院作伴（主线招募条件见守卫列表）。",
+     "delta": {
+      "unlock_actor": "deepseek"
+     }
+    }
+   ]
+  },
+  {
+   "id": "paper",
+   "name": "萝卜来客",
+   "category": "talents",
+   "costs": [
+    4500
+   ],
+   "gates": [
+    0
+   ],
+   "unlock_level": 0,
+   "prereqs": [
+    "watch"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 1,
+   "cost_total": 4500,
+   "actor": "claude",
+   "source": "game/scripts/garden_guard/s5_progress.gd:15",
+   "effects": [
+    {
+     "text": "解锁萝卜猫到小院作伴（主线招募条件见守卫列表）。",
+     "delta": {
+      "unlock_actor": "claude"
+     }
+    }
+   ]
+  },
+  {
+   "id": "reach",
+   "name": "高枝",
+   "category": "talents",
+   "costs": [
+    5400
+   ],
+   "gates": [
+    0
+   ],
+   "unlock_level": 0,
+   "prereqs": [
+    "roots"
+   ],
+   "core": true,
+   "core_rank_limit": 1,
+   "rank_cap": 1,
+   "cost_total": 5400,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:16",
+   "effects": [
+    {
+     "text": "长颈、蘑菇、鸡太美和萝卜猫的攻击范围再 +12。",
+     "delta": {
+      "ranged_radius": 12
+     }
+    }
+   ]
+  },
+  {
+   "id": "nurture",
+   "name": "厚土",
+   "category": "talents",
+   "costs": [
+    13500
+   ],
+   "gates": [
+    10
+   ],
+   "unlock_level": 10,
+   "prereqs": [
+    "strike"
+   ],
+   "core": true,
+   "core_rank_limit": 1,
+   "rank_cap": 1,
+   "cost_total": 13500,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:18",
+   "effects": [
+    {
+     "text": "每次出征的初始筹备粮 +2。",
+     "delta": {
+      "initial_food": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "commands",
+   "name": "默契口令",
+   "category": "talents",
+   "costs": [
+    5400
+   ],
+   "gates": [
+    0
+   ],
+   "unlock_level": 0,
+   "prereqs": [
+    "roots"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 1,
+   "cost_total": 5400,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:19",
+   "effects": [
+    {
+     "text": "本关第一次成功施放消耗1粮，其后2粮；不增加次数。",
+     "delta": {
+      "first_active_grain_discount": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "bomb",
+   "name": "开工鼓配方",
+   "category": "talents",
+   "costs": [
+    9000
+   ],
+   "gates": [
+    0
+   ],
+   "unlock_level": 0,
+   "prereqs": [
+    "commands"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 1,
+   "cost_total": 9000,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:20",
+   "effects": [
+    {
+     "text": "提前开放开工鼓，下次出征前可装备。",
+     "delta": {
+      "unlock_tool": "bean_bomb"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hedge",
+   "name": "大耙配方",
+   "category": "talents",
+   "costs": [
+    9000
+   ],
+   "gates": [
+    0
+   ],
+   "unlock_level": 0,
+   "prereqs": [
+    "commands"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 1,
+   "cost_total": 9000,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:21",
+   "effects": [
+    {
+     "text": "提前开放扫叶大耙，下次出征前可装备。",
+     "delta": {
+      "unlock_tool": "grass_hedge"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tide_reach",
+   "name": "远投",
+   "category": "talents",
+   "costs": [
+    8100
+   ],
+   "gates": [
+    40
+   ],
+   "unlock_level": 40,
+   "prereqs": [
+    "orbit"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 1,
+   "cost_total": 8100,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:24",
+   "effects": [
+    {
+     "text": "鸡太美的作用范围 +12。",
+     "delta": {
+      "deepseek_radius": 12
+     }
+    }
+   ]
+  },
+  {
+   "id": "paper_reach",
+   "name": "掷远",
+   "category": "talents",
+   "costs": [
+    8100
+   ],
+   "gates": [
+    60
+   ],
+   "unlock_level": 60,
+   "prereqs": [
+    "paper"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 1,
+   "cost_total": 8100,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:25",
+   "effects": [
+    {
+     "text": "萝卜猫火萝卜基础投掷距离+12。",
+     "delta": {
+      "cat_throw_range_px": 12
+     }
+    }
+   ]
+  },
+  {
+   "id": "paper_guard",
+   "name": "添薪",
+   "category": "talents",
+   "costs": [
+    10800
+   ],
+   "gates": [
+    65
+   ],
+   "unlock_level": 65,
+   "prereqs": [
+    "paper_reach"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 1,
+   "cost_total": 10800,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:28",
+   "effects": [
+    {
+     "text": "同路火区总长增加4像素，纸系同类增益总上限+16；不是旧结界盾。",
+     "delta": {
+      "cat_fire_lane_length_px": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "pantry",
+   "name": "备仓",
+   "category": "talents",
+   "costs": [
+    10800
+   ],
+   "gates": [
+    25
+   ],
+   "unlock_level": 25,
+   "prereqs": [
+    "nurture"
+   ],
+   "core": true,
+   "core_rank_limit": 1,
+   "rank_cap": 1,
+   "cost_total": 10800,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:29",
+   "effects": [
+    {
+     "text": "每次出征的初始筹备粮再 +1。",
+     "delta": {
+      "initial_food": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "bomb_reach",
+   "name": "广撒",
+   "category": "talents",
+   "costs": [
+    10800
+   ],
+   "gates": [
+    25
+   ],
+   "unlock_level": 25,
+   "prereqs": [
+    "bomb_force"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 1,
+   "cost_total": 10800,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:30",
+   "effects": [
+    {
+     "text": "开工鼓的增援范围 +12。",
+     "delta": {
+      "bomb_radius": 12
+     }
+    }
+   ]
+  },
+  {
+   "id": "whistle_force",
+   "name": "响哨",
+   "category": "talents",
+   "costs": [
+    10800
+   ],
+   "gates": [
+    25
+   ],
+   "unlock_level": 25,
+   "prereqs": [
+    "signal"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 1,
+   "cost_total": 10800,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:31",
+   "effects": [
+    {
+     "text": "顺垄豆车每次碰撞的物理伤害再 +2。",
+     "delta": {
+      "whistle_damage": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "harvest_yield",
+   "name": "实穗",
+   "category": "talents",
+   "costs": [
+    12600
+   ],
+   "gates": [
+    40
+   ],
+   "unlock_level": 40,
+   "prereqs": [
+    "pantry"
+   ],
+   "core": true,
+   "core_rank_limit": 1,
+   "rank_cap": 1,
+   "cost_total": 12600,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:34",
+   "effects": [
+    {
+     "text": "战场菜地每次收获额外 +1 粮（叶菜按半粮累计，凑满 1 粮发放）。",
+     "delta": {
+      "harvest_food": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "whistle_duration",
+   "name": "余音",
+   "category": "talents",
+   "costs": [
+    12600
+   ],
+   "gates": [
+    40
+   ],
+   "unlock_level": 40,
+   "prereqs": [
+    "whistle_force"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 1,
+   "cost_total": 12600,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:36",
+   "effects": [
+    {
+     "text": "顺垄豆车沿路多行驶 25 像素。",
+     "delta": {
+      "bean_cart_travel_px": 25
+     }
+    }
+   ]
+  },
+  {
+   "id": "tide_speed",
+   "name": "快攻",
+   "category": "talents",
+   "costs": [
+    15300
+   ],
+   "gates": [
+    60
+   ],
+   "unlock_level": 60,
+   "prereqs": [
+    "tide_health"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 1,
+   "cost_total": 15300,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:37",
+   "effects": [
+    {
+     "text": "鸡太美普攻间隔缩短 10%（叠加后最低为基础的 70%）。",
+     "delta": {
+      "deepseek_interval_multiplier": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "id": "harvest_shield",
+   "name": "丰收护阵",
+   "category": "talents",
+   "costs": [
+    18900
+   ],
+   "gates": [
+    75
+   ],
+   "unlock_level": 75,
+   "prereqs": [
+    "front_guard"
+   ],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 1,
+   "cost_total": 18900,
+   "actor": "",
+   "source": "game/scripts/garden_guard/s5_progress.gd:40",
+   "effects": [
+    {
+     "text": "本场首次收获战场作物时，全体存活守卫各获得 2 点护盾。",
+     "delta": {
+      "first_harvest_shield": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "spec_bigmouth",
+   "name": "屹立",
+   "category": "partners",
+   "costs": [
+    15000,
+    26000,
+    50000
+   ],
+   "gates": [
+    120,
+    190,
+    270
+   ],
+   "unlock_level": 120,
+   "prereqs": [],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 91000,
+   "actor": "bigmouth",
+   "source": "game/data/s7_1c_growth.json:706",
+   "effects": [
+    {
+     "text": "护田架势期间，减伤再提高 4%（触发条件和冷却不变）",
+     "delta": {
+      "brace_pct": 4
+     }
+    },
+    {
+     "text": "护田架势期间，减伤再提高 4%（触发条件和冷却不变）",
+     "delta": {
+      "brace_pct": 4
+     }
+    },
+    {
+     "text": "护田架势期间，减伤再提高 4%（触发条件和冷却不变）",
+     "delta": {
+      "brace_pct": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "spec_healer",
+   "name": "紧急救护",
+   "category": "partners",
+   "costs": [
+    15000,
+    26000,
+    50000
+   ],
+   "gates": [
+    140,
+    210,
+    280
+   ],
+   "unlock_level": 140,
+   "prereqs": [],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 91000,
+   "actor": "healer",
+   "source": "game/data/s7_1c_growth.json:736",
+   "effects": [
+    {
+     "text": "目标生命低于 35% 时，急救额外治疗 +2（每名医师 5 秒冷却不变）",
+     "delta": {
+      "triage_heal": 2
+     }
+    },
+    {
+     "text": "目标生命低于 35% 时，急救额外治疗 +2（每名医师 5 秒冷却不变）",
+     "delta": {
+      "triage_heal": 2
+     }
+    },
+    {
+     "text": "目标生命低于 35% 时，急救额外治疗 +2（每名医师 5 秒冷却不变）",
+     "delta": {
+      "triage_heal": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "spec_fog",
+   "name": "雨势延留",
+   "category": "partners",
+   "costs": [
+    15000,
+    26000,
+    50000
+   ],
+   "gates": [
+    110,
+    180,
+    240
+   ],
+   "unlock_level": 110,
+   "prereqs": [],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 91000,
+   "actor": "fog",
+   "source": "game/data/s7_1c_growth.json:766",
+   "effects": [
+    {
+     "text": "强雨额外+4 tick（0.2秒），不叠加慢速强度。",
+     "delta": {
+      "heavy_rain_ticks": 4
+     }
+    },
+    {
+     "text": "强雨额外+4 tick（0.2秒），不叠加慢速强度。",
+     "delta": {
+      "heavy_rain_ticks": 4
+     }
+    },
+    {
+     "text": "强雨额外+4 tick（0.2秒），不叠加慢速强度。",
+     "delta": {
+      "heavy_rain_ticks": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "spec_mushroom",
+   "name": "孢群",
+   "category": "partners",
+   "costs": [
+    15000,
+    26000,
+    50000
+   ],
+   "gates": [
+    90,
+    160,
+    265
+   ],
+   "unlock_level": 90,
+   "prereqs": [],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 91000,
+   "actor": "mushroom",
+   "source": "game/data/s7_1c_growth.json:796",
+   "effects": [
+    {
+     "text": "孢子溅射伤害 +1（满级 +3，波及人数上限不变）",
+     "delta": {
+      "splash_damage": 1
+     }
+    },
+    {
+     "text": "孢子溅射伤害 +1（满级 +3，波及人数上限不变）",
+     "delta": {
+      "splash_damage": 1
+     }
+    },
+    {
+     "text": "孢子溅射伤害 +1（满级 +3，波及人数上限不变）",
+     "delta": {
+      "splash_damage": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "spec_longneck",
+   "name": "定心",
+   "category": "partners",
+   "costs": [
+    15000,
+    26000,
+    50000
+   ],
+   "gates": [
+    100,
+    170,
+    230
+   ],
+   "unlock_level": 100,
+   "prereqs": [],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 91000,
+   "actor": "longneck",
+   "source": "game/data/s7_1c_growth.json:826",
+   "effects": [
+    {
+     "text": "每第 4 次普攻的定心叶刃额外伤害 +2",
+     "delta": {
+      "power_bonus": 2
+     }
+    },
+    {
+     "text": "每第 4 次普攻的定心叶刃额外伤害 +2",
+     "delta": {
+      "power_bonus": 2
+     }
+    },
+    {
+     "text": "每第 4 次普攻的定心叶刃额外伤害 +2",
+     "delta": {
+      "power_bonus": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "spec_bell",
+   "name": "合奏余音",
+   "category": "partners",
+   "costs": [
+    15000,
+    26000,
+    50000
+   ],
+   "gates": [
+    150,
+    220,
+    290
+   ],
+   "unlock_level": 150,
+   "prereqs": [],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 91000,
+   "actor": "bell",
+   "source": "game/data/s7_1c_growth.json:856",
+   "effects": [
+    {
+     "text": "队友攻速增益延长 0.2 秒（3 秒冷却，同类取最强；安抚铃声形态的护盾不变）",
+     "delta": {
+      "bell_ticks": 4
+     }
+    },
+    {
+     "text": "队友攻速增益延长 0.2 秒（3 秒冷却，同类取最强；安抚铃声形态的护盾不变）",
+     "delta": {
+      "bell_ticks": 4
+     }
+    },
+    {
+     "text": "队友攻速增益延长 0.2 秒（3 秒冷却，同类取最强；安抚铃声形态的护盾不变）",
+     "delta": {
+      "bell_ticks": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "spec_deepseek",
+   "name": "后撤一步",
+   "category": "partners",
+   "costs": [
+    15000,
+    26000,
+    50000
+   ],
+   "gates": [
+    130,
+    200,
+    260
+   ],
+   "unlock_level": 130,
+   "prereqs": [],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 91000,
+   "actor": "deepseek",
+   "source": "game/data/s7_1c_growth.json:886",
+   "effects": [
+    {
+     "text": "同路后推距离 +6（上限 80，精英减半；缓冲球印形态仍为区域减速）",
+     "delta": {
+      "tidal_pixels": 6
+     }
+    },
+    {
+     "text": "同路后推距离 +6（上限 80，精英减半；缓冲球印形态仍为区域减速）",
+     "delta": {
+      "tidal_pixels": 6
+     }
+    },
+    {
+     "text": "同路后推距离 +6（上限 80，精英减半；缓冲球印形态仍为区域减速）",
+     "delta": {
+      "tidal_pixels": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "spec_claude",
+   "name": "绵延火垄",
+   "category": "partners",
+   "costs": [
+    15000,
+    26000,
+    50000
+   ],
+   "gates": [
+    125,
+    195,
+    250
+   ],
+   "unlock_level": 125,
+   "prereqs": [],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 91000,
+   "actor": "claude",
+   "source": "game/data/s7_1c_growth.json:916",
+   "effects": [
+    {
+     "text": "同路火区总长增加4像素，纸系同类增益总上限+16；不是旧结界盾。",
+     "delta": {
+      "cat_fire_lane_length_px": 4
+     }
+    },
+    {
+     "text": "同路火区总长增加4像素，纸系同类增益总上限+16；不是旧结界盾。",
+     "delta": {
+      "cat_fire_lane_length_px": 4
+     }
+    },
+    {
+     "text": "同路火区总长增加4像素，纸系同类增益总上限+16；不是旧结界盾。",
+     "delta": {
+      "cat_fire_lane_length_px": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "irrigation",
+   "name": "滴灌",
+   "category": "garden",
+   "costs": [
+    4500,
+    8200,
+    14500,
+    26000,
+    43000
+   ],
+   "gates": [
+    10,
+    30,
+    55,
+    85,
+    120
+   ],
+   "unlock_level": 10,
+   "prereqs": [],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 5,
+   "cost_total": 96200,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:948",
+   "effects": [
+    {
+     "text": "作物生长时间 −6 秒（最低 60 秒，田里已有作物同步生效）",
+     "delta": {
+      "seconds": 6
+     }
+    },
+    {
+     "text": "作物生长时间 −6 秒（最低 60 秒，田里已有作物同步生效）",
+     "delta": {
+      "seconds": 6
+     }
+    },
+    {
+     "text": "作物生长时间 −6 秒（最低 60 秒，田里已有作物同步生效）",
+     "delta": {
+      "seconds": 6
+     }
+    },
+    {
+     "text": "作物生长时间 −6 秒（最低 60 秒，田里已有作物同步生效）",
+     "delta": {
+      "seconds": 6
+     }
+    },
+    {
+     "text": "作物生长时间 −6 秒（最低 60 秒，田里已有作物同步生效）",
+     "delta": {
+      "seconds": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "cultivation",
+   "name": "丰收培育",
+   "category": "garden",
+   "costs": [
+    5200,
+    9400,
+    17000,
+    28500,
+    48000
+   ],
+   "gates": [
+    15,
+    38,
+    65,
+    95,
+    135
+   ],
+   "unlock_level": 15,
+   "prereqs": [],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 5,
+   "cost_total": 108100,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:994",
+   "effects": [
+    {
+     "text": "每株收获 +10 永久金币",
+     "delta": {
+      "coins": 10
+     }
+    },
+    {
+     "text": "每株收获 +10 永久金币",
+     "delta": {
+      "coins": 10
+     }
+    },
+    {
+     "text": "每株收获 +10 永久金币",
+     "delta": {
+      "coins": 10
+     }
+    },
+    {
+     "text": "每株收获 +10 永久金币",
+     "delta": {
+      "coins": 10
+     }
+    },
+    {
+     "text": "每株收获 +10 永久金币",
+     "delta": {
+      "coins": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "storage",
+   "name": "成熟作物储藏",
+   "category": "garden",
+   "costs": [
+    6400,
+    13200,
+    25500
+   ],
+   "gates": [
+    25,
+    60,
+    105
+   ],
+   "unlock_level": 25,
+   "prereqs": [],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 45100,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:1040",
+   "effects": [
+    {
+     "text": "每块田可多存 1 株成熟作物，随后继续按当前品种生长",
+     "delta": {
+      "reserve": 1
+     }
+    },
+    {
+     "text": "每块田可多存 1 株成熟作物，随后继续按当前品种生长",
+     "delta": {
+      "reserve": 1
+     }
+    },
+    {
+     "text": "每块田可多存 1 株成熟作物，随后继续按当前品种生长",
+     "delta": {
+      "reserve": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "caretaker",
+   "name": "自动收种",
+   "category": "garden",
+   "costs": [
+    9800,
+    19800,
+    36000
+   ],
+   "gates": [
+    42,
+    80,
+    125
+   ],
+   "unlock_level": 42,
+   "prereqs": [],
+   "core": false,
+   "core_rank_limit": 0,
+   "rank_cap": 3,
+   "cost_total": 65600,
+   "actor": "",
+   "source": "game/data/s7_1c_growth.json:1070",
+   "effects": [
+    {
+     "text": "开启托管的田，小院每运行 1 小时补充 2 次自动收种额度（上限随等级提升）",
+     "delta": {
+      "auto": 2
+     }
+    },
+    {
+     "text": "开启托管的田，小院每运行 1 小时补充 2 次自动收种额度（上限随等级提升）",
+     "delta": {
+      "auto": 2
+     }
+    },
+    {
+     "text": "开启托管的田，小院每运行 1 小时补充 2 次自动收种额度（上限随等级提升）",
+     "delta": {
+      "auto": 2
+     }
+    }
+   ]
+  }
+ ],
+ "shop": [
+  {
+   "id": "straw_hat",
+   "name": "迷你草帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:5",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "bigmouth",
+    "claude"
+   ]
+  },
+  {
+   "id": "night_cap",
+   "name": "小睡帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:16",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "bigmouth"
+   ]
+  },
+  {
+   "id": "leaf_cap",
+   "name": "叶片小帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:26",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "slime"
+   ]
+  },
+  {
+   "id": "sprout_clip",
+   "name": "叶芽发夹",
+   "category": "hair",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [
+    "bigmouth",
+    "claude"
+   ],
+   "unlock_alternatives": {
+    "claude": "paper"
+   },
+   "targets": [
+    "bigmouth",
+    "claude"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:36",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "paper_bow",
+   "name": "纸叶蝴蝶结",
+   "category": "hair",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 60,
+   "prereq_any": [
+    "claude"
+   ],
+   "unlock_alternatives": {
+    "claude": "paper"
+   },
+   "targets": [
+    "claude"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:47",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "flower_clip",
+   "name": "小花发饰",
+   "category": "hair",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [
+    "bigmouth",
+    "claude"
+   ],
+   "unlock_alternatives": {
+    "claude": "paper"
+   },
+   "targets": [
+    "bigmouth",
+    "claude"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:57",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "fireflies",
+   "name": "萤光点点",
+   "category": "aura",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "bigmouth",
+    "claude",
+    "slime",
+    "armadillo"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:68",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "falling_leaves",
+   "name": "飘叶小风景",
+   "category": "aura",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "bigmouth",
+    "claude",
+    "slime",
+    "armadillo"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:81",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "bubbles",
+   "name": "轻泡泡",
+   "category": "aura",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "bigmouth",
+    "claude",
+    "slime",
+    "armadillo"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:94",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "paper_ring",
+   "name": "纸叶环",
+   "category": "aura",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "bigmouth",
+    "claude",
+    "slime",
+    "armadillo"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:107",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "bigmouth_palette",
+   "name": "暖杏配色",
+   "category": "color",
+   "price": 3600,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [
+    "bigmouth"
+   ],
+   "unlock_alternatives": {},
+   "targets": [
+    "bigmouth"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:120",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "claude_palette",
+   "name": "嫩叶虎斑",
+   "category": "color",
+   "price": 3600,
+   "currency": "gold",
+   "unlock_level": 60,
+   "prereq_any": [
+    "claude"
+   ],
+   "unlock_alternatives": {
+    "claude": "paper"
+   },
+   "targets": [
+    "claude"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:130",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "slime_palette",
+   "name": "青芽配色",
+   "category": "color",
+   "price": 3600,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "slime"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:140",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "armadillo_palette",
+   "name": "苔绿甲色",
+   "category": "color",
+   "price": 3600,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "armadillo"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:150",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "bigmouth_garden",
+   "name": "萝卜巡田装",
+   "category": "skin",
+   "price": 30000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [
+    "bigmouth"
+   ],
+   "unlock_alternatives": {},
+   "targets": [
+    "bigmouth"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:160",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "claude_garden",
+   "name": "金麦田园装",
+   "category": "skin",
+   "price": 30000,
+   "currency": "gold",
+   "unlock_level": 60,
+   "prereq_any": [
+    "claude"
+   ],
+   "unlock_alternatives": {
+    "claude": "paper"
+   },
+   "targets": [
+    "claude"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:170",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "slime_garden",
+   "name": "叶托软糖",
+   "category": "skin",
+   "price": 30000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "slime"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:180",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "armadillo_garden",
+   "name": "田间邮差",
+   "category": "skin",
+   "price": 30000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "armadillo"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_catalog.json:190",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "healer_fieldwear",
+   "name": "药圃小帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:55",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "healer"
+   ]
+  },
+  {
+   "id": "longneck_fieldwear",
+   "name": "巡田贝雷帽",
+   "category": "hat",
+   "price": 10800,
+   "currency": "gold",
+   "unlock_level": 3,
+   "prereq_any": [
+    "longneck"
+   ],
+   "unlock_alternatives": {},
+   "targets": [
+    "longneck"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:65",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "fog_fieldwear",
+   "name": "晨雾睡帽",
+   "category": "hat",
+   "price": 10800,
+   "currency": "gold",
+   "unlock_level": 10,
+   "prereq_any": [
+    "fog"
+   ],
+   "unlock_alternatives": {},
+   "targets": [
+    "fog"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:75",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "mushroom_fieldwear",
+   "name": "菌林小礼帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:85",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "mushroom"
+   ]
+  },
+  {
+   "id": "bell_fieldwear",
+   "name": "铃兰花帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:95",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "bell"
+   ]
+  },
+  {
+   "id": "deepseek_fieldwear",
+   "name": "田埂训练帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:105",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "deepseek"
+   ]
+  },
+  {
+   "id": "shell_slime_fieldwear",
+   "name": "硬壳护帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:115",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "shell_slime"
+   ]
+  },
+  {
+   "id": "roller_fieldwear",
+   "name": "疾风骑士帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:125",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "roller"
+   ]
+  },
+  {
+   "id": "sprout_slime_fieldwear",
+   "name": "嫩芽花帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:135",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "sprout_slime"
+   ]
+  },
+  {
+   "id": "herb_snail_fieldwear",
+   "name": "药草小帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:145",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "herb_snail"
+   ]
+  },
+  {
+   "id": "burrow_mole_fieldwear",
+   "name": "地洞探路帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:155",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "burrow_mole"
+   ]
+  },
+  {
+   "id": "slimelet_fieldwear",
+   "name": "花苞软帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:165",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "slimelet"
+   ]
+  },
+  {
+   "id": "dew_charms",
+   "name": "晨露水滴",
+   "category": "aura",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "healer",
+    "longneck",
+    "fog",
+    "mushroom",
+    "bell",
+    "deepseek",
+    "shell_slime",
+    "roller",
+    "sprout_slime",
+    "herb_snail",
+    "burrow_mole",
+    "slimelet"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:175",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "seed_sparks",
+   "name": "金穗星光",
+   "category": "aura",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "healer",
+    "longneck",
+    "fog",
+    "mushroom",
+    "bell",
+    "deepseek",
+    "shell_slime",
+    "roller",
+    "sprout_slime",
+    "herb_snail",
+    "burrow_mole",
+    "slimelet"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:196",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "petal_drift",
+   "name": "花田落瓣",
+   "category": "aura",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "healer",
+    "longneck",
+    "fog",
+    "mushroom",
+    "bell",
+    "deepseek",
+    "shell_slime",
+    "roller",
+    "sprout_slime",
+    "herb_snail",
+    "burrow_mole",
+    "slimelet"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:217",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "oat_bucket",
+   "name": "麦穗渔夫帽",
+   "category": "hat",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 10,
+   "prereq_any": [
+    "fog"
+   ],
+   "unlock_alternatives": {},
+   "targets": [
+    "fog"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:238",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "bigmouth",
+    "armadillo",
+    "fog",
+    "deepseek",
+    "shell_slime",
+    "herb_snail"
+   ]
+  },
+  {
+   "id": "berry_beret",
+   "name": "莓果贝雷帽",
+   "category": "hat",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 10,
+   "prereq_any": [
+    "fog"
+   ],
+   "unlock_alternatives": {},
+   "targets": [
+    "fog"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:253",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "bigmouth",
+    "armadillo",
+    "fog",
+    "mushroom",
+    "shell_slime",
+    "herb_snail"
+   ]
+  },
+  {
+   "id": "moon_cap",
+   "name": "月芽睡帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:268",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "bigmouth",
+    "armadillo",
+    "healer",
+    "mushroom",
+    "shell_slime",
+    "herb_snail",
+    "burrow_mole"
+   ]
+  },
+  {
+   "id": "beet_tophat",
+   "name": "甜菜小礼帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:284",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "bigmouth",
+    "claude",
+    "healer",
+    "mushroom",
+    "shell_slime",
+    "roller",
+    "burrow_mole"
+   ]
+  },
+  {
+   "id": "daisy_bonnet",
+   "name": "小雏菊花帽",
+   "category": "hat",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:300",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "claude",
+    "healer",
+    "mushroom",
+    "bell",
+    "roller",
+    "burrow_mole"
+   ]
+  },
+  {
+   "id": "harbor_cap",
+   "name": "浅海水手帽",
+   "category": "hat",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 3,
+   "prereq_any": [
+    "longneck"
+   ],
+   "unlock_alternatives": {},
+   "targets": [
+    "longneck"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:315",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "claude",
+    "healer",
+    "longneck",
+    "bell",
+    "roller",
+    "burrow_mole",
+    "slimelet"
+   ]
+  },
+  {
+   "id": "chestnut_cap",
+   "name": "栗壳护帽",
+   "category": "hat",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 3,
+   "prereq_any": [
+    "longneck"
+   ],
+   "unlock_alternatives": {},
+   "targets": [
+    "longneck"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:331",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "claude",
+    "slime",
+    "longneck",
+    "bell",
+    "roller",
+    "sprout_slime",
+    "slimelet"
+   ]
+  },
+  {
+   "id": "orchard_cap",
+   "name": "果园鸭舌帽",
+   "category": "hat",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 3,
+   "prereq_any": [
+    "longneck"
+   ],
+   "unlock_alternatives": {},
+   "targets": [
+    "longneck"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:347",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "slime",
+    "longneck",
+    "bell",
+    "deepseek",
+    "sprout_slime",
+    "slimelet"
+   ]
+  },
+  {
+   "id": "tulip_hat",
+   "name": "郁金香花帽",
+   "category": "hat",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 3,
+   "prereq_any": [
+    "longneck",
+    "fog"
+   ],
+   "unlock_alternatives": {},
+   "targets": [
+    "longneck",
+    "fog"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:362",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "slime",
+    "longneck",
+    "fog",
+    "deepseek",
+    "sprout_slime",
+    "slimelet"
+   ]
+  },
+  {
+   "id": "winter_beanie",
+   "name": "雪团针织帽",
+   "category": "hat",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 10,
+   "prereq_any": [
+    "fog"
+   ],
+   "unlock_alternatives": {},
+   "targets": [
+    "fog"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:377",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "slime",
+    "armadillo",
+    "fog",
+    "deepseek",
+    "sprout_slime",
+    "herb_snail"
+   ]
+  },
+  {
+   "id": "clover_pin",
+   "name": "三叶草发卡",
+   "category": "hair",
+   "price": 4200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "bigmouth",
+    "slime",
+    "fog",
+    "deepseek",
+    "sprout_slime",
+    "slimelet"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:392",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "berry_pin",
+   "name": "双莓果发卡",
+   "category": "hair",
+   "price": 4200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "bigmouth",
+    "healer",
+    "fog",
+    "deepseek",
+    "herb_snail",
+    "slimelet"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:407",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "moon_barrette",
+   "name": "月牙发夹",
+   "category": "hair",
+   "price": 4200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "bigmouth",
+    "healer",
+    "mushroom",
+    "deepseek",
+    "herb_snail"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:422",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "ribbon_clip",
+   "name": "浅蓝蝴蝶结",
+   "category": "hair",
+   "price": 4200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "claude",
+    "healer",
+    "mushroom",
+    "shell_slime",
+    "herb_snail"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:436",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "petal_pin",
+   "name": "桃花头饰",
+   "category": "hair",
+   "price": 4200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "claude",
+    "longneck",
+    "mushroom",
+    "shell_slime",
+    "burrow_mole"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:450",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "fern_barrette",
+   "name": "蕨叶发夹",
+   "category": "hair",
+   "price": 4200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "claude",
+    "longneck",
+    "bell",
+    "shell_slime",
+    "burrow_mole"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:464",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "star_pin",
+   "name": "蜂蜜星发卡",
+   "category": "hair",
+   "price": 4200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "slime",
+    "longneck",
+    "bell",
+    "sprout_slime",
+    "burrow_mole"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:478",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "shell_ornament",
+   "name": "珍珠贝头饰",
+   "category": "hair",
+   "price": 4200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "slime",
+    "fog",
+    "bell",
+    "sprout_slime",
+    "slimelet"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_expansion.json:492",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "deepseek_gamini",
+   "name": "青藤主场装",
+   "category": "skin",
+   "price": 30000,
+   "currency": "gold",
+   "unlock_level": 40,
+   "prereq_any": [
+    "deepseek"
+   ],
+   "unlock_alternatives": {
+    "deepseek": "orbit"
+   },
+   "targets": [
+    "deepseek"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_disguises.json:5",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "deepseek_gqt",
+   "name": "莓红客场装",
+   "category": "skin",
+   "price": 30000,
+   "currency": "gold",
+   "unlock_level": 40,
+   "prereq_any": [
+    "deepseek"
+   ],
+   "unlock_alternatives": {
+    "deepseek": "orbit"
+   },
+   "targets": [
+    "deepseek"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_disguises.json:15",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "claude_coco",
+   "name": "暮灰虎斑装",
+   "category": "skin",
+   "price": 30000,
+   "currency": "gold",
+   "unlock_level": 60,
+   "prereq_any": [
+    "claude"
+   ],
+   "unlock_alternatives": {
+    "claude": "paper"
+   },
+   "targets": [
+    "claude"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_disguises.json:25",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "claude_doubao",
+   "name": "雪绒虎斑装",
+   "category": "skin",
+   "price": 30000,
+   "currency": "gold",
+   "unlock_level": 60,
+   "prereq_any": [
+    "claude"
+   ],
+   "unlock_alternatives": {
+    "claude": "paper"
+   },
+   "targets": [
+    "claude"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shop_disguises.json:35",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "shell_thrower_harvest",
+   "name": "栗壳丰收装",
+   "category": "skin",
+   "price": 30000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "shell_thrower"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_shell_thrower.json:10",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "chestnut_slinger_tea",
+   "name": "青瓷栗铺",
+   "category": "skin",
+   "price": 30000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "chestnut_slinger"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s7_chestnut_slinger.json:19",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "clover_medic_maple",
+   "name": "枫糖药果",
+   "category": "skin",
+   "price": 23000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "clover_medic"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_battle_support.json:98",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "wind_hare_twilight",
+   "name": "晚风哨兔",
+   "category": "skin",
+   "price": 24000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "wind_hare"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_battle_support.json:109",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "brass_beetle_rose",
+   "name": "玫瑰铜铃",
+   "category": "skin",
+   "price": 26000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "brass_beetle"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_battle_support.json:120",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "frost_moth_pearl",
+   "name": "珠霜扇蛾",
+   "category": "skin",
+   "price": 28000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "frost_moth"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_battle_support.json:131",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "shell_thrower_acorn_hat",
+   "name": "橡果贝雷帽",
+   "category": "accessory",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_battle_support.json:142",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "shell_thrower"
+   ]
+  },
+  {
+   "id": "shell_thrower_sun_hat",
+   "name": "雏菊草帽",
+   "category": "accessory",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_battle_support.json:153",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "shell_thrower"
+   ]
+  },
+  {
+   "id": "shell_thrower_court_cap",
+   "name": "种子球场帽",
+   "category": "accessory",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_battle_support.json:164",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "shell_thrower"
+   ]
+  },
+  {
+   "id": "shell_thrower_night_cap",
+   "name": "星尖晚安帽",
+   "category": "accessory",
+   "price": 0,
+   "currency": "unavailable",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": false,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "已下架；只保留历史所有权",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/data/s5_battle_support.json:175",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": [
+    "shell_thrower"
+   ]
+  },
+  {
+   "id": "scene_plot_terraces",
+   "name": "溪谷梯田",
+   "category": "scene",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_plot"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:8",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_plot_keyhole",
+   "name": "钥匙孔菜园",
+   "category": "scene",
+   "price": 0,
+   "currency": "material",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_plot"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "材料兑换",
+   "exchange_n": 3,
+   "exchange_item": "daikon",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:18",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_plot_canals",
+   "name": "十字水渠田",
+   "category": "scene",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_plot"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:28",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_plot_hotbed",
+   "name": "半棚暖床",
+   "category": "scene",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_plot"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:38",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_plot_stump",
+   "name": "树墩菜圃",
+   "category": "scene",
+   "price": 0,
+   "currency": "material",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_plot"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "材料兑换",
+   "exchange_n": 3,
+   "exchange_item": "edamame",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:48",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_plot_sundial",
+   "name": "向日轮作圃",
+   "category": "scene",
+   "price": 0,
+   "currency": "token",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_plot"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "徽章兑换",
+   "exchange_n": 2,
+   "exchange_item": "play_ball",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:58",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_seed_sack",
+   "name": "束口麻布种袋",
+   "category": "scene",
+   "price": 4800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_seed"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:68",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_seed_jar",
+   "name": "玻璃种子罐",
+   "category": "scene",
+   "price": 4800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_seed"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:78",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_seed_envelope",
+   "name": "种子邮封",
+   "category": "scene",
+   "price": 4800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_seed"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:88",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_seed_tin",
+   "name": "掀盖种子铁盒",
+   "category": "scene",
+   "price": 4800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_seed"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:98",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_seed_gourd",
+   "name": "葫芦种子瓶",
+   "category": "scene",
+   "price": 0,
+   "currency": "material",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_seed"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "材料兑换",
+   "exchange_n": 2,
+   "exchange_item": "carrot",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:108",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_seed_pouch",
+   "name": "叶片折叠种包",
+   "category": "scene",
+   "price": 0,
+   "currency": "material",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_seed"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "材料兑换",
+   "exchange_n": 2,
+   "exchange_item": "leafy",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:118",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_cart_barrow",
+   "name": "独轮菜车",
+   "category": "scene",
+   "price": 9600,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_cart"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:128",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_cart_covered",
+   "name": "布篷菜车",
+   "category": "scene",
+   "price": 9600,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_cart"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:138",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_cart_tram",
+   "name": "田间小轨车",
+   "category": "scene",
+   "price": 9600,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_cart"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:148",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_cart_handtruck",
+   "name": "立式推货车",
+   "category": "scene",
+   "price": 9600,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_cart"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:158",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_cart_bicycle",
+   "name": "脚踏运菜三轮",
+   "category": "scene",
+   "price": 0,
+   "currency": "token",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_cart"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "徽章兑换",
+   "exchange_n": 2,
+   "exchange_item": "play_pinball",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:168",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_cart_flatbed",
+   "name": "竹筐板车",
+   "category": "scene",
+   "price": 0,
+   "currency": "material",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_cart"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "材料兑换",
+   "exchange_n": 3,
+   "exchange_item": "pumpkin",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:178",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_basket_crate",
+   "name": "木格粮箱",
+   "category": "scene",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_basket"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:188",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_basket_tub",
+   "name": "双耳存粮桶",
+   "category": "scene",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_basket"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:198",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_basket_crock",
+   "name": "陶瓮储粮筐",
+   "category": "scene",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_basket"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:208",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_basket_trug",
+   "name": "长柄扁篮",
+   "category": "scene",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_basket"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:218",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_basket_hamper",
+   "name": "掀盖藤粮箱",
+   "category": "scene",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_basket"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:228",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_basket_leafwrap",
+   "name": "荷叶兜粮篮",
+   "category": "scene",
+   "price": 0,
+   "currency": "material",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_basket"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "材料兑换",
+   "exchange_n": 3,
+   "exchange_item": "tomato",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scene_models.json:238",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_plot_straw",
+   "name": "稻草田地",
+   "category": "scene",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_plot"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:41",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_plot_moss",
+   "name": "苔绿田地",
+   "category": "scene",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_plot"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:51",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_plot_river",
+   "name": "溪蓝田地",
+   "category": "scene",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_plot"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:61",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_plot_berry",
+   "name": "莓红田地",
+   "category": "scene",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_plot"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:71",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_plot_plum",
+   "name": "暮紫田地",
+   "category": "scene",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_plot"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:81",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_plot_honey",
+   "name": "蜜橙田地",
+   "category": "scene",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_plot"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:91",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_seed_straw",
+   "name": "稻草种袋",
+   "category": "scene",
+   "price": 3600,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_seed"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:101",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_seed_moss",
+   "name": "苔绿种袋",
+   "category": "scene",
+   "price": 3600,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_seed"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:111",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_seed_river",
+   "name": "溪蓝种袋",
+   "category": "scene",
+   "price": 3600,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_seed"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:121",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_seed_berry",
+   "name": "莓红种袋",
+   "category": "scene",
+   "price": 3600,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_seed"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:131",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_seed_plum",
+   "name": "暮紫种袋",
+   "category": "scene",
+   "price": 3600,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_seed"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:141",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_seed_honey",
+   "name": "蜜橙种袋",
+   "category": "scene",
+   "price": 3600,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_seed"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:151",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_cart_straw",
+   "name": "稻草运菜车",
+   "category": "scene",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_cart"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:161",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_cart_moss",
+   "name": "苔绿运菜车",
+   "category": "scene",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_cart"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:171",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_cart_river",
+   "name": "溪蓝运菜车",
+   "category": "scene",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_cart"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:181",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_cart_berry",
+   "name": "莓红运菜车",
+   "category": "scene",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_cart"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:191",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_basket_straw",
+   "name": "稻草粮筐",
+   "category": "scene",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_basket"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:201",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_basket_moss",
+   "name": "苔绿粮筐",
+   "category": "scene",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_basket"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:211",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_basket_river",
+   "name": "溪蓝粮筐",
+   "category": "scene",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_basket"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:221",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "scene_basket_berry",
+   "name": "莓红粮筐",
+   "category": "scene",
+   "price": 5400,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_basket"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "场景物件对应的田地/种子/车/筐；不改变属性",
+   "source": "game/data/s5_shop_scenes.json:231",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "m16_folded_leaf_cuff",
+   "name": "折叶琥珀耳扣",
+   "category": "hair",
+   "price": 4200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [
+    "bigmouth",
+    "claude"
+   ],
+   "unlock_alternatives": {
+    "claude": "paper"
+   },
+   "targets": [
+    "bigmouth",
+    "claude"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/scripts/garden_guard/m16_wardrobe.gd:35",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "m16_paper_moth",
+   "name": "纸鸢夜蛾",
+   "category": "aura",
+   "price": 7200,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "bigmouth",
+    "claude",
+    "healer",
+    "longneck",
+    "fog",
+    "mushroom",
+    "bell",
+    "deepseek",
+    "slime",
+    "armadillo",
+    "shell_slime",
+    "roller",
+    "sprout_slime",
+    "herb_snail",
+    "burrow_mole",
+    "slimelet",
+    "shell_thrower"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "依对应目标：守卫E0主线/小院/桌宠，敌人主线，进化本体优先；打字固定默认外观",
+   "source": "game/scripts/garden_guard/m16_wardrobe.gd:36",
+   "source_logic": "s5_cosmetics.gd:55–97,199–228",
+   "archived_targets": []
+  },
+  {
+   "id": "s74_landmark_home_spring_default",
+   "name": "花冠种子仓",
+   "category": "warehouse",
+   "price": 0,
+   "currency": "free",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": false,
+   "owned_default": true,
+   "repeatable": false,
+   "status": "区域默认，不作为可购SKU",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-01仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:16",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-01"
+  },
+  {
+   "id": "s74_landmark_home_spring_pear_glass_bloom",
+   "name": "梨雪花房",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-01仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:18",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-01"
+  },
+  {
+   "id": "s74_landmark_home_spring_mint_roof_vent",
+   "name": "薄荷风窗塔",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-01仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:19",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-01"
+  },
+  {
+   "id": "s74_landmark_home_spring_honey_seed_exchange",
+   "name": "蜜陶育苗集",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-01仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:20",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-01"
+  },
+  {
+   "id": "s74_landmark_home_spring_blue_rain_nursery",
+   "name": "雨铃育苗仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-01仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:21",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-01"
+  },
+  {
+   "id": "s74_landmark_home_summer_default",
+   "name": "碧轮磨粮站",
+   "category": "warehouse",
+   "price": 0,
+   "currency": "free",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": false,
+   "owned_default": true,
+   "repeatable": false,
+   "status": "区域默认，不作为可购SKU",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-02仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:28",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-02"
+  },
+  {
+   "id": "s74_landmark_home_summer_double_blue_mill",
+   "name": "双轮青釉磨仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-02仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:30",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-02"
+  },
+  {
+   "id": "s74_landmark_home_summer_white_sail_grain_quay",
+   "name": "白帆转运粮栈",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-02仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:31",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-02"
+  },
+  {
+   "id": "s74_landmark_home_summer_brass_lock_granary",
+   "name": "铜钟闸站仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-02仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:32",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-02"
+  },
+  {
+   "id": "s74_landmark_home_summer_blue_moon_mill",
+   "name": "月汀望灯仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-02仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:33",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-02"
+  },
+  {
+   "id": "s74_landmark_home_autumn_default",
+   "name": "铜脊双阁",
+   "category": "warehouse",
+   "price": 0,
+   "currency": "free",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": false,
+   "owned_default": true,
+   "repeatable": false,
+   "status": "区域默认，不作为可购SKU",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-03仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:40",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-03"
+  },
+  {
+   "id": "s74_landmark_home_autumn_harvest_bell_gate",
+   "name": "丰收钟楼",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-03仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:42",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-03"
+  },
+  {
+   "id": "s74_landmark_home_autumn_orchard_fair_canopy",
+   "name": "梨花果市棚",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-03仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:43",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-03"
+  },
+  {
+   "id": "s74_landmark_home_autumn_cedar_step_wagon",
+   "name": "青檐叠仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-03仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:44",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-03"
+  },
+  {
+   "id": "s74_landmark_home_autumn_cider_bakehouse",
+   "name": "苹果烤陶仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-03仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:45",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-03"
+  },
+  {
+   "id": "s74_landmark_home_forest_default",
+   "name": "橡灯根仓",
+   "category": "warehouse",
+   "price": 0,
+   "currency": "free",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": false,
+   "owned_default": true,
+   "repeatable": false,
+   "status": "区域默认，不作为可购SKU",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-04仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:52",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-04"
+  },
+  {
+   "id": "s74_landmark_home_forest_hanging_acorn_pods",
+   "name": "垂果环仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-04仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:54",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-04"
+  },
+  {
+   "id": "s74_landmark_home_forest_woodcutter_hoist",
+   "name": "绳轮吊粮仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-04仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:55",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-04"
+  },
+  {
+   "id": "s74_landmark_home_forest_dew_leaf_crown",
+   "name": "卷叶接露仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-04仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:56",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-04"
+  },
+  {
+   "id": "s74_landmark_home_forest_boughside_loft",
+   "name": "月枝挑檐仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-04仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:57",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-04"
+  },
+  {
+   "id": "s74_landmark_home_snow_default",
+   "name": "极光穹仓·暖陶",
+   "category": "warehouse",
+   "price": 0,
+   "currency": "free",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": false,
+   "owned_default": true,
+   "repeatable": false,
+   "status": "区域默认，不作为可购SKU",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-05仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:64",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-05"
+  },
+  {
+   "id": "s74_landmark_home_snow_aurora_cold",
+   "name": "极光穹仓·冷蓝",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-05仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:66",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-05"
+  },
+  {
+   "id": "s74_landmark_home_snow_frost_vent_stack",
+   "name": "霜檐三烟囱",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-05仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:67",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-05"
+  },
+  {
+   "id": "s74_landmark_home_snow_aurora_prism",
+   "name": "冰晶折光仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-05仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:68",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-05"
+  },
+  {
+   "id": "s74_landmark_home_snow_alpine_beacon",
+   "name": "高山巡灯仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-05仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:69",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-05"
+  },
+  {
+   "id": "s74_landmark_home_snow_berry_warming_depot",
+   "name": "梅莓暖炭仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-05仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:70",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-05"
+  },
+  {
+   "id": "s74_landmark_home_ancient_default",
+   "name": "古根青玉阶库",
+   "category": "warehouse",
+   "price": 0,
+   "currency": "free",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": false,
+   "owned_default": true,
+   "repeatable": false,
+   "status": "区域默认，不作为可购SKU",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-06仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:77",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-06"
+  },
+  {
+   "id": "s74_landmark_home_ancient_bronze_cross_ridge",
+   "name": "铜脊锁仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-06仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:79",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-06"
+  },
+  {
+   "id": "s74_landmark_home_ancient_jade_double_stelae",
+   "name": "双碑玉门仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-06仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:80",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-06"
+  },
+  {
+   "id": "s74_landmark_home_ancient_silver_root_clamp",
+   "name": "银根抱印仓",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-06仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:81",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-06"
+  },
+  {
+   "id": "s74_landmark_home_ancient_stone_archive_shelves",
+   "name": "叠匣藏谷库",
+   "category": "warehouse",
+   "price": 8800,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [
+    "scene_home"
+   ],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": "",
+   "exchange_item": "",
+   "usage": "region-06仅对应区域、按路口朝向；四向只买一款",
+   "source": "game/data/s7_4_landmark_homes.json:82",
+   "source_logic": "s7_4_landmark_homes.gd:97–130",
+   "region": "region-06"
+  },
+  {
+   "id": "toy/bell_ball",
+   "name": "小铃球",
+   "category": "toy",
+   "price": 9000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "桌宠/小院相关互动；小铃球既是玩具也是可摆家具，但权益只买一次。",
+   "source": "game/scripts/garden_guard/s5_companion.gd:18",
+   "source_logic": "s5_companion.gd:163–177,195–201"
+  },
+  {
+   "id": "toy/pinwheel",
+   "name": "纸风车",
+   "category": "toy",
+   "price": 13500,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "桌宠/小院相关互动；小铃球既是玩具也是可摆家具，但权益只买一次。",
+   "source": "game/scripts/garden_guard/s5_companion.gd:19",
+   "source_logic": "s5_companion.gd:163–177,195–201"
+  },
+  {
+   "id": "toy/bubbles",
+   "name": "泡泡水",
+   "category": "toy",
+   "price": 10500,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "桌宠/小院相关互动；小铃球既是玩具也是可摆家具，但权益只买一次。",
+   "source": "game/scripts/garden_guard/s5_companion.gd:20",
+   "source_logic": "s5_companion.gd:163–177,195–201"
+  },
+  {
+   "id": "toy/feather",
+   "name": "羽毛棒",
+   "category": "toy",
+   "price": 12000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "桌宠/小院相关互动；小铃球既是玩具也是可摆家具，但权益只买一次。",
+   "source": "game/scripts/garden_guard/s5_companion.gd:21",
+   "source_logic": "s5_companion.gd:163–177,195–201"
+  },
+  {
+   "id": "toy/yarn",
+   "name": "毛线球",
+   "category": "toy",
+   "price": 13500,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "桌宠/小院相关互动；小铃球既是玩具也是可摆家具，但权益只买一次。",
+   "source": "game/scripts/garden_guard/s5_companion.gd:22",
+   "source_logic": "s5_companion.gd:163–177,195–201"
+  },
+  {
+   "id": "toy/music_box",
+   "name": "音乐盒",
+   "category": "toy",
+   "price": 18000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "桌宠/小院相关互动；小铃球既是玩具也是可摆家具，但权益只买一次。",
+   "source": "game/scripts/garden_guard/s5_companion.gd:23",
+   "source_logic": "s5_companion.gd:163–177,195–201"
+  },
+  {
+   "id": "furniture/cushion",
+   "name": "软垫",
+   "category": "furniture",
+   "price": 10500,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "桌宠菜单真实购买；音乐盒家具和同名玩具是独立权益。",
+   "source": "game/scripts/garden_guard/s5_pet_profiles.gd:116",
+   "source_logic": "s5_companion.gd:179–193; s6_pet_menu.gd:914–929"
+  },
+  {
+   "id": "furniture/plant",
+   "name": "盆栽",
+   "category": "furniture",
+   "price": 9000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "桌宠菜单真实购买；音乐盒家具和同名玩具是独立权益。",
+   "source": "game/scripts/garden_guard/s5_pet_profiles.gd:118",
+   "source_logic": "s5_companion.gd:179–193; s6_pet_menu.gd:914–929"
+  },
+  {
+   "id": "furniture/music_box",
+   "name": "音乐盒",
+   "category": "furniture",
+   "price": 16500,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "桌宠菜单真实购买；音乐盒家具和同名玩具是独立权益。",
+   "source": "game/scripts/garden_guard/s5_pet_profiles.gd:120",
+   "source_logic": "s5_companion.gd:179–193; s6_pet_menu.gd:914–929"
+  },
+  {
+   "id": "furniture/bowl",
+   "name": "食盆",
+   "category": "furniture",
+   "price": 9000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": false,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "桌宠菜单真实购买；音乐盒家具和同名玩具是独立权益。",
+   "source": "game/scripts/garden_guard/s5_pet_profiles.gd:114",
+   "source_logic": "s5_companion.gd:179–193; s6_pet_menu.gd:914–929"
+  },
+  {
+   "id": "field_water",
+   "name": "田园浇水壶",
+   "category": "consumable",
+   "price": 6000,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": true,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "备战时消耗，库存可重复买，不计收藏毕业。",
+   "source": "game/scripts/garden_guard/s7_harvest_water.gd:4",
+   "source_logic": "s7_harvest_water.gd:12–36"
+  },
+  {
+   "id": "pack/deluxe",
+   "name": "豪华卡包",
+   "category": "pack",
+   "price": 7900,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": true,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "游乐园：可反复购买，75格图鉴；卡不是金币零售价SKU。",
+   "source": "game/data/economy_v3.json:670",
+   "source_logic": "m14/generated/core/candidate_base.gd:3457–3497"
+  },
+  {
+   "id": "pack/normal",
+   "name": "普通卡包",
+   "category": "pack",
+   "price": 1900,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": true,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "游乐园：可反复购买，75格图鉴；卡不是金币零售价SKU。",
+   "source": "game/data/economy_v3.json:689",
+   "source_logic": "m14/generated/core/candidate_base.gd:3457–3497"
+  },
+  {
+   "id": "pack/premium",
+   "name": "高级卡包",
+   "category": "pack",
+   "price": 3900,
+   "currency": "gold",
+   "unlock_level": 0,
+   "prereq_any": [],
+   "unlock_alternatives": {},
+   "targets": [],
+   "is_purchasable": true,
+   "owned_default": false,
+   "repeatable": true,
+   "status": "可购买",
+   "exchange_n": 0,
+   "exchange_item": "",
+   "usage": "游乐园：可反复购买，75格图鉴；卡不是金币零售价SKU。",
+   "source": "game/data/economy_v3.json:708",
+   "source_logic": "m14/generated/core/candidate_base.gd:3457–3497"
+  }
+ ],
+ "cards": {
+  "packs": {
+   "deluxe": {
+    "name": "豪华卡包",
+    "pay": [
+     600,
+     800,
+     1200,
+     3400,
+     34000
+    ],
+    "pity": 14,
+    "price": 7900,
+    "weights": [
+     630,
+     252,
+     88,
+     20,
+     10
+    ]
+   },
+   "normal": {
+    "name": "普通卡包",
+    "pay": [
+     200,
+     400,
+     500,
+     1400,
+     6800
+    ],
+    "pity": 25,
+    "price": 1900,
+    "weights": [
+     665,
+     265,
+     50,
+     16,
+     4
+    ]
+   },
+   "premium": {
+    "name": "高级卡包",
+    "pay": [
+     300,
+     600,
+     1100,
+     3000,
+     16400
+    ],
+    "pity": 20,
+    "price": 3900,
+    "weights": [
+     648,
+     252,
+     72,
+     22,
+     6
+    ]
+   }
+  },
+  "rules": {
+   "cards_per_pack": 5,
+   "floor_star": 2,
+   "first_copy": [
+    3,
+    2
+   ],
+   "page_size": 9
+  },
+  "pool_size": 15,
+  "pool_ids": [
+   "bigmouth",
+   "healer",
+   "longneck",
+   "fog",
+   "mushroom",
+   "bell",
+   "deepseek",
+   "claude",
+   "slime",
+   "armadillo",
+   "shell_slime",
+   "roller",
+   "sprout_slime",
+   "herb_snail",
+   "burrow_mole"
+  ],
+  "page_gold_per_star": 2000,
+  "policy": "same-style pity; distinct identities within each pack; first id×star = ceil(1.5x); page claim requires eligible page open"
+ }
+}

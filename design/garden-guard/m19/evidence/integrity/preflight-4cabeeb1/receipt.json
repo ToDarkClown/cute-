@@ -1,0 +1,83 @@
+{
+  "m13": {
+    "exit": 0,
+    "seconds": 0.187,
+    "sha256": "c16313fac67b9d74711a22ae752f9cf6445268818eaf20afa4a5e33b32cb2711",
+    "cmd": [
+      "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "tools/m13_core_projection.py"
+    ],
+    "log": "m13.log"
+  },
+  "m14": {
+    "exit": 1,
+    "seconds": 0.172,
+    "sha256": "176b1042cedc1ca99fa5242d2734d6397a760514c6d55b2f3186c8cf9060485f",
+    "cmd": [
+      "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "tools/m14_runtime_projection.py",
+      "--check"
+    ],
+    "log": "m14.log"
+  },
+  "formal": {
+    "exit": 0,
+    "seconds": 1.485,
+    "sha256": "7da1155d75c70aaab0de38587573af55b87b3aa5d7658e815e2588bad5c8ebbd",
+    "cmd": [
+      "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "tools/check_m15_formal.py"
+    ],
+    "log": "formal.log"
+  },
+  "policy": {
+    "exit": 1,
+    "seconds": 0.812,
+    "sha256": "ad1e215e17a5d5271a4a192c1b798d8b5a7010310af92dc96a83b2b021edb625",
+    "cmd": [
+      "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "tools/m15_export_policy.py"
+    ],
+    "log": "policy.log"
+  },
+  "license": {
+    "exit": 0,
+    "seconds": 1.906,
+    "sha256": "f247a5d13c81c274c596424fdea55c82a3e5134e814ab2ac45a962bbd21dc8e3",
+    "cmd": [
+      "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "tools/check_licenses.py",
+      "--report",
+      "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\preflight-4cabeeb1\\license.json"
+    ],
+    "log": "license.log"
+  },
+  "docs": {
+    "exit": 0,
+    "seconds": 0.063,
+    "sha256": "abdc0b2d9707731637407f8fd9accbdab682258181787efe1a697cbf8a92a2f3",
+    "cmd": [
+      "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "design/garden-guard/validate_plan.py"
+    ],
+    "log": "docs.log"
+  }
+}

@@ -5,6 +5,7 @@ extends RefCounted
 
 const CATALOG_PATH := "res://data/s7_4_landmark_homes.json"
 const SceneTheme := preload("res://scripts/garden_guard/s5_scene_theme.gd")
+const FunShop18 := preload("res://scripts/garden_guard/m18_fun_shop.gd")
 const REGION_ORDER := ["region-01", "region-02", "region-03", "region-04", "region-05", "region-06"]
 const DISPLAY_DESCRIPTIONS := {
 	"s74_landmark_home_spring_pear_glass_bloom": "白玻璃配梨花横架，春苗绕着种仓抽出新芽。",
@@ -189,6 +190,11 @@ static func _skin_texture_ready(spec: Dictionary, art: RefCounted) -> bool:
 ## 3) Non-campaign / unknown region -> theme's granary alias or spring default.
 static func resolve_battle_skin(model: RefCounted, battle: Dictionary, profile: Dictionary,
 		art: RefCounted, scene_theme: Dictionary = {}) -> Dictionary:
+	var m18_global := FunShop18.global_home_skin(profile)
+	if not m18_global.is_empty():
+		var m18_spec := FunShop18.landmark_home_spec(m18_global)
+		if not m18_spec.is_empty():
+			return m18_spec
 	var region_id := resolve_region_id(model, battle)
 	if not region_id.is_empty() and regions().has(region_id):
 		var eq_id := equipped_skin_id(profile, region_id)

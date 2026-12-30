@@ -2,6 +2,7 @@ extends Node2D
 
 const Particles = preload("res://scripts/garden_guard/s7_battle_particles.gd")
 const CombatMarks = preload("res://scripts/garden_guard/s7_4_combat_marks.gd")
+const BattleFlair18 = preload("res://scripts/garden_guard/m18_battle_flair.gd")
 
 const COLORS := {
 	"attack_up": Color("ffd15c"), "attack_down": Color("e49bc3"),
@@ -38,6 +39,8 @@ const SHOT_STYLES := {
 var bursts: Array[Dictionary] = []
 var shots: Array[Dictionary] = []
 var reduced_motion := false
+var custom_projectile_skin := ""
+var _shot_seq := 0
 var spore_floor:Node2D
 static var spore_feather:GradientTexture2D
 
@@ -110,8 +113,9 @@ func launch(style: String, from: Vector2, to: Vector2, seconds: float = .2, arc:
 	var lift := arc
 	if style == "spore": lift = maxf(arc, 26.0)
 	elif style == "paper": lift = maxf(arc, 20.0)
+	_shot_seq += 1
 	shots.append({"style": style, "from": from, "to": to, "time": 0.0,
-		"seconds": maxf(.09, seconds), "arc": lift * (.45 if reduced_motion else 1.0)})
+		"seconds": maxf(.09, seconds), "arc": lift * (.45 if reduced_motion else 1.0), "seq": _shot_seq})
 	queue_redraw()
 
 func launch_spore(from:Vector2, ground:Vector2, seconds:float, radius:float, actor:int, tick:int) -> void:
@@ -337,6 +341,8 @@ func draw_shot(shot: Dictionary) -> void:
 		"paper": Color("f7e3ae"), "spore": Color("dcbe8d"),
 		"mend": Color("cdeeae"), "mist": Color("dbe6e4")}[shot.style]
 	var fade := 1.0 - smoothstep(.86, 1.0, progress)
+	if BattleFlair18.draw_custom_shot(self, custom_projectile_skin, shot, head, heading, progress, fade, int(shot.get("seq", 0))):
+		return
 	for index in range(1, 4):
 		var back := clampf(progress - index * .045, 0.0, 1.0)
 		var point := shot_point(shot, back)

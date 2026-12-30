@@ -1,0 +1,17 @@
+﻿system,direction,formula_condition,amount,repeat,source,interpretation
+天赋,消费,逐级且父节点已买，通关门槛并足额,2038300,once per tier,s7_growth.gd:102–129; s5_model.gd:495–518,该分类全部档位合计，详见talents.csv。
+专精,消费,逐级且父节点已买，通关门槛并足额,728000,once per tier,s7_growth.gd:102–129; s5_model.gd:495–518,该分类全部档位合计，详见talents.csv。
+小院成长,消费,逐级且父节点已买，通关门槛并足额,315000,once per tier,s7_growth.gd:102–129; s5_model.gd:495–518,该分类全部档位合计，详见talents.csv。
+M16商城/aura,消费,符合至少一个目标；未拥有且余额足额,57600,once per SKU,data/shop_skus.csv#aura,8个SKU合计；不是每次消费。
+M16商城/color,消费,符合至少一个目标；未拥有且余额足额,14400,once per SKU,data/shop_skus.csv#color,4个SKU合计；不是每次消费。
+M16商城/furniture,消费,符合至少一个目标；未拥有且余额足额,45000,once per SKU,data/shop_skus.csv#furniture,4个SKU合计；不是每次消费。
+M16商城/hair,消费,符合至少一个目标；未拥有且余额足额,54000,once per SKU,data/shop_skus.csv#hair,12个SKU合计；不是每次消费。
+M16商城/hat,消费,符合至少一个目标；未拥有且余额足额,59400,once per SKU,data/shop_skus.csv#hat,9个SKU合计；不是每次消费。
+M16商城/scene,消费,符合至少一个目标；未拥有且余额足额,219600,once per SKU,data/shop_skus.csv#scene,36个SKU合计；不是每次消费。
+M16商城/skin,消费,符合至少一个目标；未拥有且余额足额,401000,once per SKU,data/shop_skus.csv#skin,14个SKU合计；不是每次消费。
+M16商城/toy,消费,符合至少一个目标；未拥有且余额足额,76500,once per SKU,data/shop_skus.csv#toy,6个SKU合计；不是每次消费。
+M16商城/warehouse,消费,符合至少一个目标；未拥有且余额足额,220000,once per SKU,data/shop_skus.csv#warehouse,25个SKU合计；不是每次消费。
+M18并行商城增量,消费,与M16互斥口径，不加入原版模拟,460600,once per SKU,data/m18_shop_overlay.csv,71个独立商品；另见58+2早期快照。
+撕包,消费,普通/高级/豪华；无待翻完包,1900/3900/7900,per pack,s5_app.gd:3682–3707,先扣、已建待领，不等于净损失。
+翻卡,收入,每张本ID本星第一次ceil(1.5×基本回收)，重复×1,视星/包,once per pack settlement,s5_card_collection.gd:256–304;s5_app.gd:settle_card_pack,两种回收均有，原子结算。
+图鉴页,收入,1–5星每星两页，每页实际集齐并打开,60000,once per page,s5_card_collection.gd:55–80;s5_app.gd:mark_card_dex_pages_viewed,全部10页合计；不能每包再计。

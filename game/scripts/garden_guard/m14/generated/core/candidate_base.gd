@@ -1,6 +1,8 @@
 extends "res://scripts/garden_guard/m14/generated/core/candidate_canvas.gd"
 const SHOP_VIEW = "res://scripts/garden_guard/s5_shop_view.gd"
 const CosmeticVisuals=preload("res://scripts/garden_guard/s5_cosmetic_visuals.gd")
+const FunShop18=preload("res://scripts/garden_guard/m18_fun_shop.gd")
+const BattleFlair18=preload("res://scripts/garden_guard/m18_battle_flair.gd")
 var shop_view: Control
 const MODERN_ARCADE_VIEW := "res://scripts/garden_guard/s5_arcade_view.gd"
 var _startup_arcade_loader: Thread
@@ -16,6 +18,8 @@ var warmed_mode_assets: Array[Resource] = []
 var arcade_cover_requests: Dictionary = {}
 const ArcadeLobby = preload("res://scripts/garden_guard/s7_arcade_lobby.gd")
 var cosmetic_visuals: RefCounted
+var m18_cursor_layer: CanvasLayer
+var m18_cursor_overlay: Control
 const ArcadeRegistry=preload("res://scripts/garden_guard/s5_arcade_registry.gd")
 const ArcadeHub=preload("res://scripts/garden_guard/s5_arcade_hub.gd")
 const Main5=preload("res://scripts/garden_guard/s5_main_view.gd")
@@ -459,6 +463,14 @@ func _ready() -> void:
 	add_child(tooltip_style)
 	tooltip_style.watch(get_window())
 	tooltip_style.watch(companion_window)
+	m18_cursor_layer = CanvasLayer.new()
+	m18_cursor_layer.name = "M18CursorLayer"
+	m18_cursor_layer.layer = 120
+	add_child(m18_cursor_layer)
+	m18_cursor_overlay = BattleFlair18.CursorOverlay.new()
+	m18_cursor_overlay.name = "M18CursorOverlay"
+	m18_cursor_layer.add_child(m18_cursor_overlay)
+	sync_m18_global_flair()
 	companion_root=Control.new();companion_root.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT);companion_root.theme=ui_theme;companion_window.add_child(companion_root)
 	companion_menu=Window.new()
 	companion_menu.name="CompanionMenu"
@@ -1796,7 +1808,7 @@ func show_notice(message: String, battle_failure: bool) -> void:
 	if toast==null:return
 	var failed := "失败" in message
 	var important := "保存失败" in message or message.begins_with("小游戏结算失败") or message.begins_with("存档需要")
-	var achievement := message.begins_with("成就达成")
+	var achievement := message.begins_with("成就达成") or (Engine.has_meta("garden_guard_player") and message.begins_with("荣誉手记"))
 	var priority := 2 if important else 1 if achievement else 0
 	if desktop_view!=null and desktop_view.activity_open() and not failed and not important and not (achievement and arcade_achievement_slot()):
 		return
@@ -2812,7 +2824,7 @@ func _process(dt: float) -> void:
 			dispatch_growth_toast()
 	window_check_timer+=dt
 	if window_check_timer>=1:window_check_timer=0;clamp_window()
-	if refresh_timer>=.1:refresh_timer=0;refresh_active_views();update_passthrough()
+	if refresh_timer>=.1:refresh_timer=0;refresh_active_views();update_passthrough();sync_m18_global_flair()
 	if visible and not small_mode() and not arcade_hub_open and not card_stage:main_view.sync_actors()
 	if wave_outro_battle.is_empty() and (guide_flags.has("new") or field_guide.visible or field_guide.owns_encounter_pause() or field_guide.encounter_blocker.visible or field_guide.wants_mechanic_hint()): field_guide.update_guide(dt)
 	if save_timer >= 5:
@@ -3269,7 +3281,11 @@ func on_menu_input(event: InputEvent) -> void:
 	if handle_economy_export(event) or (event is InputEventKey and handle_boss_key(event)):
 		companion_menu.set_input_as_handled()
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
-		call_deferred("dismiss_companion_menu")
+		if Engine.has_meta("garden_guard_player") and modal_back.is_valid() and (modal.find_child("M19HonorBook",true,false)!=null or modal.find_child("CardDexBook",true,false)!=null):
+			companion_menu.set_input_as_handled()
+			call_deferred("back_or_close_modal")
+		else:
+			call_deferred("dismiss_companion_menu")
 
 func dismiss_companion_menu() -> void:
 	if companion_menu.visible and menu_dismissible:close_modal()
@@ -3380,7 +3396,7 @@ func show_card_pack_shop(source: String = "") -> void:
 	opening.buy_hook=func(style):return purchase_card_pack(style)
 	opening.settle_hook=settle_card_pack
 	opening.set_coin_balance(model.state.profile.coins)
-	opening.set_dex_context(func(): return model.state.profile, art.card_portrait, model.state.settings.large_text, art)
+	opening.set_dex_context(func(): return model.state.profile, art.card_portrait, model.state.settings.large_text, art, mark_card_dex_seen)
 	opening.guardian_order = model.guardian_ids_by_food()
 	opening.dex_pages_viewed.connect(mark_card_dex_pages_viewed)
 	modal.add_child(opening)
@@ -3417,9 +3433,29 @@ func show_card_pack_shop(source: String = "") -> void:
 		finish_card_opening.call_deferred(opening))
 	opening.replay_requested.connect(func(_style):opening.set_meta("return_to_shop",true))
 
-func mark_card_dex_seen() -> void:
-	var fresh: Array = model.state.profile.card_dex_new
-	if not fresh.is_empty():
+func mark_card_dex_seen(visible_cells: Array = []) -> void:
+	var profile: Dictionary = model.state.profile
+	var fresh: Array = profile.card_dex_new
+	if bool(Engine.get_meta("garden_guard_player",false)):
+		# Opening a cover is not seeing a collectible. Legacy first-actor flags
+		# and new exact stars are acknowledged only on a real visible owned tile.
+		if visible_cells.is_empty() or preview or not editor_test_backup.is_empty() or store.blocked or save_failure: return
+		var key: String = preload("res://scripts/garden_guard/m19/album_marks.gd").KEY
+		var had_key := profile.has(key)
+		var old: Variant = profile.get(key)
+		var old_fresh := fresh.duplicate()
+		var changed: bool = preload("res://scripts/garden_guard/m19/album_marks.gd").acknowledge(profile, visible_cells)
+		for cell in visible_cells:
+			if cell is Dictionary and cell.get("id") is String and cell.get("star") is int and cell.star>=1 and cell.star<=5 and cell.id in fresh:
+				if CardCollection.has_cell(profile.card_dex,cell.id,cell.star):
+					fresh.erase(cell.id)
+					changed=true
+		if changed and not flush_save():
+			if had_key: profile[key] = old
+			else: profile.erase(key)
+			fresh.assign(old_fresh)
+		return
+	if visible_cells.is_empty() and not fresh.is_empty():
 		fresh.clear()
 		request_save()
 
@@ -3471,6 +3507,8 @@ func purchase_card_pack(style: String) -> Dictionary:
 	profile.card_pack_counter = serial
 	var payload := CardCollection.collect(model,art,style,StringName(id))
 	profile.card_pack_pending = CardCollection.pending_record(payload)
+	if Engine.has_meta("garden_guard_player") and not preview and editor_test_backup.is_empty():
+		preload("res://scripts/garden_guard/m19/album_marks.gd").record_purchase(profile, payload)
 	if not model.commit_economy(before):
 		return {"error":"保存失败，购买已撤销"}
 	main_view.refresh()
@@ -4149,6 +4187,7 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 		volume.theme_type_variation="CompanionMenuSlider"
 		if WINDOW_MUTE_KEYS.has(scope):
 			settings_toggle(audio_settings,"静音",WINDOW_MUTE_KEYS[scope],"关闭当前模式的声音。")
+		preload("res://scripts/garden_guard/audio_terms.gd").settings_link(audio_settings)
 		var assist: VBoxContainer = s4_menu.card_section(body, "辅助与引导")
 		var options: Container = s4_menu.card_grid(assist, 2)
 		for entry in [
@@ -4242,6 +4281,7 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 	elif WINDOW_MUTE_KEYS.has(scope):
 		settings_toggle(audio_card, "静音", WINDOW_MUTE_KEYS[scope], "关闭当前模式的声音。", "mono/mute", "tile_rose", false)
 
+	preload("res://scripts/garden_guard/audio_terms.gd").settings_link(audio_card)
 	var shortcut_section: VBoxContainer = s4_menu.card_section(right_col, "老板键")
 	var shortcut_card := UiKit.Journal.card_panel(shortcut_section, 12, 8)
 	var shortcut: Container = UiKit.Journal.settings_row(shortcut_card, "隐藏 / 恢复窗口", SHORTCUT_HELP, "mono/keyboard", "tile_leaf", true, false)
@@ -4279,6 +4319,8 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 	var assist: VBoxContainer = s4_menu.card_section(right_col, "辅助与引导")
 	var assist_card := UiKit.Journal.card_panel(assist, 12, 8)
 	settings_toggle(assist_card, "减少动作", "reduced_motion", "减少装饰动画与镜头晃动。", "mono/motion", "tile_sky", true)
+	if FunShop18.active():
+		settings_toggle(assist_card, "战场装扮清爽模式", "battle_cosmetic_fx_compact", "战斗中收敛动态飘落与背板面积，突出血条与来客。", "mono/motion", "tile_leaf", true)
 	settings_toggle(assist_card, "轻松模式", "easy_play", "小游戏启用更宽松的辅助规则。", "mono/gamepad", "tile_rose", true)
 	settings_toggle(assist_card, "新规则引导", "tutorial", "遇到新机制时弹出操作提示。", "mono/help", "tile_wheat", false)
 
@@ -4710,6 +4752,16 @@ func manage_input(event: InputEvent) -> void:
 			return
 		manage_window.set_input_as_handled()
 		call_deferred("close_manage_center")
+
+func sync_m18_global_flair() -> void:
+	if model == null or model.state.is_empty():
+		return
+	var profile: Dictionary = model.state.get("profile", {})
+	if audio != null:
+		audio.active_sfx_pack = FunShop18.global_equipped(profile, "sfx_pack")
+	if is_instance_valid(m18_cursor_overlay):
+		var c_id := FunShop18.global_equipped(profile, "cursor_fx")
+		m18_cursor_overlay.configure(c_id, not small_mode(), bool(model.state.get("settings", {}).get("reduced_motion", false)))
 
 func open_shop() -> void:
 	if garden_idle():

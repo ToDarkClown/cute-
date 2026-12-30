@@ -1,0 +1,10 @@
+﻿id,名称,样本,每小时净P10,每小时净P50,每小时净P90,资金门槛,入场门票,来源
+play_ball,弹球消砖,一小时普通情景；不计首过里程碑，未完成局不兑现,30043.6,32017.0,33944.3,0,0,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_bubble,田园泡泡龙,一小时普通情景；不计首过里程碑，未完成局不兑现,29198.9,32630.0,36234.4,0,0,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_marble,连珠小径,一小时普通情景；不计首过里程碑，未完成局不兑现,20110.8,21869.5,23507.5,0,0,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_pea,接种子,一小时普通情景；不计首过里程碑，未完成局不兑现,37462.5,40175.0,42961.5,0,0,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_pinball,花园弹珠台,一小时普通情景；不计首过里程碑，未完成局不兑现,24846.4,28715.5,32999.1,0,0,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_sky,萝卜空战,一小时普通情景；不计首过里程碑，未完成局不兑现,23237.1,24400.5,25755.6,0,0,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_slots,摇杆老虎机,6000起步/最低单注或普通包满册/资金不足即停/每次8s或18s；不含花园,-5950.0,-2600.0,7195.0,100,0,s5_slot_rules.gd:96–108 + economy_v3.cabinets.reels
+play_fruit,跑灯水果机,6000起步/最低单注或普通包满册/资金不足即停/每次8s或18s；不含花园,-6000.0,-6000.0,24197.1,100,0,s6_fruit_rules.gd + fruit_v4.json + tools/audit_fruit_v4.py
+play_pack,撕卡包,6000起步/最低单注或普通包满册/资金不足即停/每次8s或18s；不含花园,-4700.0,-4400.0,-4200.0,1900,0,s5_card_collection.gd:230–328 + candidate_base.gd:3426–3496

@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 from m14_pck_inventory import forbidden
 import m16_player_delta as m16
+import m16r_player_delta as m16r
 from opentracks_release import GATE, TERMS, main_preset, selected_paths
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -110,7 +111,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--evidence',action='store_true')
     args=p.parse_args();res=check()
     if args.evidence:
-        path=ROOT/('design/garden-guard/m16/evidence/engineering/formal-source-qualification.json' if m16.active() else 'design/garden-guard/m15/evidence/engineering/formal-source-qualification.json')
+        path=ROOT/('design/garden-guard/m16/revision/evidence/engineering/formal-source-qualification.json' if m16r.active() else 'design/garden-guard/m16/evidence/engineering/formal-source-qualification.json' if m16.active() else 'design/garden-guard/m15/evidence/engineering/formal-source-qualification.json')
         path.parent.mkdir(exist_ok=True,parents=True)
         path.write_text(json.dumps(res,indent=2,ensure_ascii=False)+'\n','utf8')
     print(json.dumps({k:v for k,v in res.items() if k!='full_source_code'},ensure_ascii=False))

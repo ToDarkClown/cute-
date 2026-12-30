@@ -74,11 +74,11 @@ static func m12_replaces(key:String)->bool:
 	return key.begins_with("bigmouth_") or key.begins_with("bell_") or key.begins_with("fog_") or key.begins_with("mushroom_")
 static func actual_clips(m,key:String)->SpriteFrames:
 	if m!=null and m.has_method("m12_active") and m.m12_active() and m12_replaces(key):
-		return load("res://scripts/garden_guard/m14/generated/core/m12_form_view.gd").clips(key)
+		return load("res://scripts/garden_guard/m14/generated/core/m12_form_view.gd").clips(key,true)
 	return clips(key)
 static func actual_spec(m,key:String)->Dictionary:
 	if m!=null and m.has_method("m12_active") and m.m12_active() and m12_replaces(key):
-		return load("res://scripts/garden_guard/m14/generated/core/m12_form_view.gd").spec(key)
+		return load("res://scripts/garden_guard/m14/generated/core/m12_form_view.gd").battle_spec(key)
 	return manifest.get(key,{})
 static func visual_fit(key:String,kind:String,spec_override:Dictionary={})->float:
 	if sizing_profile.is_empty():
@@ -105,6 +105,9 @@ static func visual_fit(key:String,kind:String,spec_override:Dictionary={})->floa
 	if kind=="bigmouth" and key=="bigmouth_bump:1":return clampf(ratio,1.,1.05)
 	if kind=="bell":return clampf(ratio,.95,1.)
 	return 1.0
+
+static func kind_is_revised_corgi(key:String,shape:Dictionary)->bool:
+	return key.begins_with("bigmouth_") and shape.get("clips",{}).has("strike")
 
 static func sync(actor,m,g:Dictionary,tier:int,old:int)->void:
 	var adapter=actor.get_node_or_null("M8EvolutionBody")
@@ -145,6 +148,12 @@ static func sync(actor,m,g:Dictionary,tier:int,old:int)->void:
 		adapter.form_foot=float(shape.get("foot",adapter.old_foot))
 		if frames!=null:
 			var form_fit:float=visual_fit(key,str(g.actor),actual_spec(m,key) if m.has_method("m12_active") and m.m12_active() and m12_replaces(key) else {})
+			if kind_is_revised_corgi(key,shape):
+				# E0's original 128px front idle silhouette: 3,644 pixels at alpha>48 on both skins.
+				# Preserve existing fitting, unless smaller than the new E0 footprint. The
+				# established 1.08 / 1.15 tier scale is composed once, afterwards by M2.
+				var pixels:=float(shape.get("idle_opaque_pixels",0))
+				if pixels>0.:form_fit=maxf(form_fit,1.15*sqrt(3644./pixels))
 			actor.set_meta("m8_visual_fit",form_fit)
 			# The inherited V5 sync already restored the raw stage on a
 			# purchase. M2 consumes this adjusted visual scale exactly once.

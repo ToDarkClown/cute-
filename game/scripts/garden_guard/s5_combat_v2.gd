@@ -90,6 +90,7 @@ func spawn(s: Dictionary) -> void:
 			e.boss.piercing = false
 			e.boss.passed_pads = []
 		Mechanics.record(b, {"kind": "boss_enter", "boss": config.id, "hp": e.hp})
+		if m.has_method("m19_boss_event"):m.m19_boss_event(b,e,false)
 	if e.actor in Balance.SUPPORT_ENEMIES:
 		e.cast_ready=b.tick+12
 		e.cast_at=-1
@@ -1397,6 +1398,7 @@ func departures() -> void:
 			b.kills+=1
 			if e.has("boss"):
 				b.goal.boss_defeated = true
+				if m.has_method("m19_boss_event"):m.m19_boss_event(b,e,true)
 				notice(b, "首领已击败", {"kind": "boss_defeated", "boss": e.boss.id})
 			if e.elite:b.elite_killed=true
 			var split_points: Array=[]

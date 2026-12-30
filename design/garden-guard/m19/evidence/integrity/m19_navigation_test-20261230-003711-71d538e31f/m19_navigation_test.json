@@ -1,0 +1,331 @@
+{
+  "checks": [
+    {
+      "details": null,
+      "label": "formal namespace; isolated four directories",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "real ordinary guard paid food; battle started",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "actual campaign encyclopedia open",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: existing encyclopedia honor button",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-existing encyclopedia honor button",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(1000.5, 47.0)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/AdventureHandbook/@VBoxContainer@191/@HBoxContainer@192/@Button@212",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/AdventureHandbook/@VBoxContainer@191/@HBoxContainer@192/@Button@212",
+        "modal_children": [
+          "@ColorRect@265",
+          "@Panel@266"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed existing encyclopedia honor button",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "campaign host opened honors",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture navigation-01-entry",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: games folio",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-games folio",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(512.0, 195.0)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@266/@VBoxContainer@267/@ScrollContainer@275/@VBoxContainer@276/M19HonorBook/@VBoxContainer@279/@PanelContainer@280/@VBoxContainer@281/@HFlowContainer@284/M19HonorTabgames",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@266/@VBoxContainer@267/@ScrollContainer@275/@VBoxContainer@276/M19HonorBook/@VBoxContainer@279/@PanelContainer@280/@VBoxContainer@281/@HFlowContainer@284/M19HonorTabgames",
+        "modal_children": [
+          "@ColorRect@265",
+          "@Panel@266"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed games folio",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: collection link",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-collection link",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(203.0, 585.0)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@266/@VBoxContainer@267/@ScrollContainer@275/@VBoxContainer@276/M19HonorBook/@VBoxContainer@279/@PanelContainer@346/@VBoxContainer@347/@HFlowContainer@398/M19GamesAlbum",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@266/@VBoxContainer@267/@ScrollContainer@275/@VBoxContainer@276/M19HonorBook/@VBoxContainer@279/@PanelContainer@346/@VBoxContainer@347/@HFlowContainer@398/M19GamesAlbum",
+        "modal_children": [
+          "@ColorRect@399",
+          "@Panel@400"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed collection link",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "album active, underlying combat frozen",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture navigation-02-album",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "ESC restores honors",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "ESC restores original handbook",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "no simulation, cost, stray input or change to explicit pause",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "ESC closes; restores original button pause",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "actual campaign encyclopedia open",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: existing encyclopedia honor button",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-existing encyclopedia honor button",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(1000.5, 47.0)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/AdventureHandbook/@VBoxContainer@589/@HBoxContainer@590/@Button@610",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/AdventureHandbook/@VBoxContainer@589/@HBoxContainer@590/@Button@610",
+        "modal_children": [
+          "@ColorRect@659",
+          "@Panel@660"
+        ],
+        "paused": false,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed existing encyclopedia honor button",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "campaign host opened honors",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: games folio",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-games folio",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(512.0, 195.0)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@660/@VBoxContainer@661/@ScrollContainer@669/@VBoxContainer@670/M19HonorBook/@VBoxContainer@673/@PanelContainer@674/@VBoxContainer@675/@HFlowContainer@678/M19HonorTabgames",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@660/@VBoxContainer@661/@ScrollContainer@669/@VBoxContainer@670/M19HonorBook/@VBoxContainer@673/@PanelContainer@674/@VBoxContainer@675/@HFlowContainer@678/M19HonorTabgames",
+        "modal_children": [
+          "@ColorRect@659",
+          "@Panel@660"
+        ],
+        "paused": false,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed games folio",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: collection link",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-collection link",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(203.0, 585.0)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@660/@VBoxContainer@661/@ScrollContainer@669/@VBoxContainer@670/M19HonorBook/@VBoxContainer@673/@PanelContainer@740/@VBoxContainer@741/@HFlowContainer@792/M19GamesAlbum",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@660/@VBoxContainer@661/@ScrollContainer@669/@VBoxContainer@670/M19HonorBook/@VBoxContainer@673/@PanelContainer@740/@VBoxContainer@741/@HFlowContainer@792/M19GamesAlbum",
+        "modal_children": [
+          "@ColorRect@793",
+          "@Panel@794"
+        ],
+        "paused": false,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed collection link",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "album active, underlying combat frozen",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "ESC restores honors",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "ESC restores original handbook",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "no simulation, cost, stray input or change to explicit pause",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "ESC closes; restores original button pause",
+      "ok": false
+    }
+  ],
+  "failures": [
+    {
+      "details": null,
+      "label": "ESC closes; restores original button pause",
+      "ok": false
+    }
+  ],
+  "scope": "Formal isolated model/scene and Godot viewport input. First standard purchase uses opening 6000. Later fixed liquidity/card states are labelled fixtures, not natural sessions or player acceptance.",
+  "shots": [
+    {
+      "id": "target-existing encyclopedia honor button",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_navigation_test-20261230-003711-71d538e31f/pack-target-existing encyclopedia honor button.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "navigation-01-entry",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_navigation_test-20261230-003711-71d538e31f/pack-navigation-01-entry.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-games folio",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_navigation_test-20261230-003711-71d538e31f/pack-target-games folio.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-collection link",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_navigation_test-20261230-003711-71d538e31f/pack-target-collection link.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "navigation-02-album",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_navigation_test-20261230-003711-71d538e31f/pack-navigation-02-album.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-existing encyclopedia honor button",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_navigation_test-20261230-003711-71d538e31f/pack-target-existing encyclopedia honor button.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-games folio",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_navigation_test-20261230-003711-71d538e31f/pack-target-games folio.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-collection link",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_navigation_test-20261230-003711-71d538e31f/pack-target-collection link.png",
+      "size": [
+        2680,
+        1508
+      ]
+    }
+  ],
+  "transactions": []
+}

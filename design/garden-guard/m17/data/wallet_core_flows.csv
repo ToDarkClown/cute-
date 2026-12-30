@@ -1,0 +1,11 @@
+﻿system,direction,formula_condition,amount,repeat,source,interpretation
+开局金币,收入,一次，真实新档,6000,one-time,game/scripts/garden_guard/economy/wallet.gd:12-18; game/data/economy_v3.json:opening,唯一正式新档，非旧余额乘数
+战败,零收入,任何正式战败/重试,0,repeat-zero,game/scripts/garden_guard/s5_model.gd:1695-1702,历史战败奖励和旧开关不生效，失败未领宝物未入账
+成就,非货币进度,满足实际成就条件，仅登记标签及提示,0,one-time each,game/scripts/garden_guard/s5_model.gd:542-580,别误认为奖励现金；图鉴集页另算
+待领权益,递延到账（非新增收入）,已产生且钱包空间不足的既有合法权益,"min(pending,1000000000-balance)",FIFO,game/scripts/garden_guard/m14/reward_book.gd:33-66,全部入同钱包，已产生金不能二次算收入
+旧版/试验加币,不计,历史兼容或隔离预置,0（正式普通玩家模型）,not normal,game/scripts/garden_guard/s5_model.gd:364-369; s7_3_growth_ledger.gd:36-44; s7_trial_setup.gd; s7_growth_profiles.gd,模拟器/开发夹具不能当实际收入
+局内备粮,非永久金币,招募、4+4进化、主动技能、开地、种田；本局资源,非金币,local battle,game/scripts/garden_guard/s5_model.gd:483-488; m16/revision/M16R-G003四波收尾复核.md,粮不等于金币，不纳入资产价值
+主线浇水壶,金币消费,购买+1库存；仅备战中合资格未成熟田提前1波,6000/个,重复,"game/scripts/garden_guard/s7_harvest_water.gd:4,12-39,41-49",不计独立永久装扮SKU总价，合法回退只回壶而非铸币
+桌宠/打字相片,非货币进度,亲密达标且无活动才可拍摄；饰品共享展示,0,每角色一张收藏,game/scripts/garden_guard/s5_companion.gd:155-161,没有真实金币奖励，见生活专项
+历史旧档乘数,不计,旧版兼容初始化,非新档金币,not normal,game/scripts/garden_guard/economy/wallet.gd:12-21,不迁移正式玩家真实档
+外观材料/徽章兑换,非金币消费,按实际SKU库存和资格扣对应材料；不得视作金币现金,各SKU,一次,game/scripts/garden_guard/s5_cosmetics.gd; m16/M16-商城布局与真实交易专项验收.md,独立非金币资产；详见商品目录

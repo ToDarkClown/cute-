@@ -1,0 +1,1549 @@
+{
+  "scope": "G003 four-wave excluded from old samples; loss waves and held-out current G227 never used to fit. ticks=actual model ticks, not measured human elapsed time.",
+  "sources": {
+    "tmp/checks/m12-final-serial-20261228/normal_summary/normal.json": "aa80c37b7faa0fab4db79642283679609db7338a2d199f2a7bbe3758f16eb65e",
+    "design/garden-guard/m16/revision/evidence/copyqa/02-G134-natural-defeat-and-retry/m16r-field.json": "1a46ce7ebfc3bfa37c111834f0b172ad5ece4a69bb8feee671a93d2bcf6f0f88",
+    "design/garden-guard/m16/revision/evidence/copyqa/03-G227-normal-grain-victory/m16r-field.json": "7ab75c5b48ca3a8172a449323dc4b724c9b1aa68badf1f4565630bac47787457"
+  },
+  "observations": [
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "hybrid/sniper",
+      "wave": 1,
+      "ticks": 1428,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "hybrid/sniper",
+      "wave": 2,
+      "ticks": 1466,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "hybrid/sniper",
+      "wave": 3,
+      "ticks": 1322,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "hybrid/sniper",
+      "wave": 4,
+      "ticks": 1171,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "hybrid/sniper",
+      "wave": 5,
+      "ticks": 1363,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "hybrid/sniper",
+      "wave": 6,
+      "ticks": 1357,
+      "phase": "victory",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "army/sniper",
+      "wave": 1,
+      "ticks": 1428,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "army/sniper",
+      "wave": 2,
+      "ticks": 1466,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "army/sniper",
+      "wave": 3,
+      "ticks": 1246,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "army/sniper",
+      "wave": 4,
+      "ticks": 1223,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "army/sniper",
+      "wave": 5,
+      "ticks": 1408,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "army/sniper",
+      "wave": 6,
+      "ticks": 1223,
+      "phase": "victory",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "reserve/sniper",
+      "wave": 1,
+      "ticks": 1428,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "reserve/sniper",
+      "wave": 2,
+      "ticks": 1466,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "reserve/sniper",
+      "wave": 3,
+      "ticks": 1246,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "reserve/sniper",
+      "wave": 4,
+      "ticks": 1223,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "reserve/sniper",
+      "wave": 5,
+      "ticks": 1408,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "reserve/sniper",
+      "wave": 6,
+      "ticks": 1223,
+      "phase": "victory",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "hybrid/sniper",
+      "wave": 1,
+      "ticks": 853,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "hybrid/sniper",
+      "wave": 2,
+      "ticks": 1121,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "hybrid/sniper",
+      "wave": 3,
+      "ticks": 2584,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "hybrid/sniper",
+      "wave": 4,
+      "ticks": 1451,
+      "phase": "defeat",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "army/sniper",
+      "wave": 1,
+      "ticks": 853,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "army/sniper",
+      "wave": 2,
+      "ticks": 1121,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "army/sniper",
+      "wave": 3,
+      "ticks": 2576,
+      "phase": "defeat",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "reserve/sniper",
+      "wave": 1,
+      "ticks": 853,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "reserve/sniper",
+      "wave": 2,
+      "ticks": 988,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "reserve/sniper",
+      "wave": 3,
+      "ticks": 1065,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "reserve/sniper",
+      "wave": 4,
+      "ticks": 737,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "reserve/sniper",
+      "wave": 5,
+      "ticks": 685,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "reserve/sniper",
+      "wave": 6,
+      "ticks": 1007,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "reserve/sniper",
+      "wave": 7,
+      "ticks": 1071,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "reserve/sniper",
+      "wave": 8,
+      "ticks": 1019,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "reserve/sniper",
+      "wave": 9,
+      "ticks": 939,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "reserve/sniper",
+      "wave": 10,
+      "ticks": 696,
+      "phase": "victory",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G143",
+      "policy": "early/ember",
+      "wave": 1,
+      "ticks": 1350,
+      "phase": "defeat",
+      "candidate": "G143"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/ember",
+      "wave": 1,
+      "ticks": 1265,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/ember",
+      "wave": 2,
+      "ticks": 2357,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/ember",
+      "wave": 3,
+      "ticks": 1351,
+      "phase": "defeat",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G299",
+      "policy": "early/ember",
+      "wave": 1,
+      "ticks": 1132,
+      "phase": "defeat",
+      "candidate": "G299"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G090",
+      "policy": "early/fire_rain",
+      "wave": 1,
+      "ticks": 608,
+      "phase": "defeat",
+      "candidate": "G090"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G143",
+      "policy": "early/fire_rain",
+      "wave": 1,
+      "ticks": 1334,
+      "phase": "prep",
+      "candidate": "G143"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G143",
+      "policy": "early/fire_rain",
+      "wave": 2,
+      "ticks": 488,
+      "phase": "defeat",
+      "candidate": "G143"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G200",
+      "policy": "early/fire_rain",
+      "wave": 1,
+      "ticks": 1801,
+      "phase": "prep",
+      "candidate": "G200"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G200",
+      "policy": "early/fire_rain",
+      "wave": 2,
+      "ticks": 970,
+      "phase": "defeat",
+      "candidate": "G200"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/fire_rain",
+      "wave": 1,
+      "ticks": 1903,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/fire_rain",
+      "wave": 2,
+      "ticks": 2126,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/fire_rain",
+      "wave": 3,
+      "ticks": 2353,
+      "phase": "defeat",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/leaf",
+      "wave": 1,
+      "ticks": 2002,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/leaf",
+      "wave": 2,
+      "ticks": 2333,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/leaf",
+      "wave": 3,
+      "ticks": 2448,
+      "phase": "defeat",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/leaf",
+      "wave": 1,
+      "ticks": 1800,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/leaf",
+      "wave": 2,
+      "ticks": 2333,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/leaf",
+      "wave": 3,
+      "ticks": 1378,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/leaf",
+      "wave": 4,
+      "ticks": 1019,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/leaf",
+      "wave": 5,
+      "ticks": 1126,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/leaf",
+      "wave": 6,
+      "ticks": 1438,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/leaf",
+      "wave": 7,
+      "ticks": 1382,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/leaf",
+      "wave": 8,
+      "ticks": 1267,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/leaf",
+      "wave": 9,
+      "ticks": 1101,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/leaf",
+      "wave": 10,
+      "ticks": 961,
+      "phase": "victory",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/one_medic",
+      "wave": 1,
+      "ticks": 1835,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/one_medic",
+      "wave": 2,
+      "ticks": 2153,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/one_medic",
+      "wave": 3,
+      "ticks": 2256,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/one_medic",
+      "wave": 4,
+      "ticks": 1716,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/one_medic",
+      "wave": 5,
+      "ticks": 1414,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/one_medic",
+      "wave": 6,
+      "ticks": 2352,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/one_medic",
+      "wave": 7,
+      "ticks": 1787,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/one_medic",
+      "wave": 8,
+      "ticks": 1554,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/one_medic",
+      "wave": 9,
+      "ticks": 1610,
+      "phase": "victory",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/one_medic",
+      "wave": 1,
+      "ticks": 1361,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/one_medic",
+      "wave": 2,
+      "ticks": 2557,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/one_medic",
+      "wave": 3,
+      "ticks": 1636,
+      "phase": "defeat",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G090",
+      "policy": "early/pool",
+      "wave": 1,
+      "ticks": 602,
+      "phase": "defeat",
+      "candidate": "G090"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G143",
+      "policy": "early/pool",
+      "wave": 1,
+      "ticks": 1388,
+      "phase": "prep",
+      "candidate": "G143"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G143",
+      "policy": "early/pool",
+      "wave": 2,
+      "ticks": 1097,
+      "phase": "defeat",
+      "candidate": "G143"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/pool",
+      "wave": 1,
+      "ticks": 1357,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/pool",
+      "wave": 2,
+      "ticks": 2657,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/pool",
+      "wave": 3,
+      "ticks": 1807,
+      "phase": "defeat",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G143",
+      "policy": "early/rain_chase",
+      "wave": 1,
+      "ticks": 1370,
+      "phase": "defeat",
+      "candidate": "G143"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/rain_chase",
+      "wave": 1,
+      "ticks": 1280,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/rain_chase",
+      "wave": 2,
+      "ticks": 2300,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/rain_chase",
+      "wave": 3,
+      "ticks": 1370,
+      "phase": "defeat",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G299",
+      "policy": "early/rain_chase",
+      "wave": 1,
+      "ticks": 1187,
+      "phase": "defeat",
+      "candidate": "G299"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "early/reference",
+      "wave": 1,
+      "ticks": 1428,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "early/reference",
+      "wave": 2,
+      "ticks": 1507,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "early/reference",
+      "wave": 3,
+      "ticks": 1477,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "early/reference",
+      "wave": 4,
+      "ticks": 1423,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "early/reference",
+      "wave": 5,
+      "ticks": 1948,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "early/reference",
+      "wave": 6,
+      "ticks": 1747,
+      "phase": "defeat",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G041",
+      "policy": "early/reference",
+      "wave": 1,
+      "ticks": 1028,
+      "phase": "defeat",
+      "candidate": "G041"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G051",
+      "policy": "early/reference",
+      "wave": 1,
+      "ticks": 892,
+      "phase": "prep",
+      "candidate": "G051"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G051",
+      "policy": "early/reference",
+      "wave": 2,
+      "ticks": 555,
+      "phase": "defeat",
+      "candidate": "G051"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G143",
+      "policy": "early/reference",
+      "wave": 1,
+      "ticks": 1471,
+      "phase": "prep",
+      "candidate": "G143"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G143",
+      "policy": "early/reference",
+      "wave": 2,
+      "ticks": 1091,
+      "phase": "defeat",
+      "candidate": "G143"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G200",
+      "policy": "early/reference",
+      "wave": 1,
+      "ticks": 1466,
+      "phase": "prep",
+      "candidate": "G200"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G200",
+      "policy": "early/reference",
+      "wave": 2,
+      "ticks": 1496,
+      "phase": "prep",
+      "candidate": "G200"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G200",
+      "policy": "early/reference",
+      "wave": 3,
+      "ticks": 579,
+      "phase": "defeat",
+      "candidate": "G200"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G201",
+      "policy": "early/reference",
+      "wave": 1,
+      "ticks": 1246,
+      "phase": "prep",
+      "candidate": "G201"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G201",
+      "policy": "early/reference",
+      "wave": 2,
+      "ticks": 1045,
+      "phase": "prep",
+      "candidate": "G201"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G201",
+      "policy": "early/reference",
+      "wave": 3,
+      "ticks": 1212,
+      "phase": "prep",
+      "candidate": "G201"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G201",
+      "policy": "early/reference",
+      "wave": 4,
+      "ticks": 537,
+      "phase": "defeat",
+      "candidate": "G201"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G250",
+      "policy": "early/reference",
+      "wave": 1,
+      "ticks": 1133,
+      "phase": "prep",
+      "candidate": "G250"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G250",
+      "policy": "early/reference",
+      "wave": 2,
+      "ticks": 1490,
+      "phase": "prep",
+      "candidate": "G250"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G250",
+      "policy": "early/reference",
+      "wave": 3,
+      "ticks": 900,
+      "phase": "defeat",
+      "candidate": "G250"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G260",
+      "policy": "early/reference",
+      "wave": 1,
+      "ticks": 1257,
+      "phase": "defeat",
+      "candidate": "G260"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G278",
+      "policy": "early/reference",
+      "wave": 1,
+      "ticks": 570,
+      "phase": "defeat",
+      "candidate": "G278"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/reference",
+      "wave": 1,
+      "ticks": 1369,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/reference",
+      "wave": 2,
+      "ticks": 1749,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/reference",
+      "wave": 3,
+      "ticks": 1559,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/reference",
+      "wave": 4,
+      "ticks": 1144,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/reference",
+      "wave": 5,
+      "ticks": 1152,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/reference",
+      "wave": 6,
+      "ticks": 1765,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/reference",
+      "wave": 7,
+      "ticks": 1604,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/reference",
+      "wave": 8,
+      "ticks": 1153,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/reference",
+      "wave": 9,
+      "ticks": 1036,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/reference",
+      "wave": 10,
+      "ticks": 626,
+      "phase": "victory",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G300",
+      "policy": "early/reference",
+      "wave": 1,
+      "ticks": 1733,
+      "phase": "prep",
+      "candidate": "G300"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G300",
+      "policy": "early/reference",
+      "wave": 2,
+      "ticks": 1328,
+      "phase": "defeat",
+      "candidate": "G300"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "early/sniper",
+      "wave": 1,
+      "ticks": 1428,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "early/sniper",
+      "wave": 2,
+      "ticks": 1507,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "early/sniper",
+      "wave": 3,
+      "ticks": 1477,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "early/sniper",
+      "wave": 4,
+      "ticks": 1423,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "early/sniper",
+      "wave": 5,
+      "ticks": 1948,
+      "phase": "prep",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G006",
+      "policy": "early/sniper",
+      "wave": 6,
+      "ticks": 1747,
+      "phase": "defeat",
+      "candidate": "G006"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G143",
+      "policy": "early/sniper",
+      "wave": 1,
+      "ticks": 1350,
+      "phase": "prep",
+      "candidate": "G143"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G143",
+      "policy": "early/sniper",
+      "wave": 2,
+      "ticks": 1115,
+      "phase": "defeat",
+      "candidate": "G143"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G200",
+      "policy": "early/sniper",
+      "wave": 1,
+      "ticks": 1517,
+      "phase": "prep",
+      "candidate": "G200"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G200",
+      "policy": "early/sniper",
+      "wave": 2,
+      "ticks": 1288,
+      "phase": "defeat",
+      "candidate": "G200"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/sniper",
+      "wave": 1,
+      "ticks": 853,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/sniper",
+      "wave": 2,
+      "ticks": 988,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/sniper",
+      "wave": 3,
+      "ticks": 1065,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/sniper",
+      "wave": 4,
+      "ticks": 736,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/sniper",
+      "wave": 5,
+      "ticks": 1946,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/sniper",
+      "wave": 6,
+      "ticks": 2157,
+      "phase": "defeat",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G143",
+      "policy": "early/support",
+      "wave": 1,
+      "ticks": 1518,
+      "phase": "prep",
+      "candidate": "G143"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G143",
+      "policy": "early/support",
+      "wave": 2,
+      "ticks": 488,
+      "phase": "defeat",
+      "candidate": "G143"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/support",
+      "wave": 1,
+      "ticks": 2067,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/support",
+      "wave": 2,
+      "ticks": 2172,
+      "phase": "defeat",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/support",
+      "wave": 1,
+      "ticks": 1868,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/support",
+      "wave": 2,
+      "ticks": 2191,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/support",
+      "wave": 3,
+      "ticks": 1911,
+      "phase": "defeat",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/two_medic",
+      "wave": 1,
+      "ticks": 1835,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/two_medic",
+      "wave": 2,
+      "ticks": 2153,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/two_medic",
+      "wave": 3,
+      "ticks": 2372,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/two_medic",
+      "wave": 4,
+      "ticks": 1487,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/two_medic",
+      "wave": 5,
+      "ticks": 1232,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/two_medic",
+      "wave": 6,
+      "ticks": 2257,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/two_medic",
+      "wave": 7,
+      "ticks": 1702,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/two_medic",
+      "wave": 8,
+      "ticks": 1620,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G227",
+      "policy": "early/two_medic",
+      "wave": 9,
+      "ticks": 1577,
+      "phase": "victory",
+      "candidate": "G227"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/two_medic",
+      "wave": 1,
+      "ticks": 1361,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/two_medic",
+      "wave": 2,
+      "ticks": 1331,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/two_medic",
+      "wave": 3,
+      "ticks": 1075,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/two_medic",
+      "wave": 4,
+      "ticks": 789,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/two_medic",
+      "wave": 5,
+      "ticks": 739,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/two_medic",
+      "wave": 6,
+      "ticks": 1433,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/two_medic",
+      "wave": 7,
+      "ticks": 1085,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/two_medic",
+      "wave": 8,
+      "ticks": 1159,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/two_medic",
+      "wave": 9,
+      "ticks": 923,
+      "phase": "prep",
+      "candidate": "G291"
+    },
+    {
+      "source": "M12 model",
+      "gid": "G291",
+      "policy": "early/two_medic",
+      "wave": 10,
+      "ticks": 677,
+      "phase": "victory",
+      "candidate": "G291"
+    },
+    {
+      "source": "M16 formal model",
+      "gid": "G134",
+      "policy": "corgi-field-free-choice",
+      "wave": 1,
+      "ticks": 1837,
+      "phase": "defeat",
+      "candidate": "G134"
+    },
+    {
+      "source": "M16 formal model",
+      "gid": "G227",
+      "policy": "corgi-recruit-before-casting",
+      "wave": 1,
+      "ticks": 1760,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M16 formal model",
+      "gid": "G227",
+      "policy": "corgi-recruit-before-casting",
+      "wave": 2,
+      "ticks": 1865,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M16 formal model",
+      "gid": "G227",
+      "policy": "corgi-recruit-before-casting",
+      "wave": 3,
+      "ticks": 1908,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M16 formal model",
+      "gid": "G227",
+      "policy": "corgi-recruit-before-casting",
+      "wave": 4,
+      "ticks": 1339,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M16 formal model",
+      "gid": "G227",
+      "policy": "corgi-recruit-before-casting",
+      "wave": 5,
+      "ticks": 1141,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M16 formal model",
+      "gid": "G227",
+      "policy": "corgi-recruit-before-casting",
+      "wave": 6,
+      "ticks": 1773,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M16 formal model",
+      "gid": "G227",
+      "policy": "corgi-recruit-before-casting",
+      "wave": 7,
+      "ticks": 942,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M16 formal model",
+      "gid": "G227",
+      "policy": "corgi-recruit-before-casting",
+      "wave": 8,
+      "ticks": 1015,
+      "phase": "prep",
+      "candidate": "G227"
+    },
+    {
+      "source": "M16 formal model",
+      "gid": "G227",
+      "policy": "corgi-recruit-before-casting",
+      "wave": 9,
+      "ticks": 967,
+      "phase": "victory",
+      "candidate": "G227"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
 extends RefCounted
 ## Positive current Windows importer-output seal. Generated offline.
-const SIZE := 176603
-const SHA := "dd66fd2d5d3dadb50894cb8adb76cd4a961dc90c4c79276c34e8f7155e7dda95"
+const SIZE := 179260
+const SHA := "35d713d3cddc14bb3b6eef2a41b9cc8b0040ed34e235ad89de4017ef7aeb1bf5"

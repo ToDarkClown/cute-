@@ -4,6 +4,9 @@ const Rig = preload("res://scripts/garden_guard/s5_cosmetic_rig.gd")
 const Shop = preload("res://scripts/garden_guard/s5_cosmetics.gd")
 const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 const LandmarkHomes = preload("res://scripts/garden_guard/s7_4_landmark_homes.gd")
+const FunShop18 = preload("res://scripts/garden_guard/m18_fun_shop.gd")
+const AbstractSkins18 = preload("res://scripts/garden_guard/m18_abstract_skins.gd")
+const ShaderFinishes18 = preload("res://scripts/garden_guard/m18_shader_finishes.gd")
 const CLAUDE_EAR_CLIP_OFFSET := Vector2(-14, 4)
 var art: RefCounted
 var config: Dictionary
@@ -184,6 +187,8 @@ func portrait_context(spec: Dictionary) -> String:
 	return spec.get("portrait_context", "life" if spec.portrait_actor in ["bigmouth", "claude"] else "battle")
 
 func item_texture(id: String) -> Texture2D:
+	if FunShop18.is_m18(id):
+		return AbstractSkins18.item_icon(id)
 	var spec = config.items.get(id, {})
 	if spec.has("portrait_actor"):
 		var actor = spec.portrait_actor
@@ -234,6 +239,8 @@ func equipment_texture(id: String) -> Texture2D:
 	return texture(spec.get("runtime_texture", spec.get("texture", "")))
 
 func scene_texture(target: String, id: String, variant: String = "default") -> Texture2D:
+	if FunShop18.is_m18(id):
+		return AbstractSkins18.scene_texture(id, variant)
 	var versions: Dictionary = config.items.get(id, {}).get("variants", {})
 	if target == "scene_seed" and Shop.Garden.NEW_CROPS.has(variant):
 		return art.texture("crop_" + variant) if id.is_empty() else item_texture(id)
@@ -257,7 +264,9 @@ func scene_equipped(profile: Dictionary, target: String, region_id: String = "")
 		return ""
 	return profile.get("cosmetics", {}).get("equipped", {}).get(target, {}).get("skin", "")
 
-func home_preview_texture(region_id: String, skin_id: String = "") -> Texture2D:
+func home_preview_texture(region_id: String, skin_id: String = "", variant: String = "default") -> Texture2D:
+	if FunShop18.is_m18(skin_id):
+		return AbstractSkins18.scene_texture(skin_id, variant)
 	if not skin_id.is_empty():
 		var tex := item_texture(skin_id)
 		if tex != null:
@@ -286,6 +295,8 @@ func garden_scene_image(profile: Dictionary, target: String, variant: String = "
 ## painted meadow key without changing its own colours. Built-in art is
 ## already painted for the map and stays untouched.
 func scene_tint(id: String, damaged: bool) -> Color:
+	if FunShop18.is_m18(id):
+		return Color.WHITE
 	if id.begins_with("s74_landmark_home_"):
 		return Color(.76, .71, .69) if damaged else Color.WHITE
 	if id.is_empty():
@@ -294,6 +305,10 @@ func scene_tint(id: String, damaged: bool) -> Color:
 
 func frames(actor: String, context: String, outfit: Dictionary) -> SpriteFrames:
 	var skin = outfit.get("skin", "default")
+	if FunShop18.is_abstract_skin(String(skin)):
+		var m18_sf := AbstractSkins18.build_actor_frames(actor, String(skin), context, art)
+		if m18_sf != null:
+			return m18_sf
 	var key = actor + "/" + skin + "/" + context
 	if not frames_cache.has(key):
 		var path = config.frames.get(key, "")
@@ -321,11 +336,22 @@ func equipped_art_paths(actor: String, context: String, outfit: Dictionary) -> A
 		paths.append_array(config.get("masks", {}).get(key, {}).values())
 	return paths
 
+func _has_m18_visual(outfit: Dictionary) -> bool:
+	for k in FunShop18.DYNAMIC_SLOTS:
+		if not String(outfit.get(k, "")).is_empty():
+			return true
+	var col_id := String(outfit.get("color", ""))
+	if FunShop18.is_shader_finish(col_id):
+		return true
+	return FunShop18.is_abstract_skin(String(outfit.get("skin", "")))
+
+
 func apply(sprite: AnimatedSprite2D, actor: String, context: String, outfit: Dictionary, reduced: bool = false) -> void:
 	var default_key = actor + "/default/" + context
 	var default_poses = config.poses.get(default_key, expansion_poses.get(default_key, {}))
+	var has_m18 := _has_m18_visual(outfit)
 	if not ready():return
-	if default_poses.is_empty():
+	if default_poses.is_empty() and not has_m18:
 		if config.frames.has(default_key):
 			# The shop reuses one actor sprite. A skin-only support character
 			# has no anchors, but can inherit the previous preview's rig.
@@ -334,13 +360,14 @@ func apply(sprite: AnimatedSprite2D, actor: String, context: String, outfit: Dic
 				if is_instance_valid(previous) and not previous.suspended:
 					previous.suspended = true
 					previous.equip(null, null)
+					previous.equip_m18({})
 			if sprite.has_meta("cosmetic_equipment_key"):
 				sprite.remove_meta("cosmetic_equipment_key")
 			if sprite.get_meta("cosmetic_material_overridden", false):
-				apply_palette(sprite, default_key, "")
+				apply_palette(sprite, default_key, "", reduced)
 			set_body_frames(sprite, frames(actor,context,outfit))
 		return
-	if actor==Shop.Balance.SHELL_THROWER and not outfit.has("head") and not outfit.has("aura") and not sprite.has_meta("cosmetic_rig"):
+	if actor==Shop.Balance.SHELL_THROWER and not has_m18 and not outfit.has("head") and not outfit.has("aura") and not sprite.has_meta("cosmetic_rig"):
 		set_body_frames(sprite,frames(actor,context,outfit))
 		return
 	if outfit.is_empty() and expansion_targets.has(actor) and not sprite.has_meta("cosmetic_rig"): return
@@ -362,11 +389,12 @@ func apply(sprite: AnimatedSprite2D, actor: String, context: String, outfit: Dic
 			set_body_frames(sprite,frames(actor,context,outfit))
 		rig.bind(sprite, extra_poses.get(key, config.poses.get(key, default_poses)))
 		equip_accessories(rig, actor, key, outfit)
+		rig.equip_m18(outfit)
 		rig.suspended = false
 		sprite.set_meta("cosmetic_equipment_key", equipment_key)
 	rig.reduced_motion = reduced
 	rig.sync_pose()
-	apply_palette(sprite, key, outfit.get("color", ""))
+	apply_palette(sprite, key, outfit.get("color", ""), reduced)
 
 func set_body_frames(sprite: AnimatedSprite2D, resource: SpriteFrames) -> void:
 	if resource == null or sprite.sprite_frames == resource:return
@@ -467,7 +495,31 @@ func _equip_fitted(rig: Node2D, head: Texture2D, aura: Texture2D, offset: Vector
 			Vector2(pivot[0], pivot[1]), tracked, tweaks)
 
 
-func apply_palette(sprite: AnimatedSprite2D, key: String, id: String) -> void:
+func apply_palette(sprite: AnimatedSprite2D, key: String, id: String, reduced: bool = false) -> void:
+	if FunShop18.is_shader_finish(id):
+		var shader_id := String(FunShop18.item_spec(id).get("shader_id", ""))
+		if shader_id == "fakepng":
+			if sprite.get_meta("cosmetic_material_overridden", false):
+				sprite.material = sprite.get_meta("cosmetic_original_material") if sprite.has_meta("cosmetic_original_material") else null
+				if sprite.has_meta("cosmetic_original_material"): sprite.remove_meta("cosmetic_original_material")
+				sprite.remove_meta("cosmetic_material_overridden")
+				sprite.remove_meta("cosmetic_palette_key")
+			return
+		var units := 1.0
+		if sprite.sprite_frames != null and sprite.sprite_frames.has_animation(sprite.animation) and sprite.sprite_frames.get_frame_count(sprite.animation) > 0:
+			var ft := sprite.sprite_frames.get_frame_texture(sprite.animation, 0)
+			if ft != null:
+				units = maxf(0.5, float(ft.get_width()) / 128.0)
+		var m18_mat_key := "m18_finish/" + id
+		if sprite.get_meta("cosmetic_palette_key", "") != m18_mat_key:
+			if not sprite.get_meta("cosmetic_material_overridden", false):
+				sprite.set_meta("cosmetic_original_material", sprite.material)
+				sprite.set_meta("cosmetic_material_overridden", true)
+			sprite.material = ShaderFinishes18.make_material(shader_id, units, reduced)
+			sprite.set_meta("cosmetic_palette_key", m18_mat_key)
+		else:
+			ShaderFinishes18.update_material(sprite.material, units, reduced)
+		return
 	var masks = config.get("masks", {}).get(key, {})
 	if id.is_empty() or masks.is_empty():
 		if sprite.get_meta("cosmetic_material_overridden", false):

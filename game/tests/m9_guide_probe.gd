@@ -62,7 +62,10 @@ static func complete(t)->void:
 	for r:Dictionary in q.payments:
 		if r.tier_after==1 and first<0:first=int(r.before_wave)
 		if r.tier_after==2 and second<0:second=int(r.before_wave)
-	t.verify(first>0 and second>first and second<q.waves.size(),"E1 real combat before E2, autonomy before finish")
+	if t.opening.has("m16r_corgi_course"):
+		t.verify(q.waves.size()==4 and first>0 and first<second and second==4,"E1 real combat and E2 before the seven-enemy finale")
+	else:
+		t.verify(first>0 and second>first and second<q.waves.size(),"E1 real combat before E2, autonomy before finish")
 	var witnessed:=false
 	for r:Dictionary in q.waves:
 		if r.wave!=first:continue

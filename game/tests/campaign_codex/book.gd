@@ -247,6 +247,8 @@ func _motion(actor: String, rid: String = "", stage: int = 0) -> VBoxContainer:
 		actions.add_child(motion)
 		motion.add_item("查看动作");motion.set_item_disabled(0,true)
 		var labels:Dictionary={"idle":"待机","attack":"施法" if actor=="fog" else "攻击","hurt":"受击","death":"倒地","m12_bite":"咬击","m12_paw":"挥爪","m12_bump":"反撞","recover":"起身"}
+		if actor=="bigmouth" and stage>0 and frames.has_animation("m16_strike"):
+			labels["m16_strike"]=(["肩撞","蓄力冲撞"] if rid=="bigmouth_bump" else ["盾击","重盾猛击"])[mini(stage,2)-1]
 		for key:String in labels:
 			if frames.has_animation(key):
 				motion.add_item(labels[key]);motion.set_item_metadata(motion.item_count-1,key)

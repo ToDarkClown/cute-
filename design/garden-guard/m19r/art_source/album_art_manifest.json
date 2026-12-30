@@ -1,0 +1,98 @@
+{
+  "schema": "garden-guard.m19r.binding-art/1",
+  "origin": "OpenAI ImageGen; newly generated from original text-only art direction for this project. No external input image, font or third-party content.",
+  "origin_date_local": "2026-12-30",
+  "purpose": "Visual-only album binding, entry icon, collector seal; current card plates and gameplay content unchanged.",
+  "prompt_file": "generation_prompts.json",
+  "producer": "prepare_album_art.py",
+  "pillow": "13.0.0",
+  "webp_codec": "1.6.0",
+  "images": [
+    {
+      "id": "open_album",
+      "file": "res://assets/garden_guard/m19r_album/open_album.webp",
+      "source": "design/garden-guard/m19r/art_source/open_album-original.png",
+      "source_sha256": "3ae6e4869f933aca3777a6ac476bbbe9e23efb75ea0aabea5475658a49240d1b",
+      "source_bytes": 2657538,
+      "source_canvas": [
+        1881,
+        836
+      ],
+      "source_subject_bbox_gt16": null,
+      "sha256": "c9df90b2e84bbc46385ab04757509210c368c40abb1ae33c408e973fb4aecaae",
+      "bytes": 435160,
+      "canvas": [
+        1881,
+        836
+      ],
+      "runtime_alpha_bbox_gt16": null,
+      "origin": "OpenAI ImageGen; newly generated from original text-only art direction for this project. No external input image, font or third-party content.",
+      "processing": "Uncropped complete 1881x836 spread. Preserve all four metal corner caps, visible cloth, deckled paper and pressed botanical details. No baked text.",
+      "import_guidance": "Godot 2D texture, sRGB, no VRAM compression, linear filtering. No generated text or input hit area. Original PNG outside game/."
+    },
+    {
+      "id": "closed_album",
+      "file": "res://assets/garden_guard/m19r_album/closed_album.webp",
+      "source": "design/garden-guard/m19r/art_source/closed_album-original.png",
+      "source_sha256": "96e3e514adb47dcbfc9d9990b6c76ec14afd8d8a8c8028f73bf988f81e49ad1b",
+      "source_bytes": 2229674,
+      "source_canvas": [
+        1254,
+        1254
+      ],
+      "source_subject_bbox_gt16": [
+        155,
+        19,
+        1103,
+        1224
+      ],
+      "sha256": "8f4ba390d58cc70452425c11def5d0439734e0331ee34ff85ebdc4d6f72be658",
+      "bytes": 94330,
+      "canvas": [
+        512,
+        512
+      ],
+      "runtime_alpha_bbox_gt16": [
+        72,
+        22,
+        440,
+        490
+      ],
+      "origin": "OpenAI ImageGen; newly generated from original text-only art direction for this project. No external input image, font or third-party content.",
+      "processing": "Preserve true source alpha. Crop to alpha>16 bounding box plus 6px bleed and Lanczos fit within 472 of a centered 512px transparent canvas. No redraw, no squeeze.",
+      "import_guidance": "Godot 2D texture, sRGB, no VRAM compression, linear filtering. No generated text or input hit area. Original PNG outside game/."
+    },
+    {
+      "id": "botanical_seal",
+      "file": "res://assets/garden_guard/m19r_album/botanical_seal.webp",
+      "source": "design/garden-guard/m19r/art_source/botanical_seal-original.png",
+      "source_sha256": "efb19176b9ef0b47651571a96b546a4d4dd621d8a339c003e2e3e19daf1949c7",
+      "source_bytes": 2324807,
+      "source_canvas": [
+        1254,
+        1254
+      ],
+      "source_subject_bbox_gt16": [
+        55,
+        68,
+        1159,
+        1176
+      ],
+      "sha256": "0efc0c9073974d14fab109060c6ec6b1d2c71154b93a39685dd4940b2fbbcc9b",
+      "bytes": 116228,
+      "canvas": [
+        512,
+        512
+      ],
+      "runtime_alpha_bbox_gt16": [
+        23,
+        22,
+        489,
+        490
+      ],
+      "origin": "OpenAI ImageGen; newly generated from original text-only art direction for this project. No external input image, font or third-party content.",
+      "processing": "Preserve true source alpha. Crop to alpha>16 bounding box plus 6px bleed and Lanczos fit within 472 of a centered 512px transparent canvas. No redraw, no squeeze.",
+      "import_guidance": "Godot 2D texture, sRGB, no VRAM compression, linear filtering. No generated text or input hit area. Original PNG outside game/."
+    }
+  ]
+}

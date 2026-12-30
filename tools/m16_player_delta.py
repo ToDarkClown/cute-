@@ -55,7 +55,12 @@ def policy(root=ROOT):
 def current_names(root=ROOT):
     names=(root/BASE).read_text("utf8").splitlines()
     d=policy(root)
-    return sorted(names+[r["path"] for r in d["additions"]]) if d else names
+    prior=sorted(names+[r["path"] for r in d["additions"]]) if d else names
+    from m16r_player_delta import policy as revision_policy
+    rev=revision_policy(root,prior)
+    prior=sorted(prior+[r["path"] for r in rev["additions"]]) if rev else prior
+    from m19_player_delta import extend_names
+    return extend_names(root,prior)
 
 def verify_media(im,bs,root=ROOT):
     d=policy(root)
@@ -63,6 +68,9 @@ def verify_media(im,bs,root=ROOT):
         if (len(im),len(bs))!=(527,547):
             raise ValueError("M15 needs exactly 527 logical and 547 physical items")
         return
+    from m16r_player_delta import verify_media as verify_revision_media
+    prior=sorted((root/BASE).read_text("utf8").splitlines()+[r["path"] for r in d["additions"]])
+    im,bs=verify_revision_media(im,bs,root,prior)
     old=json.loads((root/SEAL).read_bytes())
     oldim,oldbs=old["media"],old["bytes"]
     if set(im)!=set(oldim)|set(d["new_logical_media"]):

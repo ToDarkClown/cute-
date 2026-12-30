@@ -1,0 +1,17 @@
+{
+  "start_available_mib": 6093,
+  "case": "trade",
+  "command": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m16r-shop-trade-fdcee92cd94e4e108cac710b8a66fe0c\\godot.log",
+    "--script",
+    "res://tests/m16r_shop_input.gd",
+    "--",
+    "--test-user",
+    "--qa=trade"
+  ],
+  "resume_source": null
+}

@@ -13,8 +13,8 @@ func check(value: bool, message: String = "transaction assertion") -> bool:
 
 func _initialize() -> void:
 	var shop = Cosmetics.new()
-	check(shop.items.size() == 133 and shop.by_id.size() == 133 and shop.targets.size() == 21,
-		"current catalog lists 133 distinct products and 21 actors")
+	check(shop.items.size() == 134 and shop.by_id.size() == 134 and shop.targets.size() == 22,
+		"current catalog lists 134 distinct products and 22 actors (got %d, %d)" % [shop.items.size(), shop.targets.size()])
 	if not check(shop.by_id.has("straw_hat") and shop.by_id.has("fireflies"), "required shop products are listed"):
 		finish()
 		return
@@ -98,7 +98,7 @@ func _initialize() -> void:
 			coin_spend += item.price
 		check(shop.purchase(full.profile,item.id,full.camp.materials).is_empty(), "purchase " + item.id)
 	var remaining_coins := 2_000_000 - coin_spend
-	check(full.profile.coins == remaining_coins and full.profile.cosmetics.owned.size()==133,"exact total coin cost with vegetable and arcade item exchanges")
+	check(full.profile.coins == remaining_coins and full.profile.cosmetics.owned.size()==134,"exact total coin cost with vegetable and arcade item exchanges")
 	for target in shop.TARGETS:
 		var outfit = {"skin":target+"_garden","color":target+"_palette","aura":"paper_ring"}
 		if target in shop.GUARDIANS: outfit.head = "straw_hat"
@@ -106,6 +106,9 @@ func _initialize() -> void:
 		check(shop.apply_outfit(full.profile,target,outfit).is_empty(),"apply full combination for "+target)
 	for target in shop.targets:
 		if target in shop.TARGETS or target=="shell_thrower" or target in shop.Balance.SUPPORT_ENEMIES: continue
+		if target == shop.Balance.CHESTNUT:
+			check(shop.apply_outfit(full.profile, target, {"skin":"chestnut_slinger_tea"}).is_empty(), "apply dedicated chestnut skin")
+			continue
 		var outfit = {"head":target+"_fieldwear","aura":"dew_charms"}
 		check(shop.apply_outfit(full.profile,target,outfit).is_empty(),"apply second collection for "+target)
 	check(not shop.apply_outfit(full.profile,"slime",{"head":"shell_slime_fieldwear"}).is_empty(),"shared monster animation does not grant a different species its costume")

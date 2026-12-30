@@ -12,8 +12,15 @@ ROOT=Path(__file__).resolve().parents[2]
 class WorkbenchFormal(unittest.TestCase):
     def test_signed_all_300(self):
         levels,paths=formal.catalog(ROOT/"game")
+        from m16r_player_delta import active
+        revision=active(ROOT)
         self.assertEqual((len(levels),sum(len(x["waves"]) for x in levels.values()),
-                          sum(x["direct_before_choices"] for x in levels.values())),(300,2652,52442))
+                          sum(x["direct_before_choices"] for x in levels.values())),(300,2651 if revision else 2652,52413 if revision else 52442))
+        if revision:
+            self.assertEqual([len(w["spawns"]) for w in levels["G003"]["waves"]],[5,5,5,7])
+            self.assertEqual([len(w["spawns"]) for w in levels["G002"]["waves"]],[5,7])
+            from check_m16r_frozen import check
+            self.assertEqual(check()["errors"],[])
         self.assertEqual(set(levels),set(paths))
         self.assertEqual(levels["G143"]["name"],"芦苇摆尾")
         self.assertEqual(levels["G143"]["goal"],"sluice")

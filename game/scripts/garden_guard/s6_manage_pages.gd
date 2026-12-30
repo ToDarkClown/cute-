@@ -1213,9 +1213,12 @@ func codex() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	head.add_child(row)
-	page_small(row, "卡牌图鉴 · %d/15" % profile.card_dex.size(), app.s4_menu.card_dex.bind(app.open_manage_center.bind("codex")))
+	var title:String=app.s4_menu.album_label(profile) if Engine.has_meta("garden_guard_player") else "卡牌图鉴 · %d/15" % profile.card_dex.size()
+	page_small(row, title, app.s4_menu.card_dex.bind(app.open_manage_center.bind("codex")))
 	page_small(row, "伙伴与来客图鉴", app.show_codex)
 	page_small(row, "撕卡包", func() -> void: app.show_card_pack_shop(""))
+	if Engine.has_meta("garden_guard_player"):
+		page_small(head,"收藏与荣誉",func():load("res://scripts/garden_guard/m19/collection_navigation.gd").open_honors(app,app.open_manage_center.bind("codex")))
 
 # ------------------------------------------------------------------- settings
 

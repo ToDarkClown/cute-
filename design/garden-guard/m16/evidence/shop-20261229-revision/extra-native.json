@@ -1,0 +1,327 @@
+{
+  "checks": [
+    {
+      "label": "actual default scene and fresh formal account; no candidate slot",
+      "ok": true
+    },
+    {
+      "label": "resolve project main scene like a normal launch",
+      "ok": true
+    },
+    {
+      "label": "formal root actually instantiated",
+      "ok": true
+    },
+    {
+      "label": "default player initialized without debug override",
+      "ok": true
+    },
+    {
+      "label": "normal wallet, no dev/quick/QA host or model",
+      "ok": true
+    },
+    {
+      "label": "genuine formal G001",
+      "ok": true
+    },
+    {
+      "label": "fresh isolated stock exercise with explicit receipts",
+      "ok": true
+    },
+    {
+      "label": "open official storefront control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click open official storefront",
+      "ok": true
+    },
+    {
+      "label": "real store opened",
+      "ok": true
+    },
+    {
+      "label": "enter scene goods for controlled exchange control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click enter scene goods for controlled exchange",
+      "ok": true
+    },
+    {
+      "label": "actual shelf contains scene_plot_keyhole",
+      "ok": true
+    },
+    {
+      "label": "native click choose scene_plot_keyhole",
+      "ok": true
+    },
+    {
+      "label": "selected SKU matches clicked card scene_plot_keyhole",
+      "ok": true
+    },
+    {
+      "label": "sufficient crops display real exchange action",
+      "ok": true
+    },
+    {
+      "label": "sufficient crop price hit and nine-slice paint strictly inside paper",
+      "ok": true
+    },
+    {
+      "label": "sufficient crop price full label fits without clipping",
+      "ok": true
+    },
+    {
+      "label": "redeem three crops through retail control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click redeem three crops through retail",
+      "ok": true
+    },
+    {
+      "label": "actual material debit and skin equip; no currency debit",
+      "ok": true
+    },
+    {
+      "label": "actual shelf contains scene_plot_sundial",
+      "ok": true
+    },
+    {
+      "label": "native click choose scene_plot_sundial",
+      "ok": true
+    },
+    {
+      "label": "selected SKU matches clicked card scene_plot_sundial",
+      "ok": true
+    },
+    {
+      "label": "sufficient arcade badges enable real exchange",
+      "ok": true
+    },
+    {
+      "label": "adequate badge price hit and nine-slice paint strictly inside paper",
+      "ok": true
+    },
+    {
+      "label": "adequate badge price full label fits without clipping",
+      "ok": true
+    },
+    {
+      "label": "redeem two badges through retail control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click redeem two badges through retail",
+      "ok": true
+    },
+    {
+      "label": "actual badge debit and skin equip, no currency debit",
+      "ok": true
+    },
+    {
+      "label": "open toys control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click open toys",
+      "ok": true
+    },
+    {
+      "label": "actual shelf contains bell_ball",
+      "ok": true
+    },
+    {
+      "label": "native click choose bell_ball",
+      "ok": true
+    },
+    {
+      "label": "selected SKU matches clicked card bell_ball",
+      "ok": true
+    },
+    {
+      "label": "isolated bell ball not previously bought",
+      "ok": true
+    },
+    {
+      "label": "cost fixture is isolated",
+      "ok": true
+    },
+    {
+      "label": "actual isolated ledger credit and persistent QA transaction: toy-bell-ball",
+      "ok": true
+    },
+    {
+      "label": "actual shelf contains pinwheel",
+      "ok": true
+    },
+    {
+      "label": "native click choose pinwheel",
+      "ok": true
+    },
+    {
+      "label": "selected SKU matches clicked card pinwheel",
+      "ok": true
+    },
+    {
+      "label": "actual shelf contains bell_ball",
+      "ok": true
+    },
+    {
+      "label": "native click choose bell_ball",
+      "ok": true
+    },
+    {
+      "label": "selected SKU matches clicked card bell_ball",
+      "ok": true
+    },
+    {
+      "label": "toy purchase button enabled with sufficient funds",
+      "ok": true
+    },
+    {
+      "label": "buy toy with quoted price control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click buy toy with quoted price",
+      "ok": true
+    },
+    {
+      "label": "actual toy payment, then already-owned disabled state",
+      "ok": true
+    },
+    {
+      "label": "owned toy hit and nine-slice paint strictly inside paper",
+      "ok": true
+    },
+    {
+      "label": "owned toy full label fits without clipping",
+      "ok": true
+    },
+    {
+      "label": "actual visible viewport: owned-toy",
+      "ok": true
+    },
+    {
+      "label": "rendered game viewport to owned-toy.png",
+      "ok": true
+    }
+  ],
+  "complete": true,
+  "entry": {
+    "actual_user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m16r-shop-extra-ff4aaff4fab448b7b8897f2d5b177e72/appdata/GardenGuard",
+    "cleared": [],
+    "engine": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "entry_check": {
+      "isolated_expected": "D:/code/rabbit new art/cute-/tmp/checks/m16r-shop-extra-ff4aaff4fab448b7b8897f2d5b177e72/appdata/GardenGuard",
+      "namespace": "GardenGuard",
+      "old_override_absent": true,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m16r-shop-extra-ff4aaff4fab448b7b8897f2d5b177e72/appdata/GardenGuard"
+    },
+    "fresh_slot": true,
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "id": "G001",
+    "initial_wallet": 6000,
+    "model": "res://scripts/garden_guard/m14/economy_model.gd",
+    "namespace": "GardenGuard",
+    "scene": "res://scenes/garden_guard/campaign.tscn"
+  },
+  "failures": [],
+  "limits": [
+    "CONTROLLED STOCK ONLY. Added required crop/badge counts to this throwaway fixture; neither was naturally earned. No ownership or purchase result injected. The subsequent exchanges/purchases were real buttons and actual debits."
+  ],
+  "observed": {
+    "controlled_affordability": {
+      "toy-bell-ball": {
+        "actual_price": 9000,
+        "funded": 9000,
+        "natural_start": 6000,
+        "scope": "QA boundary ONLY: credited exact shortage; no free ownership; actual storefront purchase required. Not a new-player earning claim.",
+        "test_credit": 3000
+      }
+    },
+    "controlled_exchange": {
+      "crop": {
+        "name": "root",
+        "old_stock": 0,
+        "test_stock": 3
+      },
+      "token": {
+        "name": "play_ball",
+        "old_stock": 0,
+        "test_stock": 2
+      }
+    },
+    "layouts": {
+      "enough-crops": {
+        "bottom_inset": 18.0,
+        "button": "[P: (956.0, 618.0), S: (268.0, 44.0)]",
+        "column": "[P: (364.0, 42.0), S: (872.0, 636.0)]",
+        "disabled": false,
+        "left_inset": 612.0,
+        "minimum": "(268.0, 44.0)",
+        "paint_right_inset": 22.0,
+        "painted": "[P: (946.0, 614.0), S: (288.0, 64.0)]",
+        "panel": "[P: (344.0, 24.0), S: (912.0, 672.0)]",
+        "right_inset": 32.0,
+        "row": "[P: (376.0, 618.0), S: (848.0, 44.0)]",
+        "row_right_inset": 32.0,
+        "size": "(2680, 1508)",
+        "sku": "scene_plot_keyhole",
+        "state": "兑换并应用 · 白萝卜 × 3",
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "enough-tokens": {
+        "bottom_inset": 18.0,
+        "button": "[P: (936.0, 618.0), S: (288.0, 44.0)]",
+        "column": "[P: (364.0, 42.0), S: (872.0, 636.0)]",
+        "disabled": false,
+        "left_inset": 592.0,
+        "minimum": "(288.0, 44.0)",
+        "paint_right_inset": 22.0,
+        "painted": "[P: (926.0, 614.0), S: (308.0, 64.0)]",
+        "panel": "[P: (344.0, 24.0), S: (912.0, 672.0)]",
+        "right_inset": 32.0,
+        "row": "[P: (376.0, 618.0), S: (848.0, 44.0)]",
+        "row_right_inset": 32.0,
+        "size": "(2680, 1508)",
+        "sku": "scene_plot_sundial",
+        "state": "兑换并应用 · 砖阵徽章 × 2",
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "owned-toy": {
+        "bottom_inset": 18.0,
+        "button": "[P: (1076.0, 618.0), S: (148.0, 44.0)]",
+        "column": "[P: (44.0, 42.0), S: (1192.0, 636.0)]",
+        "disabled": true,
+        "left_inset": 1052.0,
+        "minimum": "(148.0, 44.0)",
+        "paint_right_inset": 22.0,
+        "painted": "[P: (1066.0, 614.0), S: (168.0, 64.0)]",
+        "panel": "[P: (24.0, 24.0), S: (1232.0, 672.0)]",
+        "right_inset": 32.0,
+        "row": "[P: (56.0, 618.0), S: (1168.0, 44.0)]",
+        "row_right_inset": 32.0,
+        "size": "(2680, 1508)",
+        "sku": "bell_ball",
+        "state": "已拥有",
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      }
+    }
+  },
+  "schema": "m16.formal.native/1",
+  "task": "extra"
+}

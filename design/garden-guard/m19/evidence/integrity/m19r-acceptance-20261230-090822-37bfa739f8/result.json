@@ -1,0 +1,48 @@
+{
+  "source": "fbab758ed001ee4093a911abb1f5a5ec3dc8e8d2360369d38eadedc1b8723e6c",
+  "final_source": "fbab758ed001ee4093a911abb1f5a5ec3dc8e8d2360369d38eadedc1b8723e6c",
+  "head": "ec50f1d2e46ab4aa8f1b27e75bc6b07952c3c941",
+  "ok": true,
+  "suite": [
+    "album",
+    "navigation",
+    "pack"
+  ],
+  "runs": [
+    {
+      "name": "album",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-090823-38d6ccb30b",
+      "receipt_sha256": "ce5ca28fc58c09c079a41433d7a1e39cbf7b3c3779f002de3ddb69f0536a7f44",
+      "ok": true,
+      "assertions": 167,
+      "start_source": "fbab758ed001ee4093a911abb1f5a5ec3dc8e8d2360369d38eadedc1b8723e6c",
+      "end_source": "fbab758ed001ee4093a911abb1f5a5ec3dc8e8d2360369d38eadedc1b8723e6c",
+      "images": 8,
+      "engine_exited": true
+    },
+    {
+      "name": "navigation",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_navigation_test-20261230-090856-a63d5ef34e",
+      "receipt_sha256": "f6ea220524ef1bbd7f9a3269e106564ede14603d398ffd78d02f16bf4862e2bc",
+      "ok": true,
+      "assertions": 55,
+      "start_source": "fbab758ed001ee4093a911abb1f5a5ec3dc8e8d2360369d38eadedc1b8723e6c",
+      "end_source": "fbab758ed001ee4093a911abb1f5a5ec3dc8e8d2360369d38eadedc1b8723e6c",
+      "images": 7,
+      "engine_exited": true
+    },
+    {
+      "name": "pack",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_pack_flow_test-20261230-090929-10ffca8431",
+      "receipt_sha256": "59cabb2bca28602f741cb86e542960da5d00702d8c45960dce1bb16621d84037",
+      "ok": true,
+      "assertions": 138,
+      "start_source": "fbab758ed001ee4093a911abb1f5a5ec3dc8e8d2360369d38eadedc1b8723e6c",
+      "end_source": "fbab758ed001ee4093a911abb1f5a5ec3dc8e8d2360369d38eadedc1b8723e6c",
+      "images": 17,
+      "engine_exited": true
+    }
+  ],
+  "checks": 360,
+  "view_scope": "Developer-operated formal native windows and isolated simulated inputs; not independent QA, human visual approval, or export"
+}

@@ -1,0 +1,41 @@
+{
+  "case": "course",
+  "namespace": "GardenGuard",
+  "default_scene": "res://scenes/garden_guard/campaign.tscn",
+  "plain_default": false,
+  "evidence_type": "native source, input-driven; not human QA",
+  "argv": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m15-player-course-8f74d4186ec54d339deffb502f96949d\\godot.log",
+    "--script",
+    "res://tests/m15_player_journey.gd",
+    "--",
+    "--test-user",
+    "--qa=course"
+  ],
+  "terms": "synthetic already accepted fixture only; no personal agreement",
+  "dirs": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m15-player-course-8f74d4186ec54d339deffb502f96949d\\appdata",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m15-player-course-8f74d4186ec54d339deffb502f96949d\\localappdata",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m15-player-course-8f74d4186ec54d339deffb502f96949d\\temp",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m15-player-course-8f74d4186ec54d339deffb502f96949d\\tmp"
+  },
+  "source": null,
+  "initial_banks": {},
+  "ok": true,
+  "exit_code": 0,
+  "errors": [],
+  "notes": [],
+  "issues": [],
+  "checks": 295,
+  "failures": [],
+  "banks_after": {
+    "state.a": "1e805ffa92650ba4683f975390fc013aace89f014748c7f52552444b5f1a1bdf",
+    "state.b": "906f0c6ef17e3008b9875215a1c288327bbb84201827601904296f307d921dfe"
+  },
+  "terms_after": "e07328ef59458976646250d0712364a98963762a2eb80389a19270de26a84af8",
+  "legacy_untouched": true
+}

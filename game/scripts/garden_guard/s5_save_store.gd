@@ -1,6 +1,7 @@
 extends "res://scripts/garden_guard/s3_frozen/save_store.gd"
 const Wallet=preload("res://scripts/garden_guard/economy/wallet.gd")
 const Cosmetics=preload("res://scripts/garden_guard/s5_cosmetics.gd")
+const FunShop18=preload("res://scripts/garden_guard/m18_fun_shop.gd")
 const BalanceSave=preload("res://scripts/garden_guard/s5_balance_save.gd")
 const Model5=preload("res://scripts/garden_guard/model.gd")
 const Store4=preload("res://scripts/garden_guard/s4_frozen/s4_save_store.gd")
@@ -44,7 +45,10 @@ func valid_pet_life(life: Variant, unlocked: Array, toys: Array) -> bool:
 	var profiles = Model5.Companion.PetProfiles
 	if not profiles.ACTIVITY.has(life.get("activity", "natural")):
 		return false
-	if not profiles.MODES.has(life.get("mode")) or not unique(life.get("furniture"), profiles.FURNITURE.keys()):
+	var allowed_furniture: Array = profiles.FURNITURE.keys()
+	if FunShop18.active():
+		allowed_furniture.append_array(FunShop18.EXTRA_FURNITURE.keys())
+	if not profiles.MODES.has(life.get("mode")) or not unique(life.get("furniture"), allowed_furniture):
 		return false
 	if not life.get("placed") in [""] + life.furniture or not life.get("toy") in [""] + toys:
 		return false
@@ -267,7 +271,10 @@ func valid_serial(value: Variant) -> bool:
 	var companions: Array = model.s5.companions
 	if not affection is Dictionary or not affection.get("experiences") is Dictionary:
 		return reject("伙伴好感度记录无效")
-	if not unique(affection.get("photos"), companions) or not unique(affection.get("toys"), Model5.Companion.TOYS.keys()):
+	var allowed_toys: Array = Model5.Companion.TOYS.keys()
+	if FunShop18.active():
+		allowed_toys.append_array(FunShop18.EXTRA_TOYS.keys())
+	if not unique(affection.get("photos"), companions) or not unique(affection.get("toys"), allowed_toys):
 		return reject("合照或玩具记录无效")
 	if not valid_pet_life(c.pet_life, p.unlocked, affection.toys):
 		return reject("桌宠生活记录无效")
@@ -421,6 +428,8 @@ func valid_serial(value: Variant) -> bool:
 		return reject("敲键音色无效")
 	if s.settings.has("typing_click_defaults_applied") and not s.settings.typing_click_defaults_applied is bool:return reject("Invalid typing audio preference version")
 	if s.settings.has("typing_key_feedback") and not s.settings.typing_key_feedback is bool:return reject("打字键位反馈设置无效")
+	if s.settings.has("battle_cosmetic_fx_compact") and not s.settings.battle_cosmetic_fx_compact is bool:
+		return reject("战场特效清爽开关无效")
 	if s.settings.has("order_intro_seen") and not s.settings.order_intro_seen is bool:return reject("订单引导设置无效")
 	for key in ["pet_locked", "typing_locked", "pet_low_power", "pet_fullscreen_hide", "focus_reminder"]:
 		if s.settings.has(key) and not s.settings[key] is bool:

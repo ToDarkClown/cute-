@@ -37,6 +37,14 @@ func click(control: Control, mouse_button: MouseButton = MOUSE_BUTTON_LEFT) -> v
 	event.pressed = false
 	control.get_window().push_input(event, true)
 	await settle()
+func hold_compare(shop: Control, down: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = down
+	event.position = shop.compare_button.get_global_rect().get_center()
+	shop.get_window().push_input(event, true)
+	await settle()
+
 func storefront_ready() -> bool:
 	var deadline := Time.get_ticks_msec() + 3000
 	while not app.shop_open() and Time.get_ticks_msec()<deadline:await process_frame
@@ -118,14 +126,15 @@ func verify_remove_slot(shop: Control) -> void:
 	var before: Dictionary = app.model.state.profile.duplicate(true)
 	var head := worn_button(shop, "shell_slime_fieldwear")
 	if head == null: return
-	await click(head)
+	await click(head.get_node("RemovePiece"))
 	check(not shop.draft().has("head") and shop.draft().get("aura") == "dew_charms"
-		and shop.slots.get_child_count() == 1, "clicking slot icon removes only the chosen draft piece")
-	await click(shop.compare_button)
+		and shop.slots.get_child_count() == 1, "clicking remove on a slot removes only the chosen draft piece")
+	await hold_compare(shop, true)
 	var saved := worn_button(shop, "shell_slime_fieldwear")
 	check(saved != null and saved.disabled and shop.comparing, "formal comparison displays disabled slots")
-	if saved != null: await click(saved)
+	if saved != null: check(saved.get_node("RemovePiece").disabled, "remove disabled during comparison")
 	check(shop.comparing and not shop.draft().has("head"), "disabled slot cannot alter draft")
+	await hold_compare(shop, false)
 	await click(shop.reset_button)
 	check(not shop.comparing and shop.slots.get_child_count() == 2 and before == app.model.state.profile,
 		"reset restores both slots without buying or changing equipment")
@@ -220,9 +229,9 @@ func run() -> void:
 	check(app.model.state.profile.coins == original_coins, "try-on does not spend")
 	check(not shop.buy_button.disabled, "unowned affordable product can be purchased")
 	var rig = shop.preview_sprite.get_meta("cosmetic_rig")
-	await click(shop.compare_button)
+	await hold_compare(shop, true)
 	check(shop.comparing and not rig.head.visible and shop.draft().head == "straw_hat", "compare displays saved appearance without changing the draft")
-	await click(shop.compare_button)
+	await hold_compare(shop, false)
 	check(not shop.comparing and rig.head.visible, "compare returns to the try-on")
 	await click(shop.reset_button)
 	check(shop.draft().is_empty() and not shop.buy_button.visible, "reset clears the draft and the purchase selection")
@@ -356,9 +365,9 @@ func run() -> void:
 		await settle()
 		await click(garden_shop.grid.find_child("Product_slime_garden", false, false))
 		check(garden_shop.preview_sprite.sprite_frames == app.cosmetic_visuals.frames("slime", "battle", {"skin":"slime_garden"}), "garden previews monster in the fitting room")
-		await click(garden_shop.compare_button)
+		await hold_compare(garden_shop, true)
 		check(garden_shop.comparing and garden_shop.preview_sprite.sprite_frames == app.cosmetic_visuals.frames("slime", "battle", {}), "garden compares the saved look in the fitting room")
-		await click(garden_shop.compare_button)
+		await hold_compare(garden_shop, false)
 		check(not garden_shop.comparing and garden_shop.preview_sprite.sprite_frames == app.cosmetic_visuals.frames("slime", "battle", {"skin":"slime_garden"}), "garden restores its fitting draft")
 		check(actual_sprite.sprite_frames == actual_frames, "garden partner retains its saved appearance during fitting")
 		await measure_slot(garden_shop, "slime_garden", "embedded")
@@ -396,9 +405,9 @@ func run() -> void:
 		await settle()
 		await click(product("slime_garden"))
 		check(app.desktop_view.sprite.sprite_frames == app.cosmetic_visuals.frames("slime", "battle", {"skin":"slime_garden"}), mode + " previews monster in existing actor window")
-		await click(shop.compare_button)
+		await hold_compare(shop, true)
 		check(shop.comparing and app.desktop_view.sprite.sprite_frames == app.cosmetic_visuals.frames("slime", "battle", {}), mode + " compares the saved look in the actor window")
-		await click(shop.compare_button)
+		await hold_compare(shop, false)
 		check(not shop.comparing and app.desktop_view.sprite.sprite_frames == app.cosmetic_visuals.frames("slime", "battle", {"skin":"slime_garden"}), mode + " restores the draft on the actor window")
 		var before_feed = app.model.state.camp.duplicate(true)
 		app.desktop_view.feed_selected("snack")

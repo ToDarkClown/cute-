@@ -863,7 +863,9 @@ func achievements(back: Callable = Callable()) -> void:
 	var progress: Dictionary=m.achievement_progress()
 	var body=page("成就 · %d/%d" % [p.achievements.size(),entries.size()],false,true,760)
 	if back.is_valid():menu_button(body,"返回帮助",back)
-	menu_button(app.modal_actions,"卡牌图鉴 · %d/15%s" % [p.card_dex.size()," · NEW" if not p.card_dex_new.is_empty() else ""],card_dex.bind(achievements.bind(back))).name="CardDex"
+	menu_button(app.modal_actions,album_label(p),card_dex.bind(achievements.bind(back))).name="CardDex"
+	if Engine.has_meta("garden_guard_player"):
+		menu_button(body, "收藏与荣誉", func(): load("res://scripts/garden_guard/m19/collection_navigation.gd").open_honors(app, achievements.bind(back))).name="M19Honors"
 	var active := card_grid(card_section(body,"进行中"),2) if p.achievements.size() < entries.size() else null
 	var finished := card_grid(card_section(body,"已完成"),2) if not p.achievements.is_empty() else null
 	for item in entries:
@@ -871,26 +873,55 @@ func achievements(back: Callable = Callable()) -> void:
 		var title: String=item[1]+("  ·  已完成" if done else "  ·  %d/%d" % [mini(progress[item[3]],item[4]),item[4]])
 		info_card(finished if done else active,title,item[2],Journal.texture("badge_check") if done else null,FEATURE_TINT if done else Color("fff9eb"))
 
+func album_label(p:Dictionary)->String:
+	if not Engine.has_meta("garden_guard_player"):
+		return "卡牌图鉴 · %d/15%s" % [p.card_dex.size()," · NEW" if not p.card_dex_new.is_empty() else ""]
+	var collected:=0
+	for album_page in CardCollection.dex_pages():
+		for cell in album_page:
+			if CardCollection.has_cell(p.card_dex,str(cell.id),int(cell.star)):collected+=1
+	var unread:bool=not p.card_dex_new.is_empty() or not load("res://scripts/garden_guard/m19/album_marks.gd").read(p).is_empty()
+	return "花园藏札 · %d/75%s" % [collected," · NEW" if unread else ""]
+
 var dex_spread := 0
+var m19_dex_bookmark:Dictionary={}
+
+func _m19_remember_album()->void:
+	if not Engine.has_meta("garden_guard_player") or not is_instance_valid(app.modal):return
+	var book=app.modal.find_child("CardDexBook",true,false)
+	if is_instance_valid(book) and book.has_method("get_bookmark"):
+		m19_dex_bookmark=book.get_bookmark().duplicate(true)
+
+func _m19_album_reference(back:Callable)->void:
+	_m19_remember_album()
+	app.show_m11_book_with_back(_restore_card_dex_reference.bind(back))
 
 func card_dex(back: Callable = Callable()) -> void:
 	var compact: bool = app.small_mode()
+	var modern: bool = Engine.has_meta("garden_guard_player") and bool(Engine.get_meta("garden_guard_player"))
 	var body := page("卡牌图鉴", false, true, 1000)
 	if back.is_valid() and compact:
 		var return_button: Button = app.modal_actions.get_child(0)
 		return_button.name = "CardDexBack"
 		return_button.text = "返回"
 		return_button.pressed.disconnect(app.close_modal)
-		return_button.pressed.connect(back)
+		if modern:return_button.pressed.connect(func(): _m19_remember_album();back.call())
+		else:return_button.pressed.connect(back)
 	elif back.is_valid():
-		_report_back("返回成就", back)
+		if modern:_report_back("返回上一页", func(): _m19_remember_album();back.call())
+		else:_report_back("返回成就", back)
 	if not compact:
 		if app.has_method("m11_handbook_open") and app.m11_handbook_open():
-			var reference:=menu_button(app.modal_actions,"战斗资料",app.show_m11_book_with_back.bind(_restore_card_dex_reference.bind(back)))
+			var reference:=menu_button(app.modal_actions,"战斗资料",(_m19_album_reference.bind(back) if modern else app.show_m11_book_with_back.bind(_restore_card_dex_reference.bind(back))))
 			reference.name="CardDexReference"
 		else:
 			menu_button(app.modal_actions, "战斗资料", app.show_codex)
-	var book := DexBook.new()
+	var book = load("res://scripts/garden_guard/m19/collection_book.gd").new() if modern else DexBook.new()
+	if modern:
+		book.recent_ids = app.model.state.profile.card_dex_new.duplicate()
+		book.recent_cells = load("res://scripts/garden_guard/m19/album_marks.gd").read(app.model.state.profile)
+		book.cells_viewed.connect(app.mark_card_dex_seen)
+		book.art_ref = app.art
 	book.skin = "companion" if compact else "main"
 	book.profile = app.model.state.profile
 	book.guardian_order = app.model.guardian_ids_by_food()
@@ -904,7 +935,23 @@ func card_dex(back: Callable = Callable()) -> void:
 		dex_spread = index
 		(body.get_parent() as ScrollContainer).scroll_vertical = 0)
 	body.add_child(book)
+	if modern:
+		book.restore_bookmark(m19_dex_bookmark)
+		var leave := func() -> void:
+			_m19_remember_album()
+			if back.is_valid():
+				back.call()
+			else:
+				app.close_modal()
+		app.modal_back = _m19_album_back.bind(weakref(book), leave)
 	app.mark_card_dex_seen()
+
+func _m19_album_back(book_ref: WeakRef, leave: Callable) -> void:
+	var book = book_ref.get_ref()
+	if is_instance_valid(book) and book.dismiss_inspection():
+		app.modal_back = _m19_album_back.bind(book_ref, leave)
+	else:
+		leave.call()
 
 func encounter() -> void:
 	var m=app.model;var body=page("下一波 · 实际来客队列",false,true,800)

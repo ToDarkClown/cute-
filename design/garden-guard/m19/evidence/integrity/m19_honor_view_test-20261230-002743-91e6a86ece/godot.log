@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7085 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "step_name" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/garden_guard/m19/honor_book.gd:224)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://tests/m19_honor_view_test.gd:0)
+ERROR: Failed to load script "res://tests/m19_honor_view_test.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: run (res://tests/m19_honor_view_test.gd:78)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/m19_honor_view_test.gd:78)

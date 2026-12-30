@@ -114,11 +114,35 @@ func save_checkpoint()->bool:
 		var successor:="G%03d"%next
 		if next<=300 and successor not in app.model.state.profile.cleared and app.model.available_level(successor):resume_gid=successor
 	var payload:Dictionary=store.snapshot(app.model,resume_gid)
-	if payload==_last_snapshot:return true
+	if payload==_last_snapshot:
+		_m19_after_honor_commit()
+		return true
 	if not store.commit_model(app.model,resume_gid):
 		last_error=store.error;return false
 	_last_snapshot=payload.duplicate(true)
+	_m19_after_honor_commit()
 	return true
+# Read-only milestone presentation: only after the canonical save succeeds.
+func _m19_after_honor_commit()->void:
+	if not uses_player_profile() or not is_instance_valid(app) or not app.model.has_method("m19_take_new_honors"):
+		return
+	var milestones:Array[String]=app.model.m19_take_new_honors()
+	if milestones.is_empty():
+		return
+	var view_ref:WeakRef=weakref(app)
+	var synopsis:String=" · ".join(PackedStringArray(milestones.slice(0,2)))
+	if milestones.size()>2:
+		synopsis+="  +%d"%int(milestones.size()-2)
+	_m19_show_honor_notice.call_deferred(view_ref,synopsis)
+
+func _m19_show_honor_notice(view_ref:WeakRef,synopsis:String,waited:bool=false)->void:
+	var view=view_ref.get_ref()
+	if not is_instance_valid(view) or app!=view:
+		return
+	if not waited and view.toast_time>0 and view.notice_priority>0:
+		get_tree().create_timer(clampf(float(view.toast_time)+0.05,0.1,15.0)).timeout.connect(_m19_show_honor_notice.bind(view_ref,synopsis,true),CONNECT_ONE_SHOT)
+		return
+	view.notify("荣誉手记 · "+synopsis)
 func queue_save()->void:
 	if scheduled or loading or blocked:return
 	scheduled=true;call_deferred("_flush_queued")

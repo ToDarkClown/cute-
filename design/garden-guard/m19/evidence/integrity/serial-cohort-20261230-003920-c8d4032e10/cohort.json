@@ -1,0 +1,107 @@
+{
+  "ok": true,
+  "ordered": [
+    "g004",
+    "honors",
+    "talent",
+    "pack",
+    "normal",
+    "small",
+    "large",
+    "cold",
+    "preview-card",
+    "preview-honor"
+  ],
+  "runs": [
+    {
+      "job": "g004",
+      "rc": 0,
+      "source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "end_source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "engine_exited": true,
+      "time": 13.125,
+      "log": "g004.log"
+    },
+    {
+      "job": "honors",
+      "rc": 0,
+      "source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "end_source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "engine_exited": true,
+      "time": 5.406,
+      "log": "honors.log"
+    },
+    {
+      "job": "talent",
+      "rc": 0,
+      "source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "end_source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "engine_exited": true,
+      "time": 18.906,
+      "log": "talent.log"
+    },
+    {
+      "job": "pack",
+      "rc": 0,
+      "source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "end_source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "engine_exited": true,
+      "time": 35.25,
+      "log": "pack.log"
+    },
+    {
+      "job": "normal",
+      "rc": 0,
+      "source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "end_source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "engine_exited": true,
+      "time": 13.625,
+      "log": "normal.log"
+    },
+    {
+      "job": "small",
+      "rc": 0,
+      "source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "end_source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "engine_exited": true,
+      "time": 12.188,
+      "log": "small.log"
+    },
+    {
+      "job": "large",
+      "rc": 0,
+      "source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "end_source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "engine_exited": true,
+      "time": 12.266,
+      "log": "large.log"
+    },
+    {
+      "job": "cold",
+      "rc": 0,
+      "source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "end_source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "engine_exited": true,
+      "time": 22.531,
+      "log": "cold.log"
+    },
+    {
+      "job": "preview-card",
+      "rc": 0,
+      "source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "end_source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "engine_exited": true,
+      "time": 18.735,
+      "log": "preview-card.log"
+    },
+    {
+      "job": "preview-honor",
+      "rc": 0,
+      "source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "end_source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "engine_exited": true,
+      "time": 19.671,
+      "log": "preview-honor.log"
+    }
+  ]
+}

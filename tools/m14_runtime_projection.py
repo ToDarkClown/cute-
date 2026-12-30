@@ -109,8 +109,51 @@ def edit(name,s):
 ''')
     if name=='m12_theme.gd':
         s=re.sub(r'^\s*if source\.get\("frozen_index_sha256".*$', '\n\t\tif not preload("'+CAT+'").verify_registry():return {}',s,flags=re.M)
+        # The sealed historical theme has five names. The formal course retains W1-W4.
+        marker='\t\tregistry=source.levels'
+        if s.count(marker)!=1:raise ValueError("unexpected M12 theme loader")
+        s=s.replace(marker, (
+            '\t\tvar course:Dictionary=preload("'+CAT+'").read_map("G003").get("wave",{})\n'
+            '\t\tif course.get("revision")=="m16.double-corgi/2":\n'
+            '\t\t\tif course.waves.size()!=4 or source.levels.G003.wave_names.size()!=5:return {}\n'
+            '\t\t\tsource.levels.G003.intro="两路合到温室旁的田里，四波里试试让同一位守卫进化两次。"\n'
+            '\t\t\tsource.levels.G003.wave_names=source.levels.G003.wave_names.slice(0,4)\n'
+        )+marker)
+    if name=="book.gd" and "signal close_requested" in s and "var ribbon: HBoxContainer" in s:
+        s=s.replace("signal close_requested","signal close_requested\nsignal m19_honors_requested\nsignal m19_album_requested\nvar m19_album_profile:Dictionary={}")
+        old='\t_button(ribbon, "合上", func(): close_requested.emit())'
+        if s.count(old)!=1:raise ValueError("M19 handbook ribbon changed")
+        s=s.replace(old,'\tif Engine.has_meta("garden_guard_player"):\n\t\t_button(ribbon, "收藏荣誉", func(): m19_honors_requested.emit())\n'+old)
+        marker='\tlist = _column(directory)'
+        if s.count(marker)!=1:raise ValueError("M19R handbook sidebar changed")
+        s=s.replace(marker,marker+"\n"+'\tif Engine.has_meta("garden_guard_player"):\n\t\tvar shelf = load("res://scripts/card_pack/m19_album_entry.gd").new()\n\t\tshelf.name = "M19HandbookAlbum"\n\t\tshelf.size_flags_horizontal = Control.SIZE_EXPAND_FILL\n\t\tindex_page.add_child(shelf)\n\t\tshelf.setup(m19_album_profile, large_type)\n\t\tshelf.pressed.connect(func(): m19_album_requested.emit())')
+    if name=="m11_codex_bridge.gd":
+        s=s.replace("static func open(app, back:Callable=Callable())->void:",'static func open(app, back:Callable=Callable(), target_tab:int=-1, target_id:String="")->void:')
+        marker="\tbook.catalog.bind_m11(session)"
+        if s.count(marker)!=1:raise ValueError("M19 handbook bridge changed")
+        s=s.replace(marker,marker+'\n\tif target_tab>=0 and target_tab<book.catalog.tabs.size() and not book.catalog.tabs[target_tab].is_empty():\n\t\tbook.tab=target_tab\n\t\tfor i in book.catalog.tabs[target_tab].size():\n\t\t\tif str(book.catalog.tabs[target_tab][i].id)==target_id:book.selected[target_tab]=i;break')
+        marker="\tapp.modal.add_child(book)"
+        if s.count(marker)!=1:raise ValueError("M19 handbook mount changed")
+        s=s.replace(marker,'\tif Engine.has_meta("garden_guard_player"):\n\t\tbook.m19_honors_requested.connect(func():\n\t\t\tvar old_tab:int=book.tab\n\t\t\tvar old_id:String=str(book.catalog.tabs[old_tab][book.selected[old_tab]].id)\n\t\t\tload("res://scripts/garden_guard/m19/collection_navigation.gd").open_honors(app, open.bind(app, back, old_tab, old_id)))\n'+marker)
+        s=s.replace(marker,'\tif Engine.has_meta("garden_guard_player"):\n\t\tbook.m19_album_profile=session.state.profile\n\t\tbook.m19_album_requested.connect(func():\n\t\t\tif back.is_valid() and back.get_object()==app.s4_menu and back.get_method()==&"_restore_card_dex_reference":\n\t\t\t\tback.call();return\n\t\t\tvar old_tab:int=book.tab\n\t\t\tvar old_id:String=str(book.catalog.tabs[old_tab][book.selected[old_tab]].id)\n\t\t\tapp.s4_menu.card_dex(open.bind(app, back, old_tab, old_id)))\n'+marker)
     if name=='catalog.gd':
         s=s.replace('fresh.get("wave_index_sha256")==FileAccess.get_sha256("res://tests/m11_waves/index.json")','preload("'+CAT+'").verify_registry()')
+        # Build the handbook entry from the same signed queue used for combat.
+        marker='\t\tcampaign_index=fresh'
+        if s.count(marker)!=1:raise ValueError("unexpected M11 handbook loader")
+        s=s.replace(marker, (
+            '\t\tvar course:Dictionary=preload("'+CAT+'").read_map("G003").get("wave",{})\n'
+            '\t\tif course.get("revision")=="m16.double-corgi/2":\n'
+            '\t\t\tvar entry:Dictionary={"waves":[],"by_actor":{},"branch_waves":[]}\n'
+            '\t\t\tfor wave:Dictionary in course.waves:\n'
+            '\t\t\t\tvar counts:Dictionary={}\n'
+            '\t\t\t\tfor spawn:Dictionary in wave.spawns:\n'
+            '\t\t\t\t\tcounts[spawn.enemy]=counts.get(spawn.enemy,0)+1\n'
+            '\t\t\t\tentry.waves.append(counts)\n'
+            '\t\t\t\tentry.branch_waves.append({})\n'
+            '\t\t\t\tfor actor in counts:entry.by_actor.get_or_add(actor,[]).append(entry.waves.size())\n'
+            '\t\t\tfresh.levels.G003=entry\n'
+        )+marker)
     if name=='m67_combat.gd':
         fun('_m10_stats_log','func _m10_stats_log():return _m10_metrics')
     if name=='m45_effective.gd':

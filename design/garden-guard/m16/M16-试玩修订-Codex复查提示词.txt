@@ -1,0 +1,30 @@
+请接手《守住萝卜田》当前正式工作树 D:\code\rabbit new art\cute-，复查M16 AAA试玩修订、柯基真实战斗及商城联合收尾。先完整阅读根AGENTS.md，核对HEAD、工作树和未提交文件，保护其它窗口原有改动。不得reset/clean/切分支/擅自提交、不可读取真实玩家档、不打包。
+
+以2026-12-29 17:01项目方AAA裁决为准。重点阅读：
+- design/garden-guard/m16/M16-试玩修订与柯基战斗联合验收总报告.md
+- design/garden-guard/m16/M16-正式来源与工程回归清单.md
+- design/garden-guard/m16/M16R-G002-G003双柯基教学.md
+- design/garden-guard/m16/revision/M16R-柯基五态真实结算专项.md
+- design/garden-guard/m16/revision/M16R-Corgi-Battle-Presentation.md
+- design/garden-guard/m16/revision/M16-柯基进化文案与正常粮专项.md
+- design/garden-guard/m16/M16-商城布局与真实交易专项验收.md
+- design/garden-guard/m16/revision/evidence/engineering/ 下最新真实完整回执，以及早期失败、最终通过的区分。
+
+本次项目方明确要求：G002与G003实际亲自布阵双柯基，各2粮；G002 5/7只不改，G003五波各5只；E0仅战场+15%；两路线真实第三次有效普攻稳定反撞或盾击，4+4粮及原频率不改，单目标不依赖医师/队友。E1/E2四套本体保持定稿，8条真重绘动态待机、蓄力/盾击/冲撞，旧倒地/恢复及M16生活高清保持。新耳根沿156个全部实际动作帧，正反264别名×2朝向，修复新攻击帧缺锚；商城原生底部边界、真实滚轮、交易、试穿、卸载与冷开；已购及锁定的合法状态不错误扣款。严禁改变其它七守卫、G004–G300关表/波次/地图/特殊目标、正式经济、永久存档、原始音乐和已审核素材。
+
+权威源码：game/tests/m16r_corgi_strikes.gd、rework_route_combat.gd、m9_guide.gd、m12_form_view.gd、m8_form_view.gd、m12_corgi_view.gd、m45_map_view.gd、rework_t10_fx.gd，正式 s5_cosmetic_rig.gd、m16r_corgi_impact.gd、s5_shop_view.gd，玩家文案投影；生成组件不是独立业务 fork。tools/m16_tutorial_patch.py 仅G003在--m16r生效；tools/m14_resource_registry.py --m16r、tools/m14_runtime_projection.py --check、tools/check_m16r_frozen.py --evidence、tools/check_m15_formal.py --evidence 复查正式权威数据/资源/签名，旧M15/M16审批、母图和证据保留。最终正式入口 campaign.tscn、GardenGuard，300关2652波、拆窝前52416只（仅G003比旧减少26），其余299地图及业务解压逐字段一致，实际冻结对照文件保留。
+
+注意区分：受控625真实战斗断言、受控五态原窗257/68截图、自然新档261教学+104冷开边界、正常粮G227全9波满仓且29肩撞53冲击、G134首败但合法重试恢复、原生商城最终283、四形态耳扣887全帧和18密阵G143真实战斗。它们并非项目方真人测试，也不是全300关难度通过。记录所有真实失败，不为自动化胜率修改地图/粮/波数和敌人。完整原生/全量门禁以最终 engineering.json 而非历史M15 328项为准。旧G004综合点击夹具与新源实际运行失败均需透明逐项核对。
+
+最少三组项目方试玩建议：
+1) tools/play_fresh.cmd，G002两柯基和G003五波各5，实际4+4同一实例。2) tools/play_m16r_corgi.cmd，五态接触与俯卧待机、1/2/3倍；正式实际后期可用tools/play_level.cmd G227。3) play.cmd → 装扮商城，真实滚轮，试穿/购买，选择未解锁守卫，核对底栏。
+
+本轮复查重点：真实普攻/肩撞/控制/盾吸收不重复、两路实际不同；朝向/盾面/逐帧耳根和角色体型；真实新手引导未因随机选牌/退出重新开始而失效；商城实际可点击状态、原金币及已购记录；完整工程证据是否与最终source身份一致。只复查及明确授权缺陷，若需下一阶段重大设计先列方案，不擅自迁移、打包或削减视觉。输出缺陷级别、证据路径和建议下一步，避免重做已完成内容。
+## 最终验收（2026-12-29 18:39）
+
+完整 Python 回归已实际结束：**339/339 通过，0 FAIL、0 ERROR，2478.673 秒**。终态退出码 0、无中止、引擎已退出、测试前后源码签名均为 `cf7e9f4c1b79e38293f6eb1869aca92ed5f15ffeebe233b0c101fbad4e6de273`。此前六项原生工程门禁和四项静态门禁均通过。最终回执：`revision/evidence/engineering/20261229-175736-05821f06b7/engineering.json`，原始 `python-full.log` SHA256 `a4c83d6d7ad26521b9d26d9bcb278f4d53085725815c2752200c352516afacf9`。
+
+最终正式新档真实输入至 G004 并购买佩戴耳扣、跨模式连续操作：356/356；G143 18 人受控密战原生复验无引擎错误，887/887 饰物锚点检查通过。五态原生靶场 257/257，实际战斗专项 625/625，商城 283/283。G227 正常粮九波满仓胜利；G134 保留真实失守与重试。工程检查结果不能替代全300关平衡、真人试玩或不同机器长时间性能验收。正式源码入口可用，无需重新打包；未生成发行包。
+
+建议项目方优先试玩三组：① `tools/play_fresh.cmd` 连续体验 G002/G003 的双柯基、五波、同一守卫4+4进化；② `tools/play_m16r_corgi.cmd` 对比五态和第三次实际攻击特效，或 `tools/play_level.cmd G227` 观察正常粮成长；③ `tools/play.cmd` 打开商城滚动、试穿、购买、佩戴和移除。变更文件与SHA256另见 `M16-试玩修订变更文件SHA256.csv`（清单自身除外）。
+

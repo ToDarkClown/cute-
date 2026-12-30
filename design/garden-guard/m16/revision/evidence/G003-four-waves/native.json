@@ -1,0 +1,3405 @@
+{
+  "checks": [
+    {
+      "label": "actual default scene and fresh formal account; no candidate slot",
+      "ok": true
+    },
+    {
+      "label": "resolve project main scene like a normal launch",
+      "ok": true
+    },
+    {
+      "label": "formal root actually instantiated",
+      "ok": true
+    },
+    {
+      "label": "default player initialized without debug override",
+      "ok": true
+    },
+    {
+      "label": "normal wallet, no dev/quick/QA host or model",
+      "ok": true
+    },
+    {
+      "label": "new formal account starts G001 with confirmed price table and 6000, not migrated",
+      "ok": true
+    },
+    {
+      "label": "M14 real live economy, not C-grant",
+      "ok": true
+    },
+    {
+      "label": "first-play G001",
+      "ok": true
+    },
+    {
+      "label": "unskipped first play",
+      "ok": true
+    },
+    {
+      "label": "single button harvest",
+      "ok": true
+    },
+    {
+      "label": "readable prompt harvest",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-read-harvest",
+      "ok": true
+    },
+    {
+      "label": "dismiss harvest",
+      "ok": true
+    },
+    {
+      "label": "real prep 0",
+      "ok": true
+    },
+    {
+      "label": "single button plant",
+      "ok": true
+    },
+    {
+      "label": "readable prompt plant",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-read-plant",
+      "ok": true
+    },
+    {
+      "label": "dismiss plant",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-seed",
+      "ok": true
+    },
+    {
+      "label": "visible first G001 recruit instruction M01 exactly uses approved name",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-first-recruit-instruction",
+      "ok": true
+    },
+    {
+      "label": "single button M02",
+      "ok": true
+    },
+    {
+      "label": "readable prompt M02",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-read-M02",
+      "ok": true
+    },
+    {
+      "label": "dismiss M02",
+      "ok": true
+    },
+    {
+      "label": "single button M03",
+      "ok": true
+    },
+    {
+      "label": "readable prompt M03",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-read-M03",
+      "ok": true
+    },
+    {
+      "label": "dismiss M03",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-prep-0",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-after-0",
+      "ok": true
+    },
+    {
+      "label": "real prep 1",
+      "ok": true
+    },
+    {
+      "label": "single button M05",
+      "ok": true
+    },
+    {
+      "label": "readable prompt M05",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-read-M05",
+      "ok": true
+    },
+    {
+      "label": "dismiss M05",
+      "ok": true
+    },
+    {
+      "label": "single button heal",
+      "ok": true
+    },
+    {
+      "label": "readable prompt heal",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-read-heal",
+      "ok": true
+    },
+    {
+      "label": "dismiss heal",
+      "ok": true
+    },
+    {
+      "label": "single button prep.start",
+      "ok": true
+    },
+    {
+      "label": "readable prompt prep.start",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-read-prep.start",
+      "ok": true
+    },
+    {
+      "label": "dismiss prep.start",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-prep-1",
+      "ok": true
+    },
+    {
+      "label": "single button warehouse",
+      "ok": true
+    },
+    {
+      "label": "readable prompt warehouse",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-read-warehouse",
+      "ok": true
+    },
+    {
+      "label": "dismiss warehouse",
+      "ok": true
+    },
+    {
+      "label": "no replay of warehouse hit",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-after-1",
+      "ok": true
+    },
+    {
+      "label": "normal settlement",
+      "ok": true
+    },
+    {
+      "label": "single button M06",
+      "ok": true
+    },
+    {
+      "label": "readable prompt M06",
+      "ok": true
+    },
+    {
+      "label": "截图 G001-read-M06",
+      "ok": true
+    },
+    {
+      "label": "dismiss M06",
+      "ok": true
+    },
+    {
+      "label": "next confirmation",
+      "ok": true
+    },
+    {
+      "label": "natural continue after victory G001",
+      "ok": true
+    },
+    {
+      "label": "first-play G002",
+      "ok": true
+    },
+    {
+      "label": "unskipped first play",
+      "ok": true
+    },
+    {
+      "label": "single button m16.G002.front.pick",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m16.G002.front.pick",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-read-m16.G002.front.pick",
+      "ok": true
+    },
+    {
+      "label": "dismiss m16.G002.front.pick",
+      "ok": true
+    },
+    {
+      "label": "real prep 0",
+      "ok": true
+    },
+    {
+      "label": "single button levels.entry",
+      "ok": true
+    },
+    {
+      "label": "readable prompt levels.entry",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-read-levels.entry",
+      "ok": true
+    },
+    {
+      "label": "dismiss levels.entry",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-seed",
+      "ok": true
+    },
+    {
+      "label": "real legal blocking pad available G002",
+      "ok": true
+    },
+    {
+      "label": "real paid corgi card available G002",
+      "ok": true
+    },
+    {
+      "label": "recommendation and player input foot coincide G0020",
+      "ok": true
+    },
+    {
+      "label": "actual recommended foot highlighted m16.G002.front.place",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-corgi-m16.G002.front.place",
+      "ok": true
+    },
+    {
+      "label": "single button m16.G002.front.place",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m16.G002.front.place",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-read-m16.G002.front.place",
+      "ok": true
+    },
+    {
+      "label": "dismiss m16.G002.front.place",
+      "ok": true
+    },
+    {
+      "label": "actual card/board debits 2 for a new corgi G002",
+      "ok": true
+    },
+    {
+      "label": "duplicate occupied-foot input did not hire/charge again G002",
+      "ok": true
+    },
+    {
+      "label": "recommendations do not replace valid free placement G002",
+      "ok": true
+    },
+    {
+      "label": "single button m16.G002.back.pick",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m16.G002.back.pick",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-read-m16.G002.back.pick",
+      "ok": true
+    },
+    {
+      "label": "dismiss m16.G002.back.pick",
+      "ok": true
+    },
+    {
+      "label": "real legal blocking pad available G002",
+      "ok": true
+    },
+    {
+      "label": "real paid corgi card available G002",
+      "ok": true
+    },
+    {
+      "label": "recommendation and player input foot coincide G0021",
+      "ok": true
+    },
+    {
+      "label": "actual recommended foot highlighted m16.G002.back.place",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-corgi-m16.G002.back.place",
+      "ok": true
+    },
+    {
+      "label": "single button m16.G002.back.place",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m16.G002.back.place",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-read-m16.G002.back.place",
+      "ok": true
+    },
+    {
+      "label": "dismiss m16.G002.back.place",
+      "ok": true
+    },
+    {
+      "label": "actual card/board debits 2 for a new corgi G002",
+      "ok": true
+    },
+    {
+      "label": "duplicate occupied-foot input did not hire/charge again G002",
+      "ok": true
+    },
+    {
+      "label": "recommendations do not replace valid free placement G002",
+      "ok": true
+    },
+    {
+      "label": "single button m16.G002.ready",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m16.G002.ready",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-read-m16.G002.ready",
+      "ok": true
+    },
+    {
+      "label": "dismiss m16.G002.ready",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-prep-0",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-after-0",
+      "ok": true
+    },
+    {
+      "label": "real prep 1",
+      "ok": true
+    },
+    {
+      "label": "single button recall",
+      "ok": true
+    },
+    {
+      "label": "readable prompt recall",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-read-recall",
+      "ok": true
+    },
+    {
+      "label": "dismiss recall",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-prep-1",
+      "ok": true
+    },
+    {
+      "label": "截图 G002-after-1",
+      "ok": true
+    },
+    {
+      "label": "normal settlement",
+      "ok": true
+    },
+    {
+      "label": "native successful birth rows match signed direct ordinals G002",
+      "ok": true
+    },
+    {
+      "label": "exact course wave count G002",
+      "ok": true
+    },
+    {
+      "label": "front corgi physically intercepted both real lanes G002",
+      "ok": true
+    },
+    {
+      "label": "rear corgi physically intercepted both through-lanes G002",
+      "ok": true
+    },
+    {
+      "label": "real observed unique direct arrivals G002 W1",
+      "ok": true
+    },
+    {
+      "label": "real observed unique direct arrivals G002 W2",
+      "ok": true
+    },
+    {
+      "label": "next confirmation",
+      "ok": true
+    },
+    {
+      "label": "natural continue after victory G002",
+      "ok": true
+    },
+    {
+      "label": "first-play G003",
+      "ok": true
+    },
+    {
+      "label": "unskipped first play",
+      "ok": true
+    },
+    {
+      "label": "unbought real first purchase candidate",
+      "ok": true
+    },
+    {
+      "label": "real talent entry reachable",
+      "ok": true
+    },
+    {
+      "label": "real node highlighted; overlay cannot intercept",
+      "ok": true
+    },
+    {
+      "label": "real quote/balance/effect and one teaching acknowledgment",
+      "ok": true
+    },
+    {
+      "label": "opening not a purchase",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-m11_g003_talent_before",
+      "ok": true
+    },
+    {
+      "label": "single click only inspects",
+      "ok": true
+    },
+    {
+      "label": "real double-click paid once and unlocked",
+      "ok": true
+    },
+    {
+      "label": "positive feedback includes actual benefit",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-m11_g003_talent_bought",
+      "ok": true
+    },
+    {
+      "label": "returns to preparation without starting wave",
+      "ok": true
+    },
+    {
+      "label": "already purchased learner not prompted or debited again",
+      "ok": true
+    },
+    {
+      "label": "real G001/G002 continuation purchased first root talent",
+      "ok": true
+    },
+    {
+      "label": "single button skill.equip",
+      "ok": true
+    },
+    {
+      "label": "readable prompt skill.equip",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-skill.equip",
+      "ok": true
+    },
+    {
+      "label": "dismiss skill.equip",
+      "ok": true
+    },
+    {
+      "label": "single button skill.ready",
+      "ok": true
+    },
+    {
+      "label": "readable prompt skill.ready",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-skill.ready",
+      "ok": true
+    },
+    {
+      "label": "dismiss skill.ready",
+      "ok": true
+    },
+    {
+      "label": "equipped",
+      "ok": true
+    },
+    {
+      "label": "real prep 0",
+      "ok": true
+    },
+    {
+      "label": "single button m16.G003.front.pick",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m16.G003.front.pick",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-m16.G003.front.pick",
+      "ok": true
+    },
+    {
+      "label": "dismiss m16.G003.front.pick",
+      "ok": true
+    },
+    {
+      "label": "single button skill.place",
+      "ok": true
+    },
+    {
+      "label": "readable prompt skill.place",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-skill.place",
+      "ok": true
+    },
+    {
+      "label": "dismiss skill.place",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-seed",
+      "ok": true
+    },
+    {
+      "label": "real legal blocking pad available G003",
+      "ok": true
+    },
+    {
+      "label": "real paid corgi card available G003",
+      "ok": true
+    },
+    {
+      "label": "recommendation and player input foot coincide G0030",
+      "ok": true
+    },
+    {
+      "label": "actual recommended foot highlighted m10.opening",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-corgi-m10.opening",
+      "ok": true
+    },
+    {
+      "label": "single button m10.opening",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m10.opening",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-m10.opening",
+      "ok": true
+    },
+    {
+      "label": "dismiss m10.opening",
+      "ok": true
+    },
+    {
+      "label": "actual card/board debits 2 for a new corgi G003",
+      "ok": true
+    },
+    {
+      "label": "duplicate occupied-foot input did not hire/charge again G003",
+      "ok": true
+    },
+    {
+      "label": "recommendations do not replace valid free placement G003",
+      "ok": true
+    },
+    {
+      "label": "G003 kept validated merge foot 53",
+      "ok": true
+    },
+    {
+      "label": "single button m16.G003.back.pick",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m16.G003.back.pick",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-m16.G003.back.pick",
+      "ok": true
+    },
+    {
+      "label": "dismiss m16.G003.back.pick",
+      "ok": true
+    },
+    {
+      "label": "real legal blocking pad available G003",
+      "ok": true
+    },
+    {
+      "label": "real paid corgi card available G003",
+      "ok": true
+    },
+    {
+      "label": "recommendation and player input foot coincide G0031",
+      "ok": true
+    },
+    {
+      "label": "actual recommended foot highlighted m16.G003.back.place",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-corgi-m16.G003.back.place",
+      "ok": true
+    },
+    {
+      "label": "single button m16.G003.back.place",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m16.G003.back.place",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-m16.G003.back.place",
+      "ok": true
+    },
+    {
+      "label": "dismiss m16.G003.back.place",
+      "ok": true
+    },
+    {
+      "label": "actual card/board debits 2 for a new corgi G003",
+      "ok": true
+    },
+    {
+      "label": "duplicate occupied-foot input did not hire/charge again G003",
+      "ok": true
+    },
+    {
+      "label": "recommendations do not replace valid free placement G003",
+      "ok": true
+    },
+    {
+      "label": "single button m16.G003.ready",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m16.G003.ready",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-m16.G003.ready",
+      "ok": true
+    },
+    {
+      "label": "dismiss m16.G003.ready",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-prep-0",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-aim",
+      "ok": true
+    },
+    {
+      "label": "actual shot",
+      "ok": true
+    },
+    {
+      "label": "single button m9.pick",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m9.pick",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-m9.pick",
+      "ok": true
+    },
+    {
+      "label": "dismiss m9.pick",
+      "ok": true
+    },
+    {
+      "label": "only actual legal draft cards",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-m9-free-draft",
+      "ok": true
+    },
+    {
+      "label": "free route real selected; food unchanged",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-after-0",
+      "ok": true
+    },
+    {
+      "label": "real prep 1",
+      "ok": true
+    },
+    {
+      "label": "single button m9.pay1",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m9.pay1",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-m9.pay1",
+      "ok": true
+    },
+    {
+      "label": "dismiss m9.pay1",
+      "ok": true
+    },
+    {
+      "label": "single button m9.replant",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m9.replant",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-m9.replant",
+      "ok": true
+    },
+    {
+      "label": "dismiss m9.replant",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-prep-1",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-after-1",
+      "ok": true
+    },
+    {
+      "label": "real prep 2",
+      "ok": true
+    },
+    {
+      "label": "single button leafy",
+      "ok": true
+    },
+    {
+      "label": "readable prompt leafy",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-leafy",
+      "ok": true
+    },
+    {
+      "label": "dismiss leafy",
+      "ok": true
+    },
+    {
+      "label": "same individual paid exactly four; direction unchanged",
+      "ok": true
+    },
+    {
+      "label": "rendered matching independently produced form bigmouth_bump:1",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-paid-0",
+      "ok": true
+    },
+    {
+      "label": "single button m9.pay2",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m9.pay2",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-m9.pay2",
+      "ok": true
+    },
+    {
+      "label": "dismiss m9.pay2",
+      "ok": true
+    },
+    {
+      "label": "paid from actual card",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-prep-2",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-after-2",
+      "ok": true
+    },
+    {
+      "label": "real prep 3",
+      "ok": true
+    },
+    {
+      "label": "single button m9.fought",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m9.fought",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-m9.fought",
+      "ok": true
+    },
+    {
+      "label": "dismiss m9.fought",
+      "ok": true
+    },
+    {
+      "label": "same individual paid exactly four; direction unchanged",
+      "ok": true
+    },
+    {
+      "label": "rendered matching independently produced form bigmouth_bump:2",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-paid-0",
+      "ok": true
+    },
+    {
+      "label": "single button m9.free",
+      "ok": true
+    },
+    {
+      "label": "readable prompt m9.free",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-read-m9.free",
+      "ok": true
+    },
+    {
+      "label": "dismiss m9.free",
+      "ok": true
+    },
+    {
+      "label": "paid from actual card",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-prep-3",
+      "ok": true
+    },
+    {
+      "label": "截图 G003-after-3",
+      "ok": true
+    },
+    {
+      "label": "normal settlement",
+      "ok": true
+    },
+    {
+      "label": "native successful birth rows match signed direct ordinals G003",
+      "ok": true
+    },
+    {
+      "label": "exact course wave count G003",
+      "ok": true
+    },
+    {
+      "label": "front corgi physically intercepted both real lanes G003",
+      "ok": true
+    },
+    {
+      "label": "rear corgi physically intercepted both through-lanes G003",
+      "ok": true
+    },
+    {
+      "label": "real observed unique direct arrivals G003 W1",
+      "ok": true
+    },
+    {
+      "label": "real observed unique direct arrivals G003 W2",
+      "ok": true
+    },
+    {
+      "label": "real observed unique direct arrivals G003 W3",
+      "ok": true
+    },
+    {
+      "label": "real observed unique direct arrivals G003 W4",
+      "ok": true
+    },
+    {
+      "label": "one E1 and one E2 genuine payment",
+      "ok": true
+    },
+    {
+      "label": "same corgi paid 4+4, no new direction",
+      "ok": true
+    },
+    {
+      "label": "two actual corgis share direction, training is individual",
+      "ok": true
+    },
+    {
+      "label": "two actual corgis share direction, training is individual",
+      "ok": true
+    },
+    {
+      "label": "authored course, no repeated direction",
+      "ok": true
+    },
+    {
+      "label": "E1 real combat and E2 before the seven-enemy finale",
+      "ok": true
+    },
+    {
+      "label": "E1 guard actually damaged or healed in first combat after purchase (not proof of paid conditional branch)",
+      "ok": true
+    },
+    {
+      "label": "next confirmation",
+      "ok": true
+    },
+    {
+      "label": "natural continue after victory G003",
+      "ok": true
+    },
+    {
+      "label": "three consecutive wins unlocked G004",
+      "ok": true
+    },
+    {
+      "label": "截图 G004-g004-course-only",
+      "ok": true
+    },
+    {
+      "label": "actual G001 coach text uses 菜叶柯基",
+      "ok": true
+    },
+    {
+      "label": "actual G003 evolution coach text captured",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G001 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G001 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G001 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G001 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G001 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G001 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G001 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G001 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G001 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G001 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G002 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G002 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G002 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G002 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G002 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G002 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G002 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    },
+    {
+      "label": "no retired guardian name in visible G003 guidance",
+      "ok": true
+    }
+  ],
+  "complete": true,
+  "failures": [],
+  "guide_samples": {
+    "G001": {
+      "M01": "先选菜叶柯基，它会自动攻击。",
+      "M02": "把柯基放在这里，等怪物走近再拦住它。",
+      "M03": "准备好啦，点这里开始守护！",
+      "M05": "点这面小旗，看看下一波从哪儿来。",
+      "M06": "守住啦！奖励已经到账，去下一关吧。",
+      "harvest": "菜熟了！点这里收粮，再安排守卫。",
+      "heal": "有伙伴受伤了，看看医师能照顾到哪儿。",
+      "plant": "右键空田选种播种。每波长一轮，成熟后左键收粮。",
+      "prep.start": "布置好了，点这里继续守护。",
+      "warehouse": "守得好！漏怪会扣仓库耐久，归零就会守护失败。"
+    },
+    "G002": {
+      "levels.entry": "点战役关卡，可以回看打过的地图。",
+      "m16.G002.back.pick": "再招一只菜叶柯基，让漏过去的来客再遇一道防线。",
+      "m16.G002.back.place": "把第二只放在汇合后的路旁，接住漏网的来客。",
+      "m16.G002.front.pick": "先招一只菜叶柯基，守住两路交汇处。",
+      "m16.G002.front.place": "两条路在这里汇合。把第一只柯基放在路旁。",
+      "m16.G002.ready": "两只柯基就位！开始守护，看看它们怎么接力。",
+      "recall": "右键守卫可撤回，按钮上会显示返粮数。"
+    },
+    "G003": {
+      "facility": "这波路上可以布陷阱。点路线设施看看。",
+      "leafy": "叶菜长得快。右键空田能换种子。",
+      "m10.opening": "两条路在这里汇合。把第一只柯基放在路旁。",
+      "m16.G003.back.pick": "再招一只菜叶柯基，让漏过去的来客再遇一道防线。",
+      "m16.G003.back.place": "把第二只放在汇合后的路旁，接住漏网的来客。",
+      "m16.G003.front.pick": "先招一只菜叶柯基，守住两路交汇处。",
+      "m16.G003.ready": "两只柯基就位！开始守护，看看它们怎么接力。",
+      "m9.fought": "上一波的进化招式打出了实际伤害！",
+      "m9.free": "已经成型！接下来扩军、补防，自己选。",
+      "m9.pay1": "它已有方向。右键脚下，点进化，花4粮。",
+      "m9.pay2": "不用再选方向，右键点超级进化，再花4粮。",
+      "m9.pick": "守卫还能成长！免费选方向，每只4粮进化。",
+      "m9.replant": "收完记得再播种！留4粮，伙伴还能继续成长。",
+      "skill.cast": "按Q瞄准豆车，再左键点来客脚下的路。",
+      "skill.equip": "选好Q或W，再点这里装备顺垄豆车。",
+      "skill.place": "先选菜叶柯基，放上草垫，再开始守护。",
+      "skill.ready": "装备好了。关掉弹窗，回去布阵。"
+    }
+  },
+  "ready": {
+    "actual_user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m15-player-course-8f74d4186ec54d339deffb502f96949d/appdata/GardenGuard",
+    "cleared": [],
+    "engine": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "entry_check": {
+      "isolated_expected": "D:/code/rabbit new art/cute-/tmp/checks/m15-player-course-8f74d4186ec54d339deffb502f96949d/appdata/GardenGuard",
+      "namespace": "GardenGuard",
+      "old_override_absent": true,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m15-player-course-8f74d4186ec54d339deffb502f96949d/appdata/GardenGuard"
+    },
+    "first_bigmouth": {
+      "cell": 53,
+      "coach": "m10.opening",
+      "pad": 35,
+      "visible": true
+    },
+    "flags": [
+      "guide1.new",
+      "guide1.skill.manual",
+      "guide1.harvest",
+      "guide1.plant",
+      "guide1.bigmouth",
+      "guide1.M04",
+      "guide1.wave.info",
+      "guide1.levels.entry",
+      "guide1.lanes",
+      "guide1.talent.entry",
+      "guide1.skill.equip",
+      "guide1.whistle_focus",
+      "guide1.skill.cast",
+      "guide1.route.pick"
+    ],
+    "fresh_slot": true,
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "id": "G001",
+    "initial_wallet": 6000,
+    "m11_talent": {
+      "coins_after": 7700,
+      "coins_before": 9200,
+      "id": "roots",
+      "price": 1500,
+      "rank_after": 1,
+      "rank_before": 0,
+      "scope": "native live G001/G002-cleared progression; not project owner QA"
+    },
+    "m11_talent_provenance": {
+      "continued": true,
+      "quick": false
+    },
+    "m16r_ack_inputs": [
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "harvest",
+        "level": "G001",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "plant",
+        "level": "G001",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "M02",
+        "level": "G001",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "M03",
+        "level": "G001",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "M05",
+        "level": "G001",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "heal",
+        "level": "G001",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "prep.start",
+        "level": "G001",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "warehouse",
+        "level": "G001",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "M06",
+        "level": "G001",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m16.G002.front.pick",
+        "level": "G002",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "levels.entry",
+        "level": "G002",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m16.G002.front.place",
+        "level": "G002",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m16.G002.back.pick",
+        "level": "G002",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m16.G002.back.place",
+        "level": "G002",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m16.G002.ready",
+        "level": "G002",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "recall",
+        "level": "G002",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "skill.equip",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "skill.ready",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m16.G003.front.pick",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "skill.place",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "skill.pad",
+        "id": "m10.opening",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m16.G003.back.pick",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m16.G003.back.place",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m16.G003.ready",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m9.pick",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m9.pay1",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m9.replant",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "leafy",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m9.pay2",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m9.fought",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      },
+      {
+        "actual_clicks": 1,
+        "display_after": "",
+        "id": "m9.free",
+        "level": "G003",
+        "read_after": true,
+        "read_before": false
+      }
+    ],
+    "m16r_corgi_course": {
+      "G002": {
+        "blocking_lanes": {
+          "front": [
+            0,
+            1
+          ],
+          "rear": [
+            0,
+            1
+          ]
+        },
+        "combat": {
+          "1": {
+            "blocks": {
+              "1": {
+                "3": 1,
+                "5": 1,
+                "6": 0
+              },
+              "2": {
+                "4": 0,
+                "7": 1
+              }
+            },
+            "cursor": 5,
+            "seen": {
+              "3": {
+                "actor": "slime",
+                "lane": 1,
+                "queue_ordinal": 0,
+                "source_ok": true,
+                "tick": 0
+              },
+              "4": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 1,
+                "source_ok": true,
+                "tick": 0
+              },
+              "5": {
+                "actor": "slime",
+                "lane": 1,
+                "queue_ordinal": 2,
+                "source_ok": true,
+                "tick": 46
+              },
+              "6": {
+                "actor": "armadillo",
+                "lane": 0,
+                "queue_ordinal": 3,
+                "source_ok": true,
+                "tick": 46
+              },
+              "7": {
+                "actor": "slime",
+                "lane": 1,
+                "queue_ordinal": 4,
+                "source_ok": true,
+                "tick": 92
+              }
+            }
+          },
+          "2": {
+            "blocks": {
+              "1": {
+                "11": 1,
+                "13": 1,
+                "8": 0
+              },
+              "2": {
+                "10": 0,
+                "12": 0,
+                "14": 0,
+                "9": 1
+              }
+            },
+            "cursor": 7,
+            "seen": {
+              "10": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 2,
+                "source_ok": true,
+                "tick": 46
+              },
+              "11": {
+                "actor": "armadillo",
+                "lane": 1,
+                "queue_ordinal": 3,
+                "source_ok": true,
+                "tick": 46
+              },
+              "12": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 4,
+                "source_ok": true,
+                "tick": 92
+              },
+              "13": {
+                "actor": "slime",
+                "lane": 1,
+                "queue_ordinal": 5,
+                "source_ok": true,
+                "tick": 92
+              },
+              "14": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 6,
+                "source_ok": true,
+                "tick": 138
+              },
+              "8": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 0,
+                "source_ok": true,
+                "tick": 0
+              },
+              "9": {
+                "actor": "slime",
+                "lane": 1,
+                "queue_ordinal": 1,
+                "source_ok": true,
+                "tick": 0
+              }
+            }
+          }
+        },
+        "free_alternative_cells": [
+          56,
+          55
+        ],
+        "native_birth_receipt": {
+          "defects": [],
+          "raw_successful_births": {
+            "1": {
+              "0": true,
+              "1": true,
+              "2": true,
+              "3": true,
+              "4": true
+            },
+            "2": {
+              "0": true,
+              "1": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true
+            }
+          }
+        },
+        "purchases": [
+          {
+            "cell": 54,
+            "food_after": 8,
+            "food_before": 10,
+            "live_hint": "m16.G002.front.place",
+            "pad": 23,
+            "uid": 1
+          },
+          {
+            "cell": 72,
+            "food_after": 6,
+            "food_before": 8,
+            "live_hint": "m16.G002.back.place",
+            "pad": 29,
+            "uid": 2
+          }
+        ],
+        "settlement": {
+          "food": 7,
+          "hp": 10,
+          "natural": true,
+          "phase": "victory"
+        }
+      },
+      "G003": {
+        "blocking_lanes": {
+          "front": [
+            0,
+            1
+          ],
+          "rear": [
+            1,
+            0
+          ]
+        },
+        "combat": {
+          "1": {
+            "blocks": {
+              "1": {
+                "4": 1,
+                "5": 0,
+                "6": 1
+              },
+              "2": {
+                "7": 1
+              }
+            },
+            "cursor": 5,
+            "seen": {
+              "3": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 0,
+                "source_ok": true,
+                "tick": 0
+              },
+              "4": {
+                "actor": "slime",
+                "lane": 1,
+                "queue_ordinal": 1,
+                "source_ok": true,
+                "tick": 0
+              },
+              "5": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 2,
+                "source_ok": true,
+                "tick": 46
+              },
+              "6": {
+                "actor": "slime",
+                "lane": 1,
+                "queue_ordinal": 3,
+                "source_ok": true,
+                "tick": 92
+              },
+              "7": {
+                "actor": "armadillo",
+                "lane": 1,
+                "queue_ordinal": 4,
+                "source_ok": true,
+                "tick": 138
+              }
+            }
+          },
+          "2": {
+            "blocks": {
+              "1": {
+                "11": 0,
+                "12": 1,
+                "8": 1,
+                "9": 0
+              },
+              "2": {
+                "10": 0
+              }
+            },
+            "cursor": 5,
+            "seen": {
+              "10": {
+                "actor": "armadillo",
+                "lane": 0,
+                "queue_ordinal": 2,
+                "source_ok": true,
+                "tick": 92
+              },
+              "11": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 3,
+                "source_ok": true,
+                "tick": 138
+              },
+              "12": {
+                "actor": "slime",
+                "lane": 1,
+                "queue_ordinal": 4,
+                "source_ok": true,
+                "tick": 230
+              },
+              "8": {
+                "actor": "slime",
+                "lane": 1,
+                "queue_ordinal": 0,
+                "source_ok": true,
+                "tick": 0
+              },
+              "9": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 1,
+                "source_ok": true,
+                "tick": 0
+              }
+            }
+          },
+          "3": {
+            "blocks": {
+              "1": {
+                "13": 0,
+                "14": 1,
+                "15": 1,
+                "16": 0,
+                "17": 0
+              }
+            },
+            "cursor": 5,
+            "seen": {
+              "13": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 0,
+                "source_ok": true,
+                "tick": 0
+              },
+              "14": {
+                "actor": "slime",
+                "lane": 1,
+                "queue_ordinal": 1,
+                "source_ok": true,
+                "tick": 0
+              },
+              "15": {
+                "actor": "armadillo",
+                "lane": 1,
+                "queue_ordinal": 2,
+                "source_ok": true,
+                "tick": 46
+              },
+              "16": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 3,
+                "source_ok": true,
+                "tick": 138
+              },
+              "17": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 4,
+                "source_ok": true,
+                "tick": 184
+              }
+            }
+          },
+          "4": {
+            "blocks": {
+              "1": {
+                "18": 1,
+                "19": 0,
+                "20": 1,
+                "21": 0,
+                "24": 1
+              }
+            },
+            "cursor": 7,
+            "seen": {
+              "18": {
+                "actor": "slime",
+                "lane": 1,
+                "queue_ordinal": 0,
+                "source_ok": true,
+                "tick": 0
+              },
+              "19": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 1,
+                "source_ok": true,
+                "tick": 8
+              },
+              "20": {
+                "actor": "slime",
+                "lane": 1,
+                "queue_ordinal": 2,
+                "source_ok": true,
+                "tick": 92
+              },
+              "21": {
+                "actor": "slime",
+                "lane": 0,
+                "queue_ordinal": 3,
+                "source_ok": true,
+                "tick": 100
+              },
+              "22": {
+                "actor": "slime",
+                "lane": 1,
+                "queue_ordinal": 4,
+                "source_ok": true,
+                "tick": 184
+              },
+              "23": {
+                "actor": "armadillo",
+                "lane": 0,
+                "queue_ordinal": 5,
+                "source_ok": true,
+                "tick": 192
+              },
+              "24": {
+                "actor": "armadillo",
+                "lane": 1,
+                "queue_ordinal": 6,
+                "source_ok": true,
+                "tick": 322
+              }
+            }
+          }
+        },
+        "free_alternative_cells": [
+          54,
+          53
+        ],
+        "native_birth_receipt": {
+          "defects": [],
+          "raw_successful_births": {
+            "1": {
+              "0": true,
+              "1": true,
+              "2": true,
+              "3": true,
+              "4": true
+            },
+            "2": {
+              "0": true,
+              "1": true,
+              "2": true,
+              "3": true,
+              "4": true
+            },
+            "3": {
+              "0": true,
+              "1": true,
+              "2": true,
+              "3": true,
+              "4": true
+            },
+            "4": {
+              "0": true,
+              "1": true,
+              "2": true,
+              "3": true,
+              "4": true,
+              "5": true,
+              "6": true
+            }
+          }
+        },
+        "purchases": [
+          {
+            "cell": 53,
+            "food_after": 8,
+            "food_before": 10,
+            "live_hint": "m10.opening",
+            "pad": 35,
+            "uid": 1
+          },
+          {
+            "cell": 71,
+            "food_after": 6,
+            "food_before": 8,
+            "live_hint": "m16.G003.back.place",
+            "pad": 39,
+            "uid": 2
+          }
+        ],
+        "settlement": {
+          "food": 2,
+          "hp": 10,
+          "natural": true,
+          "phase": "victory"
+        }
+      }
+    },
+    "m9_teaching": {
+      "actual_post_E1_hp": true,
+      "crop_cycles": [
+        {
+          "before_wave": 2,
+          "food": 6,
+          "plots": [
+            0,
+            0
+          ],
+          "replanted": 2
+        },
+        {
+          "before_wave": 3,
+          "food": 8,
+          "plots": [
+            0,
+            0
+          ],
+          "replanted": 2
+        },
+        {
+          "before_wave": 4,
+          "food": 6,
+          "plots": [
+            0,
+            0
+          ],
+          "replanted": 2
+        }
+      ],
+      "drafts": [
+        {
+          "candidates": [
+            "healer_leaf",
+            "bigmouth_bump"
+          ],
+          "food_after": 4,
+          "food_before": 4,
+          "free": true,
+          "selected": "bigmouth_bump",
+          "wave_completed": 1
+        }
+      ],
+      "lines": [
+        {
+          "food": 6,
+          "plots": [
+            0,
+            0
+          ],
+          "units": [
+            {
+              "actor": "bigmouth",
+              "hp": 78,
+              "id": 1,
+              "pad": 35,
+              "tier": 0
+            },
+            {
+              "actor": "bigmouth",
+              "hp": 78,
+              "id": 2,
+              "pad": 39,
+              "tier": 0
+            }
+          ],
+          "wave": 1
+        },
+        {
+          "food": 6,
+          "plots": [
+            0,
+            0
+          ],
+          "units": [
+            {
+              "actor": "bigmouth",
+              "hp": 63,
+              "id": 1,
+              "pad": 35,
+              "tier": 0
+            },
+            {
+              "actor": "bigmouth",
+              "hp": 63,
+              "id": 2,
+              "pad": 39,
+              "tier": 0
+            }
+          ],
+          "wave": 2
+        },
+        {
+          "food": 4,
+          "plots": [
+            0,
+            0
+          ],
+          "units": [
+            {
+              "actor": "bigmouth",
+              "hp": 35,
+              "id": 1,
+              "pad": 35,
+              "tier": 1
+            },
+            {
+              "actor": "bigmouth",
+              "hp": 48,
+              "id": 2,
+              "pad": 39,
+              "tier": 0
+            }
+          ],
+          "wave": 3
+        },
+        {
+          "food": 2,
+          "plots": [
+            0,
+            0
+          ],
+          "units": [
+            {
+              "actor": "bigmouth",
+              "hp": 44,
+              "id": 1,
+              "pad": 35,
+              "tier": 2
+            },
+            {
+              "actor": "bigmouth",
+              "hp": 64,
+              "id": 2,
+              "pad": 39,
+              "tier": 0
+            }
+          ],
+          "wave": 4
+        }
+      ],
+      "payments": [
+        {
+          "actor": "bigmouth",
+          "actual_atlases": {
+            "attack": "res://data/m14/runtime/m12_forms_v2/bigmouth_bump_1_attack.png",
+            "death": "res://data/m14/runtime/m12_forms_v2/bigmouth_bump_1_death.png",
+            "idle": "res://data/m14/runtime/m16r_corgi/bigmouth_bump_1_idle.png"
+          },
+          "before_wave": 3,
+          "food_after": 4,
+          "food_before": 8,
+          "route": "bigmouth_bump",
+          "tier_after": 1,
+          "tier_before": 0,
+          "uid": 1,
+          "verified_sprite": true,
+          "visible_form": "bigmouth_bump:1"
+        },
+        {
+          "actor": "bigmouth",
+          "actual_atlases": {
+            "attack": "res://data/m14/runtime/m12_forms_v2/bigmouth_bump_2_attack.png",
+            "death": "res://data/m14/runtime/m12_forms_v2/bigmouth_bump_2_death.png",
+            "idle": "res://data/m14/runtime/m16r_corgi/bigmouth_bump_2_idle.png"
+          },
+          "before_wave": 4,
+          "food_after": 2,
+          "food_before": 6,
+          "route": "bigmouth_bump",
+          "tier_after": 2,
+          "tier_before": 1,
+          "uid": 1,
+          "verified_sprite": true,
+          "visible_form": "bigmouth_bump:2"
+        }
+      ],
+      "scope": "native controls, normal grain; scripted inputs, not human QA",
+      "waves": [
+        {
+          "effects": {},
+          "food": 4,
+          "hp": 10,
+          "live_stage_ticks": [
+            1098,
+            0,
+            0
+          ],
+          "native_hp_cumulative": {
+            "bigmouth/E0//normal/enemy_hp": {
+              "action": "normal",
+              "actor": "bigmouth",
+              "events": 14,
+              "quantity": 103,
+              "route": "",
+              "tier": 0,
+              "unit": "enemy_hp"
+            }
+          },
+          "wave": 1
+        },
+        {
+          "effects": {
+            "bigmouth_bump/E0/bump_ready/state_grant/R0": {
+              "effect": "bump_ready",
+              "events": 2,
+              "is_paid_effect": false,
+              "master_extra_same_unit": 0.0,
+              "observed_tier": 0,
+              "proof": "state_grant",
+              "quantity": 2.0,
+              "required_tier": 0,
+              "unit": "charge"
+            }
+          },
+          "food": 6,
+          "hp": 10,
+          "live_stage_ticks": [
+            1324,
+            0,
+            0
+          ],
+          "native_hp_cumulative": {
+            "bigmouth/E0//normal/enemy_hp": {
+              "action": "normal",
+              "actor": "bigmouth",
+              "events": 14,
+              "quantity": 103,
+              "route": "",
+              "tier": 0,
+              "unit": "enemy_hp"
+            },
+            "bigmouth/E0/bigmouth_bump/normal/enemy_hp": {
+              "action": "normal",
+              "actor": "bigmouth",
+              "events": 21,
+              "quantity": 138,
+              "route": "bigmouth_bump",
+              "tier": 0,
+              "unit": "enemy_hp"
+            }
+          },
+          "wave": 2
+        },
+        {
+          "effects": {
+            "bigmouth_bump/E1/bump_scheduled/state_grant/R1": {
+              "effect": "bump_scheduled",
+              "events": 1,
+              "is_paid_effect": true,
+              "master_extra_same_unit": 0.0,
+              "observed_tier": 1,
+              "proof": "state_grant",
+              "quantity": 32.0,
+              "required_tier": 1,
+              "unit": "pixels"
+            },
+            "bigmouth_bump/E1/m16_shoulder/realized/R1": {
+              "effect": "m16_shoulder",
+              "events": 3,
+              "is_paid_effect": true,
+              "master_extra_same_unit": 0.0,
+              "observed_tier": 1,
+              "proof": "realized",
+              "quantity": 50.0,
+              "required_tier": 1,
+              "unit": "enemy_hp"
+            },
+            "bigmouth_bump/E1/reflect_push_landed/realized/R1": {
+              "effect": "reflect_push_landed",
+              "events": 1,
+              "is_paid_effect": true,
+              "master_extra_same_unit": 0.0,
+              "observed_tier": 1,
+              "proof": "realized",
+              "quantity": 32.0,
+              "required_tier": 1,
+              "unit": "pixels"
+            }
+          },
+          "food": 4,
+          "hp": 10,
+          "live_stage_ticks": [
+            509,
+            509,
+            0
+          ],
+          "native_hp_cumulative": {
+            "bigmouth/E0//normal/enemy_hp": {
+              "action": "normal",
+              "actor": "bigmouth",
+              "events": 14,
+              "quantity": 103,
+              "route": "",
+              "tier": 0,
+              "unit": "enemy_hp"
+            },
+            "bigmouth/E0/bigmouth_bump/normal/enemy_hp": {
+              "action": "normal",
+              "actor": "bigmouth",
+              "events": 21,
+              "quantity": 138,
+              "route": "bigmouth_bump",
+              "tier": 0,
+              "unit": "enemy_hp"
+            },
+            "bigmouth/E1/bigmouth_bump/normal/enemy_hp": {
+              "action": "normal",
+              "actor": "bigmouth",
+              "events": 10,
+              "quantity": 132,
+              "route": "bigmouth_bump",
+              "tier": 1,
+              "unit": "enemy_hp"
+            },
+            "bigmouth/E1/bigmouth_bump/route_extra/enemy_hp": {
+              "action": "route_extra",
+              "actor": "bigmouth",
+              "events": 1,
+              "quantity": 6,
+              "route": "bigmouth_bump",
+              "tier": 1,
+              "unit": "enemy_hp"
+            }
+          },
+          "wave": 3
+        },
+        {
+          "effects": {
+            "bigmouth_bump/E2/bump_scheduled/state_grant/R1": {
+              "effect": "bump_scheduled",
+              "events": 2,
+              "is_paid_effect": true,
+              "master_extra_same_unit": 0.0,
+              "observed_tier": 2,
+              "proof": "state_grant",
+              "quantity": 96.0,
+              "required_tier": 1,
+              "unit": "pixels"
+            },
+            "bigmouth_bump/E2/m16_charge_wave/realized/R2": {
+              "effect": "m16_charge_wave",
+              "events": 3,
+              "is_paid_effect": true,
+              "master_extra_same_unit": 0.0,
+              "observed_tier": 2,
+              "proof": "realized",
+              "quantity": 80.0,
+              "required_tier": 2,
+              "unit": "enemy_hp"
+            },
+            "bigmouth_bump/E2/reflect_push_landed/realized/R1": {
+              "effect": "reflect_push_landed",
+              "events": 2,
+              "is_paid_effect": true,
+              "master_extra_same_unit": 32.0,
+              "observed_tier": 2,
+              "proof": "realized",
+              "quantity": 96.0,
+              "required_tier": 1,
+              "unit": "pixels"
+            }
+          },
+          "food": 2,
+          "hp": 10,
+          "live_stage_ticks": [
+            614,
+            0,
+            614
+          ],
+          "native_hp_cumulative": {
+            "bigmouth/E0//normal/enemy_hp": {
+              "action": "normal",
+              "actor": "bigmouth",
+              "events": 14,
+              "quantity": 103,
+              "route": "",
+              "tier": 0,
+              "unit": "enemy_hp"
+            },
+            "bigmouth/E0/bigmouth_bump/normal/enemy_hp": {
+              "action": "normal",
+              "actor": "bigmouth",
+              "events": 21,
+              "quantity": 138,
+              "route": "bigmouth_bump",
+              "tier": 0,
+              "unit": "enemy_hp"
+            },
+            "bigmouth/E1/bigmouth_bump/normal/enemy_hp": {
+              "action": "normal",
+              "actor": "bigmouth",
+              "events": 10,
+              "quantity": 132,
+              "route": "bigmouth_bump",
+              "tier": 1,
+              "unit": "enemy_hp"
+            },
+            "bigmouth/E1/bigmouth_bump/route_extra/enemy_hp": {
+              "action": "route_extra",
+              "actor": "bigmouth",
+              "events": 1,
+              "quantity": 6,
+              "route": "bigmouth_bump",
+              "tier": 1,
+              "unit": "enemy_hp"
+            },
+            "bigmouth/E2/bigmouth_bump/normal/enemy_hp": {
+              "action": "normal",
+              "actor": "bigmouth",
+              "events": 11,
+              "quantity": 183,
+              "route": "bigmouth_bump",
+              "tier": 2,
+              "unit": "enemy_hp"
+            },
+            "bigmouth/E2/bigmouth_bump/route_extra/enemy_hp": {
+              "action": "route_extra",
+              "actor": "bigmouth",
+              "events": 2,
+              "quantity": 15,
+              "route": "bigmouth_bump",
+              "tier": 2,
+              "unit": "enemy_hp"
+            }
+          },
+          "wave": 4
+        }
+      ]
+    },
+    "milestones": [
+      "enter-G001",
+      "enter-G002",
+      "enter-G003"
+    ],
+    "model": "res://scripts/garden_guard/m14/economy_model.gd",
+    "namespace": "GardenGuard",
+    "outgoing": {
+      "camp": {
+        "active_wish": "wish_bigmouth_1",
+        "activity": {},
+        "activity_counter": 0,
+        "activity_done": [],
+        "activity_records": [],
+        "auto_care": false,
+        "auto_mode": "wish",
+        "auto_seed": "daikon",
+        "auto_status": "托管已关闭",
+        "care_in": 0.0,
+        "claimed": [],
+        "collections": [],
+        "companion_affection": {
+          "experiences": {},
+          "photos": [],
+          "toys": []
+        },
+        "cooked": [],
+        "cooking": {
+          "id": 0,
+          "recipe": "",
+          "steps": 0
+        },
+        "cooking_counter": 0,
+        "crop": true,
+        "crop_id": "daikon",
+        "cycle": 1,
+        "decor": "",
+        "decor_slots": {
+          "A": "",
+          "B": "",
+          "C": ""
+        },
+        "friendship": {
+          "bell": 0,
+          "bigmouth": 0,
+          "claude": 0,
+          "deepseek": 0,
+          "fog": 0,
+          "healer": 0,
+          "longneck": 0,
+          "mushroom": 0
+        },
+        "guardian": "bigmouth",
+        "guide_seen": false,
+        "harvested": [],
+        "intro_seeded": true,
+        "intro_seen": false,
+        "life_clip": "idle",
+        "life_elapsed": 0.0,
+        "life_follow": "",
+        "materials": {
+          "bean": 0,
+          "carrot": 0,
+          "leaf": 0,
+          "pumpkin": 0,
+          "root": 0,
+          "tomato": 0
+        },
+        "meals": {
+          "bean_cookie": 0,
+          "garden_plate": 0,
+          "leaf_roll": 0,
+          "root_bun": 0
+        },
+        "online": 0.0,
+        "pet_held": false,
+        "pet_life": {
+          "activity": "natural",
+          "actors": {},
+          "furniture": [],
+          "furniture_x": 0.86,
+          "mode": "free",
+          "placed": "",
+          "toy": "",
+          "toy_x": 0.2
+        },
+        "production_plots": [],
+        "raid_elapsed": -1.0,
+        "raid_id": 0,
+        "raid_in": 120.0,
+        "remaining": 0.0,
+        "selected_companion_id": "bigmouth",
+        "sleep": false,
+        "tastes": [],
+        "theme": "",
+        "visitor": "",
+        "visitor_counter": 0,
+        "visitor_gifted": [],
+        "visitor_seen": [],
+        "watered": false,
+        "wishes": {}
+      },
+      "current": "G004",
+      "profile": {
+        "achievement_tips": [],
+        "achievements": [
+          "first_clear",
+          "first_talent"
+        ],
+        "arcade_completed": 0,
+        "arcade_tokens": {},
+        "badges": [],
+        "campaign_recruits": [
+          "bigmouth",
+          "healer",
+          "longneck"
+        ],
+        "card_dex": {},
+        "card_dex_completed_seen": [],
+        "card_dex_new": [],
+        "card_pack_rng": 374679652,
+        "card_pity": {
+          "deluxe": 0,
+          "normal": 0,
+          "premium": 0
+        },
+        "cleared": [
+          "G001",
+          "L01",
+          "G002",
+          "L02",
+          "G003",
+          "L03"
+        ],
+        "coins": 9300,
+        "cosmetics": {
+          "equipped": {},
+          "owned": [],
+          "version": 1
+        },
+        "crops": [
+          "daikon",
+          "carrot",
+          "tomato",
+          "pumpkin",
+          "leafy",
+          "edamame"
+        ],
+        "decor": [
+          "camp_decor_01",
+          "camp_decor_02"
+        ],
+        "economy": {
+          "recent": [
+            {
+              "active_ms": 0,
+              "applied": 6000,
+              "balance_after": 6000,
+              "balance_before": 0,
+              "ok": true,
+              "reason": "",
+              "requested": 6000,
+              "rules_version": 3,
+              "source": "opening",
+              "tx_id": "opening"
+            },
+            {
+              "active_ms": 0,
+              "applied": 1600,
+              "balance_after": 7600,
+              "balance_before": 6000,
+              "ok": true,
+              "reason": "",
+              "requested": 1600,
+              "rules_version": 3,
+              "source": "campaign",
+              "tx_id": "mission_1"
+            },
+            {
+              "active_ms": 0,
+              "applied": 1600,
+              "balance_after": 9200,
+              "balance_before": 7600,
+              "ok": true,
+              "reason": "",
+              "requested": 1600,
+              "rules_version": 3,
+              "source": "campaign",
+              "tx_id": "mission_2"
+            },
+            {
+              "active_ms": 0,
+              "applied": -1500,
+              "balance_after": 7700,
+              "balance_before": 9200,
+              "ok": true,
+              "reason": "",
+              "requested": -1500,
+              "rules_version": 3,
+              "source": "talent",
+              "tx_id": "talent/roots/1"
+            },
+            {
+              "active_ms": 0,
+              "applied": 1600,
+              "balance_after": 9300,
+              "balance_before": 7700,
+              "ok": true,
+              "reason": "",
+              "requested": 1600,
+              "rules_version": 3,
+              "source": "campaign",
+              "tx_id": "mission_3"
+            }
+          ],
+          "totals": {
+            "campaign": {
+              "active_ms": 0,
+              "count": 3,
+              "income": 4800,
+              "net": 4800,
+              "refund": 0,
+              "spend": 0
+            },
+            "opening": {
+              "active_ms": 0,
+              "count": 1,
+              "income": 6000,
+              "net": 6000,
+              "refund": 0,
+              "spend": 0
+            },
+            "talent": {
+              "active_ms": 0,
+              "count": 1,
+              "income": 0,
+              "net": -1500,
+              "refund": 0,
+              "spend": 1500
+            }
+          },
+          "watermarks": {
+            "campaign": 3
+          }
+        },
+        "economy_version": 3,
+        "garden_harvests": 0,
+        "growth_notices": [
+          "tool/radish_aid"
+        ],
+        "growth_ranks": {
+          "roots": 1
+        },
+        "growth_seen": [
+          "facilities",
+          "tool/whistle_focus",
+          "crop/leafy",
+          "guard/longneck"
+        ],
+        "guardian_gate_carry_v1": [],
+        "last_coin_mission": "mission_3",
+        "m14_rewards": {
+          "awards": {
+            "win/mission_1/base": {
+              "credited": 1600,
+              "kind": "base",
+              "source": "campaign",
+              "total": 1600
+            },
+            "win/mission_2/base": {
+              "credited": 1600,
+              "kind": "base",
+              "source": "campaign",
+              "total": 1600
+            },
+            "win/mission_3/base": {
+              "credited": 1600,
+              "kind": "base",
+              "source": "campaign",
+              "total": 1600
+            }
+          },
+          "queue": [],
+          "seen": {
+            "campaign/mission_1": true,
+            "campaign/mission_2": true,
+            "campaign/mission_3": true,
+            "talent/talent/roots/1": true
+          },
+          "serial": 0,
+          "version": 1
+        },
+        "modifier_marks": [],
+        "point_events": [],
+        "presets": [
+          {},
+          {},
+          {}
+        ],
+        "reports": [
+          {
+            "actors": {
+              "bigmouth": {
+                "damage": 577,
+                "heal": 0,
+                "shield_absorbed": 0
+              },
+              "tool": {
+                "damage": 24,
+                "heal": 0,
+                "shield_absorbed": 0
+              }
+            },
+            "basket_damage": [],
+            "buff_coverage": [],
+            "buffed_attacks": 0,
+            "commands": [
+              {
+                "event_id": "mission_3_tool_0",
+                "grain_paid": 2,
+                "id": "whistle_focus",
+                "targets": [
+                  3
+                ],
+                "tick": 1,
+                "wave": 0
+              }
+            ],
+            "contacts": [],
+            "damage": 601,
+            "elite": false,
+            "facility_events": [],
+            "goal": {
+              "cart": {
+                "arrived": false,
+                "distance": 0.0,
+                "hp": 6,
+                "spawned": false
+              },
+              "hp": [],
+              "kind": "survive",
+              "result": "success"
+            },
+            "harvest": 7,
+            "heal": 0,
+            "leaks": [],
+            "level": "G003",
+            "mission": "mission_3",
+            "modifier": "",
+            "objective": {
+              "active": false,
+              "done": false,
+              "hp": 3
+            },
+            "outcome": "victory",
+            "push_distance": 128.0,
+            "retry": false,
+            "route": "G003_map-M45-G003-v1-B2-G003-4aa0c99f72ed1c6452",
+            "seal_shield": 0,
+            "seed": 220131602,
+            "shield_absorbed": 0,
+            "shield_granted": 0,
+            "skills": {
+              "brace": 6
+            },
+            "slow_targets": [],
+            "snail_heal": 0,
+            "tool_hits": 1,
+            "variant": "A",
+            "waves": [
+              {
+                "feedback": "这一波无人漏菜 · 可调整后排覆盖",
+                "food": 4,
+                "hp": 10,
+                "leaks": 0,
+                "wave": 1
+              },
+              {
+                "feedback": "这一波无人漏菜 · 可调整后排覆盖",
+                "food": 6,
+                "hp": 10,
+                "leaks": 0,
+                "wave": 2
+              },
+              {
+                "feedback": "这一波无人漏菜 · 可调整后排覆盖",
+                "food": 4,
+                "hp": 10,
+                "leaks": 0,
+                "wave": 3
+              },
+              {
+                "feedback": "这一波无人漏菜 · 可调整后排覆盖",
+                "food": 2,
+                "hp": 10,
+                "leaks": 0,
+                "wave": 4
+              }
+            ]
+          },
+          {
+            "actors": {
+              "bigmouth": {
+                "damage": 317,
+                "heal": 0,
+                "shield_absorbed": 0
+              }
+            },
+            "basket_damage": [],
+            "buff_coverage": [],
+            "buffed_attacks": 0,
+            "commands": [],
+            "contacts": [],
+            "damage": 317,
+            "elite": false,
+            "facility_events": [],
+            "goal": {
+              "cart": {
+                "arrived": false,
+                "distance": 0.0,
+                "hp": 6,
+                "spawned": false
+              },
+              "hp": [],
+              "kind": "survive",
+              "result": "success"
+            },
+            "harvest": 2,
+            "heal": 0,
+            "leaks": [],
+            "level": "G002",
+            "mission": "mission_2",
+            "modifier": "",
+            "objective": {
+              "active": false,
+              "done": false,
+              "hp": 3
+            },
+            "outcome": "victory",
+            "push_distance": 0.0,
+            "retry": false,
+            "route": "G002_map-M45-G002-v1-B2-G002-3f273aa1de399a79f5",
+            "seal_shield": 0,
+            "seed": 220131568,
+            "shield_absorbed": 0,
+            "shield_granted": 0,
+            "skills": {
+              "brace": 3
+            },
+            "slow_targets": [],
+            "snail_heal": 0,
+            "tool_hits": 0,
+            "variant": "A",
+            "waves": [
+              {
+                "feedback": "这一波无人漏菜 · 可调整后排覆盖",
+                "food": 6,
+                "hp": 10,
+                "leaks": 0,
+                "wave": 1
+              },
+              {
+                "feedback": "这一波无人漏菜 · 可调整后排覆盖",
+                "food": 7,
+                "hp": 10,
+                "leaks": 0,
+                "wave": 2
+              }
+            ]
+          },
+          {
+            "actors": {
+              "bigmouth": {
+                "damage": 152,
+                "heal": 0,
+                "shield_absorbed": 0
+              }
+            },
+            "basket_damage": [],
+            "buff_coverage": [],
+            "buffed_attacks": 0,
+            "commands": [],
+            "contacts": [],
+            "damage": 152,
+            "elite": false,
+            "facility_events": [],
+            "goal": {
+              "cart": {
+                "arrived": false,
+                "distance": 0.0,
+                "hp": 6,
+                "spawned": false
+              },
+              "hp": [],
+              "kind": "survive",
+              "result": "success"
+            },
+            "harvest": 2,
+            "heal": 0,
+            "leaks": [],
+            "level": "G001",
+            "mission": "mission_1",
+            "modifier": "",
+            "objective": {
+              "active": false,
+              "done": false,
+              "hp": 3
+            },
+            "outcome": "victory",
+            "push_distance": 0.0,
+            "retry": false,
+            "route": "G001_map-M45-G001-v1-B2-G001-6ffab6003361b40514",
+            "seal_shield": 0,
+            "seed": 220131534,
+            "shield_absorbed": 0,
+            "shield_granted": 0,
+            "slow_targets": [],
+            "snail_heal": 0,
+            "tool_hits": 0,
+            "variant": "A",
+            "waves": [
+              {
+                "feedback": "这一波无人漏菜 · 可调整后排覆盖",
+                "food": 6,
+                "hp": 10,
+                "leaks": 0,
+                "wave": 1
+              },
+              {
+                "feedback": "这一波无人漏菜 · 可调整后排覆盖",
+                "food": 1,
+                "hp": 10,
+                "leaks": 0,
+                "wave": 2
+              }
+            ]
+          }
+        ],
+        "route_history": [
+          "G001_map-M45-G001-v1-B2-G001-6ffab6003361b40514",
+          "G002_map-M45-G002-v1-B2-G002-3f273aa1de399a79f5",
+          "G003_map-M45-G003-v1-B2-G003-4aa0c99f72ed1c6452",
+          "G004_map-M45-G004-v1-B2-G004-f637f7350420a2d064"
+        ],
+        "s3_events": [
+          "s3_unlock_mushroom"
+        ],
+        "s5_events": [],
+        "settled": [
+          "mission_1",
+          "mission_2",
+          "mission_3"
+        ],
+        "supply": 3,
+        "talent_equipped": [],
+        "talent_owned": [
+          "first_shield",
+          "first_harvest",
+          "refund"
+        ],
+        "talent_points": 0,
+        "third_plot": true,
+        "tools": [
+          "whistle_focus",
+          "radish_aid",
+          "radish_decoy"
+        ],
+        "tree": [
+          "roots"
+        ],
+        "unlock_events": [
+          "first_clear_G001",
+          "first_clear_L01",
+          "first_clear_G002",
+          "first_clear_L02",
+          "first_clear_G003",
+          "first_clear_L03"
+        ],
+        "unlocked": [
+          "bigmouth",
+          "healer",
+          "longneck",
+          "mushroom",
+          "fog"
+        ]
+      },
+      "read_lessons": {
+        "M02": true,
+        "M03": true,
+        "M05": true,
+        "M06": true,
+        "harvest": true,
+        "heal": true,
+        "leafy": true,
+        "levels.entry": true,
+        "m10.opening": true,
+        "m11.talent.help.purchased": true,
+        "m16.G002.back.pick": true,
+        "m16.G002.back.place": true,
+        "m16.G002.front.pick": true,
+        "m16.G002.front.place": true,
+        "m16.G002.ready": true,
+        "m16.G003.back.pick": true,
+        "m16.G003.back.place": true,
+        "m16.G003.front.pick": true,
+        "m16.G003.ready": true,
+        "m9.fought": true,
+        "m9.free": true,
+        "m9.pay1": true,
+        "m9.pay2": true,
+        "m9.pick": true,
+        "m9.replant": true,
+        "plant": true,
+        "prep.start": true,
+        "recall": true,
+        "skill.equip": true,
+        "skill.place": true,
+        "skill.ready": true,
+        "warehouse": true
+      },
+      "settings": {
+        "auto_aim_pause": false,
+        "camp_mute": true,
+        "companion_window": {},
+        "compatibility": false,
+        "desktop_scale": 1.0,
+        "easy_play": false,
+        "garden_volume": 0.65,
+        "global_mute": false,
+        "large_text": false,
+        "main_speed_index": 0,
+        "main_window": {
+          "auto_size": true,
+          "dpi": 192,
+          "margins": [
+            196,
+            158
+          ],
+          "position": [
+            196,
+            158
+          ],
+          "screen": [
+            0,
+            0,
+            3072,
+            1824
+          ],
+          "size": [
+            2680,
+            1508
+          ]
+        },
+        "pet_large": false,
+        "pet_mute": true,
+        "pet_volume": 0.65,
+        "reduced_motion": false,
+        "s5_enemy_encounters": [
+          "encounter1.slime",
+          "encounter1.armadillo"
+        ],
+        "s5_tutorials": [
+          "guide1.new",
+          "guide1.skill.manual",
+          "guide1.harvest",
+          "guide1.plant",
+          "guide1.bigmouth",
+          "guide1.M04",
+          "guide1.wave.info",
+          "guide1.levels.entry",
+          "guide1.lanes",
+          "guide1.talent.entry",
+          "guide1.skill.equip",
+          "guide1.whistle_focus",
+          "guide1.skill.cast",
+          "guide1.route.pick"
+        ],
+        "seen_enemies": [],
+        "topmost": true,
+        "tutorial": true,
+        "typing_click_defaults_applied": true,
+        "typing_desk_theme": "wood",
+        "typing_feedback_level": "standard",
+        "typing_key_feedback": true,
+        "typing_mute": false,
+        "typing_tone": "keyboard",
+        "typing_volume": 0.65,
+        "volume": 0.65,
+        "window_size_revision": 2
+      },
+      "tools": [
+        "whistle_focus",
+        ""
+      ],
+      "treasure_book": {
+        "G001": {},
+        "G002": {},
+        "G003": {},
+        "G004": {}
+      }
+    },
+    "qa_scope": "teaching-only through G004, no cross-mode assertions claimed",
+    "read": [
+      "skill.equip",
+      "skill.ready",
+      "m16.G003.front.pick",
+      "skill.place",
+      "m10.opening",
+      "m16.G003.back.pick",
+      "m16.G003.back.place",
+      "m16.G003.ready",
+      "m9.pick",
+      "m9.pay1",
+      "m9.replant",
+      "leafy",
+      "m9.pay2",
+      "m9.fought",
+      "m9.free"
+    ],
+    "scene": "res://scenes/garden_guard/campaign.tscn",
+    "settled_coins": 9300,
+    "stages": [
+      {
+        "after": {
+          "card_collection": {},
+          "card_pack_counter": 0,
+          "card_pity": {
+            "deluxe": 0,
+            "normal": 0,
+            "premium": 0
+          },
+          "cleared": [
+            "G001",
+            "L01"
+          ],
+          "coins": 7600,
+          "equipment": {
+            "equipped": {},
+            "owned": [],
+            "version": 1
+          },
+          "lessons": {
+            "M02": true,
+            "M03": true,
+            "M05": true,
+            "M06": true,
+            "harvest": true,
+            "heal": true,
+            "plant": true,
+            "prep.start": true,
+            "warehouse": true
+          },
+          "level": "G002",
+          "ranks": {}
+        },
+        "before": {
+          "card_collection": {},
+          "card_pack_counter": 0,
+          "card_pity": {
+            "deluxe": 0,
+            "normal": 0,
+            "premium": 0
+          },
+          "cleared": [],
+          "coins": 6000,
+          "equipment": {
+            "equipped": {},
+            "owned": [],
+            "version": 1
+          },
+          "lessons": {},
+          "level": "G001",
+          "ranks": {}
+        },
+        "gid": "G001"
+      },
+      {
+        "after": {
+          "card_collection": {},
+          "card_pack_counter": 0,
+          "card_pity": {
+            "deluxe": 0,
+            "normal": 0,
+            "premium": 0
+          },
+          "cleared": [
+            "G001",
+            "L01",
+            "G002",
+            "L02"
+          ],
+          "coins": 9200,
+          "equipment": {
+            "equipped": {},
+            "owned": [],
+            "version": 1
+          },
+          "lessons": {
+            "M02": true,
+            "M03": true,
+            "M05": true,
+            "M06": true,
+            "harvest": true,
+            "heal": true,
+            "levels.entry": true,
+            "m16.G002.back.pick": true,
+            "m16.G002.back.place": true,
+            "m16.G002.front.pick": true,
+            "m16.G002.front.place": true,
+            "m16.G002.ready": true,
+            "plant": true,
+            "prep.start": true,
+            "recall": true,
+            "warehouse": true
+          },
+          "level": "G003",
+          "ranks": {}
+        },
+        "before": {
+          "card_collection": {},
+          "card_pack_counter": 0,
+          "card_pity": {
+            "deluxe": 0,
+            "normal": 0,
+            "premium": 0
+          },
+          "cleared": [
+            "G001",
+            "L01"
+          ],
+          "coins": 7600,
+          "equipment": {
+            "equipped": {},
+            "owned": [],
+            "version": 1
+          },
+          "lessons": {
+            "M02": true,
+            "M03": true,
+            "M05": true,
+            "M06": true,
+            "harvest": true,
+            "heal": true,
+            "plant": true,
+            "prep.start": true,
+            "warehouse": true
+          },
+          "level": "G002",
+          "ranks": {}
+        },
+        "gid": "G002"
+      },
+      {
+        "after": {
+          "card_collection": {},
+          "card_pack_counter": 0,
+          "card_pity": {
+            "deluxe": 0,
+            "normal": 0,
+            "premium": 0
+          },
+          "cleared": [
+            "G001",
+            "L01",
+            "G002",
+            "L02",
+            "G003",
+            "L03"
+          ],
+          "coins": 9300,
+          "equipment": {
+            "equipped": {},
+            "owned": [],
+            "version": 1
+          },
+          "lessons": {
+            "M02": true,
+            "M03": true,
+            "M05": true,
+            "M06": true,
+            "harvest": true,
+            "heal": true,
+            "leafy": true,
+            "levels.entry": true,
+            "m10.opening": true,
+            "m11.talent.help.purchased": true,
+            "m16.G002.back.pick": true,
+            "m16.G002.back.place": true,
+            "m16.G002.front.pick": true,
+            "m16.G002.front.place": true,
+            "m16.G002.ready": true,
+            "m16.G003.back.pick": true,
+            "m16.G003.back.place": true,
+            "m16.G003.front.pick": true,
+            "m16.G003.ready": true,
+            "m9.fought": true,
+            "m9.free": true,
+            "m9.pay1": true,
+            "m9.pay2": true,
+            "m9.pick": true,
+            "m9.replant": true,
+            "plant": true,
+            "prep.start": true,
+            "recall": true,
+            "skill.equip": true,
+            "skill.place": true,
+            "skill.ready": true,
+            "warehouse": true
+          },
+          "level": "G004",
+          "ranks": {
+            "roots": 1
+          }
+        },
+        "before": {
+          "card_collection": {},
+          "card_pack_counter": 0,
+          "card_pity": {
+            "deluxe": 0,
+            "normal": 0,
+            "premium": 0
+          },
+          "cleared": [
+            "G001",
+            "L01",
+            "G002",
+            "L02"
+          ],
+          "coins": 9200,
+          "equipment": {
+            "equipped": {},
+            "owned": [],
+            "version": 1
+          },
+          "lessons": {
+            "M02": true,
+            "M03": true,
+            "M05": true,
+            "M06": true,
+            "harvest": true,
+            "heal": true,
+            "levels.entry": true,
+            "m16.G002.back.pick": true,
+            "m16.G002.back.place": true,
+            "m16.G002.front.pick": true,
+            "m16.G002.front.place": true,
+            "m16.G002.ready": true,
+            "plant": true,
+            "prep.start": true,
+            "recall": true,
+            "warehouse": true
+          },
+          "level": "G003",
+          "ranks": {}
+        },
+        "gid": "G003"
+      }
+    ],
+    "tier": 2
+  },
+  "schema": "gg.formal.native-flow/1",
+  "scope": "real default source scene; observer-driven UI and accelerated production battle steps, not human QA",
+  "task": "course"
+}

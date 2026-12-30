@@ -20,6 +20,10 @@ const CardViewScript = preload("res://scripts/card_pack/card_view.gd")
 const TearablePackScript = preload("res://scripts/card_pack/tearable_pack.gd")
 const RarityRevealScript = preload("res://scripts/card_pack/rarity_reveal.gd")
 const DexBook = preload("res://scripts/garden_guard/s5_card_dex_book.gd")
+const M19Book = preload("res://scripts/garden_guard/m19/collection_book.gd")
+const M19PackView = preload("res://scripts/card_pack/m19_pack_view.gd")
+const M19Notes = preload("res://scripts/card_pack/m19_pack_notes.gd")
+const AlbumEntry = preload("res://scripts/card_pack/m19_album_entry.gd")
 const CardData = preload("res://scripts/card_pack/card_data.gd")
 const CoinIcon = preload("res://scripts/card_pack/coin_icon.gd")
 const CoinCount = preload("res://scripts/garden_guard/s5_coin_count.gd")
@@ -100,6 +104,8 @@ var _action: Button
 var _exit_button: Button
 ## 选包台：三档 tab + 卡包下方的价格行
 var _stand := false
+var _transaction_in_flight := false
+var _album_badge_seen := false
 var _stand_items: Array = []
 var _stand_index := 0
 var _stand_bar: Control
@@ -166,6 +172,7 @@ func open_stand(items: Array, entry_from: Vector2 = Vector2.INF) -> bool:
 	return true
 
 func _reset_round() -> void:
+	_album_badge_seen = false
 	_revealed = 0
 	_selected = -1
 	_reveal_card = null
@@ -294,17 +301,22 @@ func _enter_stand() -> void:
 	_set_prompt("点一个卡包", "")
 
 func _pick_stand(index: int) -> void:
+	if is_instance_valid(_dex_layer) or _transaction_in_flight:
+		return
 	if not _stand or _pack != null or state != State.WAIT_TEAR:
 		return
 	if index < 0 or index >= _stand_packs.size():
 		return
 	_stand_index = index
+	_transaction_in_flight = true
 	var result: Dictionary = buy_hook.call(_pack_style()) if buy_hook.is_valid() else {}
+	_transaction_in_flight = false
 	var payload: Resource = result.get("payload")
 	if payload == null or not payload.is_valid():
 		_stand_feedback(str(result.get("error", "暂时不能开包")))
 		return
 	_payload = payload
+	_album_badge_seen = false
 	state = State.PACK_ENTER
 	_set_prompt("")
 	# 包一放大就会压到价格牌上，选中瞬间就收掉，不等动画
@@ -331,13 +343,13 @@ func _pick_stand(index: int) -> void:
 		tw.parallel().tween_property(other, "position:y", other.position.y + 70.0, 0.22)
 		tw.tween_callback(other.hide)
 	var home := _pack_home()
-	var tw2 := create_tween()
+	var tw2 := _tw()
 	tw2.tween_property(chosen, "position", home, 0.34).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw2.parallel().tween_property(chosen, "scale", Vector2.ONE, 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw2.tween_callback(_on_stand_picked)
 
 func _on_stand_picked() -> void:
-	if _pack == null:
+	if _pack == null or state not in [State.PACK_ENTER, State.WAIT_TEAR]:
 		return
 	_pack.input_enabled = true
 	_pack.drag_area = self
@@ -376,7 +388,7 @@ func _make_cards() -> void:
 	_cards.clear()
 	var new_ids: Array = _payload.meta.get("new_ids", [])
 	for i in _payload.cards.size():
-		var view = CardViewScript.new()
+		var view = M19PackView.new() if M19Notes.current() else CardViewScript.new()
 		view.visible = false
 		view.z_index = 10 + i
 		view.motion_enabled = not reduced_motion
@@ -516,6 +528,14 @@ func _build_backdrop() -> void:
 	_exit_button.offset_bottom = 62.0
 	add_child(_exit_button)
 
+func _mount_album_entry(host:Control, key:String) -> void:
+	var entry := AlbumEntry.new()
+	entry.name = key
+	host.add_child(entry)
+	entry.setup(_profile_fn.call() if _profile_fn.is_valid() else {}, _dex_large_text)
+	entry.pressed.connect(_on_dex)
+	entry.dock(self)
+
 ## 卡包下方的文字可点击查看概率与卡片价值。
 func _build_stand_bar() -> void:
 	_stand_bar = Control.new()
@@ -523,6 +543,8 @@ func _build_stand_bar() -> void:
 	_stand_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stand_bar.z_index = 70
 	add_child(_stand_bar)
+	if M19Notes.current():
+		_mount_album_entry(_stand_bar, "M19BrowseStandAlbum")
 
 	_coin_tex = CoinIcon.texture()
 	var n := _stand_items.size()
@@ -822,6 +844,8 @@ func _button(title: String, handler: Callable, primary: bool = false, icon_id: S
 	return button
 
 func _advance() -> void:
+	if is_instance_valid(_dex_layer):
+		return
 	match state:
 		State.WAIT_TEAR:
 			if not is_instance_valid(_pack) or not _pack.input_enabled or _payload == null:
@@ -879,6 +903,8 @@ func _cancel_reveal_effects() -> void:
 		_reveal.cancel()
 
 func _on_reveal_finished() -> void:
+	if state != State.RARITY_REVEAL or not is_instance_valid(_reveal_card):
+		return
 	var view = _reveal_card
 	_reveal_card = null
 	_revealed += 1
@@ -980,6 +1006,8 @@ func _show_results() -> void:
 	_finish_opening()
 
 func _finish_opening() -> void:
+	if _payload == null or state != State.RESULTS or _transaction_in_flight:
+		return
 	if _finished_ids.has(_payload.pack_id):
 		_stop_reward_motion()
 		_snap_prices()
@@ -990,7 +1018,9 @@ func _finish_opening() -> void:
 	if settle_hook.is_valid():
 		# The hook may refresh the real wallet synchronously while saving.
 		_pack_coins_left = _pack_value() if not _instant_rewards and not reduced_motion else 0
+		_transaction_in_flight = true
 		amount = settle_hook.call(_payload)
+		_transaction_in_flight = false
 		if amount < 0:
 			_pack_coins_left = 0
 			set_coin_balance(_coin_balance)
@@ -1401,7 +1431,8 @@ func _show_finish_bar() -> void:
 	_finish_bar = Control.new()
 	_finish_bar.name = "CardPackFinish"
 	_finish_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	var half_w := 286.0 if can_quick else 196.0
+	var current := M19Notes.current()
+	var half_w := (188.0 if can_quick else 92.0) if current else (286.0 if can_quick else 196.0)
 	_finish_bar.offset_left = -half_w
 	_finish_bar.offset_right = half_w
 	_finish_bar.offset_top = -104
@@ -1410,6 +1441,8 @@ func _show_finish_bar() -> void:
 	add_child(_finish_bar)
 	PackReceipt.place_mat(_world)
 	PackReceipt.place_caption(_finish_bar, _payload, _dex_large_text)
+	if M19Notes.current() and _profile_fn.is_valid():
+		M19Notes.mount(_finish_bar, M19Notes.summarize(_profile_fn.call(), _payload), _dex_large_text, reduced_motion or _instant_rewards)
 	# Only the short, skippable wallet animation uses this extra button; keep cleanly outside _finish_bar.
 	_action.position = Vector2(size.x * .5 + half_w + 20.0, size.y - 101)
 	_action.size = Vector2(148, 48)
@@ -1431,6 +1464,9 @@ func _show_finish_bar() -> void:
 		again.add_theme_font_size_override("font_size", btn_font)
 		_finish_bar.add_child(again)
 
+		if current:
+			_mount_album_entry(_finish_bar, "CardPackDex")
+			return
 		var dex := _button("卡牌图鉴", _on_dex, false, "color/book")
 		dex.name = "CardPackDex"
 		dex.position = Vector2(390, 0)
@@ -1447,6 +1483,9 @@ func _show_finish_bar() -> void:
 		again.add_theme_font_size_override("font_size", 20 if _dex_large_text else 18)
 		_finish_bar.add_child(again)
 
+		if current:
+			_mount_album_entry(_finish_bar, "CardPackDex")
+			return
 		var dex := _button("卡牌图鉴", _on_dex, false, "color/book")
 		dex.name = "CardPackDex"
 		dex.position = Vector2(208, 0)
@@ -1469,7 +1508,7 @@ func _decorate_dex_button(dex: Button) -> void:
 				badge_text = "可领奖!"
 				badge_bg = Color("c57a1c")
 				break
-	if badge_text.is_empty() and _payload != null:
+	if badge_text.is_empty() and _payload != null and not _album_badge_seen:
 		var fresh_count: int = _payload.meta.get("new_ids", []).size()
 		if fresh_count > 0:
 			badge_text = "+%d 新" % fresh_count
@@ -1494,11 +1533,15 @@ func _decorate_dex_button(dex: Button) -> void:
 	dex.add_child(pill)
 
 func _on_quick_replay() -> void:
+	if _transaction_in_flight or state != State.RESULTS or is_instance_valid(_dex_layer) or _payload == null or not _finished_ids.has(_payload.pack_id):
+		return
 	if not buy_hook.is_valid() or _payload == null:
 		_on_replay()
 		return
 	var style: String = _payload.pack_style
+	_transaction_in_flight = true
 	var result: Dictionary = buy_hook.call(style)
+	_transaction_in_flight = false
 	var next_payload: Resource = result.get("payload")
 	if next_payload == null or not next_payload.is_valid():
 		_stand_feedback(str(result.get("error", "暂时不能开包")))
@@ -1514,23 +1557,29 @@ func _on_dex() -> void:
 var _dex_layer: Control
 var _dex_book: VBoxContainer
 var _dex_spread := 0
+var _m19_bookmark: Dictionary = {}
 var _profile_fn: Callable
+var _m19_cells_seen: Callable
 var _portrait_fn: Callable
 var _art_ref: RefCounted
 var _dex_large_text := false
 var guardian_order: Array = []
 signal dex_pages_viewed(indices: Array[int])
 
-func set_dex_context(profile_fn: Callable, portrait_fn: Callable, large_text: bool = false, art_ref: RefCounted = null) -> void:
+func set_dex_context(profile_fn: Callable, portrait_fn: Callable, large_text: bool = false, art_ref: RefCounted = null, seen_cells: Callable = Callable()) -> void:
+	_m19_cells_seen = seen_cells
 	_profile_fn = profile_fn
 	_portrait_fn = portrait_fn
 	_dex_large_text = large_text
 	_art_ref = art_ref
 
 func _open_dex() -> void:
-	if state != State.RESULTS or is_instance_valid(_dex_layer):
+	var on_stand := M19Notes.current() and _stand and _payload == null and state == State.WAIT_TEAR
+	var on_receipt := state == State.RESULTS and is_instance_valid(_finish_bar) and _payload != null and _finished_ids.has(_payload.pack_id)
+	if not (on_receipt or on_stand) or _transaction_in_flight or is_instance_valid(_dex_layer):
 		return
-	_finish_bar.hide()
+	if on_receipt: _finish_bar.hide()
+	if on_stand: _stand_bar.hide()
 	_exit_button.hide()
 	_balance_label.hide()
 	var balance_icon := get_node_or_null("CardPackBalanceIcon")
@@ -1538,6 +1587,8 @@ func _open_dex() -> void:
 		balance_icon.hide()
 	_dex_layer = ColorRect.new()
 	_dex_layer.color = Color(0.04, 0.055, 0.045, 0.94)
+	_dex_layer.name = "M19PackAlbum" if M19Notes.current() else "CardDexLayer"
+	_dex_layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	_dex_layer.z_index = 140
 	add_child(_dex_layer)
 	_dex_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -1549,15 +1600,15 @@ func _open_dex() -> void:
 	layout.add_theme_constant_override("separation", 10)
 	_dex_layer.add_child(layout)
 	layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	layout.offset_left = 148
-	layout.offset_right = -148
-	layout.offset_top = 30
-	layout.offset_bottom = -30
+	layout.offset_left = 42 if M19Notes.current() else 148
+	layout.offset_right = -layout.offset_left
+	layout.offset_top = 18 if M19Notes.current() else 30
+	layout.offset_bottom = -layout.offset_top
 	var title := _label(26, Color("f8dfaa"))
 	title.text = "卡牌图鉴"
 	layout.add_child(title)
-
-	var book := DexBook.new()
+	title.visible = not M19Notes.current()
+	var book = M19Book.new() if M19Notes.current() else DexBook.new()
 	book.skin = "arcade"
 	book.inspection_enabled = true
 	book.reduced_motion = reduced_motion
@@ -1567,32 +1618,65 @@ func _open_dex() -> void:
 	book.portrait = _portrait_fn
 	book.art_ref = _art_ref
 	book.spread = _dex_spread
+	if M19Notes.current():
+		book.recent_ids = book.profile.get("card_dex_new", []).duplicate()
+		book.recent_cells = preload("res://scripts/garden_guard/m19/album_marks.gd").read(book.profile)
+		if not _album_badge_seen:
+			for cell in M19Notes.cells(_payload):
+				if cell not in book.recent_cells: book.recent_cells.append(cell)
+		if _m19_cells_seen.is_valid(): book.cells_viewed.connect(_m19_cells_seen)
 	book.spread_changed.connect(func(index: int) -> void: _dex_spread = index)
 	if _profile_fn.is_valid():
 		book.completed_pages_viewed.connect(dex_pages_viewed.emit)
 	book.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	layout.add_child(book)
 	_dex_book = book
+	if M19Notes.current():
+		# On a purchase, take the player straight to the best new card, not
+		# to three unseen card backs. Never redirect while they are browsing.
+		var candidates: Array = []
+		if not _album_badge_seen:
+			candidates = M19Notes.cells(_payload) if on_receipt else book.recent_cells
+		var lead: Dictionary = {}
+		for cell in candidates:
+			if int(cell.star) > int(lead.get("star",0)): lead=cell
+		if not lead.is_empty():
+			book.focus_recent_cell(str(lead.id),int(lead.star))
+		elif not _m19_bookmark.is_empty() and book.has_method("restore_bookmark"):
+			book.restore_bookmark(_m19_bookmark)
 
-	var close := _button("返回卡包", close_dex)
+	var close := _button("返回选包台" if on_stand else "返回开包结果", close_dex) if M19Notes.current() else _button("返回卡包", close_dex)
 	close.name = "CardDexClose"
 	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	close.custom_minimum_size = Vector2(138, 40)
 	layout.add_child(close)
+	if on_receipt and M19Notes.current() and not _album_badge_seen:
+		M19Notes.tuck_into_book(_dex_layer, _payload, reduced_motion or _instant_rewards)
 	dex_requested.emit()
+	_album_badge_seen = M19Notes.current()
 
 func close_dex() -> bool:
 	if not is_instance_valid(_dex_layer):
 		return false
 	if is_instance_valid(_dex_book) and _dex_book.dismiss_inspection():
 		return true
+	if M19Notes.current() and is_instance_valid(_dex_book) and _dex_book.has_method("get_bookmark"):
+		_m19_bookmark = _dex_book.call("get_bookmark")
 	remove_child(_dex_layer)
 	_dex_layer.queue_free()
 	_dex_layer = null
 	_dex_book = null
 	_exit_button.show()
 	set_coin_balance(_coin_balance)
-	_finish_bar.show()
+	if is_instance_valid(_finish_bar):
+		_finish_bar.show()
+		if M19Notes.current():
+			var receipt_entry := _finish_bar.get_node_or_null("CardPackDex")
+			if receipt_entry != null and _profile_fn.is_valid(): receipt_entry.refresh(_profile_fn.call())
+	elif is_instance_valid(_stand_bar):
+		_stand_bar.show()
+		var stand_entry := _stand_bar.get_node_or_null("M19BrowseStandAlbum")
+		if stand_entry != null and _profile_fn.is_valid(): stand_entry.refresh(_profile_fn.call())
 	for card in _cards:
 		card.set_live(not reduced_motion)
 	_update_fan_hover()
@@ -1631,6 +1715,7 @@ func _on_fly_done() -> void:
 	_set_prompt(_selection_prompt(), "一键翻开")
 
 func _on_card_clicked(view) -> void:
+	if is_instance_valid(_dex_layer): return
 	match state:
 		State.WAIT_SELECTION:
 			_handle_card_press(view)

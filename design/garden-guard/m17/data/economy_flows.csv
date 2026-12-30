@@ -1,0 +1,44 @@
+﻿id,系统,钱包source,方向,触发/计价条件,数额/公式,重复性,是否入统一钱包,玩家可见含义/避免误计,依据
+OPEN,新建正式档,opening,收入,仅新档初始化,6000,一次,真钱包,旧档迁值不是开局再次领钱,economy/wallet.gd:12–21
+WIN,首通,campaign,收入,首次胜利,全300关合计 1371650,每关一次,正式结算、不满额时完整到账,结算页,s5_model.gd:1508–1545; m14/economy_model.gd:53–115; campaign_levels.csv
+CHAP,章节,campaign,收入,有效章节首通,全300关合计 200500,每个章节奖励一次,正式结算、不满额时完整到账,胜利报价分项,s5_model.gd:1508–1545; m14/economy_model.gd:53–115; campaign_levels.csv
+REPLAY,重玩,campaign,收入,已通关再次胜利；与首通/章节互斥,全300关合计 330815,每个新胜局,正式结算、不满额时完整到账,结算页,s5_model.gd:1508–1545; m14/economy_model.gd:53–115; campaign_levels.csv
+TREASURE,固定宝物,campaign,收入,已击破且胜利；四格同一个ID,全300关合计 355991,同地图同宝物一次,正式结算、不满额时完整到账,击破与结算分时,s5_model.gd:1508–1545; m14/economy_model.gd:53–115; campaign_levels.csv
+OUTPOST,前哨,campaign,收入,前哨存活且胜利，每关1000,全300关合计 29000,有效关一次,正式结算、不满额时完整到账,生存奖励提示,s5_model.gd:1508–1545; m14/economy_model.gd:53–115; campaign_levels.csv
+SPECIAL,其他特殊目标,—,无现金,一般改变胜负，不另发金币,全300关合计 0,0,正式结算、不满额时完整到账,无额外到账,s5_model.gd:1508–1545; m14/economy_model.gd:53–115; campaign_levels.csv
+FAIL,失守/重试,campaign_defeat,无现金,正式战败,0,每次均0,不汇入钱包；未领宝箱回滚,不得拿旧失败页当作奖励,s5_model.gd:1695–1702
+PENDING,待领奖励,沿原source,权益兑现,金币不足空间时排队；腾空后按序补,总额减已到账,只兑现未付部分,是，非新毛收入,receipt中区分应得/已付/待领；消费后可见余额未少同额,m14/reward_book.gd:33–66; m14/economy_model.gd:99–163
+FARM_DAIKON,小院收获白萝卜,garden,收入,手动或托管实际收获，基础生长秒数180,基础160/株 + 培育加成,各田各周期,正常收获付币、材料/补给分开记,成熟不等于已领；自动收种另需额度,"s5_companion.gd:302–350,754–812,835–945; modes.json:yard"
+FARM_LEAF,小院收获叶菜,garden,收入,手动或托管实际收获，基础生长秒数120,基础100/株 + 培育加成,各田各周期,正常收获付币、材料/补给分开记,成熟不等于已领；自动收种另需额度,"s5_companion.gd:302–350,754–812,835–945; modes.json:yard"
+FARM_EDAMAME,小院收获毛豆,garden,收入,手动或托管实际收获，基础生长秒数240,基础210/株 + 培育加成,各田各周期,正常收获付币、材料/补给分开记,成熟不等于已领；自动收种另需额度,"s5_companion.gd:302–350,754–812,835–945; modes.json:yard"
+PLOT,额外田地,garden_plot,支出,第2、3、4块,16000 / 40000 / 80000,各一次,真实扣币,即期开支，不直接生钱,s5_companion.gd:814–831 (M16); modes.json:yard
+GROW_talent,普通战斗天赋,talent,支出,满足父节点、通关门槛和上阶,98级合计2038300,每节点每阶一次,真实扣币,每一级实价/解锁见 talents.csv,s5_model.gd:483–518; talents.csv
+GROW_specialization,伙伴专精,specialization,支出,满足父节点、通关门槛和上阶,24级合计728000,每节点每阶一次,真实扣币,每一级实价/解锁见 talents.csv,s5_model.gd:483–518; talents.csv
+GROW_garden_building,小院建设,garden_building,支出,满足父节点、通关门槛和上阶,16级合计315000,每节点每阶一次,真实扣币,每一级实价/解锁见 talents.csv,s5_model.gd:483–518; talents.csv
+SHOP_toy,永久玩具,toy,支出,有资格、未拥有，按SKU正式标价,6件合计76500,每SKU一次,真实扣币,试穿、换装、摆放已拥有物品不再扣费,s5_cosmetics.gd:189–233; s5_model.gd:390–404; s5_companion.gd:163–202 (M16); shop_skus.csv
+SHOP_furniture,永久家具,furniture,支出,有资格、未拥有，按SKU正式标价,4件合计45000,每SKU一次,真实扣币,试穿、换装、摆放已拥有物品不再扣费,s5_cosmetics.gd:189–233; s5_model.gd:390–404; s5_companion.gd:163–202 (M16); shop_skus.csv
+SHOP_other,外观/场景/仓库等,shop,支出,有资格、未拥有，按SKU正式标价,108件合计1026000,每SKU一次,真实扣币,试穿、换装、摆放已拥有物品不再扣费,s5_cosmetics.gd:189–233; s5_model.gd:390–404; s5_companion.gd:163–202 (M16); shop_skus.csv
+WATER,消耗道具：浇水壶,shop,支出,购买直接付币；备战使用库存,6000/次,可重复买,是；使用不是第二次扣币,灌溉建设与本消耗品不是同一项,s7_harvest_water.gd:4–49
+play_ball,弹球消砖,arcade,收入,有效局内信用折算；进度差额、时长上限、允许的关卡奖励,按项目参数；基本上限900/有效分钟,可重复，无每日次数,正常checkpoint或结算,界面分数不是金币，未结算/未达里程碑不等于新增永久币,"economy/arcade_registry.gd:22–43,70–103; s5_companion.gd:662–689; minigames.csv"
+play_bubble,田园泡泡龙,arcade,收入,有效局内信用折算；进度差额、时长上限、允许的关卡奖励,按项目参数；基本上限900/有效分钟,可重复，无每日次数,正常checkpoint或结算,界面分数不是金币，未结算/未达里程碑不等于新增永久币,"economy/arcade_registry.gd:22–43,70–103; s5_companion.gd:662–689; minigames.csv"
+play_marble,连珠小径,arcade,收入,有效局内信用折算；进度差额、时长上限、允许的关卡奖励,按项目参数；基本上限900/有效分钟,可重复，无每日次数,正常checkpoint或结算,界面分数不是金币，未结算/未达里程碑不等于新增永久币,"economy/arcade_registry.gd:22–43,70–103; s5_companion.gd:662–689; minigames.csv"
+play_pea,接种子,arcade,收入,有效局内信用折算；进度差额、时长上限、允许的关卡奖励,按项目参数；基本上限900/有效分钟,可重复，无每日次数,正常checkpoint或结算,界面分数不是金币，未结算/未达里程碑不等于新增永久币,"economy/arcade_registry.gd:22–43,70–103; s5_companion.gd:662–689; minigames.csv"
+play_pinball,花园弹珠台,arcade,收入,有效局内信用折算；进度差额、时长上限、允许的关卡奖励,按项目参数；基本上限900/有效分钟,可重复，无每日次数,正常checkpoint或结算,界面分数不是金币，未结算/未达里程碑不等于新增永久币,"economy/arcade_registry.gd:22–43,70–103; s5_companion.gd:662–689; minigames.csv"
+play_sky,萝卜空战,arcade,收入,有效局内信用折算；进度差额、时长上限、允许的关卡奖励,按项目参数；基本上限900/有效分钟,可重复，无每日次数,正常checkpoint或结算,界面分数不是金币，未结算/未达里程碑不等于新增永久币,"economy/arcade_registry.gd:22–43,70–103; s5_companion.gd:662–689; minigames.csv"
+play_slots_stake,摇杆老虎机,cabinet_stake,支出,有足额本金、合法押注、本轮未提交,当轮投注,可重复,与本轮派彩同一次保存,必须单列毛投注（不是门票）,s5_companion.gd:431–475; modes.json:cabinet_scenarios
+play_slots_return,摇杆老虎机,cabinet_return,返还/派彩,真实结果与轮次确认；可为0,本轮毛派彩,每轮一次,真钱包；净变化=派彩−投注,不要把中奖大字当净赚；水果机另做上限预检,s5_companion.gd:431–475; modes.json:cabinet_scenarios
+play_fruit_stake,跑灯水果机,cabinet_stake,支出,有足额本金、合法押注、本轮未提交,当轮投注,可重复,与本轮派彩同一次保存,必须单列毛投注（不是门票）,s5_companion.gd:431–475; modes.json:cabinet_scenarios
+play_fruit_return,跑灯水果机,cabinet_return,返还/派彩,真实结果与轮次确认；可为0,本轮毛派彩,每轮一次,真钱包；净变化=派彩−投注,不要把中奖大字当净赚；水果机另做上限预检,s5_companion.gd:431–475; modes.json:cabinet_scenarios
+MILE,小游戏首过里程碑,arcade,收入,允许通关的技能游戏：首次通过≤5或5的倍数且高于以往最高,200/合格里程碑,各游戏/阶段一次,与普通收益合并提交,非每局奖励，不并入每小时常态,"economy/arcade_registry.gd:33–42,70–103"
+PACK1900,普通卡包,card_buy,支出,当前无待翻包；实际扣费及固定结果共同保存,1900,可重复,真钱包,五张一包；净收支不能只看翻牌,"s5_app.gd:3682–3703 (M16); s5_card_collection.gd:230–260,289ff; shop_skus.csv"
+PACK3900,高级卡包,card_buy,支出,当前无待翻包；实际扣费及固定结果共同保存,3900,可重复,真钱包,五张一包；净收支不能只看翻牌,"s5_app.gd:3682–3703 (M16); s5_card_collection.gd:230–260,289ff; shop_skus.csv"
+PACK7900,豪华卡包,card_buy,支出,当前无待翻包；实际扣费及固定结果共同保存,7900,可重复,真钱包,五张一包；净收支不能只看翻牌,"s5_app.gd:3682–3703 (M16); s5_card_collection.gd:230–260,289ff; shop_skus.csv"
+RETURN,五卡回收,card_return,返还,当次待翻包ID、全包所有卡；初获档位ceil(1.5×),同一已购买包内5张回收之和,每包一次,真钱包，分类refund，不是收入+净额两次加,已收藏不消失，重复不是唯一可折现来源,"s5_app.gd:3705–3721 (M16); s5_card_collection.gd:154–164,256–260"
+PAGE,图鉴分页奖励,card_page,收入,收齐该页且实际首次查看该页；仅清新卡标识不算,2000×该页星级,每页一次,真钱包/满额待领,重新打开同页不再发；两型页同星分开,"s5_app.gd:3651–3680 (M16); s5_card_collection.gd:16,55–82"
+MATERIAL,材料兑换外观,非金币,材料支出,库存满足对应SKU需求，未拥有,6款，逐项见shop_skus.csv,每SKU一次,否,材料库存与金币余额分账,s5_cosmetics.gd:189–233; shop_skus.csv
+TOKEN,游乐园徽章兑换,非金币,徽章支出,拥有指定徽章、未拥有,2款，逐项见shop_skus.csv,每SKU一次,否,徽章不可售回币；非可套利汇率,s5_cosmetics.gd:189–233; shop_skus.csv
+GRAIN,备粮、招募、主动技、进化、开地,非金币,局内收支,种植收获、战斗内支付；4+4进化及2粮封地,不直接改变金币,按局,否,可影响胜率，但不能按面值当永久币,game/data/campaign; campaign.json; campaign_levels.csv
+PET,桌宠/打字/相片,非金币,无现金,抚摸、喂食、打字及按键；满亲密拍照,0,操作可重复，收藏依角色,否,与同一小院共用生产时间，不另发工资,"s5_companion.gd:155–161; s5_app.gd:_process; modes.json:pet,typing"
+WISH,小院心愿/食物/送礼,非金币,材料/收藏进度,真实材料可消耗；心愿首次交付完成后更新关系/装饰,0直接金币,按材料/心愿ID,否,不要重复计算成熟作物，因为礼物与正常收货互斥,"camp_goals.gd:33–73; s5_companion.gd:farm,feed_crop,feed_meal"
+ACH,成就、排名和解锁,非金币,无现金,达成条件记录ID/展示；单独显式交易例外已列,0直接金币,按进度一次,否,成长和面板提示不等于已入账,s5_model.gd:542–584
+LEGACY,旧档和开发夹具,legacy,排除,历史迁值、试验补款、诊断增款,排除,仅历史/人工,不是自然玩法,来源白名单允许不等于正常玩家可触发,economy/wallet.gd:12–21; s5_model.gd:364–369; evidence/wallet-callsite-index.csv

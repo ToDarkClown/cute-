@@ -11,6 +11,7 @@ from m14_deployment_stamp import media_bytes
 from m14_pck_inventory import forbidden
 from m14_resources import GAME, ROOT, h
 import m16_player_delta as m16
+import m16r_player_delta as m16r
 
 LIST = ROOT / "tools/policy_m15_player_inputs.txt"
 PRESET = GAME / "export_presets.cfg"
@@ -19,6 +20,7 @@ STAMP = "scripts/garden_guard/player_media_stamp.gd"
 MEDIA = "data/campaign/player_media.bin"
 RAW = {".json", ".bin", ".txt", ".md"}
 RESOURCE = {".png",".svg",".wav",".mp3",".otf",".tres",".gd",".gdshader",".tscn",".gdextension"}
+M19R_WEBP = {"assets/garden_guard/m19r_album/"+x+".webp" for x in ("open_album","botanical_seal","closed_album")}
 AUX = {".import",".uid",".dll"}
 # Must never be an installed asset or a developer's real profile.
 BLOCK = {"scenes/garden_guard/app.tscn","scenes/garden_guard/m14_candidate.tscn"}
@@ -37,7 +39,7 @@ def split(files):
             raise ValueError("Unsafe player input: " + name)
         if path.suffix in RAW:
             raw.append(name)
-        elif path.suffix in RESOURCE:
+        elif path.suffix in RESOURCE or (path.suffix==".webp" and name in M19R_WEBP):
             resource.append("res://" + name)
         elif path.suffix not in AUX:
             raise ValueError("Unclassified player input: " + name)
@@ -102,7 +104,7 @@ def verify(write=False):
     update(PRESET,expected,write)
     return dict(files=len(files),resources=len(resource),raw=len(raw),imported_logical=logical,
                 actual_media_targets=packed,media_sha256=h(manifest),preset_sha256=h(expected),
-                policy_sha256=h(LIST.read_bytes()),m16_policy_sha256=h((ROOT/m16.POLICY).read_bytes()) if m16.active() else None)
+                policy_sha256=h(LIST.read_bytes()),m16_policy_sha256=h((ROOT/m16.POLICY).read_bytes()) if m16.active() else None,m16r_policy_sha256=h((ROOT/m16r.POLICY).read_bytes()) if m16r.active() else None)
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)

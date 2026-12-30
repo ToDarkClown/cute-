@@ -1,0 +1,48 @@
+{
+  "schema": "gg.m16-original-art/1",
+  "images": [
+    {
+      "path": "assets/garden_guard_m16_wardrobe/folded_leaf_cuff.svg",
+      "sha256": "d4063dfca8560f2d4fb7d8418899a27c810bc761538bbebbacc808d95d579cf7",
+      "source": "M16 original geometry, wardrobe inventory-and-assets.json",
+      "method": "M16, original inline vector geometry; no fonts, external links or third-party inputs."
+    },
+    {
+      "path": "assets/garden_guard_m16_wardrobe/paper_moth.svg",
+      "sha256": "53ca9c08d2b58db8de8060a90642a1c89753f13b734245faf8605db45054768e",
+      "source": "M16 original geometry, wardrobe inventory-and-assets.json",
+      "method": "M16, original inline vector geometry; no fonts, external links or third-party inputs."
+    },
+    {
+      "path": "tests/m16_corgi_life/life_bigmouth_garden.png",
+      "sha256": "6586001afddee4b1679855b63960efd4d0d71773983e326ec6720a79998d90c3",
+      "canvas": [
+        2688,
+        1536
+      ],
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png + existing approved F1 HD source_0/1 (actual 22 poses, see anchor-source.json)",
+      "method": "M16 actual ImageGen 12 walking/sleep/eating poses + ten existing F1 high-res authored poses; alpha component cleanup and independent crop anchors; skin palette/leaf mask derived at same geometry"
+    },
+    {
+      "path": "tests/m16_corgi_life/life_default.png",
+      "sha256": "0676a6c407217a15c9f00850ab234f12dae70e1ef4275d00f367fc0d0e51f68c",
+      "canvas": [
+        2688,
+        1536
+      ],
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png + existing approved F1 HD source_0/1 (actual 22 poses, see anchor-source.json)",
+      "method": "M16 actual ImageGen 12 walking/sleep/eating poses + ten existing F1 high-res authored poses; alpha component cleanup and independent crop anchors; skin palette/leaf mask derived at same geometry"
+    },
+    {
+      "path": "tests/m16_corgi_life/life_leaf_mask.png",
+      "sha256": "5b03447c8abbc76e813eeeb13cc5dbe15a64901414bff76cdb789edbe6630ff2",
+      "canvas": [
+        2688,
+        1536
+      ],
+      "source": "design/garden-guard/m16/corgi-backup/walk-sleep-eat-12-original.png + existing approved F1 HD source_0/1 (actual 22 poses, see anchor-source.json)",
+      "method": "M16 actual ImageGen 12 walking/sleep/eating poses + ten existing F1 high-res authored poses; alpha component cleanup and independent crop anchors; skin palette/leaf mask derived at same geometry"
+    }
+  ],
+  "scope": "User authorized new life motion and accessories, original M12 files and all old approval sets retained."
+}

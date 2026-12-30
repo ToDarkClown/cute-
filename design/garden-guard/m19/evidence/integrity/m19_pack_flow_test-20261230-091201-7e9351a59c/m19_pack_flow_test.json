@@ -1,0 +1,1097 @@
+{
+  "checks": [
+    {
+      "details": null,
+      "label": "formal namespace; isolated four directories",
+      "ok": true
+    },
+    {
+      "details": 6000,
+      "label": "ordinary fresh starting wallet",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "stand album entry is visible",
+      "ok": true
+    },
+    {
+      "details": {
+        "board": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+        "h": 54.0,
+        "w": 210.0,
+        "x": 1025.0,
+        "y": 68.0
+      },
+      "label": "stand collection entrance in upper right, not between purchase and exit",
+      "ok": true
+    },
+    {
+      "details": {
+        "board": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+        "h": 54.0,
+        "w": 210.0,
+        "x": 1025.0,
+        "y": 68.0
+      },
+      "label": "stand readable title and illustrated album entrance",
+      "ok": true
+    },
+    {
+      "details": "已藏 0/75",
+      "label": "stand progress reflects real distinct owned id/star",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture entry-stand",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control M19BrowseStandAlbum",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "card album from stand before purchase costs zero",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture 00-empty-stand-album",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control CardDexClose",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "stand restored, not receipt",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "save failure before purchase does not charge, roll or collect",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control PackCard_deluxe",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "insufficient opening coins for deluxe: no mutation",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control PackCard_normal",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "paid normal pack has durable pending record",
+      "ok": true
+    },
+    {
+      "details": [
+        "normal",
+        "bigmouth",
+        1,
+        true,
+        300
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "normal",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": [
+        "normal",
+        "burrow_mole",
+        1,
+        true,
+        300
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "normal",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": [
+        "normal",
+        "herb_snail",
+        2,
+        true,
+        600
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "normal",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": [
+        "normal",
+        "longneck",
+        1,
+        true,
+        300
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "normal",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": [
+        "normal",
+        "mushroom",
+        1,
+        true,
+        300
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "normal",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": "normal",
+      "label": "five paid cards and exact price",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "ordinary first pack: five new cells",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "opening a book cover never clears historical actor flags or precise unread stars",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "extra clicks while pending cannot charge twice",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "formal namespace; isolated four directories",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "cold host restores identical already-paid pack and exact unread stars",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture normal-01-pack",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control PackAction",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture normal-02-fan",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "return failure rolls back; no successful receipt shown",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control PackAction",
+      "ok": true
+    },
+    {
+      "details": "normal",
+      "label": "real committed return before success feedback",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture normal-03-receipt",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "presentation skip/repeat and paper slip cannot pay twice",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "receipt-normal album entry is visible",
+      "ok": true
+    },
+    {
+      "details": {
+        "board": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+        "h": 54.0,
+        "w": 210.0,
+        "x": 1025.0,
+        "y": 68.0
+      },
+      "label": "receipt-normal collection entrance in upper right, not between purchase and exit",
+      "ok": true
+    },
+    {
+      "details": {
+        "board": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+        "h": 54.0,
+        "w": 210.0,
+        "x": 1025.0,
+        "y": 68.0
+      },
+      "label": "receipt-normal readable title and illustrated album entrance",
+      "ok": true
+    },
+    {
+      "details": "已藏 5/75",
+      "label": "receipt-normal progress reflects real distinct owned id/star",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture entry-receipt-normal",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control CardPackDex",
+      "ok": true
+    },
+    {
+      "details": "normal",
+      "label": "new book opened",
+      "ok": true
+    },
+    {
+      "details": [
+        "normal",
+        {
+          "id": "bigmouth",
+          "star": 1
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": [
+        "normal",
+        {
+          "id": "burrow_mole",
+          "star": 1
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": [
+        "normal",
+        {
+          "id": "herb_snail",
+          "star": 2
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": [
+        "normal",
+        {
+          "id": "longneck",
+          "star": 1
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": [
+        "normal",
+        {
+          "id": "mushroom",
+          "star": 1
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": "normal",
+      "label": "first album from receipt displays its highest-star new card",
+      "ok": true
+    },
+    {
+      "details": "normal",
+      "label": "visible owned actors only clear corresponding historical identity flags",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture normal-04-album",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control CardDexClose",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "receipt restored, no implicit purchase",
+      "ok": true
+    },
+    {
+      "details": 16100,
+      "label": "isolated liquidity fixture for later packs",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control PackCard_premium",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "paid premium pack has durable pending record",
+      "ok": true
+    },
+    {
+      "details": [
+        "premium",
+        "armadillo",
+        3,
+        true,
+        1650
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "premium",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": [
+        "premium",
+        "burrow_mole",
+        4,
+        true,
+        4500
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "premium",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": [
+        "premium",
+        "claude",
+        1,
+        true,
+        450
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "premium",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": [
+        "premium",
+        "sprout_slime",
+        1,
+        true,
+        450
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "premium",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": [
+        "premium",
+        "shell_slime",
+        2,
+        true,
+        900
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "premium",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": "premium",
+      "label": "five paid cards and exact price",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture premium-01-pack",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control PackAction",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture premium-02-fan",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control PackAction",
+      "ok": true
+    },
+    {
+      "details": "premium",
+      "label": "real committed return before success feedback",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture premium-03-receipt",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "presentation skip/repeat and paper slip cannot pay twice",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "receipt-premium album entry is visible",
+      "ok": true
+    },
+    {
+      "details": {
+        "board": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+        "h": 54.0,
+        "w": 210.0,
+        "x": 1025.0,
+        "y": 68.0
+      },
+      "label": "receipt-premium collection entrance in upper right, not between purchase and exit",
+      "ok": true
+    },
+    {
+      "details": {
+        "board": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+        "h": 54.0,
+        "w": 210.0,
+        "x": 1025.0,
+        "y": 68.0
+      },
+      "label": "receipt-premium readable title and illustrated album entrance",
+      "ok": true
+    },
+    {
+      "details": "已藏 10/75",
+      "label": "receipt-premium progress reflects real distinct owned id/star",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture entry-receipt-premium",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control CardPackDex",
+      "ok": true
+    },
+    {
+      "details": "premium",
+      "label": "new book opened",
+      "ok": true
+    },
+    {
+      "details": [
+        "premium",
+        {
+          "id": "armadillo",
+          "star": 3
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": [
+        "premium",
+        {
+          "id": "burrow_mole",
+          "star": 4
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": [
+        "premium",
+        {
+          "id": "claude",
+          "star": 1
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": [
+        "premium",
+        {
+          "id": "sprout_slime",
+          "star": 1
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": [
+        "premium",
+        {
+          "id": "shell_slime",
+          "star": 2
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": "premium",
+      "label": "first album from receipt displays its highest-star new card",
+      "ok": true
+    },
+    {
+      "details": "premium",
+      "label": "visible owned actors only clear corresponding historical identity flags",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture premium-04-album",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control CardDexClose",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "receipt restored, no implicit purchase",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "mixed repeat fixture seed exists",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "isolated pity/seed fixture persisted",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control PackCard_deluxe",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "paid deluxe pack has durable pending record",
+      "ok": true
+    },
+    {
+      "details": [
+        "deluxe",
+        "claude",
+        2,
+        true,
+        1200
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "deluxe",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": [
+        "deluxe",
+        "mushroom",
+        5,
+        true,
+        51000
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "deluxe",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": [
+        "deluxe",
+        "shell_slime",
+        2,
+        false,
+        800
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": [
+        "deluxe",
+        "herb_snail",
+        1,
+        true,
+        900
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "deluxe",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": [
+        "deluxe",
+        "fog",
+        1,
+        true,
+        900
+      ],
+      "label": "canonical cell and exact rebate",
+      "ok": true
+    },
+    {
+      "details": "deluxe",
+      "label": "new precise id/star persisted with purchase",
+      "ok": true
+    },
+    {
+      "details": "deluxe",
+      "label": "five paid cards and exact price",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "original pity and genuine duplicate",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture deluxe-01-pack",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control PackAction",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture deluxe-02-fan",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control PackAction",
+      "ok": true
+    },
+    {
+      "details": "deluxe",
+      "label": "real committed return before success feedback",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture deluxe-03-receipt",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "presentation skip/repeat and paper slip cannot pay twice",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "receipt-deluxe album entry is visible",
+      "ok": true
+    },
+    {
+      "details": {
+        "board": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+        "h": 54.0,
+        "w": 210.0,
+        "x": 1025.0,
+        "y": 68.0
+      },
+      "label": "receipt-deluxe collection entrance in upper right, not between purchase and exit",
+      "ok": true
+    },
+    {
+      "details": {
+        "board": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+        "h": 54.0,
+        "w": 210.0,
+        "x": 1025.0,
+        "y": 68.0
+      },
+      "label": "receipt-deluxe readable title and illustrated album entrance",
+      "ok": true
+    },
+    {
+      "details": "已藏 14/75",
+      "label": "receipt-deluxe progress reflects real distinct owned id/star",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture entry-receipt-deluxe",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control CardPackDex",
+      "ok": true
+    },
+    {
+      "details": "deluxe",
+      "label": "new book opened",
+      "ok": true
+    },
+    {
+      "details": [
+        "deluxe",
+        {
+          "id": "claude",
+          "star": 2
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": [
+        "deluxe",
+        {
+          "id": "mushroom",
+          "star": 5
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": [
+        "deluxe",
+        {
+          "id": "herb_snail",
+          "star": 1
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": [
+        "deluxe",
+        {
+          "id": "fog",
+          "star": 1
+        }
+      ],
+      "label": "precise paid id/star sent to book",
+      "ok": true
+    },
+    {
+      "details": "deluxe",
+      "label": "first album from receipt displays its highest-star new card",
+      "ok": true
+    },
+    {
+      "details": "deluxe",
+      "label": "visible owned actors only clear corresponding historical identity flags",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture deluxe-04-album",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible control CardDexClose",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "receipt restored, no implicit purchase",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "isolated page completion fixture; no direct reward",
+      "ok": true
+    },
+    {
+      "details": 10000,
+      "label": "completed page viewed, exactly one reward",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "formal namespace; isolated four directories",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "cold reopen: previously paid page cannot pay again",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "scope": "Formal isolated model/scene and Godot viewport input. First standard purchase uses opening 6000. Later fixed liquidity/card states are labelled fixtures, not natural sessions or player acceptance.",
+  "shots": [
+    {
+      "id": "entry-stand",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-entry-stand.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "00-empty-stand-album",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-00-empty-stand-album.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "normal-01-pack",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-normal-01-pack.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "normal-02-fan",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-normal-02-fan.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "normal-03-receipt",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-normal-03-receipt.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "entry-receipt-normal",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-entry-receipt-normal.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "normal-04-album",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-normal-04-album.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "premium-01-pack",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-premium-01-pack.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "premium-02-fan",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-premium-02-fan.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "premium-03-receipt",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-premium-03-receipt.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "entry-receipt-premium",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-entry-receipt-premium.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "premium-04-album",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-premium-04-album.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "deluxe-01-pack",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-deluxe-01-pack.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "deluxe-02-fan",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-deluxe-02-fan.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "deluxe-03-receipt",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-deluxe-03-receipt.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "entry-receipt-deluxe",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-entry-receipt-deluxe.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "deluxe-04-album",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_pack_flow_test-20261230-091201-7e9351a59c/pack-deluxe-04-album.png",
+      "size": [
+        2680,
+        1508
+      ]
+    }
+  ],
+  "transactions": [
+    {
+      "after_purchase": 4100,
+      "balance_at_receipt": 5900,
+      "before": 6000,
+      "first": 5,
+      "funding": "natural opening 6000",
+      "highest": 2,
+      "id": "v3_pack_1",
+      "price": 1900,
+      "repeat": 0,
+      "style": "normal",
+      "value": 1800
+    },
+    {
+      "after_purchase": 18100,
+      "balance_at_receipt": 26050,
+      "before": 22000,
+      "first": 5,
+      "funding": "controlled 22000 balance in isolated slot",
+      "highest": 4,
+      "id": "v3_pack_2",
+      "price": 3900,
+      "repeat": 0,
+      "style": "premium",
+      "value": 7950
+    },
+    {
+      "after_purchase": 18150,
+      "balance_at_receipt": 72950,
+      "before": 26050,
+      "first": 4,
+      "funding": "controlled liquidity, previous misses (pity-1) and duplicate seed",
+      "highest": 5,
+      "id": "v3_pack_3",
+      "price": 7900,
+      "repeat": 1,
+      "style": "deluxe",
+      "value": 54800
+    }
+  ]
+}

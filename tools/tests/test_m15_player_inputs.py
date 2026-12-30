@@ -50,9 +50,13 @@ class FormalPlayerInputs(unittest.TestCase):
             approved=policy.m16.policy()
             old=json.loads((policy.ROOT/policy.m16.SEAL).read_bytes())
             self.assertEqual((len(old["media"]),len(old["bytes"])),(527,547))
-            self.assertEqual(set(media["media"])-set(old["media"]),set(approved["new_logical_media"]))
+            from m16r_player_delta import policy as revision_policy
+            prior=sorted(policy.LIST.read_text("utf8").splitlines()+[r["path"] for r in approved["additions"]])
+            rev=revision_policy(policy.ROOT,prior)
+            extra=set(rev["new_logical_media"]) if rev else set()
+            self.assertEqual(set(media["media"])-set(old["media"]),set(approved["new_logical_media"])|extra)
             policy.m16.verify_media(media["media"],media["bytes"])
-            self.assertEqual(info["imported_logical"],527+len(approved["new_logical_media"]))
+            self.assertEqual(info["imported_logical"],527+len(approved["new_logical_media"])+len(extra))
             self.assertEqual(info["actual_media_targets"],len(media["bytes"]))
         else:
             self.assertEqual((info["imported_logical"],info["actual_media_targets"]),(527,547))

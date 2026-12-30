@@ -1,0 +1,320 @@
+{
+  "schema": "m17-cards-exact-rules/1",
+  "seed": 20261229,
+  "n_per_style": 1024,
+  "rng": "direct port of s5_arcade_deluxe.random + s5_slot_rules.random_index. Uniform slot analytical quantities assume unbiased independent draws; MC samples use native RNG formula. P50/P90 are estimated, not exact population quantiles.",
+  "model": {
+    "deluxe": {
+      "n": 1024,
+      "sampling": "nearest rank; conditional on opening every completed page; unlimited imaginary financing, peak=minimum outside bankroll for this trajectory; no injected rewards",
+      "measures": {
+        "packs": {
+          "mean": 594.42,
+          "p10": 399,
+          "p50": 566,
+          "p90": 823
+        },
+        "gross": {
+          "mean": 4695901.95,
+          "p10": 3152100,
+          "p50": 4471400,
+          "p90": 6501700
+        },
+        "net": {
+          "mean": 121727.34,
+          "p10": -116000,
+          "p50": 109000,
+          "p90": 370900
+        },
+        "peak_required": {
+          "mean": 207415.62,
+          "p10": 34800,
+          "p50": 173600,
+          "p90": 423800
+        },
+        "specific5_packs": {
+          "mean": 150.58,
+          "p10": 19,
+          "p50": 109,
+          "p90": 330
+        },
+        "specific5_net": {
+          "mean": -68816.89,
+          "p10": -180700,
+          "p50": -68800,
+          "p90": 18700
+        },
+        "first_any_packs": {
+          "mean": 2.88,
+          "p10": 1,
+          "p50": 2,
+          "p90": 6
+        },
+        "first_any_net": {
+          "mean": -858.5,
+          "p10": -38600,
+          "p50": 3100,
+          "p90": 13200
+        }
+      },
+      "unique_by_pack": {
+        "1": {
+          "mean": 5,
+          "p10": 5,
+          "p50": 5,
+          "p90": 5
+        },
+        "10": {
+          "mean": 28.01,
+          "p10": 25,
+          "p50": 28,
+          "p90": 31
+        },
+        "50": {
+          "mean": 49.77,
+          "p10": 46,
+          "p50": 50,
+          "p90": 53
+        },
+        "100": {
+          "mean": 58.7,
+          "p10": 56,
+          "p50": 59,
+          "p90": 62
+        },
+        "250": {
+          "mean": 69.25,
+          "p10": 67,
+          "p50": 69,
+          "p90": 72
+        },
+        "500": {
+          "mean": 73.92,
+          "p10": 73,
+          "p50": 74,
+          "p90": 75
+        }
+      },
+      "specific5_expected_packs_from_fresh_pity": 153.04801235363743,
+      "specific5_expected_gross": 1209079.2975937356,
+      "specific_any_expected_packs": 3,
+      "effective_slot_probability": [
+        0.6042415046497179,
+        0.2692042606556951,
+        0.0871465162662997,
+        0.019806026424159025,
+        0.019601692004128264
+      ],
+      "mature_repeat_rtp": 0.8963811068458533,
+      "uniform5_hit_mean_recurrence": 153.0480123536365
+    },
+    "normal": {
+      "n": 1024,
+      "sampling": "nearest rank; conditional on opening every completed page; unlimited imaginary financing, peak=minimum outside bankroll for this trajectory; no injected rewards",
+      "measures": {
+        "packs": {
+          "mean": 1021.59,
+          "p10": 658,
+          "p50": 946,
+          "p90": 1458
+        },
+        "gross": {
+          "mean": 1941024.41,
+          "p10": 1250200,
+          "p50": 1797400,
+          "p90": 2770200
+        },
+        "net": {
+          "mean": -19381.25,
+          "p10": -70050,
+          "p50": -25450,
+          "p90": 40950
+        },
+        "peak_required": {
+          "mean": 20713.04,
+          "p10": 1900,
+          "p50": 4350,
+          "p90": 63550
+        },
+        "specific5_packs": {
+          "mean": 290.66,
+          "p10": 41,
+          "p50": 205,
+          "p90": 661
+        },
+        "specific5_net": {
+          "mean": -35345.21,
+          "p10": -60850,
+          "p50": -35250,
+          "p90": -13350
+        },
+        "first_any_packs": {
+          "mean": 2.91,
+          "p10": 1,
+          "p50": 2,
+          "p90": 6
+        },
+        "first_any_net": {
+          "mean": -1319.24,
+          "p10": -3100,
+          "p50": -350,
+          "p90": 200
+        }
+      },
+      "unique_by_pack": {
+        "1": {
+          "mean": 5,
+          "p10": 5,
+          "p50": 5,
+          "p90": 5
+        },
+        "10": {
+          "mean": 26.55,
+          "p10": 24,
+          "p50": 27,
+          "p90": 29
+        },
+        "50": {
+          "mean": 44.13,
+          "p10": 41,
+          "p50": 44,
+          "p90": 47
+        },
+        "100": {
+          "mean": 52.59,
+          "p10": 49,
+          "p50": 52,
+          "p90": 56
+        },
+        "250": {
+          "mean": 64.36,
+          "p10": 62,
+          "p50": 64,
+          "p90": 67
+        },
+        "500": {
+          "mean": 71.26,
+          "p10": 69,
+          "p50": 71,
+          "p90": 73
+        }
+      },
+      "specific5_expected_packs_from_fresh_pity": 296.9917770489289,
+      "specific5_expected_gross": 564284.3763929649,
+      "specific_any_expected_packs": 3,
+      "effective_slot_probability": [
+        0.6350783813478522,
+        0.28922463121403585,
+        0.04969371035278968,
+        0.015901987312892697,
+        0.010101289772429554
+      ],
+      "mature_repeat_rtp": 0.9434314121635536,
+      "uniform5_hit_mean_recurrence": 296.99177704892656
+    },
+    "premium": {
+      "n": 1024,
+      "sampling": "nearest rank; conditional on opening every completed page; unlimited imaginary financing, peak=minimum outside bankroll for this trajectory; no injected rewards",
+      "measures": {
+        "packs": {
+          "mean": 778.72,
+          "p10": 501,
+          "p50": 709,
+          "p90": 1152
+        },
+        "gross": {
+          "mean": 3036991.7,
+          "p10": 1953900,
+          "p50": 2765100,
+          "p90": 4492800
+        },
+        "net": {
+          "mean": 51117.29,
+          "p10": -77500,
+          "p50": 30400,
+          "p90": 211200
+        },
+        "peak_required": {
+          "mean": 105026.95,
+          "p10": 8950,
+          "p50": 74000,
+          "p90": 250900
+        },
+        "specific5_packs": {
+          "mean": 233.47,
+          "p10": 33,
+          "p50": 160,
+          "p90": 520
+        },
+        "specific5_net": {
+          "mean": -39669.29,
+          "p10": -97050,
+          "p50": -45850,
+          "p90": 10200
+        },
+        "first_any_packs": {
+          "mean": 2.89,
+          "p10": 1,
+          "p50": 2,
+          "p90": 6
+        },
+        "first_any_net": {
+          "mean": -1531.93,
+          "p10": -6900,
+          "p50": 750,
+          "p90": 3300
+        }
+      },
+      "unique_by_pack": {
+        "1": {
+          "mean": 5,
+          "p10": 5,
+          "p50": 5,
+          "p90": 5
+        },
+        "10": {
+          "mean": 27.46,
+          "p10": 25,
+          "p50": 27,
+          "p90": 30
+        },
+        "50": {
+          "mean": 47.83,
+          "p10": 44,
+          "p50": 48,
+          "p90": 51
+        },
+        "100": {
+          "mean": 56.81,
+          "p10": 54,
+          "p50": 57,
+          "p90": 60
+        },
+        "250": {
+          "mean": 67.63,
+          "p10": 65,
+          "p50": 68,
+          "p90": 70
+        },
+        "500": {
+          "mean": 73.04,
+          "p10": 71,
+          "p50": 73,
+          "p90": 74
+        }
+      },
+      "specific5_expected_packs_from_fresh_pity": 227.5767548901794,
+      "specific5_expected_gross": 887549.3440716997,
+      "specific_any_expected_packs": 3,
+      "effective_slot_probability": [
+        0.6206358809745784,
+        0.27286097103827256,
+        0.07147974816102808,
+        0.021841034160314136,
+        0.013182365665806717
+      ],
+      "mature_repeat_rtp": 0.9105756016572314,
+      "uniform5_hit_mean_recurrence": 227.5767548901785
+    }
+  }
+}

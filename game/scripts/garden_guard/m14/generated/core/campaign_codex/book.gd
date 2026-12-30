@@ -2,6 +2,9 @@ extends PanelContainer
 
 ## Embeddable, read-only. Host owns dismissal and pause/focus restoration.
 signal close_requested
+signal m19_honors_requested
+signal m19_album_requested
+var m19_album_profile:Dictionary={}
 const Catalog = preload("res://scripts/garden_guard/m14/generated/core/campaign_codex/catalog.gd")
 const Discovery = preload("res://scripts/garden_guard/s7_campaign_discovery.gd")
 const BossArt = preload("res://scripts/garden_guard/s7_5b_regional_boss.gd")
@@ -127,6 +130,13 @@ func _ready() -> void:
 	directory.follow_focus = true
 	index_page.add_child(directory)
 	list = _column(directory)
+	if Engine.has_meta("garden_guard_player"):
+		var shelf = load("res://scripts/card_pack/m19_album_entry.gd").new()
+		shelf.name = "M19HandbookAlbum"
+		shelf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		index_page.add_child(shelf)
+		shelf.setup(m19_album_profile, large_type)
+		shelf.pressed.connect(func(): m19_album_requested.emit())
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.follow_focus = true
@@ -143,6 +153,8 @@ func _open(which: int) -> void:
 	title.custom_minimum_size.x = 202
 	for i in TABS.size():
 		_button(ribbon, "%s  %02d" % [TABS[i], catalog.tabs[i].size()], _open.bind(i), i == tab)
+	if Engine.has_meta("garden_guard_player"):
+		_button(ribbon, "收藏荣誉", func(): m19_honors_requested.emit())
 	_button(ribbon, "合上", func(): close_requested.emit())
 	_clear(list)
 	entries.clear()
@@ -248,6 +260,8 @@ func _motion(actor: String, rid: String = "", stage: int = 0) -> VBoxContainer:
 		actions.add_child(motion)
 		motion.add_item("查看动作");motion.set_item_disabled(0,true)
 		var labels:Dictionary={"idle":"待机","attack":"施法" if actor=="fog" else "攻击","hurt":"受击","death":"倒地","m12_bite":"咬击","m12_paw":"挥爪","m12_bump":"反撞","recover":"起身"}
+		if actor=="bigmouth" and stage>0 and frames.has_animation("m16_strike"):
+			labels["m16_strike"]=(["肩撞","蓄力冲撞"] if rid=="bigmouth_bump" else ["盾击","重盾猛击"])[mini(stage,2)-1]
 		for key:String in labels:
 			if frames.has_animation(key):
 				motion.add_item(labels[key]);motion.set_item_metadata(motion.item_count-1,key)

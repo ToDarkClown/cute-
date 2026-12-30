@@ -1,0 +1,2155 @@
+{
+  "checked_at": "2026-12-29T23:42:00.129319+08:00",
+  "head": "ec50f1d2e46ab4aa8f1b27e75bc6b07952c3c941",
+  "baseline_count": 25740,
+  "now_count": 25989,
+  "changes": [
+    {
+      "path": "design/garden-guard/M18-商城抽象皮肤与动态QQ秀技术方案.md",
+      "previous": null,
+      "current": {
+        "bytes": 57471,
+        "sha256": "15d6a3e8eca5af1c0ef4545194884803c21a6b1752cdaddcdea750348dd6e267"
+      }
+    },
+    {
+      "path": "design/garden-guard/M18-外部AI皮肤生成提示词.txt",
+      "previous": null,
+      "current": {
+        "bytes": 8195,
+        "sha256": "2fef61ceaadcf53ded77cbaa153c405e7c69daff02f2ab20eb5c67eb687763b4"
+      }
+    },
+    {
+      "path": "design/garden-guard/M18-抽象皮肤V3素材生成完整规范.md",
+      "previous": null,
+      "current": {
+        "bytes": 37257,
+        "sha256": "e33fcf4e728b3468b2f2a49347ddbfd93cfdb2aebd40ed6c181ad4d3ccefc61c"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_back_buddha.png",
+      "previous": null,
+      "current": {
+        "bytes": 14385,
+        "sha256": "bb83b18a3f8e5a5b14bd65d582af424591b373882083cc14092f58d54ec5d4fa"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_back_cloud.png",
+      "previous": null,
+      "current": {
+        "bytes": 16681,
+        "sha256": "c307ee2920f1440f33b91591ce8144615935297f304193c0b497c383634f520f"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_back_disco.png",
+      "previous": null,
+      "current": {
+        "bytes": 10528,
+        "sha256": "b461d8da857f0531bf8c93bd324df27a808db9814823a3eb216b133817684571"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_back_magic.png",
+      "previous": null,
+      "current": {
+        "bytes": 29823,
+        "sha256": "0e3dd048baff0697c67b1719d6473268cdf20d011439955c987d45fede18ff6c"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_comp_fairy.png",
+      "previous": null,
+      "current": {
+        "bytes": 18353,
+        "sha256": "a8ebad8ba4b0c998b94bf6575f3277d0bbc2c061a72ef19b79e9411106a3b1da"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_comp_mosquito.png",
+      "previous": null,
+      "current": {
+        "bytes": 17313,
+        "sha256": "b4857703009fa9f373bff0a305945617cc980d7277ec721ab729693011aaea2d"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_comp_planets.png",
+      "previous": null,
+      "current": {
+        "bytes": 22408,
+        "sha256": "9a7a5b1b7d0c6d6134561835d15890e4a176596fb2a02fa1fe1dfb85eaa52ca8"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_comp_ufo.png",
+      "previous": null,
+      "current": {
+        "bytes": 14850,
+        "sha256": "7e3f736f9bc9cbbf69bb5a11ee5dd683d0f092fc33e299022e66248f09465005"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_comp_words.png",
+      "previous": null,
+      "current": {
+        "bytes": 18460,
+        "sha256": "e3d5c782a652c3c035e1339b1ffe7e3868e23c661db6adfc602a3767759597ff"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_cursor_hearts.png",
+      "previous": null,
+      "current": {
+        "bytes": 18345,
+        "sha256": "19acb75ffe93b7b92d6242a3a79a343714a9a6301274cb3f180ce619185d8302"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_cursor_stars.png",
+      "previous": null,
+      "current": {
+        "bytes": 14689,
+        "sha256": "d2cd73ab36cb83ed934013a0c9c7a7c5b59ebc011a485e80e0fa20d931829faf"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_finish_fakepng.png",
+      "previous": null,
+      "current": {
+        "bytes": 13359,
+        "sha256": "f3772df805ae10ac83b5d39f9c1f07716e96d8deff9c12ee5a1eaa2120100708"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_finish_glitch.png",
+      "previous": null,
+      "current": {
+        "bytes": 15028,
+        "sha256": "22217688cdf7165002ac484ad5a13e3262b3ab97d39988db7254ff4c45ec3573"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_finish_gold.png",
+      "previous": null,
+      "current": {
+        "bytes": 19443,
+        "sha256": "2454b601114e6bc66f6f8a40726bce7496b477d4014f44ec9a009292eb986546"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_finish_holo.png",
+      "previous": null,
+      "current": {
+        "bytes": 20919,
+        "sha256": "18040f8a2abc7efe1d6c8bd9d8acaf7d338c697b79ed2c41cf2db67ca968af41"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_finish_missing.png",
+      "previous": null,
+      "current": {
+        "bytes": 11744,
+        "sha256": "27317046bf2571ff1140634c09fe7f1348474bd93d7262e278d4c305d9957c94"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_finish_mosaic.png",
+      "previous": null,
+      "current": {
+        "bytes": 14564,
+        "sha256": "b5b4e98ae9f0f09531c3425c79a99e77b326f0b1e4c304f1e546898751d4df4b"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_ko_duang.png",
+      "previous": null,
+      "current": {
+        "bytes": 16981,
+        "sha256": "7321c14500b2a4a819334e3898bcd1ef361c81d4f3e7357ed0f780b2498571e3"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_ko_merit.png",
+      "previous": null,
+      "current": {
+        "bytes": 22053,
+        "sha256": "ba1ca5016303ea1b3b3310359bfea9295f8376b51f17d7ac65946f762468d037"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_ko_soul.png",
+      "previous": null,
+      "current": {
+        "bytes": 16712,
+        "sha256": "45389606350edf34fac6bb7e063a62e7d72a70973dce8820f31d02e56a1f2bad"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_over_boss.png",
+      "previous": null,
+      "current": {
+        "bytes": 15977,
+        "sha256": "831bd61c74fd4e5376bbc0c8cc3de0f1b18c38780d6abfb0e2a29e33e9918071"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_over_halo.png",
+      "previous": null,
+      "current": {
+        "bytes": 22311,
+        "sha256": "7596b0a8d49c49f92e95b6754ba428699c0517f5f6b264aac31e4606252265b9"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_over_mood.png",
+      "previous": null,
+      "current": {
+        "bytes": 16736,
+        "sha256": "b1b7a703457401f50e6c6aece5e72f09d6318ce0ab3e6b15df7ff2268bc8813b"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_over_vip.png",
+      "previous": null,
+      "current": {
+        "bytes": 18063,
+        "sha256": "b39186609dde81549bb5f0317737f84472e900e40cd736d4eb422782af8a554a"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_over_wifi.png",
+      "previous": null,
+      "current": {
+        "bytes": 11908,
+        "sha256": "13b844ae64d0b65ddb4d0be2b454d4964920077887e54eebafd02016baeb2512"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_proj_coins.png",
+      "previous": null,
+      "current": {
+        "bytes": 18798,
+        "sha256": "94bc0277a71b36725e02e060005a320540b49c614433a1664364eeb6a87be3e0"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_proj_slipper.png",
+      "previous": null,
+      "current": {
+        "bytes": 16847,
+        "sha256": "bd4e109f8fddf055c065430fb2bc56073249fde2201fa90f25faf0821d68099e"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_proj_words.png",
+      "previous": null,
+      "current": {
+        "bytes": 18760,
+        "sha256": "4e25f7b60028c00b52d7c652a249c3fe13a084af0ceaa0643f90a8b1f140c39f"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_sfx_cartoon.png",
+      "previous": null,
+      "current": {
+        "bytes": 18020,
+        "sha256": "06a6c2225d58e9e0a600998833aefd56bf2960579b2d59d85fe1d8191d4e62e3"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_sfx_keyboard.png",
+      "previous": null,
+      "current": {
+        "bytes": 16525,
+        "sha256": "9e26aac72d020653f280457f0644f2e672555fa36a7f3782a389dad58cfd24ed"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_sfx_muyu.png",
+      "previous": null,
+      "current": {
+        "bytes": 16690,
+        "sha256": "aafdf9dfcba9381f11adee08063ea601a1fc618aea904b2a0822f052351211f7"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_weather_hearts.png",
+      "previous": null,
+      "current": {
+        "bytes": 17882,
+        "sha256": "74f6b7e37d6fbfe614d32fc460ca7411cea7d35ec48aefbb15ebb0c96a59a1a0"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_weather_matrix.png",
+      "previous": null,
+      "current": {
+        "bytes": 13809,
+        "sha256": "3d8159daad9549c2b859b414bc60ce37795c66bf48f8b5c076ac19d3af2c3e64"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_weather_money.png",
+      "previous": null,
+      "current": {
+        "bytes": 18032,
+        "sha256": "39af0d99078e98787b1b8ae81a452c4dd67e47a747fbe2a5c772cdbe314b0fa4"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_weather_stars.png",
+      "previous": null,
+      "current": {
+        "bytes": 11703,
+        "sha256": "450b31577343b296d7602c1cdb10ca620f92c753b521749071d918291b7e95a7"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_weather_storm.png",
+      "previous": null,
+      "current": {
+        "bytes": 13654,
+        "sha256": "5f385e49f902e769c5f35b7db0cf471a5170e5952f8c07a568f15d6591de0aff"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_basket_noodle/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 27156,
+        "sha256": "a6f2a5bc5c2d7ad6d6dfe02be0453318fe9e75ffa6ae05fc8640ce1200765099"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_basket_noodle/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 16976,
+        "sha256": "66ab6cb6e8b3b574ade8c5d6e371b0238eababd8663531b1a4dadf9afdac93c2"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_basket_noodle/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 13063,
+        "sha256": "8743995bd49bd916f3c87e915d3cb9766ebb08e05d92ba2939eb5f43b9ad50d8"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_cart_shopping/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 40770,
+        "sha256": "baf4a3e74a53bb7256c81243e8a35eaa4465b3d37bbfbfa7daf220993961829a"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_cart_shopping/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 19056,
+        "sha256": "b074266e6189e50ae015d43bee739210241a0c72eb29d29fb3b6c42a0ac7f515"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_cart_shopping/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 15468,
+        "sha256": "c6b37f76b2cda75833544b819e03facaa8b3b34cd704a05601cb57d745e35b08"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_home_cardboard/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 33265,
+        "sha256": "54498eed79455c6eff393193abe8743e9535c51edacf5ec90607a7d9f81c3544"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_home_cardboard/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 28787,
+        "sha256": "4287c6e90e26706bf370fe1ce3b86c6c84c519467dd41b285933fc5da9e6baca"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_home_cardboard/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 18037,
+        "sha256": "073ab3383df6694b7781f237b76a1d312ed50e970dc46322ac24c17d992a956a"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_home_winpopup/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 41260,
+        "sha256": "97f1ff0a8262b481bdbc7a229b5d3e7535881c039f8fb9d77b0604dc72824587"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_home_winpopup/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 38831,
+        "sha256": "34f1472662f9dfdfb6b3d46082f85795da9051764b09d4bd1560d42c424517d0"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_home_winpopup/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 20607,
+        "sha256": "5fbd215aad28dcfde21657f7fb1e4e8498c646b173f68c6a8796287936377be8"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_home_word3d/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 87797,
+        "sha256": "e7eb3f365ca22e60d748d5b95ed61e194cc1beeb2cd6ec02b713b8c75565dd27"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_home_word3d/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 61837,
+        "sha256": "d6ffdd072a40729f64f9407aa701d4ab1c41ac92c1c0568a000bb869c5ef2a0e"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_home_word3d/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 32439,
+        "sha256": "0a6971838772c8b839bc38ba240a515c914864edf38f45648ec6b47fdb7ce5ee"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_plot_excel/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 19182,
+        "sha256": "00d8cdfe013abdb0a9c0ae1b5f8ae0b24f2ebb40b7ca2ec985496add38e002a7"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_plot_excel/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 14180,
+        "sha256": "75495e29d6393c6163ec0ef46348726fa08abc6542bbd4fb44b8512435e926a3"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_plot_word/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 20276,
+        "sha256": "5c7e221da604e5c19ddec1741a4c2d338f8cbe11671b58f91282652dc3526a29"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_plot_word/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 14235,
+        "sha256": "4967f242588cfd75cf1a6b29e74e9ce152bb4f5f5f655de21ec35c21b4133b01"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_seed_blindbox/daikon.png",
+      "previous": null,
+      "current": {
+        "bytes": 7347,
+        "sha256": "b6ce7f3a3fbd22287245dd6272491f15e2c5d6b98df6b86f28944099b3966a51"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_seed_blindbox/edamame.png",
+      "previous": null,
+      "current": {
+        "bytes": 7279,
+        "sha256": "437df34a7196c0d26dfc668f0b8ac5402191091d464ab57ac6be5fa4b0ffb23c"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_seed_blindbox/leafy.png",
+      "previous": null,
+      "current": {
+        "bytes": 7240,
+        "sha256": "a0758a88dd79e2924bd7daee15a2030080e9fd29347fc6c7b3c352eb05ddf404"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_seed_blindbox/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 7347,
+        "sha256": "b6ce7f3a3fbd22287245dd6272491f15e2c5d6b98df6b86f28944099b3966a51"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_armadillo_luggage/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 15195,
+        "sha256": "8091feb6134cd20e8b4b03a945c9d004c6eb01af521e319bf667a62c9ee51ef7"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_armadillo_luggage/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 1217,
+        "sha256": "b6aff8e1ccfc0372291d5b7754281aa0d7aa773c9473d6c6586585ec090f9efd"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_beetle_potlid/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 15195,
+        "sha256": "1476c763bd1a8b8cfc29721ebce4a3c636325ba4c2ef53593bc2703a9d02320e"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_beetle_potlid/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 1217,
+        "sha256": "fbed81092a51d729762796b383315c8a7e84d4ffc79b95a4398342ffd2ff9aa8"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 142222,
+        "sha256": "9554b30177003a9225bd481269d78b148dc5b95a4e8b25694099620a3ef59f3c"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 121318,
+        "sha256": "d01aa94ccd8f8aa867aced8bd96c160a65c59c02aef2033da29696cfa209c254"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 13769,
+        "sha256": "61a242cada9624c3bbfe4b2d9e8278f65599b08773ccf6d48acab71e146363da"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 75072,
+        "sha256": "fa583055005885581120cecd4d0e09469a5c3e2a8965836c5c78967dc12d7a07"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 69202,
+        "sha256": "d2f8195758318a0fb34eaf065c01fc2d45e4f497df0b2e93801b25623c7b3c5d"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 7912,
+        "sha256": "a2f69160ab277ff791eb7dc1aac75a73e2d890bdcfb0ee9c656e6e0339e4e8ce"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 138799,
+        "sha256": "85d131e833e7de23af9d814e20a442675919084a48efccb5bc06def2eae3989d"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 125814,
+        "sha256": "1ad72608f2d963dd6c93043fa1f611b99a5e40caf8861e7c3a611b6e86489dfe"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 9864,
+        "sha256": "b1adc0cf3ed50823f02e1fe66d65c9e9c0c2557f3e3625ab2a6fbc389a540005"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chestnut_airfryer/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 15195,
+        "sha256": "d765c3b6dec2225df6c2dc47249badb308a84df544c727d16ca5aff4c6abc867"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chestnut_airfryer/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 1217,
+        "sha256": "e6b8fbc9f30ee7499b0778dd829f63ead297d5905467b8f4759ebafc904ce161"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 110467,
+        "sha256": "f46c35bdda755caea2eec7ef402539f59bdd6376d56176f1506a3e0b499378e5"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 118482,
+        "sha256": "d492941d61ab2355b35e64545a32917711078010bf882023d578c63f7940f973"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 13704,
+        "sha256": "aa967e27d896153a9966e1dbbf4f678c93c29cfe9600edf10cbf0ce4be8ef914"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 269959,
+        "sha256": "8796bc4ce8ad37d32052e654631313f17a16c609919ce7fdf432ad8dba4f55fa"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 264927,
+        "sha256": "1d15dfddae5fc3c79d6df2effdc7d0ee74f4350ee2a8b31752acd05d7e6e2add"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 25012,
+        "sha256": "49309e7494a4e5136d6404f833b2449385d7ea6a22552a9749745c48b068f0f3"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_clover_tea/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 15195,
+        "sha256": "11bdd0e49974f3c67e0ee07edce10701dd5887933a1d6794e6208497a5e1231f"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_clover_tea/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 1217,
+        "sha256": "a392a157b73b6e803c2f592db2be3ebb6a6eda740c079e8fdfc601ee32287c82"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 194059,
+        "sha256": "3b0b05191ee1b3703bc4e1800b3c2d7f34925b2348fb39c0f62fd7647393800c"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 229088,
+        "sha256": "f1568a93d4f843c1253bce610cdf384d7871ae1c803b4de13121f4885df3cece"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 21322,
+        "sha256": "ea8c627753c78bb4fd4e6b06ac76d3a4f4b199248549ff5244c265884722e1ad"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 491050,
+        "sha256": "b307bcbd9e7067e4d08d4499ef3d5e4c830530200dfa0297ac0ae90595002544"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 439567,
+        "sha256": "13f45524c3529f8402c23935d82ca4f95dca1e39778e54d108c6f09663f72655"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 31911,
+        "sha256": "d888a0b3ec3b57ae217f8d65f323002d30fc848663809a01a34e8d389747db7a"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 115133,
+        "sha256": "a218fc9c73e16ecade43adc41f43e071dea5b5e4e5f171d8326c2dd2a0a3d047"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 98147,
+        "sha256": "1a593faf05a2ec49d0d2cc36a27f213c565ba49b72dc523a95ee18015a19cff1"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 16451,
+        "sha256": "7be696a85b03526415429191a9fe10aee2d506f9fda81a0369b9a9444a6da299"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_hare_fan/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 15195,
+        "sha256": "f50f82550b3289626cc94ebbc7e6f4b9bf3eca45b797f2d273c5d7d7499c90ba"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_hare_fan/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 1217,
+        "sha256": "2e174b2ad50402bd9c03862d8add63670ad0d2167aa796cbf5027acada5b7ccd"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 67511,
+        "sha256": "5d6d7f0fabf0dd2b808511325f48a77a47cb5f796f854d10cb79219fddfe0dfa"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 63219,
+        "sha256": "c3fb0d78f5a2a4fdef0d522fb4b84fc7d7a8941ab0054e9d5b1907e7a72acb02"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 8553,
+        "sha256": "b5212bfaa7ae5b5553e0aed128edc46aa870760ad413284208a37725680b0431"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 126090,
+        "sha256": "584c575b7fccacf4c486f2f384e9f11be0e7943805ec15ca3bae7038726735e3"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 104852,
+        "sha256": "48f5d6d1014fef152b39147ca95cc759534f9401868669c8bebf1c53dd849bb1"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 12342,
+        "sha256": "002518843538f9ce2a7c0cd5fe88c8322e28f37e038b802cec4359e749f81b85"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mole_cone/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 56324,
+        "sha256": "222867d70df9080c05c7c27f2b2f8b9a2c0b7ce5624b0a433a6001ab3eadb08a"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mole_cone/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 5568,
+        "sha256": "e2f0e9e493b5be0d70545f28b065009d4cdb60324e120a4ed3292a48a6347f57"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_moth_ac/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 15193,
+        "sha256": "2e8b01e23b239f1272c6b498fbdd0e3799c90311645990853f5ca8208fff3cf5"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_moth_ac/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 1216,
+        "sha256": "ee882fe5498a77dc9200960d1783e07a4fb21b1ad12bff9a9f84f7c433471f1c"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 74598,
+        "sha256": "abb06eae9dd1af2d3db4c2c465e80bb51438940d4000a7c79f25b9c25a6c2f3a"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 58854,
+        "sha256": "30c10ecb9580c53ccd5c1b02b3e8ea35d3f49c8fb4d7af44ec985bfbc8d75daa"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 6563,
+        "sha256": "06665c3e915ffb517c5d5727ffaf554fd05f6dfe10d35429950fc08ff5b4d79a"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_roller_loading/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 149130,
+        "sha256": "e87b7b62fbb33ddfd367cda776d92442bbfd2ce568683bb8bbb3262f8fca181a"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_roller_loading/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 12581,
+        "sha256": "a6d28a804c48e50d24e2775d61f44d7ea605df062cbe22f208bad13907f2f624"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_shellslime_nokia/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 15195,
+        "sha256": "d76908a4a9b6abfdef76a213cbef93ccb3b30249648aac9c80825cdc2c77cc92"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_shellslime_nokia/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 1218,
+        "sha256": "686c0e6790e3be7e8bdb30e3364ebeffc825b5c3423cd95508e72b9b563adcbe"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_slime_roomba/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 110093,
+        "sha256": "c0efe4c3cb8ba94ddd1be9a191880154177fe7c8d3c0b49053cc80ac9fd73009"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_slime_roomba/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 9084,
+        "sha256": "29f232cdd93cda22bc26535533f8ccad57996de43fa51d38a6cf8815d35db9d4"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_slimelet_popcorn/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 15193,
+        "sha256": "b735249b55966c8cb811af2e0666f5c47c260905b0f6c4a14bc02bb5aa9ff47b"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_slimelet_popcorn/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 1216,
+        "sha256": "222a7b0e6d0400a8102b7dfad0faee97d8c0fa5102043cdef13e4d3e27a6d717"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_snail_medkit/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 15194,
+        "sha256": "9021d0837046a798a6e67df114c77039904dd01453a904763e961b06e16326de"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_snail_medkit/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 1217,
+        "sha256": "6604771a511c491fb9127ab4a2d03b36fb3f3ab34fabfeef391a22b9d626c7c3"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_sprout_matryoshka/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 15195,
+        "sha256": "ab8983407959d12625e57aa1f3321eec2d9b3fa98b16043aa1034a9b9ef5c4b5"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_sprout_matryoshka/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 1217,
+        "sha256": "ad934a1de3d01c0f4d4840f2becc856bf62ceabfe390c3307bf4c3bf3d1f932f"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_thrower_vending/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 15193,
+        "sha256": "f18bbc312d07d4465c723ef14a124905b419b1d9ca471e716bb4f6270b7c6ebf"
+      }
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_thrower_vending/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 1215,
+        "sha256": "d6e202ec132601a8e9e094da380ff8822a4c96b4412dc7ac4be3aa7ab5a7ea1f"
+      }
+    },
+    {
+      "path": "game/data/m18_fun_shop.json",
+      "previous": null,
+      "current": {
+        "bytes": 35453,
+        "sha256": "d32bad78839dad5800b4fb4fa26d4a8cf0d4e34a1f125e2385a0a29a3f65adeb"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/audio_service.gd",
+      "previous": {
+        "bytes": 18122,
+        "sha256": "e70d42741ecb29a788d030b70c70e50c5f50b9586c97f78cfa895dc59ee30b27"
+      },
+      "current": {
+        "bytes": 18950,
+        "sha256": "5109161de670b6044ac4ef1419f02979728fb53cc698611a5975f6c9a7080946"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/m18_abstract_skins.gd",
+      "previous": null,
+      "current": {
+        "bytes": 7032,
+        "sha256": "0e9de8476cfbfaff2b201d14879ac98ed8b3a4d7ca711df8eba1186a009a789e"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/m18_battle_flair.gd",
+      "previous": null,
+      "current": {
+        "bytes": 11647,
+        "sha256": "540bf84a64a77a3338498995f14beba856a6e581265ea08625de94053b96ae73"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/m18_dynamic_fx.gd",
+      "previous": null,
+      "current": {
+        "bytes": 18034,
+        "sha256": "8dd982d3c568923b54397654f02a388d78453dfe4fdfc7b1472b552d079d7524"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/m18_fun_shop.gd",
+      "previous": null,
+      "current": {
+        "bytes": 6804,
+        "sha256": "5203ffa20d2e6c1877ca90297b23d576936e8d5cb6e881bb6a13174e108a4c32"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/m18_shader_finishes.gd",
+      "previous": null,
+      "current": {
+        "bytes": 5001,
+        "sha256": "3924d76dabd4a30c734e486d1e502648948f5fda12bb3ca3e39a5a917ada838d"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/m18_sound_packs.gd",
+      "previous": null,
+      "current": {
+        "bytes": 3059,
+        "sha256": "5966a731acd9b1e2d9f29ff13d63e7d010e9efaac9a9f2782657be189a8b23de"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_app.gd",
+      "previous": {
+        "bytes": 235183,
+        "sha256": "c1d6b44049e96338ba089195bd40fd4d3daa5d16e447033ab955ba72efcdd2c4"
+      },
+      "current": {
+        "bytes": 236426,
+        "sha256": "cbb8926d28b122dcea9a398946659fdad266960caaae068692f0ae32e90cb08b"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_battle_fx.gd",
+      "previous": {
+        "bytes": 24658,
+        "sha256": "adf3264e78a20ea785763b13e1e281918e59ce61ea95b74bca254df9134676ca"
+      },
+      "current": {
+        "bytes": 24961,
+        "sha256": "1813805d8853c4a910cae7d8319d68cea343ae3b5393cdaa7db972e1baf5fd51"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_companion.gd",
+      "previous": {
+        "bytes": 44674,
+        "sha256": "8b6b4b44e25242946afc5f09eb3b377b0b35fc1e6214f83a5ab0dfacc75a9b18"
+      },
+      "current": {
+        "bytes": 45316,
+        "sha256": "639376790cb4d9161f52a5add1c319a614fe4dd6b5e12a62825e41b45c567e43"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_companion_toy.gd",
+      "previous": {
+        "bytes": 3527,
+        "sha256": "3880a07ec033271c9ef4634b591f8bac522ed04335b2736461d8f6c9c4691f61"
+      },
+      "current": {
+        "bytes": 4609,
+        "sha256": "543b0dc509584df5f8e1367118b0d36af96685d408bf087416175f585ca2d793"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_cosmetic_rig.gd",
+      "previous": {
+        "bytes": 9855,
+        "sha256": "08b6eac4089d4d286fc9a83f926584e53f735da2d058c718962adba5e06d7c16"
+      },
+      "current": {
+        "bytes": 10488,
+        "sha256": "07b75495e154fc35e10cb92040a7fe03b90dd1624ecd6ebc5a1c5762259595a1"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_cosmetic_visuals.gd",
+      "previous": {
+        "bytes": 22954,
+        "sha256": "f2bbef05d029f2f76222a52bdd2be2ff37f6644c1f7e9765b5039957343ed031"
+      },
+      "current": {
+        "bytes": 25583,
+        "sha256": "ed70a345cf9e2f2b9189fd1de5df1e4744abb3a523c671492b0c9dfdfe634389"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_cosmetics.gd",
+      "previous": {
+        "bytes": 11795,
+        "sha256": "f6e43d0b5a41e4a17448e43d6f552fed23f7528bfc8c10a183cb90d95e98bbfe"
+      },
+      "current": {
+        "bytes": 12082,
+        "sha256": "d77de3a8be47c3a05f3f76e6b122ee42d303d571ef47581cc7d81b1b4a52f3e4"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_main_view.gd",
+      "previous": {
+        "bytes": 282086,
+        "sha256": "d654f8b90061473517ebb87d39de83a1a408382055f0e731316b05d510d4a1ec"
+      },
+      "current": {
+        "bytes": 283814,
+        "sha256": "ab45a2eb4cece1dccdf4cab5081937ea458393aa1faf39566ed976bdffc48a61"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_pet_life.gd",
+      "previous": {
+        "bytes": 86386,
+        "sha256": "ec0140ba33db9b4efee9c9413f1f18f2da9d1adf637480adf05586369f0b22e5"
+      },
+      "current": {
+        "bytes": 86423,
+        "sha256": "00a9898ca7dd4d3fa55b71e417c371f704f957c9a43c9b6119c910d134ceeef8"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_save_store.gd",
+      "previous": {
+        "bytes": 51841,
+        "sha256": "179f1a5968e61cddc817e91bb2a5d95f9a9beba2dd8f0a0e6456730e2a742f75"
+      },
+      "current": {
+        "bytes": 52327,
+        "sha256": "34123bbb3ddb13507170086a5f8f41c6aab578c3e26d540b033a508868e8b81e"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_shop_view.gd",
+      "previous": {
+        "bytes": 64956,
+        "sha256": "fb039c8446dc03ec97397dd05dfb4afed37a78a85677ff9109e26ee097c89f84"
+      },
+      "current": {
+        "bytes": 77973,
+        "sha256": "45986199e6b8b55e3ce602c37a2f7219ccbaae67970c7a71dd3882959140dc82"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/s6_pet_menu.gd",
+      "previous": {
+        "bytes": 42047,
+        "sha256": "e55a90f8c7682e67f3b219a21bd288124ffb6019d5376e6839e698ed8874335a"
+      },
+      "current": {
+        "bytes": 42430,
+        "sha256": "49c6df546b8b468155b43b0dc39577308d055c2badad9e8a82aa397b7213f78d"
+      }
+    },
+    {
+      "path": "game/scripts/garden_guard/s7_4_landmark_homes.gd",
+      "previous": {
+        "bytes": 9704,
+        "sha256": "ff10620a2d54297240c2ea86feb9112f39b7d607f016657dfe52214a2f51749d"
+      },
+      "current": {
+        "bytes": 9971,
+        "sha256": "9e8c1c084316dbaa0080869c9ba03d0f548053d4f893b162ee370cb33a4b2372"
+      }
+    },
+    {
+      "path": "game/tests/m18_fun_shop_test.gd",
+      "previous": null,
+      "current": {
+        "bytes": 10433,
+        "sha256": "223ae9f958fe7179595ad371facf09d4a4ab40c1ac73b91260b2bd3032d25bc7"
+      }
+    },
+    {
+      "path": "game/tests/m18_fun_shop_visual_test.gd",
+      "previous": null,
+      "current": {
+        "bytes": 12747,
+        "sha256": "9bea6fc6158fcb8a3f4d261bffafb0b262cb7163a4329f2501b53c3e028ee6c5"
+      }
+    },
+    {
+      "path": "game/tools/build_m18_skins.gd",
+      "previous": null,
+      "current": {
+        "bytes": 66011,
+        "sha256": "cf7ca14a17bf9f7ff0f60876d005aa4817e3e276d869d1fbd658ef1c9eb0ffea"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/contact_sheet.png",
+      "previous": null,
+      "current": {
+        "bytes": 1053731,
+        "sha256": "f783158273c8e209b261269cb1f39c8e7fa9fbd4e176333984d2902d7b3524ca"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_basket_noodle/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 59113,
+        "sha256": "148c17a545934c31a0eb6417ca8c28f440313b95cbef4751915cf74be5798432"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_basket_noodle/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 57838,
+        "sha256": "10fe2e67ccf0ec401c887e8c4657edcab1b8fbf6b909ea483056a9d856f9bf5e"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_cart_shopping/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 71872,
+        "sha256": "9029c5d935ae5f437c956d313eff2774dfce3b26402ab337f134def9afc5b1b7"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_cart_shopping/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 65334,
+        "sha256": "caf4a34ca93bbc787e8c685e41678efa811e9bc19521c18ff4541029ea8ca873"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_home_cardboard/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 114490,
+        "sha256": "b25adb608a4902c15e34c4b041a9a6627f9bc42febe73b853087a805c6d5eb37"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_home_cardboard/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 92360,
+        "sha256": "9a1dcdfa0e0b59e7a995449a6c3cc19d8d17599d5b0e4da126636dc63adafed6"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_home_cardboard/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 51416,
+        "sha256": "7bbf42b50f7a853f1b63525644caa36f38828cd1141fa7cbda552a078731220b"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_home_winpopup/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 60723,
+        "sha256": "63264f793d0bdf817f936b55ac1119af7b645e0173df3b9131aa11cd635c7383"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_home_winpopup/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 49229,
+        "sha256": "8726f56355240a1bda23dc350d305f15ad1162651b7fba3672776b9f2ed98524"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_home_winpopup/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 28317,
+        "sha256": "b2da08921da164e74d6ca8a751717046d116c15b77c0281861f577e4cddce52f"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_home_word3d/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 101671,
+        "sha256": "3eb08a0bb48b264cf2155d1d3dcdd85c15a236195fb319ed2b5d79e3460f5777"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_home_word3d/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 95691,
+        "sha256": "4b596bbe27fb96d0490f72ac9d31ff0868dd4dca4af84e88be06c50d830cd5c2"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_home_word3d/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 44634,
+        "sha256": "e1df60f2fd6c6635a87948f0b1102f9ed15f94961c7af5b65306fcf148414258"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_plot_excel/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 25469,
+        "sha256": "9055b5eb7c893cbb1ff85a6e11ad02dbc8b9326e6ffa62d18bb868724aafc17c"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_plot_word/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 40109,
+        "sha256": "3752d795168ddaa201f560f12e65ad48b8334a2706e83fd6751313916b2b2f8d"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_seed_blindbox/daikon.png",
+      "previous": null,
+      "current": {
+        "bytes": 20150,
+        "sha256": "5f8dbece882378ec26c9577122fe4cbd9fbe33337b92299611ef89e0b9db02e1"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_seed_blindbox/edamame.png",
+      "previous": null,
+      "current": {
+        "bytes": 20373,
+        "sha256": "3865621891702dbfbef580d85653fcffdb54840bb5996dcb681dbfc627fa2b93"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/scenes/m18_seed_blindbox/leafy.png",
+      "previous": null,
+      "current": {
+        "bytes": 20477,
+        "sha256": "dba152a5544cdbc355f72fb469558b151a763ace54833ac983ba23c2bcc5fd98"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_bell_muyu/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 658788,
+        "sha256": "2f236d1b1d880d9e994946e4f376bda1355ced2c20b161c24f750316159463dc"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_bell_muyu/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 586775,
+        "sha256": "d15b2573e864e16a29874e855460177d7bad820759dc96a606ea37eed0c82878"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_bell_muyu/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 53734,
+        "sha256": "a49c2246f8234831c34fb1f07aaef85ba98302c76855597ea84f71b6689ac568"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_cat_liquid/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 368490,
+        "sha256": "af35910cc78850bb304100eb00ff71e1489d6b1ec8d1355cb929a016cb976fa7"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_cat_liquid/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 328829,
+        "sha256": "0026ee3883c74bccd340b969a2ad03cf54af90df515c396a94df9f24ada4e4a1"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_cat_liquid/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 31932,
+        "sha256": "e410209e3be549368c7a9a4d59d3a89bbcd9a6285480b80ce3c6980d652a2f9d"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_cat_tissuebox/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 527416,
+        "sha256": "442aa5eb6668450c5e266b1372b96d39323060aadda88c9cfc7140ff180cff85"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_cat_tissuebox/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 479079,
+        "sha256": "6a15eca7d31afeebd61f430d3d911c47126ada7ae894a2eec623d2d489255ea9"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_cat_tissuebox/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 38256,
+        "sha256": "40c235b95c1edcf8a946eaccc888e793eb0e34635d46860f33571b3b28001891"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_chicken_ballhead/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 595015,
+        "sha256": "49ade89540a1428f7a93c61254321fab38dfd30a5c26eeef439d364e814807e6"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_chicken_ballhead/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 548544,
+        "sha256": "d76c9b494f1c5deada72c6ef7c90f07187d1c69fd8f42550fdd3a7008886ee26"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_chicken_ballhead/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 49425,
+        "sha256": "919920b0a3b0901a4ef686ef48b3a4452496edd327a073c0f0e3fbd3565a391a"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_chicken_stick/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 778261,
+        "sha256": "120466d821a2d108d386a82d6f16dbde0b956e8b2f283b10e10e7ed4a813769c"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_chicken_stick/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 707036,
+        "sha256": "18b36001e650246d1ed0223b6e2f0cc92abc812243847aaa7d521cd984804f26"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_chicken_stick/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 59222,
+        "sha256": "7bc47a77aed28fa5036b98b243b3768f486d453f624de2afd8638d55b024c5f6"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_corgi_cabbage/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 566697,
+        "sha256": "1597db7cb2e4d9d927dc7bd52b8c04760cb922da00c0de8cdb004a784e149f0a"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_corgi_cabbage/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 534327,
+        "sha256": "9544ba34f83f18d64355880060b476d1bbd84cd66a10c57e8a7ec9a38405c3cc"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_corgi_cabbage/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 53854,
+        "sha256": "8f2e3165f0a059980a5ff74d298fe732046258d8288bfeb04aaa310053b29bef"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_corgi_stickdog/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 888262,
+        "sha256": "1028cf3f8f950cb93524340ff1e8f36202feaa50154b961c5901a115713b1597"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_corgi_stickdog/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 827758,
+        "sha256": "ea36a4534df9ee954e3db9a786538bceadafa53c6cf88b4ab7b3f65a5a1f3b94"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_corgi_stickdog/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 82420,
+        "sha256": "d7dd8ce01895611493322380ece16b70cdab5bfb3adf568d47f5709ba5a448ab"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_fog_word3d/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 574875,
+        "sha256": "8be89296e13a7d6e5bf86550d37c41a3222156c4f6820f7b28de6fefaade4a51"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_fog_word3d/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 519908,
+        "sha256": "8c21ba0a95abc3c262dc0e468198dcb36027fc401cedc32794a016033c1a886f"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_fog_word3d/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 47478,
+        "sha256": "04f8607909ab8ee33bab09313bcf9f0050ab11d9ef33087521fe18a579a89c6b"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_healer_thermos/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 490328,
+        "sha256": "ba3e019496b2ec8d58201dd7af77519824eb3e4a5d90c859de5b23bf277afb2d"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_healer_thermos/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 404879,
+        "sha256": "2a2ab3d1c952719b9a9958b92e4c5b84193836050aeba692aee9fbcfa5d649eb"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_healer_thermos/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 40439,
+        "sha256": "632436a3c60a0354ba4cf5e1e50480a70ce7d52144a6832b208c9b0c88c4fa2a"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_longneck_laser/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 378758,
+        "sha256": "93751f83f3acd37399d053cf3c8ab9ba325029443e8f0633a4e154b8f807e6c9"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_longneck_laser/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 310124,
+        "sha256": "52b1c85240612e9dc5b03015ecda8147bb7f7a7e6d7dd91adafbaf0931f51f44"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_longneck_laser/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 34112,
+        "sha256": "8ab7390a0228f2fa36ccb7c83531ea2cb8fe9f07157eebe0be180d856f61b4c9"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_mole_cone/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 431150,
+        "sha256": "86b08cfa65d088d76a912ba42339a3b1cac5208a325569e59c7f01e206823d69"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_mole_cone/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 34659,
+        "sha256": "4e6673c39fc350e18c230a367119f2b79f470c3df9f3e2508ef593e9322f246d"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_mushroom_cooker/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 487501,
+        "sha256": "5ef5654ea43e2529aa5969b06e1186ff73aada0b12f9a747df7efe35f100cee1"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_mushroom_cooker/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 409104,
+        "sha256": "20c0c00de5c51c71c7ff54fb13c69fa2416cc31ce590409c56a28612cc132684"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_mushroom_cooker/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 49749,
+        "sha256": "f8cfe99b0fac3054148dfe377926fd79b002a5eecd4495a375b7abb5f20f787d"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_roller_loading/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 567100,
+        "sha256": "a13fe3d02d394de29890bfbae3fda301fd3656930b9549ae661e0da9a5646fa5"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_roller_loading/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 38841,
+        "sha256": "fd9a3f0b683639d00b45bf20f2f4cc32c16ecfbfdef1151c6984b00c7fa43c3f"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_slime_roomba/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 499430,
+        "sha256": "a5aa54ae2ebc2b30eab9bcc904a8726599fc575921d4f55df684d60a56975f70"
+      }
+    },
+    {
+      "path": "m18_skin_candidates/skins/m18_skin_slime_roomba/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 38693,
+        "sha256": "31419ebda747c8c55d834f79437df3c6a3e6fd8a73a47062baba48c7ff5fc105"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/contact_sheet.png",
+      "previous": null,
+      "current": {
+        "bytes": 1746773,
+        "sha256": "f7581efeeff6fead460fe39c8d8974c062784d90eec4f6caf616af8a29a9b120"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_basket_noodle/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 264117,
+        "sha256": "c9fcc5f1d665e321b3ea9bf3c1bf4aae92e246125b7013c569391b788ec762d0"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_basket_noodle/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 251785,
+        "sha256": "065e8693c944f58f209d0d306bd57e1086e88984ec73b56d49125679e90e8aeb"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_cart_shopping/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 241175,
+        "sha256": "56e97af84b5b33e37a5c5e60fc4f3cfc032312b408de1439e81a46a7573bfbb6"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_cart_shopping/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 261522,
+        "sha256": "9c7d3b5c55150d356d540e6707719c6e4a3a5109ec2c17395fb1dfa8253b56a7"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_home_cardboard/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 378215,
+        "sha256": "734c4b74b81ddae9c934a4e825ac2223a5263ac3e840af4ca0b7012ac709590c"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_home_cardboard/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 374874,
+        "sha256": "5ce77ba51e9feafec12d2020c7d2293977f40b1211d168d202045adf49f2bbab"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_home_cardboard/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 133775,
+        "sha256": "b80150f27aa8e0bf20a3dbb6ab926c02f706f835df499f4a015503f2cdcddd6f"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_home_winpopup/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 398199,
+        "sha256": "16a9b366b4ce78eb4e9298c9bff07d85f0cca4b3eaa1b04050bfa5f9b9f0bd6d"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_home_winpopup/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 335194,
+        "sha256": "1c74b864e7ff2a26eacd2153b31f7af361d95d7c36d5df4e9f6f7f479d97b8ce"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_home_winpopup/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 123907,
+        "sha256": "c42d8a30ce9f7e3370a907db8e2f6756ad5b9c4a2344d4d2d95fec0712060eb5"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_home_word3d/damaged.png",
+      "previous": null,
+      "current": {
+        "bytes": 344009,
+        "sha256": "7fde3776056574e779c78812dc8486f7c67192c9f35153a9a8484a8ec930662e"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_home_word3d/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 341998,
+        "sha256": "851013852fd5f11c6a897ee51dbbe1f1b6b6cf6e7aeab407c0661897b6a17659"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_home_word3d/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 145748,
+        "sha256": "2e8e7ad34982abddc265629c1d484ea43ba922f99147caf74e25b6e39086c1cb"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_plot_excel/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 284436,
+        "sha256": "84167641ff547dfc706cb26448090c430444e3a2ca61379ffafb50cf1faa49a2"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_plot_word/default.png",
+      "previous": null,
+      "current": {
+        "bytes": 274501,
+        "sha256": "fadd6d7e1a1f5c906daa2acbfcb57da84d03a5e301e160bc507cd0a9f2af612b"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_seed_blindbox/daikon.png",
+      "previous": null,
+      "current": {
+        "bytes": 100144,
+        "sha256": "65294237caca6234bfa739d1688918a8013d3c115d1f1d7af207f947c52d1402"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_seed_blindbox/edamame.png",
+      "previous": null,
+      "current": {
+        "bytes": 101971,
+        "sha256": "4d3605ca943c48e6546bfdee0086d8c5433db2de366b056ae1dbfe381cddea5d"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/scenes/m18_seed_blindbox/leafy.png",
+      "previous": null,
+      "current": {
+        "bytes": 101651,
+        "sha256": "f559781061c37a2c65d23c354a52ab4b73fb0153f6a86e577a61639b6b0d00e0"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_bell_muyu/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 939909,
+        "sha256": "fe703ac585904e2f6c1ddeeaf6e5550a610acb872ea13e4a9442a439b01bbbe3"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_bell_muyu/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 827748,
+        "sha256": "11709dd4eae1e289e215d56cb4ea4963bf508df81ea8603cbc92208ab5e9ab9e"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_bell_muyu/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 84842,
+        "sha256": "90c0836a2cf38bc5387fde99b2cea0aec7454f0e5b958d16e7f83e84b770725c"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_cat_liquid/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 467694,
+        "sha256": "7e175154c925a66f88b869264748eaf6e7d4db4b9c8a79d2156c61402c9684f7"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_cat_liquid/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 421756,
+        "sha256": "13b8864620695aff9c867a0829ae45bcd253c0f9df3d36157c1ea396ca673b73"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_cat_liquid/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 37155,
+        "sha256": "9331f7ed522e4353f2495504f048f8078f31ecc904f071f94d1fd954a826bab1"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_cat_tissuebox/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 931069,
+        "sha256": "ac0074fdaef57bfcf7379c0d31409493503ec1eb477e8318a996017c7fd0efe7"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_cat_tissuebox/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 815129,
+        "sha256": "fcd0414728518d763702f125718a05f08d215f2ea78a7077b8a0cf67ce2fc18b"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_cat_tissuebox/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 87718,
+        "sha256": "e2bb42e6a7fc116ff6d03f6856278c4993fc815ae0474edfc23d145d7b256541"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_chicken_ballhead/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 937299,
+        "sha256": "71a13edeaf207d7642867e65b3becfd24c82f3840638ceaeffff931dc4dc3f87"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_chicken_ballhead/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 804309,
+        "sha256": "8e471f2f445097e2e7c51b5079e1cfb2e481834b72082465be8ab1186e5c5f13"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_chicken_ballhead/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 86760,
+        "sha256": "ebb32139a41af0274df3a53a5b4a0500ae8f3109948301ae4a2e5160a81fadae"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_chicken_stick/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 692834,
+        "sha256": "96f663a431e0c0cc1e15ae145c59d1c1f4a611a6c2669421800aa85adb644fad"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_chicken_stick/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 615725,
+        "sha256": "11ef98ec8b4d96d9a53fcf932d7063af438a1ef15dab11937ed7d21382ea61af"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_chicken_stick/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 71079,
+        "sha256": "c7c48174da910b1e5a9679d306d62072f6798bf771dc3c318f93e38459b26b31"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_corgi_cabbage/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 1014075,
+        "sha256": "f340e18fdf656efad60044a93565e27d92cc47858bafb80959e0343548d76c3e"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_corgi_cabbage/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 891347,
+        "sha256": "47cdcbc0d3a3ae0aa121a9c254d3adb481db4028e0d5387f11730ccda8aa891d"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_corgi_cabbage/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 106610,
+        "sha256": "d4401da9e127466c31bd684cdfac1a61a829c4394baaa92cb40a273c736a74c9"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_corgi_stickdog/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 452906,
+        "sha256": "0e78193fee0a3ec4e3ff92fb6601719149466a76a181b9e81b68c723e9ef8d6a"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_corgi_stickdog/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 389280,
+        "sha256": "2e39481f0f14b37f65129d299eec2c586a926ce62ea3c66929838f57e5295733"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_corgi_stickdog/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 40015,
+        "sha256": "38c01ecf9c1e6c2824ef71c18ed7d72bbf00321341aad323825869cd0b60a911"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_fog_word3d/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 725864,
+        "sha256": "340e74c6e529e122d973ababd0619cc79ade9b5068031d964d45f244efe1d1f4"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_fog_word3d/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 652151,
+        "sha256": "0decab821c1252dff90021ae7852813e66628babdd3e3f2b192b4d79e42b35a1"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_fog_word3d/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 72186,
+        "sha256": "cb4794947a90384774e46cc7cf7768da416ff2b040228801e00b5656acc981ae"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_healer_thermos/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 775330,
+        "sha256": "0fc46228d2fb842fe8299376146b48bf57a96109d0d9fa4b934e7638a81eab23"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_healer_thermos/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 640824,
+        "sha256": "69b14260677ce6faf4768af6aa0d2baaa26257ad7e4d117b8e240b7706f2ea53"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_healer_thermos/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 75520,
+        "sha256": "de6660aa04088761b89bb29cffe657a31c2af25a228e01ea1d151124e95a8e09"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_longneck_laser/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 366956,
+        "sha256": "68a25e0a8f2e3d6683b21283cd47857fceefee46de2b703614fd07c470ff0bd0"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_longneck_laser/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 319077,
+        "sha256": "2937897451a4f6d14a8d2c73abae8736b7a7a769a298ea74e83017bd6af9e5cb"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_longneck_laser/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 30776,
+        "sha256": "40993a010f90356765d015dccc38b64eaf44dc9d5c8926e41fa183dee5365d01"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_mole_cone/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 770724,
+        "sha256": "3724953f621982f01959b6d1cc8eab36bf34232f0f2b0d13dd16b267d8e6f843"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_mole_cone/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 84650,
+        "sha256": "05534fd81a33c2757ad14f4e9d908fcd23d6de0455377157a102c4554d57009a"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_mushroom_cooker/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 909651,
+        "sha256": "34135ecb0c3736acbd7799e60d2e8b2ead3092fbcca3d2264c434923095db672"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_mushroom_cooker/life.png",
+      "previous": null,
+      "current": {
+        "bytes": 799259,
+        "sha256": "9d2100383bdc9f333c495dc5ce98291544e31ca579d5685c27720524dc3de253"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_mushroom_cooker/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 103521,
+        "sha256": "c31815654875daacf034e0042dd6410e99eba64340794405461dc80bb2934722"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_roller_loading/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 1117867,
+        "sha256": "602921d1e56f88f860265d9c7983d77623d24817d0ec46b339ec56edccba0d62"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_roller_loading/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 88003,
+        "sha256": "b1ce8479dbca4165e95d7fa48d86131834078c7edce78ac5e04ab54512bda99f"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_slime_roomba/battle.png",
+      "previous": null,
+      "current": {
+        "bytes": 899679,
+        "sha256": "d5e6ba3f5b82cc95528651d077e0350b06410e20cd48086ccbe3f0d819f4a2ad"
+      }
+    },
+    {
+      "path": "m18_skin_candidates_v2/skins/m18_skin_slime_roomba/thumb.png",
+      "previous": null,
+      "current": {
+        "bytes": 78962,
+        "sha256": "451714850e65705abc02ea898b881b4ab88d8735c041300d5b71a05ef60115f4"
+      }
+    }
+  ],
+  "note": "M17 task writes only m17; independent M18 working-tree changes are not reverted."
+}

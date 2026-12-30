@@ -1,0 +1,43 @@
+{
+  "scope": "Developer-operated native window",
+  "isolation": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-cfa209505e024d7084e1fd26822c2fb2\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-cfa209505e024d7084e1fd26822c2fb2\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-cfa209505e024d7084e1fd26822c2fb2\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-cfa209505e024d7084e1fd26822c2fb2\\TMP"
+  },
+  "fixture_terms": false,
+  "command": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--accessibility",
+    "disabled",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_talent_probe-20261230-002553-7a7c2ba3d7\\godot.log",
+    "--script",
+    "res://tests/m19_talent_probe.gd",
+    "--",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_talent_probe-20261230-002553-7a7c2ba3d7\\m19_talent_probe.json",
+    "--test-user"
+  ],
+  "start_utc": "2026-12-29T16:25:54.201299+00:00",
+  "ok": false,
+  "end_utc": "2026-12-29T16:26:12.361416+00:00",
+  "seconds": 18.172,
+  "exit": 0,
+  "interruption": "",
+  "engine_exited": true,
+  "same_source": false,
+  "pre": "ae9225ecaf7311724475192a69bf25a31087f6c7041ea93ff137ce19ebd470fe",
+  "post": "9e85f65a7b0bc9e8a318af7cc2cbc21f15bc1d72d27eb3ce18d9d759409d03bb",
+  "fatal": [
+    "SCRIPT ERROR: Parse Error: Preload file \"res://assets/garden_guard/m19_album/linen_folio.svg\" has no resource loaders (unrecognized file extension).",
+    "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+    "ERROR: Failed to load script \"res://scripts/card_pack/card_pack_opening.gd\" with error \"Compilation failed\"."
+  ],
+  "notes": [],
+  "checks": 163,
+  "report_sha256": "2756909603ba53649cdff6579498e2d93f915cb3457446b97e7a1bb329000f54",
+  "failures": []
+}

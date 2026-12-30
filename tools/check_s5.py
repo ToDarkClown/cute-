@@ -1091,6 +1091,24 @@ class S5Checker(S4Checker):
   self.require(not(set(deployed_images)&set(m16_images)),'m16_art_overlap','M16 original art must use independent paths')
   deployed_images.update(m16_images)
   if m16_images:self.stages['m16_original_art']={'status':'checked','images':len(m16_images),'scope':'independent user-requested art'}
+  from m16r_player_delta import art_registration as revision_registration
+  revision_images,revision_errors=revision_registration(self.root)
+  for message in revision_errors:self.error('m16r_original_art_registration',message)
+  self.require(not(set(deployed_images)&set(revision_images)),'m16r_art_overlap','Revision art uses independent exact paths')
+  deployed_images.update(revision_images)
+  if revision_images:self.stages['m16r_corgi_art']={'status':'checked','images':len(revision_images),'scope':'independent drawn revision atlases'}
+  from m19_player_delta import art_registration as m19_registration
+  m19_images,m19_errors=m19_registration(self.root)
+  for msg in m19_errors:self.error('m19_original_art_registration',msg)
+  self.require(not(set(deployed_images)&set(m19_images)),'m19_original_art_overlap','M19 artwork must not modify previously registered art')
+  deployed_images.update(m19_images)
+  if m19_images:self.stages['m19_collection_art']={'status':'checked','images':len(m19_images),'scope':'seven original illustrated covers, back and binding'}
+  from m19r_player_delta import art_registration as m19r_registration
+  folio_images,folio_errors=m19r_registration(self.root)
+  for msg in folio_errors:self.error('m19r_album_art_registration',msg)
+  self.require(not(set(deployed_images)&set(folio_images)),'m19r_album_art_overlap','M19R album art never replaces card faces or an existing registration')
+  deployed_images.update(folio_images)
+  if folio_images:self.stages['m19r_album_furniture']={'status':'checked','images':len(folio_images),'scope':'three original raster book, desk and seal assets'}
   from m14_asset_registration import registration as m14_registration
   m14_images,m14_stage_refs,m14_errors=m14_registration(self.root,deployed_images)
   for message in m14_errors:self.error('m14_candidate_registration',message)

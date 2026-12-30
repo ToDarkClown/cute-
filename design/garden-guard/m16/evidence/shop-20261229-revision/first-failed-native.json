@@ -1,0 +1,97 @@
+{
+  "checks": [
+    {
+      "label": "actual default scene and fresh formal account; no candidate slot",
+      "ok": true
+    },
+    {
+      "label": "resolve project main scene like a normal launch",
+      "ok": true
+    },
+    {
+      "label": "formal root actually instantiated",
+      "ok": true
+    },
+    {
+      "label": "default player initialized without debug override",
+      "ok": true
+    },
+    {
+      "label": "normal wallet, no dev/quick/QA host or model",
+      "ok": true
+    },
+    {
+      "label": "genuine formal G001",
+      "ok": true
+    },
+    {
+      "label": "open official storefront control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click open official storefront",
+      "ok": true
+    },
+    {
+      "label": "real store opened",
+      "ok": true
+    },
+    {
+      "label": "existing actor option fog",
+      "ok": true
+    },
+    {
+      "label": "open actor choices control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click open actor choices",
+      "ok": true
+    },
+    {
+      "label": "native actor chooser shown",
+      "ok": true
+    },
+    {
+      "label": "player chooser selected fog",
+      "ok": false
+    }
+  ],
+  "complete": false,
+  "entry": {
+    "actual_user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m16r-shop-before-4deb703e3ef1446f99854baf2a4da254/appdata/GardenGuard",
+    "cleared": [],
+    "engine": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "entry_check": {
+      "isolated_expected": "D:/code/rabbit new art/cute-/tmp/checks/m16r-shop-before-4deb703e3ef1446f99854baf2a4da254/appdata/GardenGuard",
+      "namespace": "GardenGuard",
+      "old_override_absent": true,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m16r-shop-before-4deb703e3ef1446f99854baf2a4da254/appdata/GardenGuard"
+    },
+    "fresh_slot": true,
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "id": "G001",
+    "initial_wallet": 6000,
+    "model": "res://scripts/garden_guard/m14/economy_model.gd",
+    "namespace": "GardenGuard",
+    "scene": "res://scenes/garden_guard/campaign.tscn"
+  },
+  "failures": [
+    "player chooser selected fog"
+  ],
+  "limits": [],
+  "observed": {},
+  "schema": "m16.formal.native/1",
+  "task": "before"
+}

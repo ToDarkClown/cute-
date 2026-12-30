@@ -1,0 +1,24 @@
+{
+  "source": "90f4d8843a85752ddd5a4e7c0fc85f04e873da47d843d216176aecaab5991046",
+  "final_source": "90f4d8843a85752ddd5a4e7c0fc85f04e873da47d843d216176aecaab5991046",
+  "head": "ec50f1d2e46ab4aa8f1b27e75bc6b07952c3c941",
+  "ok": true,
+  "suite": [
+    "pack"
+  ],
+  "runs": [
+    {
+      "name": "pack",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_pack_flow_test-20261230-091425-d3b8cfe683",
+      "receipt_sha256": "5e7f088cc48fde9dd024f4ed585d2e2c17e2e6072e5a0a65e8a17f909f990ee6",
+      "ok": true,
+      "assertions": 138,
+      "start_source": "90f4d8843a85752ddd5a4e7c0fc85f04e873da47d843d216176aecaab5991046",
+      "end_source": "90f4d8843a85752ddd5a4e7c0fc85f04e873da47d843d216176aecaab5991046",
+      "images": 17,
+      "engine_exited": true
+    }
+  ],
+  "checks": 138,
+  "view_scope": "Developer-operated formal native windows and isolated simulated inputs; not independent QA, human visual approval, or export"
+}

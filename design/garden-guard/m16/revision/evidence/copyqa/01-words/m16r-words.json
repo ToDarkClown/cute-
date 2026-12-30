@@ -1,0 +1,167 @@
+{
+  "checks": [
+    {
+      "id": "real production G001",
+      "observed": "",
+      "ok": true
+    },
+    {
+      "id": "mechanics help distinguishes free choice from payment",
+      "observed": "柯基选方向时还不会第三击。花4粮后，打中三下就肩撞或盾击；再花4粮强化同一路。",
+      "ok": true
+    },
+    {
+      "id": "stable actor bigmouth_bump",
+      "ok": true
+    },
+    {
+      "id": "live card/right click/codex projection bigmouth_bump base",
+      "observed": "受治疗或拦着咬四口，能撞到紧跟的后队。",
+      "ok": true
+    },
+    {
+      "id": "live card/right click/codex projection bigmouth_bump up",
+      "observed": "每三次打中，第三下换肩撞；还能撞到后面一只。",
+      "ok": true
+    },
+    {
+      "id": "live card/right click/codex projection bigmouth_bump up2",
+      "observed": "第三下变强力冲撞，冲击波沿来路再打最多两只。",
+      "ok": true
+    },
+    {
+      "id": "actual right-click text tier 0 bigmouth_bump",
+      "ok": true
+    },
+    {
+      "id": "actual right-click text tier 1 bigmouth_bump",
+      "ok": true
+    },
+    {
+      "id": "actual right-click text tier 2 bigmouth_bump",
+      "ok": true
+    },
+    {
+      "id": "eligible with one reachable target, one corgi, no healer or thrower bigmouth_bump",
+      "ok": true
+    },
+    {
+      "id": "no enemies: still excluded bigmouth_bump",
+      "ok": true
+    },
+    {
+      "id": "real out-of-range lane: still excluded bigmouth_bump",
+      "ok": true
+    },
+    {
+      "id": "offer name uses live direction bigmouth_bump",
+      "observed": {
+        "actor": "bigmouth",
+        "base": "受治疗或拦着咬四口，能撞到紧跟的后队。",
+        "mark": "撞",
+        "name": "反撞护田",
+        "up": "每三次打中，第三下换肩撞；还能撞到后面一只。",
+        "up2": "第三下变强力冲撞，冲击波沿来路再打最多两只。"
+      },
+      "ok": true
+    },
+    {
+      "id": "repeated paid return distinct from free bigmouth_bump",
+      "ok": true
+    },
+    {
+      "id": "codex optional teammate hint bigmouth_bump",
+      "observed": "守拐角或合流口，让后队也吃到肩撞。只有一只敌人时照样重击；医师不是必需。",
+      "ok": true
+    },
+    {
+      "id": "two distinct purchase receipts bigmouth_bump",
+      "observed": [
+        "第三击：肩撞",
+        "第三击：沿路冲击波"
+      ],
+      "ok": true
+    },
+    {
+      "id": "stable actor bigmouth_cover",
+      "ok": true
+    },
+    {
+      "id": "live card/right click/codex projection bigmouth_cover base",
+      "observed": "拦怪时替附近伙伴接住一发果壳。",
+      "ok": true
+    },
+    {
+      "id": "live card/right click/codex projection bigmouth_cover up",
+      "observed": "每三次打中，第三下换盾击；给自己短时加3盾。",
+      "ok": true
+    },
+    {
+      "id": "live card/right click/codex projection bigmouth_cover up2",
+      "observed": "第三下变重盾击，自身短时加5盾并站稳。",
+      "ok": true
+    },
+    {
+      "id": "actual right-click text tier 0 bigmouth_cover",
+      "ok": true
+    },
+    {
+      "id": "actual right-click text tier 1 bigmouth_cover",
+      "ok": true
+    },
+    {
+      "id": "actual right-click text tier 2 bigmouth_cover",
+      "ok": true
+    },
+    {
+      "id": "eligible with one reachable target, one corgi, no healer or thrower bigmouth_cover",
+      "ok": true
+    },
+    {
+      "id": "no enemies: still excluded bigmouth_cover",
+      "ok": true
+    },
+    {
+      "id": "real out-of-range lane: still excluded bigmouth_cover",
+      "ok": true
+    },
+    {
+      "id": "offer name uses live direction bigmouth_cover",
+      "observed": {
+        "actor": "bigmouth",
+        "base": "拦怪时替附近伙伴接住一发果壳。",
+        "mark": "护",
+        "name": "替身护卫",
+        "up": "每三次打中，第三下换盾击；给自己短时加3盾。",
+        "up2": "第三下变重盾击，自身短时加5盾并站稳。"
+      },
+      "ok": true
+    },
+    {
+      "id": "repeated paid return distinct from free bigmouth_cover",
+      "ok": true
+    },
+    {
+      "id": "codex optional teammate hint bigmouth_cover",
+      "observed": "独守也会盾击护身；长颈等后排靠近它，还能有人替自己接住飞来的投掷。",
+      "ok": true
+    },
+    {
+      "id": "two distinct purchase receipts bigmouth_cover",
+      "observed": [
+        "第三击：盾击护身",
+        "第三击：重盾站稳"
+      ],
+      "ok": true
+    },
+    {
+      "id": "archived control text retained",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "mode": "words",
+  "run": {},
+  "schema": "m16r.corgi-qa/1",
+  "scope": "formal production module headless, C historical progression via actual ledger and no injected battle resources; no visible UI, personal save or human result"
+}

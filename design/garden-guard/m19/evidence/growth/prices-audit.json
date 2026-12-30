@@ -1,0 +1,37 @@
+{
+  "schema": "m19.talent-price/1",
+  "scope": "independent price specification; engine actuals in separate receipt",
+  "by_kind": {
+    "talents": {
+      "old_price": 2038300,
+      "effective_price": 1775300,
+      "saving": 263000,
+      "tiers": 98,
+      "discounted": 32
+    },
+    "partners": {
+      "old_price": 728000,
+      "effective_price": 585400,
+      "saving": 142600,
+      "tiers": 24,
+      "discounted": 23
+    },
+    "garden": {
+      "old_price": 315000,
+      "effective_price": 315000,
+      "saving": 0,
+      "tiers": 16,
+      "discounted": 0
+    }
+  },
+  "price_csv_sha256": "b60b2c1833b53f31061ccaabe1079d3ae29e5b7a9f484f530986bbaf1212ec7e",
+  "source_hashes": {
+    "game/scripts/garden_guard/s7_growth.gd": "b9a2cd5db4b62f69757cbef01880c7bd1f51ed951211d45c0c5b345bea4c7def",
+    "game/data/s7_1c_growth.json": "c3328fe83d62d67a90be95efa34ae2c4fa00bbb17e830af04401f93f998c26b8",
+    "game/data/economy_v3.json": "7ece5f8108f933d14549f730c47b15b6b9a390868c8867697c4b3a3747d5005d",
+    "game/scripts/garden_guard/s5_progress.gd": "8987f182cce275a1d89b78a954cbba1de04d904f06a99127d790887c9a9dd1f8",
+    "game/scripts/garden_guard/s5_model.gd": "dd76979528ed1b7cdfe7c87c2e56e16af7088d3189af7a76fca208c3605a688b",
+    "design/garden-guard/m17/data/talents.csv": "2e4c065af251002b1d2b943afca835238d25d14f666cd80b732efe33a7b41ce5",
+    "tools/m19_growth_audit.py": "92f73ba42972f80540058930aeffb015554a8428932e4808742c5ec3bc5074c2"
+  }
+}

@@ -1,0 +1,181 @@
+extends RefCounted
+## Runtime hot-loader for M18 abstract character skins, universal landmark homes,
+## scene props, and bespoke shop card icons.
+## Supports zero-reimport direct PNG drop-in under res://assets/garden_guard_m18_shop/
+## so external competing skins can replace any file without touching code.
+
+const BASE := "res://assets/garden_guard_m18_shop/"
+const FunShop18 := preload("res://scripts/garden_guard/m18_fun_shop.gd")
+const Balance := preload("res://scripts/garden_guard/s5_balance.gd")
+
+static var _tex_cache: Dictionary = {}
+static var _frames_cache: Dictionary = {}
+
+
+static func load_png(path: String) -> Texture2D:
+	if path.is_empty():
+		return null
+	if _tex_cache.has(path):
+		return _tex_cache[path]
+	var tex: Texture2D = null
+	if FileAccess.file_exists(path):
+		var bytes := FileAccess.get_file_as_bytes(path)
+		if not bytes.is_empty():
+			var img := Image.new()
+			if img.load_png_from_buffer(bytes) == OK and not img.is_empty():
+				tex = ImageTexture.create_from_image(img)
+	if tex == null and ResourceLoader.exists(path):
+		tex = load(path) as Texture2D
+	if tex != null:
+		_tex_cache[path] = tex
+	return tex
+
+
+static func clear_cache() -> void:
+	_tex_cache.clear()
+	_frames_cache.clear()
+
+
+static func skin_sheet_path(skin_id: String, context: String) -> String:
+	var dir := BASE + "skins/" + skin_id + "/"
+	var candidate := dir + ("life.png" if context == "life" else "battle.png")
+	if FileAccess.file_exists(candidate):
+		return candidate
+	return dir + "battle.png"
+
+
+static func expected_cell_size(actor: String, context: String, art: Variant) -> int:
+	if context == "life":
+		var scale := 1.0
+		if art != null and art.has_method("life_render_scale"):
+			scale = maxf(0.1, float(art.life_render_scale(actor)))
+		return clampi(roundi(128.0 / scale), 128, 512)
+	if actor in Balance.SUPPORT_ENEMIES:
+		return 192
+	return 128
+
+
+static func build_actor_frames(actor: String, skin_id: String, context: String, art: Variant = null) -> SpriteFrames:
+	var cell := expected_cell_size(actor, context, art)
+	var key := "%s/%s/%s/%d" % [actor, skin_id, context, cell]
+	if _frames_cache.has(key):
+		return _frames_cache[key]
+	var path := skin_sheet_path(skin_id, context)
+	var src_tex := load_png(path)
+	if src_tex == null:
+		return null
+	var img := src_tex.get_image()
+	if img == null or img.is_empty():
+		return null
+	if img.is_compressed():
+		img.decompress()
+	if img.get_format() != Image.FORMAT_RGBA8:
+		img.convert(Image.FORMAT_RGBA8)
+	var target_side := cell * 4
+	if img.get_width() != target_side or img.get_height() != target_side:
+		var interp := Image.INTERPOLATE_LANCZOS if target_side < img.get_width() else Image.INTERPOLATE_CUBIC
+		img.resize(target_side, target_side, interp)
+	var sheet := ImageTexture.create_from_image(img)
+	var cells: Array[AtlasTexture] = []
+	for r in 4:
+		for c in 4:
+			var a := AtlasTexture.new()
+			a.atlas = sheet
+			a.region = Rect2(c * cell, r * cell, cell, cell)
+			a.filter_clip = true
+			cells.append(a)
+	var sf := SpriteFrames.new()
+	sf.remove_animation(&"default")
+	var add_clip := func(name: String, indices: Array, fps: float, loop: bool) -> void:
+		var sn := StringName(name)
+		if sf.has_animation(sn):
+			sf.remove_animation(sn)
+		sf.add_animation(sn)
+		sf.set_animation_speed(sn, fps)
+		sf.set_animation_loop(sn, loop)
+		for idx in indices:
+			sf.add_frame(sn, cells[int(idx)], 1.0)
+	if context == "life":
+		add_clip.call("idle", [0, 1, 2, 3], 6.0, true)
+		add_clip.call("walk", [4, 5, 6, 7], 8.0, true)
+		add_clip.call("walk_no_ball", [4, 5, 6, 7], 8.0, true)
+		add_clip.call("move", [4, 5, 6, 7], 8.0, true)
+		add_clip.call("play", [8, 9, 10, 11], 8.0, true)
+		add_clip.call("celebrate", [8, 9, 10, 11], 8.0, false)
+		add_clip.call("eat", [8, 9, 10, 9], 7.0, false)
+		add_clip.call("eat_no_ball", [8, 9, 10, 9], 7.0, false)
+		add_clip.call("pet_start", [8, 9], 8.0, false)
+		add_clip.call("pet_loop", [9, 10, 11, 10], 7.0, true)
+		add_clip.call("pet_end", [9, 0], 8.0, false)
+		add_clip.call("wake", [12, 8, 0], 7.0, false)
+		add_clip.call("land", [10, 0], 8.0, false)
+		add_clip.call("drowsy", [0, 12, 13], 4.0, true)
+		add_clip.call("sleep_start", [0, 12, 13], 5.0, false)
+		add_clip.call("sleep_loop", [12, 13], 3.5, true)
+		add_clip.call("sleep", [12, 13], 3.5, true)
+		add_clip.call("held", [14, 15], 6.0, true)
+	else:
+		add_clip.call("idle", [0, 1, 2, 3], 6.5, true)
+		add_clip.call("move", [4, 5, 6, 7], 8.5, true)
+		add_clip.call("walk", [4, 5, 6, 7], 8.5, true)
+		add_clip.call("attack", [8, 9, 10, 11], 10.0, false)
+		add_clip.call("skill", [14, 15, 10, 0], 9.0, false)
+		add_clip.call("hurt", [12, 13], 9.0, false)
+		add_clip.call("retreat", [12, 13, 0], 8.0, false)
+		add_clip.call("celebrate", [0, 14, 15, 0], 8.0, false)
+		add_clip.call("death", [12, 13], 6.0, false)
+		add_clip.call("brace", [14, 15, 14], 8.0, false)
+		add_clip.call("land", [4, 0], 8.0, false)
+		add_clip.call("heal", [8, 9, 10, 11], 9.0, false)
+		add_clip.call("aura", [14, 15], 6.0, true)
+		add_clip.call("curl", [4, 5, 14, 15], 10.0, false)
+		add_clip.call("curled", [14, 15, 6, 7], 12.0, true)
+		add_clip.call("burrow", [12, 13], 8.0, false)
+		add_clip.call("dive", [12, 13], 8.0, false)
+		add_clip.call("emerge", [14, 15, 0], 8.0, false)
+		add_clip.call("split", [14, 15, 12, 13], 9.0, false)
+		add_clip.call("windup", [8, 14, 15], 8.0, false)
+		add_clip.call("interrupt", [12, 13, 0], 9.0, false)
+		add_clip.call("support_windup", [14, 15, 14], 7.0, true)
+		add_clip.call("support_cast", [14, 15, 10, 11], 9.0, false)
+		add_clip.call("support_interrupt", [12, 13, 0], 9.0, false)
+		# M12/M16 bigmouth battle aliases so evolution/combat clips never miss.
+		for extra in ["m12_bite", "m12_paw", "m12_bump"]:
+			add_clip.call(extra, [8, 9, 10, 11], 10.0, false)
+		add_clip.call("m12_hurt", [12, 13, 0], 9.0, false)
+		add_clip.call("m12_down", [12, 13], 6.0, false)
+		add_clip.call("m12_restore", [13, 14, 0], 8.0, false)
+	_frames_cache[key] = sf
+	return sf
+
+
+static func scene_texture(skin_id: String, variant: String = "default") -> Texture2D:
+	var dir := BASE + "scenes/" + skin_id + "/"
+	if variant != "default" and not variant.is_empty():
+		var vpath := dir + variant + ".png"
+		var vtex := load_png(vpath)
+		if vtex != null:
+			return vtex
+	var dtex := load_png(dir + "default.png")
+	if dtex != null:
+		return dtex
+	return load_png(dir + "daikon.png")
+
+
+static func item_icon(id: String) -> Texture2D:
+	var spec := FunShop18.item_spec(id)
+	if spec.is_empty():
+		return null
+	var asset_kind := String(spec.get("asset_kind", ""))
+	if asset_kind == "actor_skin":
+		var t := load_png(BASE + "skins/" + id + "/thumb.png")
+		if t != null:
+			return t
+		var sf := build_actor_frames(String(spec.targets[0]), id, "battle", null)
+		return sf.get_frame_texture(&"idle", 0) if sf != null else null
+	if asset_kind in ["scene_home", "scene_prop", "scene_seed"]:
+		var st := load_png(BASE + "scenes/" + id + "/thumb.png")
+		if st != null:
+			return st
+		return scene_texture(id, "daikon" if asset_kind == "scene_seed" else "default")
+	return load_png(BASE + "icons/" + id + ".png")

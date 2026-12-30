@@ -1,0 +1,154 @@
+{
+  "checks": [
+    {
+      "label": "actual default scene and fresh formal account; no candidate slot",
+      "ok": true
+    },
+    {
+      "label": "resolve project main scene like a normal launch",
+      "ok": true
+    },
+    {
+      "label": "formal root actually instantiated",
+      "ok": true
+    },
+    {
+      "label": "default player initialized without debug override",
+      "ok": true
+    },
+    {
+      "label": "normal wallet, no dev/quick/QA host or model",
+      "ok": true
+    },
+    {
+      "label": "genuine formal G001",
+      "ok": true
+    },
+    {
+      "label": "open official storefront control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click open official storefront",
+      "ok": true
+    },
+    {
+      "label": "real store opened",
+      "ok": true
+    },
+    {
+      "label": "existing actor option fog",
+      "ok": true
+    },
+    {
+      "label": "open actor choices control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click open actor choices",
+      "ok": true
+    },
+    {
+      "label": "native actor chooser shown",
+      "ok": true
+    },
+    {
+      "label": "native click pick actor fog",
+      "ok": true
+    },
+    {
+      "label": "player chooser selected fog",
+      "ok": true
+    },
+    {
+      "label": "actual shelf contains fog_fieldwear",
+      "ok": true
+    },
+    {
+      "label": "native click choose fog_fieldwear",
+      "ok": true
+    },
+    {
+      "label": "selected SKU matches clicked card fog_fieldwear",
+      "ok": true
+    },
+    {
+      "label": "actual locked product state",
+      "ok": true
+    },
+    {
+      "label": "actual visible viewport: locked-fog",
+      "ok": true
+    },
+    {
+      "label": "rendered game viewport to locked-fog.png",
+      "ok": true
+    }
+  ],
+  "complete": true,
+  "entry": {
+    "actual_user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m16r-shop-before-1722d613197049b3bb187eb6071dcfcb/appdata/GardenGuard",
+    "cleared": [],
+    "engine": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "entry_check": {
+      "isolated_expected": "D:/code/rabbit new art/cute-/tmp/checks/m16r-shop-before-1722d613197049b3bb187eb6071dcfcb/appdata/GardenGuard",
+      "namespace": "GardenGuard",
+      "old_override_absent": true,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m16r-shop-before-1722d613197049b3bb187eb6071dcfcb/appdata/GardenGuard"
+    },
+    "fresh_slot": true,
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "id": "G001",
+    "initial_wallet": 6000,
+    "model": "res://scripts/garden_guard/m14/economy_model.gd",
+    "namespace": "GardenGuard",
+    "scene": "res://scenes/garden_guard/campaign.tscn"
+  },
+  "failures": [],
+  "limits": [],
+  "observed": {
+    "choosers": [
+      {
+        "count": 8,
+        "embedded": true,
+        "index": 2,
+        "popup_pos": "(364, 173)",
+        "popup_size": "(606, 260)",
+        "text": "雾团守护"
+      }
+    ],
+    "layouts": {
+      "locked-fog": {
+        "bottom_inset": 2.0,
+        "button": "[P: (1012.0, 634.0), S: (224.0, 44.0)]",
+        "column": "[P: (364.0, 42.0), S: (872.0, 636.0)]",
+        "disabled": true,
+        "left_inset": 668.0,
+        "minimum": "(224.0, 44.0)",
+        "paint_right_inset": 10.0,
+        "painted": "[P: (1002.0, 630.0), S: (244.0, 64.0)]",
+        "panel": "[P: (344.0, 24.0), S: (912.0, 672.0)]",
+        "right_inset": 20.0,
+        "row": "[P: (364.0, 634.0), S: (872.0, 44.0)]",
+        "row_right_inset": 20.0,
+        "size": "(2680, 1508)",
+        "sku": "fog_fieldwear",
+        "state": "需先解锁守卫",
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      }
+    }
+  },
+  "schema": "m16.formal.native/1",
+  "task": "before"
+}

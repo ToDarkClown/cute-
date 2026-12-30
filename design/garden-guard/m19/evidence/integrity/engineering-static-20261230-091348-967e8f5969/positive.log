@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "D:\code\rabbit new art\cute-\tools\m15_export_policy.py", line 112, in <module>
+    print(json.dumps(verify(parser.parse_args().write),indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\code\rabbit new art\cute-\tools\m15_export_policy.py", line 101, in verify
+    raise ValueError(f"Unregistered literal code dependency {name} -> {path}")
+ValueError: Unregistered literal code dependency scripts/garden_guard/audio_service.gd -> scripts/garden_guard/m18_sound_packs.gd

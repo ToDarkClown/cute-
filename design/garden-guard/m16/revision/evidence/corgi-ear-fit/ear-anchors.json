@@ -1,0 +1,3128 @@
+{
+  "scope": "static alpha and real mirrored raster checks; native runtime verified separately",
+  "frames": 156,
+  "flip_samples": 312,
+  "alias_frame_entries": 264,
+  "rows": [
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "attack",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        64,
+        77
+      ],
+      "rig_centered": [
+        0,
+        13
+      ],
+      "mirror_pixel": [
+        63,
+        77
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "attack",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        64,
+        78
+      ],
+      "rig_centered": [
+        0,
+        14
+      ],
+      "mirror_pixel": [
+        63,
+        78
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "attack",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        69,
+        75
+      ],
+      "rig_centered": [
+        5,
+        11
+      ],
+      "mirror_pixel": [
+        58,
+        75
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "attack",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        67,
+        68
+      ],
+      "rig_centered": [
+        3,
+        4
+      ],
+      "mirror_pixel": [
+        60,
+        68
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "hurt",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_hurt.png",
+      "alpha": 253,
+      "ear_root_px": [
+        83,
+        59
+      ],
+      "rig_centered": [
+        19,
+        -5
+      ],
+      "mirror_pixel": [
+        44,
+        59
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "hurt",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_hurt.png",
+      "alpha": 252,
+      "ear_root_px": [
+        73,
+        68
+      ],
+      "rig_centered": [
+        9,
+        4
+      ],
+      "mirror_pixel": [
+        54,
+        68
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "hurt",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_hurt.png",
+      "alpha": 255,
+      "ear_root_px": [
+        75,
+        67
+      ],
+      "rig_centered": [
+        11,
+        3
+      ],
+      "mirror_pixel": [
+        52,
+        67
+      ],
+      "mirrored_alpha": 255
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "death",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_death.png",
+      "alpha": 253,
+      "ear_root_px": [
+        81,
+        59
+      ],
+      "rig_centered": [
+        17,
+        -5
+      ],
+      "mirror_pixel": [
+        46,
+        59
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "death",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_death.png",
+      "alpha": 253,
+      "ear_root_px": [
+        74,
+        64
+      ],
+      "rig_centered": [
+        10,
+        0
+      ],
+      "mirror_pixel": [
+        53,
+        64
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "death",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_death.png",
+      "alpha": 253,
+      "ear_root_px": [
+        57,
+        97
+      ],
+      "rig_centered": [
+        -7,
+        33
+      ],
+      "mirror_pixel": [
+        70,
+        97
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "recover",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_recover.png",
+      "alpha": 253,
+      "ear_root_px": [
+        57,
+        92
+      ],
+      "rig_centered": [
+        -7,
+        28
+      ],
+      "mirror_pixel": [
+        70,
+        92
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "recover",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_recover.png",
+      "alpha": 253,
+      "ear_root_px": [
+        65,
+        69
+      ],
+      "rig_centered": [
+        1,
+        5
+      ],
+      "mirror_pixel": [
+        62,
+        69
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "recover",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_recover.png",
+      "alpha": 253,
+      "ear_root_px": [
+        72,
+        68
+      ],
+      "rig_centered": [
+        8,
+        4
+      ],
+      "mirror_pixel": [
+        55,
+        68
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_bite",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        68,
+        67
+      ],
+      "rig_centered": [
+        4,
+        3
+      ],
+      "mirror_pixel": [
+        59,
+        67
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_bite",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        64,
+        78
+      ],
+      "rig_centered": [
+        0,
+        14
+      ],
+      "mirror_pixel": [
+        63,
+        78
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_bite",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        67,
+        78
+      ],
+      "rig_centered": [
+        3,
+        14
+      ],
+      "mirror_pixel": [
+        60,
+        78
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_bite",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        68,
+        74
+      ],
+      "rig_centered": [
+        4,
+        10
+      ],
+      "mirror_pixel": [
+        59,
+        74
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_bite",
+      "frame": 4,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        68,
+        67
+      ],
+      "rig_centered": [
+        4,
+        3
+      ],
+      "mirror_pixel": [
+        59,
+        67
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_paw",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        68,
+        65
+      ],
+      "rig_centered": [
+        4,
+        1
+      ],
+      "mirror_pixel": [
+        59,
+        65
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_paw",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        72,
+        72
+      ],
+      "rig_centered": [
+        8,
+        8
+      ],
+      "mirror_pixel": [
+        55,
+        72
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_paw",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_paw.png",
+      "alpha": 74,
+      "ear_root_px": [
+        79,
+        63
+      ],
+      "rig_centered": [
+        15,
+        -1
+      ],
+      "mirror_pixel": [
+        48,
+        63
+      ],
+      "mirrored_alpha": 74
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_paw",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        71,
+        69
+      ],
+      "rig_centered": [
+        7,
+        5
+      ],
+      "mirror_pixel": [
+        56,
+        69
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_paw",
+      "frame": 4,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        68,
+        65
+      ],
+      "rig_centered": [
+        4,
+        1
+      ],
+      "mirror_pixel": [
+        59,
+        65
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_bump",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        69,
+        67
+      ],
+      "rig_centered": [
+        5,
+        3
+      ],
+      "mirror_pixel": [
+        58,
+        67
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_bump",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        64,
+        86
+      ],
+      "rig_centered": [
+        0,
+        22
+      ],
+      "mirror_pixel": [
+        63,
+        86
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_bump",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        59,
+        90
+      ],
+      "rig_centered": [
+        -5,
+        26
+      ],
+      "mirror_pixel": [
+        68,
+        90
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_bump",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        61,
+        83
+      ],
+      "rig_centered": [
+        -3,
+        19
+      ],
+      "mirror_pixel": [
+        66,
+        83
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_bump",
+      "frame": 4,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        67,
+        68
+      ],
+      "rig_centered": [
+        3,
+        4
+      ],
+      "mirror_pixel": [
+        60,
+        68
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "m12_bump",
+      "frame": 5,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_1_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        68,
+        67
+      ],
+      "rig_centered": [
+        4,
+        3
+      ],
+      "mirror_pixel": [
+        59,
+        67
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "idle",
+      "frame": 0,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_1_idle.png",
+      "alpha": 252,
+      "ear_root_px": [
+        71,
+        59
+      ],
+      "rig_centered": [
+        7,
+        -5
+      ],
+      "mirror_pixel": [
+        56,
+        59
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "idle",
+      "frame": 1,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_1_idle.png",
+      "alpha": 252,
+      "ear_root_px": [
+        72,
+        57
+      ],
+      "rig_centered": [
+        8,
+        -7
+      ],
+      "mirror_pixel": [
+        55,
+        57
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "idle",
+      "frame": 2,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_1_idle.png",
+      "alpha": 250,
+      "ear_root_px": [
+        71,
+        60
+      ],
+      "rig_centered": [
+        7,
+        -4
+      ],
+      "mirror_pixel": [
+        56,
+        60
+      ],
+      "mirrored_alpha": 250
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "idle",
+      "frame": 3,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_1_idle.png",
+      "alpha": 252,
+      "ear_root_px": [
+        71,
+        59
+      ],
+      "rig_centered": [
+        7,
+        -5
+      ],
+      "mirror_pixel": [
+        56,
+        59
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "strike",
+      "frame": 0,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_1_strike.png",
+      "alpha": 252,
+      "ear_root_px": [
+        71,
+        59
+      ],
+      "rig_centered": [
+        7,
+        -5
+      ],
+      "mirror_pixel": [
+        56,
+        59
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "strike",
+      "frame": 1,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_1_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        69,
+        69
+      ],
+      "rig_centered": [
+        5,
+        5
+      ],
+      "mirror_pixel": [
+        58,
+        69
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "strike",
+      "frame": 2,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_1_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        65,
+        75
+      ],
+      "rig_centered": [
+        1,
+        11
+      ],
+      "mirror_pixel": [
+        62,
+        75
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "strike",
+      "frame": 3,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_1_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        63,
+        70
+      ],
+      "rig_centered": [
+        -1,
+        6
+      ],
+      "mirror_pixel": [
+        64,
+        70
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "strike",
+      "frame": 4,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_1_strike.png",
+      "alpha": 252,
+      "ear_root_px": [
+        71,
+        67
+      ],
+      "rig_centered": [
+        7,
+        3
+      ],
+      "mirror_pixel": [
+        56,
+        67
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_bump:1",
+      "pose": "strike",
+      "frame": 5,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_1_strike.png",
+      "alpha": 252,
+      "ear_root_px": [
+        71,
+        59
+      ],
+      "rig_centered": [
+        7,
+        -5
+      ],
+      "mirror_pixel": [
+        56,
+        59
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "attack",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        59,
+        64
+      ],
+      "rig_centered": [
+        -5,
+        0
+      ],
+      "mirror_pixel": [
+        68,
+        64
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "attack",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        56,
+        67
+      ],
+      "rig_centered": [
+        -8,
+        3
+      ],
+      "mirror_pixel": [
+        71,
+        67
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "attack",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        57,
+        63
+      ],
+      "rig_centered": [
+        -7,
+        -1
+      ],
+      "mirror_pixel": [
+        70,
+        63
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "attack",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        67,
+        51
+      ],
+      "rig_centered": [
+        3,
+        -13
+      ],
+      "mirror_pixel": [
+        60,
+        51
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "hurt",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_hurt.png",
+      "alpha": 253,
+      "ear_root_px": [
+        73,
+        48
+      ],
+      "rig_centered": [
+        9,
+        -16
+      ],
+      "mirror_pixel": [
+        54,
+        48
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "hurt",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_hurt.png",
+      "alpha": 253,
+      "ear_root_px": [
+        68,
+        67
+      ],
+      "rig_centered": [
+        4,
+        3
+      ],
+      "mirror_pixel": [
+        59,
+        67
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "hurt",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_hurt.png",
+      "alpha": 253,
+      "ear_root_px": [
+        64,
+        53
+      ],
+      "rig_centered": [
+        0,
+        -11
+      ],
+      "mirror_pixel": [
+        63,
+        53
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "death",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_death.png",
+      "alpha": 253,
+      "ear_root_px": [
+        73,
+        48
+      ],
+      "rig_centered": [
+        9,
+        -16
+      ],
+      "mirror_pixel": [
+        54,
+        48
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "death",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_death.png",
+      "alpha": 253,
+      "ear_root_px": [
+        68,
+        67
+      ],
+      "rig_centered": [
+        4,
+        3
+      ],
+      "mirror_pixel": [
+        59,
+        67
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "death",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_death.png",
+      "alpha": 253,
+      "ear_root_px": [
+        48,
+        77
+      ],
+      "rig_centered": [
+        -16,
+        13
+      ],
+      "mirror_pixel": [
+        79,
+        77
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "recover",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_recover.png",
+      "alpha": 253,
+      "ear_root_px": [
+        49,
+        84
+      ],
+      "rig_centered": [
+        -15,
+        20
+      ],
+      "mirror_pixel": [
+        78,
+        84
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "recover",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_recover.png",
+      "alpha": 253,
+      "ear_root_px": [
+        59,
+        62
+      ],
+      "rig_centered": [
+        -5,
+        -2
+      ],
+      "mirror_pixel": [
+        68,
+        62
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "recover",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_recover.png",
+      "alpha": 253,
+      "ear_root_px": [
+        70,
+        50
+      ],
+      "rig_centered": [
+        6,
+        -14
+      ],
+      "mirror_pixel": [
+        57,
+        50
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_bite",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_bite.png",
+      "alpha": 252,
+      "ear_root_px": [
+        68,
+        59
+      ],
+      "rig_centered": [
+        4,
+        -5
+      ],
+      "mirror_pixel": [
+        59,
+        59
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_bite",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        59,
+        66
+      ],
+      "rig_centered": [
+        -5,
+        2
+      ],
+      "mirror_pixel": [
+        68,
+        66
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_bite",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        66,
+        65
+      ],
+      "rig_centered": [
+        2,
+        1
+      ],
+      "mirror_pixel": [
+        61,
+        65
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_bite",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        62,
+        60
+      ],
+      "rig_centered": [
+        -2,
+        -4
+      ],
+      "mirror_pixel": [
+        65,
+        60
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_bite",
+      "frame": 4,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        67,
+        59
+      ],
+      "rig_centered": [
+        3,
+        -5
+      ],
+      "mirror_pixel": [
+        60,
+        59
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_paw",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_paw.png",
+      "alpha": 252,
+      "ear_root_px": [
+        68,
+        59
+      ],
+      "rig_centered": [
+        4,
+        -5
+      ],
+      "mirror_pixel": [
+        59,
+        59
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_paw",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        61,
+        62
+      ],
+      "rig_centered": [
+        -3,
+        -2
+      ],
+      "mirror_pixel": [
+        66,
+        62
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_paw",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        71,
+        57
+      ],
+      "rig_centered": [
+        7,
+        -7
+      ],
+      "mirror_pixel": [
+        56,
+        57
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_paw",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        67,
+        62
+      ],
+      "rig_centered": [
+        3,
+        -2
+      ],
+      "mirror_pixel": [
+        60,
+        62
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_paw",
+      "frame": 4,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        67,
+        59
+      ],
+      "rig_centered": [
+        3,
+        -5
+      ],
+      "mirror_pixel": [
+        60,
+        59
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_bump",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        67,
+        57
+      ],
+      "rig_centered": [
+        3,
+        -7
+      ],
+      "mirror_pixel": [
+        60,
+        57
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_bump",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        55,
+        78
+      ],
+      "rig_centered": [
+        -9,
+        14
+      ],
+      "mirror_pixel": [
+        72,
+        78
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_bump",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        54,
+        76
+      ],
+      "rig_centered": [
+        -10,
+        12
+      ],
+      "mirror_pixel": [
+        73,
+        76
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_bump",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        55,
+        74
+      ],
+      "rig_centered": [
+        -9,
+        10
+      ],
+      "mirror_pixel": [
+        72,
+        74
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_bump",
+      "frame": 4,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        61,
+        63
+      ],
+      "rig_centered": [
+        -3,
+        -1
+      ],
+      "mirror_pixel": [
+        66,
+        63
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "m12_bump",
+      "frame": 5,
+      "path": "game/tests/m12_forms_v2/bigmouth_bump_2_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        67,
+        56
+      ],
+      "rig_centered": [
+        3,
+        -8
+      ],
+      "mirror_pixel": [
+        60,
+        56
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "idle",
+      "frame": 0,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_2_idle.png",
+      "alpha": 253,
+      "ear_root_px": [
+        66,
+        58
+      ],
+      "rig_centered": [
+        2,
+        -6
+      ],
+      "mirror_pixel": [
+        61,
+        58
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "idle",
+      "frame": 1,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_2_idle.png",
+      "alpha": 252,
+      "ear_root_px": [
+        64,
+        55
+      ],
+      "rig_centered": [
+        0,
+        -9
+      ],
+      "mirror_pixel": [
+        63,
+        55
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "idle",
+      "frame": 2,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_2_idle.png",
+      "alpha": 253,
+      "ear_root_px": [
+        65,
+        63
+      ],
+      "rig_centered": [
+        1,
+        -1
+      ],
+      "mirror_pixel": [
+        62,
+        63
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "idle",
+      "frame": 3,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_2_idle.png",
+      "alpha": 253,
+      "ear_root_px": [
+        65,
+        58
+      ],
+      "rig_centered": [
+        1,
+        -6
+      ],
+      "mirror_pixel": [
+        62,
+        58
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "strike",
+      "frame": 0,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_2_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        66,
+        58
+      ],
+      "rig_centered": [
+        2,
+        -6
+      ],
+      "mirror_pixel": [
+        61,
+        58
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "strike",
+      "frame": 1,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_2_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        59,
+        81
+      ],
+      "rig_centered": [
+        -5,
+        17
+      ],
+      "mirror_pixel": [
+        68,
+        81
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "strike",
+      "frame": 2,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_2_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        53,
+        78
+      ],
+      "rig_centered": [
+        -11,
+        14
+      ],
+      "mirror_pixel": [
+        74,
+        78
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "strike",
+      "frame": 3,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_2_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        55,
+        70
+      ],
+      "rig_centered": [
+        -9,
+        6
+      ],
+      "mirror_pixel": [
+        72,
+        70
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "strike",
+      "frame": 4,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_2_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        64,
+        72
+      ],
+      "rig_centered": [
+        0,
+        8
+      ],
+      "mirror_pixel": [
+        63,
+        72
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_bump:2",
+      "pose": "strike",
+      "frame": 5,
+      "path": "game/tests/m16r_corgi/bigmouth_bump_2_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        66,
+        58
+      ],
+      "rig_centered": [
+        2,
+        -6
+      ],
+      "mirror_pixel": [
+        61,
+        58
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "attack",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        75,
+        61
+      ],
+      "rig_centered": [
+        11,
+        -3
+      ],
+      "mirror_pixel": [
+        52,
+        61
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "attack",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        76,
+        61
+      ],
+      "rig_centered": [
+        12,
+        -3
+      ],
+      "mirror_pixel": [
+        51,
+        61
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "attack",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        74,
+        62
+      ],
+      "rig_centered": [
+        10,
+        -2
+      ],
+      "mirror_pixel": [
+        53,
+        62
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "attack",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        75,
+        47
+      ],
+      "rig_centered": [
+        11,
+        -17
+      ],
+      "mirror_pixel": [
+        52,
+        47
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "hurt",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_hurt.png",
+      "alpha": 252,
+      "ear_root_px": [
+        88,
+        55
+      ],
+      "rig_centered": [
+        24,
+        -9
+      ],
+      "mirror_pixel": [
+        39,
+        55
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "hurt",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_hurt.png",
+      "alpha": 255,
+      "ear_root_px": [
+        93,
+        60
+      ],
+      "rig_centered": [
+        29,
+        -4
+      ],
+      "mirror_pixel": [
+        34,
+        60
+      ],
+      "mirrored_alpha": 255
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "hurt",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_hurt.png",
+      "alpha": 253,
+      "ear_root_px": [
+        78,
+        45
+      ],
+      "rig_centered": [
+        14,
+        -19
+      ],
+      "mirror_pixel": [
+        49,
+        45
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "death",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_death.png",
+      "alpha": 252,
+      "ear_root_px": [
+        88,
+        55
+      ],
+      "rig_centered": [
+        24,
+        -9
+      ],
+      "mirror_pixel": [
+        39,
+        55
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "death",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_death.png",
+      "alpha": 255,
+      "ear_root_px": [
+        93,
+        60
+      ],
+      "rig_centered": [
+        29,
+        -4
+      ],
+      "mirror_pixel": [
+        34,
+        60
+      ],
+      "mirrored_alpha": 255
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "death",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_death.png",
+      "alpha": 253,
+      "ear_root_px": [
+        58,
+        77
+      ],
+      "rig_centered": [
+        -6,
+        13
+      ],
+      "mirror_pixel": [
+        69,
+        77
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "recover",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_recover.png",
+      "alpha": 253,
+      "ear_root_px": [
+        59,
+        77
+      ],
+      "rig_centered": [
+        -5,
+        13
+      ],
+      "mirror_pixel": [
+        68,
+        77
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "recover",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_recover.png",
+      "alpha": 253,
+      "ear_root_px": [
+        74,
+        65
+      ],
+      "rig_centered": [
+        10,
+        1
+      ],
+      "mirror_pixel": [
+        53,
+        65
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "recover",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_recover.png",
+      "alpha": 253,
+      "ear_root_px": [
+        78,
+        45
+      ],
+      "rig_centered": [
+        14,
+        -19
+      ],
+      "mirror_pixel": [
+        49,
+        45
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_bite",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        79,
+        43
+      ],
+      "rig_centered": [
+        15,
+        -21
+      ],
+      "mirror_pixel": [
+        48,
+        43
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_bite",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        78,
+        58
+      ],
+      "rig_centered": [
+        14,
+        -6
+      ],
+      "mirror_pixel": [
+        49,
+        58
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_bite",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        77,
+        61
+      ],
+      "rig_centered": [
+        13,
+        -3
+      ],
+      "mirror_pixel": [
+        50,
+        61
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_bite",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        74,
+        60
+      ],
+      "rig_centered": [
+        10,
+        -4
+      ],
+      "mirror_pixel": [
+        53,
+        60
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_bite",
+      "frame": 4,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        79,
+        43
+      ],
+      "rig_centered": [
+        15,
+        -21
+      ],
+      "mirror_pixel": [
+        48,
+        43
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_paw",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        78,
+        47
+      ],
+      "rig_centered": [
+        14,
+        -17
+      ],
+      "mirror_pixel": [
+        49,
+        47
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_paw",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        80,
+        54
+      ],
+      "rig_centered": [
+        16,
+        -10
+      ],
+      "mirror_pixel": [
+        47,
+        54
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_paw",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_paw.png",
+      "alpha": 252,
+      "ear_root_px": [
+        88,
+        48
+      ],
+      "rig_centered": [
+        24,
+        -16
+      ],
+      "mirror_pixel": [
+        39,
+        48
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_paw",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        80,
+        53
+      ],
+      "rig_centered": [
+        16,
+        -11
+      ],
+      "mirror_pixel": [
+        47,
+        53
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_paw",
+      "frame": 4,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        78,
+        47
+      ],
+      "rig_centered": [
+        14,
+        -17
+      ],
+      "mirror_pixel": [
+        49,
+        47
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_bump",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        79,
+        46
+      ],
+      "rig_centered": [
+        15,
+        -18
+      ],
+      "mirror_pixel": [
+        48,
+        46
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_bump",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        71,
+        59
+      ],
+      "rig_centered": [
+        7,
+        -5
+      ],
+      "mirror_pixel": [
+        56,
+        59
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_bump",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        62,
+        66
+      ],
+      "rig_centered": [
+        -2,
+        2
+      ],
+      "mirror_pixel": [
+        65,
+        66
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_bump",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        70,
+        61
+      ],
+      "rig_centered": [
+        6,
+        -3
+      ],
+      "mirror_pixel": [
+        57,
+        61
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_bump",
+      "frame": 4,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        74,
+        60
+      ],
+      "rig_centered": [
+        10,
+        -4
+      ],
+      "mirror_pixel": [
+        53,
+        60
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "m12_bump",
+      "frame": 5,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_1_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        79,
+        46
+      ],
+      "rig_centered": [
+        15,
+        -18
+      ],
+      "mirror_pixel": [
+        48,
+        46
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "idle",
+      "frame": 0,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_1_idle.png",
+      "alpha": 253,
+      "ear_root_px": [
+        78,
+        52
+      ],
+      "rig_centered": [
+        14,
+        -12
+      ],
+      "mirror_pixel": [
+        49,
+        52
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "idle",
+      "frame": 1,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_1_idle.png",
+      "alpha": 253,
+      "ear_root_px": [
+        79,
+        50
+      ],
+      "rig_centered": [
+        15,
+        -14
+      ],
+      "mirror_pixel": [
+        48,
+        50
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "idle",
+      "frame": 2,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_1_idle.png",
+      "alpha": 252,
+      "ear_root_px": [
+        83,
+        59
+      ],
+      "rig_centered": [
+        19,
+        -5
+      ],
+      "mirror_pixel": [
+        44,
+        59
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "idle",
+      "frame": 3,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_1_idle.png",
+      "alpha": 252,
+      "ear_root_px": [
+        76,
+        53
+      ],
+      "rig_centered": [
+        12,
+        -11
+      ],
+      "mirror_pixel": [
+        51,
+        53
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "strike",
+      "frame": 0,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_1_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        78,
+        52
+      ],
+      "rig_centered": [
+        14,
+        -12
+      ],
+      "mirror_pixel": [
+        49,
+        52
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "strike",
+      "frame": 1,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_1_strike.png",
+      "alpha": 252,
+      "ear_root_px": [
+        81,
+        68
+      ],
+      "rig_centered": [
+        17,
+        4
+      ],
+      "mirror_pixel": [
+        46,
+        68
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "strike",
+      "frame": 2,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_1_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        80,
+        74
+      ],
+      "rig_centered": [
+        16,
+        10
+      ],
+      "mirror_pixel": [
+        47,
+        74
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "strike",
+      "frame": 3,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_1_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        80,
+        66
+      ],
+      "rig_centered": [
+        16,
+        2
+      ],
+      "mirror_pixel": [
+        47,
+        66
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "strike",
+      "frame": 4,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_1_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        81,
+        58
+      ],
+      "rig_centered": [
+        17,
+        -6
+      ],
+      "mirror_pixel": [
+        46,
+        58
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:1",
+      "pose": "strike",
+      "frame": 5,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_1_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        78,
+        52
+      ],
+      "rig_centered": [
+        14,
+        -12
+      ],
+      "mirror_pixel": [
+        49,
+        52
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "attack",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        71,
+        58
+      ],
+      "rig_centered": [
+        7,
+        -6
+      ],
+      "mirror_pixel": [
+        56,
+        58
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "attack",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        75,
+        63
+      ],
+      "rig_centered": [
+        11,
+        -1
+      ],
+      "mirror_pixel": [
+        52,
+        63
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "attack",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        70,
+        61
+      ],
+      "rig_centered": [
+        6,
+        -3
+      ],
+      "mirror_pixel": [
+        57,
+        61
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "attack",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_attack.png",
+      "alpha": 253,
+      "ear_root_px": [
+        74,
+        43
+      ],
+      "rig_centered": [
+        10,
+        -21
+      ],
+      "mirror_pixel": [
+        53,
+        43
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "hurt",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_hurt.png",
+      "alpha": 253,
+      "ear_root_px": [
+        92,
+        56
+      ],
+      "rig_centered": [
+        28,
+        -8
+      ],
+      "mirror_pixel": [
+        35,
+        56
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "hurt",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_hurt.png",
+      "alpha": 253,
+      "ear_root_px": [
+        91,
+        59
+      ],
+      "rig_centered": [
+        27,
+        -5
+      ],
+      "mirror_pixel": [
+        36,
+        59
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "hurt",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_hurt.png",
+      "alpha": 253,
+      "ear_root_px": [
+        71,
+        38
+      ],
+      "rig_centered": [
+        7,
+        -26
+      ],
+      "mirror_pixel": [
+        56,
+        38
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "death",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_death.png",
+      "alpha": 253,
+      "ear_root_px": [
+        92,
+        56
+      ],
+      "rig_centered": [
+        28,
+        -8
+      ],
+      "mirror_pixel": [
+        35,
+        56
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "death",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_death.png",
+      "alpha": 253,
+      "ear_root_px": [
+        91,
+        59
+      ],
+      "rig_centered": [
+        27,
+        -5
+      ],
+      "mirror_pixel": [
+        36,
+        59
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "death",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_death.png",
+      "alpha": 253,
+      "ear_root_px": [
+        58,
+        74
+      ],
+      "rig_centered": [
+        -6,
+        10
+      ],
+      "mirror_pixel": [
+        69,
+        74
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "recover",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_recover.png",
+      "alpha": 253,
+      "ear_root_px": [
+        59,
+        68
+      ],
+      "rig_centered": [
+        -5,
+        4
+      ],
+      "mirror_pixel": [
+        68,
+        68
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "recover",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_recover.png",
+      "alpha": 253,
+      "ear_root_px": [
+        71,
+        60
+      ],
+      "rig_centered": [
+        7,
+        -4
+      ],
+      "mirror_pixel": [
+        56,
+        60
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "recover",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_recover.png",
+      "alpha": 253,
+      "ear_root_px": [
+        73,
+        41
+      ],
+      "rig_centered": [
+        9,
+        -23
+      ],
+      "mirror_pixel": [
+        54,
+        41
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_bite",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        72,
+        43
+      ],
+      "rig_centered": [
+        8,
+        -21
+      ],
+      "mirror_pixel": [
+        55,
+        43
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_bite",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        75,
+        62
+      ],
+      "rig_centered": [
+        11,
+        -2
+      ],
+      "mirror_pixel": [
+        52,
+        62
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_bite",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_bite.png",
+      "alpha": 254,
+      "ear_root_px": [
+        75,
+        66
+      ],
+      "rig_centered": [
+        11,
+        2
+      ],
+      "mirror_pixel": [
+        52,
+        66
+      ],
+      "mirrored_alpha": 254
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_bite",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        68,
+        59
+      ],
+      "rig_centered": [
+        4,
+        -5
+      ],
+      "mirror_pixel": [
+        59,
+        59
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_bite",
+      "frame": 4,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_bite.png",
+      "alpha": 253,
+      "ear_root_px": [
+        75,
+        43
+      ],
+      "rig_centered": [
+        11,
+        -21
+      ],
+      "mirror_pixel": [
+        52,
+        43
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_paw",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        72,
+        44
+      ],
+      "rig_centered": [
+        8,
+        -20
+      ],
+      "mirror_pixel": [
+        55,
+        44
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_paw",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        80,
+        49
+      ],
+      "rig_centered": [
+        16,
+        -15
+      ],
+      "mirror_pixel": [
+        47,
+        49
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_paw",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        85,
+        46
+      ],
+      "rig_centered": [
+        21,
+        -18
+      ],
+      "mirror_pixel": [
+        42,
+        46
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_paw",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        80,
+        49
+      ],
+      "rig_centered": [
+        16,
+        -15
+      ],
+      "mirror_pixel": [
+        47,
+        49
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_paw",
+      "frame": 4,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_paw.png",
+      "alpha": 253,
+      "ear_root_px": [
+        72,
+        44
+      ],
+      "rig_centered": [
+        8,
+        -20
+      ],
+      "mirror_pixel": [
+        55,
+        44
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_bump",
+      "frame": 0,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        72,
+        44
+      ],
+      "rig_centered": [
+        8,
+        -20
+      ],
+      "mirror_pixel": [
+        55,
+        44
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_bump",
+      "frame": 1,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        60,
+        63
+      ],
+      "rig_centered": [
+        -4,
+        -1
+      ],
+      "mirror_pixel": [
+        67,
+        63
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_bump",
+      "frame": 2,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        58,
+        69
+      ],
+      "rig_centered": [
+        -6,
+        5
+      ],
+      "mirror_pixel": [
+        69,
+        69
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_bump",
+      "frame": 3,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        55,
+        62
+      ],
+      "rig_centered": [
+        -9,
+        -2
+      ],
+      "mirror_pixel": [
+        72,
+        62
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_bump",
+      "frame": 4,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        71,
+        56
+      ],
+      "rig_centered": [
+        7,
+        -8
+      ],
+      "mirror_pixel": [
+        56,
+        56
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "m12_bump",
+      "frame": 5,
+      "path": "game/tests/m12_forms_v2/bigmouth_cover_2_m12_bump.png",
+      "alpha": 253,
+      "ear_root_px": [
+        71,
+        44
+      ],
+      "rig_centered": [
+        7,
+        -20
+      ],
+      "mirror_pixel": [
+        56,
+        44
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "idle",
+      "frame": 0,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_2_idle.png",
+      "alpha": 253,
+      "ear_root_px": [
+        70,
+        47
+      ],
+      "rig_centered": [
+        6,
+        -17
+      ],
+      "mirror_pixel": [
+        57,
+        47
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "idle",
+      "frame": 1,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_2_idle.png",
+      "alpha": 253,
+      "ear_root_px": [
+        68,
+        46
+      ],
+      "rig_centered": [
+        4,
+        -18
+      ],
+      "mirror_pixel": [
+        59,
+        46
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "idle",
+      "frame": 2,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_2_idle.png",
+      "alpha": 253,
+      "ear_root_px": [
+        69,
+        49
+      ],
+      "rig_centered": [
+        5,
+        -15
+      ],
+      "mirror_pixel": [
+        58,
+        49
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "idle",
+      "frame": 3,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_2_idle.png",
+      "alpha": 253,
+      "ear_root_px": [
+        68,
+        47
+      ],
+      "rig_centered": [
+        4,
+        -17
+      ],
+      "mirror_pixel": [
+        59,
+        47
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "strike",
+      "frame": 0,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_2_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        70,
+        47
+      ],
+      "rig_centered": [
+        6,
+        -17
+      ],
+      "mirror_pixel": [
+        57,
+        47
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "strike",
+      "frame": 1,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_2_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        72,
+        73
+      ],
+      "rig_centered": [
+        8,
+        9
+      ],
+      "mirror_pixel": [
+        55,
+        73
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "strike",
+      "frame": 2,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_2_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        69,
+        71
+      ],
+      "rig_centered": [
+        5,
+        7
+      ],
+      "mirror_pixel": [
+        58,
+        71
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "strike",
+      "frame": 3,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_2_strike.png",
+      "alpha": 252,
+      "ear_root_px": [
+        71,
+        64
+      ],
+      "rig_centered": [
+        7,
+        0
+      ],
+      "mirror_pixel": [
+        56,
+        64
+      ],
+      "mirrored_alpha": 252
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "strike",
+      "frame": 4,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_2_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        78,
+        58
+      ],
+      "rig_centered": [
+        14,
+        -6
+      ],
+      "mirror_pixel": [
+        49,
+        58
+      ],
+      "mirrored_alpha": 253
+    },
+    {
+      "form": "bigmouth_cover:2",
+      "pose": "strike",
+      "frame": 5,
+      "path": "game/tests/m16r_corgi/bigmouth_cover_2_strike.png",
+      "alpha": 253,
+      "ear_root_px": [
+        70,
+        47
+      ],
+      "rig_centered": [
+        6,
+        -17
+      ],
+      "mirror_pixel": [
+        57,
+        47
+      ],
+      "mirrored_alpha": 253
+    }
+  ]
+}

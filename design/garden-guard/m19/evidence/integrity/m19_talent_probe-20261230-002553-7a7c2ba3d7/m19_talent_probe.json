@@ -1,0 +1,1037 @@
+{
+  "checks": 163,
+  "complete": true,
+  "failures": [],
+  "rows": [
+    {
+      "gate": "",
+      "id": "roots",
+      "old": 1500,
+      "paid_price": 1500,
+      "rank": 1
+    },
+    {
+      "gate": "",
+      "id": "watch",
+      "old": 3000,
+      "paid_price": 3000,
+      "rank": 1
+    },
+    {
+      "gate": "G065",
+      "id": "watch",
+      "old": 9000,
+      "paid_price": 9000,
+      "rank": 2
+    },
+    {
+      "gate": "G130",
+      "id": "watch",
+      "old": 25000,
+      "paid_price": 20000,
+      "rank": 3
+    },
+    {
+      "gate": "",
+      "id": "orbit",
+      "old": 4500,
+      "paid_price": 4500,
+      "rank": 1
+    },
+    {
+      "gate": "",
+      "id": "paper",
+      "old": 4500,
+      "paid_price": 4500,
+      "rank": 1
+    },
+    {
+      "gate": "",
+      "id": "reach",
+      "old": 5400,
+      "paid_price": 5400,
+      "rank": 1
+    },
+    {
+      "gate": "",
+      "id": "strike",
+      "old": 9000,
+      "paid_price": 9000,
+      "rank": 1
+    },
+    {
+      "gate": "G065",
+      "id": "strike",
+      "old": 16000,
+      "paid_price": 16000,
+      "rank": 2
+    },
+    {
+      "gate": "G130",
+      "id": "strike",
+      "old": 40000,
+      "paid_price": 32000,
+      "rank": 3
+    },
+    {
+      "gate": "G010",
+      "id": "nurture",
+      "old": 13500,
+      "paid_price": 13500,
+      "rank": 1
+    },
+    {
+      "gate": "",
+      "id": "commands",
+      "old": 5400,
+      "paid_price": 5400,
+      "rank": 1
+    },
+    {
+      "gate": "",
+      "id": "bomb",
+      "old": 9000,
+      "paid_price": 9000,
+      "rank": 1
+    },
+    {
+      "gate": "",
+      "id": "hedge",
+      "old": 9000,
+      "paid_price": 9000,
+      "rank": 1
+    },
+    {
+      "gate": "G010",
+      "id": "signal",
+      "old": 13500,
+      "paid_price": 13500,
+      "rank": 1
+    },
+    {
+      "gate": "G070",
+      "id": "signal",
+      "old": 18000,
+      "paid_price": 18000,
+      "rank": 2
+    },
+    {
+      "gate": "G150",
+      "id": "signal",
+      "old": 42000,
+      "paid_price": 33600,
+      "rank": 3
+    },
+    {
+      "gate": "G040",
+      "id": "tide_reach",
+      "old": 8100,
+      "paid_price": 8100,
+      "rank": 1
+    },
+    {
+      "gate": "G060",
+      "id": "paper_reach",
+      "old": 8100,
+      "paid_price": 8100,
+      "rank": 1
+    },
+    {
+      "gate": "G010",
+      "id": "bomb_force",
+      "old": 8100,
+      "paid_price": 8100,
+      "rank": 1
+    },
+    {
+      "gate": "G060",
+      "id": "bomb_force",
+      "old": 14000,
+      "paid_price": 14000,
+      "rank": 2
+    },
+    {
+      "gate": "G140",
+      "id": "bomb_force",
+      "old": 38000,
+      "paid_price": 30400,
+      "rank": 3
+    },
+    {
+      "gate": "G045",
+      "id": "tide_damage",
+      "old": 10800,
+      "paid_price": 10800,
+      "rank": 1
+    },
+    {
+      "gate": "G070",
+      "id": "tide_damage",
+      "old": 15000,
+      "paid_price": 15000,
+      "rank": 2
+    },
+    {
+      "gate": "G145",
+      "id": "tide_damage",
+      "old": 42000,
+      "paid_price": 33600,
+      "rank": 3
+    },
+    {
+      "gate": "G065",
+      "id": "paper_guard",
+      "old": 10800,
+      "paid_price": 10800,
+      "rank": 1
+    },
+    {
+      "gate": "G025",
+      "id": "pantry",
+      "old": 10800,
+      "paid_price": 10800,
+      "rank": 1
+    },
+    {
+      "gate": "G025",
+      "id": "bomb_reach",
+      "old": 10800,
+      "paid_price": 10800,
+      "rank": 1
+    },
+    {
+      "gate": "G025",
+      "id": "whistle_force",
+      "old": 10800,
+      "paid_price": 10800,
+      "rank": 1
+    },
+    {
+      "gate": "G050",
+      "id": "tide_health",
+      "old": 12600,
+      "paid_price": 12600,
+      "rank": 1
+    },
+    {
+      "gate": "G075",
+      "id": "tide_health",
+      "old": 16000,
+      "paid_price": 16000,
+      "rank": 2
+    },
+    {
+      "gate": "G155",
+      "id": "tide_health",
+      "old": 43000,
+      "paid_price": 34400,
+      "rank": 3
+    },
+    {
+      "gate": "G070",
+      "id": "paper_damage",
+      "old": 12600,
+      "paid_price": 12600,
+      "rank": 1
+    },
+    {
+      "gate": "G085",
+      "id": "paper_damage",
+      "old": 16000,
+      "paid_price": 16000,
+      "rank": 2
+    },
+    {
+      "gate": "G160",
+      "id": "paper_damage",
+      "old": 44000,
+      "paid_price": 35200,
+      "rank": 3
+    },
+    {
+      "gate": "G040",
+      "id": "harvest_yield",
+      "old": 12600,
+      "paid_price": 12600,
+      "rank": 1
+    },
+    {
+      "gate": "G040",
+      "id": "bomb_finish",
+      "old": 12600,
+      "paid_price": 12600,
+      "rank": 1
+    },
+    {
+      "gate": "G085",
+      "id": "bomb_finish",
+      "old": 18000,
+      "paid_price": 18000,
+      "rank": 2
+    },
+    {
+      "gate": "G175",
+      "id": "bomb_finish",
+      "old": 48000,
+      "paid_price": 38400,
+      "rank": 3
+    },
+    {
+      "gate": "G040",
+      "id": "whistle_duration",
+      "old": 12600,
+      "paid_price": 12600,
+      "rank": 1
+    },
+    {
+      "gate": "G060",
+      "id": "tide_speed",
+      "old": 15300,
+      "paid_price": 15300,
+      "rank": 1
+    },
+    {
+      "gate": "G075",
+      "id": "paper_health",
+      "old": 15300,
+      "paid_price": 15300,
+      "rank": 1
+    },
+    {
+      "gate": "G090",
+      "id": "paper_health",
+      "old": 17500,
+      "paid_price": 17500,
+      "rank": 2
+    },
+    {
+      "gate": "G170",
+      "id": "paper_health",
+      "old": 46000,
+      "paid_price": 36800,
+      "rank": 3
+    },
+    {
+      "gate": "G060",
+      "id": "front_guard",
+      "old": 15300,
+      "paid_price": 15300,
+      "rank": 1
+    },
+    {
+      "gate": "G085",
+      "id": "front_guard",
+      "old": 18000,
+      "paid_price": 18000,
+      "rank": 2
+    },
+    {
+      "gate": "G165",
+      "id": "front_guard",
+      "old": 48000,
+      "paid_price": 38400,
+      "rank": 3
+    },
+    {
+      "gate": "G075",
+      "id": "harvest_shield",
+      "old": 18900,
+      "paid_price": 18900,
+      "rank": 1
+    },
+    {
+      "gate": "G006",
+      "id": "bark",
+      "old": 4200,
+      "paid_price": 4200,
+      "rank": 1
+    },
+    {
+      "gate": "G050",
+      "id": "bark",
+      "old": 7500,
+      "paid_price": 7500,
+      "rank": 2
+    },
+    {
+      "gate": "G105",
+      "id": "bark",
+      "old": 18000,
+      "paid_price": 14400,
+      "rank": 3
+    },
+    {
+      "gate": "G180",
+      "id": "bark",
+      "old": 38000,
+      "paid_price": 30400,
+      "rank": 4
+    },
+    {
+      "gate": "G250",
+      "id": "bark",
+      "old": 72000,
+      "paid_price": 57600,
+      "rank": 5
+    },
+    {
+      "gate": "G008",
+      "id": "herbs",
+      "old": 4800,
+      "paid_price": 4800,
+      "rank": 1
+    },
+    {
+      "gate": "G050",
+      "id": "herbs",
+      "old": 8500,
+      "paid_price": 8500,
+      "rank": 2
+    },
+    {
+      "gate": "G105",
+      "id": "herbs",
+      "old": 19000,
+      "paid_price": 15200,
+      "rank": 3
+    },
+    {
+      "gate": "G180",
+      "id": "herbs",
+      "old": 39500,
+      "paid_price": 31600,
+      "rank": 4
+    },
+    {
+      "gate": "G250",
+      "id": "herbs",
+      "old": 74000,
+      "paid_price": 59200,
+      "rank": 5
+    },
+    {
+      "gate": "G015",
+      "id": "fog_body",
+      "old": 6000,
+      "paid_price": 6000,
+      "rank": 1
+    },
+    {
+      "gate": "G065",
+      "id": "fog_body",
+      "old": 10500,
+      "paid_price": 10500,
+      "rank": 2
+    },
+    {
+      "gate": "G130",
+      "id": "fog_body",
+      "old": 24500,
+      "paid_price": 19600,
+      "rank": 3
+    },
+    {
+      "gate": "G030",
+      "id": "spore",
+      "old": 6500,
+      "paid_price": 6500,
+      "rank": 1
+    },
+    {
+      "gate": "G050",
+      "id": "spore",
+      "old": 10500,
+      "paid_price": 10500,
+      "rank": 2
+    },
+    {
+      "gate": "G105",
+      "id": "spore",
+      "old": 24000,
+      "paid_price": 19200,
+      "rank": 3
+    },
+    {
+      "gate": "G180",
+      "id": "spore",
+      "old": 45000,
+      "paid_price": 36000,
+      "rank": 4
+    },
+    {
+      "gate": "G250",
+      "id": "spore",
+      "old": 78000,
+      "paid_price": 62400,
+      "rank": 5
+    },
+    {
+      "gate": "G018",
+      "id": "sentinel",
+      "old": 7400,
+      "paid_price": 7400,
+      "rank": 1
+    },
+    {
+      "gate": "G055",
+      "id": "sentinel",
+      "old": 12000,
+      "paid_price": 12000,
+      "rank": 2
+    },
+    {
+      "gate": "G140",
+      "id": "sentinel",
+      "old": 32500,
+      "paid_price": 26000,
+      "rank": 3
+    },
+    {
+      "gate": "G080",
+      "id": "chime",
+      "old": 7200,
+      "paid_price": 7200,
+      "rank": 1
+    },
+    {
+      "gate": "G090",
+      "id": "chime",
+      "old": 12000,
+      "paid_price": 12000,
+      "rank": 2
+    },
+    {
+      "gate": "G130",
+      "id": "chime",
+      "old": 28000,
+      "paid_price": 22400,
+      "rank": 3
+    },
+    {
+      "gate": "G012",
+      "id": "aid",
+      "old": 5600,
+      "paid_price": 5600,
+      "rank": 1
+    },
+    {
+      "gate": "G050",
+      "id": "aid",
+      "old": 10000,
+      "paid_price": 10000,
+      "rank": 2
+    },
+    {
+      "gate": "G105",
+      "id": "aid",
+      "old": 22500,
+      "paid_price": 18000,
+      "rank": 3
+    },
+    {
+      "gate": "G180",
+      "id": "aid",
+      "old": 42000,
+      "paid_price": 33600,
+      "rank": 4
+    },
+    {
+      "gate": "G250",
+      "id": "aid",
+      "old": 77000,
+      "paid_price": 61600,
+      "rank": 5
+    },
+    {
+      "gate": "G020",
+      "id": "pod",
+      "old": 6500,
+      "paid_price": 6500,
+      "rank": 1
+    },
+    {
+      "gate": "G060",
+      "id": "pod",
+      "old": 12000,
+      "paid_price": 12000,
+      "rank": 2
+    },
+    {
+      "gate": "G150",
+      "id": "pod",
+      "old": 30000,
+      "paid_price": 24000,
+      "rank": 3
+    },
+    {
+      "gate": "G028",
+      "id": "trap",
+      "old": 8000,
+      "paid_price": 8000,
+      "rank": 1
+    },
+    {
+      "gate": "G075",
+      "id": "trap",
+      "old": 14000,
+      "paid_price": 14000,
+      "rank": 2
+    },
+    {
+      "gate": "G165",
+      "id": "trap",
+      "old": 36000,
+      "paid_price": 28800,
+      "rank": 3
+    },
+    {
+      "gate": "G035",
+      "id": "care",
+      "old": 10000,
+      "paid_price": 10000,
+      "rank": 1
+    },
+    {
+      "gate": "G075",
+      "id": "care",
+      "old": 16000,
+      "paid_price": 16000,
+      "rank": 2
+    },
+    {
+      "gate": "G155",
+      "id": "care",
+      "old": 39000,
+      "paid_price": 31200,
+      "rank": 3
+    },
+    {
+      "gate": "G042",
+      "id": "fog_stable",
+      "old": 9800,
+      "paid_price": 9800,
+      "rank": 1
+    },
+    {
+      "gate": "G090",
+      "id": "fog_stable",
+      "old": 16500,
+      "paid_price": 16500,
+      "rank": 2
+    },
+    {
+      "gate": "G180",
+      "id": "fog_stable",
+      "old": 42500,
+      "paid_price": 34000,
+      "rank": 3
+    },
+    {
+      "gate": "G085",
+      "id": "chime_stable",
+      "old": 10500,
+      "paid_price": 10500,
+      "rank": 1
+    },
+    {
+      "gate": "G095",
+      "id": "chime_stable",
+      "old": 17000,
+      "paid_price": 17000,
+      "rank": 2
+    },
+    {
+      "gate": "G185",
+      "id": "chime_stable",
+      "old": 44000,
+      "paid_price": 35200,
+      "rank": 3
+    },
+    {
+      "gate": "G031",
+      "id": "healer_body",
+      "old": 8500,
+      "paid_price": 8500,
+      "rank": 1
+    },
+    {
+      "gate": "G080",
+      "id": "healer_body",
+      "old": 14500,
+      "paid_price": 14500,
+      "rank": 2
+    },
+    {
+      "gate": "G165",
+      "id": "healer_body",
+      "old": 35000,
+      "paid_price": 28000,
+      "rank": 3
+    },
+    {
+      "gate": "G060",
+      "id": "claude_body",
+      "old": 9400,
+      "paid_price": 9400,
+      "rank": 1
+    },
+    {
+      "gate": "G085",
+      "id": "claude_body",
+      "old": 16000,
+      "paid_price": 16000,
+      "rank": 2
+    },
+    {
+      "gate": "G170",
+      "id": "claude_body",
+      "old": 38500,
+      "paid_price": 30800,
+      "rank": 3
+    },
+    {
+      "gate": "G120",
+      "id": "spec_bigmouth",
+      "old": 15000,
+      "paid_price": 12000,
+      "rank": 1
+    },
+    {
+      "gate": "G190",
+      "id": "spec_bigmouth",
+      "old": 26000,
+      "paid_price": 20800,
+      "rank": 2
+    },
+    {
+      "gate": "G270",
+      "id": "spec_bigmouth",
+      "old": 50000,
+      "paid_price": 40000,
+      "rank": 3
+    },
+    {
+      "gate": "G140",
+      "id": "spec_healer",
+      "old": 15000,
+      "paid_price": 12000,
+      "rank": 1
+    },
+    {
+      "gate": "G210",
+      "id": "spec_healer",
+      "old": 26000,
+      "paid_price": 20800,
+      "rank": 2
+    },
+    {
+      "gate": "G280",
+      "id": "spec_healer",
+      "old": 50000,
+      "paid_price": 40000,
+      "rank": 3
+    },
+    {
+      "gate": "G110",
+      "id": "spec_fog",
+      "old": 15000,
+      "paid_price": 12000,
+      "rank": 1
+    },
+    {
+      "gate": "G180",
+      "id": "spec_fog",
+      "old": 26000,
+      "paid_price": 20800,
+      "rank": 2
+    },
+    {
+      "gate": "G240",
+      "id": "spec_fog",
+      "old": 50000,
+      "paid_price": 40000,
+      "rank": 3
+    },
+    {
+      "gate": "G090",
+      "id": "spec_mushroom",
+      "old": 15000,
+      "paid_price": 15000,
+      "rank": 1
+    },
+    {
+      "gate": "G160",
+      "id": "spec_mushroom",
+      "old": 26000,
+      "paid_price": 20800,
+      "rank": 2
+    },
+    {
+      "gate": "G265",
+      "id": "spec_mushroom",
+      "old": 50000,
+      "paid_price": 40000,
+      "rank": 3
+    },
+    {
+      "gate": "G100",
+      "id": "spec_longneck",
+      "old": 15000,
+      "paid_price": 12000,
+      "rank": 1
+    },
+    {
+      "gate": "G170",
+      "id": "spec_longneck",
+      "old": 26000,
+      "paid_price": 20800,
+      "rank": 2
+    },
+    {
+      "gate": "G230",
+      "id": "spec_longneck",
+      "old": 50000,
+      "paid_price": 40000,
+      "rank": 3
+    },
+    {
+      "gate": "G150",
+      "id": "spec_bell",
+      "old": 15000,
+      "paid_price": 12000,
+      "rank": 1
+    },
+    {
+      "gate": "G220",
+      "id": "spec_bell",
+      "old": 26000,
+      "paid_price": 20800,
+      "rank": 2
+    },
+    {
+      "gate": "G290",
+      "id": "spec_bell",
+      "old": 50000,
+      "paid_price": 40000,
+      "rank": 3
+    },
+    {
+      "gate": "G130",
+      "id": "spec_deepseek",
+      "old": 15000,
+      "paid_price": 12000,
+      "rank": 1
+    },
+    {
+      "gate": "G200",
+      "id": "spec_deepseek",
+      "old": 26000,
+      "paid_price": 20800,
+      "rank": 2
+    },
+    {
+      "gate": "G260",
+      "id": "spec_deepseek",
+      "old": 50000,
+      "paid_price": 40000,
+      "rank": 3
+    },
+    {
+      "gate": "G125",
+      "id": "spec_claude",
+      "old": 15000,
+      "paid_price": 12000,
+      "rank": 1
+    },
+    {
+      "gate": "G195",
+      "id": "spec_claude",
+      "old": 26000,
+      "paid_price": 20800,
+      "rank": 2
+    },
+    {
+      "gate": "G250",
+      "id": "spec_claude",
+      "old": 50000,
+      "paid_price": 40000,
+      "rank": 3
+    },
+    {
+      "gate": "G010",
+      "id": "irrigation",
+      "old": 4500,
+      "paid_price": 4500,
+      "rank": 1
+    },
+    {
+      "gate": "G030",
+      "id": "irrigation",
+      "old": 8200,
+      "paid_price": 8200,
+      "rank": 2
+    },
+    {
+      "gate": "G055",
+      "id": "irrigation",
+      "old": 14500,
+      "paid_price": 14500,
+      "rank": 3
+    },
+    {
+      "gate": "G085",
+      "id": "irrigation",
+      "old": 26000,
+      "paid_price": 26000,
+      "rank": 4
+    },
+    {
+      "gate": "G120",
+      "id": "irrigation",
+      "old": 43000,
+      "paid_price": 43000,
+      "rank": 5
+    },
+    {
+      "gate": "G015",
+      "id": "cultivation",
+      "old": 5200,
+      "paid_price": 5200,
+      "rank": 1
+    },
+    {
+      "gate": "G038",
+      "id": "cultivation",
+      "old": 9400,
+      "paid_price": 9400,
+      "rank": 2
+    },
+    {
+      "gate": "G065",
+      "id": "cultivation",
+      "old": 17000,
+      "paid_price": 17000,
+      "rank": 3
+    },
+    {
+      "gate": "G095",
+      "id": "cultivation",
+      "old": 28500,
+      "paid_price": 28500,
+      "rank": 4
+    },
+    {
+      "gate": "G135",
+      "id": "cultivation",
+      "old": 48000,
+      "paid_price": 48000,
+      "rank": 5
+    },
+    {
+      "gate": "G025",
+      "id": "storage",
+      "old": 6400,
+      "paid_price": 6400,
+      "rank": 1
+    },
+    {
+      "gate": "G060",
+      "id": "storage",
+      "old": 13200,
+      "paid_price": 13200,
+      "rank": 2
+    },
+    {
+      "gate": "G105",
+      "id": "storage",
+      "old": 25500,
+      "paid_price": 25500,
+      "rank": 3
+    },
+    {
+      "gate": "G042",
+      "id": "caretaker",
+      "old": 9800,
+      "paid_price": 9800,
+      "rank": 1
+    },
+    {
+      "gate": "G080",
+      "id": "caretaker",
+      "old": 19800,
+      "paid_price": 19800,
+      "rank": 2
+    },
+    {
+      "gate": "G125",
+      "id": "caretaker",
+      "old": 36000,
+      "paid_price": 36000,
+      "rank": 3
+    }
+  ],
+  "scope": {
+    "fixture": "Late offers use synthetic gate history and credited funds. Prices are compared to same-process historical registry, not just UI.",
+    "formal_scene": "res://scenes/garden_guard/campaign.tscn",
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "native_rendered": true,
+    "natural": "New isolated slot, opening 6000, root talent purchase via UI. Not player playtest.",
+    "reload": "Full scene, wallet store and model torn down and reopened from disk in same process.",
+    "user_root": "D:/code/rabbit new art/cute-/tmp/checks/m19-cfa209505e024d7084e1fd26822c2fb2/APPDATA/GardenGuard"
+  },
+  "transactions": [
+    {
+      "after": 4500,
+      "before": 6000,
+      "event": "fresh roots real double click"
+    },
+    {
+      "active_ms": 0,
+      "applied": -1500,
+      "balance_after": 4500,
+      "balance_before": 6000,
+      "ok": true,
+      "reason": "",
+      "requested": -1500,
+      "rules_version": 3,
+      "source": "talent",
+      "tx_id": "talent/roots/1"
+    },
+    {
+      "active_ms": 0,
+      "applied": -12000,
+      "balance_after": 52500,
+      "balance_before": 64500,
+      "ok": true,
+      "reason": "",
+      "requested": -12000,
+      "rules_version": 3,
+      "source": "specialization",
+      "tx_id": "specialization/spec_longneck/1"
+    },
+    {
+      "active_ms": 0,
+      "applied": -20800,
+      "balance_after": 31700,
+      "balance_before": 52500,
+      "ok": true,
+      "reason": "",
+      "requested": -20800,
+      "rules_version": 3,
+      "source": "specialization",
+      "tx_id": "specialization/spec_longneck/2"
+    },
+    {
+      "active_ms": 0,
+      "applied": -15000,
+      "balance_after": 16700,
+      "balance_before": 31700,
+      "ok": true,
+      "reason": "",
+      "requested": -15000,
+      "rules_version": 3,
+      "source": "specialization",
+      "tx_id": "specialization/spec_mushroom/1"
+    }
+  ]
+}

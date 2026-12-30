@@ -65,6 +65,50 @@ static func compare_assets(t)->void:
 		t.verify(Wardrobe16.CUFF in profile.cosmetics.owned and t.app.model.cosmetic_shop.outfit(profile,paid.actor).get("head","")==Wardrobe16.CUFF,"actual M16 bought ear cuff remains worn after cold restart")
 	t.verify(differences.is_empty(),"same player: complete inventory/settings/progression/treasures/talents after process restart")
 	await t.shot("reopened-main")
+## Use the real GUI input queue, never ensure_control_visible() or mutate the
+## scrollbar. A product with only a clipped edge is not safe to select by its
+## full rect centre. The historical driver uses Viewport.push_input too; the
+## M16R standalone test separately proves native Win32 wheel/button delivery.
+static func select_visible_product(t,shop,tile:Control,best:String)->bool:
+	var scroll:ScrollContainer=shop.scroll
+	if not require_(t,is_instance_valid(scroll) and scroll.is_ancestor_of(tile),"purchase card belongs to actual scrollable shelf"):return false
+	var vp:Viewport=scroll.get_viewport()
+	var trace:Array=[]
+	t.opening["natural_shop_scroll"]={"sku":best,"method":"Viewport.push_input wheel and actual clipped card click","trace":trace}
+	var stuck:=0
+	await t.frames(6)
+	for i in 64:
+		var card:Control=shop.grid.get_node_or_null("Product_"+best) as Control
+		if not require_(t,is_instance_valid(card) and card.is_visible_in_tree(),"target product remains on actual shelf"):return false
+		var field:Rect2=scroll.get_global_transform_with_canvas()*Rect2(Vector2.ZERO,scroll.size)
+		var clip:Rect2=field.intersection(scroll.get_viewport_rect())
+		if not require_(t,clip.size.x>32 and clip.size.y>32,"actual product scroller is exposed"):return false
+		var full:Rect2=card.get_global_transform_with_canvas()*Rect2(Vector2.ZERO,card.size)
+		var exposed:Rect2=full.intersection(clip.grow(-8))
+		var pos:=scroll.scroll_vertical
+		var step:Dictionary={"position":pos,"card":str(full),"visible":str(exposed),"shelf":str(clip)}
+		trace.append(step)
+		if exposed.size.x>=20 and exposed.size.y>=30:
+			var target:=exposed.get_center()
+			step["click"]=str(target)
+			await t.click_point(target)
+			await t.frames(6)
+			return require_(t,shop.selected.get("id","")==best,"actual click selected exact SKU "+best)
+		var direction:=MOUSE_BUTTON_WHEEL_DOWN if full.position.y>=clip.end.y-38.0 else MOUSE_BUTTON_WHEEL_UP
+		var hover:=clip.get_center()
+		var move:=InputEventMouseMotion.new();move.position=hover;move.global_position=hover;move.relative=Vector2.ONE
+		vp.push_input(move,true)
+		for pressed in [true,false]:
+			var wheel:=InputEventMouseButton.new()
+			wheel.position=hover;wheel.global_position=hover;wheel.button_index=direction;wheel.pressed=pressed;wheel.factor=1.0
+			vp.push_input(wheel,true);await t.frames(1)
+		await t.frames(4)
+		step["after_wheel"]=scroll.scroll_vertical
+		step["wheel"]="down" if direction==MOUSE_BUTTON_WHEEL_DOWN else "up"
+		stuck=stuck+1 if pos==scroll.scroll_vertical else 0
+		if stuck>=4:break
+	return require_(t,false,"product unavailable after real wheel input; see natural_shop_scroll trace")
+
 static func cross_mode(t)->void:
 	var app=t.app
 	var m=app.model
@@ -120,11 +164,9 @@ static func cross_mode(t)->void:
 			best=key;price=cost;tile=cell
 	if not require_(t,is_instance_valid(tile),("affordable actual M16 ear cuff from natural G004 income" if modern else "affordable genuine guardian hat from natural G004 income")):return
 	var before:=int(p.coins)
-	var ancestor:Node=tile.get_parent()
-	while ancestor!=null and not ancestor is ScrollContainer:ancestor=ancestor.get_parent()
-	if ancestor is ScrollContainer:ancestor.ensure_control_visible(tile);await t.frames(3)
-	await t.click_control(tile);await t.frames(5)
-	if not require_(t,not shop.buy_button.disabled,"real purchase control enabled"):return
+	if not await select_visible_product(t,shop,tile,best):return
+	if not require_(t,shop.draft().get(m.cosmetic_shop.by_id[best].slot,"")==best and best not in p.cosmetics.owned and int(p.coins)==before,"real product trial previews exact item without charging"):return
+	if not require_(t,shop.buy_button.is_visible_in_tree() and not shop.buy_button.disabled,"real purchase control enabled"):return
 	await t.click_control(shop.action_button);await t.frames(5)
 	t.verify(best in p.cosmetics.owned and int(p.coins)==before-price,("actual ear cuff ownership and exact single debit" if modern else "actual hat ownership and exact single debit"))
 	# Current player storefront buys and equips atomically with one button.

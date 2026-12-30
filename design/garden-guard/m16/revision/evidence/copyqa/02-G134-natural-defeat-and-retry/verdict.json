@@ -1,0 +1,29 @@
+{
+  "ok": false,
+  "exit": 1,
+  "idle": true,
+  "checks": 8,
+  "errors": [],
+  "notes": [],
+  "failures": [
+    {
+      "id": "real independent four-grain corgi payments",
+      "observed": [],
+      "ok": false
+    },
+    {
+      "id": "confirmed third hits during real combat",
+      "observed": {},
+      "ok": false
+    },
+    {
+      "id": "ordinary damage not double-counted; third-hit contacts agree with actual HP settlement",
+      "observed": [
+        0,
+        0
+      ],
+      "ok": false
+    }
+  ],
+  "realized": {}
+}

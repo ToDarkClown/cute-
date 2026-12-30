@@ -1,0 +1,1924 @@
+{
+  "checks": [
+    {
+      "id": "fresh disposable player slot",
+      "ok": true
+    },
+    {
+      "id": "official isolated C progression at G227",
+      "observed": {
+        "actual_balance": 529700,
+        "actual_ranks": {
+          "aid": 3,
+          "bark": 3,
+          "commands": 1,
+          "front_guard": 2,
+          "harvest_shield": 1,
+          "harvest_yield": 1,
+          "herbs": 3,
+          "nurture": 1,
+          "orbit": 1,
+          "pantry": 1,
+          "paper": 1,
+          "reach": 1,
+          "roots": 1,
+          "sentinel": 3,
+          "spec_bigmouth": 2,
+          "spec_claude": 2,
+          "spec_healer": 2,
+          "spec_mushroom": 2,
+          "spore": 3,
+          "strike": 2,
+          "watch": 3
+        },
+        "actual_spent": 529400,
+        "available": true,
+        "exact": true,
+        "expected_balance": 529700.0,
+        "expected_ranks": {
+          "aid": 3.0,
+          "bark": 3.0,
+          "commands": 1.0,
+          "front_guard": 2.0,
+          "harvest_shield": 1.0,
+          "harvest_yield": 1.0,
+          "herbs": 3.0,
+          "nurture": 1.0,
+          "orbit": 1.0,
+          "pantry": 1.0,
+          "paper": 1.0,
+          "reach": 1.0,
+          "roots": 1.0,
+          "sentinel": 3.0,
+          "spec_bigmouth": 2.0,
+          "spec_claude": 2.0,
+          "spec_healer": 2.0,
+          "spec_mushroom": 2.0,
+          "spore": 3.0,
+          "strike": 2.0,
+          "watch": 3.0
+        },
+        "expected_spent": 529400.0,
+        "fixture": "separate-C",
+        "gid": "G227",
+        "model_error": "",
+        "predecessors": 226,
+        "store_error": "",
+        "store_revision": 265
+      },
+      "ok": true
+    },
+    {
+      "id": "legal v4 reward mission_1_form",
+      "ok": true
+    },
+    {
+      "id": "legal v4 reward mission_1_rework_2",
+      "ok": true
+    },
+    {
+      "id": "legal focus policy decline mission_1_ordinary_3",
+      "ok": true
+    },
+    {
+      "id": "legal v4 reward mission_1_ordinary_5",
+      "ok": true
+    },
+    {
+      "id": "legal focus policy decline mission_1_rework_6",
+      "ok": true
+    },
+    {
+      "id": "complete real battle settlement",
+      "observed": "victory",
+      "ok": true
+    },
+    {
+      "id": "real independent four-grain corgi payments",
+      "observed": [
+        [
+          2,
+          "bigmouth",
+          "bigmouth_bump",
+          1,
+          4,
+          14
+        ],
+        [
+          3,
+          "bigmouth",
+          "bigmouth_bump",
+          2,
+          4,
+          6
+        ],
+        [
+          4,
+          "bigmouth",
+          "bigmouth_bump",
+          1,
+          4,
+          3
+        ],
+        [
+          5,
+          "bigmouth",
+          "bigmouth_bump",
+          2,
+          4,
+          5
+        ],
+        [
+          5,
+          "bigmouth",
+          "bigmouth_bump",
+          1,
+          4,
+          1
+        ],
+        [
+          6,
+          "bigmouth",
+          "bigmouth_bump",
+          2,
+          4,
+          4
+        ],
+        [
+          6,
+          "bigmouth",
+          "bigmouth_bump",
+          1,
+          4,
+          0
+        ],
+        [
+          7,
+          "bigmouth",
+          "bigmouth_bump",
+          2,
+          4,
+          4
+        ],
+        [
+          8,
+          "bigmouth",
+          "bigmouth_bump",
+          1,
+          4,
+          3
+        ],
+        [
+          9,
+          "bigmouth",
+          "bigmouth_bump",
+          1,
+          4,
+          5
+        ],
+        [
+          9,
+          "bigmouth",
+          "bigmouth_bump",
+          2,
+          4,
+          1
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "id": "confirmed third hits during real combat",
+      "observed": {
+        "bigmouth_bump/1/m16_shoulder": 29,
+        "bigmouth_bump/2/m16_charge_wave": 53
+      },
+      "ok": true
+    },
+    {
+      "id": "ordinary damage not double-counted; third-hit contacts agree with actual HP settlement",
+      "observed": [
+        82,
+        82
+      ],
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "mode": "field",
+  "run": {
+    "actual_hp_and_shields": {
+      "by_form": {
+        "bigmouth_bump/1": {
+          "contacts": 29,
+          "primary_actual_hp": 376,
+          "shield_received": 0,
+          "tail_actual_hp": 68
+        },
+        "bigmouth_bump/2": {
+          "contacts": 53,
+          "primary_actual_hp": 952,
+          "shield_received": 0,
+          "tail_actual_hp": 586
+        }
+      },
+      "distinct_third_hits": 82,
+      "first_actual_hits": [
+        {
+          "action": "m16_shoulder",
+          "enemy": 46,
+          "guard": 1,
+          "hp_lost": 11,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 0,
+          "tick": 1557,
+          "tier": 1,
+          "wave": 2
+        },
+        {
+          "action": "m16_shoulder",
+          "enemy": 51,
+          "guard": 1,
+          "hp_lost": 23,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 0,
+          "tick": 1674,
+          "tier": 1,
+          "wave": 2
+        },
+        {
+          "action": "m16_shoulder",
+          "enemy": 41,
+          "guard": 1,
+          "hp_lost": 16,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 0,
+          "tick": 1801,
+          "tier": 1,
+          "wave": 2
+        },
+        {
+          "action": "m16_shoulder",
+          "enemy": 38,
+          "guard": 1,
+          "hp_lost": 9,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 0,
+          "tick": 1864,
+          "tier": 1,
+          "wave": 2
+        },
+        {
+          "action": "m16_charge_wave",
+          "enemy": 81,
+          "guard": 1,
+          "hp_lost": 17,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 13,
+          "tick": 999,
+          "tier": 2,
+          "wave": 3
+        },
+        {
+          "action": "m16_charge_wave",
+          "enemy": 72,
+          "guard": 1,
+          "hp_lost": 32,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 5,
+          "tick": 1216,
+          "tier": 2,
+          "wave": 3
+        },
+        {
+          "action": "m16_charge_wave",
+          "enemy": 71,
+          "guard": 1,
+          "hp_lost": 17,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 5,
+          "tick": 1354,
+          "tier": 2,
+          "wave": 3
+        },
+        {
+          "action": "m16_charge_wave",
+          "enemy": 55,
+          "guard": 1,
+          "hp_lost": 16,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 5,
+          "tick": 1417,
+          "tier": 2,
+          "wave": 3
+        },
+        {
+          "action": "m16_charge_wave",
+          "enemy": 58,
+          "guard": 1,
+          "hp_lost": 16,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 8,
+          "tick": 1480,
+          "tier": 2,
+          "wave": 3
+        },
+        {
+          "action": "m16_charge_wave",
+          "enemy": 58,
+          "guard": 1,
+          "hp_lost": 16,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 8,
+          "tick": 1543,
+          "tier": 2,
+          "wave": 3
+        },
+        {
+          "action": "m16_charge_wave",
+          "enemy": 70,
+          "guard": 1,
+          "hp_lost": 37,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 5,
+          "tick": 1606,
+          "tier": 2,
+          "wave": 3
+        },
+        {
+          "action": "m16_charge_wave",
+          "enemy": 67,
+          "guard": 1,
+          "hp_lost": 16,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 5,
+          "tick": 1669,
+          "tier": 2,
+          "wave": 3
+        },
+        {
+          "action": "m16_charge_wave",
+          "enemy": 64,
+          "guard": 1,
+          "hp_lost": 14,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 0,
+          "tick": 1732,
+          "tier": 2,
+          "wave": 3
+        },
+        {
+          "action": "m16_charge_wave",
+          "enemy": 101,
+          "guard": 1,
+          "hp_lost": 20,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 0,
+          "tick": 1031,
+          "tier": 2,
+          "wave": 4
+        },
+        {
+          "action": "m16_charge_wave",
+          "enemy": 100,
+          "guard": 1,
+          "hp_lost": 33,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 0,
+          "tick": 1202,
+          "tier": 2,
+          "wave": 4
+        },
+        {
+          "action": "m16_charge_wave",
+          "enemy": 95,
+          "guard": 1,
+          "hp_lost": 16,
+          "route": "bigmouth_bump",
+          "shield_received": 0,
+          "tail_hp_lost": 0,
+          "tick": 1338,
+          "tier": 2,
+          "wave": 4
+        }
+      ],
+      "own_bash_shield_absorbed": 0,
+      "scope": "primary HP includes the basic attack; do not add it to ordinary attack damage. Shield granted and absorbed are different."
+    },
+    "growth": {
+      "actual_balance": 529700,
+      "actual_ranks": {
+        "aid": 3,
+        "bark": 3,
+        "commands": 1,
+        "front_guard": 2,
+        "harvest_shield": 1,
+        "harvest_yield": 1,
+        "herbs": 3,
+        "nurture": 1,
+        "orbit": 1,
+        "pantry": 1,
+        "paper": 1,
+        "reach": 1,
+        "roots": 1,
+        "sentinel": 3,
+        "spec_bigmouth": 2,
+        "spec_claude": 2,
+        "spec_healer": 2,
+        "spec_mushroom": 2,
+        "spore": 3,
+        "strike": 2,
+        "watch": 3
+      },
+      "actual_spent": 529400,
+      "available": true,
+      "exact": true,
+      "expected_balance": 529700.0,
+      "expected_ranks": {
+        "aid": 3.0,
+        "bark": 3.0,
+        "commands": 1.0,
+        "front_guard": 2.0,
+        "harvest_shield": 1.0,
+        "harvest_yield": 1.0,
+        "herbs": 3.0,
+        "nurture": 1.0,
+        "orbit": 1.0,
+        "pantry": 1.0,
+        "paper": 1.0,
+        "reach": 1.0,
+        "roots": 1.0,
+        "sentinel": 3.0,
+        "spec_bigmouth": 2.0,
+        "spec_claude": 2.0,
+        "spec_healer": 2.0,
+        "spec_mushroom": 2.0,
+        "spore": 3.0,
+        "strike": 2.0,
+        "watch": 3.0
+      },
+      "expected_spent": 529400.0,
+      "fixture": "separate-C",
+      "gid": "G227",
+      "model_error": "",
+      "predecessors": 226,
+      "store_error": "",
+      "store_revision": 265
+    },
+    "map": "G227",
+    "opening": {
+      "draw_seed": 3572506683,
+      "goal": "survive",
+      "grain": 19,
+      "hp": 10
+    },
+    "realized_special": {
+      "bigmouth_bump/1/m16_shoulder": 29,
+      "bigmouth_bump/2/m16_charge_wave": 53
+    },
+    "result": {
+      "actual_bell_speedup_targets": {},
+      "challenge_paid_casts": [],
+      "chosen_routes": {
+        "bigmouth": "bigmouth_bump"
+      },
+      "e1_count": 6,
+      "e1_first_wave": 2,
+      "e2_count": 5,
+      "e2_first_wave": 3,
+      "enemy_threats": {
+        "armadillo": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 23,
+          "warnings": 0
+        },
+        "brass_beetle": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 3,
+          "warnings": 0
+        },
+        "chestnut_slinger": {
+          "burrows": 0,
+          "ember_guard_hp": 457,
+          "ember_hits": 95,
+          "leaks": 0,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 14,
+          "warnings": 104
+        },
+        "clover_medic": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 2,
+          "warnings": 0
+        },
+        "herb_snail": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 4,
+          "warnings": 26
+        },
+        "roller": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 1,
+          "warnings": 0
+        },
+        "shell_slime": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 17,
+          "warnings": 0
+        },
+        "shell_thrower": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 100,
+          "shell_guard_hp": 885,
+          "spawned": 13,
+          "warnings": 108
+        },
+        "slime": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 56,
+          "warnings": 0
+        },
+        "slimelet": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 46,
+          "warnings": 0
+        },
+        "sprout_slime": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 23,
+          "warnings": 0
+        },
+        "wind_hare": {
+          "burrows": 0,
+          "ember_guard_hp": 0,
+          "ember_hits": 0,
+          "leaks": 0,
+          "ranged_hits": 0,
+          "shell_guard_hp": 0,
+          "spawned": 24,
+          "warnings": 0
+        }
+      },
+      "evolutions": [
+        [
+          2,
+          "bigmouth",
+          "bigmouth_bump",
+          1,
+          4,
+          14
+        ],
+        [
+          3,
+          "bigmouth",
+          "bigmouth_bump",
+          2,
+          4,
+          6
+        ],
+        [
+          4,
+          "bigmouth",
+          "bigmouth_bump",
+          1,
+          4,
+          3
+        ],
+        [
+          5,
+          "bigmouth",
+          "bigmouth_bump",
+          2,
+          4,
+          5
+        ],
+        [
+          5,
+          "bigmouth",
+          "bigmouth_bump",
+          1,
+          4,
+          1
+        ],
+        [
+          6,
+          "bigmouth",
+          "bigmouth_bump",
+          2,
+          4,
+          4
+        ],
+        [
+          6,
+          "bigmouth",
+          "bigmouth_bump",
+          1,
+          4,
+          0
+        ],
+        [
+          7,
+          "bigmouth",
+          "bigmouth_bump",
+          2,
+          4,
+          4
+        ],
+        [
+          8,
+          "bigmouth",
+          "bigmouth_bump",
+          1,
+          4,
+          3
+        ],
+        [
+          9,
+          "bigmouth",
+          "bigmouth_bump",
+          1,
+          4,
+          5
+        ],
+        [
+          9,
+          "bigmouth",
+          "bigmouth_bump",
+          2,
+          4,
+          1
+        ]
+      ],
+      "first_3_spends": [
+        [
+          1,
+          "recruit",
+          "bigmouth@35",
+          2,
+          23
+        ],
+        [
+          1,
+          "recruit",
+          "longneck@38",
+          4,
+          19
+        ],
+        [
+          1,
+          "recruit",
+          "bigmouth@37",
+          2,
+          17
+        ]
+      ],
+      "first_affordable_wave": 2,
+      "food_end": 1,
+      "guardian_metrics": {
+        "bigmouth": {
+          "blocks": 209,
+          "damage": 9932,
+          "heals": 0,
+          "hits": 854,
+          "pushes": 0,
+          "real_hp_damage": 8264,
+          "shield_damage": 0,
+          "shields": 0,
+          "slows": 0
+        },
+        "healer": {
+          "blocks": 0,
+          "damage": 0,
+          "heals": 1642,
+          "hits": 0,
+          "pushes": 0,
+          "real_hp_damage": 0,
+          "shield_damage": 0,
+          "shields": 0,
+          "slows": 0
+        },
+        "longneck": {
+          "blocks": 0,
+          "damage": 127,
+          "heals": 0,
+          "hits": 12,
+          "pushes": 0,
+          "real_hp_damage": 117,
+          "shield_damage": 0,
+          "shields": 0,
+          "slows": 0
+        },
+        "mushroom": {
+          "blocks": 0,
+          "damage": 729,
+          "heals": 0,
+          "hits": 71,
+          "pushes": 0,
+          "real_hp_damage": 710,
+          "shield_damage": 0,
+          "shields": 0,
+          "slows": 0
+        }
+      },
+      "hp": 10,
+      "id": "G227",
+      "leaks_total": 0,
+      "paid_treasure": 0,
+      "phase": "victory",
+      "placements": [
+        [
+          1,
+          "bigmouth",
+          35,
+          false,
+          2
+        ],
+        [
+          1,
+          "longneck",
+          38,
+          true,
+          4
+        ],
+        [
+          1,
+          "bigmouth",
+          37,
+          false,
+          2
+        ],
+        [
+          1,
+          "healer",
+          36,
+          false,
+          2
+        ],
+        [
+          1,
+          "bigmouth",
+          39,
+          false,
+          2
+        ],
+        [
+          2,
+          "healer",
+          38,
+          true,
+          2
+        ],
+        [
+          2,
+          "bigmouth",
+          105,
+          false,
+          2
+        ],
+        [
+          2,
+          "mushroom",
+          86,
+          false,
+          6
+        ],
+        [
+          2,
+          "bigmouth",
+          83,
+          false,
+          2
+        ],
+        [
+          3,
+          "mushroom",
+          86,
+          false,
+          6
+        ],
+        [
+          4,
+          "bigmouth",
+          105,
+          false,
+          2
+        ],
+        [
+          7,
+          "bigmouth",
+          105,
+          false,
+          2
+        ],
+        [
+          7,
+          "bigmouth",
+          87,
+          false,
+          2
+        ],
+        [
+          8,
+          "bigmouth",
+          85,
+          false,
+          2
+        ]
+      ],
+      "profile": "corgi-recruit-before-casting",
+      "qid": "G227",
+      "range_mode": "trial_60",
+      "route_totals": {
+        "bigmouth_bump": {
+          "bump": 99,
+          "charge": 175,
+          "m16_charge_wave": 53,
+          "m16_shoulder": 29,
+          "push": 16
+        }
+      },
+      "route_triggers_by_tier": {
+        "bigmouth_bump/0/bump": 99,
+        "bigmouth_bump/0/charge": 110,
+        "bigmouth_bump/1/charge": 22,
+        "bigmouth_bump/1/m16_shoulder": 29,
+        "bigmouth_bump/1/push": 2,
+        "bigmouth_bump/2/charge": 43,
+        "bigmouth_bump/2/m16_charge_wave": 53,
+        "bigmouth_bump/2/push": 14
+      },
+      "spawn_hp_bins": {
+        "later/ordinary": {
+          "first": {
+            "actor": "slime",
+            "actual_max": 32,
+            "armor": 0,
+            "base": 29,
+            "expected_max": 32,
+            "first_seen_hp": 21,
+            "id": 34,
+            "native_before_scaling": 29,
+            "origin": "ordinary",
+            "passed": true,
+            "tick": 1,
+            "wave": 2
+          },
+          "mismatches": 0,
+          "seen": 77
+        },
+        "later/ordinary/armor": {
+          "first": {
+            "actor": "armadillo",
+            "actual_max": 43,
+            "armor": 10,
+            "base": 39,
+            "expected_max": 43,
+            "first_seen_hp": 43,
+            "id": 35,
+            "native_before_scaling": 39,
+            "origin": "ordinary",
+            "passed": true,
+            "tick": 19,
+            "wave": 2
+          },
+          "mismatches": 0,
+          "seen": 85
+        },
+        "later/split": {
+          "first": {
+            "actor": "slimelet",
+            "actual_max": 17,
+            "armor": 0,
+            "base": 15,
+            "expected_max": 17,
+            "first_seen_hp": 17,
+            "id": 76,
+            "native_before_scaling": 15,
+            "origin": "split",
+            "passed": true,
+            "tick": 599,
+            "wave": 3
+          },
+          "mismatches": 0,
+          "seen": 40
+        },
+        "opening/ordinary": {
+          "first": {
+            "actor": "shell_thrower",
+            "actual_max": 53,
+            "armor": 0,
+            "base": 53,
+            "expected_max": 53,
+            "first_seen_hp": 53,
+            "id": 6,
+            "native_before_scaling": 53,
+            "origin": "ordinary",
+            "passed": true,
+            "tick": 1,
+            "wave": 1
+          },
+          "mismatches": 0,
+          "seen": 13
+        },
+        "opening/ordinary/armor": {
+          "first": {
+            "actor": "sprout_slime",
+            "actual_max": 41,
+            "armor": 15,
+            "base": 41,
+            "expected_max": 41,
+            "first_seen_hp": 41,
+            "id": 7,
+            "native_before_scaling": 41,
+            "origin": "ordinary",
+            "passed": true,
+            "tick": 14,
+            "wave": 1
+          },
+          "mismatches": 0,
+          "seen": 5
+        },
+        "opening/split": {
+          "first": {
+            "actor": "slimelet",
+            "actual_max": 15,
+            "armor": 0,
+            "base": 15,
+            "expected_max": 15,
+            "first_seen_hp": 15,
+            "id": 24,
+            "native_before_scaling": 15,
+            "origin": "split",
+            "passed": true,
+            "tick": 1236,
+            "wave": 1
+          },
+          "mismatches": 0,
+          "seen": 6
+        }
+      },
+      "special_goal": {
+        "kind": "survive"
+      },
+      "tier_unit_ticks": [
+        43428,
+        6539,
+        23210
+      ],
+      "treasures_broken": [],
+      "unseals": [
+        [
+          1,
+          36,
+          2
+        ]
+      ],
+      "waves": [
+        {
+          "food": 11,
+          "hp": 10,
+          "kills": 24,
+          "leaks": 0,
+          "ledger": {
+            "E1": 0,
+            "E2": 0,
+            "closing": 11,
+            "deployed_cells": 3,
+            "harvest": 6,
+            "harvest_receipts": [
+              {
+                "base": 6,
+                "bonus": 2,
+                "displayed": 6,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 4,
+                "net": 6,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 0,
+                "quoted": 6,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 1
+              }
+            ],
+            "harvest_skipped": false,
+            "opening": 19,
+            "other_net": 0,
+            "recruit": 12,
+            "tools": 0,
+            "unseal": 2
+          },
+          "phase": "prep",
+          "rewards": [
+            [
+              "mission_1_form",
+              "bigmouth_bump",
+              true
+            ]
+          ],
+          "ticks": 1760,
+          "wave": 1
+        },
+        {
+          "food": 2,
+          "hp": 10,
+          "kills": 18,
+          "leaks": 0,
+          "ledger": {
+            "E1": 4,
+            "E2": 0,
+            "closing": 2,
+            "deployed_cells": 5,
+            "harvest": 7,
+            "harvest_receipts": [
+              {
+                "base": 2,
+                "bonus": 0,
+                "displayed": 2,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 2,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 0,
+                "quoted": 2,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 2
+              },
+              {
+                "base": 3,
+                "bonus": 1,
+                "displayed": 3,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 3,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 1,
+                "quoted": 3,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 2
+              },
+              {
+                "base": 2,
+                "bonus": 0,
+                "displayed": 2,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 2,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 2,
+                "quoted": 2,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 2
+              }
+            ],
+            "harvest_skipped": false,
+            "opening": 11,
+            "other_net": 0,
+            "recruit": 12,
+            "tools": 0,
+            "unseal": 0
+          },
+          "phase": "prep",
+          "rewards": [
+            [
+              "mission_1_rework_2",
+              "herbs",
+              true
+            ]
+          ],
+          "ticks": 1865,
+          "wave": 2
+        },
+        {
+          "food": 0,
+          "hp": 10,
+          "kills": 31,
+          "leaks": 0,
+          "ledger": {
+            "E1": 0,
+            "E2": 4,
+            "closing": 0,
+            "deployed_cells": 5,
+            "harvest": 8,
+            "harvest_receipts": [
+              {
+                "base": 3,
+                "bonus": 1,
+                "displayed": 3,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 3,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 0,
+                "quoted": 3,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 3
+              },
+              {
+                "base": 2,
+                "bonus": 0,
+                "displayed": 2,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 2,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 1,
+                "quoted": 2,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 3
+              },
+              {
+                "base": 3,
+                "bonus": 1,
+                "displayed": 3,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 3,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 2,
+                "quoted": 3,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 3
+              }
+            ],
+            "harvest_skipped": false,
+            "opening": 2,
+            "other_net": 0,
+            "recruit": 6,
+            "tools": 0,
+            "unseal": 0
+          },
+          "phase": "prep",
+          "rewards": [
+            [
+              "mission_1_ordinary_3",
+              "PASS_FOCUS",
+              true
+            ]
+          ],
+          "ticks": 1908,
+          "wave": 3
+        },
+        {
+          "food": 1,
+          "hp": 10,
+          "kills": 18,
+          "leaks": 0,
+          "ledger": {
+            "E1": 4,
+            "E2": 0,
+            "closing": 1,
+            "deployed_cells": 6,
+            "harvest": 7,
+            "harvest_receipts": [
+              {
+                "base": 2,
+                "bonus": 0,
+                "displayed": 2,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 2,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 0,
+                "quoted": 2,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 4
+              },
+              {
+                "base": 3,
+                "bonus": 1,
+                "displayed": 3,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 3,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 1,
+                "quoted": 3,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 4
+              },
+              {
+                "base": 2,
+                "bonus": 0,
+                "displayed": 2,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 2,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 2,
+                "quoted": 2,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 4
+              }
+            ],
+            "harvest_skipped": false,
+            "opening": 0,
+            "other_net": 0,
+            "recruit": 2,
+            "tools": 0,
+            "unseal": 0
+          },
+          "phase": "prep",
+          "rewards": [],
+          "ticks": 1339,
+          "wave": 4
+        },
+        {
+          "food": 1,
+          "hp": 10,
+          "kills": 16,
+          "leaks": 0,
+          "ledger": {
+            "E1": 4,
+            "E2": 4,
+            "closing": 1,
+            "deployed_cells": 5,
+            "harvest": 8,
+            "harvest_receipts": [
+              {
+                "base": 3,
+                "bonus": 1,
+                "displayed": 3,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 3,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 0,
+                "quoted": 3,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 5
+              },
+              {
+                "base": 2,
+                "bonus": 0,
+                "displayed": 2,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 2,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 1,
+                "quoted": 2,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 5
+              },
+              {
+                "base": 3,
+                "bonus": 1,
+                "displayed": 3,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 3,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 2,
+                "quoted": 3,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 5
+              }
+            ],
+            "harvest_skipped": false,
+            "opening": 1,
+            "other_net": 0,
+            "recruit": 0,
+            "tools": 0,
+            "unseal": 0
+          },
+          "phase": "prep",
+          "rewards": [
+            [
+              "mission_1_ordinary_5",
+              "thick_hide",
+              true
+            ]
+          ],
+          "ticks": 1141,
+          "wave": 5
+        },
+        {
+          "food": 0,
+          "hp": 10,
+          "kills": 19,
+          "leaks": 0,
+          "ledger": {
+            "E1": 4,
+            "E2": 4,
+            "closing": 0,
+            "deployed_cells": 5,
+            "harvest": 7,
+            "harvest_receipts": [
+              {
+                "base": 2,
+                "bonus": 0,
+                "displayed": 2,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 2,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 0,
+                "quoted": 2,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 6
+              },
+              {
+                "base": 3,
+                "bonus": 1,
+                "displayed": 3,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 3,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 1,
+                "quoted": 3,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 6
+              },
+              {
+                "base": 2,
+                "bonus": 0,
+                "displayed": 2,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 2,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 2,
+                "quoted": 2,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 6
+              }
+            ],
+            "harvest_skipped": false,
+            "opening": 1,
+            "other_net": 0,
+            "recruit": 0,
+            "tools": 0,
+            "unseal": 0
+          },
+          "phase": "prep",
+          "rewards": [
+            [
+              "mission_1_rework_6",
+              "PASS_FOCUS",
+              true
+            ]
+          ],
+          "ticks": 1773,
+          "wave": 6
+        },
+        {
+          "food": 0,
+          "hp": 10,
+          "kills": 29,
+          "leaks": 0,
+          "ledger": {
+            "E1": 0,
+            "E2": 4,
+            "closing": 0,
+            "deployed_cells": 7,
+            "harvest": 8,
+            "harvest_receipts": [
+              {
+                "base": 3,
+                "bonus": 1,
+                "displayed": 3,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 3,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 0,
+                "quoted": 3,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 7
+              },
+              {
+                "base": 2,
+                "bonus": 0,
+                "displayed": 2,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 2,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 1,
+                "quoted": 2,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 7
+              },
+              {
+                "base": 3,
+                "bonus": 1,
+                "displayed": 3,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 3,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 2,
+                "quoted": 3,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 7
+              }
+            ],
+            "harvest_skipped": false,
+            "opening": 0,
+            "other_net": 0,
+            "recruit": 4,
+            "tools": 0,
+            "unseal": 0
+          },
+          "phase": "prep",
+          "rewards": [],
+          "ticks": 942,
+          "wave": 7
+        },
+        {
+          "food": 1,
+          "hp": 10,
+          "kills": 36,
+          "leaks": 0,
+          "ledger": {
+            "E1": 4,
+            "E2": 0,
+            "closing": 1,
+            "deployed_cells": 7,
+            "harvest": 7,
+            "harvest_receipts": [
+              {
+                "base": 2,
+                "bonus": 0,
+                "displayed": 2,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 2,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 0,
+                "quoted": 2,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 8
+              },
+              {
+                "base": 3,
+                "bonus": 1,
+                "displayed": 3,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 3,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 1,
+                "quoted": 3,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 8
+              },
+              {
+                "base": 2,
+                "bonus": 0,
+                "displayed": 2,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 2,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 2,
+                "quoted": 2,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 8
+              }
+            ],
+            "harvest_skipped": false,
+            "opening": 0,
+            "other_net": 0,
+            "recruit": 2,
+            "tools": 0,
+            "unseal": 0
+          },
+          "phase": "prep",
+          "rewards": [],
+          "ticks": 1015,
+          "wave": 8
+        },
+        {
+          "food": 1,
+          "hp": 10,
+          "kills": 35,
+          "leaks": 0,
+          "ledger": {
+            "E1": 4,
+            "E2": 4,
+            "closing": 1,
+            "deployed_cells": 6,
+            "harvest": 8,
+            "harvest_receipts": [
+              {
+                "base": 3,
+                "bonus": 1,
+                "displayed": 3,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 3,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 0,
+                "quoted": 3,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 9
+              },
+              {
+                "base": 2,
+                "bonus": 0,
+                "displayed": 2,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 2,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 1,
+                "quoted": 2,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 9
+              },
+              {
+                "base": 3,
+                "bonus": 1,
+                "displayed": 3,
+                "fraction": [
+                  1,
+                  1
+                ],
+                "fullrate_credit": 0,
+                "main": 2,
+                "net": 3,
+                "old": [
+                  1,
+                  1
+                ],
+                "pantry": 0,
+                "plot": 2,
+                "quoted": 3,
+                "remainder": [
+                  0,
+                  1
+                ],
+                "wave": 9
+              }
+            ],
+            "harvest_skipped": false,
+            "opening": 1,
+            "other_net": 0,
+            "recruit": 0,
+            "tools": 0,
+            "unseal": 0
+          },
+          "phase": "victory",
+          "rewards": [],
+          "ticks": 967,
+          "wave": 9
+        }
+      ],
+      "waves_cleared": 9
+    },
+    "strategy": {
+      "budget_policy": "each_wave",
+      "evo_reserve": 0,
+      "field_tools": false,
+      "focus_only": true,
+      "name": "corgi-recruit-before-casting",
+      "opening_cap": 5,
+      "requires": [],
+      "roster": [
+        "bigmouth",
+        "longneck",
+        "bigmouth",
+        "healer",
+        "bigmouth",
+        "mushroom"
+      ],
+      "routes": [
+        "bigmouth_bump",
+        "bigmouth_cover"
+      ],
+      "style": "forward"
+    }
+  },
+  "schema": "m16r.corgi-qa/1",
+  "scope": "formal production module headless, C historical progression via actual ledger and no injected battle resources; no visible UI, personal save or human result"
+}

@@ -14,6 +14,7 @@ const BOSS_MUSIC = "res://assets/audio/music/answer_quizman.mp3"
 const SceneTheme = preload("res://scripts/garden_guard/s5_scene_theme.gd")
 const Cadence = preload("res://scripts/garden_guard/s7_campaign_cadence.gd")
 const SceneryPop = preload("res://scripts/garden_guard/s7_4_scenery_pop.gd")
+const SoundPacks18 = preload("res://scripts/garden_guard/m18_sound_packs.gd")
 const ARCADE_BUS := &"GardenGuardArcade"
 const WINDOW_BUS := &"GardenGuardWindow"
 const OUTPUT_BUS := &"GardenGuardOutput"
@@ -82,6 +83,8 @@ var volume = .65
 var desktop_mute = true
 var desktop = false
 var last_effect = 0
+var active_sfx_pack := ""
+var _sfx_pack_seq := 0
 var _last_scenery_click := -1000
 var effect_streams := COMMON_EFFECTS.duplicate()
 var s4_sounds=["split_soft","heal_blossom","dig_soft","focus_whistle","aid_pop","wish_complete","visitor_note"]
@@ -217,10 +220,31 @@ func sound(name: String, active: bool = true, pitch: float = 1.0) -> void:
 	last_effect = Time.get_ticks_msec()
 	var player := free_effect()
 	if player!=null:
+		if not active_sfx_pack.is_empty() and name not in ["night", "order", "wish_complete", "visitor_note"]:
+			_sfx_pack_seq += 1
+			var custom := SoundPacks18.stream_for(active_sfx_pack, _sfx_pack_seq)
+			if custom != null:
+				play_effect(player, custom, clampf(pitch, 0.88, 1.15), .62)
+				return
 		if not effect_streams.has(name):
 			var clip="res://assets/audio/"+("s5/" if name.begins_with("s5_") else "s4/" if name in s4_sounds else "s3/" if name in ["spore_pop","bell_chime","root_rustle","pod_snap"] else "")+name.trim_prefix("s5_")+".wav"
 			effect_streams[name] = load(clip)
 		play_effect(player,effect_streams[name],pitch,.55)
+
+
+func preview_sfx_pack(pack_id: String) -> void:
+	if DisplayServer.get_name() == "headless" or playback_muted():
+		return
+	var player := free_effect()
+	if player == null and not effects.is_empty():
+		player = effects.back()
+		player.stop()
+	if player == null:
+		return
+	_sfx_pack_seq += 1
+	var wav := SoundPacks18.stream_for(pack_id, _sfx_pack_seq)
+	if wav != null:
+		play_effect(player, wav, 1.0, .72)
 
 func skill_contact(id: String) -> void:
 	if not IMPACT_CLIPS.has(id) or DisplayServer.get_name()=="headless" or playback_muted() or arcade_active or desktop:

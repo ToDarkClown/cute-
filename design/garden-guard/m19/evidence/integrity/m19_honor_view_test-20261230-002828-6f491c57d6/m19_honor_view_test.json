@@ -1,0 +1,298 @@
+{
+  "case": "normal",
+  "checks": [
+    {
+      "label": "full display-only projection",
+      "ok": true
+    },
+    {
+      "label": "empty display-only projection",
+      "ok": true
+    },
+    {
+      "label": "partial display-only projection",
+      "ok": true
+    },
+    {
+      "label": "six actual region emblems",
+      "ok": true
+    },
+    {
+      "label": "native vector raster spring",
+      "ok": true
+    },
+    {
+      "label": "native vector raster summer",
+      "ok": true
+    },
+    {
+      "label": "native vector raster autumn",
+      "ok": true
+    },
+    {
+      "label": "native vector raster forest",
+      "ok": true
+    },
+    {
+      "label": "native vector raster snow",
+      "ok": true
+    },
+    {
+      "label": "native vector raster ancient",
+      "ok": true
+    },
+    {
+      "label": "native vector raster graduation",
+      "ok": true
+    },
+    {
+      "label": "exact bounded native medal cache",
+      "ok": true
+    },
+    {
+      "label": "horizontal fit regions",
+      "ok": true
+    },
+    {
+      "label": "capture 01-regions",
+      "ok": true
+    },
+    {
+      "label": "button M19Regionspring",
+      "ok": true
+    },
+    {
+      "label": "real pointer selected region closeup",
+      "ok": true
+    },
+    {
+      "label": "capture 02-spring",
+      "ok": true
+    },
+    {
+      "label": "button M19PinReturn",
+      "ok": true
+    },
+    {
+      "label": "close up return",
+      "ok": true
+    },
+    {
+      "label": "button M19HonorTabpartners",
+      "ok": true
+    },
+    {
+      "label": "real pointer opened partner page",
+      "ok": true
+    },
+    {
+      "label": "button M19Stage2",
+      "ok": true
+    },
+    {
+      "label": "real super form art, not a placeholder",
+      "ok": true
+    },
+    {
+      "label": "button M19Poseattack",
+      "ok": true
+    },
+    {
+      "label": "real action atlas contains frames",
+      "ok": true
+    },
+    {
+      "label": "horizontal fit partners",
+      "ok": true
+    },
+    {
+      "label": "capture 03-partner-action-a",
+      "ok": true
+    },
+    {
+      "label": "capture 03-partner-action-b",
+      "ok": true
+    },
+    {
+      "label": "button M19HonorTabbosses",
+      "ok": true
+    },
+    {
+      "label": "horizontal fit bosses",
+      "ok": true
+    },
+    {
+      "label": "14 actual boss nodes",
+      "ok": true
+    },
+    {
+      "label": "first actual boss identity rather than ordinary spawn art",
+      "ok": true
+    },
+    {
+      "label": "capture 04-boss",
+      "ok": true
+    },
+    {
+      "label": "button M19BossCodex",
+      "ok": true
+    },
+    {
+      "label": "boss jumps to the matching codex entry",
+      "ok": true
+    },
+    {
+      "label": "button M19HonorTabtreasure",
+      "ok": true
+    },
+    {
+      "label": "horizontal fit treasure",
+      "ok": true
+    },
+    {
+      "label": "capture 05-treasure",
+      "ok": true
+    },
+    {
+      "label": "treasure list filtered to actual missing caches",
+      "ok": true
+    },
+    {
+      "label": "button M19TreasureG006",
+      "ok": true
+    },
+    {
+      "label": "missing cache actual gate emits navigation intent only",
+      "ok": true
+    },
+    {
+      "label": "button M19HonorTabgames",
+      "ok": true
+    },
+    {
+      "label": "horizontal fit games",
+      "ok": true
+    },
+    {
+      "label": "nine personal record captions",
+      "ok": true
+    },
+    {
+      "label": "button M19GamesAlbum",
+      "ok": true
+    },
+    {
+      "label": "card album returns through host callback",
+      "ok": true
+    },
+    {
+      "label": "horizontal fit graduation",
+      "ok": true
+    },
+    {
+      "label": "complete trophy plate",
+      "ok": true
+    },
+    {
+      "label": "capture 06-graduation",
+      "ok": true
+    },
+    {
+      "label": "capture 07-empty",
+      "ok": true
+    },
+    {
+      "label": "opening/rendering/fixture/linear interaction never touches any profile or battle state",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "geometry": [
+    {
+      "available": 1000.0,
+      "book": 1000.0,
+      "minimum": 108.0,
+      "out": [],
+      "section": "regions"
+    },
+    {
+      "available": 1000.0,
+      "book": 992.0,
+      "minimum": 268.0,
+      "out": [],
+      "section": "partners"
+    },
+    {
+      "available": 1000.0,
+      "book": 1000.0,
+      "minimum": 517.0,
+      "out": [],
+      "section": "bosses"
+    },
+    {
+      "available": 1000.0,
+      "book": 1000.0,
+      "minimum": 186.0,
+      "out": [],
+      "section": "treasure"
+    },
+    {
+      "available": 1000.0,
+      "book": 1000.0,
+      "minimum": 138.0,
+      "out": [],
+      "section": "games"
+    },
+    {
+      "available": 1000.0,
+      "book": 1000.0,
+      "minimum": 245.0,
+      "out": [],
+      "section": "graduation"
+    }
+  ],
+  "ok": true,
+  "scope": "controlled projection and scripted native pointer; not a natural win, player review or independent QA",
+  "screens": [
+    {
+      "file": "honor-normal-01-regions.png",
+      "height": 650,
+      "width": 1024
+    },
+    {
+      "file": "honor-normal-02-spring.png",
+      "height": 650,
+      "width": 1024
+    },
+    {
+      "file": "honor-normal-03-partner-action-a.png",
+      "height": 650,
+      "width": 1024
+    },
+    {
+      "file": "honor-normal-03-partner-action-b.png",
+      "height": 650,
+      "width": 1024
+    },
+    {
+      "file": "honor-normal-04-boss.png",
+      "height": 650,
+      "width": 1024
+    },
+    {
+      "file": "honor-normal-05-treasure.png",
+      "height": 650,
+      "width": 1024
+    },
+    {
+      "file": "honor-normal-06-graduation.png",
+      "height": 650,
+      "width": 1024
+    },
+    {
+      "file": "honor-normal-07-empty.png",
+      "height": 650,
+      "width": 1024
+    }
+  ]
+}

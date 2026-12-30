@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7085 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+ERROR: Campaign: 关卡初始化失败：G003 M12 关名、波次或候选不符
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] fail_closed (res://scripts/garden_guard/m14/player.gd:130)
+       [1] _mount (res://scripts/garden_guard/m14/player.gd:57)

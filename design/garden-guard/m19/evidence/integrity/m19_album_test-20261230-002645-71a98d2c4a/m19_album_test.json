@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "details": null,
+      "label": "formal art provider initialized on isolated fresh profile",
+      "ok": false
+    }
+  ],
+  "failures": [
+    {
+      "details": null,
+      "label": "formal art provider initialized on isolated fresh profile",
+      "ok": false
+    }
+  ],
+  "scope": "formal runtime artwork + synthetic album states; no reward/purchase callback and no player data; not a human playtest",
+  "shots": []
+}

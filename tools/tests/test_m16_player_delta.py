@@ -35,7 +35,10 @@ class M16Delta(unittest.TestCase):
             self.skipTest("M16 assets not activated yet")
         d=m.policy()
         baseline=set((ROOT/m.BASE).read_text("utf8").splitlines())
-        self.assertEqual(set(m.current_names())-baseline,{x["path"] for x in d["additions"]})
+        from m16r_player_delta import policy as revision_policy
+        prior=baseline|{x["path"] for x in d["additions"]}
+        rev=revision_policy(ROOT,sorted(prior))
+        self.assertEqual(set(m.current_names())-baseline,{x["path"] for x in d["additions"]}|({x["path"] for x in rev["additions"]} if rev else set()))
         summary=gate.check()
         self.assertEqual(summary["source_members"],len(m.current_names()))
         self.assertEqual(summary["real_registered_music"],11)

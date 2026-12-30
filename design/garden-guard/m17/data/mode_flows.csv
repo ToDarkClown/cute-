@@ -1,0 +1,27 @@
+﻿id,direction,channel,trigger,formula,repeatable,guard,source
+play_ball/regular,source,arcade,弹球消砖合法结算,min(分值×系数+过关/适用首领奖，活跃分钟×900),True,增量时间/得分；结算标记和序号；余额上限,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_ball/first,source,arcade_first,弹球消砖新过里程碑,200,False,每个适用里程碑仅一次；不算刷关收入,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_bubble/regular,source,arcade,田园泡泡龙合法结算,min(分值×系数+过关/适用首领奖，活跃分钟×900),True,增量时间/得分；结算标记和序号；余额上限,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_bubble/first,source,arcade_first,田园泡泡龙新过里程碑,200,False,每个适用里程碑仅一次；不算刷关收入,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_marble/regular,source,arcade,连珠小径合法结算,min(分值×系数+过关/适用首领奖，活跃分钟×900),True,增量时间/得分；结算标记和序号；余额上限,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_marble/first,source,arcade_first,连珠小径新过里程碑,200,False,每个适用里程碑仅一次；不算刷关收入,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_pea/regular,source,arcade,接种子合法结算,min(分值×系数+过关/适用首领奖，活跃分钟×900),True,增量时间/得分；结算标记和序号；余额上限,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_pinball/regular,source,arcade,花园弹珠台合法结算,min(分值×系数+过关/适用首领奖，活跃分钟×900),True,增量时间/得分；结算标记和序号；余额上限,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_sky/regular,source,arcade,萝卜空战合法结算,min(分值×系数+过关/适用首领奖，活跃分钟×900),True,增量时间/得分；结算标记和序号；余额上限,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_sky/first,source,arcade_first,萝卜空战新过里程碑,200,False,每个适用里程碑仅一次；不算刷关收入,game/scripts/garden_guard/economy/arcade_registry.gd:22–68
+play_slots/stake,sink,cabinet_stake,摇杆老虎机开始,总下注,True,仅非零合法组合、不可透支，先扣再派,s5_slot_rules.gd:96–108 + economy_v3.cabinets.reels
+play_slots/payout,source,cabinet_return,摇杆老虎机结算,实际派奖；净额=派奖-已扣注,True,单交易号，重复结算不派,s5_slot_rules.gd:96–108 + economy_v3.cabinets.reels
+play_fruit/stake,sink,cabinet_stake,跑灯水果机开始,总下注,True,仅非零合法组合、不可透支，先扣再派,s6_fruit_rules.gd + fruit_v4.json + tools/audit_fruit_v4.py
+play_fruit/payout,source,cabinet_return,跑灯水果机结算,实际派奖；净额=派奖-已扣注,True,单交易号，重复结算不派,s6_fruit_rules.gd + fruit_v4.json + tools/audit_fruit_v4.py
+play_pack/buy,sink,card_buy,买包,1900/3900/7900,True,未翻完不能再买；待结算ID/已满页索引去重,s5_card_collection.gd:230–328 + candidate_base.gd:3426–3496
+play_pack/card,source,card_return,翻完当前包,五张返额，新角色×星格1.5倍,True,未翻完不能再买；待结算ID/已满页索引去重,s5_card_collection.gd:230–328 + candidate_base.gd:3426–3496
+play_pack/page,source,card_page,查看已完成的新页,2000×星,False,未翻完不能再买；待结算ID/已满页索引去重,s5_card_collection.gd:230–328 + candidate_base.gd:3426–3496
+life/harvest,source,garden,点击成熟/托管支付额度,成熟单位数×(100/160/210+培育),True,合法模式在线；地块/茬号去重，钱包余额约束,"game/scripts/garden_guard/s5_companion.gd:302–350,758–946,946–955"
+life/plot,sink,garden_plot,购下一块田,16000/40000/80000,False,逐块购买；已买不再扣同号,"game/scripts/garden_guard/s5_companion.gd:302–350,758–946,946–955"
+life/construction,sink,growth,购建设等级,见garden四项等级价格,False,等级、父项与主线门槛,"game/scripts/garden_guard/s5_companion.gd:302–350,758–946,946–955"
+life/gift,noncash,gift,送给伙伴,无直接金币,True,与现金采收二选一,"game/scripts/garden_guard/s5_companion.gd:302–350,758–946,946–955"
+life/offline,noncash,offline,关闭游戏,0,True,无时钟补差；不重计成熟库存,"game/scripts/garden_guard/s5_companion.gd:302–350,758–946,946–955"
+life/pet,noncash,pet,陪伴、喂食、抚摸,0直接金币,True,亲密体验/心愿/照片不折价；同一田钟只计一次,"game/scripts/garden_guard/s5_companion.gd:302–350,758–946,946–955"
+life/typing,noncash,typing,键入,0直接金币/0田钟,True,不按字数发永久金币,"game/scripts/garden_guard/s5_companion.gd:302–350,758–946,946–955"
+life/furniture,sink,furniture,买已解锁家具/玩具,对应一次性SKU价,False,先核金币与所有权，再扣；不乘生产收益,s5_companion.gd:164–225 + data/shop_skus.csv
+life/toy,sink,toy,买已解锁家具/玩具,对应一次性SKU价,False,先核金币与所有权，再扣；不乘生产收益,s5_companion.gd:164–225 + data/shop_skus.csv

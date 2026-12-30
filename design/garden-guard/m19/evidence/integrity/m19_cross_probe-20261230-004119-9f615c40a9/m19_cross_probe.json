@@ -1,0 +1,150 @@
+{
+  "checks": [
+    {
+      "label": "actual default player entry",
+      "ok": true
+    },
+    {
+      "label": "isolated formal namespace",
+      "ok": true
+    },
+    {
+      "label": "formal player boot and normal store",
+      "ok": true
+    },
+    {
+      "label": "natural starter wallet",
+      "ok": true
+    },
+    {
+      "label": "campaign to actual card cabinet",
+      "ok": true
+    },
+    {
+      "label": "ordinary purchase debited once, 5 exact new cells",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "kind": "write",
+  "pid": 35280,
+  "state": {
+    "card_dex": {
+      "bigmouth": {
+        "best_star": 2,
+        "count": 1,
+        "stars": [
+          2
+        ]
+      },
+      "deepseek": {
+        "best_star": 1,
+        "count": 1,
+        "stars": [
+          1
+        ]
+      },
+      "healer": {
+        "best_star": 1,
+        "count": 1,
+        "stars": [
+          1
+        ]
+      },
+      "herb_snail": {
+        "best_star": 1,
+        "count": 1,
+        "stars": [
+          1
+        ]
+      },
+      "shell_slime": {
+        "best_star": 1,
+        "count": 1,
+        "stars": [
+          1
+        ]
+      }
+    },
+    "card_dex_completed_seen": [],
+    "card_pack_counter": 1,
+    "card_pack_pending": {
+      "cards": [
+        {
+          "coins": 600,
+          "first_copy": true,
+          "id": "bigmouth",
+          "star": 2
+        },
+        {
+          "coins": 300,
+          "first_copy": true,
+          "id": "healer",
+          "star": 1
+        },
+        {
+          "coins": 300,
+          "first_copy": true,
+          "id": "herb_snail",
+          "star": 1
+        },
+        {
+          "coins": 300,
+          "first_copy": true,
+          "id": "shell_slime",
+          "star": 1
+        },
+        {
+          "coins": 300,
+          "first_copy": true,
+          "id": "deepseek",
+          "star": 1
+        }
+      ],
+      "id": "v3_pack_1",
+      "price": 1900,
+      "style": "normal"
+    },
+    "card_pity": {
+      "deluxe": 0,
+      "normal": 1,
+      "premium": 0
+    },
+    "cleared": [],
+    "coins": 4100,
+    "m14_rewards": {
+      "awards": {},
+      "queue": [],
+      "seen": {
+        "card_buy/v3_pack_1": true
+      },
+      "serial": 0,
+      "version": 1
+    },
+    "m19_album_marks": {
+      "cells": [
+        {
+          "id": "bigmouth",
+          "star": 2
+        },
+        {
+          "id": "healer",
+          "star": 1
+        },
+        {
+          "id": "herb_snail",
+          "star": 1
+        },
+        {
+          "id": "shell_slime",
+          "star": 1
+        },
+        {
+          "id": "deepseek",
+          "star": 1
+        }
+      ],
+      "version": 1
+    }
+  }
+}

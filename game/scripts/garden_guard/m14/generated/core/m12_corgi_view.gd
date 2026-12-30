@@ -2,6 +2,7 @@ extends Node2D
 
 ## F1 body presentation only. This file never writes simulation data or calls attack/heal/push.
 const Art=preload("res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd")
+const Impact=preload("res://scripts/garden_guard/m16r_corgi_impact.gd")
 const KEY:="M12F1Motion"
 const NORMAL_SECONDS:=.32
 const PIVOT:=54.
@@ -34,6 +35,14 @@ var effects:Array[Dictionary]=[]
 var pending_push:Dictionary={}
 var body_anchor:=Vector2.ZERO
 var last_shift:=Vector2.ZERO
+var ward_drawn:=false
+var strike_ready:=false
+var shield_side:=1.
+var contact_frame:=2
+var clip_defs:Dictionary={}
+var sampled_form:=""
+var shield_facing:=false
+var guard_audio_players:Dictionary={}
 var audio_player:AudioStreamPlayer
 var stats:Dictionary={"bite":0,"paw":0,"bump":0,"actual_push":0,"charge":0,"hurt":0,"restore":0,"sfx_bite":0,"sfx_paw":0}
 static func sync(view,m,g:Dictionary,tier:int)->void:
@@ -47,6 +56,25 @@ static func sync(view,m,g:Dictionary,tier:int)->void:
   view.sprite.offset-=node.last_shift
   node.episode=m.state.battle;node.parity=0;node.last_cast="";node.last_receipt=-1;node.pending_cast="";node.pending_hit=false
   node.effects.clear();node.pending_push.clear();node.animation="";node.last_shift=Vector2.ZERO;node.prior_hp=-1;node.charged=false
+ if Impact.active():
+  var battle:Dictionary=m.state.battle
+  var pool:Dictionary=g.get("shield_pools",{}).get("m16_guard_bash",{})
+  var was:bool=node.ward_drawn
+  node.ward_drawn=tier>0 and g.hp>0 and battle.phase=="battle" and int(pool.get("amount",0))>0 and int(pool.get("until",-1))>int(battle.tick)
+  if was!=node.ward_drawn or (node.ward_drawn and node.shield_facing!=view.guard_faces_right):node.queue_redraw()
+  node.shield_facing=view.guard_faces_right
+  node.strike_ready=tier>0 and g.hp>0 and battle.phase=="battle" and int(m.route_runtime_view(int(g.id)).get("m16_contacts",0))==2
+  var form:=str(m.route_for(int(g.id)))+":"+str(tier) if tier>0 else ""
+  if node.sampled_form!=form:
+   node.sampled_form=form
+   node.clip_defs=load("res://scripts/garden_guard/m14/generated/core/m12_form_view.gd").battle_spec(form).get("clips",{}) if tier>0 else {}
+   node.contact_frame=maxi(1,int(node.clip_defs.get("strike",{}).get("contact_frame",2)))
+   if not node.clip_defs.is_empty():
+    # Compile the short envelope on purchase/deployment, not the first hit.
+    if form.begins_with("bigmouth_bump:"):Impact.sound("m16_charge_wave" if tier==2 else "m16_shoulder")
+    else:
+     Impact.sound("m16_heavy_bash" if tier==2 else "m16_shield_bash")
+     Impact.sound("m16_guard_absorb");Impact.sound("m16_ally_cover")
  var outfit:Dictionary=view.applied_outfit
  node.skin=str(outfit.get("skin","default"))
  if tier==0:
@@ -64,7 +92,7 @@ static func sync(view,m,g:Dictionary,tier:int)->void:
   node.pending_cast="";node.pending_hit=false;node.play_pose("down",.32)
  elif node.prior_hp==0 and int(g.hp)>0:
   node.stats.restore+=1;node.play_pose("restore",.33)
- elif int(g.hp)>0 and node.prior_hp>int(g.hp) and node.animation not in ["bump","bite","paw"]:
+ elif int(g.hp)>0 and node.prior_hp>int(g.hp) and node.animation not in ["bump","bite","paw","m16_strike"]:
   node.stats.hurt+=1;node.play_pose("hurt",.17)
  node.prior_hp=int(g.hp)
  if m.state.battle.phase!="battle":
@@ -108,6 +136,52 @@ static func native(app,e:Dictionary)->void:
   if n.observe_actions and n.trace.size()<180:
    n.trace.append({"kind":"contact","tick":int(e.get("tick",b.tick)),"at_us":Time.get_ticks_usec(),"to":int(e.get("to",-1)),
     "loss":int(r.get("hp",0)),"shield_loss":int(r.get("shield",0)),"rate":float(app.speed)})
+
+func painted_contact(pose:String,frame:int)->Vector2:
+ var points:Array=clip_defs.get(pose,{}).get("contact_anchors",[])
+ if points.is_empty():return Vector2.INF
+ var q:=Impact.xy(points[clampi(frame,0,points.size()-1)])
+ if not q.is_finite():return Vector2.INF
+ var sprite:AnimatedSprite2D=body.sprite
+ q-=Vector2(64,64)
+ # Use the effective direction of the selected strip, not its idle default.
+ var native_right:=bool(clip_defs.get(pose,{}).get("native_right",body.get_meta("m12_v2_native_right",false)))
+ if native_right!=body.guard_faces_right:q.x=-q.x
+ return to_local(sprite.to_global(q+sprite.offset))
+
+static func settled(app,e:Dictionary)->void:
+ var k:=str(e.get("kind",""))
+ if not Impact.owns(k) or float(e.get("amount",0.))<=0:return
+ var n=find_node(app,int(e.get("id",-1)))
+ if n==null or int(e.get("seq",-1))<=n.last_receipt:return
+ n.last_receipt=int(e.seq)
+ var root:Vector2=n.body.position
+ var raw:=Impact.xy(e.get("point",root))
+ if not raw.is_finite():return
+ var vector:Vector2=raw-root
+ if vector.length_squared()<.01:vector=Vector2(1. if n.body.guard_faces_right else -1.,0.)
+ var dir:=vector.normalized()
+ var face:float=signf(dir.x) if absf(dir.x)>.12 else (1. if n.body.guard_faces_right else -1.)
+ var p:Vector2=raw-root-Vector2(0,12)
+ var strike:=k in Impact.ATTACKS
+ if strike:
+  n.pending_cast="";n.pending_hit=false;n.charged=false
+  n.play_pose("m16_strike",.36 if k in ["m16_heavy_bash","m16_charge_wave"] else .27)
+  n.last_face=face
+ var elapsed:=.39 if k=="m16_charge_wave" else (.31 if k=="m16_heavy_bash" else .24)
+ var src:Vector2=Impact.xy(e.get("t10_src",root))
+ if not src.is_finite():src=root
+ var painted:Vector2=n.painted_contact("strike",n.contact_frame) if strike else n.painted_contact("idle",0)
+ if painted.is_finite():src=painted+root
+ var item:Dictionary={"k":k,"p":p,"t":0.,"d":elapsed,"draw":-1,"dir":dir,"src":src-root,"face":face,
+  "path":Impact.local_points(e.get("m16_path",[]),root),"rear":Impact.local_points(e.get("m16_rear_points",[]),root+Vector2(0,12))}
+ if k=="m16_ally_cover":
+  var friend:Vector2=Impact.xy(e.get("t10_src",Vector2.INF))
+  if friend.is_finite():item.friend=friend-root
+ n.effects.append(item);n.stats[k]=int(n.stats.get(k,0))+1
+ if n.observe_actions and n.trace.size()<180:
+  n.trace.append({"kind":k,"tick":int(e.tick),"seq":int(e.seq),"target":int(e.target),"amount":float(e.amount),"guard":e.get("m16_guard",0),"rear":item.rear.size(),"path_samples":item.path.size(),"at_us":Time.get_ticks_usec()})
+ n.foley(k);n.set_process(true);n.queue_redraw()
 
 static func route(app,e:Dictionary)->void:
  if not app.model.has_method("m12_active") or not app.model.m12_active() or str(e.get("route",""))!="bigmouth_bump":return
@@ -192,7 +266,9 @@ func _process(dt:float)->void:
   if body.guard_animation!=null and body.guard_animation.state==&"attack_windup":
    if stage==0 or body.has_meta("m12_v2_body"):
     var wind_frame:=1 if body.has_meta("m12_v2_body") and body.guard_animation.progress()>=.25 else 0
-    set_frame("m12_bite" if parity%2==0 else "m12_paw",wind_frame)
+    if strike_ready and body.sprite.sprite_frames!=null and body.sprite.sprite_frames.has_animation("m16_strike"):
+     set_frame("m16_strike",mini(maxi(0,contact_frame-1),floori(clampf(body.guard_animation.progress(),0.,.999)*contact_frame)))
+    else:set_frame("m12_bite" if parity%2==0 else "m12_paw",wind_frame)
   elif effects.is_empty() and pending_push.is_empty():set_process(false)
   return
  # Do not postpone the model impact in order to finish a cosmetic action.
@@ -200,7 +276,7 @@ func _process(dt:float)->void:
  # An 18fps engine at 3x can advance >.15 simulated seconds per redraw. Reserve
  # exactly one actual submitted raster for the contact silhouette, never a model tick.
  # Do not extend a cooldown: elapsed recovery catches up as soon as this raster was seen.
- var first_raster:bool=native_drawing and animation in ["bite","paw","bump"] and (strike_draw<0 or strike_draw==render_serial)
+ var first_raster:bool=native_drawing and animation in ["bite","paw","bump","m16_strike"] and (strike_draw<0 or strike_draw==render_serial)
  if first_raster and strike_draw<0:strike_draw=render_serial
  var sample_age:float=minf(age,.035) if first_raster else age
  if age>=span and not first_raster:
@@ -216,14 +292,17 @@ func _process(dt:float)->void:
  body.sprite.offset+=off-last_shift;last_shift=off
  var f:SpriteFrames=body.sprite.sprite_frames
  if f==null:return
- var clip:="m12_"+animation
+ var clip:=animation if animation=="m16_strike" else "m12_"+animation
  var replacement:bool=stage>0 and body.has_meta("m12_v2_body")
  if replacement:
   clip=str({"hurt":"hurt","down":"death","restore":"recover"}.get(animation,clip))
  if f.has_animation(clip):
   var count:=f.get_frame_count(clip)
   var frame_idx:=mini(count-1,int(u*count))
-  if replacement and animation in ["bite","paw","bump"]:
+  if animation=="m16_strike":
+   var hit_frame:=clampi(contact_frame,0,count-1)
+   frame_idx=hit_frame if first_raster else clampi(roundi(lerpf(float(hit_frame),float(count-1),u)),hit_frame,count-1)
+  elif replacement and animation in ["bite","paw","bump"]:
    # V2 authored order is grounded -> windup -> contact -> recovery. A real
    # release starts at contact, never a delayed repeated windup at high speed.
    frame_idx=mini(2,count-1) if first_raster else clampi(roundi(lerpf(2.,float(count-1),u)),0,count-1)
@@ -246,6 +325,17 @@ func foley(k:String)->void:
  if not srv.has_method("playback_muted") or srv.playback_muted() or srv.arcade_active or srv.desktop:return
  var now:=Time.get_ticks_msec()
  if now-int(sfx_last.get(k,-9999))<55:return
+ if Impact.owns(k):
+  var track:="impact" if k in Impact.ATTACKS else "protection"
+  var guard_audio:AudioStreamPlayer=guard_audio_players.get(track)
+  if not is_instance_valid(guard_audio):
+   guard_audio=AudioStreamPlayer.new();guard_audio.max_polyphony=1;add_child(guard_audio);guard_audio_players[track]=guard_audio
+  guard_audio.bus=srv.active_bus()
+  guard_audio.volume_db=linear_to_db(maxf(.0001,minf(1.,float(srv.volume))*(.24 if k=="m16_guard_absorb" else .34)))
+  var authored:=Impact.sound(k)
+  if guard_audio.stream!=authored:guard_audio.stream=authored
+  guard_audio.play();sfx_last[k]=now;stats["sfx_"+k]=int(stats.get("sfx_"+k,0))+1
+  return
  if not voices.has(k):
   var path:=Art.BASE+k+".bin"
   var stream:=AudioStreamWAV.load_from_buffer(FileAccess.get_file_as_bytes(path))
@@ -259,12 +349,18 @@ func foley(k:String)->void:
  audio_player.stream=voices[k];audio_player.play();sfx_last[k]=now
  stats["sfx_"+k]=int(stats.get("sfx_"+k,0))+1
 func _draw()->void:
+ if ward_drawn and is_instance_valid(body):
+  var pose:="strike" if body.sprite.animation==&"m16_strike" else "idle"
+  Impact.ward(self,1. if body.guard_faces_right else -1.,stage>=2,.70,1.,painted_contact(pose,body.sprite.frame))
  if charged and is_instance_valid(body):
   var q:=Vector2(11. if body.guard_faces_right else -11.,-21.)
   draw_colored_polygon(PackedVector2Array([q+Vector2(-2,1),q+Vector2(0,-3),q+Vector2(3,-4),q+Vector2(2,0),q+Vector2(0,2)]),Color("afd660"))
   draw_line(q+Vector2(-2,2),q+Vector2(2,-2),Color("f5f4c4"),1.)
  for fx:Dictionary in effects:
   var u:=clampf(float(fx.t)/float(fx.d),0.,1.)
+  if Impact.owns(str(fx.k)):
+   Impact.draw_receipt(self,fx,u,body.reduced_motion)
+   continue
   var p:Vector2=fx.p
   var alpha:=1.-u
   if fx.k=="bump":

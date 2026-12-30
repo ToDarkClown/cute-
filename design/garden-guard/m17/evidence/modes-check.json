@@ -1,0 +1,55 @@
+{
+  "scope": "M17 offline research; no runtime, external account or player save",
+  "outputs": [
+    "data/modes.json",
+    "data/minigames.csv",
+    "data/life.csv",
+    "data/mode_flows.csv"
+  ],
+  "sha256_sources": {
+    "game/data/economy_v3.json": "7ece5f8108f933d14549f730c47b15b6b9a390868c8867697c4b3a3747d5005d",
+    "game/data/fruit_v4.json": "61bf9bf28e9b5824eb67aa22c63d1a2942e5380aedc8ff330be1a6551868422e",
+    "game/data/content.json": "114b566db40a38c2e2563dbc32b419d06196e9c5cda7afa0726fc68b27c04f43",
+    "game/data/s7_1c_growth.json": "c3328fe83d62d67a90be95efa34ae2c4fa00bbb17e830af04401f93f998c26b8",
+    "game/data/s5_balance_v2.json": "3278ac662e114fe94a59f93cbe75e0bc30e21bef10eff2ed4085698321f83689",
+    "game/data/s7_arcade_lobby.json": "9e4dafa239b96fa4f224fb3e79a2737de67ee22038ce0209f97a5c5db639e8ef",
+    "game/scripts/garden_guard/s5_companion.gd": "639376790cb4d9161f52a5add1c319a614fe4dd6b5e12a62825e41b45c567e43",
+    "game/scripts/garden_guard/s5_arcade_registry.gd": "19b6082d9459ca1474e9d5dc1ffa29486f04217be0474595158127cf694ab4f8",
+    "game/scripts/garden_guard/s5_seed_catalog.gd": "e2759e65e6af11d1192691ece0b1ee31628ce9d26b588470e9586a5af9112c3f",
+    "game/scripts/garden_guard/s5_arcade.gd": "a622d7f7c860e504578757742d12ba509d93d4e6f85b39c2143ac8b3aacdd436",
+    "game/scripts/garden_guard/s5_slot_rules.gd": "74dba102ff05a201f2b92c930816c703ca99874462a063680f8fe02fec73856b",
+    "game/scripts/garden_guard/s6_fruit_rules.gd": "f18935fda1e3e33f197d4508d3806e1016a3bbeab7163b0415b69588409af064",
+    "game/scripts/garden_guard/s5_card_collection.gd": "34e28a2f5eb6692ee192cdeedd8f4b551c15e77c0e6b7b7976efb9b5db6be5d8",
+    "game/scripts/garden_guard/sky_progress.gd": "b02d5781dda16ee249d0664d6e65231e7e977283fba85f6c03e39a8d82c54c34",
+    "game/scripts/garden_guard/economy/arcade_registry.gd": "92238d9bfb25126bcae209e3fc7631ad42446cf0ab98835a7d47be8ac65171de",
+    "game/scripts/garden_guard/m14/generated/core/candidate_base.gd": "59c5ce4f74b6e4af18100b072c9fe0b29713dce4c8903dd9b2eca269cc010a71",
+    "tools/audit_fruit_v4.py": "dce9247279c3fb5a5a145e148561e21dd458df7b26bf2be29ee8d60843ef8b00",
+    "tools/simulate_economy_v3.py": "7f749adca501c6583fa1ffa3c72f29852bb41833ce15c183e7370f997ac2236b"
+  },
+  "nine_names": [
+    "弹球消砖",
+    "田园泡泡龙",
+    "连珠小径",
+    "接种子",
+    "花园弹珠台",
+    "萝卜空战",
+    "摇杆老虎机",
+    "跑灯水果机",
+    "撕卡包"
+  ],
+  "cabinet_scenarios": 24,
+  "skill_profiles": 18,
+  "each_profile_paths": 512,
+  "life_scenarios": 30,
+  "flows": 26,
+  "assertions": [
+    "all 9 lobby ids and runtime names match",
+    "19,683 reel panels enumerated",
+    "all finite-wallet net percentiles monotone, mean paid - spent = net, no debt",
+    "skill percentiles within elapsed cap",
+    "24/72/168h fully closed pays 0",
+    "15/30/60/120m gross 800/1600/3200/6400",
+    "4-bed 8h steady settlement no-storage 49,920",
+    "flows uniquely identified"
+  ]
+}

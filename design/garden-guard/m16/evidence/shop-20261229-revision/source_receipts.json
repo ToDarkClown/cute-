@@ -1,0 +1,162 @@
+{
+  "before-native.json": {
+    "source": "tmp\\checks\\m16r-shop-before-1722d613197049b3bb187eb6071dcfcb\\native.json",
+    "sha256": "5700808df6b3d2277cd49fdec5b2daa7cfbda8f562b26c4eebf1789ead70eac0"
+  },
+  "before-verdict.json": {
+    "source": "tmp\\checks\\m16r-shop-before-1722d613197049b3bb187eb6071dcfcb\\verdict.json",
+    "sha256": "4861022d82258bb20b95647431b9d36d165f1b676308c1d7ebcd0597a848c612"
+  },
+  "before-launch.json": {
+    "source": "tmp\\checks\\m16r-shop-before-1722d613197049b3bb187eb6071dcfcb\\launch.json",
+    "sha256": "98e6821c4d1b08aac21d63bab1ddcdaf957a572a950ca740bb8733a914f807f5"
+  },
+  "before-locked-fog.png": {
+    "source": "tmp\\checks\\m16r-shop-before-1722d613197049b3bb187eb6071dcfcb\\locked-fog.png",
+    "sha256": "e1dc0fd6dc1429e010115cfeaef74312dabb9117d39f57b2c92dfa030c8287e2"
+  },
+  "after-native.json": {
+    "source": "tmp\\checks\\m16r-shop-after-2feb68f11bd847eabb689b773f73f2d1\\native.json",
+    "sha256": "1e460a057d6f25fa2730de1da1888bf6f26b3f849a0cd771d6c0b317b8c8ce0f"
+  },
+  "after-verdict.json": {
+    "source": "tmp\\checks\\m16r-shop-after-2feb68f11bd847eabb689b773f73f2d1\\verdict.json",
+    "sha256": "65583ec5a6cbe14c9a394f3fd6ad91a69259d8992b40f5774964395816be0b4a"
+  },
+  "after-launch.json": {
+    "source": "tmp\\checks\\m16r-shop-after-2feb68f11bd847eabb689b773f73f2d1\\launch.json",
+    "sha256": "8e1d74d772958cabeda17748e6268b5b63f63c87c7b99fe03f7ccf8853a4daa1"
+  },
+  "after-locked-fog.png": {
+    "source": "tmp\\checks\\m16r-shop-after-2feb68f11bd847eabb689b773f73f2d1\\locked-fog.png",
+    "sha256": "bf9aab671317d6cb2c55d0b5b7bf6ac7b6ce119d4ef14c92d241ffa72cbb285b"
+  },
+  "after-locked-paper-moth.png": {
+    "source": "tmp\\checks\\m16r-shop-after-2feb68f11bd847eabb689b773f73f2d1\\locked-paper-moth.png",
+    "sha256": "e8028cd1964d22131421e39184c25e6182ca2218dfef347464e31992182ccac6"
+  },
+  "trade-native.json": {
+    "source": "tmp\\checks\\m16r-shop-trade-07cd240d8da54a1e850b72fe4b202886\\native.json",
+    "sha256": "884041b67fc60d95841917b82c3b7061e8b3beb907d08e87e6c0901ce9397076"
+  },
+  "trade-verdict.json": {
+    "source": "tmp\\checks\\m16r-shop-trade-07cd240d8da54a1e850b72fe4b202886\\verdict.json",
+    "sha256": "33f4aaf808fb24bdc477b247ef9e32728dfb177d1ac1453a1a67b7abbf385c74"
+  },
+  "trade-launch.json": {
+    "source": "tmp\\checks\\m16r-shop-trade-07cd240d8da54a1e850b72fe4b202886\\launch.json",
+    "sha256": "56f44567484096344d38abe289ba2bea077b0d96cdc4e469ca52641e8e66c8db"
+  },
+  "trade-cuff-try-on.png": {
+    "source": "tmp\\checks\\m16r-shop-trade-07cd240d8da54a1e850b72fe4b202886\\cuff-try-on.png",
+    "sha256": "7edf1aafcbc91accbb9988df1a9e831269e1f5d5aaf2cbedb3e61c90350a69b2"
+  },
+  "trade-main-cuff.png": {
+    "source": "tmp\\checks\\m16r-shop-trade-07cd240d8da54a1e850b72fe4b202886\\main-cuff.png",
+    "sha256": "06b9f3f244c6d13a37192e8ffe256e388caefefffcc3cf5f793fc9d2f79940ec"
+  },
+  "trade-pet-cuff.png": {
+    "source": "tmp\\checks\\m16r-shop-trade-07cd240d8da54a1e850b72fe4b202886\\pet-cuff.png",
+    "sha256": "09c30bd2b6ff79ef79b25e11f2a3beb7cd9336550a378e243fa9f3180eeb49ed"
+  },
+  "cold-native.json": {
+    "source": "tmp\\checks\\m16r-shop-reopen-9ddea1ec115d41299d92ea6aadcf7e06\\native.json",
+    "sha256": "a63319dac95b1d09cc8fb0f60e15b26dc473bba73a7d978574423a7a606cb69e"
+  },
+  "cold-verdict.json": {
+    "source": "tmp\\checks\\m16r-shop-reopen-9ddea1ec115d41299d92ea6aadcf7e06\\verdict.json",
+    "sha256": "4861022d82258bb20b95647431b9d36d165f1b676308c1d7ebcd0597a848c612"
+  },
+  "cold-launch.json": {
+    "source": "tmp\\checks\\m16r-shop-reopen-9ddea1ec115d41299d92ea6aadcf7e06\\launch.json",
+    "sha256": "38790e2ff9a924b1669707556250649b271ba8fa603c2078cc688b939277db92"
+  },
+  "cold-cold-equipped.png": {
+    "source": "tmp\\checks\\m16r-shop-reopen-9ddea1ec115d41299d92ea6aadcf7e06\\cold-equipped.png",
+    "sha256": "c362178c82d4c6e49766e8b44b4f4e634a28ab4906d137ea603fee3623d205ce"
+  },
+  "first-failed-verdict.json": {
+    "source": "tmp\\checks\\m16r-shop-before-4deb703e3ef1446f99854baf2a4da254\\verdict.json",
+    "sha256": "4c57a0136eca6d8b2bae4e01f6b8f643077e5091aa944bf4ccecfe9b7a9667af"
+  },
+  "first-failed-native.json": {
+    "source": "tmp\\checks\\m16r-shop-before-4deb703e3ef1446f99854baf2a4da254\\native.json",
+    "sha256": "2fd4381927e30d83349467eb8f4a60646c6052f5e1a37a3b2083b809b4a21f38"
+  },
+  "matrix-failed-engine.log": {
+    "source": "tmp\\checks\\m16r-shop-matrix-85d468cba3ab4df884f5648ba22bce92\\engine.log",
+    "sha256": "afd8ed4f4bd2f9259bebc0b85ae0a56872c7e21a3cd21b2b1deaf8d1fbe868a9"
+  },
+  "matrix-failed-native.json": {
+    "source": "tmp\\checks\\m16r-shop-matrix-85d468cba3ab4df884f5648ba22bce92\\native.json",
+    "sha256": "cc00c199c8aa99f73d369001d1ebf0c8bde6c6873601ab148a2c111fbfdf0e36"
+  },
+  "matrix-failed-verdict.json": {
+    "source": "tmp\\checks\\m16r-shop-matrix-85d468cba3ab4df884f5648ba22bce92\\verdict.json",
+    "sha256": "7282cf292cfe29625e7f0314803f5977dc1f23e6c24941525d95425d67b952b9"
+  },
+  "matrix-native.json": {
+    "source": "tmp\\checks\\m16r-shop-matrix-5fb33f7268b14fc2977ccfb4891aeb8c\\native.json",
+    "sha256": "d0129e75b209b09fb8a6212c007a4aff9d55084ea550e34d1c7ba7ca6f5f3ed1"
+  },
+  "matrix-verdict.json": {
+    "source": "tmp\\checks\\m16r-shop-matrix-5fb33f7268b14fc2977ccfb4891aeb8c\\verdict.json",
+    "sha256": "8f552b6ea0e2be9d501a2d94f034a50e1c4b9b3af33ce66e9ae353c521646d50"
+  },
+  "matrix-launch.json": {
+    "source": "tmp\\checks\\m16r-shop-matrix-5fb33f7268b14fc2977ccfb4891aeb8c\\launch.json",
+    "sha256": "10ce42abfae5b535a0e7d97891c2465d10232daac2d8b37ae8b40778ed3e20e6"
+  },
+  "matrix-locked-moth-global-large.png": {
+    "source": "tmp\\checks\\m16r-shop-matrix-5fb33f7268b14fc2977ccfb4891aeb8c\\locked-moth-global-large.png",
+    "sha256": "f783a6d600896241b3c774bc8f0d34e99a4691101ae43d9342b561e92f22db8f"
+  },
+  "matrix-main-rig.png": {
+    "source": "tmp\\checks\\m16r-shop-matrix-5fb33f7268b14fc2977ccfb4891aeb8c\\main-rig.png",
+    "sha256": "75de4cc6d110a250bbfb653ded39bd83cea6468cad501b0df43559bbff3de9fa"
+  },
+  "matrix-pet-rig.png": {
+    "source": "tmp\\checks\\m16r-shop-matrix-5fb33f7268b14fc2977ccfb4891aeb8c\\pet-rig.png",
+    "sha256": "3569be2af2cbaed5950c5dec624543dd344ecb022567422e3107501d99c6837a"
+  },
+  "extra-native.json": {
+    "source": "tmp\\checks\\m16r-shop-extra-ff4aaff4fab448b7b8897f2d5b177e72\\native.json",
+    "sha256": "fdec246e23e6a978c31b5fc25f4199c9af5460cf9daa368823ba9a675381228e"
+  },
+  "extra-verdict.json": {
+    "source": "tmp\\checks\\m16r-shop-extra-ff4aaff4fab448b7b8897f2d5b177e72\\verdict.json",
+    "sha256": "234fe2bc57bc708bcbf295805e392541258236b451438442d4de389c482ce35b"
+  },
+  "extra-launch.json": {
+    "source": "tmp\\checks\\m16r-shop-extra-ff4aaff4fab448b7b8897f2d5b177e72\\launch.json",
+    "sha256": "95eab67b022d5152993d07adf248a8dad56ea0cb3283563f6b39ffedb4352b17"
+  },
+  "extra-owned-toy.png": {
+    "source": "tmp\\checks\\m16r-shop-extra-ff4aaff4fab448b7b8897f2d5b177e72\\owned-toy.png",
+    "sha256": "bcf042acac2b0dc4025f99f4c1b241cffeecb9638a2c3549a5868a702a628547"
+  },
+  "final-trade-native.json": {
+    "source": "tmp\\checks\\m16r-shop-trade-fdcee92cd94e4e108cac710b8a66fe0c\\native.json",
+    "sha256": "23be4342143781cbab8d4118848fd3ddaec088b8a674d0150357a500f1a607b1"
+  },
+  "final-trade-verdict.json": {
+    "source": "tmp\\checks\\m16r-shop-trade-fdcee92cd94e4e108cac710b8a66fe0c\\verdict.json",
+    "sha256": "33f4aaf808fb24bdc477b247ef9e32728dfb177d1ac1453a1a67b7abbf385c74"
+  },
+  "final-trade-launch.json": {
+    "source": "tmp\\checks\\m16r-shop-trade-fdcee92cd94e4e108cac710b8a66fe0c\\launch.json",
+    "sha256": "ece454dd7ac95e0661b1df1491cd2771bec8d8a3582084ef7e14d633a35c9da3"
+  },
+  "final-cold-native.json": {
+    "source": "tmp\\checks\\m16r-shop-reopen-88e30e4154a24b0493f8ec1d08b789db\\native.json",
+    "sha256": "b057430ce02ecc364a263a3fea5499090fcf0c77d071c74ddbe20a4c551a50bb"
+  },
+  "final-cold-verdict.json": {
+    "source": "tmp\\checks\\m16r-shop-reopen-88e30e4154a24b0493f8ec1d08b789db\\verdict.json",
+    "sha256": "4861022d82258bb20b95647431b9d36d165f1b676308c1d7ebcd0597a848c612"
+  },
+  "final-cold-launch.json": {
+    "source": "tmp\\checks\\m16r-shop-reopen-88e30e4154a24b0493f8ec1d08b789db\\launch.json",
+    "sha256": "7312d29eadbbf45f2ab0ed46f1d6f1417315df217baf2617224aaca1ec5c21a9"
+  }
+}

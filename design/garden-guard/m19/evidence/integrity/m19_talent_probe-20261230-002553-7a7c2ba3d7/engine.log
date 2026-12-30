@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7085 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+SCRIPT ERROR: Parse Error: Preload file "res://assets/garden_guard/m19_album/linen_folio.svg" has no resource loaders (unrecognized file extension).
+   at: GDScript::reload (res://scripts/garden_guard/m19/collection_book.gd:62)
+   GDScript backtrace (most recent call first):
+       [0] load_interface_script (res://scripts/garden_guard/m14/generated/core/candidate_base.gd:710)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/card_pack/card_pack_opening.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] load_interface_script (res://scripts/garden_guard/m14/generated/core/candidate_base.gd:710)
+ERROR: Failed to load script "res://scripts/card_pack/card_pack_opening.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] load_interface_script (res://scripts/garden_guard/m14/generated/core/candidate_base.gd:710)

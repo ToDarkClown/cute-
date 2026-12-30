@@ -1,0 +1,360 @@
+{
+  "checks": [
+    {
+      "name": "isolated fresh bank",
+      "pass": true
+    },
+    {
+      "name": "real G004 loads",
+      "pass": true
+    },
+    {
+      "name": "start real wave 1",
+      "pass": true
+    },
+    {
+      "name": "legal reward mission_1_form",
+      "pass": true
+    },
+    {
+      "name": "start real wave 2",
+      "pass": true
+    },
+    {
+      "name": "legal reward mission_1_rework_2",
+      "pass": true
+    },
+    {
+      "name": "start real wave 3",
+      "pass": true
+    },
+    {
+      "name": "legal reward mission_1_ordinary_3",
+      "pass": true
+    },
+    {
+      "name": "start real wave 4",
+      "pass": true
+    },
+    {
+      "name": "start real wave 5",
+      "pass": true
+    },
+    {
+      "name": "legal reward mission_1_ordinary_5",
+      "pass": true
+    },
+    {
+      "name": "start real wave 6",
+      "pass": true
+    },
+    {
+      "name": "normal G004 win (no forced outcomes)",
+      "pass": true
+    },
+    {
+      "name": "G004 actually recorded as clear",
+      "pass": true
+    },
+    {
+      "name": "cache actually broken, won, matched formal signed receipts",
+      "pass": true
+    },
+    {
+      "name": "journal persisted",
+      "pass": true
+    },
+    {
+      "name": "reopen saved natural result",
+      "pass": true
+    },
+    {
+      "name": "new model cold-read",
+      "pass": true
+    },
+    {
+      "name": "earned collection survives fresh model and store reopen",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "metrics": {
+    "kind": "normal-grain G004 real battle, zero talents, only previous 3 level clears seeded",
+    "waves": [
+      {
+        "actions": [
+          [
+            "harvest",
+            0,
+            4
+          ],
+          [
+            "sow",
+            0,
+            "leafy"
+          ],
+          [
+            "sow",
+            1,
+            "leafy"
+          ],
+          [
+            "recruit",
+            "longneck",
+            26
+          ],
+          [
+            "recruit",
+            "bigmouth",
+            23
+          ],
+          [
+            "recruit",
+            "bigmouth",
+            21
+          ],
+          [
+            "recruit",
+            "bigmouth",
+            19
+          ]
+        ],
+        "base_hp": 10,
+        "food": 0,
+        "left": {
+          "box": 0,
+          "hay": 24,
+          "vault": 80
+        },
+        "phase": "reward",
+        "ticks": 1467,
+        "wave": 1
+      },
+      {
+        "actions": [
+          [
+            "harvest",
+            0,
+            2
+          ],
+          [
+            "sow",
+            0,
+            "leafy"
+          ],
+          [
+            "harvest",
+            1,
+            2
+          ],
+          [
+            "sow",
+            1,
+            "leafy"
+          ],
+          [
+            "recruit",
+            "longneck",
+            7
+          ]
+        ],
+        "base_hp": 10,
+        "food": 0,
+        "left": {
+          "box": 0,
+          "hay": 0,
+          "vault": 80
+        },
+        "phase": "reward",
+        "ticks": 1291,
+        "wave": 2
+      },
+      {
+        "actions": [
+          [
+            "harvest",
+            0,
+            2
+          ],
+          [
+            "sow",
+            0,
+            "leafy"
+          ],
+          [
+            "harvest",
+            1,
+            2
+          ],
+          [
+            "sow",
+            1,
+            "leafy"
+          ],
+          [
+            "recruit",
+            "longneck",
+            14
+          ]
+        ],
+        "base_hp": 10,
+        "food": 0,
+        "left": {
+          "box": 0,
+          "hay": 0,
+          "vault": 48
+        },
+        "phase": "reward",
+        "ticks": 1218,
+        "wave": 3
+      },
+      {
+        "actions": [
+          [
+            "harvest",
+            0,
+            2
+          ],
+          [
+            "sow",
+            0,
+            "leafy"
+          ],
+          [
+            "harvest",
+            1,
+            2
+          ],
+          [
+            "sow",
+            1,
+            "leafy"
+          ],
+          [
+            "recruit",
+            "longneck",
+            24
+          ]
+        ],
+        "base_hp": 10,
+        "food": 0,
+        "left": {
+          "box": 0,
+          "hay": 0,
+          "vault": 0
+        },
+        "phase": "prep",
+        "ticks": 1058,
+        "wave": 4
+      },
+      {
+        "actions": [
+          [
+            "harvest",
+            0,
+            2
+          ],
+          [
+            "sow",
+            0,
+            "leafy"
+          ],
+          [
+            "harvest",
+            1,
+            2
+          ],
+          [
+            "sow",
+            1,
+            "leafy"
+          ],
+          [
+            "recruit",
+            "longneck",
+            9
+          ]
+        ],
+        "base_hp": 10,
+        "food": 0,
+        "left": {
+          "box": 0,
+          "hay": 0,
+          "vault": 0
+        },
+        "phase": "reward",
+        "ticks": 679,
+        "wave": 5
+      },
+      {
+        "actions": [
+          [
+            "harvest",
+            0,
+            2
+          ],
+          [
+            "sow",
+            0,
+            "leafy"
+          ],
+          [
+            "harvest",
+            1,
+            2
+          ],
+          [
+            "sow",
+            1,
+            "leafy"
+          ],
+          [
+            "recruit",
+            "longneck",
+            10
+          ]
+        ],
+        "base_hp": 10,
+        "food": 0,
+        "left": {
+          "box": 0,
+          "hay": 0,
+          "vault": 0
+        },
+        "phase": "victory",
+        "ticks": 557,
+        "wave": 6
+      },
+      {
+        "base_hp": 10,
+        "coins_before_explicit_settle": 9248,
+        "coins_start": 6000,
+        "final_phase": "victory",
+        "opening_food": 6
+      },
+      {
+        "cleared": 4,
+        "coins_after": 9248,
+        "honor_delta": 3,
+        "signed": [
+          {
+            "credited": 552,
+            "id": "treasure/G004/box",
+            "total": 552
+          },
+          {
+            "credited": 583,
+            "id": "treasure/G004/hay",
+            "total": 583
+          },
+          {
+            "credited": 513,
+            "id": "treasure/G004/vault",
+            "total": 513
+          }
+        ]
+      }
+    ]
+  },
+  "ok": true
+}

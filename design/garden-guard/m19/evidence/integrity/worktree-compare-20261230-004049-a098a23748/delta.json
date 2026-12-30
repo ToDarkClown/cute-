@@ -1,0 +1,692 @@
+{
+  "first_sha256": "a111f748a9c839c5de50a2ff8f2612bd20f5dff1ddb1559b5071d93b35b67646",
+  "first_utc": "2026-12-29T16:18:42.009859+00:00",
+  "utc": "2026-12-29T16:40:49.265991+00:00",
+  "head": "ec50f1d2e46ab4aa8f1b27e75bc6b07952c3c941",
+  "count": 78,
+  "current_files": 26133,
+  "source_sha256": "3dd55168a9ed73ea7982ed3f4bf6d209a52628d472eb87bbecfe444e246fad6e",
+  "changes": [
+    {
+      "path": "game/assets/garden_guard/m19_album/field_note.svg",
+      "before": null,
+      "after": [
+        35548,
+        "72f2d6425f20eead5d3be72bf41555545e1863f8cbb8ae6aa742ae4a20ff0995"
+      ]
+    },
+    {
+      "path": "game/assets/garden_guard/m19_album/field_note.svg.import",
+      "before": null,
+      "after": [
+        1061,
+        "da40308cbb04f4d8a5773f1b5fd48910c380f9cfdaf8ad8c994863d01eef85e8"
+      ]
+    },
+    {
+      "path": "game/assets/garden_guard/m19_album/garden_back.svg",
+      "before": null,
+      "after": [
+        57171,
+        "3048a217b622b0a337fae024f6ba35280367b1bde66166e3dc9e990fcbc541cc"
+      ]
+    },
+    {
+      "path": "game/assets/garden_guard/m19_album/garden_back.svg.import",
+      "before": null,
+      "after": [
+        1063,
+        "4e9f1df752a52bb0924d02f70285c8c5d2353ff8b890d53243988e5903d731e0"
+      ]
+    },
+    {
+      "path": "game/assets/garden_guard/m19_album/glasshouse.svg",
+      "before": null,
+      "after": [
+        30259,
+        "c38bfa5d491dc35d5fa8f7976235eb6ee9adb517e93e224636decbada345aad0"
+      ]
+    },
+    {
+      "path": "game/assets/garden_guard/m19_album/glasshouse.svg.import",
+      "before": null,
+      "after": [
+        1061,
+        "ce40dade9e2a2bc75ee19075c97915210464ad9bb38d5de8c0fc58dc884b4476"
+      ]
+    },
+    {
+      "path": "game/assets/garden_guard/m19_album/herbarium.svg",
+      "before": null,
+      "after": [
+        42132,
+        "69177df1a771aeedae8ee6ab5cf6189a77889c52a33659bc77a3428d1d998bc6"
+      ]
+    },
+    {
+      "path": "game/assets/garden_guard/m19_album/herbarium.svg.import",
+      "before": null,
+      "after": [
+        1058,
+        "42ab122b0252f22e7adbac36d49c341a206cc0a1f843ff114eaf85d505e4c9c2"
+      ]
+    },
+    {
+      "path": "game/assets/garden_guard/m19_album/linen_folio.svg",
+      "before": null,
+      "after": [
+        68069,
+        "64582de6730a75ee5084abc2eab3db96f0b647504340c0b2512e86eb3b251de0"
+      ]
+    },
+    {
+      "path": "game/assets/garden_guard/m19_album/linen_folio.svg.import",
+      "before": null,
+      "after": [
+        1064,
+        "47972818ae3af2c120ca15531659eedabbaabe847051a106955bba308783392b"
+      ]
+    },
+    {
+      "path": "game/assets/garden_guard/m19_album/rose_theatre.svg",
+      "before": null,
+      "after": [
+        39136,
+        "96e0c916b670f6d6f9a5a49d22b5567d78f1415757edd4a52a49d53f0ef798ab"
+      ]
+    },
+    {
+      "path": "game/assets/garden_guard/m19_album/rose_theatre.svg.import",
+      "before": null,
+      "after": [
+        1067,
+        "5cbc3f94845b6d0b9690b084aaba3fe3bdfef6beb2e8c934341ed2f7a1ea9456"
+      ]
+    },
+    {
+      "path": "game/assets/garden_guard/m19_album/sun_observatory.svg",
+      "before": null,
+      "after": [
+        37578,
+        "12929265d3a4b547ddb0a01150ae313505fb830684c61bb3cb05194df2361dcf"
+      ]
+    },
+    {
+      "path": "game/assets/garden_guard/m19_album/sun_observatory.svg.import",
+      "before": null,
+      "after": [
+        1075,
+        "2e4c8d6d88467ff263854597dc7577125ce2d43944594345040f08b75abe26a0"
+      ]
+    },
+    {
+      "path": "game/export_presets.cfg",
+      "before": [
+        273441,
+        "ca1220bdc99872237f0a997d333060e2caa61bb51e9a47f075c37037bb3db98b"
+      ],
+      "after": [
+        274424,
+        "9962ee6409164ac911bcf2c36f28203051e452b026d3f1a0b81ca34d958d4734"
+      ]
+    },
+    {
+      "path": "game/scripts/card_pack/card_pack_opening.gd",
+      "before": [
+        70288,
+        "48874be0c6055072c61c6a2caaea6b98ab5f4429b224fc17e1ad112ee149f204"
+      ],
+      "after": [
+        74639,
+        "8c4e0a1cadbe534d728ab258ebf9a31ebf49b6fea2fa44bd0656a03c69e58877"
+      ]
+    },
+    {
+      "path": "game/scripts/card_pack/m19_pack_notes.gd",
+      "before": null,
+      "after": [
+        8264,
+        "c6952b97bb075c3f9ea7aceedc7a96ddfc00539a050453151a41f81ffd0112eb"
+      ]
+    },
+    {
+      "path": "game/scripts/card_pack/m19_pack_notes.gd.uid",
+      "before": null,
+      "after": [
+        18,
+        "eb68004afa834faa5e0487f0201938a0d558e4c227f02144076f4d630b9f2408"
+      ]
+    },
+    {
+      "path": "game/scripts/card_pack/m19_pack_view.gd",
+      "before": null,
+      "after": [
+        1712,
+        "044e7c5174f121dfa1f8d748e00aa83c15c411b42f2a586076420c61ef1344f4"
+      ]
+    },
+    {
+      "path": "game/scripts/card_pack/m19_pack_view.gd.uid",
+      "before": null,
+      "after": [
+        18,
+        "05a31afed02ddafcb993de54526a4d3dd92b6611ca87a045b5d1490de12b5b26"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m14/factory.gd",
+      "before": [
+        1874,
+        "cc319cc55eea8e1c373801ba7e00227a49b46e5c9a47394f2e966612c70c39ec"
+      ],
+      "after": [
+        1996,
+        "443f854d85b69df1ea037abd8cadc965acc22a79186188c7ff674ea5259f699c"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m14/generated/core/campaign_codex/book.gd",
+      "before": [
+        17546,
+        "b311c3ae1148d2c5a2f5027feacfe94e2861ddcc0d150904fd85262c9e4f3696"
+      ],
+      "after": [
+        17689,
+        "de523ace459792fbaf5cd4ee2e0b4fb17d1b18e623e7c16c947373dfd5a7a4b1"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m14/generated/core/candidate_base.gd",
+      "before": [
+        223832,
+        "59c5ce4f74b6e4af18100b072c9fe0b29713dce4c8903dd9b2eca269cc010a71"
+      ],
+      "after": [
+        226766,
+        "d00cf6e648f84cd4ec4bdb4e43c2c40f6b393eaba560aaf59d76a9fb365aba80"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m14/generated/core/m11_codex_bridge.gd",
+      "before": [
+        2361,
+        "e7117312fe5ca82049d3d618eadaed073f888f1d74e2fe0a0469c38456a5e7ce"
+      ],
+      "after": [
+        2992,
+        "3b0c6a3560fa21419615b0de552f8a67552dc4feda1d56da567587bac33d2528"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m14/player.gd",
+      "before": [
+        6958,
+        "bc0283bd9dfb24f74468192a6eec010256ab9af01e5cf7e36a8da03a7796a700"
+      ],
+      "after": [
+        8032,
+        "df4a2e33eb40e57295a806abc1017e78870fdd7817191ed8a057af1946bae7c3"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/album_marks.gd",
+      "before": null,
+      "after": [
+        2698,
+        "d7c5bf23489cfab96c8b4d35559d0a6ae0a7c076e1d475381da25802770bc04e"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/album_marks.gd.uid",
+      "before": null,
+      "after": [
+        18,
+        "0d3d370ab03b89f6e656e3c59f1403b370d74b91c9e21595d129553b16e44792"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/card_face.gd",
+      "before": null,
+      "after": [
+        9033,
+        "adee0e416913d694f18ec20d00bf2ae8775d5d0eafca52a965378e4de3097c7a"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/card_face.gd.uid",
+      "before": null,
+      "after": [
+        18,
+        "5d316873640ec5c12e28d5e6bd5424ab56866ae3b89fbd90e6fe9ddec986c6ca"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/collection_book.gd",
+      "before": null,
+      "after": [
+        25160,
+        "3a9204b1491ddea735234eb03ca60f07329da213d8adb4e36261007abb8fb345"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/collection_book.gd.uid",
+      "before": null,
+      "after": [
+        18,
+        "fca362c3bf09a31e63fe344336add94ea257f80319b62a678ceac8a415ce98a4"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/collection_navigation.gd",
+      "before": null,
+      "after": [
+        2350,
+        "e6d1e91ddf59885681584469532022c7eed3cfbedbc6327d2fe6315a73241142"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/collection_navigation.gd.uid",
+      "before": null,
+      "after": [
+        18,
+        "339381871311db4600f06db32274b507fcf22d7af7884fdacba07c1b1c921b81"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/honor_book.gd",
+      "before": null,
+      "after": [
+        21817,
+        "85255703db1336fac005a34e7f1e84e71633fb219471241ee106c800888bf19c"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/honor_book.gd.uid",
+      "before": null,
+      "after": [
+        18,
+        "f3607e33f6da556acba17bd2f3bf06ea0bd5872797752fbded9991da7d115678"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/honor_components.gd",
+      "before": null,
+      "after": [
+        6002,
+        "79b13420bc33be97ce7c402cf942edef816b4cefe6f9f734d38d6a2c203670b8"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/honor_components.gd.uid",
+      "before": null,
+      "after": [
+        18,
+        "4ad671451bd1b61271bcfeed69e4bbe3b644f40a0f18d0fb9ea2b11a5985c2de"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/honor_illustration.gd",
+      "before": null,
+      "after": [
+        12089,
+        "235d7cfeaeb40341a2ca2a4cacbe19d494f672e3eee3e40f2621e76e0bc76407"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/honor_illustration.gd.uid",
+      "before": null,
+      "after": [
+        18,
+        "a7f36ea8e07cb3202fb52d9b7071eed9a033f22196556888225bc47b0fa6c9ee"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/honor_index.gd",
+      "before": null,
+      "after": [
+        13785,
+        "efe1c838d1c429526b4b459ac90fe56ad0bf56f27c3f36eb84b3551b08cb90dd"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/honor_index.gd.uid",
+      "before": null,
+      "after": [
+        18,
+        "93b8af05723bb94b1eb0fbd33271b2056ab37abc8e08a2507be906ffa7b5b6e5"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/honor_model.gd",
+      "before": null,
+      "after": [
+        4868,
+        "93f547819acbd00eb58482e5ddb7074821b0f8175743f68961ff2c9b4392f574"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/honor_model.gd.uid",
+      "before": null,
+      "after": [
+        18,
+        "a79332366b59ab38ff393e2e5ec9b681bd51ecf30d67744989308488910a9604"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/honors.gd",
+      "before": null,
+      "after": [
+        7488,
+        "08d5378ef5aa0f1fc07fe5ebcbf65e88163aaf0ee065c8dbdd746d1813bd4187"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/m19/honors.gd.uid",
+      "before": null,
+      "after": [
+        18,
+        "2e6de465f2b07dae6d7c60fffc1b641682eb0673ff739bfbfe80a2ea3955b7f0"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_app.gd",
+      "before": [
+        236426,
+        "cbb8926d28b122dcea9a398946659fdad266960caaae068692f0ae32e90cb08b"
+      ],
+      "after": [
+        238117,
+        "02cf684cac2334e0818d10b861b129c0400cab0e60ef4c9fdcd095059532b498"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_combat_v2.gd",
+      "before": [
+        73493,
+        "eb8fcf3ea56e077aac5ca74f7a8b043c77a5d1f040bfdf0952217af1ad72194a"
+      ],
+      "after": [
+        73622,
+        "2a1f3edb535b95662df8370ffcf5fbc88acf1628ef59dc8dc174edfe7e9c70d2"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_menus.gd",
+      "before": [
+        94664,
+        "15e42d46c7bec0e093e86c14ed95bee6b4be47d3fe676243c55a198682246319"
+      ],
+      "after": [
+        97006,
+        "2934f04808e7ce5f9831143189e46c736c0f5d6cd171621e4953c278d944fba8"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/s5_shop_view.gd",
+      "before": [
+        92589,
+        "45bfacb304bfaf63d3d5a438497e3fb9ccb9c47fc07e675475c08106c32eba25"
+      ],
+      "after": [
+        93481,
+        "3486773d585b31f069d8bc508e79290874855646487ee9d850ea676ed38757bc"
+      ]
+    },
+    {
+      "path": "game/scripts/garden_guard/s6_manage_pages.gd",
+      "before": [
+        65483,
+        "1af926be92cb1c254a9b701f5f4ac1e58892c2fe3fcf4d6acbbdb5248a1b48fc"
+      ],
+      "after": [
+        65793,
+        "7e6cef5d95aeb136aae53019ff2936df8fff54a4957fe30b33113ce0db4c69c1"
+      ]
+    },
+    {
+      "path": "game/tests/m19_album_test.gd",
+      "before": null,
+      "after": [
+        10492,
+        "6839ef7135b95a4b4a119ed447101d437f1b92162894575fa1f0ca246547189f"
+      ]
+    },
+    {
+      "path": "game/tests/m19_cross_probe.gd",
+      "before": null,
+      "after": [
+        3964,
+        "0a888abb97f2b47de96b73fdf5892b408f013ff56edf3f3b159aebb7aa900a55"
+      ]
+    },
+    {
+      "path": "game/tests/m19_honor_natural.gd",
+      "before": null,
+      "after": [
+        5937,
+        "d21d97ce83fa44788b4d4de385ad07b553dbd75e7053981c674b7bfd2be669a4"
+      ]
+    },
+    {
+      "path": "game/tests/m19_honor_view_fixture.gd",
+      "before": null,
+      "after": [
+        2729,
+        "c4157353089ddcabd5c9c88406476096936b55b57f338f619084bf28e84e880f"
+      ]
+    },
+    {
+      "path": "game/tests/m19_honor_view_test.gd",
+      "before": null,
+      "after": [
+        8333,
+        "4c4c255424540e2bbd03ffa6c413924787e4e9c50a42a5b6a62161fcdde1e60a"
+      ]
+    },
+    {
+      "path": "game/tests/m19_honors_test.gd",
+      "before": null,
+      "after": [
+        10028,
+        "50628f29cb56e09b623e0e785c2f5e3931643d9b949983894011adc77e202793"
+      ]
+    },
+    {
+      "path": "game/tests/m19_navigation_test.gd",
+      "before": null,
+      "after": [
+        4281,
+        "1326a6431480aaff3de4b510547b1d3aad5701df9568faccf87e380b4361c9e5"
+      ]
+    },
+    {
+      "path": "game/tests/m19_pack_flow_test.gd",
+      "before": null,
+      "after": [
+        13889,
+        "d7653695f7f67343b058fc014548c9100c57712b0c515d8092e9d2fce557685c"
+      ]
+    },
+    {
+      "path": "game/tests/m19_player_preview.gd",
+      "before": null,
+      "after": [
+        7790,
+        "36340727ac52463d3c663a2817df3921296dfea1de0be676dbecdab65e4a20ff"
+      ]
+    },
+    {
+      "path": "game/tests/m19_talent_probe.gd",
+      "before": null,
+      "after": [
+        8587,
+        "33632bc503153309aaaa482ab4cb57c816a3b847c6dc39dc2da97fb0e585e3c3"
+      ]
+    },
+    {
+      "path": "game/tests/s5_cosmetics_test.gd",
+      "before": [
+        11001,
+        "4f0c1a31b925be6738a5508b4c6bfe62da697fe0255e6092b241c814344b6d07"
+      ],
+      "after": [
+        11423,
+        "d30de45236ade90767d16ff41fa88c567454c30a16fd254310a955f22c72d3bd"
+      ]
+    },
+    {
+      "path": "game/tests/s5_shop_test.gd",
+      "before": [
+        54944,
+        "100984db7d219868a1354ce68b5145488210fca6a7f44cacb67ef4ba2686e6e9"
+      ],
+      "after": [
+        56326,
+        "1653e09c6cfac50964b7a7ea40618039335c1d55cd30439dc1d03854833f6aa5"
+      ]
+    },
+    {
+      "path": "game/tests/s5_shop_v2_test.gd",
+      "before": [
+        3256,
+        "75f4d89a00cc539db35c1c8263f7a9eeb92e5361fca9c1203d88a20230016992"
+      ],
+      "after": [
+        7661,
+        "2425031ca2e219538525f1cc8bf2734db8d5151b91d5a352fc774de015e4c3ed"
+      ]
+    },
+    {
+      "path": "game/tests/s75_save_shop_guard_test.gd",
+      "before": [
+        15875,
+        "a20e3d092af920c992ac608e4d201edc21c0c7c169ea231d06b66ea55d97f04d"
+      ],
+      "after": [
+        16391,
+        "34b1c044fbca41f0c4ab5b8efc9400e190a207f4932aa263145728bd57992a55"
+      ]
+    },
+    {
+      "path": "tools/check_m19_pack_contract.py",
+      "before": null,
+      "after": [
+        4007,
+        "7a6fea88516fd54ac54ffb94c5bfd80326535d30956fdebf37047ff3562f80ee"
+      ]
+    },
+    {
+      "path": "tools/check_s5.py",
+      "before": [
+        83456,
+        "4f4a6290ed7d3f63eb530590d7435031b8374e6a346d5eaa8edc17bcdefc2818"
+      ],
+      "after": [
+        83984,
+        "02b664741ed2e5e6d4ab376c5eb67bd4608f8a10960e7601a2f1678c46eedb98"
+      ]
+    },
+    {
+      "path": "tools/m14_runtime_projection.py",
+      "before": [
+        15444,
+        "00703cd4c9d89c41f0f5f5e6960042cd57f10c3dfa9dda0a565c59b42450cd34"
+      ],
+      "after": [
+        17097,
+        "7f76373ff964a15dec8319622fafb83ce07a26d8fb6a5ae800ecb698e52c3017"
+      ]
+    },
+    {
+      "path": "tools/m16_player_delta.py",
+      "before": [
+        4155,
+        "3ad2d49f39aeabb442e320c2d984f569132209d1512cab3aaa408989b80bc438"
+      ],
+      "after": [
+        4236,
+        "b1e1d90971a490da44d98a1aa22fac20536897c82719ee622929cc447caa0d60"
+      ]
+    },
+    {
+      "path": "tools/m19_acceptance.py",
+      "before": null,
+      "after": [
+        13059,
+        "1784e8dfa4d0485e48e9c42b19fb9476d29a5260c273cc707558e374123b083c"
+      ]
+    },
+    {
+      "path": "tools/m19_cold_pair.py",
+      "before": null,
+      "after": [
+        1579,
+        "e20e7953089a943cbcb2d10aa2c0f9bea1f3d09a01a01c15d8403fd4521dbe78"
+      ]
+    },
+    {
+      "path": "tools/m19_growth_audit.py",
+      "before": null,
+      "after": [
+        4823,
+        "92f73ba42972f80540058930aeffb015554a8428932e4808742c5ec3bc5074c2"
+      ]
+    },
+    {
+      "path": "tools/m19_honor_index.py",
+      "before": null,
+      "after": [
+        2993,
+        "95530a6cc1b83b125f32e34363b476b40b1e0860415b0436b3cf019a51789a03"
+      ]
+    },
+    {
+      "path": "tools/m19_import_art.py",
+      "before": null,
+      "after": [
+        4782,
+        "24c8c375d466572631a2020d05c613722c2ca112402542dfbcb553186df7c84b"
+      ]
+    },
+    {
+      "path": "tools/m19_player_delta.py",
+      "before": null,
+      "after": [
+        7660,
+        "66470b670724a07aa4ec69768fe13fb76b37df5e9c0a85ac6a310b9bdb530659"
+      ]
+    },
+    {
+      "path": "tools/play_m19_collection.cmd",
+      "before": null,
+      "after": [
+        115,
+        "af4e16c27dd7963c0131fb937215c88ce7a27c56a0a9073324e3394f96899746"
+      ]
+    },
+    {
+      "path": "tools/play_m19_honors.cmd",
+      "before": null,
+      "after": [
+        111,
+        "1cdfe052fbc65e4c7c7f7df0054a22620e6aa0bc8690f825fdb70657745881eb"
+      ]
+    },
+    {
+      "path": "tools/play_m19_preview.py",
+      "before": null,
+      "after": [
+        2945,
+        "0d31441292649ba23c56321faf621c5d3f1943ea62533f94e49fd602d774b297"
+      ]
+    },
+    {
+      "path": "tools/policy_m19_player_delta.json",
+      "before": null,
+      "after": [
+        5727,
+        "a075acca4ac19bff35485ac2359292b3383ba1d9bb208aefd78566669c11643e"
+      ]
+    }
+  ]
+}

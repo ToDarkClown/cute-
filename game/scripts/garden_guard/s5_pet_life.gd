@@ -226,7 +226,7 @@ func sync_chicken_art(outfit: Dictionary) -> void:
 		return
 	var body: AnimatedSprite2D = motion.body
 	var skin: String = outfit.get("skin", "default")
-	var known: bool = skin == "default" or app.cosmetic_visuals.config.frames.has("deepseek/" + skin + "/life")
+	var known: bool = (not skin.begins_with("m18_")) and (skin == "default" or app.cosmetic_visuals.config.frames.has("deepseek/" + skin + "/life"))
 	var source: SpriteFrames = app.cosmetic_visuals.frames(actor, "life", outfit)
 	var target: SpriteFrames = app.art.chicken_desktop_frames(skin, source) if known else source
 	if body.sprite_frames != target:

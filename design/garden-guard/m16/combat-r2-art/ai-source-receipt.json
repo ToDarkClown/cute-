@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "project": "守住萝卜田 · M16R",
+  "generation_method": "OpenAI ImageGen, original approved M12V2 corgi sprite as visual identity per route/tier, no external references",
+  "generated": {
+    "bigmouth_bump_1-source.png": {
+      "bytes": 1571094,
+      "sha256": "4c8d482d5492dbb3517ee51bb4e6eddf3f2774476c92f4fdf1c7a1c2d5958c8f"
+    },
+    "bigmouth_bump_2-source.png": {
+      "bytes": 1923148,
+      "sha256": "a4b57474b13945aea6ef91ce00fc339a4697c7ad377fb79c7a244b7d70c08c75"
+    },
+    "bigmouth_cover_1-source.png": {
+      "bytes": 1626694,
+      "sha256": "7fa44ea8e9bbcdc73a50a48e4867e30d01bd32ec7c1a5338e93910e9bf8d76dc"
+    },
+    "bigmouth_cover_2-source.png": {
+      "bytes": 1823645,
+      "sha256": "fc71f4c94726242477242885ebb5225fd78c362a6cfdfd281c0fcf4fcf0199ea"
+    },
+    "bigmouth_cover_2_ground-source.png": {
+      "bytes": 1465470,
+      "sha256": "001a5b4b56be2c75c3a33d95df67f0313484acc7e95d6f0731c76eb9da2f3f05"
+    }
+  },
+  "rights_basis": "依据项目方对自有/已确认参考形象及本轮图集重绘的制作授权；生成/登记不构成独立商业发行许可核验。",
+  "common_request": "Same left-facing corgi identity, proportions, approved color palette and gear. Draw grounded idle, inhale, blink, and settle; brace, strike, follow-through, recover. Real transparent separate drawings; no whole-sprite rotation/shear/copies.",
+  "variants": {
+    "bump_1": "红领带+叶披肩；重心压低、肩撞、后腿蹬地、披肩尾随",
+    "bump_2": "保留红盔羽和赤金叶甲；蓄力、双后腿蹬地、披肩及盔羽向后拉开",
+    "cover_1": "绿叶兜帽与圆木盾；真正由近侧肩前移至迎敌侧，盾面置于嘴前下方",
+    "cover_2": "翡翠金叶重盾、金绿冠甲；未使用第一版待机（当时一只前爪托盾），独立二修把盾背在身侧、露出四只落地小爪；攻击使用第一版独立重盾顶击"
+  },
+  "original_board": {
+    "path": "design/garden-guard/m12/evolution-v2/originals/corgi.png",
+    "sha256": "f714cdf2629a18cfb2f6e5dc4483e743c5261d1003e1c2fe5d88d3107061f878"
+  },
+  "source_references": {
+    "bigmouth_bump_1": {
+      "direct_generation_reference": {
+        "path": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_1.png",
+        "sha256": "9b40a875c68192a4d0bc19a8873b82076c937b683bad78080bb7fb8c35897a8f"
+      },
+      "approved_portrait": {
+        "path": "design/garden-guard/m12/evolution-v2/portraits/bigmouth_bump_1.png",
+        "sha256": "19f15de479cd7c45938922360a4dad63383e15ee6fe9f1a48d6b0675133b5a8e"
+      }
+    },
+    "bigmouth_bump_2": {
+      "direct_generation_reference": {
+        "path": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_bump_2.png",
+        "sha256": "8af12839d37f73e67075b39ca81bc60e01ba46d61d5b052a18f9576547f9d531"
+      },
+      "approved_portrait": {
+        "path": "design/garden-guard/m12/evolution-v2/portraits/bigmouth_bump_2.png",
+        "sha256": "7718c3e99936167ee1014ca229ee0aae4f9294e369e33e400a031e6933a4b648"
+      }
+    },
+    "bigmouth_cover_1": {
+      "direct_generation_reference": {
+        "path": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_1.png",
+        "sha256": "4df6765e5c5a60bfc452f943f285239712537033acf13a26defbe758a36451d0"
+      },
+      "approved_portrait": {
+        "path": "design/garden-guard/m12/evolution-v2/portraits/bigmouth_cover_1.png",
+        "sha256": "0f067bd91edf98f5f968e4155ff625e6ffe2c43a1a8eb9aba3e719a336156fcd"
+      }
+    },
+    "bigmouth_cover_2": {
+      "direct_generation_reference": {
+        "path": "design/garden-guard/m12/evolution-v2/sprites/bigmouth_cover_2.png",
+        "sha256": "deed28e30876f484231c5b84aa8486e2c920b277ac52a3166e43e8a69e7fa093"
+      },
+      "approved_portrait": {
+        "path": "design/garden-guard/m12/evolution-v2/portraits/bigmouth_cover_2.png",
+        "sha256": "834566ef7c7b9a03c94898f49a031f2dc7d7fcb0e2be8d52d8a5741d90fd458a"
+      }
+    }
+  }
+}

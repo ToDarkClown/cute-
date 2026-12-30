@@ -1,0 +1,110 @@
+{
+  "images": [
+    {
+      "canvas": [
+        512,
+        128
+      ],
+      "method": "ImageGen distinct approved-identity pose drawings; real alpha crop, one uniform per-form projection to anchored 128 cell; frame and anchor evidence in derivation-proof.json",
+      "path": "tests/m16r_corgi/bigmouth_bump_1_idle.png",
+      "sha256": "76f0b525a58695d4eee6e7d67992d4f59ab432907030610924d139d7d82f49ab",
+      "source": [
+        "design/garden-guard/m16/combat-r2-art/bigmouth_bump_1-source.png"
+      ]
+    },
+    {
+      "canvas": [
+        768,
+        128
+      ],
+      "method": "ImageGen distinct approved-identity pose drawings; real alpha crop, one uniform per-form projection to anchored 128 cell; frame and anchor evidence in derivation-proof.json",
+      "path": "tests/m16r_corgi/bigmouth_bump_1_strike.png",
+      "sha256": "81adef73326ff8674d411cb124fb94c9bc5f5d6bd7e765ba0253faab7e2c940e",
+      "source": [
+        "design/garden-guard/m16/combat-r2-art/bigmouth_bump_1-source.png"
+      ]
+    },
+    {
+      "canvas": [
+        512,
+        128
+      ],
+      "method": "ImageGen distinct approved-identity pose drawings; real alpha crop, one uniform per-form projection to anchored 128 cell; frame and anchor evidence in derivation-proof.json",
+      "path": "tests/m16r_corgi/bigmouth_bump_2_idle.png",
+      "sha256": "517da17c01d0fcc009c5337fa949979442874e48fcc76ea682d538197407770a",
+      "source": [
+        "design/garden-guard/m16/combat-r2-art/bigmouth_bump_2-source.png"
+      ]
+    },
+    {
+      "canvas": [
+        768,
+        128
+      ],
+      "method": "ImageGen distinct approved-identity pose drawings; real alpha crop, one uniform per-form projection to anchored 128 cell; frame and anchor evidence in derivation-proof.json",
+      "path": "tests/m16r_corgi/bigmouth_bump_2_strike.png",
+      "sha256": "c6a8e1f42265bd016facbd648682c8d9c43796dff24692e10650af8f8990a9bc",
+      "source": [
+        "design/garden-guard/m16/combat-r2-art/bigmouth_bump_2-source.png"
+      ]
+    },
+    {
+      "canvas": [
+        512,
+        128
+      ],
+      "method": "ImageGen distinct approved-identity pose drawings; real alpha crop, one uniform per-form projection to anchored 128 cell; frame and anchor evidence in derivation-proof.json",
+      "path": "tests/m16r_corgi/bigmouth_cover_1_idle.png",
+      "sha256": "28418bff9de0e435599ac2d804d8f81fe952f98124e0296785c7bd6b1aed527a",
+      "source": [
+        "design/garden-guard/m16/combat-r2-art/bigmouth_cover_1-source.png"
+      ]
+    },
+    {
+      "canvas": [
+        768,
+        128
+      ],
+      "method": "ImageGen distinct approved-identity pose drawings; real alpha crop, one uniform per-form projection to anchored 128 cell; frame and anchor evidence in derivation-proof.json",
+      "path": "tests/m16r_corgi/bigmouth_cover_1_strike.png",
+      "sha256": "9d842b2a7b95c567c9e0f3fc30164daba0580dcd686f6c6da1bc2ec5c42c0856",
+      "source": [
+        "design/garden-guard/m16/combat-r2-art/bigmouth_cover_1-source.png"
+      ]
+    },
+    {
+      "canvas": [
+        512,
+        128
+      ],
+      "method": "ImageGen distinct approved-identity pose drawings; real alpha crop, one uniform per-form projection to anchored 128 cell; frame and anchor evidence in derivation-proof.json",
+      "path": "tests/m16r_corgi/bigmouth_cover_2_idle.png",
+      "sha256": "b6351c74da8d54fa3fe1bd75b40f337570830dda56c9172e87fb54a8ce0db33d",
+      "source": [
+        "design/garden-guard/m16/combat-r2-art/bigmouth_cover_2_ground-source.png"
+      ]
+    },
+    {
+      "canvas": [
+        768,
+        128
+      ],
+      "method": "ImageGen distinct approved-identity pose drawings; real alpha crop, one uniform per-form projection to anchored 128 cell; frame and anchor evidence in derivation-proof.json",
+      "path": "tests/m16r_corgi/bigmouth_cover_2_strike.png",
+      "sha256": "67c545174094d13433a6d2a6890e9adc6a248a036621a1b95edf8eaee16eb555",
+      "source": [
+        "design/garden-guard/m16/combat-r2-art/bigmouth_cover_2-source.png",
+        "design/garden-guard/m16/combat-r2-art/bigmouth_cover_2_ground-source.png"
+      ]
+    }
+  ],
+  "manifest_sha256": "e2662d836f23e1619e01d443b727f35b78eeed543e9f39b2dc70a721d54a440b",
+  "schema": "gg.m16r-corgi-art/1",
+  "source_hashes": {
+    "design/garden-guard/m16/combat-r2-art/bigmouth_bump_1-source.png": "4c8d482d5492dbb3517ee51bb4e6eddf3f2774476c92f4fdf1c7a1c2d5958c8f",
+    "design/garden-guard/m16/combat-r2-art/bigmouth_bump_2-source.png": "a4b57474b13945aea6ef91ce00fc339a4697c7ad377fb79c7a244b7d70c08c75",
+    "design/garden-guard/m16/combat-r2-art/bigmouth_cover_1-source.png": "7fa44ea8e9bbcdc73a50a48e4867e30d01bd32ec7c1a5338e93910e9bf8d76dc",
+    "design/garden-guard/m16/combat-r2-art/bigmouth_cover_2-source.png": "fc71f4c94726242477242885ebb5225fd78c362a6cfdfd281c0fcf4fcf0199ea",
+    "design/garden-guard/m16/combat-r2-art/bigmouth_cover_2_ground-source.png": "001a5b4b56be2c75c3a33d95df67f0313484acc7e95d6f0731c76eb9da2f3f05"
+  }
+}

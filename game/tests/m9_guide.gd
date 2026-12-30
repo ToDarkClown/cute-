@@ -43,6 +43,83 @@ func m10_opening_pad()->int:
 			best=pad
 	return best
 
+## Formal M16R: two paid units, two different interceptions. A recommendation is
+## not a placement constraint. Never write food, guardians, or tutorial completion.
+func m16_open(b:Dictionary)->bool:
+	return Engine.get_meta("garden_guard_player",false)==true and b.get("level","") in ["G002","G003"] and b.level not in app.model.state.profile.cleared and b.phase=="prep" and b.wave==0 and not b.started
+
+func m16_live(b:Dictionary)->Array:
+	return b.guardians.filter(func(g):return g.actor=="bigmouth" and g.hp>0)
+
+func m16_opening_pad(b:Dictionary)->int:
+	if not m16_open(b):return -1
+	var m=app.model
+	var live:=m16_live(b)
+	if live.size()>=2:return -1
+	var board:Dictionary=m.map_data()
+	var lay:Dictionary=m.m1_layout()
+	var lanes:Array=board.paths
+	if lanes.size()!=2:return -1
+	var common:=0
+	while common<mini(lanes[0].size(),lanes[1].size()):
+		if Vector2(lanes[0][-common-1][0],lanes[0][-common-1][1])!=Vector2(lanes[1][-common-1][0],lanes[1][-common-1][1]):break
+		common+=1
+	if common<2:return -1
+	var tail:Array=lanes[0].slice(lanes[0].size()-common)
+	var merge:=Vector2(tail[0][0],tail[0][1])
+	# Waypoint arrays may compress a five-cell straight into one segment.
+	var tip:=merge
+	var remaining:=112.0
+	for j in range(1,tail.size()):
+		var next:=Vector2(tail[j][0],tail[j][1])
+		var step:=tip.distance_to(next)
+		if step>=remaining:
+			tip=tip.move_toward(next,remaining)
+			break
+		tip=next
+		remaining-=step
+	var preferred:int=(54 if b.level=="G002" else 53) if live.is_empty() else (72 if b.level=="G002" else 71)
+	var best:=-1
+	var score:=-INF
+	for pad in board.pads.size():
+		if not m.placement_error("bigmouth",pad).is_empty():continue
+		var pos:Vector2=m.pad_position(pad)
+		var radius:float=m.guardian_stats({"actor":"bigmouth","pad":pad}).radius
+		var on_both:bool=is_finite(Rules.contact(lanes[0],pos,radius)) and is_finite(Rules.contact(lanes[1],pos,radius))
+		var on_tail:bool=is_finite(Rules.contact(tail,pos,radius))
+		if (live.is_empty() and not on_both) or (not live.is_empty() and not on_tail):continue
+		var points:float=-pos.distance_to(merge if live.is_empty() else tip)
+		if not live.is_empty():
+			var apart:float=pos.distance_to(m.pad_position(live[0].pad))
+			points-=maxf(0.,100.-apart)*3.
+		if pad==int(lay.cell_to_pad.get(preferred,-1)):points+=90.
+		if points>score:
+			best=pad
+			score=points
+	return best
+
+func m16_deploy_hint(b:Dictionary,selected:String,prior:Dictionary)->Dictionary:
+	if not m16_open(b):return {}
+	var live:=m16_live(b)
+	if live.size()>=2:
+		if selected.is_empty() and not finished("m16."+b.level+".ready") and prior.get("id","") not in ["talent.entry","skill.menu","plant","harvest","fallen"]:
+			return Rules.hint("m16."+b.level+".ready","start","两只柯基就位！开始守护，看看它们怎么接力。")
+		return {}
+	if selected!="" and selected!="bigmouth":return {}
+	# Let the first-time skill, talent and planting lessons happen. Harvest
+	# normally if either real hire is not yet affordable.
+	if selected.is_empty() and prior.get("id","") in ["talent.entry","skill.menu","plant","harvest","fallen"]:return {}
+	if not app.model.can_recruit("bigmouth"):return {}
+	var pad:=m16_opening_pad(b)
+	if pad<0:return {}
+	var first:=live.is_empty()
+	var key:="m16.%s.%s.%s"%[b.level,"front" if first else "back","pick" if selected.is_empty() else "place"]
+	if first and b.level=="G003" and selected=="bigmouth":key="m10.opening"
+	if finished(key):return {}
+	if selected.is_empty():
+		return Rules.hint(key,"bigmouth","先招一只菜叶柯基，守住两路交汇处。" if first else "再招一只菜叶柯基，让漏过去的来客再遇一道防线。")
+	return Rules.hint(key,"pad","两条路在这里汇合。把第一只柯基放在路旁。" if first else "把第二只放在汇合后的路旁，接住漏网的来客。",pad,"这里是推荐位置，其他合法位置也能放。")
+
 func action_stamp(b:Dictionary)->Array:
 	var stamp:=super.action_stamp(b)
 	if lesson(b):
@@ -79,7 +156,7 @@ func select_hint(b:Dictionary)->Dictionary:
 	# have separate space; do not require waiting for the toast timeout.
 	# Important/save/failure notices, dragging and modal/pause ownership
 	# keep every original exclusion.
-	if not m10_first_bigmouth(b) or finished("m10.opening") or not encounter_allowed(b) or not app.guide_enabled("main"):return normal
+	if not (m16_open(b) and m16_live(b).size()<2 or m10_first_bigmouth(b) and not finished("m10.opening")) or not encounter_allowed(b) or not app.guide_enabled("main"):return normal
 	var v=app.main_view
 	if app.modal_open or app.small_mode() or app.minimized_to_tray or app.arcade_hub_open or app.card_stage or not v.is_visible_in_tree():return normal
 	if not app.aim_tool.is_empty() or v.dragging or get_viewport().gui_is_dragging() or v.selected_guard_id>=0 or v.selected!="bigmouth":return normal
@@ -89,6 +166,8 @@ func select_hint(b:Dictionary)->Dictionary:
 
 func preparation(b:Dictionary,selected:String)->Dictionary:
 	var h:=super.preparation(b,selected)
+	var deploy:=m16_deploy_hint(b,selected,h)
+	if not deploy.is_empty():return deploy
 	if selected=="bigmouth" and m10_first_bigmouth(b) and not finished("m10.opening"):
 		var pad:=m10_opening_pad()
 		if pad>=0:return Rules.hint("m10.opening","pad","把大嘴放在汇合处旁，守住两条来路。位置仍可自由选。",pad)

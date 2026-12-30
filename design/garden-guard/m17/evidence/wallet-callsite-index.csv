@@ -1,0 +1,28 @@
+﻿path,line,code,source_sha256
+game/scripts/garden_guard/s5_app.gd,3671,"var earned: Dictionary = model.Wallet.credit(profile, reward, ""card_page"", ""card_page/""+str(newly_seen))",c1d6b44049e96338ba089195bd40fd4d3daa5d16e447033ab955ba72efcdd2c4
+game/scripts/garden_guard/s5_app.gd,3694,"if not model.Wallet.spend(profile, price, ""card_buy"", id, ""card_buy"", serial).ok:",c1d6b44049e96338ba089195bd40fd4d3daa5d16e447033ab955ba72efcdd2c4
+game/scripts/garden_guard/s5_app.gd,3712,"var earned: Dictionary = model.Wallet.credit(profile, CardCollection.pending_total(pending),",c1d6b44049e96338ba089195bd40fd4d3daa5d16e447033ab955ba72efcdd2c4
+game/scripts/garden_guard/s5_companion.gd,174,"if not Wallet.spend(m.state.profile, cost, ""toy"", ""toy/""+id).ok:",8b6b4b44e25242946afc5f09eb3b377b0b35fc1e6214f83a5ab0dfacc75a9b18
+game/scripts/garden_guard/s5_companion.gd,190,"if not Wallet.spend(m.state.profile, cost, ""furniture"", ""furniture/""+id).ok:",8b6b4b44e25242946afc5f09eb3b377b0b35fc1e6214f83a5ab0dfacc75a9b18
+game/scripts/garden_guard/s5_companion.gd,325,"var earned := Wallet.credit(m.state.profile,",8b6b4b44e25242946afc5f09eb3b377b0b35fc1e6214f83a5ab0dfacc75a9b18
+game/scripts/garden_guard/s5_companion.gd,441,"if not Wallet.spend(profile, stake, ""cabinet_stake"", tx_id, ""cabinet_stake"", seq).ok:",8b6b4b44e25242946afc5f09eb3b377b0b35fc1e6214f83a5ab0dfacc75a9b18
+game/scripts/garden_guard/s5_companion.gd,444,"var earned := Wallet.credit(profile, payout, ""cabinet_return"", tx_id, ""cabinet_return"", seq)",8b6b4b44e25242946afc5f09eb3b377b0b35fc1e6214f83a5ab0dfacc75a9b18
+game/scripts/garden_guard/s5_companion.gd,825,"if not Wallet.spend(m.state.profile, price, ""garden_plot"", ""garden_plot/%d"" % number).ok:",8b6b4b44e25242946afc5f09eb3b377b0b35fc1e6214f83a5ab0dfacc75a9b18
+game/scripts/garden_guard/s5_companion.gd,860,"var earned := Wallet.credit(m.state.profile, amount, ""garden"",",8b6b4b44e25242946afc5f09eb3b377b0b35fc1e6214f83a5ab0dfacc75a9b18
+game/scripts/garden_guard/s5_cosmetics.gd,225,"if not Wallet.spend(profile, int(item.price), ""shop"", ""shop/""+id).ok:",f6e43d0b5a41e4a17448e43d6f552fed23f7528bfc8c10a183cb90d95e98bbfe
+game/scripts/garden_guard/s5_model.gd,367,"var result := Wallet.balance_change(state.profile, amount, ""legacy"", ""legacy/%d"" % (count + 1))",1b094a68dcdd67f3d5a5bad7fd668d6092c5ccddabcf7e373dc9702895fb53af
+game/scripts/garden_guard/s5_model.gd,507,"if not Wallet.spend(p, offer.price, source, ""%s/%s/%d"" % [source, id, target]).ok:",1b094a68dcdd67f3d5a5bad7fd668d6092c5ccddabcf7e373dc9702895fb53af
+game/scripts/garden_guard/s5_model.gd,1526,"var earned := Wallet.credit(state.profile, int(quote.base + quote.chapter + quote.replay) + outpost_award,",1b094a68dcdd67f3d5a5bad7fd668d6092c5ccddabcf7e373dc9702895fb53af
+game/scripts/garden_guard/s5_progress.gd,68,"Wallet.legacy_balance(profile, profile.settled.size()*CLEAR_COINS+profile.point_events.size()*4)",8987f182cce275a1d89b78a954cbba1de04d904f06a99127d790887c9a9dd1f8
+game/scripts/garden_guard/s7_3_growth_ledger.gd,44,model.add_coins(reward),c20143f48a399c271cb6274225aa46f226b2dad2f23c35f730dd529316051e12
+game/scripts/garden_guard/s7_growth_profiles.gd,43,model.add_coins(prior + future_income),5f7d260aa679f9cb9a78c7d0e790d527df13424ceffcb1f3fbc6e0c52ba6770a
+game/scripts/garden_guard/s7_growth_profiles.gd,52,model.add_coins(budget),5f7d260aa679f9cb9a78c7d0e790d527df13424ceffcb1f3fbc6e0c52ba6770a
+game/scripts/garden_guard/s7_harvest_water.gd,19,"if not Wallet.spend(p, PRICE, ""shop"", ""field_water/%d"" % serial).ok:",8156459b8a7bb52011a78d796599671767df31fda43182985ca2915275ab18ae
+game/scripts/garden_guard/s7_trial_setup.gd,67,model.add_coins(int(options.starting_coins) - int(model.state.profile.coins)),c5a0e6a2b0eb0e28dc317866658d550a9887d127b64d711d58ca9bf7185b16d6
+game/scripts/garden_guard/economy/arcade_registry.gd,89,"var result := Wallet.credit(state.profile, amount, ""arcade"",",92238d9bfb25126bcae209e3fc7631ad42446cf0ab98835a7d47be8ac65171de
+game/scripts/garden_guard/economy/dev_statistics.gd,54,model.add_coins(expansion_cost),24f26dc74e48a7d242c8585e1fbd894e29c1d99d5658a34812615a7001cb5fb3
+game/scripts/garden_guard/economy/dev_statistics.gd,63,model.add_coins(model.Wallet.MAX_BALANCE - model.state.profile.coins),24f26dc74e48a7d242c8585e1fbd894e29c1d99d5658a34812615a7001cb5fb3
+game/scripts/garden_guard/economy/wallet.gd,18,profile.coins = int(profile.coins) * int(Rules.config().legacy_multiplier),745ff8968a82d2d74dbdf86249bc48d06c39626f408af631978e802b73bba432
+game/scripts/garden_guard/economy/wallet.gd,21,"profile.coins = clampi(amount, 0, MAX_BALANCE)",745ff8968a82d2d74dbdf86249bc48d06c39626f408af631978e802b73bba432
+game/scripts/garden_guard/economy/wallet.gd,50,profile.coins = after,745ff8968a82d2d74dbdf86249bc48d06c39626f408af631978e802b73bba432
+game/scripts/garden_guard/m14/reward_book.gd,59,"var delta:=WalletAPI.credit(p,n,a.source,""m14/receivable/%d""%serial,""m14.receivable"",serial)",02cee09d524b7e06781e91933446a3e2cf30631cb2dd708dda9819b5a982cee4

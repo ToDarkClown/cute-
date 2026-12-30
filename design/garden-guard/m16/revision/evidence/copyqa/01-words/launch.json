@@ -1,0 +1,21 @@
+{
+  "mode": "words",
+  "gid": "G134",
+  "args": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--accessibility",
+    "disabled",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m16r-corgi-words-55ca0a633ca949f990cf91f1145c7b6f\\godot.log",
+    "--script",
+    "res://tests/m16r_corgi_field_qa.gd",
+    "--",
+    "--test-user",
+    "--m67-evolution-evidence",
+    "--m16r-check=words",
+    "--m16r-gid=G134"
+  ]
+}

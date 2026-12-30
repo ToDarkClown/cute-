@@ -104,7 +104,9 @@ def registration(root, approved):
         from m16_player_delta import active as m16_active, policy as m16_policy
         newest = formal and m16_active(root)
         if newest:m16_policy(root)
-        prefix = "design/garden-guard/m16/evidence/resources/M16" if newest else "design/garden-guard/m15/evidence/resources/M15" if formal else REVIEW+"M14"
+        from m16r_player_delta import active as revision_active, IMAGES as revision_roster
+        revision=newest and revision_active(root)
+        prefix = "design/garden-guard/m16/revision/evidence/resources/M16R" if revision else "design/garden-guard/m16/evidence/resources/M16" if newest else "design/garden-guard/m15/evidence/resources/M15" if formal else REVIEW+"M14"
         allow = document(exact_file(root, prefix+"-resource-allowlist.json").read_bytes())
         provenance = document(exact_file(root, prefix+"-resource-provenance.json").read_bytes())
         need(allow["schema"]=="m14.release-resource-inputs/1"
@@ -124,6 +126,7 @@ def registration(root, approved):
                       if Path(name).suffix.lower() in IMAGE_SUFFIXES}
         expected_kinds=dict(EXPECTED_KINDS)
         if newest:expected_kinds.update({"m16-HD-life":3,"m16-original-wardrobe":2})
+        if revision:expected_kinds.update({"m16r-corgi-atlas":len(revision_roster)})
         need(collections.Counter(r["kind"] for r in image_rows.values())==expected_kinds,
              "Approved media class/cardinality changed")
         paths = {PREFIX + name for name,row in image_rows.items() if row["kind"]!="m16-original-wardrobe"}
@@ -179,7 +182,7 @@ def registration(root, approved):
         on_disk = {p.relative_to(game).as_posix() for p in (game/"data/m14").rglob("*")
                    if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES}
         need(set(media)==on_disk, "M14 undeclared/missing candidate media")
-        original={k:v for k,v in media.items() if not k.startswith("data/m14/runtime/m16_corgi_life/")}
+        original={k:v for k,v in media.items() if not k.startswith(("data/m14/runtime/m16_corgi_life/","data/m14/runtime/m16r_corgi/"))}
         need(image_set_sha(original)==EXPECTED_IMAGE_SET_SHA, "M14 exact approved image set changed")
         stage_refs = verify_source_stage_contract(game, files)
         return media, stage_refs, []

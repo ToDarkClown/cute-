@@ -1,0 +1,153 @@
+{
+  "ok": false,
+  "same_source": true,
+  "pre": "04939905f81a6a2727a6e088abeacdb9325ea75f2d6198fc9ac6be206c85aced",
+  "post": "04939905f81a6a2727a6e088abeacdb9325ea75f2d6198fc9ac6be206c85aced",
+  "gates": [
+    {
+      "gate": "m13",
+      "exit": 0,
+      "seconds": 0.172,
+      "log": "m13.log",
+      "log_sha256": "c16313fac67b9d74711a22ae752f9cf6445268818eaf20afa4a5e33b32cb2711",
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-80b75a9237784d8db9f3073a57ffbb24\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-80b75a9237784d8db9f3073a57ffbb24\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-80b75a9237784d8db9f3073a57ffbb24\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-80b75a9237784d8db9f3073a57ffbb24\\TMP"
+      },
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m13_core_projection.py"
+      ]
+    },
+    {
+      "gate": "m14",
+      "exit": 0,
+      "seconds": 0.141,
+      "log": "m14.log",
+      "log_sha256": "2c0861faf7405ebbeca5d2a17e0c14e34012797e92c4ef29a7d7b2a94d1eef87",
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-bbb6ff57341a468c8c30fc3b226ea0eb\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-bbb6ff57341a468c8c30fc3b226ea0eb\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-bbb6ff57341a468c8c30fc3b226ea0eb\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-bbb6ff57341a468c8c30fc3b226ea0eb\\TMP"
+      },
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m14_runtime_projection.py",
+        "--check"
+      ]
+    },
+    {
+      "gate": "formal",
+      "exit": 0,
+      "seconds": 1.062,
+      "log": "formal.log",
+      "log_sha256": "39163e91f589c14642b2db6f99f9992a454c173a0f792a0e447bbd46d1af2285",
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-7c506ee889e04aeb90732e9559ab40f2\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-7c506ee889e04aeb90732e9559ab40f2\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-7c506ee889e04aeb90732e9559ab40f2\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-7c506ee889e04aeb90732e9559ab40f2\\TMP"
+      },
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/check_m15_formal.py"
+      ]
+    },
+    {
+      "gate": "positive",
+      "exit": 1,
+      "seconds": 1.0,
+      "log": "positive.log",
+      "log_sha256": "ad1e215e17a5d5271a4a192c1b798d8b5a7010310af92dc96a83b2b021edb625",
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-19fcac03ab6a48f4bb68a7646cca7f78\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-19fcac03ab6a48f4bb68a7646cca7f78\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-19fcac03ab6a48f4bb68a7646cca7f78\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-19fcac03ab6a48f4bb68a7646cca7f78\\TMP"
+      },
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m15_export_policy.py"
+      ]
+    },
+    {
+      "gate": "license",
+      "exit": 0,
+      "seconds": 1.781,
+      "log": "license.log",
+      "log_sha256": "f247a5d13c81c274c596424fdea55c82a3e5134e814ab2ac45a962bbd21dc8e3",
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-69ae5c042ae54501aaf4cce87053d072\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-69ae5c042ae54501aaf4cce87053d072\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-69ae5c042ae54501aaf4cce87053d072\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-69ae5c042ae54501aaf4cce87053d072\\TMP"
+      },
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/check_licenses.py",
+        "--report",
+        "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\engineering-static-20261230-003722-5e0571d350\\license.json"
+      ]
+    },
+    {
+      "gate": "docs",
+      "exit": 0,
+      "seconds": 0.063,
+      "log": "docs.log",
+      "log_sha256": "abdc0b2d9707731637407f8fd9accbdab682258181787efe1a697cbf8a92a2f3",
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-3630c25f22f64f16bbf1cb05c8c828f2\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-3630c25f22f64f16bbf1cb05c8c828f2\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-3630c25f22f64f16bbf1cb05c8c828f2\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-3630c25f22f64f16bbf1cb05c8c828f2\\TMP"
+      },
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "design/garden-guard/validate_plan.py"
+      ]
+    },
+    {
+      "gate": "protected",
+      "exit": 0,
+      "seconds": 0.234,
+      "log": "protected.log",
+      "log_sha256": "a5e2ce2003636906b2e365486f7f92687a8a72b9b3f47a9119d85fb69d662023",
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-a8afa61057e94973ae304f2cd2c26b4b\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-a8afa61057e94973ae304f2cd2c26b4b\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-a8afa61057e94973ae304f2cd2c26b4b\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-a8afa61057e94973ae304f2cd2c26b4b\\TMP"
+      },
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m19_acceptance.py",
+        "protect"
+      ]
+    }
+  ],
+  "scope": "Offline source + document checks, not native or release approval"
+}

@@ -5,7 +5,8 @@ import play_m14 as P
 from studio_guard import desktop_lock,run_guarded
 from check_assets import engine_errors
 def main():
-    a=argparse.ArgumentParser(description=__doc__);a.add_argument("--before",action="store_true");a.add_argument("--level",choices=("G001","G003","G143","G291"),default="G001");q=a.parse_args()
+    a=argparse.ArgumentParser(description=__doc__);a.add_argument("--before",action="store_true");a.add_argument("--level",choices=("G001","G003","G143","G291"),default="G001");a.add_argument("--m16r-crowd",action="store_true");q=a.parse_args()
+    if q.m16r_crowd and (q.before or q.level!="G143"):raise SystemExit("--m16r-crowd requires G143 after")
     if q.before:
         source_hashes={"scripts/garden_guard/s5_main_view.gd":"64f12ff0211a19e50e3a57ac21245e4fc3f5666732e68b945b7e2f54f6873a03","tests/m3_map_view.gd":"dc0d851510da6ca13a824f3acf532640e56e9135f4eea3167fc3db29ec19a56f"}
         if q.level!="G001" or any(hashlib.sha256((P.PROJECT/k).read_bytes().replace(b"\r\n",b"\n")).hexdigest()!=v for k,v in source_hashes.items()):
@@ -24,7 +25,7 @@ def main():
         if q.level!="G001":env["GG_M15_DEV_LEVEL"]=q.level
     env["GG_M15_LAYOUT_EVIDENCE"]=str(root)
     env["GG_M15_LAYOUT_LEVEL"]=q.level
-    cmd=[P.engine(),"--path",str(P.PROJECT),"--log-file",str(root/"godot.log"),"--script","res://tests/m15_sidebar_probe.gd","--","--test-user"]+(["--m15-sidebar-before"] if q.before else [])
+    cmd=[P.engine(),"--path",str(P.PROJECT),"--log-file",str(root/"godot.log"),"--script","res://tests/m15_sidebar_probe.gd","--","--test-user"]+(["--m15-sidebar-before"] if q.before else [])+(["--m16r-crowd"] if q.m16r_crowd else [])
     P.write_json(root/"input.json",{"cmd":cmd,"four_dirs":{k:env[k] for k in ("APPDATA","LOCALAPPDATA","TEMP","TMP")}})
     print(root,flush=True)
     with desktop_lock():

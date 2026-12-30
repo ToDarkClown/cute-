@@ -1,0 +1,154 @@
+{
+  "provenance": "项目方选定的 M18 精神状态良好 24 款原创配饰。基于本项目生成的透明立绘缩放，商城与动态挂件共用贴图。",
+  "size": [
+    256,
+    256
+  ],
+  "motion": "game/scripts/garden_guard/m18_accessory_motion.gd",
+  "files": [
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_heli.png",
+      "slot": "companion_fx",
+      "style": "heli",
+      "sha256": "ee05d6855392964e5d540e51dea22f7429f790136ce5f960f1e55a6d323e1804"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_brick.png",
+      "slot": "companion_fx",
+      "style": "brick",
+      "sha256": "33741f9c2a959e6ea4e900851df8b92e072fbe5468d59f3a8b50861ab6e5d49b"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_fly.png",
+      "slot": "companion_fx",
+      "style": "fly",
+      "sha256": "e41c257ce9154b368b699d6793720081566150fc64c30aaf1b268c95b5de6b6d"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_slipper.png",
+      "slot": "companion_fx",
+      "style": "slipper",
+      "sha256": "48dadc64fb93e5a4e7e4e306b8f906cc24e1e0e5c946709b68dcdd2ec0756bd4"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_camera.png",
+      "slot": "companion_fx",
+      "style": "camera",
+      "sha256": "bde2d09dc428a783bfdbab9d79b468aed3fecba116ecc2801433d9ce798ea69d"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_brain.png",
+      "slot": "companion_fx",
+      "style": "brain",
+      "sha256": "8e644c046d6e700630d83f55b4f3367edb530db3c5ab350dd3919a4d8cb34ee1"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_sausage.png",
+      "slot": "companion_fx",
+      "style": "sausage",
+      "sha256": "acfb805fc2149e82861cbec3831b2af336a1a6a8c07f06750ecd931e2486b456"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_toilet.png",
+      "slot": "companion_fx",
+      "style": "toilet",
+      "sha256": "1c77e4ba4ed3be69f46be57fad96321446326c574f06b74bac66d101aaebd1d9"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_egg.png",
+      "slot": "companion_fx",
+      "style": "egg",
+      "sha256": "1a373083ff0260ece98fe021f2011dd254db9cb75aee5e6895f60298f918be45"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_scallion.png",
+      "slot": "companion_fx",
+      "style": "scallion",
+      "sha256": "4500c1b31beb5fdd6f17ba85190a8cb17e8c40d8d978d2da88e74b6973ba0e0a"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_guard.png",
+      "slot": "companion_fx",
+      "style": "guard",
+      "sha256": "548493684b69bbae5036c5f99a4a768d2a2830dd011c8df6d264338d4c6f08b6"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_copy.png",
+      "slot": "companion_fx",
+      "style": "copy",
+      "sha256": "6a8e2ed0e9b3ef890484191d0435ba6b93751e0fdd08d7334cf005ebd041294b"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_wing_gold.png",
+      "slot": "wing_fx",
+      "style": "gold",
+      "sha256": "735307b02e848aad1c8fb34c8f37ac6c76479b0047a193fa6ca6f98119ebf4b4"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_wing_bags.png",
+      "slot": "wing_fx",
+      "style": "bags",
+      "sha256": "90cee012cd3e29b5caec73b571194e2266f25a9e2fc39da2e0f20b07d150de6a"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_wing_roast.png",
+      "slot": "wing_fx",
+      "style": "roast",
+      "sha256": "7a3ed7ca3cfa18a8918f39cb5988da9510719bbf6ba1e642d6faf7dcf1a8b90e"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_wing_tube.png",
+      "slot": "wing_fx",
+      "style": "tube",
+      "sha256": "8c30b0b7305da12b185a400698ab734c32dda5e781a877a55ff4819b39dd1424"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_over_champion.png",
+      "slot": "overhead_fx",
+      "style": "champion",
+      "sha256": "00cb72137d3bdfa3a0d2c9f01ee3f5095f10ebd4fbdc474e657d22990e45eb10"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_over_certified.png",
+      "slot": "overhead_fx",
+      "style": "certified",
+      "sha256": "2885eb6c565d108d3890f2b01742e73aa41b444311d78da5374305c27b34ea1d"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_over_typing.png",
+      "slot": "overhead_fx",
+      "style": "typing",
+      "sha256": "3751b947fb12e1faf0c32cda96e5f535c1f5468ce2ad20a5190ca69bad1baaa0"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_over_power.png",
+      "slot": "overhead_fx",
+      "style": "power",
+      "sha256": "041339eb036add03c4deb65024d6c93e0ccb06330d5ded4dcf8f2bffc50b460a"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_back_carpet.png",
+      "slot": "backdrop_fx",
+      "style": "carpet",
+      "sha256": "56135b38d3ce444e3bc4bf712f38ff0884c707896f0acad58afa22b0349aabc1"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_back_chair.png",
+      "slot": "backdrop_fx",
+      "style": "chair",
+      "sha256": "5f3fa0704c09b33b65762ade5ca75e17e38a2b560887e30ef8c4a28ade9712b5"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_back_stool.png",
+      "slot": "backdrop_fx",
+      "style": "stool",
+      "sha256": "86b7a1a3c9f0c66b5889c86aac03dd614c8516e8e18a1cb7802b1ffab21fef9d"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_back_sushi.png",
+      "slot": "backdrop_fx",
+      "style": "sushi",
+      "sha256": "e587997bed6901393a6b86d9a658e81f3ccb99f7162ce47bfd3d930b00bd4ee8"
+    }
+  ]
+}

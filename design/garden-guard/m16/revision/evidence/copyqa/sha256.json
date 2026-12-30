@@ -1,0 +1,90 @@
+{
+  "01-words": {
+    "origin": "tmp/checks/m16r-corgi-words-55ca0a633ca949f990cf91f1145c7b6f",
+    "files": {
+      "engine.log": "0fde57b71a928e6717891eab1b587583665c3ff100f843a6db9c597878960ea4",
+      "godot.log": "41f899e932bdbef2c10ce0ba0dac56ae76129ad73e7b97de7738034d5cde766a",
+      "launch.json": "41b225fa169dc37ade07a4926c4b19d6d18319cc0b6f18a987ac74e031d7086f",
+      "m16r-words.json": "3ea30265e6d777db08b137dba1d4621d94a378786da88feb992022217d702fa8",
+      "verdict.json": "33073d02e2bbe8f4a82329d75b589ec2355aedbcd07e4a36439ee0c6401fde3f"
+    }
+  },
+  "02-G134-natural-defeat-and-retry": {
+    "origin": "tmp/checks/m16r-corgi-field-25bbabb4608a49028965ab683e98c899",
+    "files": {
+      "engine.log": "3e1dfda629128785333d9e03c6aa4d3532934202081c44b690794ec4cfe867cc",
+      "godot.log": "7c7c0d6830a7fbe3609c85c4373ab60d5792a4208beddf54e879048e8fb6760e",
+      "launch.json": "b6d950011a657bde917440b7334a0d7e1d80e78861c99b0b2967226439272425",
+      "m16r-field.json": "1a46ce7ebfc3bfa37c111834f0b172ad5ece4a69bb8feee671a93d2bcf6f0f88",
+      "verdict.json": "957aa612f664313d92ab29bfd7e7fc1fcbc39d16b4883329a9905ea44032ec8e"
+    }
+  },
+  "03-G227-normal-grain-victory": {
+    "origin": "tmp/checks/m16r-corgi-field-bbd956a6d6b444c987a9e4338e3988c2",
+    "files": {
+      "engine.log": "3b8d21ed5d24362579656719a5334c4bf968d4f0562f12ec27e06a5b8e3438e6",
+      "godot.log": "c788092d66c9a40f39b2eb0764cf05cd46b33856ecd2b7d17a09eb8ef7586034",
+      "launch.json": "670c3e4b1d29808f8d5c2f8dff6428f55dfd5d13fecc9d34e1a0a571fb7203bd",
+      "m16r-field.json": "7ab75c5b48ca3a8172a449323dc4b724c9b1aa68badf1f4565630bac47787457",
+      "verdict.json": "16c158e79b3bc9264dc53bc6b7c7dd890fb8c95a052303cbbda0f9edd9b91465"
+    }
+  },
+  "04-G143-first-controlled-crowd": {
+    "origin": "tmp/checks/m15-sidebar-dca8b470c2714cc9bdf8afa399134ee2",
+    "files": {
+      "engine.log": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "godot.log": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+      "input.json": "225e68397d765354bbdb5c3b7fad67f031fcf2b05c04add55d4058e4288f4778",
+      "layout.json": "1670dfb84c45ca7dae29431dec39c368f2c433bd114ccbcb7f26ac3db6652aa4",
+      "m16r-18-adjacent-corgi-prep.png": "da11a50bda23ce765088c94d25c5225d44905301692bc2043498bf718b7c3eaa",
+      "m16r-adjacent-right-1.png": "1f13fa302a1ad7e6929fe5ad04939ce5f05f39e19ebec9a912f13ad0352feb7a",
+      "m16r-adjacent-right-2.png": "36633919764a61f82faa7c8440268c2502240e32d42d6ae09fbd2b4a584524e5",
+      "m16r-g143-real-wave.png": "232b31b8cf7104e2ffb70c6ca9768a78c15c2f70f0190d00d6b6f0ac9ccb0a4a",
+      "verdict.json": "e1f2cf13e0b0552a846b8ce3977ea0caa4d0bbfad58f9817bc8079b7dfb660a8"
+    }
+  },
+  "05-G143-real-contact-crowd-P0": {
+    "origin": "tmp/checks/m15-sidebar-4eb9998708324aa0b46298f8804fda45",
+    "files": {
+      "engine.log": "0da9e0f9eb0be2ad4622a1147fb40f92423cd2a76daa79f099ff807a97182217",
+      "godot.log": "d761530b943dbd479f2e1119680a4df41dcdbc8b3af70be29f202484594d80f0",
+      "input.json": "5cca4b64cf79329cb479bc67211e89af750b7e544db60752e3bf61e059dea5cf",
+      "layout.json": "ae178c2663d43fc1843de6400e70416c6a050409ec045ebba99aaa6b0aab7612",
+      "m16r-18-adjacent-corgi-prep.png": "21a791e597fd5262b571dbbbd41991fb613505c3dba335f548abb3cacd4db4a0",
+      "m16r-adjacent-right-1.png": "9f4e4fd01a0f96c861d6fbf4b203a43a5e4ce3408e224a46b4f8e4bd51a91674",
+      "m16r-adjacent-right-2.png": "72873677706ab9da5ef4467222cd7e6a48282c350fd6aca50f91e915a15a5b5c",
+      "m16r-crowd-real-contact-1.png": "df09855a610e38d2db515860b1b2d7c1a6b8c74ed430115a0bf7bec4425bc9f3",
+      "m16r-crowd-real-contact-2.png": "a94bead27b25caa4a4d6c0605808079653767f794ba3532a310785f068acc054",
+      "m16r-crowd-real-contact-3.png": "2e54d557de5f181fb76067b3cf4786d9202ebb4487ab8fbf69c927f2772eac8b",
+      "m16r-g143-real-wave.png": "59933c9cbc2248576ededd462b65c3be0d93552311905098cb906ba6041b1c46",
+      "verdict.json": "da6483b3774833c28464cac187223b08ddc9b27a471f7315b51e20924e412bbf"
+    }
+  },
+  "06-final-wardrobe-all-frames": {
+    "origin": "tmp/checks/m16r-corgi-wardrobe-1cd09698add543868d59a1af66d54d47",
+    "files": {
+      "engine.log": "9d2bca176815b8c253e1076e31957b8625ac7bc0a969bc072596b37a4d0c2c08",
+      "godot.log": "1ed46113a4a9cc4ce9dda4b34d61541d4db17e13da2189d471b37dc9d9ac4011",
+      "launch.json": "37b6d7cd4b3e5decae7c4b045724ce65456e6857089646e07a1ee6264e9a7c54",
+      "m16r-wardrobe.json": "b6f4595f779f79042300d143e7ddeb5edd1711c3af84f0e18927f008583fe63b",
+      "verdict.json": "c08eac2c0a130bcaf9e348fbaaa43d4c4f566338a433d2d29f5e1d1806ca83bb"
+    }
+  },
+  "07-final-G143-real-contact-crowd": {
+    "origin": "tmp/checks/m15-sidebar-d02a3a339ead4583ad6b218cf51f8e03",
+    "files": {
+      "engine.log": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd",
+      "godot.log": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c",
+      "input.json": "848b3bb0c4ec2f905c96787777443e34fc32353f9a452535aa17d6357a1cc875",
+      "layout.json": "a395a7ec419fe1f14f8ad00d2d66fb4d94f143be1c082eabbad0cb7cc4c65f69",
+      "m16r-18-adjacent-corgi-prep.png": "0ab9e600407149d4ac42a31324399e43e6e97ef8ebf49c08599f6e7e714b6dc8",
+      "m16r-adjacent-right-1.png": "496449e43dfb3ee14ac74037e2042d63517368a4c2ed74238de66d185ed633c9",
+      "m16r-adjacent-right-2.png": "f9defd4a1fa57b42f454cc5a8b05a77c9703419f95e37b71941f32c385c550f6",
+      "m16r-crowd-real-contact-1.png": "3d4df45d64911f40d3b800ba8027a4309207e648224bc5f720e91ec4e8a3cd75",
+      "m16r-crowd-real-contact-2.png": "202b5c3e9f8f53b3c6674a5f5643d00c00c58c2968e7ba1a188f7299267bdb06",
+      "m16r-crowd-real-contact-3.png": "824d16283bda3bffd8ff7c3c2c99bc827773b47528d2a33800d9ea95b3261da2",
+      "m16r-g143-real-wave.png": "60b17081898533a55df062f40b08ab0c47f5cf61239242014d1cba30e07e8988",
+      "verdict.json": "7d5e3590cdff5488522060a1a406d2e1564283b3fe1d7a279975e07811fe4b60"
+    }
+  }
+}

@@ -131,6 +131,9 @@ static func present(game,guard_id:int,before:Dictionary):
 		var approved:Dictionary={"bigmouth_bump":["拦咬积力，撞开后队","反撞推得更远，每波可推两次"],"bell_watch":["两位队友接连受击可催铃","护铃提前，危急伙伴护盾更厚"],"deepseek_pool":["球印跟着来客向前滚","球印滚得更远、停得更久"],"claude_trap":["离开燃烧的火路可多烧一跳","余烬可以跳给另一只来客"],"fog_runner":["追赶普通来客，可接棒一次","接棒后至少还能追雨1秒"]}
 		if approved.has(before.route):fx.ability=approved[before.route][next-1]
 		if before.route=="longneck_snipe":fx.ability=str(info.get("up" if next==1 else "up2","")).get_slice("。",0)
+	if bool(Engine.get_meta("garden_guard_player",false)):
+		var words:Dictionary=preload("res://scripts/garden_guard/campaign_player_words.gd").CORGI_ROUTES
+		if words.has(before.route):fx.ability=words[before.route].pulse[next-1]
 	fx.position=fresh.foot;fx.z_index=19
 	v.board.add_child(fx)
 	return fx

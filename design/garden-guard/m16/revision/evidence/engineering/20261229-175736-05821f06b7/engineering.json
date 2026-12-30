@@ -1,0 +1,36 @@
+{
+  "schema": "m15.engineering-receipt/1",
+  "suite": "python",
+  "subset": "",
+  "head": "ec50f1d2e46ab4aa8f1b27e75bc6b07952c3c941",
+  "source_before": "cf7e9f4c1b79e38293f6eb1869aca92ed5f15ffeebe233b0c101fbad4e6de273",
+  "gates": [
+    {
+      "name": "python-full",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-v"
+      ],
+      "exit": 0,
+      "aborted": "",
+      "engine_exited": true,
+      "seconds": 2481.0,
+      "log": "design/garden-guard/m16/revision/evidence/engineering/20261229-175736-05821f06b7/python-full.log",
+      "log_sha256": "a4c83d6d7ad26521b9d26d9bcb278f4d53085725815c2752200c352516afacf9",
+      "ran": 339,
+      "failures": []
+    }
+  ],
+  "category": "developer-operated local engineering verification; not project-owner play or independent QA",
+  "source_after": "cf7e9f4c1b79e38293f6eb1869aca92ed5f15ffeebe233b0c101fbad4e6de273",
+  "same_source": true,
+  "passed": true
+}

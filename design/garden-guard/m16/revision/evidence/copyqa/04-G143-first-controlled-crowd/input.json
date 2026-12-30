@@ -1,0 +1,20 @@
+{
+  "cmd": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m15-sidebar-dca8b470c2714cc9bdf8afa399134ee2\\godot.log",
+    "--script",
+    "res://tests/m15_sidebar_probe.gd",
+    "--",
+    "--test-user",
+    "--m16r-crowd"
+  ],
+  "four_dirs": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m15-sidebar-dca8b470c2714cc9bdf8afa399134ee2\\appdata",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m15-sidebar-dca8b470c2714cc9bdf8afa399134ee2\\localappdata",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m15-sidebar-dca8b470c2714cc9bdf8afa399134ee2\\temp",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m15-sidebar-dca8b470c2714cc9bdf8afa399134ee2\\tmp"
+  }
+}

@@ -126,6 +126,27 @@ func remember_tick(w:int,k:int):
 		last_event_tick=k;last_event_wave=w
 func ingest(ev:Dictionary)->bool:
 	sync_identity()
+	var m16_leg:=str(ev.get("t10_leg",ev.get("t10_receipt",{}).get("leg","")))
+	var impact=preload("res://scripts/garden_guard/m16r_corgi_impact.gd")
+	if ev.kind=="s5_guard_action" and ev.get("action")=="attack" and int(ev.get("from",-1))>=0:
+		var actor_node=app.main_view.nodes.get(int(ev.get("from",-1)))
+		if is_instance_valid(actor_node) and src_actor(actor_node)=="bigmouth" and int(actor_node.get_meta("m45_v5_tier",0))>0 and impact.active():
+			# The declaration precedes the hit in native event order, but simulation has
+			# already settled this tick. Only a matching real receipt replaces its sound/pose.
+			var et:=int(ev.get("tick",app.model.state.battle.tick));var ew:=int(ev.get("wave",app.model.state.battle.wave))
+			for j in range(app.model.route_events.size()-1,-1,-1):
+				var receipt:Dictionary=app.model.route_events[j]
+				if int(receipt.get("wave",-1))!=ew+1 or int(receipt.get("tick",-1))<et:break
+				if int(receipt.tick)==et and int(receipt.id)==int(ev.get("from",-1)) and int(receipt.get("target",-1))==int(ev.get("to",-2)) and str(receipt.kind) in impact.ATTACKS:
+					m16_leg=str(receipt.kind);break
+	if (impact.owns(m16_leg) or m16_leg=="m16_wave_tail") and ev.kind in ["hit","s5_guard_action"]:
+		if ev.kind=="hit" and ev.has("t10_receipt"):
+			var applied:=ev.duplicate(false);applied.t10_receipt=ev.t10_receipt.duplicate(false);applied.t10_receipt.leg=""
+			var source_id:=int(ev.get("from",-1));var w:=int(ev.get("wave",wave));var k:=int(ev.get("tick",tick))
+			remember_tick(w,k)
+			contacts.hit(self,applied,source_id,"%d:%d:%d"%[w,k,source_id])
+			legacy.append(ev)
+		return true
 	if m11_adapter!=null:m11_adapter.native(ev)
 	if app.model.has_method("m12_active") and app.model.m12_active():load("res://scripts/garden_guard/m13/generated/core/m12_corgi_view.gd").native(app,ev)
 	var m=app.model
@@ -298,6 +319,14 @@ func read_routes():
 		var delay=.0;var time=.43;var tag=str(e.route)
 		var key="%d:%d:%d"%[int(e.wave)-1,int(e.tick),id]
 		if m8_ink and kind=="fire_throw" and is_instance_valid(source):a=hand(source,actor,b)
+		if kind=="cover" and actor=="bigmouth" and int(e.get("tier",0))>0 and preload("res://scripts/garden_guard/m16r_corgi_impact.gd").active():
+			# Existing successful ally interception is not the new self-shield absorption.
+			var cover_packet:Dictionary=e.duplicate(false);cover_packet.kind="m16_ally_cover"
+			load("res://scripts/garden_guard/m13/generated/core/m12_corgi_view.gd").settled(app,cover_packet)
+			continue
+		if actor=="bigmouth" and preload("res://scripts/garden_guard/m16r_corgi_impact.gd").owns(kind):
+			load("res://scripts/garden_guard/m13/generated/core/m12_corgi_view.gd").settled(app,e)
+			continue
 		if m11_adapter!=null:m11_adapter.route(e,actor,a,b)
 		if app.model.has_method("m12_active") and app.model.m12_active() and actor=="bigmouth":load("res://scripts/garden_guard/m13/generated/core/m12_corgi_view.gd").route(app,e)
 		if m8_ink and M8Contact.add_receipt(self,e,a,b,actor):

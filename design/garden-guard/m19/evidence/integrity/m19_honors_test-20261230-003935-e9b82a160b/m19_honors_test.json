@@ -1,0 +1,364 @@
+{
+  "checks": [
+    {
+      "name": "history read is pure; no new namespace",
+      "pass": true
+    },
+    {
+      "name": "300 exact clear IDs, not furthest G300",
+      "pass": true
+    },
+    {
+      "name": "891 and 6 real interleaved regions",
+      "pass": true
+    },
+    {
+      "name": "14 individual boss nodes, no death/encounter fabricated from old clear",
+      "pass": true
+    },
+    {
+      "name": "acknowledged boss family is discovered but no node encounter inferred",
+      "pass": true
+    },
+    {
+      "name": "9 game-appropriate records; slots use lines not stake",
+      "pass": true
+    },
+    {
+      "name": "default empty partner forms, eight times two directions",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: bigmouth_bump",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: bigmouth_cover",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: healer_relay",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: healer_leaf",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: longneck_pierce",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: longneck_snipe",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: fog_corridor",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: fog_runner",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: mushroom_burst",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: mushroom_mat",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: deepseek_rebound",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: deepseek_pool",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: claude_fold",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: claude_trap",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: bell_duet",
+      "pass": true
+    },
+    {
+      "name": "real direction distinct from payment: bell_watch",
+      "pass": true
+    },
+    {
+      "name": "16 free selections count zero paid forms",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: bigmouth_bump/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: bigmouth_bump/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: bigmouth_cover/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: bigmouth_cover/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: healer_relay/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: healer_relay/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: healer_leaf/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: healer_leaf/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: longneck_pierce/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: longneck_pierce/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: longneck_snipe/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: longneck_snipe/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: fog_corridor/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: fog_corridor/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: fog_runner/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: fog_runner/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: mushroom_burst/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: mushroom_burst/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: mushroom_mat/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: mushroom_mat/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: deepseek_rebound/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: deepseek_rebound/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: deepseek_pool/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: deepseek_pool/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: claude_fold/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: claude_fold/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: claude_trap/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: claude_trap/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: bell_duet/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: bell_duet/4",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: bell_watch/2",
+      "pass": true
+    },
+    {
+      "name": "distinct form + idempotence: bell_watch/4",
+      "pass": true
+    },
+    {
+      "name": "32 distinct forms and all partners complete",
+      "pass": true
+    },
+    {
+      "name": "bad IDs never written",
+      "pass": true
+    },
+    {
+      "name": "300 clears alone graduate; other collectibles not required",
+      "pass": true
+    },
+    {
+      "name": "full validated boxes 891, no duplicate/unknown object counted",
+      "pass": true
+    },
+    {
+      "name": "one missing box locates real region and level",
+      "pass": true
+    },
+    {
+      "name": "full wallet victory entitlement counted once without redeem",
+      "pass": true
+    },
+    {
+      "name": "unknown schema not rewritten",
+      "pass": true
+    },
+    {
+      "name": "isolated fresh slot",
+      "pass": true
+    },
+    {
+      "name": "real factory installed formal honor model",
+      "pass": true
+    },
+    {
+      "name": "old no-field player accepted and saved",
+      "pass": true
+    },
+    {
+      "name": "real recruitment on a legal cell",
+      "pass": true
+    },
+    {
+      "name": "insufficient food records no paid form",
+      "pass": true
+    },
+    {
+      "name": "E1 exact paid receipt",
+      "pass": true
+    },
+    {
+      "name": "paid E1 is not E2 or inferred free selection",
+      "pass": true
+    },
+    {
+      "name": "single local unlock feedback",
+      "pass": true
+    },
+    {
+      "name": "stale paid ticket cannot re-fire",
+      "pass": true
+    },
+    {
+      "name": "E2 costs a separate four, two unique forms",
+      "pass": true
+    },
+    {
+      "name": "read-only cross-page visit and no side effects",
+      "pass": true
+    },
+    {
+      "name": "failed publish rejected",
+      "pass": true
+    },
+    {
+      "name": "failed publish leaves verified old bank, assets untouched",
+      "pass": true
+    },
+    {
+      "name": "same unsaved honor can be checkpointed on recovery",
+      "pass": true
+    },
+    {
+      "name": "cold slot reopen preserves paid forms and all original assets",
+      "pass": true
+    },
+    {
+      "name": "actual authoritative boss row",
+      "pass": true
+    },
+    {
+      "name": "actual boss spawned",
+      "pass": true
+    },
+    {
+      "name": "real spawn not defeat or completion",
+      "pass": true
+    },
+    {
+      "name": "real death distinct from later level clear",
+      "pass": true
+    },
+    {
+      "name": "non-economic event changed no currency/ownership",
+      "pass": true
+    },
+    {
+      "name": "failure pays no box and does not grant clear",
+      "pass": true
+    },
+    {
+      "name": "defeat/return/cold reopening keeps actual defeat",
+      "pass": true
+    },
+    {
+      "name": "disk ready for rebind",
+      "pass": true
+    },
+    {
+      "name": "new real map/model instance accepts old checkpoint",
+      "pass": true
+    },
+    {
+      "name": "same profile across new model, no first-win invention",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "metrics": {
+    "case": "synthetic advancement, seeded branch/food, real recruit+train/real boss spawn+departures and atomic persistence",
+    "coins_after": 6000,
+    "coins_before": 6000,
+    "real_food_spent": 8
+  },
+  "ok": true
+}

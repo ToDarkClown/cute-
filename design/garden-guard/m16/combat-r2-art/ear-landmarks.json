@@ -1,0 +1,742 @@
+{
+  "schema": "garden-guard.m16r.corgi-ear-evidence/1",
+  "coordinate_note": "Manual lower outer edge of the nearer ear where the ear joins the cheek, hood or helmet. Top-left native 128px cell. Rig takes coordinate minus (64,64) and uses the actual sprite flip; mirrored raster pixel index is 127-x. Female/other accs not inferred from hit-surface anchors.",
+  "forms": {
+    "bigmouth_bump:1": {
+      "idle": {
+        "texture_path": "game/tests/m16r_corgi/bigmouth_bump_1_idle.png",
+        "sha256": "76f0b525a58695d4eee6e7d67992d4f59ab432907030610924d139d7d82f49ab",
+        "native_right": false,
+        "frame_grid": [
+          128,
+          128
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "ear_root_px": [
+              71,
+              59
+            ],
+            "rig_centered": [
+              7,
+              -5
+            ],
+            "alpha": 252,
+            "flipped_source_px": [
+              56,
+              59
+            ]
+          },
+          {
+            "frame": 1,
+            "ear_root_px": [
+              72,
+              57
+            ],
+            "rig_centered": [
+              8,
+              -7
+            ],
+            "alpha": 252,
+            "flipped_source_px": [
+              55,
+              57
+            ]
+          },
+          {
+            "frame": 2,
+            "ear_root_px": [
+              71,
+              60
+            ],
+            "rig_centered": [
+              7,
+              -4
+            ],
+            "alpha": 250,
+            "flipped_source_px": [
+              56,
+              60
+            ]
+          },
+          {
+            "frame": 3,
+            "ear_root_px": [
+              71,
+              59
+            ],
+            "rig_centered": [
+              7,
+              -5
+            ],
+            "alpha": 252,
+            "flipped_source_px": [
+              56,
+              59
+            ]
+          }
+        ]
+      },
+      "m16_strike": {
+        "texture_path": "game/tests/m16r_corgi/bigmouth_bump_1_strike.png",
+        "sha256": "81adef73326ff8674d411cb124fb94c9bc5f5d6bd7e765ba0253faab7e2c940e",
+        "native_right": false,
+        "frame_grid": [
+          128,
+          128
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "ear_root_px": [
+              71,
+              59
+            ],
+            "rig_centered": [
+              7,
+              -5
+            ],
+            "alpha": 252,
+            "flipped_source_px": [
+              56,
+              59
+            ]
+          },
+          {
+            "frame": 1,
+            "ear_root_px": [
+              69,
+              69
+            ],
+            "rig_centered": [
+              5,
+              5
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              58,
+              69
+            ]
+          },
+          {
+            "frame": 2,
+            "ear_root_px": [
+              65,
+              75
+            ],
+            "rig_centered": [
+              1,
+              11
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              62,
+              75
+            ]
+          },
+          {
+            "frame": 3,
+            "ear_root_px": [
+              63,
+              70
+            ],
+            "rig_centered": [
+              -1,
+              6
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              64,
+              70
+            ]
+          },
+          {
+            "frame": 4,
+            "ear_root_px": [
+              71,
+              67
+            ],
+            "rig_centered": [
+              7,
+              3
+            ],
+            "alpha": 252,
+            "flipped_source_px": [
+              56,
+              67
+            ]
+          },
+          {
+            "frame": 5,
+            "ear_root_px": [
+              71,
+              59
+            ],
+            "rig_centered": [
+              7,
+              -5
+            ],
+            "alpha": 252,
+            "flipped_source_px": [
+              56,
+              59
+            ]
+          }
+        ]
+      }
+    },
+    "bigmouth_bump:2": {
+      "idle": {
+        "texture_path": "game/tests/m16r_corgi/bigmouth_bump_2_idle.png",
+        "sha256": "517da17c01d0fcc009c5337fa949979442874e48fcc76ea682d538197407770a",
+        "native_right": false,
+        "frame_grid": [
+          128,
+          128
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "ear_root_px": [
+              66,
+              58
+            ],
+            "rig_centered": [
+              2,
+              -6
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              61,
+              58
+            ]
+          },
+          {
+            "frame": 1,
+            "ear_root_px": [
+              64,
+              55
+            ],
+            "rig_centered": [
+              0,
+              -9
+            ],
+            "alpha": 252,
+            "flipped_source_px": [
+              63,
+              55
+            ]
+          },
+          {
+            "frame": 2,
+            "ear_root_px": [
+              65,
+              63
+            ],
+            "rig_centered": [
+              1,
+              -1
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              62,
+              63
+            ]
+          },
+          {
+            "frame": 3,
+            "ear_root_px": [
+              65,
+              58
+            ],
+            "rig_centered": [
+              1,
+              -6
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              62,
+              58
+            ]
+          }
+        ]
+      },
+      "m16_strike": {
+        "texture_path": "game/tests/m16r_corgi/bigmouth_bump_2_strike.png",
+        "sha256": "c6a8e1f42265bd016facbd648682c8d9c43796dff24692e10650af8f8990a9bc",
+        "native_right": false,
+        "frame_grid": [
+          128,
+          128
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "ear_root_px": [
+              66,
+              58
+            ],
+            "rig_centered": [
+              2,
+              -6
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              61,
+              58
+            ]
+          },
+          {
+            "frame": 1,
+            "ear_root_px": [
+              59,
+              81
+            ],
+            "rig_centered": [
+              -5,
+              17
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              68,
+              81
+            ]
+          },
+          {
+            "frame": 2,
+            "ear_root_px": [
+              53,
+              78
+            ],
+            "rig_centered": [
+              -11,
+              14
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              74,
+              78
+            ]
+          },
+          {
+            "frame": 3,
+            "ear_root_px": [
+              55,
+              70
+            ],
+            "rig_centered": [
+              -9,
+              6
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              72,
+              70
+            ]
+          },
+          {
+            "frame": 4,
+            "ear_root_px": [
+              64,
+              72
+            ],
+            "rig_centered": [
+              0,
+              8
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              63,
+              72
+            ]
+          },
+          {
+            "frame": 5,
+            "ear_root_px": [
+              66,
+              58
+            ],
+            "rig_centered": [
+              2,
+              -6
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              61,
+              58
+            ]
+          }
+        ]
+      }
+    },
+    "bigmouth_cover:1": {
+      "idle": {
+        "texture_path": "game/tests/m16r_corgi/bigmouth_cover_1_idle.png",
+        "sha256": "28418bff9de0e435599ac2d804d8f81fe952f98124e0296785c7bd6b1aed527a",
+        "native_right": false,
+        "frame_grid": [
+          128,
+          128
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "ear_root_px": [
+              78,
+              52
+            ],
+            "rig_centered": [
+              14,
+              -12
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              49,
+              52
+            ]
+          },
+          {
+            "frame": 1,
+            "ear_root_px": [
+              79,
+              50
+            ],
+            "rig_centered": [
+              15,
+              -14
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              48,
+              50
+            ]
+          },
+          {
+            "frame": 2,
+            "ear_root_px": [
+              83,
+              59
+            ],
+            "rig_centered": [
+              19,
+              -5
+            ],
+            "alpha": 252,
+            "flipped_source_px": [
+              44,
+              59
+            ]
+          },
+          {
+            "frame": 3,
+            "ear_root_px": [
+              76,
+              53
+            ],
+            "rig_centered": [
+              12,
+              -11
+            ],
+            "alpha": 252,
+            "flipped_source_px": [
+              51,
+              53
+            ]
+          }
+        ]
+      },
+      "m16_strike": {
+        "texture_path": "game/tests/m16r_corgi/bigmouth_cover_1_strike.png",
+        "sha256": "9d842b2a7b95c567c9e0f3fc30164daba0580dcd686f6c6da1bc2ec5c42c0856",
+        "native_right": false,
+        "frame_grid": [
+          128,
+          128
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "ear_root_px": [
+              78,
+              52
+            ],
+            "rig_centered": [
+              14,
+              -12
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              49,
+              52
+            ]
+          },
+          {
+            "frame": 1,
+            "ear_root_px": [
+              81,
+              68
+            ],
+            "rig_centered": [
+              17,
+              4
+            ],
+            "alpha": 252,
+            "flipped_source_px": [
+              46,
+              68
+            ]
+          },
+          {
+            "frame": 2,
+            "ear_root_px": [
+              80,
+              74
+            ],
+            "rig_centered": [
+              16,
+              10
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              47,
+              74
+            ]
+          },
+          {
+            "frame": 3,
+            "ear_root_px": [
+              80,
+              66
+            ],
+            "rig_centered": [
+              16,
+              2
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              47,
+              66
+            ]
+          },
+          {
+            "frame": 4,
+            "ear_root_px": [
+              81,
+              58
+            ],
+            "rig_centered": [
+              17,
+              -6
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              46,
+              58
+            ]
+          },
+          {
+            "frame": 5,
+            "ear_root_px": [
+              78,
+              52
+            ],
+            "rig_centered": [
+              14,
+              -12
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              49,
+              52
+            ]
+          }
+        ]
+      }
+    },
+    "bigmouth_cover:2": {
+      "idle": {
+        "texture_path": "game/tests/m16r_corgi/bigmouth_cover_2_idle.png",
+        "sha256": "b6351c74da8d54fa3fe1bd75b40f337570830dda56c9172e87fb54a8ce0db33d",
+        "native_right": false,
+        "frame_grid": [
+          128,
+          128
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "ear_root_px": [
+              70,
+              47
+            ],
+            "rig_centered": [
+              6,
+              -17
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              57,
+              47
+            ]
+          },
+          {
+            "frame": 1,
+            "ear_root_px": [
+              68,
+              46
+            ],
+            "rig_centered": [
+              4,
+              -18
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              59,
+              46
+            ]
+          },
+          {
+            "frame": 2,
+            "ear_root_px": [
+              69,
+              49
+            ],
+            "rig_centered": [
+              5,
+              -15
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              58,
+              49
+            ]
+          },
+          {
+            "frame": 3,
+            "ear_root_px": [
+              68,
+              47
+            ],
+            "rig_centered": [
+              4,
+              -17
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              59,
+              47
+            ]
+          }
+        ]
+      },
+      "m16_strike": {
+        "texture_path": "game/tests/m16r_corgi/bigmouth_cover_2_strike.png",
+        "sha256": "67c545174094d13433a6d2a6890e9adc6a248a036621a1b95edf8eaee16eb555",
+        "native_right": false,
+        "frame_grid": [
+          128,
+          128
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "ear_root_px": [
+              70,
+              47
+            ],
+            "rig_centered": [
+              6,
+              -17
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              57,
+              47
+            ]
+          },
+          {
+            "frame": 1,
+            "ear_root_px": [
+              72,
+              73
+            ],
+            "rig_centered": [
+              8,
+              9
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              55,
+              73
+            ]
+          },
+          {
+            "frame": 2,
+            "ear_root_px": [
+              69,
+              71
+            ],
+            "rig_centered": [
+              5,
+              7
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              58,
+              71
+            ]
+          },
+          {
+            "frame": 3,
+            "ear_root_px": [
+              71,
+              64
+            ],
+            "rig_centered": [
+              7,
+              0
+            ],
+            "alpha": 252,
+            "flipped_source_px": [
+              56,
+              64
+            ]
+          },
+          {
+            "frame": 4,
+            "ear_root_px": [
+              78,
+              58
+            ],
+            "rig_centered": [
+              14,
+              -6
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              49,
+              58
+            ]
+          },
+          {
+            "frame": 5,
+            "ear_root_px": [
+              70,
+              47
+            ],
+            "rig_centered": [
+              6,
+              -17
+            ],
+            "alpha": 253,
+            "flipped_source_px": [
+              57,
+              47
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

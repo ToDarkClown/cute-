@@ -6,7 +6,9 @@ const ARCADE_TOKENS := {
 	"play_pinball": {"name": "花灯徽章", "game": "花园弹珠台", "score": 150, "item": "scene_cart_bicycle", "cost": 2},
 }
 const Wardrobe16 = preload("res://scripts/garden_guard/m16_wardrobe.gd")
+const FunShop18 = preload("res://scripts/garden_guard/m18_fun_shop.gd")
 var archive_targets:Dictionary = {}
+var global_targets: Dictionary = {}
 const TOKEN_LIMIT := 9999
 const SLOTS = ["skin", "head", "color", "aura"]
 const TARGETS = ["bigmouth", "claude", "slime", "armadillo"]
@@ -50,7 +52,7 @@ static func scenes() -> Dictionary:
 	return catalog
 
 static func slots_for(target: String) -> Array:
-	return HOME_SLOTS if target == "scene_home" else SLOTS
+	return FunShop18.slots_for(target, HOME_SLOTS, SLOTS)
 
 func _init() -> void:
 	var catalog = JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_shop_catalog.json"))
@@ -84,6 +86,9 @@ func _init() -> void:
 			if Wardrobe16.is_hat(legacy):
 				archive_targets[legacy.id]=legacy.targets.duplicate()
 				items[i]=Wardrobe16.storefront(legacy)
+	if FunShop18.active():
+		global_targets[FunShop18.GLOBAL_TARGET] = {"name": "全局特效"}
+		items.append_array(FunShop18.items(targets))
 	for item in items:
 		if Garden.EXCHANGES.has(item.id):
 			item.exchange = Garden.EXCHANGES[item.id]
@@ -155,7 +160,7 @@ func validate(profile: Dictionary) -> String:
 	return ""
 
 func validate_loadout(profile: Dictionary, target: String, outfit: Variant, allow_legacy_slot: bool = false) -> String:
-	if (not target in targets and not scene_targets.has(target)) or not outfit is Dictionary:
+	if (not target in targets and not scene_targets.has(target) and not global_targets.has(target)) or not outfit is Dictionary:
 		return "外观目标或搭配无效"
 	var allowed_slots: Array = slots_for(target)
 	for slot in outfit:

@@ -1,5 +1,30 @@
 extends RefCounted
 ## Presentation only. No model references, wallet writes, or changes to stable actor IDs.
+# Only formal-player presentation reads these paid-contact rules. The free
+# choice is still shared, while each corgi buys its own E1 and E2 for 4+4 food.
+const CORGI_ROUTES:Dictionary={
+	"bigmouth_bump":{
+		"base":"受治疗或拦着咬四口，能撞到紧跟的后队。",
+		"up":"每三次打中，第三下换肩撞；还能撞到后面一只。",
+		"up2":"第三下变强力冲撞，冲击波沿来路再打最多两只。",
+		"pulse":["第三击：肩撞","第三击：沿路冲击波"],
+		"pair":"守拐角或合流口，让后队也吃到肩撞。只有一只敌人时照样重击；医师不是必需。"
+	},
+	"bigmouth_cover":{
+		"base":"拦怪时替附近伙伴接住一发果壳。",
+		"up":"每三次打中，第三下换盾击；给自己短时加3盾。",
+		"up2":"第三下变重盾击，自身短时加5盾并站稳。",
+		"pulse":["第三击：盾击护身","第三击：重盾站稳"],
+		"pair":"独守也会盾击护身；长颈等后排靠近它，还能有人替自己接住飞来的投掷。"
+	}
+}
+
+static func install_corgi_routes(book:Dictionary)->void:
+	for id:String in CORGI_ROUTES:
+		if not book.has(id):continue
+		for field:String in ["base","up","up2"]:
+			book[id][field]=CORGI_ROUTES[id][field]
+
 static func guardian_copy(value:String)->String:
 	if not value.contains("大嘴"):return value
 	# The tutorial's first mention uses the same full name as the recruit card.

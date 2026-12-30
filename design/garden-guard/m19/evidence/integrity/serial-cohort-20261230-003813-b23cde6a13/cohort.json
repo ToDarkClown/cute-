@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "ordered": [
+    "album",
+    "nav"
+  ],
+  "runs": [
+    {
+      "job": "album",
+      "rc": 0,
+      "source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "end_source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "engine_exited": true,
+      "time": 25.328,
+      "log": "album.log"
+    },
+    {
+      "job": "nav",
+      "rc": 0,
+      "source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "end_source": "35529c3f748f515884c136792ecaf767cbd2a6dda28a69c2668806ed824d8b02",
+      "engine_exited": true,
+      "time": 24.281,
+      "log": "nav.log"
+    }
+  ]
+}

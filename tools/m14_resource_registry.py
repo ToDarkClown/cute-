@@ -4,12 +4,12 @@ python -B -X utf8 tools/m14_resource_registry.py --write ; repeat without --writ
 """
 from m14_resources import *
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--write',action='store_true');ap.add_argument('--formal',action='store_true',help='M15: store offline evidence separately from historic C');ap.add_argument('--m16',action='store_true',help='M16: new independent verification receipts');a=ap.parse_args()
-    if a.m16 and a.formal:ap.error('Choose one receipt revision')
-    if a.write and not a.m16:ap.error('M16 producer must not overwrite historical M14/M15 evidence')
-    dest=ROOT/'design/garden-guard/m16/evidence/resources' if a.m16 else ROOT/'design/garden-guard/m15/evidence/resources' if a.formal else DOC
-    rev='M16' if a.m16 else 'M15' if a.formal else 'M14'
-    reg=Builder(a.write,m16=a.m16);reg.make_runtime();reg.make_homes();reg.make_maps()
+    ap=argparse.ArgumentParser();ap.add_argument('--write',action='store_true');ap.add_argument('--formal',action='store_true',help='M15: store offline evidence separately from historic C');ap.add_argument('--m16',action='store_true',help='M16: new independent verification receipts');ap.add_argument('--m16r',action='store_true',help='M16 AAA revision receipts');a=ap.parse_args()
+    if sum((a.m16,a.formal,a.m16r))>1:ap.error('Choose one receipt revision')
+    if a.write and not (a.m16 or a.m16r):ap.error('M16 producer must not overwrite historical M14/M15 evidence')
+    dest=ROOT/'design/garden-guard/m16/revision/evidence/resources' if a.m16r else ROOT/'design/garden-guard/m16/evidence/resources' if a.m16 else ROOT/'design/garden-guard/m15/evidence/resources' if a.formal else DOC
+    rev='M16R' if a.m16r else 'M16' if a.m16 else 'M15' if a.formal else 'M14'
+    reg=Builder(a.write,m16=a.m16,m16r=a.m16r);reg.make_runtime();reg.make_homes();reg.make_maps()
     index={'schema':'garden-guard.player-resources/1','maps':reg.maps,'homes':reg.homes,'runtime':reg.runtime,'world_assets':sorted(reg.world_edges)}
     b=canon(index);meta=reg.emit(OUT/'index.json',b,'release-index')
     stamp=GAME/'scripts/garden_guard/m14/resource_stamp.gd'
@@ -32,8 +32,10 @@ def main():
     counts=dict(collections.Counter(x[0] for x in dyn))
     if len(inv)!=393 or len(dyn)!=250:raise ValueError('Historical baseline moved; inspect changed audit input')
     details={'schema':'m14.development-resource-disposition/1','historical_runtime_rows':len(inv),'literal':sum(x['literal_player_edge'] for x in inv),'witness_only':sum(not x['literal_player_edge'] for x in inv),'rows':inv,'historical_dynamic_sites':[{'category':x[0],'file':x[1],'line':x[2],'operation':x[3]} for x in dyn],'dynamic_groups':counts,'sources':reg.witness,'active_poses':reg.formlog,'scope':'Resource inventory; runtime script and IO decisions are independently verified by the code audit.'}
+    if a.m16r:details['revision_battle_poses']=reg.revision_formlog
     reg.sync(dest/(rev+'-resource-provenance.json'),canon(details))
     reg.sync(dest/(rev+'-resource-allowlist.json'),canon({'schema':'m14.release-resource-inputs/1','coverage':'M14 player data + resource catalog only; union with host dependency closure, engine imports, legally cleared existing assets and required license files','files':[reg.whitelist[n] for n in sorted(reg.whitelist)],'import_inputs':list(reg.options.values())}))
     stats={'schema':'m14.resource-production/1','maps':len(reg.maps),'warehouses':len(reg.homes),'faces':sum(map(len,reg.homes.values())),'unique_runtime_resources':len(reg.runtime),'resource_sha256':meta['sha256'],'waves':sum(x['waves'] for x in reg.maps.values()),'direct_before_player_choices':sum(x['direct_before_choices'] for x in reg.maps.values()),'active_forms':len(reg.formlog),'active_pose_sheets':sum(len(x['clips']) for x in reg.formlog.values()),'categories':dict(collections.Counter(x['kind'] for x in reg.whitelist.values())),'offline_only':True}
+    if a.m16r:stats.update(revised_corgi_forms=len(reg.revision_formlog),revised_corgi_battle_atlases=sum(len(v['clips']) for v in reg.revision_formlog.values()))
     reg.sync(dest/(rev+'-resource-summary.json'),canon(stats));print(json.dumps(stats,ensure_ascii=True))
 if __name__=='__main__':main()

@@ -1,0 +1,165 @@
+{
+	"assertions": 210,
+	"failures": [
+		"revived guardian starts over",
+		"revived guardian starts over",
+		"revived guardian starts over",
+		"revived guardian starts over"
+	],
+	"schema": "m16r.corgi-resolver/1",
+	"source": "isolated paid real resolver, controlled straight lane; not a natural victory, native window or human QA",
+	"traces": [
+		{
+			"actual": {
+				"amount": 16.0,
+				"id": 1,
+				"kind": "m16_shoulder",
+				"m16_guard": 0,
+				"m16_guard_until": 0,
+				"m16_path": [],
+				"m16_primary_lost": 16,
+				"m16_rear_hp": 0,
+				"m16_rear_points": [],
+				"point": "(330.0, 0.0)",
+				"route": "bigmouth_bump",
+				"seq": 3,
+				"t10_src": "(330.0, 8.0)",
+				"target": 4,
+				"tick": 100,
+				"tier": 1,
+				"wave": 1
+			},
+			"branch": "bigmouth_bump",
+			"normal": 10,
+			"third": 16,
+			"tick": 100,
+			"tier": 1
+		},
+		{
+			"actual": {
+				"amount": 18.0,
+				"id": 1,
+				"kind": "m16_charge_wave",
+				"m16_guard": 0,
+				"m16_guard_until": 0,
+				"m16_path": [
+					"(330.0, 0.0)",
+					"(318.0, 0.0)",
+					"(306.0, 0.0)",
+					"(294.0, 0.0)",
+					"(282.0, 0.0)",
+					"(270.0, 0.0)",
+					"(258.0, 0.0)",
+					"(246.0, 0.0)",
+					"(234.0, 0.0)",
+					"(222.0, 0.0)"
+				],
+				"m16_primary_lost": 18,
+				"m16_rear_hp": 0,
+				"m16_rear_points": [],
+				"point": "(330.0, 0.0)",
+				"route": "bigmouth_bump",
+				"seq": 4,
+				"t10_src": "(330.0, 8.0)",
+				"target": 4,
+				"tick": 100,
+				"tier": 2,
+				"wave": 1
+			},
+			"branch": "bigmouth_bump",
+			"normal": 10,
+			"third": 18,
+			"tick": 100,
+			"tier": 2
+		},
+		{
+			"actual": {
+				"amount": 12.0,
+				"id": 1,
+				"kind": "m16_shield_bash",
+				"m16_guard": 3,
+				"m16_guard_until": 114,
+				"m16_path": [],
+				"m16_primary_lost": 12,
+				"m16_rear_hp": 0,
+				"m16_rear_points": [],
+				"point": "(330.0, 0.0)",
+				"route": "bigmouth_cover",
+				"seq": 2,
+				"t10_src": "(330.0, 8.0)",
+				"target": 4,
+				"tick": 100,
+				"tier": 1,
+				"wave": 1
+			},
+			"branch": "bigmouth_cover",
+			"normal": 10,
+			"third": 12,
+			"tick": 100,
+			"tier": 1
+		},
+		{
+			"actual": {
+				"amount": 14.0,
+				"id": 1,
+				"kind": "m16_heavy_bash",
+				"m16_guard": 5,
+				"m16_guard_until": 122,
+				"m16_path": [],
+				"m16_primary_lost": 14,
+				"m16_rear_hp": 0,
+				"m16_rear_points": [],
+				"point": "(330.0, 0.0)",
+				"route": "bigmouth_cover",
+				"seq": 3,
+				"t10_src": "(330.0, 8.0)",
+				"target": 4,
+				"tick": 100,
+				"tier": 2,
+				"wave": 1
+			},
+			"branch": "bigmouth_cover",
+			"normal": 10,
+			"third": 14,
+			"tick": 100,
+			"tier": 2
+		},
+		{
+			"actual_push": 48.0,
+			"cue": {
+				"amount": 18.0,
+				"id": 1,
+				"kind": "m16_charge_wave",
+				"m16_guard": 0,
+				"m16_guard_until": 0,
+				"m16_path": [
+					"(330.0, 0.0)",
+					"(318.0, 0.0)",
+					"(306.0, 0.0)",
+					"(294.0, 0.0)",
+					"(282.0, 0.0)",
+					"(270.0, 0.0)",
+					"(258.0, 0.0)",
+					"(246.0, 0.0)",
+					"(234.0, 0.0)",
+					"(222.0, 0.0)"
+				],
+				"m16_primary_lost": 18,
+				"m16_rear_hp": 10,
+				"m16_rear_points": [
+					"(312.0, 0.0)",
+					"(278.0, 0.0)"
+				],
+				"point": "(330.0, 0.0)",
+				"route": "bigmouth_bump",
+				"seq": 4,
+				"t10_src": "(330.0, 8.0)",
+				"target": 4,
+				"tick": 100,
+				"tier": 2,
+				"wave": 1
+			},
+			"kind": "local_wave"
+		}
+	]
+}

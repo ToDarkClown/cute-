@@ -1,0 +1,25 @@
+{
+  "command": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--headless",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-import-3858a0a476c046d9b279b179b2224142",
+    "--import",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\folio-raster-import-20261230-090725-d91a05e839\\godot.log",
+    "--",
+    "--test-user"
+  ],
+  "isolation": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-a5abd922887e4edbaf565220ad29449c\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-a5abd922887e4edbaf565220ad29449c\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-a5abd922887e4edbaf565220ad29449c\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-a5abd922887e4edbaf565220ad29449c\\TMP"
+  },
+  "inputs": {
+    "assets/garden_guard/m19r_album/open_album.webp": "c9df90b2e84bbc46385ab04757509210c368c40abb1ae33c408e973fb4aecaae",
+    "assets/garden_guard/m19r_album/botanical_seal.webp": "0efc0c9073974d14fab109060c6ec6b1d2c71154b93a39685dd4940b2fbbcc9b",
+    "assets/garden_guard/m19r_album/closed_album.webp": "8f4ba390d58cc70452425c11def5d0439734e0331ee34ff85ebdc4d6f72be658"
+  },
+  "scope": "bounded standalone native importer; no production project scan"
+}

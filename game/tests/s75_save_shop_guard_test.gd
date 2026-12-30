@@ -238,7 +238,9 @@ func probe_shop() -> void:
 	select_tile(shop,"night_cap")
 	var slot_button: Button = shop.slots.get_child(0)
 	slot_button.pressed.emit()
-	check(shop.selected.is_empty() and not shop.action_button.visible,"removed preview cannot still be purchased")
+	check(shop.selected.get("id") == "night_cap" and shop.draft().has("head"), "chip focuses without removing")
+	shop.slots.get_child(0).get_node("RemovePiece").pressed.emit()
+	check(shop.selected.is_empty() and shop.pending_ids().is_empty() and shop.action_button.text == "应用搭配","removed preview only allows applying the empty slot for free")
 	var coins: int=profile.coins
 	if shop.action_button.visible and not shop.action_button.disabled: shop.action_button.pressed.emit()
 	check(profile.coins==coins and not "night_cap" in profile.cosmetics.owned,"cancelled trial does not spend")

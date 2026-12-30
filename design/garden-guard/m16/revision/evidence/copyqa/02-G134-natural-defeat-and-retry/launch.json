@@ -1,0 +1,21 @@
+{
+  "mode": "field",
+  "gid": "G134",
+  "args": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--accessibility",
+    "disabled",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m16r-corgi-field-25bbabb4608a49028965ab683e98c899\\godot.log",
+    "--script",
+    "res://tests/m16r_corgi_field_qa.gd",
+    "--",
+    "--test-user",
+    "--m67-evolution-evidence",
+    "--m16r-check=field",
+    "--m16r-gid=G134"
+  ]
+}

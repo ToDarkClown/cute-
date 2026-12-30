@@ -1,6 +1,7 @@
 extends "res://scripts/garden_guard/m13/generated/core/rework_route_support.gd"
 ## Generated M13 runtime projection; source of truth: tests/rework_route_combat.gd
 ## Primary actions enter exactly once. Derived actions bypass this dispatcher.
+const M16Strike=preload("res://scripts/garden_guard/m13/generated/core/m16r_corgi_strikes.gd")
 const M8FireRain=preload("res://scripts/garden_guard/m13/generated/core/m8_fire_rain.gd")
 const M12Benefit=preload("res://scripts/garden_guard/m13/generated/core/m12_benefit_evidence.gd")
 var _m12_pool_frames:Array=[]
@@ -90,7 +91,11 @@ func apply_attack(a:Dictionary,chains:Dictionary)->int:
 			var ticket:Dictionary=M8Support.before_hit(self,guard,a)
 			var logging:bool=M12Benefit.enabled(self) and not guard.get("shield_pools",{}).is_empty()
 			var pools:Dictionary=M12Benefit.shield_snapshot(self,guard) if logging else {}
+			var revised_guard:bool=guard.actor=="bigmouth" and M16Strike.enabled()
+			var before_life:Dictionary=m.route_runtime_view(guard.id) if revised_guard else {}
+			var prior:int=guard.get("shield_pools",{}).get(M16Strike.Guard,{}).get("amount",0) if revised_guard else 0
 			var received:int=super.apply_attack(a,chains)
+			if revised_guard:M16Strike.defend(self,guard,prior,before_life)
 			if not pools.is_empty():M12Benefit.shield_settled(self,guard,pools)
 			M8Support.after_hit(self,guard,a,ticket,received)
 			return received
@@ -111,9 +116,21 @@ func apply_attack(a:Dictionary,chains:Dictionary)->int:
 		if before_shield>0 and not layers.is_empty():break_paper(guard,layers,before_shield-guard.shield_pools.get("seal",{}).get("amount",0))
 		if result>0:watch_hurt(guard)
 		return result
-	var lost=super.apply_attack(m8_adjust_attack(a) if m.m8_enabled else a,chains)
+	var contact:Dictionary=M16Strike.NONE
+	var strike:Dictionary=a
+	if a.actor=="bigmouth" and a.kind=="normal":
+		contact=M16Strike.prepare(self,a)
+		if contact.has("invalid"):return 0
+		if contact.has("attack"):strike=contact.attack
+	var lost=super.apply_attack(m8_adjust_attack(strike) if m.m8_enabled else strike,chains)
 	if m67_recording() and lost>0:_m67_log().native(m,unit_at(a.from),str(a.kind),"enemy_hp",lost)
 	if lost<=0 or a.kind!="normal" or not a.get("primary",false):return lost
+	if not contact.is_empty():
+		# A lethal primary is still a successful contact. Do not resolve the
+		# entities again after damage or require a surviving front to emit it.
+		play_beat(contact.g)
+		M16Strike.settled(self,contact,lost,chains)
+		return lost
 	var g=unit_at(a.from)
 	var front=enemy(a.to)
 	if g.is_empty() or front.is_empty():return lost

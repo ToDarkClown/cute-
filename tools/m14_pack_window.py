@@ -77,8 +77,16 @@ class Window:
                 b=data.raw
                 samples=[b[(y*w+x)*4:(y*w+x)*4+3] for x in range(12,w,27) for y in range(12,hh,29)]
                 sep=len(set(samples))
-                green=sum(max(abs(p[i]-v) for i,v in enumerate((47,54,22)))<=7 for p in samples)/len(samples)
-                if sep>=5 and ((green>=.42) if gate else (green<.40)):return b
+                scale=min(w/1280,hh/720)
+                def matches(dx,dy,bgr,tol=18):
+                    x,y=round(w/2+dx*scale),round(hh/2+dy*scale)
+                    pixel=b[(y*w+x)*4:(y*w+x)*4+3]
+                    return len(pixel)==3 and all(abs(a-v)<=tol for a,v in zip(pixel,bgr))
+                # Check the journal paper and both button interiors away from icons/labels.
+                paper=(matches(-250,-145,(230,245,252),26) or matches(-244,-145,(230,245,252),26))
+                welcome=(paper and matches(-166,166,(220,238,248),18)
+                         and matches(220,166,(108,190,150),18))
+                if sep>=5 and welcome==gate:return b
             if u.PrintWindow(h,dc,3):
                 b=extract()
                 if b:return b
@@ -108,7 +116,7 @@ class Window:
             # Button row belongs to the tested client. Left button is Exit in the gate source.
             # No attempt to agree. First real decline leaves the independent player slot empty.
             scale=min(w/1280,hh/720)
-            x,y=round(w/2-217*scale),round(hh/2+266*scale)
+            x,y=round(w/2-213*scale),round(hh/2+166*scale)
             pt=(y<<16)|x
             if self.find(child.pid)!=seen:raise RuntimeError('candidate changed before test input')
             for m,b in [(0x200,0),(0x201,1),(0x202,0)]:

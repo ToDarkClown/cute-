@@ -7,6 +7,7 @@ const M13Id = preload("res://scripts/garden_guard/m13_identity.gd")
 ## - 两种模式共用同一套纸面、按钮、图标与分组，各自维护入口配置。
 ## - 主菜单按内容定高，不放滚动条；二级面板才允许滚动。
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const FunShop18 = preload("res://scripts/garden_guard/m18_fun_shop.gd")
 const TypingActors = preload("res://scripts/garden_guard/s6_typing_actors.gd")
 const TYPING_PORTRAITS := {
 	"claude": Rect2(3, 22, 122, 84),
@@ -139,8 +140,13 @@ func cosmetics(slot: String) -> void:
 	_back_header(body, _actor_name(actor) + " · 装扮", show_pet_for_mode())
 	_gap(body, 8)
 	var tabs := _hbox(body, 6)
-	for entry in [["skin", "皮肤"], ["head", "头饰"], ["color", "配色"], ["aura", "光效"]]:
+	for entry in [["skin", "皮肤"], ["head", "头饰"], ["color", "涂装" if FunShop18.active() else "配色"], ["aura", "光效"]]:
 		_tab(tabs, entry[1], slot == entry[0], func() -> void: cosmetics(entry[0]))
+	if FunShop18.active():
+		_gap(body, 4)
+		var tabs2 := _hbox(body, 6)
+		for entry in [["companion_fx", "随从"], ["wing_fx", "翅膀"], ["weather_fx", "飘落"], ["overhead_fx", "头顶"], ["backdrop_fx", "背板"]]:
+			_tab(tabs2, entry[1], slot == entry[0], func() -> void: cosmetics(entry[0]))
 	_gap(body, 8)
 	var items := _cosmetic_items(actor, slot)
 	if items.is_empty():

@@ -1,11 +1,14 @@
 extends Node2D
 const Art = preload("res://scripts/garden_guard/art_library.gd")
+const DynamicFX18 = preload("res://scripts/garden_guard/m18_dynamic_fx.gd")
 ## Pose controller. Visual children share the animated body's local canvas order,
 ## so rear decorations stay above the scene background and behind the body.
 var body: AnimatedSprite2D
 var poses: Dictionary = {}
 var head: Sprite2D
 var aura: Sprite2D
+var m18_fx: DynamicFX18
+var _m18_delta := 0.0
 var head_offset: Vector2 = Vector2.ZERO
 var head_factor: float = 1.0
 var hat_anchors: Dictionary = {}
@@ -104,12 +107,12 @@ func _track(field: String, clip: String, frame: int, fallback: Variant) -> Varia
 
 
 func _wear(anchor: Dictionary, clip: String, index: int, shift: Vector2, units: float, origin: Vector2,
-		flip: Vector2, texture: Texture2D, key: String) -> void:
-	var crowns: Variant = hat_anchors.get(clip, [])
+		flip: Vector2, texture: Texture2D, key: String, exact_ear: bool = false) -> void:
+	var crowns: Variant = [] if exact_ear else hat_anchors.get(clip, [])
 	var point: Array = anchor.position
 	if crowns is Array and index < crowns.size() and crowns[index] is Array and crowns[index].size() == 2:
 		point = crowns[index]
-	var pivot: Vector2 = (Vector2(point[0], point[1]) + head_offset + shift) * units
+	var pivot: Vector2 = (Vector2(point[0], point[1]) + (Vector2.ZERO if exact_ear else head_offset) + shift) * units
 	var size: Array = anchor.get("scale", [1.0, 1.0])
 	var stretch: Vector2 = Vector2(head_fit.get("sx", 1.0), head_fit.get("sy", 1.0))
 	var step: Variant = _track("scales", clip, index, null)
@@ -144,10 +147,23 @@ func bind(sprite: AnimatedSprite2D, pose_data: Dictionary) -> void:
 		aura.name = "FloatingAccessory"
 		body.add_child(aura)
 		aura.show_behind_parent = true
+	if m18_fx == null:
+		m18_fx = DynamicFX18.new()
+	m18_fx.bind(body)
 	for event in [body.frame_changed, body.animation_changed, body.sprite_frames_changed]:
 		if not event.is_connected(sync_pose): event.connect(sync_pose)
 	last_key = ""
 	sync_pose()
+
+func equip_m18(outfit: Dictionary) -> void:
+	if m18_fx != null:
+		m18_fx.configure(outfit)
+
+
+func set_m18_combat_context(hp: float, battle: bool, compact: bool, dense: bool = false) -> void:
+	if m18_fx != null:
+		m18_fx.set_combat_context(hp, battle, compact, dense)
+
 
 func equip(head_texture: Texture2D, aura_texture: Texture2D, offset: Vector2 = Vector2.ZERO, factor: float = 1.0, brim: Vector2 = Vector2.ZERO, crowns: Dictionary = {}, adjustments: Dictionary = {}) -> void:
 	head.texture = head_texture
@@ -204,7 +220,16 @@ func sync_pose() -> void:
 			if not extended:
 				fitted_index = nearest
 	if head.texture != null:
-		if not pose.has("head"):
+		# Actual revised corgi SpriteFrames own their pose landmarks. This must
+		# win over the base costume's cached crown/pose table every frame.
+		var exact_point:=Vector2.INF
+		if frames.has_meta(&"m16r_ear_tracks"):
+			var ear_tracks:Dictionary=frames.get_meta(&"m16r_ear_tracks")
+			var ear_strip:Array=ear_tracks.get(str(body.animation),[])
+			if body.frame<ear_strip.size():exact_point=Vector2(ear_strip[body.frame])
+		if exact_point.is_finite():
+			_wear({"position":[exact_point.x,exact_point.y],"scale":[1.,1.]},str(body.animation),body.frame,Vector2.ZERO,units,origin,flip,texture,key,true)
+		elif not pose.has("head"):
 			head.hide()
 			if contact != null:
 				contact.hide()
@@ -221,11 +246,15 @@ func sync_pose() -> void:
 	aura.position.y += 0 if reduced_motion else sin(clock * 2.2) * 2.0 * units
 	aura.scale = Vector2.ONE * units
 	aura.self_modulate = body.self_modulate
+	if m18_fx != null and m18_fx.has_any():
+		m18_fx.sync(_m18_delta, presentation_paused, reduced_motion, units, origin, flip)
+	_m18_delta = 0.0
 	last_key = key
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(body): return
 	if not reduced_motion and not presentation_paused: clock += minf(delta, 0.1)
+	_m18_delta = minf(delta, 0.1)
 	# Breathing, per-node movement and flip_h have no frame-change signal.
 	# Reading their transform here also supports direct frame assignments.
 	sync_pose()

@@ -1,0 +1,585 @@
+{
+  "scope": "offline static identity, not rendering/purchase/human QA",
+  "assertions": [
+    {
+      "ok": true,
+      "assertion": "registered SHA: field_note.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "byte-identical independent rerender: field_note.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "logical canvas: field_note.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "no external image/text/JS references: field_note.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "all gradient references resolve: field_note.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "authored vector engraved/illustrated paths: field_note.svg",
+      "details": 227
+    },
+    {
+      "ok": true,
+      "assertion": "registered SHA: herbarium.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "byte-identical independent rerender: herbarium.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "logical canvas: herbarium.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "no external image/text/JS references: herbarium.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "all gradient references resolve: herbarium.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "authored vector engraved/illustrated paths: herbarium.svg",
+      "details": 250
+    },
+    {
+      "ok": true,
+      "assertion": "registered SHA: glasshouse.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "byte-identical independent rerender: glasshouse.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "logical canvas: glasshouse.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "no external image/text/JS references: glasshouse.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "all gradient references resolve: glasshouse.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "authored vector engraved/illustrated paths: glasshouse.svg",
+      "details": 197
+    },
+    {
+      "ok": true,
+      "assertion": "registered SHA: rose_theatre.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "byte-identical independent rerender: rose_theatre.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "logical canvas: rose_theatre.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "no external image/text/JS references: rose_theatre.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "all gradient references resolve: rose_theatre.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "authored vector engraved/illustrated paths: rose_theatre.svg",
+      "details": 230
+    },
+    {
+      "ok": true,
+      "assertion": "registered SHA: sun_observatory.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "byte-identical independent rerender: sun_observatory.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "logical canvas: sun_observatory.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "no external image/text/JS references: sun_observatory.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "all gradient references resolve: sun_observatory.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "authored vector engraved/illustrated paths: sun_observatory.svg",
+      "details": 236
+    },
+    {
+      "ok": true,
+      "assertion": "registered SHA: garden_back.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "byte-identical independent rerender: garden_back.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "logical canvas: garden_back.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "no external image/text/JS references: garden_back.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "all gradient references resolve: garden_back.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "authored vector engraved/illustrated paths: garden_back.svg",
+      "details": 377
+    },
+    {
+      "ok": true,
+      "assertion": "registered SHA: linen_folio.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "logical canvas: linen_folio.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "no external image/text/JS references: linen_folio.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "all gradient references resolve: linen_folio.svg",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "authored vector engraved/illustrated paths: linen_folio.svg",
+      "details": 453
+    },
+    {
+      "ok": true,
+      "assertion": "five different vector plate geometries, not recolors",
+      "details": [
+        {
+          "name": "field_note.svg",
+          "size": 35548,
+          "paths": 227,
+          "geometry_sha": "dd1735c126a125868488a1ed66e455a0280b2f86250093e8dd429fa25bd03359"
+        },
+        {
+          "name": "herbarium.svg",
+          "size": 42132,
+          "paths": 250,
+          "geometry_sha": "553a19c3315ce7b8c1933363b8e7f481276bad52025407f17b9d153abeee1d03"
+        },
+        {
+          "name": "glasshouse.svg",
+          "size": 30259,
+          "paths": 197,
+          "geometry_sha": "de4ec9249e91e9752d53e05f77cfeca41b5f5509513164d93bc21b95644a7436"
+        },
+        {
+          "name": "rose_theatre.svg",
+          "size": 39136,
+          "paths": 230,
+          "geometry_sha": "f7bfa12f26d45cb743795137119ecd372fe61b15764d358c71c8cf27f4ed19da"
+        },
+        {
+          "name": "sun_observatory.svg",
+          "size": 37578,
+          "paths": 236,
+          "geometry_sha": "91a857d29fa0514630d7bf11e91870509c2409db76a1c3ec27417ead4929e747"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "assertion": "HD approved registered portrait bigmouth_bump:1",
+      "details": [
+        466,
+        504
+      ]
+    },
+    {
+      "ok": true,
+      "assertion": "HD approved registered portrait bigmouth_bump:2",
+      "details": [
+        605,
+        555
+      ]
+    },
+    {
+      "ok": true,
+      "assertion": "HD approved registered portrait bigmouth_cover:1",
+      "details": [
+        449,
+        534
+      ]
+    },
+    {
+      "ok": true,
+      "assertion": "HD approved registered portrait bigmouth_cover:2",
+      "details": [
+        624,
+        616
+      ]
+    },
+    {
+      "ok": true,
+      "assertion": "HD approved registered portrait fog_corridor:1",
+      "details": [
+        429,
+        405
+      ]
+    },
+    {
+      "ok": true,
+      "assertion": "HD approved registered portrait fog_corridor:2",
+      "details": [
+        648,
+        533
+      ]
+    },
+    {
+      "ok": true,
+      "assertion": "HD approved registered portrait fog_runner:1",
+      "details": [
+        462,
+        353
+      ]
+    },
+    {
+      "ok": true,
+      "assertion": "HD approved registered portrait fog_runner:2",
+      "details": [
+        673,
+        538
+      ]
+    },
+    {
+      "ok": true,
+      "assertion": "HD approved registered portrait mushroom_burst:1",
+      "details": [
+        399,
+        544
+      ]
+    },
+    {
+      "ok": true,
+      "assertion": "HD approved registered portrait mushroom_burst:2",
+      "details": [
+        611,
+        610
+      ]
+    },
+    {
+      "ok": true,
+      "assertion": "HD approved registered portrait mushroom_mat:1",
+      "details": [
+        424,
+        542
+      ]
+    },
+    {
+      "ok": true,
+      "assertion": "HD approved registered portrait mushroom_mat:2",
+      "details": [
+        674,
+        598
+      ]
+    },
+    {
+      "ok": true,
+      "assertion": "twelve distinct course illustrations, three same-owner guard IDs only",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "no obsolete portrait print in the formal album",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "print choice resolves through approved form registry",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "business identity never inferred from visual grid",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "new album component never purchases, credits, rolls or saves",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "page reward and new-marker notifications remain separate",
+      "details": null
+    },
+    {
+      "ok": true,
+      "assertion": "verified mounted painting healer",
+      "details": {
+        "source": "res://assets/garden_guard_s4/album/healer.png",
+        "sha256": "aeeea2068349b131088ed7e5aaa4d6a4823d3d4991def689ee68589bbd8ffad7"
+      }
+    },
+    {
+      "ok": true,
+      "assertion": "verified mounted painting fog",
+      "details": {
+        "source": "res://assets/garden_guard_s4/album/fog.png",
+        "sha256": "c5b0715f210e86eebfd9d1a5e5bee0db3f9914c70f9553bf0bcc8c7ce7f69eca"
+      }
+    },
+    {
+      "ok": true,
+      "assertion": "verified mounted painting longneck",
+      "details": {
+        "source": "res://assets/garden_guard_s4/album/longneck.png",
+        "sha256": "4bdaa408de7a6f8cb00bd12e768817000cd1d327f21a88a2dfb27c64a4fa8019"
+      }
+    },
+    {
+      "ok": true,
+      "assertion": "verified mounted painting mushroom",
+      "details": {
+        "source": "res://assets/garden_guard_s4/album/mushroom.png",
+        "sha256": "05151fd000a77517745b1cec235cbdbd85bdc51968382bdeaea5aecf832cf0a7"
+      }
+    },
+    {
+      "ok": true,
+      "assertion": "verified mounted painting bell",
+      "details": {
+        "source": "res://assets/garden_guard_s4/album/bell.png",
+        "sha256": "76ffec00dd0ff806e45dff4a1f3b225b23d7834bdd9a360fdd1394acf26a3a49"
+      }
+    },
+    {
+      "ok": true,
+      "assertion": "never substitute the superseded puff for the approved F1 Corgi",
+      "details": null
+    }
+  ],
+  "checks": 66,
+  "failures": [],
+  "artwork": [
+    {
+      "name": "field_note.svg",
+      "size": 35548,
+      "paths": 227,
+      "geometry_sha": "dd1735c126a125868488a1ed66e455a0280b2f86250093e8dd429fa25bd03359"
+    },
+    {
+      "name": "herbarium.svg",
+      "size": 42132,
+      "paths": 250,
+      "geometry_sha": "553a19c3315ce7b8c1933363b8e7f481276bad52025407f17b9d153abeee1d03"
+    },
+    {
+      "name": "glasshouse.svg",
+      "size": 30259,
+      "paths": 197,
+      "geometry_sha": "de4ec9249e91e9752d53e05f77cfeca41b5f5509513164d93bc21b95644a7436"
+    },
+    {
+      "name": "rose_theatre.svg",
+      "size": 39136,
+      "paths": 230,
+      "geometry_sha": "f7bfa12f26d45cb743795137119ecd372fe61b15764d358c71c8cf27f4ed19da"
+    },
+    {
+      "name": "sun_observatory.svg",
+      "size": 37578,
+      "paths": 236,
+      "geometry_sha": "91a857d29fa0514630d7bf11e91870509c2409db76a1c3ec27417ead4929e747"
+    },
+    {
+      "name": "garden_back.svg",
+      "size": 57171,
+      "paths": 377,
+      "geometry_sha": "49e10e8b54a564b8bc30a88cb4601d79196473d985c82eeb3ad54dae7af66756"
+    },
+    {
+      "name": "linen_folio.svg",
+      "size": 68069,
+      "paths": 453,
+      "geometry_sha": "0cd8b16cef78a7ab5ffa3d5f0f898f7a300e489a6ac4aaac9f72e52c35f4c515"
+    }
+  ],
+  "approved_hd": [
+    {
+      "actor": "bigmouth",
+      "route": "bigmouth_bump:1",
+      "path": "res://data/m14/runtime/m12_forms_v2/bigmouth_bump_1_portrait.png",
+      "sha256": "19f15de479cd7c45938922360a4dad63383e15ee6fe9f1a48d6b0675133b5a8e",
+      "dimensions": [
+        466,
+        504
+      ]
+    },
+    {
+      "actor": "bigmouth",
+      "route": "bigmouth_bump:2",
+      "path": "res://data/m14/runtime/m12_forms_v2/bigmouth_bump_2_portrait.png",
+      "sha256": "7718c3e99936167ee1014ca229ee0aae4f9294e369e33e400a031e6933a4b648",
+      "dimensions": [
+        605,
+        555
+      ]
+    },
+    {
+      "actor": "bigmouth",
+      "route": "bigmouth_cover:1",
+      "path": "res://data/m14/runtime/m12_forms_v2/bigmouth_cover_1_portrait.png",
+      "sha256": "0f067bd91edf98f5f968e4155ff625e6ffe2c43a1a8eb9aba3e719a336156fcd",
+      "dimensions": [
+        449,
+        534
+      ]
+    },
+    {
+      "actor": "bigmouth",
+      "route": "bigmouth_cover:2",
+      "path": "res://data/m14/runtime/m12_forms_v2/bigmouth_cover_2_portrait.png",
+      "sha256": "834566ef7c7b9a03c94898f49a031f2dc7d7fcb0e2be8d52d8a5741d90fd458a",
+      "dimensions": [
+        624,
+        616
+      ]
+    },
+    {
+      "actor": "fog",
+      "route": "fog_corridor:1",
+      "path": "res://data/m14/runtime/m12_forms_v2/fog_corridor_1_portrait.png",
+      "sha256": "08d8c88352fc9e8011da855e8c303f2f15176be504bfb206f673f525140dfc61",
+      "dimensions": [
+        429,
+        405
+      ]
+    },
+    {
+      "actor": "fog",
+      "route": "fog_corridor:2",
+      "path": "res://data/m14/runtime/m12_forms_v2/fog_corridor_2_portrait.png",
+      "sha256": "f24f3c4a70b4229a1efa9e15532aef159cd8f40646d31cd751ce8607b3215c38",
+      "dimensions": [
+        648,
+        533
+      ]
+    },
+    {
+      "actor": "fog",
+      "route": "fog_runner:1",
+      "path": "res://data/m14/runtime/m12_forms_v2/fog_runner_1_portrait.png",
+      "sha256": "4a761a72da900243320e3ee8ba3e530146d93c3185e310c2228da9d7bbd66a05",
+      "dimensions": [
+        462,
+        353
+      ]
+    },
+    {
+      "actor": "fog",
+      "route": "fog_runner:2",
+      "path": "res://data/m14/runtime/m12_forms_v2/fog_runner_2_portrait.png",
+      "sha256": "a8ecae76126b5245b53e41d4fff4a9c4abaa8d5d5fc57d70b8cf9da7cee11906",
+      "dimensions": [
+        673,
+        538
+      ]
+    },
+    {
+      "actor": "mushroom",
+      "route": "mushroom_burst:1",
+      "path": "res://data/m14/runtime/m12_forms_v2/mushroom_burst_1_portrait.png",
+      "sha256": "ab1a2f95335a62829d978c6e2647575ad36f72d1f938d3fe266c7bf6691ea71d",
+      "dimensions": [
+        399,
+        544
+      ]
+    },
+    {
+      "actor": "mushroom",
+      "route": "mushroom_burst:2",
+      "path": "res://data/m14/runtime/m12_forms_v2/mushroom_burst_2_portrait.png",
+      "sha256": "32938613716783541a5763235142b7d8050c52538ecf7b868eab207670b50aa8",
+      "dimensions": [
+        611,
+        610
+      ]
+    },
+    {
+      "actor": "mushroom",
+      "route": "mushroom_mat:1",
+      "path": "res://data/m14/runtime/m12_forms_v2/mushroom_mat_1_portrait.png",
+      "sha256": "86cfdb8683b3403d48afd018f8a17d62048de52d8f8b951a35ecf613622af0c1",
+      "dimensions": [
+        424,
+        542
+      ]
+    },
+    {
+      "actor": "mushroom",
+      "route": "mushroom_mat:2",
+      "path": "res://data/m14/runtime/m12_forms_v2/mushroom_mat_2_portrait.png",
+      "sha256": "f230af8968e72bf3da3bdadcf7cdf7a197de8def7b160d4a30106df8e73a300f",
+      "dimensions": [
+        674,
+        598
+      ]
+    }
+  ]
+}

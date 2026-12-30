@@ -16,6 +16,11 @@ static func levels()->Dictionary:
 
 		if not preload("res://scripts/garden_guard/m14/resource_catalog.gd").verify_registry():return {}
 		if source.get("levels",{}).size()!=300:return {}
+		var course:Dictionary=preload("res://scripts/garden_guard/m14/resource_catalog.gd").read_map("G003").get("wave",{})
+		if course.get("revision")=="m16.double-corgi/2":
+			if course.waves.size()!=4 or source.levels.G003.wave_names.size()!=5:return {}
+			source.levels.G003.intro="两路合到温室旁的田里，四波里试试让同一位守卫进化两次。"
+			source.levels.G003.wave_names=source.levels.G003.wave_names.slice(0,4)
 		registry=source.levels
 	return registry
 

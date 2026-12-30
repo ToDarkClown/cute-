@@ -1,5 +1,6 @@
 extends "res://tests/m14_native_driver.gd"
 ## Inherited M13 UI action recipes, on the actual M14 player host, not the old runner/ledger.
+const DoubleCorgi=preload("res://tests/m16r_course_input.gd")
 const M9GuideQA=preload("res://tests/m9_guide_probe.gd")
 const Teaching=preload("res://scripts/garden_guard/s5_onboarding.gd")
 const Actions=preload("res://tests/m14_player_actions.gd")
@@ -16,6 +17,7 @@ func observe_game()->void:
 			opening.get_or_add("milestones",[]).append("enter-"+id)
 			write_report(false)
 			if id=="G003":CandidateEvidence.listen(m)
+			DoubleCorgi.listen(self,m)
 			var before=FP(m)
 			await course(m,app.main_view,m.state.battle)
 			if not failures.is_empty():return
@@ -27,6 +29,13 @@ func observe_game()->void:
 			opening.stages.append({"gid":id,"before":before,"after":FP(m)})
 			write_report(false)
 		if not require_(host.current=="G004","three consecutive wins unlocked G004"):return
+		if DoubleCorgi.active(self) and OS.get_environment("GG_M16R_COURSE_ONLY")=="1":
+			# This explicitly scoped teaching test ends where the authorized
+			# lesson ends, not by hiding any old cross-mode assertion.
+			opening["qa_scope"]="teaching-only through G004, no cross-mode assertions claimed"
+			Actions.keep_snapshot(self,"outgoing")
+			await shot("g004-course-only")
+			return
 		await Actions.cross_mode(self)
 	elif task=="resume":
 		verify(host.current=="G004" and m.state.profile.cleared.has("G003"),"G004 reloaded in a separate OS process")
@@ -43,6 +52,8 @@ func require_(ok:bool,why:String)->bool:
 	if not ok:write_report(false);quit(1)
 	return ok
 func recruit(view,model,actor:String)->void:
+	if actor=="bigmouth" and DoubleCorgi.active(self) and app.field_guide.m16_open(model.state.battle) and app.field_guide.m16_live(model.state.battle).size()<2:
+		await DoubleCorgi.recruit(self,view,model);return
 	var pick:Dictionary=Teaching.recommend(model,actor,Teaching.lanes(model))
 	if actor=="healer":pick=Teaching.recommend_healer(model)
 	if model.m3_level_id()=="G001" and model.state.battle.guardians.is_empty():pick.pad=app.field_guide.opening_pad()
@@ -95,6 +106,7 @@ func wait_for_ready(start:int)->void:
 			verify(b.hp==hp and not app.paused,"no replay of warehouse hit")
 		elif b.phase=="battle" and not app.paused and not app.modal_open:
 			for j in 14:
+				DoubleCorgi.sample(self,b)
 				if not app.combat_step() or b.phase!="battle" or app.paused:break
 		elif b.phase=="reward" and app.modal_open:
 			var row:=app.modal.find_child("RewardCardRow",true,false) as Control
@@ -121,12 +133,31 @@ func acknowledge()->void:
 	verify(g.close_button.text=="知道了" and not g.skip_button.visible,"single button "+k)
 	verify(g.modulate.a>.95,"readable prompt "+k)
 	await shot("read-"+k)
-	await click_control(g.close_button)
-	verify(g.current!=k,"dismiss "+k)
+	if DoubleCorgi.active(self):
+		# Screenshots yield until rendering, and the PNG write may be slow.
+		# Resolve the same visible prompt/button AFTER capture and check the
+		# actual production acknowledgement, not merely a changed hint id.
+		# A missed pointer event may be clicked once more at the live location;
+		# never click a different hint, call fold(), or synthesize read state.
+		var tries:=0
+		var had_read:bool=app.model.read_lessons.has(k)
+		for _attempt in 2:
+			await frames(3)
+			if app.model.read_lessons.has(k) or not is_instance_valid(g) or g.current!=k or not g.close_button.is_visible_in_tree():break
+			tries+=1
+			await click_control(g.close_button)
+			await frames(4)
+		var marked:bool=app.model.read_lessons.has(k)
+		opening.get_or_add("m16r_ack_inputs",[]).append({"level":app.model.state.battle.level,"id":k,"actual_clicks":tries,"read_before":had_read,"read_after":marked,"display_after":g.current})
+		verify(marked and g.current!=k,"dismiss "+k)
+	else:
+		await click_control(g.close_button)
+		verify(g.current!=k,"dismiss "+k)
 
 func course(m,v,b:Dictionary)->void:
 	opening.read=[]
 	var id:String=b.level
+	var double_course:bool=DoubleCorgi.active(self) and id in ["G002","G003"]
 	if not require_(m.state.settings.tutorial and app.guide_enabled("main") and id not in m.state.profile.cleared,"unskipped first play"):return
 	app.clear_notice()
 	await acknowledge()
@@ -213,7 +244,7 @@ func course(m,v,b:Dictionary)->void:
 					app.clear_notice()
 					await acknowledge()
 		for g in b.guardians:
-			if g.hp<=0 or m.route_for(g.id).is_empty():continue
+			if g.hp<=0 or m.route_for(g.id).is_empty() or (double_course and wi<2):continue
 			await click_point(v.board.get_global_transform_with_canvas()*m.pad_position(g.pad),MOUSE_BUTTON_RIGHT)
 			for j in 2:
 				await acknowledge()
@@ -224,7 +255,7 @@ func course(m,v,b:Dictionary)->void:
 				var was:int=m.tier(g.id)
 				var food:int=b.food
 				var before_route:String=m.route_for(g.id)
-				if m9_course and wi==1 and was>0:break # Separate paid stages by a real combat wave.
+				if m9_course and (wi==1 or (double_course and wi==2)) and was>0:break # Separate paid stages by a real combat wave.
 				await click_control(buy)
 				if m9_course and id=="G003":await CandidateEvidence.paid(self,g.id,food,was,before_route)
 				await shot("paid-"+str(j))
@@ -235,10 +266,12 @@ func course(m,v,b:Dictionary)->void:
 			await shot("extended-end")
 			opening.remaining=b.food
 			write_report(true);quit(0 if failures.is_empty() else 1);return
-		if id=="G003" and wi>0:verify(opening.get("tier",0)>=1,"paid from actual card")
+		if id=="G003" and wi>(1 if double_course else 0):verify(opening.get("tier",0)>=1,"paid from actual card")
 		var count:=4
 		if id in ["G001","G003"] and wi==0:count=1
-		if m9_course and id=="G003" and wi>0:
+		if double_course:
+			count=2 if wi==0 else 0
+		elif m9_course and id=="G003" and wi>0:
 			# Purchase only tactically useful support, keep the next four-grain
 			# goal in view; no artificial resources or mandatory army recipe.
 			if wi==1:
@@ -251,11 +284,11 @@ func course(m,v,b:Dictionary)->void:
 			count=4 if opening.get("tier",0)>=2 else 0
 		if id=="G004":count=2 if wi==0 else 0
 		for i in count:
-			if b.food<2+(2 if id=="G003" and wi==0 else 0):break
+			if b.food<2+(2 if not double_course and id=="G003" and wi==0 else 0):break
 			await recruit(v,m,"bigmouth")
 			app.clear_notice()
 			await acknowledge()
-			if id=="G002" and wi==0 and i==0 and not b.guardians.is_empty():
+			if not double_course and id=="G002" and wi==0 and i==0 and not b.guardians.is_empty():
 				var p:Vector2=v.board.get_global_transform_with_canvas()*m.pad_position(b.guardians[0].pad)
 				await click_point(p);await acknowledge()
 				await click_point(p,MOUSE_BUTTON_RIGHT);await shot("recall")
@@ -278,6 +311,9 @@ func course(m,v,b:Dictionary)->void:
 	if not require_(b.phase=="victory" and id in m.state.profile.cleared and b.id in m.state.profile.settled,"normal settlement"):return
 	opening.settled_coins=m.state.profile.coins
 	opening.flags=m.state.settings.s5_tutorials.duplicate()
+	if double_course:
+		DoubleCorgi.finish(self,id)
+		DoubleCorgi.payments(self,m,id)
 	if m9_course and id=="G003":M9GuideQA.complete(self)
 	await acknowledge()
 	await click_control(app.modal.find_child("ResultContinue",true,false))

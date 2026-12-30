@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Invalid access to property or key 'reward' on a base object of type 'Dictionary'.
+   at: withdraw_and_wave (res://tests/m16r_corgi_cadence_probe.gd:59)
+   GDScript backtrace (most recent call first):
+       [0] withdraw_and_wave (res://tests/m16r_corgi_cadence_probe.gd:59)
+       [1] run (res://tests/m16r_corgi_cadence_probe.gd:92)
+M16r cadence: 359 assertions, failures=[]

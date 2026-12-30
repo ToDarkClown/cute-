@@ -1,0 +1,1327 @@
+{
+  "schema": "m17.modes/v1",
+  "units": "虚拟永久金币；一小时墙钟。情景随机来自明确假设而非玩家胜率；分数、材料、徽章不折现。",
+  "seed": 20261229,
+  "minigames": [
+    {
+      "id": "play_ball",
+      "name": "弹球消砖",
+      "kind": "skill",
+      "entry_fee": 0,
+      "repeatable": true,
+      "daily_limit": null,
+      "case": "一小时普通情景；不计首过里程碑，未完成局不兑现",
+      "net_per_hour_p10": 30043.6,
+      "net_per_hour_p50": 32017.0,
+      "net_per_hour_p90": 33944.3,
+      "profiles": {
+        "novice": {
+          "p10": 18692.6,
+          "p50": 21626.0,
+          "p90": 24638.0,
+          "mean": 21652.55,
+          "sd": 2252.69,
+          "min": 15857,
+          "max": 27733,
+          "mean_completed_sessions": 72.56
+        },
+        "ordinary": {
+          "p10": 30043.6,
+          "p50": 32017.0,
+          "p90": 33944.3,
+          "mean": 31983.09,
+          "sd": 1512.14,
+          "min": 27919,
+          "max": 37045,
+          "mean_completed_sessions": 38.17
+        },
+        "expert": {
+          "p10": 34740.8,
+          "p50": 36414.0,
+          "p90": 38049.7,
+          "mean": 36454.16,
+          "sd": 1239.47,
+          "min": 33199,
+          "max": 39607,
+          "mean_completed_sessions": 19.48
+        }
+      },
+      "coefficient": [
+        3,
+        1
+      ],
+      "clear": 400,
+      "boss": 0,
+      "cap_per_active_minute": 900,
+      "session_samples": [
+        [
+          22,
+          12,
+          0
+        ],
+        [
+          75,
+          110,
+          1
+        ],
+        [
+          240,
+          500,
+          3
+        ]
+      ],
+      "upfront_cost": 0,
+      "source": "game/scripts/garden_guard/economy/arcade_registry.gd:22–68"
+    },
+    {
+      "id": "play_bubble",
+      "name": "田园泡泡龙",
+      "kind": "skill",
+      "entry_fee": 0,
+      "repeatable": true,
+      "daily_limit": null,
+      "case": "一小时普通情景；不计首过里程碑，未完成局不兑现",
+      "net_per_hour_p10": 29198.9,
+      "net_per_hour_p50": 32630.0,
+      "net_per_hour_p90": 36234.4,
+      "profiles": {
+        "novice": {
+          "p10": 16927.3,
+          "p50": 20327.5,
+          "p90": 24298.4,
+          "mean": 20389.06,
+          "sd": 2887.34,
+          "min": 13302,
+          "max": 30292,
+          "mean_completed_sessions": 66.0
+        },
+        "ordinary": {
+          "p10": 29198.9,
+          "p50": 32630.0,
+          "p90": 36234.4,
+          "mean": 32762.09,
+          "sd": 2798.15,
+          "min": 25506,
+          "max": 42696,
+          "mean_completed_sessions": 35.67
+        },
+        "expert": {
+          "p10": 40570.3,
+          "p50": 43446.5,
+          "p90": 45805.6,
+          "mean": 43235.06,
+          "sd": 2065.92,
+          "min": 36618,
+          "max": 47992,
+          "mean_completed_sessions": 19.25
+        }
+      },
+      "coefficient": [
+        3,
+        2
+      ],
+      "clear": 350,
+      "boss": 0,
+      "cap_per_active_minute": 900,
+      "session_samples": [
+        [
+          25,
+          20,
+          0
+        ],
+        [
+          85,
+          240,
+          1
+        ],
+        [
+          240,
+          1600,
+          3
+        ]
+      ],
+      "upfront_cost": 0,
+      "source": "game/scripts/garden_guard/economy/arcade_registry.gd:22–68"
+    },
+    {
+      "id": "play_marble",
+      "name": "连珠小径",
+      "kind": "skill",
+      "entry_fee": 0,
+      "repeatable": true,
+      "daily_limit": null,
+      "case": "一小时普通情景；不计首过里程碑，未完成局不兑现",
+      "net_per_hour_p10": 20110.8,
+      "net_per_hour_p50": 21869.5,
+      "net_per_hour_p90": 23507.5,
+      "profiles": {
+        "novice": {
+          "p10": 12613.5,
+          "p50": 14774.5,
+          "p90": 16904.1,
+          "mean": 14755.66,
+          "sd": 1672.22,
+          "min": 9598,
+          "max": 20532,
+          "mean_completed_sessions": 60.23
+        },
+        "ordinary": {
+          "p10": 20110.8,
+          "p50": 21869.5,
+          "p90": 23507.5,
+          "mean": 21824.47,
+          "sd": 1285.97,
+          "min": 17855,
+          "max": 25450,
+          "mean_completed_sessions": 33.4
+        },
+        "expert": {
+          "p10": 25024.9,
+          "p50": 26325.0,
+          "p90": 27715.9,
+          "mean": 26320.81,
+          "sd": 1022.23,
+          "min": 23647,
+          "max": 29449,
+          "mean_completed_sessions": 18.76
+        }
+      },
+      "coefficient": [
+        1,
+        2
+      ],
+      "clear": 350,
+      "boss": 0,
+      "cap_per_active_minute": 900,
+      "session_samples": [
+        [
+          28,
+          70,
+          0
+        ],
+        [
+          95,
+          500,
+          1
+        ],
+        [
+          240,
+          2600,
+          2
+        ]
+      ],
+      "upfront_cost": 0,
+      "source": "game/scripts/garden_guard/economy/arcade_registry.gd:22–68"
+    },
+    {
+      "id": "play_pea",
+      "name": "接种子",
+      "kind": "skill",
+      "entry_fee": 0,
+      "repeatable": true,
+      "daily_limit": null,
+      "case": "一小时普通情景；不计首过里程碑，未完成局不兑现",
+      "net_per_hour_p10": 37462.5,
+      "net_per_hour_p50": 40175.0,
+      "net_per_hour_p90": 42961.5,
+      "profiles": {
+        "novice": {
+          "p10": 24045.5,
+          "p50": 27085.0,
+          "p90": 29762.5,
+          "mean": 26976.93,
+          "sd": 2194.04,
+          "min": 21910,
+          "max": 33220,
+          "mean_completed_sessions": 37
+        },
+        "ordinary": {
+          "p10": 37462.5,
+          "p50": 40175.0,
+          "p90": 42961.5,
+          "mean": 40169.99,
+          "sd": 2037.08,
+          "min": 34675,
+          "max": 45205,
+          "mean_completed_sessions": 37
+        },
+        "expert": {
+          "p10": 45456.0,
+          "p50": 47225.0,
+          "p90": 48648.5,
+          "mean": 47138.91,
+          "sd": 1191.64,
+          "min": 43445,
+          "max": 49770,
+          "mean_completed_sessions": 37
+        }
+      },
+      "coefficient": [
+        5,
+        1
+      ],
+      "clear": 0,
+      "boss": 0,
+      "cap_per_active_minute": 900,
+      "session_samples": [
+        [
+          90,
+          100,
+          0
+        ],
+        [
+          90,
+          260,
+          0
+        ],
+        [
+          90,
+          500,
+          0
+        ]
+      ],
+      "upfront_cost": 0,
+      "source": "game/scripts/garden_guard/economy/arcade_registry.gd:22–68"
+    },
+    {
+      "id": "play_pinball",
+      "name": "花园弹珠台",
+      "kind": "skill",
+      "entry_fee": 0,
+      "repeatable": true,
+      "daily_limit": null,
+      "case": "一小时普通情景；不计首过里程碑，未完成局不兑现",
+      "net_per_hour_p10": 24846.4,
+      "net_per_hour_p50": 28715.5,
+      "net_per_hour_p90": 32999.1,
+      "profiles": {
+        "novice": {
+          "p10": 16906.4,
+          "p50": 19748.0,
+          "p90": 24194.4,
+          "mean": 20183.02,
+          "sd": 2779.96,
+          "min": 13792,
+          "max": 28048,
+          "mean_completed_sessions": 54.74
+        },
+        "ordinary": {
+          "p10": 24846.4,
+          "p50": 28715.5,
+          "p90": 32999.1,
+          "mean": 28768.85,
+          "sd": 3026.59,
+          "min": 21480,
+          "max": 36576,
+          "mean_completed_sessions": 27.4
+        },
+        "expert": {
+          "p10": 35446.8,
+          "p50": 38571.5,
+          "p90": 41808.4,
+          "mean": 38591.69,
+          "sd": 2441.51,
+          "min": 30600,
+          "max": 46263,
+          "mean_completed_sessions": 15.05
+        }
+      },
+      "coefficient": [
+        8,
+        1
+      ],
+      "clear": 0,
+      "boss": 0,
+      "cap_per_active_minute": 900,
+      "session_samples": [
+        [
+          25,
+          7,
+          0
+        ],
+        [
+          120,
+          105,
+          0
+        ],
+        [
+          300,
+          480,
+          0
+        ]
+      ],
+      "upfront_cost": 0,
+      "source": "game/scripts/garden_guard/economy/arcade_registry.gd:22–68"
+    },
+    {
+      "id": "play_sky",
+      "name": "萝卜空战",
+      "kind": "skill",
+      "entry_fee": 0,
+      "repeatable": true,
+      "daily_limit": null,
+      "case": "一小时普通情景；不计首过里程碑，未完成局不兑现",
+      "net_per_hour_p10": 23237.1,
+      "net_per_hour_p50": 24400.5,
+      "net_per_hour_p90": 25755.6,
+      "profiles": {
+        "novice": {
+          "p10": 15049.6,
+          "p50": 17061.5,
+          "p90": 19155.6,
+          "mean": 17073.74,
+          "sd": 1555.16,
+          "min": 11744,
+          "max": 21640,
+          "mean_completed_sessions": 65.47
+        },
+        "ordinary": {
+          "p10": 23237.1,
+          "p50": 24400.5,
+          "p90": 25755.6,
+          "mean": 24432.23,
+          "sd": 1046.92,
+          "min": 21087,
+          "max": 28169,
+          "mean_completed_sessions": 34.85
+        },
+        "expert": {
+          "p10": 26580.7,
+          "p50": 27871.0,
+          "p90": 29038.0,
+          "mean": 27822.02,
+          "sd": 938.17,
+          "min": 24965,
+          "max": 30879,
+          "mean_completed_sessions": 21.62
+        }
+      },
+      "coefficient": [
+        1,
+        2
+      ],
+      "clear": 500,
+      "boss": 200,
+      "cap_per_active_minute": 900,
+      "session_samples": [
+        [
+          22,
+          42,
+          0
+        ],
+        [
+          100,
+          420,
+          1
+        ],
+        [
+          200,
+          2400,
+          1
+        ]
+      ],
+      "upfront_cost": 0,
+      "source": "game/scripts/garden_guard/economy/arcade_registry.gd:22–68"
+    },
+    {
+      "id": "play_slots",
+      "name": "摇杆老虎机",
+      "kind": "virtual_coin_random",
+      "entry_fee": 0,
+      "daily_limit": null,
+      "upfront_cost": 100,
+      "repeatable": true,
+      "case": "6000起步/最低单注或普通包满册/资金不足即停/每次8s或18s；不含花园",
+      "net_per_hour_p10": -5950.0,
+      "net_per_hour_p50": -2600.0,
+      "net_per_hour_p90": 7195.0,
+      "profiles": {},
+      "theoretical_return": 0.9696692577351014,
+      "model_mean_hour": -999.32,
+      "stop_probability": 0.30469,
+      "source": "s5_slot_rules.gd:96–108 + economy_v3.cabinets.reels"
+    },
+    {
+      "id": "play_fruit",
+      "name": "跑灯水果机",
+      "kind": "virtual_coin_random",
+      "entry_fee": 0,
+      "daily_limit": null,
+      "upfront_cost": 100,
+      "repeatable": true,
+      "case": "6000起步/最低单注或普通包满册/资金不足即停/每次8s或18s；不含花园",
+      "net_per_hour_p10": -6000.0,
+      "net_per_hour_p50": -6000.0,
+      "net_per_hour_p90": 24197.1,
+      "profiles": {},
+      "theoretical_return": 1.0535443319963405,
+      "model_mean_hour": 1092.99,
+      "stop_probability": 0.74219,
+      "source": "s6_fruit_rules.gd + fruit_v4.json + tools/audit_fruit_v4.py"
+    },
+    {
+      "id": "play_pack",
+      "name": "撕卡包",
+      "kind": "virtual_coin_random",
+      "entry_fee": 0,
+      "daily_limit": null,
+      "upfront_cost": 1900,
+      "repeatable": true,
+      "case": "6000起步/最低单注或普通包满册/资金不足即停/每次8s或18s；不含花园",
+      "net_per_hour_p10": -4700.0,
+      "net_per_hour_p50": -4400.0,
+      "net_per_hour_p90": -4200.0,
+      "profiles": {},
+      "theoretical_return": 0.9434314121635536,
+      "model_mean_hour": -4397.27,
+      "stop_probability": 0.99414,
+      "source": "s5_card_collection.gd:230–328 + candidate_base.gd:3426–3496"
+    }
+  ],
+  "yard": {
+    "direct_gold_per_hour": 0,
+    "offline_per_hour": 0,
+    "offline_advances_crops": false,
+    "eligible_small_modes": [
+      "desktop",
+      "garden",
+      "pet"
+    ],
+    "ineligible_modes": [
+      "main",
+      "typing",
+      "closed"
+    ],
+    "base_plots": 1,
+    "max_plots": 4,
+    "additional_plot_costs": [
+      16000,
+      40000,
+      80000
+    ],
+    "initial_ripe_daidon": "daikon",
+    "initial_ripe_coin": 160,
+    "base_daikon_seconds": 180,
+    "base_daikon_coin": 160,
+    "base_leaf_seconds": 120,
+    "base_leaf_coin": 100,
+    "base_edamame_seconds": 240,
+    "base_edamame_coin": 210,
+    "automation_per_plot_per_hour": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "auto_credit_cap_by_rank": [
+      0,
+      6,
+      8,
+      10
+    ],
+    "auto_opening_credit": 1,
+    "storage_units": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "auto_max_steady_per_hour_at_4x260": 6240,
+    "manual_daikon_per_hour_unwatered_one_plot": 3200,
+    "water_once_seconds": 15,
+    "growth": {
+      "irrigation": {
+        "name": "滴灌",
+        "parent": "",
+        "levels": [
+          {
+            "cost": 4500,
+            "gate": "G010",
+            "effects": {
+              "seconds": 6
+            },
+            "text": "作物生长时间 −6 秒（最低 60 秒，田里已有作物同步生效）"
+          },
+          {
+            "cost": 8200,
+            "gate": "G030",
+            "effects": {
+              "seconds": 6
+            },
+            "text": "作物生长时间 −6 秒（最低 60 秒，田里已有作物同步生效）"
+          },
+          {
+            "cost": 14500,
+            "gate": "G055",
+            "effects": {
+              "seconds": 6
+            },
+            "text": "作物生长时间 −6 秒（最低 60 秒，田里已有作物同步生效）"
+          },
+          {
+            "cost": 26000,
+            "gate": "G085",
+            "effects": {
+              "seconds": 6
+            },
+            "text": "作物生长时间 −6 秒（最低 60 秒，田里已有作物同步生效）"
+          },
+          {
+            "cost": 43000,
+            "gate": "G120",
+            "effects": {
+              "seconds": 6
+            },
+            "text": "作物生长时间 −6 秒（最低 60 秒，田里已有作物同步生效）"
+          }
+        ]
+      },
+      "cultivation": {
+        "name": "丰收培育",
+        "parent": "",
+        "levels": [
+          {
+            "cost": 5200,
+            "gate": "G015",
+            "effects": {
+              "coins": 10
+            },
+            "text": "每株收获 +10 永久金币"
+          },
+          {
+            "cost": 9400,
+            "gate": "G038",
+            "effects": {
+              "coins": 10
+            },
+            "text": "每株收获 +10 永久金币"
+          },
+          {
+            "cost": 17000,
+            "gate": "G065",
+            "effects": {
+              "coins": 10
+            },
+            "text": "每株收获 +10 永久金币"
+          },
+          {
+            "cost": 28500,
+            "gate": "G095",
+            "effects": {
+              "coins": 10
+            },
+            "text": "每株收获 +10 永久金币"
+          },
+          {
+            "cost": 48000,
+            "gate": "G135",
+            "effects": {
+              "coins": 10
+            },
+            "text": "每株收获 +10 永久金币"
+          }
+        ]
+      },
+      "storage": {
+        "name": "成熟作物储藏",
+        "parent": "",
+        "levels": [
+          {
+            "cost": 6400,
+            "gate": "G025",
+            "effects": {
+              "reserve": 1
+            },
+            "text": "每块田可多存 1 株成熟作物，随后继续按当前品种生长"
+          },
+          {
+            "cost": 13200,
+            "gate": "G060",
+            "effects": {
+              "reserve": 1
+            },
+            "text": "每块田可多存 1 株成熟作物，随后继续按当前品种生长"
+          },
+          {
+            "cost": 25500,
+            "gate": "G105",
+            "effects": {
+              "reserve": 1
+            },
+            "text": "每块田可多存 1 株成熟作物，随后继续按当前品种生长"
+          }
+        ]
+      },
+      "caretaker": {
+        "name": "自动收种",
+        "parent": "",
+        "levels": [
+          {
+            "cost": 9800,
+            "gate": "G042",
+            "effects": {
+              "auto": 2
+            },
+            "text": "开启托管的田，小院每运行 1 小时补充 2 次自动收种额度（上限随等级提升）"
+          },
+          {
+            "cost": 19800,
+            "gate": "G080",
+            "effects": {
+              "auto": 2
+            },
+            "text": "开启托管的田，小院每运行 1 小时补充 2 次自动收种额度（上限随等级提升）"
+          },
+          {
+            "cost": 36000,
+            "gate": "G125",
+            "effects": {
+              "auto": 2
+            },
+            "text": "开启托管的田，小院每运行 1 小时补充 2 次自动收种额度（上限随等级提升）"
+          }
+        ]
+      }
+    },
+    "max_unit": 260,
+    "setup": "新档仅一块成熟白萝卜；新畦另需购买。自动额度不能代替已播种、实际时间或可到账空间。",
+    "source": "s5_companion.gd:63–72,744–946"
+  },
+  "pet": {
+    "direct_gold_per_hour": 0,
+    "offline_per_hour": 0,
+    "shared_yard_timer": true,
+    "setup": "摸头/喂食不产币；开启生活模式的田地按上述唯一时钟结算。"
+  },
+  "typing": {
+    "direct_gold_per_hour": 0,
+    "offline_per_hour": 0,
+    "shared_yard_timer": false
+  },
+  "cabinet_scenarios": [
+    {
+      "mode": "play_slots",
+      "wallet_start": 6000,
+      "stake": 100,
+      "layout": "one",
+      "period_seconds": 8,
+      "duration_seconds": 600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -2645.0,
+        "p50": -550.0,
+        "p90": 2150.0,
+        "mean": -335.84,
+        "sd": 2032.06,
+        "min": -4250,
+        "max": 10000
+      },
+      "unaffordable_next": 0.0,
+      "mean_rounds": 75,
+      "mean_paid": 7164.16,
+      "mean_outlay": 7500,
+      "mean_page": 0,
+      "seed": 7615061803982795532
+    },
+    {
+      "mode": "play_slots",
+      "wallet_start": 6000,
+      "stake": 100,
+      "layout": "one",
+      "period_seconds": 8,
+      "duration_seconds": 3600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -5950.0,
+        "p50": -2600.0,
+        "p90": 7195.0,
+        "mean": -999.32,
+        "sd": 5456.91,
+        "min": -6000,
+        "max": 21600
+      },
+      "unaffordable_next": 0.30469,
+      "mean_rounds": 404.79,
+      "mean_paid": 39479.39,
+      "mean_outlay": 40478.71,
+      "mean_page": 0,
+      "seed": 17554627461488222596
+    },
+    {
+      "mode": "play_slots",
+      "wallet_start": 100000,
+      "stake": 100,
+      "layout": "one",
+      "period_seconds": 8,
+      "duration_seconds": 600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -2600.0,
+        "p50": -700.0,
+        "p90": 2185.0,
+        "mean": -341.89,
+        "sd": 2149.07,
+        "min": -4600,
+        "max": 11300
+      },
+      "unaffordable_next": 0.0,
+      "mean_rounds": 75,
+      "mean_paid": 7158.11,
+      "mean_outlay": 7500,
+      "mean_page": 0,
+      "seed": 18205764136716855878
+    },
+    {
+      "mode": "play_slots",
+      "wallet_start": 100000,
+      "stake": 100,
+      "layout": "one",
+      "period_seconds": 8,
+      "duration_seconds": 3600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -7945.0,
+        "p50": -1725.0,
+        "p90": 5890.0,
+        "mean": -1338.48,
+        "sd": 5504.72,
+        "min": -14000,
+        "max": 16950
+      },
+      "unaffordable_next": 0.0,
+      "mean_rounds": 450,
+      "mean_paid": 43661.52,
+      "mean_outlay": 45000,
+      "mean_page": 0,
+      "seed": 16408499038825037755
+    },
+    {
+      "mode": "play_slots",
+      "wallet_start": 10000000,
+      "stake": 99900,
+      "layout": "one",
+      "period_seconds": 8,
+      "duration_seconds": 600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -2297700.0,
+        "p50": -449550.0,
+        "p90": 3141855.0,
+        "mean": 42242.87,
+        "sd": 2542878.64,
+        "min": -3846150,
+        "max": 17282700
+      },
+      "unaffordable_next": 0.0,
+      "mean_rounds": 75,
+      "mean_paid": 7534742.87,
+      "mean_outlay": 7492500,
+      "mean_page": 0,
+      "seed": 15707149356075244669
+    },
+    {
+      "mode": "play_slots",
+      "wallet_start": 10000000,
+      "stake": 99900,
+      "layout": "one",
+      "period_seconds": 8,
+      "duration_seconds": 3600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -8436555.0,
+        "p50": -2597400.0,
+        "p90": 5404590.0,
+        "mean": -1760152.15,
+        "sd": 5483591.4,
+        "min": -9990000,
+        "max": 24075900
+      },
+      "unaffordable_next": 0.06836,
+      "mean_rounds": 444.96,
+      "mean_paid": 42691835.74,
+      "mean_outlay": 44451987.89,
+      "mean_page": 0,
+      "seed": 17107871969285102337
+    },
+    {
+      "mode": "play_fruit",
+      "wallet_start": 6000,
+      "stake": 100,
+      "layout": "one",
+      "period_seconds": 8,
+      "duration_seconds": 600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -6000.0,
+        "p50": -4500.0,
+        "p90": 13500.0,
+        "mean": -2.31,
+        "sd": 8503.81,
+        "min": -6000,
+        "max": 40500
+      },
+      "unaffordable_next": 0.43555,
+      "mean_rounds": 68.47,
+      "mean_paid": 6844.96,
+      "mean_outlay": 6847.27,
+      "mean_page": 0,
+      "seed": 18169784101285345870
+    },
+    {
+      "mode": "play_fruit",
+      "wallet_start": 6000,
+      "stake": 100,
+      "layout": "one",
+      "period_seconds": 8,
+      "duration_seconds": 3600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -6000.0,
+        "p50": -6000.0,
+        "p90": 24197.1,
+        "mean": 1092.99,
+        "sd": 14418.45,
+        "min": -6000,
+        "max": 63000
+      },
+      "unaffordable_next": 0.74219,
+      "mean_rounds": 206.68,
+      "mean_paid": 21761.15,
+      "mean_outlay": 20668.16,
+      "mean_page": 0,
+      "seed": 7266643934292047137
+    },
+    {
+      "mode": "play_fruit",
+      "wallet_start": 100000,
+      "stake": 100,
+      "layout": "one",
+      "period_seconds": 8,
+      "duration_seconds": 600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -7500.0,
+        "p50": -4500.0,
+        "p90": 10500.0,
+        "mean": -161.97,
+        "sd": 8952.36,
+        "min": -7500,
+        "max": 52500
+      },
+      "unaffordable_next": 0.0,
+      "mean_rounds": 75,
+      "mean_paid": 7338.03,
+      "mean_outlay": 7500,
+      "mean_page": 0,
+      "seed": 12408696246714289383
+    },
+    {
+      "mode": "play_fruit",
+      "wallet_start": 100000,
+      "stake": 100,
+      "layout": "one",
+      "period_seconds": 8,
+      "duration_seconds": 3600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -24000.0,
+        "p50": 0.0,
+        "p90": 33000.0,
+        "mean": 2780.77,
+        "sd": 23347.95,
+        "min": -42000,
+        "max": 126000
+      },
+      "unaffordable_next": 0.0,
+      "mean_rounds": 450,
+      "mean_paid": 47780.77,
+      "mean_outlay": 45000,
+      "mean_page": 0,
+      "seed": 10700093731795678753
+    },
+    {
+      "mode": "play_fruit",
+      "wallet_start": 6000,
+      "stake": 800,
+      "layout": "eight",
+      "period_seconds": 8,
+      "duration_seconds": 600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -5600.0,
+        "p50": -5400.0,
+        "p90": 17690.0,
+        "mean": 1409.89,
+        "sd": 12615.78,
+        "min": -5800,
+        "max": 88600
+      },
+      "unaffordable_next": 0.63086,
+      "mean_rounds": 45.98,
+      "mean_paid": 38191.14,
+      "mean_outlay": 36781.25,
+      "mean_page": 0,
+      "seed": 1059566189026281554
+    },
+    {
+      "mode": "play_fruit",
+      "wallet_start": 6000,
+      "stake": 800,
+      "layout": "eight",
+      "period_seconds": 8,
+      "duration_seconds": 3600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -5700.0,
+        "p50": -5400.0,
+        "p90": 41940.0,
+        "mean": 6358.29,
+        "sd": 28979.28,
+        "min": -5800,
+        "max": 163800
+      },
+      "unaffordable_next": 0.79688,
+      "mean_rounds": 138.22,
+      "mean_paid": 116931.72,
+      "mean_outlay": 110573.44,
+      "mean_page": 0,
+      "seed": 16607092374466288192
+    },
+    {
+      "mode": "play_fruit",
+      "wallet_start": 10000000,
+      "stake": 79200,
+      "layout": "eight",
+      "period_seconds": 8,
+      "duration_seconds": 600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -1326600.0,
+        "p50": 108900.0,
+        "p90": 2325510.0,
+        "mean": 405998.09,
+        "sd": 1631079.81,
+        "min": -2484900,
+        "max": 8108100
+      },
+      "unaffordable_next": 0.0,
+      "mean_rounds": 75,
+      "mean_paid": 6345998.09,
+      "mean_outlay": 5940000,
+      "mean_page": 0,
+      "seed": 14461828774554262939
+    },
+    {
+      "mode": "play_fruit",
+      "wallet_start": 10000000,
+      "stake": 79200,
+      "layout": "eight",
+      "period_seconds": 8,
+      "duration_seconds": 3600,
+      "style": null,
+      "collection": null,
+      "n": 512,
+      "net": {
+        "p10": -3200670.0,
+        "p50": 1455300.0,
+        "p90": 6938910.0,
+        "mean": 1737843.36,
+        "sd": 3960640.08,
+        "min": -9088200,
+        "max": 16087500
+      },
+      "unaffordable_next": 0.0,
+      "mean_rounds": 450,
+      "mean_paid": 37377843.36,
+      "mean_outlay": 35640000,
+      "mean_page": 0,
+      "seed": 5373665646546574196
+    },
+    {
+      "mode": "play_pack",
+      "wallet_start": 6000,
+      "stake": 1900,
+      "layout": "one",
+      "period_seconds": 18,
+      "duration_seconds": 600,
+      "style": "normal",
+      "collection": "all_duplicate_no_page",
+      "n": 512,
+      "net": {
+        "p10": -4700.0,
+        "p50": -4400.0,
+        "p90": -3170.0,
+        "mean": -3755.08,
+        "sd": 2315.15,
+        "min": -4800,
+        "max": 12000
+      },
+      "unaffordable_next": 0.89648,
+      "mean_rounds": 14.25,
+      "mean_paid": 23312.5,
+      "mean_outlay": 27067.58,
+      "mean_page": 0,
+      "seed": 3406668213119127060
+    },
+    {
+      "mode": "play_pack",
+      "wallet_start": 6000,
+      "stake": 1900,
+      "layout": "one",
+      "period_seconds": 18,
+      "duration_seconds": 3600,
+      "style": "normal",
+      "collection": "all_duplicate_no_page",
+      "n": 512,
+      "net": {
+        "p10": -4700.0,
+        "p50": -4400.0,
+        "p90": -4200.0,
+        "mean": -4397.27,
+        "sd": 585.5,
+        "min": -4800,
+        "max": 3900
+      },
+      "unaffordable_next": 0.99414,
+      "mean_rounds": 16.35,
+      "mean_paid": 26670.7,
+      "mean_outlay": 31067.97,
+      "mean_page": 0,
+      "seed": 4628293347273509936
+    },
+    {
+      "mode": "play_pack",
+      "wallet_start": 6000,
+      "stake": 1900,
+      "layout": "one",
+      "period_seconds": 18,
+      "duration_seconds": 600,
+      "style": "normal",
+      "collection": "fresh_and_view_pages",
+      "n": 512,
+      "net": {
+        "p10": 9160.0,
+        "p50": 15225.0,
+        "p90": 24930.0,
+        "mean": 16054.2,
+        "sd": 6687.44,
+        "min": -4800,
+        "max": 37100
+      },
+      "unaffordable_next": 0.01172,
+      "mean_rounds": 32.83,
+      "mean_paid": 78427.64,
+      "mean_outlay": 62373.44,
+      "mean_page": 10003.91,
+      "seed": 14150493723908097885
+    },
+    {
+      "mode": "play_pack",
+      "wallet_start": 6000,
+      "stake": 1900,
+      "layout": "one",
+      "period_seconds": 18,
+      "duration_seconds": 3600,
+      "style": "normal",
+      "collection": "fresh_and_view_pages",
+      "n": 512,
+      "net": {
+        "p10": 19160.0,
+        "p50": 35025.0,
+        "p90": 55745.0,
+        "mean": 36261.43,
+        "sd": 14470.78,
+        "min": -4650,
+        "max": 89050
+      },
+      "unaffordable_next": 0.00977,
+      "mean_rounds": 198.27,
+      "mean_paid": 412966.11,
+      "mean_outlay": 376704.69,
+      "mean_page": 21492.19,
+      "seed": 7008283357742705287
+    },
+    {
+      "mode": "play_pack",
+      "wallet_start": 100000,
+      "stake": 1900,
+      "layout": "one",
+      "period_seconds": 18,
+      "duration_seconds": 600,
+      "style": "normal",
+      "collection": "all_duplicate_no_page",
+      "n": 512,
+      "net": {
+        "p10": -10000.0,
+        "p50": -6800.0,
+        "p90": 600.0,
+        "mean": -5563.87,
+        "sd": 4400.21,
+        "min": -12100,
+        "max": 14400
+      },
+      "unaffordable_next": 0.0,
+      "mean_rounds": 33,
+      "mean_paid": 57136.13,
+      "mean_outlay": 62700,
+      "mean_page": 0,
+      "seed": 12413308127519594407
+    },
+    {
+      "mode": "play_pack",
+      "wallet_start": 100000,
+      "stake": 1900,
+      "layout": "one",
+      "period_seconds": 18,
+      "duration_seconds": 3600,
+      "style": "normal",
+      "collection": "all_duplicate_no_page",
+      "n": 512,
+      "net": {
+        "p10": -35900.0,
+        "p50": -25200.0,
+        "p90": -11000.0,
+        "mean": -24076.95,
+        "sd": 9955.48,
+        "min": -45000,
+        "max": 19800
+      },
+      "unaffordable_next": 0.0,
+      "mean_rounds": 200,
+      "mean_paid": 355923.05,
+      "mean_outlay": 380000,
+      "mean_page": 0,
+      "seed": 15025898308085817201
+    },
+    {
+      "mode": "play_pack",
+      "wallet_start": 100000,
+      "stake": 3900,
+      "layout": "one",
+      "period_seconds": 18,
+      "duration_seconds": 600,
+      "style": "premium",
+      "collection": "all_duplicate_no_page",
+      "n": 512,
+      "net": {
+        "p10": -33000.0,
+        "p50": -19600.0,
+        "p90": -330.0,
+        "mean": -18017.19,
+        "sd": 12793.81,
+        "min": -40800,
+        "max": 28300
+      },
+      "unaffordable_next": 0.0,
+      "mean_rounds": 33,
+      "mean_paid": 110682.81,
+      "mean_outlay": 128700,
+      "mean_page": 0,
+      "seed": 9685547270018590459
+    },
+    {
+      "mode": "play_pack",
+      "wallet_start": 100000,
+      "stake": 3900,
+      "layout": "one",
+      "period_seconds": 18,
+      "duration_seconds": 3600,
+      "style": "premium",
+      "collection": "all_duplicate_no_page",
+      "n": 512,
+      "net": {
+        "p10": -97400.0,
+        "p50": -77400.0,
+        "p90": -37000.0,
+        "mean": -73114.65,
+        "sd": 24856.37,
+        "min": -98200,
+        "max": 11800
+      },
+      "unaffordable_next": 0.35742,
+      "mean_rounds": 188.8,
+      "mean_paid": 663208.4,
+      "mean_outlay": 736323.05,
+      "mean_page": 0,
+      "seed": 1824614149032968517
+    },
+    {
+      "mode": "play_pack",
+      "wallet_start": 100000,
+      "stake": 7900,
+      "layout": "one",
+      "period_seconds": 18,
+      "duration_seconds": 600,
+      "style": "deluxe",
+      "collection": "all_duplicate_no_page",
+      "n": 512,
+      "net": {
+        "p10": -71680.0,
+        "p50": -39400.0,
+        "p90": 2280.0,
+        "mean": -38099.61,
+        "sd": 32590.41,
+        "min": -82300,
+        "max": 99700
+      },
+      "unaffordable_next": 0.0,
+      "mean_rounds": 33,
+      "mean_paid": 222600.39,
+      "mean_outlay": 260700,
+      "mean_page": 0,
+      "seed": 6519413834175307669
+    },
+    {
+      "mode": "play_pack",
+      "wallet_start": 100000,
+      "stake": 7900,
+      "layout": "one",
+      "period_seconds": 18,
+      "duration_seconds": 3600,
+      "style": "deluxe",
+      "collection": "all_duplicate_no_page",
+      "n": 512,
+      "net": {
+        "p10": -96000.0,
+        "p50": -93900.0,
+        "p90": -92400.0,
+        "mean": -91478.32,
+        "sd": 14729.24,
+        "min": -96800,
+        "max": 57200
+      },
+      "unaffordable_next": 0.95703,
+      "mean_rounds": 82.24,
+      "mean_paid": 558219.53,
+      "mean_outlay": 649697.85,
+      "mean_page": 0,
+      "seed": 326172873767203280
+    }
+  ]
+}

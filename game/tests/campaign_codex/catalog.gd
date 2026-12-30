@@ -130,6 +130,8 @@ func clips(actor: String, rid: String = "", stage: int = 0) -> SpriteFrames:
 		# As in Forms.actual_clips: the M12 replacement must load the new
 		# registered art, never silently fall back to the historical form.
 		if is_m12 and Forms.m12_replaces(key):
+			if bool(Engine.get_meta("garden_guard_player",false)) and rid in ["bigmouth_bump","bigmouth_cover"]:
+				return load("res://tests/m12_form_view.gd").clips(key,true)
 			return load("res://tests/m12_form_view.gd").clips(key)
 		return Forms.clips(key)
 	return art.battle_frames(actor)
@@ -156,6 +158,11 @@ func bind_m11(m)->void:
 		var live:Dictionary=m.route_info(rid)
 		if not live.is_empty():paths[rid]=live.duplicate(true)
 	preload("res://tests/m11_copy.gd").route_copy(paths)
+	if bool(Engine.get_meta("garden_guard_player",false)):
+		var words=preload("res://scripts/garden_guard/campaign_player_words.gd")
+		words.install_corgi_routes(paths)
+		for rid:String in words.CORGI_ROUTES:
+			notes.pairs[rid]=words.CORGI_ROUTES[rid].pair
 	for row:Dictionary in tabs[1]:
 		row.levels=index.enemies.get(row.id,[]) if control_waves else campaign_index.get("appearances",{}).get(row.id,[])
 		if row.id=="clover_medic":row.skill="能治疗同路来客，也能自救。看到叶帽发亮，可打断备药。"
@@ -164,6 +171,8 @@ func bind_m11(m)->void:
 			row.detail="点击木箱、草堆或宝箱，射程内的空闲远程守卫会集火；有来客时先回防。胜利后结算新找到的奖励。"
 			row.tip="远程守卫兼顾来路和宝物。大件宝物击破后能腾出四格。"
 		if row.id=="evolution":row.detail="免费选方向后，本局同类共享能力。备战时每只守卫单独花4粮进化，再花4粮超级进化。"
+		if row.id=="evolution" and bool(Engine.get_meta("garden_guard_player",false)):
+			row.tip="柯基选方向时还不会第三击。花4粮后，打中三下就肩撞或盾击；再花4粮强化同一路。"
 		if is_m12:
 			if row.id=="dual":row.detail="依两筐实际位置分别标为左筐、右筐或上筐、下筐。任一耗尽即失守；两筐都要保护。"
 			if row.id=="escort":row.detail="按本关实际波次计划护送菜车，分段前进或驻守。通关还需守住仓库。"

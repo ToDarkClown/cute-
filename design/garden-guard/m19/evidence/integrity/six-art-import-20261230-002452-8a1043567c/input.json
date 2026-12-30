@@ -1,0 +1,28 @@
+{
+  "command": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--headless",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-import-52335030612e4a488f093dc34a71ceed",
+    "--import",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\six-art-import-20261230-002452-8a1043567c\\godot.log",
+    "--",
+    "--test-user"
+  ],
+  "isolation": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-5ac7c183e9414752afb44e1d8db17cb5\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-5ac7c183e9414752afb44e1d8db17cb5\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-5ac7c183e9414752afb44e1d8db17cb5\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-5ac7c183e9414752afb44e1d8db17cb5\\TMP"
+  },
+  "inputs": {
+    "assets/garden_guard/m19_album/field_note.svg": "72f2d6425f20eead5d3be72bf41555545e1863f8cbb8ae6aa742ae4a20ff0995",
+    "assets/garden_guard/m19_album/herbarium.svg": "69177df1a771aeedae8ee6ab5cf6189a77889c52a33659bc77a3428d1d998bc6",
+    "assets/garden_guard/m19_album/glasshouse.svg": "c38bfa5d491dc35d5fa8f7976235eb6ee9adb517e93e224636decbada345aad0",
+    "assets/garden_guard/m19_album/rose_theatre.svg": "96e0c916b670f6d6f9a5a49d22b5567d78f1415757edd4a52a49d53f0ef798ab",
+    "assets/garden_guard/m19_album/sun_observatory.svg": "12929265d3a4b547ddb0a01150ae313505fb830684c61bb3cb05194df2361dcf",
+    "assets/garden_guard/m19_album/garden_back.svg": "3048a217b622b0a337fae024f6ba35280367b1bde66166e3dc9e990fcbc541cc"
+  },
+  "scope": "bounded standalone native importer; no production project scan"
+}

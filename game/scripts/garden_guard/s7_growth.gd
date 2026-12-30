@@ -7,6 +7,26 @@ const PATH := "res://data/s7_1c_growth.json"
 
 static var data: Dictionary = {}
 static var registry: Dictionary = {}
+static var player_registry: Dictionary = {}
+
+# The formal campaign and every view that displays its offers share this table.
+# A separate cache keeps historic candidate/qualification tables byte-for-byte
+# comparable, even if a host returns to a different scene in the same process.
+static func _active_registry() -> Dictionary:
+	if not bool(Engine.get_meta("garden_guard_player", false)):
+		return registry
+	if player_registry.is_empty():
+		player_registry = registry.duplicate(true)
+		for id in player_registry:
+			var node: Dictionary = player_registry[id]
+			if node.kind not in ["talents", "partners"]:
+				continue
+			for step in node.levels:
+				var gate := str(step.get("gate", ""))
+				if gate.begins_with("G") and gate.trim_prefix("G").is_valid_int() and gate.trim_prefix("G").to_int() >= 100:
+					# 80% of this tier's authored price, never of a previous offer.
+					step.cost = roundi(int(step.cost) * 0.8)
+	return player_registry
 
 static func config() -> Dictionary:
 	if data.is_empty():
@@ -16,7 +36,7 @@ static func config() -> Dictionary:
 
 static func items() -> Dictionary:
 	if not registry.is_empty():
-		return registry
+		return _active_registry()
 	var source := config()
 	var compiled := {}
 	for id in Progress.NODES:
@@ -31,7 +51,7 @@ static func items() -> Dictionary:
 				continue
 			compiled[id] = source[category][id].merged({"kind": category, "parent": "", "legacy": false})
 	registry = compiled
-	return registry
+	return _active_registry()
 
 # The previous release used shared star gates, except for the last recruit.
 # Store only the exact old purchase rights, never pretend a level was cleared.

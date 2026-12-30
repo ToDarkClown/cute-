@@ -1,0 +1,22 @@
+[
+  {
+    "gate": "docs",
+    "exit": 0,
+    "seconds": 0.046,
+    "log": "docs.log",
+    "log_sha256": "abdc0b2d9707731637407f8fd9accbdab682258181787efe1a697cbf8a92a2f3",
+    "isolation": {
+      "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-1a6ec38094714d39867d4ff75f840c82\\APPDATA",
+      "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-1a6ec38094714d39867d4ff75f840c82\\LOCALAPPDATA",
+      "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-1a6ec38094714d39867d4ff75f840c82\\TEMP",
+      "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-1a6ec38094714d39867d4ff75f840c82\\TMP"
+    },
+    "argv": [
+      "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "design/garden-guard/validate_plan.py"
+    ]
+  }
+]
