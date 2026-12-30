@@ -10,9 +10,23 @@ const MOOD_LINES := ["摸鱼中...", "别打我", "稳住能赢", "下班没?", 
 const ORBIT_WORDS := ["摸", "鱼", "暴", "富"]
 const DISCO_PALETTE := [Color("ff4fc3"), Color("4df2ff"), Color("ffe84d"), Color("78ff5e")]
 
+static var _text_widths := {}
+static var _badge_boxes := {}
 static var _font: Font
 static var _bold: FontVariation
 
+static func _badge_style(key: String, bg: Color, edge: Color, radius: int) -> StyleBoxFlat:
+	if not _badge_boxes.has(key):
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = bg
+		sb.border_color = edge
+		sb.set_border_width_all(2)
+		sb.set_corner_radius_all(radius)
+		_badge_boxes[key] = sb
+	return _badge_boxes[key]
+
+const DesktopFit = preload("res://scripts/garden_guard/m18_desktop_fit.gd")
+var desktop_fit: DesktopFit
 var body: AnimatedSprite2D
 var back_layer: Node2D
 var front_layer: Node2D
@@ -28,8 +42,11 @@ var reduced_motion := false
 var compact_mode := false
 var dense_wave := false
 var in_battle := false
+var enemy_wearer := false
 var hp_ratio := 1.0
 var _phase_seed := 0.0
+var _dense_accum := 0.0
+var _force_redraw := true
 var motion := Motion.new()
 
 
@@ -37,7 +54,7 @@ class LayerCanvas extends Node2D:
 	var owner_fx: RefCounted
 	var is_front := false
 	func _draw() -> void:
-		if owner_fx != null:
+		if owner_fx != null and owner_fx.desktop_fit == null:
 			if is_front:
 				owner_fx._draw_front(self)
 			else:
@@ -72,6 +89,9 @@ func bind(sprite: AnimatedSprite2D) -> void:
 		front_layer.is_front = true
 		front_layer.show_behind_parent = false
 		body.add_child(front_layer)
+	if body.has_meta(&"m18_desktop_owner") and desktop_fit == null:
+		desktop_fit = DesktopFit.new()
+		desktop_fit.bind(self, body.get_meta(&"m18_desktop_owner"))
 
 
 func configure(outfit: Dictionary) -> void:
@@ -94,8 +114,30 @@ func has_any() -> bool:
 		or not overhead_id.is_empty() or not backdrop_id.is_empty() or fakepng or motion.styles.has("wing_fx")
 
 
+func trigger_hit() -> void:
+	motion.trigger_hit()
+	redraw()
+
+
+func _side_title() -> bool:
+	return in_battle and dense_wave and enemy_wearer
+
+
+func _storm_offset() -> Vector2:
+	# Keep the center overhead lane for a title, or the real mechanic badge in
+	# a crowd. Rain and lightning originate at their own relocated cloud.
+	# The helicopter hovers by the rear shoulder even when no title is worn.
+	if companion_id == "m18_comp_heli" and desktop_fit == null:
+		return Vector2(62, 16)
+	if overhead_id.is_empty():
+		return Vector2.ZERO
+	return Vector2(58 if _side_title() else -54, 22)
+
+
 func set_combat_context(hp: float, battle: bool, compact: bool, dense: bool = false) -> void:
 	hp_ratio = clampf(hp, 0.0, 1.0)
+	if battle != in_battle or compact != compact_mode or dense != dense_wave:
+		_force_redraw = true
 	in_battle = battle
 	compact_mode = compact
 	dense_wave = dense
@@ -104,15 +146,27 @@ func set_combat_context(hp: float, battle: bool, compact: bool, dense: bool = fa
 func sync(delta: float, paused: bool, reduced: bool, frame_units: float, origin: Vector2, flip: Vector2) -> void:
 	if not has_any():
 		return
+	# Layer scale flips immediately. Refresh counter-flipped text on the same tick.
+	if flip.x != flip_x or reduced != reduced_motion:
+		_force_redraw = true
 	reduced_motion = reduced
 	units = maxf(0.5, frame_units)
 	flip_x = flip.x
-	if not paused:
-		var rate := 0.20 if reduced else 1.0
-		clock += minf(delta, 0.08) * rate
+	if not paused and not reduced:
+		clock += minf(delta, 0.08)
 	if not motion.styles.is_empty():
 		motion.sync(body, 0.0 if paused else minf(delta, 0.08), clock + _phase_seed,
 			flip_x, in_battle and (compact_mode or dense_wave), reduced, units)
+	var throttle_enemy := desktop_fit == null and in_battle and dense_wave and enemy_wearer and not _force_redraw
+	var should_redraw := true
+	if throttle_enemy:
+		_dense_accum += maxf(delta, 0.0)
+		if _dense_accum < (1.0 / 15.0):
+			should_redraw = false
+		else:
+			_dense_accum = fmod(_dense_accum, 1.0 / 15.0)
+	else:
+		_dense_accum = 0.0
 	for layer in [back_layer, front_layer]:
 		if not is_instance_valid(layer):
 			continue
@@ -120,10 +174,18 @@ func sync(delta: float, paused: bool, reduced: bool, frame_units: float, origin:
 		layer.position = origin * flip
 		layer.scale = Vector2(units * flip.x, units * flip.y)
 		layer.self_modulate = body.self_modulate if is_instance_valid(body) else Color.WHITE
-		layer.queue_redraw()
+		if in_battle and dense_wave and enemy_wearer:
+			layer.self_modulate.a *= .56
+		if desktop_fit == null and should_redraw:
+			layer.queue_redraw()
+	if should_redraw:
+		_force_redraw = false
+	if desktop_fit != null:
+		desktop_fit.sync(self)
 
 
 func redraw() -> void:
+	_force_redraw = true
 	if is_instance_valid(back_layer):
 		back_layer.queue_redraw()
 	if is_instance_valid(front_layer):
@@ -133,32 +195,56 @@ func redraw() -> void:
 func _draw_text_upright(c: CanvasItem, pos: Vector2, text: String, sz: int, fill: Color, outline: Color) -> void:
 	if _bold == null:
 		return
-	var w := _bold.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x
+	# Cache only this small fixed vocabulary (digits, labels and four glyphs).
+	var label_key := text+":"+str(sz)
+	if not _text_widths.has(label_key):
+		_text_widths[label_key] = _bold.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,sz).x
+	var w := float(_text_widths[label_key])
 	c.draw_set_transform(pos, 0.0, Vector2(flip_x, 1.0))
 	var base := Vector2(-w * 0.5, sz * 0.34)
 	if outline.a > 0.01:
-		for d in [Vector2(-1.5, 0), Vector2(1.5, 0), Vector2(0, -1.5), Vector2(0, 1.5)]:
-			c.draw_string(_bold, base + d, text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, outline)
+		c.draw_string_outline(_bold, base, text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, 1, outline)
 	c.draw_string(_bold, base, text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, fill)
 	c.draw_set_transform(Vector2.ZERO)
 
 
-static func _star4(c: CanvasItem, at: Vector2, r: float, col: Color) -> void:
+# Unit stamps: preserve the star/heart silhouettes with AA, but submit a single
+# textured rect rather than reconstructing and tessellating every small particle.
+static var _shape_stamps := {}
+static func _stamp(kind: String) -> Texture2D:
+	if _shape_stamps.has(kind):
+		return _shape_stamps[kind]
 	var pts := PackedVector2Array()
-	for i in 8:
-		var rad := r if i % 2 == 0 else r * 0.34
-		pts.append(at + Vector2.from_angle(float(i) * PI * 0.25) * rad)
-	c.draw_colored_polygon(pts, col)
+	var n := 8 if kind=="star" else 16
+	for i in n:
+		var t := TAU*i/n
+		if kind=="star":
+			pts.append(Vector2.from_angle(t)*(1.0 if i%2==0 else 0.34))
+		else:
+			var x := 16.0*pow(sin(t),3.0)
+			var y := -(13.0*cos(t)-5.0*cos(2*t)-2.0*cos(3*t)-cos(4*t))
+			pts.append(Vector2(x,y)/17.0)
+	var img := Image.create_empty(48,48,false,Image.FORMAT_RGBA8)
+	for y in 48:
+		for x in 48:
+			var coverage := 0.0
+			for sample: Vector2 in [Vector2(0.25,0.25),Vector2(0.75,0.25),Vector2(0.25,0.75),Vector2(0.75,0.75)]:
+				if Geometry2D.is_point_in_polygon((Vector2(x,y)+sample-Vector2(24,24))/23.0,pts):
+					coverage += 0.25
+			img.set_pixel(x,y,Color(1,1,1,coverage))
+	var tex := ImageTexture.create_from_image(img)
+	_shape_stamps[kind] = tex
+	return tex
+
+
+static func _star4(c: CanvasItem, at: Vector2, r: float, col: Color) -> void:
+	var ext := Vector2.ONE*(r*24.0/23.0)
+	c.draw_texture_rect(_stamp("star"),Rect2(at-ext,ext*2.0),false,col)
 
 
 static func _heart(c: CanvasItem, at: Vector2, s: float, col: Color) -> void:
-	var pts := PackedVector2Array()
-	for i in 16:
-		var t := TAU * float(i) / 16.0
-		var x := 16.0 * pow(sin(t), 3.0)
-		var y := -(13.0 * cos(t) - 5.0 * cos(2.0 * t) - 2.0 * cos(3.0 * t) - cos(4.0 * t))
-		pts.append(at + Vector2(x, y) * (s / 17.0))
-	c.draw_colored_polygon(pts, col)
+	var ext := Vector2.ONE*(s*24.0/23.0)
+	c.draw_texture_rect(_stamp("heart"),Rect2(at-ext,ext*2.0),false,col)
 
 
 # ------------------------------------------------------------------ Back Layer
@@ -236,10 +322,11 @@ func _draw_front(c: CanvasItem) -> void:
 		_draw_companion(c, companion_id, true)
 	if not weather_id.is_empty():
 		_draw_weather(c, weather_id)
-	if motion.styles.has("overhead_fx"):
-		motion.draw_title(c)
-	elif not overhead_id.is_empty():
-		_draw_overhead(c, overhead_id)
+	if not (_side_title() and compact_mode):
+		if motion.styles.has("overhead_fx"):
+			motion.draw_title(c, _side_title())
+		elif not overhead_id.is_empty():
+			_draw_overhead(c, overhead_id)
 
 
 # ------------------------------------------------------------------ Companion (3D Orbit Split)
@@ -355,7 +442,8 @@ func _draw_weather(c: CanvasItem, id: String) -> void:
 					c.draw_circle(Vector2(x, y), 4.8, Color("ffd952", a), true, -1, true)
 					c.draw_arc(Vector2(x, y), 4.8, 0, TAU, 12, Color("8a500c", a), 1.2, true)
 		"m18_weather_storm":
-			var cloud := Vector2(0, -64 + sin(t * 2.0) * 2.0)
+			var offset := _storm_offset()
+			var cloud := Vector2(0, -64 + (0.0 if reduced_motion else sin(t*2.0)*2.0)) + offset
 			for cp in [[Vector2(-15, 2), 11.0], [Vector2(0, -3), 14.0], [Vector2(15, 2), 11.0]]:
 				c.draw_circle(cloud + cp[0], cp[1], Color("5a6f8a", 0.94), true, -1, true)
 			var drops := mini(count, 6)
@@ -363,7 +451,7 @@ func _draw_weather(c: CanvasItem, id: String) -> void:
 				var p := fposmod(t * 1.65 + float(i) * 0.17, 1.0)
 				var rx := -20.0 + float(i) * 8.0 - p * 8.0
 				var ry := lerpf(-52.0, 42.0, p)
-				c.draw_line(Vector2(rx, ry), Vector2(rx - 3.0, ry + 8.0), Color("8cd8ff", sin(p * PI) * 0.9), 1.8, true)
+				c.draw_line(Vector2(rx, ry)+offset, Vector2(rx - 3.0, ry + 8.0)+offset, Color("8cd8ff", sin(p * PI) * 0.9), 1.8, true)
 			if not reduced_motion and fposmod(t, 2.8) < 0.18:
 				var bolt := PackedVector2Array([cloud + Vector2(2, 6), cloud + Vector2(-6, 22), cloud + Vector2(3, 22), cloud + Vector2(-4, 40)])
 				c.draw_polyline(bolt, Color("fff059"), 2.8, true)
@@ -387,7 +475,10 @@ func _draw_weather(c: CanvasItem, id: String) -> void:
 func _draw_overhead(c: CanvasItem, id: String) -> void:
 	var t := clock + _phase_seed
 	var sc := 0.84 if (in_battle and compact_mode) else 1.0
-	var top := Vector2(0, -68.0 + sin(t * 2.4) * 2.2)
+	var top := Vector2(0, -68.0 + (0.0 if reduced_motion else sin(t*2.4)*2.2))
+	if _side_title():
+		top = Vector2(-31,-35)
+		sc *= 0.82
 	match id:
 		"m18_over_vip", "m18_over_boss":
 			var is_vip := id == "m18_over_vip"
@@ -398,11 +489,7 @@ func _draw_overhead(c: CanvasItem, id: String) -> void:
 			var hw := 36.0 * sc
 			var hh := 11.5 * sc
 			var rect := Rect2(top.x - hw, top.y - hh, hw * 2.0, hh * 2.0)
-			var sb := StyleBoxFlat.new()
-			sb.bg_color = bg
-			sb.border_color = edge
-			sb.set_border_width_all(2)
-			sb.set_corner_radius_all(10)
+			var sb := _badge_style("vip" if is_vip else "boss", bg, edge, 10)
 			c.draw_style_box(sb, rect)
 			# Sweeping shimmer streak
 			if not reduced_motion:
@@ -425,11 +512,7 @@ func _draw_overhead(c: CanvasItem, id: String) -> void:
 			var line: String = MOOD_LINES[idx]
 			var hw := 34.0 * sc
 			var hh := 11.0 * sc
-			var sb := StyleBoxFlat.new()
-			sb.bg_color = Color("fffbf0", 0.95)
-			sb.border_color = Color("5c4230")
-			sb.set_border_width_all(2)
-			sb.set_corner_radius_all(9)
+			var sb := _badge_style("mood", Color("fffbf0", 0.95), Color("5c4230"), 9)
 			c.draw_style_box(sb, Rect2(top.x - hw, top.y - hh, hw * 2.0, hh * 2.0))
 			c.draw_colored_polygon(PackedVector2Array([Vector2(top.x - 4, top.y + hh), Vector2(top.x + 4, top.y + hh), Vector2(top.x, top.y + hh + 5)]), Color("5c4230"))
 			_draw_text_upright(c, top, line, roundi(11.0 * sc), Color("4a3122"), Color.TRANSPARENT)

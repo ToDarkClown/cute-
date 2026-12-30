@@ -25,7 +25,7 @@ func abort_m3(reason:String)->void:
 
 func run()->void:
 	if not isolated_m3():
-		push_error("请通过 tools/play_m3.cmd 打开隔离试玩。");quit(2);return
+		push_error("请通过 python -B -X utf8 tools/play_m3.py --legacy-test 打开隔离试玩。");quit(2);return
 	var args:=OS.get_cmdline_user_args()
 	report_path=args[0].replace("\\","/").simplify_path()
 	if report_path.get_file()!="m3_play.json" or not report_path.to_lower().begins_with(workspace_tmp().to_lower()+"/checks/"):

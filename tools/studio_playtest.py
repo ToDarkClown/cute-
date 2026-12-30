@@ -159,7 +159,7 @@ def main():
                     report = evidence / "report.json"
                     write_json(request, record["conditions"])
                     run_engine([args.godot, "--path", str(project), "--script", str(runtime),
-                                "--", str(report), str(request), "--preview", "--test-user"],
+                                "--", str(report), str(request), "--preview", "--test-user", "--legacy-test"],
                                isolated_profile(evidence / "preview-profile"), evidence / "preview.log", args.timeout)
                     result = json.loads(report.read_text(encoding="utf-8"))
                     if (not isinstance(result, dict) or not result.get("ready")

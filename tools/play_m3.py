@@ -97,5 +97,9 @@ def main(argv=None):
         result=json.loads((report/"m3_play.json").read_text(encoding="utf-8"))
         if not result["complete"] or result["failures"]:raise RuntimeError("未通过；保留运行记录。")
     return 0
+if __name__ == '__main__':
+    from m20_legacy_entry import require_legacy
+    require_legacy('play_m3')
+
 if __name__=="__main__":
     raise SystemExit(main())

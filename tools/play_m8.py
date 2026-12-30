@@ -3,6 +3,10 @@ import sys
 from play_m67 import main
 from m8_asset_guard import AssetGuardError,requires_art,verify
 
+if __name__ == '__main__':
+    from m20_legacy_entry import require_legacy
+    require_legacy('play_m8')
+
 if __name__=="__main__":
     if requires_art(sys.argv[1:]):
         try:

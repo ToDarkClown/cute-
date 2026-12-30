@@ -1,0 +1,425 @@
+{
+  "scope": "formal controlled stress, not a natural run",
+  "complete": true,
+  "case": "wardrobe",
+  "source": {
+    "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+    "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+    "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+    "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+    "battle_gid": "G143",
+    "candidate_id": "G143-507840aaf17eee3d8c",
+    "current_art": true,
+    "default_scene": "res://scenes/garden_guard/campaign.tscn",
+    "dirs": {
+      "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617365030265500_ll4obtun/appdata",
+      "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617365030265500_ll4obtun/localappdata",
+      "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617365030265500_ll4obtun/temp",
+      "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617365030265500_ll4obtun/tmp"
+    },
+    "display": "Windows",
+    "engine": "4.7.2-stable (official)",
+    "free_layout": true,
+    "gid": "G143",
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "issues": [],
+    "layout_cells": [
+      8,
+      17,
+      25,
+      26,
+      34,
+      35,
+      41,
+      45,
+      46,
+      47,
+      49,
+      50,
+      56,
+      62,
+      70,
+      71,
+      73,
+      74,
+      79,
+      80,
+      82,
+      83,
+      94,
+      95,
+      100,
+      101,
+      102,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "map": {
+      "actual_sha256": "7412444ce876ef5be7ade0b8d353de4e40fe810236a310a645078775fd13cc70",
+      "expected_sha256": "7412444ce876ef5be7ade0b8d353de4e40fe810236a310a645078775fd13cc70",
+      "path": "res://data/m14/levels/G143.map.bin"
+    },
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "namespace": "GardenGuard",
+    "ok": true,
+    "packet": {
+      "actual_sha256": "f4b95f1845967ed5eade9928effa9687af63b19c8d2bf1883b1d5745a578c139",
+      "expected_sha256": "f4b95f1845967ed5eade9928effa9687af63b19c8d2bf1883b1d5745a578c139",
+      "path": "res://data/m14/levels/G143.packet.bin"
+    },
+    "pad_count": 43,
+    "player_meta": true,
+    "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+    "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+    "preview": false,
+    "project": "D:/code/rabbit new art/cute-/game/",
+    "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+    "requested_preview": false,
+    "scene": "res://scenes/garden_guard/campaign.tscn",
+    "schema": "gg.formal-source/1",
+    "scope": "formal-default",
+    "script_sha256": {
+      "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+      "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+      "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+      "res://scripts/garden_guard/m14/render_view.gd": "dddaf10319a84275095ed8e581d5ea21ee5ce23836dc64cd574a859e1bd51300",
+      "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+    },
+    "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617365030265500_ll4obtun/appdata/GardenGuard/"
+  },
+  "host_cpu_before": 5.12,
+  "checks": 50,
+  "errors": [],
+  "exit_confirmed": true,
+  "sample_source_drift": [],
+  "sample_scope_sha256": "bf5fe2951265eb387b206c849183adf889dfbe4811a526679ae2f8fe38fb43fb",
+  "wardrobe": {
+    "all_home_styles": [
+      {
+        "correct_draw_texture": true,
+        "draw": "[P: (756.9294, 304.9033), S: (135.2374, 112.6978)]",
+        "original_slot_and_road_anchor": true,
+        "skin": "m18_home_neon",
+        "source_file": "res://assets/garden_guard_m18_shop/scenes/m18_home_neon/default.png",
+        "source_sha256": "0d379cd2c9407bc44eb8fd090b925a971227a08781a39d66de5c22753756305e",
+        "state": "default",
+        "uniform_scale": true,
+        "visual_slot": "[P: (771.5075, 311.947), S: (96.74828, 94.5605)]"
+      },
+      {
+        "correct_draw_texture": true,
+        "draw": "[P: (756.9294, 304.9033), S: (135.2374, 112.6978)]",
+        "original_slot_and_road_anchor": true,
+        "skin": "m18_home_neon",
+        "source_file": "res://assets/garden_guard_m18_shop/scenes/m18_home_neon/damaged.png",
+        "source_sha256": "e8b534682d9b16ea50840e198ba5ee82f915a92bf3653960f1a6a7be768f5afd",
+        "state": "damaged",
+        "uniform_scale": true,
+        "visual_slot": "[P: (771.5075, 311.947), S: (96.74828, 94.5605)]"
+      },
+      {
+        "correct_draw_texture": true,
+        "draw": "[P: (743.5396, 291.321), S: (159.1064, 132.5886)]",
+        "original_slot_and_road_anchor": true,
+        "skin": "m18_home_cardboard",
+        "source_file": "res://assets/garden_guard_m18_shop/scenes/m18_home_cardboard/default.png",
+        "source_sha256": "94142cd80f85d962afc12c70e211816f1453c83923086590a3657ab571b05fbd",
+        "state": "default",
+        "uniform_scale": true,
+        "visual_slot": "[P: (771.5075, 311.947), S: (96.74828, 94.5605)]"
+      },
+      {
+        "correct_draw_texture": true,
+        "draw": "[P: (743.5396, 291.321), S: (159.1064, 132.5886)]",
+        "original_slot_and_road_anchor": true,
+        "skin": "m18_home_cardboard",
+        "source_file": "res://assets/garden_guard_m18_shop/scenes/m18_home_cardboard/damaged.png",
+        "source_sha256": "99061c347b38f4e0082552895b431758c072eeacd7ebfcd9831d61f8454d291d",
+        "state": "damaged",
+        "uniform_scale": true,
+        "visual_slot": "[P: (771.5075, 311.947), S: (96.74828, 94.5605)]"
+      },
+      {
+        "correct_draw_texture": true,
+        "draw": "[P: (751.0197, 301.602), S: (145.6915, 121.4096)]",
+        "original_slot_and_road_anchor": true,
+        "skin": "m18_home_winpopup",
+        "source_file": "res://assets/garden_guard_m18_shop/scenes/m18_home_winpopup/default.png",
+        "source_sha256": "25b8d982a8c169add3e5cba93d709c57a937e5e6e25bd04f368e3aa42016ab45",
+        "state": "default",
+        "uniform_scale": true,
+        "visual_slot": "[P: (771.5075, 311.947), S: (96.74828, 94.5605)]"
+      },
+      {
+        "correct_draw_texture": true,
+        "draw": "[P: (751.0197, 301.602), S: (145.6915, 121.4096)]",
+        "original_slot_and_road_anchor": true,
+        "skin": "m18_home_winpopup",
+        "source_file": "res://assets/garden_guard_m18_shop/scenes/m18_home_winpopup/damaged.png",
+        "source_sha256": "af8eb3596b96a576430e9c9ad4b07b2dcbfc8cec46a0a5f3af1f77e5416bf12c",
+        "state": "damaged",
+        "uniform_scale": true,
+        "visual_slot": "[P: (771.5075, 311.947), S: (96.74828, 94.5605)]"
+      },
+      {
+        "correct_draw_texture": true,
+        "draw": "[P: (750.2034, 298.0321), S: (150.1064, 125.0887)]",
+        "original_slot_and_road_anchor": true,
+        "skin": "m18_home_word3d",
+        "source_file": "res://assets/garden_guard_m18_shop/scenes/m18_home_word3d/default.png",
+        "source_sha256": "a669f7664eb4c6282afe7e4f3442c54a119a71f49be33390905995f9dd7d47a6",
+        "state": "default",
+        "uniform_scale": true,
+        "visual_slot": "[P: (771.5075, 311.947), S: (96.74828, 94.5605)]"
+      },
+      {
+        "correct_draw_texture": true,
+        "draw": "[P: (750.2034, 298.0321), S: (150.1064, 125.0887)]",
+        "original_slot_and_road_anchor": true,
+        "skin": "m18_home_word3d",
+        "source_file": "res://assets/garden_guard_m18_shop/scenes/m18_home_word3d/damaged.png",
+        "source_sha256": "93ebe06c6974e8589bb72ef1bd506744f71b87655bb6d063d12b6d6ad76a48b5",
+        "state": "damaged",
+        "uniform_scale": true,
+        "visual_slot": "[P: (771.5075, 311.947), S: (96.74828, 94.5605)]"
+      }
+    ],
+    "directed_model_events": {
+      "clips": [
+        "heal"
+      ],
+      "heal_receipts": [
+        {
+          "amount": 4,
+          "from": 2,
+          "kind": "heal",
+          "snail": false,
+          "to": 1
+        }
+      ],
+      "healer_action_max": 0.901185433333336,
+      "hit_receipts": [
+        {
+          "amount": 3,
+          "from": 3,
+          "kind": "hit",
+          "t10_receipt": {
+            "action": "throw",
+            "actor": "shell_thrower",
+            "guardian_target": true,
+            "hp": 3,
+            "leg": "",
+            "lethal": false,
+            "point": "(508.0, 88.0)",
+            "shield": 0
+          },
+          "to": 1
+        },
+        {
+          "from": 3,
+          "hp_lost": 3,
+          "kind": "s5_throw_hit",
+          "position": [
+            508.0,
+            88.0
+          ],
+          "shield_lost": 0,
+          "to": 1
+        }
+      ],
+      "hp_gain": 4,
+      "hp_loss": 3,
+      "wearer_hurt": 1.0
+    },
+    "hp_cue": {
+      "bar": 0.25,
+      "effect": 0.25
+    },
+    "provenance": {
+      "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+      "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+      "battle_gid": "G143",
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "current_art": true,
+      "default_scene": "res://scenes/garden_guard/campaign.tscn",
+      "dirs": {
+        "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617365030265500_ll4obtun/appdata",
+        "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617365030265500_ll4obtun/localappdata",
+        "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617365030265500_ll4obtun/temp",
+        "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617365030265500_ll4obtun/tmp"
+      },
+      "display": "Windows",
+      "engine": "4.7.2-stable (official)",
+      "free_layout": true,
+      "gid": "G143",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+      "issues": [],
+      "layout_cells": [
+        8,
+        17,
+        25,
+        26,
+        34,
+        35,
+        41,
+        45,
+        46,
+        47,
+        49,
+        50,
+        56,
+        62,
+        70,
+        71,
+        73,
+        74,
+        79,
+        80,
+        82,
+        83,
+        94,
+        95,
+        100,
+        101,
+        102,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "map": {
+        "actual_sha256": "7412444ce876ef5be7ade0b8d353de4e40fe810236a310a645078775fd13cc70",
+        "expected_sha256": "7412444ce876ef5be7ade0b8d353de4e40fe810236a310a645078775fd13cc70",
+        "path": "res://data/m14/levels/G143.map.bin"
+      },
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "namespace": "GardenGuard",
+      "ok": true,
+      "packet": {
+        "actual_sha256": "f4b95f1845967ed5eade9928effa9687af63b19c8d2bf1883b1d5745a578c139",
+        "expected_sha256": "f4b95f1845967ed5eade9928effa9687af63b19c8d2bf1883b1d5745a578c139",
+        "path": "res://data/m14/levels/G143.packet.bin"
+      },
+      "pad_count": 43,
+      "player_meta": true,
+      "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+      "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+      "preview": false,
+      "project": "D:/code/rabbit new art/cute-/game/",
+      "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+      "requested_preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "schema": "gg.formal-source/1",
+      "scope": "formal-default",
+      "script_sha256": {
+        "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+        "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+        "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+        "res://scripts/garden_guard/m14/render_view.gd": "dddaf10319a84275095ed8e581d5ea21ee5ce23836dc64cd574a859e1bd51300",
+        "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+      },
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617365030265500_ll4obtun/appdata/GardenGuard/"
+    },
+    "source": {
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "candidate": "G143-507840aaf17eee3d8c",
+      "free": true,
+      "gid": "G143",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "m12": true,
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "player": true,
+      "preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617365030265500_ll4obtun/appdata/GardenGuard/",
+      "view": "res://scripts/garden_guard/m14/render_view.gd",
+      "view_size": "(2680, 1508)"
+    },
+    "tier_sources": [
+      {
+        "actual_rgba_sha256": "fe68bfac1bd3154a11cbf3a20ca2fec093e8fa679d97d46a0a149709f57c0c4e",
+        "file_sha256": "cd8525bc1fa5328132d68b3992d0150913b54368c274cfef87d64f6f7e86b0a5",
+        "renderer_uses_actual_frames": true,
+        "source": "res://assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/battle.png",
+        "tier": 0
+      },
+      {
+        "actual_rgba_sha256": "8f88e266676b77be7590cead6fb9554efd1ca415ee0b283c576316cbc254287f",
+        "file_sha256": "24c7da2d33c7b39d7523353feed6cbe77b6df8720213f402cdc0d1048668f5ab",
+        "renderer_uses_actual_frames": true,
+        "source": "res://assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png",
+        "tier": 1
+      },
+      {
+        "actual_rgba_sha256": "f6ef8fe128fe0c9b21275159ab20b7dc697e2419fcbba9453336e4c42dda44d6",
+        "file_sha256": "2c79cd9640f4ac35b64e2de1491de2eca13b12093584660854dce57c09b5fb97",
+        "renderer_uses_actual_frames": true,
+        "source": "res://assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_2.png",
+        "tier": 2
+      }
+    ],
+    "tiers": [
+      [
+        0,
+        "m18_skin_corgi_stickdog",
+        "",
+        "",
+        "gold"
+      ],
+      [
+        1,
+        "m18_skin_corgi_stickdog",
+        "bigmouth_bump_1",
+        "",
+        "gold"
+      ],
+      [
+        2,
+        "m18_skin_corgi_stickdog",
+        "bigmouth_bump_2",
+        "",
+        "gold"
+      ]
+    ],
+    "warehouse": {
+      "actual_draw_texture": "",
+      "damaged_texture": "",
+      "default_texture": "",
+      "entry_after": "(774.0, 373.0)",
+      "entry_before": "(774.0, 373.0)",
+      "equipped": "m18_home_neon",
+      "prior": "s74_landmark_home_summer_default",
+      "rendered": "m18_home_neon"
+    }
+  }
+}

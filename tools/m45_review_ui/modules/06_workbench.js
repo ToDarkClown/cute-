@@ -824,7 +824,7 @@ function renderCurrent(row) {
   } else {
     const original = st.set.frozen && !c.brief.exploratory && st.set.top.some(t => t.key === row.key);
     if (original) {
-      $('playhelp').append(el('small', '项目根目录手动隔离试玩（需先关闭已有 Godot）：'), el('code', 'tools\\play_m45.cmd ' + c.id));
+      $('playhelp').append(el('small', '历史候选回放（仅比较，不是正式验收，须先关闭 Godot）：'), el('code', 'python -B -X utf8 tools/play_m45.py --legacy-test ' + c.id));
     } else {
       $('playhelp').textContent = c.brief.exploratory
         ? '跨地区探索图可保存审阅，不登记为正式 Q 样板。'

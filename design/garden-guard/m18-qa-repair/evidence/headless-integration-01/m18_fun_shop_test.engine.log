@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: M18 FAIL: delayed imitation
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/m18_fun_shop_test.gd:27)
+       [1] _run (res://tests/m18_fun_shop_test.gd:298)
+M18_TEST assertions=664 failures=1

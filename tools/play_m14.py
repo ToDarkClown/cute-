@@ -70,7 +70,7 @@ def main(argv=None):
     q=a.parse_args(argv)
     if q.level and (q.new or q.resume):a.error('指定关卡是独立 C 档，不写入连续进度')
     if (q.perf_original or q.perf_render) and (not q.level or q.m13):a.error('性能对照只支持 M14 独立 C 档关号')
-    if q.m13:return subprocess.call([sys.executable,'-B','-X','utf8',str(R/'tools/play_m13.py'),q.level or 'G001',*(['--prepare-only'] if q.prepare_only else [])],cwd=R)
+    if q.m13:return subprocess.call([sys.executable,'-B','-X','utf8',str(R/'tools/play_m13.py'),'--legacy-test',q.level or 'G001',*(['--prepare-only'] if q.prepare_only else [])],cwd=R)
     if not q.prepare_only and not idle():raise RuntimeError('已有游戏或 Godot 在运行，未启动第二个窗口。')
     root=clean(R/'tmp/checks'/('m14-play-'+uuid.uuid4().hex));root.mkdir(parents=True)
     env=isolated(root)
@@ -95,6 +95,10 @@ def main(argv=None):
     if not normal_exit(code,errors):print('未更新继续指针；详见日志。',file=sys.stderr);return 1
     if not q.level:write_json(STORE/'current.json',dict(schema='gg.m14.dev-pointer/1',profile=slot.name))
     return 0
+if __name__ == '__main__':
+    from m20_legacy_entry import require_legacy
+    require_legacy('play_m14')
+
 if __name__=='__main__':
     try:raise SystemExit(main())
     except (OSError,RuntimeError,ValueError) as exc:print('M14：'+str(exc),file=sys.stderr);raise SystemExit(1)

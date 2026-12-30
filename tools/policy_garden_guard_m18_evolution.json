@@ -1,0 +1,471 @@
+{
+  "source": "Original M18 guardian designs, upgraded 3D/illustrated multi-part animations and bone-parented neon evolutions. Battle only. 4x4 RGBA 256px cells.",
+  "routes": {
+    "bigmouth": [
+      "bigmouth_bump",
+      "bigmouth_cover"
+    ],
+    "claude": [
+      "claude_fold",
+      "claude_trap"
+    ],
+    "deepseek": [
+      "deepseek_rebound",
+      "deepseek_pool"
+    ],
+    "healer": [
+      "healer_relay",
+      "healer_leaf"
+    ],
+    "longneck": [
+      "longneck_pierce",
+      "longneck_snipe"
+    ],
+    "fog": [
+      "fog_corridor",
+      "fog_runner"
+    ],
+    "mushroom": [
+      "mushroom_burst",
+      "mushroom_mat"
+    ],
+    "bell": [
+      "bell_duet",
+      "bell_watch"
+    ]
+  },
+  "files": {
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png": {
+      "actor": "bigmouth",
+      "route": "bigmouth_bump",
+      "tier": 1,
+      "sha256": "cc634ebc888e2b15ef164c15d479de6b1225b2b025d8e00254089f3cc263253c"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_2.png": {
+      "actor": "bigmouth",
+      "route": "bigmouth_bump",
+      "tier": 2,
+      "sha256": "2d38d664a3bc6dcfa0df09cfcb8668cc96314e718ebe3161a80464997546cb32"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_1.png": {
+      "actor": "bigmouth",
+      "route": "bigmouth_cover",
+      "tier": 1,
+      "sha256": "ea6a699b307b816912893b8f5079eb87738127fadbd6ff58e2439f4c8f78f4c6"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_2.png": {
+      "actor": "bigmouth",
+      "route": "bigmouth_cover",
+      "tier": 2,
+      "sha256": "2c3458fb80649866bf2cab71d5bdef2514b54b26f30279893f8fcf0be8f4c546"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_bump_1.png": {
+      "actor": "bigmouth",
+      "route": "bigmouth_bump",
+      "tier": 1,
+      "sha256": "68f6fe159cbfeccc32674adfc41b479138ec0a5aeed79481bb5108e0b45e70b7"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_bump_2.png": {
+      "actor": "bigmouth",
+      "route": "bigmouth_bump",
+      "tier": 2,
+      "sha256": "b74cdb58d614a3eaddec1c6f913998265b0e7270092f32dd0a1238ae9db866cc"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_cover_1.png": {
+      "actor": "bigmouth",
+      "route": "bigmouth_cover",
+      "tier": 1,
+      "sha256": "32c6f726e7000b991527a0fd00f516a9e056e8f0dbca649cb74f305411507b00"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_cover_2.png": {
+      "actor": "bigmouth",
+      "route": "bigmouth_cover",
+      "tier": 2,
+      "sha256": "4596131552c400d167fb239149f23d653e7e8bbb7f757cd2ce35fbbded1f1894"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_fold_1.png": {
+      "actor": "claude",
+      "route": "claude_fold",
+      "tier": 1,
+      "sha256": "be996ee128a7ca52fcd5650ecf1d836ac1bd0aa25ba0d8728ddd61e0e8865887"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_fold_2.png": {
+      "actor": "claude",
+      "route": "claude_fold",
+      "tier": 2,
+      "sha256": "7fe4fc11b6dd36f146b603e25c2cdc76ab7567684cec95ec54919e6a8f8babab"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_trap_1.png": {
+      "actor": "claude",
+      "route": "claude_trap",
+      "tier": 1,
+      "sha256": "1dbcb9864f63cd2f7623cc7af5997a62a8b8e309f9ec056d89c61524ffcf85e4"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_trap_2.png": {
+      "actor": "claude",
+      "route": "claude_trap",
+      "tier": 2,
+      "sha256": "0d9c50e94cbfb0bfa171dc710ce467e5a01ef7fc830319cf627bd180d46d5e1b"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_fold_1.png": {
+      "actor": "claude",
+      "route": "claude_fold",
+      "tier": 1,
+      "sha256": "cda23b2d45c99f5375fe5c20e841c6afa98f78efe0e2588b25ca7d0ecde3ab41"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_fold_2.png": {
+      "actor": "claude",
+      "route": "claude_fold",
+      "tier": 2,
+      "sha256": "297c61207d2c4ded930c9f4f203d8bb295b79282e8c4b68363dd4a8d4853e8cc"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_trap_1.png": {
+      "actor": "claude",
+      "route": "claude_trap",
+      "tier": 1,
+      "sha256": "7cb8a17de1a99aded325b6910176c20a5a9af55b4bab469a551d7058da02f23e"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_trap_2.png": {
+      "actor": "claude",
+      "route": "claude_trap",
+      "tier": 2,
+      "sha256": "285200406340e608f652268f4bb2d68f8ce92636e18e05423847a7938d9a2aff"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_fold_1.png": {
+      "actor": "claude",
+      "route": "claude_fold",
+      "tier": 1,
+      "sha256": "dceed5e52deed6230afdfb776a9850c815e3fbb64a45e3e97b913a34fc31c18c"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_fold_2.png": {
+      "actor": "claude",
+      "route": "claude_fold",
+      "tier": 2,
+      "sha256": "dbbd48ab42f4428ce62cb54f35ae7434f169876378c4860542faf8fc61748fba"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_trap_1.png": {
+      "actor": "claude",
+      "route": "claude_trap",
+      "tier": 1,
+      "sha256": "d3310a15ec953b5451eedc96ae8d2079b42f7c384e46e2dda5474409e9a7dfee"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_trap_2.png": {
+      "actor": "claude",
+      "route": "claude_trap",
+      "tier": 2,
+      "sha256": "917b96c7dcc91de23ab360479d88e59fea44022188d73a7b50f9892303d5e4b0"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_rebound_1.png": {
+      "actor": "deepseek",
+      "route": "deepseek_rebound",
+      "tier": 1,
+      "sha256": "5f75823dfb9408e11dc6019f506bc91c1dc06c55d5d69d7829d6978315cdd895"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_rebound_2.png": {
+      "actor": "deepseek",
+      "route": "deepseek_rebound",
+      "tier": 2,
+      "sha256": "2ff4eeb15abc086886d4e0853b84cb0ff518d01127d8699032607ddf005317cf"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_pool_1.png": {
+      "actor": "deepseek",
+      "route": "deepseek_pool",
+      "tier": 1,
+      "sha256": "30baab5494f91e529e31223302205804e2d424884ca4ac28c058f9dc1d85c504"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_pool_2.png": {
+      "actor": "deepseek",
+      "route": "deepseek_pool",
+      "tier": 2,
+      "sha256": "97a8ef67cc76b147c044a66f1cf6a7db53bf8c63ff8eb20d8142128a06fabd08"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_rebound_1.png": {
+      "actor": "deepseek",
+      "route": "deepseek_rebound",
+      "tier": 1,
+      "sha256": "f5c6a8129216f6c919d526884c7f5d2baa8bafcda9b04f244259b6992084ac27"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_rebound_2.png": {
+      "actor": "deepseek",
+      "route": "deepseek_rebound",
+      "tier": 2,
+      "sha256": "927714926269e7897b2c1d4dc4371a74c387f52b92928446894f7781f95260f3"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_pool_1.png": {
+      "actor": "deepseek",
+      "route": "deepseek_pool",
+      "tier": 1,
+      "sha256": "1ad69af13b1f9062965c7f71e6db53578183f9cb2b73ac883f9b59bc00bd349a"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_pool_2.png": {
+      "actor": "deepseek",
+      "route": "deepseek_pool",
+      "tier": 2,
+      "sha256": "5c65b5595a7e31b65e629e63524a1d246e170da317c2f82ccdf9b37b18940929"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_rebound_1.png": {
+      "actor": "deepseek",
+      "route": "deepseek_rebound",
+      "tier": 1,
+      "sha256": "78f5ccdd885e86de2ebc8d08d68058c327c3f481547340b51fe038f9839fc3aa"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_rebound_2.png": {
+      "actor": "deepseek",
+      "route": "deepseek_rebound",
+      "tier": 2,
+      "sha256": "f92d0b6ed630b0a59a4bdfa1ffd4e66aeb5e34c2aafccbade93ceda50316423f"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_pool_1.png": {
+      "actor": "deepseek",
+      "route": "deepseek_pool",
+      "tier": 1,
+      "sha256": "7a53e17adbbe79d25ab855db1103c650fe608a6fe72062a1f0a0fdb0225a6dda"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_pool_2.png": {
+      "actor": "deepseek",
+      "route": "deepseek_pool",
+      "tier": 2,
+      "sha256": "288fdb92044fdfc641dfe8bda946c236646392de30af4d2972ca7acb28a378b1"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_relay_1.png": {
+      "actor": "healer",
+      "route": "healer_relay",
+      "tier": 1,
+      "sha256": "2c43976409a0c72a0f262b9cec29f64a8780c058ae5e33b1867e9b8fe7303fa2"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_relay_2.png": {
+      "actor": "healer",
+      "route": "healer_relay",
+      "tier": 2,
+      "sha256": "48ab6395bf82819f8f047d77172d5905b04b1214c81b8c57891aedd477bdd08a"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_leaf_1.png": {
+      "actor": "healer",
+      "route": "healer_leaf",
+      "tier": 1,
+      "sha256": "bbc74c1eef0b9c623e6eee673826450216fe406f698fe7ab68ccac96e3c1a339"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_leaf_2.png": {
+      "actor": "healer",
+      "route": "healer_leaf",
+      "tier": 2,
+      "sha256": "6458be355103a161640570dc8ab714398f4a730745a631c38c4b2f2a8f6760a0"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_relay_1.png": {
+      "actor": "healer",
+      "route": "healer_relay",
+      "tier": 1,
+      "sha256": "7f3400a230e0a9ee4bf0c00c23823362aad2d1b5ede8cbe9a044d99606ec920a"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_relay_2.png": {
+      "actor": "healer",
+      "route": "healer_relay",
+      "tier": 2,
+      "sha256": "90288e4fb204638d8064bb722707b7fea4edcda889904c3d2a7d109f20586170"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_leaf_1.png": {
+      "actor": "healer",
+      "route": "healer_leaf",
+      "tier": 1,
+      "sha256": "f29cf004a1a1c90bc52c101c176d1332bd31d2d664908f137d09c0764d3ab582"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_leaf_2.png": {
+      "actor": "healer",
+      "route": "healer_leaf",
+      "tier": 2,
+      "sha256": "35aacc38673fd04d03d445175c3cc4e1e020e90f51fa35cc50bd8e5684f3425c"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_pierce_1.png": {
+      "actor": "longneck",
+      "route": "longneck_pierce",
+      "tier": 1,
+      "sha256": "98c0888944efd77b0e958573c173cceade6d14d3da5054b20862a1945298ce55"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_pierce_2.png": {
+      "actor": "longneck",
+      "route": "longneck_pierce",
+      "tier": 2,
+      "sha256": "013462f28ecf1e795c72046192dd62e6558c9ef84e6a10ded826c7a1d20d7953"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_snipe_1.png": {
+      "actor": "longneck",
+      "route": "longneck_snipe",
+      "tier": 1,
+      "sha256": "bcf2faad92cff4e6834a9e22adf577c828f2fe4f8080c65d91f8862a19950a7b"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_snipe_2.png": {
+      "actor": "longneck",
+      "route": "longneck_snipe",
+      "tier": 2,
+      "sha256": "efeca82613ffcfa06050104c1f17f6182d344949e1d0e5dc4b98f48cdb27ae23"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_pierce_1.png": {
+      "actor": "longneck",
+      "route": "longneck_pierce",
+      "tier": 1,
+      "sha256": "196e1bf46fd5c54204e469d9b268513bd4febb7c7df31e1a3b1a302c526a746c"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_pierce_2.png": {
+      "actor": "longneck",
+      "route": "longneck_pierce",
+      "tier": 2,
+      "sha256": "eda49345521f006c32c41dbb721b48b2ea838050445fce018de74e51fd51bf19"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_snipe_1.png": {
+      "actor": "longneck",
+      "route": "longneck_snipe",
+      "tier": 1,
+      "sha256": "6f7d06be10d3ea2097daa8be3468afa0d3d667dec67bfd241c0f6df9471c2e96"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_snipe_2.png": {
+      "actor": "longneck",
+      "route": "longneck_snipe",
+      "tier": 2,
+      "sha256": "5a8ed904cd205f33d9b5ff8cb9f75c4aba4648babe78e145787d50ee32857ed0"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_corridor_1.png": {
+      "actor": "fog",
+      "route": "fog_corridor",
+      "tier": 1,
+      "sha256": "84ff1937edad63012cc86d9df38f1c40d0e57c6dc922b556c07566e701519f07"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_corridor_2.png": {
+      "actor": "fog",
+      "route": "fog_corridor",
+      "tier": 2,
+      "sha256": "adf6ff258d09a20bb4a37b2d7828c52893f00e4bea3e08b2c50dd1f863240436"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_runner_1.png": {
+      "actor": "fog",
+      "route": "fog_runner",
+      "tier": 1,
+      "sha256": "01d0bbbba073c5c48e420a37b36c057fa8d5e695711226b3ed3d39e1acfd1a94"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_runner_2.png": {
+      "actor": "fog",
+      "route": "fog_runner",
+      "tier": 2,
+      "sha256": "5be0e75dfc61f804ff0b4202bd5d5c84163aa79720c98ed6b7fedbcecc3a5470"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_corridor_1.png": {
+      "actor": "fog",
+      "route": "fog_corridor",
+      "tier": 1,
+      "sha256": "0f39cfeb70a6a8596059f57938ad71865ab9a753a9b2a12e6de3a8b5cbeec79c"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_corridor_2.png": {
+      "actor": "fog",
+      "route": "fog_corridor",
+      "tier": 2,
+      "sha256": "be8c27b366dc72b0e861e4249abded7945441ece43fed8811a67fcd4518ceaa9"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_runner_1.png": {
+      "actor": "fog",
+      "route": "fog_runner",
+      "tier": 1,
+      "sha256": "8dda69bf18fef657d0b02bc5ee66220e2fae8dc998ffa5d928b4b02c034a4c1e"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_runner_2.png": {
+      "actor": "fog",
+      "route": "fog_runner",
+      "tier": 2,
+      "sha256": "e37fb5aa6cff9fdb33472ee18463f1bdf113b56b2269dd3418386076883b866c"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_burst_1.png": {
+      "actor": "mushroom",
+      "route": "mushroom_burst",
+      "tier": 1,
+      "sha256": "60f2e5b7a9e192377b29cdf126416f3d7c414ccdd932b98314fc15848c170468"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_burst_2.png": {
+      "actor": "mushroom",
+      "route": "mushroom_burst",
+      "tier": 2,
+      "sha256": "a4d9ec4fe91e08895f9ea4969aad29ed2218c08ab336284a8e2d61c3b9a0c9e9"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_mat_1.png": {
+      "actor": "mushroom",
+      "route": "mushroom_mat",
+      "tier": 1,
+      "sha256": "6280f804308e6b8a722aa2045bb769db646c789b9e06a537307f3e95f7e57bdc"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_mat_2.png": {
+      "actor": "mushroom",
+      "route": "mushroom_mat",
+      "tier": 2,
+      "sha256": "ccf9cc28d9746f57d0b8e12da2f3fd1be148827bc5dd7fe2abd54af71db03ec5"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_burst_1.png": {
+      "actor": "mushroom",
+      "route": "mushroom_burst",
+      "tier": 1,
+      "sha256": "6b9202b60fca4310d7d5a25a71377ed06ffa0dee01f0800a638c8b46a2515025"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_burst_2.png": {
+      "actor": "mushroom",
+      "route": "mushroom_burst",
+      "tier": 2,
+      "sha256": "05800fee35e5bed375cd979be30ec8e71fc330a66958f435231781217033e723"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_mat_1.png": {
+      "actor": "mushroom",
+      "route": "mushroom_mat",
+      "tier": 1,
+      "sha256": "6e118f6516979fc0099547eba1e4d0f6aa49964430a41a0ce491597d361279d1"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_mat_2.png": {
+      "actor": "mushroom",
+      "route": "mushroom_mat",
+      "tier": 2,
+      "sha256": "5d9c534289a46c87697c4f9b550499c2f13823ee4e413e8c57fcfd3a404ce6cc"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_duet_1.png": {
+      "actor": "bell",
+      "route": "bell_duet",
+      "tier": 1,
+      "sha256": "06ac170a6d4498d030768aa591346cfa7f2c905e4fb5fbb82ac9ea3373cce996"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_duet_2.png": {
+      "actor": "bell",
+      "route": "bell_duet",
+      "tier": 2,
+      "sha256": "ea8ce7414ad130f9b2701ca782d96c3005bf34944b049817bdb645627856e770"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_watch_1.png": {
+      "actor": "bell",
+      "route": "bell_watch",
+      "tier": 1,
+      "sha256": "de0e373949136c7838eb5f46d686cc347c188acb7293071636bf2be210405d6e"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_watch_2.png": {
+      "actor": "bell",
+      "route": "bell_watch",
+      "tier": 2,
+      "sha256": "1795f3e86efa2392242abe5abb032a4ec2c20aa944dbcac260ad967d91d9ab8c"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_duet_1.png": {
+      "actor": "bell",
+      "route": "bell_duet",
+      "tier": 1,
+      "sha256": "18b44b1f983017e4ff6844ad5e363dcee4864e7e2406f996b0d488a1b3c46b80"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_duet_2.png": {
+      "actor": "bell",
+      "route": "bell_duet",
+      "tier": 2,
+      "sha256": "38b941c507c46882752d69e4c06d20d165a150fa9ca36724eb1d44ef79c43ccb"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_watch_1.png": {
+      "actor": "bell",
+      "route": "bell_watch",
+      "tier": 1,
+      "sha256": "a56ad6cc61426a62a2385980028dd7caff4de3963c2ad58c5980ed8cedc6d33b"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_watch_2.png": {
+      "actor": "bell",
+      "route": "bell_watch",
+      "tier": 2,
+      "sha256": "26febc080a69d4bb0fd9a9d575d24187e046d941ff77d91bfbc05188a116d9bd"
+    }
+  }
+}

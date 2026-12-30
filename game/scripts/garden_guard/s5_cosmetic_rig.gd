@@ -8,7 +8,18 @@ var poses: Dictionary = {}
 var head: Sprite2D
 var aura: Sprite2D
 var m18_fx: DynamicFX18
+# Calm Windows pet only; body anchors and real input still update at full rate.
+var m18_low_power_idle := false
+# Formal-battle opt-in only: clocks keep advancing, empty rigs have no renderable pixels.
+var m20_skip_empty_pose:=false
+var m20_empty_pose_skips:=0
+const M18_IDLE_STEP := 1.0 / 15.0
 var _m18_delta := 0.0
+var _m18_force := true
+var _m18_clip: StringName
+var _m18_flip := Vector2.ZERO
+var _m18_origin := Vector2.INF
+var _m18_units := 0.0
 var head_offset: Vector2 = Vector2.ZERO
 var head_factor: float = 1.0
 var hat_anchors: Dictionary = {}
@@ -156,13 +167,20 @@ func bind(sprite: AnimatedSprite2D, pose_data: Dictionary) -> void:
 	sync_pose()
 
 func equip_m18(outfit: Dictionary) -> void:
+	_m18_force = true
 	if m18_fx != null:
 		m18_fx.configure(outfit)
 
 
-func set_m18_combat_context(hp: float, battle: bool, compact: bool, dense: bool = false) -> void:
+func set_m18_combat_context(hp: float, battle: bool, compact: bool, dense: bool = false, ordinary_enemy: bool = false) -> void:
 	if m18_fx != null:
+		m18_fx.enemy_wearer = ordinary_enemy
 		m18_fx.set_combat_context(hp, battle, compact, dense)
+
+
+func trigger_hit() -> void:
+	if not suspended and m18_fx != null and m18_fx.has_any():
+		m18_fx.trigger_hit()
 
 
 func equip(head_texture: Texture2D, aura_texture: Texture2D, offset: Vector2 = Vector2.ZERO, factor: float = 1.0, brim: Vector2 = Vector2.ZERO, crowns: Dictionary = {}, adjustments: Dictionary = {}) -> void:
@@ -180,6 +198,13 @@ func equip(head_texture: Texture2D, aura_texture: Texture2D, offset: Vector2 = V
 
 func sync_pose() -> void:
 	if suspended or not is_instance_valid(body) or body.sprite_frames == null: return
+	if m20_skip_empty_pose and head!=null and aura!=null and head.texture==null and aura.texture==null and (contact==null or not contact.visible) and (m18_fx==null or not m18_fx.has_any()):
+		# body owns all visual children; nothing to synchronise until a real equip.
+		# _process has already advanced clock. The original equip path still
+		# calls sync_pose immediately when the first actual attachment appears.
+		_m18_delta=0.
+		m20_empty_pose_skips+=1
+		return
 	transform = body.transform
 	visible = body.visible
 	modulate = body.modulate * body.self_modulate
@@ -247,14 +272,26 @@ func sync_pose() -> void:
 	aura.scale = Vector2.ONE * units
 	aura.self_modulate = body.self_modulate
 	if m18_fx != null and m18_fx.has_any():
-		m18_fx.sync(_m18_delta, presentation_paused, reduced_motion, units, origin, flip)
-	_m18_delta = 0.0
+		# Several callbacks can sync this rig in the same displayed frame. Sleeping
+		# or idle pets need only 15 accessory poses/sec, not a redraw per callback.
+		# A clip/geometry change (turn, grab, equip, wake) always bypasses the gate.
+		var changed := _m18_force or _m18_clip != body.animation or _m18_origin != origin or _m18_flip != flip or _m18_units != units
+		if changed or not m18_low_power_idle or _m18_delta + 0.00001 >= M18_IDLE_STEP:
+			m18_fx.sync(_m18_delta, presentation_paused, reduced_motion, units, origin, flip)
+			_m18_delta = 0.0
+			_m18_force = false
+			_m18_clip = body.animation
+			_m18_origin = origin
+			_m18_flip = flip
+			_m18_units = units
+	else:
+		_m18_delta = 0.0
 	last_key = key
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(body): return
 	if not reduced_motion and not presentation_paused: clock += minf(delta, 0.1)
-	_m18_delta = minf(delta, 0.1)
+	_m18_delta = minf(0.1, _m18_delta + delta)
 	# Breathing, per-node movement and flip_h have no frame-change signal.
 	# Reading their transform here also supports direct frame assignments.
 	sync_pose()

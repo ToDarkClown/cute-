@@ -77,5 +77,9 @@ def main(argv=None):
             raise RuntimeError("隔离验证未通过，请保留本次目录。")
     return 0
 
+if __name__ == '__main__':
+    from m20_legacy_entry import require_legacy
+    require_legacy('play_m1_g134')
+
 if __name__ == "__main__":
     sys.exit(main())

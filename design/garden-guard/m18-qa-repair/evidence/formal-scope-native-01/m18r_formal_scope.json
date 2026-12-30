@@ -1,0 +1,138 @@
+{
+  "checks": [
+    {
+      "label": "actual default scene and fresh formal account; no candidate slot",
+      "ok": true
+    },
+    {
+      "label": "resolve project main scene like a normal launch",
+      "ok": true
+    },
+    {
+      "label": "formal root actually instantiated",
+      "ok": true
+    },
+    {
+      "label": "default player initialized without debug override",
+      "ok": true
+    },
+    {
+      "label": "normal wallet, no dev/quick/QA host or model",
+      "ok": true
+    },
+    {
+      "label": "real current formal G001 free placement and new art",
+      "ok": true
+    },
+    {
+      "label": "current Corgi art library",
+      "ok": true
+    },
+    {
+      "label": "current formal renderer",
+      "ok": true
+    },
+    {
+      "label": "new and legacy base portraits are demonstrably different textures",
+      "ok": true
+    },
+    {
+      "label": "place real Corgi on legal new-map cell",
+      "ok": true
+    },
+    {
+      "label": "actual placed actor in formal renderer",
+      "ok": true
+    },
+    {
+      "label": "unskinned real Corgi uses current F1 battle frames",
+      "ok": true
+    },
+    {
+      "label": "native capture formal-default-corgi",
+      "ok": true
+    },
+    {
+      "label": "controlled isolated outfit equipped",
+      "ok": true
+    },
+    {
+      "label": "same formal actor after cosmetic change",
+      "ok": true
+    },
+    {
+      "label": "M18 overrides F1 only when selected",
+      "ok": true
+    },
+    {
+      "label": "actual new formal actor bound to M18 wing",
+      "ok": true
+    },
+    {
+      "label": "no wallet charge for the controlled visual inspection",
+      "ok": true
+    },
+    {
+      "label": "native capture formal-stickdog-with-wing",
+      "ok": true
+    },
+    {
+      "label": "remove test skin",
+      "ok": true
+    },
+    {
+      "label": "removing M18 restores F1 Corgi, never legacy bigmouth",
+      "ok": true
+    },
+    {
+      "label": "native capture formal-restored-corgi",
+      "ok": true
+    }
+  ],
+  "complete": true,
+  "failures": [],
+  "host": {
+    "actual_user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m18r_formal_scope_1798614225713492800_vv3i6s59/appdata/GardenGuard",
+    "cleared": [],
+    "engine": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "entry_check": {
+      "isolated_expected": "D:/code/rabbit new art/cute-/tmp/s5_m18r_formal_scope_1798614225713492800_vv3i6s59/appdata/GardenGuard",
+      "namespace": "GardenGuard",
+      "old_override_absent": true,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m18r_formal_scope_1798614225713492800_vv3i6s59/appdata/GardenGuard"
+    },
+    "fresh_slot": true,
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "id": "G001",
+    "initial_wallet": 6000,
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "namespace": "GardenGuard",
+    "scene": "res://scenes/garden_guard/campaign.tscn"
+  },
+  "provenance": {
+    "art_provider": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+    "base_portrait_sha": "51fc4596b3477739435c6ae4dbadc2ed7b2f8546ee5280e1acf3fd8282d28836",
+    "equipped_skin": "m18_skin_corgi_stickdog",
+    "field_renderer": "res://scripts/garden_guard/m14/render_view.gd",
+    "legacy_portrait_sha": "fdf051ebaaf5133bfa2ea00ccf4f1135e407111b6b411774030b5537f0ed4681",
+    "m1": true,
+    "m12": true
+  },
+  "scope": "Formal default scene and actual game renderer; controlled skin ownership for inspection; no real user save or production code changes.",
+  "shots": [
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m18-qa-repair\\evidence\\formal-scope-native-01/formal-default-corgi.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m18-qa-repair\\evidence\\formal-scope-native-01/formal-stickdog-with-wing.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m18-qa-repair\\evidence\\formal-scope-native-01/formal-restored-corgi.png"
+  ]
+}

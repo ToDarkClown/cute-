@@ -9,6 +9,12 @@ const FunShop18=preload("res://scripts/garden_guard/m18_fun_shop.gd")
 const BattleFlair18=preload("res://scripts/garden_guard/m18_battle_flair.gd")
 const COIN_SOURCE_HINT = "通关或在小院收菜可获得金币。"
 const STILL_ACTION := ""
+# Catalogue categories follow the visible picker, including wings before weather.
+const M18_KIND_RANK := {
+	"abstract_skin": 0, "abstract_scene": 1, "companion_fx": 2, "wing_fx": 3, "weather_fx": 4,
+	"overhead_fx": 5, "backdrop_fx": 6, "shader_finish": 7,
+	"projectile_fx": 8, "ko_fx": 9, "sfx_pack": 10, "cursor_fx": 11,
+}
 # Minimum seconds per authored cycle, local to the fitting room. A two-frame
 # contact and a 42-frame walk must not be slowed by the same fixed FPS cap.
 const PREVIEW_SECONDS := {
@@ -694,6 +700,25 @@ func draft() -> Dictionary:
 	if not drafts.has(target): drafts[target] = app.model.cosmetic_shop.outfit(app.model.state.profile, target)
 	return drafts[target]
 
+static func recommended_before(a: Dictionary, b: Dictionary, featured_shelf: bool) -> bool:
+	var am := FunShop18.is_m18(str(a.id))
+	var bm := FunShop18.is_m18(str(b.id))
+	if am != bm: return am
+	# Only the curated front shelf gets editorial ordering. Browsing by actor
+	# keeps whole categories together rather than splitting wings around weather.
+	if featured_shelf:
+		var ao := int(a.get("featured_order", 1000))
+		var bo := int(b.get("featured_order", 1000))
+		if ao != bo: return ao < bo
+	var ak := int(M18_KIND_RANK.get(str(a.get("kind", "")), 50))
+	var bk := int(M18_KIND_RANK.get(str(b.get("kind", "")), 50))
+	if ak != bk: return ak < bk
+	var af := bool(a.get("featured", false))
+	var bf := bool(b.get("featured", false))
+	if af != bf: return af
+	return str(a.id) < str(b.id)
+
+
 func refresh() -> void:
 	for id in scope_buttons: scope_buttons[id].set_pressed_no_signal(id == scope)
 	var profile = app.model.state.profile
@@ -735,30 +760,26 @@ func refresh() -> void:
 		return category == "all" or item.kind == category)
 	if affordable.button_pressed and scope != "owned":
 		visible_items = visible_items.filter(func(item): return can_buy(item))
-	if get_meta("sort", 0) in [0, 4] and FunShop18.active():
-		var kind_rank := {
-			"abstract_skin": 0, "abstract_scene": 1, "companion_fx": 2, "wing_fx": 3, "weather_fx": 3,
-			"overhead_fx": 4, "backdrop_fx": 5, "shader_finish": 6,
-			"projectile_fx": 7, "ko_fx": 8, "sfx_pack": 9, "cursor_fx": 10,
-		}
+	var sorting := int(get_meta("sort", 0))
+	var modern := FunShop18.active()
+	if sorting in [0, 4] and modern:
+		var buyable := {}
+		if sorting == 4:
+			for item in visible_items:
+				buyable[item.id] = can_buy(item)
+		# Godot sort_custom is not stable. Compare affordability and the
+		# recommended tie-break in a single pass, including on a fresh profile.
 		visible_items.sort_custom(func(a, b):
-			var am := 1 if FunShop18.is_m18(str(a.id)) else 0
-			var bm := 1 if FunShop18.is_m18(str(b.id)) else 0
-			if am != bm: return am > bm
-			var af := 1 if bool(a.get("featured", false)) else 0
-			var bf := 1 if bool(b.get("featured", false)) else 0
-			if af != bf: return af > bf
-			var ak := int(kind_rank.get(str(a.get("kind", "")), 50))
-			var bk := int(kind_rank.get(str(b.get("kind", "")), 50))
-			if ak != bk: return ak < bk
-			return str(a.id) < str(b.id))
+			if sorting == 4 and buyable[a.id] != buyable[b.id]:
+				return bool(buyable[a.id])
+			return recommended_before(a, b, scope == "featured"))
 	if get_meta("sort", 0) in [1, 3]:
 		var ascending: bool = get_meta("sort", 0) == 1
 		visible_items.sort_custom(func(a, b):
 			if a.has("token") != b.has("token"): return not a.has("token")
 			if a.has("exchange") != b.has("exchange"): return not a.has("exchange")
 			return cost_amount(a) < cost_amount(b) if ascending else cost_amount(a) > cost_amount(b))
-	if get_meta("sort", 0) == 4:
+	if sorting == 4 and not modern:
 		visible_items.sort_custom(func(a,b): return can_buy(a) and not can_buy(b))
 	if get_meta("sort", 0) == 2: visible_items.sort_custom(func(a,b): return (a.id in owned) and not (b.id in owned))
 	var formal = app.model.cosmetic_shop.outfit(profile, target)

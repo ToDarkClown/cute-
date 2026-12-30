@@ -83,7 +83,10 @@ static func mouth_global(actor: String, body: AnimatedSprite2D, art) -> Vector2:
 	if tex == null:
 		return Vector2.INF
 	var landmark := Vector2.INF
-	if art.has_method("m16_life_active") and art.m16_life_active():
+	if body.sprite_frames.has_meta(&"m18_skin"):
+		var coords: Array = body.sprite_frames.get_meta(&"m18_mouth", {}).get(String(body.animation), [])
+		if body.frame < coords.size(): landmark = coords[body.frame]
+	elif art.has_method("m16_life_active") and art.m16_life_active():
 		landmark = art.m16_life_anchor(actor, String(body.animation), body.frame, "mouth")
 	if not landmark.is_finite():
 		landmark = Vector2(ACTORS[actor].mouth) + Vector2(0, 47.5 if actor in ["claude","deepseek"] else 48.0)
@@ -93,7 +96,10 @@ static func mouth_global(actor: String, body: AnimatedSprite2D, art) -> Vector2:
 	if not body.centered: local += tex.get_size() * .5
 	return body.to_global(local + body.offset)
 
-static func rest_foot(actor: String, art) -> float:
+static func rest_foot(actor: String, art, frames: SpriteFrames = null) -> float:
+	if frames != null and frames.has_meta(&"m18_skin"):
+		var base: Array = frames.get_meta(&"m18_sole", {}).get("idle", [])
+		return float(base[0]) if not base.is_empty() else (47.5 if actor in ["deepseek","claude"] else 48.0)
 	if actor == "bigmouth" and art.has_method("m16_life_active") and art.m16_life_active():
 		var p: Vector2 = art.m16_life_anchor(actor, "idle", 0, "foot")
 		if p.is_finite(): return p.y

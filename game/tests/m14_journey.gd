@@ -6,9 +6,11 @@ const Teaching=preload("res://scripts/garden_guard/s5_onboarding.gd")
 const Actions=preload("res://tests/m14_player_actions.gd")
 const CandidateEvidence=preload("res://tests/m14_course_evidence.gd")
 var m9_course:=true
+func expected_journey_model()->String:
+	return "res://scripts/garden_guard/m14/economy_model.gd"
 func observe_game()->void:
 	var m=app.model
-	verify(not m.m67_quick and m.get_script().resource_path=="res://scripts/garden_guard/m14/economy_model.gd","M14 real live economy, not C-grant")
+	verify(not m.m67_quick and m.get_script().resource_path==expected_journey_model(),"actual economic model exactly matches this journey version; not C-grant")
 	if task=="course":
 		opening.stages=[]
 		for id:String in ["G001","G002","G003"]:

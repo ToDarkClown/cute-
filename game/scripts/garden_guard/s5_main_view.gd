@@ -3,6 +3,10 @@ extends Control
 # Optional per-instance presenter. Formal and earlier stage views never install it.
 var m14_present_policy:Callable
 var m14_actor_measure:Callable
+# M20 experiment, scoped to a single sync. Never cache mutable loadouts across ticks.
+var m20_frame_outfits:=false
+var m20_resolved_outfits:=0
+var m20_reused_outfits:=0
 
 const FrostRam = preload("res://scripts/garden_guard/s7_5a_frost_ram.gd")
 const RegionalBoss = preload("res://scripts/garden_guard/s7_5b_regional_boss.gd")
@@ -3043,6 +3047,7 @@ func sync_actors() -> void:
 	if awake and m.is_s5():
 		crowd_layout.update(b, route_surface.actor_routes)
 	var guard_max_hp := {}
+	var frame_outfits:Dictionary={}
 	for e in b.guardians+b.enemies:
 		used[e.id] = true
 		var guardian: bool = e.has("pad")
@@ -3099,7 +3104,15 @@ func sync_actors() -> void:
 			view.sprite.self_modulate=Color("ffecd7") if b.map=="M03" else Color("faf3e1")
 			view.shadow_color=Color("625840") if raised else Color("536047")
 		if app.cosmetic_visuals != null:
-			var outfit: Dictionary = m.cosmetic_shop.outfit(m.state.profile, e.actor)
+			var outfit: Dictionary
+			if m20_frame_outfits and frame_outfits.has(e.actor):
+				outfit=frame_outfits[e.actor]
+				m20_reused_outfits+=1
+			else:
+				outfit=m.cosmetic_shop.outfit(m.state.profile, e.actor)
+				if m20_frame_outfits:
+					frame_outfits[e.actor]=outfit
+					m20_resolved_outfits+=1
 			var reduced: bool = m.state.settings.reduced_motion
 			if not view.checked_outfit or outfit != view.applied_outfit or reduced != view.applied_reduced:
 				app.cosmetic_visuals.apply(view.sprite, e.actor, "battle", outfit, reduced)
@@ -3107,15 +3120,20 @@ func sync_actors() -> void:
 				view.applied_outfit = outfit.duplicate()
 				view.applied_reduced = reduced
 				view.checked_outfit = true
+		# Resolve before passing the fraction to the accessory: the first guardian
+		# of a species otherwise always read 100% until it was nearly dead.
+		if guardian and not guard_max_hp.has(e.actor):
+			guard_max_hp[e.actor] = m.stats(e.actor).hp
 		var rig = view.sprite.get_meta("cosmetic_rig", null) if view.sprite.has_meta("cosmetic_rig") else null
 		if is_instance_valid(rig):
+			rig.m20_skip_empty_pose = m20_frame_outfits
 			rig.presentation_paused = not awake
 			var compact_fx: bool = bool(m.state.settings.get("battle_cosmetic_fx_compact", false))
 			var denom := maxf(1.0, float(e.get("max_hp", 1)))
 			var ratio := clampf(float(e.hp) / denom, 0.0, 1.0)
 			if guardian and guard_max_hp.has(e.actor):
 				ratio = clampf(float(e.hp) / maxf(1.0, float(guard_max_hp[e.actor])), 0.0, 1.0)
-			rig.set_m18_combat_context(ratio, true, compact_fx, b.enemies.size() > 14)
+			rig.set_m18_combat_context(ratio, true, compact_fx, b.enemies.size() > 14, not guardian and not e.has("boss"))
 		view.visible=e.hp>0
 		if not guardian and m.is_s5():cast_origins.sync_role(e,int(b.tick),b.has("sluice_auto") and e.get("slow",0.0)>0.0 and e.get("burrow_state","")!="underground")
 		var max_hp: float
@@ -3123,8 +3141,6 @@ func sync_actors() -> void:
 			view.position = m.pad_position(e.pad)
 			if first_frame and view.guard_animation != null:
 				view.face_nearest_entry(m.map_data().paths)
-			if not guard_max_hp.has(e.actor):
-				guard_max_hp[e.actor] = m.stats(e.actor).hp
 			max_hp = guard_max_hp[e.actor]
 		else:
 			if awake or first_frame:
@@ -3276,6 +3292,11 @@ func present_guard_event(event: Dictionary) -> void:
 			battle_fx.cast("shield_hit",target.position + Vector2(0,target.ground_y - 29),37,[],.34)
 		if event.get("amount",event.get("hp_lost",1)) > 0:
 			target.guard_animation.hurt_left = Actor.GuardAnimation.HURT_SECONDS
+			# apply_attack emits one canonical hit for melee and projectiles; a shell's
+			# second s5_throw_hit is a presentation receipt, not a second impact.
+			if kind == "hit" and int(event.get("t10_receipt", {}).get("hp", event.get("amount", 0))) > 0 and target.sprite.has_meta("cosmetic_rig"):
+				var rig = target.sprite.get_meta("cosmetic_rig")
+				if is_instance_valid(rig): rig.trigger_hit()
 	if source == null or source.guard_animation == null:
 		return
 	match kind:

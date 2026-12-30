@@ -1,0 +1,1019 @@
+{
+  "checks": [
+    {
+      "details": null,
+      "label": "formal art provider initialized on isolated fresh profile",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "0/75 honest empty",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "empty saves never signal page reward",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "owned-only empty state",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19-album-empty-filter",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "partial collection counts id/star, unlike copy count",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "partial album cannot grant a completed-page reward",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19r-album-partial",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "header total and paper stamp reserve readable width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "full book: 75/75",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "actual current front texture",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "formal Corgi name, not old bigmouth",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19-album-before-legacy-same-state",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19-album-after-same-state",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "real hand-painted page substrate is mounted wide",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "real botanical seal is mounted wide",
+      "ok": true
+    },
+    {
+      "details": {
+        "page": "[P: (128.0, 70.0), S: (1024.0, 580.0)]",
+        "rect": "[P: (177.0, 196.0), S: (414.0, 356.0)]",
+        "slot": "M19Plate_001"
+      },
+      "label": "displayed plate has usable and unclipped click area wide",
+      "ok": true
+    },
+    {
+      "details": {
+        "page": "[P: (128.0, 70.0), S: (1024.0, 580.0)]",
+        "rect": "[P: (177.0, 196.0), S: (414.0, 356.0)]",
+        "slot": "M19Plate_001"
+      },
+      "label": "no two mounted plates overlap wide",
+      "ok": true
+    },
+    {
+      "details": {
+        "page": "[P: (128.0, 70.0), S: (1024.0, 580.0)]",
+        "rect": "[P: (597.0, 196.0), S: (207.0, 356.0)]",
+        "slot": "M19Plate_002"
+      },
+      "label": "displayed plate has usable and unclipped click area wide",
+      "ok": true
+    },
+    {
+      "details": {
+        "page": "[P: (128.0, 70.0), S: (1024.0, 580.0)]",
+        "rect": "[P: (597.0, 196.0), S: (207.0, 356.0)]",
+        "slot": "M19Plate_002"
+      },
+      "label": "no two mounted plates overlap wide",
+      "ok": true
+    },
+    {
+      "details": {
+        "page": "[P: (128.0, 70.0), S: (1024.0, 580.0)]",
+        "rect": "[P: (810.0, 196.0), S: (207.0, 356.0)]",
+        "slot": "M19Plate_004"
+      },
+      "label": "displayed plate has usable and unclipped click area wide",
+      "ok": true
+    },
+    {
+      "details": {
+        "page": "[P: (128.0, 70.0), S: (1024.0, 580.0)]",
+        "rect": "[P: (810.0, 196.0), S: (207.0, 356.0)]",
+        "slot": "M19Plate_004"
+      },
+      "label": "no two mounted plates overlap wide",
+      "ok": true
+    },
+    {
+      "details": {
+        "id": "M19Star1",
+        "pane": "[P: (128.0, 70.0), S: (1024.0, 580.0)]",
+        "rect": "[P: (1062.0, 232.0), S: (86.0, 47.0)]"
+      },
+      "label": "tabs and persistent navigation in page wide",
+      "ok": true
+    },
+    {
+      "details": {
+        "id": "M19Star5",
+        "pane": "[P: (128.0, 70.0), S: (1024.0, 580.0)]",
+        "rect": "[P: (1062.0, 440.0), S: (86.0, 47.0)]"
+      },
+      "label": "tabs and persistent navigation in page wide",
+      "ok": true
+    },
+    {
+      "details": {
+        "id": "M19CollectionFilter",
+        "pane": "[P: (128.0, 70.0), S: (1024.0, 580.0)]",
+        "rect": "[P: (913.0, 584.0), S: (104.0, 34.0)]"
+      },
+      "label": "tabs and persistent navigation in page wide",
+      "ok": true
+    },
+    {
+      "details": {
+        "id": "CardDexNext",
+        "pane": "[P: (128.0, 70.0), S: (1024.0, 580.0)]",
+        "rect": "[P: (868.0, 584.0), S: (40.0, 34.0)]"
+      },
+      "label": "tabs and persistent navigation in page wide",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "actual tab hit switches folio wide",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "actual plate hit opens visible single-card inspection wide",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "single-card close available wide",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "single-card close returns to same folio wide",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "exact fresh card focal folio",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "restore nonpersistent session bookmark",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "do not focus counterfeit/unknown card",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "mounted original painting healer",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "mounted original painting fog",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "mounted original painting longneck",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "mounted original painting mushroom",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "mounted original painting bell",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": 75,
+      "label": "all 75 stable printed serials reachable",
+      "ok": true
+    },
+    {
+      "details": [
+        0,
+        4,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "label": "ten business pages each signal only once",
+      "ok": true
+    },
+    {
+      "details": [
+        {
+          "id": "bigmouth",
+          "star": 1
+        },
+        {
+          "id": "bigmouth",
+          "star": 5
+        }
+      ],
+      "label": "only two fixture-new exact cells emitted",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "approved full-resolution plate bigmouth/2",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "approved full-resolution plate bigmouth/3",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "approved full-resolution plate bigmouth/4",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "approved full-resolution plate bigmouth/5",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "approved full-resolution plate mushroom/2",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "approved full-resolution plate mushroom/3",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "approved full-resolution plate mushroom/4",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "approved full-resolution plate mushroom/5",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "approved full-resolution plate fog/2",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "approved full-resolution plate fog/3",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "approved full-resolution plate fog/4",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "approved full-resolution plate fog/5",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "standalone book owns no wallet transaction",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art bigmouth",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art healer",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art longneck",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art fog",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art mushroom",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art bell",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art deepseek",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art claude",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art slime",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art armadillo",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art shell_slime",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art roller",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art sprout_slime",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art herb_snail",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "current art burrow_mole",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19-album-gold-folio",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "owned full-size inspection",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "inspection overlay above host CanvasLayer",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "native inspection changes rendered pixels",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "next owned card",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "previous owned card",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19-album-foil-inspection",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "dismiss affects only single-card layer",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "compact large-text variant",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "real hand-painted page substrate is mounted compact large text",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "real botanical seal is mounted compact large text",
+      "ok": true
+    },
+    {
+      "details": {
+        "page": "[P: (407.0, 160.0), S: (466.0, 400.0)]",
+        "rect": "[P: (433.0, 298.0), S: (204.0, 168.0)]",
+        "slot": "M19Plate_001"
+      },
+      "label": "displayed plate has usable and unclipped click area compact large text",
+      "ok": true
+    },
+    {
+      "details": {
+        "page": "[P: (407.0, 160.0), S: (466.0, 400.0)]",
+        "rect": "[P: (433.0, 298.0), S: (204.0, 168.0)]",
+        "slot": "M19Plate_001"
+      },
+      "label": "no two mounted plates overlap compact large text",
+      "ok": true
+    },
+    {
+      "details": {
+        "page": "[P: (407.0, 160.0), S: (466.0, 400.0)]",
+        "rect": "[P: (643.0, 298.0), S: (204.0, 168.0)]",
+        "slot": "M19Plate_002"
+      },
+      "label": "displayed plate has usable and unclipped click area compact large text",
+      "ok": true
+    },
+    {
+      "details": {
+        "page": "[P: (407.0, 160.0), S: (466.0, 400.0)]",
+        "rect": "[P: (643.0, 298.0), S: (204.0, 168.0)]",
+        "slot": "M19Plate_002"
+      },
+      "label": "no two mounted plates overlap compact large text",
+      "ok": true
+    },
+    {
+      "details": {
+        "id": "M19Star1",
+        "pane": "[P: (407.0, 160.0), S: (466.0, 400.0)]",
+        "rect": "[P: (433.0, 229.0), S: (80.0, 29.0)]"
+      },
+      "label": "tabs and persistent navigation in page compact large text",
+      "ok": true
+    },
+    {
+      "details": {
+        "id": "M19Star5",
+        "pane": "[P: (407.0, 160.0), S: (466.0, 400.0)]",
+        "rect": "[P: (766.0, 229.0), S: (81.0, 29.0)]"
+      },
+      "label": "tabs and persistent navigation in page compact large text",
+      "ok": true
+    },
+    {
+      "details": {
+        "id": "M19CollectionFilter",
+        "pane": "[P: (407.0, 160.0), S: (466.0, 400.0)]",
+        "rect": "[P: (743.0, 498.0), S: (104.0, 37.0)]"
+      },
+      "label": "tabs and persistent navigation in page compact large text",
+      "ok": true
+    },
+    {
+      "details": {
+        "id": "CardDexNext",
+        "pane": "[P: (407.0, 160.0), S: (466.0, 400.0)]",
+        "rect": "[P: (698.0, 498.0), S: (40.0, 37.0)]"
+      },
+      "label": "tabs and persistent navigation in page compact large text",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "actual tab hit switches folio compact large text",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "actual plate hit opens visible single-card inspection compact large text",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "single-card close available compact large text",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "single-card close returns to same folio compact large text",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "positive folio width",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "small variant still reaches all 75",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "compact boundary @Label@736",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "compact boundary M19CollectionFilter",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "compact boundary CardDexPrevious",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "compact boundary CardDexNext",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19-album-small-large-text",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "new owned card reached by inspection arrows emitted exactly once",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible real legacy actor is acknowledged",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "legacy actor alone is never given a fabricated star",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19r-turn-before",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "forward paper turn is active and directional",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19r-turn-forward",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19r-turn-forward-backface",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19r-turn-after",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "animated native next turn advances the folio",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "moving paper has a distinct native intermediate frame",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "reverse paper turn is active and directional",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19r-turn-backward",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "animated native reverse turn restores bookmark",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "rapid turn leaves valid real page",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "bookmark tab animation reaches requested edition",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "reduced motion navigation stays immediate",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19r-turn-reduced-motion",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "photo m19-album-five-original-plates",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "scope": "formal runtime artwork + synthetic album states; no reward/purchase callback and no player data; not a human playtest",
+  "shots": [
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19-album-empty-filter.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19r-album-partial.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19-album-before-legacy-same-state.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19-album-after-same-state.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19-album-gold-folio.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19-album-foil-inspection.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19-album-small-large-text.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19r-turn-before.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19r-turn-forward.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19r-turn-forward-backface.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19r-turn-after.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19r-turn-backward.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19r-turn-reduced-motion.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-111100-430ea0dbb7/m19-album-five-original-plates.png"
+  ]
+}

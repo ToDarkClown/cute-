@@ -9,6 +9,8 @@
 from __future__ import annotations
 
 import argparse
+import ast
+import hashlib
 import json
 import re
 import struct
@@ -59,6 +61,42 @@ STATUS_NON_ASSET = "非素材"
 
 PATH_RE = re.compile(r"res://assets/[^\"'`,)\n]+")
 
+
+BUILD_REL = "garden_guard/s5_fruit_kit/result_blank.png"
+BUILD_SHA = "f8ad057495f792bdb61315f4b2cd887b055feb075a50fd28e7ed9646dcddc682"
+STATUS_BUILD = "\u4ec5\u5236\u4f5c\u8f93\u5165"
+
+def confirmed_build_input(root: Path, rel: str) -> bool:
+    """Not a wildcard exemption. Require origin approval, exact content, recipe and exclusion."""
+    if rel != BUILD_REL:
+        return False
+    target = "assets/" + rel
+    try:
+        if hashlib.sha256((root/"game"/target).read_bytes()).hexdigest() != BUILD_SHA:
+            return False
+        recipe = ast.parse((root/"tools/build_s7_lobby_art.py").read_text("utf-8-sig"))
+        expected_read = ast.dump(ast.parse(f'read(ASSETS / "{rel}")', mode="eval").body)
+        funcs = [n for n in recipe.body if isinstance(n, ast.FunctionDef) and n.name == "cabinet"]
+        if len(funcs) != 1 or not any(ast.dump(n) == expected_read for n in ast.walk(funcs[0]) if isinstance(n, ast.Call)):
+            return False
+        if not any(isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "cabinet" and
+                   n.args and isinstance(n.args[0], ast.Constant) and n.args[0].value == "fruit" for n in ast.walk(recipe)):
+            return False
+        approval = json.loads((root/"tools/policy_garden_guard_s5_cabinet_art.json").read_bytes())
+        if approval["approval"]["status"] != "approved" or not any(
+            row["file"] == "result_blank.png" and row["sha256"] == BUILD_SHA and row["use"] == "reference"
+            for row in approval["kits"]["fruit"]["images"]):
+            return False
+        lobby = json.loads((root/"tools/policy_garden_guard_s7_lobby.json").read_bytes())
+        if not any(row["id"] == "s7_lobby_play_fruit" and
+                   any(src["path"] == "game/" + target and src["sha256"] == BUILD_SHA for src in row["sources"])
+                   for row in lobby["images"]):
+            return False
+        preset = (root/"game/export_presets.cfg").read_text("utf-8-sig")
+        excluded = re.findall(r'^exclude_filter="([^"]*)"', preset, re.M)
+        return bool(excluded) and all(target in line.split(",") for line in excluded) and '"res://' + target + '"' not in preset
+    except (OSError, SyntaxError, ValueError, TypeError, KeyError):
+        return False
 
 def png_size(path: Path):
     try:
@@ -145,6 +183,8 @@ def alias_map():
     catalog = ROOT / "game/data/m18_fun_shop.json"
     if catalog.is_file():
         data = json.loads(catalog.read_text(encoding="utf-8"))
+        evolution = ROOT / "tools/policy_garden_guard_m18_evolution.json"
+        routes = json.loads(evolution.read_text(encoding="utf-8"))["routes"]
         for item in data["items"]:
             key = item["id"]
             kind = item.get("asset_kind")
@@ -154,6 +194,8 @@ def alias_map():
                 if item["targets"][0] in {"bigmouth", "claude", "healer", "longneck",
                                           "fog", "mushroom", "bell", "deepseek"}:
                     names.append("life")
+                    for route in routes.get(item["targets"][0], []):
+                        names.extend([f"evo_{route}_1", f"evo_{route}_2"])
             elif kind == "scene_seed":
                 folder, names = f"scenes/{key}", ["thumb", "daikon", "leafy", "edamame"]
             elif kind in ("scene_home", "scene_prop"):
@@ -277,6 +319,9 @@ def hint_for(rel: str) -> str:
 def main():
     check_only = "--check" in sys.argv
 
+    if not confirmed_build_input(ROOT, BUILD_REL):
+        print("M20 verified build input missing or ineligible: " + BUILD_REL, file=sys.stderr)
+        return 1
     files = inventory()
     refs = build_refs()
     aliases = alias_map()
@@ -290,6 +335,8 @@ def main():
         used_alias = [a for a in al if a.split(".")[-1] in code_tokens]
         if f["kind"] in NON_ASSET_KINDS:
             f["status"] = STATUS_NON_ASSET
+        elif f["rel"] == BUILD_REL:
+            f["status"] = STATUS_BUILD if not direct and not al else STATUS_UNUSED
         elif direct:
             f["status"] = STATUS_USED
         elif al:
@@ -314,6 +361,7 @@ def main():
     used = [f for f in asset_files if f["status"].startswith("使用中")]
     unused = [f for f in asset_files if f["status"] == STATUS_UNUSED]
     non_asset = [f for f in files if f["status"] == STATUS_NON_ASSET]
+    builds = [f for f in asset_files if f["status"] == STATUS_BUILD]
     total_bytes = sum(f["size"] for f in files)
 
     # 目录 -> policy
@@ -338,7 +386,8 @@ def main():
         print(f"文件 {len(files)}；素材 {len(asset_files)}；使用中 {len(used)}；未使用 {len(unused)}")
         orphans = sorted(set(known_dirs) - covered_groups - set(EXTRA_SOURCES))
         print("未被任何 policy 或文档登记覆盖的目录：", ", ".join(orphans) or "无")
-        return 0 if not unused else 1
+        print(f"Verified art-build-only inputs: {len(builds)}")
+        return 0 if not unused and len(builds) == 1 else 1
 
     by_group = defaultdict(list)
     for f in files:
@@ -383,6 +432,7 @@ def main():
     add(f"| └ 运行时映射表 | {len(mapped)} |")
     add(f"| └ 音频名加载 | {len(audio_named)} |")
     add(f"| 未使用 | {len(unused)}（{len(unused)/max(1,len(asset_files))*100:.1f}%） |")
+    add(f"| {STATUS_BUILD} | {len(builds)} |")
     add(f"| 非素材文件 | {len(non_asset)} |")
     add(f"| 磁盘占用 | {fmt_size(total_bytes)} |")
     add("")
@@ -511,7 +561,7 @@ def main():
         "root": "game/assets",
         "counts": {
             "files": len(files), "assets": len(asset_files),
-            "used": len(used), "unused": len(unused), "non_asset": len(non_asset),
+            "used": len(used), "build_inputs": len(builds), "unused": len(unused), "non_asset": len(non_asset),
         },
         "files": [
             {

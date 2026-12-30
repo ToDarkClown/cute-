@@ -1,0 +1,670 @@
+{
+  "checks": [
+    {
+      "label": "actual default scene and fresh formal account; no candidate slot",
+      "ok": true
+    },
+    {
+      "label": "resolve project main scene like a normal launch",
+      "ok": true
+    },
+    {
+      "label": "formal root actually instantiated",
+      "ok": true
+    },
+    {
+      "label": "default player initialized without debug override",
+      "ok": true
+    },
+    {
+      "label": "normal wallet, no dev/quick/QA host or model",
+      "ok": true
+    },
+    {
+      "label": "isolated wardrobe owns m18_skin_corgi_stickdog",
+      "ok": true
+    },
+    {
+      "label": "isolated wardrobe owns m18_comp_heli",
+      "ok": true
+    },
+    {
+      "label": "isolated wardrobe owns m18_wing_gold",
+      "ok": true
+    },
+    {
+      "label": "isolated wardrobe owns m18_over_champion",
+      "ok": true
+    },
+    {
+      "label": "isolated wardrobe owns m18_back_stool",
+      "ok": true
+    },
+    {
+      "label": "isolated wardrobe owns m18_skin_healer_neon",
+      "ok": true
+    },
+    {
+      "label": "isolated wardrobe owns m18_comp_brain",
+      "ok": true
+    },
+    {
+      "label": "isolated wardrobe owns m18_wing_tube",
+      "ok": true
+    },
+    {
+      "label": "isolated wardrobe owns m18_over_certified",
+      "ok": true
+    },
+    {
+      "label": "isolated wardrobe owns m18_back_chair",
+      "ok": true
+    },
+    {
+      "label": "no wallet mutation or artificial coin popup",
+      "ok": true
+    },
+    {
+      "label": "plain same skin bigmouth",
+      "ok": true
+    },
+    {
+      "label": "correct pet visible bigmouth",
+      "ok": true
+    },
+    {
+      "label": "no menu or transient purchase/mode toast in P0 sample",
+      "ok": true
+    },
+    {
+      "label": "unobstructed plain pet, zero cutoff in its rectangular OS region bigmouth",
+      "ok": true
+    },
+    {
+      "label": "all four dynamic slots equipped bigmouth",
+      "ok": true
+    },
+    {
+      "label": "no menu or transient purchase/mode toast in P0 sample",
+      "ok": true
+    },
+    {
+      "label": "valid system-region evidence bigmouth-idle-right",
+      "ok": true
+    },
+    {
+      "label": "actual tested facing/pose bigmouth-idle-right",
+      "ok": true
+    },
+    {
+      "label": "same native input/render region as skin alone bigmouth-idle-right",
+      "ok": true
+    },
+    {
+      "label": "rendered pixels plus transparent pass-through bigmouth-idle-right",
+      "ok": true
+    },
+    {
+      "label": "no meaningful alpha outside actual Windows region bigmouth-idle-right lost=0.0",
+      "ok": true
+    },
+    {
+      "label": "no menu or transient purchase/mode toast in P0 sample",
+      "ok": true
+    },
+    {
+      "label": "valid system-region evidence bigmouth-idle-left",
+      "ok": true
+    },
+    {
+      "label": "actual tested facing/pose bigmouth-idle-left",
+      "ok": true
+    },
+    {
+      "label": "same native input/render region as skin alone bigmouth-idle-left",
+      "ok": true
+    },
+    {
+      "label": "rendered pixels plus transparent pass-through bigmouth-idle-left",
+      "ok": true
+    },
+    {
+      "label": "no meaningful alpha outside actual Windows region bigmouth-idle-left lost=0.0",
+      "ok": true
+    },
+    {
+      "label": "no menu or transient purchase/mode toast in P0 sample",
+      "ok": true
+    },
+    {
+      "label": "valid system-region evidence bigmouth-sleep_loop-right",
+      "ok": true
+    },
+    {
+      "label": "actual tested facing/pose bigmouth-sleep_loop-right",
+      "ok": true
+    },
+    {
+      "label": "same native input/render region as skin alone bigmouth-sleep_loop-right",
+      "ok": true
+    },
+    {
+      "label": "rendered pixels plus transparent pass-through bigmouth-sleep_loop-right",
+      "ok": true
+    },
+    {
+      "label": "no meaningful alpha outside actual Windows region bigmouth-sleep_loop-right lost=0.0",
+      "ok": true
+    },
+    {
+      "label": "no menu or transient purchase/mode toast in P0 sample",
+      "ok": true
+    },
+    {
+      "label": "valid system-region evidence bigmouth-sleep_loop-left",
+      "ok": true
+    },
+    {
+      "label": "actual tested facing/pose bigmouth-sleep_loop-left",
+      "ok": true
+    },
+    {
+      "label": "same native input/render region as skin alone bigmouth-sleep_loop-left",
+      "ok": true
+    },
+    {
+      "label": "rendered pixels plus transparent pass-through bigmouth-sleep_loop-left",
+      "ok": true
+    },
+    {
+      "label": "no meaningful alpha outside actual Windows region bigmouth-sleep_loop-left lost=0.0",
+      "ok": true
+    },
+    {
+      "label": "plain same skin healer",
+      "ok": true
+    },
+    {
+      "label": "correct pet visible healer",
+      "ok": true
+    },
+    {
+      "label": "no menu or transient purchase/mode toast in P0 sample",
+      "ok": true
+    },
+    {
+      "label": "unobstructed plain pet, zero cutoff in its rectangular OS region healer",
+      "ok": true
+    },
+    {
+      "label": "all four dynamic slots equipped healer",
+      "ok": true
+    },
+    {
+      "label": "no menu or transient purchase/mode toast in P0 sample",
+      "ok": true
+    },
+    {
+      "label": "valid system-region evidence healer-idle-right",
+      "ok": true
+    },
+    {
+      "label": "actual tested facing/pose healer-idle-right",
+      "ok": true
+    },
+    {
+      "label": "same native input/render region as skin alone healer-idle-right",
+      "ok": true
+    },
+    {
+      "label": "rendered pixels plus transparent pass-through healer-idle-right",
+      "ok": true
+    },
+    {
+      "label": "no meaningful alpha outside actual Windows region healer-idle-right lost=0.0",
+      "ok": true
+    },
+    {
+      "label": "no menu or transient purchase/mode toast in P0 sample",
+      "ok": true
+    },
+    {
+      "label": "valid system-region evidence healer-idle-left",
+      "ok": true
+    },
+    {
+      "label": "actual tested facing/pose healer-idle-left",
+      "ok": true
+    },
+    {
+      "label": "same native input/render region as skin alone healer-idle-left",
+      "ok": true
+    },
+    {
+      "label": "rendered pixels plus transparent pass-through healer-idle-left",
+      "ok": true
+    },
+    {
+      "label": "no meaningful alpha outside actual Windows region healer-idle-left lost=0.0",
+      "ok": true
+    },
+    {
+      "label": "no menu or transient purchase/mode toast in P0 sample",
+      "ok": true
+    },
+    {
+      "label": "valid system-region evidence healer-sleep_loop-right",
+      "ok": true
+    },
+    {
+      "label": "actual tested facing/pose healer-sleep_loop-right",
+      "ok": true
+    },
+    {
+      "label": "same native input/render region as skin alone healer-sleep_loop-right",
+      "ok": true
+    },
+    {
+      "label": "rendered pixels plus transparent pass-through healer-sleep_loop-right",
+      "ok": true
+    },
+    {
+      "label": "no meaningful alpha outside actual Windows region healer-sleep_loop-right lost=0.0",
+      "ok": true
+    },
+    {
+      "label": "no menu or transient purchase/mode toast in P0 sample",
+      "ok": true
+    },
+    {
+      "label": "valid system-region evidence healer-sleep_loop-left",
+      "ok": true
+    },
+    {
+      "label": "actual tested facing/pose healer-sleep_loop-left",
+      "ok": true
+    },
+    {
+      "label": "same native input/render region as skin alone healer-sleep_loop-left",
+      "ok": true
+    },
+    {
+      "label": "rendered pixels plus transparent pass-through healer-sleep_loop-left",
+      "ok": true
+    },
+    {
+      "label": "no meaningful alpha outside actual Windows region healer-sleep_loop-left lost=0.0",
+      "ok": true
+    }
+  ],
+  "complete": true,
+  "failures": [],
+  "host": {
+    "actual_user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m18r_pet_rgn_1798610268792088800_fp_ij376/appdata/GardenGuard",
+    "cleared": [],
+    "engine": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "entry_check": {
+      "isolated_expected": "D:/code/rabbit new art/cute-/tmp/s5_m18r_pet_rgn_1798610268792088800_fp_ij376/appdata/GardenGuard",
+      "namespace": "GardenGuard",
+      "old_override_absent": true,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m18r_pet_rgn_1798610268792088800_fp_ij376/appdata/GardenGuard"
+    },
+    "fresh_slot": true,
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "id": "G001",
+    "initial_wallet": 6000,
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "namespace": "GardenGuard",
+    "scene": "res://scenes/garden_guard/campaign.tscn"
+  },
+  "native_alpha": {
+    "bigmouth-idle-left": {
+      "client_offset": [
+        0.0,
+        0.0
+      ],
+      "clip": "idle",
+      "dpi": 192.0,
+      "facing": true,
+      "kind": 2.0,
+      "loss_bbox": null,
+      "lost_alpha_gt127": 0.0,
+      "lost_alpha_gt32": 0.0,
+      "lost_alpha_gt8": 0.0,
+      "lost_nonzero": 0.0,
+      "mask_bounds": [
+        124.0,
+        128.0,
+        595.0,
+        612.0
+      ],
+      "native_mask_sha": "4f352439544e5f69e2fdd72478d4b2ffe0fc4c604f149fe6e4083ab4b5d44a9e",
+      "nonzero": 104591.0,
+      "physical_client": [
+        817.0,
+        693.0
+      ],
+      "rectangles": 1.0,
+      "region_area": 227964.0,
+      "region_source": "GetWindowRgn/GetRegionData",
+      "viewport": [
+        817.0,
+        692.0
+      ]
+    },
+    "bigmouth-idle-right": {
+      "client_offset": [
+        0.0,
+        0.0
+      ],
+      "clip": "idle",
+      "dpi": 192.0,
+      "facing": false,
+      "kind": 2.0,
+      "loss_bbox": null,
+      "lost_alpha_gt127": 0.0,
+      "lost_alpha_gt32": 0.0,
+      "lost_alpha_gt8": 0.0,
+      "lost_nonzero": 0.0,
+      "mask_bounds": [
+        124.0,
+        128.0,
+        595.0,
+        612.0
+      ],
+      "native_mask_sha": "4f352439544e5f69e2fdd72478d4b2ffe0fc4c604f149fe6e4083ab4b5d44a9e",
+      "nonzero": 104483.0,
+      "physical_client": [
+        817.0,
+        693.0
+      ],
+      "rectangles": 1.0,
+      "region_area": 227964.0,
+      "region_source": "GetWindowRgn/GetRegionData",
+      "viewport": [
+        817.0,
+        692.0
+      ]
+    },
+    "bigmouth-plain": {
+      "client_offset": [
+        0.0,
+        0.0
+      ],
+      "dpi": 192.0,
+      "kind": 2.0,
+      "loss_bbox": null,
+      "lost_alpha_gt127": 0.0,
+      "lost_alpha_gt32": 0.0,
+      "lost_alpha_gt8": 0.0,
+      "lost_nonzero": 0.0,
+      "mask_bounds": [
+        124.0,
+        128.0,
+        595.0,
+        612.0
+      ],
+      "native_mask_sha": "4f352439544e5f69e2fdd72478d4b2ffe0fc4c604f149fe6e4083ab4b5d44a9e",
+      "nonzero": 43500.0,
+      "physical_client": [
+        817.0,
+        693.0
+      ],
+      "rectangles": 1.0,
+      "region_area": 227964.0,
+      "region_source": "GetWindowRgn/GetRegionData",
+      "viewport": [
+        817.0,
+        692.0
+      ]
+    },
+    "bigmouth-sleep_loop-left": {
+      "client_offset": [
+        0.0,
+        0.0
+      ],
+      "clip": "sleep_loop",
+      "dpi": 192.0,
+      "facing": true,
+      "kind": 2.0,
+      "loss_bbox": null,
+      "lost_alpha_gt127": 0.0,
+      "lost_alpha_gt32": 0.0,
+      "lost_alpha_gt8": 0.0,
+      "lost_nonzero": 0.0,
+      "mask_bounds": [
+        124.0,
+        128.0,
+        595.0,
+        612.0
+      ],
+      "native_mask_sha": "4f352439544e5f69e2fdd72478d4b2ffe0fc4c604f149fe6e4083ab4b5d44a9e",
+      "nonzero": 88293.0,
+      "physical_client": [
+        817.0,
+        693.0
+      ],
+      "rectangles": 1.0,
+      "region_area": 227964.0,
+      "region_source": "GetWindowRgn/GetRegionData",
+      "viewport": [
+        817.0,
+        692.0
+      ]
+    },
+    "bigmouth-sleep_loop-right": {
+      "client_offset": [
+        0.0,
+        0.0
+      ],
+      "clip": "sleep_loop",
+      "dpi": 192.0,
+      "facing": false,
+      "kind": 2.0,
+      "loss_bbox": null,
+      "lost_alpha_gt127": 0.0,
+      "lost_alpha_gt32": 0.0,
+      "lost_alpha_gt8": 0.0,
+      "lost_nonzero": 0.0,
+      "mask_bounds": [
+        124.0,
+        128.0,
+        595.0,
+        612.0
+      ],
+      "native_mask_sha": "4f352439544e5f69e2fdd72478d4b2ffe0fc4c604f149fe6e4083ab4b5d44a9e",
+      "nonzero": 91452.0,
+      "physical_client": [
+        817.0,
+        693.0
+      ],
+      "rectangles": 1.0,
+      "region_area": 227964.0,
+      "region_source": "GetWindowRgn/GetRegionData",
+      "viewport": [
+        817.0,
+        692.0
+      ]
+    },
+    "healer-idle-left": {
+      "client_offset": [
+        0.0,
+        0.0
+      ],
+      "clip": "idle",
+      "dpi": 192.0,
+      "facing": true,
+      "kind": 2.0,
+      "loss_bbox": null,
+      "lost_alpha_gt127": 0.0,
+      "lost_alpha_gt32": 0.0,
+      "lost_alpha_gt8": 0.0,
+      "lost_nonzero": 0.0,
+      "mask_bounds": [
+        124.0,
+        128.0,
+        595.0,
+        612.0
+      ],
+      "native_mask_sha": "4f352439544e5f69e2fdd72478d4b2ffe0fc4c604f149fe6e4083ab4b5d44a9e",
+      "nonzero": 96560.0,
+      "physical_client": [
+        817.0,
+        693.0
+      ],
+      "rectangles": 1.0,
+      "region_area": 227964.0,
+      "region_source": "GetWindowRgn/GetRegionData",
+      "viewport": [
+        817.0,
+        692.0
+      ]
+    },
+    "healer-idle-right": {
+      "client_offset": [
+        0.0,
+        0.0
+      ],
+      "clip": "idle",
+      "dpi": 192.0,
+      "facing": false,
+      "kind": 2.0,
+      "loss_bbox": null,
+      "lost_alpha_gt127": 0.0,
+      "lost_alpha_gt32": 0.0,
+      "lost_alpha_gt8": 0.0,
+      "lost_nonzero": 0.0,
+      "mask_bounds": [
+        124.0,
+        128.0,
+        595.0,
+        612.0
+      ],
+      "native_mask_sha": "4f352439544e5f69e2fdd72478d4b2ffe0fc4c604f149fe6e4083ab4b5d44a9e",
+      "nonzero": 93492.0,
+      "physical_client": [
+        817.0,
+        693.0
+      ],
+      "rectangles": 1.0,
+      "region_area": 227964.0,
+      "region_source": "GetWindowRgn/GetRegionData",
+      "viewport": [
+        817.0,
+        692.0
+      ]
+    },
+    "healer-plain": {
+      "client_offset": [
+        0.0,
+        0.0
+      ],
+      "dpi": 192.0,
+      "kind": 2.0,
+      "loss_bbox": null,
+      "lost_alpha_gt127": 0.0,
+      "lost_alpha_gt32": 0.0,
+      "lost_alpha_gt8": 0.0,
+      "lost_nonzero": 0.0,
+      "mask_bounds": [
+        124.0,
+        128.0,
+        595.0,
+        612.0
+      ],
+      "native_mask_sha": "4f352439544e5f69e2fdd72478d4b2ffe0fc4c604f149fe6e4083ab4b5d44a9e",
+      "nonzero": 55877.0,
+      "physical_client": [
+        817.0,
+        693.0
+      ],
+      "rectangles": 1.0,
+      "region_area": 227964.0,
+      "region_source": "GetWindowRgn/GetRegionData",
+      "viewport": [
+        817.0,
+        692.0
+      ]
+    },
+    "healer-sleep_loop-left": {
+      "client_offset": [
+        0.0,
+        0.0
+      ],
+      "clip": "sleep_loop",
+      "dpi": 192.0,
+      "facing": true,
+      "kind": 2.0,
+      "loss_bbox": null,
+      "lost_alpha_gt127": 0.0,
+      "lost_alpha_gt32": 0.0,
+      "lost_alpha_gt8": 0.0,
+      "lost_nonzero": 0.0,
+      "mask_bounds": [
+        124.0,
+        128.0,
+        595.0,
+        612.0
+      ],
+      "native_mask_sha": "4f352439544e5f69e2fdd72478d4b2ffe0fc4c604f149fe6e4083ab4b5d44a9e",
+      "nonzero": 78910.0,
+      "physical_client": [
+        817.0,
+        693.0
+      ],
+      "rectangles": 1.0,
+      "region_area": 227964.0,
+      "region_source": "GetWindowRgn/GetRegionData",
+      "viewport": [
+        817.0,
+        692.0
+      ]
+    },
+    "healer-sleep_loop-right": {
+      "client_offset": [
+        0.0,
+        0.0
+      ],
+      "clip": "sleep_loop",
+      "dpi": 192.0,
+      "facing": false,
+      "kind": 2.0,
+      "loss_bbox": null,
+      "lost_alpha_gt127": 0.0,
+      "lost_alpha_gt32": 0.0,
+      "lost_alpha_gt8": 0.0,
+      "lost_nonzero": 0.0,
+      "mask_bounds": [
+        124.0,
+        128.0,
+        595.0,
+        612.0
+      ],
+      "native_mask_sha": "4f352439544e5f69e2fdd72478d4b2ffe0fc4c604f149fe6e4083ab4b5d44a9e",
+      "nonzero": 76939.0,
+      "physical_client": [
+        817.0,
+        693.0
+      ],
+      "rectangles": 1.0,
+      "region_area": 227964.0,
+      "region_source": "GetWindowRgn/GetRegionData",
+      "viewport": [
+        817.0,
+        692.0
+      ]
+    }
+  },
+  "scope": "Developer-controlled full formal app / actual GetWindowRgn rect runs, no other windows recorded. Isolation-only item ownership and sleep input; not shopping QA or human gameplay."
+}

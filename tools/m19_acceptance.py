@@ -79,6 +79,8 @@ def probe(args):
     name=args.name
     if not re.fullmatch(r'm19_[a-z0-9_]{1,56}',name) or not (GAME/'tests'/(name+'.gd')).is_file():raise ValueError('Missing or invalid M19 acceptance driver')
     config=(GAME/'project.godot').read_text('utf-8-sig')
+    from m20_source_gate import preflight
+    preflight(GAME) # Current source preflight, never a substitute for per-component evidence.
     if 'run/main_scene="res://scenes/garden_guard/campaign.tscn"' not in config or 'config/custom_user_dir_name="GardenGuard"' not in config:raise ValueError('Formal host/namespace mismatch')
     if args.case and not re.fullmatch(r'[a-zA-Z0-9_-]{1,48}',args.case):raise ValueError('Invalid controlled case')
     with desktop_lock():
@@ -117,7 +119,7 @@ def probe(args):
         if args.capture:cmd+=['--m19-capture']
         if args.case:cmd+=['--case='+args.case]
         pre=identity();write(dest/'before.json',pre)
-        meta=dict(scope='Developer-operated native window' if args.visible else 'Headless model/integration',isolation=dirs,fixture_terms=args.fixture_terms,command=cmd,start_utc=stamp())
+        meta=dict(qualification='M19 component / isolated model and UI per fixture; never an M20 whole-game pass',scope='Developer-operated native window' if args.visible else 'Headless model/integration',isolation=dirs,fixture_terms=args.fixture_terms,command=cmd,start_utc=stamp())
         write(dest/'session.json',meta);print(dest,flush=True)
         start=time.monotonic();err='';rc=None;data={}
         try:

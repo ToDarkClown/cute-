@@ -10,6 +10,13 @@ var m14_home_region:=""
 var m14_skin:=""
 var m14_owned:=false
 var m14_home_spec:Dictionary={}
+# Only selected owned M18 skins use the adapter. Their original shop PNGs are unchanged.
+var m20_global_id:=""
+var m20_global_spec:Dictionary={}
+var m20_global_layout:Dictionary={}
+var m20_global_anchor:=""
+var m20_global_native:=Rect2()
+var m20_scene_bounds:Dictionary={}
 
 # Read the very same first idle frame as ActorView. Many identical newly spawned
 # actors previously forced a GPU->CPU atlas readback and alpha scan on the first HUD use.
@@ -55,6 +62,14 @@ func m14_set_render(value:bool)->void:
 		if is_instance_valid(layer):layer.queue_redraw()
 
 func active_granary_spec()->Dictionary:
+	if m32_active() and app.model.m1_layout().get("scenery","")=="B2":
+		var global_id:=LandmarkHomes.FunShop18.global_home_skin(app.model.state.profile)
+		if not global_id.is_empty():
+			if m20_global_id!=global_id:
+				m20_global_id=global_id
+				m20_global_spec=LandmarkHomes.FunShop18.landmark_home_spec(global_id)
+				m20_global_layout={}
+			if not m20_global_spec.is_empty():return m20_global_spec
 	if not m14_enabled or not m32_active():return super.active_granary_spec()
 	var layout:Dictionary=app.model.m1_layout()
 	if layout.get("scenery","")!="B2":return super.active_granary_spec()
@@ -66,6 +81,103 @@ func active_granary_spec()->Dictionary:
 		m14_home_spec=super.active_granary_spec()
 		m14_home_region=region;m14_skin=equipped;m14_owned=owned
 	return m14_home_spec
+
+# Global skins have an authored upright canvas, not four directional regional meshes.
+# Fit the unwarped opaque body inside the existing footprint. Do not invent a facing,
+# widen a doorway, move the road, or replace the real arrival/health plate/dock.
+func granary_paint_layout(spec:Dictionary,entry:Vector2)->Dictionary:
+	if not bool(spec.get("m18_global",false)) or not m32_active():return super.granary_paint_layout(spec,entry)
+	var lay:Dictionary=app.model.m1_layout()
+	var regional:Dictionary=DirectionArt.spec_for(str(lay.region),app.model.state.profile)
+	var native:Dictionary=super.granary_paint_layout(regional,entry)
+	var slot:Rect2=native.get("visible_rect",Rect2())
+	if not slot.has_area():return native
+	if m20_global_anchor==m32_terminal_key and m20_global_native==slot and not m20_global_layout.is_empty():return m20_global_layout
+	var skin:=str(spec.skin_id)
+	if not m20_scene_bounds.has(skin):
+		var both:=Rect2i()
+		var canvas:=Vector2i.ZERO
+		var images:Array=[]
+		for state:String in ["default","damaged"]:
+			var tex:=AbstractSkins18.scene_texture(skin,state)
+			if tex==null:continue
+			var image:=tex.get_image()
+			if image==null or image.is_empty():continue
+			var r:=image.get_used_rect()
+			if not r.has_area():continue
+			canvas=image.get_size()
+			var solid:=BitMap.new();solid.create_from_image_alpha(image,.55)
+			var fringe:=BitMap.new();fringe.create_from_image_alpha(image,.22)
+			images.append([solid,fringe])
+			both=r if not both.has_area() else both.merge(r)
+		if not both.has_area() or canvas==Vector2i.ZERO:return native
+		m20_scene_bounds[skin]=[both,canvas,images]
+	var bounds:Rect2=Rect2(m20_scene_bounds[skin][0])
+	var full:=Vector2(m20_scene_bounds[skin][1])
+	var factor:=minf(slot.size.x/bounds.size.x,slot.size.y/bounds.size.y)
+	var bottom:=Vector2(slot.get_center().x,slot.end.y)
+	var authored_bottom:=Vector2(bounds.get_center().x,bounds.end.y)
+	var out:=native.duplicate()
+	out.draw_rect=Rect2(bottom-authored_bottom*factor,full*factor)
+	var fitted:Dictionary=m20_real_home_fit(lay,native,out.draw_rect,bounds,m20_scene_bounds[skin][2])
+	if not fitted.is_empty():out.draw_rect=fitted.draw
+	out["global_fit"]=fitted
+	out["global_skin"]=skin
+	out["global_authored_variants"]=2
+	m20_global_anchor=m32_terminal_key;m20_global_native=slot;m20_global_layout=out
+	return out
+
+# Evaluate both authored damage states; the entire source image is scaled uniformly.
+# Search only once for an equipped scene/road, never in a simulation tick or per actor.
+func m20_home_opaque(mask:BitMap,board:Vector2,rect:Rect2)->bool:
+	var uv:Vector2=(board-rect.position)/rect.size
+	if uv.x<0 or uv.x>=1 or uv.y<0 or uv.y>=1:return false
+	var p:=Vector2i((uv*Vector2(mask.get_size())).floor())
+	return mask.get_bitv(p)
+
+func m20_real_home_fit(lay:Dictionary,native:Dictionary,start:Rect2,bounds:Rect2,images:Array)->Dictionary:
+	var dirs:Dictionary=Terminal.directions(lay,0)
+	var points:Dictionary=DirectionArt.sample_lists(lay,dirs)
+	var end:Vector2=native.door
+	var face:=Vector2(dirs.face)
+	var cross:=Vector2(-face.y,face.x)
+	var original:Rect2=native.visible_rect
+	var plate:Vector2=granary_plate_position(original)-MAP_ORIGIN
+	var blocked:Array=[]
+	for pt:Vector2 in points.pads:
+		for delta in [Vector2.ZERO,Vector2(5,0),Vector2(-5,0),Vector2(0,5),Vector2(0,-5)]:blocked.append(pt+delta)
+	blocked.append_array(points.chest);blocked.append_array(points.road)
+	for side:float in [-45.,-24.,0.,24.,45.]:
+		for h:float in [-10.,0.,10.]:blocked.append(plate+Vector2(side,h))
+	var best:Dictionary={}
+	var least:=INF
+	for ratio:float in [1.,1.06,1.12,1.18]:
+		for push:float in [0.,3.,6.,9.,12.,-3.,-6.]:
+			for across:float in [0.,-3.,3.,-6.,6.]:
+				var delta:=face*push+cross*across
+				var rect:=Rect2(end+(start.position-end)*ratio+delta,start.size*ratio)
+				var s:=rect.size/Vector2((images[0][0] as BitMap).get_size())
+				var vis:=Rect2(rect.position+bounds.position*s,bounds.size*s)
+				if not DoorFit.OUT.encloses(vis):continue
+				# To beat the best, all states must cover the cap. If the stylised art
+				# has a hole, never paint over it, generate a side or substitute another skin.
+				var missed:=0;var rejected:=false
+				for masks:Array in images:
+					var misses:=0
+					for p:Vector2 in points.cap:
+						if not m20_home_opaque(masks[0],p,rect):misses+=1
+					missed=maxi(missed,misses)
+				var score:=float(missed)*10000.+(ratio-1.)*48.+delta.length()*.9
+				if score>=least:continue
+				for p:Vector2 in blocked:
+					if not vis.has_point(p):continue
+					for masks:Array in images:
+						if m20_home_opaque(masks[1],p,rect):rejected=true;break
+					if rejected:break
+				if rejected:continue
+				least=score;best={"draw":rect,"visible_art":vis,"ratio":ratio,"dx":delta.x,"dy":delta.y,"missed":missed,"cap_points":points.cap.size(),"protected_points":blocked.size(),"protected_conflicts":0}
+				if missed==0 and ratio==1. and delta==Vector2.ZERO:return best
+	return best
 
 func draw_sluice_plaque()->void:
 	if not m14_enabled or not m32_active() or not m1_on() or not is_instance_valid(m3_goal_ink):

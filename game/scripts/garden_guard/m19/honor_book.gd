@@ -4,6 +4,7 @@ signal close_requested
 signal codex_requested(tab:int, id:String)
 signal level_requested(gid:String)
 signal album_requested
+signal graduation_requested
 const Discovery=preload("res://scripts/garden_guard/s7_campaign_discovery.gd")
 const BossArt=preload("res://scripts/garden_guard/s7_5b_regional_boss.gd")
 const ORDER:=["regions","partners","bosses","treasure","games","graduation"]
@@ -367,6 +368,8 @@ func _graduation(p:Control)->void:
 		var pin:=_picture(gallery,Pins.texture(str(r.id)),42)
 		if not r.get("complete",false):pin.modulate=Color("b5b8a9")
 		pin.tooltip_text=str(r.get("name",r.id))
+	if earned:
+		_button(p,"回看毕业合影",func():graduation_requested.emit(),true,"M20GraduationReplay")
 	_progress(p,n,count)
 	_label(p,"守住的关卡    "+_count(n,count),16,MOSS,true)
 	_wrap_tip(p,"只看主线通关足迹。不需要收齐宝物、伙伴形态、装扮或游园纪录；这枚纪念章也不会发放金币。")

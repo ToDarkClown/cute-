@@ -148,6 +148,10 @@ def main(argv=None):
     return 0
 
 
+if __name__ == '__main__':
+    from m20_legacy_entry import require_legacy
+    require_legacy('play_rework')
+
 if __name__ == "__main__":
     raise SystemExit(main())
 

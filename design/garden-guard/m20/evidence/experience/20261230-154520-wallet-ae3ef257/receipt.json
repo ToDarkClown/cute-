@@ -1,0 +1,39 @@
+{
+  "case": "wallet",
+  "dirs": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-ae3ef25707d64d7aa52c650705a859d0\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-ae3ef25707d64d7aa52c650705a859d0\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-ae3ef25707d64d7aa52c650705a859d0\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-ae3ef25707d64d7aa52c650705a859d0\\TMP"
+  },
+  "cmd": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--accessibility",
+    "disabled",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m20\\evidence\\experience\\20261230-154520-wallet-ae3ef257\\godot.log",
+    "--script",
+    "res://tests/m20_experience_probe.gd",
+    "--headless",
+    "--",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m20\\evidence\\experience\\20261230-154520-wallet-ae3ef257\\m20_experience_probe.json",
+    "--test-user",
+    "--case=wallet"
+  ],
+  "fixture": "synthetic terms previously accepted, isolated only",
+  "utc": "2026-12-30T07:45:20.393263+00:00",
+  "exit": 0,
+  "seconds": 11.0,
+  "exited": true,
+  "error": "",
+  "engine_errors": [],
+  "notes": [],
+  "evidence_complete": true,
+  "checks": 43,
+  "observed_failures": [],
+  "product_failures": [],
+  "product_pass": true,
+  "report_sha256": "fd73f7e6f3e30c996fcaa7149e7ab0915166182167b88690696277e5e1c465bf"
+}

@@ -1,5 +1,11 @@
 # 素材与文档检查工具
 
+## 当前唯一正式入口（M20）
+
+- 玩家手动启动：仓库根 `play.cmd`。唯一正式项目是 `game/project.godot`，默认 `res://scenes/garden_guard/campaign.tscn`，个人档命名空间 `GardenGuard`。开发、测试禁止启动个人档。
+- 开发试玩：`tools/play_fresh.cmd`（隔离自然新档）或 `tools/play_level.cmd G143`（指定关、正常成长夹具）。卡册、荣誉、柯基工具仅为专项预览。不要使用旧构建、`tools/play.cmd`（不存在）、旧 app.tscn 或 --preview 作为正式入口。
+- 正式 QA 必须执行 M20 运行来源核验：每个实际验收进程在功能断言前调用 `res://tests/m20_formal_source.gd` 的 `inspect`，拒绝不符后终止，并独立验证回执。仅窗口标题、内部 bigmouth ID、另一次启动的截图不能证明当前场次。不得将旧 S5、历史候选、展示夹具或准备命令计作正式通过。详见 [M20 入口与来源](../design/garden-guard/m20/M20-entry.md)。
+
 ## S5 支援怪上线后的关卡数值调整（2026-11-25）
 
 主线 G001–G100 和经典／挑战 L01–L09、C01–C03 的新出征读取 `game/data/s5_battle_tuning.json`。波次预告、地图编辑器、工作台的内置关卡信息和战斗共用同一出怪队列。新关按独立的数值版本保存生命、攻速和出场表，旧战斗快照保留原数值。

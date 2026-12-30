@@ -1,0 +1,4565 @@
+{
+  "source": "c828708d",
+  "renderer_sha256": "4ba1f62442eff858a6761dd8478dbf0b05fdf0a47f383b321238a0de9db65136",
+  "filter": "same-phase RGBA; all 224 cells independently inspected for bounds; no Godot launched",
+  "icons": {
+    "m18_over_power": {
+      "original_edge_max": 18,
+      "inset_pixels": 3,
+      "new_edge_max": 0
+    },
+    "m18_wing_bags": {
+      "original_edge_max": 8,
+      "inset_pixels": 3,
+      "new_edge_max": 0
+    }
+  },
+  "assets": {
+    "skins/m18_skin_cat_neon/battle.png": {
+      "before": "eaad95aeed3b34854c9c59c7afe1f21675c7d4f33de90a321bde467ce36dacf5",
+      "after": "494c8f5bfdb225ec4ae1927b8427ab5e1d1625d57c67a7e5989ae82a05d625b7"
+    },
+    "skins/m18_skin_cat_neon/life.png": {
+      "before": "21fb46d6c55bb06db8fb8434f7a1fbb7d361a7d57b3b86d42309aa40c351242e",
+      "after": "9069e4f68c5dd02e2d1261cd6b15de3fb80c961100f3cd3202fb2129b3f2c807"
+    },
+    "skins/m18_skin_healer_neon/battle.png": {
+      "before": "b9230c7f64c2ef170f3596f83985e881c5fc7f5038889c70bd10ec11714f135b",
+      "after": "9552e8c752aef18ee9d615e7374468e3e3d0711f4a8858d15a5fe548ce9de3d0"
+    },
+    "skins/m18_skin_healer_neon/life.png": {
+      "before": "1b9d13968a61d2c2707bac387f3ac9cb9506c2733da530d15cdd1e89da6bc0ec",
+      "after": "4bf1446cb74ab090219ebed65123f6344e1ec3234eb13295f1c6e82341af766e"
+    },
+    "skins/m18_skin_mushroom_neon/battle.png": {
+      "before": "b0a66cecb4a3a6bd06c640b25b429536b4f4627b68c628f4081e3cc6cef66991",
+      "after": "7a1c0887f578dedddcf0759cf2dd28f90fda1ce67464ecbf6ba8f971600e6102"
+    },
+    "skins/m18_skin_mushroom_neon/life.png": {
+      "before": "33b36ca824b24ac83deb90d0b61bc17e19b7589309f92d3864512143d3de6e7f",
+      "after": "f449532c8e83b15bf26ce1f5471ea5aae76a5d6ddde9056314d91d9718f70ee0"
+    },
+    "skins/m18_skin_bell_neon/battle.png": {
+      "before": "057cc84998936d05c06d7d1e03fe54fd0efa9ea0bf4bddc0c29b1fdf0dbe146d",
+      "after": "3f988e7bc0499236d2cc18fdc7a5134256385f93dd704d8c9a257d5f8fba619a"
+    },
+    "skins/m18_skin_bell_neon/life.png": {
+      "before": "1d777c1bac0dfc86411672e4a9283a658aec2e145ee3fee3dcbc6882912959a6",
+      "after": "0092b18abac38b4e1b57f9d6876afb69cdf42e74521cd4be31b62a4046e5a807"
+    },
+    "skins/m18_skin_longneck_neon/battle.png": {
+      "before": "54b9dbda27adf3fbc1a071accdeb2724a34ef70438314a05582c7e0e4aa6ffce",
+      "after": "846e4100ef75544c755231819b29083f0c17a2261e7bc65eaf4abf6ecc41ffef"
+    },
+    "skins/m18_skin_longneck_neon/life.png": {
+      "before": "edeb1ae5d0b284bee0f612785c048c2a10f424af3c4896260587cbc016d17b57",
+      "after": "7571a2237266b197a5ef15809b546fc42b4220d6a32248b27f7a457365590d45"
+    },
+    "skins/m18_skin_chicken_neon/battle.png": {
+      "before": "f00e0923e6bfcc3f77cbd884404c32ee9fee317b02484746cd44175fbe085ce2",
+      "after": "aae2d9697da976117da5014c2de6bac1df002b4a2408ebe8d8586775222499c2"
+    },
+    "skins/m18_skin_chicken_neon/life.png": {
+      "before": "14122b46d3956e314cf7bf1f645aa65d163853225c26146c11d47fa1ced0ed81",
+      "after": "9fdb19750e5fc02a9a12ea2d37a4371596ac1c4786f4086ce8774b173ac2b9cf"
+    },
+    "scenes/m18_home_neon/default.png": {
+      "before": "f8718cb15a15e5caaa0ac4559225cb4f0b4cee5177aea36f7a8f6e5c0f1a6b6e",
+      "after": "0d379cd2c9407bc44eb8fd090b925a971227a08781a39d66de5c22753756305e"
+    },
+    "scenes/m18_home_neon/thumb.png": {
+      "before": "e9d41805cab7580c878f20c20725480d1abba801e58c8401176b593646e5756f",
+      "after": "eeb06009cf6501530e3bcd8c0eeb899e3cf9ccbf72a6a46901628003994189af"
+    },
+    "icons/m18_over_power.png": {
+      "before": "041339eb036add03c4deb65024d6c93e0ccb06330d5ded4dcf8f2bffc50b460a",
+      "after": "8ddd3adda43337d735011f455b154c0d35ed853aa8965f6552d994ec68ec3722"
+    },
+    "icons/m18_wing_bags.png": {
+      "before": "90cee012cd3e29b5caec73b571194e2266f25a9e2fc39da2e0f20b07d150de6a",
+      "after": "75604d46b425bda0a42c66648dd4386a78e76c4a0eb5b93c9ecc06f1cd201e71"
+    }
+  },
+  "cells": [
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 0,
+      "alpha70": [
+        28,
+        48,
+        219,
+        225
+      ],
+      "alpha190": [
+        29,
+        49,
+        217,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "6b27586c3b4d5680f6c3f4ee3e77d2f5a5f8caa91ec3db41009f34fb65db5a85",
+      "after_rgba_sha256": "6b27586c3b4d5680f6c3f4ee3e77d2f5a5f8caa91ec3db41009f34fb65db5a85"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 1,
+      "alpha70": [
+        31,
+        45,
+        220,
+        225
+      ],
+      "alpha190": [
+        32,
+        47,
+        219,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3d58cba8aabfdba235e70cccb8b1f54122810b981e55582f7e2dfb10cf8b3900",
+      "after_rgba_sha256": "3d58cba8aabfdba235e70cccb8b1f54122810b981e55582f7e2dfb10cf8b3900"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 2,
+      "alpha70": [
+        28,
+        48,
+        219,
+        225
+      ],
+      "alpha190": [
+        29,
+        49,
+        217,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "6b27586c3b4d5680f6c3f4ee3e77d2f5a5f8caa91ec3db41009f34fb65db5a85",
+      "after_rgba_sha256": "6b27586c3b4d5680f6c3f4ee3e77d2f5a5f8caa91ec3db41009f34fb65db5a85"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 3,
+      "alpha70": [
+        25,
+        51,
+        218,
+        225
+      ],
+      "alpha190": [
+        27,
+        52,
+        216,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7de10f03748a5450fc9293dfce970235dbbe384730e494ffb94ff050f755a447",
+      "after_rgba_sha256": "7de10f03748a5450fc9293dfce970235dbbe384730e494ffb94ff050f755a447"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 4,
+      "alpha70": [
+        16,
+        58,
+        224,
+        226
+      ],
+      "alpha190": [
+        17,
+        59,
+        222,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "ab203559dfca0cc3879d647aab8ef772c5a362ce74ed41d50c09d4623a3fe463",
+      "after_rgba_sha256": "ab203559dfca0cc3879d647aab8ef772c5a362ce74ed41d50c09d4623a3fe463"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 5,
+      "alpha70": [
+        31,
+        45,
+        220,
+        225
+      ],
+      "alpha190": [
+        32,
+        47,
+        219,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "c7eab0a4d06d6cd7887ea30711a59c26ac37acf8dc7147edfa3f473f91b4cb7a",
+      "after_rgba_sha256": "c7eab0a4d06d6cd7887ea30711a59c26ac37acf8dc7147edfa3f473f91b4cb7a"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 6,
+      "alpha70": [
+        23,
+        66,
+        219,
+        225
+      ],
+      "alpha190": [
+        24,
+        68,
+        217,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "66d92782332f9ec7cc65c810ea064648327d22059d05263e44aa73d04cad630a",
+      "after_rgba_sha256": "1cb329911974eee068959233726505b61139689de8e76c177d63d1d130c111d2"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 7,
+      "alpha70": [
+        25,
+        51,
+        218,
+        225
+      ],
+      "alpha190": [
+        27,
+        52,
+        216,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2576faf546976ae009c0c3b2ba9f6efa9191de4772ac91563d2ea4c848337d08",
+      "after_rgba_sha256": "2576faf546976ae009c0c3b2ba9f6efa9191de4772ac91563d2ea4c848337d08"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 8,
+      "alpha70": [
+        20,
+        52,
+        216,
+        225
+      ],
+      "alpha190": [
+        21,
+        54,
+        214,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "c3a291850e4f66388e3c8e059b97f7242cb3f0d2e35d0b9c4e46a1288fca1000",
+      "after_rgba_sha256": "c3a291850e4f66388e3c8e059b97f7242cb3f0d2e35d0b9c4e46a1288fca1000"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 9,
+      "alpha70": [
+        42,
+        54,
+        244,
+        225
+      ],
+      "alpha190": [
+        43,
+        56,
+        243,
+        223
+      ],
+      "changed": true,
+      "before_rgba_sha256": "c631085ad348d083099a290b7cf5945a166f611ad7d1efbca080544bba0ef90a",
+      "after_rgba_sha256": "c693ca648cd0fcbe27f68c682f1f0ae231e5dd404b5c5c9b29ab2501172553a6"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 10,
+      "alpha70": [
+        44,
+        63,
+        246,
+        225
+      ],
+      "alpha190": [
+        46,
+        65,
+        244,
+        223
+      ],
+      "changed": true,
+      "before_rgba_sha256": "93f984e7167902c054e84925ee848ba3049ccc77e73a522885a2d7291b54b232",
+      "after_rgba_sha256": "f98a3a19b7c04666fb9fdc2ba1e74b489fdd4370b1c83aa7e47b484d2b3a58b5"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 11,
+      "alpha70": [
+        30,
+        54,
+        243,
+        225
+      ],
+      "alpha190": [
+        31,
+        56,
+        241,
+        223
+      ],
+      "changed": true,
+      "before_rgba_sha256": "43bddf4842a806347592fd5305151503a11c2f4ba51b46b264103e467068b231",
+      "after_rgba_sha256": "97abeff3cc697953587daaf1371a3027913183209529ed0bbd3133a208788d6d"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 12,
+      "alpha70": [
+        12,
+        42,
+        216,
+        226
+      ],
+      "alpha190": [
+        13,
+        43,
+        215,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "f323c5d23608a60a2ffff47407845976cd01cc3343a19c5fe3f78ccbf8933f6e",
+      "after_rgba_sha256": "f323c5d23608a60a2ffff47407845976cd01cc3343a19c5fe3f78ccbf8933f6e"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 13,
+      "alpha70": [
+        11,
+        48,
+        213,
+        226
+      ],
+      "alpha190": [
+        13,
+        49,
+        212,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "b59bb99d9bcbb0d25de19f23693d978f81d50909d82bebff87aabadb23d471f0",
+      "after_rgba_sha256": "b59bb99d9bcbb0d25de19f23693d978f81d50909d82bebff87aabadb23d471f0"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 14,
+      "alpha70": [
+        14,
+        55,
+        214,
+        225
+      ],
+      "alpha190": [
+        15,
+        57,
+        212,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "76c70ddd6fed8522a2f0d2d0d2f5ecabd5981502c100fcc9637ae6dbde005973",
+      "after_rgba_sha256": "76c70ddd6fed8522a2f0d2d0d2f5ecabd5981502c100fcc9637ae6dbde005973"
+    },
+    {
+      "role": "cat",
+      "mode": "battle",
+      "frame": 15,
+      "alpha70": [
+        44,
+        67,
+        246,
+        225
+      ],
+      "alpha190": [
+        46,
+        69,
+        245,
+        223
+      ],
+      "changed": true,
+      "before_rgba_sha256": "b5df99976d0aa4764d80665ddf2226bd8a90513dfb34f564239716715ccd0cdd",
+      "after_rgba_sha256": "3bea333a14f655a837d165230b0eae1955c1b7a83d1f8c5a9f55b789f4c729ca"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 0,
+      "alpha70": [
+        28,
+        48,
+        219,
+        225
+      ],
+      "alpha190": [
+        29,
+        49,
+        217,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "6b27586c3b4d5680f6c3f4ee3e77d2f5a5f8caa91ec3db41009f34fb65db5a85",
+      "after_rgba_sha256": "6b27586c3b4d5680f6c3f4ee3e77d2f5a5f8caa91ec3db41009f34fb65db5a85"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 1,
+      "alpha70": [
+        31,
+        45,
+        220,
+        225
+      ],
+      "alpha190": [
+        32,
+        47,
+        219,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3d58cba8aabfdba235e70cccb8b1f54122810b981e55582f7e2dfb10cf8b3900",
+      "after_rgba_sha256": "3d58cba8aabfdba235e70cccb8b1f54122810b981e55582f7e2dfb10cf8b3900"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 2,
+      "alpha70": [
+        28,
+        48,
+        219,
+        225
+      ],
+      "alpha190": [
+        29,
+        49,
+        217,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "6b27586c3b4d5680f6c3f4ee3e77d2f5a5f8caa91ec3db41009f34fb65db5a85",
+      "after_rgba_sha256": "6b27586c3b4d5680f6c3f4ee3e77d2f5a5f8caa91ec3db41009f34fb65db5a85"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 3,
+      "alpha70": [
+        25,
+        51,
+        218,
+        225
+      ],
+      "alpha190": [
+        27,
+        52,
+        216,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7de10f03748a5450fc9293dfce970235dbbe384730e494ffb94ff050f755a447",
+      "after_rgba_sha256": "7de10f03748a5450fc9293dfce970235dbbe384730e494ffb94ff050f755a447"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 4,
+      "alpha70": [
+        16,
+        58,
+        224,
+        226
+      ],
+      "alpha190": [
+        17,
+        59,
+        222,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "ab203559dfca0cc3879d647aab8ef772c5a362ce74ed41d50c09d4623a3fe463",
+      "after_rgba_sha256": "ab203559dfca0cc3879d647aab8ef772c5a362ce74ed41d50c09d4623a3fe463"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 5,
+      "alpha70": [
+        31,
+        45,
+        220,
+        225
+      ],
+      "alpha190": [
+        32,
+        47,
+        219,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "c7eab0a4d06d6cd7887ea30711a59c26ac37acf8dc7147edfa3f473f91b4cb7a",
+      "after_rgba_sha256": "c7eab0a4d06d6cd7887ea30711a59c26ac37acf8dc7147edfa3f473f91b4cb7a"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 6,
+      "alpha70": [
+        23,
+        66,
+        219,
+        225
+      ],
+      "alpha190": [
+        24,
+        68,
+        217,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "66d92782332f9ec7cc65c810ea064648327d22059d05263e44aa73d04cad630a",
+      "after_rgba_sha256": "1cb329911974eee068959233726505b61139689de8e76c177d63d1d130c111d2"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 7,
+      "alpha70": [
+        25,
+        51,
+        218,
+        225
+      ],
+      "alpha190": [
+        27,
+        52,
+        216,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2576faf546976ae009c0c3b2ba9f6efa9191de4772ac91563d2ea4c848337d08",
+      "after_rgba_sha256": "2576faf546976ae009c0c3b2ba9f6efa9191de4772ac91563d2ea4c848337d08"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 8,
+      "alpha70": [
+        25,
+        58,
+        219,
+        230
+      ],
+      "alpha190": [
+        26,
+        60,
+        217,
+        228
+      ],
+      "changed": false,
+      "before_rgba_sha256": "a4dfeaa23fb3ac4fb3cfa1645994029569c1d95ede5c709717896607cf6efd19",
+      "after_rgba_sha256": "a4dfeaa23fb3ac4fb3cfa1645994029569c1d95ede5c709717896607cf6efd19"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 9,
+      "alpha70": [
+        38,
+        37,
+        229,
+        214
+      ],
+      "alpha190": [
+        39,
+        39,
+        227,
+        212
+      ],
+      "changed": false,
+      "before_rgba_sha256": "12870c37ce428675184ded1ad0e54a76badb1a9d3437592eac2988ad0527c0fa",
+      "after_rgba_sha256": "12870c37ce428675184ded1ad0e54a76badb1a9d3437592eac2988ad0527c0fa"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 10,
+      "alpha70": [
+        38,
+        26,
+        229,
+        206
+      ],
+      "alpha190": [
+        39,
+        27,
+        227,
+        204
+      ],
+      "changed": false,
+      "before_rgba_sha256": "95519788b186dacf990451ec0243408f8849577ccda0c242b1f8e33dd071bf2f",
+      "after_rgba_sha256": "95519788b186dacf990451ec0243408f8849577ccda0c242b1f8e33dd071bf2f"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 11,
+      "alpha70": [
+        29,
+        46,
+        218,
+        219
+      ],
+      "alpha190": [
+        31,
+        47,
+        217,
+        218
+      ],
+      "changed": false,
+      "before_rgba_sha256": "d6fc719709c14940c10b79827ed35875c022fff6e860d86b67329b44bb41f5bc",
+      "after_rgba_sha256": "d6fc719709c14940c10b79827ed35875c022fff6e860d86b67329b44bb41f5bc"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 12,
+      "alpha70": [
+        28,
+        58,
+        219,
+        225
+      ],
+      "alpha190": [
+        29,
+        59,
+        217,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "a796122c7d8beb56ff43be98cee6f9aa2b80d71c67b0cdfd955af8cd7b3931ba",
+      "after_rgba_sha256": "a796122c7d8beb56ff43be98cee6f9aa2b80d71c67b0cdfd955af8cd7b3931ba"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 13,
+      "alpha70": [
+        31,
+        66,
+        220,
+        225
+      ],
+      "alpha190": [
+        32,
+        67,
+        219,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "70508be74ba3e160e5e279ccaaa5f1e5e9f1552d834a84f13fe493f5a056991e",
+      "after_rgba_sha256": "70508be74ba3e160e5e279ccaaa5f1e5e9f1552d834a84f13fe493f5a056991e"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 14,
+      "alpha70": [
+        27,
+        30,
+        223,
+        222
+      ],
+      "alpha190": [
+        28,
+        31,
+        221,
+        221
+      ],
+      "changed": false,
+      "before_rgba_sha256": "8f883fb0c4dfa439dba3171613f0a28544bf6aea9d3ac25a89339693ebfdff6e",
+      "after_rgba_sha256": "8f883fb0c4dfa439dba3171613f0a28544bf6aea9d3ac25a89339693ebfdff6e"
+    },
+    {
+      "role": "cat",
+      "mode": "life",
+      "frame": 15,
+      "alpha70": [
+        16,
+        30,
+        213,
+        221
+      ],
+      "alpha190": [
+        17,
+        31,
+        212,
+        220
+      ],
+      "changed": false,
+      "before_rgba_sha256": "8e4e209b7d37a83c50af2a969926a7b0a13a23d02c77bd0627d85fae2678febf",
+      "after_rgba_sha256": "8e4e209b7d37a83c50af2a969926a7b0a13a23d02c77bd0627d85fae2678febf"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 0,
+      "alpha70": [
+        44,
+        34,
+        211,
+        225
+      ],
+      "alpha190": [
+        45,
+        35,
+        210,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2eefd54ed14e5f0e538c1a8adb328d596d9eb49ae5b1225fccfb1df3a342b915",
+      "after_rgba_sha256": "2eefd54ed14e5f0e538c1a8adb328d596d9eb49ae5b1225fccfb1df3a342b915"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 1,
+      "alpha70": [
+        45,
+        32,
+        217,
+        225
+      ],
+      "alpha190": [
+        46,
+        34,
+        215,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7ca608cd7cc77411c5b3adb90de6f56c9aa54c564e66bc6b7f17ebaba3696ce3",
+      "after_rgba_sha256": "7ca608cd7cc77411c5b3adb90de6f56c9aa54c564e66bc6b7f17ebaba3696ce3"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 2,
+      "alpha70": [
+        44,
+        34,
+        211,
+        225
+      ],
+      "alpha190": [
+        45,
+        35,
+        210,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2eefd54ed14e5f0e538c1a8adb328d596d9eb49ae5b1225fccfb1df3a342b915",
+      "after_rgba_sha256": "2eefd54ed14e5f0e538c1a8adb328d596d9eb49ae5b1225fccfb1df3a342b915"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 3,
+      "alpha70": [
+        43,
+        36,
+        206,
+        225
+      ],
+      "alpha190": [
+        45,
+        37,
+        204,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "548e4f344a8bfaa235518a91a72e7dbb586bb50205ec081de5911316e557d08e",
+      "after_rgba_sha256": "548e4f344a8bfaa235518a91a72e7dbb586bb50205ec081de5911316e557d08e"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 4,
+      "alpha70": [
+        26,
+        51,
+        223,
+        225
+      ],
+      "alpha190": [
+        28,
+        52,
+        222,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "bb3fe782b033588c5c4f2f653a6d4fea0c49a17b2b7d7486aed4384d076d63b5",
+      "after_rgba_sha256": "bb3fe782b033588c5c4f2f653a6d4fea0c49a17b2b7d7486aed4384d076d63b5"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 5,
+      "alpha70": [
+        45,
+        32,
+        217,
+        225
+      ],
+      "alpha190": [
+        46,
+        34,
+        215,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7ca608cd7cc77411c5b3adb90de6f56c9aa54c564e66bc6b7f17ebaba3696ce3",
+      "after_rgba_sha256": "7ca608cd7cc77411c5b3adb90de6f56c9aa54c564e66bc6b7f17ebaba3696ce3"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 6,
+      "alpha70": [
+        44,
+        43,
+        200,
+        225
+      ],
+      "alpha190": [
+        45,
+        45,
+        198,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "392c3903b19e7daf2fe3fae29735c6f6c813800319880e379d10e72d0f659880",
+      "after_rgba_sha256": "00423c0eae6d4b7724294164d48ae6d39356a7f17cef0378569875cb9d1d9710"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 7,
+      "alpha70": [
+        43,
+        36,
+        206,
+        225
+      ],
+      "alpha190": [
+        45,
+        37,
+        204,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "4987d3cbedc0cf49415a260c8d75f6092744f8fab02f0e1550260a08bb2977c7",
+      "after_rgba_sha256": "4987d3cbedc0cf49415a260c8d75f6092744f8fab02f0e1550260a08bb2977c7"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 8,
+      "alpha70": [
+        43,
+        33,
+        199,
+        225
+      ],
+      "alpha190": [
+        45,
+        34,
+        197,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "d8c416a7d5df8760962b658bcf2e388a89a9bf7d9c1c10705405674c539b99f8",
+      "after_rgba_sha256": "d8c416a7d5df8760962b658bcf2e388a89a9bf7d9c1c10705405674c539b99f8"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 9,
+      "alpha70": [
+        52,
+        43,
+        231,
+        225
+      ],
+      "alpha190": [
+        53,
+        45,
+        230,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "658b1f042c91923243d66d232e70557afcb89d544ad32efabd66cd0749c1d961",
+      "after_rgba_sha256": "658b1f042c91923243d66d232e70557afcb89d544ad32efabd66cd0749c1d961"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 10,
+      "alpha70": [
+        56,
+        53,
+        235,
+        225
+      ],
+      "alpha190": [
+        57,
+        54,
+        234,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "14190cb6edc9266025095bd3e6863c4c537797ff568b51df705f9d3f7b1c483b",
+      "after_rgba_sha256": "14190cb6edc9266025095bd3e6863c4c537797ff568b51df705f9d3f7b1c483b"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 11,
+      "alpha70": [
+        44,
+        41,
+        223,
+        225
+      ],
+      "alpha190": [
+        46,
+        43,
+        222,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "877312edf22a67542e6f47ba869a8d2f06dbadc9402c96010f5e61085e569d7f",
+      "after_rgba_sha256": "877312edf22a67542e6f47ba869a8d2f06dbadc9402c96010f5e61085e569d7f"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 12,
+      "alpha70": [
+        45,
+        45,
+        207,
+        225
+      ],
+      "alpha190": [
+        46,
+        46,
+        205,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "d630951453098879e5705ad0eab556e53706a7553c78a708bc1e4ad7060ea74b",
+      "after_rgba_sha256": "d630951453098879e5705ad0eab556e53706a7553c78a708bc1e4ad7060ea74b"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 13,
+      "alpha70": [
+        45,
+        45,
+        202,
+        226
+      ],
+      "alpha190": [
+        46,
+        47,
+        200,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "32430757ae61f66671841259b64edc598a5214605861d6005affa824bcbcb42d",
+      "after_rgba_sha256": "32430757ae61f66671841259b64edc598a5214605861d6005affa824bcbcb42d"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 14,
+      "alpha70": [
+        44,
+        28,
+        200,
+        225
+      ],
+      "alpha190": [
+        46,
+        29,
+        199,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2496d88a921405534d5d6dd2bef1c47ae9ffdbe6dc635f1cca0844aad120fe31",
+      "after_rgba_sha256": "2496d88a921405534d5d6dd2bef1c47ae9ffdbe6dc635f1cca0844aad120fe31"
+    },
+    {
+      "role": "healer",
+      "mode": "battle",
+      "frame": 15,
+      "alpha70": [
+        53,
+        57,
+        234,
+        225
+      ],
+      "alpha190": [
+        55,
+        59,
+        233,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3e539df302be26453fc182ff672f34b04263402688d366358194340990b9386b",
+      "after_rgba_sha256": "3e539df302be26453fc182ff672f34b04263402688d366358194340990b9386b"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 0,
+      "alpha70": [
+        44,
+        34,
+        211,
+        225
+      ],
+      "alpha190": [
+        45,
+        35,
+        210,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2eefd54ed14e5f0e538c1a8adb328d596d9eb49ae5b1225fccfb1df3a342b915",
+      "after_rgba_sha256": "2eefd54ed14e5f0e538c1a8adb328d596d9eb49ae5b1225fccfb1df3a342b915"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 1,
+      "alpha70": [
+        45,
+        32,
+        217,
+        225
+      ],
+      "alpha190": [
+        46,
+        34,
+        215,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7ca608cd7cc77411c5b3adb90de6f56c9aa54c564e66bc6b7f17ebaba3696ce3",
+      "after_rgba_sha256": "7ca608cd7cc77411c5b3adb90de6f56c9aa54c564e66bc6b7f17ebaba3696ce3"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 2,
+      "alpha70": [
+        44,
+        34,
+        211,
+        225
+      ],
+      "alpha190": [
+        45,
+        35,
+        210,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2eefd54ed14e5f0e538c1a8adb328d596d9eb49ae5b1225fccfb1df3a342b915",
+      "after_rgba_sha256": "2eefd54ed14e5f0e538c1a8adb328d596d9eb49ae5b1225fccfb1df3a342b915"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 3,
+      "alpha70": [
+        43,
+        36,
+        206,
+        225
+      ],
+      "alpha190": [
+        45,
+        37,
+        204,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "548e4f344a8bfaa235518a91a72e7dbb586bb50205ec081de5911316e557d08e",
+      "after_rgba_sha256": "548e4f344a8bfaa235518a91a72e7dbb586bb50205ec081de5911316e557d08e"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 4,
+      "alpha70": [
+        26,
+        51,
+        223,
+        225
+      ],
+      "alpha190": [
+        28,
+        52,
+        222,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "bb3fe782b033588c5c4f2f653a6d4fea0c49a17b2b7d7486aed4384d076d63b5",
+      "after_rgba_sha256": "bb3fe782b033588c5c4f2f653a6d4fea0c49a17b2b7d7486aed4384d076d63b5"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 5,
+      "alpha70": [
+        45,
+        32,
+        217,
+        225
+      ],
+      "alpha190": [
+        46,
+        34,
+        215,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7ca608cd7cc77411c5b3adb90de6f56c9aa54c564e66bc6b7f17ebaba3696ce3",
+      "after_rgba_sha256": "7ca608cd7cc77411c5b3adb90de6f56c9aa54c564e66bc6b7f17ebaba3696ce3"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 6,
+      "alpha70": [
+        44,
+        43,
+        200,
+        225
+      ],
+      "alpha190": [
+        45,
+        45,
+        198,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "392c3903b19e7daf2fe3fae29735c6f6c813800319880e379d10e72d0f659880",
+      "after_rgba_sha256": "00423c0eae6d4b7724294164d48ae6d39356a7f17cef0378569875cb9d1d9710"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 7,
+      "alpha70": [
+        43,
+        36,
+        206,
+        225
+      ],
+      "alpha190": [
+        45,
+        37,
+        204,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "4987d3cbedc0cf49415a260c8d75f6092744f8fab02f0e1550260a08bb2977c7",
+      "after_rgba_sha256": "4987d3cbedc0cf49415a260c8d75f6092744f8fab02f0e1550260a08bb2977c7"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 8,
+      "alpha70": [
+        43,
+        42,
+        205,
+        228
+      ],
+      "alpha190": [
+        44,
+        43,
+        203,
+        226
+      ],
+      "changed": false,
+      "before_rgba_sha256": "040f279f5db03193ec3ebb21367babd7f685f6ad2344f7d4f895f8c1d9114237",
+      "after_rgba_sha256": "040f279f5db03193ec3ebb21367babd7f685f6ad2344f7d4f895f8c1d9114237"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 9,
+      "alpha70": [
+        39,
+        37,
+        227,
+        214
+      ],
+      "alpha190": [
+        40,
+        39,
+        226,
+        213
+      ],
+      "changed": false,
+      "before_rgba_sha256": "c0aa87772531718ffd5f9a4b755d2c9010440ff9f4c8ffa17a1b272a3678d009",
+      "after_rgba_sha256": "c0aa87772531718ffd5f9a4b755d2c9010440ff9f4c8ffa17a1b272a3678d009"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 10,
+      "alpha70": [
+        39,
+        27,
+        228,
+        207
+      ],
+      "alpha190": [
+        40,
+        28,
+        226,
+        206
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2fc3b6671b7e346926f3d7f350d593c4fc2d15a3f9d5c831dce8cee043da68da",
+      "after_rgba_sha256": "2fc3b6671b7e346926f3d7f350d593c4fc2d15a3f9d5c831dce8cee043da68da"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 11,
+      "alpha70": [
+        40,
+        40,
+        214,
+        219
+      ],
+      "alpha190": [
+        41,
+        42,
+        213,
+        218
+      ],
+      "changed": false,
+      "before_rgba_sha256": "b52c201509168813e59ebf609dbfa1d1e07e9d207b68b7cdb66fb9a75424311f",
+      "after_rgba_sha256": "b52c201509168813e59ebf609dbfa1d1e07e9d207b68b7cdb66fb9a75424311f"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 12,
+      "alpha70": [
+        44,
+        57,
+        211,
+        225
+      ],
+      "alpha190": [
+        45,
+        58,
+        210,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "4526caf03217b98fa8104c54d1a0ce810924557592fe6c0f505a84d2443b5ab3",
+      "after_rgba_sha256": "4526caf03217b98fa8104c54d1a0ce810924557592fe6c0f505a84d2443b5ab3"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 13,
+      "alpha70": [
+        45,
+        64,
+        217,
+        225
+      ],
+      "alpha190": [
+        46,
+        65,
+        215,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "4bb00dc684d9a880a6ff92bbab9c3033ba20e655fc810f3234b84e9fbc44e4cc",
+      "after_rgba_sha256": "4bb00dc684d9a880a6ff92bbab9c3033ba20e655fc810f3234b84e9fbc44e4cc"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 14,
+      "alpha70": [
+        43,
+        14,
+        201,
+        219
+      ],
+      "alpha190": [
+        45,
+        16,
+        199,
+        217
+      ],
+      "changed": true,
+      "before_rgba_sha256": "d54089f504d054b7ba4aea4811f097daf79866e2eafd10ada61d8c8abe372ad2",
+      "after_rgba_sha256": "862a32b43323d407b4f205cd197c0f89e09d0a28d7b1fa70ce166df7e549b968"
+    },
+    {
+      "role": "healer",
+      "mode": "life",
+      "frame": 15,
+      "alpha70": [
+        26,
+        27,
+        215,
+        219
+      ],
+      "alpha190": [
+        27,
+        28,
+        214,
+        218
+      ],
+      "changed": false,
+      "before_rgba_sha256": "e23f20161516eea58417af477315a5f15ad4a97bb2f3f6268a30f12fc8c9793d",
+      "after_rgba_sha256": "e23f20161516eea58417af477315a5f15ad4a97bb2f3f6268a30f12fc8c9793d"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 0,
+      "alpha70": [
+        28,
+        61,
+        232,
+        226
+      ],
+      "alpha190": [
+        30,
+        63,
+        230,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7b207caedd9fa0dae4d9b95c683a8096e420f31b74d4d93f492c7bc8af34e6fb",
+      "after_rgba_sha256": "7b207caedd9fa0dae4d9b95c683a8096e420f31b74d4d93f492c7bc8af34e6fb"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 1,
+      "alpha70": [
+        28,
+        60,
+        229,
+        226
+      ],
+      "alpha190": [
+        30,
+        62,
+        228,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3218e08313a33189139e84fc0540640c762e87081ae32d4312456804c2cb0b2d",
+      "after_rgba_sha256": "3218e08313a33189139e84fc0540640c762e87081ae32d4312456804c2cb0b2d"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 2,
+      "alpha70": [
+        28,
+        61,
+        232,
+        226
+      ],
+      "alpha190": [
+        30,
+        63,
+        230,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7b207caedd9fa0dae4d9b95c683a8096e420f31b74d4d93f492c7bc8af34e6fb",
+      "after_rgba_sha256": "7b207caedd9fa0dae4d9b95c683a8096e420f31b74d4d93f492c7bc8af34e6fb"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 3,
+      "alpha70": [
+        28,
+        63,
+        234,
+        226
+      ],
+      "alpha190": [
+        30,
+        64,
+        232,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "125276bbb20a7f623afe47d1d30ae4d9d42e44ca18576104994bd2b58dc8ad31",
+      "after_rgba_sha256": "125276bbb20a7f623afe47d1d30ae4d9d42e44ca18576104994bd2b58dc8ad31"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 4,
+      "alpha70": [
+        27,
+        80,
+        222,
+        226
+      ],
+      "alpha190": [
+        29,
+        81,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "b4d3bbb920bbe97729cd180cb899819bbbaaafea4587a19e453ec7691f039c60",
+      "after_rgba_sha256": "b4d3bbb920bbe97729cd180cb899819bbbaaafea4587a19e453ec7691f039c60"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 5,
+      "alpha70": [
+        28,
+        60,
+        229,
+        226
+      ],
+      "alpha190": [
+        30,
+        62,
+        228,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3218e08313a33189139e84fc0540640c762e87081ae32d4312456804c2cb0b2d",
+      "after_rgba_sha256": "3218e08313a33189139e84fc0540640c762e87081ae32d4312456804c2cb0b2d"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 6,
+      "alpha70": [
+        31,
+        71,
+        240,
+        225
+      ],
+      "alpha190": [
+        32,
+        73,
+        238,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "776affb0936e2a2dc8a6ec05c1da656b00e54f47b89b3b5796c506f28efa6f5b",
+      "after_rgba_sha256": "776affb0936e2a2dc8a6ec05c1da656b00e54f47b89b3b5796c506f28efa6f5b"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 7,
+      "alpha70": [
+        28,
+        63,
+        234,
+        226
+      ],
+      "alpha190": [
+        30,
+        64,
+        232,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "f5697f8f2d05b6125cca021bd2d8cf657444f9a9abc072915cf9a8b8e175a8c1",
+      "after_rgba_sha256": "f5697f8f2d05b6125cca021bd2d8cf657444f9a9abc072915cf9a8b8e175a8c1"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 8,
+      "alpha70": [
+        29,
+        63,
+        237,
+        226
+      ],
+      "alpha190": [
+        30,
+        65,
+        235,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "07fd13e05841e01db326528c19d71c980544fd2813e3cc3ff78931d06d733631",
+      "after_rgba_sha256": "07fd13e05841e01db326528c19d71c980544fd2813e3cc3ff78931d06d733631"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 9,
+      "alpha70": [
+        36,
+        70,
+        232,
+        226
+      ],
+      "alpha190": [
+        38,
+        72,
+        231,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "f82db6276f2b9c26ffdd9d0fa9c55f2dc099eb5eda64c1a851ed8f6119d448ff",
+      "after_rgba_sha256": "f82db6276f2b9c26ffdd9d0fa9c55f2dc099eb5eda64c1a851ed8f6119d448ff"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 10,
+      "alpha70": [
+        39,
+        76,
+        243,
+        226
+      ],
+      "alpha190": [
+        40,
+        78,
+        242,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "a990dac17dcef090b95c3e0379bf295ec5907560fea6afdd1ee9ac8a451e6f6c",
+      "after_rgba_sha256": "a990dac17dcef090b95c3e0379bf295ec5907560fea6afdd1ee9ac8a451e6f6c"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 11,
+      "alpha70": [
+        31,
+        67,
+        227,
+        225
+      ],
+      "alpha190": [
+        33,
+        69,
+        226,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3c0fdc114d5af9fd757e74147cb72424c0d3190fd3dee91575ade6a6901fe417",
+      "after_rgba_sha256": "3c0fdc114d5af9fd757e74147cb72424c0d3190fd3dee91575ade6a6901fe417"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 12,
+      "alpha70": [
+        39,
+        54,
+        238,
+        225
+      ],
+      "alpha190": [
+        40,
+        56,
+        236,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "5484557173335d6e716e4abb3c2fff7ddf9bf46b4d24a311437857a53f8a2458",
+      "after_rgba_sha256": "5484557173335d6e716e4abb3c2fff7ddf9bf46b4d24a311437857a53f8a2458"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 13,
+      "alpha70": [
+        39,
+        54,
+        231,
+        225
+      ],
+      "alpha190": [
+        40,
+        56,
+        229,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "0402dbef964c9d7127402823c88c1687a58f6dc988c2fb5f15436ec777d335bb",
+      "after_rgba_sha256": "0402dbef964c9d7127402823c88c1687a58f6dc988c2fb5f15436ec777d335bb"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 14,
+      "alpha70": [
+        29,
+        64,
+        239,
+        225
+      ],
+      "alpha190": [
+        31,
+        66,
+        238,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "60bb71e8dd61d1ea9419c158971cafec70874bf3f8dc10a70ef595e5ac95a3b8",
+      "after_rgba_sha256": "60bb71e8dd61d1ea9419c158971cafec70874bf3f8dc10a70ef595e5ac95a3b8"
+    },
+    {
+      "role": "fog",
+      "mode": "battle",
+      "frame": 15,
+      "alpha70": [
+        40,
+        80,
+        246,
+        225
+      ],
+      "alpha190": [
+        42,
+        82,
+        245,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2b5b0e598672e69bba593c7754718b37c46afc5e4c2ed9753239a88d950b63af",
+      "after_rgba_sha256": "2b5b0e598672e69bba593c7754718b37c46afc5e4c2ed9753239a88d950b63af"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 0,
+      "alpha70": [
+        28,
+        61,
+        232,
+        226
+      ],
+      "alpha190": [
+        30,
+        63,
+        230,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7b207caedd9fa0dae4d9b95c683a8096e420f31b74d4d93f492c7bc8af34e6fb",
+      "after_rgba_sha256": "7b207caedd9fa0dae4d9b95c683a8096e420f31b74d4d93f492c7bc8af34e6fb"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 1,
+      "alpha70": [
+        28,
+        60,
+        229,
+        226
+      ],
+      "alpha190": [
+        30,
+        62,
+        228,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3218e08313a33189139e84fc0540640c762e87081ae32d4312456804c2cb0b2d",
+      "after_rgba_sha256": "3218e08313a33189139e84fc0540640c762e87081ae32d4312456804c2cb0b2d"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 2,
+      "alpha70": [
+        28,
+        61,
+        232,
+        226
+      ],
+      "alpha190": [
+        30,
+        63,
+        230,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7b207caedd9fa0dae4d9b95c683a8096e420f31b74d4d93f492c7bc8af34e6fb",
+      "after_rgba_sha256": "7b207caedd9fa0dae4d9b95c683a8096e420f31b74d4d93f492c7bc8af34e6fb"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 3,
+      "alpha70": [
+        28,
+        63,
+        234,
+        226
+      ],
+      "alpha190": [
+        30,
+        64,
+        232,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "125276bbb20a7f623afe47d1d30ae4d9d42e44ca18576104994bd2b58dc8ad31",
+      "after_rgba_sha256": "125276bbb20a7f623afe47d1d30ae4d9d42e44ca18576104994bd2b58dc8ad31"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 4,
+      "alpha70": [
+        27,
+        80,
+        222,
+        226
+      ],
+      "alpha190": [
+        29,
+        81,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "b4d3bbb920bbe97729cd180cb899819bbbaaafea4587a19e453ec7691f039c60",
+      "after_rgba_sha256": "b4d3bbb920bbe97729cd180cb899819bbbaaafea4587a19e453ec7691f039c60"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 5,
+      "alpha70": [
+        28,
+        60,
+        229,
+        226
+      ],
+      "alpha190": [
+        30,
+        62,
+        228,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3218e08313a33189139e84fc0540640c762e87081ae32d4312456804c2cb0b2d",
+      "after_rgba_sha256": "3218e08313a33189139e84fc0540640c762e87081ae32d4312456804c2cb0b2d"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 6,
+      "alpha70": [
+        31,
+        71,
+        240,
+        225
+      ],
+      "alpha190": [
+        32,
+        73,
+        238,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "776affb0936e2a2dc8a6ec05c1da656b00e54f47b89b3b5796c506f28efa6f5b",
+      "after_rgba_sha256": "776affb0936e2a2dc8a6ec05c1da656b00e54f47b89b3b5796c506f28efa6f5b"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 7,
+      "alpha70": [
+        28,
+        63,
+        234,
+        226
+      ],
+      "alpha190": [
+        30,
+        64,
+        232,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "f5697f8f2d05b6125cca021bd2d8cf657444f9a9abc072915cf9a8b8e175a8c1",
+      "after_rgba_sha256": "f5697f8f2d05b6125cca021bd2d8cf657444f9a9abc072915cf9a8b8e175a8c1"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 8,
+      "alpha70": [
+        29,
+        67,
+        235,
+        230
+      ],
+      "alpha190": [
+        31,
+        68,
+        233,
+        228
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2840c62b2628994a7a1fcbd8ab28c6bda884901749e686bb77c184900f218d44",
+      "after_rgba_sha256": "2840c62b2628994a7a1fcbd8ab28c6bda884901749e686bb77c184900f218d44"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 9,
+      "alpha70": [
+        28,
+        46,
+        220,
+        210
+      ],
+      "alpha190": [
+        30,
+        47,
+        218,
+        209
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3ab6456c891ba80047845c1291c6c76c62464b7e1ad7ae712c904d6575058544",
+      "after_rgba_sha256": "3ab6456c891ba80047845c1291c6c76c62464b7e1ad7ae712c904d6575058544"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 10,
+      "alpha70": [
+        28,
+        34,
+        217,
+        204
+      ],
+      "alpha190": [
+        29,
+        36,
+        216,
+        202
+      ],
+      "changed": false,
+      "before_rgba_sha256": "8fbe1499e5589028d81f4687b80914bd4f3f07fcde9eaaf56941d2c8e2620ad7",
+      "after_rgba_sha256": "8fbe1499e5589028d81f4687b80914bd4f3f07fcde9eaaf56941d2c8e2620ad7"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 11,
+      "alpha70": [
+        28,
+        54,
+        229,
+        218
+      ],
+      "alpha190": [
+        29,
+        55,
+        227,
+        217
+      ],
+      "changed": false,
+      "before_rgba_sha256": "4ea47400e0745bbd9d4b083e284588c70d2b35ce7fc8b842f1f7d58fa35b85f6",
+      "after_rgba_sha256": "4ea47400e0745bbd9d4b083e284588c70d2b35ce7fc8b842f1f7d58fa35b85f6"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 12,
+      "alpha70": [
+        28,
+        66,
+        232,
+        225
+      ],
+      "alpha190": [
+        30,
+        67,
+        230,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "92a64e3018dba7391291ba84abe9f16cf0bf3529b6ed8f38deaaad3f7e7acfab",
+      "after_rgba_sha256": "92a64e3018dba7391291ba84abe9f16cf0bf3529b6ed8f38deaaad3f7e7acfab"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 13,
+      "alpha70": [
+        28,
+        74,
+        229,
+        225
+      ],
+      "alpha190": [
+        30,
+        75,
+        228,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "ae5818bb4e6bc82321bcd41da547b7a6d00b8f7fbb7a71d8f6d28d4c60a7e1c9",
+      "after_rgba_sha256": "ae5818bb4e6bc82321bcd41da547b7a6d00b8f7fbb7a71d8f6d28d4c60a7e1c9"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 14,
+      "alpha70": [
+        31,
+        39,
+        240,
+        218
+      ],
+      "alpha190": [
+        33,
+        40,
+        239,
+        217
+      ],
+      "changed": false,
+      "before_rgba_sha256": "acf16b3ee6f44b2e7bdd405af42a1eeb85c2ddd357720cafc8862ae52fd99ada",
+      "after_rgba_sha256": "acf16b3ee6f44b2e7bdd405af42a1eeb85c2ddd357720cafc8862ae52fd99ada"
+    },
+    {
+      "role": "fog",
+      "mode": "life",
+      "frame": 15,
+      "alpha70": [
+        26,
+        39,
+        224,
+        213
+      ],
+      "alpha190": [
+        28,
+        40,
+        222,
+        212
+      ],
+      "changed": false,
+      "before_rgba_sha256": "c5005d9337b7641008b2aad28ca4417db2a574d06ef5051e36c4aa7e6db9a513",
+      "after_rgba_sha256": "c5005d9337b7641008b2aad28ca4417db2a574d06ef5051e36c4aa7e6db9a513"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 0,
+      "alpha70": [
+        31,
+        36,
+        213,
+        226
+      ],
+      "alpha190": [
+        33,
+        37,
+        212,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "b5e25409eebe9e4764b969ea1302f8da35489ea6748207bac61e39f4a38ee6a4",
+      "after_rgba_sha256": "b5e25409eebe9e4764b969ea1302f8da35489ea6748207bac61e39f4a38ee6a4"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 1,
+      "alpha70": [
+        33,
+        33,
+        215,
+        226
+      ],
+      "alpha190": [
+        34,
+        34,
+        214,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "b704b62c0545080778863fc03dcae6c964b53aba4fb67a333dca384d6d2c6df8",
+      "after_rgba_sha256": "b704b62c0545080778863fc03dcae6c964b53aba4fb67a333dca384d6d2c6df8"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 2,
+      "alpha70": [
+        31,
+        36,
+        213,
+        226
+      ],
+      "alpha190": [
+        33,
+        37,
+        212,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "b5e25409eebe9e4764b969ea1302f8da35489ea6748207bac61e39f4a38ee6a4",
+      "after_rgba_sha256": "b5e25409eebe9e4764b969ea1302f8da35489ea6748207bac61e39f4a38ee6a4"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 3,
+      "alpha70": [
+        29,
+        39,
+        212,
+        226
+      ],
+      "alpha190": [
+        31,
+        41,
+        210,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "818ab91c801f3a1484a02cc78c2b8c0651650af8098a4332568c25ca8aa6933d",
+      "after_rgba_sha256": "818ab91c801f3a1484a02cc78c2b8c0651650af8098a4332568c25ca8aa6933d"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 4,
+      "alpha70": [
+        34,
+        57,
+        217,
+        226
+      ],
+      "alpha190": [
+        36,
+        58,
+        215,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "8f7b56df6212fda297416bbdafe73b804891c19a075032483274832bf0a2dddf",
+      "after_rgba_sha256": "8f7b56df6212fda297416bbdafe73b804891c19a075032483274832bf0a2dddf"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 5,
+      "alpha70": [
+        33,
+        33,
+        215,
+        226
+      ],
+      "alpha190": [
+        34,
+        34,
+        214,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "b704b62c0545080778863fc03dcae6c964b53aba4fb67a333dca384d6d2c6df8",
+      "after_rgba_sha256": "b704b62c0545080778863fc03dcae6c964b53aba4fb67a333dca384d6d2c6df8"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 6,
+      "alpha70": [
+        28,
+        52,
+        210,
+        225
+      ],
+      "alpha190": [
+        30,
+        54,
+        209,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "e11ad8bfd86c419ebae3bb236c5d1ccca662f6070fc819932a927c17d24d10cc",
+      "after_rgba_sha256": "97c0686220f8850a3fce86197d327bb1f4b06114597be351dc5451f3a8310279"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 7,
+      "alpha70": [
+        29,
+        39,
+        212,
+        226
+      ],
+      "alpha190": [
+        31,
+        41,
+        210,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "c6fdebcae34935767912ba1d3e990e8fd15d83c60383ee4d65c7f65ae21e38f1",
+      "after_rgba_sha256": "c6fdebcae34935767912ba1d3e990e8fd15d83c60383ee4d65c7f65ae21e38f1"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 8,
+      "alpha70": [
+        27,
+        42,
+        209,
+        226
+      ],
+      "alpha190": [
+        28,
+        43,
+        207,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "a2cbd6b5571ff68a8be8f3167d39204c263df795e841e836f3d5babd76a89e28",
+      "after_rgba_sha256": "a2cbd6b5571ff68a8be8f3167d39204c263df795e841e836f3d5babd76a89e28"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 9,
+      "alpha70": [
+        39,
+        41,
+        221,
+        226
+      ],
+      "alpha190": [
+        40,
+        43,
+        220,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "161f3cb606b46f1ec4112a6a7f6b4c2c5ebdbc759587f23c440aaadf12515573",
+      "after_rgba_sha256": "93e84d63147b5c6beec3e8d47e27e3adb159347c395496035e4559d58db5e71b"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 10,
+      "alpha70": [
+        41,
+        50,
+        224,
+        226
+      ],
+      "alpha190": [
+        43,
+        51,
+        222,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "4c3cf961bf003ebcdd2b70ba3dfb8141fc197a5c9a0a0c8c6e70cbda7200cbc8",
+      "after_rgba_sha256": "0965677614ebb363de47df6d29a61b1ca794d828893965d93918d1b2749a68bb"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 11,
+      "alpha70": [
+        32,
+        42,
+        238,
+        226
+      ],
+      "alpha190": [
+        33,
+        44,
+        237,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "39267fdf3c6219868bd9d7e034237d777d234a2aeb571c858fed5244f030b4f8",
+      "after_rgba_sha256": "e8217d1ad26ac8afa42b3725e02e70ae4d92713dba9e5d07745c520a21a33902"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 12,
+      "alpha70": [
+        24,
+        44,
+        206,
+        225
+      ],
+      "alpha190": [
+        26,
+        46,
+        205,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "eee22fad214dbe4aab7358663e24245d000c8d9273bf1defabfa871ed23b7af4",
+      "after_rgba_sha256": "eee22fad214dbe4aab7358663e24245d000c8d9273bf1defabfa871ed23b7af4"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 13,
+      "alpha70": [
+        23,
+        47,
+        205,
+        225
+      ],
+      "alpha190": [
+        24,
+        49,
+        204,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "97f7062642b8acef1d7e7224eff313141ba5cbe5b0ac58e4c3ff2d69e2d6bf61",
+      "after_rgba_sha256": "97f7062642b8acef1d7e7224eff313141ba5cbe5b0ac58e4c3ff2d69e2d6bf61"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 14,
+      "alpha70": [
+        24,
+        45,
+        206,
+        226
+      ],
+      "alpha190": [
+        25,
+        47,
+        205,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "8dfe78fc2255213393ae7e104cd312374a8a1b4a0157039934d1b166400d78d1",
+      "after_rgba_sha256": "8dfe78fc2255213393ae7e104cd312374a8a1b4a0157039934d1b166400d78d1"
+    },
+    {
+      "role": "mushroom",
+      "mode": "battle",
+      "frame": 15,
+      "alpha70": [
+        41,
+        55,
+        239,
+        226
+      ],
+      "alpha190": [
+        42,
+        56,
+        237,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "c460cc0c6a783a4e373995dae30aa263e02eea0e595769f1a31d7132e9164dbb",
+      "after_rgba_sha256": "f91d74bc90c2822c1da0a3ce081fb40e87e09d9179236247e47037cd4b768949"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 0,
+      "alpha70": [
+        31,
+        36,
+        213,
+        226
+      ],
+      "alpha190": [
+        33,
+        37,
+        212,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "b5e25409eebe9e4764b969ea1302f8da35489ea6748207bac61e39f4a38ee6a4",
+      "after_rgba_sha256": "b5e25409eebe9e4764b969ea1302f8da35489ea6748207bac61e39f4a38ee6a4"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 1,
+      "alpha70": [
+        33,
+        33,
+        215,
+        226
+      ],
+      "alpha190": [
+        34,
+        34,
+        214,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "b704b62c0545080778863fc03dcae6c964b53aba4fb67a333dca384d6d2c6df8",
+      "after_rgba_sha256": "b704b62c0545080778863fc03dcae6c964b53aba4fb67a333dca384d6d2c6df8"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 2,
+      "alpha70": [
+        31,
+        36,
+        213,
+        226
+      ],
+      "alpha190": [
+        33,
+        37,
+        212,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "b5e25409eebe9e4764b969ea1302f8da35489ea6748207bac61e39f4a38ee6a4",
+      "after_rgba_sha256": "b5e25409eebe9e4764b969ea1302f8da35489ea6748207bac61e39f4a38ee6a4"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 3,
+      "alpha70": [
+        29,
+        39,
+        212,
+        226
+      ],
+      "alpha190": [
+        31,
+        41,
+        210,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "818ab91c801f3a1484a02cc78c2b8c0651650af8098a4332568c25ca8aa6933d",
+      "after_rgba_sha256": "818ab91c801f3a1484a02cc78c2b8c0651650af8098a4332568c25ca8aa6933d"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 4,
+      "alpha70": [
+        34,
+        57,
+        217,
+        226
+      ],
+      "alpha190": [
+        36,
+        58,
+        215,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "8f7b56df6212fda297416bbdafe73b804891c19a075032483274832bf0a2dddf",
+      "after_rgba_sha256": "8f7b56df6212fda297416bbdafe73b804891c19a075032483274832bf0a2dddf"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 5,
+      "alpha70": [
+        33,
+        33,
+        215,
+        226
+      ],
+      "alpha190": [
+        34,
+        34,
+        214,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "b704b62c0545080778863fc03dcae6c964b53aba4fb67a333dca384d6d2c6df8",
+      "after_rgba_sha256": "b704b62c0545080778863fc03dcae6c964b53aba4fb67a333dca384d6d2c6df8"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 6,
+      "alpha70": [
+        28,
+        52,
+        210,
+        225
+      ],
+      "alpha190": [
+        30,
+        54,
+        209,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "e11ad8bfd86c419ebae3bb236c5d1ccca662f6070fc819932a927c17d24d10cc",
+      "after_rgba_sha256": "97c0686220f8850a3fce86197d327bb1f4b06114597be351dc5451f3a8310279"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 7,
+      "alpha70": [
+        29,
+        39,
+        212,
+        226
+      ],
+      "alpha190": [
+        31,
+        41,
+        210,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "c6fdebcae34935767912ba1d3e990e8fd15d83c60383ee4d65c7f65ae21e38f1",
+      "after_rgba_sha256": "c6fdebcae34935767912ba1d3e990e8fd15d83c60383ee4d65c7f65ae21e38f1"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 8,
+      "alpha70": [
+        29,
+        45,
+        212,
+        228
+      ],
+      "alpha190": [
+        31,
+        46,
+        210,
+        227
+      ],
+      "changed": false,
+      "before_rgba_sha256": "83fd2142ad50dfa5f3c592181b75fa9c75a84886f97bcda7882ca459579f5edf",
+      "after_rgba_sha256": "83fd2142ad50dfa5f3c592181b75fa9c75a84886f97bcda7882ca459579f5edf"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 9,
+      "alpha70": [
+        36,
+        36,
+        219,
+        213
+      ],
+      "alpha190": [
+        38,
+        37,
+        217,
+        212
+      ],
+      "changed": false,
+      "before_rgba_sha256": "68c2759c15c443502f4024905466dbedaf8e8edc313eb1bacdc27c90f059c4cf",
+      "after_rgba_sha256": "68c2759c15c443502f4024905466dbedaf8e8edc313eb1bacdc27c90f059c4cf"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 10,
+      "alpha70": [
+        36,
+        26,
+        218,
+        205
+      ],
+      "alpha190": [
+        38,
+        27,
+        217,
+        204
+      ],
+      "changed": false,
+      "before_rgba_sha256": "963337468c8bdc9fa45e50f1ba0f3ca1c2b28569e9e362ce9872ad7922e4f96a",
+      "after_rgba_sha256": "963337468c8bdc9fa45e50f1ba0f3ca1c2b28569e9e362ce9872ad7922e4f96a"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 11,
+      "alpha70": [
+        32,
+        42,
+        214,
+        219
+      ],
+      "alpha190": [
+        33,
+        43,
+        212,
+        217
+      ],
+      "changed": false,
+      "before_rgba_sha256": "af193db4c326d88835f502aa63d55a5a65220ef00948ca21b643601806c45ce2",
+      "after_rgba_sha256": "af193db4c326d88835f502aa63d55a5a65220ef00948ca21b643601806c45ce2"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 12,
+      "alpha70": [
+        31,
+        57,
+        213,
+        226
+      ],
+      "alpha190": [
+        33,
+        58,
+        212,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "07ca81df55ad814f88bcf791e8b8257352bcadd064b7e50f9a68e0518baa87b1",
+      "after_rgba_sha256": "07ca81df55ad814f88bcf791e8b8257352bcadd064b7e50f9a68e0518baa87b1"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 13,
+      "alpha70": [
+        33,
+        64,
+        215,
+        226
+      ],
+      "alpha190": [
+        34,
+        65,
+        214,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "c5f1929be8d4c49a4a9138030aee18d8ee233591fb473c433480288fc5da032b",
+      "after_rgba_sha256": "c5f1929be8d4c49a4a9138030aee18d8ee233591fb473c433480288fc5da032b"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 14,
+      "alpha70": [
+        31,
+        26,
+        211,
+        216
+      ],
+      "alpha190": [
+        32,
+        27,
+        210,
+        214
+      ],
+      "changed": false,
+      "before_rgba_sha256": "5538a008e5cbe940a73d477ad51d5ff820307d943cc39f7296e99d451dc6a020",
+      "after_rgba_sha256": "5538a008e5cbe940a73d477ad51d5ff820307d943cc39f7296e99d451dc6a020"
+    },
+    {
+      "role": "mushroom",
+      "mode": "life",
+      "frame": 15,
+      "alpha70": [
+        31,
+        30,
+        212,
+        209
+      ],
+      "alpha190": [
+        32,
+        31,
+        211,
+        207
+      ],
+      "changed": false,
+      "before_rgba_sha256": "a83571d6fcfb37a979b57b0c2654e31e45fd87d8678f8d4e6b87f6dcca90f3c1",
+      "after_rgba_sha256": "a83571d6fcfb37a979b57b0c2654e31e45fd87d8678f8d4e6b87f6dcca90f3c1"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 0,
+      "alpha70": [
+        37,
+        37,
+        222,
+        226
+      ],
+      "alpha190": [
+        38,
+        38,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3f484255e2a94836b24a07f72a34d03e4bde900dfa4c081cebaac2372d988617",
+      "after_rgba_sha256": "3f484255e2a94836b24a07f72a34d03e4bde900dfa4c081cebaac2372d988617"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 1,
+      "alpha70": [
+        37,
+        31,
+        222,
+        226
+      ],
+      "alpha190": [
+        38,
+        32,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "011924283fceb9353c524ab66a6a932dd12f6f3bcc0859271f40f1ad894c1163",
+      "after_rgba_sha256": "011924283fceb9353c524ab66a6a932dd12f6f3bcc0859271f40f1ad894c1163"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 2,
+      "alpha70": [
+        37,
+        37,
+        222,
+        226
+      ],
+      "alpha190": [
+        38,
+        38,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3f484255e2a94836b24a07f72a34d03e4bde900dfa4c081cebaac2372d988617",
+      "after_rgba_sha256": "3f484255e2a94836b24a07f72a34d03e4bde900dfa4c081cebaac2372d988617"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 3,
+      "alpha70": [
+        37,
+        43,
+        221,
+        226
+      ],
+      "alpha190": [
+        38,
+        44,
+        219,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "213058308a60597c8a1e1bb6c9120b8d518d0eed7f6f55ca5bba3be09ba554f1",
+      "after_rgba_sha256": "213058308a60597c8a1e1bb6c9120b8d518d0eed7f6f55ca5bba3be09ba554f1"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 4,
+      "alpha70": [
+        22,
+        53,
+        219,
+        225
+      ],
+      "alpha190": [
+        23,
+        54,
+        217,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7c05b76b1d54e94fc1af1f8b33ea55c66ef8886a5c2bb403abef0112f66f52a6",
+      "after_rgba_sha256": "7c05b76b1d54e94fc1af1f8b33ea55c66ef8886a5c2bb403abef0112f66f52a6"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 5,
+      "alpha70": [
+        37,
+        31,
+        222,
+        226
+      ],
+      "alpha190": [
+        38,
+        32,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "011924283fceb9353c524ab66a6a932dd12f6f3bcc0859271f40f1ad894c1163",
+      "after_rgba_sha256": "011924283fceb9353c524ab66a6a932dd12f6f3bcc0859271f40f1ad894c1163"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 6,
+      "alpha70": [
+        40,
+        51,
+        225,
+        225
+      ],
+      "alpha190": [
+        41,
+        52,
+        223,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "c6cc85f2af19f6b30e6bed492787b320907d0cae4e0760bed5aa28c768ab9392",
+      "after_rgba_sha256": "dee5a4b8efd876226ce735d9cc7832bdd20a6bb92c2bedf526dad218b01d915b"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 7,
+      "alpha70": [
+        37,
+        43,
+        221,
+        226
+      ],
+      "alpha190": [
+        38,
+        44,
+        219,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "e3714753ae356786d7a3e2ddbca776616c5b8d844144ba85f20cf2a760f00225",
+      "after_rgba_sha256": "e3714753ae356786d7a3e2ddbca776616c5b8d844144ba85f20cf2a760f00225"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 8,
+      "alpha70": [
+        37,
+        50,
+        222,
+        226
+      ],
+      "alpha190": [
+        38,
+        51,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "d2368c42376ab7222e5687b647a1ac7661e1e067e76ed934b7294e3c3fbd5fe6",
+      "after_rgba_sha256": "d2368c42376ab7222e5687b647a1ac7661e1e067e76ed934b7294e3c3fbd5fe6"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 9,
+      "alpha70": [
+        37,
+        30,
+        232,
+        226
+      ],
+      "alpha190": [
+        38,
+        32,
+        231,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "2031f85ac64d7a6164ca11c02b76399f29736472051e617b678c1ce1112cdcef",
+      "after_rgba_sha256": "269ccae9f41508bf28209371b8373dd9af72888aa2eac8b4827e9793bf9c3aad"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 10,
+      "alpha70": [
+        37,
+        37,
+        229,
+        226
+      ],
+      "alpha190": [
+        38,
+        38,
+        227,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "35abe9ba743f66874b07941e4144c2564d4134ae604faa8dcd64c5cb6ec620e7",
+      "after_rgba_sha256": "b74ca0af9400b9faf45c7a96a9d8b12a6d98b8eadead73ab6813bd88b3d7275f"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 11,
+      "alpha70": [
+        37,
+        42,
+        241,
+        226
+      ],
+      "alpha190": [
+        38,
+        43,
+        240,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "19b39530ae87ebcd40208b307aed0d6ac7bf2853ad86c17b64140ab0a51b0b66",
+      "after_rgba_sha256": "77d9bf69cc71894b4dde87a8be070ad8ca9cbf7629654f5193005a4c59154039"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 12,
+      "alpha70": [
+        44,
+        34,
+        229,
+        225
+      ],
+      "alpha190": [
+        45,
+        35,
+        228,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3c6748c78b4247ab0d0b49b43bb42a4cf97faf699810a78da15198913ac764f8",
+      "after_rgba_sha256": "3c6748c78b4247ab0d0b49b43bb42a4cf97faf699810a78da15198913ac764f8"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 13,
+      "alpha70": [
+        38,
+        41,
+        224,
+        226
+      ],
+      "alpha190": [
+        39,
+        42,
+        222,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "c51651ba232ee40937a6a8b9e0078ece6b07bbc7d8f82e0f11ea9f0e8e430948",
+      "after_rgba_sha256": "c51651ba232ee40937a6a8b9e0078ece6b07bbc7d8f82e0f11ea9f0e8e430948"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 14,
+      "alpha70": [
+        37,
+        55,
+        223,
+        225
+      ],
+      "alpha190": [
+        38,
+        57,
+        221,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "350dde962539a17ed132d4f860f0da2fc7409e19c078bcb1861b5e42e4f764fd",
+      "after_rgba_sha256": "350dde962539a17ed132d4f860f0da2fc7409e19c078bcb1861b5e42e4f764fd"
+    },
+    {
+      "role": "bell",
+      "mode": "battle",
+      "frame": 15,
+      "alpha70": [
+        37,
+        42,
+        230,
+        226
+      ],
+      "alpha190": [
+        38,
+        44,
+        229,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "821f88b07effd2f5ae30f93e1c4c5cdaff77369139e0bbf1c01bfa5aa345523f",
+      "after_rgba_sha256": "6301cf2e751a519c1840e3a7a849e49d68538ab08e036bc5ec8f345725fbc2b8"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 0,
+      "alpha70": [
+        37,
+        37,
+        222,
+        226
+      ],
+      "alpha190": [
+        38,
+        38,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3f484255e2a94836b24a07f72a34d03e4bde900dfa4c081cebaac2372d988617",
+      "after_rgba_sha256": "3f484255e2a94836b24a07f72a34d03e4bde900dfa4c081cebaac2372d988617"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 1,
+      "alpha70": [
+        37,
+        31,
+        222,
+        226
+      ],
+      "alpha190": [
+        38,
+        32,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "011924283fceb9353c524ab66a6a932dd12f6f3bcc0859271f40f1ad894c1163",
+      "after_rgba_sha256": "011924283fceb9353c524ab66a6a932dd12f6f3bcc0859271f40f1ad894c1163"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 2,
+      "alpha70": [
+        37,
+        37,
+        222,
+        226
+      ],
+      "alpha190": [
+        38,
+        38,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "3f484255e2a94836b24a07f72a34d03e4bde900dfa4c081cebaac2372d988617",
+      "after_rgba_sha256": "3f484255e2a94836b24a07f72a34d03e4bde900dfa4c081cebaac2372d988617"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 3,
+      "alpha70": [
+        37,
+        43,
+        221,
+        226
+      ],
+      "alpha190": [
+        38,
+        44,
+        219,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "213058308a60597c8a1e1bb6c9120b8d518d0eed7f6f55ca5bba3be09ba554f1",
+      "after_rgba_sha256": "213058308a60597c8a1e1bb6c9120b8d518d0eed7f6f55ca5bba3be09ba554f1"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 4,
+      "alpha70": [
+        22,
+        53,
+        219,
+        225
+      ],
+      "alpha190": [
+        23,
+        54,
+        217,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7c05b76b1d54e94fc1af1f8b33ea55c66ef8886a5c2bb403abef0112f66f52a6",
+      "after_rgba_sha256": "7c05b76b1d54e94fc1af1f8b33ea55c66ef8886a5c2bb403abef0112f66f52a6"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 5,
+      "alpha70": [
+        37,
+        31,
+        222,
+        226
+      ],
+      "alpha190": [
+        38,
+        32,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "011924283fceb9353c524ab66a6a932dd12f6f3bcc0859271f40f1ad894c1163",
+      "after_rgba_sha256": "011924283fceb9353c524ab66a6a932dd12f6f3bcc0859271f40f1ad894c1163"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 6,
+      "alpha70": [
+        40,
+        51,
+        225,
+        225
+      ],
+      "alpha190": [
+        41,
+        52,
+        223,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "c6cc85f2af19f6b30e6bed492787b320907d0cae4e0760bed5aa28c768ab9392",
+      "after_rgba_sha256": "dee5a4b8efd876226ce735d9cc7832bdd20a6bb92c2bedf526dad218b01d915b"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 7,
+      "alpha70": [
+        37,
+        43,
+        221,
+        226
+      ],
+      "alpha190": [
+        38,
+        44,
+        219,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "e3714753ae356786d7a3e2ddbca776616c5b8d844144ba85f20cf2a760f00225",
+      "after_rgba_sha256": "e3714753ae356786d7a3e2ddbca776616c5b8d844144ba85f20cf2a760f00225"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 8,
+      "alpha70": [
+        38,
+        47,
+        223,
+        229
+      ],
+      "alpha190": [
+        39,
+        49,
+        221,
+        228
+      ],
+      "changed": false,
+      "before_rgba_sha256": "8d5322bedaa628d7e932877b35e1652024c10a0d6d9bf9e8ef6264e35b14dac5",
+      "after_rgba_sha256": "8d5322bedaa628d7e932877b35e1652024c10a0d6d9bf9e8ef6264e35b14dac5"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 9,
+      "alpha70": [
+        34,
+        30,
+        220,
+        210
+      ],
+      "alpha190": [
+        36,
+        31,
+        218,
+        209
+      ],
+      "changed": false,
+      "before_rgba_sha256": "be74750588fcaf7ab1e80a69f82adf203743780dc758035c2a840aa69404383b",
+      "after_rgba_sha256": "be74750588fcaf7ab1e80a69f82adf203743780dc758035c2a840aa69404383b"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 10,
+      "alpha70": [
+        32,
+        20,
+        219,
+        201
+      ],
+      "alpha190": [
+        34,
+        22,
+        217,
+        199
+      ],
+      "changed": false,
+      "before_rgba_sha256": "d3ea5b16520ac96ccefdbaba15f5a6ff914d99293ba2e2057e5c9468e0f2bcb0",
+      "after_rgba_sha256": "d3ea5b16520ac96ccefdbaba15f5a6ff914d99293ba2e2057e5c9468e0f2bcb0"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 11,
+      "alpha70": [
+        36,
+        39,
+        220,
+        217
+      ],
+      "alpha190": [
+        37,
+        41,
+        218,
+        216
+      ],
+      "changed": false,
+      "before_rgba_sha256": "b3b30d042926d90c5fbec6e8589794eadea339e72217de9fdd4f1cc37cbe390f",
+      "after_rgba_sha256": "b3b30d042926d90c5fbec6e8589794eadea339e72217de9fdd4f1cc37cbe390f"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 12,
+      "alpha70": [
+        37,
+        52,
+        222,
+        226
+      ],
+      "alpha190": [
+        38,
+        53,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "923c0ec98d833a4e79017878b52c55b64f2496f73ef7ad11fec0f414d70d1b8c",
+      "after_rgba_sha256": "923c0ec98d833a4e79017878b52c55b64f2496f73ef7ad11fec0f414d70d1b8c"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 13,
+      "alpha70": [
+        37,
+        59,
+        222,
+        226
+      ],
+      "alpha190": [
+        38,
+        60,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "43a16d4fab459dcd821112155e03c5911a98ec8060ac2202cadd4ef650d29584",
+      "after_rgba_sha256": "43a16d4fab459dcd821112155e03c5911a98ec8060ac2202cadd4ef650d29584"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 14,
+      "alpha70": [
+        42,
+        22,
+        228,
+        225
+      ],
+      "alpha190": [
+        44,
+        23,
+        226,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "82f03fa29063cbbc1f92f6a1a90e16a708f0a90e89175af4e391a312b49db9c2",
+      "after_rgba_sha256": "82f03fa29063cbbc1f92f6a1a90e16a708f0a90e89175af4e391a312b49db9c2"
+    },
+    {
+      "role": "bell",
+      "mode": "life",
+      "frame": 15,
+      "alpha70": [
+        18,
+        25,
+        217,
+        212
+      ],
+      "alpha190": [
+        20,
+        26,
+        216,
+        211
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7bf5f0c2dc2eb2fa3c1eaf033f11290033ce0f24dbf264fe062f84e986301d43",
+      "after_rgba_sha256": "7bf5f0c2dc2eb2fa3c1eaf033f11290033ce0f24dbf264fe062f84e986301d43"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 0,
+      "alpha70": [
+        83,
+        38,
+        181,
+        226
+      ],
+      "alpha190": [
+        85,
+        39,
+        180,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "56e8b623cee52619696bf2f4121c976f9eadddc4f6a32940e1707c175ee7c3a1",
+      "after_rgba_sha256": "56e8b623cee52619696bf2f4121c976f9eadddc4f6a32940e1707c175ee7c3a1"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 1,
+      "alpha70": [
+        91,
+        36,
+        189,
+        226
+      ],
+      "alpha190": [
+        92,
+        37,
+        187,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "a6739fe85fa41d14958c9db906555e21a38de09b988e75449cdd7a63def36125",
+      "after_rgba_sha256": "a6739fe85fa41d14958c9db906555e21a38de09b988e75449cdd7a63def36125"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 2,
+      "alpha70": [
+        83,
+        38,
+        181,
+        226
+      ],
+      "alpha190": [
+        85,
+        39,
+        180,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "56e8b623cee52619696bf2f4121c976f9eadddc4f6a32940e1707c175ee7c3a1",
+      "after_rgba_sha256": "56e8b623cee52619696bf2f4121c976f9eadddc4f6a32940e1707c175ee7c3a1"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 3,
+      "alpha70": [
+        76,
+        46,
+        174,
+        226
+      ],
+      "alpha190": [
+        77,
+        47,
+        173,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "e31baca5fb7ad0e2b68063f2a4aef0396d2f3783a7bcbc1c884795f6dbb69015",
+      "after_rgba_sha256": "e31baca5fb7ad0e2b68063f2a4aef0396d2f3783a7bcbc1c884795f6dbb69015"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 4,
+      "alpha70": [
+        86,
+        57,
+        197,
+        226
+      ],
+      "alpha190": [
+        88,
+        58,
+        196,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "df6060742c1ee6441924aa31aff496cb2d735521ab275095b31abf3c8875013e",
+      "after_rgba_sha256": "df6060742c1ee6441924aa31aff496cb2d735521ab275095b31abf3c8875013e"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 5,
+      "alpha70": [
+        91,
+        36,
+        189,
+        226
+      ],
+      "alpha190": [
+        92,
+        37,
+        187,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "a6739fe85fa41d14958c9db906555e21a38de09b988e75449cdd7a63def36125",
+      "after_rgba_sha256": "a6739fe85fa41d14958c9db906555e21a38de09b988e75449cdd7a63def36125"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 6,
+      "alpha70": [
+        67,
+        55,
+        164,
+        226
+      ],
+      "alpha190": [
+        68,
+        56,
+        163,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "09e7cc1cd184cb82c73ad96c00e1ae2d6f2d5265694f6f1f3ac2afbcc985551c",
+      "after_rgba_sha256": "d1b3cb06299fa730224c52b2435d14af37c05968d9a288d2c2b43bcda37cc530"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 7,
+      "alpha70": [
+        76,
+        40,
+        174,
+        226
+      ],
+      "alpha190": [
+        77,
+        42,
+        173,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "884764fe783b1729f05c8a4e823af3326e54383e40fbde4299124f0edc458dec",
+      "after_rgba_sha256": "884764fe783b1729f05c8a4e823af3326e54383e40fbde4299124f0edc458dec"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 8,
+      "alpha70": [
+        64,
+        44,
+        162,
+        226
+      ],
+      "alpha190": [
+        65,
+        45,
+        160,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "dd6133ee5d89713961ede05a1c031513309cf3012cb897d2d0959bd409df5eac",
+      "after_rgba_sha256": "dd6133ee5d89713961ede05a1c031513309cf3012cb897d2d0959bd409df5eac"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 9,
+      "alpha70": [
+        108,
+        30,
+        238,
+        226
+      ],
+      "alpha190": [
+        109,
+        32,
+        236,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "542cac658700410bb334852d8a4642cdd30bc0a60e563f3ae8887a26840bfda8",
+      "after_rgba_sha256": "a831d8eb706ae8009f6921d4643b38a36d74d840b3cca3775eeb92fa15e54abc"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 10,
+      "alpha70": [
+        108,
+        48,
+        240,
+        226
+      ],
+      "alpha190": [
+        109,
+        49,
+        238,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "aa6b88efdd26609fd716ad13d9d9a3601eabf79d29da878c7a6fd03059c19513",
+      "after_rgba_sha256": "d5d18bef136ae7968e52acaa6819fd2e62272910ddaf785d53a861b9ead9d9c8"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 11,
+      "alpha70": [
+        108,
+        35,
+        238,
+        226
+      ],
+      "alpha190": [
+        109,
+        37,
+        236,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "f7b0461d5a79b723ef32fc41808ad993d81a6c2eff25e5af50fead2ec00d16d3",
+      "after_rgba_sha256": "6b6f8ab4ff0d75d454b99f047bf126e355ba3a58b8434878388f947e38cbc92e"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 12,
+      "alpha70": [
+        43,
+        44,
+        157,
+        226
+      ],
+      "alpha190": [
+        44,
+        45,
+        155,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2af031a83ec064ab1e02bd43f2d06145eca074340bc5663e6305d8389353d648",
+      "after_rgba_sha256": "2af031a83ec064ab1e02bd43f2d06145eca074340bc5663e6305d8389353d648"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 13,
+      "alpha70": [
+        46,
+        44,
+        148,
+        225
+      ],
+      "alpha190": [
+        47,
+        45,
+        146,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "1929c910dfe4d86c2b77962a622f681f13f7fb8c12e4611165dfac54feca222d",
+      "after_rgba_sha256": "1929c910dfe4d86c2b77962a622f681f13f7fb8c12e4611165dfac54feca222d"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 14,
+      "alpha70": [
+        54,
+        50,
+        150,
+        226
+      ],
+      "alpha190": [
+        55,
+        51,
+        149,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "ff66664dc643038dae9d24346e61c67026ce72e46eabd8f8a09cdfa491063694",
+      "after_rgba_sha256": "ff66664dc643038dae9d24346e61c67026ce72e46eabd8f8a09cdfa491063694"
+    },
+    {
+      "role": "longneck",
+      "mode": "battle",
+      "frame": 15,
+      "alpha70": [
+        108,
+        52,
+        240,
+        226
+      ],
+      "alpha190": [
+        109,
+        53,
+        238,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "a22260ab744db175e47414bf8eabf5d449c495d6d4b493fa8ab687519f578b1f",
+      "after_rgba_sha256": "9459f23b5c3ef8ebc3719da1cc0f1ebdcc8b03432dd3a2eeec1daf9bd25193c6"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 0,
+      "alpha70": [
+        83,
+        38,
+        181,
+        226
+      ],
+      "alpha190": [
+        85,
+        39,
+        180,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "56e8b623cee52619696bf2f4121c976f9eadddc4f6a32940e1707c175ee7c3a1",
+      "after_rgba_sha256": "56e8b623cee52619696bf2f4121c976f9eadddc4f6a32940e1707c175ee7c3a1"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 1,
+      "alpha70": [
+        91,
+        36,
+        189,
+        226
+      ],
+      "alpha190": [
+        92,
+        37,
+        187,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "a6739fe85fa41d14958c9db906555e21a38de09b988e75449cdd7a63def36125",
+      "after_rgba_sha256": "a6739fe85fa41d14958c9db906555e21a38de09b988e75449cdd7a63def36125"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 2,
+      "alpha70": [
+        83,
+        38,
+        181,
+        226
+      ],
+      "alpha190": [
+        85,
+        39,
+        180,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "56e8b623cee52619696bf2f4121c976f9eadddc4f6a32940e1707c175ee7c3a1",
+      "after_rgba_sha256": "56e8b623cee52619696bf2f4121c976f9eadddc4f6a32940e1707c175ee7c3a1"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 3,
+      "alpha70": [
+        76,
+        46,
+        174,
+        226
+      ],
+      "alpha190": [
+        77,
+        47,
+        173,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "e31baca5fb7ad0e2b68063f2a4aef0396d2f3783a7bcbc1c884795f6dbb69015",
+      "after_rgba_sha256": "e31baca5fb7ad0e2b68063f2a4aef0396d2f3783a7bcbc1c884795f6dbb69015"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 4,
+      "alpha70": [
+        86,
+        57,
+        197,
+        226
+      ],
+      "alpha190": [
+        88,
+        58,
+        196,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "df6060742c1ee6441924aa31aff496cb2d735521ab275095b31abf3c8875013e",
+      "after_rgba_sha256": "df6060742c1ee6441924aa31aff496cb2d735521ab275095b31abf3c8875013e"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 5,
+      "alpha70": [
+        91,
+        36,
+        189,
+        226
+      ],
+      "alpha190": [
+        92,
+        37,
+        187,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "a6739fe85fa41d14958c9db906555e21a38de09b988e75449cdd7a63def36125",
+      "after_rgba_sha256": "a6739fe85fa41d14958c9db906555e21a38de09b988e75449cdd7a63def36125"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 6,
+      "alpha70": [
+        67,
+        55,
+        164,
+        226
+      ],
+      "alpha190": [
+        68,
+        56,
+        163,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "09e7cc1cd184cb82c73ad96c00e1ae2d6f2d5265694f6f1f3ac2afbcc985551c",
+      "after_rgba_sha256": "d1b3cb06299fa730224c52b2435d14af37c05968d9a288d2c2b43bcda37cc530"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 7,
+      "alpha70": [
+        76,
+        40,
+        174,
+        226
+      ],
+      "alpha190": [
+        77,
+        42,
+        173,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "884764fe783b1729f05c8a4e823af3326e54383e40fbde4299124f0edc458dec",
+      "after_rgba_sha256": "884764fe783b1729f05c8a4e823af3326e54383e40fbde4299124f0edc458dec"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 8,
+      "alpha70": [
+        44,
+        51,
+        173,
+        228
+      ],
+      "alpha190": [
+        45,
+        52,
+        172,
+        226
+      ],
+      "changed": false,
+      "before_rgba_sha256": "5f7e8f0720e2a2d08083183db1a7133c8525b025e8ed3dfefa1fd98533742833",
+      "after_rgba_sha256": "5f7e8f0720e2a2d08083183db1a7133c8525b025e8ed3dfefa1fd98533742833"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 9,
+      "alpha70": [
+        40,
+        33,
+        205,
+        213
+      ],
+      "alpha190": [
+        41,
+        35,
+        204,
+        212
+      ],
+      "changed": false,
+      "before_rgba_sha256": "0233917262db6c21ae3e765d4d5f631e03608736661d52582b7e25e1c77e41b2",
+      "after_rgba_sha256": "0233917262db6c21ae3e765d4d5f631e03608736661d52582b7e25e1c77e41b2"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 10,
+      "alpha70": [
+        39,
+        23,
+        206,
+        206
+      ],
+      "alpha190": [
+        41,
+        24,
+        204,
+        204
+      ],
+      "changed": false,
+      "before_rgba_sha256": "ccca2fb1ed657021b555d5d7186c6f913983f867bc60da706787d77da5f6bba9",
+      "after_rgba_sha256": "ccca2fb1ed657021b555d5d7186c6f913983f867bc60da706787d77da5f6bba9"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 11,
+      "alpha70": [
+        41,
+        41,
+        185,
+        219
+      ],
+      "alpha190": [
+        42,
+        42,
+        183,
+        217
+      ],
+      "changed": false,
+      "before_rgba_sha256": "7e8e26cb722b674d2770a5da9ec86a10ddba97748984bbdc41fb4955fcce7202",
+      "after_rgba_sha256": "7e8e26cb722b674d2770a5da9ec86a10ddba97748984bbdc41fb4955fcce7202"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 12,
+      "alpha70": [
+        83,
+        53,
+        207,
+        226
+      ],
+      "alpha190": [
+        85,
+        54,
+        206,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2d7158b68c5dbd55c26ff713dfa79a9e23278f074d204f8a2473ab160cd2c6e0",
+      "after_rgba_sha256": "2d7158b68c5dbd55c26ff713dfa79a9e23278f074d204f8a2473ab160cd2c6e0"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 13,
+      "alpha70": [
+        91,
+        61,
+        207,
+        226
+      ],
+      "alpha190": [
+        92,
+        61,
+        206,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "98f4ed74f7c4469510e8bf3dfaf908c0f0b58f0624924ff2f5f6bcf5cba163c3",
+      "after_rgba_sha256": "98f4ed74f7c4469510e8bf3dfaf908c0f0b58f0624924ff2f5f6bcf5cba163c3"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 14,
+      "alpha70": [
+        47,
+        26,
+        172,
+        214
+      ],
+      "alpha190": [
+        48,
+        28,
+        171,
+        213
+      ],
+      "changed": false,
+      "before_rgba_sha256": "07b5edafcb0847eaf1dcb768570bcf410ef5d9597d06243650f1f8d0c3cc3d28",
+      "after_rgba_sha256": "07b5edafcb0847eaf1dcb768570bcf410ef5d9597d06243650f1f8d0c3cc3d28"
+    },
+    {
+      "role": "longneck",
+      "mode": "life",
+      "frame": 15,
+      "alpha70": [
+        47,
+        27,
+        182,
+        212
+      ],
+      "alpha190": [
+        48,
+        28,
+        181,
+        211
+      ],
+      "changed": false,
+      "before_rgba_sha256": "d492c55b7c958ecf6c620f6fe9da5207c1dcaa1e3fffc2863b45be51d898eb62",
+      "after_rgba_sha256": "d492c55b7c958ecf6c620f6fe9da5207c1dcaa1e3fffc2863b45be51d898eb62"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 0,
+      "alpha70": [
+        38,
+        34,
+        221,
+        225
+      ],
+      "alpha190": [
+        39,
+        36,
+        220,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "c2fdb07039cbf7cffe555a10cd2f6f5c37804fc1dc3c776fb028e1c8a7a9bac5",
+      "after_rgba_sha256": "c2fdb07039cbf7cffe555a10cd2f6f5c37804fc1dc3c776fb028e1c8a7a9bac5"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 1,
+      "alpha70": [
+        39,
+        32,
+        221,
+        226
+      ],
+      "alpha190": [
+        40,
+        33,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "678430f49159a0da37ed88fc35cc80bf880c6f29e07b8e29efb118f2e5bb4a74",
+      "after_rgba_sha256": "678430f49159a0da37ed88fc35cc80bf880c6f29e07b8e29efb118f2e5bb4a74"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 2,
+      "alpha70": [
+        38,
+        34,
+        221,
+        225
+      ],
+      "alpha190": [
+        39,
+        36,
+        220,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "814bb9d28056b5f8b11b040b49962379a74300114b31a012fb41100cba03d7cf",
+      "after_rgba_sha256": "814bb9d28056b5f8b11b040b49962379a74300114b31a012fb41100cba03d7cf"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 3,
+      "alpha70": [
+        37,
+        37,
+        221,
+        225
+      ],
+      "alpha190": [
+        38,
+        39,
+        220,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2919f9f5494550c955487c819498b65629f64ebfd445abccce9bd0ff02926930",
+      "after_rgba_sha256": "2919f9f5494550c955487c819498b65629f64ebfd445abccce9bd0ff02926930"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 4,
+      "alpha70": [
+        26,
+        64,
+        221,
+        225
+      ],
+      "alpha190": [
+        27,
+        65,
+        220,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "6c983690ff42a14a674d7d7da93eeb91a5914d6afe20d9519ec60df12c8a66a2",
+      "after_rgba_sha256": "f87545d0dcff9732c46c61735a79d1f784e4341e7887a6aea6a0176a6d70d820"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 5,
+      "alpha70": [
+        39,
+        40,
+        223,
+        226
+      ],
+      "alpha190": [
+        40,
+        41,
+        221,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "1c7980b5bb47ccce6574037a3a119721aea8c62f5e7d992590bb3a6b780f8fb0",
+      "after_rgba_sha256": "7b0904dcf1f372075a5b6ac6c90694a2d20aba73f9ca325bd4c88c0a759101e0"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 6,
+      "alpha70": [
+        34,
+        61,
+        222,
+        225
+      ],
+      "alpha190": [
+        35,
+        62,
+        220,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "b364ef4d4dd5544c9c981f97def56dcae66a7351adc486e7941ac6f0ee6a8ac8",
+      "after_rgba_sha256": "31488cea9e8ebef32875f331f0a7119e6dcd866a16e6b45a55a8d9db61cfd90a"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 7,
+      "alpha70": [
+        37,
+        45,
+        221,
+        225
+      ],
+      "alpha190": [
+        38,
+        47,
+        220,
+        223
+      ],
+      "changed": true,
+      "before_rgba_sha256": "956ea484d1edb305836289c4b0cd040bca106153ccc3fba3dc64715e6c9b039c",
+      "after_rgba_sha256": "836ba5d958d24e1cd6d48cf595f11a59ae7c12c938dc21c5fa9b25eff6e74452"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 8,
+      "alpha70": [
+        35,
+        41,
+        221,
+        225
+      ],
+      "alpha190": [
+        36,
+        43,
+        220,
+        223
+      ],
+      "changed": true,
+      "before_rgba_sha256": "d4d62e8b4d2b278caf558136297a9c68d79fbed719f1626edc43494956d58612",
+      "after_rgba_sha256": "9f4735a7f95387009def872bf5e16340b7091ec6fa8f1af9ad7e9c83bfff6b42"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 9,
+      "alpha70": [
+        43,
+        46,
+        233,
+        225
+      ],
+      "alpha190": [
+        44,
+        47,
+        231,
+        223
+      ],
+      "changed": true,
+      "before_rgba_sha256": "20a5cb69479db50ddc9fc11708f082ac54e3182137bbdaac5b131517476619a8",
+      "after_rgba_sha256": "8e1bfccacb64073908e8030e3925617c64acb4b970da1d17fab86b98415e597c"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 10,
+      "alpha70": [
+        44,
+        54,
+        242,
+        225
+      ],
+      "alpha190": [
+        46,
+        56,
+        240,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "02ea6fb0d3ae3e21604942325e79d7656c7f1f1fa7938f2d547338cd3a4176f5",
+      "after_rgba_sha256": "f9bfc1460b76abac34d619d6ac62f81c11978eedb78372f3c3d9d8d0a12c06ea"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 11,
+      "alpha70": [
+        38,
+        46,
+        227,
+        225
+      ],
+      "alpha190": [
+        39,
+        48,
+        226,
+        223
+      ],
+      "changed": true,
+      "before_rgba_sha256": "5efb9e5a565d2aaea3d9304776bfe0fc99ce861070611b4c8d2957d35dd579e4",
+      "after_rgba_sha256": "118422cd1c548f9873f5c610b88d17ae6b38c0c35bbfcc3616862c90b76264c2"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 12,
+      "alpha70": [
+        33,
+        44,
+        231,
+        225
+      ],
+      "alpha190": [
+        34,
+        45,
+        230,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "3925fcd030f9c5ea623feba59da7dd3f2d1ae3f83ea01578c60f3138dcb6754e",
+      "after_rgba_sha256": "b745a479012e5d79db644fdacf77c473d2ab04763c4829f1c71abac383522ee9"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 13,
+      "alpha70": [
+        33,
+        48,
+        223,
+        225
+      ],
+      "alpha190": [
+        34,
+        49,
+        222,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "b3883969e2695c91f2d63f794554eaf9269b9fa7184121bc3964b701d1716ad1",
+      "after_rgba_sha256": "9b1e85fe0ec8820f4eb74ebead1fe88d46f2220da3c44319facbc5b1f5c0e881"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 14,
+      "alpha70": [
+        34,
+        44,
+        221,
+        225
+      ],
+      "alpha190": [
+        35,
+        46,
+        220,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "2fcf4c7fc0c4db8a084358e188ee42920df2b41befcab261b29e194861c14853",
+      "after_rgba_sha256": "56c90dbdf53df68457056935a5ad2ad434e99ee13945069e9d4d4cbccda709bf"
+    },
+    {
+      "role": "chicken",
+      "mode": "battle",
+      "frame": 15,
+      "alpha70": [
+        44,
+        59,
+        239,
+        225
+      ],
+      "alpha190": [
+        45,
+        60,
+        237,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "82881f0f4261deba1f7cac55a5ff415b6e3aeafc3c6ba8ee433a0bb574661058",
+      "after_rgba_sha256": "0d6a73e137ce94db198ae5e31eaffa4bd264d21455c9d67109572b472d6c3412"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 0,
+      "alpha70": [
+        38,
+        34,
+        221,
+        225
+      ],
+      "alpha190": [
+        39,
+        36,
+        220,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "c2fdb07039cbf7cffe555a10cd2f6f5c37804fc1dc3c776fb028e1c8a7a9bac5",
+      "after_rgba_sha256": "c2fdb07039cbf7cffe555a10cd2f6f5c37804fc1dc3c776fb028e1c8a7a9bac5"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 1,
+      "alpha70": [
+        39,
+        32,
+        221,
+        226
+      ],
+      "alpha190": [
+        40,
+        33,
+        220,
+        224
+      ],
+      "changed": false,
+      "before_rgba_sha256": "678430f49159a0da37ed88fc35cc80bf880c6f29e07b8e29efb118f2e5bb4a74",
+      "after_rgba_sha256": "678430f49159a0da37ed88fc35cc80bf880c6f29e07b8e29efb118f2e5bb4a74"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 2,
+      "alpha70": [
+        38,
+        34,
+        221,
+        225
+      ],
+      "alpha190": [
+        39,
+        36,
+        220,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "814bb9d28056b5f8b11b040b49962379a74300114b31a012fb41100cba03d7cf",
+      "after_rgba_sha256": "814bb9d28056b5f8b11b040b49962379a74300114b31a012fb41100cba03d7cf"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 3,
+      "alpha70": [
+        37,
+        37,
+        221,
+        225
+      ],
+      "alpha190": [
+        38,
+        39,
+        220,
+        223
+      ],
+      "changed": false,
+      "before_rgba_sha256": "2919f9f5494550c955487c819498b65629f64ebfd445abccce9bd0ff02926930",
+      "after_rgba_sha256": "2919f9f5494550c955487c819498b65629f64ebfd445abccce9bd0ff02926930"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 4,
+      "alpha70": [
+        26,
+        64,
+        221,
+        225
+      ],
+      "alpha190": [
+        27,
+        65,
+        220,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "6c983690ff42a14a674d7d7da93eeb91a5914d6afe20d9519ec60df12c8a66a2",
+      "after_rgba_sha256": "f87545d0dcff9732c46c61735a79d1f784e4341e7887a6aea6a0176a6d70d820"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 5,
+      "alpha70": [
+        39,
+        40,
+        223,
+        226
+      ],
+      "alpha190": [
+        40,
+        41,
+        221,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "1c7980b5bb47ccce6574037a3a119721aea8c62f5e7d992590bb3a6b780f8fb0",
+      "after_rgba_sha256": "7b0904dcf1f372075a5b6ac6c90694a2d20aba73f9ca325bd4c88c0a759101e0"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 6,
+      "alpha70": [
+        34,
+        61,
+        222,
+        225
+      ],
+      "alpha190": [
+        35,
+        62,
+        220,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "b364ef4d4dd5544c9c981f97def56dcae66a7351adc486e7941ac6f0ee6a8ac8",
+      "after_rgba_sha256": "31488cea9e8ebef32875f331f0a7119e6dcd866a16e6b45a55a8d9db61cfd90a"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 7,
+      "alpha70": [
+        37,
+        45,
+        221,
+        225
+      ],
+      "alpha190": [
+        38,
+        47,
+        220,
+        223
+      ],
+      "changed": true,
+      "before_rgba_sha256": "956ea484d1edb305836289c4b0cd040bca106153ccc3fba3dc64715e6c9b039c",
+      "after_rgba_sha256": "836ba5d958d24e1cd6d48cf595f11a59ae7c12c938dc21c5fa9b25eff6e74452"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 8,
+      "alpha70": [
+        36,
+        42,
+        223,
+        228
+      ],
+      "alpha190": [
+        37,
+        44,
+        222,
+        227
+      ],
+      "changed": true,
+      "before_rgba_sha256": "e1acb01d13047b69f401390832b5c00464db8c38d3609bc02c2e23f480c9c5a7",
+      "after_rgba_sha256": "0451eb8840b6f37d5cbc728469f8327f22bf8588d28d24470d06f0d03878014b"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 9,
+      "alpha70": [
+        38,
+        38,
+        236,
+        214
+      ],
+      "alpha190": [
+        39,
+        39,
+        234,
+        213
+      ],
+      "changed": true,
+      "before_rgba_sha256": "8951a777535f109ba5bf13a6b555445d22783fcc05b5df5173c620598bf49f61",
+      "after_rgba_sha256": "1e820df808f52e1798a3dc56e2044e4bae070763c81d070a6c68b3d69fcabcbf"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 10,
+      "alpha70": [
+        37,
+        27,
+        238,
+        208
+      ],
+      "alpha190": [
+        38,
+        28,
+        237,
+        207
+      ],
+      "changed": true,
+      "before_rgba_sha256": "2eb71baa6fc3fd30e78e14629b8ddbc852a682900b329f559b5c16132e72d083",
+      "after_rgba_sha256": "9ea0350f3dac29e650766e57917f00e3f538a68e5d4cb595c888fdb323a2691f"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 11,
+      "alpha70": [
+        39,
+        45,
+        227,
+        219
+      ],
+      "alpha190": [
+        40,
+        47,
+        226,
+        217
+      ],
+      "changed": true,
+      "before_rgba_sha256": "6502368bcd35b6ba4542c32c5d186692e329549add7177a068996a91bf748ce2",
+      "after_rgba_sha256": "ce0f62663a44c553e5ae7cac3cd0067e090fe5a05711e94ee10d371bdbd0b5cf"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 12,
+      "alpha70": [
+        38,
+        58,
+        223,
+        225
+      ],
+      "alpha190": [
+        39,
+        59,
+        221,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "2769056562b5a4941b3804536ab9faa86f7d28af9169774cd9f019f83438da63",
+      "after_rgba_sha256": "2f4cdda3f0843f8754edce4a453ac42469f59f7891a8c90570eb371dbb1dc332"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 13,
+      "alpha70": [
+        39,
+        65,
+        224,
+        225
+      ],
+      "alpha190": [
+        40,
+        66,
+        222,
+        224
+      ],
+      "changed": true,
+      "before_rgba_sha256": "68e1b4ed093bc1031a355d6d4910d8ba625ea54338204be97ac53bc9c63d6b6c",
+      "after_rgba_sha256": "1d30e3f26030e0e59226977bf4176efe69df0f0be4b2e6db90e6e6c2585f0170"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 14,
+      "alpha70": [
+        32,
+        7,
+        222,
+        211
+      ],
+      "alpha190": [
+        33,
+        8,
+        220,
+        209
+      ],
+      "changed": true,
+      "before_rgba_sha256": "e133281911b12ce1674de342aebeb3209011c221e429666d3cf0c136a6aeb96c",
+      "after_rgba_sha256": "aa8ed21160c6a698def8235c3543386a2baa587af2b0192322bffbab4e318802"
+    },
+    {
+      "role": "chicken",
+      "mode": "life",
+      "frame": 15,
+      "alpha70": [
+        31,
+        7,
+        233,
+        204
+      ],
+      "alpha190": [
+        32,
+        8,
+        231,
+        202
+      ],
+      "changed": true,
+      "before_rgba_sha256": "e6b9e268128bcc95534e2546587f85da90c6a40298addf6bd56cdfb15c7e21ab",
+      "after_rgba_sha256": "9c7e1ce6288bb1146076e55fc19fef5e0b9aa09468e7e91ca645936bf67a629d"
+    }
+  ]
+}

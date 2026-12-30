@@ -287,6 +287,57 @@ func run()->void:
 	await mount(legacy_view)
 	check(recent_events.any(func(v):return str(v.id)=="healer" and int(v.star)==1),"visible real legacy actor is acknowledged")
 	check(not book._recent.has("healer:1") and not book._recent.has("healer:5"),"legacy actor alone is never given a fabricated star")
+	# Native moving-paper exercise; synthetic inventory, no real wallet callbacks.
+	if capture:
+		await mount(filled)
+		book.reduced_motion=false
+		await frames(3)
+		var page_before:=book.get_bookmark()
+		var before_pixels:=pixels_key()
+		await photo("m19r-turn-before")
+		await actual_press(book._next)
+		check(book._page_fold.turn_amount>0 and book._page_fold.turn_direction==1,"forward paper turn is active and directional")
+		if is_instance_valid(book._book_tween):
+			book._book_tween.pause()
+			book._page_fold.turn_amount=.67
+		await photo("m19r-turn-forward")
+		var turning_pixels:=pixels_key()
+		if is_instance_valid(book._book_tween):
+			book._page_fold.turn_amount=.31
+			await photo("m19r-turn-forward-backface")
+			book._book_tween.play()
+		await create_timer(.65).timeout
+		await frames(3)
+		var page_after:=book.get_bookmark()
+		var after_pixels:=pixels_key()
+		await photo("m19r-turn-after")
+		check(page_before!=page_after,"animated native next turn advances the folio")
+		check(turning_pixels!="" and turning_pixels!=before_pixels and turning_pixels!=after_pixels,"moving paper has a distinct native intermediate frame")
+		await actual_press(book._prev)
+		check(book._page_fold.turn_amount>0 and book._page_fold.turn_direction==-1,"reverse paper turn is active and directional")
+		if is_instance_valid(book._book_tween):
+			book._book_tween.pause()
+			book._page_fold.turn_amount=.67
+		await photo("m19r-turn-backward")
+		if is_instance_valid(book._book_tween):book._book_tween.play()
+		await create_timer(.65).timeout
+		await frames(3)
+		check(book.get_bookmark()==page_before,"animated native reverse turn restores bookmark")
+		# A rapid second gesture must never produce out-of-bounds card slots or strand the controls.
+		await actual_press(book._next)
+		await actual_press(book._next)
+		await create_timer(.65).timeout
+		await frames(3)
+		check(book._folio>=0 and book._folio<book._groups.size() and book._slot_row.get_child_count()>0,"rapid turn leaves valid real page")
+		await actual_press(book._tabs[4])
+		await create_timer(.65).timeout
+		await frames(3)
+		check(book.spread==4,"bookmark tab animation reaches requested edition")
+		book.reduced_motion=true
+		book._select_star(0)
+		await frames(3)
+		check(book.spread==0 and book._folio==0 and book._page_fold.turn_amount==0,"reduced motion navigation stays immediate")
+		await photo("m19r-turn-reduced-motion")
 	# Engine-rendered five-tier contact sheet, same real actor, no in-game acquisition claimed.
 	book.hide()
 	var gallery:=HBoxContainer.new()

@@ -22,6 +22,10 @@ static func open_honors(app, back: Callable = Callable(), bookmark:Dictionary={}
 			app.close_modal()
 	app.modal_back = _honors_back.bind(app, weakref(book), leave)
 	book.close_requested.connect(leave)
+	book.graduation_requested.connect(func():
+		var restore:=open_honors.bind(app,back,_honor_bookmark(book))
+		preload("res://scripts/garden_guard/m20/graduation_show.gd").present(app,restore,true)
+	)
 	book.album_requested.connect(func(): app.s4_menu.card_dex(open_honors.bind(app, back, _honor_bookmark(book))))
 	book.codex_requested.connect(func(tab: int, id: String):
 		if app.has_method("m11_handbook_open") and app.m11_handbook_open():

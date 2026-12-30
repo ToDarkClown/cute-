@@ -38,7 +38,7 @@ class M16Delta(unittest.TestCase):
         from m16r_player_delta import policy as revision_policy
         prior=baseline|{x["path"] for x in d["additions"]}
         rev=revision_policy(ROOT,sorted(prior))
-        self.assertEqual(set(m.current_names())-baseline,{x["path"] for x in d["additions"]}|({x["path"] for x in rev["additions"]} if rev else set()))
+        self.assertEqual(set(m.historical_m16r_names())-baseline,{x["path"] for x in d["additions"]}|({x["path"] for x in rev["additions"]} if rev else set()))
         summary=gate.check()
         self.assertEqual(summary["source_members"],len(m.current_names()))
         self.assertEqual(summary["real_registered_music"],11)

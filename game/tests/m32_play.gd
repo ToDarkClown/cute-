@@ -29,7 +29,7 @@ func safe_entry()->bool:
 	return report_path.to_lower().begins_with(workspace_tmp().to_lower()+"/checks/") and report_path.get_file()=="m32_play.json"
 
 func run()->void:
-	if not safe_entry():push_error("请使用 tools/play_m3_batch2.cmd 进入独立测试档");quit(2);return
+	if not safe_entry():push_error("请使用 python -B -X utf8 tools/play_m3_batch2.py --legacy-test 进入独立测试档");quit(2);return
 	var args:=OS.get_cmdline_user_args()
 	var sample:=option_("--sample=","")
 	var band:=option_("--band=","N")

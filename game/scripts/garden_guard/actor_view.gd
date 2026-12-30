@@ -149,7 +149,7 @@ func setup(library: RefCounted, actor_id: String, factor: float = 1.0, battle_lo
 	var frames: SpriteFrames = library.battle_frames(actor) if battle_look else library.actor_frames(actor)
 	sprite.sprite_frames = frames if frames != null else SpriteFrames.new()
 	if battle_look and library.config.get("battle_sheets", {}).has(actor):
-		sprite.set_meta("battle_sheet", true)
+		sprite.set_meta("battle_sheet", frames)
 	sprite.scale = Vector2.ONE*factor
 	# Frame canvases preserved; foot pivot calibrated from original alpha bounds.
 	sprite.position = Vector2(0,-52*factor) if actor in ["mushroom","bell"] else Vector2(0,-62*factor) if actor != "bunny" else Vector2(0,-30*factor)
@@ -212,6 +212,24 @@ func face_guard_target(x: float) -> void:
 		guard_faces_right = x > position.x
 	apply_guard_facing()
 
+func sync_m18_form(route: String, tier: int) -> void:
+	var old := sprite.sprite_frames
+	var form := route + "_" + str(tier) if tier > 0 else ""
+	if old.get_meta(&"m18_form", "") == form:
+		return
+	var skin := str(old.get_meta(&"m18_skin"))
+	var next := preload("res://scripts/garden_guard/m18_abstract_skins.gd").build_actor_frames(actor, skin, "battle", null, route, tier)
+	if next == null or next == old:
+		return
+	sprite.sprite_frames = next
+	idle_head_offset = INF
+	current_pose = ""
+	render_guard()
+
+
+func uses_m18_body() -> bool:
+	return sprite.sprite_frames != null and sprite.sprite_frames.has_meta(&"m18_skin")
+
 func apply_guard_facing() -> void:
 	# The sheets differ in handedness. Mirror only the body, never the HUD.
 	var evolved := bool(get_meta(&"m8_art_ready", false))
@@ -223,9 +241,14 @@ func apply_guard_facing() -> void:
 		"deepseek": native_right = not evolved or sprite.animation != &"idle"
 	if has_meta(&"m12_v2_body"):
 		native_right=bool(get_meta(&"m12_v2_directions",{}).get(sprite.animation,get_meta(&"m12_v2_native_right")))
-	sprite.flip_h = guard_faces_right != native_right
+	if uses_m18_body():
+		native_right = true
+	# A sculpted Chinese glyph must remain readable. Combat targeting still
+	# uses guard_faces_right independently of this non-directional body.
+	var upright: bool = actor == "fog" and uses_m18_body() and sprite.sprite_frames.get_meta("m18_skin") == "m18_skin_fog_word3d"
+	sprite.flip_h = not upright and guard_faces_right != native_right
 	if is_instance_valid(landing):
-		landing.flip_h = guard_faces_right != (actor in ["bigmouth", "claude", "deepseek"])
+		landing.flip_h = not upright and guard_faces_right != (uses_m18_body() or actor in ["bigmouth", "claude", "deepseek"])
 
 func enable_guard_animation() -> void:
 	guard_animation = GuardAnimation.new(actor)
@@ -271,6 +294,39 @@ func release_guard_action(action: StringName, wave: int, tick: int) -> bool:
 		return true
 	return false
 
+# AnimatedSprite2D.flip_h mirrors the atlas only. Its label stays readable.
+var merit_label: Label
+
+func sync_merit(frames: SpriteFrames) -> void:
+	if merit_label != null:
+		merit_label.hide()
+	if frames.get_meta(&"m18_skin", "") != "m18_skin_bell_muyu":
+		return
+	var tile := frames.get_frame_texture(sprite.animation, sprite.frame) as AtlasTexture
+	if tile == null:
+		return
+	var coord := Vector2i(tile.region.position / tile.region.size)
+	var index := coord.y * 4 + coord.x
+	var form := String(frames.get_meta(&"m18_form", ""))
+	if index not in [9, 10, 15] and not (form.is_empty() and index in [11, 14]):
+		return
+	if merit_label == null:
+		merit_label = Label.new()
+		merit_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		merit_label.add_theme_font_override("font", preload("res://assets/fonts/noto_sans_cjk_sc_regular.otf"))
+		merit_label.add_theme_font_size_override("font_size", 22)
+		merit_label.add_theme_constant_override("outline_size", 5)
+		merit_label.add_theme_color_override("font_outline_color", Color("854018"))
+		merit_label.add_theme_color_override("font_color", Color("ffed98"))
+		merit_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		merit_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		merit_label.size = Vector2(112, 40)
+		merit_label.scale = Vector2.ONE * 0.55
+		sprite.add_child(merit_label)
+	merit_label.text = "功德+2" if form == "bell_duet_2" and index == 15 else "功德+1"
+	merit_label.position = sprite.offset + Vector2(-30.8, -68 if index == 9 else -72)
+	merit_label.show()
+
 func render_guard() -> void:
 	var machine := guard_animation
 	var state := machine.state
@@ -279,14 +335,15 @@ func render_guard() -> void:
 	var frames := sprite.sprite_frames
 	if frames == null:
 		return
+	var m18_body := uses_m18_body()
 	# The legacy fog aura sheet fills the whole frame with clouds. The
 	# battlefield uses its existing mist effect around the planted body.
-	if actor == "fog" and clip == &"aura" and not has_meta(&"m12_v2_body"):
+	if actor == "fog" and clip == &"aura" and not m18_body and not has_meta(&"m12_v2_body"):
 		clip = &"idle"
 	# Older art used the same "hurt" track for terminal and ordinary impacts.
 	# V2 has separately drawn tracks. Use the real event/timing without editing the machine.
 	var actual_hurt:bool=false
-	if has_meta(&"m12_v2_body"):
+	if has_meta(&"m12_v2_body") or (m18_body and actor != "bigmouth"):
 		if state==&"death":
 			clip=&"death"
 		elif machine.hurt_left>0.0 and state in [&"idle",&"idle_special",&"attack_recovery"]:
@@ -305,17 +362,20 @@ func render_guard() -> void:
 		if sprite.is_playing():
 			sprite.pause()
 		var last := frames.get_frame_count(clip) - 1
-		var impact := mini(last, machine.profile.impact_frame)
+		var impact := mini(last, 2 if m18_body else machine.profile.impact_frame)
 		var frame := impact
 		match state:
 			&"attack_windup": frame = floori(progress * impact)
 			&"attack_recovery": frame = roundi(lerpf(impact, last, progress))
-			&"heal", &"skill": frame = roundi(lerpf(impact, last, progress))
+			&"heal", &"skill":
+				frame = roundi(progress * last) if m18_body else roundi(lerpf(impact, last, progress))
 			&"retire", &"death", &"celebrate": frame = roundi(progress * last)
 		if actual_hurt:frame=roundi(clampf(1.-machine.hurt_left/GuardAnimation.HURT_SECONDS,0.,1.)*last)
 		if sprite.frame != frame:
 			sprite.set_frame_and_progress(frame, 0.0)
 	apply_guard_facing()
+	if actor == "bell":
+		sync_merit(frames)
 	var stretch := 0.0
 	if not reduced_motion:
 		match state:
@@ -340,7 +400,10 @@ func render_guard() -> void:
 	if boost_scale != Vector2.ONE:
 		sprite.scale = Vector2(sprite.scale.x * boost_scale.x, sprite.scale.y * boost_scale.y)
 	var pivot := foot_offset
-	if actor == "fog" and not has_meta(&"m12_v2_body"):
+	if uses_m18_body():
+		# M18 guardian sheets share a foot at y=224 in a 256px source cell.
+		pivot = 48.0
+	elif actor == "fog" and not has_meta(&"m12_v2_body"):
 		if clip == &"attack":
 			pivot = 40.0 if sprite.frame == 0 else 58.0
 		elif clip in [&"idle", &"hurt"] and sprite.frame == 1:

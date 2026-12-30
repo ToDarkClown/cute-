@@ -1,0 +1,95 @@
+{
+  "captures": [
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m18-qa-repair\\evidence\\original-qa3-replay-20261230-135957-248317\\captures/07_shop_fitting_9slots_real.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m18-qa-repair\\evidence\\original-qa3-replay-20261230-135957-248317\\captures/14a_cart_neon_intact.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m18-qa-repair\\evidence\\original-qa3-replay-20261230-135957-248317\\captures/14b_cart_neon_damaged.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m18-qa-repair\\evidence\\original-qa3-replay-20261230-135957-248317\\captures/14c_basket_neon_intact.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m18-qa-repair\\evidence\\original-qa3-replay-20261230-135957-248317\\captures/14d_basket_neon_damaged.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m18-qa-repair\\evidence\\original-qa3-replay-20261230-135957-248317\\captures/12b_battle_8guards_20enemies_normal.png",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m18-qa-repair\\evidence\\original-qa3-replay-20261230-135957-248317\\captures/13b_battle_8guards_20enemies_compact.png"
+  ],
+  "findings": {
+    "dense_guards_placed": 8,
+    "dense_level": "G050",
+    "dual_level": "G020",
+    "g225_has_escort": true,
+    "g225_level": "G225",
+    "healer_real_heal_proof": {
+      "clips_seen": [
+        "idle"
+      ],
+      "healer_id": 3,
+      "motion_attack_max": 0.0
+    },
+    "main_shop_fitting_bounds": {
+      "area_size": [
+        274.0,
+        402.0
+      ],
+      "effective_unit_px": 1.33,
+      "sprite_pos": [
+        137.0,
+        214.300964355469
+      ],
+      "stool_bottom_y": 318.0,
+      "title_top_y": 73.3,
+      "wing_left_x": 27.9,
+      "wing_right_x": 246.1
+    },
+    "main_shop_slot_chips": 9
+  },
+  "perf": {
+    "baseline_clean": {
+      "avg_draw_calls": 910.5,
+      "avg_ms": 17.39,
+      "avg_primitives": 58495.5,
+      "frames": 120,
+      "max_ms": 26.1,
+      "mem_static_mib": 186.31,
+      "meshes_cached": 20,
+      "modal_open": false,
+      "p50_ms": 16.55,
+      "p95_ms": 24.33,
+      "paused": false
+    },
+    "full_m18_compact_clean": {
+      "avg_draw_calls": 1351.0,
+      "avg_ms": 25.12,
+      "avg_primitives": 85824.5,
+      "frames": 120,
+      "max_ms": 43.37,
+      "mem_static_mib": 187.58,
+      "meshes_cached": 169,
+      "modal_open": false,
+      "p50_ms": 25.55,
+      "p95_ms": 30.79,
+      "paused": false
+    },
+    "full_m18_normal_clean": {
+      "avg_draw_calls": 1395.5,
+      "avg_ms": 25.41,
+      "avg_primitives": 87168.0,
+      "frames": 120,
+      "max_ms": 41.44,
+      "mem_static_mib": 187.58,
+      "meshes_cached": 164,
+      "modal_open": false,
+      "p50_ms": 26.07,
+      "p95_ms": 32.07,
+      "paused": false
+    },
+    "full_m18_reduced_clean": {
+      "avg_draw_calls": 1176.0,
+      "avg_ms": 21.14,
+      "avg_primitives": 63730.0,
+      "frames": 120,
+      "max_ms": 27.03,
+      "mem_static_mib": 187.57,
+      "meshes_cached": 169,
+      "modal_open": false,
+      "p50_ms": 21.59,
+      "p95_ms": 25.21,
+      "paused": false
+    }
+  }
+}

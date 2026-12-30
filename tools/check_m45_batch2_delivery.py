@@ -37,7 +37,7 @@ def main():
         assert hashlib.sha256(selected.read_bytes()).hexdigest()==sha
         before={q.name for q in receipt.parent.glob('m45-'+qid+'-*')}
         with (receipt/f'{i:02}-{id}.log').open('wb') as log:
-            rc=subprocess.run([sys.executable,'-X','utf8',str(ROOT/'tools/play_m45.py'),'--candidate-file',str(selected),*args],cwd=ROOT,stdout=log,stderr=subprocess.STDOUT).returncode
+            rc=subprocess.run([sys.executable,'-X','utf8',str(ROOT/'tools/play_m45.py'),'--legacy-test','--candidate-file',str(selected),*args],cwd=ROOT,stdout=log,stderr=subprocess.STDOUT).returncode
         paths=[q for q in receipt.parent.glob('m45-'+qid+'-*') if q.name not in before]
         path=paths[0] if len(paths)==1 else None
         name='m45_battle.json' if '--battle' in args or '--build' in args else 'm45_play.json'

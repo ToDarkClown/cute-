@@ -153,11 +153,52 @@ def register(root, asset_id, consumer, token, scale=None, revision=False):
     write_json(runtime_path, runtime)
 
 
+M20_RETIREMENT = "tools/policy_m20_retired_assets.json"
+M20_BASE = "e6878074c93db89488d69363012186cb0aba7d429f7b47b70d2d495270e26e5b"
+M20_DELTA = "a0f21ed30e547ccf7baf633bf6192130b78d2220539843ec60ba80ed5a768df0"
+
+def retirement(root, assets):
+    # Isolated registration fixtures and historical copies can still have their
+    # own smaller, fully verified policy. The actual 441-entry predecessor must
+    # have its independently pinned M20 decision, never a set inferred from disk.
+    policy_sha = sha((root / POLICY).read_bytes())
+    f = root / M20_RETIREMENT
+    if not f.exists() and policy_sha != M20_BASE:
+        return {}, {}
+    if policy_sha != M20_BASE or not f.is_file() or sha(f.read_bytes()) != M20_DELTA:
+        raise ValueError("M20 predecessor or approved retirement receipt is missing/changed")
+    doc = read_json(f)
+    rows = doc["retired_inputs"]
+    retired = {v["asset_id"]: k for k,v in rows.items() if k.endswith(".png")}
+    if (len(retired) != 50 or len(rows) != 100 or len(doc["moved_consumers"]) != 4
+            or doc["predecessor_sha256"] != policy_sha or set(retired) & set(doc["moved_consumers"])):
+        raise ValueError("Invalid M20 asset decision")
+    for key, n in retired.items():
+        original = assets[key]
+        if (original["target"] != "res://"+n or rows[n]["source"] != original["source"]
+                or rows[n]["sha256"] != original["sha256"] or rows[n+".import"]["asset_id"] != key):
+            raise ValueError("Not the exact approved retirement: "+key)
+    return retired, doc["moved_consumers"]
+
+def check_retired_copy(checker, name, asset_id, approved):
+    dest=checker.root / "game" / name
+    checker.require(all(not (p.exists() or p.is_symlink()) for p in (dest,Path(str(dest)+".import"))),
+                    "cute_ui_retired_reentry",asset_id)
+    checker.require(name not in approved,"cute_ui_collision",asset_id)
+
 def check_cute_ui(checker, approved):
     policy = checker.load(POLICY)
     runtime = checker.load(RUNTIME)
     assets = policy.get("assets") if isinstance(policy, dict) else None
-    if not isinstance(runtime, dict) or not isinstance(assets, dict) or not assets or assets.keys() != runtime.keys():
+    if not isinstance(runtime, dict) or not isinstance(assets, dict) or not assets:
+        checker.error("cute_ui_mapping", RUNTIME)
+        return
+    try:
+        retired,moved = retirement(checker.root,assets)
+    except (OSError, ValueError, TypeError, KeyError) as err:
+        checker.error("cute_ui_retirement_policy",err)
+        return
+    if set(runtime) != set(assets)-set(retired):
         checker.error("cute_ui_mapping", RUNTIME)
         return
     specs = manifest(checker.root)
@@ -165,19 +206,26 @@ def check_cute_ui(checker, approved):
     for asset_id, row in assets.items():
         revision = row.get("revision", False)
         source, target, data, canvas, entry = asset_data(checker.root, asset_id, specs, row.get("scale"), revision)
-        deployed = exact_file(checker.root / "game", target[6:]).read_bytes()
         provenance = REVISION_PROVENANCE if revision else PROVENANCE
         checker.require(row["source"] == source and row["target"] == target and row["provenance"] == provenance,
                         "cute_ui_provenance", asset_id)
-        checker.require(row["canvas"] == canvas and row["sha256"] == sha(data) == sha(deployed),
-                        "cute_ui_bytes", asset_id)
+        # All original authorities, including the fifty retired deployment copies,
+        # still verify against the frozen art masters, dimensions and hashes.
+        checker.require(row["canvas"] == canvas and row["sha256"] == sha(data),"cute_ui_bytes",asset_id)
+        if asset_id in retired:
+            check_retired_copy(checker,retired[asset_id],asset_id,approved)
+            continue
+        deployed = exact_file(checker.root / "game", target[6:]).read_bytes()
+        checker.require(row["sha256"] == sha(deployed), "cute_ui_bytes", asset_id)
         checker.require(runtime.get(asset_id) == entry, "cute_ui_geometry", asset_id)
-        consumer = exact_file(checker.root, row["consumer"])
-        checker.require(row["consumer"].startswith("game/scripts/") and bool(row["token"])
-                        and row["token"] in consumer.read_text(encoding="utf8"), "cute_ui_consumer", asset_id)
+        use = moved.get(asset_id, row)
+        consumer = exact_file(checker.root, use["consumer"])
+        checker.require(use["consumer"].startswith("game/scripts/") and bool(use["token"])
+                        and use["token"] in consumer.read_text(encoding="utf8"), "cute_ui_consumer", asset_id)
         checker.require(target[6:] not in approved, "cute_ui_collision", asset_id)
         approved[target[6:]] = row["sha256"]
-    checker.stages["cute_ui"] = {"status": "checked", "images": len(assets)}
+    checker.stages["cute_ui"] = {"status": "checked", "images": len(assets)-len(retired)}
+    if retired:checker.stages["cute_ui_m20"] = {"status":"checked","historical":len(assets),"retired":len(retired),"consumer_moved":len(moved)}
 
 
 if __name__ == "__main__":

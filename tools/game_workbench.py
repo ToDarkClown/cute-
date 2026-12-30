@@ -124,7 +124,7 @@ def runtime_campaign():
         godot = find_godot()
         command = [godot, "--headless", "--accessibility", "disabled", "--path", str(GAME),
                    "--script", str(TOOLS / "workbench_runtime.gd"), "--",
-                   str(report), str(request), "--test-user"]
+                   str(report), str(request), "--test-user", "--legacy-test"]
         env = os.environ.copy()
         for key in ("APPDATA", "LOCALAPPDATA", "TEMP", "TMP"):
             folder = Path(temporary) / key.lower()
@@ -696,7 +696,7 @@ class Workbench:
             command = [godot, "--path", str(GAME), "--script", str(TOOLS / "workbench_runtime.gd")]
             if action in {"simulate", "validate", "save", "fixture"}:
                 command.append("--headless")
-            command += ["--", str(run / "report.json"), str(config), "--preview", "--test-user"]
+            command += ["--", str(run / "report.json"), str(config), "--preview", "--test-user", "--legacy-test"]
             if options.get("large"):
                 command.append("--qa-large-text")
             if options.get("mode", "main") == "main" and options.get("extent"):

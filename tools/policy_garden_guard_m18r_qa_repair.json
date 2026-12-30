@@ -1,0 +1,241 @@
+{
+  "schema": "gg.m18r-qa-art/1",
+  "provenance": "M18 local original art revision; no outside asset imported. Original 24-item policy remains intact.",
+  "baseline_commit": "c828708dda5faefa991f5d785767fa0cd09f1992",
+  "original_policy": "tools/policy_garden_guard_m18_accessories.json",
+  "original_policy_sha256": "209f73a76a815b08dddde43a0964eb5b3a370fefab49a26782cd104aaa790d2e",
+  "art_manifest": "design/garden-guard/m18r-neon-art/manifest.json",
+  "art_manifest_sha256": "429fcce3380c5830e128e8dedb04980bf6db6ba13b5f9269bfccc83619b6cd7c",
+  "size": [
+    256,
+    256
+  ],
+  "files": [
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_heli.png",
+      "slot": "companion_fx",
+      "style": "heli",
+      "sha256": "ee05d6855392964e5d540e51dea22f7429f790136ce5f960f1e55a6d323e1804"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_brick.png",
+      "slot": "companion_fx",
+      "style": "brick",
+      "sha256": "33741f9c2a959e6ea4e900851df8b92e072fbe5468d59f3a8b50861ab6e5d49b"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_fly.png",
+      "slot": "companion_fx",
+      "style": "fly",
+      "sha256": "e41c257ce9154b368b699d6793720081566150fc64c30aaf1b268c95b5de6b6d"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_slipper.png",
+      "slot": "companion_fx",
+      "style": "slipper",
+      "sha256": "48dadc64fb93e5a4e7e4e306b8f906cc24e1e0e5c946709b68dcdd2ec0756bd4"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_camera.png",
+      "slot": "companion_fx",
+      "style": "camera",
+      "sha256": "bde2d09dc428a783bfdbab9d79b468aed3fecba116ecc2801433d9ce798ea69d"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_brain.png",
+      "slot": "companion_fx",
+      "style": "brain",
+      "sha256": "8e644c046d6e700630d83f55b4f3367edb530db3c5ab350dd3919a4d8cb34ee1"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_sausage.png",
+      "slot": "companion_fx",
+      "style": "sausage",
+      "sha256": "acfb805fc2149e82861cbec3831b2af336a1a6a8c07f06750ecd931e2486b456"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_toilet.png",
+      "slot": "companion_fx",
+      "style": "toilet",
+      "sha256": "1c77e4ba4ed3be69f46be57fad96321446326c574f06b74bac66d101aaebd1d9"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_egg.png",
+      "slot": "companion_fx",
+      "style": "egg",
+      "sha256": "1a373083ff0260ece98fe021f2011dd254db9cb75aee5e6895f60298f918be45"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_scallion.png",
+      "slot": "companion_fx",
+      "style": "scallion",
+      "sha256": "4500c1b31beb5fdd6f17ba85190a8cb17e8c40d8d978d2da88e74b6973ba0e0a"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_guard.png",
+      "slot": "companion_fx",
+      "style": "guard",
+      "sha256": "548493684b69bbae5036c5f99a4a768d2a2830dd011c8df6d264338d4c6f08b6"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_comp_copy.png",
+      "slot": "companion_fx",
+      "style": "copy",
+      "sha256": "6a8e2ed0e9b3ef890484191d0435ba6b93751e0fdd08d7334cf005ebd041294b"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_wing_gold.png",
+      "slot": "wing_fx",
+      "style": "gold",
+      "sha256": "735307b02e848aad1c8fb34c8f37ac6c76479b0047a193fa6ca6f98119ebf4b4"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_wing_bags.png",
+      "slot": "wing_fx",
+      "style": "bags",
+      "sha256": "75604d46b425bda0a42c66648dd4386a78e76c4a0eb5b93c9ecc06f1cd201e71"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_wing_roast.png",
+      "slot": "wing_fx",
+      "style": "roast",
+      "sha256": "7a3ed7ca3cfa18a8918f39cb5988da9510719bbf6ba1e642d6faf7dcf1a8b90e"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_wing_tube.png",
+      "slot": "wing_fx",
+      "style": "tube",
+      "sha256": "8c30b0b7305da12b185a400698ab734c32dda5e781a877a55ff4819b39dd1424"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_over_champion.png",
+      "slot": "overhead_fx",
+      "style": "champion",
+      "sha256": "00cb72137d3bdfa3a0d2c9f01ee3f5095f10ebd4fbdc474e657d22990e45eb10"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_over_certified.png",
+      "slot": "overhead_fx",
+      "style": "certified",
+      "sha256": "2885eb6c565d108d3890f2b01742e73aa41b444311d78da5374305c27b34ea1d"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_over_typing.png",
+      "slot": "overhead_fx",
+      "style": "typing",
+      "sha256": "3751b947fb12e1faf0c32cda96e5f535c1f5468ce2ad20a5190ca69bad1baaa0"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_over_power.png",
+      "slot": "overhead_fx",
+      "style": "power",
+      "sha256": "8ddd3adda43337d735011f455b154c0d35ed853aa8965f6552d994ec68ec3722"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_back_carpet.png",
+      "slot": "backdrop_fx",
+      "style": "carpet",
+      "sha256": "56135b38d3ce444e3bc4bf712f38ff0884c707896f0acad58afa22b0349aabc1"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_back_chair.png",
+      "slot": "backdrop_fx",
+      "style": "chair",
+      "sha256": "5f3fa0704c09b33b65762ade5ca75e17e38a2b560887e30ef8c4a28ade9712b5"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_back_stool.png",
+      "slot": "backdrop_fx",
+      "style": "stool",
+      "sha256": "86b7a1a3c9f0c66b5889c86aac03dd614c8516e8e18a1cb7802b1ffab21fef9d"
+    },
+    {
+      "file": "game/assets/garden_guard_m18_shop/icons/m18_back_sushi.png",
+      "slot": "backdrop_fx",
+      "style": "sushi",
+      "sha256": "e587997bed6901393a6b86d9a658e81f3ccb99f7162ce47bfd3d930b00bd4ee8"
+    }
+  ],
+  "revised_pngs": [
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/battle.png",
+      "original_sha256": "eaad95aeed3b34854c9c59c7afe1f21675c7d4f33de90a321bde467ce36dacf5",
+      "new_sha256": "494c8f5bfdb225ec4ae1927b8427ab5e1d1625d57c67a7e5989ae82a05d625b7"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/life.png",
+      "original_sha256": "21fb46d6c55bb06db8fb8434f7a1fbb7d361a7d57b3b86d42309aa40c351242e",
+      "new_sha256": "9069e4f68c5dd02e2d1261cd6b15de3fb80c961100f3cd3202fb2129b3f2c807"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/battle.png",
+      "original_sha256": "b9230c7f64c2ef170f3596f83985e881c5fc7f5038889c70bd10ec11714f135b",
+      "new_sha256": "9552e8c752aef18ee9d615e7374468e3e3d0711f4a8858d15a5fe548ce9de3d0"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/life.png",
+      "original_sha256": "1b9d13968a61d2c2707bac387f3ac9cb9506c2733da530d15cdd1e89da6bc0ec",
+      "new_sha256": "4bf1446cb74ab090219ebed65123f6344e1ec3234eb13295f1c6e82341af766e"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/battle.png",
+      "original_sha256": "b0a66cecb4a3a6bd06c640b25b429536b4f4627b68c628f4081e3cc6cef66991",
+      "new_sha256": "7a1c0887f578dedddcf0759cf2dd28f90fda1ce67464ecbf6ba8f971600e6102"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/life.png",
+      "original_sha256": "33b36ca824b24ac83deb90d0b61bc17e19b7589309f92d3864512143d3de6e7f",
+      "new_sha256": "f449532c8e83b15bf26ce1f5471ea5aae76a5d6ddde9056314d91d9718f70ee0"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/battle.png",
+      "original_sha256": "057cc84998936d05c06d7d1e03fe54fd0efa9ea0bf4bddc0c29b1fdf0dbe146d",
+      "new_sha256": "3f988e7bc0499236d2cc18fdc7a5134256385f93dd704d8c9a257d5f8fba619a"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/life.png",
+      "original_sha256": "1d777c1bac0dfc86411672e4a9283a658aec2e145ee3fee3dcbc6882912959a6",
+      "new_sha256": "0092b18abac38b4e1b57f9d6876afb69cdf42e74521cd4be31b62a4046e5a807"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/battle.png",
+      "original_sha256": "54b9dbda27adf3fbc1a071accdeb2724a34ef70438314a05582c7e0e4aa6ffce",
+      "new_sha256": "846e4100ef75544c755231819b29083f0c17a2261e7bc65eaf4abf6ecc41ffef"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/life.png",
+      "original_sha256": "edeb1ae5d0b284bee0f612785c048c2a10f424af3c4896260587cbc016d17b57",
+      "new_sha256": "7571a2237266b197a5ef15809b546fc42b4220d6a32248b27f7a457365590d45"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/battle.png",
+      "original_sha256": "f00e0923e6bfcc3f77cbd884404c32ee9fee317b02484746cd44175fbe085ce2",
+      "new_sha256": "aae2d9697da976117da5014c2de6bac1df002b4a2408ebe8d8586775222499c2"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/life.png",
+      "original_sha256": "14122b46d3956e314cf7bf1f645aa65d163853225c26146c11d47fa1ced0ed81",
+      "new_sha256": "9fdb19750e5fc02a9a12ea2d37a4371596ac1c4786f4086ce8774b173ac2b9cf"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_home_neon/default.png",
+      "original_sha256": "f8718cb15a15e5caaa0ac4559225cb4f0b4cee5177aea36f7a8f6e5c0f1a6b6e",
+      "new_sha256": "0d379cd2c9407bc44eb8fd090b925a971227a08781a39d66de5c22753756305e"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_home_neon/thumb.png",
+      "original_sha256": "e9d41805cab7580c878f20c20725480d1abba801e58c8401176b593646e5756f",
+      "new_sha256": "eeb06009cf6501530e3bcd8c0eeb899e3cf9ccbf72a6a46901628003994189af"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_over_power.png",
+      "original_sha256": "041339eb036add03c4deb65024d6c93e0ccb06330d5ded4dcf8f2bffc50b460a",
+      "new_sha256": "8ddd3adda43337d735011f455b154c0d35ed853aa8965f6552d994ec68ec3722"
+    },
+    {
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_wing_bags.png",
+      "original_sha256": "90cee012cd3e29b5caec73b571194e2266f25a9e2fc39da2e0f20b07d150de6a",
+      "new_sha256": "75604d46b425bda0a42c66648dd4386a78e76c4a0eb5b93c9ecc06f1cd201e71"
+    }
+  ]
+}

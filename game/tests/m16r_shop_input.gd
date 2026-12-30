@@ -60,6 +60,26 @@ func choose_actor(id:String)->bool:
 	await frames(8)
 	return require_(sview.target==id,"player chooser selected "+id)
 
+# M18 expanded the catalog substantially. Use the actual player's category selector,
+# not a fixed pre-M18 scroll distance, and continue to click the real product card.
+func choose_category_(id:String)->bool:
+	var sel:OptionButton=sview.category_picker
+	if sel.selected>=0 and sel.get_item_metadata(sel.selected)==id:return true
+	var idx:=-1
+	for j in sel.item_count:
+		if sel.get_item_metadata(j)==id:idx=j;break
+	if not require_(idx>=0,"actual category exists "+id):return false
+	if not await press_(sel,"open category choices"):return false
+	var popup:PopupMenu=sel.get_popup()
+	if not require_(popup.visible,"native category chooser shown"):return false
+	var pt:=Vector2(popup.size.x*.5,popup.size.y*(idx+.5)/float(sel.item_count))
+	if popup.is_embedded():
+		if not await os_input(Vector2(popup.position)+pt,"click","category "+id):return false
+	else:
+		if not await os_input(pt,"click","category "+id,popup,true):return false
+	await frames(8)
+	return require_(sview.category==id,"player category selected "+id)
+
 func choose_sku(id:String)->bool:
 	var tile:=sview.grid.get_node_or_null("Product_"+id) as Button
 	if not require_(tile!=null,"actual shelf contains "+id):return false
@@ -266,7 +286,7 @@ func trading_(reopen:bool)->void:
 	var slot:String=app.model.cosmetic_shop.by_id[c].slot
 	if reopen:
 		if not require_(host.had_save and p.coins==1800 and c in p.cosmetics.owned and at_("bigmouth",slot)==c,"cold player balance, ownership and exact equipped SKU survived"):return
-		if not await open_() or not await choose_sku(c):return
+		if not await open_() or not await choose_category_("hair") or not await choose_sku(c):return
 		if not require_(sview.action_button.disabled and sview.action_button.text=="使用中","cold store reflects equipment"):return
 		await picture(app.get_window(),"cold-equipped")
 		return
@@ -279,7 +299,7 @@ func trading_(reopen:bool)->void:
 	var down:=sc.scroll_vertical
 	if not await os_input(pt,"up","real player scroll up"):return
 	if not require_(down>orig and sc.scroll_vertical<down,"wheel physically moved list both ways"):return
-	if not await choose_sku(c):return
+	if not await choose_category_("hair") or not await choose_sku(c):return
 	var pos:=sc.scroll_vertical
 	if not require_(sview.draft().get(slot)==c and c not in p.cosmetics.owned and sview.action_button.visible and not sview.action_button.disabled and at_("bigmouth",slot)!=c,"try-on and buy available; preview has not charged or equipped"):return
 	await picture(app.get_window(),"cuff-try-on")
@@ -297,7 +317,7 @@ func trading_(reopen:bool)->void:
 	layout_ok_(collect_("can-equip"),"equip owned")
 	if not await press_(sview.action_button,"equip owned cuff"):return
 	if not require_(at_("bigmouth",slot)==c and app.model.state.profile.coins==1800,"re-equipped owned item free"):return
-	if not await choose_sku(m):return
+	if not await choose_category_("aura") or not await choose_sku(m):return
 	if not require_(sview.action_button.text=="金币不足" and sview.action_button.disabled,"insufficient 1800 for 7200"):return
 	layout_ok_(collect_("insufficient"),"insufficient coins")
 	if not await press_(sview.action_button,"click disabled insufficient button"):return

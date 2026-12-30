@@ -6,6 +6,7 @@ import play_m14 as legacy
 from play_level import idle
 from studio_guard import desktop_lock, run_guarded, native_engine
 from check_assets import engine_errors
+from m20_source_gate import preflight, verify_live
 from m16_native_click import owner_parent
 from m14_pack_window import Window
 ROOT=Path(__file__).resolve().parents[1]
@@ -44,6 +45,7 @@ def io_worker(run,stop):
         except Exception as e:out={'ok':False,'error':str(e)}
         tmp=reply.with_suffix('.partial');tmp.write_text(json.dumps(out),'utf8');tmp.replace(reply)
 def execute(case,from_run=None):
+    preflight(ROOT/'game')
     if case not in CASES:raise ValueError(case)
     if (case in ('reopen','matrix'))!=(from_run is not None):raise ValueError('reopen requires only a successful isolated trade evidence directory')
     prev=None
@@ -75,7 +77,10 @@ def execute(case,from_run=None):
         finally:stop.set();bridge.join(2)
         d=legacy.read(run/'native.json') if (run/'native.json').is_file() else {}
         fatal,notes=engine_errors('\n'.join(p.read_text('utf8',errors='replace') for p in run.glob('*.log')))
-        d=dict(ok=code==0 and idle() and not fatal and d.get('complete',False) and not d.get('failures'),code=code,idle=idle(),checks=len(d.get('checks',[])),failures=d.get('failures',[]),fatal=fatal,notes=notes)
+        source_error=""
+        try:verify_live(d.get("entry",{}).get("source_witness"),ROOT/"game")
+        except (ValueError,KeyError,TypeError,OSError) as e:source_error=str(e)
+        d=dict(source_error=source_error,ok=not source_error and code==0 and idle() and not fatal and d.get('complete',False) and not d.get('failures'),code=code,idle=idle(),checks=len(d.get('checks',[])),failures=d.get('failures',[]),fatal=fatal,notes=notes)
         legacy.write_json(run/'verdict.json',d);print(d,flush=True);return int(not d['ok'])
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('case',choices=CASES);p.add_argument('--from-run');a=p.parse_args();raise SystemExit(execute(a.case,a.from_run))

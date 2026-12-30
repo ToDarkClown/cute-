@@ -889,7 +889,7 @@ func update_reaction_pose() -> void:
 	var actor: String = c.selected_companion_id
 	var rest_y := 42.0 if app.model.state.mode == "garden" else 48.0
 	if app.model.state.mode == "garden" and app.art.has_method("m16_life_active") and app.art.m16_life_active():
-		rest_y = PetProfiles.rest_foot(actor, app.art) * garden_actor_scale(actor)
+		rest_y = PetProfiles.rest_foot(actor, app.art, sprite.sprite_frames) * garden_actor_scale(actor)
 	sprite.position = foot_position() - Vector2(0, rest_y)
 	sprite.rotation = 0.0
 	if app.model.state.settings.reduced_motion:
@@ -1824,6 +1824,10 @@ func _process(dt: float) -> void:
 		if not app.shop_open():
 			overlay_visual_elapsed += dt
 			var calm: bool = pet_life.state in ["idle", "sleep", "desk_sleep"] and not pressed and not pet_life.motion.falling and pet_life.effect_time <= 0.0 and camp.life_clip in ["idle", "sleep_loop"]
+			if is_instance_valid(sprite) and sprite.has_meta(&"cosmetic_rig"):
+				var rig = sprite.get_meta(&"cosmetic_rig")
+				if is_instance_valid(rig):
+					rig.m18_low_power_idle = calm and not app.modal_open and bool(app.model.state.settings.get("pet_low_power", true))
 			if not calm or not app.model.state.settings.get("pet_low_power", true) or overlay_visual_elapsed >= .05:
 				pet_life.advance(minf(overlay_visual_elapsed, .1), pressed or app.modal_open, hidden)
 				overlay_visual_elapsed = 0.0
@@ -1874,9 +1878,7 @@ func input_polygon() -> PackedVector2Array:
 		for p in [r.position,Vector2(r.end.x,r.position.y),r.end,Vector2(r.position.x,r.end.y)]:points.append(p*factor)
 	# Windows clips drawing to this OS region. Keep it stable across all frames,
 	# including the small autonomous walk, and include the whole input target.
-	var foot := foot_position()
-	foot.x = roundf(foot.x / 8.0) * 8.0
-	var pet_rect := Rect2(foot - Vector2(68, 132), Vector2(136, 140))
+	var pet_rect := PetLife.s6_pet_rect(foot_position())
 	for p in [pet_rect.position,Vector2(pet_rect.end.x,pet_rect.position.y),pet_rect.end,Vector2(pet_rect.position.x,pet_rect.end.y)]:points.append(p*factor)
 	if is_instance_valid(pet_life):
 		for rect in pet_life.prop_bounds():

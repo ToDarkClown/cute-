@@ -211,7 +211,7 @@ def trial_command(godot, run, options):
                str(ROOT / "tools/workbench_runtime.gd")]
     if options.get("headless"):
         command.append("--headless")
-    command += ["--", str(run / "report.json"), str(path), "--preview", "--test-user"]
+    command += ["--", str(run / "report.json"), str(path), "--preview", "--test-user", "--legacy-test"]
     if options.get("extent"):
         width, height = options["extent"]
         command += ["--qa-size", f"{width}x{height}"]
@@ -309,6 +309,10 @@ def main():
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(2, str(error) + "\n")
 
+
+if __name__ == '__main__':
+    from m20_legacy_entry import require_legacy
+    require_legacy('play_campaign_s7')
 
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -108,6 +108,8 @@ def preview_options(options):
     return {**options, "action":"formal_preview", "revision":"signed-player", "wave":1, "phase":"prep"}
 
 def command(godot, game, run, options):
+    from m20_source_gate import preflight
+    preflight(game)
     from workbench_pages import atomic_json
     atomic_json(run / "options.json", options)
     return [godot, "--path", str(game), "--log-file", str(run / "godot.log"),

@@ -28,7 +28,7 @@ def main():
     b={v['id']:v for v in rows};bosslines='\n'.join(f"| {v['id']} | {v['config']['id']} | {v['length']} | {v['config']['hp']} | {'新增相遇' if v['added'] else '保留原节点'} |"for v in a['bosses'])
     report=f"""# M6/M7 · 300关道路、景群与去重验收
 
-本报告只验**隔离版几何、资产与可操作空间**。地图结论绑定[逐关候选 ID 表](m67-map-atlas/levels.csv)，不代替同版本引擎通关、性能、原生窗口或项目方试玩。启动完整主线使用 `tools/play_m67.cmd`；原 `tools/play_m45.cmd` 未替换。
+本报告只验**隔离版几何、资产与可操作空间**。地图结论绑定[逐关候选 ID 表](m67-map-atlas/levels.csv)，不代替同版本引擎通关、性能、原生窗口或项目方试玩。启动完整主线使用 `python -B -X utf8 tools/play_m67.py --legacy-test`；原 `python -B -X utf8 tools/play_m45.py --legacy-test` 未替换。
 
 ## 先看什么
 

@@ -1,0 +1,24 @@
+test_actual_imported_media_shape_and_source_preset (tools.tests.test_m15_player_inputs.FormalPlayerInputs.test_actual_imported_media_shape_and_source_preset) ... ok
+test_preset_rejects_unreviewed_and_ambiguous_selection (tools.tests.test_m15_player_inputs.FormalPlayerInputs.test_preset_rejects_unreviewed_and_ambiguous_selection) ... ok
+test_reviewed_source_origin (tools.tests.test_m15_player_inputs.FormalPlayerInputs.test_reviewed_source_origin) ... ok
+test_terms_open_after_formal_namespace_validation (tools.tests.test_m15_player_inputs.FormalPlayerInputs.test_terms_open_after_formal_namespace_validation) ... ok
+test_active_exact (tools.tests.test_m16_player_delta.M16Delta.test_active_exact) ... ok
+test_historical_policy_remains_exact (tools.tests.test_m16_player_delta.M16Delta.test_historical_policy_remains_exact) ... ok
+test_reject_tampered_addition_and_old_media (tools.tests.test_m16_player_delta.M16Delta.test_reject_tampered_addition_and_old_media) ... ok
+test_historical_sources_and_complete_delta (tools.tests.test_m16r_player_delta.M16RDelta.test_historical_sources_and_complete_delta) ... ok
+test_reject_missing_new_logical_or_raw (tools.tests.test_m16r_player_delta.M16RDelta.test_reject_missing_new_logical_or_raw) ... ok
+test_reject_prior_byte_change (tools.tests.test_m16r_player_delta.M16RDelta.test_reject_prior_byte_change) ... ok
+test_reject_smuggled_logical_or_physical_file (tools.tests.test_m16r_player_delta.M16RDelta.test_reject_smuggled_logical_or_physical_file) ... ok
+test_no_broad_raster_allowlist (tools.tests.test_m19r_album_delta.AlbumRevision.test_no_broad_raster_allowlist) ... ok
+test_registration_chain_and_original (tools.tests.test_m19r_album_delta.AlbumRevision.test_registration_chain_and_original) ... ok
+test_strict_asset_scope (tools.tests.test_m19r_album_delta.AlbumRevision.test_strict_asset_scope) ... ok
+test_independent_version_boundaries (tools.tests.test_m20_player_delta.M20PositiveSource.test_independent_version_boundaries) ... ok
+test_m19_revision_must_match_actual_reviewed_after (tools.tests.test_m20_player_delta.M20PositiveSource.test_m19_revision_must_match_actual_reviewed_after) ... ok
+test_missing_literal_media_or_test_dependency_refused (tools.tests.test_m20_player_delta.M20PositiveSource.test_missing_literal_media_or_test_dependency_refused) ... ok
+test_required_uid_and_product_path (tools.tests.test_m20_player_delta.M20PositiveSource.test_required_uid_and_product_path) ... ok
+test_signed_source_and_native_part_cannot_be_swapped (tools.tests.test_m20_player_delta.M20PositiveSource.test_signed_source_and_native_part_cannot_be_swapped) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 6.624s
+
+OK

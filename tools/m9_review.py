@@ -42,5 +42,5 @@ def item(g,profile="C",early_dual=False):
     return {"schema":"m9.reviewer/1","data":c,"candidate":candidate_row(c),"profile":profile,"early_dual":early_dual,
             "old_wave_count":len(old["wave"]["waves"]),"effective_id":e["effective_id"],"native":e["native"],"m9":e["m9"],
             "receipts":matching_receipts(g,e["effective_id"],profile,early_dual),
-            "command":"tools/play_m9.cmd "+g+" --profile "+profile+(" --early-dual" if early_dual else ""),
+            "command":"python -B -X utf8 tools/play_m9.py --legacy-test "+g+" --profile "+profile+(" --early-dual" if early_dual else ""),
             "scope":"Frozen M9 comparison only; historical M67 review decisions remain independent."}

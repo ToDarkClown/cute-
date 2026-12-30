@@ -1,0 +1,637 @@
+{
+  "checks": [
+    {
+      "label": "actual default scene and fresh formal account; no candidate slot",
+      "ok": true
+    },
+    {
+      "label": "resolve project main scene like a normal launch",
+      "ok": true
+    },
+    {
+      "label": "formal root actually instantiated",
+      "ok": true
+    },
+    {
+      "label": "default player initialized without debug override",
+      "ok": true
+    },
+    {
+      "label": "normal wallet, no dev/quick/QA host or model",
+      "ok": true
+    },
+    {
+      "label": "same-process M20 formal source: []",
+      "ok": true
+    },
+    {
+      "label": "genuine formal G001",
+      "ok": true
+    },
+    {
+      "label": "new trade without test funding",
+      "ok": true
+    },
+    {
+      "label": "open official storefront control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click open official storefront",
+      "ok": true
+    },
+    {
+      "label": "real store opened",
+      "ok": true
+    },
+    {
+      "label": "native down real player scroll down",
+      "ok": true
+    },
+    {
+      "label": "native up real player scroll up",
+      "ok": true
+    },
+    {
+      "label": "wheel physically moved list both ways",
+      "ok": true
+    },
+    {
+      "label": "actual category exists hair",
+      "ok": true
+    },
+    {
+      "label": "open category choices control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click open category choices",
+      "ok": true
+    },
+    {
+      "label": "native category chooser shown",
+      "ok": true
+    },
+    {
+      "label": "native click category hair",
+      "ok": true
+    },
+    {
+      "label": "player category selected hair",
+      "ok": true
+    },
+    {
+      "label": "actual shelf contains m16_folded_leaf_cuff",
+      "ok": true
+    },
+    {
+      "label": "native click choose m16_folded_leaf_cuff",
+      "ok": true
+    },
+    {
+      "label": "selected SKU matches clicked card m16_folded_leaf_cuff",
+      "ok": true
+    },
+    {
+      "label": "try-on and buy available; preview has not charged or equipped",
+      "ok": true
+    },
+    {
+      "label": "actual visible viewport: cuff-try-on",
+      "ok": true
+    },
+    {
+      "label": "rendered game viewport to cuff-try-on.png",
+      "ok": true
+    },
+    {
+      "label": "normal buy item hit and nine-slice paint strictly inside paper",
+      "ok": true
+    },
+    {
+      "label": "normal buy item full label fits without clipping",
+      "ok": true
+    },
+    {
+      "label": "buy and wear amber ear cuff control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click buy and wear amber ear cuff",
+      "ok": true
+    },
+    {
+      "label": "real one-time 4200 debit, equips and preserves list selection + position",
+      "ok": true
+    },
+    {
+      "label": "equipped item cannot be charged twice",
+      "ok": true
+    },
+    {
+      "label": "equipped hit and nine-slice paint strictly inside paper",
+      "ok": true
+    },
+    {
+      "label": "equipped full label fits without clipping",
+      "ok": true
+    },
+    {
+      "label": "unequip and restore default control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click unequip and restore default",
+      "ok": true
+    },
+    {
+      "label": "unequip retains existing entitlement and currency",
+      "ok": true
+    },
+    {
+      "label": "owned/apply action present",
+      "ok": true
+    },
+    {
+      "label": "equip owned hit and nine-slice paint strictly inside paper",
+      "ok": true
+    },
+    {
+      "label": "equip owned full label fits without clipping",
+      "ok": true
+    },
+    {
+      "label": "equip owned cuff control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click equip owned cuff",
+      "ok": true
+    },
+    {
+      "label": "re-equipped owned item free",
+      "ok": true
+    },
+    {
+      "label": "actual category exists aura",
+      "ok": true
+    },
+    {
+      "label": "open category choices control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click open category choices",
+      "ok": true
+    },
+    {
+      "label": "native category chooser shown",
+      "ok": true
+    },
+    {
+      "label": "native click category aura",
+      "ok": true
+    },
+    {
+      "label": "player category selected aura",
+      "ok": true
+    },
+    {
+      "label": "actual shelf contains m16_paper_moth",
+      "ok": true
+    },
+    {
+      "label": "native click choose m16_paper_moth",
+      "ok": true
+    },
+    {
+      "label": "selected SKU matches clicked card m16_paper_moth",
+      "ok": true
+    },
+    {
+      "label": "insufficient 1800 for 7200",
+      "ok": true
+    },
+    {
+      "label": "insufficient coins hit and nine-slice paint strictly inside paper",
+      "ok": true
+    },
+    {
+      "label": "insufficient coins full label fits without clipping",
+      "ok": true
+    },
+    {
+      "label": "click disabled insufficient button control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click click disabled insufficient button",
+      "ok": true
+    },
+    {
+      "label": "disabled click has zero economic effect",
+      "ok": true
+    },
+    {
+      "label": "dismiss actual store control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click dismiss actual store",
+      "ok": true
+    },
+    {
+      "label": "store fully closed",
+      "ok": true
+    },
+    {
+      "label": "open official storefront control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click open official storefront",
+      "ok": true
+    },
+    {
+      "label": "real store opened",
+      "ok": true
+    },
+    {
+      "label": "dismiss actual store control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click dismiss actual store",
+      "ok": true
+    },
+    {
+      "label": "store fully closed",
+      "ok": true
+    },
+    {
+      "label": "open official storefront control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click open official storefront",
+      "ok": true
+    },
+    {
+      "label": "real store opened",
+      "ok": true
+    },
+    {
+      "label": "dismiss actual store control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click dismiss actual store",
+      "ok": true
+    },
+    {
+      "label": "store fully closed",
+      "ok": true
+    },
+    {
+      "label": "open official storefront control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click open official storefront",
+      "ok": true
+    },
+    {
+      "label": "real store opened",
+      "ok": true
+    },
+    {
+      "label": "no short-cycle orphan or node accumulation",
+      "ok": true
+    },
+    {
+      "label": "dismiss actual store control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click dismiss actual store",
+      "ok": true
+    },
+    {
+      "label": "store fully closed",
+      "ok": true
+    },
+    {
+      "label": "enter pet with purchased outfit control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click enter pet with purchased outfit",
+      "ok": true
+    },
+    {
+      "label": "actual pet entered with purchased corgi loadout",
+      "ok": true
+    },
+    {
+      "label": "actual visible viewport: pet-cuff",
+      "ok": true
+    },
+    {
+      "label": "rendered game viewport to pet-cuff.png",
+      "ok": true
+    },
+    {
+      "label": "real main scene regained with cuff equipped",
+      "ok": true
+    },
+    {
+      "label": "select corgi to deploy control actually visible",
+      "ok": true
+    },
+    {
+      "label": "native click select corgi to deploy",
+      "ok": true
+    },
+    {
+      "label": "native click place corgi at its actual foot",
+      "ok": true
+    },
+    {
+      "label": "actual visible viewport: main-cuff",
+      "ok": true
+    },
+    {
+      "label": "rendered game viewport to main-cuff.png",
+      "ok": true
+    }
+  ],
+  "complete": true,
+  "entry": {
+    "actual_user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m16r-shop-trade-ac4d73f9cca74339bbee1bda1979b0b4/appdata/GardenGuard",
+    "cleared": [],
+    "engine": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "entry_check": {
+      "isolated_expected": "D:/code/rabbit new art/cute-/tmp/checks/m16r-shop-trade-ac4d73f9cca74339bbee1bda1979b0b4/appdata/GardenGuard",
+      "namespace": "GardenGuard",
+      "old_override_absent": true,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m16r-shop-trade-ac4d73f9cca74339bbee1bda1979b0b4/appdata/GardenGuard"
+    },
+    "fresh_slot": true,
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "id": "G001",
+    "initial_wallet": 6000,
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "namespace": "GardenGuard",
+    "scene": "res://scenes/garden_guard/campaign.tscn",
+    "source_witness": {
+      "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+      "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+      "battle_gid": "G001",
+      "candidate_id": "G001-6ffab6003361b40514",
+      "current_art": true,
+      "default_scene": "res://scenes/garden_guard/campaign.tscn",
+      "dirs": {
+        "APPDATA": "d:/code/rabbit new art/cute-/tmp/checks/m16r-shop-trade-ac4d73f9cca74339bbee1bda1979b0b4/appdata",
+        "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/checks/m16r-shop-trade-ac4d73f9cca74339bbee1bda1979b0b4/localappdata",
+        "TEMP": "d:/code/rabbit new art/cute-/tmp/checks/m16r-shop-trade-ac4d73f9cca74339bbee1bda1979b0b4/temp",
+        "TMP": "d:/code/rabbit new art/cute-/tmp/checks/m16r-shop-trade-ac4d73f9cca74339bbee1bda1979b0b4/tmp"
+      },
+      "display": "Windows",
+      "engine": "4.7.2-stable (official)",
+      "free_layout": true,
+      "gid": "G001",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+      "issues": [],
+      "layout_cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "map": {
+        "actual_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+        "expected_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+        "path": "res://data/m14/levels/G001.map.bin"
+      },
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "namespace": "GardenGuard",
+      "ok": true,
+      "packet": {
+        "actual_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+        "expected_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+        "path": "res://data/m14/levels/G001.packet.bin"
+      },
+      "pad_count": 64,
+      "player_meta": true,
+      "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+      "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+      "preview": false,
+      "project": "D:/code/rabbit new art/cute-/game/",
+      "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+      "requested_preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "schema": "gg.formal-source/1",
+      "scope": "formal-default",
+      "script_sha256": {
+        "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+        "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+        "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+        "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+        "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+      },
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m16r-shop-trade-ac4d73f9cca74339bbee1bda1979b0b4/appdata/GardenGuard/"
+    }
+  },
+  "failures": [],
+  "limits": [
+    "Native input to this isolated game's HWND only. Three short reopen cycles are not a long-duration leak test. The HUD screenshot alone does not prove cuff art registered on an undeployed guardian."
+  ],
+  "observed": {
+    "layouts": {
+      "can-buy": {
+        "bottom_inset": 26.0,
+        "button": "[P: (961.0, 610.0), S: (263.0, 44.0)]",
+        "column": "[P: (364.0, 42.0), S: (872.0, 636.0)]",
+        "disabled": false,
+        "left_inset": 617.0,
+        "minimum": "(263.0, 44.0)",
+        "paint_right_inset": 22.0,
+        "painted": "[P: (951.0, 606.0), S: (283.0, 64.0)]",
+        "panel": "[P: (344.0, 24.0), S: (912.0, 672.0)]",
+        "right_inset": 32.0,
+        "row": "[P: (376.0, 603.0), S: (848.0, 59.0)]",
+        "row_right_inset": 32.0,
+        "size": "(2680, 1508)",
+        "sku": "m16_folded_leaf_cuff",
+        "state": "购买并应用 · 4,200 金币",
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "can-equip": {
+        "bottom_inset": 18.0,
+        "button": "[P: (1076.0, 618.0), S: (148.0, 44.0)]",
+        "column": "[P: (364.0, 42.0), S: (872.0, 636.0)]",
+        "disabled": false,
+        "left_inset": 732.0,
+        "minimum": "(148.0, 44.0)",
+        "paint_right_inset": 22.0,
+        "painted": "[P: (1066.0, 614.0), S: (168.0, 64.0)]",
+        "panel": "[P: (344.0, 24.0), S: (912.0, 672.0)]",
+        "right_inset": 32.0,
+        "row": "[P: (376.0, 618.0), S: (848.0, 44.0)]",
+        "row_right_inset": 32.0,
+        "size": "(2680, 1508)",
+        "sku": "m16_folded_leaf_cuff",
+        "state": "应用装扮",
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "equipped": {
+        "bottom_inset": 18.0,
+        "button": "[P: (1076.0, 618.0), S: (148.0, 44.0)]",
+        "column": "[P: (364.0, 42.0), S: (872.0, 636.0)]",
+        "disabled": true,
+        "left_inset": 732.0,
+        "minimum": "(148.0, 44.0)",
+        "paint_right_inset": 22.0,
+        "painted": "[P: (1066.0, 614.0), S: (168.0, 64.0)]",
+        "panel": "[P: (344.0, 24.0), S: (912.0, 672.0)]",
+        "right_inset": 32.0,
+        "row": "[P: (376.0, 618.0), S: (848.0, 44.0)]",
+        "row_right_inset": 32.0,
+        "size": "(2680, 1508)",
+        "sku": "m16_folded_leaf_cuff",
+        "state": "使用中",
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "insufficient": {
+        "bottom_inset": 26.0,
+        "button": "[P: (1076.0, 610.0), S: (148.0, 44.0)]",
+        "column": "[P: (364.0, 42.0), S: (872.0, 636.0)]",
+        "disabled": true,
+        "left_inset": 732.0,
+        "minimum": "(148.0, 44.0)",
+        "paint_right_inset": 22.0,
+        "painted": "[P: (1066.0, 606.0), S: (168.0, 64.0)]",
+        "panel": "[P: (344.0, 24.0), S: (912.0, 672.0)]",
+        "right_inset": 32.0,
+        "row": "[P: (376.0, 603.0), S: (848.0, 59.0)]",
+        "row_right_inset": 32.0,
+        "size": "(2680, 1508)",
+        "sku": "m16_paper_moth",
+        "state": "金币不足",
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      }
+    },
+    "main_deployed_corgi": true,
+    "short_close_cycles": [
+      {
+        "nodes": 351.0,
+        "objects": 4241.0,
+        "orphan": 0.0,
+        "resources": 960.0,
+        "static_bytes": 386476535.0,
+        "video_texture_bytes": 333522471.0
+      },
+      {
+        "nodes": 351.0,
+        "objects": 4242.0,
+        "orphan": 0.0,
+        "resources": 960.0,
+        "static_bytes": 386483655.0,
+        "video_texture_bytes": 333522471.0
+      },
+      {
+        "nodes": 351.0,
+        "objects": 4242.0,
+        "orphan": 0.0,
+        "resources": 960.0,
+        "static_bytes": 386488435.0,
+        "video_texture_bytes": 333522471.0
+      }
+    ],
+    "trade": {
+      "after_purchase": 1800,
+      "after_refresh_scroll": 0,
+      "before_refresh_scroll": 0,
+      "cost": 4200,
+      "equipped": "m16_folded_leaf_cuff",
+      "owned": true,
+      "starting_balance": 6000
+    }
+  },
+  "schema": "m16.formal.native/1",
+  "task": "trade"
+}

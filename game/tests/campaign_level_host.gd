@@ -5,7 +5,19 @@ var dev_gid:=""
 func _ready()->void:
 	if "--test-user" not in OS.get_cmdline_user_args():
 		fail_closed("指定关卡只能在独立测试环境中运行。");return
+	campaign_ready.connect(_m20_identify)
 	super._ready()
+
+func _m20_identify(_gid:String)->void:
+	var which:="controlled-workbench" if scene_file_path=="res://tests/campaign_workbench_host.tscn" else "controlled-level"
+	var r:Dictionary=preload("res://tests/m20_formal_source.gd").inspect(self,app,which)
+	var folder:=OS.get_environment("APPDATA").get_base_dir()
+	if not r.ok:
+		push_error("M20 isolated source mismatch: "+str(r.issues));get_tree().quit(2);return
+	var f:=FileAccess.open(folder.path_join("m20-source.json"),FileAccess.WRITE)
+	if f==null:
+		push_error("M20 isolated receipt unavailable");get_tree().quit(2);return
+	f.store_string(JSON.stringify(r,"  "));f.close()
 
 func _initial_gid(snapshot:Dictionary)->String:
 	var id:=OS.get_environment("GG_M15_DEV_LEVEL")

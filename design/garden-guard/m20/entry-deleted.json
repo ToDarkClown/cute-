@@ -1,0 +1,234 @@
+{
+  "schema": "gg.m20.removed-launchers/1",
+  "baseline": "c828708dda5faefa991f5d785767fa0cd09f1992",
+  "files": [
+    {
+      "path": "tools/play_m1_g134.cmd",
+      "bytes": 105,
+      "sha256": "2a8fb9d3a3e270af79fa730baa961e994d2af3217e367d604d09829e5ba57f32",
+      "git_blob": "222270e2f816747600c31772cab5f281321e2247",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m1_g134.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "all-lines-crlf"
+    },
+    {
+      "path": "tools/play_m3.cmd",
+      "bytes": 174,
+      "sha256": "de1f732fb89ad0f5cf8bfd960e9277c33aad9d6104e8b00a159f34974c8cc5fe",
+      "git_blob": "0810772756bbc7451bf23c3b772e54e2fc476f1e",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m3.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "all-lines-crlf"
+    },
+    {
+      "path": "tools/play_m3_batch2.cmd",
+      "bytes": 548,
+      "sha256": "25d81531b24a2d5433889d2ae52b98fabbec9b0020e08e77da158680f3e22a8f",
+      "git_blob": "b52371f25e2bd444116d52e98c261b820d65bead",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m3_batch2.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "git-blob"
+    },
+    {
+      "path": "tools/play_m45.cmd",
+      "bytes": 542,
+      "sha256": "e8af1472d3a525e975d7a3db6c098b36ebd49ed077bc6899cfa0146d1afd464d",
+      "git_blob": "241691c5baeeffe39597dcf5fa5e955741a39f96",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m45.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "git-blob"
+    },
+    {
+      "path": "tools/play_m67.cmd",
+      "bytes": 391,
+      "sha256": "67ffc6d6fc12f9185447abbc3de705e898d17b9e6e640364bbd4dcf32d0971c4",
+      "git_blob": "224bfd55490a502d57f3863a5f0b2daa6ed6ec95",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m67.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "git-blob"
+    },
+    {
+      "path": "tools/play_m8.cmd",
+      "bytes": 393,
+      "sha256": "c45e337f949ebaa3388581e0b2944a2e991ee6c1848feb9ec95906a1d5da153e",
+      "git_blob": "ace48be84bb1a63ff82e37592ddd6f67a662a00f",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m8.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "all-lines-crlf"
+    },
+    {
+      "path": "tools/play_m9.cmd",
+      "bytes": 393,
+      "sha256": "71c12d0e91291afe0365f8b4f8a891fa79a12eba7358978f2a877ea11e261811",
+      "git_blob": "29ae20f97805deaec9d5950590202caf8a311d0a",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m9.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "all-lines-crlf"
+    },
+    {
+      "path": "tools/play_m10.cmd",
+      "bytes": 400,
+      "sha256": "aafded7f4a4c543c8f728f7a200a355e4d4c36387c2fccbb5be0f77a762c0a38",
+      "git_blob": "d624042914cafbad788efb97c580047ddff915e5",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m10.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "all-lines-crlf"
+    },
+    {
+      "path": "tools/play_m11.cmd",
+      "bytes": 400,
+      "sha256": "b36bc8b94d4a62760ce06b51d99c6851425d7c6faa710a9b29f3b1654fd23832",
+      "git_blob": "f52e270e8379e22e6421a2493e1c56ac3a278780",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m11.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "all-lines-crlf"
+    },
+    {
+      "path": "tools/play_m11_fx.cmd",
+      "bytes": 397,
+      "sha256": "56679f90ba23003f62b099c99ea89df8bb1f155e62edd836c047c9ff22c17a0e",
+      "git_blob": "67e65dd0ddb61b51c57605a9ba04ddbc6fec17c1",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m11_fx.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "all-lines-crlf"
+    },
+    {
+      "path": "tools/play_m12.cmd",
+      "bytes": 400,
+      "sha256": "297c9bc9c935afc6b906faf77c923eba33aaf646a4bf49d89ae2eed46c354950",
+      "git_blob": "a74cac64913c3940902d5a50e2f22673335978b1",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m12.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "all-lines-crlf"
+    },
+    {
+      "path": "tools/play_m12_forms.cmd",
+      "bytes": 406,
+      "sha256": "61b50cddb66c56fc8028e4e97ebdb6bfb3d004af0196a71d258fe5486b7af21f",
+      "git_blob": "ddabcb32f091a551a6bfadecd171a8db9f291783",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m12_forms.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "all-lines-crlf"
+    },
+    {
+      "path": "tools/play_m13.cmd",
+      "bytes": 98,
+      "sha256": "17c87c4ddb07972defd47cb79c68e60e70bca3df536ee6f5b427ce32d65d0015",
+      "git_blob": "8485d0dfaf2f546c2f1089bb4fb21e30928a4a7c",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m13.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "git-blob"
+    },
+    {
+      "path": "tools/play_m14.cmd",
+      "bytes": 103,
+      "sha256": "058d5e030bc3a008aac92861c619ee1efbeb47db6e5be65003c1721a67596ebd",
+      "git_blob": "e0e3b7ca88af3ce675525504839b8f20d87c238f",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m14.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "all-lines-crlf"
+    },
+    {
+      "path": "tools/play_rework.cmd",
+      "bytes": 100,
+      "sha256": "3d54b60943e8911202b8c35878304f9658ac2afb7ea5878dfe93c858723ca49b",
+      "git_blob": "d95eb31c40b144b7d5a419631c45380c4b8e226e",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_rework.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "selected-lines-crlf",
+      "one_based_crlf_lines": [
+        5
+      ]
+    },
+    {
+      "path": "tools/play_rework_showcase.cmd",
+      "bytes": 111,
+      "sha256": "8aa96ec1f9432bc02b443d33e8ad99cc1a55f13427d45c9d0309fd99bbbac744",
+      "git_blob": "765454f6dd9503e5bf148c8081139310e1ae1a1d",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_rework_showcase.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "selected-lines-crlf",
+      "one_based_crlf_lines": [
+        5
+      ]
+    },
+    {
+      "path": "tools/play_t10_r2_showcase.cmd",
+      "bytes": 120,
+      "sha256": "e31fb3bc55f69b7f082abf581062f3c8a7a5b46d3029a6845f3f2d8ab1730048",
+      "git_blob": "055d35398e3acc8a0dd19833ea5b4f62e89a7d55",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_t10_r2_showcase.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "all-lines-crlf"
+    },
+    {
+      "path": "tools/play_t10_showcase.cmd",
+      "bytes": 121,
+      "sha256": "62a6ed7b73f5c0726027f8757c1c52d1b6f73dc901363530735935fc3fdca20b",
+      "git_blob": "77ddb330b55b68fa8e88e86bea115221bdedfeca",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_t10_showcase.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "all-lines-crlf"
+    },
+    {
+      "path": "tools/play_t45.cmd",
+      "bytes": 243,
+      "sha256": "4f320a6ded25ed59fe1fc5a8c1a5f6c1405da80412a805a0b8acd6b858786658",
+      "git_blob": "ba97ddb4c2fce1f5b7421dcbde25e268516d0c46",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_t45.cmd",
+      "reason": "Superseded interactive wrapper; active and historical callers redirected to explicit legacy QA where needed",
+      "working_tree_eol": "git-blob"
+    },
+    {
+      "path": "tools/play_g017_treasure.py",
+      "bytes": 1246,
+      "sha256": "1a14036fdd3d4bc01fb1481aac902315c9c84c789254924e8b4e1ea6484fc9c3",
+      "git_blob": "440004edaaf5ddf96790193c396edeca18cad231",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_g017_treasure.py",
+      "reason": "Standalone historical manual demonstration; no current import or executable caller after wrappers retired; existing fixture and historical evidence retained.",
+      "working_tree_eol": "selected-lines-crlf",
+      "one_based_crlf_lines": [
+        24
+      ]
+    },
+    {
+      "path": "tools/play_t3.py",
+      "bytes": 1267,
+      "sha256": "ccce20226afcd9de857bc9b88d11d4363f96bee26758e8b0777e0979855562c6",
+      "git_blob": "96aa4ecf0f0c3a43a3f11231a734373230fc1690",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_t3.py",
+      "reason": "Standalone historical manual demonstration; no current import or executable caller after wrappers retired; existing fixture and historical evidence retained.",
+      "working_tree_eol": "selected-lines-crlf",
+      "one_based_crlf_lines": [
+        28
+      ]
+    },
+    {
+      "path": "tools/play_t45.py",
+      "bytes": 1580,
+      "sha256": "feca28f50ce8c63428bbd028cd1ee9b4b0f9c85d7564d260e7c057f90a0036c7",
+      "git_blob": "04cfff55475213392255558ceaedd936b04315c3",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_t45.py",
+      "reason": "Standalone historical manual demonstration; no current import or executable caller after wrappers retired; existing fixture and historical evidence retained.",
+      "working_tree_eol": "git-blob"
+    },
+    {
+      "path": "tools/play_m11_fx.py",
+      "bytes": 1607,
+      "sha256": "32a2a092cc098a9064e235112ac838809d72424ea7a716b62a8ead5f08e02b52",
+      "git_blob": "18dde7c973aa6dca34079867bb3652c6e8442917",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m11_fx.py",
+      "reason": "Standalone historical manual demonstration; no current import or executable caller after wrappers retired; existing fixture and historical evidence retained.",
+      "working_tree_eol": "git-blob"
+    },
+    {
+      "path": "tools/play_m12_forms.py",
+      "bytes": 1318,
+      "sha256": "df4d25697c2485ae70846f1b311d5a265414af0cde84d5fc62aae35e0225eb1f",
+      "git_blob": "bfb8ac3b89fdaf9650a45ee9783e24505fd41a1d",
+      "recovery": "c828708dda5faefa991f5d785767fa0cd09f1992:tools/play_m12_forms.py",
+      "reason": "Standalone historical manual demonstration; no current import or executable caller after wrappers retired; existing fixture and historical evidence retained.",
+      "working_tree_eol": "all-lines-crlf"
+    }
+  ]
+}

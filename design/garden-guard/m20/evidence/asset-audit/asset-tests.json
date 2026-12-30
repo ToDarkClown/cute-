@@ -1,0 +1,28 @@
+{
+  "scope": "Python static checker and negative fixtures; no Godot native or human session",
+  "time": "2026-12-30T07:49:32.571747+00:00",
+  "suites": [
+    {
+      "command": "python -B -X utf8 -m unittest discover -s tools/tests -p test_m20_retired_art.py -v",
+      "returncode": 0,
+      "output": "test_exact_baseline_live_mapping_and_real_consumer (test_m20_retired_art.FolioRetirement.test_exact_baseline_live_mapping_and_real_consumer) ... ok\ntest_missing_tampered_delta_does_not_enable_old_allowlist (test_m20_retired_art.FolioRetirement.test_missing_tampered_delta_does_not_enable_old_allowlist) ... ok\ntest_old_alias_in_live_mapping_fails_step (test_m20_retired_art.FolioRetirement.test_old_alias_in_live_mapping_fails_step) ... ok\ntest_retired_texture_or_sidecar_reentry_fails (test_m20_retired_art.FolioRetirement.test_retired_texture_or_sidecar_reentry_fails) ... ok\ntest_unknown_missing_current_row_fails_step (test_m20_retired_art.FolioRetirement.test_unknown_missing_current_row_fails_step) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.202s\n\nOK\n"
+    },
+    {
+      "command": "python -B -X utf8 -m unittest discover -s tools/tests -p test_m20_art_build_input.py -v",
+      "returncode": 0,
+      "output": "test_actual_original_only_not_an_extension_allowlist (test_m20_art_build_input.BuildSourceReceipt.test_actual_original_only_not_an_extension_allowlist) ... ok\ntest_approval_and_actual_lobby_provenance_are_independent (test_m20_art_build_input.BuildSourceReceipt.test_approval_and_actual_lobby_provenance_are_independent) ... ok\ntest_changed_or_missing_source_does_not_pass (test_m20_art_build_input.BuildSourceReceipt.test_changed_or_missing_source_does_not_pass) ... ok\ntest_comment_and_uncalled_recipe_do_not_pass (test_m20_art_build_input.BuildSourceReceipt.test_comment_and_uncalled_recipe_do_not_pass) ... ok\ntest_missing_exclusion_or_readded_positive_fails (test_m20_art_build_input.BuildSourceReceipt.test_missing_exclusion_or_readded_positive_fails) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.210s\n\nOK\n"
+    },
+    {
+      "command": "python -B -X utf8 -m unittest discover -s tools/tests -p test_cute_ui_assets.py -v",
+      "returncode": 0,
+      "output": "test_broken_consumer_is_rejected (test_cute_ui_assets.JournalAssetTests.test_broken_consumer_is_rejected) ... ok\ntest_changed_deployment_is_rejected (test_cute_ui_assets.JournalAssetTests.test_changed_deployment_is_rejected) ... ok\ntest_registration_preserves_bytes_and_corrects_rule_height (test_cute_ui_assets.JournalAssetTests.test_registration_preserves_bytes_and_corrects_rule_height) ... ok\ntest_runtime_geometry_drift_is_rejected (test_cute_ui_assets.JournalAssetTests.test_runtime_geometry_drift_is_rejected) ... ok\ntest_scene_registration_keeps_logical_size_and_checks_revisions (test_cute_ui_assets.JournalAssetTests.test_scene_registration_keeps_logical_size_and_checks_revisions) ... ok\ntest_scene_slice_excludes_transparent_padding_from_visible_size (test_cute_ui_assets.JournalAssetTests.test_scene_slice_excludes_transparent_padding_from_visible_size) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.532s\n\nOK\n"
+    }
+  ],
+  "current_kit": {
+    "original_approved": 441,
+    "retired_sprites": 50,
+    "retained_shared_result_icons": 4,
+    "current_registrations": 391,
+    "errors": 0
+  }
+}

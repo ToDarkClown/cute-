@@ -1115,6 +1115,12 @@ class S5Checker(S4Checker):
   self.require(not(set(deployed_images)&set(revision_images)),'m16r_art_overlap','Revision art uses independent exact paths')
   deployed_images.update(revision_images)
   if revision_images:self.stages['m16r_corgi_art']={'status':'checked','images':len(revision_images),'scope':'independent drawn revision atlases'}
+  from m20_player_delta import art_registration as m20_registered
+  m20_images,m20_errors=m20_registered(self.root)
+  for msg in m20_errors:self.error('m20_dynamic_skin_source',msg)
+  self.require(not (set(deployed_images)&set(m20_images)),'m20_dynamic_skin_overlap','Separate M18 SKU scope')
+  deployed_images.update(m20_images)
+  if m20_images:self.stages['m20_dynamic_shop']={'status':'checked','images':len(m20_images),'scope':'signed SKU, route and prior source receipts'}
   from m19_player_delta import art_registration as m19_registration
   m19_images,m19_errors=m19_registration(self.root)
   for msg in m19_errors:self.error('m19_original_art_registration',msg)

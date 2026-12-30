@@ -1,6 +1,6 @@
 extends SceneTree
 ## Visible-window M18 showcase & QA verification script.
-## Boots the real S5 app in player mode (isolated --test-user) and captures
+## Historical S5 host (not formal M20 QA), isolated --test-user. Captures
 ## 8 standardized visual verification screenshots to tmp/checks/m18_showcase/.
 
 const FunShop18 := preload("res://scripts/garden_guard/m18_fun_shop.gd")
@@ -40,7 +40,11 @@ func _initialize() -> void:
 		quit(2)
 		return
 	report_path = args[0] if args.size() > 0 and args[0].ends_with(".json") else ""
-	out_dir = ProjectSettings.globalize_path("res://../tmp/checks/m18_showcase")
+	if report_path.is_empty() or not report_path.is_absolute_path():
+		push_error("Provide the isolated runner's absolute report path")
+		quit(2)
+		return
+	out_dir = report_path.get_base_dir().path_join("m18_showcase")
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	Engine.set_meta("garden_guard_player", true)
 	call_deferred("_run")

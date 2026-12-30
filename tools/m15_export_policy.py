@@ -99,10 +99,12 @@ def verify(write=False):
             if path in allowed:
                 continue
             raise ValueError(f"Unregistered literal code dependency {name} -> {path}")
+    from m20_player_delta import strict_literals
+    formal_edges=strict_literals(GAME,files)
     old=PRESET.read_bytes()
     expected=source_preset(old.decode("utf-8-sig").replace("\r\n","\n"),resource,raw).encode()
     update(PRESET,expected,write)
-    return dict(files=len(files),resources=len(resource),raw=len(raw),imported_logical=logical,
+    return dict(files=len(files),resources=len(resource),raw=len(raw),literal_resource_edges=formal_edges,imported_logical=logical,
                 actual_media_targets=packed,media_sha256=h(manifest),preset_sha256=h(expected),
                 policy_sha256=h(LIST.read_bytes()),m16_policy_sha256=h((ROOT/m16.POLICY).read_bytes()) if m16.active() else None,m16r_policy_sha256=h((ROOT/m16r.POLICY).read_bytes()) if m16r.active() else None)
 

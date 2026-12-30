@@ -1,0 +1,15 @@
+{
+  "static_only": true,
+  "head": "c828708dda5faefa991f5d785767fa0cd09f1992",
+  "scan_scope": "tracked and non-ignored untracked active game/tools code and root scripts; report prose and archived evidence excluded; case-insensitive exact retired basename, including dynamically emitted command strings",
+  "active_files_inspected": 2058,
+  "retired_files": 24,
+  "retired_bytes": 12463,
+  "live_callers": [],
+  "old_blobs_and_byte_exact_restorations": 24,
+  "fresh_and_level_prepare_only": [
+    "tmp/checks/isolated-level-9775f1475e444aaba388b402bd2d656f",
+    "tmp/checks/isolated-level-904ed4d9222b4edd8f7c91325605da51"
+  ],
+  "not_gameplay_evidence": true
+}

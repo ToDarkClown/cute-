@@ -1,0 +1,431 @@
+{
+  "checks": [
+    {
+      "label": "actual default scene and fresh formal account; no candidate slot",
+      "ok": true
+    },
+    {
+      "label": "resolve project main scene like a normal launch",
+      "ok": true
+    },
+    {
+      "label": "formal root actually instantiated",
+      "ok": true
+    },
+    {
+      "label": "default player initialized without debug override",
+      "ok": true
+    },
+    {
+      "label": "assembled formal source provenance ([])",
+      "ok": true
+    },
+    {
+      "label": "normal wallet, no dev/quick/QA host or model",
+      "ok": true
+    },
+    {
+      "label": "verified live G001 source before any controlled setup",
+      "ok": true
+    },
+    {
+      "label": "no unearned screening or fabricated progress",
+      "ok": true
+    },
+    {
+      "label": "real formal travel to unlocked G300 using seeded prior progress",
+      "ok": true
+    },
+    {
+      "label": "G300 real current map, 299 clear receipts before final",
+      "ok": true
+    },
+    {
+      "label": "verified G300 source before end-of-wave control",
+      "ok": true
+    },
+    {
+      "label": "real last-wave transition commits G300 victory",
+      "ok": true
+    },
+    {
+      "label": "graduation transition occurs once after commit",
+      "ok": true
+    },
+    {
+      "label": "sole currency change is the existing victory receipt",
+      "ok": true
+    },
+    {
+      "label": "duplicate settlement rejected, no duplicate honor/economy",
+      "ok": true
+    },
+    {
+      "label": "committed result triggers real automatic show",
+      "ok": true
+    },
+    {
+      "label": "six earned regional stamps, eight real portraits, original trophy",
+      "ok": true
+    },
+    {
+      "label": "approved current Corgi portrait from formal provider",
+      "ok": true
+    },
+    {
+      "label": "native capture graduation-entrance",
+      "ok": true
+    },
+    {
+      "label": "brief reveal finishes and stops",
+      "ok": true
+    },
+    {
+      "label": "native capture graduation-group",
+      "ok": true
+    },
+    {
+      "label": "native postcard fits active sheet",
+      "ok": true
+    },
+    {
+      "label": "live button M20GraduationReturn",
+      "ok": true
+    },
+    {
+      "label": "dismiss returns to actual committed results",
+      "ok": true
+    },
+    {
+      "label": "reopening result does not autoplay",
+      "ok": true
+    },
+    {
+      "label": "live button M20GraduationReplay",
+      "ok": true
+    },
+    {
+      "label": "real replay input; reduced motion opens complete still without Tween",
+      "ok": true
+    },
+    {
+      "label": "native capture graduation-replay-still",
+      "ok": true
+    },
+    {
+      "label": "ESC restores graduation bookmark",
+      "ok": true
+    },
+    {
+      "label": "view, skip and replay are strictly read-only",
+      "ok": true
+    },
+    {
+      "label": "graduation never fabricates paid evolution",
+      "ok": true
+    },
+    {
+      "label": "normal isolated checkpoint remains valid",
+      "ok": true
+    },
+    {
+      "label": "final replay uses identical signed G300 source",
+      "ok": true
+    }
+  ],
+  "complete": true,
+  "failures": [],
+  "host": {
+    "actual_user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/APPDATA/GardenGuard",
+    "cleared": [],
+    "engine": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "entry_check": {
+      "isolated_expected": "D:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/APPDATA/GardenGuard",
+      "namespace": "GardenGuard",
+      "old_override_absent": true,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/APPDATA/GardenGuard"
+    },
+    "formal_source": {
+      "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+      "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+      "battle_gid": "G001",
+      "candidate_id": "G001-6ffab6003361b40514",
+      "current_art": true,
+      "default_scene": "res://scenes/garden_guard/campaign.tscn",
+      "dirs": {
+        "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/appdata",
+        "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/localappdata",
+        "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/temp",
+        "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/tmp"
+      },
+      "display": "Windows",
+      "engine": "4.7.2-stable (official)",
+      "free_layout": true,
+      "gid": "G001",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+      "issues": [],
+      "map": {
+        "actual_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+        "expected_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+        "path": "res://data/m14/levels/G001.map.bin"
+      },
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "namespace": "GardenGuard",
+      "ok": true,
+      "packet": {
+        "actual_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+        "expected_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+        "path": "res://data/m14/levels/G001.packet.bin"
+      },
+      "pad_count": 64,
+      "player_meta": true,
+      "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+      "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+      "preview": false,
+      "project": "D:/code/rabbit new art/cute-/game/",
+      "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+      "requested_preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "schema": "gg.formal-source/1",
+      "script_sha256": {
+        "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+        "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+        "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+        "res://scripts/garden_guard/m14/render_view.gd": "13aae2ce149c7092b4072425a32e55e9e2fc4226811d9cf3bf7548bc51bf601d",
+        "res://scripts/garden_guard/m19/honor_model.gd": "422ba322fac7c89aac84eed18e0e2b42e292a706180d6278229a0a72545eb6d0"
+      },
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/APPDATA/GardenGuard/"
+    },
+    "fresh_slot": true,
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "id": "G001",
+    "initial_wallet": 6000,
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "namespace": "GardenGuard",
+    "scene": "res://scenes/garden_guard/campaign.tscn"
+  },
+  "observed": {
+    "G001_source": {
+      "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+      "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+      "battle_gid": "G001",
+      "candidate_id": "G001-6ffab6003361b40514",
+      "current_art": true,
+      "default_scene": "res://scenes/garden_guard/campaign.tscn",
+      "dirs": {
+        "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/appdata",
+        "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/localappdata",
+        "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/temp",
+        "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/tmp"
+      },
+      "display": "Windows",
+      "engine": "4.7.2-stable (official)",
+      "free_layout": true,
+      "gid": "G001",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+      "issues": [],
+      "map": {
+        "actual_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+        "expected_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+        "path": "res://data/m14/levels/G001.map.bin"
+      },
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "namespace": "GardenGuard",
+      "ok": true,
+      "packet": {
+        "actual_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+        "expected_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+        "path": "res://data/m14/levels/G001.packet.bin"
+      },
+      "pad_count": 64,
+      "player_meta": true,
+      "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+      "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+      "preview": false,
+      "project": "D:/code/rabbit new art/cute-/game/",
+      "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+      "requested_preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "schema": "gg.formal-source/1",
+      "script_sha256": {
+        "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+        "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+        "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+        "res://scripts/garden_guard/m14/render_view.gd": "13aae2ce149c7092b4072425a32e55e9e2fc4226811d9cf3bf7548bc51bf601d",
+        "res://scripts/garden_guard/m19/honor_model.gd": "422ba322fac7c89aac84eed18e0e2b42e292a706180d6278229a0a72545eb6d0"
+      },
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/APPDATA/GardenGuard/"
+    },
+    "G300_source": {
+      "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+      "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+      "battle_gid": "G300",
+      "candidate_id": "G300-a3a44519466ceee10e",
+      "current_art": true,
+      "default_scene": "res://scenes/garden_guard/campaign.tscn",
+      "dirs": {
+        "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/appdata",
+        "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/localappdata",
+        "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/temp",
+        "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/tmp"
+      },
+      "display": "Windows",
+      "engine": "4.7.2-stable (official)",
+      "free_layout": true,
+      "gid": "G300",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+      "issues": [],
+      "map": {
+        "actual_sha256": "d5e60bd7d6103942fd53791d2b3fe5f90d47b2c5ddb505e1b343df40cbe423dd",
+        "expected_sha256": "d5e60bd7d6103942fd53791d2b3fe5f90d47b2c5ddb505e1b343df40cbe423dd",
+        "path": "res://data/m14/levels/G300.map.bin"
+      },
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "namespace": "GardenGuard",
+      "ok": true,
+      "packet": {
+        "actual_sha256": "64388c52be471b40bad8857527e6b3a0a63cdb366999abc365361d3d15cd7d6a",
+        "expected_sha256": "64388c52be471b40bad8857527e6b3a0a63cdb366999abc365361d3d15cd7d6a",
+        "path": "res://data/m14/levels/G300.packet.bin"
+      },
+      "pad_count": 41,
+      "player_meta": true,
+      "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+      "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+      "preview": false,
+      "project": "D:/code/rabbit new art/cute-/game/",
+      "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+      "requested_preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "schema": "gg.formal-source/1",
+      "script_sha256": {
+        "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+        "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+        "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+        "res://scripts/garden_guard/m14/render_view.gd": "13aae2ce149c7092b4072425a32e55e9e2fc4226811d9cf3bf7548bc51bf601d",
+        "res://scripts/garden_guard/m19/honor_model.gd": "422ba322fac7c89aac84eed18e0e2b42e292a706180d6278229a0a72545eb6d0"
+      },
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/APPDATA/GardenGuard/"
+    },
+    "after_replay_source": {
+      "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+      "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+      "battle_gid": "G300",
+      "candidate_id": "G300-a3a44519466ceee10e",
+      "current_art": true,
+      "default_scene": "res://scenes/garden_guard/campaign.tscn",
+      "dirs": {
+        "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/appdata",
+        "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/localappdata",
+        "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/temp",
+        "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/tmp"
+      },
+      "display": "Windows",
+      "engine": "4.7.2-stable (official)",
+      "free_layout": true,
+      "gid": "G300",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+      "issues": [],
+      "map": {
+        "actual_sha256": "d5e60bd7d6103942fd53791d2b3fe5f90d47b2c5ddb505e1b343df40cbe423dd",
+        "expected_sha256": "d5e60bd7d6103942fd53791d2b3fe5f90d47b2c5ddb505e1b343df40cbe423dd",
+        "path": "res://data/m14/levels/G300.map.bin"
+      },
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "namespace": "GardenGuard",
+      "ok": true,
+      "packet": {
+        "actual_sha256": "64388c52be471b40bad8857527e6b3a0a63cdb366999abc365361d3d15cd7d6a",
+        "expected_sha256": "64388c52be471b40bad8857527e6b3a0a63cdb366999abc365361d3d15cd7d6a",
+        "path": "res://data/m14/levels/G300.packet.bin"
+      },
+      "pad_count": 41,
+      "player_meta": true,
+      "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+      "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+      "preview": false,
+      "project": "D:/code/rabbit new art/cute-/game/",
+      "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+      "requested_preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "schema": "gg.formal-source/1",
+      "script_sha256": {
+        "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+        "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+        "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+        "res://scripts/garden_guard/m14/render_view.gd": "13aae2ce149c7092b4072425a32e55e9e2fc4226811d9cf3bf7548bc51bf601d",
+        "res://scripts/garden_guard/m19/honor_model.gd": "422ba322fac7c89aac84eed18e0e2b42e292a706180d6278229a0a72545eb6d0"
+      },
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2/APPDATA/GardenGuard/"
+    },
+    "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+    "end_motion": {
+      "fraction": 1.0,
+      "still_running": false
+    },
+    "gid": "G300",
+    "graduation": {
+      "cleared": 300,
+      "earned": true,
+      "total": 300
+    },
+    "initial_wallet": 6000,
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "post_wallet": 22700,
+    "receipt": {
+      "all_pending": 0,
+      "applied": 16700,
+      "awards": [
+        "win/mission_2/base",
+        "win/mission_2/chapter"
+      ],
+      "parts": {
+        "base": {
+          "applied": 7700,
+          "pending": 0,
+          "quoted": 7700
+        },
+        "chapter": {
+          "applied": 9000,
+          "pending": 0,
+          "quoted": 9000
+        }
+      },
+      "pending": 0,
+      "quoted": 16700,
+      "treasure_applied": 0,
+      "treasure_quoted": 0
+    },
+    "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+    "wave_count": 13
+  },
+  "scope": "Controlled prior G001-299 clear IDs; forced G300 end-of-final-wave boundary; real formal result/settle/save and modal replay. No claim of natural G300 win or human QA.",
+  "shots": [
+    "graduation-entrance.png",
+    "graduation-group.png",
+    "graduation-replay-still.png"
+  ]
+}

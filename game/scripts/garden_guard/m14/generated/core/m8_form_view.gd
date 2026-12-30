@@ -124,7 +124,25 @@ static func sync(actor,m,g:Dictionary,tier:int,old:int)->void:
 		adapter.process_priority=8
 		actor.add_child(adapter)
 	var key:String=str(m.route_for(int(g.id)))+":"+str(tier) if tier>0 else ""
-	if key!=adapter.form_key:
+	# Keep progression and branch effects, but never replace a shop body.
+	# Clearing the visual key lets unequipping restore the current tier.
+	if actor.uses_m18_body():
+		actor.sync_m18_form(str(m.route_for(int(g.id))) if tier>0 else "",tier)
+		adapter.paid_stage=tier
+		if not adapter.form_key.is_empty():
+			adapter.form_key=""
+			actor.set_meta("m8_art_ready",false)
+			for flag in ["m12_v2_body","m12_v2_native_right","m12_v2_directions","m12_v2_hand"]:
+				if actor.has_meta(flag):actor.remove_meta(flag)
+			if actor.has_meta("m8_visual_fit"):
+				var fit:float=actor.get_meta("m8_visual_fit")
+				actor.sprite_factor/=fit
+				actor.remove_meta("m8_visual_fit")
+				if actor.has_meta("m45_v5_stage") and tier==old:
+					actor.set_meta("m45_v5_stage",float(actor.get_meta("m45_v5_stage"))/fit)
+			actor.idle_head_offset=INF
+			actor.render_guard()
+	elif key!=adapter.form_key:
 		adapter.form_key=key
 		adapter.paid_stage=tier
 		var frames:=actual_clips(m,key) if tier>0 else null

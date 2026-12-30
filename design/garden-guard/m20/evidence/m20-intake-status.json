@@ -1,0 +1,2328 @@
+{
+  "timestamp": "2026-12-30T07:36:51.031846+00:00",
+  "head": "c828708dda5faefa991f5d785767fa0cd09f1992",
+  "staged": "",
+  "entries": [
+    {
+      "status": " M",
+      "path": "design/garden-guard/asset_registry.json",
+      "sha256": "b70be2c8893837b3c2c17ea21a9099d648ea8af7f4747fcfa9a77fe795af98ac"
+    },
+    {
+      "status": " M",
+      "path": "design/garden-guard/素材总登记表.md",
+      "sha256": "70561402ca5f7bba56e0d5f6a8f300a47351ab1e449b4396b0e3cbb037b49bd2"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_over_power.png",
+      "sha256": "8ddd3adda43337d735011f455b154c0d35ed853aa8965f6552d994ec68ec3722"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/icons/m18_wing_bags.png",
+      "sha256": "75604d46b425bda0a42c66648dd4386a78e76c4a0eb5b93c9ecc06f1cd201e71"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_home_neon/default.png",
+      "sha256": "0d379cd2c9407bc44eb8fd090b925a971227a08781a39d66de5c22753756305e"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/scenes/m18_home_neon/thumb.png",
+      "sha256": "eeb06009cf6501530e3bcd8c0eeb899e3cf9ccbf72a6a46901628003994189af"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/battle.png",
+      "sha256": "3f988e7bc0499236d2cc18fdc7a5134256385f93dd704d8c9a257d5f8fba619a"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/life.png",
+      "sha256": "0092b18abac38b4e1b57f9d6876afb69cdf42e74521cd4be31b62a4046e5a807"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/battle.png",
+      "sha256": "494c8f5bfdb225ec4ae1927b8427ab5e1d1625d57c67a7e5989ae82a05d625b7"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/life.png",
+      "sha256": "9069e4f68c5dd02e2d1261cd6b15de3fb80c961100f3cd3202fb2129b3f2c807"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/battle.png",
+      "sha256": "aae2d9697da976117da5014c2de6bac1df002b4a2408ebe8d8586775222499c2"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/life.png",
+      "sha256": "9fdb19750e5fc02a9a12ea2d37a4371596ac1c4786f4086ce8774b173ac2b9cf"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/battle.png",
+      "sha256": "9552e8c752aef18ee9d615e7374468e3e3d0711f4a8858d15a5fe548ce9de3d0"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/life.png",
+      "sha256": "4bf1446cb74ab090219ebed65123f6344e1ec3234eb13295f1c6e82341af766e"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/battle.png",
+      "sha256": "846e4100ef75544c755231819b29083f0c17a2261e7bc65eaf4abf6ecc41ffef"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/life.png",
+      "sha256": "7571a2237266b197a5ef15809b546fc42b4220d6a32248b27f7a457365590d45"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/battle.png",
+      "sha256": "7a1c0887f578dedddcf0759cf2dd28f90fda1ce67464ecbf6ba8f971600e6102"
+    },
+    {
+      "status": " M",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/life.png",
+      "sha256": "f449532c8e83b15bf26ce1f5471ea5aae76a5d6ddde9056314d91d9718f70ee0"
+    },
+    {
+      "status": " M",
+      "path": "game/data/m18_fun_shop.json",
+      "sha256": "20e74a83e31cc83e06aad46223b393ba12ce788cd04fc771fb7bab968c97615f"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/actor_view.gd",
+      "sha256": "d005b3620b7ff2f424731c3fca5b99c1bf215fc9c57f641d7b276d3845c5e290"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/m13/generated/core/m12_corgi_view.gd",
+      "sha256": "65c08e8aa9d5a15de22c378c107ff4e0fffd99549489fb923df920d8217082ae"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/m13/generated/index.json",
+      "sha256": "904a0d54c24ff75b5de42663e035dd3852f2b395a6a5df30f3d2393f2358ef19"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/m14/generated/core/m12_corgi_view.gd",
+      "sha256": "f27bcf13b376dc923859b0f7e458f756109906be598074f76960b60ddb1df9fa"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/m14/generated/core/m8_form_view.gd",
+      "sha256": "da7a3321cf5ae06e5d2e7a032c46f4a6985ca93e0f7d1bb850b809f5cce5a891"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/m18_abstract_skins.gd",
+      "sha256": "b39b9691502b02e8a1e516c40ba6c5756d236e48e324b4057a8b34a63372eb52"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/m18_accessory_motion.gd",
+      "sha256": "aee55129b80a925597243e6108bc082b063b54967d9743bf04e6c93b6013c9a5"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/m18_dynamic_fx.gd",
+      "sha256": "9a369a888862f3114b8096d5ee98f9be2b1339eff7a1f3dba511cf31a47ac6d6"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/m19/collection_book.gd",
+      "sha256": "ee4fedd0b50e6dee9a2e8c21dd7b4ed399207dc36622e6c90dd1055ee82f3ffa"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/m19/folio_craft.gd",
+      "sha256": "bf5d8fa6fea99301ec096e576e70d99a991cc8587a80a67195bc40b5d671574d"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/s5_companion_view.gd",
+      "sha256": "11e7fb2b986158138ee6b1ef1546e9690ba21e0bac9e8036841a51e219c8425c"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/s5_cosmetic_rig.gd",
+      "sha256": "08234ffa609b76b0c5b615a49553c9bdc07bc76265f6356feffb3c4e1a5675a0"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/s5_cosmetic_visuals.gd",
+      "sha256": "933600312f9988b13fc23d6deceb7797678ee8145e0daf8d7532038671039b9d"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/s5_main_view.gd",
+      "sha256": "ea50b528e015fff19cd03a40bc8f3ccbe1ed9d2e20e493ce63651a0d89c611a0"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/s5_pet_life.gd",
+      "sha256": "797664a9fd7607939c0ce2ff904f519aa4b4ff4945ed4731763571231594b13c"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/s5_pet_profiles.gd",
+      "sha256": "4d7693e2b8c7675bedfc775c8599ebb6dea650716aca235bb715887f55b719a4"
+    },
+    {
+      "status": " M",
+      "path": "game/scripts/garden_guard/s5_shop_view.gd",
+      "sha256": "49d9ca3d671f03271b6158a5f5f4702f6fe5b6d95962d5d043426763d11d468a"
+    },
+    {
+      "status": " M",
+      "path": "game/tests/m12_corgi_view.gd",
+      "sha256": "b0e1743782f04e3b668cc423e3d0979090d01d32f3d57db8c66b21eee03585c3"
+    },
+    {
+      "status": " M",
+      "path": "game/tests/m18_fun_shop_test.gd",
+      "sha256": "08a3e6a2655f1daba6ceed7dab32d2f360305fc2088953e18a88e03d3aac17ae"
+    },
+    {
+      "status": " M",
+      "path": "game/tests/m19_album_test.gd",
+      "sha256": "655c4848fdbe4a2452d65f872181b5f27d9abd3eafcf549442bfd640f30e5457"
+    },
+    {
+      "status": " M",
+      "path": "game/tests/m8_form_view.gd",
+      "sha256": "c732bd13d2d68fa633f16f53d340e0b36d410b50dfb35830b60d730e8715027b"
+    },
+    {
+      "status": " M",
+      "path": "tools/build_asset_registry.py",
+      "sha256": "998444a3f35d15b401cce2c0f4ebcae03a13f59bc220b414af78e6058bd33091"
+    },
+    {
+      "status": " M",
+      "path": "tools/policy_m19r_player_delta.json",
+      "sha256": "b4d2842592f1b92e02f25d2b588f2d2772836edeaf907c354d434d3b0a553ae3"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/M18-进化与配饰叠加实机验收.md",
+      "sha256": "745ae597b0a66419034304b35d8248896022f66212e41a34d4f6bd3802d97a0f"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/M18R-QA修复与验收-20261230.md",
+      "sha256": "5fcb5f7a46be80cb549daa8195e55528964de039a4564c38eb0f336cd913f275"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/M18R-正式版与旧QA口径补充-20261230.md",
+      "sha256": "e0ec55969b035bf99d3f5abb1ee1b173551f2784cd6e31ee54627521b116de6c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/advancing-native/baseline-begin.png",
+      "sha256": "1ea77f169afa50b338a96a59079deb12c7fdb4e632afb1f751846ef6aa469bd1"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/advancing-native/baseline-end.png",
+      "sha256": "1cbf84c910e68b63f96f9de293e8ca0eecc42ca8e8410fa6a64e64083e326e93"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/advancing-native/compact-optimized-begin.png",
+      "sha256": "6c324309fe611c7846e9eb3242924d4f69af1a5ef0244bdfed6e08b2a180b0ac"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/advancing-native/compact-optimized-end.png",
+      "sha256": "f95556e2fb753e347cafd4295982fb7f08413011344d46e2e88c465457a2700c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/advancing-native/normal-grid12-A-begin.png",
+      "sha256": "0d879f702b715f2bacbf9820e4ed5338752d0ea423a60bd14913932fe0e1adde"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/advancing-native/normal-grid12-A-end.png",
+      "sha256": "9a14c59b4b60eb910e8dc10dbaf3a8d70565eb1c58444edc7f02982c6b915958"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/advancing-native/normal-grid12-B-begin.png",
+      "sha256": "8e0848c6c5b517f05582f94203307f2e3e8005a7e5cf43b181db72fbe7855c98"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/advancing-native/normal-grid12-B-end.png",
+      "sha256": "e0ef4f906c2354d6b1216b061441df87cb5a8d27aee8da4e154f47366fd9c3c2"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/advancing-native/normal-optimized-A-begin.png",
+      "sha256": "8589e85831f9d892406ed0c6ac049f33f97a455bbb06db963f0a917665c3e192"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/advancing-native/normal-optimized-A-end.png",
+      "sha256": "343a499be6271372e8a4b361bc2a2f3d55975b39f874aec4f3b7d2710dfa0582"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/advancing-native/normal-optimized-B-begin.png",
+      "sha256": "fd421995538da9d0dc93f52dae4123179614e103062d57851c1e21d4758993ce"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/advancing-native/normal-optimized-B-end.png",
+      "sha256": "db6164bf6418fdf39ec43b6ff34923f8b086b38714fbe071d12cbb768f0d4f51"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/m18r_advancing_probe.engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-01/m18r_advancing_probe.json",
+      "sha256": "d5cdf3f547c068b7516fc6cf037b92dc113654f4779b03a9873c99d9684701ed"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/advancing-native/baseline-begin.png",
+      "sha256": "4c1188e34a3da4fd37f94810098e3db8478a9f8271e1732e281a2d48e52e8e09"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/advancing-native/baseline-end.png",
+      "sha256": "aa49f936691c218f6f6e14823ef19333d0dc37440ba2b9c2644e5cbe33fc80d4"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/advancing-native/compact-optimized-begin.png",
+      "sha256": "43c50ff9ef8b00bf56ef69034059b573eeaf519bc0c33dc6410ef2807a828887"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/advancing-native/compact-optimized-end.png",
+      "sha256": "19dfa08ddffe5aa6100b89fda2f8cadc0a223d5a9cd5e06aa78e3d18694f5d79"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/advancing-native/normal-grid12-A-begin.png",
+      "sha256": "4541b2b1ff4becc454c1d90cd65c1d25539d52befdc3bd83a2ec6855fc2ad48b"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/advancing-native/normal-grid12-A-end.png",
+      "sha256": "355b0bb934586bf4d8b6cdbdfea90bb5d1ba693d63cf667584b1d1d7860c3711"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/advancing-native/normal-grid12-B-begin.png",
+      "sha256": "75690ef8d1e129dfac3596c90b1b590e89d4719c9b4595fa2cb9f24ab7255520"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/advancing-native/normal-grid12-B-end.png",
+      "sha256": "75b9c32d8de6c4d615a0b05767c9d3d7a8e86db0253d692c7037eff8334e444c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/advancing-native/normal-optimized-A-begin.png",
+      "sha256": "cf86a6047dcaf3212b30e2b5e317cb9a960b6a9c31353220fdf6306cb4dba3cd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/advancing-native/normal-optimized-A-end.png",
+      "sha256": "c10f3c0d56963c0898e5df5d463968339ea1053fc6e705f1832de38d4423b464"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/advancing-native/normal-optimized-B-begin.png",
+      "sha256": "5070b2f8f50bae4bffdb9911b14f20bb39e1a29a325ecaafe1f2f7e920cd9fa7"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/advancing-native/normal-optimized-B-end.png",
+      "sha256": "bb65f152d4d14a039412de03f8b0c22747dda0022f18d7acc71f437407d3b463"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/m18r_advancing_probe.engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-advancing-2680-run-02/m18r_advancing_probe.json",
+      "sha256": "6b493b1ff8bf4b5c3552072e82f92efa465bb829821d023f51da937d74947271"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-native-2680-run-01/field-native/baseline.png",
+      "sha256": "b1c85106af5fd0716fbd898934e4ab5bfad5b5b01a9f6bedb6e0bc03c1d708fe"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-native-2680-run-01/field-native/compact.png",
+      "sha256": "0d92c320db89a2e1f6a7c10646ec02e24cd1aaf694c2dc40132ccbc93b606530"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-native-2680-run-01/field-native/normal.png",
+      "sha256": "f9887bc4e5ad32724dd4f5bf5c0fe341899c954149b83e6241e39d9a20689211"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-native-2680-run-01/field-native/real-event-bound-actors.png",
+      "sha256": "24ba868c760ac2f94a3cb0ee73938870c235d6b941caeef9ac07e710a5a376a9"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-native-2680-run-01/field-native/reduced.png",
+      "sha256": "2f66c3cc5cc91a59cf1dd1b14ac60ee52ed7d48d630b6dd9e928182b73008cb2"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-native-2680-run-01/m18r_field_probe.engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-native-2680-run-01/m18r_field_probe.json",
+      "sha256": "185f7451c7ef734a119bc53205b66e5514e2e12731ca3ee2bec07ac30a964d6b"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-run-01/field-native/baseline.png",
+      "sha256": "3d1998542128de69921e50cfca7e5adc788a5c4258c66ae1e20288a37e68ad58"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-run-01/field-native/compact.png",
+      "sha256": "989997986e5bbbf8aac906191ba2eda22f67842fb09f06e21cc0fb2e14f4eb85"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-run-01/field-native/normal.png",
+      "sha256": "ec88650cb45948df8a930f3e530d1103a1eb167ece0bbe35acf963e77439e30d"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-run-01/field-native/real-event-bound-actors.png",
+      "sha256": "7516421396c4487c938822d8d81a711ee10ddb4778666b893afa0758ba8f0304"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-run-01/field-native/reduced.png",
+      "sha256": "bcd59ba0a416569542e0c93ef0c49b0011b58ee46f8bf82307145af0aa2185e3"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-run-01/m18r_field_probe.engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/field-run-01/m18r_field_probe.json",
+      "sha256": "912d73f1dcf2338db1f9bdb31dd61e8576d6ad4ed0a8061581f0ac4ece66ed0a"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/after.json",
+      "sha256": "5136a3cebabfa310a89faf9c37e8324b215f5042aad5b71d0e37e112085435fb"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/before.json",
+      "sha256": "5136a3cebabfa310a89faf9c37e8324b215f5042aad5b71d0e37e112085435fb"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18_fun_shop_test/m18_fun_shop_test.engine.log",
+      "sha256": "a89ceb8b7a574bae93d5de0f98024dc377068057186f163dd04da45be743a092"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18_fun_shop_test/m18_fun_shop_test.json",
+      "sha256": "8759282a9375622e48cab1c950b0c35afb53a5559196d9ad5fe418eec0e717d8"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18_idle_accessory_cadence_test/m18_idle_accessory_cadence_test.engine.log",
+      "sha256": "c71e18a1214f772921201ae592dd839cf024eee635a964788298242fc9ca4c8a"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18_idle_accessory_cadence_test/m18_idle_accessory_cadence_test.json",
+      "sha256": "deae5189db0981ca686318668e303dde31fd7c365afde14a76d5402a57596132"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_field_probe/field-native/baseline.png",
+      "sha256": "cee61d37915e28d30a884376d75b8aa0bf801bda16568549f6b46b6029c0e042"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_field_probe/field-native/compact.png",
+      "sha256": "d74ce51965fbce8036fc96401d18b42430b6de958f6667241b1c421e0b344d68"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_field_probe/field-native/normal.png",
+      "sha256": "2fdaa9efb2292cf9630170314291b0f08d973a5a5e9129cec55fe0e4146000db"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_field_probe/field-native/real-event-bound-actors.png",
+      "sha256": "f6396b56f8047bbe706b35e7a08165e9c62f7b766d23fa31d113b2fb348bde55"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_field_probe/field-native/reduced.png",
+      "sha256": "b56c701e10a06fc84c2db65af407382fc10d8680ca78156d62a0be7007de80d3"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_field_probe/m18r_field_probe.engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_field_probe/m18r_field_probe.json",
+      "sha256": "0a81f848f9f84799f6d084cae468484066b80b1bf5912397158877065fb0b24e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/m18r_pet_rgn.engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/m18r_pet_rgn.json",
+      "sha256": "c62404937273b485f937e580da17d8bde867a270aa4c4cabff3f0eb5b7837040"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-idle-left-native-mask.png",
+      "sha256": "79e91d844aaf659045eab3f0881136705b6ebc89247693b37c4fc441996e1095"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-idle-left.png",
+      "sha256": "f8e095648a642c28355325444fb1b5f5998b9c03ca400a84143102c6bb280e04"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-idle-left.rgba",
+      "sha256": "1fd4ffddff8c4af5cbe9b0a64ab3a104af2fa4e1adb1481b6d49bbc0852b5491"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-idle-right-native-mask.png",
+      "sha256": "52094a854a8f71580dde201e45937b75f71ade3cb4b41671478ab47393641cf3"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-idle-right.png",
+      "sha256": "31fe87123d4fd9f0f7b1d1ba90cf0f20afb820af2b344870dc2296cda8d52d18"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-idle-right.rgba",
+      "sha256": "2d0ac8de4a4331d6d31ae6942fc8b94927a85ab6fdb1f928770cf44b299b136d"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-plain-native-mask.png",
+      "sha256": "133e0d40fe06c430ada8eaba2bb8eef79f5affc6d701565bfd2d16aa2abb72dc"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-plain.png",
+      "sha256": "49e76b24cd8fa0c96f58a4d7130bd0a349bd62e33c0aabff33ffc31d2fcb806c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-plain.rgba",
+      "sha256": "35a20e555f4cb1c81cdface29d7139ea8d84f0665e7e20c75cb8783f8419ff9a"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-sleep_loop-left-native-mask.png",
+      "sha256": "b1dd9c9a42bc57b3d1b6e4ddecb912ba3a7a5e7cbd8d3d5776100d6644528179"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-sleep_loop-left.png",
+      "sha256": "cd935e994b7b4358dd1bec3a8f8013c0deb6f035f8e09c77a9dd283685f16760"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-sleep_loop-left.rgba",
+      "sha256": "7b7043dc542aff58da313bd3e6987b7fe472fc4c42d99e0dad38a76e88b3a550"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-sleep_loop-right-native-mask.png",
+      "sha256": "ed271521b76d08cdeadd630b8e2201a846dcea8a932ec152e1e9fcc414a5be2f"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-sleep_loop-right.png",
+      "sha256": "5f580b7da3f2369cc577322a5c7567e571189861fc0e09a8c9fa0d9823ad59af"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/bigmouth-sleep_loop-right.rgba",
+      "sha256": "6e00ce5cba93255275259d10025ae01b2634b12c7ae43dec9097b09e4c4b189e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-idle-left-native-mask.png",
+      "sha256": "1e1bdc22f40c1bfc04e3a835fd954e71aa5a6ac491ed86fb53f0eac37c83b119"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-idle-left.png",
+      "sha256": "cfa4d2d1088bea5b9d3f2ba2d5f80bb7f36b372e35d2a6a0857cfd9dd261096a"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-idle-left.rgba",
+      "sha256": "71f7fa7d94fc024a4cf1de0d10a855c99a2830a679610ccd2338ac697ef921f5"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-idle-right-native-mask.png",
+      "sha256": "be7aed1946c2297779b1638bb6aeb97f1d0d78a62e0b00cbf38cc2883142fe11"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-idle-right.png",
+      "sha256": "924b6361294c1de05206fe71c5e4d0b10a6abb8c3901e0dba03ed590a2bd318d"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-idle-right.rgba",
+      "sha256": "0074a0ed77615960c82b4977d165c68fadbcfd7c6477e9575d1b8f0b1c409a84"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-plain-native-mask.png",
+      "sha256": "747b38d641ce56f071473c8dcdb84d5e9ac4a38f128fe5744cd1ad2865da220f"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-plain.png",
+      "sha256": "179bf3027569be5615263aa899bc35dfd983a630ecd19140a351c280fd22666f"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-plain.rgba",
+      "sha256": "5e69afa2e9de3be0f1c0840b2e4f09c2d6ec2f5ea04e28c1c3c25515c2d57cd9"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-sleep_loop-left-native-mask.png",
+      "sha256": "7a2fb3be75190d2d83a6baf8c3cc6cd69f0f29dfd0c487aaea415f249581a6b7"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-sleep_loop-left.png",
+      "sha256": "60e05e89ccbc0131c0890b5eed4fd1368fe37ee5b7a6a91520234180b8a39ed2"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-sleep_loop-left.rgba",
+      "sha256": "4541552269eb2a88fdbd051a60bad8a698cb9aa1e1ab68f24bd7b540c3846e8b"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-sleep_loop-right-native-mask.png",
+      "sha256": "d39aa1597bc3c9b05e99c3dd3ee8ca77dad3eef19aefea21402e82b7d3596962"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-sleep_loop-right.png",
+      "sha256": "b3027a8d43f9c11ba2e55b0d5a4e0974a6db23fecee03845db41caf779a31bc7"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/claude-sleep_loop-right.rgba",
+      "sha256": "0f0673df38c397165745b18908017ac385cdad278a246c51e82ec4eab2d03f05"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-idle-left-native-mask.png",
+      "sha256": "e6aaa9608b0612cc362756709be3eb16fc989f141df4db06a2fd1a37ab227954"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-idle-left.png",
+      "sha256": "5ee43aebee05b5826d915f143782cde0d64ce2b5c0c0c8e193bd5f5e8b7b2eb7"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-idle-left.rgba",
+      "sha256": "4b4c4fa210b65fcdc0311f4f8e0b6da2845d69430b11db70c8ade2faa63fca96"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-idle-right-native-mask.png",
+      "sha256": "6931bfc7db85b1c3a9b7a9722bccf2eb72385a024856493bf340a3e0bb77375b"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-idle-right.png",
+      "sha256": "353254750828d91a00f10566be135b23f8bc9d664dbd4415bc482bd157ac7300"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-idle-right.rgba",
+      "sha256": "537d4bd5adf50897bd5645892930dacc5cbcd63fd9946c1bf1ed0cfd5879e184"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-plain-native-mask.png",
+      "sha256": "061c853eb20fca7dfd4a60bbae25c6536c2f7284e007847a4ecfa2dc9b9f76d6"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-plain.png",
+      "sha256": "1f65df08e700319c21f48e95ec2656d22ead75fb7c932c7717e27d041b704928"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-plain.rgba",
+      "sha256": "10065e4ba7deb1d61c161797980e588ce8b11fcce25a01e07f13c7763493b276"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-sleep_loop-left-native-mask.png",
+      "sha256": "cfc729cb126546e25e02172971d0c90b751a6e47d8e8897e8c505d0f55ec725b"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-sleep_loop-left.png",
+      "sha256": "efd559dac074ecf7f71672a74007260ac2111efe8917e9af768fba15e83e679a"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-sleep_loop-left.rgba",
+      "sha256": "b2c133e2e09c60484da884e06edc8a37d017eec089e24fa95647d9100568ae15"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-sleep_loop-right-native-mask.png",
+      "sha256": "d3b49e77cff2ef87be9cdf301d68047fd13fbba9f3bbf8ccd2676646ce2ac397"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-sleep_loop-right.png",
+      "sha256": "a5e8dc43230646ec6e92bc402ee17146b2ffb696edd835dc32f3ff6fd6446649"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_pet_rgn/pet-native/healer-sleep_loop-right.rgba",
+      "sha256": "d13b256db38774d78fbf01a00a1831dbf51f82f22390f8f46df87912437832b8"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/m18r_visual_matrix.engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/m18r_visual_matrix.json",
+      "sha256": "3deb5a74b8f0505a3fa592d09a905114ee00be327d307950c94c6a39e2d8e9cb"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/action-and-trails-0.png",
+      "sha256": "1388cab81cc61e6d1a3840b2cc957dcd62f1f2f4646088ffc70c3499db2321c0"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/action-and-trails-1.png",
+      "sha256": "0d341f00e109285849cc23e60587897c307bc3b8d6c0935be19484180d9894c0"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/reduced-static-titles-bases-0.png",
+      "sha256": "2a31537f4a957126196dc39d9b866888c1dd673b86b29b7313b6248c6d7dbf2e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/reduced-static-titles-bases-1.png",
+      "sha256": "2a31537f4a957126196dc39d9b866888c1dd673b86b29b7313b6248c6d7dbf2e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/sprout-ear-anchor-0.png",
+      "sha256": "18234cf7245ba4a1064955107f2e01e918be02735083d22bfc32c5fd58493318"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/sprout-ear-anchor-1.png",
+      "sha256": "18234cf7245ba4a1064955107f2e01e918be02735083d22bfc32c5fd58493318"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/stage-sushi-bases-0.png",
+      "sha256": "56ecb6300d974cb010f0884d1356d6b32a0df9c4081fa7adefcd9f578513064c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/stage-sushi-bases-1.png",
+      "sha256": "b7adc239dcd313ed29c2887899642b6b73efdf21c82350c558af55c6edf43b84"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/title-storm-0.png",
+      "sha256": "749962c355d5c7b74f889b79ce97f54e1e19732ededb282f43fc645b3ba6555d"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/title-storm-1.png",
+      "sha256": "a27a6e6401fcea969c317609d24153a51a2668d106f4faa6766be8252a3d5f27"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/twelve-settled-followers-0.png",
+      "sha256": "8daebb8ead9c2c1eaa136b09528033f3bd350d3032a2dea13982a6304958e22c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/twelve-settled-followers-1.png",
+      "sha256": "a2e4f5310d492d0336cfd909fa02be25cd6b1851aa2e10a0069b3670b4fdc182"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/wings-neon-and-liquid-0.png",
+      "sha256": "28b0f027e88eda20de1effe8fda721f9e9f2c92e2ee1e99d2728ae8fe14e53cc"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/m18r_visual_matrix/visual-matrix/wings-neon-and-liquid-1.png",
+      "sha256": "4806e37019fb4c715488f12a0fcd02e4fddc51d024476f97b7a8b2a80edc1d41"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/receipt.json",
+      "sha256": "73690a398776890292ac77e67936bf71158ebdf408cd83358cf1947e68df1127"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/s5_cosmetic_rig_test/s5_cosmetic_rig_test.engine.log",
+      "sha256": "940b042e570105bec7ac8951628aef1434d7d41882a19cefdeced5ece5b94b05"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/s5_cosmetic_rig_test/s5_cosmetic_rig_test.json",
+      "sha256": "94992207610d350eec79ba79f9555b4e2517c00f286e12b5517a4770d9eabf80"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/s5_cosmetics_test/s5_cosmetics_test.engine.log",
+      "sha256": "05b9798dd5120169a5b162c1c8b97bcc480da370fff9d7e2a72b241ed6dabb4a"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/s5_cosmetics_test/s5_cosmetics_test.json",
+      "sha256": "aaf39acf801d7a6b05d8455c0acf99d680eb43ad91a548025fb1a8e4a87509e2"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/s5_shop_v2_test/s5_shop_v2_test.engine.log",
+      "sha256": "1a6cc291b199e40855cb5fcd87b0ed0a8ee2676594220fefaa01a630696c8bf7"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/final-20261230-140438-121031/s5_shop_v2_test/s5_shop_v2_test.json",
+      "sha256": "67bdda2dc91c0e41494b7206f87c06ccf4bb925ecd28fc33767f081e5808d7bd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/formal-scope-native-01/formal-default-corgi.png",
+      "sha256": "afdbcbb513d38604e3eab4ae035907d9500f6ac091a389af38f2a8cbfef4f89e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/formal-scope-native-01/formal-restored-corgi.png",
+      "sha256": "a1d4e3a60fe14066f11bb35d71752520c7be364f0612d36e975dc02062681884"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/formal-scope-native-01/formal-stickdog-with-wing.png",
+      "sha256": "33a25babac28c908cefc79961238ac8559d6b0b9f9186ff11871424c7cbb7d01"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/formal-scope-native-01/m18r_formal_scope.engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/formal-scope-native-01/m18r_formal_scope.json",
+      "sha256": "cca08a4b13942a987e345c5b554cf9e792368a34054526d69c9ac1c7ee988726"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/formal-skin-scope-check/m18_field_skin_test.engine.log",
+      "sha256": "2189c48ccdb6990bc5d3e7ff83aaecd52c87ac92863dbf44389723dff72735b4"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/headless-integration-01/m18_fun_shop_test.engine.log",
+      "sha256": "8eab3aa4121c74fa445f45e8dd212780aef99d7830a0e008b669a63d2a2934aa"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/headless-integration-01/m18_fun_shop_test.json",
+      "sha256": "afb2df4a431ee7d46868dd601a16b318a92e78955aaf0f484f11c78a8894b89e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/headless-integration-02/m18_fun_shop_test.engine.log",
+      "sha256": "a89ceb8b7a574bae93d5de0f98024dc377068057186f163dd04da45be743a092"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/headless-integration-02/m18_fun_shop_test.json",
+      "sha256": "8759282a9375622e48cab1c950b0c35afb53a5559196d9ad5fe418eec0e717d8"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/headless-integration-02/m18_idle_accessory_cadence_test.engine.log",
+      "sha256": "c71e18a1214f772921201ae592dd839cf024eee635a964788298242fc9ca4c8a"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/headless-integration-02/m18_idle_accessory_cadence_test.json",
+      "sha256": "deae5189db0981ca686318668e303dde31fd7c365afde14a76d5402a57596132"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/headless-integration-02/s5_cosmetic_rig_test.engine.log",
+      "sha256": "940b042e570105bec7ac8951628aef1434d7d41882a19cefdeced5ece5b94b05"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/headless-integration-02/s5_cosmetic_rig_test.json",
+      "sha256": "94992207610d350eec79ba79f9555b4e2517c00f286e12b5517a4770d9eabf80"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/headless-integration-02/s5_cosmetics_test.engine.log",
+      "sha256": "05b9798dd5120169a5b162c1c8b97bcc480da370fff9d7e2a72b241ed6dabb4a"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/headless-integration-02/s5_cosmetics_test.json",
+      "sha256": "aaf39acf801d7a6b05d8455c0acf99d680eb43ad91a548025fb1a8e4a87509e2"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/headless-integration-02/s5_shop_v2_test.engine.log",
+      "sha256": "1a6cc291b199e40855cb5fcd87b0ed0a8ee2676594220fefaa01a630696c8bf7"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/headless-integration-02/s5_shop_v2_test.json",
+      "sha256": "67bdda2dc91c0e41494b7206f87c06ccf4bb925ecd28fc33767f081e5808d7bd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/original-qa3-replay-20261230-135957-248317/captures/07_shop_fitting_9slots_real.png",
+      "sha256": "a94329fe61f09744a502cba89aac8210645a4b6d0560645eb81d2be43c7d39bf"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/original-qa3-replay-20261230-135957-248317/captures/12b_battle_8guards_20enemies_normal.png",
+      "sha256": "7a73cfebe935c4fd44a333555fb301a1d1ec9f36ee561421c4c644dad4655f30"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/original-qa3-replay-20261230-135957-248317/captures/13b_battle_8guards_20enemies_compact.png",
+      "sha256": "0ea0e0c41fdf09940015aa8f731e528ae2aa6464b1de5fbbf3f05bdfeda705bc"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/original-qa3-replay-20261230-135957-248317/captures/14a_cart_neon_intact.png",
+      "sha256": "5731d44b5a58ebe1996618f543bd09f0e475fd6966660b5cd37152a01e46bcbb"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/original-qa3-replay-20261230-135957-248317/captures/14b_cart_neon_damaged.png",
+      "sha256": "c21e575b43db981cb3960a816c1124a362c8e85f48d363d7c8bc79d797d369a1"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/original-qa3-replay-20261230-135957-248317/captures/14c_basket_neon_intact.png",
+      "sha256": "5ed7387d3be607ca7859f6073851f0216c4aae84b8002dea5acbcb9c0fc344d2"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/original-qa3-replay-20261230-135957-248317/captures/14d_basket_neon_damaged.png",
+      "sha256": "8696cda0894c8d899c48381eacce7b558cb7061fd30d2907f88f93b02c28cf14"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/original-qa3-replay-20261230-135957-248317/engine.log",
+      "sha256": "c15cc6f8da75805c6f65a9713d29a6ae6421b717e327541cc35590776afab5be"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/original-qa3-replay-20261230-135957-248317/receipts.json",
+      "sha256": "dffec15dab5a7a7723b29f4dd003ed757a7f515c209ad67a67a768aa9e5a4f4e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/m18r_pet_rgn.engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/m18r_pet_rgn.json",
+      "sha256": "7b8be928a30fd7cb430c79f8d63d01c47e7be3da88186289e99f8efd3bf02243"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-idle-left-native-mask.png",
+      "sha256": "2e130c5f72d4deeb6739ff68ac471baa453243d04d63b8ba559e3332fcaee6b0"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-idle-left.png",
+      "sha256": "ca6d82b4372c5c1df9468412c6e737ce549943276b179cf1868d3ee688d6fff2"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-idle-left.rgba",
+      "sha256": "5cea0766bcfb310a80ecf612715064778c2bc42eb254178cc80ae302f141ca7c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-idle-right-native-mask.png",
+      "sha256": "d9b252544fdc3fcc90d881308e3e41bdf86fd6400b0d84e5cdfebeb6e35bcd12"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-idle-right.png",
+      "sha256": "fc4c5901aac89a8a889f10dee467c5fcc465c3ce4a29b8b937965e35f598ed2e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-idle-right.rgba",
+      "sha256": "5ecb583d93aa21d989653ab2c89827122cd9f1b86e5a6765a182dd9bd195230a"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-plain-native-mask.png",
+      "sha256": "735ebe79ce658617a0eb240d5264af36e50ecfa06a4e9cc2aed6e35f7452e884"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-plain.png",
+      "sha256": "bd22c11f4cff2901aba3749f9e1ff1d6afe97557e3e4804f3b1265a0efe90dfd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-plain.rgba",
+      "sha256": "f6b39f070e8374c7391efda8bee18c5298c5458b611b062e29f6ba117cff19d5"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-sleep_loop-left-native-mask.png",
+      "sha256": "9d7dfbdddaa2697a9dd592fcc7bea8756a16fdda2b0c07b94dc19f70a2c9424d"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-sleep_loop-left.png",
+      "sha256": "f670e34814eb87fd2925f75439b483773c2865d5fb64245da5c8819f5cf2dd0e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-sleep_loop-left.rgba",
+      "sha256": "b85c2d1ce68abb20e133ed96f5ba313d0fd1e818f964877202e11ae9f3553881"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-sleep_loop-right-native-mask.png",
+      "sha256": "ae028e3da0d17bc0889e37cd9d8179aabdb1c5ac9d2585045fb74fea41f19ff6"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-sleep_loop-right.png",
+      "sha256": "f273051d5c9af7cac6e81b8e3429138b20315711dd1e403102e6dc78b017faa4"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/bigmouth-sleep_loop-right.rgba",
+      "sha256": "d335880077e430f497b7a96d825b34e35dfea94c9153d44a28126f119b6a7a14"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-idle-left-native-mask.png",
+      "sha256": "b2e2d8d305ae75a4104b3945dcb0455b0920fcd3fc9281c57eef668f118bfc71"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-idle-left.png",
+      "sha256": "47aaab529d3305e6bbbe74a1983e1804a076f04a15eb8cb1745a6ea36a078ec4"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-idle-left.rgba",
+      "sha256": "c0498e8ad7d5fa1093ecab9baeed204014bbcf3563cd2cbc3814b5fd867c87ec"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-idle-right-native-mask.png",
+      "sha256": "0bbfc9aca94f9066a9d004139bb8cc9411187332a3f134d52b00cdb1ad7616c6"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-idle-right.png",
+      "sha256": "c3ae98d0a5ef4b2dce3290f64cbb6ee2773adcd9999e6e575da010f6b2cee125"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-idle-right.rgba",
+      "sha256": "081fc8aea9e620ac41747cfc524944cb0d6a7c8f8d7a09a26c02b65961c944ff"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-plain-native-mask.png",
+      "sha256": "304038a483d56d3fefb12ade46fe3890253e9c655f8027e3a51ba4261626e6a1"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-plain.png",
+      "sha256": "085c93465ca95435245dada659a9f303c609916be8d0981a135713a466a3e4bf"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-plain.rgba",
+      "sha256": "6b8fad6e8603d6431c42d12fd1343df0de77e83c73cc188b6a2aed89b6126ed4"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-sleep_loop-left-native-mask.png",
+      "sha256": "d7a6756bebf0f871f36a7838aaf596ad1b8211f8c88851f00bc7478525a792ac"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-sleep_loop-left.png",
+      "sha256": "80c353cff3e7874cde8fe46ee6e57e65bbaa3edc0fbc24200d96b871d7b68389"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-sleep_loop-left.rgba",
+      "sha256": "5643ea9ab0ea4a9a54a533335ffbe55ab985d5b28db8f3cd6765967609de8f49"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-sleep_loop-right-native-mask.png",
+      "sha256": "c58c2bc06e3a40cd12bf82fea46c21d698862c3dfbf021f7e8518804c86bbf36"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-sleep_loop-right.png",
+      "sha256": "a2a38b8fb4f900fa569309a721835c047db16c3953100db185fb3769d9c3536d"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-01/pet-native/healer-sleep_loop-right.rgba",
+      "sha256": "7afb1733f25b6e695302bfeffe358ac72f804ed44365564bede6256e2bf22944"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/m18r_pet_rgn.engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/m18r_pet_rgn.json",
+      "sha256": "17043bdf8933bb4a1a071dbc64d569a9875f28cb15948bf3cf3936e75da6df1d"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-idle-left-native-mask.png",
+      "sha256": "6897264b288b98b8ecb9c232e0576f589c72292c214d01471ad367bc138b79fe"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-idle-left.png",
+      "sha256": "e6ca70b3601508bad0dc849a7259bd9aa132b9c8ba255063b55edd45e4c63f0b"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-idle-left.rgba",
+      "sha256": "6eec30628ce6f510db19876f5116f6ee15ce6d3363997dbab2ef141c3f7a1150"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-idle-right-native-mask.png",
+      "sha256": "61582d73434b7ed9b871c94e23b118fc2bc478e6a6c9a51e4745b7ddfd2019cc"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-idle-right.png",
+      "sha256": "8c2515e56fd896d8d50b595bc58e0c39d09fd9d52eb2f0194b6b23ab7d27ef2f"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-idle-right.rgba",
+      "sha256": "bd58ecfbfaef515c9dde98ef9247cdaf49508688eac10d8ca79e623b059d5681"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-plain-native-mask.png",
+      "sha256": "4391dba9fe5f9f39e6a4814b47d6c22996762aa66db4f9e4b80a5b92af41e01d"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-plain.png",
+      "sha256": "0ea607afc020ec576176f2d55e5c4ffb181f0b315fa2ab18c5cc790aac8c075d"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-plain.rgba",
+      "sha256": "1f32b9556fa7b45da7e098b7ac74888c69c5133d667bf1953924086fde94e406"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-sleep_loop-left-native-mask.png",
+      "sha256": "60a3d8788df4b70aeeb79cbed7d30dcdcd596d3503c2256f4991daf7282525e7"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-sleep_loop-left.png",
+      "sha256": "0c8dd541b28838ec1cade166bfa4ae3669fe190408a943aa3ef2ed64b3713337"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-sleep_loop-left.rgba",
+      "sha256": "54ce3cf8a7e79af5305f971f6c4f2fb0eee28edb5d4ba02270594543e780b64f"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-sleep_loop-right-native-mask.png",
+      "sha256": "ca3fa3bb0913f16e05eb039be9b6c542135f2ad8f1205f1bfd925505b80bf47d"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-sleep_loop-right.png",
+      "sha256": "76559198230889ede7bfcf09e7ba3f1c3bb03837c951e45a1b46f8f2635160e7"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/bigmouth-sleep_loop-right.rgba",
+      "sha256": "1f6cfb38f07fc0f1b88f42ee0ed6fff2d88bf26dd5f9c007bc80677c2defd4ec"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-idle-left-native-mask.png",
+      "sha256": "c9f92b98be7b4b1de8956cda4c94475d02da93f78dd6b13ab6ac69a6bc2c04dd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-idle-left.png",
+      "sha256": "1fa9daef24da0caad8925963f4157ac40d26a9188dfe757b92d1b4496380b526"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-idle-left.rgba",
+      "sha256": "bfab379cc6730b5b04314ead758a94f5f0d6b7c33902d2e505320ea4dad7f0c9"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-idle-right-native-mask.png",
+      "sha256": "282d78e435c79b3ad772407c14d56a8c8504729fcf4d26bf09d3aff06a8c4e33"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-idle-right.png",
+      "sha256": "6d25896ce20eea479811b9d3b9aa476a55d8b55cc4943bd6bf9b2b5b6303b9b1"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-idle-right.rgba",
+      "sha256": "b2866640f1404448eeff5c8b35aaa8e6491d24d192b679baf6e8a1c9d1ec3590"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-plain-native-mask.png",
+      "sha256": "061c853eb20fca7dfd4a60bbae25c6536c2f7284e007847a4ecfa2dc9b9f76d6"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-plain.png",
+      "sha256": "1f65df08e700319c21f48e95ec2656d22ead75fb7c932c7717e27d041b704928"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-plain.rgba",
+      "sha256": "10065e4ba7deb1d61c161797980e588ce8b11fcce25a01e07f13c7763493b276"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-sleep_loop-left-native-mask.png",
+      "sha256": "89d9f0f53ee62d796114ffb1fce6f7151ea9f9445b9088a91ccc57fa9ec5658b"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-sleep_loop-left.png",
+      "sha256": "737fb54e20030a4fceb2768c3683dd93eb35bcebdb578964e6f0d4217f4b141e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-sleep_loop-left.rgba",
+      "sha256": "b563f3131f706fe081a461206f2a0e9c65c8d986d9c54b8bc68258fcfe65e2c3"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-sleep_loop-right-native-mask.png",
+      "sha256": "772d68a5b233cec315e7f091af32b49416e5aa030d3ba1197dffb7a2a5fb8a41"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-sleep_loop-right.png",
+      "sha256": "c36820056da3f84f9be5ed5f25e1930709c56cc526e41615b2cab8b9a3353645"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-02/pet-native/healer-sleep_loop-right.rgba",
+      "sha256": "becaa1f634748f050f89d594971fc2b8a2e2da601811e9c97aa19317f114e8ff"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/m18r_pet_rgn.engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/m18r_pet_rgn.json",
+      "sha256": "6def432b2babe6d611e0555fb34244c361747ad185e6702dd55df53b9a6f4bfe"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-idle-left-native-mask.png",
+      "sha256": "b43eb1a473e7710d46623e459acfd1dd1d82642a4136b4ebc711bcd1c2668e61"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-idle-left.png",
+      "sha256": "3c7dba40e1ae3c0ab78ab60e62405ea48c54233b5aa35d940b95d3bf91618024"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-idle-left.rgba",
+      "sha256": "f6b517f29b66c04fcff3df8216bbfe8075593c3de2b13877002ba1b9dbc8a5e2"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-idle-right-native-mask.png",
+      "sha256": "7f4fb286f81c9e23014e9cc754b33533cf080063b036dde01e6cf1089fcf4f61"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-idle-right.png",
+      "sha256": "704e3a3c4af544619ec06514a41f593d329307bbdce1fea7886f3d42b27e0a9e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-idle-right.rgba",
+      "sha256": "1d82e5456e9477b3245e1f2b8237bc33e69a0d83993054f45c7a85ddf5c470e0"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-plain-native-mask.png",
+      "sha256": "b4a0c90cc10eec09b6912f8997d7742daca752322162e1f03c428f2f7927a5bd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-plain.png",
+      "sha256": "136843e3890d74e811b3c3b35ab98b276055af279c8df60367b4205be51a2e58"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-plain.rgba",
+      "sha256": "1b63ceb7da8352d0bbe48d47319b5f30982a39c536aa6bf48ea4b8324ce3b207"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-sleep_loop-left-native-mask.png",
+      "sha256": "0ee4b34c4432d28baec512d7988e173d23990e3ffd950f86bafe16ed8437597f"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-sleep_loop-left.png",
+      "sha256": "845bbd2ed99646aac88a02a55e50151b558c62fae0a4783dee0bf67c27c27cee"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-sleep_loop-left.rgba",
+      "sha256": "8baf0883e2643beb8c1084d1aa294579ffdeaa0d6cc61b46dbd5bbeb3f260bfb"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-sleep_loop-right-native-mask.png",
+      "sha256": "7a5351fdbd3a08da56fbe49b45b2304aeac8c20242061ee9e0c8e1393023d6d7"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-sleep_loop-right.png",
+      "sha256": "df7dc5bf7ff0814c19eea6f33a72dc79e164113fe9f0a20e20fa559782b14781"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/bigmouth-sleep_loop-right.rgba",
+      "sha256": "930d7ec10248859fd952ad5bc7422b780b4549988455e410ff157f84ee8d655f"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-idle-left-native-mask.png",
+      "sha256": "a1f2b5026c265477e4db87b57de06a75d167b7d7a238f90917dd12009c6a6a65"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-idle-left.png",
+      "sha256": "6098159a804e200b3807701e9d0e8aad29a07e2f722af63cadffd336271a412c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-idle-left.rgba",
+      "sha256": "78f71ee493841df22789ace2cfa8fcadc982f4c836c0b9cc22b42d900b4d8bce"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-idle-right-native-mask.png",
+      "sha256": "2aeb75c70476ca8efc95ddefadf7974999a0fea670b296bde5416498af373b94"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-idle-right.png",
+      "sha256": "2855e9fa8cd49d22000ee8eeac73e3777d04439645afe179376676b5a0831a93"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-idle-right.rgba",
+      "sha256": "dd04b7f442d50106d58e9edfe978a5b34ec7b5779a03d4d6535d3c75c16ebaad"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-plain-native-mask.png",
+      "sha256": "3d7bd7141ecc6afded35bbe48cdaa55dc5f39770416028e5e61075c8bedfbc6b"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-plain.png",
+      "sha256": "69e64fb897fd674c54c834651573987d1881a71721c108de564ff374754b0ee2"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-plain.rgba",
+      "sha256": "a1ceb3267a1029e8cdf2d445a5222784b88d1967233b3da5877e8d987fa7d662"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-sleep_loop-left-native-mask.png",
+      "sha256": "942180047004a369bdec383c621546153accfd40684c2cc0f606d50d65f9fc33"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-sleep_loop-left.png",
+      "sha256": "1ec973d75ef8a32c03ef3c5c117065b1241edb3abadca65e14f8a139af22936c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-sleep_loop-left.rgba",
+      "sha256": "eb8dbbe442eab1fc598100e546ab53c05b9b9789bd307153f4d1513d01bbdd30"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-sleep_loop-right-native-mask.png",
+      "sha256": "0b68db47eab43378945883b0f8c629424e04be5001eb6d7c5cb1da3c17ca2ae2"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-sleep_loop-right.png",
+      "sha256": "780f2f1f0e77cc45ce2d4ef8c194983c3516b3d3deab41945f58758a3919a5cf"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/pet-run-03/pet-native/healer-sleep_loop-right.rgba",
+      "sha256": "b67e891522cf0a79d19a99abbad9c0215e0b08af55a8a08ec293034aa9bd8a4f"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/m18r_visual_matrix.engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/m18r_visual_matrix.json",
+      "sha256": "9f091dd8c72d2c0353e8c23c07363aed0abf0bde2c007e9019941be7252a6163"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/action-and-trails-0.png",
+      "sha256": "1388cab81cc61e6d1a3840b2cc957dcd62f1f2f4646088ffc70c3499db2321c0"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/action-and-trails-1.png",
+      "sha256": "0d341f00e109285849cc23e60587897c307bc3b8d6c0935be19484180d9894c0"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/reduced-static-titles-bases-0.png",
+      "sha256": "01b97710621a06b0a59fcb3f325824ec19d0e2cd3e20be62b2b28916f57abe66"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/reduced-static-titles-bases-1.png",
+      "sha256": "01b97710621a06b0a59fcb3f325824ec19d0e2cd3e20be62b2b28916f57abe66"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/sprout-ear-anchor-0.png",
+      "sha256": "18234cf7245ba4a1064955107f2e01e918be02735083d22bfc32c5fd58493318"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/sprout-ear-anchor-1.png",
+      "sha256": "18234cf7245ba4a1064955107f2e01e918be02735083d22bfc32c5fd58493318"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/stage-sushi-bases-0.png",
+      "sha256": "50d9cbc45818cfb5a28612119c51a477658a5f4374b15eebb68ee26ebe05a69e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/stage-sushi-bases-1.png",
+      "sha256": "8f02a3ddcd3542d535093a8496d2e62a0e42579af159f5b0eac49628a6c1abfd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/title-storm-0.png",
+      "sha256": "749962c355d5c7b74f889b79ce97f54e1e19732ededb282f43fc645b3ba6555d"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/title-storm-1.png",
+      "sha256": "a27a6e6401fcea969c317609d24153a51a2668d106f4faa6766be8252a3d5f27"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/twelve-settled-followers-0.png",
+      "sha256": "8daebb8ead9c2c1eaa136b09528033f3bd350d3032a2dea13982a6304958e22c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/twelve-settled-followers-1.png",
+      "sha256": "a2e4f5310d492d0336cfd909fa02be25cd6b1851aa2e10a0069b3670b4fdc182"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/wings-neon-and-liquid-0.png",
+      "sha256": "ae98845026bfe29a99a86da1b39c65272dad4919cfcf114f42c140c9a3096632"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18-qa-repair/evidence/visual-run-01/visual-matrix/wings-neon-and-liquid-1.png",
+      "sha256": "6a200c6f8bbd3b550a73c2f411d71188918cf7f837c1e4f9b0f145a7c682b9ba"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18r-neon-art/README.md",
+      "sha256": "c40a18a1781b004702569f18ad6e81c419d4d30188a415aeb6a9474d006dcacb"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18r-neon-art/audit/bell-32.png",
+      "sha256": "950fc4c2b76a106748c7d827a715b67499a59d553b8d0c0334857d4dce08fc17"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18r-neon-art/audit/cat-32.png",
+      "sha256": "9f70681534026a7311098a3a66ec3505cbaae09a6e229d81e8cb335299c4f76d"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18r-neon-art/audit/chicken-32.png",
+      "sha256": "ec35f705e949c01d8defe28cbe61378e922435f2880f09dedeca43959563c0e2"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18r-neon-art/audit/fog-32.png",
+      "sha256": "09f856b5583b5f85544833bd07dff490a91691f641c26eac28e6e6788ba03daf"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18r-neon-art/audit/frame-audit.json",
+      "sha256": "6456554eb23f7d6d13040da430801c0720fe418d75b0cfeb99c375e5a2970fde"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18r-neon-art/audit/healer-32.png",
+      "sha256": "3455925d035dc87a4628c3f686e38604e858f915bbc6f2247c50b9c04b71040b"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18r-neon-art/audit/longneck-32.png",
+      "sha256": "6c9d3a768f956ce10f575b5816cadcff4700ed27bc0c5833b2ce8868c8840fce"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18r-neon-art/audit/mushroom-32.png",
+      "sha256": "22ea6711aaff0b0ff47b8817464913aaf4af48fafe788e7b51276cc477c454ed"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18r-neon-art/manifest.json",
+      "sha256": "429fcce3380c5830e128e8dedb04980bf6db6ba13b5f9269bfccc83619b6cd7c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18r-neon-art/neon_actions_v2.html",
+      "sha256": "4ba1f62442eff858a6761dd8478dbf0b05fdf0a47f383b321238a0de9db65136"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m18r-neon-art/rebuild.py",
+      "sha256": "1be7a6a1b3225ac7bd09222c67103c81b0b3daf8f15b2aad3241b3295457723b"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/M19R-page-turn-20261230.md",
+      "sha256": "325f55ba5c26f8ac10884223bdbe7782fce060c2536bfb6f386eb61a82490b40"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110743-8cf9dcaeb0/after.json",
+      "sha256": "0205b5e0f9d72027d79a51b3cecc8e2c617453867c1a2ae4993d11d63e2f2f99"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110743-8cf9dcaeb0/before.json",
+      "sha256": "97abe73ac58980beb30d58bf920e21c5320f2e8a695421929fccf75dab26f54c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110743-8cf9dcaeb0/engine.log",
+      "sha256": "8161b8fbaa031617c22c2e765204e9873dd39afa4b4a8fa63360d58034af13a8"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110743-8cf9dcaeb0/godot.log",
+      "sha256": "32ffad273e6e4cb8edb4fb68446c5b81271304819c1739419033a4abb5212c4b"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110743-8cf9dcaeb0/m19_album_test.json",
+      "sha256": "f2281c343897813f7965d53c3a0dca5179fc420dba58a9af5811ef0c4804c4b7"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110743-8cf9dcaeb0/receipt.json",
+      "sha256": "6592a29ddc1e341d5a6f461907f6ca53caa042cefb32ec049004871e3732717e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110743-8cf9dcaeb0/session.json",
+      "sha256": "142fa315197c83b42337bd5832b78cb52929c486ca4b031939ae01863f8a9b81"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/after.json",
+      "sha256": "2c88c031df4222986a276c4d73abb2b94c7e63ac5ffa215e6465f781ebf56fec"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/before.json",
+      "sha256": "0205b5e0f9d72027d79a51b3cecc8e2c617453867c1a2ae4993d11d63e2f2f99"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/engine.log",
+      "sha256": "9b31a043bb4625528b61f06848a265994faa0de40102e0c2ab714c2e5e8038f0"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/godot.log",
+      "sha256": "66773fe1a234b523a82a16ed9e7cd24c4c85b7e89232cddde80e71915cf505cb"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19-album-after-same-state.png",
+      "sha256": "22d78b025f7cc00edbfb325165d8d7a21cfaa363c60375fb054fd660194fdd25"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19-album-before-legacy-same-state.png",
+      "sha256": "3e1138ac82ceb02d64c740205d4789d745007ce81b5681746d4e8848e7c224f3"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19-album-empty-filter.png",
+      "sha256": "98ef3e1634437f26b01983836aa18452c6b867d4225a6c9f1e2e84931c2025d6"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19-album-five-original-plates.png",
+      "sha256": "8611ed70661083dec657bef658c10a5b5ebc813d3b5e208e9b6b33e7736427d8"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19-album-foil-inspection.png",
+      "sha256": "9da6ed94c185df058becf01ac394a1381c13f5476c99f3e3145a1fb501679f0a"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19-album-gold-folio.png",
+      "sha256": "0120aadd28cecee5a181bf1370dc7d538f1322e9a65a4b105b32392d1a4e987f"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19-album-small-large-text.png",
+      "sha256": "980fce87a9c047369d92f635dbe0c45435689fdf12859c5cf1ccadd6a3f19332"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19_album_test.json",
+      "sha256": "5f7e742e9fc6c820c0744f23f19b2e0da40528236115943df188524876981737"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19r-album-partial.png",
+      "sha256": "4be144cee9dfd26267f9dfb914384a687573172bcd906c7786ed9bb9ab5a3388"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19r-turn-after.png",
+      "sha256": "d7775b0ed453b9b02af63a18336f8319f3345a8aa7ffd587e65d3bf1f197b49c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19r-turn-backward.png",
+      "sha256": "00e062d7a573c79fe224e5a31d01c8d959eff11374e08767d46ac97f6f360ed6"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19r-turn-before.png",
+      "sha256": "56fdf9729ae97a7498a2b855ef2a8b8d2fa9ebd4c5cc0ec85afc735c43d73fd8"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19r-turn-forward.png",
+      "sha256": "f2c0b4fa4dcaacae94fdc740251220f82ac64572734d9fd400e1df4ea40f0af3"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/m19r-turn-reduced-motion.png",
+      "sha256": "dac62e08179d407a122d37950620f4d81e58bf398c1eae24b4f8c8c49d8ca62f"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/receipt.json",
+      "sha256": "ad4b703f8ce82693eb8a14a286a67a7a2bb85807ff5589f228a2766c990362e3"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-110827-45140efb7c/session.json",
+      "sha256": "7465fc478fcf3c384d37cf74a1a7e5a812afa6ba0755bdf9e259b7c6436c7e0e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/after.json",
+      "sha256": "435e0ffe4159f66d92199dbdddf101c0bd18d30bf598d069c666cf5261428487"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/before.json",
+      "sha256": "435e0ffe4159f66d92199dbdddf101c0bd18d30bf598d069c666cf5261428487"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/engine.log",
+      "sha256": "6eab74dcf79b353216c4cb3c7390156318ff0467c8baf3745d8fc93ab65873b7"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/godot.log",
+      "sha256": "3b2a083a7cc9d86583513d3a8cb909a505f752d7a370251c17c009a1f12cc8a8"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19-album-after-same-state.png",
+      "sha256": "22d78b025f7cc00edbfb325165d8d7a21cfaa363c60375fb054fd660194fdd25"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19-album-before-legacy-same-state.png",
+      "sha256": "3e1138ac82ceb02d64c740205d4789d745007ce81b5681746d4e8848e7c224f3"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19-album-empty-filter.png",
+      "sha256": "98ef3e1634437f26b01983836aa18452c6b867d4225a6c9f1e2e84931c2025d6"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19-album-five-original-plates.png",
+      "sha256": "8611ed70661083dec657bef658c10a5b5ebc813d3b5e208e9b6b33e7736427d8"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19-album-foil-inspection.png",
+      "sha256": "9da6ed94c185df058becf01ac394a1381c13f5476c99f3e3145a1fb501679f0a"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19-album-gold-folio.png",
+      "sha256": "0120aadd28cecee5a181bf1370dc7d538f1322e9a65a4b105b32392d1a4e987f"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19-album-small-large-text.png",
+      "sha256": "980fce87a9c047369d92f635dbe0c45435689fdf12859c5cf1ccadd6a3f19332"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19_album_test.json",
+      "sha256": "5f4ef6937663df71d8c6943bdec61638bc14f03c36d556336b38ae7c1f706682"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19r-album-partial.png",
+      "sha256": "4be144cee9dfd26267f9dfb914384a687573172bcd906c7786ed9bb9ab5a3388"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19r-turn-after.png",
+      "sha256": "d7775b0ed453b9b02af63a18336f8319f3345a8aa7ffd587e65d3bf1f197b49c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19r-turn-backward.png",
+      "sha256": "f97086639142cdcb6c4b8c5164c0f0cd6a48ccbbc38d8a06782b9de8af2075c0"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19r-turn-before.png",
+      "sha256": "56fdf9729ae97a7498a2b855ef2a8b8d2fa9ebd4c5cc0ec85afc735c43d73fd8"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19r-turn-forward-backface.png",
+      "sha256": "ec2f8da497228b8348380693fa3984a29c41707d51f2d50dc20a410ce7f37d8b"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19r-turn-forward.png",
+      "sha256": "beef72096647462e426e2145c96a10280bdaf47048e59d434211437463f57559"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/m19r-turn-reduced-motion.png",
+      "sha256": "dac62e08179d407a122d37950620f4d81e58bf398c1eae24b4f8c8c49d8ca62f"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/receipt.json",
+      "sha256": "b1d13f158b8bc2bd99cc4e1e017db8f24dbd02a5e29b7315a2a19c55db21f42e"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/m19_album_test-20261230-111100-430ea0dbb7/session.json",
+      "sha256": "a619bf7d066a6d8bbb0505f7c136845114e6abff2b3161edae44e04fc47a096a"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/manual-preview-collection-20261230-105911-a27472d902/engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/manual-preview-collection-20261230-105911-a27472d902/godot.log",
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/manual-preview-collection-20261230-105949-1d5507f979/engine.log",
+      "sha256": "a52a55a68ec00ad17d0149546b6fd040698c8bf0e3924c1afbe0941aac7a99fd"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m19/evidence/integrity/manual-preview-collection-20261230-105949-1d5507f979/godot.log",
+      "sha256": "62161d7ccbf6f61b181408531ee14151cfeb363c871807978565fb9957655e0c"
+    },
+    {
+      "status": "??",
+      "path": "design/garden-guard/m20/M20-联合收尾与旧入口清理-DOT交接.md",
+      "sha256": "5ff3a43ad18d69f7256fc62d896c8ab0dc27fc8759824516c1a97ec06ea5097c"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_duet_1.png",
+      "sha256": "bed0b74a22906795fb0169822f05f94935c1dec779230d3cea35b975c4e3dbab"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_duet_2.png",
+      "sha256": "96e320b499aff0960a391a1a7095f0629294ee6a8aa21d91254a17ad3c0d550a"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_watch_1.png",
+      "sha256": "666d664fbaafc46fdf79cacf7b44371e029285e50a86392fa004534a6c2bb19c"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_watch_2.png",
+      "sha256": "1f237a4e82e4f9ac7d10e9ad6dfdbedc1bcff7992394f0968ace50d48fd8213f"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_duet_1.png",
+      "sha256": "38deb2e435283eebd0b29e952b23b4fc5d88b9fd95875060d5c3a5802e2275ae"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_duet_2.png",
+      "sha256": "4a72f2bdd272349b76a735a03de551dbbbfcf75d971084e92397755fbe704f3c"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_watch_1.png",
+      "sha256": "03895d909d3dcdc3437351cd60428c7bc7c26db17d7f13e52bface23ab1e399a"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_watch_2.png",
+      "sha256": "4f00dd77de5938b95fcf6186a589315cfee3389ca93e7e74abbb14c94c715d1b"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_fold_1.png",
+      "sha256": "194bdc393ac9c48135f79f530310401724f0bace0056c5c473628bc1b05a5f48"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_fold_2.png",
+      "sha256": "89e23dd7a2a0a40d293ced5303542cafc8fc6e8184d374be13aaa8f990bc7dba"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_trap_1.png",
+      "sha256": "72f39d86b874fe3451ef1be7aff8a79dc06de01a7dd323d3e1eb59e006787272"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_trap_2.png",
+      "sha256": "b45e24d3cf0c58e7237a20b86a24ef50b131b334b99b8ef3624642b9756a55dd"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_fold_1.png",
+      "sha256": "1f19580389e30f0f7723216e670124e6be1fa3f16bc83a48b53cd79c3dd71529"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_fold_2.png",
+      "sha256": "83f2061879d83ffb4486657d1a29ca8bc03ec77d64611572fbe46b05f2f3d1b9"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_trap_1.png",
+      "sha256": "81dcf18eb6e1890da887b16dd80f72d6b5b5296ed9e2e5d3be38edfda751508c"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_trap_2.png",
+      "sha256": "8c8e4c346ef9eb67c5a5bdf878e7348330eb734cbf48c03ccdb060fe4347ae7a"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_fold_1.png",
+      "sha256": "8220cc565f8d6dee5686ad124f2998c140314324cd0291bbe2a30bdc61b2f13e"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_fold_2.png",
+      "sha256": "3ff2ebe23cee10414dd2ffba5787b7626e4616349ee0c7c8c717a6f20381dbbe"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_trap_1.png",
+      "sha256": "20ff22e3fc18ca10af29058269827d92192c2b7268be4f1d337c17d9db5a61b9"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_trap_2.png",
+      "sha256": "30f07fba6afb505f109e6a325d92a932bb96523a7f2d9c7407ddfb72e816f78d"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_pool_1.png",
+      "sha256": "5e6ffcefc989cd91a611cbaa9a122212c51f088751e543dae325ac6395495517"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_pool_2.png",
+      "sha256": "54436014f9e0812184578574c4f0915625ba5aec4104b58fcaadd0fc65076dbb"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_rebound_1.png",
+      "sha256": "d2b6e8175a043b2eda44daac60115551b5616ed27e42ace4495559d3808345e2"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_rebound_2.png",
+      "sha256": "1db5cb43688f5cc57842837ba056d17f72bf4f92a7d591b1fa8ca607154dbad8"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_pool_1.png",
+      "sha256": "8501d71ab27d1849ceb5982a0137b9d044fe31444abe2c88ded8eb63fe760ea0"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_pool_2.png",
+      "sha256": "732a601f0d508694bde721cd17f8577e8219eda1235dc11e4d603e86e39af791"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_rebound_1.png",
+      "sha256": "3eb402710fcab0507345b97192524efdad6449bbfa6c27673b539f072af769ef"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_rebound_2.png",
+      "sha256": "9a989a589d1ad1589b6de186c942dbccd152f00aec1959624a0c94f967790082"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_pool_1.png",
+      "sha256": "f5c04e085d7a054fe6555d1f39f3186c0ce430e0ad7acd264b38e797d89c1818"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_pool_2.png",
+      "sha256": "1207e3a3d404137bb8016f3eed41b0430cdc2fedc4613de61c38514748542d41"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_rebound_1.png",
+      "sha256": "e5dbf3fa9349c345a378256c1389e8f4571bddeeb465120668f292a2bd8a03f3"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_rebound_2.png",
+      "sha256": "5c4fe078d40b59ba836a0531562f77fce353da1ee69dc0782a549ab4eeb8f0d2"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_bump_1.png",
+      "sha256": "7403843b9626803c90282a59f156dddfeb5d18818dc499e80aae54a33572a8ef"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_bump_2.png",
+      "sha256": "45527818a8b19cd822e96c024187251e99425384b7dc790828456bfe29b73bce"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_cover_1.png",
+      "sha256": "d9f9b23d75b4932f8bccd8dd075268cb99cb83b4ca75ae49d5bedb801e96d26f"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_cover_2.png",
+      "sha256": "1f22245815772a90866282b7fb816fa154a25a66bb0b88b22be6809243fec667"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png",
+      "sha256": "24c7da2d33c7b39d7523353feed6cbe77b6df8720213f402cdc0d1048668f5ab"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_2.png",
+      "sha256": "2c79cd9640f4ac35b64e2de1491de2eca13b12093584660854dce57c09b5fb97"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_1.png",
+      "sha256": "b85a6e5342451850db4bfc1095d1642b4b4437b0a027dc5197f0da9c3f40e1ff"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_2.png",
+      "sha256": "54f4e3f9ba21ac031e06c3e7e45b2b3c8c922432976b58ac24c1ebef40d4034b"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_corridor_1.png",
+      "sha256": "643479e244e5c373f1e875dfb47ca0124694caf9a68498dd07a36089db841674"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_corridor_2.png",
+      "sha256": "5428e49c34127efd49a67ad392d804eb956cd1e1d804d21e36e7c5efd4b4d900"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_runner_1.png",
+      "sha256": "e7f47d063c248220ac4cb53e2b1d3763f32af61f2d0d3e7289b8c7cb2238213b"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_runner_2.png",
+      "sha256": "da192d07fd0b3f2a2ceafc57e5a5cdaf9a361bb2e6cd7193f2c83d5e43876bc8"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_corridor_1.png",
+      "sha256": "f29629cab01e722f66f227e0b0b1c74b603fcdb7cde6188a15a1b0141bb7a642"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_corridor_2.png",
+      "sha256": "d8189ef8b4097feccc10fd3ea28b224ad3b5cc919f31ebee6f8edf8124b114b2"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_runner_1.png",
+      "sha256": "01a9e58acc9784517072647eed7ce9611373f8a106ef0507664ecc9bb38ecfdb"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_runner_2.png",
+      "sha256": "713ed95642db2f0d3855423051cecb3404e0c59045cf3d32c585c64f111c2963"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_leaf_1.png",
+      "sha256": "e21979d24d013e49b062847c1cb3f45425d45c9beae2b719cad2efa23560b25e"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_leaf_2.png",
+      "sha256": "feff378d7e89287bce4b2cd105f6160c8535c40aeacb7074bcfeb1f068e38c31"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_relay_1.png",
+      "sha256": "2ee9411bcc1c8f97dcc3bcb40c916e8cfea9ebe528bfef63888a601df315e3ec"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_relay_2.png",
+      "sha256": "16bc727ff9a4989e8f747cd9b3e42680bc7462276302a10fd4b5c80b5c33d86d"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_leaf_1.png",
+      "sha256": "26ee7420fac2af64d71ab5a20fd6d42c3925f1cd077f68dd07d74499d9e5c690"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_leaf_2.png",
+      "sha256": "bdd6be87dd4417c7a90c9de36b03cb56d31e9fe8424565cc2c358deda96554c4"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_relay_1.png",
+      "sha256": "ab5701478a4b667f6f4c70ba083b3958f3554534c768d079b7614fe3ccbe4fa6"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_relay_2.png",
+      "sha256": "207afd71af93614dff708561f21af64a9211a60f8cc15b8ff30954699828a5ba"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_pierce_1.png",
+      "sha256": "ac16e439f739c1020a728195d0ea53530f8987723f89f2ce4db5b9710b372788"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_pierce_2.png",
+      "sha256": "d85a8799254311a9f7eafdd093c0eb9a9996eadab831fd6743861a161718b990"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_snipe_1.png",
+      "sha256": "bc9a269c02fc419bda3ee24a28030a340b8665dbd48f5ed2ed6866f436bbba61"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_snipe_2.png",
+      "sha256": "6d5a42b12886a9cec318e0dcda280d304b8b68f1cff2bed90ec1d0a3127bb0f0"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_pierce_1.png",
+      "sha256": "3b610e054569293636c027a41432bfc863dbd9ae07b9b8e2688ab1d80791746f"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_pierce_2.png",
+      "sha256": "722c42307241948afed33294f24baaa300196b29efd6ebfff8510fd0e4d9119e"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_snipe_1.png",
+      "sha256": "0df963e0898fb3a06ae665b610f49ca93c0e3a59aafa78886ead3d9d51ddf2f9"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_snipe_2.png",
+      "sha256": "a87217891109680ad863083ee630bdea28dca0d56bebdea355fed530211b3edc"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_burst_1.png",
+      "sha256": "4e8b68797e758268cc896e079c2768090224c0515c6d9d90e4c663f3f739f84b"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_burst_2.png",
+      "sha256": "a5e00e8088f57729b715f5ede64bfbbc26d9012c77b57d9251823240722810d0"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_mat_1.png",
+      "sha256": "3ae031204358e035f95db8f49591db307fe3584d404b3b9fce473974da5370a2"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_mat_2.png",
+      "sha256": "7d100285f4f02c019870dbd60df982072b5954568c6075fca41aa225882d13b1"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_burst_1.png",
+      "sha256": "05274e387f99c083ba20f891e9a49b14e07153cb031c24d6d25c7b957b644053"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_burst_2.png",
+      "sha256": "d4b3c174fece88a5526395e4a06fb56ed61db881bc4c3e9b14895ab8acaa0bfa"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_mat_1.png",
+      "sha256": "498b2f8c7fb713df32b19a7e0aadd7bb4f8a8456b7bb6636c421a79ba51fff90"
+    },
+    {
+      "status": "??",
+      "path": "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_mat_2.png",
+      "sha256": "971ac4df557ed8e8426b18be241b96ae565fa2241c5ae859a07a08802de65186"
+    },
+    {
+      "status": "??",
+      "path": "game/scripts/garden_guard/m18_desktop_fit.gd",
+      "sha256": "6d4ebe84ec2ea3e24d3059a3ff949e88075c5c20f343dc37ec12ccee0e4c58f6"
+    },
+    {
+      "status": "??",
+      "path": "game/scripts/garden_guard/m18_pet_landmarks.gd",
+      "sha256": "b618a03153a5bef07e4b2e83937005c9fa2d35a324bcde10fbfc1e81a446d6f7"
+    },
+    {
+      "status": "??",
+      "path": "game/tests/m18_field_skin_test.gd",
+      "sha256": "6267ca836ce4b1c5aa4a87fe7f2f2dd0b6957869caa9d401005708dceaaf02cc"
+    },
+    {
+      "status": "??",
+      "path": "game/tests/m18_idle_accessory_cadence_test.gd",
+      "sha256": "5b15b3b05764416f632baaf6bab7000acd47daf6ba5e71d61856aeb768d441ce"
+    },
+    {
+      "status": "??",
+      "path": "game/tests/m18r_advancing_probe.gd",
+      "sha256": "5d3b58e32ccba6c3540dd231b11e6476bc80def1885883ea702fae1c84876bd5"
+    },
+    {
+      "status": "??",
+      "path": "game/tests/m18r_campaign_stack.gd",
+      "sha256": "80d544751ba3646e07d38ee7832a979a4c9a31dad84da3856a9329bddadd34bf"
+    },
+    {
+      "status": "??",
+      "path": "game/tests/m18r_field_probe.gd",
+      "sha256": "74d4e71ea500e89839076ccfe4452f9d6300b57fcf8f11d649e5dde3800f0ef8"
+    },
+    {
+      "status": "??",
+      "path": "game/tests/m18r_formal_scope.gd",
+      "sha256": "75ff422c4b50d6c5bcac638f0d9ab85a9018d92adeb70f1d6c193e5788c3b571"
+    },
+    {
+      "status": "??",
+      "path": "game/tests/m18r_pet_rgn.gd",
+      "sha256": "8387acec503c99103dcc9a58e54f91e396b7c72d2fe0b7138869cfeca971c898"
+    },
+    {
+      "status": "??",
+      "path": "game/tests/m18r_visual_matrix.gd",
+      "sha256": "96fed2f5c05e039e7029b54c4288b827b86d0a5b36b1b880d100a60cf178c959"
+    },
+    {
+      "status": "??",
+      "path": "game/tests/m18r_visual_matrix_stack.gd",
+      "sha256": "2f5ed4a77da914a7bc0a36ef8bb3c1d1df88b5cdccf026f0e5967ccc3a8326c9"
+    },
+    {
+      "status": "??",
+      "path": "tools/check_m18r_assets.py",
+      "sha256": "bc863fdafb65e66a1be95767cb5d8513da8079e66f9639ae64a6f24a25d7ca3f"
+    },
+    {
+      "status": "??",
+      "path": "tools/m18r_native_region.py",
+      "sha256": "b8b78f988733d675a5617e289a7b1943b5ce7e03989ee1b3c2afe23d2c2a3cb0"
+    },
+    {
+      "status": "??",
+      "path": "tools/policy_garden_guard_m18_evolution.json",
+      "sha256": "ccd2c63b271cefd1df71fafa37d9234cabeaa8963a61b3891ef5967335dab434"
+    },
+    {
+      "status": "??",
+      "path": "tools/policy_garden_guard_m18r_qa_repair.json",
+      "sha256": "ea5dbce53d5b7d7d41d16e12bfabe7e6fefecf9601f6aefc1f303e0d34e8b45d"
+    },
+    {
+      "status": "??",
+      "path": "tools/replay_m18r_qa3.py",
+      "sha256": "7ee2d0723cd437d2c9d9d91230f146c297bf6881f6d581b61ded3d07633cddc3"
+    },
+    {
+      "status": "??",
+      "path": "tools/run_m18r_final.py",
+      "sha256": "a84b0f23047fbb284b9c7ac897b62d34c556c3571bcff1d5feb2bb1ca4d72fac"
+    }
+  ],
+  "scope": "snapshot immediately after agent dispatch; initial pre-dispatch status was 42 modified, 99 untracked grouped status"
+}

@@ -1,0 +1,17 @@
+{
+  "start_available_mib": 5410,
+  "case": "reopen",
+  "command": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m16r-shop-reopen-dd93f3fac5654fccb69e96ad18e8128d\\godot.log",
+    "--script",
+    "res://tests/m16r_shop_input.gd",
+    "--",
+    "--test-user",
+    "--qa=reopen"
+  ],
+  "resume_source": "m16r-shop-trade-ac4d73f9cca74339bbee1bda1979b0b4"
+}

@@ -3,7 +3,7 @@ import json,shutil,unittest
 from pathlib import Path
 import test_s4_assets as fixtures
 from check_s5 import RUNTIME_RETIREMENT, S5Checker
-from cute_ui_assets import ARCHIVE, POLICY, read_json
+from cute_ui_assets import ARCHIVE, POLICY, M20_RETIREMENT, read_json
 from yard_art_assets import POLICY as YARD_POLICY
 ROOT=fixtures.ROOT
 class S5ProfileTests(unittest.TestCase):
@@ -64,9 +64,9 @@ class S5ProfileTests(unittest.TestCase):
   shutil.copytree(ROOT/'research/garden-guard/sky',self.root/'research/garden-guard/sky')
   shutil.copytree(ROOT/'research/garden-guard/scene',self.root/'research/garden-guard/scene')
   shutil.copytree(ROOT/'research/garden-guard/arcade',self.root/'research/garden-guard/arcade')
-  for rel in (POLICY, ARCHIVE + '02-ui-kit/ui-kit-manifest.json',
+  for rel in (POLICY, M20_RETIREMENT, ARCHIVE + '02-ui-kit/ui-kit-manifest.json',
               'tools/policy_garden_guard_s7_lobby.json', 'tools/policy_garden_guard_s7_2b.json',
-              'tools/policy_garden_guard_s5_seed_v2.json'):
+              'tools/policy_garden_guard_s5_seed_v2.json', 'tools/policy_garden_guard_s5_marble_v2.json'):
    dest=self.root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
   for row in read_json(ROOT/POLICY)['assets'].values():
    dest=self.root/row['source'];dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/row['source'],dest)
@@ -106,7 +106,13 @@ class S5ProfileTests(unittest.TestCase):
   p=self.root/path;data=json.loads(p.read_text('utf8'));action(data);p.write_text(json.dumps(data),'utf8')
  def test_complete_frozen_baseline_plus_independent_shop(self):
   c,a=self.checker();self.assertFalse(c.errors,c.errors)
-  journal=read_json(self.root/POLICY)['assets']
+  historical_journal=read_json(self.root/POLICY)['assets']
+  retired=read_json(self.root/M20_RETIREMENT)['retired_inputs']
+  retired_ids={row['asset_id'] for row in retired.values()}
+  journal={k:v for k,v in historical_journal.items() if k not in retired_ids}
+  self.assertEqual((len(historical_journal),len(retired_ids),len(journal)),(441,50,391))
+  self.assertEqual(c.stages['cute_ui_m20'],{'status':'checked','historical':441,'retired':50,'consumer_moved':4})
+  self.assertFalse(set(retired)&a.keys())
   # 13 individually approved runtime images were registered after this count.
   later = {
    'tools/policy_s7_frontline_scarecrow.json':'atlas',
@@ -123,12 +129,17 @@ class S5ProfileTests(unittest.TestCase):
    for image in policy[key] if key else [policy]:
     additions[image['target'].removeprefix('res://')]=image['sha256']
   self.assertEqual(len(additions),13)
+  # The ten V2 images are a separate audited addition to the old art denominator.
+  marble=read_json(self.root/'tools/policy_garden_guard_s5_marble_v2.json')['images']
+  self.assertEqual(len(marble),10)
+  self.assertEqual({'assets/garden_guard_s5_marble_v2/'+n:d for n,d in marble.items()},
+                   {n:a[n] for n in a if n.startswith('assets/garden_guard_s5_marble_v2/')})
   self.assertEqual({path:a.get(path) for path in additions},additions)
   yard={row['target'][6:]:row['sha256'] for row in read_json(ROOT/YARD_POLICY)['assets'].values()}
   self.assertEqual(c.stages['yard_art'],{'status':'checked','images':17})
   self.assertEqual({key:a[key] for key in yard},yard)
   self.assertTrue(yard.keys().isdisjoint(additions))
-  self.assertEqual(len(a.keys()-yard.keys())-len(journal),1517+len(additions))
+  self.assertEqual(len(a.keys()-yard.keys())-len(journal),1517+len(additions)+len(marble))
   self.assertEqual(c.stages['s7_2b_art']['images'],3)
   self.assertEqual(c.stages['s7_4_battle_maps']['images'],319)
   self.assertEqual(c.stages['active_skill_fx']['images'],11)

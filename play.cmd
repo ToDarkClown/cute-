@@ -22,7 +22,7 @@ rem bank still holds its own single-writer lock for simultaneous launches.
 powershell -NoProfile -NonInteractive -Command "if (Get-Process -Name 'Godot*','GardenGuard*' -ErrorAction SilentlyContinue) {exit 3}; exit 0"
 if errorlevel 1 (
   echo Godot or GardenGuard is already open, or the process check was unavailable.
-  echo Please close the other running game first, or use F6/F5 in your editor.
+  echo Close the other game first. In the editor use F5 for the project default, not F6 for a scene.
   pause
   exit /b 3
 )

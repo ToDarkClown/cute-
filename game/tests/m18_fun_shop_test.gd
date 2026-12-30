@@ -74,6 +74,16 @@ func _run() -> void:
 		check(shop.by_id.has(id), "registered in shop.by_id: " + id)
 		check(int(shop.by_id[id].price) == int(row.price) and int(row.price) > 0, "exact fixed_price preserved: " + id)
 
+	# New shelf features span skins, scenery, and all four accessory families.
+	var release_picks := ["m18_skin_cat_neon", "m18_skin_longneck_neon", "m18_plot_neon", "m18_comp_scallion", "m18_wing_tube", "m18_over_certified", "m18_back_sushi"]
+	for sku in release_picks:
+		check(bool(shop.by_id[sku].get("featured", false)), "new release is discoverable in featured: " + sku)
+	var front := m18_items.filter(func(row): return bool(row.get("featured", false)))
+	front.sort_custom(func(a, b): return FittingRoom.recommended_before(a, b, true))
+	check(front[0].id == "m18_skin_cat_neon" and front[1].id == "m18_skin_corgi_stickdog" and front[2].id == "m18_over_certified", "new and evergreen picks share the top featured rows")
+	check(FittingRoom.recommended_before(shop.by_id["m18_wing_bags"], shop.by_id["m18_weather_stars"], false), "even an unfeatured wing precedes featured weather on the actor shelf")
+	check(FittingRoom.recommended_before(shop.by_id["m18_wing_tube"], shop.by_id["m18_wing_bags"], false), "featured pieces lead within their category")
+
 	# 3. Multi-slot stacking purchase + duplicate protection + wallet ledger.
 	var model := Model.new()
 	model.state = model.fresh()

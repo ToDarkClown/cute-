@@ -1,0 +1,26 @@
+{
+  "case": "arcade",
+  "dirs": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-cb95335cb54945d99d3fc314a33b3beb\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-cb95335cb54945d99d3fc314a33b3beb\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-cb95335cb54945d99d3fc314a33b3beb\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-cb95335cb54945d99d3fc314a33b3beb\\TMP"
+  },
+  "cmd": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--accessibility",
+    "disabled",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m20\\evidence\\experience\\20261230-160726-arcade-cb95335c\\godot.log",
+    "--script",
+    "res://tests/m20_experience_probe.gd",
+    "--",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m20\\evidence\\experience\\20261230-160726-arcade-cb95335c\\m20_experience_probe.json",
+    "--test-user",
+    "--case=arcade"
+  ],
+  "fixture": "synthetic terms previously accepted, isolated only",
+  "utc": "2026-12-30T08:07:26.058103+00:00"
+}

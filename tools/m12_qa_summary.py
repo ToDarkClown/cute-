@@ -61,7 +61,7 @@ def main():
     for g in failmaps:
         for s in groups[g]:
             q=s["sums"];P.append(f"|{g}|{s['policy']}/{s['roster']}|W{s['failed_wave']}/{s['hp']}|{s['roster_desc']}；收{q.get('harvest',0)}/招{q.get('recruit',0)}/进{q.get('E1',0)+q.get('E2',0)}|{s['reason']}；漏{s['leaks']}；{s['receipt']}|")
-    P+=["","## 技术失败"]+[f"- {x['level']} {x.get('gate_failures')} {x['receipt']}" for x in tech]+["","## 最多三组实际试玩","1. G003：柯基、天赋教学按钮、真实两次进化。","2. G143：自动闸口、密集守卫技能和新角色动作。","3. G291：后期怪潮、新关名和技能效果；无需强刷牌。","双击 tools/play_m12.cmd；角色图集另用 tools/play_m12_forms.cmd 查看，不代表自然战斗。"]
+    P+=["","## 技术失败"]+[f"- {x['level']} {x.get('gate_failures')} {x['receipt']}" for x in tech]+["","## 最多三组实际试玩","1. G003：柯基、天赋教学按钮、真实两次进化。","2. G143：自动闸口、密集守卫技能和新角色动作。","3. G291：后期怪潮、新关名和技能效果；无需强刷牌。","旧 M12 的自然局与图集回执只作历史对照；当前请走正式隔离新档。"]
     md("M12-待项目方真人验证关卡清单.md",P)
     o.out.mkdir(parents=True,exist_ok=True)
     (o.out/"normal.json").write_text(json.dumps({"scope":"actual terminal receipts only","battles":rows,"failed_maps":failmaps,"technical":tech,"controls":controls},ensure_ascii=False),encoding="utf8")

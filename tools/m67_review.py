@@ -168,8 +168,8 @@ class Review:
         try:
             play,p=self._effective(c,profile)
             eid=p["effective_id"];meta=p.get("m67",{})
-            if revision:cmd="python -B -X utf8 tools/play_m67.py "+g+" --profile "+profile+" --candidate-file "+self.dir.joinpath(revision).relative_to(ROOT).as_posix()
-            else:cmd="python -B -X utf8 tools/play_m67.py "+g+" --profile "+profile
+            if revision:cmd="python -B -X utf8 tools/play_m67.py --legacy-test "+g+" --profile "+profile+" --candidate-file "+self.dir.joinpath(revision).relative_to(ROOT).as_posix()
+            else:cmd="python -B -X utf8 tools/play_m67.py --legacy-test "+g+" --profile "+profile
             r={"profile":profile,"effective_id":eid,"runtime":meta,"native":p.get("native",{}),"command":cmd,"effective":p}
             c=play
         except (ImportError,FileNotFoundError,KeyError,ValueError) as exc:

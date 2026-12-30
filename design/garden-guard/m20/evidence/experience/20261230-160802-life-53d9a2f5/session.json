@@ -1,0 +1,26 @@
+{
+  "case": "life",
+  "dirs": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-53d9a2f5c2ea4cdd82e602888222bfb8\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-53d9a2f5c2ea4cdd82e602888222bfb8\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-53d9a2f5c2ea4cdd82e602888222bfb8\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-53d9a2f5c2ea4cdd82e602888222bfb8\\TMP"
+  },
+  "cmd": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--accessibility",
+    "disabled",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m20\\evidence\\experience\\20261230-160802-life-53d9a2f5\\godot.log",
+    "--script",
+    "res://tests/m20_experience_probe.gd",
+    "--",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m20\\evidence\\experience\\20261230-160802-life-53d9a2f5\\m20_experience_probe.json",
+    "--test-user",
+    "--case=life"
+  ],
+  "fixture": "synthetic terms previously accepted, isolated only",
+  "utc": "2026-12-30T08:08:02.369929+00:00"
+}

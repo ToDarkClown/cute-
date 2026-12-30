@@ -1,5 +1,11 @@
 # 守住萝卜田与桌边团子兔项目约定
 
+## 当前唯一正式入口（M20）
+
+- 玩家手动启动：仓库根 `play.cmd`。唯一正式项目是 `game/project.godot`，默认 `res://scenes/garden_guard/campaign.tscn`，个人档命名空间 `GardenGuard`。开发、测试禁止启动个人档。
+- 开发试玩：`tools/play_fresh.cmd`（隔离自然新档）或 `tools/play_level.cmd G143`（指定关、正常成长夹具）。卡册、荣誉、柯基工具仅为专项预览。不要使用旧构建、`tools/play.cmd`（不存在）、旧 app.tscn 或 --preview 作为正式入口。
+- 正式 QA 必须执行 M20 运行来源核验：每个实际验收进程在功能断言前调用 `res://tests/m20_formal_source.gd` 的 `inspect`，拒绝不符后终止，并独立验证回执。仅窗口标题、内部 bigmouth ID、另一次启动的截图不能证明当前场次。不得将旧 S5、历史候选、展示夹具或准备命令计作正式通过。详见 [M20 入口与来源](design/garden-guard/m20/M20-entry.md)。
+
 ## 测试安全约束（2026-11-30 封版起强制）
 
 - 优先使用无窗口（`--headless`）测试；可见窗口测试只在必须验证原生窗口、输入或截图时进行。

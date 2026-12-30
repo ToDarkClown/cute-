@@ -1,0 +1,979 @@
+{
+  "assertions": 19,
+  "failures": [],
+  "schema": "m18r.render-contacts/1",
+  "scope": "Actual render-layer fixture; two states per contact; not natural battles, native passthrough or manual art acceptance",
+  "sheets": {
+    "action-and-trails": {
+      "quiet": false,
+      "render_sha": [
+        "dbe6e561a5fc4a965e3be2a0c7f1e8f24fdb4c656e401925407749ba975619d7",
+        "d212edddb5f756a388f5cfb1c8a946e82b1aed317e0fcb56970b69af35048993"
+      ],
+      "rows": [
+        [
+          [
+            "claude",
+            {
+              "companion_fx": "m18_comp_slipper",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "attack",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "companion_fx": "m18_comp_slipper",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "attack",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "companion_fx": "m18_comp_scallion",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "attack",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "companion_fx": "m18_comp_scallion",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "attack",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "companion_fx": "m18_comp_sausage",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "attack",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "companion_fx": "m18_comp_sausage",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "attack",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "companion_fx": "m18_comp_guard",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "attack",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "companion_fx": "m18_comp_guard",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "attack",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "companion_fx": "m18_comp_camera",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "attack",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "companion_fx": "m18_comp_camera",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "attack",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "companion_fx": "m18_comp_fly",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "attack",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "companion_fx": "m18_comp_fly",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "attack",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ]
+      ]
+    },
+    "reduced-static-titles-bases": {
+      "quiet": true,
+      "render_sha": [
+        "b0794df36d02b84ca12a70500124ef40bfc9cb2e463a70c8e159bbcfab3b99ff",
+        "b0794df36d02b84ca12a70500124ef40bfc9cb2e463a70c8e159bbcfab3b99ff"
+      ],
+      "rows": [
+        [
+          [
+            "claude",
+            {
+              "backdrop_fx": "m18_back_carpet",
+              "overhead_fx": "m18_over_certified",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "backdrop_fx": "m18_back_sushi",
+              "overhead_fx": "m18_over_typing",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "backdrop_fx": "m18_back_stool",
+              "overhead_fx": "m18_over_power",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "backdrop_fx": "m18_back_chair",
+              "overhead_fx": "m18_over_champion",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ]
+      ]
+    },
+    "sprout-ear-anchor": {
+      "quiet": false,
+      "render_sha": [
+        "15d3b2516c0287c93e6a353e8222cf95979438000c856469b63943c25c9892a1",
+        "15d3b2516c0287c93e6a353e8222cf95979438000c856469b63943c25c9892a1"
+      ],
+      "rows": [
+        [
+          [
+            "bigmouth",
+            {
+              "head": "sprout_clip",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "head": "sprout_clip",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "idle",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "head": "sprout_clip",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "head": "sprout_clip",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ]
+      ]
+    },
+    "stage-sushi-bases": {
+      "quiet": false,
+      "render_sha": [
+        "babe0b5c5edff2e62bc6303c8d97bd4b317a62cd4f3459d4b1d31223a4076f82",
+        "0cc170e7ba42c87253820b179e130dd935a57b823ff1a453c67bb11cc1755ee3"
+      ],
+      "rows": [
+        [
+          [
+            "claude",
+            {
+              "backdrop_fx": "m18_back_carpet",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "backdrop_fx": "m18_back_carpet",
+              "skin": "m18_skin_cat_liquid"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "backdrop_fx": "m18_back_sushi",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "backdrop_fx": "m18_back_sushi",
+              "skin": "m18_skin_cat_liquid"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "backdrop_fx": "m18_back_stool",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "backdrop_fx": "m18_back_stool",
+              "skin": "m18_skin_cat_liquid"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "backdrop_fx": "m18_back_chair",
+              "skin": "m18_skin_cat_neon"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "backdrop_fx": "m18_back_chair",
+              "skin": "m18_skin_cat_liquid"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ]
+      ]
+    },
+    "title-storm": {
+      "quiet": false,
+      "render_sha": [
+        "caf729b236c2fd80403cc470ec362cb44a599d98568b7d6aedeb83d213a2f20c",
+        "27c06d577a97875be98ce448df1dd796b166e08bc9557d31d164d381bdab0776"
+      ],
+      "rows": [
+        [
+          [
+            "claude",
+            {
+              "overhead_fx": "m18_over_certified",
+              "skin": "m18_skin_cat_neon",
+              "weather_fx": "m18_weather_storm"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "overhead_fx": "m18_over_certified",
+              "skin": "m18_skin_cat_liquid",
+              "weather_fx": "m18_weather_storm"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "overhead_fx": "m18_over_typing",
+              "skin": "m18_skin_cat_neon",
+              "weather_fx": "m18_weather_storm"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "overhead_fx": "m18_over_typing",
+              "skin": "m18_skin_cat_liquid",
+              "weather_fx": "m18_weather_storm"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "overhead_fx": "m18_over_power",
+              "skin": "m18_skin_cat_neon",
+              "weather_fx": "m18_weather_storm"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "overhead_fx": "m18_over_power",
+              "skin": "m18_skin_cat_liquid",
+              "weather_fx": "m18_weather_storm"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "overhead_fx": "m18_over_champion",
+              "skin": "m18_skin_cat_neon",
+              "weather_fx": "m18_weather_storm"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "overhead_fx": "m18_over_champion",
+              "skin": "m18_skin_cat_liquid",
+              "weather_fx": "m18_weather_storm"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ]
+      ]
+    },
+    "twelve-settled-followers": {
+      "quiet": false,
+      "render_sha": [
+        "136b828ba24d929426e000d8ec36f76d01d8b5f9a99bdd056f426785d723427e",
+        "9eb5272e13a9c1109d28027bc7af31b8186d387fe3711c886f3c936827dce861"
+      ],
+      "rows": [
+        [
+          [
+            "bigmouth",
+            {
+              "companion_fx": "m18_comp_heli",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "companion_fx": "m18_comp_brick",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "companion_fx": "m18_comp_fly",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "companion_fx": "m18_comp_slipper",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "companion_fx": "m18_comp_camera",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "companion_fx": "m18_comp_brain",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "companion_fx": "m18_comp_sausage",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "companion_fx": "m18_comp_toilet",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "companion_fx": "m18_comp_egg",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "companion_fx": "m18_comp_scallion",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "companion_fx": "m18_comp_guard",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "bigmouth",
+            {
+              "companion_fx": "m18_comp_copy",
+              "skin": "m18_skin_corgi_stickdog"
+            },
+            "life",
+            "sleep_loop",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ]
+      ]
+    },
+    "wings-neon-and-liquid": {
+      "quiet": false,
+      "render_sha": [
+        "3f2c29b2d1818a208718f9de1b674d15beed8efefd16c351ed4139f8c1451bd5",
+        "d9138f8c79cb6474e142972ef554f06a825c405a7f0aa2a662a32531a7e51e7e"
+      ],
+      "rows": [
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_neon",
+              "wing_fx": "m18_wing_gold"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_neon",
+              "wing_fx": "m18_wing_gold"
+            },
+            "battle",
+            "idle",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_neon",
+              "wing_fx": "m18_wing_bags"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_neon",
+              "wing_fx": "m18_wing_bags"
+            },
+            "battle",
+            "idle",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_neon",
+              "wing_fx": "m18_wing_roast"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_neon",
+              "wing_fx": "m18_wing_roast"
+            },
+            "battle",
+            "idle",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_neon",
+              "wing_fx": "m18_wing_tube"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_neon",
+              "wing_fx": "m18_wing_tube"
+            },
+            "battle",
+            "idle",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_liquid",
+              "wing_fx": "m18_wing_gold"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_liquid",
+              "wing_fx": "m18_wing_gold"
+            },
+            "battle",
+            "idle",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_liquid",
+              "wing_fx": "m18_wing_bags"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_liquid",
+              "wing_fx": "m18_wing_bags"
+            },
+            "battle",
+            "idle",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_liquid",
+              "wing_fx": "m18_wing_roast"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_liquid",
+              "wing_fx": "m18_wing_roast"
+            },
+            "battle",
+            "idle",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_liquid",
+              "wing_fx": "m18_wing_tube"
+            },
+            "battle",
+            "idle",
+            false
+          ],
+          "(128.0, 128.0)",
+          0
+        ],
+        [
+          [
+            "claude",
+            {
+              "skin": "m18_skin_cat_liquid",
+              "wing_fx": "m18_wing_tube"
+            },
+            "battle",
+            "idle",
+            true
+          ],
+          "(128.0, 128.0)",
+          0
+        ]
+      ]
+    }
+  }
+}

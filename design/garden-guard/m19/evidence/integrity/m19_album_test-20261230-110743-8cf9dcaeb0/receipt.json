@@ -1,0 +1,46 @@
+{
+  "scope": "Developer-operated native window",
+  "isolation": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-3ff34b40672e442fb559d5e0887df473\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-3ff34b40672e442fb559d5e0887df473\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-3ff34b40672e442fb559d5e0887df473\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m19-3ff34b40672e442fb559d5e0887df473\\TMP"
+  },
+  "fixture_terms": false,
+  "command": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--accessibility",
+    "disabled",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-110743-8cf9dcaeb0\\godot.log",
+    "--script",
+    "res://tests/m19_album_test.gd",
+    "--",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m19\\evidence\\integrity\\m19_album_test-20261230-110743-8cf9dcaeb0\\m19_album_test.json",
+    "--test-user",
+    "--m19-capture"
+  ],
+  "start_utc": "2026-12-30T03:07:44.014344+00:00",
+  "ok": false,
+  "end_utc": "2026-12-30T03:08:13.517661+00:00",
+  "seconds": 29.516,
+  "exit": 1,
+  "interruption": "",
+  "engine_exited": true,
+  "same_source": false,
+  "pre": "d10686884f744d3984aa6acfede1507b14809e75fff25676dd3fbcfe3cd645cd",
+  "post": "a99a45120914335c9fd0eb0ddecb51ec95fb9260d07933dfe712931c8ef2b37a",
+  "fatal": [],
+  "notes": [],
+  "checks": 1,
+  "report_sha256": "f2281c343897813f7965d53c3a0dca5179fc420dba58a9af5811ef0c4804c4b7",
+  "failures": [
+    {
+      "details": null,
+      "label": "formal art provider initialized on isolated fresh profile",
+      "ok": false
+    }
+  ]
+}

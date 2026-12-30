@@ -52,15 +52,20 @@ def policy(root=ROOT):
         raise ValueError("Missing explicit M16 import sidecar")
     return d
 
-def current_names(root=ROOT):
+def historical_m16r_names(root=ROOT):
     names=(root/BASE).read_text("utf8").splitlines()
     d=policy(root)
     prior=sorted(names+[r["path"] for r in d["additions"]]) if d else names
     from m16r_player_delta import policy as revision_policy
     rev=revision_policy(root,prior)
     prior=sorted(prior+[r["path"] for r in rev["additions"]]) if rev else prior
+    return prior
+
+
+def current_names(root=ROOT):
     from m19_player_delta import extend_names
-    return extend_names(root,prior)
+    from m20_player_delta import extend as current
+    return current(root,extend_names(root,historical_m16r_names(root)))
 
 def verify_media(im,bs,root=ROOT):
     d=policy(root)

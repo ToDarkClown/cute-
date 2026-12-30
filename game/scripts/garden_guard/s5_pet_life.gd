@@ -288,7 +288,7 @@ func sync_body() -> void:
 	var move_clip := walk_clip()
 	var age: float = camp.life_elapsed
 	var reduced: bool = app.model.state.settings.reduced_motion
-	var anchor_y := Profiles.rest_foot(actor, app.art) * Profiles.life_multiplier(actor, app.art)
+	var anchor_y := Profiles.rest_foot(actor, app.art, frames) * Profiles.life_multiplier(actor, app.art)
 	if clip_name == &"held":
 		reaction_frame(clip_name, age, reduced)
 	elif clip_name == &"wake" and not app.model.camp_goals.affection_pose.is_empty():
@@ -353,7 +353,11 @@ func sync_body() -> void:
 		still(&"idle", index)
 	# Contact poses rest on this seat's real surface. Do not pin a walk, hop or
 	# carried animation: their authored lift is deliberate.
-	if actor == "bigmouth" and app.art.has_method("m16_life_active") and app.art.m16_life_active() and body.animation in [&"sleep_loop", &"sleep_start", &"eat"]:
+	if actor == "bigmouth" and frames != null and frames.has_meta(&"m18_skin") and body.animation in [&"sleep_loop", &"sleep_start", &"eat"]:
+		var strip: Array = frames.get_meta(&"m18_sole", {}).get(String(body.animation), [])
+		if body.frame < strip.size():
+			anchor_y = float(strip[body.frame]) * Profiles.life_multiplier(actor, app.art)
+	elif actor == "bigmouth" and (frames == null or not frames.has_meta(&"m18_skin")) and app.art.has_method("m16_life_active") and app.art.m16_life_active() and body.animation in [&"sleep_loop", &"sleep_start", &"eat"]:
 		var sole: Vector2 = app.art.m16_life_anchor(actor, String(body.animation), body.frame, "foot")
 		if sole.is_finite():
 			anchor_y = sole.y * Profiles.life_multiplier(actor, app.art)
@@ -391,6 +395,7 @@ func setup(controller: Node, sprite: AnimatedSprite2D, origin: Vector2) -> void:
 	motion = Motion.new()
 	motion.name = "PetRoot"
 	add_child(motion)
+	sprite.set_meta(&"m18_desktop_owner", weakref(self))
 	motion.setup(sprite)
 	motion.position = anchor
 	desk_lip = Polygon2D.new()
@@ -412,6 +417,12 @@ func idle_span() -> float:
 	var span: Vector2 = personality.idle
 	return rng.randf_range(span.x, span.y) * sqrt(float(Profiles.TEMPO[life.activity]))
 	
+# Reference frame for both Windows' input polygon and native-only cosmetic placement.
+# This is the original S6 hit area; decoration never contributes points to it.
+static func s6_pet_rect(at: Vector2) -> Rect2:
+	at.x = roundf(at.x / 8.0) * 8.0
+	return Rect2(at - Vector2(68, 132), Vector2(136, 140))
+
 func foot() -> Vector2:
 	return anchor + Vector2(offset, ground_depth + seat_lift)
 

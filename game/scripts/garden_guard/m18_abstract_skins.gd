@@ -4,9 +4,21 @@ extends RefCounted
 ## Supports zero-reimport direct PNG drop-in under res://assets/garden_guard_m18_shop/
 ## so external competing skins can replace any file without touching code.
 
+const PetLandmarks = preload("res://scripts/garden_guard/m18_pet_landmarks.gd")
 const BASE := "res://assets/garden_guard_m18_shop/"
 const FunShop18 := preload("res://scripts/garden_guard/m18_fun_shop.gd")
 const Balance := preload("res://scripts/garden_guard/s5_balance.gd")
+
+const EVOLUTION_ROUTES := {
+	"bigmouth": ["bigmouth_bump","bigmouth_cover"],
+	"claude": ["claude_fold","claude_trap"],
+	"deepseek": ["deepseek_rebound","deepseek_pool"],
+	"healer": ["healer_relay","healer_leaf"],
+	"longneck": ["longneck_pierce","longneck_snipe"],
+	"fog": ["fog_corridor","fog_runner"],
+	"mushroom": ["mushroom_burst","mushroom_mat"],
+	"bell": ["bell_duet","bell_watch"],
+}
 
 static var _tex_cache: Dictionary = {}
 static var _frames_cache: Dictionary = {}
@@ -39,9 +51,23 @@ static func clear_cache() -> void:
 static func skin_sheet_path(skin_id: String, context: String) -> String:
 	var dir := BASE + "skins/" + skin_id + "/"
 	var candidate := dir + ("life.png" if context == "life" else "battle.png")
-	if FileAccess.file_exists(candidate):
+	if FileAccess.file_exists(candidate) or ResourceLoader.exists(candidate):
 		return candidate
 	return dir + "battle.png"
+
+
+# In an imported installation the logical texture exists but raw PNG bytes need
+# not. Keep source hot-replacement and avoid permanently caching full-size E1/E2.
+static func evolution_image(path: String) -> Image:
+	if FileAccess.file_exists(path):
+		var source := Image.new()
+		if source.load_png_from_buffer(FileAccess.get_file_as_bytes(path)) == OK:
+			return source
+	if ResourceLoader.exists(path):
+		var imported := ResourceLoader.load(path, "Texture2D") as Texture2D
+		if imported != null:
+			return imported.get_image()
+	return null
 
 
 static func expected_cell_size(actor: String, context: String, art: Variant) -> int:
@@ -55,22 +81,46 @@ static func expected_cell_size(actor: String, context: String, art: Variant) -> 
 	return 128
 
 
-static func build_actor_frames(actor: String, skin_id: String, context: String, art: Variant = null) -> SpriteFrames:
+static func build_actor_frames(actor: String, skin_id: String, context: String, art: Variant = null, route: String = "", tier: int = 0) -> SpriteFrames:
+	var form := ""
+	if context == "battle" and tier in [1, 2] and route in EVOLUTION_ROUTES.get(actor, []) and FunShop18.item_spec(skin_id).get("targets", []) == [actor]:
+		form = route + "_" + str(tier)
 	var cell := expected_cell_size(actor, context, art)
-	var key := "%s/%s/%s/%d" % [actor, skin_id, context, cell]
+	var key := "%s/%s/%s/%d" % [actor, skin_id, context, cell] + form
 	if _frames_cache.has(key):
 		return _frames_cache[key]
-	var path := skin_sheet_path(skin_id, context)
-	var src_tex := load_png(path)
-	if src_tex == null:
-		return null
-	var img := src_tex.get_image()
+	var img: Image
+	if form.is_empty():
+		# Only cache the resized SpriteFrames atlas, not a duplicate full-size GPU sheet.
+		img = evolution_image(skin_sheet_path(skin_id, context))
+		if img == null or img.is_empty():
+			return null
+	else:
+		# Only cache the resized animation, not a second full-size GPU sheet.
+		var path := BASE + "skins/" + skin_id + "/evo_" + form + ".png"
+		img = evolution_image(path)
+		if img == null or img.is_empty() or img.get_size() not in [Vector2i(512, 512), Vector2i(1024, 1024)]:
+			push_warning("Missing or invalid evolution sheet: " + path)
+			_frames_cache[key] = build_actor_frames(actor, skin_id, context, art)
+			return _frames_cache[key]
 	if img == null or img.is_empty():
 		return null
 	if img.is_compressed():
 		img.decompress()
 	if img.get_format() != Image.FORMAT_RGBA8:
 		img.convert(Image.FORMAT_RGBA8)
+	# E0 alone has baked captions. Work on the decoded copy, before filtering.
+	if skin_id == "m18_skin_bell_muyu" and context == "battle" and form.is_empty() and img.get_size() == Vector2i(1024, 1024):
+		var raw_path := skin_sheet_path(skin_id, context)
+		var original := not FileAccess.file_exists(raw_path) or FileAccess.get_sha256(raw_path) == "bc5f3dce3258c9d53b3cf2b15efa4783055b73a9000d86e053bfe927ac0cb078"
+		for i in [9, 10, 11, 14, 15] if original else []:
+			var origin := Vector2i(i % 4, i >> 2) * 256
+			for y in range(19, 61):
+				for x in range(65, 176):
+					# The raised mallet overlaps the last glyph in cell 11.
+					if i == 11 and Vector2(x + 0.5, y + 0.5).distance_to(Vector2(144, 65)) <= 18.5:
+						continue
+					img.set_pixelv(origin + Vector2i(x, y), Color.TRANSPARENT)
 	var target_side := cell * 4
 	if img.get_width() != target_side or img.get_height() != target_side:
 		var interp := Image.INTERPOLATE_LANCZOS if target_side < img.get_width() else Image.INTERPOLATE_CUBIC
@@ -85,6 +135,9 @@ static func build_actor_frames(actor: String, skin_id: String, context: String, 
 			a.filter_clip = true
 			cells.append(a)
 	var sf := SpriteFrames.new()
+	# Identify the actual loaded body, not just an outfit requesting a missing PNG.
+	sf.set_meta(&"m18_skin", skin_id)
+	sf.set_meta(&"m18_form", form)
 	sf.remove_animation(&"default")
 	var add_clip := func(name: String, indices: Array, fps: float, loop: bool) -> void:
 		var sn := StringName(name)
@@ -140,11 +193,17 @@ static func build_actor_frames(actor: String, skin_id: String, context: String, 
 		add_clip.call("support_cast", [14, 15, 10, 11], 9.0, false)
 		add_clip.call("support_interrupt", [12, 13, 0], 9.0, false)
 		# M12/M16 bigmouth battle aliases so evolution/combat clips never miss.
+		if actor == "bigmouth" and not form.is_empty():
+			add_clip.call("m16_strike", [8, 14, 15, 11], 10.0, false)
 		for extra in ["m12_bite", "m12_paw", "m12_bump"]:
 			add_clip.call(extra, [8, 9, 10, 11], 10.0, false)
 		add_clip.call("m12_hurt", [12, 13, 0], 9.0, false)
 		add_clip.call("m12_down", [12, 13], 6.0, false)
 		add_clip.call("m12_restore", [13, 14, 0], 8.0, false)
+	if actor == "bigmouth" and form.is_empty():
+		PetLandmarks.install(sf, img, cell, skin_id, context == "life")
+	if context == "battle" and actor in ["bigmouth", "claude"]:
+		PetLandmarks.install_battle_fit(sf, skin_id, form)
 	_frames_cache[key] = sf
 	return sf
 

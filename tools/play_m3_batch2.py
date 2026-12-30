@@ -122,5 +122,9 @@ def main(argv=None):
         elif jump:picked=(jump,a.scenery)
         else:break
     return 0
+if __name__ == '__main__':
+    from m20_legacy_entry import require_legacy
+    require_legacy('play_m3_batch2')
+
 if __name__=="__main__":
     raise SystemExit(main())

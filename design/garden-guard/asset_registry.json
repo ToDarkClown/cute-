@@ -2,10 +2,11 @@
  "generated": "2026-12-30",
  "root": "game/assets",
  "counts": {
-  "files": 2354,
-  "assets": 2350,
-  "used": 2349,
-  "unused": 1,
+  "files": 2386,
+  "assets": 2382,
+  "used": 2381,
+  "build_inputs": 1,
+  "unused": 0,
   "non_asset": 4
  },
  "files": [
@@ -5429,7 +5430,7 @@
    "bytes": 70700,
    "w": 402,
    "h": 181,
-   "status": "未使用",
+   "status": "仅制作输入",
    "refs": [],
    "aliases": []
   },
@@ -9557,23 +9558,6 @@
    ]
   },
   {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/breakout/brk_frame.png",
-   "kind": "位图",
-   "bytes": 194240,
-   "w": 960,
-   "h": 800,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/breakout/brk_frame"
-   ]
-  },
-  {
    "res": "res://assets/garden_guard/ui/cute_kit/scene/breakout/brk_icon_blast.png",
    "kind": "位图",
    "bytes": 1486,
@@ -9928,23 +9912,6 @@
    ],
    "aliases": [
     "scene/breakout/brk_playfield"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/breakout/brk_tray_chip.png",
-   "kind": "位图",
-   "bytes": 1043,
-   "w": 54,
-   "h": 28,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/breakout/brk_tray_chip"
    ]
   },
   {
@@ -11852,533 +11819,6 @@
    ]
   },
   {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/banner_leaf.png",
-   "kind": "位图",
-   "bytes": 2990,
-   "w": 260,
-   "h": 56,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/banner_leaf"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/banner_lilac.png",
-   "kind": "位图",
-   "bytes": 2992,
-   "w": 260,
-   "h": 56,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/banner_lilac"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/banner_rose.png",
-   "kind": "位图",
-   "bytes": 2943,
-   "w": 260,
-   "h": 56,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/banner_rose"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/banner_sky.png",
-   "kind": "位图",
-   "bytes": 3102,
-   "w": 260,
-   "h": 56,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/banner_sky"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/banner_wheat.png",
-   "kind": "位图",
-   "bytes": 2988,
-   "w": 260,
-   "h": 56,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/banner_wheat"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/cabinet_frame.png",
-   "kind": "位图",
-   "bytes": 209951,
-   "w": 960,
-   "h": 800,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/cabinet_frame"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/danger_glow.png",
-   "kind": "位图",
-   "bytes": 45554,
-   "w": 908,
-   "h": 566,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/danger_glow"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/end_hole_0.png",
-   "kind": "位图",
-   "bytes": 15649,
-   "w": 112,
-   "h": 112,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/end_hole_0"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/end_hole_1.png",
-   "kind": "位图",
-   "bytes": 21289,
-   "w": 112,
-   "h": 112,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/end_hole_1"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/fx_blast_0.png",
-   "kind": "位图",
-   "bytes": 5047,
-   "w": 160,
-   "h": 160,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/fx_blast_0"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/fx_blast_1.png",
-   "kind": "位图",
-   "bytes": 10423,
-   "w": 160,
-   "h": 160,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/fx_blast_1"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/fx_blast_2.png",
-   "kind": "位图",
-   "bytes": 11439,
-   "w": 160,
-   "h": 160,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/fx_blast_2"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/fx_blast_3.png",
-   "kind": "位图",
-   "bytes": 6125,
-   "w": 160,
-   "h": 160,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/fx_blast_3"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/fx_frost_0.png",
-   "kind": "位图",
-   "bytes": 4038,
-   "w": 96,
-   "h": 96,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/fx_frost_0"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/fx_frost_1.png",
-   "kind": "位图",
-   "bytes": 7596,
-   "w": 96,
-   "h": 96,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/fx_frost_1"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/fx_pop_0.png",
-   "kind": "位图",
-   "bytes": 2609,
-   "w": 80,
-   "h": 80,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/fx_pop_0"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/fx_pop_1.png",
-   "kind": "位图",
-   "bytes": 2259,
-   "w": 80,
-   "h": 80,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/fx_pop_1"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/fx_pop_2.png",
-   "kind": "位图",
-   "bytes": 2368,
-   "w": 80,
-   "h": 80,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/fx_pop_2"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/fx_pop_3.png",
-   "kind": "位图",
-   "bytes": 2213,
-   "w": 80,
-   "h": 80,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/fx_pop_3"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/hud_count_icon.png",
-   "kind": "位图",
-   "bytes": 1756,
-   "w": 36,
-   "h": 24,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/hud_count_icon"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/hud_notice.png",
-   "kind": "位图",
-   "bytes": 7737,
-   "w": 164,
-   "h": 48,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/hud_notice"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/hud_notice_loud.png",
-   "kind": "位图",
-   "bytes": 7665,
-   "w": 164,
-   "h": 48,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/hud_notice_loud"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/hud_plaque.png",
-   "kind": "位图",
-   "bytes": 13617,
-   "w": 162,
-   "h": 50,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/hud_plaque"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/hud_progress.png",
-   "kind": "位图",
-   "bytes": 1656,
-   "w": 90,
-   "h": 33,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/hud_progress"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/hud_score.png",
-   "kind": "位图",
-   "bytes": 5771,
-   "w": 124,
-   "h": 50,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/hud_score"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/launcher_barrel.png",
-   "kind": "位图",
-   "bytes": 11821,
-   "w": 104,
-   "h": 152,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/launcher_barrel"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/launcher_base.png",
-   "kind": "位图",
-   "bytes": 15191,
-   "w": 128,
-   "h": 128,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/launcher_base"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/launcher_cup_back.png",
-   "kind": "位图",
-   "bytes": 5261,
-   "w": 104,
-   "h": 56,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/launcher_cup_back"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/launcher_cup_front.png",
-   "kind": "位图",
-   "bytes": 2128,
-   "w": 104,
-   "h": 56,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/launcher_cup_front"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/launcher_muzzle.png",
-   "kind": "位图",
-   "bytes": 7418,
-   "w": 104,
-   "h": 152,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/launcher_muzzle"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/launcher_next_tag.png",
-   "kind": "位图",
-   "bytes": 1125,
-   "w": 72,
-   "h": 32,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/launcher_next_tag"
-   ]
-  },
-  {
    "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/marble_blue.png",
    "kind": "位图",
    "bytes": 4202,
@@ -12393,57 +11833,6 @@
    ],
    "aliases": [
     "scene/marble/marble_blue"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/marble_bomb.png",
-   "kind": "位图",
-   "bytes": 4797,
-   "w": 64,
-   "h": 64,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/marble_bomb"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/marble_freeze.png",
-   "kind": "位图",
-   "bytes": 4861,
-   "w": 64,
-   "h": 64,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/marble_freeze"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/marble_gloss.png",
-   "kind": "位图",
-   "bytes": 5079,
-   "w": 64,
-   "h": 64,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/marble_gloss"
    ]
   },
   {
@@ -12481,23 +11870,6 @@
    ]
   },
   {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/marble_purple.png",
-   "kind": "位图",
-   "bytes": 4693,
-   "w": 64,
-   "h": 64,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/marble_purple"
-   ]
-  },
-  {
    "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/marble_red.png",
    "kind": "位图",
    "bytes": 4506,
@@ -12512,193 +11884,6 @@
    ],
    "aliases": [
     "scene/marble/marble_red"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/marble_retro.png",
-   "kind": "位图",
-   "bytes": 4077,
-   "w": 64,
-   "h": 64,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/marble_retro"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/marble_yellow.png",
-   "kind": "位图",
-   "bytes": 4524,
-   "w": 64,
-   "h": 64,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/marble_yellow"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/meadow_dusk.png",
-   "kind": "位图",
-   "bytes": 714648,
-   "w": 908,
-   "h": 566,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/meadow_dusk"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/meadow_moss.png",
-   "kind": "位图",
-   "bytes": 713222,
-   "w": 908,
-   "h": 566,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/meadow_moss"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/meadow_spring.png",
-   "kind": "位图",
-   "bytes": 725252,
-   "w": 908,
-   "h": 566,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/meadow_spring"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/start_burrow.png",
-   "kind": "位图",
-   "bytes": 15938,
-   "w": 104,
-   "h": 104,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/start_burrow"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/track_strip.png",
-   "kind": "位图",
-   "bytes": 43690,
-   "w": 256,
-   "h": 96,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/track_strip"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/wave_pip_done.png",
-   "kind": "位图",
-   "bytes": 1105,
-   "w": 24,
-   "h": 24,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/wave_pip_done"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/wave_pip_now.png",
-   "kind": "位图",
-   "bytes": 1622,
-   "w": 24,
-   "h": 24,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/wave_pip_now"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/marble/wave_pip_todo.png",
-   "kind": "位图",
-   "bytes": 784,
-   "w": 24,
-   "h": 24,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/marble/wave_pip_todo"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_backglass.png",
-   "kind": "位图",
-   "bytes": 69545,
-   "w": 924,
-   "h": 88,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/pinball/pin_backglass"
    ]
   },
   {
@@ -13398,40 +12583,6 @@
    ],
    "aliases": [
     "scene/pinball/pin_medal_windmill"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_panel_left.png",
-   "kind": "位图",
-   "bytes": 80099,
-   "w": 140,
-   "h": 580,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/pinball/pin_panel_left"
-   ]
-  },
-  {
-   "res": "res://assets/garden_guard/ui/cute_kit/scene/pinball/pin_panel_right.png",
-   "kind": "位图",
-   "bytes": 124019,
-   "w": 172,
-   "h": 580,
-   "status": "使用中",
-   "refs": [
-    [
-     "game/export_presets.cfg",
-     9
-    ]
-   ],
-   "aliases": [
-    "scene/pinball/pin_panel_right"
    ]
   },
   {
@@ -14281,8 +13432,13 @@
    "bytes": 14385,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_back_buddha"
    ]
@@ -14293,8 +13449,13 @@
    "bytes": 105619,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_back_carpet"
    ]
@@ -14305,8 +13466,13 @@
    "bytes": 84710,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_back_chair"
    ]
@@ -14317,8 +13483,13 @@
    "bytes": 16681,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_back_cloud"
    ]
@@ -14329,8 +13500,13 @@
    "bytes": 10528,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_back_disco"
    ]
@@ -14341,8 +13517,13 @@
    "bytes": 29823,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_back_magic"
    ]
@@ -14353,8 +13534,13 @@
    "bytes": 97665,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_back_stool"
    ]
@@ -14365,8 +13551,13 @@
    "bytes": 103317,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_back_sushi"
    ]
@@ -14377,8 +13568,13 @@
    "bytes": 77376,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_brain"
    ]
@@ -14389,8 +13585,13 @@
    "bytes": 68595,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_brick"
    ]
@@ -14401,8 +13602,13 @@
    "bytes": 109589,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_camera"
    ]
@@ -14413,8 +13619,13 @@
    "bytes": 48324,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_copy"
    ]
@@ -14425,8 +13636,13 @@
    "bytes": 81126,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_egg"
    ]
@@ -14437,8 +13653,13 @@
    "bytes": 18353,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_fairy"
    ]
@@ -14449,8 +13670,13 @@
    "bytes": 116316,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_fly"
    ]
@@ -14461,8 +13687,13 @@
    "bytes": 55205,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_guard"
    ]
@@ -14473,8 +13704,13 @@
    "bytes": 113549,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_heli"
    ]
@@ -14485,8 +13721,13 @@
    "bytes": 17313,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_mosquito"
    ]
@@ -14497,8 +13738,13 @@
    "bytes": 22408,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_planets"
    ]
@@ -14509,8 +13755,13 @@
    "bytes": 70879,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_sausage"
    ]
@@ -14521,8 +13772,13 @@
    "bytes": 101773,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_scallion"
    ]
@@ -14533,8 +13789,13 @@
    "bytes": 104249,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_slipper"
    ]
@@ -14545,8 +13806,13 @@
    "bytes": 112930,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_toilet"
    ]
@@ -14557,8 +13823,13 @@
    "bytes": 14850,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_ufo"
    ]
@@ -14569,8 +13840,13 @@
    "bytes": 18460,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_comp_words"
    ]
@@ -14581,8 +13857,13 @@
    "bytes": 18345,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_cursor_hearts"
    ]
@@ -14593,8 +13874,13 @@
    "bytes": 14689,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_cursor_stars"
    ]
@@ -14605,8 +13891,13 @@
    "bytes": 13359,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_finish_fakepng"
    ]
@@ -14617,8 +13908,13 @@
    "bytes": 15028,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_finish_glitch"
    ]
@@ -14629,8 +13925,13 @@
    "bytes": 19443,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_finish_gold"
    ]
@@ -14641,8 +13942,13 @@
    "bytes": 20919,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_finish_holo"
    ]
@@ -14653,8 +13959,13 @@
    "bytes": 11744,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_finish_missing"
    ]
@@ -14665,8 +13976,13 @@
    "bytes": 14564,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_finish_mosaic"
    ]
@@ -14677,8 +13993,13 @@
    "bytes": 16981,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_ko_duang"
    ]
@@ -14689,8 +14010,13 @@
    "bytes": 22053,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_ko_merit"
    ]
@@ -14701,8 +14027,13 @@
    "bytes": 16712,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_ko_soul"
    ]
@@ -14713,8 +14044,13 @@
    "bytes": 15977,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_over_boss"
    ]
@@ -14725,8 +14061,13 @@
    "bytes": 76139,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_over_certified"
    ]
@@ -14737,8 +14078,13 @@
    "bytes": 105198,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_over_champion"
    ]
@@ -14749,8 +14095,13 @@
    "bytes": 22311,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_over_halo"
    ]
@@ -14761,8 +14112,13 @@
    "bytes": 16736,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_over_mood"
    ]
@@ -14770,11 +14126,16 @@
   {
    "res": "res://assets/garden_guard_m18_shop/icons/m18_over_power.png",
    "kind": "位图",
-   "bytes": 128496,
+   "bytes": 118537,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_over_power"
    ]
@@ -14785,8 +14146,13 @@
    "bytes": 54909,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_over_typing"
    ]
@@ -14797,8 +14163,13 @@
    "bytes": 18063,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_over_vip"
    ]
@@ -14809,8 +14180,13 @@
    "bytes": 11908,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_over_wifi"
    ]
@@ -14821,8 +14197,13 @@
    "bytes": 18798,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_proj_coins"
    ]
@@ -14833,8 +14214,13 @@
    "bytes": 16847,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_proj_slipper"
    ]
@@ -14845,8 +14231,13 @@
    "bytes": 18760,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_proj_words"
    ]
@@ -14857,8 +14248,13 @@
    "bytes": 18020,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_sfx_cartoon"
    ]
@@ -14869,8 +14265,13 @@
    "bytes": 16525,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_sfx_keyboard"
    ]
@@ -14881,8 +14282,13 @@
    "bytes": 16690,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_sfx_muyu"
    ]
@@ -14893,8 +14299,13 @@
    "bytes": 17882,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_weather_hearts"
    ]
@@ -14905,8 +14316,13 @@
    "bytes": 13809,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_weather_matrix"
    ]
@@ -14917,8 +14333,13 @@
    "bytes": 18032,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_weather_money"
    ]
@@ -14929,8 +14350,13 @@
    "bytes": 11703,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_weather_stars"
    ]
@@ -14941,8 +14367,13 @@
    "bytes": 13654,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_weather_storm"
    ]
@@ -14950,11 +14381,16 @@
   {
    "res": "res://assets/garden_guard_m18_shop/icons/m18_wing_bags.png",
    "kind": "位图",
-   "bytes": 80127,
+   "bytes": 66290,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_wing_bags"
    ]
@@ -14965,8 +14401,13 @@
    "bytes": 113634,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_wing_gold"
    ]
@@ -14977,8 +14418,13 @@
    "bytes": 76041,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_wing_roast"
    ]
@@ -14989,8 +14435,13 @@
    "bytes": 61187,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_wing_tube"
    ]
@@ -15001,8 +14452,13 @@
    "bytes": 50928,
    "w": 512,
    "h": 384,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_basket_neon"
    ]
@@ -15013,8 +14469,13 @@
    "bytes": 52583,
    "w": 512,
    "h": 384,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_basket_neon"
    ]
@@ -15025,8 +14486,13 @@
    "bytes": 33248,
    "w": 256,
    "h": 192,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_basket_neon"
    ]
@@ -15037,8 +14503,13 @@
    "bytes": 87391,
    "w": 512,
    "h": 384,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_basket_noodle"
    ]
@@ -15049,8 +14520,13 @@
    "bytes": 65033,
    "w": 512,
    "h": 384,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_basket_noodle"
    ]
@@ -15061,8 +14537,13 @@
    "bytes": 26820,
    "w": 256,
    "h": 192,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_basket_noodle"
    ]
@@ -15073,8 +14554,13 @@
    "bytes": 56868,
    "w": 512,
    "h": 384,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_cart_neon"
    ]
@@ -15085,8 +14571,13 @@
    "bytes": 56498,
    "w": 512,
    "h": 384,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_cart_neon"
    ]
@@ -15097,8 +14588,13 @@
    "bytes": 33868,
    "w": 256,
    "h": 192,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_cart_neon"
    ]
@@ -15109,8 +14605,13 @@
    "bytes": 103722,
    "w": 512,
    "h": 384,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_cart_shopping"
    ]
@@ -15121,8 +14622,13 @@
    "bytes": 88273,
    "w": 512,
    "h": 384,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_cart_shopping"
    ]
@@ -15133,8 +14639,13 @@
    "bytes": 34278,
    "w": 256,
    "h": 192,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_cart_shopping"
    ]
@@ -15145,8 +14656,13 @@
    "bytes": 123890,
    "w": 768,
    "h": 640,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_home_cardboard"
    ]
@@ -15157,8 +14673,13 @@
    "bytes": 136274,
    "w": 768,
    "h": 640,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_home_cardboard"
    ]
@@ -15169,8 +14690,13 @@
    "bytes": 49796,
    "w": 320,
    "h": 240,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_home_cardboard"
    ]
@@ -15181,8 +14707,13 @@
    "bytes": 92278,
    "w": 768,
    "h": 640,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_home_neon"
    ]
@@ -15190,11 +14721,16 @@
   {
    "res": "res://assets/garden_guard_m18_shop/scenes/m18_home_neon/default.png",
    "kind": "位图",
-   "bytes": 85636,
+   "bytes": 125846,
    "w": 768,
    "h": 640,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_home_neon"
    ]
@@ -15202,11 +14738,16 @@
   {
    "res": "res://assets/garden_guard_m18_shop/scenes/m18_home_neon/thumb.png",
    "kind": "位图",
-   "bytes": 57086,
+   "bytes": 71177,
    "w": 320,
    "h": 240,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_home_neon"
    ]
@@ -15217,8 +14758,13 @@
    "bytes": 102757,
    "w": 768,
    "h": 640,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_home_winpopup"
    ]
@@ -15229,8 +14775,13 @@
    "bytes": 111743,
    "w": 768,
    "h": 640,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_home_winpopup"
    ]
@@ -15241,8 +14792,13 @@
    "bytes": 38521,
    "w": 320,
    "h": 240,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_home_winpopup"
    ]
@@ -15253,8 +14809,13 @@
    "bytes": 119109,
    "w": 768,
    "h": 640,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_home_word3d"
    ]
@@ -15265,8 +14826,13 @@
    "bytes": 117236,
    "w": 768,
    "h": 640,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_home_word3d"
    ]
@@ -15277,8 +14843,13 @@
    "bytes": 45093,
    "w": 320,
    "h": 240,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_home_word3d"
    ]
@@ -15289,8 +14860,13 @@
    "bytes": 87109,
    "w": 512,
    "h": 384,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_plot_excel"
    ]
@@ -15301,8 +14877,13 @@
    "bytes": 35061,
    "w": 256,
    "h": 192,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_plot_excel"
    ]
@@ -15313,8 +14894,13 @@
    "bytes": 32361,
    "w": 512,
    "h": 384,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_plot_neon"
    ]
@@ -15325,8 +14911,13 @@
    "bytes": 27799,
    "w": 256,
    "h": 192,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_plot_neon"
    ]
@@ -15337,8 +14928,13 @@
    "bytes": 79306,
    "w": 512,
    "h": 384,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_plot_word"
    ]
@@ -15349,8 +14945,13 @@
    "bytes": 32890,
    "w": 256,
    "h": 192,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_plot_word"
    ]
@@ -15361,8 +14962,13 @@
    "bytes": 31336,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_seed_blindbox"
    ]
@@ -15373,8 +14979,13 @@
    "bytes": 31429,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_seed_blindbox"
    ]
@@ -15385,8 +14996,13 @@
    "bytes": 32374,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_seed_blindbox"
    ]
@@ -15397,8 +15013,13 @@
    "bytes": 30736,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_seed_blindbox"
    ]
@@ -15409,8 +15030,13 @@
    "bytes": 15175,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_seed_neon"
    ]
@@ -15421,8 +15047,13 @@
    "bytes": 22579,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_seed_neon"
    ]
@@ -15433,8 +15064,13 @@
    "bytes": 22367,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_seed_neon"
    ]
@@ -15445,8 +15081,13 @@
    "bytes": 27387,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_seed_neon"
    ]
@@ -15457,8 +15098,13 @@
    "bytes": 332574,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_armadillo_luggage"
    ]
@@ -15469,8 +15115,13 @@
    "bytes": 29232,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_armadillo_luggage"
    ]
@@ -15481,8 +15132,13 @@
    "bytes": 387232,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_beetle_potlid"
    ]
@@ -15493,8 +15149,13 @@
    "bytes": 32015,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_beetle_potlid"
    ]
@@ -15505,8 +15166,81 @@
    "bytes": 420290,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_bell_muyu"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_duet_1.png",
+   "kind": "位图",
+   "bytes": 392195,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_bell_muyu"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_duet_2.png",
+   "kind": "位图",
+   "bytes": 495893,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_bell_muyu"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_watch_1.png",
+   "kind": "位图",
+   "bytes": 453391,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_bell_muyu"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_watch_2.png",
+   "kind": "位图",
+   "bytes": 511066,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_bell_muyu"
    ]
@@ -15517,8 +15251,13 @@
    "bytes": 365052,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_bell_muyu"
    ]
@@ -15529,8 +15268,13 @@
    "bytes": 31910,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_bell_muyu"
    ]
@@ -15538,11 +15282,84 @@
   {
    "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/battle.png",
    "kind": "位图",
-   "bytes": 321592,
+   "bytes": 461953,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_bell_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_duet_1.png",
+   "kind": "位图",
+   "bytes": 288222,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_bell_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_duet_2.png",
+   "kind": "位图",
+   "bytes": 406013,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_bell_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_watch_1.png",
+   "kind": "位图",
+   "bytes": 338158,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_bell_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_watch_2.png",
+   "kind": "位图",
+   "bytes": 492000,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_bell_neon"
    ]
@@ -15550,11 +15367,16 @@
   {
    "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/life.png",
    "kind": "位图",
-   "bytes": 323483,
+   "bytes": 461983,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_bell_neon"
    ]
@@ -15565,8 +15387,13 @@
    "bytes": 22547,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_bell_neon"
    ]
@@ -15577,8 +15404,81 @@
    "bytes": 203646,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_cat_liquid"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_fold_1.png",
+   "kind": "位图",
+   "bytes": 304950,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_cat_liquid"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_fold_2.png",
+   "kind": "位图",
+   "bytes": 432822,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_cat_liquid"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_trap_1.png",
+   "kind": "位图",
+   "bytes": 273452,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_cat_liquid"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_trap_2.png",
+   "kind": "位图",
+   "bytes": 321572,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_cat_liquid"
    ]
@@ -15589,8 +15489,13 @@
    "bytes": 192959,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_cat_liquid"
    ]
@@ -15601,8 +15506,13 @@
    "bytes": 18646,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_cat_liquid"
    ]
@@ -15610,11 +15520,84 @@
   {
    "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/battle.png",
    "kind": "位图",
-   "bytes": 328340,
+   "bytes": 487652,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_cat_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_fold_1.png",
+   "kind": "位图",
+   "bytes": 291686,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_cat_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_fold_2.png",
+   "kind": "位图",
+   "bytes": 363432,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_cat_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_trap_1.png",
+   "kind": "位图",
+   "bytes": 333546,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_cat_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_trap_2.png",
+   "kind": "位图",
+   "bytes": 381097,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_cat_neon"
    ]
@@ -15622,11 +15605,16 @@
   {
    "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/life.png",
    "kind": "位图",
-   "bytes": 347192,
+   "bytes": 505315,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_cat_neon"
    ]
@@ -15637,8 +15625,13 @@
    "bytes": 23202,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_cat_neon"
    ]
@@ -15649,8 +15642,81 @@
    "bytes": 389875,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_cat_tissuebox"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_fold_1.png",
+   "kind": "位图",
+   "bytes": 474337,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_cat_tissuebox"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_fold_2.png",
+   "kind": "位图",
+   "bytes": 414496,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_cat_tissuebox"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_trap_1.png",
+   "kind": "位图",
+   "bytes": 460934,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_cat_tissuebox"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_trap_2.png",
+   "kind": "位图",
+   "bytes": 489420,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_cat_tissuebox"
    ]
@@ -15661,8 +15727,13 @@
    "bytes": 349383,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_cat_tissuebox"
    ]
@@ -15673,8 +15744,13 @@
    "bytes": 35259,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_cat_tissuebox"
    ]
@@ -15685,8 +15761,13 @@
    "bytes": 506263,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_chestnut_airfryer"
    ]
@@ -15697,8 +15778,13 @@
    "bytes": 40992,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_chestnut_airfryer"
    ]
@@ -15709,8 +15795,81 @@
    "bytes": 418756,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_chicken_ballhead"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_pool_1.png",
+   "kind": "位图",
+   "bytes": 400139,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_chicken_ballhead"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_pool_2.png",
+   "kind": "位图",
+   "bytes": 634190,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_chicken_ballhead"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_rebound_1.png",
+   "kind": "位图",
+   "bytes": 544625,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_chicken_ballhead"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_rebound_2.png",
+   "kind": "位图",
+   "bytes": 558373,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_chicken_ballhead"
    ]
@@ -15721,8 +15880,13 @@
    "bytes": 382341,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_chicken_ballhead"
    ]
@@ -15733,8 +15897,13 @@
    "bytes": 33908,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_chicken_ballhead"
    ]
@@ -15742,11 +15911,84 @@
   {
    "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/battle.png",
    "kind": "位图",
-   "bytes": 435788,
+   "bytes": 601144,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_chicken_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_pool_1.png",
+   "kind": "位图",
+   "bytes": 435184,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_chicken_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_pool_2.png",
+   "kind": "位图",
+   "bytes": 505928,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_chicken_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_rebound_1.png",
+   "kind": "位图",
+   "bytes": 413505,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_chicken_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_rebound_2.png",
+   "kind": "位图",
+   "bytes": 465904,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_chicken_neon"
    ]
@@ -15754,11 +15996,16 @@
   {
    "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/life.png",
    "kind": "位图",
-   "bytes": 442307,
+   "bytes": 614731,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_chicken_neon"
    ]
@@ -15769,8 +16016,13 @@
    "bytes": 31029,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_chicken_neon"
    ]
@@ -15781,8 +16033,81 @@
    "bytes": 413867,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_chicken_stick"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_pool_1.png",
+   "kind": "位图",
+   "bytes": 568286,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_chicken_stick"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_pool_2.png",
+   "kind": "位图",
+   "bytes": 506428,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_chicken_stick"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_rebound_1.png",
+   "kind": "位图",
+   "bytes": 446220,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_chicken_stick"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_rebound_2.png",
+   "kind": "位图",
+   "bytes": 511899,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_chicken_stick"
    ]
@@ -15793,8 +16118,13 @@
    "bytes": 411121,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_chicken_stick"
    ]
@@ -15805,8 +16135,13 @@
    "bytes": 31362,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_chicken_stick"
    ]
@@ -15817,8 +16152,13 @@
    "bytes": 316011,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_clover_tea"
    ]
@@ -15829,8 +16169,13 @@
    "bytes": 22861,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_clover_tea"
    ]
@@ -15841,8 +16186,81 @@
    "bytes": 444816,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_corgi_cabbage"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_bump_1.png",
+   "kind": "位图",
+   "bytes": 455032,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_corgi_cabbage"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_bump_2.png",
+   "kind": "位图",
+   "bytes": 411842,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_corgi_cabbage"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_cover_1.png",
+   "kind": "位图",
+   "bytes": 527088,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_corgi_cabbage"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_cover_2.png",
+   "kind": "位图",
+   "bytes": 534186,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_corgi_cabbage"
    ]
@@ -15853,8 +16271,13 @@
    "bytes": 387565,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_corgi_cabbage"
    ]
@@ -15865,8 +16288,13 @@
    "bytes": 35939,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_corgi_cabbage"
    ]
@@ -15877,8 +16305,81 @@
    "bytes": 356014,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_corgi_stickdog"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png",
+   "kind": "位图",
+   "bytes": 240991,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_corgi_stickdog"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_2.png",
+   "kind": "位图",
+   "bytes": 226190,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_corgi_stickdog"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_1.png",
+   "kind": "位图",
+   "bytes": 318028,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_corgi_stickdog"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_2.png",
+   "kind": "位图",
+   "bytes": 294791,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_corgi_stickdog"
    ]
@@ -15889,8 +16390,13 @@
    "bytes": 315945,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_corgi_stickdog"
    ]
@@ -15901,8 +16407,13 @@
    "bytes": 27039,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_corgi_stickdog"
    ]
@@ -15913,8 +16424,81 @@
    "bytes": 347678,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_fog_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_corridor_1.png",
+   "kind": "位图",
+   "bytes": 305672,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_fog_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_corridor_2.png",
+   "kind": "位图",
+   "bytes": 377338,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_fog_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_runner_1.png",
+   "kind": "位图",
+   "bytes": 351212,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_fog_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_runner_2.png",
+   "kind": "位图",
+   "bytes": 481358,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_fog_neon"
    ]
@@ -15925,8 +16509,13 @@
    "bytes": 346603,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_fog_neon"
    ]
@@ -15937,8 +16526,13 @@
    "bytes": 23839,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_fog_neon"
    ]
@@ -15949,8 +16543,81 @@
    "bytes": 290929,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_fog_word3d"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_corridor_1.png",
+   "kind": "位图",
+   "bytes": 305125,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_fog_word3d"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_corridor_2.png",
+   "kind": "位图",
+   "bytes": 352509,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_fog_word3d"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_runner_1.png",
+   "kind": "位图",
+   "bytes": 299286,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_fog_word3d"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_runner_2.png",
+   "kind": "位图",
+   "bytes": 377871,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_fog_word3d"
    ]
@@ -15961,8 +16628,13 @@
    "bytes": 216852,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_fog_word3d"
    ]
@@ -15973,8 +16645,13 @@
    "bytes": 20242,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_fog_word3d"
    ]
@@ -15985,8 +16662,13 @@
    "bytes": 424676,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_hare_fan"
    ]
@@ -15997,8 +16679,13 @@
    "bytes": 37687,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_hare_fan"
    ]
@@ -16006,11 +16693,84 @@
   {
    "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/battle.png",
    "kind": "位图",
-   "bytes": 410420,
+   "bytes": 579423,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_healer_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_leaf_1.png",
+   "kind": "位图",
+   "bytes": 384657,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_healer_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_leaf_2.png",
+   "kind": "位图",
+   "bytes": 494646,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_healer_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_relay_1.png",
+   "kind": "位图",
+   "bytes": 381649,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_healer_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_relay_2.png",
+   "kind": "位图",
+   "bytes": 421055,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_healer_neon"
    ]
@@ -16018,11 +16778,16 @@
   {
    "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/life.png",
    "kind": "位图",
-   "bytes": 411170,
+   "bytes": 580217,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_healer_neon"
    ]
@@ -16033,8 +16798,13 @@
    "bytes": 29112,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_healer_neon"
    ]
@@ -16045,8 +16815,81 @@
    "bytes": 340035,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_healer_thermos"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_leaf_1.png",
+   "kind": "位图",
+   "bytes": 449968,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_healer_thermos"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_leaf_2.png",
+   "kind": "位图",
+   "bytes": 528684,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_healer_thermos"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_relay_1.png",
+   "kind": "位图",
+   "bytes": 436076,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_healer_thermos"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_relay_2.png",
+   "kind": "位图",
+   "bytes": 408895,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_healer_thermos"
    ]
@@ -16057,8 +16900,13 @@
    "bytes": 292691,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_healer_thermos"
    ]
@@ -16069,8 +16917,13 @@
    "bytes": 27178,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_healer_thermos"
    ]
@@ -16081,8 +16934,81 @@
    "bytes": 168471,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_longneck_laser"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_pierce_1.png",
+   "kind": "位图",
+   "bytes": 235016,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_longneck_laser"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_pierce_2.png",
+   "kind": "位图",
+   "bytes": 302286,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_longneck_laser"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_snipe_1.png",
+   "kind": "位图",
+   "bytes": 231025,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_longneck_laser"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_snipe_2.png",
+   "kind": "位图",
+   "bytes": 289955,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_longneck_laser"
    ]
@@ -16093,8 +17019,13 @@
    "bytes": 149162,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_longneck_laser"
    ]
@@ -16105,8 +17036,13 @@
    "bytes": 10768,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_longneck_laser"
    ]
@@ -16114,11 +17050,84 @@
   {
    "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/battle.png",
    "kind": "位图",
-   "bytes": 151038,
+   "bytes": 219499,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_longneck_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_pierce_1.png",
+   "kind": "位图",
+   "bytes": 190593,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_longneck_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_pierce_2.png",
+   "kind": "位图",
+   "bytes": 292263,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_longneck_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_snipe_1.png",
+   "kind": "位图",
+   "bytes": 153826,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_longneck_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_snipe_2.png",
+   "kind": "位图",
+   "bytes": 266262,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_longneck_neon"
    ]
@@ -16126,11 +17135,16 @@
   {
    "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/life.png",
    "kind": "位图",
-   "bytes": 149147,
+   "bytes": 215326,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_longneck_neon"
    ]
@@ -16141,8 +17155,13 @@
    "bytes": 8098,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_longneck_neon"
    ]
@@ -16153,8 +17172,13 @@
    "bytes": 312050,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_mole_cone"
    ]
@@ -16165,8 +17189,13 @@
    "bytes": 27671,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_mole_cone"
    ]
@@ -16177,8 +17206,13 @@
    "bytes": 412068,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_moth_ac"
    ]
@@ -16189,8 +17223,13 @@
    "bytes": 34945,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_moth_ac"
    ]
@@ -16201,8 +17240,81 @@
    "bytes": 438972,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_mushroom_cooker"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_burst_1.png",
+   "kind": "位图",
+   "bytes": 488665,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_mushroom_cooker"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_burst_2.png",
+   "kind": "位图",
+   "bytes": 500864,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_mushroom_cooker"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_mat_1.png",
+   "kind": "位图",
+   "bytes": 555423,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_mushroom_cooker"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_mat_2.png",
+   "kind": "位图",
+   "bytes": 565170,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_mushroom_cooker"
    ]
@@ -16213,8 +17325,13 @@
    "bytes": 377816,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_mushroom_cooker"
    ]
@@ -16225,8 +17342,13 @@
    "bytes": 35007,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_mushroom_cooker"
    ]
@@ -16234,11 +17356,84 @@
   {
    "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/battle.png",
    "kind": "位图",
-   "bytes": 389396,
+   "bytes": 551568,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_mushroom_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_burst_1.png",
+   "kind": "位图",
+   "bytes": 358825,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_mushroom_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_burst_2.png",
+   "kind": "位图",
+   "bytes": 385433,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_mushroom_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_mat_1.png",
+   "kind": "位图",
+   "bytes": 427089,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
+   "aliases": [
+    "m18_skin_mushroom_neon"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_mat_2.png",
+   "kind": "位图",
+   "bytes": 466921,
+   "w": 1024,
+   "h": 1024,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_mushroom_neon"
    ]
@@ -16246,11 +17441,16 @@
   {
    "res": "res://assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/life.png",
    "kind": "位图",
-   "bytes": 399113,
+   "bytes": 563123,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_mushroom_neon"
    ]
@@ -16261,8 +17461,13 @@
    "bytes": 27946,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_mushroom_neon"
    ]
@@ -16273,8 +17478,13 @@
    "bytes": 468787,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_roller_loading"
    ]
@@ -16285,8 +17495,13 @@
    "bytes": 31574,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_roller_loading"
    ]
@@ -16297,8 +17512,13 @@
    "bytes": 293870,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_shellslime_nokia"
    ]
@@ -16309,8 +17529,13 @@
    "bytes": 25394,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_shellslime_nokia"
    ]
@@ -16321,8 +17546,13 @@
    "bytes": 281509,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_slime_roomba"
    ]
@@ -16333,8 +17563,13 @@
    "bytes": 23648,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_slime_roomba"
    ]
@@ -16345,8 +17580,13 @@
    "bytes": 394863,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_slimelet_popcorn"
    ]
@@ -16357,8 +17597,13 @@
    "bytes": 35515,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_slimelet_popcorn"
    ]
@@ -16369,8 +17614,13 @@
    "bytes": 359084,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_snail_medkit"
    ]
@@ -16381,8 +17631,13 @@
    "bytes": 32352,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_snail_medkit"
    ]
@@ -16393,8 +17648,13 @@
    "bytes": 395008,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_sprout_matryoshka"
    ]
@@ -16405,8 +17665,13 @@
    "bytes": 32852,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_sprout_matryoshka"
    ]
@@ -16417,8 +17682,13 @@
    "bytes": 350381,
    "w": 1024,
    "h": 1024,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_thrower_vending"
    ]
@@ -16429,8 +17699,13 @@
    "bytes": 28488,
    "w": 256,
    "h": 256,
-   "status": "使用中·映射表",
-   "refs": [],
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ]
+   ],
    "aliases": [
     "m18_skin_thrower_vending"
    ]
@@ -25442,6 +26717,196 @@
    "aliases": []
   },
   {
+   "res": "res://assets/garden_guard_s5_marble_v2/bg_autumn.png",
+   "kind": "位图",
+   "bytes": 786351,
+   "w": 908,
+   "h": 566,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ],
+    [
+     "game/scripts/garden_guard/s5_marble_view.gd",
+     16
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s5_marble_v2/bg_dusk.png",
+   "kind": "位图",
+   "bytes": 794813,
+   "w": 908,
+   "h": 566,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ],
+    [
+     "game/scripts/garden_guard/s5_marble_view.gd",
+     17
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s5_marble_v2/bg_moss.png",
+   "kind": "位图",
+   "bytes": 789478,
+   "w": 908,
+   "h": 566,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ],
+    [
+     "game/scripts/garden_guard/s5_marble_view.gd",
+     15
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s5_marble_v2/bg_spring.png",
+   "kind": "位图",
+   "bytes": 803546,
+   "w": 908,
+   "h": 566,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ],
+    [
+     "game/scripts/garden_guard/s5_marble_view.gd",
+     14
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s5_marble_v2/cabinet_v2.png",
+   "kind": "位图",
+   "bytes": 651904,
+   "w": 960,
+   "h": 800,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ],
+    [
+     "game/scripts/garden_guard/s5_marble_view.gd",
+     23
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s5_marble_v2/portal_end_hood.png",
+   "kind": "位图",
+   "bytes": 29706,
+   "w": 144,
+   "h": 144,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ],
+    [
+     "game/scripts/garden_guard/s5_marble_view.gd",
+     22
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s5_marble_v2/portal_start_hood.png",
+   "kind": "位图",
+   "bytes": 26548,
+   "w": 144,
+   "h": 144,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ],
+    [
+     "game/scripts/garden_guard/s5_marble_view.gd",
+     21
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s5_marble_v2/totem_bunny.png",
+   "kind": "位图",
+   "bytes": 60944,
+   "w": 256,
+   "h": 256,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ],
+    [
+     "game/scripts/garden_guard/s5_marble_view.gd",
+     19
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s5_marble_v2/totem_pedestal.png",
+   "kind": "位图",
+   "bytes": 44350,
+   "w": 160,
+   "h": 160,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ],
+    [
+     "game/scripts/garden_guard/s5_marble_view.gd",
+     20
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s5_marble_v2/track_stone_tex.png",
+   "kind": "位图",
+   "bytes": 142291,
+   "w": 256,
+   "h": 256,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/export_presets.cfg",
+     9
+    ],
+    [
+     "game/scripts/garden_guard/s5_marble_view.gd",
+     18
+    ]
+   ],
+   "aliases": []
+  },
+  {
    "res": "res://assets/garden_guard_s5_pet_v21/cushion.png",
    "kind": "位图",
    "bytes": 165342,
@@ -34391,7 +35856,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     10
+     11
     ]
    ],
    "aliases": []
@@ -34410,7 +35875,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     11
+     12
     ]
    ],
    "aliases": []
@@ -34429,7 +35894,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     12
+     13
     ]
    ],
    "aliases": []
@@ -34448,7 +35913,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     13
+     14
     ]
    ],
    "aliases": []
@@ -34467,7 +35932,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     14
+     15
     ]
    ],
    "aliases": []
@@ -34496,7 +35961,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     15
+     16
     ]
    ],
    "aliases": []
@@ -34515,7 +35980,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     16
+     17
     ]
    ],
    "aliases": []
@@ -34534,7 +35999,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     17
+     18
     ]
    ],
    "aliases": []
@@ -34553,7 +36018,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     18
+     19
     ]
    ],
    "aliases": []
@@ -34572,7 +36037,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     19
+     20
     ]
    ],
    "aliases": []
@@ -34591,7 +36056,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     20
+     21
     ]
    ],
    "aliases": []
@@ -34610,7 +36075,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     21
+     22
     ]
    ],
    "aliases": []
@@ -34629,7 +36094,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     22
+     23
     ]
    ],
    "aliases": []
@@ -34648,7 +36113,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     23
+     24
     ]
    ],
    "aliases": []
@@ -34667,7 +36132,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     24
+     25
     ]
    ],
    "aliases": []
@@ -34686,7 +36151,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     25
+     26
     ]
    ],
    "aliases": []
@@ -34705,7 +36170,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     26
+     27
     ]
    ],
    "aliases": []
@@ -34724,7 +36189,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     27
+     28
     ]
    ],
    "aliases": []
@@ -34743,7 +36208,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     28
+     29
     ]
    ],
    "aliases": []
@@ -34762,7 +36227,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     29
+     30
     ]
    ],
    "aliases": []
@@ -34781,7 +36246,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     30
+     31
     ]
    ],
    "aliases": []
@@ -34800,7 +36265,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     31
+     32
     ]
    ],
    "aliases": []
@@ -34819,7 +36284,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     32
+     33
     ]
    ],
    "aliases": []
@@ -34838,7 +36303,7 @@
     ],
     [
      "game/scripts/garden_guard/sky_art.gd",
-     33
+     34
     ]
    ],
    "aliases": []

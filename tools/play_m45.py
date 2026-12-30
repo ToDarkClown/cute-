@@ -144,4 +144,8 @@ def main(argv=None):
             if not out.get("complete") or out.get("failures"):raise ValueError("未通过，见本次报告")
         if not a.candidate_file and out.get("ready",{}).get("next_sample")=="MENU":a.sample=None;a._menu_return=True;a.q14_exp_history=None;continue
         break
+if __name__ == '__main__':
+    from m20_legacy_entry import require_legacy
+    require_legacy('play_m45')
+
 if __name__=="__main__":main()

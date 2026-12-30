@@ -49,7 +49,7 @@ def select(m8=False,m9=False,m10=False,m11=False,m12=False):
     if x=="7":
         import subprocess
         level=gid(input("历史关号："))
-        subprocess.run([sys.executable,"-B","-X","utf8","tools/play_rework.py",level,"--original"],cwd=ROOT,check=True)
+        subprocess.run([sys.executable,"-B","-X","utf8","tools/play_rework.py","--legacy-test",level,"--original"],cwd=ROOT,check=True)
         return select(m8,m9,m10,m11,m12)
     return gid(x),"C",None
 def candidate_file(value,level):
@@ -188,4 +188,8 @@ def main(m8=False,m9=False,m10=False,m11=False,m12=False):
         else:
             if q.level or q.new or q.resume:break
             selection=select(m8,m9,m10,m11,m12)
+if __name__ == '__main__':
+    from m20_legacy_entry import require_legacy
+    require_legacy('play_m67')
+
 if __name__=="__main__":main()

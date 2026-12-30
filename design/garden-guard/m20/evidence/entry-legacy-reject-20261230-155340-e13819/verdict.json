@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "test": "legacy-reject",
+  "runtime": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-old-refusal-30914caa49ae471fbee9ad6d9152df55",
+  "configured": {
+    "project": "D:\\code\\rabbit new art\\cute-\\game",
+    "main": "res://scenes/garden_guard/campaign.tscn",
+    "namespace": "GardenGuard",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "configured_only": true
+  },
+  "processes_zero": true,
+  "classification": "actual headless direct retired scene; explicit refusal expected",
+  "code": 78,
+  "disposable_files": [
+    "appdata/GardenGuard/logs/godot.log"
+  ],
+  "notes": []
+}

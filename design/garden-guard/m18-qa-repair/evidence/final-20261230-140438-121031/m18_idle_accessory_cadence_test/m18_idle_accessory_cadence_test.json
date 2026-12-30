@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "no idle time lost calm=false": true,
+    "no idle time lost calm=true": true,
+    "phase advances @60Hz calm=false: 60": true,
+    "phase advances @60Hz calm=true: 15": true,
+    "turn bypasses idle gate immediately": true
+  },
+  "failures": [],
+  "passed": true
+}

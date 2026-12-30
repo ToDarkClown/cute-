@@ -2,7 +2,7 @@ extends "res://tests/m32_play.gd"
 const QInput=preload("res://tests/m45_input.gd")
 func run()->void:
 	var c:=QInput.read(self,"m45_play")
-	if c.is_empty():push_error("使用 tools/play_m45.cmd 选择冻结图");quit(2);return
+	if c.is_empty():push_error("使用 python -B -X utf8 tools/play_m45.py --legacy-test 选择冻结图");quit(2);return
 	var m=QInput.model(c)
 	if m==null:verify(false,"真实Q模型拒绝该版本");write_report(false);quit(1);return
 	var args:=OS.get_cmdline_user_args();probe="--probe" in args

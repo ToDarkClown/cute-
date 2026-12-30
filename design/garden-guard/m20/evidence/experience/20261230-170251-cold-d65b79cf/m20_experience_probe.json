@@ -1,0 +1,846 @@
+{
+  "checks": [
+    {
+      "check": "resolve default formal project, not a preview override",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "instantiate project's actual main scene",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "formal campaign finished boot",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "M20 actual runtime provenance",
+      "details": {
+        "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+        "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+        "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+        "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+        "battle_gid": "G001",
+        "candidate_id": "G001-6ffab6003361b40514",
+        "current_art": true,
+        "default_scene": "res://scenes/garden_guard/campaign.tscn",
+        "dirs": {
+          "APPDATA": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-d65b79cf6ce648bfb900668e383af2f9/appdata",
+          "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-d65b79cf6ce648bfb900668e383af2f9/localappdata",
+          "TEMP": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-d65b79cf6ce648bfb900668e383af2f9/temp",
+          "TMP": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-d65b79cf6ce648bfb900668e383af2f9/tmp"
+        },
+        "display": "headless",
+        "engine": "4.7.2-stable (official)",
+        "free_layout": true,
+        "gid": "G001",
+        "host": "res://scripts/garden_guard/campaign.gd",
+        "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+        "issues": [],
+        "layout_cells": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          53,
+          54,
+          55,
+          56,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119
+        ],
+        "map": {
+          "actual_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+          "expected_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+          "path": "res://data/m14/levels/G001.map.bin"
+        },
+        "model": "res://scripts/garden_guard/m19/honor_model.gd",
+        "namespace": "GardenGuard",
+        "ok": true,
+        "packet": {
+          "actual_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+          "expected_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+          "path": "res://data/m14/levels/G001.packet.bin"
+        },
+        "pad_count": 64,
+        "player_meta": true,
+        "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+        "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+        "preview": false,
+        "project": "D:/code/rabbit new art/cute-/game/",
+        "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+        "requested_preview": false,
+        "scene": "res://scenes/garden_guard/campaign.tscn",
+        "schema": "gg.formal-source/1",
+        "scope": "formal-default",
+        "script_sha256": {
+          "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+          "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+          "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+          "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+          "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+        },
+        "user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m20-experience-d65b79cf6ce648bfb900668e383af2f9/APPDATA/GardenGuard/"
+      },
+      "ok": true
+    },
+    {
+      "check": "copied only producer's two isolated banks into a fresh process",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "reopening both pages after cold boot never pays twice",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "reopening cabinet does not fabricate an unfinished pack",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "cold cabinet open itself does not credit or debit",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "both classes of outstanding awards survived reboot",
+      "details": [
+        "card_return",
+        "card_page"
+      ],
+      "ok": true
+    },
+    {
+      "check": "controlled spend creates room; all pending automatically credited once: cold-first",
+      "details": {
+        "due": 5200,
+        "final": 999999900,
+        "prior": 1000000000,
+        "spend": 5300
+      },
+      "ok": true
+    },
+    {
+      "check": "cold automatic payment complete wallet/card_return/v3_pack_3",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "cold automatic payment complete wallet/card_page/card_page/[2]",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "explicit second redemption cannot duplicate funds",
+      "details": null,
+      "ok": true
+    }
+  ],
+  "evidence_complete": true,
+  "failures": [],
+  "frames": [],
+  "kind": "cold",
+  "known_product_failures": [],
+  "pid": 35168,
+  "product_pass": true,
+  "samples": [
+    {
+      "actual_final": 999999900,
+      "cold_claimed": 5200,
+      "ids": [
+        "wallet/card_return/v3_pack_3",
+        "wallet/card_page/card_page/[2]"
+      ]
+    }
+  ],
+  "scope": "Fresh isolated formal campaign. Wallet balances and completed card pages are explicitly controlled; Godot viewport input (not hardware nor human QA). No stakes, personal consent, or personal saves.",
+  "snapshot": {
+    "claimed_pages": [
+      0,
+      1,
+      2
+    ],
+    "coins": 1000000000,
+    "dex": {
+      "armadillo": {
+        "best_star": 1,
+        "count": 2,
+        "stars": [
+          1
+        ]
+      },
+      "bell": {
+        "best_star": 2,
+        "count": 2,
+        "stars": [
+          2,
+          1
+        ]
+      },
+      "bigmouth": {
+        "best_star": 2,
+        "count": 2,
+        "stars": [
+          1,
+          2
+        ]
+      },
+      "burrow_mole": {
+        "best_star": 3,
+        "count": 2,
+        "stars": [
+          3,
+          1
+        ]
+      },
+      "claude": {
+        "best_star": 2,
+        "count": 2,
+        "stars": [
+          1,
+          2
+        ]
+      },
+      "deepseek": {
+        "best_star": 2,
+        "count": 2,
+        "stars": [
+          1,
+          2
+        ]
+      },
+      "fog": {
+        "best_star": 2,
+        "count": 3,
+        "stars": [
+          1,
+          2
+        ]
+      },
+      "healer": {
+        "best_star": 2,
+        "count": 2,
+        "stars": [
+          1,
+          2
+        ]
+      },
+      "herb_snail": {
+        "best_star": 1,
+        "count": 1,
+        "stars": [
+          1
+        ]
+      },
+      "longneck": {
+        "best_star": 2,
+        "count": 3,
+        "stars": [
+          2,
+          1
+        ]
+      },
+      "mushroom": {
+        "best_star": 2,
+        "count": 3,
+        "stars": [
+          1,
+          2
+        ]
+      },
+      "roller": {
+        "best_star": 1,
+        "count": 1,
+        "stars": [
+          1
+        ]
+      },
+      "shell_slime": {
+        "best_star": 1,
+        "count": 1,
+        "stars": [
+          1
+        ]
+      },
+      "slime": {
+        "best_star": 2,
+        "count": 3,
+        "stars": [
+          1,
+          2
+        ]
+      },
+      "sprout_slime": {
+        "best_star": 1,
+        "count": 2,
+        "stars": [
+          1
+        ]
+      }
+    },
+    "history": [
+      {
+        "active_ms": 0,
+        "applied": 6000,
+        "balance_after": 6000,
+        "balance_before": 0,
+        "ok": true,
+        "reason": "",
+        "requested": 6000,
+        "rules_version": 3,
+        "source": "opening",
+        "tx_id": "opening"
+      },
+      {
+        "active_ms": 0,
+        "applied": 999994000,
+        "balance_after": 1000000000,
+        "balance_before": 6000,
+        "ok": true,
+        "reason": "",
+        "requested": 999994000,
+        "rules_version": 3,
+        "source": "legacy",
+        "tx_id": "m20-fixture/before-buy-0"
+      },
+      {
+        "active_ms": 0,
+        "applied": -1900,
+        "balance_after": 999998100,
+        "balance_before": 1000000000,
+        "ok": true,
+        "reason": "",
+        "requested": -1900,
+        "rules_version": 3,
+        "source": "card_buy",
+        "tx_id": "v3_pack_1"
+      },
+      {
+        "active_ms": 0,
+        "applied": 1900,
+        "balance_after": 1000000000,
+        "balance_before": 999998100,
+        "ok": true,
+        "reason": "",
+        "requested": 1900,
+        "rules_version": 3,
+        "source": "legacy",
+        "tx_id": "m20-fixture/space-before-return-0"
+      },
+      {
+        "active_ms": 0,
+        "applied": 0,
+        "balance_after": 1000000000,
+        "balance_before": 1000000000,
+        "ok": true,
+        "reason": "",
+        "requested": 2250,
+        "rules_version": 3,
+        "source": "card_return",
+        "tx_id": "v3_pack_1"
+      },
+      {
+        "active_ms": 0,
+        "applied": -2350,
+        "balance_after": 999997650,
+        "balance_before": 1000000000,
+        "ok": true,
+        "reason": "",
+        "requested": -2350,
+        "rules_version": 3,
+        "source": "legacy",
+        "tx_id": "m20-fixture/consume/return-0"
+      },
+      {
+        "active_ms": 0,
+        "applied": 2250,
+        "balance_after": 999999900,
+        "balance_before": 999997650,
+        "ok": true,
+        "reason": "",
+        "requested": 2250,
+        "rules_version": 3,
+        "source": "card_return",
+        "tx_id": "m14/receivable/1"
+      },
+      {
+        "active_ms": 0,
+        "applied": 100,
+        "balance_after": 1000000000,
+        "balance_before": 999999900,
+        "ok": true,
+        "reason": "",
+        "requested": 100,
+        "rules_version": 3,
+        "source": "legacy",
+        "tx_id": "m20-fixture/before-buy-1"
+      },
+      {
+        "active_ms": 0,
+        "applied": -1900,
+        "balance_after": 999998100,
+        "balance_before": 1000000000,
+        "ok": true,
+        "reason": "",
+        "requested": -1900,
+        "rules_version": 3,
+        "source": "card_buy",
+        "tx_id": "v3_pack_2"
+      },
+      {
+        "active_ms": 0,
+        "applied": 1899,
+        "balance_after": 999999999,
+        "balance_before": 999998100,
+        "ok": true,
+        "reason": "",
+        "requested": 1899,
+        "rules_version": 3,
+        "source": "legacy",
+        "tx_id": "m20-fixture/space-before-return-1"
+      },
+      {
+        "active_ms": 0,
+        "applied": 1,
+        "balance_after": 1000000000,
+        "balance_before": 999999999,
+        "ok": true,
+        "reason": "",
+        "requested": 1700,
+        "rules_version": 3,
+        "source": "card_return",
+        "tx_id": "v3_pack_2"
+      },
+      {
+        "active_ms": 0,
+        "applied": -1799,
+        "balance_after": 999998201,
+        "balance_before": 1000000000,
+        "ok": true,
+        "reason": "",
+        "requested": -1799,
+        "rules_version": 3,
+        "source": "legacy",
+        "tx_id": "m20-fixture/consume/return-1"
+      },
+      {
+        "active_ms": 0,
+        "applied": 1699,
+        "balance_after": 999999900,
+        "balance_before": 999998201,
+        "ok": true,
+        "reason": "",
+        "requested": 1699,
+        "rules_version": 3,
+        "source": "card_return",
+        "tx_id": "m14/receivable/2"
+      },
+      {
+        "active_ms": 0,
+        "applied": 100,
+        "balance_after": 1000000000,
+        "balance_before": 999999900,
+        "ok": true,
+        "reason": "",
+        "requested": 100,
+        "rules_version": 3,
+        "source": "legacy",
+        "tx_id": "m20-fixture/page-space-0"
+      },
+      {
+        "active_ms": 0,
+        "applied": 0,
+        "balance_after": 1000000000,
+        "balance_before": 1000000000,
+        "ok": true,
+        "reason": "",
+        "requested": 2000,
+        "rules_version": 3,
+        "source": "card_page",
+        "tx_id": "card_page/[0]"
+      },
+      {
+        "active_ms": 0,
+        "applied": -2100,
+        "balance_after": 999997900,
+        "balance_before": 1000000000,
+        "ok": true,
+        "reason": "",
+        "requested": -2100,
+        "rules_version": 3,
+        "source": "legacy",
+        "tx_id": "m20-fixture/consume/page-0"
+      },
+      {
+        "active_ms": 0,
+        "applied": 2000,
+        "balance_after": 999999900,
+        "balance_before": 999997900,
+        "ok": true,
+        "reason": "",
+        "requested": 2000,
+        "rules_version": 3,
+        "source": "card_page",
+        "tx_id": "m14/receivable/3"
+      },
+      {
+        "active_ms": 0,
+        "applied": 99,
+        "balance_after": 999999999,
+        "balance_before": 999999900,
+        "ok": true,
+        "reason": "",
+        "requested": 99,
+        "rules_version": 3,
+        "source": "legacy",
+        "tx_id": "m20-fixture/page-space-1"
+      },
+      {
+        "active_ms": 0,
+        "applied": 1,
+        "balance_after": 1000000000,
+        "balance_before": 999999999,
+        "ok": true,
+        "reason": "",
+        "requested": 2000,
+        "rules_version": 3,
+        "source": "card_page",
+        "tx_id": "card_page/[1]"
+      },
+      {
+        "active_ms": 0,
+        "applied": -2099,
+        "balance_after": 999997901,
+        "balance_before": 1000000000,
+        "ok": true,
+        "reason": "",
+        "requested": -2099,
+        "rules_version": 3,
+        "source": "legacy",
+        "tx_id": "m20-fixture/consume/page-1"
+      },
+      {
+        "active_ms": 0,
+        "applied": 1999,
+        "balance_after": 999999900,
+        "balance_before": 999997901,
+        "ok": true,
+        "reason": "",
+        "requested": 1999,
+        "rules_version": 3,
+        "source": "card_page",
+        "tx_id": "m14/receivable/4"
+      },
+      {
+        "active_ms": 0,
+        "applied": 100,
+        "balance_after": 1000000000,
+        "balance_before": 999999900,
+        "ok": true,
+        "reason": "",
+        "requested": 100,
+        "rules_version": 3,
+        "source": "legacy",
+        "tx_id": "m20-fixture/final-buy"
+      },
+      {
+        "active_ms": 0,
+        "applied": -1900,
+        "balance_after": 999998100,
+        "balance_before": 1000000000,
+        "ok": true,
+        "reason": "",
+        "requested": -1900,
+        "rules_version": 3,
+        "source": "card_buy",
+        "tx_id": "v3_pack_3"
+      },
+      {
+        "active_ms": 0,
+        "applied": 1900,
+        "balance_after": 1000000000,
+        "balance_before": 999998100,
+        "ok": true,
+        "reason": "",
+        "requested": 1900,
+        "rules_version": 3,
+        "source": "legacy",
+        "tx_id": "m20-fixture/final-return"
+      },
+      {
+        "active_ms": 0,
+        "applied": 0,
+        "balance_after": 1000000000,
+        "balance_before": 1000000000,
+        "ok": true,
+        "reason": "",
+        "requested": 1200,
+        "rules_version": 3,
+        "source": "card_return",
+        "tx_id": "v3_pack_3"
+      },
+      {
+        "active_ms": 0,
+        "applied": 0,
+        "balance_after": 1000000000,
+        "balance_before": 1000000000,
+        "ok": true,
+        "reason": "",
+        "requested": 4000,
+        "rules_version": 3,
+        "source": "card_page",
+        "tx_id": "card_page/[2]"
+      }
+    ],
+    "paid_packs": 3,
+    "pending_pack": {},
+    "rewards": {
+      "awards": {
+        "wallet/card_page/card_page/[0]": {
+          "credited": 2000,
+          "kind": "other",
+          "source": "card_page",
+          "total": 2000
+        },
+        "wallet/card_page/card_page/[1]": {
+          "credited": 2000,
+          "kind": "other",
+          "source": "card_page",
+          "total": 2000
+        },
+        "wallet/card_page/card_page/[2]": {
+          "credited": 0,
+          "kind": "other",
+          "source": "card_page",
+          "total": 4000
+        },
+        "wallet/card_return/v3_pack_1": {
+          "credited": 2250,
+          "kind": "other",
+          "source": "card_return",
+          "total": 2250
+        },
+        "wallet/card_return/v3_pack_2": {
+          "credited": 1700,
+          "kind": "other",
+          "source": "card_return",
+          "total": 1700
+        },
+        "wallet/card_return/v3_pack_3": {
+          "credited": 0,
+          "kind": "other",
+          "source": "card_return",
+          "total": 1200
+        }
+      },
+      "queue": [
+        "wallet/card_return/v3_pack_3",
+        "wallet/card_page/card_page/[2]"
+      ],
+      "seen": {
+        "card_buy/v3_pack_1": true,
+        "card_buy/v3_pack_2": true,
+        "card_buy/v3_pack_3": true,
+        "card_page/card_page/[0]": true,
+        "card_page/card_page/[1]": true,
+        "card_page/card_page/[2]": true,
+        "card_return/v3_pack_1": true,
+        "card_return/v3_pack_2": true,
+        "card_return/v3_pack_3": true,
+        "legacy/m20-fixture/before-buy-0": true,
+        "legacy/m20-fixture/before-buy-1": true,
+        "legacy/m20-fixture/consume/page-0": true,
+        "legacy/m20-fixture/consume/page-1": true,
+        "legacy/m20-fixture/consume/return-0": true,
+        "legacy/m20-fixture/consume/return-1": true,
+        "legacy/m20-fixture/final-buy": true,
+        "legacy/m20-fixture/final-return": true,
+        "legacy/m20-fixture/page-space-0": true,
+        "legacy/m20-fixture/page-space-1": true,
+        "legacy/m20-fixture/space-before-return-0": true,
+        "legacy/m20-fixture/space-before-return-1": true
+      },
+      "serial": 4,
+      "version": 1
+    }
+  },
+  "source": {
+    "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+    "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+    "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+    "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+    "battle_gid": "G001",
+    "candidate_id": "G001-6ffab6003361b40514",
+    "current_art": true,
+    "default_scene": "res://scenes/garden_guard/campaign.tscn",
+    "dirs": {
+      "APPDATA": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-d65b79cf6ce648bfb900668e383af2f9/appdata",
+      "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-d65b79cf6ce648bfb900668e383af2f9/localappdata",
+      "TEMP": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-d65b79cf6ce648bfb900668e383af2f9/temp",
+      "TMP": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-d65b79cf6ce648bfb900668e383af2f9/tmp"
+    },
+    "display": "headless",
+    "engine": "4.7.2-stable (official)",
+    "free_layout": true,
+    "gid": "G001",
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "issues": [],
+    "layout_cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      53,
+      54,
+      55,
+      56,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "map": {
+      "actual_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+      "expected_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+      "path": "res://data/m14/levels/G001.map.bin"
+    },
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "namespace": "GardenGuard",
+    "ok": true,
+    "packet": {
+      "actual_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+      "expected_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+      "path": "res://data/m14/levels/G001.packet.bin"
+    },
+    "pad_count": 64,
+    "player_meta": true,
+    "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+    "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+    "preview": false,
+    "project": "D:/code/rabbit new art/cute-/game/",
+    "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+    "requested_preview": false,
+    "scene": "res://scenes/garden_guard/campaign.tscn",
+    "schema": "gg.formal-source/1",
+    "scope": "formal-default",
+    "script_sha256": {
+      "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+      "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+      "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+      "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+      "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+    },
+    "user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m20-experience-d65b79cf6ce648bfb900668e383af2f9/APPDATA/GardenGuard/"
+  }
+}

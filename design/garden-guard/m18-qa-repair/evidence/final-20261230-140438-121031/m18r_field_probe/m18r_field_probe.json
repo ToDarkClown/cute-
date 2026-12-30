@@ -1,0 +1,152 @@
+{
+  "assertions": 171,
+  "complete": true,
+  "events": {
+    "bigmouth": {
+      "hp_loss": 3,
+      "hurt": 1.0,
+      "receipts": [
+        {
+          "amount": 3,
+          "from": 9,
+          "kind": "hit",
+          "to": 1
+        },
+        {
+          "from": 9,
+          "hp_lost": 3,
+          "kind": "s5_throw_hit",
+          "position": [
+            228.0,
+            144.0
+          ],
+          "shield_lost": 0,
+          "to": 1
+        }
+      ]
+    },
+    "brace": {
+      "clips": [
+        "brace"
+      ],
+      "motion_max": 0.9584622,
+      "scope": "presentation receipt, not a second AI decision"
+    },
+    "claude": {
+      "hp_loss": 4,
+      "hurt": 1.0,
+      "receipts": [
+        {
+          "amount": 4,
+          "from": 9,
+          "kind": "hit",
+          "to": 2
+        },
+        {
+          "from": 9,
+          "hp_lost": 4,
+          "kind": "s5_throw_hit",
+          "position": [
+            284.0,
+            256.0
+          ],
+          "shield_lost": 0,
+          "to": 2
+        }
+      ]
+    },
+    "healer": {
+      "clips": [
+        "heal"
+      ],
+      "hp_gain": 3,
+      "motion_max": 0.964375,
+      "receipts": [
+        {
+          "amount": 3,
+          "from": 3,
+          "kind": "heal",
+          "snail": false,
+          "to": 1
+        }
+      ]
+    }
+  },
+  "failures": [],
+  "performance": {
+    "baseline": {
+      "actors_fingerprint": "c961952f1c088ae7d360fa7c1bb11e697f903db8d5ffc1f87675fe0e5173b2f1",
+      "awake": true,
+      "effect_rigs": 0,
+      "enemies": 20,
+      "frames": 120,
+      "guardians": 8,
+      "max_ms": 18.048,
+      "mean_draws": 825.0,
+      "mean_ms": 16.4253583333333,
+      "mean_primitives": 52738.0,
+      "memory_mib": 170.757360458374,
+      "p50_ms": 16.542,
+      "p95_ms": 17.646,
+      "root_size": "(2680, 1508)",
+      "tick": 0,
+      "viewport_pixels": "(5612.0, 3159.0)"
+    },
+    "compact": {
+      "actors_fingerprint": "c961952f1c088ae7d360fa7c1bb11e697f903db8d5ffc1f87675fe0e5173b2f1",
+      "awake": true,
+      "effect_rigs": 28,
+      "enemies": 20,
+      "frames": 120,
+      "guardians": 8,
+      "max_ms": 33.707,
+      "mean_draws": 1261.55833333333,
+      "mean_ms": 18.3773916666667,
+      "mean_primitives": 76264.6166666667,
+      "memory_mib": 170.861207962036,
+      "p50_ms": 17.201,
+      "p95_ms": 25.777,
+      "root_size": "(2680, 1508)",
+      "tick": 0,
+      "viewport_pixels": "(5612.0, 3159.0)"
+    },
+    "normal": {
+      "actors_fingerprint": "c961952f1c088ae7d360fa7c1bb11e697f903db8d5ffc1f87675fe0e5173b2f1",
+      "awake": true,
+      "effect_rigs": 28,
+      "enemies": 20,
+      "frames": 120,
+      "guardians": 8,
+      "max_ms": 33.717,
+      "mean_draws": 1292.525,
+      "mean_ms": 19.0935833333333,
+      "mean_primitives": 77371.8833333333,
+      "memory_mib": 170.858224868774,
+      "p50_ms": 17.724,
+      "p95_ms": 26.083,
+      "root_size": "(2680, 1508)",
+      "tick": 0,
+      "viewport_pixels": "(5612.0, 3159.0)"
+    },
+    "reduced": {
+      "actors_fingerprint": "c961952f1c088ae7d360fa7c1bb11e697f903db8d5ffc1f87675fe0e5173b2f1",
+      "awake": true,
+      "effect_rigs": 28,
+      "enemies": 20,
+      "frames": 120,
+      "guardians": 8,
+      "max_ms": 28.226,
+      "mean_draws": 1169.0,
+      "mean_ms": 17.8456083333333,
+      "mean_primitives": 63974.0,
+      "memory_mib": 170.854982376099,
+      "p50_ms": 16.767,
+      "p95_ms": 23.653,
+      "root_size": "(2680, 1508)",
+      "tick": 0,
+      "viewport_pixels": "(5612.0, 3159.0)"
+    }
+  },
+  "schema": "m18r.qa/1",
+  "scope": "G050 S5 actual scene, controlled 8+20 / fixed combat state / active animations / serial 120-frame windows; not player victory, cross-GPU or a natural-wave sim P95."
+}

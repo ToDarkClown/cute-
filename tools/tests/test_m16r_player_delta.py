@@ -15,7 +15,7 @@ class M16RDelta(unittest.TestCase):
         self.assertEqual(rev.sha((ROOT/rev.PREV).read_bytes()),rev.PREV_SHA)
         self.assertEqual(rev.sha((ROOT/rev.OLD_SEAL).read_bytes()),rev.SEAL_SHA)
         a,e=rev.art_registration(ROOT);self.assertEqual(e,[]);self.assertEqual(set(a),rev.IMAGES)
-        self.assertEqual(set(old.current_names(ROOT))-set(self.prior),{r['path'] for r in self.d['additions']})
+        self.assertEqual(set(old.historical_m16r_names(ROOT))-set(self.prior),{r['path'] for r in self.d['additions']})
         rev.verify_media(self.seal['media'],self.seal['bytes'],ROOT,self.prior)
     def test_reject_prior_byte_change(self):
         bs=copy.deepcopy(self.seal['bytes']);key=next(iter(json.loads((ROOT/rev.OLD_SEAL).read_bytes())['bytes']));bs[key][1]='0'*64

@@ -1,0 +1,4092 @@
+{
+  "case": "18:4:3:0",
+  "checks": [
+    {
+      "label": "actual default scene and fresh formal account; no candidate slot",
+      "ok": true
+    },
+    {
+      "label": "resolve project main scene like a normal launch",
+      "ok": true
+    },
+    {
+      "label": "formal root actually instantiated",
+      "ok": true
+    },
+    {
+      "label": "default player initialized without debug override",
+      "ok": true
+    },
+    {
+      "label": "normal wallet, no dev/quick/QA host or model",
+      "ok": true
+    },
+    {
+      "label": "same-process M20 formal source: []",
+      "ok": true
+    },
+    {
+      "label": "case n:wave:speed:cache",
+      "ok": true
+    },
+    {
+      "label": "legal requested case",
+      "ok": true
+    },
+    {
+      "label": "known C fixture G143",
+      "ok": true
+    },
+    {
+      "label": "normal player accepts actual travel G143",
+      "ok": true
+    },
+    {
+      "label": "actual frozen map mounted G143 ",
+      "ok": true
+    },
+    {
+      "label": "M20 provenance: []",
+      "ok": true
+    },
+    {
+      "label": "official player, current Corgi/F1, frozen level, real free placement, non-preview",
+      "ok": true
+    },
+    {
+      "label": "actual speed and conservative original M14 presenter",
+      "ok": true
+    },
+    {
+      "label": "Actual packaged-path M14 body hashes, including approved 12 replacement forms",
+      "ok": true
+    },
+    {
+      "label": "actual signed switching wave",
+      "ok": true
+    },
+    {
+      "label": "original legal center-sorted pads and full roster; identical baseline pressure purchases",
+      "ok": true
+    },
+    {
+      "label": "targeted legal paid footprint 49",
+      "ok": true
+    },
+    {
+      "label": "targeted legal paid footprint 79",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 0",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 1",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 2",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 3",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 4",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 5",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 6",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 7",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 8",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 9",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 10",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 11",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 12",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 13",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 14",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 15",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 16",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 17",
+      "ok": true
+    },
+    {
+      "label": "controlled choices respect G route cap and prior boundary",
+      "ok": true
+    },
+    {
+      "label": "independent real 4-grain stage",
+      "ok": true
+    },
+    {
+      "label": "independent real 4-grain stage",
+      "ok": true
+    },
+    {
+      "label": "independent real 4-grain stage",
+      "ok": true
+    },
+    {
+      "label": "independent real 4-grain stage",
+      "ok": true
+    },
+    {
+      "label": "independent real 4-grain stage",
+      "ok": true
+    },
+    {
+      "label": "independent real 4-grain stage",
+      "ok": true
+    },
+    {
+      "label": "actual paid evolution and exact population",
+      "ok": true
+    },
+    {
+      "label": "actual paid stages use corresponding original or M8 body, no masquerade",
+      "ok": true
+    },
+    {
+      "label": "截图 G143-pressure-18-m8-prep",
+      "ok": true
+    },
+    {
+      "label": "the selected original or full living terrain/projectile renderer is actually installed",
+      "ok": true
+    },
+    {
+      "label": "real start with unchanged frozen direct queue",
+      "ok": true
+    },
+    {
+      "label": "pressure kept all requested living guards and both gate-states under real advancing clock",
+      "ok": true
+    },
+    {
+      "label": "full-load actual paid branch evidence + live fire launch/land/rain, not a static portrait benchmark",
+      "ok": true
+    },
+    {
+      "label": "M11 requested actual attack renderer arm",
+      "ok": true
+    },
+    {
+      "label": "截图 G143-pressure-18-m8-combat",
+      "ok": true
+    },
+    {
+      "label": "signed both sluice states, full live population, real fire and rain",
+      "ok": true
+    },
+    {
+      "label": "capture native frozen whole frame",
+      "ok": true
+    },
+    {
+      "label": "same-tick full viewport, unchanged business state and player VSync",
+      "ok": true
+    }
+  ],
+  "complete": true,
+  "failures": [],
+  "host": {
+    "actual_user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/appdata/GardenGuard",
+    "cleared": [],
+    "engine": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "entry_check": {
+      "isolated_expected": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/appdata/GardenGuard",
+      "namespace": "GardenGuard",
+      "old_override_absent": true,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/appdata/GardenGuard"
+    },
+    "fresh_slot": true,
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "id": "G001",
+    "initial_wallet": 6000,
+    "m14_pressure_form_hashes": {
+      "m12_forms": {
+        "forms": 4,
+        "sha256": "db50d2850d3fc4c3feb0188afd12043b50edbb011e9ed93c56e1ebff02f11b43",
+        "sheets": 16
+      },
+      "m12_forms_v2": {
+        "forms": 12,
+        "sha256": "31608546bcd94efb1590c706d869bbe2471ae8ef5c118ca67c5b740d06056cdd",
+        "sheets": 48
+      },
+      "m8_forms": {
+        "forms": 16,
+        "sha256": "3b839486d99f3eb7ded613abda490eca8538fe49ac6a363a8a62943aa5caf2ec",
+        "sheets": 48
+      }
+    },
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "namespace": "GardenGuard",
+    "pressure": {
+      "actual_opening_food": 13,
+      "actual_route_events": {
+        "fire_impact": 14,
+        "fire_throw": 14,
+        "fire_tick": 72,
+        "rain_extend": 3,
+        "rain_lift": 3,
+        "rain_return": 2,
+        "rain_start": 3
+      },
+      "actual_skill_pressure": true,
+      "advancing": {
+        "count": 82,
+        "max": 104.687,
+        "mean": 85.0235365853658,
+        "p50": 86.771,
+        "p95": 102.982
+      },
+      "advancing_frames": 82,
+      "advancing_p95_ms": 102.982,
+      "alive_min": 18,
+      "atlas_inventory_before_sample": {
+        "actor_modulated_alpha_before_sample": 0,
+        "atlas_pixels": 1556480,
+        "guaranteed_blank_outer_pixels": 383181,
+        "guardian_sprites": 18,
+        "legacy_mantles": 0,
+        "paid_art_in_use": 4,
+        "paid_expected": 4,
+        "unique_atlas_textures": 23,
+        "unique_frames_objects": 10
+      },
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "captures_during_measurement": 0,
+      "evolutions": [
+        [
+          "fog",
+          6,
+          1,
+          4
+        ],
+        [
+          "fog",
+          6,
+          2,
+          4
+        ],
+        [
+          "claude",
+          8,
+          1,
+          4
+        ],
+        [
+          "claude",
+          8,
+          2,
+          4
+        ],
+        [
+          "fog",
+          14,
+          1,
+          4
+        ],
+        [
+          "claude",
+          16,
+          1,
+          4
+        ]
+      ],
+      "fixture": "rich legal selected-wave boundary/actual paid stages/complete gameplay and art; not natural victory; telemetry ON for both paired arms",
+      "flower_batch_active": true,
+      "flower_batch_requested": true,
+      "frames": [
+        [
+          29,
+          3,
+          60.476,
+          true
+        ],
+        [
+          33,
+          4,
+          62.871,
+          true
+        ],
+        [
+          37,
+          4,
+          62.937,
+          true
+        ],
+        [
+          40,
+          5,
+          62.796,
+          true
+        ],
+        [
+          44,
+          5,
+          61.297,
+          true
+        ],
+        [
+          48,
+          6,
+          63.091,
+          true
+        ],
+        [
+          52,
+          7,
+          62.19,
+          true
+        ],
+        [
+          55,
+          7,
+          59.005,
+          true
+        ],
+        [
+          59,
+          8,
+          63.8,
+          true
+        ],
+        [
+          63,
+          8,
+          67.116,
+          true
+        ],
+        [
+          66,
+          9,
+          67.367,
+          true
+        ],
+        [
+          70,
+          9,
+          68.033,
+          true
+        ],
+        [
+          74,
+          10,
+          67.508,
+          true
+        ],
+        [
+          78,
+          10,
+          68.282,
+          true
+        ],
+        [
+          82,
+          10,
+          67.697,
+          true
+        ],
+        [
+          86,
+          10,
+          68.178,
+          true
+        ],
+        [
+          90,
+          10,
+          66.277,
+          true
+        ],
+        [
+          94,
+          11,
+          76.999,
+          true
+        ],
+        [
+          99,
+          12,
+          78.066,
+          true
+        ],
+        [
+          103,
+          12,
+          72.301,
+          true
+        ],
+        [
+          108,
+          13,
+          76.292,
+          true
+        ],
+        [
+          112,
+          14,
+          72.687,
+          true
+        ],
+        [
+          117,
+          15,
+          82.587,
+          true
+        ],
+        [
+          122,
+          15,
+          81.238,
+          true
+        ],
+        [
+          127,
+          16,
+          82.656,
+          true
+        ],
+        [
+          132,
+          16,
+          93.614,
+          true
+        ],
+        [
+          137,
+          15,
+          79.435,
+          true
+        ],
+        [
+          142,
+          17,
+          79.654,
+          true
+        ],
+        [
+          147,
+          16,
+          82.1,
+          true
+        ],
+        [
+          152,
+          17,
+          82.55,
+          true
+        ],
+        [
+          157,
+          17,
+          80.293,
+          true
+        ],
+        [
+          162,
+          18,
+          82.63,
+          true
+        ],
+        [
+          167,
+          19,
+          84.296,
+          true
+        ],
+        [
+          172,
+          20,
+          88.989,
+          true
+        ],
+        [
+          177,
+          21,
+          85.795,
+          true
+        ],
+        [
+          182,
+          22,
+          96.787,
+          true
+        ],
+        [
+          188,
+          22,
+          95.329,
+          true
+        ],
+        [
+          193,
+          22,
+          88.448,
+          true
+        ],
+        [
+          199,
+          23,
+          101.538,
+          true
+        ],
+        [
+          205,
+          23,
+          102.982,
+          true
+        ],
+        [
+          211,
+          23,
+          100.607,
+          true
+        ],
+        [
+          217,
+          23,
+          103.324,
+          true
+        ],
+        [
+          223,
+          23,
+          99.254,
+          true
+        ],
+        [
+          229,
+          23,
+          94.961,
+          true
+        ],
+        [
+          235,
+          24,
+          92.725,
+          true
+        ],
+        [
+          241,
+          23,
+          94.729,
+          true
+        ],
+        [
+          247,
+          22,
+          102.734,
+          true
+        ],
+        [
+          253,
+          21,
+          103.958,
+          true
+        ],
+        [
+          259,
+          20,
+          102.938,
+          true
+        ],
+        [
+          265,
+          20,
+          96.807,
+          true
+        ],
+        [
+          271,
+          20,
+          98.501,
+          true
+        ],
+        [
+          277,
+          18,
+          100.918,
+          true
+        ],
+        [
+          283,
+          17,
+          96.235,
+          true
+        ],
+        [
+          289,
+          17,
+          91.191,
+          true
+        ],
+        [
+          295,
+          17,
+          95.386,
+          true
+        ],
+        [
+          300,
+          17,
+          87.214,
+          true
+        ],
+        [
+          306,
+          17,
+          94.359,
+          true
+        ],
+        [
+          311,
+          17,
+          85.381,
+          true
+        ],
+        [
+          316,
+          17,
+          88.007,
+          true
+        ],
+        [
+          322,
+          16,
+          93.25,
+          true
+        ],
+        [
+          327,
+          16,
+          90.562,
+          true
+        ],
+        [
+          333,
+          16,
+          91.767,
+          true
+        ],
+        [
+          338,
+          16,
+          86.753,
+          true
+        ],
+        [
+          344,
+          16,
+          95.501,
+          true
+        ],
+        [
+          349,
+          16,
+          92.972,
+          true
+        ],
+        [
+          355,
+          16,
+          86.257,
+          true
+        ],
+        [
+          360,
+          16,
+          86.771,
+          true
+        ],
+        [
+          365,
+          15,
+          86.062,
+          true
+        ],
+        [
+          370,
+          15,
+          88.909,
+          true
+        ],
+        [
+          376,
+          14,
+          91.808,
+          true
+        ],
+        [
+          381,
+          14,
+          86.395,
+          true
+        ],
+        [
+          386,
+          14,
+          88.773,
+          true
+        ],
+        [
+          392,
+          14,
+          101.228,
+          true
+        ],
+        [
+          397,
+          13,
+          84.132,
+          true
+        ],
+        [
+          403,
+          13,
+          104.335,
+          true
+        ],
+        [
+          408,
+          13,
+          83.203,
+          true
+        ],
+        [
+          414,
+          14,
+          104.687,
+          true
+        ],
+        [
+          419,
+          14,
+          87.118,
+          true
+        ],
+        [
+          425,
+          14,
+          93.524,
+          true
+        ],
+        [
+          430,
+          14,
+          88.421,
+          true
+        ],
+        [
+          436,
+          14,
+          96.394,
+          true
+        ],
+        [
+          441,
+          14,
+          87.692,
+          true
+        ]
+      ],
+      "guards": 18,
+      "last_sample_tick": 441,
+      "legacy_match": false,
+      "live_frames": 82,
+      "m10_enemy_hud": {
+        "bars": 14,
+        "fallback_overlap": 0,
+        "scope": "native HP/status rendering only; boss and guardian original bars preserved",
+        "status_icons": 8
+      },
+      "m11_attack_audio": {
+        "clips": 31,
+        "dropped": {
+          "family_gap": 40,
+          "full_lane": 48
+        },
+        "last_start_ms": 22789,
+        "loaded": true,
+        "played": {
+          "buff": 5,
+          "burst": 16,
+          "flight": 13,
+          "heal": 11,
+          "hit_claude": 9,
+          "hit_fog": 11,
+          "launch_bell": 8,
+          "launch_claude": 13,
+          "launch_fog": 3,
+          "launch_healer": 14,
+          "launch_mushroom": 17,
+          "rain": 3,
+          "super": 3
+        },
+        "playing": 4,
+        "voices": 8
+      },
+      "m11_full_fx": true,
+      "m11_visual_events": {
+        "bell/0/buff": 24,
+        "bell/0/cast": 24,
+        "claude/2/cast": 14,
+        "claude/2/hit": 14,
+        "fog/2/cast": 3,
+        "fog/2/hit": 13,
+        "fog/2/zone": 6,
+        "healer/0/cast": 19,
+        "healer/0/heal": 19,
+        "mushroom/0/cast": 20,
+        "mushroom/0/hit": 20
+      },
+      "measure_evolution_telemetry": true,
+      "outlet_live_frames": {
+        "0": 9,
+        "1": 73
+      },
+      "p95_ms": 102.982,
+      "peak_enemies": 24,
+      "profile_fields": [
+        "tick",
+        "enemies",
+        "wall_ms",
+        "advancing",
+        "cpu_bins_us",
+        "main_process_ms",
+        "draw_calls",
+        "primitives"
+      ],
+      "profile_live_frames": [
+        [
+          29,
+          3,
+          60.476,
+          true,
+          {
+            "foot_hud": 228,
+            "m10_enemy_hud": 138,
+            "m10_spacing": 456,
+            "native_model": 8636,
+            "overlap": 979,
+            "q_chestnut_draw": 21,
+            "q_entry_cues_draw": 9,
+            "q_ground_draw": 228,
+            "q_guard_fx_process": 32,
+            "q_mechanism_draw": 13,
+            "q_river_present": 21,
+            "q_view_process": 483,
+            "sync_actors": 1609
+          },
+          1311.439,
+          1590.0,
+          116828.0
+        ],
+        [
+          33,
+          4,
+          62.871,
+          true,
+          {
+            "foot_hud": 243,
+            "m10_enemy_hud": 175,
+            "m10_spacing": 477,
+            "native_model": 9164,
+            "overlap": 70,
+            "q_chestnut_draw": 22,
+            "q_entry_cues_draw": 21,
+            "q_ground_draw": 225,
+            "q_guard_fx_process": 29,
+            "q_mechanism_draw": 13,
+            "q_refresh": 1426,
+            "q_river_present": 336,
+            "q_view_process": 427,
+            "sync_actors": 1388
+          },
+          1311.439,
+          1587.0,
+          117024.0
+        ],
+        [
+          37,
+          4,
+          62.937,
+          true,
+          {
+            "foot_hud": 208,
+            "m10_enemy_hud": 126,
+            "m10_spacing": 624,
+            "native_model": 9881,
+            "overlap": 757,
+            "q_chestnut_draw": 31,
+            "q_entry_cues_draw": 21,
+            "q_ground_draw": 238,
+            "q_guard_fx_process": 28,
+            "q_mechanism_draw": 12,
+            "q_river_present": 17,
+            "q_view_process": 427,
+            "sync_actors": 1672
+          },
+          1311.439,
+          1587.0,
+          117024.0
+        ],
+        [
+          40,
+          5,
+          62.796,
+          true,
+          {
+            "foot_hud": 226,
+            "m10_enemy_hud": 141,
+            "m10_spacing": 526,
+            "native_model": 8339,
+            "overlap": 73,
+            "q_chestnut_draw": 25,
+            "q_entry_cues_draw": 31,
+            "q_ground_draw": 241,
+            "q_guard_fx_process": 27,
+            "q_mechanism_draw": 15,
+            "q_refresh": 1470,
+            "q_river_present": 335,
+            "q_view_process": 419,
+            "sync_actors": 1412
+          },
+          70.563,
+          1595.0,
+          117590.0
+        ],
+        [
+          44,
+          5,
+          61.297,
+          true,
+          {
+            "foot_hud": 235,
+            "m10_enemy_hud": 146,
+            "m10_spacing": 555,
+            "native_model": 9033,
+            "overlap": 754,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 29,
+            "q_ground_draw": 227,
+            "q_guard_fx_process": 32,
+            "q_mechanism_draw": 12,
+            "q_river_present": 16,
+            "q_view_process": 642,
+            "sync_actors": 1764
+          },
+          70.563,
+          1595.0,
+          117588.0
+        ],
+        [
+          48,
+          6,
+          63.091,
+          true,
+          {
+            "foot_hud": 168,
+            "m10_enemy_hud": 116,
+            "m10_spacing": 703,
+            "native_model": 10293,
+            "overlap": 62,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 23,
+            "q_ground_draw": 197,
+            "q_guard_fx_process": 22,
+            "q_mechanism_draw": 13,
+            "q_refresh": 1267,
+            "q_river_present": 314,
+            "q_view_process": 340,
+            "sync_actors": 1175
+          },
+          70.563,
+          1611.0,
+          119122.0
+        ],
+        [
+          52,
+          7,
+          62.19,
+          true,
+          {
+            "foot_hud": 203,
+            "m10_enemy_hud": 151,
+            "m10_spacing": 833,
+            "native_model": 10393,
+            "overlap": 781,
+            "q_chestnut_draw": 19,
+            "q_entry_cues_draw": 22,
+            "q_ground_draw": 190,
+            "q_guard_fx_process": 28,
+            "q_mechanism_draw": 12,
+            "q_river_present": 15,
+            "q_view_process": 402,
+            "sync_actors": 1711
+          },
+          70.563,
+          1628.0,
+          120656.0
+        ],
+        [
+          55,
+          7,
+          59.005,
+          true,
+          {
+            "foot_hud": 189,
+            "m10_enemy_hud": 189,
+            "m10_spacing": 668,
+            "native_model": 7658,
+            "overlap": 72,
+            "q_chestnut_draw": 21,
+            "q_entry_cues_draw": 23,
+            "q_ground_draw": 205,
+            "q_guard_fx_process": 28,
+            "q_mechanism_draw": 11,
+            "q_refresh": 1198,
+            "q_river_present": 269,
+            "q_view_process": 403,
+            "sync_actors": 1302
+          },
+          70.563,
+          1628.0,
+          120656.0
+        ],
+        [
+          59,
+          8,
+          63.8,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 136,
+            "m10_spacing": 954,
+            "native_model": 11767,
+            "overlap": 631,
+            "q_chestnut_draw": 18,
+            "q_entry_cues_draw": 18,
+            "q_ground_draw": 189,
+            "q_guard_fx_process": 23,
+            "q_mechanism_draw": 13,
+            "q_river_present": 14,
+            "q_view_process": 362,
+            "sync_actors": 1625
+          },
+          70.563,
+          1649.0,
+          122322.0
+        ],
+        [
+          63,
+          8,
+          67.116,
+          true,
+          {
+            "foot_hud": 206,
+            "m10_enemy_hud": 159,
+            "m10_spacing": 1039,
+            "native_model": 12268,
+            "overlap": 67,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 22,
+            "q_ground_draw": 202,
+            "q_guard_fx_process": 25,
+            "q_mechanism_draw": 11,
+            "q_refresh": 1823,
+            "q_river_present": 651,
+            "q_view_process": 386,
+            "sync_actors": 1422
+          },
+          70.563,
+          1671.0,
+          122790.0
+        ],
+        [
+          66,
+          9,
+          67.367,
+          true,
+          {
+            "foot_hud": 189,
+            "m10_enemy_hud": 179,
+            "m10_spacing": 962,
+            "native_model": 10956,
+            "overlap": 1651,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 24,
+            "q_ground_draw": 196,
+            "q_guard_fx_draw": 7,
+            "q_guard_fx_process": 153,
+            "q_mechanism_draw": 13,
+            "q_river_present": 14,
+            "q_view_process": 415,
+            "sync_actors": 1455
+          },
+          70.563,
+          1761.0,
+          126647.0
+        ],
+        [
+          70,
+          9,
+          68.033,
+          true,
+          {
+            "foot_hud": 162,
+            "m10_enemy_hud": 148,
+            "m10_spacing": 1157,
+            "native_model": 12570,
+            "overlap": 61,
+            "q_chestnut_draw": 21,
+            "q_entry_cues_draw": 20,
+            "q_ground_draw": 210,
+            "q_guard_fx_draw": 424,
+            "q_guard_fx_process": 66,
+            "q_mechanism_draw": 12,
+            "q_refresh": 1178,
+            "q_river_present": 250,
+            "q_view_process": 342,
+            "sync_actors": 1154
+          },
+          70.563,
+          1749.0,
+          126615.0
+        ],
+        [
+          74,
+          10,
+          67.508,
+          true,
+          {
+            "foot_hud": 200,
+            "m10_enemy_hud": 196,
+            "m10_spacing": 1298,
+            "native_model": 12669,
+            "overlap": 804,
+            "q_chestnut_draw": 21,
+            "q_entry_cues_draw": 22,
+            "q_ground_draw": 209,
+            "q_guard_fx_draw": 34,
+            "q_guard_fx_process": 48,
+            "q_mechanism_draw": 13,
+            "q_river_present": 15,
+            "q_view_process": 419,
+            "sync_actors": 1935
+          },
+          70.563,
+          1775.0,
+          127877.0
+        ],
+        [
+          78,
+          10,
+          68.282,
+          true,
+          {
+            "foot_hud": 162,
+            "m10_enemy_hud": 159,
+            "m10_spacing": 1193,
+            "native_model": 12795,
+            "overlap": 59,
+            "q_chestnut_draw": 22,
+            "q_entry_cues_draw": 35,
+            "q_ground_draw": 188,
+            "q_guard_fx_draw": 3,
+            "q_guard_fx_process": 151,
+            "q_mechanism_draw": 12,
+            "q_refresh": 1198,
+            "q_river_present": 277,
+            "q_view_process": 341,
+            "sync_actors": 1191
+          },
+          70.563,
+          1793.0,
+          128847.0
+        ],
+        [
+          82,
+          10,
+          67.697,
+          true,
+          {
+            "foot_hud": 167,
+            "m10_enemy_hud": 161,
+            "m10_spacing": 1224,
+            "native_model": 13542,
+            "overlap": 579,
+            "q_chestnut_draw": 22,
+            "q_entry_cues_draw": 157,
+            "q_ground_draw": 258,
+            "q_guard_fx_process": 23,
+            "q_mechanism_draw": 15,
+            "q_river_present": 14,
+            "q_view_process": 361,
+            "sync_actors": 1486
+          },
+          70.563,
+          1784.0,
+          129064.0
+        ],
+        [
+          86,
+          10,
+          68.178,
+          true,
+          {
+            "foot_hud": 168,
+            "m10_enemy_hud": 167,
+            "m10_spacing": 1478,
+            "native_model": 13432,
+            "overlap": 58,
+            "q_chestnut_draw": 19,
+            "q_entry_cues_draw": 112,
+            "q_ground_draw": 178,
+            "q_guard_fx_process": 22,
+            "q_mechanism_draw": 10,
+            "q_refresh": 1249,
+            "q_river_present": 270,
+            "q_view_process": 344,
+            "sync_actors": 1295
+          },
+          70.563,
+          1783.0,
+          129064.0
+        ],
+        [
+          90,
+          10,
+          66.277,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 157,
+            "m10_spacing": 1199,
+            "native_model": 12198,
+            "overlap": 644,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 117,
+            "q_ground_draw": 191,
+            "q_guard_fx_process": 23,
+            "q_mechanism_draw": 11,
+            "q_river_present": 14,
+            "q_view_process": 363,
+            "sync_actors": 1416
+          },
+          70.563,
+          1766.0,
+          128566.0
+        ],
+        [
+          94,
+          11,
+          76.999,
+          true,
+          {
+            "foot_hud": 234,
+            "m10_enemy_hud": 167,
+            "m10_spacing": 1610,
+            "native_model": 15981,
+            "overlap": 70,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 189,
+            "q_guard_fx_draw": 9,
+            "q_guard_fx_process": 83,
+            "q_mechanism_draw": 12,
+            "q_refresh": 868,
+            "q_river_present": 26,
+            "q_view_process": 348,
+            "sync_actors": 1332
+          },
+          70.563,
+          1764.0,
+          129326.0
+        ],
+        [
+          99,
+          12,
+          78.066,
+          true,
+          {
+            "foot_hud": 171,
+            "m10_enemy_hud": 178,
+            "m10_spacing": 1968,
+            "native_model": 19007,
+            "overlap": 2408,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 192,
+            "q_guard_fx_draw": 772,
+            "q_guard_fx_process": 210,
+            "q_mechanism_draw": 11,
+            "q_river_present": 13,
+            "q_view_process": 366,
+            "sync_actors": 1776
+          },
+          77.971,
+          1860.0,
+          132388.0
+        ],
+        [
+          103,
+          12,
+          72.301,
+          true,
+          {
+            "foot_hud": 169,
+            "m10_enemy_hud": 239,
+            "m10_spacing": 1743,
+            "native_model": 14448,
+            "overlap": 87,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 180,
+            "q_guard_fx_draw": 38,
+            "q_guard_fx_process": 100,
+            "q_mechanism_draw": 11,
+            "q_refresh": 2102,
+            "q_river_present": 1178,
+            "q_view_process": 416,
+            "sync_actors": 2112
+          },
+          77.971,
+          1861.0,
+          132836.0
+        ],
+        [
+          108,
+          13,
+          76.292,
+          true,
+          {
+            "foot_hud": 264,
+            "m10_enemy_hud": 191,
+            "m10_spacing": 2369,
+            "native_model": 20336,
+            "overlap": 720,
+            "q_chestnut_draw": 23,
+            "q_entry_cues_draw": 137,
+            "q_ground_draw": 220,
+            "q_guard_fx_draw": 32,
+            "q_guard_fx_process": 86,
+            "q_mechanism_draw": 13,
+            "q_river_present": 16,
+            "q_view_process": 444,
+            "sync_actors": 2141
+          },
+          77.971,
+          1872.0,
+          136075.0
+        ],
+        [
+          112,
+          14,
+          72.687,
+          true,
+          {
+            "foot_hud": 197,
+            "m10_enemy_hud": 207,
+            "m10_spacing": 1734,
+            "native_model": 14942,
+            "overlap": 63,
+            "q_chestnut_draw": 23,
+            "q_entry_cues_draw": 140,
+            "q_ground_draw": 182,
+            "q_guard_fx_draw": 4,
+            "q_guard_fx_process": 36,
+            "q_mechanism_draw": 10,
+            "q_refresh": 1088,
+            "q_river_present": 245,
+            "q_view_process": 352,
+            "sync_actors": 1681
+          },
+          77.971,
+          1831.0,
+          135655.0
+        ],
+        [
+          117,
+          15,
+          82.587,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 210,
+            "m10_spacing": 2575,
+            "native_model": 22110,
+            "overlap": 652,
+            "q_chestnut_draw": 27,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 315,
+            "q_guard_fx_draw": 7,
+            "q_guard_fx_process": 44,
+            "q_mechanism_draw": 12,
+            "q_river_present": 14,
+            "q_view_process": 368,
+            "sync_actors": 1394
+          },
+          77.971,
+          1843.0,
+          136347.0
+        ],
+        [
+          122,
+          15,
+          81.238,
+          true,
+          {
+            "foot_hud": 184,
+            "m10_enemy_hud": 257,
+            "m10_spacing": 2758,
+            "native_model": 22342,
+            "overlap": 666,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 185,
+            "q_guard_fx_draw": 47,
+            "q_guard_fx_process": 90,
+            "q_mechanism_draw": 11,
+            "q_refresh": 858,
+            "q_river_present": 28,
+            "q_view_process": 395,
+            "sync_actors": 1535
+          },
+          77.971,
+          1894.0,
+          137485.0
+        ],
+        [
+          127,
+          16,
+          82.656,
+          true,
+          {
+            "foot_hud": 194,
+            "m10_enemy_hud": 283,
+            "m10_spacing": 2718,
+            "native_model": 22067,
+            "overlap": 771,
+            "q_chestnut_draw": 24,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 213,
+            "q_guard_fx_draw": 33,
+            "q_guard_fx_process": 78,
+            "q_mechanism_draw": 15,
+            "q_river_present": 15,
+            "q_view_process": 444,
+            "sync_actors": 1785
+          },
+          77.971,
+          1926.0,
+          139272.0
+        ],
+        [
+          132,
+          16,
+          93.614,
+          true,
+          {
+            "foot_hud": 211,
+            "m10_enemy_hud": 286,
+            "m10_spacing": 3548,
+            "native_model": 28173,
+            "overlap": 1781,
+            "q_chestnut_draw": 25,
+            "q_entry_cues_draw": 16,
+            "q_ground_draw": 215,
+            "q_guard_fx_draw": 58,
+            "q_guard_fx_process": 328,
+            "q_mechanism_draw": 12,
+            "q_refresh": 986,
+            "q_river_present": 30,
+            "q_view_process": 854,
+            "sync_actors": 1692
+          },
+          77.971,
+          1969.0,
+          140108.0
+        ],
+        [
+          137,
+          15,
+          79.435,
+          true,
+          {
+            "foot_hud": 170,
+            "m10_enemy_hud": 239,
+            "m10_spacing": 2909,
+            "native_model": 21898,
+            "overlap": 658,
+            "q_chestnut_draw": 27,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 213,
+            "q_guard_fx_draw": 49,
+            "q_guard_fx_process": 255,
+            "q_mechanism_draw": 13,
+            "q_river_present": 14,
+            "q_view_process": 363,
+            "sync_actors": 1379
+          },
+          77.971,
+          1895.0,
+          138404.0
+        ],
+        [
+          142,
+          17,
+          79.654,
+          true,
+          {
+            "foot_hud": 172,
+            "m10_enemy_hud": 267,
+            "m10_spacing": 3399,
+            "native_model": 23160,
+            "overlap": 612,
+            "q_chestnut_draw": 27,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 220,
+            "q_guard_fx_draw": 4,
+            "q_guard_fx_process": 66,
+            "q_mechanism_draw": 13,
+            "q_refresh": 1274,
+            "q_river_present": 387,
+            "q_view_process": 352,
+            "sync_actors": 1740
+          },
+          77.971,
+          1834.0,
+          125790.0
+        ],
+        [
+          147,
+          16,
+          82.1,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 247,
+            "m10_spacing": 3057,
+            "native_model": 23043,
+            "overlap": 578,
+            "q_chestnut_draw": 28,
+            "q_entry_cues_draw": 171,
+            "q_ground_draw": 241,
+            "q_guard_fx_draw": 94,
+            "q_guard_fx_process": 152,
+            "q_mechanism_draw": 14,
+            "q_river_present": 13,
+            "q_view_process": 370,
+            "sync_actors": 1332
+          },
+          77.971,
+          1932.0,
+          140376.0
+        ],
+        [
+          152,
+          17,
+          82.55,
+          true,
+          {
+            "foot_hud": 208,
+            "m10_enemy_hud": 291,
+            "m10_spacing": 3204,
+            "native_model": 23285,
+            "overlap": 726,
+            "q_chestnut_draw": 23,
+            "q_entry_cues_draw": 116,
+            "q_ground_draw": 182,
+            "q_guard_fx_draw": 55,
+            "q_guard_fx_process": 82,
+            "q_mechanism_draw": 12,
+            "q_refresh": 1591,
+            "q_river_present": 317,
+            "q_view_process": 418,
+            "sync_actors": 2023
+          },
+          77.971,
+          1825.0,
+          124939.0
+        ],
+        [
+          157,
+          17,
+          80.293,
+          true,
+          {
+            "foot_hud": 169,
+            "m10_enemy_hud": 300,
+            "m10_spacing": 2926,
+            "native_model": 22659,
+            "overlap": 695,
+            "q_chestnut_draw": 21,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 194,
+            "q_guard_fx_draw": 353,
+            "q_guard_fx_process": 153,
+            "q_mechanism_draw": 11,
+            "q_river_present": 14,
+            "q_view_process": 398,
+            "sync_actors": 1451
+          },
+          93.519,
+          1874.0,
+          124371.0
+        ],
+        [
+          162,
+          18,
+          82.63,
+          true,
+          {
+            "foot_hud": 206,
+            "m10_enemy_hud": 322,
+            "m10_spacing": 3648,
+            "native_model": 25136,
+            "overlap": 703,
+            "q_chestnut_draw": 28,
+            "q_entry_cues_draw": 16,
+            "q_ground_draw": 222,
+            "q_guard_fx_draw": 39,
+            "q_guard_fx_process": 93,
+            "q_mechanism_draw": 14,
+            "q_refresh": 1152,
+            "q_river_present": 249,
+            "q_view_process": 433,
+            "sync_actors": 1736
+          },
+          93.519,
+          1871.0,
+          126645.0
+        ],
+        [
+          167,
+          19,
+          84.296,
+          true,
+          {
+            "foot_hud": 207,
+            "m10_enemy_hud": 326,
+            "m10_spacing": 3487,
+            "native_model": 24998,
+            "overlap": 711,
+            "q_chestnut_draw": 24,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 223,
+            "q_guard_fx_draw": 10,
+            "q_guard_fx_process": 232,
+            "q_mechanism_draw": 14,
+            "q_river_present": 15,
+            "q_view_process": 658,
+            "sync_actors": 1564
+          },
+          93.519,
+          1881.0,
+          128804.0
+        ],
+        [
+          172,
+          20,
+          88.989,
+          true,
+          {
+            "foot_hud": 171,
+            "m10_enemy_hud": 285,
+            "m10_spacing": 3521,
+            "native_model": 25298,
+            "overlap": 608,
+            "q_chestnut_draw": 25,
+            "q_entry_cues_draw": 123,
+            "q_ground_draw": 186,
+            "q_guard_fx_draw": 73,
+            "q_guard_fx_process": 207,
+            "q_mechanism_draw": 11,
+            "q_refresh": 824,
+            "q_river_present": 25,
+            "q_view_process": 354,
+            "sync_actors": 1588
+          },
+          93.519,
+          1949.0,
+          131679.0
+        ],
+        [
+          177,
+          21,
+          85.795,
+          true,
+          {
+            "foot_hud": 204,
+            "m10_enemy_hud": 311,
+            "m10_spacing": 3795,
+            "native_model": 25201,
+            "overlap": 696,
+            "q_chestnut_draw": 27,
+            "q_entry_cues_draw": 136,
+            "q_ground_draw": 228,
+            "q_guard_fx_draw": 56,
+            "q_guard_fx_process": 76,
+            "q_mechanism_draw": 14,
+            "q_river_present": 20,
+            "q_view_process": 718,
+            "sync_actors": 2255
+          },
+          93.519,
+          1965.0,
+          134452.0
+        ],
+        [
+          182,
+          22,
+          96.787,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 308,
+            "m10_spacing": 4462,
+            "native_model": 30691,
+            "overlap": 600,
+            "q_chestnut_draw": 24,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 189,
+            "q_guard_fx_draw": 331,
+            "q_guard_fx_process": 218,
+            "q_mechanism_draw": 11,
+            "q_refresh": 818,
+            "q_river_present": 25,
+            "q_view_process": 357,
+            "sync_actors": 1662
+          },
+          93.519,
+          2023.0,
+          134463.0
+        ],
+        [
+          188,
+          22,
+          95.329,
+          true,
+          {
+            "foot_hud": 168,
+            "m10_enemy_hud": 409,
+            "m10_spacing": 5644,
+            "native_model": 34711,
+            "overlap": 596,
+            "q_chestnut_draw": 24,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 188,
+            "q_guard_fx_draw": 47,
+            "q_guard_fx_process": 257,
+            "q_mechanism_draw": 12,
+            "q_river_present": 14,
+            "q_view_process": 407,
+            "sync_actors": 1642
+          },
+          93.519,
+          2022.0,
+          133965.0
+        ],
+        [
+          193,
+          22,
+          88.448,
+          true,
+          {
+            "foot_hud": 175,
+            "m10_enemy_hud": 319,
+            "m10_spacing": 4541,
+            "native_model": 29891,
+            "overlap": 651,
+            "q_chestnut_draw": 114,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 191,
+            "q_guard_fx_draw": 46,
+            "q_guard_fx_process": 361,
+            "q_mechanism_draw": 11,
+            "q_refresh": 1148,
+            "q_river_present": 307,
+            "q_view_process": 410,
+            "sync_actors": 1673
+          },
+          93.519,
+          2022.0,
+          133786.0
+        ],
+        [
+          199,
+          23,
+          101.538,
+          true,
+          {
+            "foot_hud": 211,
+            "m10_enemy_hud": 461,
+            "m10_spacing": 5752,
+            "native_model": 37391,
+            "overlap": 739,
+            "q_chestnut_draw": 269,
+            "q_entry_cues_draw": 18,
+            "q_ground_draw": 244,
+            "q_guard_fx_draw": 3,
+            "q_guard_fx_process": 93,
+            "q_mechanism_draw": 17,
+            "q_river_present": 17,
+            "q_view_process": 488,
+            "sync_actors": 2681
+          },
+          93.519,
+          1990.0,
+          136572.0
+        ],
+        [
+          205,
+          23,
+          102.982,
+          true,
+          {
+            "foot_hud": 207,
+            "m10_enemy_hud": 403,
+            "m10_spacing": 6681,
+            "native_model": 41808,
+            "overlap": 687,
+            "q_chestnut_draw": 253,
+            "q_entry_cues_draw": 19,
+            "q_ground_draw": 221,
+            "q_guard_fx_draw": 39,
+            "q_guard_fx_process": 154,
+            "q_mechanism_draw": 13,
+            "q_refresh": 1198,
+            "q_river_present": 265,
+            "q_view_process": 433,
+            "sync_actors": 1968
+          },
+          93.519,
+          1995.0,
+          136482.0
+        ],
+        [
+          211,
+          23,
+          100.607,
+          true,
+          {
+            "foot_hud": 209,
+            "m10_enemy_hud": 335,
+            "m10_spacing": 6072,
+            "native_model": 36641,
+            "overlap": 726,
+            "q_chestnut_draw": 284,
+            "q_entry_cues_draw": 138,
+            "q_ground_draw": 215,
+            "q_guard_fx_draw": 68,
+            "q_guard_fx_process": 305,
+            "q_mechanism_draw": 12,
+            "q_refresh": 696,
+            "q_river_present": 26,
+            "q_view_process": 353,
+            "sync_actors": 1797
+          },
+          93.519,
+          2048.0,
+          138886.0
+        ],
+        [
+          217,
+          23,
+          103.324,
+          true,
+          {
+            "foot_hud": 200,
+            "m10_enemy_hud": 461,
+            "m10_spacing": 6057,
+            "native_model": 38097,
+            "overlap": 711,
+            "q_chestnut_draw": 245,
+            "q_entry_cues_draw": 140,
+            "q_ground_draw": 226,
+            "q_guard_fx_draw": 402,
+            "q_guard_fx_process": 355,
+            "q_mechanism_draw": 14,
+            "q_refresh": 874,
+            "q_river_present": 30,
+            "q_view_process": 437,
+            "sync_actors": 1974
+          },
+          103.253,
+          2112.0,
+          140371.0
+        ],
+        [
+          223,
+          23,
+          99.254,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 373,
+            "m10_spacing": 5870,
+            "native_model": 36133,
+            "overlap": 811,
+            "q_chestnut_draw": 201,
+            "q_entry_cues_draw": 17,
+            "q_ground_draw": 228,
+            "q_guard_fx_draw": 84,
+            "q_guard_fx_process": 159,
+            "q_mechanism_draw": 13,
+            "q_refresh": 763,
+            "q_river_present": 27,
+            "q_view_process": 387,
+            "sync_actors": 1651
+          },
+          103.253,
+          1982.0,
+          135947.0
+        ],
+        [
+          229,
+          23,
+          94.961,
+          true,
+          {
+            "foot_hud": 203,
+            "m10_enemy_hud": 401,
+            "m10_spacing": 6150,
+            "native_model": 36040,
+            "overlap": 710,
+            "q_chestnut_draw": 194,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 170,
+            "q_guard_fx_draw": 32,
+            "q_guard_fx_process": 119,
+            "q_mechanism_draw": 10,
+            "q_refresh": 1595,
+            "q_river_present": 437,
+            "q_view_process": 416,
+            "sync_actors": 1855
+          },
+          103.253,
+          1985.0,
+          135536.0
+        ],
+        [
+          235,
+          24,
+          92.725,
+          true,
+          {
+            "foot_hud": 167,
+            "m10_enemy_hud": 340,
+            "m10_spacing": 5757,
+            "native_model": 34481,
+            "overlap": 602,
+            "q_chestnut_draw": 197,
+            "q_entry_cues_draw": 124,
+            "q_ground_draw": 182,
+            "q_guard_fx_draw": 27,
+            "q_guard_fx_process": 251,
+            "q_mechanism_draw": 11,
+            "q_refresh": 746,
+            "q_river_present": 27,
+            "q_view_process": 375,
+            "sync_actors": 2011
+          },
+          103.253,
+          2012.0,
+          135914.0
+        ],
+        [
+          241,
+          23,
+          94.729,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 343,
+            "m10_spacing": 5641,
+            "native_model": 35132,
+            "overlap": 575,
+            "q_chestnut_draw": 173,
+            "q_entry_cues_draw": 119,
+            "q_ground_draw": 184,
+            "q_guard_fx_draw": 29,
+            "q_guard_fx_process": 319,
+            "q_mechanism_draw": 11,
+            "q_refresh": 720,
+            "q_river_present": 25,
+            "q_view_process": 374,
+            "sync_actors": 1754
+          },
+          103.253,
+          2025.0,
+          136922.0
+        ],
+        [
+          247,
+          22,
+          102.734,
+          true,
+          {
+            "foot_hud": 174,
+            "m10_enemy_hud": 334,
+            "m10_spacing": 5680,
+            "native_model": 38144,
+            "overlap": 597,
+            "q_chestnut_draw": 316,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 188,
+            "q_guard_fx_draw": 67,
+            "q_guard_fx_process": 295,
+            "q_mechanism_draw": 12,
+            "q_river_present": 14,
+            "q_view_process": 393,
+            "sync_actors": 1579
+          },
+          103.253,
+          2152.0,
+          139823.0
+        ],
+        [
+          253,
+          21,
+          103.958,
+          true,
+          {
+            "foot_hud": 198,
+            "m10_enemy_hud": 404,
+            "m10_spacing": 5617,
+            "native_model": 38135,
+            "overlap": 710,
+            "q_chestnut_draw": 182,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 181,
+            "q_guard_fx_draw": 309,
+            "q_guard_fx_process": 326,
+            "q_mechanism_draw": 12,
+            "q_refresh": 1022,
+            "q_river_present": 27,
+            "q_view_process": 435,
+            "sync_actors": 1884
+          },
+          103.253,
+          2119.0,
+          136643.0
+        ],
+        [
+          259,
+          20,
+          102.938,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 353,
+            "m10_spacing": 5223,
+            "native_model": 36765,
+            "overlap": 607,
+            "q_chestnut_draw": 28,
+            "q_entry_cues_draw": 16,
+            "q_ground_draw": 202,
+            "q_guard_fx_draw": 91,
+            "q_guard_fx_process": 389,
+            "q_mechanism_draw": 13,
+            "q_refresh": 928,
+            "q_river_present": 32,
+            "q_view_process": 415,
+            "sync_actors": 1682
+          },
+          103.253,
+          2042.0,
+          133615.0
+        ],
+        [
+          265,
+          20,
+          96.807,
+          true,
+          {
+            "foot_hud": 207,
+            "m10_enemy_hud": 408,
+            "m10_spacing": 5249,
+            "native_model": 38156,
+            "overlap": 711,
+            "q_chestnut_draw": 26,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 228,
+            "q_guard_fx_draw": 3,
+            "q_guard_fx_process": 101,
+            "q_mechanism_draw": 14,
+            "q_river_present": 16,
+            "q_view_process": 454,
+            "sync_actors": 1956
+          },
+          103.253,
+          1979.0,
+          132457.0
+        ],
+        [
+          271,
+          20,
+          98.501,
+          true,
+          {
+            "foot_hud": 203,
+            "m10_enemy_hud": 400,
+            "m10_spacing": 4546,
+            "native_model": 36108,
+            "overlap": 693,
+            "q_chestnut_draw": 113,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 178,
+            "q_guard_fx_draw": 33,
+            "q_guard_fx_process": 207,
+            "q_mechanism_draw": 12,
+            "q_refresh": 843,
+            "q_river_present": 29,
+            "q_view_process": 412,
+            "sync_actors": 1820
+          },
+          103.253,
+          1968.0,
+          131639.0
+        ],
+        [
+          277,
+          18,
+          100.918,
+          true,
+          {
+            "foot_hud": 194,
+            "m10_enemy_hud": 363,
+            "m10_spacing": 5037,
+            "native_model": 39062,
+            "overlap": 622,
+            "q_chestnut_draw": 294,
+            "q_entry_cues_draw": 126,
+            "q_ground_draw": 196,
+            "q_guard_fx_draw": 54,
+            "q_guard_fx_process": 305,
+            "q_mechanism_draw": 13,
+            "q_river_present": 15,
+            "q_view_process": 413,
+            "sync_actors": 1702
+          },
+          103.816,
+          2129.0,
+          138714.0
+        ],
+        [
+          283,
+          17,
+          96.235,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 281,
+            "m10_spacing": 4180,
+            "native_model": 33147,
+            "overlap": 842,
+            "q_chestnut_draw": 474,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 213,
+            "q_guard_fx_draw": 88,
+            "q_guard_fx_process": 296,
+            "q_mechanism_draw": 13,
+            "q_refresh": 686,
+            "q_river_present": 26,
+            "q_view_process": 348,
+            "sync_actors": 1478
+          },
+          103.816,
+          1991.0,
+          133397.0
+        ],
+        [
+          289,
+          17,
+          91.191,
+          true,
+          {
+            "foot_hud": 203,
+            "m10_enemy_hud": 331,
+            "m10_spacing": 4261,
+            "native_model": 32296,
+            "overlap": 600,
+            "q_chestnut_draw": 488,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 230,
+            "q_guard_fx_draw": 40,
+            "q_guard_fx_process": 97,
+            "q_mechanism_draw": 15,
+            "q_river_present": 15,
+            "q_view_process": 416,
+            "sync_actors": 1671
+          },
+          103.816,
+          1951.0,
+          132667.0
+        ],
+        [
+          295,
+          17,
+          95.386,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 278,
+            "m10_spacing": 4564,
+            "native_model": 34864,
+            "overlap": 845,
+            "q_chestnut_draw": 468,
+            "q_entry_cues_draw": 16,
+            "q_ground_draw": 199,
+            "q_guard_fx_draw": 74,
+            "q_guard_fx_process": 102,
+            "q_mechanism_draw": 12,
+            "q_refresh": 695,
+            "q_river_present": 25,
+            "q_view_process": 341,
+            "sync_actors": 1435
+          },
+          103.816,
+          1959.0,
+          131989.0
+        ],
+        [
+          300,
+          17,
+          87.214,
+          true,
+          {
+            "foot_hud": 188,
+            "m10_enemy_hud": 345,
+            "m10_spacing": 3628,
+            "native_model": 27925,
+            "overlap": 726,
+            "q_chestnut_draw": 446,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 263,
+            "q_guard_fx_draw": 66,
+            "q_guard_fx_process": 311,
+            "q_mechanism_draw": 16,
+            "q_river_present": 15,
+            "q_view_process": 414,
+            "sync_actors": 1642
+          },
+          103.816,
+          1923.0,
+          127249.0
+        ],
+        [
+          306,
+          17,
+          94.359,
+          true,
+          {
+            "foot_hud": 163,
+            "m10_enemy_hud": 285,
+            "m10_spacing": 4279,
+            "native_model": 33695,
+            "overlap": 618,
+            "q_chestnut_draw": 359,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 178,
+            "q_guard_fx_draw": 39,
+            "q_guard_fx_process": 257,
+            "q_mechanism_draw": 9,
+            "q_refresh": 814,
+            "q_river_present": 29,
+            "q_view_process": 347,
+            "sync_actors": 1498
+          },
+          103.816,
+          1981.0,
+          130511.0
+        ],
+        [
+          311,
+          17,
+          85.381,
+          true,
+          {
+            "foot_hud": 203,
+            "m10_enemy_hud": 337,
+            "m10_spacing": 3728,
+            "native_model": 26195,
+            "overlap": 760,
+            "q_chestnut_draw": 436,
+            "q_entry_cues_draw": 25,
+            "q_ground_draw": 225,
+            "q_guard_fx_draw": 59,
+            "q_guard_fx_process": 163,
+            "q_mechanism_draw": 13,
+            "q_river_present": 16,
+            "q_view_process": 447,
+            "sync_actors": 1932
+          },
+          103.816,
+          1985.0,
+          130503.0
+        ],
+        [
+          316,
+          17,
+          88.007,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 305,
+            "m10_spacing": 3648,
+            "native_model": 25456,
+            "overlap": 618,
+            "q_chestnut_draw": 418,
+            "q_entry_cues_draw": 18,
+            "q_ground_draw": 227,
+            "q_guard_fx_draw": 57,
+            "q_guard_fx_process": 177,
+            "q_mechanism_draw": 17,
+            "q_refresh": 696,
+            "q_river_present": 26,
+            "q_view_process": 343,
+            "sync_actors": 1423
+          },
+          103.816,
+          1956.0,
+          130583.0
+        ],
+        [
+          322,
+          16,
+          93.25,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 379,
+            "m10_spacing": 4343,
+            "native_model": 31576,
+            "overlap": 620,
+            "q_chestnut_draw": 332,
+            "q_entry_cues_draw": 11,
+            "q_ground_draw": 175,
+            "q_guard_fx_draw": 45,
+            "q_guard_fx_process": 318,
+            "q_mechanism_draw": 10,
+            "q_river_present": 13,
+            "q_view_process": 375,
+            "sync_actors": 1556
+          },
+          103.816,
+          2042.0,
+          144513.0
+        ],
+        [
+          327,
+          16,
+          90.562,
+          true,
+          {
+            "foot_hud": 204,
+            "m10_enemy_hud": 375,
+            "m10_spacing": 3412,
+            "native_model": 27029,
+            "overlap": 730,
+            "q_chestnut_draw": 516,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 181,
+            "q_guard_fx_draw": 83,
+            "q_guard_fx_process": 288,
+            "q_mechanism_draw": 11,
+            "q_refresh": 1030,
+            "q_river_present": 31,
+            "q_view_process": 419,
+            "sync_actors": 1652
+          },
+          103.816,
+          1983.0,
+          142501.0
+        ],
+        [
+          333,
+          16,
+          91.767,
+          true,
+          {
+            "foot_hud": 167,
+            "m10_enemy_hud": 289,
+            "m10_spacing": 4309,
+            "native_model": 31824,
+            "overlap": 627,
+            "q_chestnut_draw": 329,
+            "q_entry_cues_draw": 11,
+            "q_ground_draw": 180,
+            "q_guard_fx_draw": 44,
+            "q_guard_fx_process": 88,
+            "q_mechanism_draw": 12,
+            "q_river_present": 14,
+            "q_view_process": 388,
+            "sync_actors": 1422
+          },
+          103.816,
+          1998.0,
+          143523.0
+        ],
+        [
+          338,
+          16,
+          86.753,
+          true,
+          {
+            "foot_hud": 204,
+            "m10_enemy_hud": 353,
+            "m10_spacing": 3039,
+            "native_model": 24002,
+            "overlap": 595,
+            "q_chestnut_draw": 177,
+            "q_entry_cues_draw": 125,
+            "q_ground_draw": 197,
+            "q_guard_fx_draw": 54,
+            "q_guard_fx_process": 192,
+            "q_mechanism_draw": 11,
+            "q_refresh": 2320,
+            "q_river_present": 31,
+            "q_view_process": 536,
+            "sync_actors": 1918
+          },
+          96.174,
+          2025.0,
+          143175.0
+        ],
+        [
+          344,
+          16,
+          95.501,
+          true,
+          {
+            "foot_hud": 193,
+            "m10_enemy_hud": 360,
+            "m10_spacing": 3996,
+            "native_model": 31584,
+            "overlap": 685,
+            "q_chestnut_draw": 23,
+            "q_entry_cues_draw": 123,
+            "q_ground_draw": 183,
+            "q_guard_fx_draw": 77,
+            "q_guard_fx_process": 437,
+            "q_mechanism_draw": 10,
+            "q_river_present": 15,
+            "q_view_process": 430,
+            "sync_actors": 1726
+          },
+          96.174,
+          2035.0,
+          140419.0
+        ],
+        [
+          349,
+          16,
+          92.972,
+          true,
+          {
+            "foot_hud": 203,
+            "m10_enemy_hud": 360,
+            "m10_spacing": 3543,
+            "native_model": 27571,
+            "overlap": 805,
+            "q_chestnut_draw": 47,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 209,
+            "q_guard_fx_draw": 66,
+            "q_guard_fx_process": 260,
+            "q_mechanism_draw": 13,
+            "q_refresh": 792,
+            "q_river_present": 44,
+            "q_view_process": 804,
+            "sync_actors": 1482
+          },
+          96.174,
+          1946.0,
+          138789.0
+        ],
+        [
+          355,
+          16,
+          86.257,
+          true,
+          {
+            "foot_hud": 171,
+            "m10_enemy_hud": 291,
+            "m10_spacing": 3948,
+            "native_model": 29822,
+            "overlap": 610,
+            "q_chestnut_draw": 115,
+            "q_entry_cues_draw": 11,
+            "q_ground_draw": 188,
+            "q_guard_fx_draw": 49,
+            "q_guard_fx_process": 73,
+            "q_mechanism_draw": 28,
+            "q_river_present": 15,
+            "q_view_process": 390,
+            "sync_actors": 1819
+          },
+          96.174,
+          1970.0,
+          140909.0
+        ],
+        [
+          360,
+          16,
+          86.771,
+          true,
+          {
+            "foot_hud": 231,
+            "m10_enemy_hud": 309,
+            "m10_spacing": 3639,
+            "native_model": 27182,
+            "overlap": 590,
+            "q_chestnut_draw": 344,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 214,
+            "q_guard_fx_draw": 34,
+            "q_guard_fx_process": 170,
+            "q_mechanism_draw": 14,
+            "q_refresh": 797,
+            "q_river_present": 26,
+            "q_view_process": 351,
+            "sync_actors": 1380
+          },
+          96.174,
+          1928.0,
+          138211.0
+        ],
+        [
+          365,
+          15,
+          86.062,
+          true,
+          {
+            "foot_hud": 280,
+            "m10_enemy_hud": 261,
+            "m10_spacing": 3246,
+            "native_model": 25527,
+            "overlap": 677,
+            "q_chestnut_draw": 340,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 230,
+            "q_guard_fx_draw": 10,
+            "q_guard_fx_process": 271,
+            "q_mechanism_draw": 14,
+            "q_river_present": 12,
+            "q_view_process": 366,
+            "sync_actors": 1334
+          },
+          96.174,
+          2009.0,
+          141819.0
+        ],
+        [
+          370,
+          15,
+          88.909,
+          true,
+          {
+            "foot_hud": 189,
+            "m10_enemy_hud": 301,
+            "m10_spacing": 2936,
+            "native_model": 24910,
+            "overlap": 628,
+            "q_chestnut_draw": 600,
+            "q_entry_cues_draw": 48,
+            "q_ground_draw": 271,
+            "q_guard_fx_draw": 47,
+            "q_guard_fx_process": 333,
+            "q_mechanism_draw": 18,
+            "q_refresh": 819,
+            "q_river_present": 29,
+            "q_view_process": 348,
+            "sync_actors": 1353
+          },
+          96.174,
+          2050.0,
+          146337.0
+        ],
+        [
+          376,
+          14,
+          91.808,
+          true,
+          {
+            "foot_hud": 172,
+            "m10_enemy_hud": 245,
+            "m10_spacing": 3663,
+            "native_model": 30845,
+            "overlap": 629,
+            "q_chestnut_draw": 447,
+            "q_entry_cues_draw": 42,
+            "q_ground_draw": 275,
+            "q_guard_fx_draw": 66,
+            "q_guard_fx_process": 147,
+            "q_mechanism_draw": 12,
+            "q_river_present": 16,
+            "q_view_process": 436,
+            "sync_actors": 1241
+          },
+          96.174,
+          2037.0,
+          145349.0
+        ],
+        [
+          381,
+          14,
+          86.395,
+          true,
+          {
+            "foot_hud": 236,
+            "m10_enemy_hud": 245,
+            "m10_spacing": 3199,
+            "native_model": 23664,
+            "overlap": 723,
+            "q_chestnut_draw": 382,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 186,
+            "q_guard_fx_draw": 83,
+            "q_guard_fx_process": 294,
+            "q_mechanism_draw": 11,
+            "q_refresh": 792,
+            "q_river_present": 26,
+            "q_view_process": 365,
+            "sync_actors": 1359
+          },
+          96.174,
+          2010.0,
+          142685.0
+        ],
+        [
+          386,
+          14,
+          88.773,
+          true,
+          {
+            "foot_hud": 228,
+            "m10_enemy_hud": 300,
+            "m10_spacing": 3176,
+            "native_model": 24770,
+            "overlap": 875,
+            "q_chestnut_draw": 527,
+            "q_entry_cues_draw": 20,
+            "q_ground_draw": 354,
+            "q_guard_fx_draw": 10,
+            "q_guard_fx_process": 285,
+            "q_mechanism_draw": 20,
+            "q_river_present": 17,
+            "q_view_process": 484,
+            "sync_actors": 1558
+          },
+          96.174,
+          1950.0,
+          139740.0
+        ],
+        [
+          392,
+          14,
+          101.228,
+          true,
+          {
+            "foot_hud": 258,
+            "m10_enemy_hud": 299,
+            "m10_spacing": 4482,
+            "native_model": 35395,
+            "overlap": 749,
+            "q_chestnut_draw": 569,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 225,
+            "q_guard_fx_draw": 64,
+            "q_guard_fx_process": 400,
+            "q_mechanism_draw": 11,
+            "q_refresh": 972,
+            "q_river_present": 35,
+            "q_view_process": 456,
+            "sync_actors": 1808
+          },
+          96.174,
+          1947.0,
+          139838.0
+        ],
+        [
+          397,
+          13,
+          84.132,
+          true,
+          {
+            "foot_hud": 170,
+            "m10_enemy_hud": 241,
+            "m10_spacing": 3162,
+            "native_model": 24907,
+            "overlap": 585,
+            "q_chestnut_draw": 421,
+            "q_entry_cues_draw": 16,
+            "q_ground_draw": 323,
+            "q_guard_fx_draw": 34,
+            "q_guard_fx_process": 77,
+            "q_mechanism_draw": 15,
+            "q_river_present": 13,
+            "q_view_process": 445,
+            "sync_actors": 1267
+          },
+          101.133,
+          1989.0,
+          146708.0
+        ],
+        [
+          403,
+          13,
+          104.335,
+          true,
+          {
+            "foot_hud": 206,
+            "m10_enemy_hud": 275,
+            "m10_spacing": 4639,
+            "native_model": 38784,
+            "overlap": 742,
+            "q_chestnut_draw": 412,
+            "q_entry_cues_draw": 151,
+            "q_ground_draw": 225,
+            "q_guard_fx_draw": 62,
+            "q_guard_fx_process": 193,
+            "q_mechanism_draw": 13,
+            "q_refresh": 917,
+            "q_river_present": 30,
+            "q_view_process": 412,
+            "sync_actors": 1537
+          },
+          101.133,
+          2050.0,
+          147542.0
+        ],
+        [
+          408,
+          13,
+          83.203,
+          true,
+          {
+            "foot_hud": 217,
+            "m10_enemy_hud": 235,
+            "m10_spacing": 2640,
+            "native_model": 21728,
+            "overlap": 583,
+            "q_chestnut_draw": 390,
+            "q_entry_cues_draw": 167,
+            "q_ground_draw": 273,
+            "q_guard_fx_draw": 48,
+            "q_guard_fx_process": 289,
+            "q_mechanism_draw": 19,
+            "q_river_present": 16,
+            "q_view_process": 358,
+            "sync_actors": 1208
+          },
+          101.133,
+          1976.0,
+          144900.0
+        ],
+        [
+          414,
+          14,
+          104.687,
+          true,
+          {
+            "foot_hud": 169,
+            "m10_enemy_hud": 262,
+            "m10_spacing": 3852,
+            "native_model": 30445,
+            "overlap": 2143,
+            "q_chestnut_draw": 332,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 192,
+            "q_guard_fx_draw": 67,
+            "q_guard_fx_process": 310,
+            "q_mechanism_draw": 13,
+            "q_refresh": 709,
+            "q_river_present": 24,
+            "q_view_process": 356,
+            "sync_actors": 1493
+          },
+          101.133,
+          2029.0,
+          147904.0
+        ],
+        [
+          419,
+          14,
+          87.118,
+          true,
+          {
+            "foot_hud": 206,
+            "m10_enemy_hud": 359,
+            "m10_spacing": 3249,
+            "native_model": 26352,
+            "overlap": 799,
+            "q_chestnut_draw": 206,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 223,
+            "q_guard_fx_draw": 59,
+            "q_guard_fx_process": 237,
+            "q_mechanism_draw": 12,
+            "q_river_present": 16,
+            "q_view_process": 674,
+            "sync_actors": 1557
+          },
+          101.133,
+          1984.0,
+          143886.0
+        ],
+        [
+          425,
+          14,
+          93.524,
+          true,
+          {
+            "foot_hud": 207,
+            "m10_enemy_hud": 305,
+            "m10_spacing": 3873,
+            "native_model": 32740,
+            "overlap": 779,
+            "q_chestnut_draw": 206,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 212,
+            "q_guard_fx_draw": 43,
+            "q_guard_fx_process": 126,
+            "q_mechanism_draw": 12,
+            "q_refresh": 1148,
+            "q_river_present": 47,
+            "q_view_process": 492,
+            "sync_actors": 1930
+          },
+          101.133,
+          1997.0,
+          143550.0
+        ],
+        [
+          430,
+          14,
+          88.421,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 309,
+            "m10_spacing": 3230,
+            "native_model": 27262,
+            "overlap": 679,
+            "q_chestnut_draw": 28,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 233,
+            "q_guard_fx_draw": 39,
+            "q_guard_fx_process": 214,
+            "q_mechanism_draw": 14,
+            "q_river_present": 13,
+            "q_view_process": 376,
+            "sync_actors": 1362
+          },
+          101.133,
+          1994.0,
+          142506.0
+        ],
+        [
+          436,
+          14,
+          96.394,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 280,
+            "m10_spacing": 3863,
+            "native_model": 32623,
+            "overlap": 676,
+            "q_chestnut_draw": 136,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 232,
+            "q_guard_fx_draw": 57,
+            "q_guard_fx_process": 277,
+            "q_mechanism_draw": 15,
+            "q_refresh": 779,
+            "q_river_present": 28,
+            "q_view_process": 359,
+            "sync_actors": 1494
+          },
+          101.133,
+          2076.0,
+          149510.0
+        ],
+        [
+          441,
+          14,
+          87.692,
+          true,
+          {
+            "foot_hud": 167,
+            "m10_enemy_hud": 279,
+            "m10_spacing": 3314,
+            "native_model": 26498,
+            "overlap": 696,
+            "q_chestnut_draw": 192,
+            "q_entry_cues_draw": 11,
+            "q_ground_draw": 226,
+            "q_guard_fx_draw": 51,
+            "q_guard_fx_process": 78,
+            "q_mechanism_draw": 13,
+            "q_river_present": 13,
+            "q_view_process": 379,
+            "sync_actors": 1443
+          },
+          101.133,
+          2017.0,
+          146896.0
+        ]
+      ],
+      "qid": "G143",
+      "queue": "4d98659156a014749712e72751c6683ffa2a986288710a4d46f098b251e52776",
+      "real_paid_effects": {
+        "claude_fold/E2/fire_tick": 18,
+        "fog_corridor/E2/rain_extend": 3
+      },
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "selected_routes_controlled": {
+        "claude": "claude_fold",
+        "fog": "fog_corridor"
+      },
+      "signed_switch_tick": 395,
+      "spawns": 25,
+      "targeted_role_swap": true,
+      "threshold_ms": 33.3,
+      "transactions": [
+        [
+          "bigmouth",
+          82,
+          2
+        ],
+        [
+          "longneck",
+          83,
+          4
+        ],
+        [
+          "healer",
+          50,
+          2
+        ],
+        [
+          "mushroom",
+          80,
+          6
+        ],
+        [
+          "bell",
+          35,
+          3
+        ],
+        [
+          "fog",
+          79,
+          3
+        ],
+        [
+          "deepseek",
+          112,
+          4
+        ],
+        [
+          "claude",
+          49,
+          5
+        ],
+        [
+          "bigmouth",
+          70,
+          2
+        ],
+        [
+          "longneck",
+          113,
+          4
+        ],
+        [
+          "healer",
+          111,
+          2
+        ],
+        [
+          "mushroom",
+          34,
+          6
+        ],
+        [
+          "bell",
+          8,
+          3
+        ],
+        [
+          "fog",
+          114,
+          3
+        ],
+        [
+          "deepseek",
+          71,
+          4
+        ],
+        [
+          "claude",
+          25,
+          5
+        ],
+        [
+          "bigmouth",
+          56,
+          2
+        ],
+        [
+          "longneck",
+          41,
+          4
+        ]
+      ],
+      "valid_pressure": true,
+      "viewport": "(2680, 1508)",
+      "visual_activity": {
+        "ember_frames": 0,
+        "field_segments_peak": 30,
+        "fire_ground_frames": 54,
+        "flight_shadow_frames": 14,
+        "projectiles_peak": 14,
+        "rain_frames": 28,
+        "same_frame_fire_rain": 15,
+        "spores_frames": 0
+      },
+      "wall": {
+        "count": 82,
+        "max": 104.687,
+        "mean": 85.0235365853658,
+        "p50": 86.771,
+        "p95": 102.982
+      },
+      "wave": 4,
+      "within_threshold": false
+    },
+    "scene": "res://scenes/garden_guard/campaign.tscn",
+    "source_witness": {
+      "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+      "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+      "battle_gid": "G001",
+      "candidate_id": "G001-6ffab6003361b40514",
+      "current_art": true,
+      "default_scene": "res://scenes/garden_guard/campaign.tscn",
+      "dirs": {
+        "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/appdata",
+        "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/localappdata",
+        "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/temp",
+        "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/tmp"
+      },
+      "display": "Windows",
+      "engine": "4.7.2-stable (official)",
+      "free_layout": true,
+      "gid": "G001",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+      "issues": [],
+      "layout_cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "map": {
+        "actual_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+        "expected_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+        "path": "res://data/m14/levels/G001.map.bin"
+      },
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "namespace": "GardenGuard",
+      "ok": true,
+      "packet": {
+        "actual_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+        "expected_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+        "path": "res://data/m14/levels/G001.packet.bin"
+      },
+      "pad_count": 64,
+      "player_meta": true,
+      "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+      "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+      "preview": false,
+      "project": "D:/code/rabbit new art/cute-/game/",
+      "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+      "requested_preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "schema": "gg.formal-source/1",
+      "scope": "formal-default",
+      "script_sha256": {
+        "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+        "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+        "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+        "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+        "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+      },
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/appdata/GardenGuard/"
+    }
+  },
+  "probe": {
+    "freeze": [
+      [
+        38.225,
+        0.0,
+        0.0,
+        0.01
+      ],
+      [
+        37.812,
+        0.0,
+        0.0,
+        0.008
+      ],
+      [
+        36.448,
+        0.0,
+        0.0,
+        0.011
+      ],
+      [
+        37.008,
+        5.48899984359741,
+        10.4449996948242,
+        0.009
+      ],
+      [
+        36.283,
+        6.73000001907349,
+        10.6260004043579,
+        0.008
+      ],
+      [
+        36.049,
+        6.22300004959106,
+        10.7690000534058,
+        0.008
+      ],
+      [
+        37.746,
+        7.42999982833862,
+        10.3570003509521,
+        0.01
+      ],
+      [
+        36.964,
+        7.13100004196167,
+        10.5740003585815,
+        0.006
+      ],
+      [
+        37.779,
+        6.30000019073486,
+        10.8940000534058,
+        0.01
+      ],
+      [
+        35.708,
+        5.97700023651123,
+        10.4729995727539,
+        0.008
+      ],
+      [
+        37.114,
+        5.82800006866455,
+        10.6280002593994,
+        0.009
+      ],
+      [
+        36.398,
+        5.96400022506714,
+        10.7559995651245,
+        0.009
+      ]
+    ],
+    "intervals": [
+      [
+        8,
+        true,
+        1332186,
+        1296115,
+        35589
+      ],
+      [
+        13,
+        true,
+        62641,
+        27052,
+        35150
+      ],
+      [
+        17,
+        true,
+        70032,
+        34882,
+        35750
+      ],
+      [
+        21,
+        true,
+        62147,
+        26397,
+        34849
+      ],
+      [
+        25,
+        true,
+        62043,
+        27194,
+        36998
+      ],
+      [
+        29,
+        true,
+        62268,
+        25270,
+        35365
+      ],
+      [
+        33,
+        true,
+        63044,
+        27679,
+        35177
+      ],
+      [
+        37,
+        true,
+        62878,
+        27701,
+        35247
+      ],
+      [
+        40,
+        true,
+        62259,
+        27012,
+        35770
+      ],
+      [
+        44,
+        true,
+        62364,
+        26594,
+        34724
+      ],
+      [
+        48,
+        true,
+        62793,
+        28069,
+        35016
+      ],
+      [
+        52,
+        true,
+        62197,
+        27181,
+        35011
+      ],
+      [
+        55,
+        true,
+        59552,
+        24541,
+        34460
+      ],
+      [
+        59,
+        true,
+        62463,
+        28003,
+        35771
+      ],
+      [
+        63,
+        true,
+        67498,
+        31727,
+        35398
+      ],
+      [
+        66,
+        true,
+        67589,
+        32191,
+        35192
+      ],
+      [
+        70,
+        true,
+        66287,
+        31095,
+        36912
+      ],
+      [
+        74,
+        true,
+        68325,
+        31413,
+        36126
+      ],
+      [
+        78,
+        true,
+        68427,
+        32301,
+        35952
+      ],
+      [
+        82,
+        true,
+        68055,
+        32103,
+        35622
+      ],
+      [
+        86,
+        true,
+        67477,
+        31855,
+        36321
+      ],
+      [
+        90,
+        true,
+        66638,
+        30317,
+        35949
+      ],
+      [
+        94,
+        true,
+        77399,
+        41450,
+        35547
+      ],
+      [
+        99,
+        true,
+        77871,
+        42324,
+        35712
+      ],
+      [
+        103,
+        true,
+        71291,
+        35579,
+        36725
+      ],
+      [
+        108,
+        true,
+        77274,
+        40549,
+        35766
+      ],
+      [
+        112,
+        true,
+        71294,
+        35528,
+        37076
+      ],
+      [
+        117,
+        true,
+        82719,
+        45643,
+        36927
+      ],
+      [
+        122,
+        true,
+        82248,
+        45321,
+        35848
+      ],
+      [
+        127,
+        true,
+        82179,
+        46331,
+        36497
+      ],
+      [
+        132,
+        true,
+        94048,
+        57551,
+        36039
+      ],
+      [
+        137,
+        true,
+        79007,
+        42968,
+        36459
+      ],
+      [
+        142,
+        true,
+        81147,
+        44688,
+        35006
+      ],
+      [
+        147,
+        true,
+        80995,
+        45989,
+        36121
+      ],
+      [
+        152,
+        true,
+        82085,
+        45964,
+        36561
+      ],
+      [
+        157,
+        true,
+        80859,
+        44298,
+        35995
+      ],
+      [
+        162,
+        true,
+        82976,
+        46981,
+        35679
+      ],
+      [
+        167,
+        true,
+        83046,
+        47367,
+        36898
+      ],
+      [
+        172,
+        true,
+        88367,
+        51469,
+        37551
+      ],
+      [
+        177,
+        true,
+        86969,
+        49418,
+        36347
+      ],
+      [
+        182,
+        true,
+        96806,
+        60459,
+        36324
+      ],
+      [
+        188,
+        true,
+        94507,
+        58183,
+        37163
+      ],
+      [
+        193,
+        true,
+        90333,
+        53170,
+        35284
+      ],
+      [
+        199,
+        true,
+        99857,
+        64573,
+        36880
+      ],
+      [
+        205,
+        true,
+        103198,
+        66318,
+        36744
+      ],
+      [
+        211,
+        true,
+        100907,
+        64163,
+        36418
+      ],
+      [
+        217,
+        true,
+        103109,
+        66691,
+        36652
+      ],
+      [
+        223,
+        true,
+        98590,
+        61938,
+        37306
+      ],
+      [
+        229,
+        true,
+        96571,
+        59265,
+        35714
+      ],
+      [
+        235,
+        true,
+        92841,
+        57127,
+        35594
+      ],
+      [
+        241,
+        true,
+        94510,
+        58916,
+        35815
+      ],
+      [
+        247,
+        true,
+        101093,
+        65278,
+        37456
+      ],
+      [
+        253,
+        true,
+        103762,
+        66306,
+        37573
+      ],
+      [
+        259,
+        true,
+        103690,
+        66117,
+        36896
+      ],
+      [
+        265,
+        true,
+        97688,
+        60792,
+        36022
+      ],
+      [
+        271,
+        true,
+        97040,
+        61018,
+        37435
+      ],
+      [
+        277,
+        true,
+        101950,
+        64515,
+        36444
+      ],
+      [
+        283,
+        true,
+        96816,
+        60372,
+        35877
+      ],
+      [
+        289,
+        true,
+        90441,
+        54564,
+        36615
+      ],
+      [
+        295,
+        true,
+        96241,
+        59626,
+        35752
+      ],
+      [
+        300,
+        true,
+        86296,
+        50544,
+        36672
+      ],
+      [
+        306,
+        true,
+        94108,
+        57436,
+        36923
+      ],
+      [
+        311,
+        true,
+        86382,
+        49459,
+        35927
+      ],
+      [
+        316,
+        true,
+        85779,
+        49852,
+        38151
+      ],
+      [
+        322,
+        true,
+        94185,
+        56034,
+        37228
+      ],
+      [
+        327,
+        true,
+        90068,
+        52840,
+        37719
+      ],
+      [
+        333,
+        true,
+        92628,
+        54909,
+        36850
+      ],
+      [
+        338,
+        true,
+        87071,
+        50221,
+        36543
+      ],
+      [
+        344,
+        true,
+        94490,
+        57947,
+        37520
+      ],
+      [
+        349,
+        true,
+        93306,
+        55786,
+        37207
+      ],
+      [
+        355,
+        true,
+        87883,
+        50676,
+        35586
+      ],
+      [
+        360,
+        true,
+        86594,
+        51008,
+        35754
+      ],
+      [
+        365,
+        true,
+        85237,
+        49483,
+        36590
+      ],
+      [
+        370,
+        true,
+        87413,
+        50823,
+        38085
+      ],
+      [
+        376,
+        true,
+        93709,
+        55624,
+        36190
+      ],
+      [
+        381,
+        true,
+        85808,
+        49618,
+        36735
+      ],
+      [
+        386,
+        true,
+        88489,
+        51754,
+        37023
+      ],
+      [
+        392,
+        true,
+        101674,
+        64651,
+        36576
+      ],
+      [
+        397,
+        true,
+        85160,
+        48584,
+        35589
+      ],
+      [
+        403,
+        true,
+        102742,
+        67153,
+        36780
+      ],
+      [
+        408,
+        true,
+        83683,
+        46903,
+        36691
+      ],
+      [
+        414,
+        true,
+        94824,
+        58133,
+        46549
+      ],
+      [
+        419,
+        true,
+        97498,
+        50949,
+        36168
+      ],
+      [
+        425,
+        true,
+        94274,
+        58106,
+        35424
+      ],
+      [
+        430,
+        true,
+        86091,
+        50667,
+        37762
+      ],
+      [
+        436,
+        true,
+        97014,
+        59252,
+        37141
+      ],
+      [
+        441,
+        true,
+        87975,
+        50834,
+        36861
+      ],
+      [
+        447,
+        true,
+        94560,
+        57699,
+        37213
+      ]
+    ],
+    "monitors": {
+      "adapter": "Intel(R) Iris(R) Xe Graphics",
+      "logical": "(1280.0, 720.0)",
+      "post": {
+        "nodes": 496.0,
+        "objects": 4787.0,
+        "orphan_nodes": 0.0,
+        "render_buffers_bytes": 10543776.0,
+        "render_video_bytes": 348958674.0,
+        "static_bytes": 412224817.0,
+        "texture_bytes": 338414898.0
+      },
+      "pre": {
+        "nodes": 359.0,
+        "objects": 4038.0,
+        "orphan_nodes": 0.0,
+        "render_buffers_bytes": 8829840.0,
+        "render_video_bytes": 290068024.0,
+        "static_bytes": 418428046.0,
+        "texture_bytes": 281238184.0
+      },
+      "speed": 3.0,
+      "vsync": 1,
+      "window": "(2680, 1508)"
+    },
+    "outfit_calls": {
+      "cache_arm": 0,
+      "calculated": 0,
+      "reused_within_same_sync": 0
+    },
+    "provenance": {
+      "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+      "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+      "battle_gid": "G143",
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "current_art": true,
+      "default_scene": "res://scenes/garden_guard/campaign.tscn",
+      "dirs": {
+        "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/appdata",
+        "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/localappdata",
+        "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/temp",
+        "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/tmp"
+      },
+      "display": "Windows",
+      "engine": "4.7.2-stable (official)",
+      "free_layout": true,
+      "gid": "G143",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+      "issues": [],
+      "layout_cells": [
+        8,
+        17,
+        25,
+        26,
+        34,
+        35,
+        41,
+        45,
+        46,
+        47,
+        49,
+        50,
+        56,
+        62,
+        70,
+        71,
+        73,
+        74,
+        79,
+        80,
+        82,
+        83,
+        94,
+        95,
+        100,
+        101,
+        102,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "map": {
+        "actual_sha256": "7412444ce876ef5be7ade0b8d353de4e40fe810236a310a645078775fd13cc70",
+        "expected_sha256": "7412444ce876ef5be7ade0b8d353de4e40fe810236a310a645078775fd13cc70",
+        "path": "res://data/m14/levels/G143.map.bin"
+      },
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "namespace": "GardenGuard",
+      "ok": true,
+      "packet": {
+        "actual_sha256": "f4b95f1845967ed5eade9928effa9687af63b19c8d2bf1883b1d5745a578c139",
+        "expected_sha256": "f4b95f1845967ed5eade9928effa9687af63b19c8d2bf1883b1d5745a578c139",
+        "path": "res://data/m14/levels/G143.packet.bin"
+      },
+      "pad_count": 43,
+      "player_meta": true,
+      "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+      "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+      "preview": false,
+      "project": "D:/code/rabbit new art/cute-/game/",
+      "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+      "requested_preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "schema": "gg.formal-source/1",
+      "scope": "formal-default",
+      "script_sha256": {
+        "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+        "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+        "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+        "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+        "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+      },
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/appdata/GardenGuard/"
+    },
+    "same_rgba": true,
+    "source": {
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "candidate": "G143-507840aaf17eee3d8c",
+      "free": true,
+      "gid": "G143",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "m12": true,
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "player": true,
+      "preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798617949021758400_4sgp74nm/appdata/GardenGuard/",
+      "view": "res://scripts/garden_guard/m14/render_view.gd",
+      "view_size": "(2680, 1508)"
+    },
+    "ticks": {
+      "112": "faa7cb7fed3221786c12900b624819de191361b9df1543beafeb2eca018cc74c",
+      "48": "a161054b53c24e49bca785493fbbdcf9b040dd0c537b16016cd2942d1d502e5d"
+    }
+  },
+  "schema": "m20-formal-battle/1"
+}

@@ -233,7 +233,7 @@ class Studio:
                 save_fixed(SAVES/'history'/(row['key']+'.json'),pack(self.entries[row['key']]))
         save_fixed(SAVES/'history'/(slug+'.lineage.json'),pack(chain))
         exploratory=bool(c.get('exploratory') or c.get('brief',{}).get('exploratory') or c['brief'].get('region')!=BRIEFS.get(qid,{}).get('region'))
-        return {'slug':slug,'path':p.relative_to(ROOT).as_posix(),'hash':digest(c),'history':len(chain),'play':None if exploratory else 'tools\\play_m45.cmd --candidate-file tmp\\checks\\m45-reviewed\\'+slug+'.json'}
+        return {'slug':slug,'path':p.relative_to(ROOT).as_posix(),'hash':digest(c),'history':len(chain),'play':None if exploratory else 'python -B -X utf8 tools/play_m45.py --legacy-test --candidate-file tmp\\checks\\m45-reviewed\\'+slug+'.json'}
     def restore(self,slug,view='effective'):
         p=SAVES/(safe(slug)+'.json');c=data(p)
         from m45_contract import verify

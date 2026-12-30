@@ -11,6 +11,15 @@ def run(name,visible=False,extra=(),timeout=600,project=None):
  parent=ROOT/'tmp';parent.mkdir(parents=True,exist_ok=True);runtime=Path(tempfile.mkdtemp(prefix='s5_'+name+'_'+str(time.time_ns())+'_',dir=parent));env=dict(os.environ)
  for key in ['APPDATA','LOCALAPPDATA','TEMP','TMP']:
   p=runtime/key.lower();p.mkdir();env[key]=str(p)
+ if name=='m18r_pet_rgn':
+  # The legacy QA script must never traverse out of res:// or execute an arbitrary helper.
+  import hashlib,sys
+  source=ROOT/'tools'/'m18r_native_region.py'; helper=Path(env['TEMP'])/source.name
+  payload=source.read_bytes()
+  if hashlib.sha256(payload).hexdigest()!='b8b78f988733d675a5617e289a7b1943b5ce7e03989ee1b3c2afe23d2c2a3cb0':
+   raise ValueError('M18R HWND helper differs from its reviewed source')
+  with helper.open('xb') as dest:dest.write(payload)
+  env['M18_QA_PYTHON']=sys.executable
  if name in {'s7_sluice_five_flow_visual','s7_sluice_g152_04_pool_options'}:
   from sluice_preview_fixture import stage
   stage(ROOT/'research/garden-guard/sluice-waterflow-choices-20261220',Path(env['TEMP']))

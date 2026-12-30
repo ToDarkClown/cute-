@@ -77,7 +77,9 @@ static func sync(view,m,g:Dictionary,tier:int)->void:
      Impact.sound("m16_guard_absorb");Impact.sound("m16_ally_cover")
  var outfit:Dictionary=view.applied_outfit
  node.skin=str(outfit.get("skin","default"))
- if tier==0:
+ # F1 owns the two legacy bodies only. Keep its attack/impact controller
+ # running for custom bodies, which provide their own m12_* clips.
+ if tier==0 and not view.uses_m18_body():
   var f:=Art.frame_set("battle",node.skin)
   if f!=null and view.sprite.sprite_frames!=f:
    view.sprite.sprite_frames=f;view.current_pose="";view.idle_head_offset=INF;view.render_guard()
@@ -138,6 +140,13 @@ static func native(app,e:Dictionary)->void:
     "loss":int(r.get("hp",0)),"shield_loss":int(r.get("shield",0)),"rate":float(app.speed)})
 
 func painted_contact(pose:String,frame:int)->Vector2:
+ var frames:SpriteFrames=body.sprite.sprite_frames
+ if frames!=null and frames.has_meta("m18_contact"):
+  var track:Array=frames.get_meta("m18_contact").get("m16_strike" if pose=="strike" else pose,[])
+  if not track.is_empty():
+   var local:Vector2=track[clampi(frame,0,track.size()-1)]
+   if not body.guard_faces_right:local.x=-local.x
+   return to_local(body.sprite.to_global(local+body.sprite.offset))
  var points:Array=clip_defs.get(pose,{}).get("contact_anchors",[])
  if points.is_empty():return Vector2.INF
  var q:=Impact.xy(points[clampi(frame,0,points.size()-1)])
@@ -264,7 +273,7 @@ func _process(dt:float)->void:
   queue_redraw()
  if animation.is_empty():
   if body.guard_animation!=null and body.guard_animation.state==&"attack_windup":
-   if stage==0 or body.has_meta("m12_v2_body"):
+   if stage==0 or body.has_meta("m12_v2_body") or body.uses_m18_body():
     var wind_frame:=1 if body.has_meta("m12_v2_body") and body.guard_animation.progress()>=.25 else 0
     if strike_ready and body.sprite.sprite_frames!=null and body.sprite.sprite_frames.has_animation("m16_strike"):
      set_frame("m16_strike",mini(maxi(0,contact_frame-1),floori(clampf(body.guard_animation.progress(),0.,.999)*contact_frame)))

@@ -75,6 +75,7 @@ var _page_fold:Craft
 var _tab_threads:Array[Craft]=[]
 var _empty_mount:VBoxContainer
 var _book_tween:Tween
+var _last_cut_frame:=-3
 
 func _ready()->void:
 	name="CardDexBook"
@@ -406,6 +407,7 @@ func _layout_binding()->void:
 
 func _responsive()->void:
 	if _paper==null: return
+	_cancel_leaf()
 	var small:=skin=="companion" or (size.x>0 and size.x<700)
 	if small!=_compact:
 		_compact=small
@@ -419,7 +421,9 @@ func _responsive()->void:
 	_update_check()
 
 func _visibility_changed()->void:
-	if not is_visible_in_tree(): dismiss_inspection()
+	if not is_visible_in_tree():
+		_cancel_leaf()
+		dismiss_inspection()
 	else: _update_check()
 
 func _card(cell:Dictionary)->Resource:
@@ -465,13 +469,14 @@ func _make_groups()->void:
 func _select_star(value:int)->void:
 	if value==spread and _folio==0: return
 	var changed:=value!=spread
+	_begin_leaf(1 if value>spread else -1)
 	spread=value
 	_folio=0
 	_render()
 	if changed: spread_changed.emit(spread)
-	_fade_paper()
 
 func _set_filter(id:int)->void:
+	_cancel_leaf()
 	_filter=id
 	_folio=0
 	if _filter==3:
@@ -487,10 +492,10 @@ func _set_filter(id:int)->void:
 					break
 			if found: break
 	_render()
-	_fade_paper()
 
 func focus_recent_cell(id:String,star:int)->bool:
 	if not is_node_ready() or star<1 or star>5 or not Collection.has_cell(profile.get("card_dex",{}),id,star): return false
+	_cancel_leaf()
 	var old:=spread
 	spread=star-1
 	_filter=0
@@ -510,6 +515,7 @@ func get_bookmark()->Dictionary:
 
 func restore_bookmark(mark:Dictionary)->void:
 	if not is_node_ready() or mark.is_empty(): return
+	_cancel_leaf()
 	spread=clampi(int(mark.get("spread",0)),0,4)
 	_filter=clampi(int(mark.get("filter",0)),0,3)
 	_folio=maxi(int(mark.get("folio",0)),0)
@@ -518,10 +524,13 @@ func restore_bookmark(mark:Dictionary)->void:
 
 func turn(direction:int)->void:
 	if direction==0: return
+	direction=signi(direction)
 	if _folio+direction>=0 and _folio+direction<_groups.size():
+		_begin_leaf(direction)
 		_folio+=direction
 		_render()
 	elif spread+direction>=0 and spread+direction<5:
+		_begin_leaf(direction)
 		spread+=direction
 		_folio=0
 		_make_groups()
@@ -529,16 +538,30 @@ func turn(direction:int)->void:
 		_render()
 		spread_changed.emit(spread)
 	else: return
-	_fade_paper()
 
-func _fade_paper()->void:
-	if reduced_motion or not is_inside_tree(): return
-	if _book_tween!=null: _book_tween.kill()
-	_slot_row.modulate=Color(.96,.92,.82,.78)
-	_page_fold.turn_amount=1.0
-	_book_tween=create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_book_tween.tween_property(_slot_row,"modulate",Color.WHITE,.22)
-	_book_tween.tween_property(_page_fold,"turn_amount",0.0,.26)
+func _cancel_leaf()->void:
+	if _book_tween!=null:
+		_book_tween.kill()
+		_book_tween=null
+	if is_instance_valid(_page_fold) and _page_fold.turn_amount>0.0:
+		_last_cut_frame=Engine.get_frames_drawn()
+		_page_fold.clear_leaf()
+
+func _begin_leaf(direction:int)->void:
+	# Navigation itself remains synchronous. A second tap cuts to its actual
+	# destination instead of queuing animations or capturing a half-turned sheet.
+	_cancel_leaf()
+	if reduced_motion or not is_visible_in_tree() or DisplayServer.get_name()=="headless":return
+	if Engine.get_frames_drawn()<=_last_cut_frame+1:return
+	if not _page_fold.capture_leaf(_paper,direction):return
+	_book_tween=create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_book_tween.tween_property(_page_fold,"turn_amount",0.0,.42)
+	_book_tween.tween_callback(_finish_leaf)
+
+func _finish_leaf()->void:
+	_page_fold.clear_leaf()
+	_book_tween=null
+	_update_check()
 
 func _render()->void:
 	if _slot_row==null: return
@@ -667,6 +690,7 @@ func _update_check()->void:
 		_check_viewed.call_deferred(_revision)
 
 func _check_viewed(revision:int)->void:
+	if _page_fold.turn_amount>0.0: return # A covered leaf is not a read or reward event.
 	if revision!=_revision or not is_inside_tree() or not is_visible_in_tree() or not get_window().visible: return
 	if _groups.is_empty() or _slot_row.get_child_count()==0 or _slot_row.size.y<30: return
 	var visible_bounds:=_slot_row.get_global_rect()
@@ -702,7 +726,7 @@ func _check_viewed(revision:int)->void:
 			tw.tween_property(_stamp,"modulate",Color.WHITE,.60)
 
 func _inspect_card(cell:Dictionary)->void:
-	if not _owned(cell) or is_instance_valid(_inspect): return
+	if not _owned(cell) or is_instance_valid(_inspect) or _page_fold.turn_amount>0: return
 	_inspect=CanvasLayer.new()
 	_inspect.name="DexInspection"
 	var overlay_layer:=55

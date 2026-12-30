@@ -1,0 +1,270 @@
+{
+  "checks": [
+    {
+      "check": "resolve default formal project, not a preview override",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "instantiate project's actual main scene",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "formal campaign finished boot",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "M20 actual runtime provenance",
+      "details": {
+        "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+        "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+        "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+        "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+        "battle_gid": "G001",
+        "candidate_id": "G001-6ffab6003361b40514",
+        "current_art": true,
+        "default_scene": "res://scenes/garden_guard/campaign.tscn",
+        "dirs": {
+          "APPDATA": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-a4001767fbba4857acedcd12310c95cf/appdata",
+          "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-a4001767fbba4857acedcd12310c95cf/localappdata",
+          "TEMP": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-a4001767fbba4857acedcd12310c95cf/temp",
+          "TMP": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-a4001767fbba4857acedcd12310c95cf/tmp"
+        },
+        "display": "headless",
+        "engine": "4.7.2-stable (official)",
+        "free_layout": true,
+        "gid": "G001",
+        "host": "res://scripts/garden_guard/campaign.gd",
+        "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+        "issues": [],
+        "legal_grid_cells": 64,
+        "map": {
+          "actual_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+          "expected_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+          "path": "res://data/m14/levels/G001.map.bin"
+        },
+        "model": "res://scripts/garden_guard/m19/honor_model.gd",
+        "namespace": "GardenGuard",
+        "ok": true,
+        "packet": {
+          "actual_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+          "expected_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+          "path": "res://data/m14/levels/G001.packet.bin"
+        },
+        "pad_count": 64,
+        "player_meta": true,
+        "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+        "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+        "preview": false,
+        "project": "D:/code/rabbit new art/cute-/game/",
+        "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+        "requested_preview": false,
+        "scene": "res://scenes/garden_guard/campaign.tscn",
+        "schema": "gg.formal-source/1",
+        "scope": "formal-default",
+        "script_sha256": {
+          "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+          "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+          "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+          "res://scripts/garden_guard/m14/render_view.gd": "13aae2ce149c7092b4072425a32e55e9e2fc4226811d9cf3bf7548bc51bf601d",
+          "res://scripts/garden_guard/m19/honor_model.gd": "422ba322fac7c89aac84eed18e0e2b42e292a706180d6278229a0a72545eb6d0"
+        },
+        "user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m20-experience-a4001767fbba4857acedcd12310c95cf/APPDATA/GardenGuard/"
+      },
+      "ok": true
+    },
+    {
+      "check": "starts from real fresh wallet",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "real card cabinet and callbacks active",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "controlled fixture for wallet availability before-buy-0",
+      "details": 1000000000,
+      "ok": true
+    },
+    {
+      "check": "save fixed RNG for reproducibility",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "canonical purchase at full funds",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "double buy blocked while pending",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "controlled fixture for wallet availability space-before-return-0",
+      "details": 1000000000,
+      "ok": true
+    },
+    {
+      "check": "failed commit restores entire pending pack and balance",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "signed ledger and actual amount match capacity, double settlement refused",
+      "details": {
+        "after": 1000000000,
+        "due": 2250,
+        "m14_rewards": {
+          "awards": {
+            "wallet/card_return/v3_pack_1": {
+              "credited": 0,
+              "kind": "other",
+              "source": "card_return",
+              "total": 2250
+            }
+          },
+          "queue": [
+            "wallet/card_return/v3_pack_1"
+          ],
+          "seen": {
+            "card_buy/v3_pack_1": true,
+            "card_return/v3_pack_1": true,
+            "legacy/m20-fixture/before-buy-0": true,
+            "legacy/m20-fixture/space-before-return-0": true
+          },
+          "serial": 0,
+          "version": 1
+        },
+        "pack_id": "v3_pack_1",
+        "paid": 0,
+        "pending_pack": false,
+        "second_result": -1,
+        "source": "card_return",
+        "space": 0
+      },
+      "ok": true
+    },
+    {
+      "check": "save fixed RNG for reproducibility",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "canonical purchase at full funds",
+      "details": null,
+      "ok": false
+    }
+  ],
+  "evidence_complete": false,
+  "failures": [
+    "canonical purchase at full funds"
+  ],
+  "frames": [],
+  "kind": "wallet",
+  "known_product_failures": [
+    {
+      "case": "return",
+      "owed_but_unrecoverable": 2250,
+      "space": 0
+    }
+  ],
+  "pid": 29176,
+  "product_pass": false,
+  "samples": [
+    {
+      "after": 1000000000,
+      "due": 2250,
+      "m14_rewards": {
+        "awards": {
+          "wallet/card_return/v3_pack_1": {
+            "credited": 0,
+            "kind": "other",
+            "source": "card_return",
+            "total": 2250
+          }
+        },
+        "queue": [
+          "wallet/card_return/v3_pack_1"
+        ],
+        "seen": {
+          "card_buy/v3_pack_1": true,
+          "card_return/v3_pack_1": true,
+          "legacy/m20-fixture/before-buy-0": true,
+          "legacy/m20-fixture/space-before-return-0": true
+        },
+        "serial": 0,
+        "version": 1
+      },
+      "pack_id": "v3_pack_1",
+      "paid": 0,
+      "pending_pack": false,
+      "second_result": -1,
+      "source": "card_return",
+      "space": 0
+    }
+  ],
+  "scope": "Fresh isolated formal campaign. Wallet balances and completed card pages are explicitly controlled; Godot viewport input (not hardware nor human QA). No stakes, personal consent, or personal saves.",
+  "snapshot": {},
+  "source": {
+    "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+    "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+    "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+    "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+    "battle_gid": "G001",
+    "candidate_id": "G001-6ffab6003361b40514",
+    "current_art": true,
+    "default_scene": "res://scenes/garden_guard/campaign.tscn",
+    "dirs": {
+      "APPDATA": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-a4001767fbba4857acedcd12310c95cf/appdata",
+      "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-a4001767fbba4857acedcd12310c95cf/localappdata",
+      "TEMP": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-a4001767fbba4857acedcd12310c95cf/temp",
+      "TMP": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-a4001767fbba4857acedcd12310c95cf/tmp"
+    },
+    "display": "headless",
+    "engine": "4.7.2-stable (official)",
+    "free_layout": true,
+    "gid": "G001",
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "issues": [],
+    "legal_grid_cells": 64,
+    "map": {
+      "actual_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+      "expected_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+      "path": "res://data/m14/levels/G001.map.bin"
+    },
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "namespace": "GardenGuard",
+    "ok": true,
+    "packet": {
+      "actual_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+      "expected_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+      "path": "res://data/m14/levels/G001.packet.bin"
+    },
+    "pad_count": 64,
+    "player_meta": true,
+    "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+    "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+    "preview": false,
+    "project": "D:/code/rabbit new art/cute-/game/",
+    "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+    "requested_preview": false,
+    "scene": "res://scenes/garden_guard/campaign.tscn",
+    "schema": "gg.formal-source/1",
+    "scope": "formal-default",
+    "script_sha256": {
+      "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+      "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+      "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+      "res://scripts/garden_guard/m14/render_view.gd": "13aae2ce149c7092b4072425a32e55e9e2fc4226811d9cf3bf7548bc51bf601d",
+      "res://scripts/garden_guard/m19/honor_model.gd": "422ba322fac7c89aac84eed18e0e2b42e292a706180d6278229a0a72545eb6d0"
+    },
+    "user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m20-experience-a4001767fbba4857acedcd12310c95cf/APPDATA/GardenGuard/"
+  }
+}

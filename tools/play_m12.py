@@ -4,6 +4,10 @@ from play_m67 import main
 from m8_asset_guard import AssetGuardError,verify
 from m12_asset_guard import verify as verify_m12
 from m12_v2_asset_guard import verify as verify_v2
+if __name__ == '__main__':
+    from m20_legacy_entry import require_legacy
+    require_legacy('play_m12')
+
 if __name__=="__main__":
     if "--help" not in sys.argv[1:] and "-h" not in sys.argv[1:]:
         try:

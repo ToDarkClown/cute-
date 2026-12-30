@@ -71,6 +71,10 @@ def facts(root=ROOT):
     if sha(root/base.POLICY)!=ORIGINAL:raise ValueError('Historical M19 policy not byte-identical; refuse to rebase silently')
     previous=json.loads((root/base.POLICY).read_bytes());live=base.facts(root)
     if previous.keys()!=live.keys() or previous['imports']!=live['imports'] or previous['inputs'].keys()!=live['inputs'].keys():raise ValueError('Original M19 inventory/texture products changed')
+    # Compare the exact historical M19R bytes while checking BOTH sides of every
+    # approved later M20 edit against its independently signed transition.
+    from m20_player_delta import historical_m19_view
+    live['inputs']=historical_m19_view(root,previous,live['inputs'])
     changes={n:{'before':v,'after':live['inputs'][n]} for n,v in previous['inputs'].items() if v!=live['inputs'][n]}
     if set(changes)-EDITABLE:raise ValueError('Unapproved historical M19 change '+str(set(changes)-EDITABLE))
     media,errors=art_registration(root)

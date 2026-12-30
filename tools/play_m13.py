@@ -45,7 +45,7 @@ def main(argv=None):
     if modes>1:a.error('验证模式互斥')
     if q.m12 or q.original:
         if modes:a.error('旧版对照不接受候选验证模式')
-        engine();return subprocess.call([sys.executable,'-B','-X','utf8',('tools/play_m12.py' if q.m12 else 'tools/play_rework.py'),q.level or 'G001',*([] if q.m12 else ['--original'])],cwd=R)
+        engine();return subprocess.call([sys.executable,'-B','-X','utf8',('tools/play_m12.py' if q.m12 else 'tools/play_rework.py'),'--legacy-test',q.level or 'G001',*([] if q.m12 else ['--original'])],cwd=R)
     if q.level and (q.new or q.migrate):a.error('新档/迁移从对应实际进度开始')
     if not q.prepare_only:engine()
     if not (q.level and not q.resume):safe_store()
@@ -91,4 +91,8 @@ def main(argv=None):
         nxt=receipt['ready'].get('next_sample')
         if not nxt or q.check or q.build:return 0
         level=gid(nxt)
+if __name__ == '__main__':
+    from m20_legacy_entry import require_legacy
+    require_legacy('play_m13')
+
 if __name__=='__main__':raise SystemExit(main())

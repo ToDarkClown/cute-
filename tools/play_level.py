@@ -18,12 +18,18 @@ def idle():
                      capture_output=True)
     return q.returncode==0
 
+def command(engine,case,fresh):
+    return [engine, "--path", str(launch.PROJECT), "--log-file", str(case / "godot.log"),
+           *(["--script","res://tests/m20_fresh_observer.gd"] if fresh else [SCENE]), "--", "--test-user"]
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("level", nargs="?", type=launch.gid)
     ap.add_argument("--fresh",action="store_true",help="进入全新自然 G001 档，不碰正常存档")
     ap.add_argument("--prepare-only", action="store_true")
     args = ap.parse_args()
+    from m20_source_gate import preflight
+    source = preflight(launch.PROJECT)
     if args.fresh and args.level:
         ap.error("新档模式不注入关号。")
     gid = "G001" if args.fresh else args.level or launch.gid(input("隔离试玩关号（1–300）[G143]：").strip() or "G143")
@@ -37,10 +43,9 @@ def main():
             env.pop(key, None)
     if not args.fresh:
         env["GG_M15_DEV_LEVEL"] = gid
-    cmd = [launch.engine(), "--path", str(launch.PROJECT), "--log-file", str(case / "godot.log"),
-           *([] if args.fresh else [SCENE]), "--", "--test-user"]
+    cmd = command(launch.engine(), case, args.fresh)
     launch.write_json(case/"launch.json", {"type":"fresh natural isolated" if args.fresh else "isolated normal-growth C fixture, not natural",
-                      "gid":gid, "scene":"project default" if args.fresh else SCENE, "env":{k: env[k] for k in ("APPDATA","LOCALAPPDATA","TEMP","TMP")}})
+                      "preflight":source,"evidence_scope":"manual isolated play; not a formal QA receipt", "gid":gid, "scene":"project default" if args.fresh else SCENE, "env":{k: env[k] for k in ("APPDATA","LOCALAPPDATA","TEMP","TMP")}})
     print(gid, "独立测试档，不影响正常游戏。", case, flush=True)
     if args.prepare_only:
         return 0

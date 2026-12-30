@@ -1,0 +1,193 @@
+<meta charset=utf-8><body><script>
+window.onerror=(m,u,l)=>document.body.textContent=m+' line '+l
+let ids='cat healer fog mushroom bell longneck chicken home plot cart basket seed'.split(' '),out=[],issues=[],ctx,lines=[],pi=Math.PI
+let A='#ff7b19',Y='#ffbc08',G='#82ef04',M='#27f48b',T='#02eed6',R='#ff4947',V='#a496ff',B='#56caff',P='#ff78bc',W='#ffe0a5',D='#ff9a64'
+function cv(w,h=w){let a=document.createElement('canvas');a.width=w;a.height=h;return a}
+function group(x,y,r,s,t,fn){ctx.save();ctx.translate(x,y);ctx.rotate(r);ctx.scale(s,t);ctx.translate(-x,-y);fn();ctx.restore()}
+function path(c,d,w=6){let p=new Path2D;p.addPath(typeof d=='string'?new Path2D(d):d,ctx.getTransform());lines.push([p,c,w])}
+function o(c,x,y,r,b=r,w){let p=new Path2D;p.ellipse(x,y,r,b,0,0,2*pi);path(c,p,w)}
+function l(c,x,y,u,v,w){path(c,'M'+[x,y]+'L'+[u,v],w)}
+function plus(x,y,r){l(M,x-r,y,x+r,y);l(M,x,y-r,x,y+r)}
+function leaf(x,y,r,s=1,c=G){group(x,y,r,s,s,()=>path(c,'M'+[x,y]+'q-27 -28 0 -61q26 33 0 61Z',4.6))}
+function paint(w,h,s,x,y,fn,k=2){
+ let a=cv(w*k,h*k);ctx=a.getContext('2d');lines=[];ctx.setTransform(s*k,0,0,s*k,x*k,y*k);fn();ctx.resetTransform();ctx.lineJoin=ctx.lineCap='round'
+ for(let [wd,op,color] of [[5,.025,0],[4,.05,0],[3,.1,0],[2.4,.16,0],[1.91,.28,1],[1.58,.79,1],[1.31,.96,0],[1.05,1,0],[.71,.88,0],[.46,1,2],[.17,1,3]]){
+ ctx.globalAlpha=op
+ for(let [p,c,b] of lines){ctx.lineWidth=wd*b*s*k;ctx.strokeStyle=color==1?'#172039':color==2?'#fff5db':color==3?'#ffffff':c;ctx.stroke(p)}
+ }
+ let z=cv(w,h),g=z.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(a,0,0,w,h)
+ let data=g.getImageData(0,0,w,h),d=data.data
+ for(let i=0;i<d.length;i+=4){let alpha=d[i+3];if(alpha<5){d.fill(0,i,i+4);continue}
+ let step=alpha<48?24:alpha<155?12:6
+ for(let j=0;j<3;j++)d[i+j]=Math.round(d[i+j]/step)*step
+ d[i+3]=Math.round(alpha/5)*5
+ }
+ g.putImageData(data,0,0);return z
+}
+function save(n,f,a){out.push((n<7?'skins/m18_skin_':'scenes/m18_')+ids[n]+'_neon/'+f+'.png|'+a.toDataURL().split(',')[1])}
+// V2: only the named cells are emitted. Unaffected source pixels are retained by rebuild.py.
+function frame(n,i,life){
+ let j=i%4,q=[0,1,0,-1][j],e=i%2?1:-1,walk=i>=4&&i<8,step=walk?[1,0,-1,0][j]:0,happy=life&&i>=8&&i<12,sleep=life&&i>=12&&i<14,held=life&&i>=14,hurt=!life&&i>=12&&i<14,skill=!life&&i>=14,atk=!life&&(i>=8&&i<12||skill),power=atk?[-.45,.6,1,.26,0,0,-.7,1.13][i-8]:0,u=Math.max(0,power),joy=happy?[-.3,.65,1,.4][j]:0,
+ f=[262,286,254,283,287,288,282][n],cx=[155,157,156,151,155,154,157][n],sc=[.77,.70,.76,.71,.72,.71,.71][n],sway=held?e*.13:hurt?-.065+e*.044:step*.064+joy*.07,sy=sleep?.56+.026*e:hurt?.75+e*.09:1+.018*q-.09*Math.abs(step)-.13*Math.abs(joy)-.07*Math.abs(power),hop=held?17:Math.max(0,joy)*32,
+ swing=step+(held?e*.74:0),v=step*.1+q*.055+power*.32+joy*.17+(hurt?-.32:0),blink=(i==3||sleep),a=paint(256,256,sc,128-cx*sc,224-(f+hop)*sc,()=>{
+ const neutral=ctx.getTransform();
+ function eyes(c,x,y,d=31){
+ for(let b of [-1,1]){let X=x+b*d/2
+ if(held)o(c,X,y,b==1?6:4)
+ else if(hurt)path(c,'M'+[X-6,y-6]+'l12 12m0 -12l-12 12',4)
+ else if(happy||n==1&&!blink)path(c,'M'+[X-8,y+4]+'q8 -16 16 0',4.8)
+ else if(blink)path(c,'M'+[X-8,y]+'q8 6 16 0',4)
+ else l(c,X-9,y-(n==3?b*4:0),X+9,y+(n==3?-b*4:0),5)
+ }}
+ function rays(c,x,y){for(let b of [-1,0,1])l(c,x+12,y+b*14,x+25,y+b*25,4)}
+ group(cx,f/2,sway,1,1,()=>group(cx,f,0,1,sy,()=>{
+ if(!n){
+ if(walk && j==2){
+ for(const [hip,kx,ky,fx,fy] of [[76,70,226,67,254],[106,120,229,131,261],[159,153,228,147,250],[187,199,232,205,262]])
+   path(A,'M'+[hip,203]+'Q'+[kx,ky,fx,fy])
+ }else for(let [x,b,m] of [[76,-1,-1],[109,1,0],[161,-1,-.4],[187,1,.8]])l(A,x,203,x+23*m+b*swing*29,f-(walk&&b==e&&j>0?12:0))
+ l(A,70,202,197,202)
+ group(70,202,v*.57,1,1,()=>{
+ path(A,'M70 202C51 130 129 111 116 67C105 27 42 42 42 87')
+ group(43,100,-v*1.9,1,1,()=>{path(G,'M44 123Q17 100 42 113L42 101L45 115Q68 98 44 123',4);path(A,'M44 155Q24 118 44 123Q64 122 44 155Z',5)})})
+ group(202,201,v-.12,1,1,()=>{path(A,'M195 155L195 94L224 138M240 138L275 99L268 160');o(A,230,177,41,38);eyes(A,236,175)})
+ if(u && atk){ // separate, broad crescents grow out from the swiping paw
+ for(let k=0;k<3;k++){let X=250+12*k,Y0=239+k*5;
+ path(A,'M'+[X,Y0]+'q'+[17+4*u,-8,24+5*u,-27-u*9],6.8-k*.55)}
+ }
+ }
+ if(n==1){
+ path(M,'M93 285l-24 -6L93 226L124 258L128 285h13')
+ // redraw walking legs independently
+ if(walk&&j==2){lines.pop();path(M,'M93 226Q80 247 78 258L68 278L82 278',6);path(M,'M93 226Q111 247 114 259L120 285L133 285',6)}
+ else if(swing){lines.pop();for(let b of [-1,1])path(M,'M93 226l'+[b*(25+swing*29),33]+'l'+[b*12,26-(b*swing>0?15:0)]+'h13')}
+ group(93,226,v*.65,1,1,()=>{
+ path(M,'M93 226Q86 161 156 117M126 141L171 180');}) ;path(M,'M'+[93+78*Math.cos(v*.65)+46*Math.sin(v*.65),226+78*Math.sin(v*.65)-46*Math.cos(v*.65)]+'L'+[223+25*v,185]);group(93,226,v*.65,1,1,()=>{
+ o(M,181,91,39,37);eyes(M,187,91,28);path(W,'M179 129q8 10 0 19M192 127l4 11',4)
+ if(held){ctx.save();ctx.translate(-2,-11)}
+ group(177,66,held?-.05:v*.72,1,1,()=>{path(G,'M43 128C83 124 65 26 162 24C220 22 252 89 271 39Q266 77 217 55C151 39 157 112 43 128Z');path(G,'M60 121Q142 15 220 55M118 69l-25 5M146 51l-25 -7M140 55l-10 23',3.5)});if(held)ctx.restore()
+ })
+ group(215,285,-v*.25,1,1,()=>{path(M,'M214 285L223 184L207 152M223 184L248 151');plus(237,209,11+u*7)})
+ if(u){plus(276,169-u*48,10+u*6);plus(269,153,6);if(skill)plus(70,65,13)}
+ }
+ if(n==2){
+ group(151,151,v*.75,1-.12*u-(hurt?.11:0),1,()=>{path(V,'M32 156C20 85 239 73 242 151S102 291 91 231S251 160 242 209S49 230 69 123S300 39 142 118S38 253 134 197Q220 147 233 195Q232 256 266 226Q277 216 287 225')})
+ eyes(V,166+u*6,150,51)
+ if(u)for(let k=0;k<2;k++)o(B,232+u*37+k*25,147,10,25+u*27-k*15,4)
+ }
+ if(n==3){
+ if(walk&&j==2){path(R,'M132 240Q117 256 111 278');path(R,'M132 240Q146 257 159 283')}
+ else for(let b of [-1,1])l(R,132,240,132+b*(34+swing*31),283-(b*swing>0?14:0))
+ path(R,'M132 240L137 192');group(137,193,v*.7,1,1,()=>{
+ path(R,'M104 134Q90 213 158 187Q180 177 185 141');eyes(R,146,157,34)
+ group(142,129,-v*.84,1,1,()=>{path(R,'M80 69Q166 -18 220 77C305 125 265 168 163 137S32 178 22 136Q14 104 80 69Z');o(W,82,104,17);o(W,148,68,26);o(W,212,111,17)})
+ })
+ if(atk && (i==9||i==10||i==11||i==15)){
+ // Scoop under the brim and release sideways; the spore climbs only outside the cap.
+ let idx={9:0,10:1,11:2,15:3}[i]
+ let [ex,ey,wx,wy,bx,by]=[[174,227,226,207,237,197],[185,218,243,194,271,181],[177,219,222,203,291,158],[178,227,244,199,286,178]][idx]
+ path(R,'M137 199Q'+[154,215,ex,ey]+'Q'+[ex+16,ey+1,wx,wy]);path(R,'M'+[wx-5,wy+1]+'q6 4 12 -2',4.4)
+ o(W,bx,by,i==15?12:10)
+ if(i==15){path(Y,'M264 192q7 0 13 -5',4.2);o(W,298,170,4)}
+ }else{group(137,199,-v*1.8,1,1,()=>{path(R,'M137 199L179 218L199 197L217 191');if(u<.4)o(W,234,175,9+u*8)})}
+ }
+
+ if(n==4){
+ if(walk&&j==2){path(Y,'M65 258L51 268L44 282h11');path(Y,'M65 258L74 268L79 287h12')}
+ else for(let b of [-1,1])path(Y,'M65 258l'+[b*(18+15*swing),13]+'l-9 16h12')
+ path(Y,'M65 258L61 219M64 231L111 202M65 234L115 217')
+ o(Y,60,196,25)
+ if(held||happy||blink)eyes(Y,61,196,21)
+ else path(Y,'M45 191l12 5l-9 7M76 186l-10 8l12 3',4)
+ group(110,205,-v*.7,1,1,()=>{
+ path(Y,'M109 198C145 17 294 38 277 220');o(Y,210,54,18)
+ group(192,211,.12,1,1,()=>o(Y,192,211,88,17))
+ group(197,197,2*v,1,1,()=>{l(Y,197,197,187,244);o(Y,186,260,15)})
+ if(u){let k=4+4*u;path(Y,'M269 95q22 18 23 47',6);path(W,'M'+[278+k,83]+'q24 19 27 45',5);if(i==10)path(Y,'M297 75q15 11 21 25',4.1)}
+ })
+ }
+ if(n==5){
+ if(walk&&j==2){path(T,'M153 265Q140 271 135 280');path(T,'M153 265Q162 279 175 288')}
+ else for(let b of [-1,1])l(T,153,265,153+b*(21+21*swing),288-(b*swing>0?8:0))
+ let firing=atk&&[9,10,11,15].includes(i), neck=firing?({9:.205,10:.32,11:.245,15:.31})[i]:v
+ let x=153+neck*165,y=68+neck*neck*185
+ path(T,'M153 265C153 177 '+[153-220*neck,164,x,y])
+ group(x,y,firing?neck*.25:v,1,1,()=>{
+ leaf(x-35,y-7,-.84,.48,T);if(firing)leaf(x+42,y-38,.62,.49,T);else leaf(x+46,y-8,1.05,.5,T)
+ if(blink||hurt||happy)eyes(T,x+2,y-13,37)
+ else {o(T,x-16,y-10,10);o(T,x+22,y-17,16)}
+ if(firing){// continuous from forward lens. Ear points above the sightline.
+ let end=Math.max(x+65,302);l(B,x+38,y-17,end,y-17,i==10||skill?9:6.4);l(W,x+38,y-17,end,y-17,2.6)}
+ })
+ }
+ if(n==6){
+ if(walk&&j==2){path(Y,'M136 211Q114 228 99 245L117 271L98 274');path(Y,'M136 211Q158 223 170 251L184 277L201 272')}
+ else for(let b of [-1,1]){
+ let z=136+b*(60+(b>0?72:0)*(1-Math.abs(swing)) +swing*50),h=279-(b*swing>0?28:0);if(b<0){path(Y,"M136 211L"+[z,243]+"l"+[23,h-243]+"l-18 2");continue}
+ path(Y,'M136 211Q'+[136+b*(55+swing*42),222,z,h]+'l'+[b*15,b>0?-6:3])
+ }
+ group(136,210,v*.44,1,1,()=>{
+ path(Y,'M136 211L139 119M124 129Q94 141 80 156L119 188')
+ path(B,'M126 125L120 209M154 126L148 206')
+ group(138,111,-v*.88,1,1,()=>{
+ o(Y,137,89,28)
+ if(blink||hurt||held)eyes(Y,137,94,25)
+ else path(Y,'M106 93L167 78Q162 101 139 87Q124 115 106 93Z',4)
+ path('#b29ebb','M35 72C55 139 99 4 132 59C156 -18 187 107 209 79C178 93 154 14 132 59C102 18 74 130 35 72Z',4.7)
+ })
+ // Ball and hand are posed in the same coordinate space, not two independent tracks.
+ // Undo pose squash for the prop only. Contact is projected back to arm coordinates.
+ let key=walk?[[243,72],[251,102],[258,119],[250,94]][j]:
+      happy?[[248,59],[260,65],[263,67],[258,63]][j]:
+      sleep?[258,152]:held?[263,68]:hurt?[257,107]:
+      atk?({8:[239,64],9:[253,61],10:[260,56],11:[259,63],14:[236,68],15:[257,57]})[i]:[243,58];
+ let [bx,by]=key, rad=sleep?27:31
+ let arm=ctx.getTransform(),center=new DOMPoint(bx,by).matrixTransform(arm)
+ let t=new DOMPoint(center.x-neutral.a*8,center.y+neutral.d*(rad-1)).matrixTransform(arm.inverse())
+ let ex=198+.17*(t.x-233),ey=Math.max(146,t.y+22)
+ path(Y,'M154 129Q'+[181,149,ex,ey]+'Q'+[t.x-8,ey+4,t.x,t.y])
+ path(Y,'M'+[t.x-3,t.y+5]+'q3 1 9 -2',4)
+ ctx.save();ctx.setTransform(neutral.a,0,0,neutral.d,center.x,center.y)
+ group(0,0,i*.62,1,1,()=>{o(A,0,0,rad);l(A,-rad,0,rad,0,4);l(A,0,-rad,0,rad,4);
+ let c=rad*.70;path(A,'M'+[-c,-c]+'q'+[c*.95,c,0,2*c]+'M'+[c,-c]+'q'+[-c*.95,c,0,2*c],4)})
+ ctx.restore()
+ })
+ }
+ }))
+ if(sleep)path(B,'M216 86h15l-15 16h15 M239 '+(60+e*5)+'h23l-23 23h23',4)
+ if(held&&n==0)ctx.translate(92,0);if(held&&n==6)ctx.translate(-16,-34);if(held)path(Y,'M45 47c1 -24 36 -14 20 1l-9 9v6m0 11v1',5)
+ if(happy){if(n==0)ctx.translate(88,0);group(56,67,joy*.3,.7+joy*.35,.7+joy*.35,()=>path(P,'M56 85C4 46 50 38 56 57C67 28 104 54 56 85Z',5))}
+ if(hurt)path(R,'M44 59l12 18m4 -33l5 21',5)
+ })
+ if(!held&&!happy){
+ let pixels=a.getContext('2d').getImageData(0,0,256,256).data,idx=pixels.length-1
+ while(idx>3&&pixels[idx]<190)idx-=4
+ let yy=224-(idx>>10)
+ let t=cv(256);t.getContext('2d').drawImage(a,0,yy);return t
+ }
+ return a
+}
+function home(){
+return paint(768,640,1,0,0,()=>{
+ path(D,'M135 351L120 550Q352 539 578 526L556 311M131 549L132 409C132 355 196 355 196 409L196 544',11)
+ group(424,413,-.09,1,1,()=>{path(M,'M371 360h106v106H371ZM424 360v106M371 413h106',11)})
+
+ path(D,'M461 241l12 -66l54 10l-18 85',11)
+ path(M,'M119 345L317 144L595 304Z',12)
+ path(V,'M474 93C473 67 500 53 522 63C550 76 542 99 521 110C504 119 500 123 501 135',8);o(V,502,153,2.4,2.4,6)
+
+ });
+}
+const groups=['cat','healer','fog','mushroom','bell','longneck','chicken'];
+// rebuild.py supplies a whitelist. The HTML is offline and writes to the document only.
+const request=__M18R_REQUEST__;
+for(let row of request){
+ const [kind,index]=row;
+ if(kind==='home'){const a=home();out.push('home:default|'+a.toDataURL().split(',')[1]);
+ const t=cv(320,240),g=t.getContext('2d');g.imageSmoothingQuality='high';
+ g.drawImage(a,82,23,556,556,41,2,236,236);out.push('home:thumb|'+t.toDataURL().split(',')[1]);continue}
+ const [id,mode]=kind.split(':');for(let i of index){
+ const a=frame(groups.indexOf(id),i,mode==='life');out.push(kind+':'+i+'|'+a.toDataURL().split(',')[1]);}
+}
+document.body.textContent='BEGINPNG'+out.join('~')+'ENDPNG';
+</script>

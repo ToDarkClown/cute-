@@ -1,21 +1,136 @@
 extends Control
 ## Surface-only layers for the field album. Native buttons, card faces, focus and reads
-## are separate. No CanvasLayer, per-frame drawing, saving or collection authority here.
+## are separate. The optional turn is a short-lived compositor with no game state.
 enum Surface { DESK, POCKET, CREASE, RULE, GAUGE, TAB, MAT, FLOURISH, TURN }
 var kind:=Surface.RULE
 var tint:=Color("917552")
 var ratio:=0.0
 var selected:=false
 var tab_rail:=false
+# One real outgoing print + the already laid-out incoming spread. The back of
+# the turning leaf samples the incoming print, so lettering is never mirrored.
+# Project a flexible strip around its spine; solve the projected parabola per
+# pixel rather than producing dozens of strips, cracks, or per-frame readbacks.
+const TURN_SHADER := """
+shader_type canvas_item;
+render_mode unshaded;
+uniform sampler2D leaf_old : source_color, filter_linear, repeat_disable;
+uniform sampler2D leaf_new : hint_screen_texture, filter_linear, repeat_disable;
+uniform float amount;
+uniform float way;
+vec4 sheet(vec2 uv, vec2 scr, vec2 tex_per_page) {
+	float p = 1.0-amount;
+	float width = 0.468;
+	float x = (uv.x-0.5)*way/width;
+	float v = (uv.y-0.030)/0.937;
+	if (abs(x)>1.0 || v<0.0 || v>1.0) {return vec4(0.0);}
+	float bend_time = clamp(p + 0.105*(v-0.43)*sin(3.14159265*p),0.0,1.0);
+	float angle = 3.14159265*bend_time;
+	float lift = sin(angle);
+	float tip = cos(angle);
+	float bow = 0.69*lift;
+	// Stationary leaf on the far side is still old until the new reverse
+	// covers it. The uncovered side is the live destination beneath the curl.
+	vec4 base = x<0.0 ? texture(leaf_old,uv) : textureLod(leaf_new,scr,0.0);
+	float shadow = exp(-abs(x-tip-0.056*lift)/(0.018+0.135*lift));
+	base.rgb *= 1.0-0.28*lift*shadow;
+	float s = -1.0;
+	if (bow<0.0005) {
+		s = x / (tip>=0.0 ? max(tip,0.0001) : min(tip,-0.0001));
+	} else {
+		float a = tip+bow;
+		float d = a*a-4.0*bow*x;
+		if (d>=0.0) {
+			float t2=(a+sqrt(d))/(2.0*bow);
+			float t1=(a-sqrt(d))/(2.0*bow);
+			s=(t2>=0.0 && t2<=1.0) ? t2 : t1;
+		}
+	}
+	if (s<0.0 || s>1.0) {return base;}
+	float slope = tip+bow*(1.0-2.0*s);
+	float height = lift*s;
+	float source_v = (v+0.035*height-0.014*height*height)/(1.0-0.040*height);
+	if (source_v<0.0 || source_v>1.0) {return base;}
+	bool recto = slope>=0.0;
+	vec2 src=vec2(0.5+(recto ? way : -way)*width*s,0.030+0.937*source_v);
+	vec4 print_color = recto ? texture(leaf_old,src) : textureLod(leaf_new,scr+(src-uv)*tex_per_page,0.0);
+	float lighting = 1.0 - 0.14*lift*(0.38+0.62*s) - 0.10*lift*(1.0-smoothstep(0.0,0.45,abs(slope)));
+	float shine_dist = (s-0.66)*3.8;
+	float sheen = 0.09*lift*exp(-shine_dist*shine_dist);
+	print_color.rgb = print_color.rgb*lighting+vec3(1.0,0.89,0.67)*sheen;
+	print_color.rgb=mix(print_color.rgb,vec3(0.96,0.87,0.68),0.58*lift*smoothstep(0.994,1.0,s));
+	return print_color;
+}
+void fragment(){
+	// Screen-space displacement is derived from this very quad. In particular,
+	// canvas stretch, viewport Y-flip and embedded windows need no guessed scale.
+	vec2 uv_span = vec2(dFdx(UV.x),dFdy(UV.y));
+	vec2 scr_span = vec2(dFdx(SCREEN_UV.x),dFdy(SCREEN_UV.y));
+	vec2 mapping = scr_span / (sign(uv_span)*max(abs(uv_span),vec2(0.0000001)));
+	COLOR=sheet(UV,SCREEN_UV,mapping);
+}
+"""
+static var _leaf_shader:Shader
+var _leaf_material:ShaderMaterial
+var _copy:BackBufferCopy
+var _freeze:Texture2D
+var turn_direction:=1
 var turn_amount:=0.0:
 	set(v):
-		turn_amount=v
-		queue_redraw()
+		turn_amount=clampf(v,0,1)
+		if _leaf_material!=null:_leaf_material.set_shader_parameter("amount",turn_amount)
 
 func _ready()->void:
 	mouse_filter=MOUSE_FILTER_IGNORE
 	focus_mode=FOCUS_NONE
 	resized.connect(queue_redraw)
+	if kind==Surface.TURN:
+		hide()
+		_copy=BackBufferCopy.new()
+		_copy.copy_mode=BackBufferCopy.COPY_MODE_VIEWPORT
+		_copy.show_behind_parent=true
+		add_child(_copy)
+
+func capture_leaf(volume:Control,direction:int)->bool:
+	# Copy the previous rendered book once per deliberate turn, never per frame.
+	# The texture is transient and never reaches a file, wallet or save.
+	if not is_instance_valid(_copy) or volume.size.x<32 or volume.size.y<32:return false
+	var vp:=get_viewport()
+	var picture:=vp.get_texture().get_image()
+	if picture==null or picture.is_empty():return false
+	var xf:=vp.get_final_transform()*volume.get_global_transform_with_canvas()
+	var bounds:=xf*Rect2(Vector2.ZERO,volume.size)
+	var box:=Rect2i(Vector2i(bounds.position.round()),Vector2i(bounds.size.round()))
+	if box.size.x<16 or box.size.y<16 or not box.intersects(Rect2i(Vector2i.ZERO,picture.get_size())):return false
+	var frozen:=picture.get_region(box)
+	if frozen==null or frozen.is_empty():return false
+	if _leaf_material==null:
+		if _leaf_shader==null:
+			_leaf_shader=Shader.new()
+			_leaf_shader.code=TURN_SHADER
+		_leaf_material=ShaderMaterial.new()
+		_leaf_material.shader=_leaf_shader
+		material=_leaf_material
+	_freeze=ImageTexture.create_from_image(frozen)
+	_leaf_material.set_shader_parameter("leaf_old",_freeze)
+	set_meta("leaf_geometry",{"logical":str(volume.size),"from_pixels":str(box),"frame_pixels":str(picture.get_size()),"transform":str(xf)})
+	turn_direction=1 if direction>=0 else -1
+	_leaf_material.set_shader_parameter("way",float(turn_direction))
+	turn_amount=1.0
+	# Hidden Control children are not laid out by PanelContainer. Do not let
+	# the first flip run with its pre-layout footprint on a stretched desktop.
+	position=Vector2.ZERO
+	size=volume.size
+	show()
+	queue_redraw()
+	return true
+
+func clear_leaf()->void:
+	hide()
+	turn_amount=0.0
+	if _leaf_material!=null:_leaf_material.set_shader_parameter("leaf_old",null)
+	_freeze=null
+	queue_redraw()
 
 func _line(x:Vector2,y:Vector2,c:Color,w:=1.0)->void:
 	draw_line(x,y,c,w,true)
@@ -117,12 +232,5 @@ func _draw()->void:
 			var y:=h*.58
 			_line(Vector2(w*.55,y),Vector2(w-1,y),Color(tint,.42))
 		Surface.TURN:
-			# Only a brief curl at the free paper corner; no duplicate content, wallet or button hitbox.
-			if turn_amount<=.005:return
-			var edge:=clampf(minf(w,h)*.14,18,68)*turn_amount
-			var p:=Vector2(w*.956,h*.939)
-			var a:=p-Vector2(edge,0)
-			var b:=p-Vector2(0,edge*.70)
-			_poly([a+Vector2(1,2),b+Vector2(1,2),p+Vector2(1,2)],Color(.27,.23,.15,turn_amount*.24))
-			_poly([a,b,p],Color(.93,.86,.69,turn_amount*.90))
-			_line(a,b,Color(.48,.40,.28,turn_amount*.68),1.1)
+			# The uniform drives a single quad. When idle, the copy and quad are hidden.
+			if _freeze!=null:draw_texture_rect(_freeze,r,false)

@@ -113,6 +113,7 @@ var clock := 0.0
 var built := false
 var arrival := AudioStreamPlayer.new()
 var last_arrival_ms := -10000
+var return_focus: WeakRef
 
 func _ready() -> void:
 	add_child(arrival)
@@ -912,7 +913,14 @@ func enter(source: Object, art_source: Object, resume_scroll: bool = false) -> v
 	show()
 	_refresh_cards()
 	_start_ambient()
-	back.grab_focus()
+	# Return focus to the actual launch control, not Back (which would turn the
+	# next keyboard activation into an unintended exit from the entire park).
+	var target := return_focus.get_ref() as BaseButton if return_focus != null and resume_scroll else null
+	return_focus = null
+	if is_instance_valid(target) and is_ancestor_of(target) and target.is_visible_in_tree() and not target.disabled:
+		target.grab_focus()
+	else:
+		back.grab_focus()
 	# A cabinet return restores the same visit. Never replay the greeting there.
 	var now := Time.get_ticks_msec()
 	var bus := AudioServer.get_bus_index(WindowAudio.WINDOW_BUS)
@@ -928,6 +936,14 @@ func leave(opened_id: String = "") -> void:
 	if not opened_id.is_empty():
 		_remember(opened_id)
 	var focus := get_viewport().gui_get_focus_owner()
+	return_focus = null
+	if not opened_id.is_empty() and stalls.has(opened_id):
+		var tile: Control = stalls[opened_id]
+		var fallback := tile.get("action") as BaseButton
+		if focus is BaseButton and (tile.is_ancestor_of(focus) or focus == recent_hit):
+			return_focus = weakref(focus)
+		elif is_instance_valid(fallback):
+			return_focus = weakref(fallback)
 	hide()
 	if is_instance_valid(focus) and is_ancestor_of(focus):
 		focus.release_focus()

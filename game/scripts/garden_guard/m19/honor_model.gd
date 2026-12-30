@@ -1,5 +1,7 @@
 extends "res://scripts/garden_guard/m14/economy_model.gd"
 ## Formal host only. No battle rolls, visibility, input or economic policy are replaced.
+signal graduation_committed(run_id:String)
+
 const Honors19 = preload("res://scripts/garden_guard/m19/honors.gd")
 
 func m19_honor_snapshot()->Dictionary:
@@ -61,7 +63,11 @@ func settle()->bool:
 	if after.is_empty() or before.is_empty():return true
 	if after.complete and not before.complete:_m19_new_message("%s · 守护纪念章"%str(after.region))
 	if after.treasure_complete and not before.treasure_complete:_m19_new_message("%s · 寻宝全收集"%str(after.region))
-	if after.graduate and not before.graduate:_m19_new_message("三百关守护完成 · 毕业纪念册已开启")
+	if after.graduate and not before.graduate:
+		_m19_new_message("毕业合影已入册")
+		# super.settle() already committed this victory via the canonical wallet.
+		# A duplicate call or a failed write never reaches this transition.
+		graduation_committed.emit(str(state.battle.id))
 	if not _m19_messages.is_empty():_m19_queue_checkpoint()
 	return true
 

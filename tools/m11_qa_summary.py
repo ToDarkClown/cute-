@@ -61,7 +61,7 @@ def main():
     for g in failmaps:
         for s in groups[g]:
             q=s["sums"];P.append(f"|{g}|{s['policy']}/{s['roster']}|W{s['failed_wave']}/{s['hp']}|{s['roster_desc']}；收{q.get('harvest',0)}/招{q.get('recruit',0)}/进{q.get('E1',0)+q.get('E2',0)}|{s['reason']}；漏{s['leaks']}；{s['receipt']}|")
-    P+=["","## 技术失败"]+[f"- {x['level']} {x.get('gate_failures')} {x['receipt']}" for x in tech]+["","## 最多三组实际试玩","1. G003：新档真实天赋购买、免费解锁、4+4与主动技能设置。","2. G006：4粮长颈、首次真实远程威胁、技能耗粮及换装。","3. G291：后期怪潮、新攻击辨识度、真实打断及追击；无需强刷牌或必须通关。","先单独双击 tools/play_m11_fx.cmd 查看全部40态受控攻击。"]
+    P+=["","## 技术失败"]+[f"- {x['level']} {x.get('gate_failures')} {x['receipt']}" for x in tech]+["","## 最多三组实际试玩","1. G003：新档真实天赋购买、免费解锁、4+4与主动技能设置。","2. G006：4粮长颈、首次真实远程威胁、技能耗粮及换装。","3. G291：后期怪潮、新攻击辨识度、真实打断及追击；无需强刷牌或必须通关。","历史 M11 攻击对照见既有专项回执，不作为当前验收入口。"]
     md("M11-待项目方真人验证关卡清单.md",P)
     o.out.mkdir(parents=True,exist_ok=True)
     (o.out/"normal.json").write_text(json.dumps({"scope":"actual terminal receipts only","battles":rows,"failed_maps":failmaps,"technical":tech,"controls":controls},ensure_ascii=False),encoding="utf8")

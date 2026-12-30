@@ -4,7 +4,7 @@ import argparse,json,os,subprocess,sys,time
 from pathlib import Path
 import play_m3,run_s5_runtime as rt
 R=rt.ROOT
-def menu(*a):return ["cmd.exe","/d","/c",str(R/"tools/play_m3_batch2.cmd"),*a]
+def menu(*a):return tool("play_m3_batch2.py","--legacy-test",*a)
 def tool(name,*a):return [sys.executable,"-B","-X","utf8",str(R/"tools"/name),*a]
 def rtcase(s):return tool("run_s5_runtime.py",s,"--timeout","140")
 def matrix():

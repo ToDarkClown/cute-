@@ -9,6 +9,7 @@ import play_m14 as legacy
 from studio_guard import desktop_lock, run_guarded, native_engine, check_memory
 from m14_pack_window import Window
 from check_assets import engine_errors
+from m20_source_gate import preflight,verify_live
 
 ROOT=Path(__file__).resolve().parents[1]
 GAME=ROOT/'game'
@@ -50,6 +51,7 @@ def banks(userdir):
     return {name:sha(legacy.clean(p)) for name in ('state.a','state.b') if (p:=userdir/'players/slot-main'/name).is_file()}
 def run(case,src_run=None,timeout=360):
     if not 15<=timeout<=900:raise ValueError('short test time only')
+    preflight(GAME)
     config=(GAME/'project.godot').read_text('utf-8-sig')
     if f'run/main_scene="{SCENE}"' not in config or f'config/custom_user_dir_name="{NS}"' not in config:raise ValueError('formal main scene/namespace not registered; no candidate substitution')
     if not legacy.idle():raise RuntimeError('game or Godot already in use')
@@ -113,6 +115,10 @@ def run(case,src_run=None,timeout=360):
     if ro and (after or receipt is not None):issues.append('decline must leave bank and consent empty')
     if not ro and (not after or receipt!=want):issues.append('formal save or explicit synthetic receipt unavailable')
     if not plain and (not result.get('complete') or result.get('failures') or not result.get('checks')):issues.append('real native observer incomplete or failed')
+    if not plain and result.get("complete"):
+        try: verify_live(result.get("ready",{}).get("source_witness",{}),GAME)
+        except (ValueError,OSError,KeyError,TypeError) as exc: issues.append(str(exc))
+    info["qualification_scope"]="native formal source with live witness" if not plain else "terms/cold-start process check only; no full runtime source signature"
     verification=dict(info,ok=not issues,exit_code=code,errors=errors,notes=notes,issues=issues,checks=len(result.get('checks',[])),failures=result.get('failures',[]),banks_after=after,terms_after=receipt,legacy_untouched=safe)
     if plain and not ro and origin:
         expected='G002' if origin[2]['case']=='loss' else 'G004'

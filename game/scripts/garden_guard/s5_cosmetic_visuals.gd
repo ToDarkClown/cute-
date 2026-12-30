@@ -387,6 +387,8 @@ func apply(sprite: AnimatedSprite2D, actor: String, context: String, outfit: Dic
 			and sprite.has_meta("battle_sheet")
 		if not keep_battle_sheet:
 			set_body_frames(sprite,frames(actor,context,outfit))
+		elif sprite.sprite_frames != null and sprite.sprite_frames.has_meta(&"m18_skin"):
+			set_body_frames(sprite, sprite.get_meta("battle_sheet"))
 		rig.bind(sprite, extra_poses.get(key, config.poses.get(key, default_poses)))
 		equip_accessories(rig, actor, key, outfit)
 		rig.equip_m18(outfit)
@@ -423,8 +425,8 @@ func equip_accessories(rig: Node2D, actor: String, key: String, outfit: Dictiona
 			# F1 HD life rig supplies measured ear roots per frame. Actual F1 battle
 			# cells use their own landmarks. No legacy crown offsets or tilted brims.
 			var points:Dictionary={}
-			if key.ends_with("/battle"):
-				var frames:SpriteFrames=rig.body.sprite_frames
+			var frames:SpriteFrames=rig.body.sprite_frames
+			if key.ends_with("/battle") and frames != null and not frames.has_meta(&"m18_skin"):
 				if not m16_battle_pins.has(frames):
 					m16_battle_pins[frames]=Shop.Wardrobe16.battle_ear_tracks(frames)
 				points=m16_battle_pins[frames]

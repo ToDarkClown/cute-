@@ -47,7 +47,7 @@ class MainlineWatcher extends Node:
 
 func run()->void:
 	var c:=MInput.read(self,"m67_play")
-	if c.is_empty():push_error("使用 tools/play_m67.cmd · 隔离工作区签名");quit(2);return
+	if c.is_empty():push_error("使用 python -B -X utf8 tools/play_m67.py --legacy-test · 隔离工作区签名");quit(2);return
 	var m=MInput.model(c)
 	if m==null:verify(false,"M67 model refused");write_report(false);quit(1);return
 	checkpoint_file=report_path.get_base_dir()+"/progress.json"

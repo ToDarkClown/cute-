@@ -1,0 +1,37 @@
+{
+  "complete": true,
+  "source_before": {
+    "game/project.godot": "108be25aeb7cd209a494605be91fd3c087eff5d68282c88d03b0041700231074",
+    "game/scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+    "game/scripts/garden_guard/m19/honor_model.gd": "422ba322fac7c89aac84eed18e0e2b42e292a706180d6278229a0a72545eb6d0",
+    "game/scripts/garden_guard/m19/honor_book.gd": "c6b70aae9cd62d407fca229181ab5ed51d7b4b8df31557ae8d812c90c0f059bd",
+    "game/scripts/garden_guard/m19/collection_navigation.gd": "ea9062b0b7f11fae1e588610cf038b3b54d4cb38cc20104cee0c58285621ebed",
+    "game/scripts/garden_guard/m20/graduation_show.gd": "2ccf979612837e528b657bcc0f938a354b7d51bcd50dcacf3cfb4ec6b8f23d6f",
+    "game/tests/m20_graduation_test.gd": "b48a38c760fa35f301c51b3c806b837a974fc7254a8de6d344e5d8055a31d2c9",
+    "game/tests/m20_formal_source.gd": "9784413268c7f36f2a952398aeaee8fb5c829665b2e8d752884801a698a832b0",
+    "tools/m20_graduation_qa.py": "ab4990a186cb85c38dec41fa7dbf4024bc1b3901b785d29bfe3d5b74ddc7ac10"
+  },
+  "source_after": {
+    "game/project.godot": "108be25aeb7cd209a494605be91fd3c087eff5d68282c88d03b0041700231074",
+    "game/scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+    "game/scripts/garden_guard/m19/honor_model.gd": "422ba322fac7c89aac84eed18e0e2b42e292a706180d6278229a0a72545eb6d0",
+    "game/scripts/garden_guard/m19/honor_book.gd": "c6b70aae9cd62d407fca229181ab5ed51d7b4b8df31557ae8d812c90c0f059bd",
+    "game/scripts/garden_guard/m19/collection_navigation.gd": "ea9062b0b7f11fae1e588610cf038b3b54d4cb38cc20104cee0c58285621ebed",
+    "game/scripts/garden_guard/m20/graduation_show.gd": "2ccf979612837e528b657bcc0f938a354b7d51bcd50dcacf3cfb4ec6b8f23d6f",
+    "game/tests/m20_graduation_test.gd": "b48a38c760fa35f301c51b3c806b837a974fc7254a8de6d344e5d8055a31d2c9",
+    "game/tests/m20_formal_source.gd": "9784413268c7f36f2a952398aeaee8fb5c829665b2e8d752884801a698a832b0",
+    "tools/m20_graduation_qa.py": "ab4990a186cb85c38dec41fa7dbf4024bc1b3901b785d29bfe3d5b74ddc7ac10"
+  },
+  "isolation": "D:\\code\\rabbit new art\\cute-\\tmp\\s5_m20_graduation_test_1a33de87cc554f04ada0d9062059d6c2",
+  "code": 0,
+  "seconds": 22.125,
+  "exit_verified": true,
+  "fatal": [],
+  "notes": [],
+  "assertions": 33,
+  "screenshots": [
+    "graduation-entrance.png",
+    "graduation-group.png",
+    "graduation-replay-still.png"
+  ]
+}

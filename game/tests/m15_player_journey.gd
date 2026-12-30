@@ -38,8 +38,13 @@ func run()->void:
 	var m=app.model
 	opening.merge({"id":host.current,"scene":scene,"namespace":ns,"actual_user_dir":userdata,"host":host.get_script().resource_path,"model":m.get_script().resource_path,"initial_wallet":m.state.profile.coins,"cleared":m.state.profile.cleared.duplicate(),"engine":Engine.get_version_info(),"fresh_slot":not host.had_save})
 	if not require_(not m.m67_quick and not opening.host.begins_with("res://tests/") and not opening.model.begins_with("res://tests/"),"normal wallet, no dev/quick/QA host or model"):return
+	var live:Dictionary=preload("res://tests/m20_formal_source.gd").inspect(host,app)
+	opening["source_witness"]=live
+	if not require_(live.ok,"same-process M20 formal source: "+str(live.issues)):return
 	await observe_game()
 	write_report(failures.is_empty());quit(0 if failures.is_empty() else 1)
+func expected_journey_model()->String:
+	return "res://scripts/garden_guard/m19/honor_model.gd"
 func observe_game()->void:
 	var m=app.model
 	match task:
