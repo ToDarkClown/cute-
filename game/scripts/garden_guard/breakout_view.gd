@@ -1,19 +1,19 @@
 extends "res://scripts/garden_guard/breakout_art.gd"
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const Craft = preload("res://scripts/garden_guard/s8_craft_frame.gd")
 const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 
 const Cabinet = preload("res://scripts/garden_guard/breakout_cabinet.gd")
 const BrickArt = preload("res://scripts/garden_guard/breakout_art.gd")
 const FX_CAP := 52
 const PARTICLE_CAP := 160
-## The bottom timber rail: serve button, help chip, live effects, cabinet tools.
-const POWER_BAR := Rect2(152, 347, 112, 30)
-const HELP_BAR := Rect2(112, 348, 28, 28)
-const COIN_PLATE := Rect2(364, 11, 92, 38)
-const POWER_COLUMNS := 4
-const POWER_CELL := Vector2(28, 15)
+## Bottom timber rail: dynamic serve/vital pod on left + spacious 296px buff bay on right; system keys moved to top-right.
+const VITAL_POD := Rect2(12, 347, 118, 34)
+const POWER_BAR := Rect2(143, 350, 286, 28)
+const HELP_BAR := Rect2(338, 18, 24, 24)
+const COIN_PLATE := Rect2(236, 10, 96, 42)
 const POWER_VISIBLE := 8
-const REWARD := Vector2(405, 31)
+const REWARD := Vector2(252, 31)
 const CAPSULE_TEX := {
 	"triple": "scene/breakout/brk_capsule_triple",
 	"storm": "scene/breakout/brk_capsule_storm",
@@ -375,14 +375,15 @@ func _draw() -> void:
 	var a := activity
 	var s: Dictionary = a.breakout
 	draw_header(a)
+	draw_vital_pod(a, s)
 	draw_power_bar(s)
+	var danger_on: bool = int(a.lives) <= 1 and not a.ended
+	var lit_jewels := clampi(int(floor(float(a.combo) / 2.0)), 0, 4)
+	Craft.draw_side_jewels(self, 10.5, 112.0, 294.0, 4, lit_jewels, danger_on, 2.5, clock, reduced)
+	Craft.draw_side_jewels(self, 469.5, 112.0, 294.0, 4, lit_jewels, danger_on, 2.5, clock, reduced)
 	var shake := _shake_offset()
-	if fever_glow > 0.02 and not reduced:
-		var fv := fever_glow * (0.68 + 0.32 * sin(clock * 5.2))
-		var r := Rules.FIELD
-		draw_rect(r, Color("ffd96a", 0.06 * fv))
-		draw_rect(r.grow(-1.0), Color("ffd96a", 0.34 * fv), false, 2.6)
-		draw_rect(r.grow(-4.0), Color("fff6c7", 0.18 * fv), false, 1.2)
+	if (fever_glow > 0.02 or danger_on) and not a.ended:
+		Craft.draw_stage_well(self, Rules.FIELD, 7.0, fever_glow, 1.0 if danger_on else 0.0, clock, reduced)
 	if clear_flash > 0.01 and not reduced:
 		draw_rect(Rules.FIELD, Color("fff8dc", 0.18 * clear_flash))
 	draw_set_transform(shake)
@@ -470,91 +471,128 @@ func draw_special_brick_fx(a: Dictionary, s: Dictionary) -> void:
 				line(c, c + Vector2(corner[2]), col, 1.8)
 
 func draw_header(a: Dictionary) -> void:
-	# 浅木底上用深褐字加一道奶油高光，像烙在木牌上，远看也清楚。
-	text_at("弹球消砖", Vector2(25, 30.2), 21, Color("fff3d6", 0.85), false, bold_font)
-	text_at("弹球消砖", Vector2(24, 29), 21, Color("5b3423"), false, bold_font)
+	# 左上标题刻在蜂蜜柚木顶框上，紧挨金色砖块徽章
+	text_at("弹球消砖", Vector2(47, 28), 14, Craft.INK, false, bold_font)
 	var step: int = int(a.stage)
 	var headline := "第 %d 关 · %s" % [step, stage_name]
-	# The board number gives a small hop when a new one opens.
-	var score_text := str(a.score)
-	var headline_px := roundi(11.0 * (1.0 + .22 * stage_pop))
-	var score_px := roundi((16.0 if score_text.length() > 6 else 20.0) * (1.0 + .10 * score_pop))
-	if font.get_string_size(headline, HORIZONTAL_ALIGNMENT_LEFT, -1, headline_px).x > 119.0:
+	var headline_px := roundi(9.5 * (1.0 + .16 * stage_pop))
+	if font.get_string_size(headline, HORIZONTAL_ALIGNMENT_LEFT, -1, headline_px).x > 86.0:
 		headline = "第 %d 关" % step
-	text_at(headline, Vector2(25.6, 47.8), headline_px, Color("fff3d6", 0.7))
-	text_at(headline, Vector2(25, 47), headline_px, Color("6b4227"))
-	text_at("分数", Vector2(206, 23), 9, MUTED, true)
-	text_at(score_text, Vector2(206, 45), score_px, INK, true, bold_font)
+	text_at(headline, Vector2(47, 43), headline_px, Craft.INK_SOFT)
+	# 居中左：暖羊皮纸凹槽得分表 + 鲜明连击胶囊
+	var sw := Cabinet.SCORE_WELL
+	var score_text := str(a.score)
+	var score_px := roundi((15.0 if score_text.length() > 5 else 18.0) * (1.0 + .10 * score_pop))
 	if a.combo >= 2:
-		var combo_col := Color("d45d2a") if a.combo >= 8 else (Color("c88424") if a.combo >= 5 else Color("c2704a"))
-		var combo_px := 13 if a.combo >= 8 else (11 if a.combo >= 5 else 10)
-		text_at("×%d" % mini(999, a.combo), Vector2(226, 24), combo_px, combo_col, false, bold_font)
-	text_at("生命", Vector2(312, 23), 9, MUTED, true)
-	var life_on := Journal.texture("scene/breakout/brk_life_on")
-	var life_off := Journal.texture("scene/breakout/brk_life_off")
-	for i in range(3):
-		var p := Vector2(298 + i * 14, 37)
-		var ltex := life_on if i < a.lives else life_off
-		if ltex != null:
-			draw_texture_rect(ltex, Rect2(p.x - 6.0, p.y - 6.0, 12.0, 12.0), false)
-		else:
-			draw_circle(p, 4.4, Color("ef9980") if i < a.lives else Color("574235"), true, -1, true)
-	# The enamel coin plate carries the one number a run is paid on.
-	var enamel_muted := Color("cfe0c8")
-	text_at("预计金币", Vector2(372, 22), 8, enamel_muted)
+		text_at("得分", Vector2(sw.position.x + 10.0, 22.0), 9, Craft.INK_SOFT)
+		var c_str := "×%d" % mini(999, a.combo)
+		var cw := (bold_font if bold_font != null else font).get_string_size(c_str, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x + 10.0
+		var pill := Rect2(sw.end.x - cw - 6.0, 13.0, cw, 13.0)
+		var c_top := Color("ff9a44") if a.combo >= 8 else (Color("ffcf5c") if a.combo >= 5 else Color("fce6ad"))
+		var c_bot := Color("d94f2b") if a.combo >= 8 else (Color("e69a24") if a.combo >= 5 else Color("ecc878"))
+		var c_ink := Color("fffdf6") if a.combo >= 8 else Color("4a2606")
+		Craft.draw_grad_round(self, pill, 5.0, c_top, c_bot, 4)
+		text_at(c_str, Vector2(pill.get_center().x, pill.position.y + 10.0), 9, c_ink, true, bold_font)
+	else:
+		text_at("得分", Vector2(sw.get_center().x, 22.0), 9, Craft.INK_SOFT, true)
+	text_at(score_text, Vector2(sw.get_center().x, 44.0), score_px, Craft.INK, true, bold_font)
+	# 居中右：暖羊皮纸凹槽预计金币窗 + 档位进度金条
+	var cw_rect := Cabinet.COIN_WELL
 	var coin_tex := Journal.texture("scene/breakout/brk_coin")
 	if coin_tex != null:
-		draw_texture_rect(coin_tex, Rect2(370, 29, 12, 12), false)
+		draw_texture_rect(coin_tex, Rect2(cw_rect.position.x + 8.0, 17.0, 14.0, 14.0), false)
 	else:
-		glyph("gold", Vector2(376, 35), GOLD, 4.6)
-	text_at("+" + CoinFormat.format(projected), Vector2(386, 41), 16, Kit.COIN_LIGHT, false, bold_font)
+		glyph("gold", Vector2(cw_rect.position.x + 15.0, 24.0), GOLD, 5.0)
+	text_at("+" + CoinFormat.format(projected), Vector2(cw_rect.position.x + 25.0, 29.0), 14, Craft.NUM_CARAMEL, false, bold_font)
 	var tier := "满档"
+	var tier_ratio := 1.0
 	if a.score < int(tiers[0]):
 		tier = "%d/%d" % [a.score, int(tiers[0])]
+		tier_ratio = clampf(float(a.score) / maxf(1.0, float(tiers[0])), 0.0, 1.0)
 	elif a.score < int(tiers[1]):
 		tier = "%d/%d" % [a.score, int(tiers[1])]
-	text_at_right(tier, 450, 41, 8, enamel_muted if a.score < int(tiers[1]) else GOLD.lightened(.2))
+		tier_ratio = clampf(float(a.score - int(tiers[0])) / maxf(1.0, float(int(tiers[1]) - int(tiers[0]))), 0.0, 1.0)
+	text_at_right(tier, cw_rect.end.x - 8.0, 28.0, 8.5, Craft.INK_SOFT if a.score < int(tiers[1]) else Craft.SAGE_GOOD)
+	Craft.draw_gold_bar(self, Rect2(cw_rect.position.x + 9.0, 39.0, cw_rect.size.x - 18.0, 4.5), tier_ratio, a.score >= int(tiers[1]), false)
 	if payout_pulse > 0.0 and not reduced:
-		draw_arc(Vector2(376, 35), 7.0 + 5.0 * (1.0 - payout_pulse / .62), 0, TAU, 20,
-			Color(GOLD, payout_pulse), 1, true)
+		draw_arc(Vector2(cw_rect.position.x + 15.0, 24.0), 7.5 + 5.0 * (1.0 - payout_pulse / .62), 0, TAU, 20,
+			Color(GOLD, payout_pulse), 1.5, true)
+
+## 底栏左侧动态位：开球飞行期间平滑化为【生命爱心 + 活跃球数】实时仪（告别发球中灰置废键）！
+func draw_vital_pod(a: Dictionary, s: Dictionary) -> void:
+	var holding: bool = s.balls.any(func(ball): return ball.hold > 0.0)
+	var ready: bool = not a.ended and a.ready_for <= 0 and a.stage_wait <= 0 \
+		and s.serve_in <= 0 and (a.await_launch or holding)
+	if ready or a.paused:
+		return
+	Craft.draw_enamel_well(self, VITAL_POD, 9.0, "parchment", 0.25 if int(a.lives) <= 1 else 0.0)
+	var life_on := Journal.texture("scene/breakout/brk_life_on")
+	var life_off := Journal.texture("scene/breakout/brk_life_off")
+	var danger_hop := 0.0 if (reduced or int(a.lives) > 1) else absf(sin(clock * 8.0)) * 2.0
+	for i in range(3):
+		var p := Vector2(VITAL_POD.position.x + 16.0 + float(i) * 16.0, VITAL_POD.get_center().y - (danger_hop if i == 0 else 0.0))
+		var ltex := life_on if i < a.lives else life_off
+		if ltex != null:
+			draw_texture_rect(ltex, Rect2(p.x - 6.5, p.y - 6.5, 13.0, 13.0), false)
+		else:
+			draw_circle(p, 4.8, Color("e6634c") if i < a.lives else Color("cbb79b"), true, -1, true)
+	var div_x := VITAL_POD.position.x + 68.0
+	draw_line(Vector2(div_x, VITAL_POD.position.y + 7.0), Vector2(div_x, VITAL_POD.end.y - 7.0), Color("c4a06d", 0.72), 1.1, true)
+	var ball_p := Vector2(div_x + 14.0, VITAL_POD.get_center().y)
+	draw_circle(ball_p, 5.2, Color("9a6212"), true, -1, true)
+	draw_circle(ball_p, 4.2, Color("f6c544"), true, -1, true)
+	draw_circle(ball_p - Vector2(1.3, 1.3), 1.4, Color("fffbe0"), true, -1, true)
+	var active_n := maxi(1, s.balls.size())
+	text_at("×%d" % active_n, Vector2(div_x + 23.0, VITAL_POD.get_center().y + 4.5), 12, Craft.INK, false, bold_font)
 
 func draw_power_bar(s: Dictionary) -> void:
-	var index := 0
-	var chip_tex := Journal.texture("scene/breakout/brk_tray_chip")
+	var active: Array[String] = []
 	for kind in Data.POWER_ORDER:
-		if not s.powers.has(kind):
-			continue
-		if index >= POWER_VISIBLE:
-			text_at("+%d" % (s.powers.size() - POWER_VISIBLE), POWER_BAR.end + Vector2(2, -4), 8, MUTED)
-			break
+		if s.powers.has(kind):
+			active.append(kind)
+	if active.is_empty():
+		text_at("击碎彩砖掉落强化道具 · 实时倒计时",
+			Vector2(POWER_BAR.get_center().x, POWER_BAR.get_center().y + 4.0),
+			10, Color("fff6e0", 0.86), true)
+		return
+	var shown := mini(active.size(), POWER_VISIBLE)
+	var gap := 4.0 if shown <= 5 else 2.5
+	var max_w := 54.0 if shown <= 5 else floorf((POWER_BAR.size.x - gap * float(shown - 1)) / float(shown))
+	var card_w := minf(max_w, floorf((POWER_BAR.size.x - gap * float(shown - 1)) / float(shown)))
+	var card_h := POWER_BAR.size.y
+	for i in range(shown):
+		var kind := active[i]
 		var left: float = s.powers[kind]
 		var full: float = Data.POWERS[kind][1]
 		var ratio := clampf(left / maxf(.001, full), 0.0, 1.0)
 		var tint := power_tint(kind)
-		var cell := Vector2(index % POWER_COLUMNS, floori(float(index) / POWER_COLUMNS))
-		var p := POWER_BAR.position + cell * POWER_CELL
-		var bounds := Rect2(p, POWER_CELL - Vector2.ONE)
+		var bounds := Rect2(POWER_BAR.position.x + float(i) * (card_w + gap), POWER_BAR.position.y, card_w, card_h)
 		var flash := clampf(1.0 - (clock - float(power_flash.get(kind, -9.0))) * 2.2, 0.0, 1.0)
 		var warning := left <= 3.0 and not reduced
-		var pulse := .72 + .28 * absf(sin(clock * 5.0)) if warning else 1.0
-		# The chip fades over its last third of a second instead of vanishing.
+		var pulse := .66 + .34 * absf(sin(clock * 7.5)) if warning else 1.0
 		var fade := clampf(left / .34, 0.0, 1.0)
-		if chip_tex != null:
-			draw_texture_rect(chip_tex, bounds, false, Color(1.0, 1.0, 1.0, .35 + .65 * fade))
-		else:
-			slab(bounds, Color(Color("fdf6e4"), .35 + .65 * fade), 4)
+		var bg_top := Color("fff0ec") if warning else Color("fffcf4")
+		var bg_bot := Color("fad8ce") if warning else Color("f3e2c2")
+		var rim_c := Color("d94c36") if warning else Color("b38348")
+		Craft.draw_grad_round(self, bounds, 6.0, Color(bg_top, (.4 + .6 * fade) * pulse), Color(bg_bot, (.4 + .6 * fade) * pulse), 4)
+		Craft.draw_round_stroke(self, bounds, 6.0, Color(rim_c, .92 * fade), 1.3 if warning else 1.1, 4)
 		if flash > 0.0:
-			slab(bounds, Color(tint, .24 * flash), 4)
-		power_icon(kind, p + Vector2(1.0, 0.0), Color(1.0, 1.0, 1.0, pulse * (.4 + .6 * fade)))
-		var sec_ink := Color("c2704a") if left <= 3.0 else INK
+			Craft.draw_grad_round(self, bounds, 6.0, Color(tint, .26 * flash), Color(tint, .14 * flash), 4)
+		var compact := card_w < 42.0
+		power_icon(kind, bounds.position + Vector2(2.0 if compact else 4.0, 2.0), Color(1.0, 1.0, 1.0, pulse * (.45 + .55 * fade)))
+		var sec_ink := Color("c43822") if left <= 3.0 else Craft.INK
 		var sec_num := ceili(left)
-		var sec_px := 8 if sec_num >= 10 else 9
-		text_at(str(sec_num), p + Vector2(20.5, 10.0), sec_px, Color(sec_ink, pulse * (.4 + .6 * fade)), true, bold_font)
-		draw_rect(Rect2(p + Vector2(15.6, 11.6), Vector2(9.2 * ratio, 1.4)), Color(tint.darkened(0.24), .92 * fade))
-		index += 1
-	if index == 0:
-		text_at("强化道具会显示在这里", Vector2(POWER_BAR.position.x + POWER_BAR.size.x * .5, POWER_BAR.position.y + 18),
-			10, Color(MUTED, .75), true)
+		var sec_txt := "%ds" % sec_num if not compact else str(sec_num)
+		var sec_px := 8 if (compact and sec_num >= 10) else (9 if compact else 10)
+		text_at_right(sec_txt, bounds.end.x - (3.0 if compact else 5.0), bounds.position.y + 14.5, sec_px,
+			Color(sec_ink, pulse * (.45 + .55 * fade)), bold_font)
+		# 底部高对比倒计时条
+		var bar_r := Rect2(bounds.position.x + 4.0, bounds.end.y - 6.5, bounds.size.x - 8.0, 3.2)
+		Craft.draw_grad_round(self, bar_r, 1.6, Color(0.32, 0.20, 0.09, 0.22 * fade), Color(0.32, 0.20, 0.09, 0.18 * fade), 3)
+		var fw := bar_r.size.x * ratio
+		if fw >= 2.0:
+			var bar_col := Color("e04a34") if warning else tint.darkened(0.08)
+			Craft.draw_grad_round(self, Rect2(bar_r.position, Vector2(fw, bar_r.size.y)), 1.6, Color(bar_col, .95 * fade), Color(bar_col.darkened(0.14), .95 * fade), 3)
 
 func describe_tooltip(p: Vector2) -> String:
 	var a := activity
@@ -565,16 +603,21 @@ func describe_tooltip(p: Vector2) -> String:
 	if COIN_PLATE.has_point(p):
 		return "当前预计可得 %s 金币（按有效得分与过关数结算，徽章条件单独计算）。" % CoinFormat.format(projected)
 	if POWER_BAR.has_point(p):
-		var cell := ((p - POWER_BAR.position) / POWER_CELL).floor()
-		var index := int(cell.y) * POWER_COLUMNS + int(cell.x)
+		var active: Array[String] = []
 		for kind in Data.POWER_ORDER:
-			if not a.breakout.powers.has(kind):
-				continue
-			if index == 0:
+			if a.breakout.powers.has(kind):
+				active.append(kind)
+		var shown := mini(active.size(), POWER_VISIBLE)
+		if shown > 0:
+			var gap := 4.0 if shown <= 5 else 2.5
+			var max_w := 54.0 if shown <= 5 else floorf((POWER_BAR.size.x - gap * float(shown - 1)) / float(shown))
+			var card_w := minf(max_w, floorf((POWER_BAR.size.x - gap * float(shown - 1)) / float(shown)))
+			var idx := int(floorf((p.x - POWER_BAR.position.x) / maxf(1.0, card_w + gap)))
+			if idx >= 0 and idx < shown:
+				var kind := active[idx]
 				var extra := (" · 余 %d 次" % a.breakout.net) if kind == "net" else ""
 				return "%s · 剩 %.0f 秒%s\n%s" % [Data.POWERS[kind][0], ceil(a.breakout.powers[kind]),
 					extra, Data.POWER_HELP.get(kind, "")]
-			index -= 1
 	for drop in a.breakout.drops:
 		if p.distance_squared_to(Vector2(drop.x, drop.y)) <= 15.0 * 15.0:
 			return "%s\n%s" % [Data.POWERS[drop.type][0], Data.POWER_HELP.get(drop.type, "")]

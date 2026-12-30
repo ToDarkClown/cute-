@@ -12,6 +12,7 @@ const GOLD := Color("f7c97e")
 const PAGE_SIZE := 5
 const PanelUI := preload("res://scripts/garden_guard/sky_choice_panel.gd")
 const Cockpit := preload("res://scripts/garden_guard/sky_cockpit_ui.gd")
+const Craft := preload("res://scripts/garden_guard/s8_craft_frame.gd")
 const SKIP := Cockpit.SKIP
 const LESSONS := {"S01": "移动鼠标或按方向键，飞机自动开火", "S02": "飞过去，接住强化！",
 	"S03": "空格或右键放脉冲，蓄力后清弹", "S05": "看到预警，先移到安全处"}
@@ -19,6 +20,8 @@ var lesson_id := ""
 var warning_seen := false
 var chooser: PanelUI
 var volume_panel: Control
+var craft_help: Control
+var sky_help_btn: Button
 var await_release := {}
 var app: Node
 var owner_view: Control
@@ -74,10 +77,37 @@ func setup(controller: Node, companion: Control) -> void:
 	cues.music_stream("boss")
 	if app.model.camp_goals.sky_run != null:
 		input_ready = not activity().paused
-	owner_view.add_window_drag_region(self, Rect2(9, 7, 214, 49), false)
-	owner_view.add_arcade_toolbar(self, 389, 17, 29)
+	owner_view.add_window_drag_region(self, Rect2(9, 7, 232, 30), false)
+	owner_view.add_arcade_toolbar(self, 389, 9, 23)
 	dress_sky_toolbar()
 	volume_panel = get_node_or_null("ArcadeVolumeSettings")
+	craft_help = Craft.make_help_popover(self, art.font, "萝卜空战 · 手账便签",
+		"移动鼠标或方向键操控战机自动开火\n收集强化与勋章，擦弹可加速充能\n脉冲满 5 格按 Space / 右键清屏！", 389.0, 38.0, 236.0)
+	var sky_help: Button = app.button(self, "", Rect2(243, 9, 26, 23), func():
+		if craft_help != null:
+			craft_help.visible = not craft_help.visible
+			if craft_help.visible:
+				craft_help.move_to_front()
+				if volume_panel != null:
+					volume_panel.visible = false)
+	sky_help.name = "SkyHelp"
+	sky_help.custom_minimum_size = Vector2(26, 23)
+	sky_help.size = Vector2(26, 23)
+	sky_help.focus_mode = Control.FOCUS_NONE
+	sky_help.tooltip_text = "查看操作说明"
+	sky_help.accessibility_name = "操作说明"
+	dress_sky_dark_key(sky_help)
+	sky_help.draw.connect(func():
+		var dy := 0.5 if sky_help.is_pressed() else -0.5
+		var tw := art.font.get_string_size("?", HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+		var by := sky_help.size.y * 0.5 + dy + (art.font.get_ascent(13) - art.font.get_descent(13)) * 0.48
+		sky_help.draw_string(art.font, Vector2((sky_help.size.x - tw) * 0.5, by).round(), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Craft.INK))
+	sky_help_btn = sky_help
+	var vol_btn: Button = get_node_or_null("ArcadeToolbar/Volume")
+	if vol_btn != null:
+		vol_btn.pressed.connect(func():
+			if craft_help != null:
+				craft_help.visible = false)
 	chooser = PanelUI.new(self, art.font)
 	mouse_exited.connect(func(): pointer = Vector2.INF)
 	get_window().focus_exited.connect(on_focus_left)
@@ -134,13 +164,25 @@ func build_controls() -> void:
 				action("SkyLaunch", "恢复出航", Rect2(92, 379, 216, 42), launch.bind(int(active.stage), active.loadout, false), true)
 				action("SkySelect", "重选关卡", Rect2(92, 433, 216, 36), show_selection)
 			else:
-				pause_button = action("SkyPause", "Ⅱ", Rect2(227, 17, 36, 29), toggle_pause)
+				pause_button = action("SkyPause", "", Rect2(273, 9, 26, 23), toggle_pause)
+				pause_button.custom_minimum_size = Vector2(26, 23)
+				pause_button.size = Vector2(26, 23)
 				pause_button.tooltip_text = "暂停 / 继续（P）"
+				pause_button.accessibility_name = "暂停或继续"
 				dress_sky_dark_key(pause_button)
-				super_button = action("SkySuper", "脉冲 · 空格", Cockpit.PULSE, fire_super, true)
+				pause_button.draw.connect(func():
+					var c := (pause_button.size * 0.5).floor() + Vector2(0, 0 if pause_button.is_pressed() else -0.5)
+					if activity().paused:
+						pause_button.draw_colored_polygon(PackedVector2Array([c + Vector2(-3.5, -5), c + Vector2(5, 0), c + Vector2(-3.5, 5)]), Craft.INK)
+					else:
+						pause_button.draw_line(c + Vector2(-2.6, -4.8), c + Vector2(-2.6, 4.8), Craft.INK, 2.4, true)
+						pause_button.draw_line(c + Vector2(2.6, -4.8), c + Vector2(2.6, 4.8), Craft.INK, 2.4, true))
+				super_button = action("SkySuper", "", Cockpit.PULSE, fire_super, true)
 				super_button.tooltip_text = "丰收脉冲（空格 / 右键）"
+				super_button.accessibility_name = "丰收脉冲 空格"
 				dress_sky_cta(super_button)
 				super_button.size = Cockpit.PULSE.size
+				super_button.draw.connect(draw_sky_pulse_switch.bind(super_button))
 				var b: Battle = app.model.camp_goals.sky_run
 				super_button.disabled = b.energy < 100 or b.blocked() or b.phase in ["enter_fly", "exit_fly"]
 				pause_resume = action("SkyResume", "继续飞行", Cockpit.RESUME, toggle_pause, true)
@@ -158,6 +200,8 @@ func build_controls() -> void:
 			again.tooltip_text = ("保留主武器系、等级与残机：%s" % Progress.gear_label(carry)) if won else "本关以 3 条残机 · 宽幅散射 Lv1 重新出发"
 			var back := action("SkySelect", "返回选关", Rect2(52, 479, 296, 32), show_selection)
 			back.tooltip_text = "返回航线图（不重复结算）"
+	if is_instance_valid(sky_help_btn):
+		sky_help_btn.position.x = 243.0 if is_instance_valid(pause_button) else 273.0
 
 func action(id: String, label: String, rect: Rect2, pressed: Callable, primary := false) -> Button:
 	var button: Button = app.button(controls, label, rect, pressed)
@@ -229,52 +273,52 @@ func action(id: String, label: String, rect: Rect2, pressed: Callable, primary :
 	return button
 
 func dress_sky_toolbar() -> void:
-	var row := get_node_or_null("ArcadeToolbar")
+	var row := get_node_or_null("ArcadeToolbar") as HBoxContainer
 	if row == null:
 		return
-	for child in row.get_children():
-		if child is Button:
-			dress_sky_dark_key(child)
+	Craft.dress_compact_toolbar(row, 389.0, 9.0, Vector2(26, 23), 4.0, "ivory")
 
 func dress_sky_dark_key(control: Button) -> void:
-	control.set_meta("icon_ink", Color("f7dda4"))
-	for state in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
-		var style := StyleBoxFlat.new()
-		style.set_corner_radius_all(8)
-		style.set_border_width_all(1)
-		style.bg_color = Color("4b372d")
-		style.border_color = Color("c8a05c")
-		if state == "hover":
-			style.bg_color = Color("654837")
-			style.border_color = Color("e8c47e")
-		elif state == "pressed" or state == "hover_pressed":
-			style.bg_color = Color("362720")
-			style.border_color = Color("b28a46")
-		elif state == "disabled":
-			style.bg_color = Color("3a2e28")
-			style.border_color = Color("6b5d49")
-		control.add_theme_stylebox_override(state, style)
-	for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		control.add_theme_color_override(slot, Color("f7dda4"))
-	control.add_theme_color_override("font_disabled_color", Color("8f816a"))
+	control.set_meta("icon_ink", Craft.INK)
+	Craft.dress_button(control, "ivory", 7)
 
 func dress_sky_cta(control: Button) -> void:
-	for state in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
-		var warm := Color("d9a261")
-		if state == "hover":
-			warm = Color("f0bf78")
-		elif state in ["pressed", "hover_pressed"]:
-			warm = Color("bf8954")
-		elif state == "disabled":
-			warm = Color("4b372f")
-		var border := Color("f3c990") if state != "disabled" else Color("977453")
-		var style := Kit.paper(warm, border, 6, 1)
-		style.content_margin_left = 5
-		style.content_margin_right = 5
-		control.add_theme_stylebox_override(state, style)
-	for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		control.add_theme_color_override(slot, Color("35251a"))
-	control.add_theme_color_override("font_disabled_color", Color("e1bea0"))
+	Craft.dress_button(control, "amber", 10)
+	var dis := Craft.button_box("brass", "normal", 10).duplicate() as StyleBoxFlat
+	dis.bg_color = Color("d8b272")
+	dis.border_color = Color("865822")
+	control.add_theme_stylebox_override("disabled", dis)
+
+func draw_sky_pulse_switch(btn: Button) -> void:
+	var run: Battle = app.model.camp_goals.sky_run
+	if run == null or cockpit == null:
+		return
+	var hud := pulse_hud_state(run)
+	var ready: bool = hud.ready and not btn.disabled
+	var dy := 1.0 if btn.is_pressed() else -1.0
+	var title := "⚡ 掀盖脉冲" if ready else "脉冲充能"
+	var ink_c := Color("422507") if ready else Color("4a2d12")
+	var tw := cockpit.bold.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+	var cy := 15.0 + dy
+	var base_y := cy + (cockpit.bold.get_ascent(12) - cockpit.bold.get_descent(12)) * 0.48
+	btn.draw_string(cockpit.bold, Vector2(10.0, base_y).round(), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, ink_c)
+	Craft.draw_keycap(btn, art.font, Vector2(btn.size.x - 24.0, cy), "Space", 8, false)
+	# 5 格充能灯条直接嵌在实体大推钮下沿（与 Demo 完全一致）
+	var units: float = hud.bar_units
+	var seg_x := 10.0
+	var seg_y := 30.0 + dy
+	var seg_w := 14.5
+	var seg_gap := 3.0
+	for i in 5:
+		var r := Rect2(seg_x + float(i) * (seg_w + seg_gap), seg_y, seg_w, 6.5)
+		Craft.draw_grad_round(btn, r, 3.0, Color(0.24, 0.13, 0.04, 0.45), Color(0.24, 0.13, 0.04, 0.35), 3)
+		var fill := clampf(units - float(i), 0.0, 1.0)
+		if fill > 0.02:
+			var fr := Rect2(r.position, Vector2(r.size.x * fill, r.size.y))
+			Craft.draw_grad_round(btn, fr, 2.5, Color("fffbe0") if ready else Color("fff0b4"), Color("ffe070"), 3)
+	var pct_txt := "%d/5" % int(hud.pips)
+	var pw := art.font.get_string_size(pct_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
+	btn.draw_string(art.font, Vector2(btn.size.x - pw - 8.0, seg_y + 6.5).round(), pct_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, ink_c)
 
 func is_large() -> bool:
 	return app.model.state.settings.large_text
@@ -679,6 +723,7 @@ func _process(dt: float) -> void:
 		sync_pause(active.paused)
 		if is_instance_valid(super_button):
 			super_button.disabled = run.energy < 100 or frozen or run.blocked() or not run.player_controllable()
+			super_button.queue_redraw()
 	elif active.phase == "clear" and run != null:
 		var frozen := gated(active)
 		if run.phase in ["death", "exit_fly"]:
@@ -741,6 +786,8 @@ func _draw() -> void:
 		shake_vec = Vector2(sin(preview_clock * 91.0) * amp, cos(preview_clock * 73.0) * amp * .85)
 	if shake_vec != Vector2.ZERO:
 		draw_set_transform(shake_vec)
+	art.frame_fever = 1.0 if (live and (run.energy >= 100 or run.overdrive > 0.0 or run.combo >= 8)) else 0.0
+	art.frame_danger = 1.0 if (live and (run.lives <= 1 or run.hurt_flash > 0.16)) else 0.0
 	art.scene(int(config.theme), scroll_clock)
 	if live:
 		art.combat(run)
@@ -754,10 +801,23 @@ func _draw() -> void:
 			draw_set_transform(Vector2.ZERO)
 		draw_menu(active, config)
 	if live:
-		cockpit.flight_header(number, app.model.Economy.format(run.score), flight_context(run, gated(active)), is_large())
+		var est_coins: int = app.model.camp_goals.Registry.quote(Progress.KIND, run.economy_credit, int(run.economy_seconds * 1000.0))
+		var route_lbl: String = Battle.Routes.stage_title(number, int(run.config.theme))
+		cockpit.flight_header(number, app.model.Economy.format(run.score), flight_context(run, gated(active)), is_large(),
+			run.combo, est_coins, route_lbl)
 	else:
-		var page_name := "航线图" if active.phase == "select" else ("航行战报" if active.phase in ["clear", "lost"] else "待出航")
+		var page_name := "田园航线图 · 选择巡航航线" if active.phase == "select" else ("航行战报 · 本次巡航记录" if active.phase in ["clear", "lost"] else "待出航 · 准备起飞")
 		cockpit.land_header(Progress.TITLE, page_name)
+	# 航空铆钉香槟金包角 + 侧框反应式宝石灯
+	var lit_jewels := 0
+	if live:
+		lit_jewels = clampi(int(floor(float(run.energy) / 25.0)), 0, 4)
+		if run.combo >= 6:
+			lit_jewels = maxi(lit_jewels, mini(4, int(run.combo / 3)))
+	var danger_on: bool = live and (run.lives <= 1 or run.hurt_flash > 0.16)
+	Craft.draw_side_jewels(self, 7.0, 148.0, 476.0, 4, lit_jewels, danger_on, 2.5, preview_clock, art.reduced)
+	Craft.draw_side_jewels(self, 393.0, 148.0, 476.0, 4, lit_jewels, danger_on, 2.5, preview_clock, art.reduced)
+	Craft.draw_corners(self, Rect2(0, 0, 400, 610), "aviation", 17.0, 1.5, art.frame_fever)
 
 func draw_menu(active: Dictionary, config: Dictionary) -> void:
 	draw_rect(Battle.FIELD, Color(.12, .08, .07, .36))

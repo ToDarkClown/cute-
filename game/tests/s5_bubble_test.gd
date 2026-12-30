@@ -141,7 +141,7 @@ func trajectory() -> void:
 	for adjacent in Grid.neighbors(contact, 0):
 		if Grid.legal(adjacent, 0):
 			board[adjacent] = {}
-	expect(Grid.landing(board, 0, Grid.position(contact, 0) + Vector2(0, 36), contact) == Grid.INVALID, "surrounded hit cannot jump to another slot")
+	expect(Grid.landing(board, 0, Grid.position(contact, 0) + Vector2(0, Grid.PITCH), contact) == Grid.INVALID, "surrounded hit cannot jump to another slot")
 
 func outcomes() -> void:
 	var a := fresh()
@@ -182,9 +182,12 @@ func outcomes() -> void:
 
 func pressure() -> void:
 	var a := fresh()
-	fixture(a, [[0, 0, 0], [0, 1, 1], [0, 2, 2], [0, 3, 3], [0, 4, 0], [0, 5, 1]])
+	var column_cells := []
+	for r in range(Grid.DANGER_ROW - 1):
+		column_cells.append([0, r, r % 4])
+	fixture(a, column_cells)
 	a.misses = 4
-	Bubble.resolve(a, Vector2i(0, 6), Vector2i(0, 5), 2, Vector2.ZERO)
+	Bubble.resolve(a, Vector2i(0, Grid.DANGER_ROW - 1), Vector2i(0, Grid.DANGER_ROW - 2), 2, Vector2.ZERO)
 	expect(not last(a, "warn").is_empty() and not Bubble.can_play(a), "fifth miss starts warning with input locked")
 	expect(Deluxe.valid(a), "warning can be saved")
 	var old := {}

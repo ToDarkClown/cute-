@@ -32,7 +32,10 @@ func run() -> void:
 				var b := bar.get_node(icon_name) as Button
 				var r := b.get_global_rect()
 				check(b.visible and r.size.x >= 24 and r.size.y >= 22 and r.position.x > prev, icon_name+" visible, separate")
-				check(r.end.x <= 440 and r.end.y <= 395, icon_name+" clear of resize grip")
+				if bar.position.y < 100.0:
+					check(r.end.x <= 468 and r.end.y <= 54, icon_name+" fits cleanly inside top lintel")
+				else:
+					check(r.end.x <= 440 and r.end.y <= 395, icon_name+" clear of resize grip")
 				prev = r.end.x
 			var size_px := win.size
 			samples[id].screens.append({"pixels":str(size_px),"row":str(bar.get_rect())})
@@ -46,7 +49,8 @@ func run() -> void:
 			var skin := button.get_theme_stylebox("normal")
 			check(skin.get_script() != null, "widget uses high-density/vector skin")
 			if id == "play_marble":
-				check(bar.position.y == host.MarbleView.FOOTER_Y and host.action.position.y == bar.position.y,"counter and controls share one lowered rail")
+				check(bar.position.y < 50.0 and host.action.position.y == host.MarbleView.FOOTER_Y and host.marble_swap.position.y == host.MarbleView.FOOTER_Y,
+					"Scheme A watch-crown toolbar in top lintel and dual dock on bottom rail")
 			if id == "play_pinball" and skin.get_script() != null:
 				check(skin.tex != null and skin.tex.get_width() == 352 and skin.source.size == Vector2(80,60), "HD original key artwork bound")
 			open_popup()

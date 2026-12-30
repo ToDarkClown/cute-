@@ -67,10 +67,16 @@ func paint_v2(c: CanvasItem, cabinet: Texture2D) -> void:
 	var title_tag := Journal.texture("scene/bubble/bub_title_tag")
 	if title_tag != null:
 		c.draw_texture_rect(title_tag, Rect2(4, 3, 112, 44), false)
-	var score_style := Journal.style("scene/bubble/bub_score_board")
-	if score_style != null:
-		# Account for expand_margin [2,2,2,3] so outer frame stays cleanly inside top wooden nav (y=4..44)!
-		c.draw_style_box(score_style, Rect2(124, 6, 176, 35))
+	var score_tex := Journal.texture("scene/bubble/bub_score_board")
+	if score_tex != null:
+		# Mirror the clean upper half of bub_score_board symmetrically so the bottom
+		# rounded edge stays crisp (avoiding the baked-in full-width ledge at src y=39..43).
+		Art.plate(c, Rect2(124, 7.0, 176, 36.5), 11, Color(0.46, 0.34, 0.19, 0.22))
+		var src_half := Rect2(0, 1, score_tex.get_width(), 21)
+		c.draw_texture_rect_region(score_tex, Rect2(122, 4, 180, 20), src_half)
+		c.draw_set_transform(Vector2(122, 44), 0.0, Vector2(1.0, -1.0))
+		c.draw_texture_rect_region(score_tex, Rect2(0, 0, 180, 20), src_half)
+		c.draw_set_transform(Vector2.ZERO)
 	var gauge := Journal.texture("scene/bubble/bub_gauge_panel")
 	if gauge != null:
 		c.draw_texture_rect(gauge, Rect2(10, 320, 182, 74), false)

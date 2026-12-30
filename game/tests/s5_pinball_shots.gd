@@ -37,7 +37,7 @@ func shoot(label: String, note: String) -> void:
 func pinball_view() -> Node:
 	return app.desktop_view.get_child(0).get("pinball_view")
 
-## V2.1：右下角手柄的命中矩形必须与机台画的角位完全一致，并与功能键组留出间距。
+## 方案 B：右下角手柄命中矩形与机台对齐，底栏三键与顶栏工具条均不与手柄重叠且留足间距。
 func check_bottom_corner(scale: float) -> void:
 	var view: Node = app.desktop_view.get_child(0)
 	var toolbar: Node = view.get_node_or_null("ArcadeToolbar")
@@ -55,9 +55,11 @@ func check_bottom_corner(scale: float) -> void:
 			continue
 		if control.get_global_rect().intersects(grip_rect):
 			failures.append("corner: %s overlaps grip at %.1fx" % [kind, scale])
-	var exit_button: Control = toolbar.get_node_or_null("Exit")
-	if exit_button != null and grip_rect.position.x - (exit_button.get_global_rect().end.x) < 8.0:
-		failures.append("corner: gap under 8px at %.1fx" % scale)
+	var right_flipper: Control = view.get_node_or_null("RightFlipper")
+	if right_flipper != null:
+		var rf_rect := right_flipper.get_global_rect()
+		if rf_rect.intersects(grip_rect) or grip_rect.position.x - rf_rect.end.x < 8.0:
+			failures.append("corner: RightFlipper gap under 8px at %.1fx (%s)" % [scale, str(rf_rect)])
 
 func activity() -> Dictionary:
 	return app.model.state.camp.activity

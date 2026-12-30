@@ -8,6 +8,7 @@ for %%P in (GG_M14_ GG_M15_ GARDEN_GUARD_REPORT M13_ M14_ M15_ M45_ M67_) do (
 )
 set "engine=%GODOT_BIN%"
 if not defined engine if exist "D:\godot\Godot_v4.7.2-stable_win64.exe" set "engine=D:\godot\Godot_v4.7.2-stable_win64.exe"
+if not defined engine if exist "E:\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe" set "engine=E:\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe"
 if not defined engine for /f "delims=" %%G in ('where godot.exe 2^>nul') do if not defined engine set "engine=%%G"
 if not defined engine goto :missing
 if not exist "%engine%" goto :missing

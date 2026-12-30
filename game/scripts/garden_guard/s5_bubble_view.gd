@@ -14,10 +14,14 @@ const Grid = Rules.Grid
 const Cabinet = preload("res://scripts/garden_guard/s5_bubble_cabinet.gd")
 const Glass = preload("res://scripts/garden_guard/shaders/s5_bubble_glass.gdshader")
 const Special = preload("res://scripts/garden_guard/shaders/s5_bubble_special.gdshader")
+const DewV3 = preload("res://scripts/garden_guard/shaders/s5_bubble_dew_v3.gdshader")
 ## 鼠标可操作的台面范围，必须与 Cabinet.RECESS 一致。
 const FIELD := Rect2(38, 52, 404, 262)
 ## 下一颗泡泡的储珠杯中心与可点击范围。
-const LOADED_RADIUS := 16.0
+const LOADED_RADIUS := 13.5
+const SHOT_RADIUS := 13.0
+const NEXT_RADIUS := 12.5
+const ORB_UV_SCALE := 2.16
 const NEXT := Vector2(322, 356)
 const NEXT_HIT := Rect2(296, 326, 138, 60)
 const HEADER_CENTER := 212.0
@@ -27,8 +31,15 @@ const MUTED := Color("7a6448")
 const GOLD := Color("f7c359")
 const ALERT := Color("c8603f")
 const READY := Color("8a5aa0")
-const COLORS := [Color("ee8189"), Color("a0d078"), Color("82c5e8"),
-	Color("bc9fe8"), Color("f6d266"), Color("f4a25b")]
+## 暖润琉璃露珠高区分暖园色板（与 s5_bubble_dew_v3.gdshader 及瞄准/碎屑粒子一致）
+const COLORS := [
+	Color(0.92, 0.30, 0.39),
+	Color(0.24, 0.72, 0.38),
+	Color(0.22, 0.57, 0.92),
+	Color(0.63, 0.39, 0.89),
+	Color(0.95, 0.70, 0.14),
+	Color(0.95, 0.47, 0.16),
+]
 const BALL_IDS := [
 	"scene/bubble/bub_ball_0_red",
 	"scene/bubble/bub_ball_1_green",
@@ -57,7 +68,8 @@ const LOW_PARTICLES := 36
 const FULL_PARTICLES := 112
 const FX_LIMIT := 96
 const COIN_LIMIT := 6
-const LILY_X := [82.0, 158.0, 240.0, 322.0, 398.0]
+const LILY_X := [119.8, 179.9, 240.0, 300.1, 360.2]
+const LILY_RX := 23.0
 const LILY_MULTS := ["×1", "×2", "×3", "×2", "×1"]
 const LILY_Y := 304.0
 # Hits inside this short window still share the purse and a single chime.
@@ -130,6 +142,15 @@ var avalanche_key := ""
 var audio_ref: Node
 var backdrop: Node2D
 var moving_layer := Node2D.new()
+var board_clip: Control
+var board_orbs: MultiMeshInstance2D
+var rig_layer: Node2D
+var ammo_orbs: MultiMeshInstance2D
+var dew_material: ShaderMaterial
+var _board_shadows: Array[Dictionary] = []
+var _gold_overlays: Array[Dictionary] = []
+var _avalanche_overlays: Array[Vector2] = []
+var _ammo_shadows: Array[Dictionary] = []
 var glass_layer: Node2D
 var bomb_layer: Node2D
 var rainbow_layer: Node2D
@@ -155,6 +176,34 @@ func configure(a: Dictionary, face: Font, reward: int) -> void:
 	energy_from = float(last_energy)
 	last_misses = int(a.misses)
 
+static func _make_orb_quad() -> ArrayMesh:
+	var mesh := ArrayMesh.new()
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = PackedVector2Array([
+		Vector2(-0.5, -0.5), Vector2(0.5, -0.5), Vector2(0.5, 0.5),
+		Vector2(-0.5, -0.5), Vector2(0.5, 0.5), Vector2(-0.5, 0.5),
+	])
+	arrays[Mesh.ARRAY_TEX_UV] = PackedVector2Array([
+		Vector2(0.0, 0.0), Vector2(1.0, 0.0), Vector2(1.0, 1.0),
+		Vector2(0.0, 0.0), Vector2(1.0, 1.0), Vector2(0.0, 1.0),
+	])
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
+
+func _make_orb_batch(quad: ArrayMesh, capacity: int) -> MultiMeshInstance2D:
+	var mmi := MultiMeshInstance2D.new()
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_2D
+	mm.use_colors = true
+	mm.use_custom_data = true
+	mm.mesh = quad
+	mm.instance_count = capacity
+	mm.visible_instance_count = 0
+	mmi.multimesh = mm
+	mmi.material = dew_material
+	return mmi
+
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	backdrop = Cabinet.new()
@@ -165,7 +214,25 @@ func _ready() -> void:
 	var tex := Image.create_empty(2, 2, false, Image.FORMAT_RGBA8)
 	tex.fill(Color.WHITE)
 	white = ImageTexture.create_from_image(tex)
-	if not use_v2_balls():
+	if use_v2_balls():
+		dew_material = bubble_material(DewV3)
+		var quad := _make_orb_quad()
+		board_clip = Control.new()
+		board_clip.name = "BubbleBoardClip"
+		board_clip.position = Cabinet.RECESS.position
+		board_clip.size = Cabinet.RECESS.size
+		board_clip.clip_contents = true
+		board_clip.mouse_filter = MOUSE_FILTER_IGNORE
+		add_child(board_clip)
+		board_orbs = _make_orb_batch(quad, 256)
+		board_clip.add_child(board_orbs)
+		rig_layer = Node2D.new()
+		rig_layer.name = "BubbleRigLayer"
+		add_child(rig_layer)
+		rig_layer.draw.connect(draw_rig_layer)
+		ammo_orbs = _make_orb_batch(quad, 16)
+		add_child(ammo_orbs)
+	else:
 		glass_layer = Node2D.new()
 		add_child(glass_layer)
 		glass_layer.material = bubble_material(Glass)
@@ -186,13 +253,21 @@ func _ready() -> void:
 			"velocity": Vector2.ZERO, "spin": 0.0, "size": 0.0, "tint": Color.WHITE})
 	for i in range(COIN_LIMIT):
 		coins.append({"age": 0.0, "life": 0.0, "delay": 0.0, "from": Vector2.ZERO})
+	if not activity.is_empty():
+		queue_all_layers()
 	bake_cabinet.call_deferred()
 
 func use_v2_balls() -> bool:
 	return Journal.texture(BALL_IDS[0]) != null
 
 func queue_all_layers() -> void:
-	if not use_v2_balls():
+	if use_v2_balls():
+		if dew_material != null:
+			dew_material.set_shader_parameter("u_time", 0.0 if reduced else clock)
+		_sync_orb_batches()
+		if rig_layer != null:
+			rig_layer.queue_redraw()
+	else:
 		if glass_layer != null:
 			glass_layer.queue_redraw()
 		if bomb_layer != null:
@@ -610,6 +685,140 @@ func award_coins(amount: int, cleared: int = 3) -> void:
 		coin.life = travel + coin.delay
 		coin.from = origin
 
+func _orb_kind(color: int) -> int:
+	if color == Rules.BOMB:
+		return 6
+	if color == Rules.RAINBOW:
+		return 7
+	if color == Rules.GOLD:
+		return 8
+	return clampi(color, 0, 5)
+
+func _push_orb(mm: MultiMesh, idx: int, at: Vector2, color: int, radius: float, gold: bool = false,
+		opacity: float = 1.0, stretch: float = 1.0, angle: float = 0.0, dim: float = 0.0) -> int:
+	if mm == null or idx >= mm.instance_count:
+		return idx
+	var sx := 1.0 / sqrt(maxf(.45, stretch))
+	var side := radius * ORB_UV_SCALE
+	var xf := Transform2D(angle, at) * Transform2D.IDENTITY.scaled(Vector2(side * sx, side * stretch))
+	mm.set_instance_transform_2d(idx, xf)
+	var base := Color.WHITE if color >= Rules.BOMB else tint(color)
+	mm.set_instance_color(idx, Color(base.r, base.g, base.b, opacity))
+	mm.set_instance_custom_data(idx, Color(
+		float(_orb_kind(color)),
+		1.0 if symbols else 0.0,
+		dim,
+		1.0 if (gold and color < Rules.BOMB) else 0.0
+	))
+	return idx + 1
+
+func _sync_orb_batches() -> void:
+	_board_shadows.clear()
+	_gold_overlays.clear()
+	_avalanche_overlays.clear()
+	_ammo_shadows.clear()
+	if activity.is_empty() or board_orbs == null or ammo_orbs == null:
+		return
+	var bmm := board_orbs.multimesh
+	var amm := ammo_orbs.multimesh
+	var b_idx := 0
+	var a_idx := 0
+	var clip_off := Cabinet.RECESS.position
+	var fade := end_fade()
+	var dim := end_desaturate()
+	for item in activity.grid:
+		var cell := Vector2i(item.col, item.row)
+		var center := Grid.position(cell, activity.bubble.parity)
+		var stretch := 1.0
+		if not reduced and impact_time > 0.0:
+			var dist := center.distance_to(impact)
+			if dist < 2.0:
+				stretch = 1.0 - .14 * (impact_time / .12)
+			elif dist < Grid.PITCH * 1.85:
+				var ring_k := (1.0 - dist / (Grid.PITCH * 1.85)) * sin(PI * clampf(impact_time / .12, 0.0, 1.0))
+				stretch = 1.0 + 0.075 * ring_k
+		var opacity := 1.0 + press_offset() / Grid.ROW_HEIGHT if item.row == 0 else 1.0
+		var pos := piece_position(item)
+		if stage_enter > 0.0 and not reduced:
+			var row_t := clampf(stage_enter * 1.35 - float(item.row) * 0.12, 0.0, 1.0)
+			pos.y -= row_t * row_t * 24.0
+			opacity *= (1.0 - row_t * 0.65)
+		var impending: bool = avalanche_cells.has(cell) and Rules.can_play(activity)
+		if impending and not reduced:
+			pos.x += sin(clock * 28.0 + float(item.id) * 1.9) * 1.15
+			pos.y += cos(clock * 22.0 + float(item.id)) * 0.75
+		var op := opacity * fade
+		var is_gold := bool(item.get("gold", false))
+		if op > 0.2 and pos.y >= Cabinet.RECESS.position.y + 4.0:
+			_board_shadows.append({"at": pos, "r": Grid.RADIUS, "a": op})
+		b_idx = _push_orb(bmm, b_idx, pos - clip_off, item.color, Grid.RADIUS, is_gold, op, stretch, 0.0, dim)
+		if is_gold and int(item.color) < Rules.BOMB and op > 0.05:
+			_gold_overlays.append({"at": pos, "r": Grid.RADIUS, "a": op})
+		if impending:
+			_avalanche_overlays.append(pos)
+	for effect in effects:
+		if effect.life <= 0.0:
+			continue
+		match effect.kind:
+			"pop":
+				var t: float = effect.age - effect.delay
+				if t < 0.0 or t >= .165:
+					continue
+				var scale_v := 1.0
+				var squash := 1.0
+				if t < .05:
+					var k := t / .05
+					scale_v = 1.0 - .05 * k
+					squash = 1.0 + .09 * k
+				elif t < .11:
+					var k := (t - .05) / .06
+					scale_v = lerpf(.95, 1.18, ease(k, .45))
+					squash = lerpf(1.09, .93, k)
+				else:
+					var k := (t - .11) / .055
+					scale_v = lerpf(1.18, 1.28, k)
+					squash = lerpf(.93, 1.0, k)
+				var alpha := 1.0 - smoothstep(.105, .165, t)
+				if alpha > 0.0:
+					var p_at: Vector2 = effect.at + board_shift()
+					b_idx = _push_orb(bmm, b_idx, p_at - clip_off, effect.color, Grid.RADIUS * scale_v,
+						bool(effect.gold), alpha, squash)
+			"drop":
+				var waiting: bool = effect.age < effect.delay
+				var pos := drop_position(effect)
+				var spin: float = effect.age * effect.variant * .06 if not reduced else 0.0
+				var squash := .94
+				if waiting and not reduced:
+					pos.x += sin(clock * 34.0 + effect.variant) * 1.4
+					pos.y += 2.4 * smoothstep(0.0, maxf(.01, effect.delay), effect.age)
+					squash = 1.04
+				var sill := 1.0 - smoothstep(304.0, 314.0, pos.y)
+				if sill <= 0.02:
+					continue
+				if not reduced and effect.age - effect.delay > .06:
+					for i in range(1, 3):
+						b_idx = _push_orb(bmm, b_idx, pos - Vector2(effect.variant * .02, i * 8.0) - clip_off,
+							effect.color, Grid.RADIUS * (.94 - i * .10), false, .22 * sill / i)
+				_board_shadows.append({"at": pos, "r": Grid.RADIUS * .92, "a": .98 * sill})
+				b_idx = _push_orb(bmm, b_idx, pos - clip_off, effect.color, Grid.RADIUS * .92,
+					bool(effect.gold), .98 * sill, squash, spin)
+	bmm.visible_instance_count = b_idx
+
+	var ammo := ammo_positions()
+	_ammo_shadows.append({"at": ammo[1], "r": NEXT_RADIUS, "a": 1.0, "slot": 1})
+	a_idx = _push_orb(amm, a_idx, ammo[1], activity.next, NEXT_RADIUS, false)
+	if activity.shot.is_empty():
+		_ammo_shadows.append({"at": ammo[0], "r": LOADED_RADIUS, "a": 1.0, "slot": 0})
+		a_idx = _push_orb(amm, a_idx, ammo[0], activity.color, LOADED_RADIUS, false)
+	else:
+		var s: Dictionary = activity.shot
+		var compression: float = 1.0 - .24 * (1.0 - s.windup / Rules.WINDUP) \
+			if s.windup > 0.0 and not reduced else 1.0
+		var s_at := Vector2(s.x, s.y)
+		_ammo_shadows.append({"at": s_at, "r": SHOT_RADIUS, "a": 1.0, "slot": 0})
+		a_idx = _push_orb(amm, a_idx, s_at, s.color, SHOT_RADIUS, false, 1.0, compression)
+	amm.visible_instance_count = a_idx
+
 func draw_play_layer() -> void:
 	if activity.is_empty():
 		return
@@ -620,23 +829,38 @@ func draw_play_layer() -> void:
 	draw_pond_atmosphere(moving_layer)
 	draw_danger_v2(moving_layer)
 	draw_lily_pads(moving_layer)
-	draw_v2_board(moving_layer)
-	draw_live_vine(moving_layer)
-	launcher_base_v2(moving_layer)
-	draw_bunny_gunner(moving_layer)
-	var ammo := ammo_positions()
-	draw_v2_ball(moving_layer, ammo[1], activity.next, 13.0, false)
-	launcher_barrel_v2(moving_layer)
-	# The loaded ball is seated in an open socket on the viewer's side of the barrel.
-	# Keep the entire disc and its color symbol visible until the actual shot departs.
-	if activity.shot.is_empty():
-		draw_v2_ball(moving_layer, ammo[0], activity.color, LOADED_RADIUS)
-	else:
-		var s: Dictionary = activity.shot
-		var compression: float = 1.0 - .24 * (1.0 - s.windup / Rules.WINDUP) \
-			if s.windup > 0.0 and not reduced else 1.0
-		draw_v2_ball(moving_layer, Vector2(s.x, s.y), s.color, 15.0, false, 1.0, compression)
-	aim_marks(moving_layer)
+	for sh in _board_shadows:
+		var r: float = sh.r
+		moving_layer.draw_circle(Vector2(sh.at) + Vector2(r * 0.08, r * 0.14), r * 0.92,
+			Color(0.055, 0.165, 0.15, 0.26 * float(sh.a)), true, -1, true)
+
+func draw_rig_layer() -> void:
+	if activity.is_empty() or not use_v2_balls():
+		return
+	var coin_tex := Journal.texture("scene/bubble/bub_coin_icon")
+	if coin_tex != null:
+		for g in _gold_overlays:
+			var side: float = float(g.r) * 0.95
+			var at: Vector2 = g.at
+			rig_layer.draw_texture_rect(coin_tex, Rect2(at - Vector2(side * .5, side * .5), Vector2(side, side)),
+				false, Color(1.0, 1.0, 1.0, float(g.a)))
+	for av_pos in _avalanche_overlays:
+		var pulse := 0.55 + 0.45 * sin(clock * 9.0 + av_pos.x * 0.08) if not reduced else 0.8
+		rig_layer.draw_arc(av_pos, Grid.RADIUS + 1.1, 0.0, TAU, 20, Color("ffe38a", 0.78 * pulse), 1.8, true)
+	draw_live_vine(rig_layer)
+	launcher_base_v2(rig_layer)
+	draw_bunny_gunner(rig_layer)
+	for sh in _ammo_shadows:
+		if int(sh.slot) == 1:
+			var r: float = sh.r
+			rig_layer.draw_circle(Vector2(sh.at) + Vector2(r * 0.08, r * 0.14), r * 0.92,
+				Color(0.055, 0.165, 0.15, 0.24), true, -1, true)
+	launcher_barrel_v2(rig_layer)
+	for sh in _ammo_shadows:
+		if int(sh.slot) == 0:
+			var r: float = sh.r
+			rig_layer.draw_circle(Vector2(sh.at) + Vector2(r * 0.08, r * 0.14), r * 0.92,
+				Color(0.055, 0.165, 0.15, 0.26), true, -1, true)
 
 func board_max_row() -> int:
 	var m := 0
@@ -645,17 +869,31 @@ func board_max_row() -> int:
 	return m
 
 func draw_pond_atmosphere(canvas: CanvasItem) -> void:
-	# Subtle pond depth vignette & gentle surface ripples so crystal dewdrops pop cleanly off the backdrop.
-	canvas.draw_rect(FIELD, Color(0.06, 0.24, 0.26, 0.14))
-	if reduced:
-		return
-	for i in range(3):
-		var phase := fposmod(clock * 0.24 + float(i) * 0.33, 1.0)
-		var cx := 105.0 + float(i) * 135.0
-		var cy := 252.0 + float(i % 2) * 26.0
-		var r := 8.0 + phase * 34.0
-		var a := sin(PI * phase) * 0.11
-		canvas.draw_arc(Vector2(cx, cy), r, 0.0, TAU, 24, Color(0.86, 0.99, 1.0, a), 1.1, true)
+	# Subtle pond depth vignette, gentle surface ripples, and restrained 淡竹细栏 inner bounce rails.
+	canvas.draw_rect(FIELD, Color(0.06, 0.24, 0.26, 0.11))
+	if not reduced:
+		for i in range(3):
+			var phase := fposmod(clock * 0.24 + float(i) * 0.33, 1.0)
+			var cx := 105.0 + float(i) * 135.0
+			var cy := 252.0 + float(i % 2) * 26.0
+			var r := 8.0 + phase * 34.0
+			var a := sin(PI * phase) * 0.11
+			canvas.draw_arc(Vector2(cx, cy), r, 0.0, TAU, 24, Color(0.86, 0.99, 1.0, a), 1.1, true)
+	# Restrained sunlit side-wing shading & warm bamboo bounce rails at Grid.LANE_LEFT / Grid.LANE_RIGHT.
+	if Grid.LANE_LEFT > FIELD.position.x + 12.0:
+		var side_col := Color(0.22, 0.345, 0.305, 0.09)
+		canvas.draw_rect(Rect2(FIELD.position.x, FIELD.position.y, Grid.LANE_LEFT - FIELD.position.x, FIELD.size.y), side_col)
+		canvas.draw_rect(Rect2(Grid.LANE_RIGHT, FIELD.position.y, FIELD.end.x - Grid.LANE_RIGHT, FIELD.size.y), side_col)
+		var top_y := FIELD.position.y + 8.0
+		var bot_y := FIELD.end.y - 2.0
+		var h := bot_y - top_y
+		for bx: float in [Grid.LANE_LEFT, Grid.LANE_RIGHT]:
+			canvas.draw_rect(Rect2(bx - 1.5, top_y, 3.0, h), Color(0.62, 0.494, 0.33, 0.42))
+			canvas.draw_rect(Rect2(bx - 0.5, top_y, 1.0, h), Color(1.0, 0.973, 0.91, 0.55))
+			var ny := top_y + 42.0
+			while ny < bot_y - 20.0:
+				canvas.draw_rect(Rect2(bx - 2.0, ny, 4.0, 1.5), Color(0.478, 0.369, 0.227, 0.48))
+				ny += 52.0
 
 func draw_lily_pads(canvas: CanvasItem) -> void:
 	# 5 elastic score lily pads along the bottom pond edge that catch avalanche bubbles!
@@ -663,8 +901,8 @@ func draw_lily_pads(canvas: CanvasItem) -> void:
 		var bounce: float = lily_bounce[i]
 		var glow: float = lily_glow[i]
 		var dip := sin(PI * bounce) * 5.2
-		var rx := 27.0 + sin(PI * bounce) * 3.8
-		var ry := 9.2 - sin(PI * bounce) * 1.8
+		var rx := LILY_RX + sin(PI * bounce) * 3.2
+		var ry := 8.6 - sin(PI * bounce) * 1.6
 		var c := Vector2(LILY_X[i], LILY_Y + dip)
 		var is_center := i == 2
 		var pad_col := Color("4f9658") if is_center else (Color("5aa062") if i in [1, 3] else Color("63a668"))
@@ -742,19 +980,21 @@ func draw_danger_v2(canvas: CanvasItem) -> void:
 	var warning: bool = activity.misses >= Rules.MISSES_TO_PRESS - 1 or end_age >= 0.0 or board_max_row() >= Grid.DANGER_ROW - 2
 	var line_tex := Journal.texture("scene/bubble/bub_danger_line_warn" if warning else "scene/bubble/bub_danger_line")
 	var y := danger_y()
+	var line_l := Grid.LANE_LEFT + 2.0
+	var line_r := Grid.LANE_RIGHT - 2.0
 	if line_tex != null:
-		canvas.draw_set_transform(Vector2(43.0, y - 3.0), 0.0, Vector2(0.5, 0.5))
-		canvas.draw_texture_rect(line_tex, Rect2(Vector2.ZERO, Vector2(394.0 * 2.0, 12.0)), true)
+		canvas.draw_set_transform(Vector2(line_l, y - 3.0), 0.0, Vector2(0.5, 0.5))
+		canvas.draw_texture_rect(line_tex, Rect2(Vector2.ZERO, Vector2((line_r - line_l) * 2.0, 12.0)), true)
 		canvas.draw_set_transform(Vector2.ZERO)
 	if warning and not reduced:
 		var pulse := 0.25 + 0.25 * sin(clock * 8.0)
-		canvas.draw_line(Vector2(44.0, y), Vector2(436.0, y), Color("ff7852", pulse), 2.2, true)
+		canvas.draw_line(Vector2(line_l, y), Vector2(line_r, y), Color("ff7852", pulse), 2.2, true)
 	var flag_l := Journal.texture("scene/bubble/bub_danger_flag_l")
 	if flag_l != null:
-		canvas.draw_texture_rect(flag_l, Rect2(37.0, y - 16.0, 14.0, 18.0), false)
+		canvas.draw_texture_rect(flag_l, Rect2(line_l - 8.0, y - 16.0, 14.0, 18.0), false)
 	var flag_r := Journal.texture("scene/bubble/bub_danger_flag_r")
 	if flag_r != null:
-		canvas.draw_texture_rect(flag_r, Rect2(429.0, y - 16.0, 14.0, 18.0), false)
+		canvas.draw_texture_rect(flag_r, Rect2(line_r - 6.0, y - 16.0, 14.0, 18.0), false)
 
 func ball_texture_for(color: int) -> Texture2D:
 	match color:
@@ -1487,6 +1727,8 @@ func draw_foreground() -> void:
 	if a.is_empty():
 		return
 	var ammo := ammo_positions()
+	if use_v2_balls():
+		aim_marks(foreground)
 	draw_preview()
 	if not use_v2_balls():
 		for item in a.grid:
@@ -1512,7 +1754,6 @@ func draw_foreground() -> void:
 		if effect.life > 0.0:
 			draw_effect(effect)
 	draw_end_fx()
-	draw_coins()
 	draw_hud()
 
 ## Predicted blast / match. Reads the same plan the resolution uses, and only
@@ -1659,7 +1900,8 @@ func draw_effect(e: Dictionary) -> void:
 			var frame_idx := clampi(int(k * 4.0), 0, 3)
 			var pop_tex := Journal.texture(POP_IDS[frame_idx])
 			if pop_tex != null:
-				foreground.draw_texture_rect(pop_tex, Rect2(at - Vector2(20, 20), Vector2(40, 40)),
+				var pop_side := Grid.RADIUS * 2.35
+				foreground.draw_texture_rect(pop_tex, Rect2(at - Vector2(pop_side * .5, pop_side * .5), Vector2(pop_side, pop_side)),
 					false, Color(color.lightened(.18), 1.0 - k * .25))
 			else:
 				foreground.draw_circle(at, 5.0 + 9.0 * k, Color(1, 1, 1, (1.0 - k) * .34), true, -1, true)
@@ -1815,7 +2057,7 @@ func draw_header(a: Dictionary) -> void:
 			in_flight += int(effect.value)
 	var score_text := "%d 分" % maxi(0, int(a.score) - in_flight)
 	var score_size := fit(score_text, px(15), HEADER_WIDTH, 10)
-	copy(foreground, score_text, Vector2(HEADER_CENTER, 21.5), score_size, INK, true)
+	copy(foreground, score_text, Vector2(HEADER_CENTER, 20.5), score_size, INK, true)
 
 	var purse_text := "预计 %s 金币" % CoinFormat.format(roundi(shown_reward))
 	# While coins fly in, the purse itself reports the gain.
@@ -1825,17 +2067,19 @@ func draw_header(a: Dictionary) -> void:
 	var purse_width := width_of(purse_text, purse_size)
 	var icon_x := HEADER_CENTER - (purse_width + 14.0) * .5 + 5.5
 	var bump := 1.0 + .30 * sin(clampf(coin_pulse / .52, 0.0, 1.0) * PI)
-	coin_home = Vector2(icon_x, 31.5)
+	coin_home = Vector2(icon_x, 30.0)
 	draw_coin(foreground, coin_home, 5.5 * bump, 1.0)
-	copy(foreground, purse_text, Vector2(icon_x + 9.0, 35.0), purse_size, Kit.COIN_INK)
+	copy(foreground, purse_text, Vector2(icon_x + 9.0, 33.5), purse_size, Kit.COIN_INK)
 	var goal: int = Rules.COIN_GOALS[Rules.rank(a.bubble.credit)] \
 		if Rules.rank(a.bubble.credit) < Rules.COIN_GOALS.size() else Rules.COIN_GOALS[-1]
 	var progress := 1.0 if maxed() else clampf(float(a.bubble.credit) / goal, 0.0, 1.0)
-	var bar := Rect2(HEADER_CENTER - HEADER_WIDTH * .5, 38.0, HEADER_WIDTH, 2.0)
-	if Journal.style("scene/bubble/bub_score_board") == null:
-		foreground.draw_rect(bar, Color("d9bf92"))
-	foreground.draw_rect(Rect2(bar.position, Vector2(bar.size.x * progress, bar.size.y)),
-		Color("c98f2f") if maxed() else Color("b3873d"))
+	var bar_w := 146.0
+	var bar_x := HEADER_CENTER - bar_w * .5
+	var bar_y := 38.5
+	foreground.draw_line(Vector2(bar_x, bar_y), Vector2(bar_x + bar_w, bar_y), Color("e5d5b7"), 2.2, true)
+	if progress > 0.005:
+		foreground.draw_line(Vector2(bar_x, bar_y), Vector2(bar_x + bar_w * progress, bar_y),
+			Color("c98f2f") if maxed() else Color("bd8c38"), 2.2, true)
 
 # ---------------------------------------------------------------- 底栏三区
 
@@ -1852,6 +2096,7 @@ func draw_hud() -> void:
 	draw_gauges(a, warning)
 	draw_slot(a)
 	draw_plate(a)
+	draw_coins()
 	if big_notice() and not a.paused:
 		draw_banner()
 	if a.paused and not a.ended:

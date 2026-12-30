@@ -6,6 +6,7 @@ extends RefCounted
 const Battle = preload("res://scripts/garden_guard/sky_battle.gd")
 const Routes = preload("res://scripts/garden_guard/sky_routes.gd")
 const Tuning = preload("res://scripts/garden_guard/sky_tuning.gd")
+const Craft = preload("res://scripts/garden_guard/s8_craft_frame.gd")
 const PATHS := {
 	"boss_0": "res://assets/garden_guard_s5_sky/boss_0.png",
 	"boss_1": "res://assets/garden_guard_s5_sky/boss_1.png",
@@ -59,6 +60,8 @@ var font: Font
 var reduced := false
 var detail := 1.0
 var load := 0
+var frame_fever := 0.0
+var frame_danger := 0.0
 
 func _init(owner: Control, face: Font) -> void:
 	panel = owner
@@ -119,8 +122,7 @@ func glow(at: Vector2, extent: float, tint: Color, soft: bool = false) -> void:
 		Rect2(at - Vector2(extent, extent), Vector2(extent, extent) * 2.0), false, tint)
 
 func scene(theme: int, time: float) -> void:
-	panel.draw_rect(Rect2(0, 0, 400, 610), Color("241e24"))
-	panel.draw_rect(Rect2(5, 5, 390, 600), Color("5d4838"), false, 1)
+	Craft.draw_teak_shell(panel, Rect2(0, 0, 400, 610), 14.0, 4.0, true)
 	var backdrop := texture("terrain_%d" % clampi(theme, 0, 4))
 	var offset := fposmod(time * 30, FIELD.size.y * 2)
 	var top := FIELD.position.y + fposmod(offset, FIELD.size.y)
@@ -151,7 +153,7 @@ func scene(theme: int, time: float) -> void:
 			70.0 + fposmod(float(index) * 71.25 + time * speed, FIELD.size.y - 8.0))
 		panel.draw_line(p, p + Vector2(0, 4.0 + float(index % 5) * 3.0),
 			Color(1, .92, .74, .10 + float(index % 3) * .03), 1, true)
-	panel.draw_rect(FIELD, Color("ac8765"), false, 1)
+	Craft.draw_stage_well(panel, FIELD, 5.0, frame_fever, frame_danger, time, reduced)
 
 func draw_theme_weather(theme: int, time: float) -> void:
 	match clampi(theme, 0, 4):

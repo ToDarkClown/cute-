@@ -1,0 +1,20 @@
+{
+ "policy_version": 1,
+ "id": "s5_marble_v2",
+ "note": "连珠小径（祖玛）方向 C · 古园青苔石雕与典藏工艺 V2.1 雕花石框美术资产：纯 90° 正俯视手绘古石庭院、无缝石材轨道肌理、青苔石雕团子兔炮台、圆形石座、双层遮挡石拱出入口及雕花古黄铜包角+嵌入式翡翠玻璃仪表机台外框。",
+ "generator": "Nano Banana ImageGen 原画（保存于 research/garden-guard/marble_v2/）+ tools/build_marble_art_v2.py 本地抠图、无缝肌理与工艺外框合成",
+ "build": "tools/build_marble_art_v2.py",
+ "provenance": "四张原画（春苔庭院、灯会夜园、石雕团子兔炮台、底座与双石拱）全部由本项目原创生成后经本地 Python 管路去底、无缝纹理提取与工艺外框合成，未使用第三方游戏素材；统一 90° 俯视角与左上暖光。",
+ "images": {
+  "bg_autumn.png": "d50fb97afa95d318b3452284c0e12fdd3137d10cd6c1c395bd92dc6880f778fd",
+  "bg_dusk.png": "17735a44ea66990cf383b7f25e282c1f091097e10daab538b6e89408edb3866a",
+  "bg_moss.png": "65a1d19f1e3fe70f4f2b8b6562e3f9ed7451c8459490f6a396fe6a4da02c535f",
+  "bg_spring.png": "b66119b87c0a29f704f8875dc1d02ccfca177431cc8462c95ad59c7dae7bf96e",
+  "cabinet_v2.png": "5a73d72a844cd7ab6abd6d967df82c05993a2d6342f5a8518c12e10a6ebee24a",
+  "portal_end_hood.png": "df43da73be410aba381a98f0489d6bc1cd687540c0d2c77bcc0290176b5c820d",
+  "portal_start_hood.png": "946968e729870b6a4d83e1ed2648de2b9ce77b109d686f03a8df9712ecee9565",
+  "totem_bunny.png": "6849524e6239b37f41d4d1020c045023abbcdba39d38debd8d33a530d4129340",
+  "totem_pedestal.png": "d46e3475d043a84f004b4ef4cd4b3dd1632c2f68955b8bac05d5e98cf777cda9",
+  "track_stone_tex.png": "2fb70463397f93e9e702b590f91ee31f0429ab2842e73ebae874619c00fb65c0"
+ }
+}
