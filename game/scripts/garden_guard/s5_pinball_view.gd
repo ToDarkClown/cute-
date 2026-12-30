@@ -9,6 +9,8 @@ const Cabinet = preload("res://scripts/garden_guard/s5_pinball_cabinet.gd")
 const Art = preload("res://scripts/garden_guard/s5_pinball_art.gd")
 const Pinball = preload("res://scripts/garden_guard/s5_pinball.gd")
 const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
+const Craft = preload("res://scripts/garden_guard/s8_craft_frame.gd")
+const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 const Layout = Pinball.Layout
 const INK := Color("22150c")
 const PAPER_INK := Color("4a3221")
@@ -61,6 +63,7 @@ var marble_mesh := PackedVector2Array()
 var marble_uv := PackedVector2Array()
 var shown_score := 0.0
 var best := 0
+var projected_coins := 0
 var cabinet: Node2D
 var overlay: Node2D
 var overlay_key := ""
@@ -212,10 +215,10 @@ func refresh(a: Dictionary, dt: float, low_motion: bool) -> void:
 			prev_mult = int(a.multiplier)
 	shown_score = a.score if reduced else move_toward(shown_score, a.score, dt * maxf(52.0, (a.score - shown_score) * 10))
 	_watch_scale(dt)
-	var key := "%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%.2f|%s" % [a.lives, a.multiplier,
+	var key := "%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%.2f|%s" % [a.lives, a.multiplier,
 		table.mission, table.progress, table.completed, table.balls.size(), int(table.multiball),
 		int(table.save_for > 0.0), int(table.get("locks", 0)), int(float(table.get("wizard_for", 0.0)) > 0.0),
-		best, text_scale, str(a.get("actor", ""))]
+		best, projected_coins, text_scale, str(a.get("actor", ""))]
 	if key != overlay_key:
 		overlay_key = key
 		overlay.queue_redraw()
@@ -288,12 +291,12 @@ func _draw() -> void:
 	if table.is_empty() or steel == null:
 		return
 	var started := Time.get_ticks_usec()
-	# Top backglass dynamic numbers (score + animated multiplier glow).
+	# Top backglass dynamic numbers (score + warm gold pulse when climbing).
 	score_window(self)
 	if mult_pulse > 0.01 or float(table.get("wizard_for", 0.0)) > 0.0:
 		var m_glow := maxf(mult_pulse, 0.5 + 0.5 * sin(clock * 8.0) if float(table.get("wizard_for", 0.0)) > 0.0 else 0.0)
-		var mc := Color.from_hsv(fmod(clock * 0.6, 1.0), 0.55, 1.0, 0.24 * m_glow) if float(table.get("wizard_for", 0.0)) > 0.0 else Color(GOLD, 0.25 * m_glow)
-		Art.plate(self, Cabinet.MULT_WINDOW.grow(-4), 4, mc)
+		var mc := Color.from_hsv(fmod(clock * 0.6, 1.0), 0.55, 1.0, 0.18 * m_glow) if float(table.get("wizard_for", 0.0)) > 0.0 else Color(Craft.FEVER_GOLD, 0.22 * m_glow)
+		Art.plate(self, Rect2(390, 58, 76, 86), 6, mc)
 	# Apply tactile cabinet jolt to the playfield mechanics!
 	var shake := Vector2.ZERO if reduced else jolt
 	draw_set_transform(shake)
@@ -445,7 +448,10 @@ func draw_wizard_and_tilt() -> void:
 		draw_string(font, Vector2(222.0 - ww * 0.5, 66.0), wtxt, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("ffe89e"))
 	if bool(table.get("tilted", false)):
 		draw_rect(Cabinet.FIELD, Color(0.62, 0.12, 0.08, 0.16))
-		Art.bead(self, Cabinet.FIELD.grow(-2), 5, Color("ff6c5c", 0.85), 2.2)
+		Craft.draw_stage_well(self, Cabinet.FIELD, 7.0, 0.0, 1.0, clock, reduced)
+	elif wiz_t > 0.0 or table.multiball or int(activity.multiplier) >= 3:
+		var fv := 1.0 if (wiz_t > 0.0 or table.multiball) else 0.55
+		Craft.draw_stage_well(self, Cabinet.FIELD, 7.0, fv, 0.0, clock, reduced)
 
 func draw_callout() -> void:
 	if callout_text.is_empty() or callout_age >= callout_life:
@@ -457,7 +463,7 @@ func draw_callout() -> void:
 	var w := maxf(114.0, Art.text_width(font, callout_text, 15) + 28.0) * sc
 	var h := (38.0 if not callout_sub.is_empty() else 26.0) * sc
 	var rect := Rect2(center - Vector2(w * 0.5, h * 0.5), Vector2(w, h))
-	Art.plate(self, rect, 9, Color("1a2a20", 0.86 * alpha), Color(callout_tint, 0.90 * alpha), 2)
+	Art.plate(self, rect, 9, Color("432b18", 0.90 * alpha), Color(callout_tint, 0.92 * alpha), 2)
 	Art.centered(self, font, center.x, rect.position.y + 18.0 * sc, callout_text, roundi(14.0 * sc), Color(callout_tint, alpha))
 	if not callout_sub.is_empty():
 		Art.centered(self, font, center.x, rect.position.y + 32.0 * sc, callout_sub, roundi(9.5 * sc), Color(Art.CREAM, alpha * 0.92))
@@ -503,78 +509,59 @@ func fs(size: float) -> int:
 
 func score_window(canvas: CanvasItem) -> void:
 	var digits := "%d" % roundi(shown_score)
-	var right := Cabinet.SCORE_WINDOW.position.x + Cabinet.SCORE_WINDOW.size.x - 10
-	var baseline := Cabinet.SCORE_WINDOW.position.y + 33
-	var size := 25 if digits.length() <= 7 else 18
+	var win := Cabinet.SCORE_WINDOW
+	var size := 17 if digits.length() <= 5 else (15 if digits.length() <= 7 else 13)
+	var baseline := win.position.y + 31.0
+	if use_v2():
+		Art.centered(canvas, font, win.get_center().x, baseline, digits, size, Craft.INK)
+		if not reduced and shown_score < activity.score:
+			Craft.draw_round_stroke(canvas, win.grow(-1.0), 7.0, Color(Craft.FEVER_GOLD, 0.65), 1.5)
+		return
+	var right := win.position.x + win.size.x - 10
 	var width := Art.text_width(font, digits, size)
-	# 玻璃里的暖色数字：本体 + 一层更暗的倒影，读起来像背光数码管。
 	canvas.draw_string(font, Vector2(right - width - 1, baseline + 1.4), digits,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color("7a4f14", .85))
 	canvas.draw_string(font, Vector2(right - width, baseline), digits,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color("ffdf9d"))
-	if not reduced and shown_score < activity.score:
-		canvas.draw_rect(Rect2(Cabinet.SCORE_WINDOW.position + Vector2(4, 4),
-			Cabinet.SCORE_WINDOW.size - Vector2(8, 8)), Color(Art.LAMP, .05))
 
 func enamel_label(canvas: CanvasItem, value: String, p: Vector2, size: int, centered: bool = false, fallback_alpha: float = .70) -> void:
 	var at := p
 	if centered:
 		at.x -= Art.text_width(font, value, size) * .5
 	if use_v2():
-		canvas.draw_string_outline(font, at, value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 2, ENAMEL_SHADOW)
-		canvas.draw_string(font, at, value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, ENAMEL_LABEL)
+		canvas.draw_string(font, at, value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Craft.INK_SOFT)
 	else:
 		canvas.draw_string(font, at, value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(Art.CREAM_DIM, fallback_alpha))
 
 func backglass_text(canvas: CanvasItem) -> void:
-	# 铭牌：奶油珐琅上的深绿刻字。V2 左侧让开芽苗徽章（+36，宽度上限 80px）。
-	var plate := Cabinet.NAME_PLATE
 	var v2 := use_v2()
-	var title_x := plate.position.x + (36.0 if v2 else 12.0)
-	var title_max := 80.0 if v2 else 100.0
-	var candidates := [fs(16), fs(15), fs(14), fs(13), fs(12)] if v2 else [fs(18), fs(16), fs(15), fs(14)]
-	var title_size: int = candidates[-1]
-	for candidate in candidates:
-		title_size = candidate
-		if Art.text_width(font, "花园弹珠台", candidate) <= title_max:
-			break
-	canvas.draw_string(font, Vector2(title_x, plate.position.y + 25), "花园弹珠台",
-		HORIZONTAL_ALIGNMENT_LEFT, -1, title_size, Color("31422a"))
-	canvas.draw_string(font, Vector2(plate.position.x + 118, plate.position.y + 15), "G-07",
-		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(7.5), Color("6d5b36", .85))
-	canvas.draw_string(font, Vector2(plate.position.x + 118, plate.position.y + 27), "田园机械系列",
-		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(6.5), Color("6d5b36", .55))
-	# 得分。
-	enamel_label(canvas, "得分", Cabinet.SCORE_WINDOW.position + Vector2(8, 15), fs(8), false, .70)
-	# 剩余钢珠。
-	var balls := Cabinet.BALLS_WINDOW
-	enamel_label(canvas, "本局", Vector2(balls.get_center().x, balls.position.y + 14), fs(8), true, .70)
-	var lives: int = activity.lives
-	var start: float = balls.get_center().x - 5 * 11.2 * .5 + 5.6
-	for i in range(5):
-		var p := Vector2(start + i * 11.2, balls.position.y + 29)
-		if not v2:
-			canvas.draw_circle(p, 4.0, Color("0d1712"), true, -1, true)
-			canvas.draw_arc(p, 4.0, 0, TAU, 14, Color(Art.BRASS, .40), .8, true)
-		if i < lives:
-			Art.steel_ball(canvas, p, 3.5)
-	if lives > 5:
-		Art.centered(canvas, font, balls.position.x + 12, balls.position.y + 32, "×%d" % lives,
-			fs(9), Art.CREAM)
-	# 倍率（收紧基线与字号，严格落在黄铜边框与底部 LED 槽之内）。
-	var mult := Cabinet.MULT_WINDOW
-	enamel_label(canvas, "倍率", Vector2(mult.get_center().x, mult.position.y + 13.0), fs(8), true, .70)
-	var value := "×%d" % activity.multiplier
-	var lit: Color = Color("ffdf9d") if activity.multiplier > 1 else (Color("f4ebd2") if v2 else Color("9c8a63"))
-	var mult_sz := fs(15)
-	if v2:
-		Art.centered(canvas, font, mult.get_center().x - .5, mult.position.y + 32.0, value, mult_sz, ENAMEL_SHADOW)
-	Art.centered(canvas, font, mult.get_center().x, mult.position.y + 30.8, value, mult_sz, lit)
-	if activity.multiplier > 1:
-		canvas.draw_circle(Vector2(mult.position.x + 10.5, mult.position.y + 33.5), 5.6,
-			Color(Art.LAMP, .22), true, -1, true)
-		canvas.draw_circle(Vector2(mult.position.x + 10.5, mult.position.y + 33.5), 2.3,
-			Color("fff3c6"), true, -1, true)
+	if not v2:
+		var plate := Cabinet.NAME_PLATE
+		canvas.draw_string(font, Vector2(plate.position.x + 12.0, plate.position.y + 25), "花园弹珠台",
+			HORIZONTAL_ALIGNMENT_LEFT, -1, fs(16), Color("31422a"))
+		enamel_label(canvas, "得分", Cabinet.SCORE_WINDOW.position + Vector2(8, 15), fs(8), false, .70)
+		return
+	# 左侧标题直接刻在蜂蜜柚木顶框上，紧挨金色芽苗徽章
+	canvas.draw_string(font, Vector2(48, 24), "花园弹珠台", HORIZONTAL_ALIGNMENT_LEFT, -1, fs(13), Craft.INK)
+	canvas.draw_string(font, Vector2(48, 37), "G-07 · 机械花圃", HORIZONTAL_ALIGNMENT_LEFT, -1, fs(8.5), Craft.INK_SOFT)
+	# 居中得分槽标题
+	Art.centered(canvas, font, Cabinet.SCORE_WINDOW.get_center().x, Cabinet.SCORE_WINDOW.position.y + 13.0,
+		"得分", fs(8.5), Craft.INK_SOFT)
+	# 预计金币与档位进度槽（复现 Demo 顶部金币胶囊，配色用温暖奶油纸+焦糖金）
+	var cw := Cabinet.COIN_WINDOW
+	var coin_p := Vector2(cw.position.x + 13.0, cw.position.y + 15.0)
+	canvas.draw_circle(coin_p, 6.2, Color("9a6314"), true, -1, true)
+	canvas.draw_circle(coin_p, 5.2, Color("f6c343"), true, -1, true)
+	canvas.draw_circle(coin_p - Vector2(1.4, 1.5), 1.6, Color("fff8cf"), true, -1, true)
+	var coin_str := "+%s" % CoinFormat.format(projected_coins)
+	canvas.draw_string(font, Vector2(cw.position.x + 23.0, cw.position.y + 19.0), coin_str,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(11.5), Craft.NUM_CARAMEL)
+	var tier_label := "满档" if int(activity.score) >= 600 else ("档2" if int(activity.score) >= 240 else "档1")
+	var tw := Art.text_width(font, tier_label, fs(8))
+	canvas.draw_string(font, Vector2(cw.end.x - tw - 6.0, cw.position.y + 18.0), tier_label,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(8), Craft.INK_SOFT)
+	var ratio := 1.0 if int(activity.score) >= 600 else (clampf(float(int(activity.score) - 240) / 360.0, 0.0, 1.0) if int(activity.score) >= 240 else clampf(float(activity.score) / 240.0, 0.0, 1.0))
+	Craft.draw_gold_bar(canvas, Rect2(cw.position.x + 8.0, cw.position.y + 26.0, cw.size.x - 16.0, 4.5), ratio, ratio >= 0.99, false)
 
 # ---------------------------------------------------------------- 台面装置
 
@@ -1124,73 +1111,59 @@ func _float_spot(p: Vector2) -> Vector2:
 
 func mission_panel(canvas: CanvasItem) -> void:
 	var x := Cabinet.LEFT_PANEL.position.x
-	var center := x + Cabinet.LEFT_PANEL.size.x * .5
+	var w := Cabinet.LEFT_PANEL.size.x
+	var center := x + w * .5
 	var mission: int = table.mission
 	var v2 := use_v2()
-	canvas.draw_string(font, Vector2(x + 7, Cabinet.LEFT_PANEL.position.y + 24), "当前任务",
-		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(11), PAPER_INK if v2 else Color(Art.CREAM, .88))
-	var icon_p := Vector2(center, 112)
+	# 顶部当前任务灯模块（对齐 Demo 左侧任务灯布局，暖奶油羊皮纸配金灯）
+	Art.centered(canvas, font, center, 71.0, "任务灯", fs(9.5), Craft.INK_SOFT if v2 else Color(Art.CREAM, .88))
 	var medal_tex := Journal.texture(MEDAL_IDS[clampi(mission, 0, MEDAL_IDS.size() - 1)]) if v2 else null
 	if medal_tex != null:
-		canvas.draw_texture_rect(medal_tex, Rect2(18, 87, 52, 52), false)
+		canvas.draw_texture_rect(medal_tex, Rect2(center - 16.0, 76.0, 32.0, 32.0), false)
 	else:
-		# 任务徽章：珐琅圆章 + 细铜圈。
-		canvas.draw_circle(icon_p + Vector2(1.2, 2.0), 19.4, Color(Art.INK, .38), true, -1, true)
-		canvas.draw_circle(icon_p, 18.8, Art.BRASS_DARK, true, -1, true)
-		canvas.draw_circle(icon_p, 17.6, Art.BRASS, true, -1, true)
-		canvas.draw_circle(icon_p, 15.8, Color("2b3d2e"), true, -1, true)
-		canvas.draw_arc(icon_p, 15.8, 3.4, 5.6, 18, Color(Art.CREAM, .16), 1.0, true)
+		var icon_p := Vector2(center, 94.0)
+		canvas.draw_circle(icon_p, 15.0, Art.BRASS_DARK, true, -1, true)
+		canvas.draw_circle(icon_p, 13.5, Color("f6e4be"), true, -1, true)
 		mission_icon(canvas, mission, icon_p, MISSION_LAMPS[mission])
-	# 任务名与提示。
-	var tint: Color = MISSION_LAMPS[mission]
-	Art.centered(canvas, font, center, 152, Pinball.MISSION_NAMES[mission], fs(13),
-		PAPER_INK if v2 else tint.lightened(.30))
+	Art.centered(canvas, font, center, 122.0, Pinball.MISSION_NAMES[mission], fs(12), Craft.INK if v2 else Color(Art.CREAM, .95))
 	var hint: String = FLOWER_NAMES[table.flower_goal] if mission == 2 else MISSION_HINTS[mission]
 	if not hint.is_empty():
-		Art.centered(canvas, font, center, 167, hint, fs(9), PAPER_HINT if v2 else Color(Art.CREAM, .62))
+		Art.centered(canvas, font, center, 135.0, hint, fs(8.5), Craft.INK_MUTED if v2 else Color(Art.CREAM, .68))
 	var target: int = Pinball.MISSION_TARGETS[mission]
 	var done: int = mini(int(table.progress), target)
-	Art.centered(canvas, font, center, 181, "%d / %d" % [done, target], fs(8),
-		PAPER_LEAF if v2 else Color(Art.CREAM_DIM, .80))
-	# 进度灯：一排玻璃泡，亮着的才算完成。
-	var gap := 12.6
+	var gap := 12.0
 	var start := center - gap * (target - 1) * .5
 	for i in range(target):
-		var p := Vector2(start + i * gap, 196)
+		var p := Vector2(start + i * gap, 149.0)
 		var on := i < done
-		if v2:
-			canvas.draw_circle(p, 3.9, Color("c6a67c"), true, -1, true)
-			canvas.draw_circle(p, 2.9, tint.darkened(.08) if on else Color("efe2c8"), true, -1, true)
-			if on:
-				canvas.draw_circle(p - Vector2(.7, 1.0), 1.2, Color("fffdf2"), true, -1, true)
+		canvas.draw_circle(p, 4.3, Color("b48647"), true, -1, true)
+		if on:
+			canvas.draw_circle(p, 6.2, Color("f6bd3c", 0.28), true, -1, true)
+			canvas.draw_circle(p, 3.2, Color("f5b938"), true, -1, true)
+			canvas.draw_circle(p - Vector2(0.8, 0.9), 1.1, Color("fffbe6"), true, -1, true)
 		else:
-			canvas.draw_circle(p + Vector2(.7, 1.2), 4.2, Color(Art.INK, .35), true, -1, true)
-			canvas.draw_circle(p, 3.9, Art.BRASS_DARK, true, -1, true)
-			canvas.draw_circle(p, 2.9, tint if on else Color("35452f"), true, -1, true)
-			if on:
-				canvas.draw_circle(p - Vector2(.7, 1.0), 1.2, Color("fffdf2"), true, -1, true)
-	if not v2:
-		canvas.draw_line(Vector2(x + 7, 212), Vector2(x + 70, 212), Color(Art.BRASS_DARK, .85), 1.0, true)
-		canvas.draw_line(Vector2(x + 7, 213), Vector2(x + 70, 213), Color(Art.CREAM, .07), 1.0, true)
-	# 六个任务顺序：做完的压暗打勾，当前的点亮。
+			canvas.draw_circle(p, 3.2, Color("e8d7b6"), true, -1, true)
+	# 下半区：6 项垂直发光任务灯阶（与 Demo 左侧任务阶梯一致）
 	for i in range(Pinball.MISSION_NAMES.size()):
-		var y := 226.0 + i * 18.6
+		var y := 173.0 + float(i) * 26.5
 		var current := i == mission
 		var passed := i < mission
-		var tint_i: Color = MISSION_LAMPS[i]
+		var row_r := Rect2(x + 5.0, y, w - 10.0, 21.0)
 		if current:
-			canvas.draw_rect(Rect2(x + 4, y - 2, 62 if v2 else 64, 16),
-				Color("fdebb0", .75) if v2 else Color(Art.BRASS, .18))
-			canvas.draw_line(Vector2(x + 4, y - 2), Vector2(x + 4, y + 14), tint_i.darkened(.15) if v2 else tint_i, 2.0, true)
-		canvas.draw_circle(Vector2(x + 11, y + 6), 2.4,
-			(tint_i.darkened(.12) if v2 else tint_i) if current else
-			(Color("c6a67c") if (v2 and passed) else Color("d8cab0") if v2 else Color(Art.BRASS, .50) if passed else Color("44503c")),
-			true, -1, true)
-		if passed:
-			canvas.draw_line(Vector2(x + 9, y + 6), Vector2(x + 10.2, y + 7.4), Color("4a3221") if v2 else Color("241c10"), 1.0, true)
-		var ink := (PAPER_INK if current else (PAPER_PASS if passed else PAPER_SUB)) if v2 \
-			else (Color(Art.CREAM, .92) if current else (Color(Art.CREAM, .46) if not passed else Color(Art.CREAM, .30)))
-		text_on(canvas, Pinball.MISSION_NAMES[i], Vector2(x + 18, y + 9.4), fs(9), ink)
+			Craft.draw_grad_round(canvas, row_r, 6.0, Color("ffefc2"), Color("f6d586"), 4)
+			Craft.draw_round_stroke(canvas, row_r, 6.0, Color("c98f32"), 1.1, 4)
+		var dot_p := Vector2(row_r.position.x + 8.5, row_r.get_center().y)
+		if current:
+			canvas.draw_circle(dot_p, 5.2, Color("f6b832", 0.32), true, -1, true)
+			canvas.draw_circle(dot_p, 3.1, Color("e59418"), true, -1, true)
+			canvas.draw_circle(dot_p - Vector2(0.7, 0.8), 1.0, Color("fff9d6"), true, -1, true)
+		elif passed:
+			canvas.draw_circle(dot_p, 3.0, Craft.SAGE_GOOD, true, -1, true)
+			canvas.draw_circle(dot_p - Vector2(0.6, 0.7), 0.9, Color("e6f8d8"), true, -1, true)
+		else:
+			canvas.draw_circle(dot_p, 2.7, Color("ccb693"), true, -1, true)
+		var ink := Craft.INK if current else (Craft.SAGE_GOOD if passed else Craft.INK_MUTED)
+		text_on(canvas, Pinball.MISSION_NAMES[i], Vector2(row_r.position.x + 16.0, row_r.get_center().y + 3.8), fs(9.5), ink)
 
 func mission_icon(canvas: CanvasItem, kind: int, p: Vector2, tint: Color) -> void:
 	match kind:
@@ -1238,57 +1211,92 @@ func mission_icon(canvas: CanvasItem, kind: int, p: Vector2, tint: Color) -> voi
 
 func progress_panel(canvas: CanvasItem) -> void:
 	var x := Cabinet.RIGHT_PANEL.position.x
-	var v2 := use_v2()
-	canvas.draw_string(font, Vector2(x + 8, Cabinet.RIGHT_PANEL.position.y + 24), "本局进度",
-		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(11), PAPER_INK if v2 else Color(Art.CREAM, .88))
-	# 任务计数窗（深绿珐琅窗保持高对比亮色）。
-	var window := Rect2(391, 88, 76, 32)
-	enamel_label(canvas, "完成", window.position + Vector2(7, 13), fs(8), false, .72)
-	var count := "%d" % int(table.completed)
-	var count_width := Art.text_width(font, count, fs(19))
-	if v2:
-		text_on(canvas, count, Vector2(window.position.x + 29.5, window.position.y + 28.2), fs(19), ENAMEL_SHADOW)
-	text_on(canvas, count, Vector2(window.position.x + 30, window.position.y + 27), fs(19), Color("ffd98d"))
-	enamel_label(canvas, "项", Vector2(window.position.x + 33 + count_width, window.position.y + 26), fs(8), false, .75)
-	# 场上球数 / 最高分。
-	var balls: int = table.balls.size()
-	text_on(canvas, "场上", Vector2(x + 10, 137), fs(8), PAPER_HINT if v2 else Color(Art.CREAM_DIM, .68))
-	text_on(canvas, "%d 球" % balls, Vector2(x + 34, 138), fs(11), PAPER_INK if v2 else Color(Art.CREAM, .90))
-	text_on(canvas, "最高", Vector2(x + 10, 156), fs(8), PAPER_HINT if v2 else Color(Art.CREAM_DIM, .68))
-	text_on(canvas, "%d" % best, Vector2(x + 34, 157), fs(10), PAPER_SUB if v2 else Color(Art.CREAM, .72))
-	# 状态灯：多球 / 发球保护。
-	var badge := ""
-	var tint := Color("6f8f5a")
+	var w := Cabinet.RIGHT_PANEL.size.x
+	var center := x + w * .5
+	# 1. 上半区：花灯倍率 5 枚圆形发光灯泡集群（对齐 Demo 2-2-1 排布）
+	Art.centered(canvas, font, center, 71.0, "花灯倍率", fs(9.5), Craft.INK_SOFT)
+	var bulb_spots := [
+		Vector2(center - 15.0, 89.0), Vector2(center + 15.0, 89.0),
+		Vector2(center - 15.0, 113.0), Vector2(center + 15.0, 113.0),
+		Vector2(center, 134.0),
+	]
+	for i in range(5):
+		var mult_n := i + 1
+		var bp: Vector2 = bulb_spots[i]
+		var lit := int(activity.multiplier) >= mult_n or float(table.get("wizard_for", 0.0)) > 0.0
+		if lit:
+			canvas.draw_circle(bp, 13.0, Color("f6c343", 0.28), true, -1, true)
+			canvas.draw_circle(bp, 10.5, Color("b8771a"), true, -1, true)
+			canvas.draw_circle(bp, 9.2, Color("ffcf5c"), true, -1, true)
+			canvas.draw_circle(bp - Vector2(2.4, 2.6), 3.4, Color("fff8d4", 0.72), true, -1, true)
+			Art.centered(canvas, font, bp.x, bp.y + 3.5, "×%d" % mult_n, fs(9.5), Color("4a2806"))
+		else:
+			canvas.draw_circle(bp, 10.0, Color("c4a679"), true, -1, true)
+			canvas.draw_circle(bp, 8.8, Color("ead9b9"), true, -1, true)
+			Art.centered(canvas, font, bp.x, bp.y + 3.5, "×%d" % mult_n, fs(9), Color("8c7254"))
+	# 2. 中间区：钢珠位陈列槽 + 完成/场上简报
+	Art.centered(canvas, font, center, 166.0, "钢珠位", fs(9.5), Craft.INK_SOFT)
+	var lives: int = int(activity.lives)
+	var slots := maxi(3, mini(5, lives))
+	var ball_gap := 15.0 if slots <= 3 else 12.2
+	var bx0 := center - ball_gap * float(slots - 1) * 0.5
+	for i in range(slots):
+		var bp := Vector2(bx0 + float(i) * ball_gap, 185.0)
+		canvas.draw_circle(bp, 6.2, Color("bfa070"), true, -1, true)
+		canvas.draw_circle(bp, 5.2, Color("dfcaa4"), true, -1, true)
+		if i < lives:
+			Art.steel_ball(canvas, bp, 4.4)
+	Art.centered(canvas, font, center, 206.0, "完成 %d · 场上 %d球" % [int(table.completed), table.balls.size()],
+		fs(8.2), Craft.INK_SOFT)
+	Art.centered(canvas, font, center, 218.0, "最高 %d" % best, fs(8), Craft.INK_MUTED)
+	# 3. 下半区：状态护球盾牌胶囊（护球中 / 丰收多球 / 待命中）
+	var pill := Rect2(x + 7.0, 232.0, w - 14.0, 26.0)
+	var badge := "护球待命"
+	var fill_t := Color("ede0c4")
+	var fill_b := Color("e2cfa9")
+	var edge_c := Color("bea073")
+	var dot_c := Color("b49b76")
+	var txt_c := Craft.INK_MUTED
 	if table.multiball:
 		badge = "丰收多球"
-		tint = Color("e8b45e")
+		fill_t = Color("fff3c4")
+		fill_b = Color("f6d57a")
+		edge_c = Color("c98a22")
+		dot_c = Color("e08d16")
+		txt_c = Color("5e3406")
 	elif table.save_for > 0.0:
-		badge = "发球保护"
-		tint = Color("8fc0a8")
+		badge = "护球中"
+		fill_t = Color("e8f5da")
+		fill_b = Color("d3e8be")
+		edge_c = Color("649c4b")
+		dot_c = Color("51943a")
+		txt_c = Color("2d541f")
 	elif table.crops == 7:
 		badge = "菜靶全倒"
-		tint = Color("d8a06a")
-	if not badge.is_empty():
-		canvas.draw_circle(Vector2(x + 13, 181), 3.2, tint, true, -1, true)
-		canvas.draw_circle(Vector2(x + 13, 181), 5.8, Color(tint, .20), true, -1, true)
-		text_on(canvas, badge, Vector2(x + 20, 184.5), fs(9),
-			tint.darkened(.35) if v2 else tint.lightened(.32))
-	else:
-		if not v2:
-			canvas.draw_circle(Vector2(x + 13, 181), 2.8, Color("4b4234"), true, -1, true)
-		text_on(canvas, "待命中", Vector2(x + 20, 184.5), fs(9), PAPER_PASS if v2 else Color(Art.CREAM, .38))
-	# 右下角伙伴助威相框：在胡桃木与黄铜风格中镶嵌圆润相框与伙伴头像。
+		fill_t = Color("fce8cf")
+		fill_b = Color("f2cfa5")
+		edge_c = Color("c47d3b")
+		dot_c = Color("c96c29")
+		txt_c = Color("5c3210")
+	Craft.draw_grad_round(canvas, pill, 8.0, fill_t, fill_b, 5)
+	Craft.draw_round_stroke(canvas, pill, 8.0, edge_c, 1.2, 5)
+	var sp := Vector2(pill.position.x + 11.0, pill.get_center().y)
+	canvas.draw_circle(sp, 3.2, dot_c, true, -1, true)
+	if table.save_for > 0.0 or table.multiball:
+		canvas.draw_circle(sp, 5.4, Color(dot_c, 0.25), true, -1, true)
+	text_on(canvas, badge, Vector2(pill.position.x + 18.0, pill.get_center().y + 3.6), fs(9.5), txt_c)
+	# 4. 底部伙伴助威相框（温暖奶油金框）
 	var actor := str(activity.get("actor", ""))
 	if portrait_fn.is_valid() and not actor.is_empty():
 		var portrait: Texture2D = portrait_fn.call(actor)
 		if portrait != null:
-			Art.plate(canvas, Rect2(408, 300, 42, 42), 9, Color("16261c"), Art.BRASS, 2)
-			canvas.draw_texture_rect(portrait, Rect2(413, 305, 32, 32), false)
+			var pr := Rect2(center - 22.0, 276.0, 44.0, 44.0)
+			Craft.draw_ivory_well(canvas, pr, 10.0, Craft.GOLD_MID)
+			canvas.draw_texture_rect(portrait, Rect2(pr.position + Vector2(5.0, 5.0), Vector2(34.0, 34.0)), false)
 			var cheer_frame := Journal.texture("scene/pinball/pin_cheer_frame")
 			if cheer_frame != null:
-				canvas.draw_texture_rect(cheer_frame, Rect2(408, 299, 42, 42), false)
-			else:
-				Art.bead(canvas, Rect2(410, 302, 38, 38), 7, Color(Art.BRASS_LIGHT, .55), 1.0)
+				canvas.draw_texture_rect(cheer_frame, pr, false)
+			Art.centered(canvas, font, center, 335.0, "伙伴助威", fs(8), Craft.INK_MUTED)
 
 func label(value: String, p: Vector2, size: int, tint: Color) -> void:
 	draw_string(font, p, value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, tint)

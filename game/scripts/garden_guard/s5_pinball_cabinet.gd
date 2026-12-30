@@ -7,16 +7,18 @@ extends Node2D
 const Layout = preload("res://scripts/garden_guard/s5_pinball_layout.gd")
 const Art = preload("res://scripts/garden_guard/s5_pinball_art.gd")
 const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
+const Craft = preload("res://scripts/garden_guard/s8_craft_frame.gd")
 
 const FIELD := Rect2(94, 55, 284, 289)
 const BED := Rect2(82, 44, 302, 308)
 const DECK := Rect2(4, 352, 472, 44)
-const LEFT_PANEL := Rect2(9, 56, 70, 290)
-const RIGHT_PANEL := Rect2(386, 56, 86, 290)
-const SCORE_WINDOW := Rect2(184, 6, 142, 38)
-const NAME_PLATE := Rect2(11, 7, 166, 36)
-const BALLS_WINDOW := Rect2(332, 7, 66, 36)
-const MULT_WINDOW := Rect2(406, 7, 64, 36)
+const LEFT_PANEL := Rect2(10, 55, 76, 290)
+const RIGHT_PANEL := Rect2(386, 55, 84, 290)
+const SCORE_WINDOW := Rect2(146, 8, 86, 36)
+const COIN_WINDOW := Rect2(238, 8, 88, 36)
+const NAME_PLATE := Rect2(12, 8, 130, 36)
+const BALLS_WINDOW := Rect2(386, 152, 84, 68)
+const MULT_WINDOW := Rect2(386, 55, 84, 92)
 const BACKGLASS := Rect2(9, 4, 462, 44)
 const CROP_SHELF := Rect2(169, 59, 104, 29)
 const DECK_TRAY := Rect2(8, 355, 464, 33)
@@ -85,27 +87,36 @@ func floor_inserts() -> void:
 		draw_colored_polygon(tri, Color("17271d"))
 		draw_polyline(Art.open(tri), Color(Art.BRASS_DARK, .85), 1.0, true)
 
-## 小院手账 V2 静态机台：底图 → 蜂蜜木外壳（窗洞透明带内影）→ 下层高架桥 → 顶表与奶油纸侧板。
-func paint_v2(shell: Texture2D) -> void:
+## 方案 B 重构版静态机台：暖蜂蜜柚木三层工艺外壳 → 中心花圃球道 → 顶栏双奶纸凹槽表 → 左右暖羊皮纸机关侧板 → 巴洛克香槟金包角。
+func paint_v2(_shell: Texture2D) -> void:
+	var outer := Rect2(0, 0, 480, 400)
+	Craft.draw_teak_shell(self, outer, 14.0, 4.5, true)
+	# 中心玩法区保持原彩绘花圃球道不变，外周做嵌入式舞台木唇景深槽
 	var field := Journal.texture("scene/pinball/pin_field")
 	if field != null:
 		draw_texture_rect(field, FIELD, false)
-	draw_texture_rect(shell, Rect2(0, 0, 480, 400), false)
 	var bridge_under := Journal.texture("scene/pinball/pin_bridge_under")
 	if bridge_under != null:
 		draw_texture_rect(bridge_under, Rect2(109, 87, 206, 132), false)
-	var bg := Journal.texture("scene/pinball/pin_backglass")
-	if bg != null:
-		draw_texture_rect(bg, BACKGLASS, false)
-	var left_p := Journal.texture("scene/pinball/pin_panel_left")
-	if left_p != null:
-		draw_texture_rect(left_p, LEFT_PANEL, false)
-	var right_p := Journal.texture("scene/pinball/pin_panel_right")
-	if right_p != null:
-		draw_texture_rect(right_p, RIGHT_PANEL, false)
+	Craft.draw_stage_well(self, FIELD, 8.0)
+	# 顶栏：左侧工艺徽章金托 + 居中暖羊皮纸得分窗 + 预计金币/档位窗（右端留给 ? 与 4 枚系统铜钮）
+	Craft.draw_medallion(self, Rect2(14, 12, 28, 28), 7.0)
 	var badge := Journal.texture("scene/pinball/pin_badge_sprout")
 	if badge != null:
-		draw_texture_rect(badge, Rect2(18, 13, 24, 24), false)
+		draw_texture_rect(badge, Rect2(17, 15, 22, 22), false)
+	Craft.draw_enamel_well(self, SCORE_WINDOW, 8.0, "parchment")
+	Craft.draw_enamel_well(self, COIN_WINDOW, 8.0, "parchment")
+	# 左右侧板：与弹珠台温暖草地协调的嵌入式奶油羊皮纸工艺面板 + 细金分隔线
+	Craft.draw_enamel_well(self, LEFT_PANEL, 9.0, "parchment")
+	draw_line(Vector2(LEFT_PANEL.position.x + 8.0, 162.0), Vector2(LEFT_PANEL.end.x - 8.0, 162.0), Color("c9a46d", 0.72), 1.0, true)
+	draw_line(Vector2(LEFT_PANEL.position.x + 8.0, 163.0), Vector2(LEFT_PANEL.end.x - 8.0, 163.0), Color(1.0, 0.99, 0.94, 0.65), 1.0, true)
+	Craft.draw_enamel_well(self, RIGHT_PANEL, 9.0, "parchment")
+	for div_y in [150.0, 224.0]:
+		draw_line(Vector2(RIGHT_PANEL.position.x + 8.0, div_y), Vector2(RIGHT_PANEL.end.x - 8.0, div_y), Color("c9a46d", 0.72), 1.0, true)
+		draw_line(Vector2(RIGHT_PANEL.position.x + 8.0, div_y + 1.0), Vector2(RIGHT_PANEL.end.x - 8.0, div_y + 1.0), Color(1.0, 0.99, 0.94, 0.65), 1.0, true)
+	# 底部触控台微凹托盘 + 右下角缩放手柄位细框
+	Craft.draw_round_stroke(self, Rect2(9, 350, 429, 41), 11.0, Color(Craft.OAK_DARK, 0.24), 1.1)
+	Craft.draw_corners(self, outer, "baroque", 16.5, 2.0)
 
 # ---------------------------------------------------------------- 机柜
 

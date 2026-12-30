@@ -1,14 +1,16 @@
 extends RefCounted
 ## Geometry and swept collision shared by the aim guide and the committed shot.
-const PITCH := 36.0
+const PITCH := 28.0
 const PASS_PITCH := PITCH * 0.86
 const RADIUS := PITCH * 0.5
 const ROW_HEIGHT := PITCH * 0.866025404
-const LEFT := 60.0
+const LEFT := 100.0
 const RIGHT := LEFT + 10 * PITCH
-const CEILING := 74.0
+const LANE_LEFT := LEFT - RADIUS
+const LANE_RIGHT := RIGHT + RADIUS
+const CEILING := 70.0
 const ORIGIN := Vector2(240, 329)
-const DANGER_ROW := 7
+const DANGER_ROW := 9
 const MAX_AIM := deg_to_rad(75.0)
 const INVALID := Vector2i(-1, -1)
 const EPS := 0.0001

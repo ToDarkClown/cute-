@@ -319,14 +319,17 @@ func add_arcade_toolbar(parent: Control, right: float, top: float, height: float
 	items.append(["Volume", "本小游戏音量设置", volume_panel.toggle])
 	if include_exit:
 		items.append(["Exit", exit_text, func(): exit_activity.call_deferred()])
+	var is_marble_crown := hd_footer and kind == "play_marble" and top < 100.0
+	var btn_w := 24.0 if is_marble_crown else 36.0
+	var gap := 1.0 if is_marble_crown else 6.0
 	var row := HBoxContainer.new()
 	row.name = "ArcadeToolbar"
 	row.z_index = 35
-	row.position = Vector2(right - (36.0 * items.size() + 6.0 * (items.size() - 1)), top)
+	row.position = Vector2(right - (btn_w * items.size() + gap * (items.size() - 1)), top)
 	if audio_kind == "play_pack":
 		# 卡包工具条右侧还有独立退出键；左对齐面板，避开顶部结算票据。
 		volume_panel.position.x = row.position.x
-	row.add_theme_constant_override("separation", 6)
+	row.add_theme_constant_override("separation", int(gap))
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(row)
 	for item in items:
@@ -335,9 +338,14 @@ func add_arcade_toolbar(parent: Control, right: float, top: float, height: float
 		button.tooltip_text = item[1]
 		button.accessibility_name = item[1]
 		button.focus_mode = Control.FOCUS_NONE
-		button.custom_minimum_size = Vector2(36, height)
+		button.custom_minimum_size = Vector2(btn_w, height)
 		if hd_footer:
-			FooterSkin.dress(button, "pin_tool" if kind == "play_pinball" else "tool")
+			var tool_family := "pin_tool" if kind == "play_pinball" else ("obsidian_crown" if is_marble_crown else ("stone_tool" if kind == "play_marble" else "tool"))
+			FooterSkin.dress(button, tool_family)
+			if is_marble_crown:
+				button.set_meta("icon_ink", Color("dfc98e"))
+			elif kind == "play_marble":
+				button.set_meta("icon_ink", Color("36200b"))
 			button.draw.connect(FooterSkin.icon.bind(button, item[0]))
 		else:
 			dress_arcade_toolbar_button(button, item[0])
@@ -537,12 +545,13 @@ func rebuild() -> void:
 		return
 	if activity and Arcade.is_modern(c.activity):
 		var arena=app.modern_arcade_view_script().new() if c.activity.get("version")==4 else LegacyArcadeView.new();add_child(arena);arena.setup(app,self)
-		# 现代泡泡龙把设置与窗口控制放在顶栏右侧：拖动热区让出这一段，
-		# 避免标题栏拖动与按钮命中互相抢。其余小游戏保持整条顶栏可拖动。
-		var drag := Rect2(0, 0, arena.size.x, 52)
-		if c.activity.has("bubble"):
-			drag = Rect2(0, 0, arena.size.x - 176, 46)
-		add_window_drag_region(self, drag)
+		# 现代泡泡龙把设置与窗口控制放在顶栏右侧：拖动热区让出这一段；
+		# 连珠小径 Scheme A 已在 setup_marble 中将拖动层置于顶栏按钮之后，这里不再叠加遮挡层。
+		if not (c.activity.kind == "play_marble" and c.activity.has("marble")):
+			var drag := Rect2(0, 0, arena.size.x, 52)
+			if c.activity.has("bubble"):
+				drag = Rect2(0, 0, arena.size.x - 176, 46)
+			add_window_drag_region(self, drag)
 		return
 	elif activity:
 		var bg=app.panel(self,Rect2(2,2,316,236),Color("fff3db"));bg.show_behind_parent=true;activity_label=app.label(self,"",Vector2(12,8),15)

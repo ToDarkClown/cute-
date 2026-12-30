@@ -346,7 +346,19 @@ func run() -> void:
 			check(view.breakout_view != null and view.breakout_view.activity.has("breakout"),
 				"弹球消砖由自己的台面接管 HUD")
 			check(view.get_node_or_null("ArcadeToolbar/Pause") != null, "弹球消砖提供随时暂停")
-		if kind != "play_bubble" and kind != "play_pea" and kind != "play_ball":
+		if kind == "play_marble":
+			# 连珠小径 Scheme A 自带玄岩金丝 HUD：静态说明收进 ? 弹层，顶中为八角波次玉徽，底栏凹刻流金槽承接实时反馈。
+			check(view.get_node_or_null("ArcadeGuide") == null, "连珠小径不再常驻顶部静态提示框")
+			check(view.marble_view != null and view.get_node_or_null("MarbleHelp") != null,
+				"连珠小径由玄岩金丝界面与 ? 弹层接管 HUD")
+			Rules.feedback(active, "测试局内反馈")
+			view.refresh_hud(active)
+			check(view.marble_view.hud_whisper == active.feedback and view.marble_view.hud_whisper_loud,
+				"连珠小径局内反馈写入底部铭文槽强调态")
+			active.feedback_for = 0.0
+			view.refresh_hud(active)
+			check(not view.marble_view.hud_whisper_loud, "连珠小径局内反馈到期恢复平静态")
+		if kind != "play_bubble" and kind != "play_pea" and kind != "play_ball" and kind != "play_marble":
 			var guide := view.get_node("ArcadeGuide") as Label
 			var idle_style := guide.get_theme_stylebox("normal")
 			var guide_area := Rect2(388, 190, 81, 106) if kind == "play_pinball" else Rect2(80, 0, 320, 69)
@@ -489,9 +501,9 @@ func run() -> void:
 			check(not active.await_launch, kind + " launches from normal pointer input")
 			check_resize_clearance("弹球消砖局内")
 		elif kind == "play_marble":
-			check(view.status.get_rect().end.x < view.guide.position.x
-				and view.guide.get_rect().end.x < view.detail.position.x,
-				"连珠小径的波次、操作提示与最高关各有位置")
+			check(view.status.get_rect().end.x < 160.0
+				and view.detail.position.x > 294.0,
+				"连珠小径顶栏左右文字与正中八角玉徽互不遮挡")
 			await click(app.companion_window,Vector2(155,160))
 			check(active.shots == 1, "marble pointer launches")
 			check_resize_clearance("连珠小径局内")
@@ -595,8 +607,10 @@ func run() -> void:
 
 func check_resize_clearance(context: String) -> void:
 	var exit_button := app.desktop_view.find_child("Exit", true, false) as Button
-	check(exit_button != null and exit_button.get_global_rect().end.x + 8 <= app.arcade_resize_grip.get_global_rect().position.x,
-		context + " 退出键与缩放手柄留出间隔")
+	var exit_r := exit_button.get_global_rect() if exit_button != null else Rect2()
+	var grip_r: Rect2 = app.arcade_resize_grip.get_global_rect()
+	var clear := exit_button != null and (exit_r.end.y < 100.0 or exit_r.end.x + 8 <= grip_r.position.x)
+	check(clear, context + " 退出键与缩放手柄留出间隔")
 
 func check_breakout_power_bar(view: Control, active: Dictionary) -> void:
 	var cabinet: Control = view.breakout_view

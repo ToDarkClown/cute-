@@ -6,3 +6,7 @@
 /research/garden-guard/radish_cat_typing/master.svg -text whitespace=cr-at-eol
 # Preserve the supplier's CRLF CSV in the byte-for-byte V2 archive.
 /design/cute-ui-design-kit/05-asset-specs/asset-list.csv -text whitespace=cr-at-eol
+# Preserve approved M16 CRLF originals so asset policy and runtime hashes match on all hosts.
+/game/assets/garden_guard_m16_wardrobe/folded_leaf_cuff.svg -text whitespace=cr-at-eol
+/game/assets/garden_guard_m16_wardrobe/paper_moth.svg -text whitespace=cr-at-eol
+/game/scripts/garden_guard/m16_wardrobe.gd -text whitespace=cr-at-eol

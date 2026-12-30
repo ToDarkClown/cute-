@@ -14,6 +14,7 @@ const BreakoutAudio = preload("res://scripts/garden_guard/breakout_audio.gd")
 const MarbleView = preload("res://scripts/garden_guard/s5_marble_view.gd")
 const MarbleAudio = preload("res://scripts/garden_guard/s5_marble_audio.gd")
 const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
+const Craft = preload("res://scripts/garden_guard/s8_craft_frame.gd")
 const FooterSkin = preload("res://scripts/garden_guard/arcade_footer_skin.gd")
 const SeedView = preload("res://scripts/garden_guard/s5_seed_view.gd")
 const SeedAudio = preload("res://scripts/garden_guard/s5_seed_audio.gd")
@@ -63,12 +64,17 @@ var bubble_swap: Button
 var settings_button: Button
 var settings_panel: Control
 var settings_open := false
+var craft_help: Control
 var symbol_toggle: Button
 var light_toggle: Button
 var breakout_view: BreakoutView
 var breakout_audio: BreakoutAudio
 var marble_view: MarbleView
 var marble_audio: MarbleAudio
+var marble_swap: Button
+var marble_help_button: Button
+var marble_help_panel: Control
+var marble_help_open := false
 var seed_view: SeedView
 var seed_audio: SeedAudio
 var breakout_keys := {}
@@ -106,19 +112,36 @@ func setup(controller: Node, parent_view: Control) -> void:
 		breakout_audio = BreakoutAudio.new()
 		breakout_audio.audio = app.audio
 		add_child(breakout_audio)
-		# The cabinet draws its own HUD; only the two controls live in the bottom rail.
-		action = button("发球", 14, 94, activate, Vector2(348, 28))
-		dress_marble_button(action, true)
+		# 对齐 Demo 布局：左下为动态发球键（开球后隐去显露实时生命/球数仪），系统键与 ? 便签统一上移至顶栏右上。
+		action = button("发球", 12, 118, activate, Vector2(347, 34))
+		action.add_theme_font_size_override("font_size", 13)
+		Craft.dress_button(action, "amber", 10)
 		action.tooltip_text = "点击场地、左键或 Enter / 空格发球"
-		var help := button("?", 112, 28, func(): pass, Vector2(348, 28))
+		var b_font: Font = app.ui_theme.default_font
+		action.draw.connect(func():
+			if action.text == "发球":
+				Craft.draw_keycap(action, b_font, Vector2(action.size.x - 32.0, action.size.y * 0.5 - (0.0 if action.is_pressed() else 1.0)), "Space", 8, false))
+		craft_help = Craft.make_help_popover(self, b_font, "弹球消砖 · 手账便签",
+			"鼠标 / A D 移动挡板\n左键 / Enter / 空格 发球 · P 暂停\n击碎彩砖接取强化，底部木槽实时倒计时！", 468.0, 48.0, 224.0)
+		var help := button("", 338, 24, func(): toggle_craft_help(), Vector2(18, 24))
 		help.name = "BreakoutHelp"
-		help.add_theme_font_size_override("font_size", 14)
-		FooterSkin.dress(help, "tool")
-		help.tooltip_text = "鼠标 / A D 移动挡板\n左键 / Enter / 空格 发球\nP 暂停 · 击碎全部目标进入下一关"
+		help.custom_minimum_size = Vector2(24, 24)
+		help.size = Vector2(24, 24)
+		Craft.dress_button(help, "ivory", 7)
+		help.tooltip_text = "查看操作说明"
 		help.accessibility_name = "操作说明"
-		owner_view.add_arcade_toolbar(self, TOOLBAR_RIGHT_WITH_RESIZE_GAP, 350, 24,
+		help.draw.connect(func():
+			var dy := 0.5 if help.is_pressed() else -0.5
+			var tw := b_font.get_string_size("?", HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+			var by := help.size.y * 0.5 + dy + (b_font.get_ascent(13) - b_font.get_descent(13)) * 0.48
+			help.draw_string(b_font, Vector2((help.size.x - tw) * 0.5, by).round(), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Craft.INK))
+		owner_view.add_arcade_toolbar(self, 468, 18, 24,
 			[["Pause", "暂停或继续（P）", toggle_breakout_pause]], true, true)
-		get_window().focus_exited.connect(clear_breakout_keys)
+		Craft.dress_compact_toolbar(get_node_or_null("ArcadeToolbar") as HBoxContainer, 468.0, 18.0, Vector2(24, 24), 3.0, "ivory")
+		var vol_btn: Button = get_node_or_null("ArcadeToolbar/Volume")
+		if vol_btn != null:
+			vol_btn.pressed.connect(close_craft_help)
+		get_window().focus_exited.connect(func(): clear_breakout_keys(); close_craft_help())
 		refresh_hud(a)
 		return
 	if a.kind == "play_pinball":
@@ -156,38 +179,96 @@ func setup(controller: Node, parent_view: Control) -> void:
 			node.visible = false
 	var row := BUBBLE_CONTROL_ROW if a.kind == "play_bubble" else CONTROL_ROW
 	if a.kind == "play_pinball":
-		row = Vector2(358, 26)
-		var left := button("左挡 A", 12, 74, func(): pass, row)
-		var right := button("右挡 D", 91, 74, func(): pass, row)
+		# 对齐 Demo 布局：系统键 + ? 便签上移至顶栏右上，底栏 100% 留给对称宽大的【左挡板 | 按住弹簧蓄力 | 右挡板】三键触控台！
+		var fnt: Font = app.ui_theme.default_font
+		var left := button("", 12, 118, func(): pass, Vector2(355, 32))
 		left.name = "LeftFlipper"
-		right.name = "RightFlipper"
+		left.accessibility_name = "左挡板 A"
+		left.tooltip_text = "左挡板（A / ←）"
 		left.button_down.connect(func(): left_held = true; tap_flipper(true))
 		left.button_up.connect(func(): left_held = false; release_flipper(true))
-		right.button_down.connect(func(): right_held = true; tap_flipper(false))
-		right.button_up.connect(func(): right_held = false; release_flipper(false))
-		action = button("按住蓄力", 170, 90, func(): pass, row)
+		Craft.dress_button(left, "ivory", 10)
+		left.draw.connect(func():
+			var dy := 0.0 if left.is_pressed() else -1.0
+			var cy := left.size.y * 0.5 + dy
+			var lbl := "左挡板"
+			var tw := fnt.get_string_size(lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+			var base_y := cy + (fnt.get_ascent(12) - fnt.get_descent(12)) * 0.48
+			left.draw_string(fnt, Vector2((left.size.x - tw - 22.0) * 0.5, base_y).round(), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Craft.INK)
+			Craft.draw_keycap(left, fnt, Vector2((left.size.x + tw + 4.0) * 0.5, cy), "A", 9, false))
+		action = button("", 138, 170, func(): pass, Vector2(353, 36))
 		action.name = "Plunger"
-		action.tooltip_text = "按住按钮或 Enter，松手发球"
+		action.accessibility_name = "按住弹簧蓄力 Space"
+		action.tooltip_text = "按住蓄力发球（Space / Enter），松手发射"
 		action.button_down.connect(charge_start.bind("button"))
 		action.button_up.connect(charge_release.bind("button"))
-		for key in [left, right, action]:
-			dress_key(key, key == action)
+		Craft.dress_button(action, "amber", 11)
+		action.draw.connect(func():
+			var dy := 0.5 if action.is_pressed() else -1.0
+			var cy := 13.5 + dy
+			var lbl := "按住弹簧蓄力"
+			var tw := fnt.get_string_size(lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+			var ink_c := Color("6e563a") if action.disabled else Color("422507")
+			var base_y := cy + (fnt.get_ascent(12) - fnt.get_descent(12)) * 0.48
+			action.draw_string(fnt, Vector2((action.size.x - tw - 40.0) * 0.5, base_y).round(), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, ink_c)
+			Craft.draw_keycap(action, fnt, Vector2((action.size.x + tw + 6.0) * 0.5, cy), "Space", 8, false)
+			var cur := activity()
+			var ch := float(cur.pinball.charge) if not cur.is_empty() and cur.has("pinball") else 0.0
+			var track := Rect2(14.0, action.size.y - 9.5 + dy, action.size.x - 28.0, 4.5)
+			Craft.draw_grad_round(action, track, 2.2, Color(0.28, 0.15, 0.04, 0.30), Color(0.28, 0.15, 0.04, 0.22), 3)
+			if ch > 0.01:
+				var fw := maxf(4.0, track.size.x * clampf(ch, 0.0, 1.0))
+				Craft.draw_grad_round(action, Rect2(track.position, Vector2(fw, track.size.y)), 2.2, Color("fffbe0"), Color("ffe38a"), 3))
+		var right := button("", 316, 118, func(): pass, Vector2(355, 32))
+		right.name = "RightFlipper"
+		right.accessibility_name = "右挡板 D"
+		right.tooltip_text = "右挡板（D / →）"
+		right.button_down.connect(func(): right_held = true; tap_flipper(false))
+		right.button_up.connect(func(): right_held = false; release_flipper(false))
+		Craft.dress_button(right, "ivory", 10)
+		right.draw.connect(func():
+			var dy := 0.0 if right.is_pressed() else -1.0
+			var cy := right.size.y * 0.5 + dy
+			var lbl := "右挡板"
+			var tw := fnt.get_string_size(lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+			var base_y := cy + (fnt.get_ascent(12) - fnt.get_descent(12)) * 0.48
+			right.draw_string(fnt, Vector2((right.size.x - tw - 22.0) * 0.5, base_y).round(), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Craft.INK)
+			Craft.draw_keycap(right, fnt, Vector2((right.size.x + tw + 4.0) * 0.5, cy), "D", 9, false))
+		craft_help = Craft.make_help_popover(self, fnt, "花园弹珠台 · 手账便签",
+			"长按底栏蓄力键 / Space 发球\nA / D 控制左右挡板并切换种灯\nW / ↑ 轻晃机台 · P 暂停", 468.0, 46.0, 224.0)
+		var help_btn := button("", 334, 24, func(): toggle_craft_help(), Vector2(14, 24))
+		help_btn.name = "PinballHelp"
+		help_btn.custom_minimum_size = Vector2(24, 24)
+		help_btn.size = Vector2(24, 24)
+		Craft.dress_button(help_btn, "ivory", 7)
+		help_btn.tooltip_text = "查看操作说明"
+		help_btn.accessibility_name = "操作说明"
+		help_btn.draw.connect(func():
+			var dy := 0.5 if help_btn.is_pressed() else -0.5
+			var tw := fnt.get_string_size("?", HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+			var by := help_btn.size.y * 0.5 + dy + (fnt.get_ascent(13) - fnt.get_descent(13)) * 0.48
+			help_btn.draw_string(fnt, Vector2((help_btn.size.x - tw) * 0.5, by).round(), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Craft.INK))
+		owner_view.add_arcade_toolbar(self, 468, 14, 24, [["Pause", "暂停或继续（P）", toggle_pause]], true, true)
+		Craft.dress_compact_toolbar(get_node_or_null("ArcadeToolbar") as HBoxContainer, 468.0, 14.0, Vector2(24, 24), 3.0, "ivory")
+		var vol_btn: Button = get_node_or_null("ArcadeToolbar/Volume")
+		if vol_btn != null:
+			vol_btn.pressed.connect(close_craft_help)
 	elif a.kind == "play_ball":
 		action = button("发球 Enter", 12, 113, activate)
 	elif a.kind in ["play_bubble", "play_marble"]:
 		button("换色 X", 12, 92, swap_color, row)
 		button("发射 Enter", 111, 113, activate, row)
-	# 弹珠台的右下角要让给缩放手柄：功能键组整体左移，与手柄留出明确间距。
-	var toolbar_right := 432.0 if a.kind == "play_pinball" else (440.0 if a.kind == "play_bubble" else 468.0)
-	var toolbar_extras: Array = [["Pause", "暂停或继续（P）", toggle_pause]] if a.kind == "play_pinball" else []
-	owner_view.add_arcade_toolbar(self, toolbar_right, row.x, row.y, toolbar_extras, true, a.kind == "play_pinball")
+	if a.kind != "play_pinball":
+		var toolbar_right := 440.0 if a.kind == "play_bubble" else 468.0
+		owner_view.add_arcade_toolbar(self, toolbar_right, row.x, row.y, [], true, false)
 	get_window().focus_exited.connect(func():
 		left_held = false
 		right_held = false
 		field_flipper = -1
 		release_flipper(true)
 		release_flipper(false)
-		cancel_charge())
+		cancel_charge()
+		close_craft_help())
 	if a.kind == "play_bubble":
 		guide = app.label(self, "同色三连可消除\n掉落泡泡得双倍分", Vector2(148, 6), 12)
 		guide.name = "BubbleGuide"
@@ -198,7 +279,7 @@ func setup(controller: Node, parent_view: Control) -> void:
 		bubble_feedback.add_theme_font_size_override("font_size", 14 if app.model.state.settings.large_text else 12)
 		add_child(bubble_feedback)
 	elif a.kind == "play_pinball":
-		setup_guide(Rect2(389, 232, 78, 60))
+		setup_guide(Rect2(388, 224, 80, 56))
 	else:
 		setup_guide(Rect2(148, 5, 173, 47))
 	refresh_hud(a)
@@ -212,35 +293,129 @@ func setup_marble(a: Dictionary) -> void:
 	marble_audio = MarbleAudio.new()
 	marble_audio.service = app.audio
 	add_child(marble_audio)
-	title_label = app.label(self, Arcade.NAMES[a.kind], Vector2(26, 4), 17)
-	title_label.size = Vector2(124, 24)
-	title_label.add_theme_font_override("font", preload("res://scripts/garden_guard/s5_ui_kit.gd").font(app.ui_theme.default_font, .45))
-	title_label.add_theme_color_override("font_color", Journal.INK)
-	# 两块名牌的下沿有一道厚边，副标题上移后不再压边。
-	status = app.label(self, "", Vector2(26, 25), 12)
-	status.size = Vector2(124, 16)
+	# Scheme A 顶栏整条可拖动（放在 ? 与右上表冠控制条之后方，按钮热区优先命中，左右边缘 (2,24)/(478,24) 无遮挡）。
+	owner_view.add_window_drag_region(self, Rect2(0, 0, 480, 52), false)
+	# 左：无重框蚀刻香槟金题名 + 柔绿关卡副标 + 细金 ? 说明微钮
+	var bold_font: Font = preload("res://scripts/garden_guard/s5_ui_kit.gd").font(app.ui_theme.default_font, .45)
+	title_label = app.label(self, Arcade.NAMES[a.kind], Vector2(30, 7), 15)
+	title_label.size = Vector2(70, 21)
+	title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_label.add_theme_font_override("font", bold_font)
+	title_label.add_theme_color_override("font_color", Color("f1e4c0"))
+	title_label.add_theme_color_override("font_shadow_color", Color(0.03, 0.05, 0.04, 0.85))
+	title_label.add_theme_constant_override("shadow_offset_x", 0)
+	title_label.add_theme_constant_override("shadow_offset_y", 1)
+	marble_help_button = button("", 99, 17, toggle_marble_help, Vector2(9, 17))
+	marble_help_button.name = "MarbleHelp"
+	marble_help_button.z_index = 35
+	marble_help_button.custom_minimum_size = Vector2(17, 17)
+	marble_help_button.size = Vector2(17, 17)
+	marble_help_button.tooltip_text = "玩法与操作说明"
+	marble_help_button.accessibility_name = "操作说明"
+	FooterSkin.dress(marble_help_button, "obsidian_help")
+	var help_font: Font = bold_font
+	marble_help_button.draw.connect(func():
+		var q := "?"
+		var sz := help_font.get_string_size(q, HORIZONTAL_ALIGNMENT_LEFT, -1, 11)
+		var base_y := marble_help_button.size.y * 0.5 + (help_font.get_ascent(11) - help_font.get_descent(11)) * 0.45
+		var off := Vector2(0.0, 1.0 if marble_help_button.is_pressed() else 0.0)
+		marble_help_button.draw_string(help_font, Vector2((marble_help_button.size.x - sz.x) * 0.5, base_y) + off, q,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("e6d39f")))
+	status = app.label(self, "", Vector2(30, 28), 11)
+	status.size = Vector2(124, 15)
+	status.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	status.clip_text = true
 	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	status.add_theme_color_override("font_color", Color("6b5a45"))
-	score_label = app.label(self, "", Vector2(374, 4), 17)
-	score_label.size = Vector2(82, 24)
-	score_label.add_theme_font_override("font", preload("res://scripts/garden_guard/s5_ui_kit.gd").font(app.ui_theme.default_font, .45))
+	status.add_theme_color_override("font_color", Color("9eb09a"))
+	# 右：无重框鎏金分值 + 金币/最高关副标
+	score_label = app.label(self, "", Vector2(298, 6), 16)
+	score_label.size = Vector2(64, 22)
+	score_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	score_label.add_theme_font_override("font", bold_font)
 	score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	score_label.add_theme_color_override("font_color", Journal.INK)
-	detail = app.label(self, "", Vector2(374, 25), 12)
-	detail.size = Vector2(82, 16)
+	score_label.add_theme_color_override("font_color", Color("edd18a"))
+	score_label.add_theme_color_override("font_shadow_color", Color(0.03, 0.05, 0.04, 0.85))
+	score_label.add_theme_constant_override("shadow_offset_x", 0)
+	score_label.add_theme_constant_override("shadow_offset_y", 1)
+	detail = app.label(self, "", Vector2(298, 27), 11)
+	detail.size = Vector2(64, 15)
+	detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	detail.add_theme_color_override("font_color", Color("6b5a45"))
-	var row := Vector2(MarbleView.FOOTER_Y, 29)
-	var swap_btn := button("换珠 X", 12, 78, swap_color, row)
-	dress_marble_button(swap_btn, false)
-	action = button("发射 Enter", 95, 92, activate, row)
-	dress_marble_button(action, true)
-	owner_view.add_arcade_toolbar(self, TOOLBAR_RIGHT_WITH_RESIZE_GAP, row.x, row.y,
+	detail.add_theme_color_override("font_color", Color("a8b89f"))
+	# 右上：一体式玄岩怀表表冠系统条（暂停 / 最小化 / 音量 / 退出），右缘 466 留空 (478,24) 拖动热区
+	owner_view.add_arcade_toolbar(self, 466.0, 14.0, 24.0,
 		[["Pause", "暂停或继续（P）", toggle_pause]], true, true)
-	setup_guide(Rect2(179, 5, 160, 44))
-	guide.add_theme_constant_override("line_spacing", 0)
+	var vol_btn: Button = get_node_or_null("ArcadeToolbar/Volume")
+	if vol_btn != null:
+		vol_btn.pressed.connect(close_marble_help)
+	# 底栏左：黑玉镶金双区操作仪（左内置实时 3D 下一颗宝珠的换珠键 + 右深玉雕金发射键）
+	var row := Vector2(MarbleView.FOOTER_Y, 30)
+	marble_swap = button("换珠 X", 18, 86, swap_color, row)
+	marble_swap.name = "MarbleSwap"
+	marble_swap.z_index = 20
+	marble_swap.add_theme_font_size_override("font_size", 12)
+	marble_swap.tooltip_text = "点击或按 X / 右键交换下一颗珠"
+	FooterSkin.dress(marble_swap, "obsidian_swap")
+	action = button("发射 ↵", 109, 70, activate, row)
+	action.z_index = 20
+	action.add_theme_font_size_override("font_size", 12)
+	action.tooltip_text = "左键 / Enter / 空格发射"
+	FooterSkin.dress(action, "obsidian_fire")
+	build_marble_help_panel()
+	get_window().focus_exited.connect(close_marble_help)
 	refresh_hud(a)
+
+func build_marble_help_panel() -> void:
+	marble_help_panel = Control.new()
+	marble_help_panel.name = "MarbleHelpPopover"
+	marble_help_panel.position = Vector2(19, 62)
+	marble_help_panel.size = Vector2(226, 78)
+	marble_help_panel.z_index = 38
+	marble_help_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	marble_help_panel.visible = false
+	add_child(marble_help_panel)
+	var bg := Panel.new()
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("16241c", 0.96)
+	style.border_color = Color("dec484", 0.78)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(9)
+	style.shadow_color = Color(0.02, 0.04, 0.03, 0.55)
+	style.shadow_size = 8
+	style.shadow_offset = Vector2(0, 3)
+	bg.add_theme_stylebox_override("panel", style)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	marble_help_panel.add_child(bg)
+	var head: Label = app.label(marble_help_panel, "✦ 古园连珠玩法", Vector2(11, 7), 12)
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.add_theme_color_override("font_color", Color("ebd294"))
+	var close_btn: Button = app.button(marble_help_panel, "✕", Rect2(200, 4, 20, 20), close_marble_help)
+	close_btn.flat = true
+	close_btn.focus_mode = Control.FOCUS_NONE
+	close_btn.add_theme_font_size_override("font_size", 11)
+	close_btn.add_theme_color_override("font_color", Color("cbb88a"))
+	var body: Label = app.label(marble_help_panel, "左键 / Enter 发射，右键 / X 换珠。\n同色三连消除，断口同色自动磁吸连锁！", Vector2(11, 27), 11)
+	body.size = Vector2(204, 44)
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_theme_color_override("font_color", Color("c9d6c2"))
+
+func toggle_marble_help() -> void:
+	marble_help_open = not marble_help_open
+	if marble_help_open:
+		var volume: Control = get_node_or_null("ArcadeVolumeSettings")
+		if volume != null:
+			volume.visible = false
+	if marble_help_panel != null:
+		marble_help_panel.visible = marble_help_open
+
+func close_marble_help() -> void:
+	if not marble_help_open:
+		return
+	marble_help_open = false
+	if marble_help_panel != null:
+		marble_help_panel.visible = false
 
 func dress_marble_button(control: Button, primary: bool) -> void:
 	FooterSkin.dress(control, "primary" if primary else "secondary")
@@ -248,18 +423,23 @@ func dress_marble_button(control: Button, primary: bool) -> void:
 func marble_guide(target: Label, message: String, loud: bool) -> void:
 	if target.text == message and target.get_meta("loud", not loud) == loud:
 		return
-	var key := "marble_notice_loud" if loud else "marble_notice_idle"
-	var box: StyleBoxTexture = styles.get(key)
+	var key := "marble_notice_v2_loud" if loud else "marble_notice_v2_idle"
+	var box: StyleBox = styles.get(key)
 	if box == null:
-		var base := Journal.style("scene/marble/hud_notice_loud" if loud else "scene/marble/hud_notice")
-		if base != null:
-			box = base.duplicate() as StyleBoxTexture
-			box.content_margin_top = 1
-			box.content_margin_bottom = 1
-			styles[key] = box
-	if box != null:
-		target.add_theme_stylebox_override("normal", box)
-	target.add_theme_color_override("font_color", Color("7d3427") if loud else Color("6d5647"))
+		var flat := StyleBoxFlat.new()
+		# Idle stays transparent so the baked emerald-glass reflection & brass frame show cleanly with zero double border!
+		flat.bg_color = Color(0.46, 0.14, 0.10, 0.88) if loud else Color(0.0, 0.0, 0.0, 0.0)
+		flat.border_color = Color("f2924c") if loud else Color(0.0, 0.0, 0.0, 0.0)
+		flat.set_border_width_all(2 if loud else 0)
+		flat.set_corner_radius_all(6)
+		flat.content_margin_left = 4
+		flat.content_margin_right = 4
+		flat.content_margin_top = 1
+		flat.content_margin_bottom = 1
+		styles[key] = flat
+		box = flat
+	target.add_theme_stylebox_override("normal", box)
+	target.add_theme_color_override("font_color", Color("ffefc8") if loud else Color("d6e3c6"))
 	target.set_meta("loud", loud)
 	target.text = message
 
@@ -469,28 +649,42 @@ func dress_button(control: Button, primary: bool, font_size: int) -> void:
 func dress_key(control: Button, primary: bool) -> void:
 	FooterSkin.dress(control, "pin_gold" if primary else "pin_ivory")
 
+func toggle_craft_help() -> void:
+	if craft_help == null:
+		return
+	craft_help.visible = not craft_help.visible
+	if craft_help.visible:
+		var vol: Control = get_node_or_null("ArcadeVolumeSettings")
+		if vol != null:
+			vol.visible = false
+
+func close_craft_help() -> void:
+	if craft_help != null:
+		craft_help.visible = false
+
 func pinball_guide(target: Label, message: String, loud: bool) -> void:
-	# 说明文字直接印在机台控制面板的凹槽里：底板由机台画，这里只给字色。
+	# 常驻操作说明收进顶栏 ? 手账便签；仅局内即时事件反馈时以暖金胶囊浮现，平时保持右板纯仪表整洁。
+	target.visible = loud and not message.is_empty()
 	if target.text == message and target.get_meta("loud", not loud) == loud:
 		return
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0, 0, 0, 0)
-	style.set_corner_radius_all(0)
-	style.set_border_width_all(0)
+	if loud:
+		style.bg_color = Color("fff3d0", 0.96)
+		style.border_color = Color("cc8d28")
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(8)
+	else:
+		style.bg_color = Color(0, 0, 0, 0)
+		style.set_corner_radius_all(0)
+		style.set_border_width_all(0)
 	style.content_margin_left = 4
 	style.content_margin_right = 4
 	style.content_margin_top = 2
 	style.content_margin_bottom = 2
 	target.add_theme_stylebox_override("normal", style)
-	var v2 := not PinballView.Cabinet.CLASSIC_VELVET and Journal.texture("scene/pinball/pin_panel_right") != null
-	if v2:
-		target.add_theme_color_override("font_color", Color("4a3221") if loud else Color("6b5038"))
-		target.add_theme_constant_override("line_spacing", -2)
-		target.add_theme_font_size_override("font_size", 11 if app.model.state.settings.large_text else 10)
-	else:
-		target.add_theme_color_override("font_color", Color("ffe6b4") if loud else Color("e6d6b4"))
-		target.add_theme_constant_override("line_spacing", -1)
-		target.add_theme_font_size_override("font_size", 11 if app.model.state.settings.large_text else 10)
+	target.add_theme_color_override("font_color", Color("5a320a") if loud else Color("6b5038"))
+	target.add_theme_constant_override("line_spacing", -1)
+	target.add_theme_font_size_override("font_size", 10 if app.model.state.settings.large_text else 9)
 	target.set_meta("loud", loud)
 	target.text = message
 
@@ -545,6 +739,7 @@ func toggle_pause() -> void:
 		release_flipper(false)
 		cancel_charge()
 		close_settings()
+		close_craft_help()
 
 func toggle_breakout_pause() -> void:
 	if breakout_view != null:
@@ -661,6 +856,9 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		Rules.input(a, event.position)
 	elif event is InputEventMouseButton and event.pressed:
+		if marble_help_open:
+			close_marble_help()
+			return
 		var hit_rect := Rect2(10, 50, 460, 344) if seed_view != null else Rect2(12, 57, 456, 280)
 		if hit_rect.has_point(event.position) and not (seed_view != null and event.position.x > 442.0 and event.position.y > 366.0):
 			if event.button_index == MOUSE_BUTTON_RIGHT and a.kind in ["play_bubble", "play_marble"]:
@@ -714,6 +912,10 @@ func _input(event: InputEvent) -> void:
 		return
 	var a := activity()
 	if a.is_empty():
+		return
+	if marble_view != null and marble_help_open and event.pressed and event.keycode == KEY_ESCAPE:
+		close_marble_help()
+		get_viewport().set_input_as_handled()
 		return
 	if event.keycode == KEY_P and event.pressed and not event.echo and (breakout_view != null or seed_view != null or garden_bubble_view != null or marble_view != null or pinball_view != null):
 		toggle_pause()
@@ -891,6 +1093,8 @@ func _process(dt: float) -> void:
 					pinball_view.event(event)
 					pinball_audio.event(event)
 		shown_score = a.score if reduced else move_toward(shown_score, a.score, dt * maxf(45.0, (a.score - shown_score) * 9))
+		if action != null and (bool(a.pinball.charging) or float(a.pinball.charge) > 0.001):
+			action.queue_redraw()
 		pinball_view.refresh(a, dt, reduced)
 		refresh_hud(a)
 		return
@@ -945,30 +1149,32 @@ func refresh_hud(a: Dictionary) -> void:
 		var best: int = app.model.camp_goals.Levels.progress(app.model.state.camp, a.kind).best
 		var cfg := Rules.Marble.level_config(a)
 		var level_num := int(a.get("level", 1))
-		status.text = "第 %d 关 · %s" % [level_num, str(cfg.get("name", "小径"))]
-		score_label.text = "%d 分" % a.score
-		detail.text = "最高 %d 关" % best
-		var message: String = TIPS[a.kind]
-		if int(cfg.get("gen",1)) >= 2:
-			var short_hints := {"plain":"同色三连", "pairs":"先打成对珠", "screen":"从缺口打内圈", "tide":"急流" if fmod(float(m.clock),7.0)>4.5 else "缓流", "frost":"冰纹珠能冻链", "bomb":"栗纹珠会爆裂", "relay":"三段接力", "retro":"回溯珠能退链", "palette":"右键可换色", "mix":"三种机关轮换"}
-			message = "左键发射 · 右键换珠\n第 %d/%d 波 · %s" % [int(a.stage), cfg.waves.size(), short_hints.get(str(cfg.challenge), "同色三连")]
+		var coin_now := int(round(marble_view.shown_coin))
+		status.text = "第%d关 · %s" % [level_num, str(cfg.get("name", "小径"))]
+		score_label.text = "%d" % a.score
+		detail.text = ("+%d币" % coin_now) if coin_now > 0 else ("最高%d关" % best)
+		var short_hints := {"plain":"同色三连 · 收拢连锁", "pairs":"先打成对珠 · 借力消除", "screen":"穿隙打内圈 · 把握节奏", "tide":"急流加速 · 稳守前排" if fmod(float(m.clock),7.0)>4.5 else "缓流窗口 · 蓄势清链", "frost":"击中冰纹珠可冻链", "bomb":"击爆栗纹珠清扫弯道", "relay":"三段接力 · 提前蓄势", "retro":"击中回溯珠可退链", "palette":"右键 / X 换色连消", "mix":"三机关轮换 · 巧用连锁"}
+		var whisper: String = short_hints.get(str(cfg.get("challenge", "plain")), "同色三连 · 收拢连锁")
 		var loud: bool = a.feedback_for > 0.0 and not a.feedback.is_empty()
 		if a.get("level_done", false):
-			message = "第 %d 关完成" % level_num
+			whisper = "第 %d 关珠链已清空" % level_num
 		elif a.ended:
-			message = "本关失守 · 可重试"
+			whisper = "本关失守 · 可重试"
 		elif a.stage_wait > 0.0:
-			message = "清空！准备下一波"
+			whisper = "波次清空 · 准备迎战下一波"
 		elif loud:
-			message = a.feedback
-		elif m.danger > 0.86:
-			message = "危险！珠链已贴近树洞"
-		marble_guide(guide, message, loud or (m.danger > 0.86 and not a.ended))
-		action.disabled = a.paused or a.ended or bool(a.get("level_done", false)) \
-			or not a.shot.is_empty() or a.cooldown > 0.0
+			whisper = a.feedback
+		elif float(m.danger) > 0.80:
+			whisper = "危险！珠链已贴近石口"
+		marble_view.hud_whisper = whisper
+		marble_view.hud_whisper_loud = loud or (float(m.danger) > 0.80 and not a.ended)
+		var busy: bool = bool(a.paused) or bool(a.ended) or bool(a.get("level_done", false))
+		action.disabled = busy or not a.shot.is_empty() or a.cooldown > 0.0
+		if marble_swap != null:
+			marble_swap.disabled = busy
 		return
 	if breakout_view != null:
-		# The cabinet owns the whole HUD; no banner sits over the felt.
+		# The cabinet owns the whole HUD; when balls are live, hide serve button to reveal the live Hearts+Balls vital pod!
 		if guide != null:
 			guide.visible = false
 		if action != null:
@@ -976,12 +1182,24 @@ func refresh_hud(a: Dictionary) -> void:
 			var ready: bool = not a.ended and a.ready_for <= 0 and a.stage_wait <= 0 \
 				and a.breakout.serve_in <= 0 and (a.await_launch or holding)
 			action.disabled = not (ready or a.paused) or a.ended
-			action.text = "继续" if a.paused else ("发球" if ready else "发球中…")
+			action.visible = (ready or a.paused) and not a.ended
+			var next_lbl := "继续" if a.paused else "发球"
+			if action.get_meta("btn_lbl", "") != next_lbl:
+				action.set_meta("btn_lbl", next_lbl)
+				action.text = next_lbl
+				action.alignment = HORIZONTAL_ALIGNMENT_LEFT if next_lbl == "发球" else HORIZONTAL_ALIGNMENT_CENTER
+				for st in ["normal", "hover", "pressed"]:
+					var sb := action.get_theme_stylebox(st)
+					if sb is StyleBoxFlat:
+						var cp := sb.duplicate() as StyleBoxFlat
+						cp.content_margin_left = 20 if next_lbl == "发球" else 6
+						action.add_theme_stylebox_override(st, cp)
 		return
 	var tier: Array = Arcade.GOALS[a.kind]
 	var best: int = app.model.state.camp.get("arcade_best", {}).get(a.kind, 0)
 	if pinball_view != null:
 		pinball_view.best = best
+		pinball_view.projected_coins = app.model.camp_goals.Registry.preview(a)
 		pinball_view.text_scale = 1.15 if app.model.state.settings.large_text else 1.0
 		status.text = "余 %d 球     ×%d" % [a.lives, a.multiplier]
 		score_label.text = "%d 分" % roundi(shown_score)
@@ -991,11 +1209,11 @@ func refresh_hud(a: Dictionary) -> void:
 			message = "本局结束"
 		elif a.pinball.charging:
 			message = "对准绿刻度\n松手可获\n精准奖励"
-		elif a.feedback_for > 0:
+		elif a.feedback_for > 0 and not a.feedback.is_empty():
 			message = a.feedback
 		elif a.ready_for > 0:
 			message = "准备发球"
-		pinball_guide(guide, message, a.feedback_for > 0 and not a.ended)
+		pinball_guide(guide, message, a.feedback_for > 0 and not a.feedback.is_empty() and not a.ended)
 		action.disabled = not a.await_launch or a.ready_for > 0 or a.paused or a.ended
 		return
 	status.text = "第%d关" % a.stage
