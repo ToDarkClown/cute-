@@ -86,8 +86,10 @@ func setup(controller: Node, companion: Control) -> void:
 	var sky_help: Button = app.button(self, "", Rect2(243, 9, 26, 23), func():
 		if craft_help != null:
 			craft_help.visible = not craft_help.visible
-			if craft_help.visible and volume_panel != null:
-				volume_panel.visible = false)
+			if craft_help.visible:
+				craft_help.move_to_front()
+				if volume_panel != null:
+					volume_panel.visible = false)
 	sky_help.name = "SkyHelp"
 	sky_help.custom_minimum_size = Vector2(26, 23)
 	sky_help.size = Vector2(26, 23)

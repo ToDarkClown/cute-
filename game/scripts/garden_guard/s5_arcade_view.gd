@@ -654,6 +654,7 @@ func toggle_craft_help() -> void:
 		return
 	craft_help.visible = not craft_help.visible
 	if craft_help.visible:
+		craft_help.move_to_front()
 		var vol: Control = get_node_or_null("ArcadeVolumeSettings")
 		if vol != null:
 			vol.visible = false

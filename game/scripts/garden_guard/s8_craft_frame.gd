@@ -453,6 +453,7 @@ static func make_help_popover(parent: Control, font: Font, title: String, body: 
 	var close := Button.new()
 	close.text = "×"
 	close.focus_mode = Control.FOCUS_NONE
+	close.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	close.position = Vector2(width - 28, 6)
 	close.size = Vector2(20, 20)
 	close.add_theme_font_override("font", font)

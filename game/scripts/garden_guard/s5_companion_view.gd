@@ -545,13 +545,15 @@ func rebuild() -> void:
 		return
 	if activity and Arcade.is_modern(c.activity):
 		var arena=app.modern_arcade_view_script().new() if c.activity.get("version")==4 else LegacyArcadeView.new();add_child(arena);arena.setup(app,self)
-		# 现代泡泡龙把设置与窗口控制放在顶栏右侧：拖动热区让出这一段；
-		# 连珠小径 Scheme A 已在 setup_marble 中将拖动层置于顶栏按钮之后，这里不再叠加遮挡层。
-		if not (c.activity.kind == "play_marble" and c.activity.has("marble")):
+		# 将顶栏拖动区放在 arena 最底层，保证顶栏按钮（? / 暂停 / 最小化 / 音量 / 退出）和下拉弹层
+		# 在 GUI 命中顺序上始终高于拖动区，同时保留顶栏空白和左右边缘拖动；
+		# 现代泡泡龙仍按实机验收在窗口控制键左侧截止，连珠小径已在 setup_marble 内自建拖动层。
+		if arena.get_node_or_null("WindowDragHandle") == null:
 			var drag := Rect2(0, 0, arena.size.x, 52)
 			if c.activity.has("bubble"):
 				drag = Rect2(0, 0, arena.size.x - 176, 46)
-			add_window_drag_region(self, drag)
+			var handle := add_window_drag_region(arena, drag)
+			arena.move_child(handle, 0)
 		return
 	elif activity:
 		var bg=app.panel(self,Rect2(2,2,316,236),Color("fff3db"));bg.show_behind_parent=true;activity_label=app.label(self,"",Vector2(12,8),15)
