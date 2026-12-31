@@ -12,7 +12,7 @@ static func open_honors(app, back: Callable = Callable(), bookmark:Dictionary={}
 	var body: VBoxContainer = app.s4_menu.page("收藏与荣誉", false, true, 1080)
 	var book = load("res://scripts/garden_guard/m19/honor_book.gd").new()
 	book.name = "M19HonorBook"
-	for key in ["tab_id","detail","partner_id","branch_id","stage","boss_gid","treasure_area","treasure_page"]:
+	for key in ["tab_id","detail","partner_id","branch_id","stage","boss_gid","treasure_area","treasure_page","region_page"]:
 		if bookmark.has(key):book.set(key,bookmark[key])
 	book.configure(app.model.m19_honor_snapshot(), catalog, bool(app.model.state.settings.large_text), bool(app.model.state.settings.reduced_motion))
 	var leave := func() -> void:
@@ -42,6 +42,7 @@ static func open_honors(app, back: Callable = Callable(), bookmark:Dictionary={}
 			app.notify("先解锁对应关卡")
 	)
 	body.add_child(book)
+	if bookmark.has("scroll_y"):book.call_deferred("restore_scroll",int(bookmark.scroll_y))
 
 static func _honors_back(app, ref:WeakRef, leave:Callable)->void:
 	var book=ref.get_ref()
@@ -52,6 +53,7 @@ static func _honors_back(app, ref:WeakRef, leave:Callable)->void:
 
 static func _honor_bookmark(book)->Dictionary:
 	var data:Dictionary={}
-	for key in ["tab_id","detail","partner_id","branch_id","stage","boss_gid","treasure_area","treasure_page"]:
+	for key in ["tab_id","detail","partner_id","branch_id","stage","boss_gid","treasure_area","treasure_page","region_page"]:
 		data[key]=book.get(key)
+	data.scroll_y=book.scroll_position()
 	return data

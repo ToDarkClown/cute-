@@ -1,0 +1,352 @@
+{
+  "before_scripts": {
+    "scripts/garden_guard/actor_view.gd": "9c1cddde9f2998e066cfe4e5948ac4c4398e525d4a57e2611c0470aabe52e4ad",
+    "scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+    "scripts/garden_guard/economy/wallet.gd": "745ff8968a82d2d74dbdf86249bc48d06c39626f408af631978e802b73bba432",
+    "scripts/garden_guard/m14/economy_model.gd": "73f4b97c5d45891f59e68a539ee4cb0bc597c53313fbec8280040c37efb2f18e",
+    "scripts/garden_guard/m14/render.gd": "2d1cb5d810d95940dd035e3dbbcaeb232c771b286f63a951b3942b4549824015",
+    "scripts/garden_guard/m14/save_store.gd": "e1098966c5b669cb5684533a2f12542fb2386f43134d0e9dcd7f5a6cf28eaf68",
+    "scripts/garden_guard/m18_abstract_skins.gd": "15fa66fc7af391506a6ee4b106b24fa72ad25c380aaafa031ad3a41efeea7919",
+    "scripts/garden_guard/m18_accessory_motion.gd": "fcbb471afbacc53929dfc914d21ae231bc538a3b7ac2a69bf6c8d40b058f4b95",
+    "scripts/garden_guard/m18_battle_flair.gd": "540bf84a64a77a3338498995f14beba856a6e581265ea08625de94053b96ae73",
+    "scripts/garden_guard/m18_desktop_fit.gd": "6d4ebe84ec2ea3e24d3059a3ff949e88075c5c20f343dc37ec12ccee0e4c58f6",
+    "scripts/garden_guard/m18_dynamic_fx.gd": "4a03e54905d242176730d530d381775d6b88463bfc5818323a174652fa5dd303",
+    "scripts/garden_guard/m18_fun_shop.gd": "fbefb142d8767b3541a44745c3f0ff9cc88e350bd7169ef7f8af7e9e714e0b4f",
+    "scripts/garden_guard/m18_pet_landmarks.gd": "da4ef8847c83b382875a5e7ac96377cab1507119c36b7d639223499c58824794",
+    "scripts/garden_guard/m18_shader_finishes.gd": "3924d76dabd4a30c734e486d1e502648948f5fda12bb3ca3e39a5a917ada838d",
+    "scripts/garden_guard/m18_sound_packs.gd": "5966a731acd9b1e2d9f29ff13d63e7d010e9efaac9a9f2782657be189a8b23de",
+    "scripts/garden_guard/m19/collection_navigation.gd": "ea9062b0b7f11fae1e588610cf038b3b54d4cb38cc20104cee0c58285621ebed",
+    "scripts/garden_guard/m19/honor_book.gd": "c6b70aae9cd62d407fca229181ab5ed51d7b4b8df31557ae8d812c90c0f059bd",
+    "scripts/garden_guard/m19/honor_components.gd": "79b13420bc33be97ce7c402cf942edef816b4cefe6f9f734d38d6a2c203670b8",
+    "scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2",
+    "scripts/garden_guard/m20/graduation_show.gd": "9ffc1d7fad19282c37a8315b239029bbd6496a333854955160a87cd166603523",
+    "scripts/garden_guard/s5_cosmetic_visuals.gd": "933600312f9988b13fc23d6deceb7797678ee8145e0daf8d7532038671039b9d"
+  },
+  "head": "ac9facd8b0ea554eb11ae6b4affcb40d88a9262e",
+  "historic_identity": "82c293c73075f26bc2bd6e02be1a09644f6b0f526928262843d95d07803c389a",
+  "historic_receipt": "design/garden-guard/m20/evidence/joint-20261230-171352-46747b6a/after.json",
+  "historic_receipt_sha256": "a17b7c56db13f6a5b9c9ac7bea2659bd57feba1f38d67c8356214debe52e1613",
+  "schema": "gg.m21-development-intake/1",
+  "upstream": {
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_duet_1.png": {
+      "at_m21_intake": "06ac170a6d4498d030768aa591346cfa7f2c905e4fb5fbb82ac9ea3373cce996",
+      "m20_receipt": "bed0b74a22906795fb0169822f05f94935c1dec779230d3cea35b975c4e3dbab"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_duet_2.png": {
+      "at_m21_intake": "ea8ce7414ad130f9b2701ca782d96c3005bf34944b049817bdb645627856e770",
+      "m20_receipt": "96e320b499aff0960a391a1a7095f0629294ee6a8aa21d91254a17ad3c0d550a"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_watch_1.png": {
+      "at_m21_intake": "de0e373949136c7838eb5f46d686cc347c188acb7293071636bf2be210405d6e",
+      "m20_receipt": "666d664fbaafc46fdf79cacf7b44371e029285e50a86392fa004534a6c2bb19c"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_muyu/evo_bell_watch_2.png": {
+      "at_m21_intake": "1795f3e86efa2392242abe5abb032a4ec2c20aa944dbcac260ad967d91d9ab8c",
+      "m20_receipt": "1f237a4e82e4f9ac7d10e9ad6dfdbedc1bcff7992394f0968ace50d48fd8213f"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_duet_1.png": {
+      "at_m21_intake": "18b44b1f983017e4ff6844ad5e363dcee4864e7e2406f996b0d488a1b3c46b80",
+      "m20_receipt": "38deb2e435283eebd0b29e952b23b4fc5d88b9fd95875060d5c3a5802e2275ae"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_duet_2.png": {
+      "at_m21_intake": "38b941c507c46882752d69e4c06d20d165a150fa9ca36724eb1d44ef79c43ccb",
+      "m20_receipt": "4a72f2bdd272349b76a735a03de551dbbbfcf75d971084e92397755fbe704f3c"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_watch_1.png": {
+      "at_m21_intake": "a56ad6cc61426a62a2385980028dd7caff4de3963c2ad58c5980ed8cedc6d33b",
+      "m20_receipt": "03895d909d3dcdc3437351cd60428c7bc7c26db17d7f13e52bface23ab1e399a"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_bell_neon/evo_bell_watch_2.png": {
+      "at_m21_intake": "26febc080a69d4bb0fd9a9d575d24187e046d941ff77d91bfbc05188a116d9bd",
+      "m20_receipt": "4f00dd77de5938b95fcf6186a589315cfee3389ca93e7e74abbb14c94c715d1b"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_fold_1.png": {
+      "at_m21_intake": "cda23b2d45c99f5375fe5c20e841c6afa98f78efe0e2588b25ca7d0ecde3ab41",
+      "m20_receipt": "194bdc393ac9c48135f79f530310401724f0bace0056c5c473628bc1b05a5f48"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_fold_2.png": {
+      "at_m21_intake": "297c61207d2c4ded930c9f4f203d8bb295b79282e8c4b68363dd4a8d4853e8cc",
+      "m20_receipt": "89e23dd7a2a0a40d293ced5303542cafc8fc6e8184d374be13aaa8f990bc7dba"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_trap_1.png": {
+      "at_m21_intake": "7cb8a17de1a99aded325b6910176c20a5a9af55b4bab469a551d7058da02f23e",
+      "m20_receipt": "72f39d86b874fe3451ef1be7aff8a79dc06de01a7dd323d3e1eb59e006787272"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_liquid/evo_claude_trap_2.png": {
+      "at_m21_intake": "285200406340e608f652268f4bb2d68f8ce92636e18e05423847a7938d9a2aff",
+      "m20_receipt": "b45e24d3cf0c58e7237a20b86a24ef50b131b334b99b8ef3624642b9756a55dd"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_fold_1.png": {
+      "at_m21_intake": "dceed5e52deed6230afdfb776a9850c815e3fbb64a45e3e97b913a34fc31c18c",
+      "m20_receipt": "1f19580389e30f0f7723216e670124e6be1fa3f16bc83a48b53cd79c3dd71529"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_fold_2.png": {
+      "at_m21_intake": "dbbd48ab42f4428ce62cb54f35ae7434f169876378c4860542faf8fc61748fba",
+      "m20_receipt": "83f2061879d83ffb4486657d1a29ca8bc03ec77d64611572fbe46b05f2f3d1b9"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_trap_1.png": {
+      "at_m21_intake": "d3310a15ec953b5451eedc96ae8d2079b42f7c384e46e2dda5474409e9a7dfee",
+      "m20_receipt": "81dcf18eb6e1890da887b16dd80f72d6b5b5296ed9e2e5d3be38edfda751508c"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_neon/evo_claude_trap_2.png": {
+      "at_m21_intake": "917b96c7dcc91de23ab360479d88e59fea44022188d73a7b50f9892303d5e4b0",
+      "m20_receipt": "8c8e4c346ef9eb67c5a5bdf878e7348330eb734cbf48c03ccdb060fe4347ae7a"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_fold_1.png": {
+      "at_m21_intake": "be996ee128a7ca52fcd5650ecf1d836ac1bd0aa25ba0d8728ddd61e0e8865887",
+      "m20_receipt": "8220cc565f8d6dee5686ad124f2998c140314324cd0291bbe2a30bdc61b2f13e"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_fold_2.png": {
+      "at_m21_intake": "7fe4fc11b6dd36f146b603e25c2cdc76ab7567684cec95ec54919e6a8f8babab",
+      "m20_receipt": "3ff2ebe23cee10414dd2ffba5787b7626e4616349ee0c7c8c717a6f20381dbbe"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_trap_1.png": {
+      "at_m21_intake": "1dbcb9864f63cd2f7623cc7af5997a62a8b8e309f9ec056d89c61524ffcf85e4",
+      "m20_receipt": "20ff22e3fc18ca10af29058269827d92192c2b7268be4f1d337c17d9db5a61b9"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_cat_tissuebox/evo_claude_trap_2.png": {
+      "at_m21_intake": "0d9c50e94cbfb0bfa171dc710ce467e5a01ef7fc830319cf627bd180d46d5e1b",
+      "m20_receipt": "30f07fba6afb505f109e6a325d92a932bb96523a7f2d9c7407ddfb72e816f78d"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_pool_1.png": {
+      "at_m21_intake": "30baab5494f91e529e31223302205804e2d424884ca4ac28c058f9dc1d85c504",
+      "m20_receipt": "5e6ffcefc989cd91a611cbaa9a122212c51f088751e543dae325ac6395495517"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_pool_2.png": {
+      "at_m21_intake": "97a8ef67cc76b147c044a66f1cf6a7db53bf8c63ff8eb20d8142128a06fabd08",
+      "m20_receipt": "54436014f9e0812184578574c4f0915625ba5aec4104b58fcaadd0fc65076dbb"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_rebound_1.png": {
+      "at_m21_intake": "5f75823dfb9408e11dc6019f506bc91c1dc06c55d5d69d7829d6978315cdd895",
+      "m20_receipt": "d2b6e8175a043b2eda44daac60115551b5616ed27e42ace4495559d3808345e2"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_ballhead/evo_deepseek_rebound_2.png": {
+      "at_m21_intake": "2ff4eeb15abc086886d4e0853b84cb0ff518d01127d8699032607ddf005317cf",
+      "m20_receipt": "1db5cb43688f5cc57842837ba056d17f72bf4f92a7d591b1fa8ca607154dbad8"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_pool_1.png": {
+      "at_m21_intake": "7a53e17adbbe79d25ab855db1103c650fe608a6fe72062a1f0a0fdb0225a6dda",
+      "m20_receipt": "8501d71ab27d1849ceb5982a0137b9d044fe31444abe2c88ded8eb63fe760ea0"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_pool_2.png": {
+      "at_m21_intake": "288fdb92044fdfc641dfe8bda946c236646392de30af4d2972ca7acb28a378b1",
+      "m20_receipt": "732a601f0d508694bde721cd17f8577e8219eda1235dc11e4d603e86e39af791"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_rebound_1.png": {
+      "at_m21_intake": "78f5ccdd885e86de2ebc8d08d68058c327c3f481547340b51fe038f9839fc3aa",
+      "m20_receipt": "3eb402710fcab0507345b97192524efdad6449bbfa6c27673b539f072af769ef"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_neon/evo_deepseek_rebound_2.png": {
+      "at_m21_intake": "f92d0b6ed630b0a59a4bdfa1ffd4e66aeb5e34c2aafccbade93ceda50316423f",
+      "m20_receipt": "9a989a589d1ad1589b6de186c942dbccd152f00aec1959624a0c94f967790082"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_pool_1.png": {
+      "at_m21_intake": "1ad69af13b1f9062965c7f71e6db53578183f9cb2b73ac883f9b59bc00bd349a",
+      "m20_receipt": "f5c04e085d7a054fe6555d1f39f3186c0ce430e0ad7acd264b38e797d89c1818"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_pool_2.png": {
+      "at_m21_intake": "5c65b5595a7e31b65e629e63524a1d246e170da317c2f82ccdf9b37b18940929",
+      "m20_receipt": "1207e3a3d404137bb8016f3eed41b0430cdc2fedc4613de61c38514748542d41"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_rebound_1.png": {
+      "at_m21_intake": "f5c6a8129216f6c919d526884c7f5d2baa8bafcda9b04f244259b6992084ac27",
+      "m20_receipt": "e5dbf3fa9349c345a378256c1389e8f4571bddeeb465120668f292a2bd8a03f3"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_chicken_stick/evo_deepseek_rebound_2.png": {
+      "at_m21_intake": "927714926269e7897b2c1d4dc4371a74c387f52b92928446894f7781f95260f3",
+      "m20_receipt": "5c4fe078d40b59ba836a0531562f77fce353da1ee69dc0782a549ab4eeb8f0d2"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_bump_1.png": {
+      "at_m21_intake": "68f6fe159cbfeccc32674adfc41b479138ec0a5aeed79481bb5108e0b45e70b7",
+      "m20_receipt": "7403843b9626803c90282a59f156dddfeb5d18818dc499e80aae54a33572a8ef"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_bump_2.png": {
+      "at_m21_intake": "b74cdb58d614a3eaddec1c6f913998265b0e7270092f32dd0a1238ae9db866cc",
+      "m20_receipt": "45527818a8b19cd822e96c024187251e99425384b7dc790828456bfe29b73bce"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_cover_1.png": {
+      "at_m21_intake": "32c6f726e7000b991527a0fd00f516a9e056e8f0dbca649cb74f305411507b00",
+      "m20_receipt": "d9f9b23d75b4932f8bccd8dd075268cb99cb83b4ca75ae49d5bedb801e96d26f"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_cabbage/evo_bigmouth_cover_2.png": {
+      "at_m21_intake": "4596131552c400d167fb239149f23d653e7e8bbb7f757cd2ce35fbbded1f1894",
+      "m20_receipt": "1f22245815772a90866282b7fb816fa154a25a66bb0b88b22be6809243fec667"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png": {
+      "at_m21_intake": "cc634ebc888e2b15ef164c15d479de6b1225b2b025d8e00254089f3cc263253c",
+      "m20_receipt": "24c7da2d33c7b39d7523353feed6cbe77b6df8720213f402cdc0d1048668f5ab"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_2.png": {
+      "at_m21_intake": "2d38d664a3bc6dcfa0df09cfcb8668cc96314e718ebe3161a80464997546cb32",
+      "m20_receipt": "2c79cd9640f4ac35b64e2de1491de2eca13b12093584660854dce57c09b5fb97"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_1.png": {
+      "at_m21_intake": "ea6a699b307b816912893b8f5079eb87738127fadbd6ff58e2439f4c8f78f4c6",
+      "m20_receipt": "b85a6e5342451850db4bfc1095d1642b4b4437b0a027dc5197f0da9c3f40e1ff"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_2.png": {
+      "at_m21_intake": "2c3458fb80649866bf2cab71d5bdef2514b54b26f30279893f8fcf0be8f4c546",
+      "m20_receipt": "54f4e3f9ba21ac031e06c3e7e45b2b3c8c922432976b58ac24c1ebef40d4034b"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_corridor_1.png": {
+      "at_m21_intake": "0f39cfeb70a6a8596059f57938ad71865ab9a753a9b2a12e6de3a8b5cbeec79c",
+      "m20_receipt": "643479e244e5c373f1e875dfb47ca0124694caf9a68498dd07a36089db841674"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_corridor_2.png": {
+      "at_m21_intake": "be8c27b366dc72b0e861e4249abded7945441ece43fed8811a67fcd4518ceaa9",
+      "m20_receipt": "5428e49c34127efd49a67ad392d804eb956cd1e1d804d21e36e7c5efd4b4d900"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_runner_1.png": {
+      "at_m21_intake": "8dda69bf18fef657d0b02bc5ee66220e2fae8dc998ffa5d928b4b02c034a4c1e",
+      "m20_receipt": "e7f47d063c248220ac4cb53e2b1d3763f32af61f2d0d3e7289b8c7cb2238213b"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_neon/evo_fog_runner_2.png": {
+      "at_m21_intake": "e37fb5aa6cff9fdb33472ee18463f1bdf113b56b2269dd3418386076883b866c",
+      "m20_receipt": "da192d07fd0b3f2a2ceafc57e5a5cdaf9a361bb2e6cd7193f2c83d5e43876bc8"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_corridor_1.png": {
+      "at_m21_intake": "84ff1937edad63012cc86d9df38f1c40d0e57c6dc922b556c07566e701519f07",
+      "m20_receipt": "f29629cab01e722f66f227e0b0b1c74b603fcdb7cde6188a15a1b0141bb7a642"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_corridor_2.png": {
+      "at_m21_intake": "adf6ff258d09a20bb4a37b2d7828c52893f00e4bea3e08b2c50dd1f863240436",
+      "m20_receipt": "d8189ef8b4097feccc10fd3ea28b224ad3b5cc919f31ebee6f8edf8124b114b2"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_runner_1.png": {
+      "at_m21_intake": "01d0bbbba073c5c48e420a37b36c057fa8d5e695711226b3ed3d39e1acfd1a94",
+      "m20_receipt": "01a9e58acc9784517072647eed7ce9611373f8a106ef0507664ecc9bb38ecfdb"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_fog_word3d/evo_fog_runner_2.png": {
+      "at_m21_intake": "5be0e75dfc61f804ff0b4202bd5d5c84163aa79720c98ed6b7fedbcecc3a5470",
+      "m20_receipt": "713ed95642db2f0d3855423051cecb3404e0c59045cf3d32c585c64f111c2963"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_leaf_1.png": {
+      "at_m21_intake": "f29cf004a1a1c90bc52c101c176d1332bd31d2d664908f137d09c0764d3ab582",
+      "m20_receipt": "e21979d24d013e49b062847c1cb3f45425d45c9beae2b719cad2efa23560b25e"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_leaf_2.png": {
+      "at_m21_intake": "35aacc38673fd04d03d445175c3cc4e1e020e90f51fa35cc50bd8e5684f3425c",
+      "m20_receipt": "feff378d7e89287bce4b2cd105f6160c8535c40aeacb7074bcfeb1f068e38c31"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_relay_1.png": {
+      "at_m21_intake": "7f3400a230e0a9ee4bf0c00c23823362aad2d1b5ede8cbe9a044d99606ec920a",
+      "m20_receipt": "2ee9411bcc1c8f97dcc3bcb40c916e8cfea9ebe528bfef63888a601df315e3ec"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_neon/evo_healer_relay_2.png": {
+      "at_m21_intake": "90288e4fb204638d8064bb722707b7fea4edcda889904c3d2a7d109f20586170",
+      "m20_receipt": "16bc727ff9a4989e8f747cd9b3e42680bc7462276302a10fd4b5c80b5c33d86d"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_leaf_1.png": {
+      "at_m21_intake": "bbc74c1eef0b9c623e6eee673826450216fe406f698fe7ab68ccac96e3c1a339",
+      "m20_receipt": "26ee7420fac2af64d71ab5a20fd6d42c3925f1cd077f68dd07d74499d9e5c690"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_leaf_2.png": {
+      "at_m21_intake": "6458be355103a161640570dc8ab714398f4a730745a631c38c4b2f2a8f6760a0",
+      "m20_receipt": "bdd6be87dd4417c7a90c9de36b03cb56d31e9fe8424565cc2c358deda96554c4"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_relay_1.png": {
+      "at_m21_intake": "2c43976409a0c72a0f262b9cec29f64a8780c058ae5e33b1867e9b8fe7303fa2",
+      "m20_receipt": "ab5701478a4b667f6f4c70ba083b3958f3554534c768d079b7614fe3ccbe4fa6"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_healer_thermos/evo_healer_relay_2.png": {
+      "at_m21_intake": "48ab6395bf82819f8f047d77172d5905b04b1214c81b8c57891aedd477bdd08a",
+      "m20_receipt": "207afd71af93614dff708561f21af64a9211a60f8cc15b8ff30954699828a5ba"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_pierce_1.png": {
+      "at_m21_intake": "98c0888944efd77b0e958573c173cceade6d14d3da5054b20862a1945298ce55",
+      "m20_receipt": "ac16e439f739c1020a728195d0ea53530f8987723f89f2ce4db5b9710b372788"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_pierce_2.png": {
+      "at_m21_intake": "013462f28ecf1e795c72046192dd62e6558c9ef84e6a10ded826c7a1d20d7953",
+      "m20_receipt": "d85a8799254311a9f7eafdd093c0eb9a9996eadab831fd6743861a161718b990"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_snipe_1.png": {
+      "at_m21_intake": "bcf2faad92cff4e6834a9e22adf577c828f2fe4f8080c65d91f8862a19950a7b",
+      "m20_receipt": "bc9a269c02fc419bda3ee24a28030a340b8665dbd48f5ed2ed6866f436bbba61"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_laser/evo_longneck_snipe_2.png": {
+      "at_m21_intake": "efeca82613ffcfa06050104c1f17f6182d344949e1d0e5dc4b98f48cdb27ae23",
+      "m20_receipt": "6d5a42b12886a9cec318e0dcda280d304b8b68f1cff2bed90ec1d0a3127bb0f0"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_pierce_1.png": {
+      "at_m21_intake": "196e1bf46fd5c54204e469d9b268513bd4febb7c7df31e1a3b1a302c526a746c",
+      "m20_receipt": "3b610e054569293636c027a41432bfc863dbd9ae07b9b8e2688ab1d80791746f"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_pierce_2.png": {
+      "at_m21_intake": "eda49345521f006c32c41dbb721b48b2ea838050445fce018de74e51fd51bf19",
+      "m20_receipt": "722c42307241948afed33294f24baaa300196b29efd6ebfff8510fd0e4d9119e"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_snipe_1.png": {
+      "at_m21_intake": "6f7d06be10d3ea2097daa8be3468afa0d3d667dec67bfd241c0f6df9471c2e96",
+      "m20_receipt": "0df963e0898fb3a06ae665b610f49ca93c0e3a59aafa78886ead3d9d51ddf2f9"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_longneck_neon/evo_longneck_snipe_2.png": {
+      "at_m21_intake": "5a8ed904cd205f33d9b5ff8cb9f75c4aba4648babe78e145787d50ee32857ed0",
+      "m20_receipt": "a87217891109680ad863083ee630bdea28dca0d56bebdea355fed530211b3edc"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_burst_1.png": {
+      "at_m21_intake": "60f2e5b7a9e192377b29cdf126416f3d7c414ccdd932b98314fc15848c170468",
+      "m20_receipt": "4e8b68797e758268cc896e079c2768090224c0515c6d9d90e4c663f3f739f84b"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_burst_2.png": {
+      "at_m21_intake": "a4d9ec4fe91e08895f9ea4969aad29ed2218c08ab336284a8e2d61c3b9a0c9e9",
+      "m20_receipt": "a5e00e8088f57729b715f5ede64bfbbc26d9012c77b57d9251823240722810d0"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_mat_1.png": {
+      "at_m21_intake": "6280f804308e6b8a722aa2045bb769db646c789b9e06a537307f3e95f7e57bdc",
+      "m20_receipt": "3ae031204358e035f95db8f49591db307fe3584d404b3b9fce473974da5370a2"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_cooker/evo_mushroom_mat_2.png": {
+      "at_m21_intake": "ccf9cc28d9746f57d0b8e12da2f3fd1be148827bc5dd7fe2abd54af71db03ec5",
+      "m20_receipt": "7d100285f4f02c019870dbd60df982072b5954568c6075fca41aa225882d13b1"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_burst_1.png": {
+      "at_m21_intake": "6b9202b60fca4310d7d5a25a71377ed06ffa0dee01f0800a638c8b46a2515025",
+      "m20_receipt": "05274e387f99c083ba20f891e9a49b14e07153cb031c24d6d25c7b957b644053"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_burst_2.png": {
+      "at_m21_intake": "05800fee35e5bed375cd979be30ec8e71fc330a66958f435231781217033e723",
+      "m20_receipt": "d4b3c174fece88a5526395e4a06fb56ed61db881bc4c3e9b14895ab8acaa0bfa"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_mat_1.png": {
+      "at_m21_intake": "6e118f6516979fc0099547eba1e4d0f6aa49964430a41a0ce491597d361279d1",
+      "m20_receipt": "498b2f8c7fb713df32b19a7e0aadd7bb4f8a8456b7bb6636c421a79ba51fff90"
+    },
+    "game/assets/garden_guard_m18_shop/skins/m18_skin_mushroom_neon/evo_mushroom_mat_2.png": {
+      "at_m21_intake": "5d9c534289a46c87697c4f9b550499c2f13823ee4e413e8c57fcfd3a404ce6cc",
+      "m20_receipt": "971ac4df557ed8e8426b18be241b96ae565fa2241c5ae859a07a08802de65186"
+    },
+    "game/scripts/garden_guard/actor_view.gd": {
+      "at_m21_intake": "9c1cddde9f2998e066cfe4e5948ac4c4398e525d4a57e2611c0470aabe52e4ad",
+      "m20_receipt": "d005b3620b7ff2f424731c3fca5b99c1bf215fc9c57f641d7b276d3845c5e290"
+    },
+    "game/scripts/garden_guard/m18_abstract_skins.gd": {
+      "at_m21_intake": "15fa66fc7af391506a6ee4b106b24fa72ad25c380aaafa031ad3a41efeea7919",
+      "m20_receipt": "4bb6dd74ac2471c80afbed7d1b04587fbafc430b7edd50cbfdac52b30f041173"
+    },
+    "game/scripts/garden_guard/m18_accessory_motion.gd": {
+      "at_m21_intake": "fcbb471afbacc53929dfc914d21ae231bc538a3b7ac2a69bf6c8d40b058f4b95",
+      "m20_receipt": "aee55129b80a925597243e6108bc082b063b54967d9743bf04e6c93b6013c9a5"
+    },
+    "game/scripts/garden_guard/m18_dynamic_fx.gd": {
+      "at_m21_intake": "4a03e54905d242176730d530d381775d6b88463bfc5818323a174652fa5dd303",
+      "m20_receipt": "9a369a888862f3114b8096d5ee98f9be2b1339eff7a1f3dba511cf31a47ac6d6"
+    },
+    "game/scripts/garden_guard/m18_pet_landmarks.gd": {
+      "at_m21_intake": "da4ef8847c83b382875a5e7ac96377cab1507119c36b7d639223499c58824794",
+      "m20_receipt": "b618a03153a5bef07e4b2e83937005c9fa2d35a324bcde10fbfc1e81a446d6f7"
+    },
+    "tools/m20_player_delta.py": {
+      "at_m21_intake": "d03ab27d35ee5fe050cb592fe34c2c98d5433bd7b50cbf3c10fe9667e03bc6ca",
+      "m20_receipt": "f7f9f1714ad08567e5bc25b140d538d6951613449ae5b4b7bce1c1db79df3024"
+    },
+    "tools/policy_garden_guard_m18_evolution.json": {
+      "at_m21_intake": "1dd5e6cb3904759eb5687127b286d5b8e09573c616fb32099b105581eb503ff2",
+      "m20_receipt": "ccd2c63b271cefd1df71fafa37d9234cabeaa8963a61b3891ef5967335dab434"
+    },
+    "tools/policy_m20_player_delta.json": {
+      "at_m21_intake": "201d25ab5c93558382e069ce6b972cbd10b009161154e76d3d5cec548ae3ccf6",
+      "m20_receipt": "365e2b0be9cf0354115505fa4f3b44ea1663274a90e47c15e771dfac9f470172"
+    }
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "scope": "formal controlled stress, not a natural run",
+  "complete": true,
+  "case": "24:4:3:0",
+  "source": {
+    "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+    "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+    "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+    "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+    "battle_gid": "G143",
+    "candidate_id": "G143-507840aaf17eee3d8c",
+    "current_art": true,
+    "default_scene": "res://scenes/garden_guard/campaign.tscn",
+    "dirs": {
+      "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645376932218500_xhc_q0hd/appdata",
+      "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645376932218500_xhc_q0hd/localappdata",
+      "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645376932218500_xhc_q0hd/temp",
+      "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645376932218500_xhc_q0hd/tmp"
+    },
+    "display": "Windows",
+    "engine": "4.7.2-stable (official)",
+    "free_layout": true,
+    "gid": "G143",
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "issues": [],
+    "layout_cells": [
+      8,
+      17,
+      25,
+      26,
+      34,
+      35,
+      41,
+      45,
+      46,
+      47,
+      49,
+      50,
+      56,
+      62,
+      70,
+      71,
+      73,
+      74,
+      79,
+      80,
+      82,
+      83,
+      94,
+      95,
+      100,
+      101,
+      102,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "map": {
+      "actual_sha256": "7412444ce876ef5be7ade0b8d353de4e40fe810236a310a645078775fd13cc70",
+      "expected_sha256": "7412444ce876ef5be7ade0b8d353de4e40fe810236a310a645078775fd13cc70",
+      "path": "res://data/m14/levels/G143.map.bin"
+    },
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "namespace": "GardenGuard",
+    "ok": true,
+    "packet": {
+      "actual_sha256": "f4b95f1845967ed5eade9928effa9687af63b19c8d2bf1883b1d5745a578c139",
+      "expected_sha256": "f4b95f1845967ed5eade9928effa9687af63b19c8d2bf1883b1d5745a578c139",
+      "path": "res://data/m14/levels/G143.packet.bin"
+    },
+    "pad_count": 43,
+    "player_meta": true,
+    "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+    "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+    "preview": false,
+    "project": "D:/code/rabbit new art/cute-/game/",
+    "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+    "requested_preview": false,
+    "scene": "res://scenes/garden_guard/campaign.tscn",
+    "schema": "gg.formal-source/1",
+    "scope": "formal-default",
+    "script_sha256": {
+      "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+      "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+      "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+      "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+      "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+    },
+    "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645376932218500_xhc_q0hd/appdata/GardenGuard/"
+  },
+  "host_cpu_before": 1.14,
+  "checks": 66,
+  "errors": [],
+  "exit_confirmed": true,
+  "sample_source_drift": [],
+  "sample_scope_sha256": "b6ebf022fa82126058cc546b4e58132ca42e47568d511d0bf99f1c2c2fd4b629",
+  "guards": 24,
+  "wave": 4,
+  "queue": "4d98659156a014749712e72751c6683ffa2a986288710a4d46f098b251e52776",
+  "spawns": 25,
+  "alive_min": 24,
+  "peak_enemies": 22,
+  "live_frames": 75,
+  "advancing_frames": 75,
+  "p95_ms": 127.13,
+  "advancing_p95_ms": 127.13,
+  "within_threshold": false,
+  "signed_switch_tick": 395,
+  "outlet_live_frames": {
+    "0": 10,
+    "1": 65
+  },
+  "actual_route_events": {
+    "fire_impact": 30,
+    "fire_throw": 30,
+    "fire_tick": 164,
+    "rain_extend": 2,
+    "rain_lift": 3,
+    "rain_return": 2,
+    "rain_start": 2
+  },
+  "real_paid_effects": {
+    "claude_fold/E2/fire_tick": 60,
+    "fog_corridor/E2/rain_extend": 2
+  },
+  "visual_activity": {
+    "ember_frames": 0,
+    "field_segments_peak": 39,
+    "fire_ground_frames": 62,
+    "flight_shadow_frames": 23,
+    "projectiles_peak": 21,
+    "rain_frames": 21,
+    "same_frame_fire_rain": 21,
+    "spores_frames": 0
+  },
+  "atlas_inventory_before_sample": {
+    "actor_modulated_alpha_before_sample": 0,
+    "atlas_pixels": 1556480,
+    "guaranteed_blank_outer_pixels": 383181,
+    "guardian_sprites": 24,
+    "legacy_mantles": 0,
+    "paid_art_in_use": 6,
+    "paid_expected": 6,
+    "unique_atlas_textures": 23,
+    "unique_frames_objects": 10
+  },
+  "captures_during_measurement": 0,
+  "load_inputs": {
+    "transactions": [
+      [
+        "bigmouth",
+        82,
+        2
+      ],
+      [
+        "longneck",
+        83,
+        4
+      ],
+      [
+        "healer",
+        50,
+        2
+      ],
+      [
+        "mushroom",
+        80,
+        6
+      ],
+      [
+        "bell",
+        35,
+        3
+      ],
+      [
+        "fog",
+        79,
+        3
+      ],
+      [
+        "deepseek",
+        112,
+        4
+      ],
+      [
+        "claude",
+        49,
+        5
+      ],
+      [
+        "bigmouth",
+        70,
+        2
+      ],
+      [
+        "longneck",
+        113,
+        4
+      ],
+      [
+        "healer",
+        111,
+        2
+      ],
+      [
+        "mushroom",
+        34,
+        6
+      ],
+      [
+        "bell",
+        8,
+        3
+      ],
+      [
+        "fog",
+        114,
+        3
+      ],
+      [
+        "deepseek",
+        71,
+        4
+      ],
+      [
+        "claude",
+        25,
+        5
+      ],
+      [
+        "bigmouth",
+        56,
+        2
+      ],
+      [
+        "longneck",
+        41,
+        4
+      ],
+      [
+        "healer",
+        115,
+        2
+      ],
+      [
+        "mushroom",
+        101,
+        6
+      ],
+      [
+        "bell",
+        26,
+        3
+      ],
+      [
+        "fog",
+        116,
+        3
+      ],
+      [
+        "deepseek",
+        62,
+        4
+      ],
+      [
+        "claude",
+        47,
+        5
+      ]
+    ],
+    "evolutions": [
+      [
+        "fog",
+        6,
+        1,
+        4
+      ],
+      [
+        "fog",
+        6,
+        2,
+        4
+      ],
+      [
+        "claude",
+        8,
+        1,
+        4
+      ],
+      [
+        "claude",
+        8,
+        2,
+        4
+      ],
+      [
+        "fog",
+        14,
+        1,
+        4
+      ],
+      [
+        "claude",
+        16,
+        1,
+        4
+      ],
+      [
+        "fog",
+        22,
+        1,
+        4
+      ],
+      [
+        "fog",
+        22,
+        2,
+        4
+      ],
+      [
+        "claude",
+        24,
+        1,
+        4
+      ],
+      [
+        "claude",
+        24,
+        2,
+        4
+      ]
+    ],
+    "selected_routes_controlled": {
+      "claude": "claude_fold",
+      "fog": "fog_corridor"
+    },
+    "last_sample_tick": 440,
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "viewport": "(2680, 1508)",
+    "targeted_role_swap": true
+  },
+  "outfit_calls": {
+    "cache_arm": 0,
+    "calculated": 0,
+    "reused_within_same_sync": 0
+  },
+  "ticks": {
+    "112": "7075c3a0571ae59aa494128293cf3a9c7bb1fce09ba308f35773c87da5c42464",
+    "176": "e6fdb294f434279002691f5473501f45f82055a6b9b4c1aa572495c26e3b9aa8",
+    "256": "8f46f577ce2889c098abd49b00895f6e68e8030d7666ce189d6f67eda313e317",
+    "32": "87c70e7625a89e76bc97a67b0dc9f5aebd329b0ceccd09bfd079c99ac23ca897",
+    "336": "6b27b7f61d511c40a3ae728ae6d6cf6ac9b5013b146695331e4dc40251185d2f",
+    "48": "5269db9ed783c9973d9e86296a43b254c292bc82d2ab7f2cf5aa5568f3e59644",
+    "64": "f20789cf0b613a1046cd7e21384e2c4e786bc91b60c48d750feeb5f1364b377b",
+    "80": "861e5b11489bb6c41c882bdc8bfa030ad8b442527cde90ff332a620e330da562"
+  },
+  "monitor": {
+    "adapter": "Intel(R) Iris(R) Xe Graphics",
+    "logical": "(1280.0, 720.0)",
+    "post": {
+      "nodes": 519.0,
+      "objects": 4836.0,
+      "orphan_nodes": 0.0,
+      "render_buffers_bytes": 14993200.0,
+      "render_video_bytes": 353408098.0,
+      "static_bytes": 414618016.0,
+      "texture_bytes": 338414898.0
+    },
+    "pre": {
+      "nodes": 359.0,
+      "objects": 4041.0,
+      "orphan_nodes": 0.0,
+      "render_buffers_bytes": 13090224.0,
+      "render_video_bytes": 294328408.0,
+      "static_bytes": 418739081.0,
+      "texture_bytes": 281238184.0
+    },
+    "speed": 3.0,
+    "vsync": 1,
+    "window": "(2680, 1508)"
+  },
+  "same_rgba": true,
+  "live_split_ms": {
+    "False": {
+      "interval": {},
+      "post_to_next_pre_includes_present_wait": {},
+      "pre_to_post_render": {}
+    },
+    "True": {
+      "interval": {
+        "n": 81,
+        "mean": 108.693,
+        "p50": 91.781,
+        "p95": 126.313
+      },
+      "post_to_next_pre_includes_present_wait": {
+        "n": 81,
+        "mean": 72.037,
+        "p50": 55.156,
+        "p95": 89.043
+      },
+      "pre_to_post_render": {
+        "n": 81,
+        "mean": 36.681,
+        "p50": 36.597,
+        "p95": 38.256
+      }
+    }
+  },
+  "cpu_bins_us": {
+    "foot_hud": {
+      "n": 75,
+      "mean": 240.453,
+      "p50": 227,
+      "p95": 313
+    },
+    "m10_enemy_hud": {
+      "n": 75,
+      "mean": 256.573,
+      "p50": 251,
+      "p95": 399
+    },
+    "m10_spacing": {
+      "n": 75,
+      "mean": 3141.653,
+      "p50": 2889,
+      "p95": 7670
+    },
+    "native_model": {
+      "n": 75,
+      "mean": 29804.027,
+      "p50": 30013,
+      "p95": 58661
+    },
+    "overlap": {
+      "n": 75,
+      "mean": 929.773,
+      "p50": 953,
+      "p95": 1803
+    },
+    "q_chestnut_draw": {
+      "n": 75,
+      "mean": 191.013,
+      "p50": 205,
+      "p95": 474
+    },
+    "q_entry_cues_draw": {
+      "n": 75,
+      "mean": 31.28,
+      "p50": 14,
+      "p95": 136
+    },
+    "q_ground_draw": {
+      "n": 75,
+      "mean": 208.453,
+      "p50": 202,
+      "p95": 260
+    },
+    "q_guard_fx_draw": {
+      "n": 75,
+      "mean": 99.907,
+      "p50": 60,
+      "p95": 380
+    },
+    "q_guard_fx_process": {
+      "n": 75,
+      "mean": 267.493,
+      "p50": 236,
+      "p95": 673
+    },
+    "q_mechanism_draw": {
+      "n": 75,
+      "mean": 12.667,
+      "p50": 12,
+      "p95": 20
+    },
+    "q_refresh": {
+      "n": 75,
+      "mean": 598.16,
+      "p50": 787,
+      "p95": 1210
+    },
+    "q_river_present": {
+      "n": 75,
+      "mean": 42.613,
+      "p50": 26,
+      "p95": 279
+    },
+    "q_view_process": {
+      "n": 75,
+      "mean": 402.96,
+      "p50": 389,
+      "p95": 595
+    },
+    "sync_actors": {
+      "n": 75,
+      "mean": 1719.36,
+      "p50": 1664,
+      "p95": 2418
+    }
+  },
+  "draw_calls": {
+    "n": 75,
+    "mean": 2077.613,
+    "p50": 2112.0,
+    "p95": 2285.0
+  },
+  "primitives": {
+    "n": 75,
+    "mean": 144556.173,
+    "p50": 145108.0,
+    "p95": 156538.0
+  },
+  "frozen_ms": {
+    "physical_frame": {
+      "n": 12,
+      "mean": 36.545,
+      "p50": 36.127,
+      "p95": 38.228
+    },
+    "render_cpu": {
+      "n": 12,
+      "mean": 4.511,
+      "p50": 5.764,
+      "p95": 6.798
+    },
+    "render_gpu": {
+      "n": 12,
+      "mean": 8.267,
+      "p50": 10.904,
+      "p95": 11.475
+    },
+    "setup_cpu": {
+      "n": 12,
+      "mean": 0.006,
+      "p50": 0.006,
+      "p95": 0.008
+    }
+  }
+}

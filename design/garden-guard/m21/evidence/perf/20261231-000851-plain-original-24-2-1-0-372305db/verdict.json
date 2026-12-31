@@ -1,0 +1,379 @@
+{
+  "complete": true,
+  "scope": "controlled actual combat; not a natural victory, human QA or release build",
+  "case": "24:2:1:0",
+  "style": "plain",
+  "source_drift": [],
+  "live_source_verified": true,
+  "exit": 0,
+  "isolated_process_exited": true,
+  "engine_errors": [],
+  "engine_notes": [],
+  "checks": 71,
+  "failures": [],
+  "cpu_before": 2.19,
+  "wave": 2,
+  "guards": 24,
+  "queue": "29ecaf4f0dcbc6518b958e3a7c0417f0cfc56259471c57cc83b644174588d725",
+  "spawns": 17,
+  "alive_min": 24,
+  "peak_enemies": 16,
+  "signed_switch_tick": 345,
+  "outlet_live_frames": {
+    "0": 39,
+    "1": 272
+  },
+  "transactions": [
+    [
+      "bigmouth",
+      82,
+      2
+    ],
+    [
+      "longneck",
+      83,
+      4
+    ],
+    [
+      "healer",
+      50,
+      2
+    ],
+    [
+      "mushroom",
+      80,
+      6
+    ],
+    [
+      "bell",
+      35,
+      3
+    ],
+    [
+      "fog",
+      79,
+      3
+    ],
+    [
+      "deepseek",
+      112,
+      4
+    ],
+    [
+      "claude",
+      49,
+      5
+    ],
+    [
+      "bigmouth",
+      70,
+      2
+    ],
+    [
+      "longneck",
+      113,
+      4
+    ],
+    [
+      "healer",
+      111,
+      2
+    ],
+    [
+      "mushroom",
+      34,
+      6
+    ],
+    [
+      "bell",
+      8,
+      3
+    ],
+    [
+      "fog",
+      114,
+      3
+    ],
+    [
+      "deepseek",
+      71,
+      4
+    ],
+    [
+      "claude",
+      25,
+      5
+    ],
+    [
+      "bigmouth",
+      56,
+      2
+    ],
+    [
+      "longneck",
+      41,
+      4
+    ],
+    [
+      "healer",
+      115,
+      2
+    ],
+    [
+      "mushroom",
+      101,
+      6
+    ],
+    [
+      "bell",
+      26,
+      3
+    ],
+    [
+      "fog",
+      116,
+      3
+    ],
+    [
+      "deepseek",
+      62,
+      4
+    ],
+    [
+      "claude",
+      47,
+      5
+    ]
+  ],
+  "selected_routes_controlled": {
+    "claude": "claude_fold"
+  },
+  "evolutions": [
+    [
+      "claude",
+      8,
+      1,
+      4
+    ],
+    [
+      "claude",
+      8,
+      2,
+      4
+    ],
+    [
+      "claude",
+      16,
+      1,
+      4
+    ],
+    [
+      "claude",
+      24,
+      1,
+      4
+    ],
+    [
+      "claude",
+      24,
+      2,
+      4
+    ]
+  ],
+  "renderer": "Intel(R) Iris(R) Xe Graphics",
+  "viewport": "(2680, 1508)",
+  "p95_ms": 69.201,
+  "advancing_p95_ms": 69.201,
+  "within_threshold": false,
+  "live_frames": 311,
+  "advancing_frames": 311,
+  "actual_route_events": {
+    "fire_impact": 25,
+    "fire_throw": 27,
+    "fire_tick": 84,
+    "rain_lift": 2,
+    "rain_return": 2,
+    "rain_start": 2
+  },
+  "real_paid_effects": {
+    "claude_fold/E2/fire_tick": 19
+  },
+  "visual_activity": {
+    "ember_frames": 0,
+    "field_segments_peak": 33,
+    "fire_ground_frames": 249,
+    "flight_shadow_frames": 106,
+    "projectiles_peak": 21,
+    "rain_frames": 64,
+    "same_frame_fire_rain": 64,
+    "spores_frames": 0
+  },
+  "metric": {
+    "reads_through_cache_prior_to_audit": 0,
+    "same_tex_hits_prior_to_audit": 0,
+    "unique_atlases_compared_after_sample": 9,
+    "variant": "original"
+  },
+  "ticks": {
+    "112": "01ac34ab2c1d95d5309bbaa0264a5946d52a2217a173cbf124e319803e4d8009",
+    "128": "bbfd9ef808a391d7d8a349d71db53e4e806e8aff542595cf3b8d352ee58a6101",
+    "144": "90926a850d38e0c55d2ceceb2fa727de7d3208648ac32a06d9aab9b715722e18",
+    "16": "8d41d8f715b20fdabf9d1063fd1128e1f99f9caa8470b9009c3052f08c75ad8f",
+    "192": "7dd11cfe2be27bf492c253a724bbf3e83cd7ca39dfc397bb736522074451cf18",
+    "208": "6d7b0cb403c08c4d3e2066a96be7f7cebf0f45bbb1102cea5a29f79ecb204896",
+    "224": "a312b6f2d7b76494981fb870411986cbb4ee05b8b439c5055f4c4a582426d56e",
+    "240": "7867ad3d773efe83a63b25c5cb680800b20ba05515793effb65baefba2f360dd",
+    "288": "295b6781a1ec8cdd2dc43e651f41636a03e143a34d6c69906d059a8b23f3f91a",
+    "304": "65367636ed5ee21d58a1dad42a77ffe6a254f062e7ad6635efbf723b3dd802f6",
+    "32": "1e372382636a152d4f8c923110a411688b15bd3da52693639e110688772b659a",
+    "320": "a4ac0372e9212dab2507b71afcfac314d66d4db5c21939e6caa02c8d7d795da8",
+    "336": "2a32e2b9846bf0ac2edf3b177e50fdd24b5df4b2fa8d62899ac9c1fdd00cbae1",
+    "352": "e697fa8bcd03b4c9cb93de114b15be7d947e33cf38be3aede87713d3f82a0a50",
+    "384": "c18ab0d92572d4f1e76b12f9462537d4bf75a72508b2e5daae168b7c33e0bed2",
+    "64": "5a86296c317faba0f631437bfe80135962df32cbad8ea3e5104d96ba61df3a85",
+    "96": "3e8745577c052519493bedb5cf5736c39700809003cdfa43f781b8c25c45b81c"
+  },
+  "same_rgba": true,
+  "monitors": {
+    "adapter": "Intel(R) Iris(R) Xe Graphics",
+    "logical": "(1280.0, 720.0)",
+    "post": {
+      "nodes": 488.0,
+      "objects": 5031.0,
+      "orphan_nodes": 0.0,
+      "render_buffers_bytes": 24798144.0,
+      "render_video_bytes": 417436024.0,
+      "static_bytes": 413600393.0,
+      "texture_bytes": 392637880.0
+    },
+    "pre": {
+      "nodes": 359.0,
+      "objects": 4044.0,
+      "orphan_nodes": 0.0,
+      "render_buffers_bytes": 23741184.0,
+      "render_video_bytes": 304979368.0,
+      "static_bytes": 419045190.0,
+      "texture_bytes": 281238184.0
+    },
+    "speed": 1.0,
+    "vsync": 1,
+    "window": "(2680, 1508)"
+  },
+  "wearers": [],
+  "cpu_bins_us": {
+    "foot_hud": {
+      "n": 311,
+      "mean": 227.749,
+      "p50": 211,
+      "p95": 291
+    },
+    "m10_enemy_hud": {
+      "n": 311,
+      "mean": 179.257,
+      "p50": 178,
+      "p95": 267
+    },
+    "m10_spacing": {
+      "n": 311,
+      "mean": 394.051,
+      "p50": 352,
+      "p95": 966
+    },
+    "native_model": {
+      "n": 311,
+      "mean": 5155.923,
+      "p50": 4680,
+      "p95": 10089
+    },
+    "overlap": {
+      "n": 311,
+      "mean": 500.82,
+      "p50": 766,
+      "p95": 1036
+    },
+    "q_chestnut_draw": {
+      "n": 311,
+      "mean": 118.418,
+      "p50": 110,
+      "p95": 252
+    },
+    "q_entry_cues_draw": {
+      "n": 311,
+      "mean": 25.106,
+      "p50": 11,
+      "p95": 122
+    },
+    "q_ground_draw": {
+      "n": 311,
+      "mean": 203.032,
+      "p50": 190,
+      "p95": 266
+    },
+    "q_guard_fx_draw": {
+      "n": 311,
+      "mean": 75.733,
+      "p50": 51,
+      "p95": 290
+    },
+    "q_guard_fx_process": {
+      "n": 311,
+      "mean": 94.691,
+      "p50": 63,
+      "p95": 256
+    },
+    "q_mechanism_draw": {
+      "n": 311,
+      "mean": 11.691,
+      "p50": 11,
+      "p95": 15
+    },
+    "q_refresh": {
+      "n": 311,
+      "mean": 465.672,
+      "p50": 699,
+      "p95": 1113
+    },
+    "q_river_present": {
+      "n": 311,
+      "mean": 57.492,
+      "p50": 25,
+      "p95": 220
+    },
+    "q_view_process": {
+      "n": 311,
+      "mean": 394.26,
+      "p50": 360,
+      "p95": 637
+    },
+    "sync_actors": {
+      "n": 311,
+      "mean": 1426.785,
+      "p50": 1384,
+      "p95": 1843
+    }
+  },
+  "present_ms": {
+    "n": 316,
+    "mean": 29.646,
+    "p50": 24.912,
+    "p95": 32.812
+  },
+  "render_section_ms": {
+    "n": 316,
+    "mean": 35.966,
+    "p50": 35.947,
+    "p95": 37.139
+  },
+  "frozen_physical_ms": {
+    "n": 12,
+    "mean": 35.68,
+    "p50": 35.411,
+    "p95": 37.858
+  },
+  "draw_calls": {
+    "n": 311,
+    "mean": 1928.199,
+    "p50": 1932.0,
+    "p95": 2103.0
+  }
+}

@@ -1,0 +1,175 @@
+{
+	"assertions": 89,
+	"failures": [],
+	"scope": "actual production GDScript model and SaveStore; no player-experience claim",
+	"solo_formation_observations": [
+		{
+			"hp": 6,
+			"kills": 7,
+			"leaks": 3,
+			"pad": 0,
+			"phase": "victory"
+		},
+		{
+			"hp": 0,
+			"kills": 3,
+			"leaks": 7,
+			"pad": 1,
+			"phase": "defeat"
+		},
+		{
+			"hp": 4,
+			"kills": 7,
+			"leaks": 3,
+			"pad": 2,
+			"phase": "victory"
+		},
+		{
+			"hp": 6,
+			"kills": 8,
+			"leaks": 2,
+			"pad": 3,
+			"phase": "victory"
+		}
+	],
+	"zero_supply_traces": [
+		{
+			"formation": [
+				0,
+				1,
+				2
+			],
+			"hp": 10,
+			"kills": 10,
+			"leaks": 0,
+			"phase": "victory",
+			"samples": [
+				{
+					"enemies": 2,
+					"hp": 10,
+					"tick": 200,
+					"wave": 1
+				},
+				{
+					"enemies": 2,
+					"hp": 10,
+					"tick": 200,
+					"wave": 2
+				},
+				{
+					"enemies": 2,
+					"hp": 10,
+					"tick": 200,
+					"wave": 3
+				},
+				{
+					"enemies": 2,
+					"hp": 10,
+					"tick": 400,
+					"wave": 3
+				}
+			],
+			"shield_used": false
+		},
+		{
+			"formation": [
+				2,
+				3,
+				0
+			],
+			"hp": 10,
+			"kills": 10,
+			"leaks": 0,
+			"phase": "victory",
+			"samples": [
+				{
+					"enemies": 2,
+					"hp": 10,
+					"tick": 200,
+					"wave": 1
+				},
+				{
+					"enemies": 1,
+					"hp": 10,
+					"tick": 400,
+					"wave": 1
+				},
+				{
+					"enemies": 2,
+					"hp": 10,
+					"tick": 200,
+					"wave": 2
+				},
+				{
+					"enemies": 2,
+					"hp": 10,
+					"tick": 400,
+					"wave": 2
+				},
+				{
+					"enemies": 3,
+					"hp": 10,
+					"tick": 200,
+					"wave": 3
+				},
+				{
+					"enemies": 4,
+					"hp": 10,
+					"tick": 400,
+					"wave": 3
+				},
+				{
+					"enemies": 1,
+					"hp": 10,
+					"tick": 600,
+					"wave": 3
+				}
+			],
+			"shield_used": false
+		},
+		{
+			"formation": [
+				0,
+				2,
+				3
+			],
+			"hp": 10,
+			"kills": 10,
+			"leaks": 0,
+			"phase": "victory",
+			"samples": [
+				{
+					"enemies": 2,
+					"hp": 10,
+					"tick": 200,
+					"wave": 1
+				},
+				{
+					"enemies": 2,
+					"hp": 10,
+					"tick": 200,
+					"wave": 2
+				},
+				{
+					"enemies": 1,
+					"hp": 10,
+					"tick": 400,
+					"wave": 2
+				},
+				{
+					"enemies": 3,
+					"hp": 10,
+					"tick": 200,
+					"wave": 3
+				},
+				{
+					"enemies": 3,
+					"hp": 10,
+					"tick": 400,
+					"wave": 3
+				}
+			],
+			"shield_used": false
+		}
+	]
+}

@@ -8,6 +8,8 @@ const M13Id = preload("res://scripts/garden_guard/m13_identity.gd")
 ## - 主菜单按内容定高，不放滚动条；二级面板才允许滚动。
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const FunShop18 = preload("res://scripts/garden_guard/m18_fun_shop.gd")
+const AbstractSkins18 = preload("res://scripts/garden_guard/m18_abstract_skins.gd")
+const ShaderFinishes18 = preload("res://scripts/garden_guard/m18_shader_finishes.gd")
 const TypingActors = preload("res://scripts/garden_guard/s6_typing_actors.gd")
 const TYPING_PORTRAITS := {
 	"claude": Rect2(3, 22, 122, 84),
@@ -790,6 +792,8 @@ func _cosmetic_card(parent: Container, actor: String, item: Dictionary) -> void:
 	button.add_child(box)
 	var preview := TextureRect.new()
 	preview.texture = app.cosmetic_visuals.item_texture(String(item.id))
+	if String(item.id) in AbstractSkins18.NEON_SHADER_SKUS and AbstractSkins18.tube_revision():
+		preview.material = ShaderFinishes18.neon_material("default", 1.0, app.model.state.settings.reduced_motion, 1.0)
 	preview.custom_minimum_size = Vector2(58, 58)
 	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

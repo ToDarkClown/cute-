@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "scope": "controlled formal runtime; not a natural 300-level clear and not independent QA",
+  "kind": "graduation",
+  "native": true,
+  "independent_live_gates": 4,
+  "preflight": {
+    "project": "D:\\code\\rabbit new art\\cute-\\game",
+    "main": "res://scenes/garden_guard/campaign.tscn",
+    "namespace": "GardenGuard",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "configured_only": true
+  },
+  "process_exit": 0,
+  "process_gone": true,
+  "seconds": 28.109,
+  "isolation": "D:\\code\\rabbit new art\\cute-\\tmp\\s5_m20_graduation_test_6aa9a8f621064054bb82ab92d1d01b03",
+  "checks": 46,
+  "errors": [],
+  "notes": [],
+  "failures": [],
+  "shots": [
+    "graduation-committed-payout.png",
+    "graduation-entrance.png",
+    "graduation-golden-leaves.png",
+    "graduation-group.png",
+    "graduation-replay-notice-clear.png",
+    "graduation-replay-still.png",
+    "graduation-restored-window.png"
+  ]
+}

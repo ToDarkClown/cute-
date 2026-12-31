@@ -1,0 +1,418 @@
+{
+  "complete": true,
+  "scope": "controlled actual combat; not a natural victory, human QA or release build",
+  "case": "24:4:1:0",
+  "style": "plain",
+  "source_drift": [],
+  "live_source_verified": true,
+  "exit": 0,
+  "isolated_process_exited": true,
+  "engine_errors": [],
+  "engine_notes": [],
+  "checks": 80,
+  "failures": [],
+  "cpu_before": 2.95,
+  "wave": 4,
+  "guards": 24,
+  "queue": "4d98659156a014749712e72751c6683ffa2a986288710a4d46f098b251e52776",
+  "spawns": 25,
+  "alive_min": 24,
+  "peak_enemies": 22,
+  "signed_switch_tick": 395,
+  "outlet_live_frames": {
+    "0": 36,
+    "1": 299
+  },
+  "transactions": [
+    [
+      "bigmouth",
+      82,
+      2
+    ],
+    [
+      "longneck",
+      83,
+      4
+    ],
+    [
+      "healer",
+      50,
+      2
+    ],
+    [
+      "mushroom",
+      80,
+      6
+    ],
+    [
+      "bell",
+      35,
+      3
+    ],
+    [
+      "fog",
+      79,
+      3
+    ],
+    [
+      "deepseek",
+      112,
+      4
+    ],
+    [
+      "claude",
+      49,
+      5
+    ],
+    [
+      "bigmouth",
+      70,
+      2
+    ],
+    [
+      "longneck",
+      113,
+      4
+    ],
+    [
+      "healer",
+      111,
+      2
+    ],
+    [
+      "mushroom",
+      34,
+      6
+    ],
+    [
+      "bell",
+      8,
+      3
+    ],
+    [
+      "fog",
+      114,
+      3
+    ],
+    [
+      "deepseek",
+      71,
+      4
+    ],
+    [
+      "claude",
+      25,
+      5
+    ],
+    [
+      "bigmouth",
+      56,
+      2
+    ],
+    [
+      "longneck",
+      41,
+      4
+    ],
+    [
+      "healer",
+      115,
+      2
+    ],
+    [
+      "mushroom",
+      101,
+      6
+    ],
+    [
+      "bell",
+      26,
+      3
+    ],
+    [
+      "fog",
+      116,
+      3
+    ],
+    [
+      "deepseek",
+      62,
+      4
+    ],
+    [
+      "claude",
+      47,
+      5
+    ]
+  ],
+  "selected_routes_controlled": {
+    "claude": "claude_fold",
+    "fog": "fog_corridor"
+  },
+  "evolutions": [
+    [
+      "fog",
+      6,
+      1,
+      4
+    ],
+    [
+      "fog",
+      6,
+      2,
+      4
+    ],
+    [
+      "claude",
+      8,
+      1,
+      4
+    ],
+    [
+      "claude",
+      8,
+      2,
+      4
+    ],
+    [
+      "fog",
+      14,
+      1,
+      4
+    ],
+    [
+      "claude",
+      16,
+      1,
+      4
+    ],
+    [
+      "fog",
+      22,
+      1,
+      4
+    ],
+    [
+      "fog",
+      22,
+      2,
+      4
+    ],
+    [
+      "claude",
+      24,
+      1,
+      4
+    ],
+    [
+      "claude",
+      24,
+      2,
+      4
+    ]
+  ],
+  "renderer": "Intel(R) Iris(R) Xe Graphics",
+  "viewport": "(2680, 1508)",
+  "p95_ms": 73.55,
+  "advancing_p95_ms": 73.55,
+  "within_threshold": false,
+  "live_frames": 335,
+  "advancing_frames": 335,
+  "actual_route_events": {
+    "fire_impact": 30,
+    "fire_throw": 30,
+    "fire_tick": 164,
+    "rain_extend": 2,
+    "rain_lift": 3,
+    "rain_return": 2,
+    "rain_start": 2
+  },
+  "real_paid_effects": {
+    "claude_fold/E2/fire_tick": 60,
+    "fog_corridor/E2/rain_extend": 2
+  },
+  "visual_activity": {
+    "ember_frames": 0,
+    "field_segments_peak": 41,
+    "fire_ground_frames": 271,
+    "flight_shadow_frames": 113,
+    "projectiles_peak": 25,
+    "rain_frames": 91,
+    "same_frame_fire_rain": 91,
+    "spores_frames": 0
+  },
+  "metric": {
+    "reads_through_cache_prior_to_audit": 0,
+    "same_tex_hits_prior_to_audit": 0,
+    "unique_atlases_compared_after_sample": 13,
+    "variant": "original"
+  },
+  "ticks": {
+    "112": "7075c3a0571ae59aa494128293cf3a9c7bb1fce09ba308f35773c87da5c42464",
+    "128": "aacb8a570ab7e31f7673f69e9e73ed11ba867c3e4a8252844c180e2a3ceea27e",
+    "144": "565f31a9b55f2c5fad41d64ade1261d400574cbc2bdfde9a2531f20356944d9b",
+    "16": "f625e685d24a353ada1b36385c6b2ff2d89c5fbbfe440b77d57da9ebd961080c",
+    "192": "c6f36e646cae230a4832660cb0b967a000006788f1b75060ef1fda07ecbfad11",
+    "224": "1e637a29773bcc0de204d6a9d83dd8c5b7acd47934ec242f74802186ced1f93a",
+    "240": "f66fbfd5b98f4a71faa786298646dbab921486f73348b85bcd33eb6600a0e200",
+    "256": "8f46f577ce2889c098abd49b00895f6e68e8030d7666ce189d6f67eda313e317",
+    "272": "85055064110db8ea95083dbcad6d4686af7e7d4c3360270b1db4d7e4b3a88319",
+    "288": "736548f5a934995948f590f4dc9db61c56f38ac8561587005730d156b5eb526a",
+    "32": "87c70e7625a89e76bc97a67b0dc9f5aebd329b0ceccd09bfd079c99ac23ca897",
+    "320": "53e0bf9ec1c97107aab534ec3f30df01f4e13199707e2ec0aa58d625ac769813",
+    "336": "6b27b7f61d511c40a3ae728ae6d6cf6ac9b5013b146695331e4dc40251185d2f",
+    "352": "1b3213e1061310ba99b73b870726b1a0da00d04dd5be038e74e45954ba7bed28",
+    "368": "49837131c29cc4ef1d45e205bfb05220e02b550f8ae4a56e0e5587f107f1f33e",
+    "384": "7c8c80e848f0b5fd80825479b01c8784898b70e7d99c2c3bfbfd7f1bcebc61d9",
+    "400": "17e3b42261494bd921a73390224c06d3ca1a7207fc52d8b99df99c72b6ed4ccf",
+    "432": "13af2d6d43b229c80a614f2f22a7c9a36a73059f9a3bb8c596a5259895a4d4b4",
+    "48": "5269db9ed783c9973d9e86296a43b254c292bc82d2ab7f2cf5aa5568f3e59644",
+    "64": "f20789cf0b613a1046cd7e21384e2c4e786bc91b60c48d750feeb5f1364b377b",
+    "80": "861e5b11489bb6c41c882bdc8bfa030ad8b442527cde90ff332a620e330da562",
+    "96": "61e447a8a5d09c221af12eb38a62b80c5207b4f07cfa19d6b37930638f2932ce"
+  },
+  "same_rgba": true,
+  "monitors": {
+    "adapter": "Intel(R) Iris(R) Xe Graphics",
+    "logical": "(1280.0, 720.0)",
+    "post": {
+      "nodes": 519.0,
+      "objects": 4840.0,
+      "orphan_nodes": 0.0,
+      "render_buffers_bytes": 25532064.0,
+      "render_video_bytes": 363946962.0,
+      "static_bytes": 415744281.0,
+      "texture_bytes": 338414898.0
+    },
+    "pre": {
+      "nodes": 359.0,
+      "objects": 4044.0,
+      "orphan_nodes": 0.0,
+      "render_buffers_bytes": 23741184.0,
+      "render_video_bytes": 304979368.0,
+      "static_bytes": 419046978.0,
+      "texture_bytes": 281238184.0
+    },
+    "speed": 1.0,
+    "vsync": 1,
+    "window": "(2680, 1508)"
+  },
+  "wearers": [],
+  "combat_wearers": [],
+  "cpu_bins_us": {
+    "foot_hud": {
+      "n": 335,
+      "mean": 235.394,
+      "p50": 222,
+      "p95": 300
+    },
+    "m10_enemy_hud": {
+      "n": 335,
+      "mean": 242.472,
+      "p50": 246,
+      "p95": 362
+    },
+    "m10_spacing": {
+      "n": 335,
+      "mean": 697.645,
+      "p50": 626,
+      "p95": 1553
+    },
+    "native_model": {
+      "n": 335,
+      "mean": 7131.46,
+      "p50": 6232,
+      "p95": 13222
+    },
+    "overlap": {
+      "n": 335,
+      "mean": 509.167,
+      "p50": 793,
+      "p95": 1061
+    },
+    "q_chestnut_draw": {
+      "n": 335,
+      "mean": 176.501,
+      "p50": 189,
+      "p95": 390
+    },
+    "q_entry_cues_draw": {
+      "n": 335,
+      "mean": 31.113,
+      "p50": 13,
+      "p95": 135
+    },
+    "q_ground_draw": {
+      "n": 335,
+      "mean": 197.364,
+      "p50": 187,
+      "p95": 259
+    },
+    "q_guard_fx_draw": {
+      "n": 335,
+      "mean": 75.113,
+      "p50": 55,
+      "p95": 287
+    },
+    "q_guard_fx_process": {
+      "n": 335,
+      "mean": 108.221,
+      "p50": 72,
+      "p95": 283
+    },
+    "q_mechanism_draw": {
+      "n": 335,
+      "mean": 11.337,
+      "p50": 11,
+      "p95": 14
+    },
+    "q_refresh": {
+      "n": 335,
+      "mean": 447.842,
+      "p50": 675,
+      "p95": 1163
+    },
+    "q_river_present": {
+      "n": 335,
+      "mean": 36.985,
+      "p50": 24,
+      "p95": 210
+    },
+    "q_view_process": {
+      "n": 335,
+      "mean": 382.182,
+      "p50": 358,
+      "p95": 529
+    },
+    "sync_actors": {
+      "n": 335,
+      "mean": 1578.845,
+      "p50": 1554,
+      "p95": 1987
+    }
+  },
+  "present_ms": {
+    "n": 341,
+    "mean": 32.581,
+    "p50": 27.784,
+    "p95": 36.61
+  },
+  "render_section_ms": {
+    "n": 341,
+    "mean": 36.264,
+    "p50": 36.295,
+    "p95": 37.671
+  },
+  "frozen_physical_ms": {
+    "n": 12,
+    "mean": 37.214,
+    "p50": 37.02,
+    "p95": 40.34
+  },
+  "draw_calls": {
+    "n": 335,
+    "mean": 2051.516,
+    "p50": 2103.0,
+    "p95": 2257.0
+  }
+}

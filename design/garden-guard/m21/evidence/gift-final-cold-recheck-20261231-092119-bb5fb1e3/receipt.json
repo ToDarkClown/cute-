@@ -1,0 +1,46 @@
+{
+  "schema": "m21.gift.targeted-cold/1",
+  "suite": "targeted-cold-from-verified-producers",
+  "source": "design\\garden-guard\\m21\\evidence\\gift-20261231-091145-1e2e2525",
+  "passed": false,
+  "rows": [
+    {
+      "kind": "cold-partial",
+      "native": false,
+      "pid": null,
+      "passed": false,
+      "exit_code": 1,
+      "exited": true,
+      "checks": 0,
+      "seconds": 0.266,
+      "iso": "D:\\code\\rabbit new art\\cute-\\tmp\\m21-gift-3376aeebe83f4f289a112f3e2ba53c6f",
+      "evidence": "design\\garden-guard\\m21\\evidence\\gift-final-cold-recheck-20261231-092119-bb5fb1e3\\cold-partial",
+      "fail": [
+        "Rejected: not current live non-preview player host",
+        "Missing or false engine assertions",
+        "Missing matching native case report or process identity",
+        "Independent post-process ledger check: keys, types, arrays or values differ"
+      ],
+      "engine_errors": [
+        "SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)",
+        "ERROR: Failed to load script \"res://tests/m21_gift_native.gd\" with error \"Parse error\"."
+      ],
+      "notes": [],
+      "source_receipts": 1,
+      "source_preflight": {
+        "project": "D:\\code\\rabbit new art\\cute-\\game",
+        "main": "res://scenes/garden_guard/campaign.tscn",
+        "namespace": "GardenGuard",
+        "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+        "configured_only": true
+      },
+      "snapshot": {},
+      "shots": [],
+      "real_wait": null,
+      "seeded_from": "design\\garden-guard\\m21\\evidence\\gift-20261231-091145-1e2e2525\\real",
+      "scope": "Developer-run; real elapsed wait in real arm; synthetic input and controlled setups, not human QA."
+    }
+  ],
+  "full_gift": false,
+  "scope": "Distinct cold diagnostics from preserved real isolated A/B banks; NOT a complete seven-arm run; full joint must run all from scratch."
+}

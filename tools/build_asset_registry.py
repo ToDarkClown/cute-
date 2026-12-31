@@ -132,6 +132,9 @@ def inventory():
             size = png_size(p)
             if size:
                 item["w"], item["h"] = size
+        elif ext == "webp":
+            from m19r_player_delta import webp_shape
+            item["w"], item["h"] = webp_shape(p)[0]
         out.append(item)
     return out
 
@@ -206,6 +209,14 @@ def alias_map():
                 folder, names = "icons", [key]
             for name in names:
                 pairs[f"res://assets/garden_guard_m18_shop/{folder}/{name}.png"].append(key)
+    from m21_player_delta import active as m21_active, historical_art as m21_sources
+    if m21_active(ROOT):
+        derived, _trusted = m21_sources(ROOT)
+        for output, original in derived.items():
+            original_id = pairs["res://"+original]
+            if not original_id:
+                raise ValueError("Unregistered M21 dynamic SKU input: "+original)
+            pairs["res://"+output].extend(original_id)
     return pairs
 
 

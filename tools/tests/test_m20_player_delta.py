@@ -7,6 +7,7 @@ sys.path.insert(0,str(ROOT/"tools"))
 import m20_player_delta as m
 import m16_player_delta as m16
 import m19r_player_delta as m19r
+import m21_player_delta as m21
 
 class M20PositiveSource(unittest.TestCase):
     def test_independent_version_boundaries(self):
@@ -17,7 +18,7 @@ class M20PositiveSource(unittest.TestCase):
         prior=set(early)|set(a["inputs"])|set(b["inputs"])
         self.assertEqual((len(prior),m.namesig(prior)),(7803,"92cdad82448579c424c5d437724250321bd2d986bf048e76b868838e72432067"))
         d=m.read(ROOT,m.POLICY);ret=set(m.pinned(ROOT,"tools/policy_m20_retired_assets.json")["retired_inputs"])
-        final=set(m16.current_names(ROOT))
+        final=set(m16.historical_m20_names(ROOT))
         self.assertEqual(prior-final,ret)
         self.assertEqual(final-prior,m.expected_names(ROOT))
         self.assertEqual((len(ret),len(d["inputs"]),len(d["imports"]),len(final)),(100,553,262,8256))
@@ -35,9 +36,14 @@ class M20PositiveSource(unittest.TestCase):
     def test_signed_source_and_native_part_cannot_be_swapped(self):
         d=m.read(ROOT,m.POLICY)
         prior=set(m16.historical_m16r_names(ROOT))|set(m.pinned(ROOT,m.M19)["inputs"])|set(m.pinned(ROOT,m.M19R)["inputs"])
+        # Inject a defect into the true current bytes; the historical projection still must reject it.
+        live=d["inputs"].copy()
+        if m21.active(ROOT):
+            for n,row in m21.approval(ROOT)["revisions"].items():
+                if n in live:live[n]=row["after"]
         for kind,msg in (("inputs","source/sidecar"),("imports","native texture")):
-            bad=dict(d[kind]);bad[next(iter(bad))]="0"*64
-            a=bad if kind=="inputs" else d["inputs"]
+            bad=(live if kind=="inputs" else d[kind]).copy();bad[next(iter(bad))]="0"*64
+            a=bad if kind=="inputs" else live
             b=bad if kind=="imports" else d["imports"]
             with self.subTest(kind=kind),patch.object(m,"source_facts",return_value=(a,b)),self.assertRaisesRegex(ValueError,msg):
                 m.extend(ROOT,prior)

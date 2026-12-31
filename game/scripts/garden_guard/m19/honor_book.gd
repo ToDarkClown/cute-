@@ -5,6 +5,8 @@ signal codex_requested(tab:int, id:String)
 signal level_requested(gid:String)
 signal album_requested
 signal graduation_requested
+const Cabinet=preload("res://scripts/garden_guard/m21/honor_materials.gd")
+const Lobby=preload("res://scripts/garden_guard/s7_arcade_lobby.gd")
 const Discovery=preload("res://scripts/garden_guard/s7_campaign_discovery.gd")
 const BossArt=preload("res://scripts/garden_guard/s7_5b_regional_boss.gd")
 const ORDER:=["regions","partners","bosses","treasure","games","graduation"]
@@ -33,6 +35,7 @@ var frame_image:TextureRect
 var pose:=&"idle"
 var index_frame:=0
 var elapsed:=0.0
+var drawer_tween:Tween
 var flash_tween:Tween
 var subject_focus:=""
 var _ready_ui:=false
@@ -42,33 +45,53 @@ func configure(data:Dictionary,art_catalog:Variant=null,large:bool=false,reduce:
 	if _ready_ui:_build()
 func _ready()->void:
 	name="M19HonorBook";size_flags_horizontal=SIZE_EXPAND_FILL;mouse_filter=MOUSE_FILTER_STOP
+	Cabinet.retain();tree_exited.connect(Cabinet.release,CONNECT_ONE_SHOT)
 	theme=Theme.new();theme.default_font=FACE
-	add_theme_stylebox_override("panel",_surface(Color("e9dac0"),Color("b19871"),7,12))
-	pane=_col(self,7);resized.connect(_resize_grids)
+	add_theme_stylebox_override("panel",Cabinet.case_style())
+	pane=_col(self,8);resized.connect(_resize_grids);visibility_changed.connect(_visibility_changed)
 	_ready_ui=true
 	_build()
 func select_section(section:String)->void:
 	if section not in ORDER:return
+	var changed:=tab_id!=section
 	tab_id=section;detail="";subject_focus=""
-	if _ready_ui:_build()
+	if _ready_ui:
+		_build()
+		if changed and not reduced_motion and is_visible_in_tree():
+			var lining:=find_child("M21CollectionLiner",true,false) as Control
+			if lining!=null:
+				lining.modulate.a=.78;drawer_tween=create_tween()
+				drawer_tween.tween_property(lining,"modulate:a",1.0,.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 func _build()->void:
+	if drawer_tween!=null:drawer_tween.kill()
 	if flash_tween!=null:flash_tween.kill()
 	set_process(false);animations=null;frame_image=null;grids.clear()
 	_drop_children(pane)
-	var linen:=_col(_well(pane,Color("395b4e"),Color("29493b"),9),2)
-	var bar:=_row(linen,4);var header:=_label(bar,"萝卜田  /  旅途纪念匣",22,CREAM,true)
-	header.name="M19HonorHeading"
-	_button(bar,"返回",_back,false,"M19HonorBack")
-	var tabs:=_flow(linen)
+	var section:int=ORDER.find(tab_id)
+	var headerrow:=_row(pane,9)
+	var crest:=_picture(headerrow,Pins.texture("graduation"),38);crest.tooltip_text="花园收藏匣"
+	var heading:=_col(headerrow,0)
+	var header:=_label(heading,"旅途纪念匣",23,CREAM,true);header.name="M19HonorHeading"
+	_label(heading,"萝卜田旅行藏品   /   私人陈列",12,GOLD)
+	var back:=_button(headerrow,"合上匣子" if detail.is_empty() else "放回印章",_back,false,"M19HonorBack")
+	back.tooltip_text="返回上一层"
+	var tabs:=_grid(pane,135,6);tabs.name="M21DrawerTabs"
 	for i in ORDER.size():
-		_button(tabs,LABELS[i],select_section.bind(ORDER[i]),tab_id==ORDER[i],"M19HonorTab"+str(ORDER[i]))
-	var sheet:=_col(_well(pane,Color("fbf2dc"),Color("c9ab7d"),10),7)
-	var titlebar:=_row(sheet)
-	_label(titlebar,str(INTRO[tab_id][0]),22,MOSS,true)
-	var no:=_label(titlebar,"手记  "+_roman(ORDER.find(tab_id)),13,SOFT)
-	no.autowrap_mode=TextServer.AUTOWRAP_OFF;no.custom_minimum_size.x=86 if large_type else 72
-	no.size_flags_horizontal=SIZE_SHRINK_END;no.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
-	_wrap_tip(sheet,str(INTRO[tab_id][1]))
+		var tab:=_button(tabs,LABELS[i],select_section.bind(ORDER[i]),tab_id==ORDER[i],"M19HonorTab"+str(ORDER[i]))
+		tab.size_flags_horizontal=SIZE_EXPAND_FILL;Cabinet.tab(tab,i,tab_id==ORDER[i])
+	var inset:=_well(pane,Color("fbf0d9"),Color("ac9876"),12)
+	inset.name="M21CollectionLiner";inset.add_theme_stylebox_override("panel",Cabinet.panel(Color("f7ecd3"),Color("ac9369"),12,7,3))
+	var sheet:=_col(inset,7)
+	var titlebar:=_row(sheet,8)
+	_picture(titlebar,Cabinet.glyph(section),32)
+	var titlecol:=_col(titlebar,1)
+	_label(titlecol,str(INTRO[tab_id][0]),20,INK,true)
+	_label(titlecol,str(INTRO[tab_id][1]),13,SOFT)
+	var folio_plate:=_well(titlebar,Color("e9d7ac"),Color("bfa572"),4)
+	folio_plate.size_flags_horizontal=SIZE_SHRINK_END
+	var counter:=_col(folio_plate,0)
+	var folio:=_label(counter,"第 "+_roman(section)+" 屉",12,MOSS,true)
+	folio.custom_minimum_size.x=55;folio.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	match tab_id:
 		"regions":_regions(sheet)
 		"partners":_partners(sheet)
@@ -77,6 +100,15 @@ func _build()->void:
 		"games":_games(sheet)
 		"graduation":_graduation(sheet)
 	_resize_grids()
+func _visibility_changed()->void:
+	if not is_visible_in_tree():
+		set_process(false)
+		if drawer_tween!=null:drawer_tween.kill()
+		var lining:=find_child("M21CollectionLiner",true,false) as Control
+		if lining!=null:lining.modulate.a=1.0
+		if flash_tween!=null:flash_tween.kill()
+	elif is_instance_valid(frame_image) and animations!=null and animations.has_animation(pose):
+		set_process(animations.get_frame_count(pose)>1 and not (reduced_motion and pose==&"idle"))
 func _back()->void:
 	if not detail.is_empty():
 		var previous:=detail
@@ -85,6 +117,20 @@ func _back()->void:
 		var target:=find_child("M19Region"+previous,true,false) as Button
 		if target:target.grab_focus()
 	else:close_requested.emit()
+func _holder()->ScrollContainer:
+	var n:=get_parent()
+	while n!=null:
+		if n is ScrollContainer:return n as ScrollContainer
+		n=n.get_parent()
+	return null
+func scroll_position()->int:
+	var scroll:=_holder();return scroll.scroll_vertical if scroll!=null else 0
+func restore_scroll(value:int)->void:
+	var scroll:=_holder()
+	if scroll==null:return
+	# Godot lays out the replaced gallery after adding the child. Restore against that layout.
+	await get_tree().process_frame
+	if is_instance_valid(scroll) and is_inside_tree():scroll.scroll_vertical=maxi(0,value)
 ## Let outer menu own Escape except while looking closely at a pin.
 func _input(event:InputEvent)->void:
 	if not detail.is_empty() and is_visible_in_tree() and event is InputEventKey and event.keycode==KEY_ESCAPE and event.pressed and not event.echo:
@@ -110,41 +156,32 @@ func _regions(p:Control)->void:
 	var complete:=0
 	for r in regions:complete+=int(bool(r.get("complete",false)))
 	_label(p,"已珍藏 %d 枚  ·  全部 %d 枚"%[complete,regions.size()],15,MOSS,true)
-	var grid:=_grid(p,240,3)
+	var grid:=_grid(p,245,3)
 	for i in regions.size():
 		var reg:Dictionary=regions[i];var key:=str(reg.get("id",""))
 		var earned:=bool(reg.get("complete",false))
 		var tile:=_button(grid,"",_show_pin.bind(key),false,"M19Region"+key);tile.tooltip_text="欣赏"+str(Pins.TITLES.get(key,key))
 		tile.size_flags_horizontal=SIZE_EXPAND_FILL;tile.custom_minimum_size.y=128 if large_type else 118
-		var surf:=_surface(Color("e8edd9") if earned else Color("f3e6cb"),Color("a78a55") if earned else Color("c8ad83"),5,12)
-		tile.add_theme_stylebox_override("normal",surf)
+		var velvet:=Cabinet.framed_tint(key,earned)
+		var rim:=Color("e5c489") if earned else Color("8c9076")
+		tile.add_theme_stylebox_override("normal",Cabinet.panel(velvet,rim,5,7,3))
+		tile.add_theme_stylebox_override("hover",Cabinet.panel(velvet.lightened(.10),Color("ebc788"),5,7,3))
+		tile.add_theme_stylebox_override("pressed",Cabinet.panel(velvet.darkened(.1),rim,5,7,1))
 		var h:=_row(tile,5);h.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		h.offset_left=6;h.offset_right=-6;h.offset_top=5;h.offset_bottom=-5
 		var side:=98 if large_type else 90
 		var mount:=Control.new();mount.custom_minimum_size=Vector2(side,side);mount.size_flags_vertical=SIZE_SHRINK_CENTER
 		mount.mouse_filter=MOUSE_FILTER_IGNORE;h.add_child(mount);mount.draw.connect(_pin_mount.bind(mount,key,earned))
 		var medal:=_picture(mount,Pins.texture(key),side);medal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		if not earned:medal.modulate=Color("bfb3a3")
+		if not earned:medal.modulate=Color("d0c6b2")
 		var v:=_col(h,1);v.alignment=BoxContainer.ALIGNMENT_CENTER
-		_label(v,str(Pins.TITLES.get(key,key)),17,INK,true)
-		_label(v,str(reg.get("name",key)),13,SOFT)
-		_progress(v,int(reg.get("cleared",0)),int(reg.get("total",0)))
-		_label(v,("已珍藏" if earned else "守护中")+"  "+_count(int(reg.get("cleared",0)),int(reg.get("total",0))),13,MOSS)
+		_label(v,str(Pins.TITLES.get(key,key)),17,CREAM,true)
+		_label(v,str(reg.get("name",key)),13,GOLD)
+		_progress(v,int(reg.get("cleared",0)),int(reg.get("total",0)),Color("cfab66"))
+		_label(v,("已珍藏" if earned else "还差 %d 关"%maxi(0,int(reg.get("total",0))-int(reg.get("cleared",0))))+"  ·  "+_count(int(reg.get("cleared",0)),int(reg.get("total",0))),13,CREAM)
 ## Recessed, stitched linen mount, drawn behind the actual enamel artwork.
 func _pin_mount(c:Control,key:String,earned:bool)->void:
-	var face:=Color(str(Pins.PALETTES.get(key,Pins.PALETTES.spring)[3]))
-	var ink:=Color("96805e");ink.a=.49
-	var recess:=Color("f3e5c9").lerp(face,.14 if earned else .06)
-	var r:=Rect2(Vector2(2,2),c.size-Vector2(4,4))
-	c.draw_rect(r,recess,true)
-	# Four bookbinder's corners leave the outline open, so the card doesn't look like another button.
-	for x:int in [0,1]:
-		for y:int in [0,1]:
-			var origin:=Vector2(r.position.x if x==0 else r.end.x,r.position.y if y==0 else r.end.y)
-			var dx:=Vector2.RIGHT if x==0 else Vector2.LEFT
-			var dy:=Vector2.DOWN if y==0 else Vector2.UP
-			c.draw_line(origin+dx,origin+dx*9,ink,1,true);c.draw_line(origin+dy,origin+dy*9,ink,1,true)
-			c.draw_circle(origin+dx*4+dy*4,1.1,ink,true,-1,true)
+	Cabinet.mat(c,key,earned)
 func _show_pin(key:String)->void:
 	detail=key;region_page=0;_build()
 func _pin_detail(p:Control,r:Dictionary)->void:
@@ -189,10 +226,15 @@ func _treasure(p:Control)->void:
 	var intro:=_col(_well(p,Color("e8edd9"),Color("acbb91"),8),3)
 	_label(intro,"田野里的旧木箱   "+_count(owned,all),19,MOSS,true);_progress(intro,owned,all)
 	var regs:=_rows("regions");treasure_area=_first_id(regs,"id",treasure_area)
-	var picks:=_flow(p)
+	var atlas:=Control.new();atlas.name="M21TreasureTravelKey";atlas.custom_minimum_size.y=43
+	atlas.size_flags_horizontal=SIZE_EXPAND_FILL;atlas.mouse_filter=MOUSE_FILTER_IGNORE;intro.add_child(atlas)
+	atlas.draw.connect(Cabinet.draw_atlas.bind(atlas,regs,treasure_area))
+	var picks:=_grid(p,206,3)
 	for reg:Dictionary in regs:
 		var n:=int(reg.get("treasure_owned",0));var count:=int(reg.get("treasure_total",0))
-		_button(picks,str(reg.get("name",""))+" "+_count(n,count),_open_area.bind(str(reg.id)),str(reg.id)==treasure_area)
+		var marker:=_button(picks,str(reg.get("name",""))+"  "+_count(n,count),_open_area.bind(str(reg.id)),str(reg.id)==treasure_area)
+		marker.icon=Pins.texture(str(reg.id));marker.add_theme_constant_override("icon_max_width",35);marker.size_flags_horizontal=SIZE_EXPAND_FILL
+		marker.tooltip_text="查看"+str(reg.name)+"尚未入册的宝物"
 	var sel:=_lookup(regs,"id",treasure_area)
 	if sel.is_empty():return
 	var missing:Array=sel.get("missing_levels",[])
@@ -220,11 +262,13 @@ func _partners(p:Control)->void:
 	var form_summary:Dictionary=snapshot_data.get("forms",{})
 	_label(p,"亲手完成的进化   "+_count(int(form_summary.get("owned",0)),int(form_summary.get("total",32))),15,MOSS,true)
 	var rows:=_rows("partners");partner_id=_first_id(rows,"id",partner_id)
-	var select:=_flow(p)
+	var select:=_grid(p,155,4)
 	for buddy:Dictionary in rows:
 		var tags:=""
 		if bool(buddy.get("complete",false)):tags=" · 满册"
-		_button(select,str(buddy.get("name",buddy.id))+tags,_choose_buddy.bind(str(buddy.id)),str(buddy.id)==partner_id,"M19Buddy"+str(buddy.id))
+		var pick:=_button(select,str(buddy.get("name",buddy.id))+tags,_choose_buddy.bind(str(buddy.id)),str(buddy.id)==partner_id,"M19Buddy"+str(buddy.id))
+		if catalog!=null and catalog.art!=null:pick.icon=catalog.art.portrait(str(buddy.id))
+		pick.add_theme_constant_override("icon_max_width",33);pick.size_flags_horizontal=SIZE_EXPAND_FILL
 	var entry:=_lookup(rows,"id",partner_id)
 	if entry.is_empty():return
 	var routes:Array=entry.get("routes",[]);branch_id=_first_id(routes,"id",branch_id)
@@ -244,13 +288,19 @@ func _partners(p:Control)->void:
 		var step_name:String=["原形","一进","二进"][i]
 		if i>0:step_name+=" · "+("已达成" if bool(step.get("e%d"%i,false)) else "未记录")
 		_button(steps,step_name,_pick_stage.bind(branch_id,i),i==stage,"M19Stage"+str(i))
-	var scene:=_row(p,8)
-	var vignette:=_col(_well(scene,Color("d6dfce"),Color("a7b39a"),3),1)
+	var scene:=_row(p,10)
+	# Put the actual figure on the initial screen. Controls remain reachable below by scrolling.
+	p.move_child(scene,select.get_index())
+	var vignette_mount:=_well(scene,Color("334f48"),Color("c3a477"),5)
+	vignette_mount.size_flags_horizontal=SIZE_SHRINK_BEGIN
+	var vignette:=_col(vignette_mount,2)
 	vignette.size_flags_horizontal=SIZE_SHRINK_CENTER
-	frame_image=_picture(vignette,null,112 if size.x<600 else 144);frame_image.name="M19BuddyMotion"
+	frame_image=_picture(vignette,null,115 if size.x<620 else 153);frame_image.name="M19BuddyMotion"
 	var info:=_col(scene,4);info.alignment=BoxContainer.ALIGNMENT_CENTER
 	_label(info,_route_name(step) + "   /   " + ["原形","首次进化","超级进化"][stage],18,INK,true)
 	var held:=stage==0 or bool(step.get("e%d"%stage,false))
+	var plate:=_label(vignette,("原形肖像" if stage==0 else "已珍藏 · 实际进化") if held else "未入匣 · 形态预览",12,GOLD,true)
+	plate.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	_wrap_tip(info,("这只伙伴已经走完两条进化路线。" if entry.get("complete",false) else "免费选定方向不会点亮进化纪念。每次实际花粮进化，才会在这里留下记录。") if held else "这是形态预览，不是获得记录。备战时实际花粮完成进化后，才会点亮。")
 	animations=null
 	if catalog!=null and catalog.has_method("clips"):
@@ -322,17 +372,21 @@ func _bosses(p:Control)->void:
 	for key in BossArt.PROFILES:
 		if str(BossArt.PROFILES[key][0])==str(r.get("id","")):source=str(key)
 	if catalog!=null and (not source.is_empty() or str(r.get("id",""))=="frost_ram"):
-		var portrait:=_picture(content,null,96);portrait.name="M19BossPortrait"
+		var photo_mount:=_well(content,Color("34483f"),Color("c2a168"),5);photo_mount.size_flags_horizontal=SIZE_SHRINK_BEGIN
+		var portrait:=_picture(photo_mount,null,113);portrait.name="M19BossPortrait"
 		Discovery.portrait(portrait,catalog.art,{"id":source,"actor":str(r.get("id","")),"boss":true})
 	var data:=_col(content,4);var display_name:=str(r.get("name",boss_gid))
 	_label(data,"%s   /   %s"%[display_name,boss_gid],20,INK,true)
 	_label(data,str(r.get("area",""))+"  ·  第 %d 波"%int(r.get("wave",0)),15,SOFT)
 	if not str(r.get("tactic","")).is_empty():_label(data,str(r.tactic),16,MOSS,true)
-	var known:=false
-	var statuses:=PackedStringArray()
-	for spec in [["discovered","已发现"],["encountered","曾遭遇"],["defeated","已击败"],["cleared","关卡已过"]]:
-		if bool(r.get(spec[0],false)):statuses.append(spec[1]);known=true
-	_label(data,"  ·  ".join(statuses) if known else "此页尚无个人战绩",15,MOSS,true)
+	# Each seal represents its own verified fact. Clearing a level is never an inferred kill.
+	var seals:=_flow(data)
+	for spec in [["discovered","发现"],["encountered","遭遇"],["defeated","击败"],["cleared","通关"]]:
+		var stamped:=bool(r.get(spec[0],false))
+		var wax:=_well(seals,Color("577564") if stamped else Color("e6d8b9"),Color("b59762") if stamped else Color("c9b798"),4)
+		wax.size_flags_horizontal=SIZE_SHRINK_BEGIN
+		var lbl:=_label(wax,("已"+str(spec[1])) if stamped else (str(spec[1])+" · 未记"),13,CREAM if stamped else SOFT,stamped)
+		lbl.autowrap_mode=TextServer.AUTOWRAP_OFF
 	if bool(r.get("cleared",false)) and not bool(r.get("defeated",false)):
 		_wrap_tip(data,"有通关记录，没有可核实的击败记录。")
 	if catalog!=null and catalog.tabs.size()>2:
@@ -344,9 +398,17 @@ func _games(p:Control)->void:
 	var entries:=_rows("games");var grid:=_grid(p,230,3)
 	for i in entries.size():
 		var r:Dictionary=entries[i];var id:=str(r.get("id",""))
-		var note:=_col(_well(grid,Color("f7ebd0") if i%2==0 else Color("eaf0da"),THREAD,8),3)
-		_label(note,"游园票根  /  %02d"%(i+1),12,SOFT)
-		_label(note,str(r.get("name",id)),17,INK,true)
+		var tone:=Color(Cabinet.ACCENTS[i%6])
+		var note:=_col(_well(grid,Color("fae8c7").lerp(tone,.12),Color("ad946b"),6),3)
+		var strip:=_row(note,6)
+		if catalog!=null and catalog.art!=null:
+			var cover:=Lobby.cover(id,catalog.art)
+			if cover!=null:
+				var photo:=_picture(strip,cover,51);photo.custom_minimum_size=Vector2(74,51);photo.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+				photo.clip_contents=true
+		var imprint:=_col(strip,0)
+		_label(imprint,"游园票根  /  %02d"%(i+1),12,SOFT)
+		_label(imprint,str(r.get("name",id)),17,INK,true)
 		var value:=int(r.get("value",0))
 		var caption:=str(r.get("record","个人纪录"))+"   "+str(value)+str(r.get("unit","")) if value>0 else "暂未留下纪录"
 		var record_label:=_label(note,caption,14,MOSS);record_label.name="M19Record"+id
@@ -368,9 +430,13 @@ func _graduation(p:Control)->void:
 		var pin:=_picture(gallery,Pins.texture(str(r.id)),42)
 		if not r.get("complete",false):pin.modulate=Color("b5b8a9")
 		pin.tooltip_text=str(r.get("name",r.id))
+	var group:=_flow(cabinet);group.name="M21GraduationParty"
+	if catalog!=null and catalog.art!=null:
+		for companion:Dictionary in _rows("partners"):
+			var cameo:=_picture(group,catalog.art.portrait(str(companion.id)),37)
+			cameo.tooltip_text=str(companion.name)+" · 原形合影";cameo.mouse_filter=MOUSE_FILTER_PASS
 	if earned:
 		_button(p,"回看毕业合影",func():graduation_requested.emit(),true,"M20GraduationReplay")
 	_progress(p,n,count)
 	_label(p,"守住的关卡    "+_count(n,count),16,MOSS,true)
 	_wrap_tip(p,"只看主线通关足迹。不需要收齐宝物、伙伴形态、装扮或游园纪录；这枚纪念章也不会发放金币。")
-

@@ -14,6 +14,8 @@ const GardenScene = preload("res://scripts/garden_guard/s6_garden_scene.gd")
 const CrispBox = preload("res://scripts/garden_guard/s6_crisp_box.gd")
 const YardArt = preload("res://scripts/garden_guard/s6_yard_art.gd")
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const AbstractSkins18 = preload("res://scripts/garden_guard/m18_abstract_skins.gd")
+const ShaderFinishes18 = preload("res://scripts/garden_guard/m18_shader_finishes.gd")
 const GARDEN_MENU_TIP := "小院管理中心 · 管理田地、查看仓库和伙伴、调整设置"
 class FoodButton extends Button:
 	var food_id := "snack"
@@ -504,10 +506,14 @@ func refresh() -> void:
 			var fraction=1-c.remaining/app.model.camp_goals.production_seconds(c.crop_id)
 			material_alias="s5_growth_"+c.crop_id if fraction>=1.0/3 else "sprout_icon"
 		var profile: Dictionary = app.model.state.profile
+		var plot_id: String = app.cosmetic_visuals.scene_equipped(profile, "scene_plot")
 		var seed_id: String = app.cosmetic_visuals.scene_equipped(profile, "scene_seed")
 		var show_packet: bool = not c.crop and not seed_id.is_empty()
+		var reduced_motion: bool = app.model.state.settings.reduced_motion
 		planter_picture.texture = app.cosmetic_visuals.garden_scene_image(profile, "scene_plot")
+		planter_picture.material = ShaderFinishes18.neon_material("default", 1.0, reduced_motion, 1.0, true) if (plot_id == "m18_plot_neon" and AbstractSkins18.tube_revision()) else null
 		crop_picture.texture = app.cosmetic_visuals.scene_texture("scene_seed", seed_id, c.crop_id) if show_packet else app.art.texture(material_alias)
+		crop_picture.material = ShaderFinishes18.neon_material("default", 1.0, reduced_motion, 1.0, true) if (show_packet and seed_id == "m18_seed_neon" and AbstractSkins18.tube_revision()) else null
 		crop_picture.visible = c.crop or show_packet
 	if activity_label!=null and not c.activity.is_empty() and not Arcade.is_modern(c.activity):
 		activity_label.text = "弹球消砖 · %d分 · ♥ %d" % [c.activity.score, c.activity.get("lives", 3)]

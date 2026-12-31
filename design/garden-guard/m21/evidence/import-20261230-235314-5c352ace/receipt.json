@@ -1,0 +1,534 @@
+{
+  "schema": "gg.m21.native-import/1",
+  "source": {
+    "project": "D:\\code\\rabbit new art\\cute-\\game",
+    "main": "res://scenes/garden_guard/campaign.tscn",
+    "namespace": "GardenGuard",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "configured_only": true
+  },
+  "command": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--headless",
+    "--editor",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--import",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\import-20261230-235314-5c352ace\\godot.log",
+    "--",
+    "--test-user"
+  ],
+  "dirs": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-c2d3cafd1883474fb71bcd71a28dedaa\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-c2d3cafd1883474fb71bcd71a28dedaa\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-c2d3cafd1883474fb71bcd71a28dedaa\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-c2d3cafd1883474fb71bcd71a28dedaa\\TMP"
+  },
+  "inputs_before": {
+    "assets/garden_guard/m21_honor/cabinet.webp": "21ec208aca8213f0119a6531a306c79628293d860ba638c109f8c575f90846b6",
+    "assets/garden_guard_m21/home_neon/damaged.png": "4e5116b49380417e9c7adca4bc1ee4d409d48ff9d43cefe7c6638e153e173864",
+    "assets/garden_guard_m21/home_neon/default.png": "77b475c892279bb7b7a67f2498a7846420f3a5a2587c4b5b5e54322e44de8fd6",
+    "assets/garden_guard_m21/home_neon/thumb.png": "0f5def5efa439a4016849b268c21c7763a7d3c33c60d83a14a5001c8f80ae77e",
+    "assets/garden_guard_m21/neon/icons/m18_comp_copy.png": "0bc69a5f93aa56d3ead1e9957f90b6ff9c3ca75da6f3e1f83926d7597b5c6fa5",
+    "assets/garden_guard_m21/neon/icons/m18_wing_tube.png": "ac1b29eb7840794e90a85eab5dbd7b19ea44357d102c3b994c67849514622097",
+    "assets/garden_guard_m21/neon/scenes/m18_basket_neon/damaged.png": "d3bbd718bda589169a1e469b1dcba1b0805f276f02027ea0c3bc22f35fa542d4",
+    "assets/garden_guard_m21/neon/scenes/m18_basket_neon/default.png": "1e03b2353e20f69c537306fcaea9fba03a807cdb11728504d51c7deba1c9ff1d",
+    "assets/garden_guard_m21/neon/scenes/m18_basket_neon/thumb.png": "ab27f4a8b17436fb0ebe93916d6897481f0b00a825e7331fcc77ab4572debe64",
+    "assets/garden_guard_m21/neon/scenes/m18_cart_neon/damaged.png": "19fde846d6e88fd0e9b2bcc08646b74f9d83c88b42c1d1d28934c766d4dcd3bb",
+    "assets/garden_guard_m21/neon/scenes/m18_cart_neon/default.png": "01486324874f751c6cca3fa52d5866062da5afa38f1ef6321c7acf2069655a49",
+    "assets/garden_guard_m21/neon/scenes/m18_cart_neon/thumb.png": "2b0c0661d8ddcc494bff7e5f680f38352c12724942d99f93d0dfb4e58f213ae1",
+    "assets/garden_guard_m21/neon/scenes/m18_plot_neon/default.png": "a676767126f498000b797910cfa2f254de39d0fe79047baaf54b6b17cc938fe8",
+    "assets/garden_guard_m21/neon/scenes/m18_plot_neon/thumb.png": "909f62ed49d2d88ea2d47c901789cd0de11248261ce1cfabef8c429f9fe150f9",
+    "assets/garden_guard_m21/neon/scenes/m18_seed_neon/daikon.png": "11ddb4e983e04ca19b9791c8e9e66ecbe1894f3c2916d280e27a02910b78b854",
+    "assets/garden_guard_m21/neon/scenes/m18_seed_neon/edamame.png": "d65b06069115daea8cdd393445256dd3ce8a03074353d805a33ccf74f053941d",
+    "assets/garden_guard_m21/neon/scenes/m18_seed_neon/leafy.png": "7903be7b3d3a99f71f32901e652f3fd581ddfdde3d9caa603ec2f0b42316d343",
+    "assets/garden_guard_m21/neon/scenes/m18_seed_neon/thumb.png": "123ec99960f9ebe86f48619d819f4d014eb9f5a493aacc3d2b1f7bc90f6d83a5",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/battle.png": "ee93210484b0354d23ae82de5d2ca11cf27d5ba53c05dd69304b6d919beeb43a",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/evo_bell_duet_1.png": "b6833448411737ae9fac4b6fa5801d424e996ccf0d09f25da3bc82fa61b30639",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/evo_bell_duet_2.png": "7dec7d8f0b251217c4c228b6112f6bdb753685fd83f6fc52edb594b9c73fc4ef",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/evo_bell_watch_1.png": "c25a9ee3c7d3f390606569c2dba95c4e58af9146dae232d6bdfd32a367c3bc7b",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/evo_bell_watch_2.png": "03516f0380849d0aeca8236511def5f558eafc4d9506b35a7788243d55924d5a",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/life.png": "2705c75f258f446cc7993f2a4175064795a1e4746fa4d625c5160ed7cde7b801",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/thumb.png": "cc94f2a506cd64caea83b46a40be2350d9526655b283b36b9f63716f098df824",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/battle.png": "7ab7c8f505a222a825f2bc05c8b8d6ba42748c119e6b87fe624be5193ee5346d",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/evo_claude_fold_1.png": "6bafe2214fd3452c38306be02f8a3b7ecf155d6bf56cb5d810dffab8eb5b2680",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/evo_claude_fold_2.png": "1cabfb589e4b3756af12d6b23520a9cd572c0bd576bcf937b5f388f1a7122461",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/evo_claude_trap_1.png": "38f9edecbf3d2d7f4628378143dbaf9019055002f9570a86543d19d8aa7bbebf",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/evo_claude_trap_2.png": "dd812a2e07b18c7ce06e49c0d00e38de281855e19bfd1fe93637f75d52af4514",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/life.png": "7d239ae35b5e3b8897c3b990207cf1d2797aef55bb5a0169950697c608d173fe",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/thumb.png": "cdb1083a6c05fbe351d0cbd49a3a6423dbe959490e921d7de46609c8d9c1574c",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/battle.png": "c7b1b7402c8411009ed3bfc4e291101d84d60bab71b65252a5036fa45f08832b",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/evo_deepseek_pool_1.png": "d0a850a5ca8ca5e371b6040c7ed68505553be4d02bc4c7e475d6cebd2eaa5b7c",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/evo_deepseek_pool_2.png": "501ad5f0d49dada73be36a66c70702bce9dff9215e8b692738f7988f6a7d16cb",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/evo_deepseek_rebound_1.png": "6b3df7d5a8143c0d7aa0985435418d29fcc035a1baa0a48a0bd3e83b359fd826",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/evo_deepseek_rebound_2.png": "2a8efac2c6cdf30321ebc82f1b25632bc7547e80038ce12cfa8dc71ccef5a0e0",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/life.png": "e440a7ae099af0021cbc5097a84599b7eba5500b023985243da07a0d818b3c92",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/thumb.png": "f3d431931989af1feb4609d941881f1d811454a16f195bba366ccbcddd8b24b0",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/battle.png": "1466af9b8cf605fe3eb44fba9e4ae797bdf30386b00498f83e739d73e0420255",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/evo_deepseek_pool_1.png": "78ee60a25486a7330ab1e3cfb35f4fb3ea18f24e5e1452d5be08d5e3e99b8ba2",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/evo_deepseek_pool_2.png": "43872a3740f419f44e28522252fbd66d7032d3af6e10e794db4a6ff66e6fc7b7",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/evo_deepseek_rebound_1.png": "d85bfdba5fc6d2a78e16dcef1bb048668ab2a2f6d69fa3ee329a26eb915dd1b0",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/evo_deepseek_rebound_2.png": "9952661ec2ca352793b083965f486b046bb4f96db1e14a9fc729862fd3d66fcb",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/life.png": "f69406b9a67ae4fbedbfd1f5dae60cac23ca84d4b08e5dd6ac8677827ea016a2",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/thumb.png": "4c34114a29c86b725d2878314439bdff960ac478cd1e9379f8cf4aa2e06475e7",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/battle.png": "b81b3547d08ccddb774ae97f636b321f571659d9e52d383ab68576286dfdd785",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png": "099c01be531184bf51db16856296c8e6fb4440a68caa69528b74db737d00f3d6",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_2.png": "f56e2cb10f9e952e689cd515cd62da654cf2e119aa011597283253c141bb074a",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_1.png": "20bb0ee71d5fb7800ae631367cb0b9315ee99b18c963619c428be25cc8ec0f92",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_2.png": "75a1b9556d30c4147a9db07ca55173498deb562e45f7c33d7b068fa5eeef8592",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/life.png": "297b8bec480d9549e63573063c96f235352852470f9ff0b19d3deeeacf0b3ed5",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/thumb.png": "c4c54f874b1fe26f077aefebe2534ddc7bb85c4033803a7c2ed9f29849703b02",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/battle.png": "ec48e4fbaa1a6cc5a551d1eacda3835f779e6d77a3a75392ea91779687c711eb",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/evo_fog_corridor_1.png": "94267bbddaaa9a972a54cebdcc456c010045aafd05c341b9cc6412b16c04f37f",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/evo_fog_corridor_2.png": "ba7625076ec481522b14c9be26d8fe27c916109412d2d7437611b8ad1bbb0ba8",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/evo_fog_runner_1.png": "ff9671b9cead716062972a82ffdf435a8181b96481ff469605277b98b6f8f911",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/evo_fog_runner_2.png": "d815a862dc9af72582d73c0c458786fdefe7f827d961361e0b7a3b3fed910eed",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/life.png": "6a7100fd27afcf5d7d87025c020c4fea79368b69ae3b5fa35b6f242ce8da7dbd",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/thumb.png": "2b5e643296d82c13589a1ff1c284054b21e987000a93d46dabfd3ee3023bd1df",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/battle.png": "8a776a0a09e93389062c3d30f6ed4a8c533d7eece53535426a382ae262d97438",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/evo_healer_leaf_1.png": "34d9a98d353a44fd89cbc4d9171412627bde4582d262f8cbe295f974989de5c7",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/evo_healer_leaf_2.png": "6fb857236e571d6bffa5ffe0a8ea38d273733b83e610b6b07b0c7fe2f205d525",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/evo_healer_relay_1.png": "a9daa6e23a1d63c11cc9dcbde5a721dbc0d13f8fbb68578811d5f8380f90432c",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/evo_healer_relay_2.png": "31a19fb3e801a1cc912c4666a78b44862654a3e1affab18bf13d4c7534e3f35a",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/life.png": "e5350e8cfe6aa91a041e8f5fe91afb1964ff156d78e97a1bc6575a704e35754a",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/thumb.png": "699e92fd20451271bde8be8f9403a7dd1063410ba5ed11ae61c61288036d01df",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/battle.png": "c644403aa87acbf1b71e6fa92d3bb66f64656f5a20a37d3c54e33017833cc93b",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_pierce_1.png": "49a7548b2a08cfe6a2b3e2dbcbca7039ba48e955609733a7bccaf682057e8dd4",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_pierce_2.png": "796ce74059e531316be357b2e9b7e53b0c6ae392a297f91c6d6feb2d8a8e0eb3",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_snipe_1.png": "1f7492386b67c23cfcc35f41310d9a2aa169f25ab1d22f4055591a5660230d4b",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_snipe_2.png": "43b1f9a276d8669cb14313f3f985964e0b3ab6c8450e1ae031d3a50e4f39c9a0",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/life.png": "72a902c74c493f6a4db2d32aadaa74cc7b70a4cda04ed86b2a7a1e4ffd936f8b",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/thumb.png": "20ac7bf7644e99185c6d384b4d269893a0ae611cef2b021bfa831f1a0155dd04",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/battle.png": "61c4d319e98fa993050ac637e7c3708824f94f9d9a97547995e52cb803aa5d48",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/evo_mushroom_burst_1.png": "45ebdc02186f613636b3218e785ce46bf7956b314660c992e40f571c34ca4eca",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/evo_mushroom_burst_2.png": "bdc4c45a48ca13636930044826b2177c2023918f296e2ee595c324180d4bdd8d",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/evo_mushroom_mat_1.png": "a872a6154eedb043b1d0978349f2715756e6bead109dbf0135108e7c54b8a1c6",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/evo_mushroom_mat_2.png": "51f6073cbee065f2615dcf8ff278e22601cf631c91fbc802164fe9636435a7a5",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/life.png": "7029427f192be813cd6c33a8e2f1e72f9e3804a6ee26939f46773d75731d5a5d",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/thumb.png": "9d1ae845f3d80fde04bcc0e79c561e257569e780a5ce27e841c1f8e7c040c46f",
+    "scripts/garden_guard/m21/honor_materials.gd": "65d48b68a33adf14cf228d3a159d2c6137463ee997c339fc81b914022aea96ef"
+  },
+  "partial_81": true,
+  "scope": "Source editor import only; no player or gameplay claim.",
+  "exit_before": true,
+  "passed": true,
+  "code": 0,
+  "errors": [],
+  "notes": [],
+  "exited": true,
+  "products": {
+    "assets/garden_guard/m21_honor/cabinet.webp": {
+      "path": ".godot/imported/cabinet.webp-5b974f2d7ce12cccd221ff100cb1108d.ctex",
+      "sha256": "7d9b31d32c1c1a2693718059eb17bc9742bc9e18ecfc58e003fc5d290ba46b69"
+    },
+    "assets/garden_guard_m21/home_neon/damaged.png": {
+      "path": ".godot/imported/damaged.png-9cb1042998126be2a2fa8ceda452e179.ctex",
+      "sha256": "66ed6bbbfcb7c2b40901f56657844d8977199730fc766caff7ea336d71c68686"
+    },
+    "assets/garden_guard_m21/home_neon/default.png": {
+      "path": ".godot/imported/default.png-9db7d2d325be702f8055db7720b4ff30.ctex",
+      "sha256": "1a97314bd442fadc0c9159e9f04ff620fc42c9aad0386a4b63026887fd294ee6"
+    },
+    "assets/garden_guard_m21/home_neon/thumb.png": {
+      "path": ".godot/imported/thumb.png-4edb7f8c45ea5a7b4dd176e15531f0e4.ctex",
+      "sha256": "9822f37434c62a6e55ec824df6bc8550c102f8659335644a2a9e3a748c9b1dae"
+    },
+    "assets/garden_guard_m21/neon/icons/m18_comp_copy.png": {
+      "path": ".godot/imported/m18_comp_copy.png-f1fc887138425818cc3c67d99c1092b6.ctex",
+      "sha256": "efd42e03db33cf43c7487dc5d723866099b753065e1649f4546c095a0caef572"
+    },
+    "assets/garden_guard_m21/neon/icons/m18_wing_tube.png": {
+      "path": ".godot/imported/m18_wing_tube.png-7887f7670bd5af64deaecbd65862871e.ctex",
+      "sha256": "c06b8bc59e900d22f27a3892106b1ddc5e572a4572443d458b6b648bce552deb"
+    },
+    "assets/garden_guard_m21/neon/scenes/m18_basket_neon/damaged.png": {
+      "path": ".godot/imported/damaged.png-10021c8dd35f10939209aaf30b148ce0.ctex",
+      "sha256": "b3c903f96a8ea82a2bcc855a0a23df450b1b814f75bd0f419e9dc0a6926da430"
+    },
+    "assets/garden_guard_m21/neon/scenes/m18_basket_neon/default.png": {
+      "path": ".godot/imported/default.png-968361e3a43d3d0696b7660211260d26.ctex",
+      "sha256": "3842938605d922ecd6ae29f63aa0921f45de7fb4dd8ef0dd3fd01c66978ef916"
+    },
+    "assets/garden_guard_m21/neon/scenes/m18_basket_neon/thumb.png": {
+      "path": ".godot/imported/thumb.png-c2e91c2135ab65cc5b3ac4b2f51f6b53.ctex",
+      "sha256": "a4ba28f3b822c1b1a675a5eeef8a8b02914cb5c9a592d9ab331415dfb4ec7c25"
+    },
+    "assets/garden_guard_m21/neon/scenes/m18_cart_neon/damaged.png": {
+      "path": ".godot/imported/damaged.png-5c97758f4b62e54823214719c0e9f951.ctex",
+      "sha256": "651cb7108cbf5d11616ff353d9fc710578688b6a4c023e34116d0e83d4af5cbc"
+    },
+    "assets/garden_guard_m21/neon/scenes/m18_cart_neon/default.png": {
+      "path": ".godot/imported/default.png-e0ed585b5771a227fe60df0d80054341.ctex",
+      "sha256": "8f7acbb0236d9f0ae75dcd01e9cb84d4170fa564797a13b0f524ef528bc16970"
+    },
+    "assets/garden_guard_m21/neon/scenes/m18_cart_neon/thumb.png": {
+      "path": ".godot/imported/thumb.png-ecbbc5921747d878c11021fbf4705579.ctex",
+      "sha256": "a5bcccf517bfe7dc660374d5a5ca1c784d2d889a58752d9d23c32067f2fbac10"
+    },
+    "assets/garden_guard_m21/neon/scenes/m18_plot_neon/default.png": {
+      "path": ".godot/imported/default.png-6988533141fc0fc1ba9f06a0a755debb.ctex",
+      "sha256": "b077a4c3af2c3d64df262367ed2d42e4777a17ff8c11d25bf4d3ce547891ee9d"
+    },
+    "assets/garden_guard_m21/neon/scenes/m18_plot_neon/thumb.png": {
+      "path": ".godot/imported/thumb.png-0725bd5c230384b79918a6e9cd432894.ctex",
+      "sha256": "f365072e70e124abadcd1f32eb7af0fa668f5a57b369c993f0755a96eabcc5c9"
+    },
+    "assets/garden_guard_m21/neon/scenes/m18_seed_neon/daikon.png": {
+      "path": ".godot/imported/daikon.png-7a1589d6f5fc12ffc246d281136da2dd.ctex",
+      "sha256": "4074c1a59aab9fa67223e548736e9d77169ad3768bee4b31a3ee49dc2c595be2"
+    },
+    "assets/garden_guard_m21/neon/scenes/m18_seed_neon/edamame.png": {
+      "path": ".godot/imported/edamame.png-6a17896b0f3a357e196adf0025594cbb.ctex",
+      "sha256": "f2ea438eefda61716141b40dfe45a0e606760fe444fe498250ac5a13a73e36b4"
+    },
+    "assets/garden_guard_m21/neon/scenes/m18_seed_neon/leafy.png": {
+      "path": ".godot/imported/leafy.png-a102b2dc2b5e46d2e5986dddf8fb995e.ctex",
+      "sha256": "4bfa640cc16107f7a04943b15f6ab0c1518f8fdea80090109d0ff8b3f03c9876"
+    },
+    "assets/garden_guard_m21/neon/scenes/m18_seed_neon/thumb.png": {
+      "path": ".godot/imported/thumb.png-2c429e9fcfe9219b728eb5ff13ec8cee.ctex",
+      "sha256": "4bb83897a538b5b4965eb9aa1a86012d53c32f3ffedc14d0ad01b6c6a3d9fef8"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/battle.png": {
+      "path": ".godot/imported/battle.png-e4e508ace0f263fa97b226ccb65ade92.ctex",
+      "sha256": "3ebab527e3a19581e76e2ae6cc198fd3325559c1db5c35170ff2b11b8aa98874"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/evo_bell_duet_1.png": {
+      "path": ".godot/imported/evo_bell_duet_1.png-549b8168743ebe1b9cecd6f9c80f47e5.ctex",
+      "sha256": "019104ac27fd71383e17362a417104c9d22714f863e95c77bda4aa1cf4fa950d"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/evo_bell_duet_2.png": {
+      "path": ".godot/imported/evo_bell_duet_2.png-dda838da7030fcdbabfb07bee06fa176.ctex",
+      "sha256": "df305f9847b101ac51c83391afaaec395725c2d722424a820d1a653866e685ce"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/evo_bell_watch_1.png": {
+      "path": ".godot/imported/evo_bell_watch_1.png-e159b867a39b5b0fbefb0e8ccc44f85f.ctex",
+      "sha256": "4c52dfa5d0c610356c6bff1d4ff2d6a46443c9caea92ace151f8a331acfc9fe9"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/evo_bell_watch_2.png": {
+      "path": ".godot/imported/evo_bell_watch_2.png-1b0f3de21671dfdc6fb9dcb305547b9a.ctex",
+      "sha256": "80efa368f1f686fd25c0df45eb12276f50548d65e03118893c32fb25a75e5f2c"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/life.png": {
+      "path": ".godot/imported/life.png-5228bf42c36c889733ca0f764a4910c1.ctex",
+      "sha256": "de9509cc3703e24f636c2998605d6c5b0fcc8cbc592b8c363a2bac68a89679d3"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/thumb.png": {
+      "path": ".godot/imported/thumb.png-03706d519ff1a8da99da61cf3498e751.ctex",
+      "sha256": "3d4461011f05d735a7f9e53264cbbfe5de8212b6515b4e0c7bb281f2b1cbc344"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/battle.png": {
+      "path": ".godot/imported/battle.png-c4548db80d4db977c82cf553962e7d74.ctex",
+      "sha256": "ff1117c3e0977f88873c92fdafc79e9df08c617d057601e5abf6d85b86be0a80"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/evo_claude_fold_1.png": {
+      "path": ".godot/imported/evo_claude_fold_1.png-7aeeca42bfc5d25527ccbe01082cdc36.ctex",
+      "sha256": "f4f4fedbaefb9f99d5841cdfb46faa103d74bec185132930df1e0bdbd396e71f"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/evo_claude_fold_2.png": {
+      "path": ".godot/imported/evo_claude_fold_2.png-22555e66a9faac434f81cc3deee9cec7.ctex",
+      "sha256": "64b81d5919fa83b7cccc5860981509b3e602506bb6aa39a8e4825a82ec0d8f8b"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/evo_claude_trap_1.png": {
+      "path": ".godot/imported/evo_claude_trap_1.png-e448f33d61eb937624f8cc0798dd53a4.ctex",
+      "sha256": "15cdce2643afb72b83ed966c166df034390827adb2ff3f51f86f29e26e01364d"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/evo_claude_trap_2.png": {
+      "path": ".godot/imported/evo_claude_trap_2.png-12bba752d42cd71399e1a4981a1bcc38.ctex",
+      "sha256": "4e1d5ef347126a4d2e2970a911983c8a6f38ce3d5912d01b5a76554ff4dd21fe"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/life.png": {
+      "path": ".godot/imported/life.png-a49d5848244c7d47eeaf05389a17926b.ctex",
+      "sha256": "b6bcf8a5617616d26bbabff245bfcee40321f8731d0d1b6bd64ba19f27be4f42"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/thumb.png": {
+      "path": ".godot/imported/thumb.png-24846604250e2069b74b7b70c916f8a1.ctex",
+      "sha256": "cff253e09e8df3b12e8440354d169ba82e9b10d5ae21b1120d212bbcce5b2e38"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/battle.png": {
+      "path": ".godot/imported/battle.png-5490afa11b827b67ea2d96a9e2d29757.ctex",
+      "sha256": "f570548cb7f84d846efadc4c4cdd3403fa8dc69b38e82845cf2f1da205308e72"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/evo_deepseek_pool_1.png": {
+      "path": ".godot/imported/evo_deepseek_pool_1.png-eca33e3131422b3a7571cf0db086abdc.ctex",
+      "sha256": "cf3dbabb27d95d259bf436e21b1614589257a7f579dcab3efeb94b291b61e9be"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/evo_deepseek_pool_2.png": {
+      "path": ".godot/imported/evo_deepseek_pool_2.png-0dfa2e25f4e40964176aca716ba41e4b.ctex",
+      "sha256": "f180985a8a6cdf48226720bd62a1fa6eeb617a1039713c2b160e91b3e6efec0e"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/evo_deepseek_rebound_1.png": {
+      "path": ".godot/imported/evo_deepseek_rebound_1.png-5b55a275756bc4e555f24abb8cf4f695.ctex",
+      "sha256": "78ee42b4acbcb05587b83d144b923aab91b8fdc16dffa27c4ebc722a48a16031"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/evo_deepseek_rebound_2.png": {
+      "path": ".godot/imported/evo_deepseek_rebound_2.png-a9a386d4cd24dafd388782f3814c79d1.ctex",
+      "sha256": "d5884724188222b20f6ceb366c423528d16dc63708b6ff0269b3f55852311528"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/life.png": {
+      "path": ".godot/imported/life.png-4892f34d4dd8c106d52cbbe55fb53a2b.ctex",
+      "sha256": "8e95bed4c19b79115074c39e289b4023d8147f14dc2e1ef334098901ea9a259b"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/thumb.png": {
+      "path": ".godot/imported/thumb.png-3b9b1259f8757842401e60b9cabd63b9.ctex",
+      "sha256": "5a5f156015c7e08204db9dee2dded8e4a10f678a423d05c36d9dce59355a83be"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/battle.png": {
+      "path": ".godot/imported/battle.png-32b12dd678e98a820587db69e9bc5bfd.ctex",
+      "sha256": "bad731a7d3f81812f445110f38652d495948d506ca3b60b06af7682b1b36775f"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/evo_deepseek_pool_1.png": {
+      "path": ".godot/imported/evo_deepseek_pool_1.png-1a073884a34bfbdc6bf74a896d5a66e9.ctex",
+      "sha256": "b9cd6b5a58939c5d10298429fc19d6746d455857a39682eda0edb4643ae537ff"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/evo_deepseek_pool_2.png": {
+      "path": ".godot/imported/evo_deepseek_pool_2.png-9e9e5d72543aebda8c420df3e2e508fe.ctex",
+      "sha256": "3ed94ab6695bbee15e282ac0ec65c3f54a26b7c3b420f4df542151582b49739b"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/evo_deepseek_rebound_1.png": {
+      "path": ".godot/imported/evo_deepseek_rebound_1.png-2835090319b784614af3388a77a26f68.ctex",
+      "sha256": "d542b1fe4a32623d6dc9fc8d5ac1381431c1b041ca1ca422aa52c470e1f5bd12"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/evo_deepseek_rebound_2.png": {
+      "path": ".godot/imported/evo_deepseek_rebound_2.png-c7a3bb4fce148b3fcbbdea25c64980f8.ctex",
+      "sha256": "1095c8e3044eb92bedac765ff633ba964c395e1dd0ea7e08b7093bd95ed97262"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/life.png": {
+      "path": ".godot/imported/life.png-332485c57ee90f28f938fd2e0b8a1309.ctex",
+      "sha256": "97428cc857ed2854bf774978af77c9beade624ff66ec352a16cfc9304ec4273b"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/thumb.png": {
+      "path": ".godot/imported/thumb.png-5f18c6e004f82e961343e8dd3848ad48.ctex",
+      "sha256": "bdef09ea42fe803dd4e56937608c68e0ae4f627071275453027252861c27d244"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/battle.png": {
+      "path": ".godot/imported/battle.png-10d82f9c81e09cd5eafe3b0edf939cbe.ctex",
+      "sha256": "0e8ca99e54163b944886505c6c58dd32b56397041f6924386dd649c323666002"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png": {
+      "path": ".godot/imported/evo_bigmouth_bump_1.png-c87639958c906c7ca338273668a974dc.ctex",
+      "sha256": "d9d5a42090e4f62ae248f2920799f5ad44d8cc0118af6656a0ccaf4bd02464da"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_2.png": {
+      "path": ".godot/imported/evo_bigmouth_bump_2.png-43698e93db2bbd1290db22721f63b410.ctex",
+      "sha256": "4fdf4733d6bd2e4bc62cb097d947654b8dcc80e9e11087bc2d82d722294ae141"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_1.png": {
+      "path": ".godot/imported/evo_bigmouth_cover_1.png-ed13588e85b5be52a98455c8bb19e5e5.ctex",
+      "sha256": "e20fae40ffbdd679f7076891d966cf5bef351a9b138a421c70c6de42245d5469"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_2.png": {
+      "path": ".godot/imported/evo_bigmouth_cover_2.png-c9995678531eacacaaa738d7700a4df1.ctex",
+      "sha256": "4c8597cb42693865f840efddf5ab7a73b522ed0225e4a07b2468ffbb3b68fb66"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/life.png": {
+      "path": ".godot/imported/life.png-c6eabd725927a94a7d80fdda7c47f619.ctex",
+      "sha256": "e0788c68d4ff1e8ead7ba50c443149be2139241d9c8a8b72a959692e4663d2c6"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/thumb.png": {
+      "path": ".godot/imported/thumb.png-c423bc747df3670d8090a046bdee39b3.ctex",
+      "sha256": "bbedf2b0f7fd339cd8e4360bad05ebb6c8e52605b2a275979acaa5a36bd9c8e2"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/battle.png": {
+      "path": ".godot/imported/battle.png-e02442961c5e70151ed7d7822f1ccd68.ctex",
+      "sha256": "35087cbd729e25c323cb4e8e4cf14892b3d94a127c80d31568947a5b25ed2eaa"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/evo_fog_corridor_1.png": {
+      "path": ".godot/imported/evo_fog_corridor_1.png-7f60c8f4f164c2d5b099e598de85c5b1.ctex",
+      "sha256": "c046a67a2d16b2416beda53e35cbf2410e461292da1f33418349373db35c55c2"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/evo_fog_corridor_2.png": {
+      "path": ".godot/imported/evo_fog_corridor_2.png-19117bf91f976e22cb2a68620e962de1.ctex",
+      "sha256": "506a3c045664d8ac01cfaa040ffc51b0384dcd91a89b44dd682faa804e9024b1"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/evo_fog_runner_1.png": {
+      "path": ".godot/imported/evo_fog_runner_1.png-f17413dbc586418d7d450569034259e4.ctex",
+      "sha256": "9de496b9305236c3ec277317806599981e691297978733af4e4850f7a44e23a4"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/evo_fog_runner_2.png": {
+      "path": ".godot/imported/evo_fog_runner_2.png-29d3393df6ed7a7669f6fd6f4d3320b1.ctex",
+      "sha256": "852c611c817bc74cc796cadf166b3534f23bb1c20551407d3c7661a06209c338"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/life.png": {
+      "path": ".godot/imported/life.png-ebf66043c395acec823572b2ec7c894a.ctex",
+      "sha256": "45b2a03702bc96d630b3e86f05378cde107763e48dd295af1c7b6854ca4ebb2e"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/thumb.png": {
+      "path": ".godot/imported/thumb.png-44c6a282b3a5def6f85ea49a580c4245.ctex",
+      "sha256": "2e586b1073757619e0ae9fb752c145e65fe8693e59712b844c8194f075bb6c9c"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/battle.png": {
+      "path": ".godot/imported/battle.png-9caa3eea611e5442c324c569a9ddac92.ctex",
+      "sha256": "60cfba10b37244a7660c825d75cddc884e77c666354d11d6f602d3f811f1ec65"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/evo_healer_leaf_1.png": {
+      "path": ".godot/imported/evo_healer_leaf_1.png-ccf755d6cc76f653df69c187a22cb6de.ctex",
+      "sha256": "eec8484ad4c4846a1c7d97b7cb83ef5506cd6a5e09f2919d7f0c62e76a7c75dd"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/evo_healer_leaf_2.png": {
+      "path": ".godot/imported/evo_healer_leaf_2.png-405c03d66b69c10dda5e2141f9a95ec0.ctex",
+      "sha256": "41dd2fce2c39a3ec5638856b858250045c9c0aec3006afbaded38e4cda565ffb"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/evo_healer_relay_1.png": {
+      "path": ".godot/imported/evo_healer_relay_1.png-ce9a9883e0d318309786fd7aa64b5798.ctex",
+      "sha256": "bdd84b80e779b35353f3db64a3fa653ed3ecbe66a0eaffec1c15b39e07c9ccae"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/evo_healer_relay_2.png": {
+      "path": ".godot/imported/evo_healer_relay_2.png-6a06e51f0f58839e8f280aa049f56592.ctex",
+      "sha256": "485bd020eb2342f3cf2bfbc342100fc65fc812d27476da6e7a98f619414d777c"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/life.png": {
+      "path": ".godot/imported/life.png-0ffb5f3ad5aa144f192c0d026b3fb03d.ctex",
+      "sha256": "f67a54d11ede41664099cbd748cb94caab062afee203240871d7a2e30bae8143"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/thumb.png": {
+      "path": ".godot/imported/thumb.png-76304dd39444660b1f39790963f259f2.ctex",
+      "sha256": "ef21699197a18c75260fefdc3949e381ced20528fac5dd58a987f21813095745"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/battle.png": {
+      "path": ".godot/imported/battle.png-49b0cde66ced9f4dd41a167140a7bd89.ctex",
+      "sha256": "5151d3cb9aca616bc5be94d8241366b3631f483666f203b151cd4e801ffcc459"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_pierce_1.png": {
+      "path": ".godot/imported/evo_longneck_pierce_1.png-c869b4281a35d1c83971abb9d1c7ed3b.ctex",
+      "sha256": "9ff912c12e8f70bac5d6a8984217152bd429de5517e3829f430f6efd6c794775"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_pierce_2.png": {
+      "path": ".godot/imported/evo_longneck_pierce_2.png-a29d23fcf45f58591ac5f3bd9be09e6f.ctex",
+      "sha256": "829b4b6b8e172e27fc18aef51bcdf7d6ac48d466baf5305435003f5f7416d382"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_snipe_1.png": {
+      "path": ".godot/imported/evo_longneck_snipe_1.png-58684dad82dd2724f76c44408873768b.ctex",
+      "sha256": "05858559cc159a48f9131dc31e11a95488b94dce14aa0e316b8eedeba5443f40"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_snipe_2.png": {
+      "path": ".godot/imported/evo_longneck_snipe_2.png-e5a6dba3f85772495578990b13d0fed3.ctex",
+      "sha256": "c08c44a3ee08541767aebc9640de3a6a386af7f6593105d4cfb9656006528bfa"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/life.png": {
+      "path": ".godot/imported/life.png-340d9f84e3a086df6cf7c7bb232cd7ec.ctex",
+      "sha256": "870dd4971f3d88b328459ec7ed1fe333054465c5448da3c6db4565d02cf4d2bc"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/thumb.png": {
+      "path": ".godot/imported/thumb.png-e330656e7352189ac97b3b30ceb3d86e.ctex",
+      "sha256": "3c7a734852edfe917928a543f6c2415429d81c50a72303a10e5665adec4a4ea9"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/battle.png": {
+      "path": ".godot/imported/battle.png-957896ffcde781e9a835630638d5a66c.ctex",
+      "sha256": "c625a25c28b919c403581be77f20de7aa6922ab856202da25959f7bffcd4956d"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/evo_mushroom_burst_1.png": {
+      "path": ".godot/imported/evo_mushroom_burst_1.png-7f3ef317b9d88fe8bd476f8f01315e82.ctex",
+      "sha256": "903c54bf8951f99205d053722341b9c153cf111603f1909afed7abade2c40262"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/evo_mushroom_burst_2.png": {
+      "path": ".godot/imported/evo_mushroom_burst_2.png-3d235ed49a22bdd3b48ccb7e734e0cd2.ctex",
+      "sha256": "b4a673dbca603f90d997b49af2f0ef0401f65e4d9c5acb0b11f9fff5f9aea484"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/evo_mushroom_mat_1.png": {
+      "path": ".godot/imported/evo_mushroom_mat_1.png-3b9836006bf4dfa464681097ef8357ba.ctex",
+      "sha256": "e6d4640f50415aafd7ffdb1e3f894b629526b06a1fb2aa125c7fb8e02ab6adb0"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/evo_mushroom_mat_2.png": {
+      "path": ".godot/imported/evo_mushroom_mat_2.png-9be9c3200d5648d70a4df7722857ebe8.ctex",
+      "sha256": "584e16ade1567cda9fc38fc2296458e29fee7b8963f74e696c94cb614ee00e55"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/life.png": {
+      "path": ".godot/imported/life.png-2bc67e28d1516d0b897c2f54be694e65.ctex",
+      "sha256": "e865b322d6e071f1177d31efef7c8558e85b489b60a9c73a64b9680208a57828"
+    },
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/thumb.png": {
+      "path": ".godot/imported/thumb.png-55976ea7dc376fbf4961ecc4308c5efc.ctex",
+      "sha256": "53cc4f1b71b30cb82d31ebcb4c305d4de4e707d85ca36449d981b4e8215d1302"
+    }
+  },
+  "inputs_after": {
+    "assets/garden_guard/m21_honor/cabinet.webp": "21ec208aca8213f0119a6531a306c79628293d860ba638c109f8c575f90846b6",
+    "assets/garden_guard_m21/home_neon/damaged.png": "4e5116b49380417e9c7adca4bc1ee4d409d48ff9d43cefe7c6638e153e173864",
+    "assets/garden_guard_m21/home_neon/default.png": "77b475c892279bb7b7a67f2498a7846420f3a5a2587c4b5b5e54322e44de8fd6",
+    "assets/garden_guard_m21/home_neon/thumb.png": "0f5def5efa439a4016849b268c21c7763a7d3c33c60d83a14a5001c8f80ae77e",
+    "assets/garden_guard_m21/neon/icons/m18_comp_copy.png": "0bc69a5f93aa56d3ead1e9957f90b6ff9c3ca75da6f3e1f83926d7597b5c6fa5",
+    "assets/garden_guard_m21/neon/icons/m18_wing_tube.png": "ac1b29eb7840794e90a85eab5dbd7b19ea44357d102c3b994c67849514622097",
+    "assets/garden_guard_m21/neon/scenes/m18_basket_neon/damaged.png": "d3bbd718bda589169a1e469b1dcba1b0805f276f02027ea0c3bc22f35fa542d4",
+    "assets/garden_guard_m21/neon/scenes/m18_basket_neon/default.png": "1e03b2353e20f69c537306fcaea9fba03a807cdb11728504d51c7deba1c9ff1d",
+    "assets/garden_guard_m21/neon/scenes/m18_basket_neon/thumb.png": "ab27f4a8b17436fb0ebe93916d6897481f0b00a825e7331fcc77ab4572debe64",
+    "assets/garden_guard_m21/neon/scenes/m18_cart_neon/damaged.png": "19fde846d6e88fd0e9b2bcc08646b74f9d83c88b42c1d1d28934c766d4dcd3bb",
+    "assets/garden_guard_m21/neon/scenes/m18_cart_neon/default.png": "01486324874f751c6cca3fa52d5866062da5afa38f1ef6321c7acf2069655a49",
+    "assets/garden_guard_m21/neon/scenes/m18_cart_neon/thumb.png": "2b0c0661d8ddcc494bff7e5f680f38352c12724942d99f93d0dfb4e58f213ae1",
+    "assets/garden_guard_m21/neon/scenes/m18_plot_neon/default.png": "a676767126f498000b797910cfa2f254de39d0fe79047baaf54b6b17cc938fe8",
+    "assets/garden_guard_m21/neon/scenes/m18_plot_neon/thumb.png": "909f62ed49d2d88ea2d47c901789cd0de11248261ce1cfabef8c429f9fe150f9",
+    "assets/garden_guard_m21/neon/scenes/m18_seed_neon/daikon.png": "11ddb4e983e04ca19b9791c8e9e66ecbe1894f3c2916d280e27a02910b78b854",
+    "assets/garden_guard_m21/neon/scenes/m18_seed_neon/edamame.png": "d65b06069115daea8cdd393445256dd3ce8a03074353d805a33ccf74f053941d",
+    "assets/garden_guard_m21/neon/scenes/m18_seed_neon/leafy.png": "7903be7b3d3a99f71f32901e652f3fd581ddfdde3d9caa603ec2f0b42316d343",
+    "assets/garden_guard_m21/neon/scenes/m18_seed_neon/thumb.png": "123ec99960f9ebe86f48619d819f4d014eb9f5a493aacc3d2b1f7bc90f6d83a5",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/battle.png": "ee93210484b0354d23ae82de5d2ca11cf27d5ba53c05dd69304b6d919beeb43a",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/evo_bell_duet_1.png": "b6833448411737ae9fac4b6fa5801d424e996ccf0d09f25da3bc82fa61b30639",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/evo_bell_duet_2.png": "7dec7d8f0b251217c4c228b6112f6bdb753685fd83f6fc52edb594b9c73fc4ef",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/evo_bell_watch_1.png": "c25a9ee3c7d3f390606569c2dba95c4e58af9146dae232d6bdfd32a367c3bc7b",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/evo_bell_watch_2.png": "03516f0380849d0aeca8236511def5f558eafc4d9506b35a7788243d55924d5a",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/life.png": "2705c75f258f446cc7993f2a4175064795a1e4746fa4d625c5160ed7cde7b801",
+    "assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/thumb.png": "cc94f2a506cd64caea83b46a40be2350d9526655b283b36b9f63716f098df824",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/battle.png": "7ab7c8f505a222a825f2bc05c8b8d6ba42748c119e6b87fe624be5193ee5346d",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/evo_claude_fold_1.png": "6bafe2214fd3452c38306be02f8a3b7ecf155d6bf56cb5d810dffab8eb5b2680",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/evo_claude_fold_2.png": "1cabfb589e4b3756af12d6b23520a9cd572c0bd576bcf937b5f388f1a7122461",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/evo_claude_trap_1.png": "38f9edecbf3d2d7f4628378143dbaf9019055002f9570a86543d19d8aa7bbebf",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/evo_claude_trap_2.png": "dd812a2e07b18c7ce06e49c0d00e38de281855e19bfd1fe93637f75d52af4514",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/life.png": "7d239ae35b5e3b8897c3b990207cf1d2797aef55bb5a0169950697c608d173fe",
+    "assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/thumb.png": "cdb1083a6c05fbe351d0cbd49a3a6423dbe959490e921d7de46609c8d9c1574c",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/battle.png": "c7b1b7402c8411009ed3bfc4e291101d84d60bab71b65252a5036fa45f08832b",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/evo_deepseek_pool_1.png": "d0a850a5ca8ca5e371b6040c7ed68505553be4d02bc4c7e475d6cebd2eaa5b7c",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/evo_deepseek_pool_2.png": "501ad5f0d49dada73be36a66c70702bce9dff9215e8b692738f7988f6a7d16cb",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/evo_deepseek_rebound_1.png": "6b3df7d5a8143c0d7aa0985435418d29fcc035a1baa0a48a0bd3e83b359fd826",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/evo_deepseek_rebound_2.png": "2a8efac2c6cdf30321ebc82f1b25632bc7547e80038ce12cfa8dc71ccef5a0e0",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/life.png": "e440a7ae099af0021cbc5097a84599b7eba5500b023985243da07a0d818b3c92",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/thumb.png": "f3d431931989af1feb4609d941881f1d811454a16f195bba366ccbcddd8b24b0",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/battle.png": "1466af9b8cf605fe3eb44fba9e4ae797bdf30386b00498f83e739d73e0420255",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/evo_deepseek_pool_1.png": "78ee60a25486a7330ab1e3cfb35f4fb3ea18f24e5e1452d5be08d5e3e99b8ba2",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/evo_deepseek_pool_2.png": "43872a3740f419f44e28522252fbd66d7032d3af6e10e794db4a6ff66e6fc7b7",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/evo_deepseek_rebound_1.png": "d85bfdba5fc6d2a78e16dcef1bb048668ab2a2f6d69fa3ee329a26eb915dd1b0",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/evo_deepseek_rebound_2.png": "9952661ec2ca352793b083965f486b046bb4f96db1e14a9fc729862fd3d66fcb",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/life.png": "f69406b9a67ae4fbedbfd1f5dae60cac23ca84d4b08e5dd6ac8677827ea016a2",
+    "assets/garden_guard_m21/neon/skins/m18_skin_chicken_stick/thumb.png": "4c34114a29c86b725d2878314439bdff960ac478cd1e9379f8cf4aa2e06475e7",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/battle.png": "b81b3547d08ccddb774ae97f636b321f571659d9e52d383ab68576286dfdd785",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png": "099c01be531184bf51db16856296c8e6fb4440a68caa69528b74db737d00f3d6",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_2.png": "f56e2cb10f9e952e689cd515cd62da654cf2e119aa011597283253c141bb074a",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_1.png": "20bb0ee71d5fb7800ae631367cb0b9315ee99b18c963619c428be25cc8ec0f92",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_cover_2.png": "75a1b9556d30c4147a9db07ca55173498deb562e45f7c33d7b068fa5eeef8592",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/life.png": "297b8bec480d9549e63573063c96f235352852470f9ff0b19d3deeeacf0b3ed5",
+    "assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/thumb.png": "c4c54f874b1fe26f077aefebe2534ddc7bb85c4033803a7c2ed9f29849703b02",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/battle.png": "ec48e4fbaa1a6cc5a551d1eacda3835f779e6d77a3a75392ea91779687c711eb",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/evo_fog_corridor_1.png": "94267bbddaaa9a972a54cebdcc456c010045aafd05c341b9cc6412b16c04f37f",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/evo_fog_corridor_2.png": "ba7625076ec481522b14c9be26d8fe27c916109412d2d7437611b8ad1bbb0ba8",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/evo_fog_runner_1.png": "ff9671b9cead716062972a82ffdf435a8181b96481ff469605277b98b6f8f911",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/evo_fog_runner_2.png": "d815a862dc9af72582d73c0c458786fdefe7f827d961361e0b7a3b3fed910eed",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/life.png": "6a7100fd27afcf5d7d87025c020c4fea79368b69ae3b5fa35b6f242ce8da7dbd",
+    "assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/thumb.png": "2b5e643296d82c13589a1ff1c284054b21e987000a93d46dabfd3ee3023bd1df",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/battle.png": "8a776a0a09e93389062c3d30f6ed4a8c533d7eece53535426a382ae262d97438",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/evo_healer_leaf_1.png": "34d9a98d353a44fd89cbc4d9171412627bde4582d262f8cbe295f974989de5c7",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/evo_healer_leaf_2.png": "6fb857236e571d6bffa5ffe0a8ea38d273733b83e610b6b07b0c7fe2f205d525",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/evo_healer_relay_1.png": "a9daa6e23a1d63c11cc9dcbde5a721dbc0d13f8fbb68578811d5f8380f90432c",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/evo_healer_relay_2.png": "31a19fb3e801a1cc912c4666a78b44862654a3e1affab18bf13d4c7534e3f35a",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/life.png": "e5350e8cfe6aa91a041e8f5fe91afb1964ff156d78e97a1bc6575a704e35754a",
+    "assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/thumb.png": "699e92fd20451271bde8be8f9403a7dd1063410ba5ed11ae61c61288036d01df",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/battle.png": "c644403aa87acbf1b71e6fa92d3bb66f64656f5a20a37d3c54e33017833cc93b",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_pierce_1.png": "49a7548b2a08cfe6a2b3e2dbcbca7039ba48e955609733a7bccaf682057e8dd4",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_pierce_2.png": "796ce74059e531316be357b2e9b7e53b0c6ae392a297f91c6d6feb2d8a8e0eb3",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_snipe_1.png": "1f7492386b67c23cfcc35f41310d9a2aa169f25ab1d22f4055591a5660230d4b",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_snipe_2.png": "43b1f9a276d8669cb14313f3f985964e0b3ab6c8450e1ae031d3a50e4f39c9a0",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/life.png": "72a902c74c493f6a4db2d32aadaa74cc7b70a4cda04ed86b2a7a1e4ffd936f8b",
+    "assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/thumb.png": "20ac7bf7644e99185c6d384b4d269893a0ae611cef2b021bfa831f1a0155dd04",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/battle.png": "61c4d319e98fa993050ac637e7c3708824f94f9d9a97547995e52cb803aa5d48",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/evo_mushroom_burst_1.png": "45ebdc02186f613636b3218e785ce46bf7956b314660c992e40f571c34ca4eca",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/evo_mushroom_burst_2.png": "bdc4c45a48ca13636930044826b2177c2023918f296e2ee595c324180d4bdd8d",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/evo_mushroom_mat_1.png": "a872a6154eedb043b1d0978349f2715756e6bead109dbf0135108e7c54b8a1c6",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/evo_mushroom_mat_2.png": "51f6073cbee065f2615dcf8ff278e22601cf631c91fbc802164fe9636435a7a5",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/life.png": "7029427f192be813cd6c33a8e2f1e72f9e3804a6ee26939f46773d75731d5a5d",
+    "assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/thumb.png": "9d1ae845f3d80fde04bcc0e79c561e257569e780a5ce27e841c1f8e7c040c46f",
+    "scripts/garden_guard/m21/honor_materials.gd": "65d48b68a33adf14cf228d3a159d2c6137463ee997c339fc81b914022aea96ef"
+  },
+  "input_drift": false,
+  "uid_inputs": {
+    "scripts/garden_guard/m21/honor_materials.gd.uid": "fd2c05dd29dd6f983a96eb2bd3db53983b39d14bbdb6153902fe42d817f91b98"
+  }
+}

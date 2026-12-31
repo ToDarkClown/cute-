@@ -1,0 +1,33 @@
+{
+  "phase": "before",
+  "ok": false,
+  "exit": 1,
+  "source_sha": {
+    "honor_book.gd": "c6b70aae9cd62d407fca229181ab5ed51d7b4b8df31557ae8d812c90c0f059bd",
+    "honor_components.gd": "79b13420bc33be97ce7c402cf942edef816b4cefe6f9f734d38d6a2c203670b8",
+    "honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+  },
+  "error": "; Rejected: not current live non-preview player host",
+  "engine_errors": [
+    "SCRIPT ERROR: Parse Error: Cannot infer the type of \"has_tube\" variable because the value doesn't have a set type.",
+    "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+    "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+    "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+    "SCRIPT ERROR: Compile Error: Failed to compile depended scripts.",
+    "ERROR: Failed to load script \"res://scripts/garden_guard/campaign.gd\" with error \"Compilation failed\".",
+    "SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.",
+    "SCRIPT ERROR: Invalid call. Nonexistent function 'select_campaign_music' in base 'Nil'.",
+    "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+  ],
+  "notes": [],
+  "seconds": 29.59,
+  "exited": true,
+  "frames": [],
+  "roots": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-6323f112554a4dc5b3127ae662cc7706\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-6323f112554a4dc5b3127ae662cc7706\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-6323f112554a4dc5b3127ae662cc7706\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-6323f112554a4dc5b3127ae662cc7706\\TMP"
+  },
+  "scope": "verified formal default campaign; isolated stub consent hash; genuine displayed profile; viewport input; not independent human QA"
+}

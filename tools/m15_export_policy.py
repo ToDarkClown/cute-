@@ -21,6 +21,7 @@ MEDIA = "data/campaign/player_media.bin"
 RAW = {".json", ".bin", ".txt", ".md"}
 RESOURCE = {".png",".svg",".wav",".mp3",".otf",".tres",".gd",".gdshader",".tscn",".gdextension"}
 M19R_WEBP = {"assets/garden_guard/m19r_album/"+x+".webp" for x in ("open_album","botanical_seal","closed_album")}
+from m21_player_delta import HONOR as M21_HONOR_WEBP
 AUX = {".import",".uid",".dll"}
 # Must never be an installed asset or a developer's real profile.
 BLOCK = {"scenes/garden_guard/app.tscn","scenes/garden_guard/m14_candidate.tscn"}
@@ -39,7 +40,7 @@ def split(files):
             raise ValueError("Unsafe player input: " + name)
         if path.suffix in RAW:
             raw.append(name)
-        elif path.suffix in RESOURCE or (path.suffix==".webp" and name in M19R_WEBP):
+        elif path.suffix in RESOURCE or (path.suffix==".webp" and (name in M19R_WEBP or name==M21_HONOR_WEBP)):
             resource.append("res://" + name)
         elif path.suffix not in AUX:
             raise ValueError("Unclassified player input: " + name)

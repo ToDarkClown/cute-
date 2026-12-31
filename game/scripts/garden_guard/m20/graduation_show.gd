@@ -11,6 +11,51 @@ var companions:Array[Texture2D]=[]
 var trophy:Texture2D
 var reveal:=0.0
 var animation:Tween
+var feedback_host:WeakRef
+var toast_shifted:=false
+
+# A manual replay can coincide with an already-live notice or currency effect.
+# Preserve its typography, animation, sound and actual lifetime. Only move a live
+# overlay that would intersect the photograph (never touch a modal or input).
+func _avoid_photo(item:Control,ink:Rect2,photo:Rect2,canvas:Rect2)->bool:
+	if not ink.intersects(photo):return false
+	var gap:=8.
+	var shifts:Array[Vector2]=[Vector2(0,photo.position.y-gap-ink.end.y),Vector2(0,photo.end.y+gap-ink.position.y),Vector2(photo.position.x-gap-ink.end.x,0),Vector2(photo.end.x+gap-ink.position.x,0)]
+	var best:=Vector2.INF
+	for shift:Vector2 in shifts:
+		var moved:=Rect2(ink.position+shift,ink.size)
+		if canvas.encloses(moved) and shift.length_squared()<best.length_squared():best=shift
+	if not best.is_finite():return false
+	# Transform a screen-space translation through the current parent; no second
+	# monitor-DPI multiplier or assumption about the modal/root canvas scale.
+	var basis:=item.get_global_transform_with_canvas()*item.get_transform().affine_inverse()
+	var inv:=basis.affine_inverse()
+	item.position+=inv*best-inv*Vector2.ZERO
+	return true
+
+func _place_late_notifications()->void:
+	if feedback_host==null or not is_visible_in_tree():return
+	var app=feedback_host.get_ref()
+	if not is_instance_valid(app) or not is_instance_valid(app.active_box) or not app.active_box.is_ancestor_of(self):return
+	var photo:=get_global_transform_with_canvas()*Rect2(Vector2.ZERO,size)
+	var canvas:Rect2=app.root.get_global_transform_with_canvas()*Rect2(Vector2.ZERO,app.root.size)
+	var toast:Control=app.toast_back
+	if is_instance_valid(toast) and toast.is_visible_in_tree() and toast.get_viewport()==get_viewport():
+		var box:=toast.get_global_transform_with_canvas()*Rect2(Vector2.ZERO,toast.size)
+		if _avoid_photo(toast,box.grow(3.),photo,canvas):toast_shifted=true
+	var layer:Control=app.resource_badges
+	if not is_instance_valid(layer) or not layer.is_visible_in_tree() or layer.get_viewport()!=get_viewport():return
+	for child in layer.get_children():
+		var value:=child.get_node_or_null("Value") as Label
+		if not is_instance_valid(value) or not value.is_visible_in_tree():continue
+		var box:=value.get_global_transform_with_canvas()*Rect2(Vector2.ZERO,value.size)
+		_avoid_photo(child,box.grow(12.),photo,canvas)
+
+func _exit_tree()->void:
+	if RenderingServer.frame_pre_draw.is_connected(_place_late_notifications):RenderingServer.frame_pre_draw.disconnect(_place_late_notifications)
+	if toast_shifted and feedback_host!=null:
+		var app=feedback_host.get_ref()
+		if is_instance_valid(app) and app.is_inside_tree():app.call_deferred("layout_notice")
 
 static func present(app,back:Callable,replay:bool)->bool:
 	if not is_instance_valid(app) or not back.is_valid() or not app.model.has_method("m19_honor_snapshot"):return false
@@ -31,6 +76,8 @@ static func present(app,back:Callable,replay:bool)->bool:
 		# Base art for the group photograph, not a claim about paid forms.
 		artboard.companions.append(app.art.portrait(str(companion.id)))
 	body.add_child(artboard)
+	artboard.feedback_host=weakref(app)
+	RenderingServer.frame_pre_draw.connect(artboard._place_late_notifications)
 	var title_line:=Label.new()
 	title_line.name="M20GraduationCaption";title_line.text="最初那畦萝卜，又开花了。"
 	title_line.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER

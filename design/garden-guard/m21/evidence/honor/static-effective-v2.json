@@ -1,0 +1,56 @@
+{
+  "scope": "static conformance, not runtime acceptance",
+  "supersedes": "static-inputs.json exact git-blob comparison; a pre-existing single CRLF causes historical medal bytes to differ from the Git LF blob; the actual checkout instead matches signed M19 SHA exactly. Original failure retained.",
+  "approved_disk_bytes": {
+    "game/scripts/garden_guard/m19/honor_model.gd": {
+      "actual": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2",
+      "expected": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2",
+      "exact": true
+    },
+    "game/scripts/garden_guard/m19/honors.gd": {
+      "actual": "08d5378ef5aa0f1fc07fe5ebcbf65e88163aaf0ee065c8dbdd746d1813bd4187",
+      "expected": "08d5378ef5aa0f1fc07fe5ebcbf65e88163aaf0ee065c8dbdd746d1813bd4187",
+      "exact": true
+    },
+    "game/scripts/garden_guard/m19/honor_index.gd": {
+      "actual": "efe1c838d1c429526b4b459ac90fe56ad0bf56f27c3f36eb84b3551b08cb90dd",
+      "expected": "efe1c838d1c429526b4b459ac90fe56ad0bf56f27c3f36eb84b3551b08cb90dd",
+      "exact": true
+    },
+    "game/scripts/garden_guard/m19/honor_illustration.gd": {
+      "actual": "235d7cfeaeb40341a2ca2a4cacbe19d494f672e3eee3e40f2621e76e0bc76407",
+      "expected": "235d7cfeaeb40341a2ca2a4cacbe19d494f672e3eee3e40f2621e76e0bc76407",
+      "exact": true
+    }
+  },
+  "counts": {
+    "maps": 300,
+    "regions": 6,
+    "boss_nodes": 14,
+    "boss_identities": 6,
+    "individual_map_treasure_keys": 891,
+    "partners": 8,
+    "distinct_lobby_covers": 9,
+    "new_icon_vector_masters": 6,
+    "routes": 16,
+    "stage_pairs": 32
+  },
+  "interpretation": "E1 and E2 are earned separately, never inferred from character preview",
+  "art": {
+    "design/garden-guard/m21/art_source/honor/cabinet_original.png": "1ff5fe3d47e50a6805c8c0f1799174392bda9267e5e19bc3e3dfe5447b5f48b6",
+    "game/assets/garden_guard/m21_honor/cabinet.webp": "21ec208aca8213f0119a6531a306c79628293d860ba638c109f8c575f90846b6"
+  },
+  "checked": {
+    "maps": true,
+    "regions": true,
+    "boss_nodes": true,
+    "boss_identities": true,
+    "individual_map_treasure_keys": true,
+    "partners": true,
+    "distinct_lobby_covers": true,
+    "new_icon_vector_masters": true,
+    "nine_registered_paintings_exist": true,
+    "img_size": true
+  },
+  "ok": true
+}

@@ -186,7 +186,10 @@ func draw_basket_target(origin:Vector2,entry:Vector2,lane:int,hp:int)->void:
 			var tex:Texture2D=app.cosmetic_visuals.scene_texture("scene_basket",id,"damaged" if hp<=2 else "default")
 			if tex!=null:
 				var seat:=Rect2(absfoot-Vector2(21,50),Vector2(42,38))
-				draw_texture_rect(tex,seat,false,app.cosmetic_visuals.scene_tint(id,hp<=2))
+				if id=="m18_basket_neon" and AbstractSkins18.tube_revision() and has_method("show_neon_basket"):
+					show_neon_basket(lane,tex,seat,app.cosmetic_visuals.scene_tint(id,hp<=2))
+				else:
+					draw_texture_rect(tex,seat,false,app.cosmetic_visuals.scene_tint(id,hp<=2))
 				scenery_feedback.register_flat(key,tex,Rect2(seat.position-origin,seat.size))
 	var b:Dictionary=app.model.state.battle
 	var stamp:=str([b.goal.hp,b.shield,app.modal_open,app.small_mode(),app.model.state.settings.large_text])

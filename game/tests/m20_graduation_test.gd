@@ -85,12 +85,35 @@ func observe_game()->void:
 	verify(total-initial_coins==int(receipt.applied),"sole currency change is the existing victory receipt")
 	var profile:Dictionary=m.state.profile.duplicate(true)
 	var state_keys:Array=profile.keys()
+	var profile_sample_ms:=Time.get_ticks_msec()
 	detail.merge({"wave_count":n_waves,"initial_wallet":initial_coins,"post_wallet":total,"receipt":receipt,"graduation":m.m19_honor_snapshot().graduation})
 	verify(not m.settle() and emits==1 and m.state.profile==profile,"duplicate settlement rejected, no duplicate honor/economy")
 	app.show_result()
-	await frames(7)
+	# M21: the same live positive float must finish (not be hidden or killed)
+	# before a photograph is allowed. Seven arbitrary frames checked the old bug.
+	var seen_float:=false;var collision:=false;var gold_capture:=false
+	var settle_start:=Time.get_ticks_msec();var deadline:=settle_start+35000
+	var seen_amounts:Array[String]=[]
+	var handoff_trace:Array=[]
+	var next_trace:=0
 	var show=view_node("M20GraduationPostcard")
+	while not is_instance_valid(show) and Time.get_ticks_msec()<deadline:
+		if Time.get_ticks_msec()-settle_start>=next_trace:
+			handoff_trace.append({"ms":Time.get_ticks_msec()-settle_start,"queued":host._graduation_run,"seen_result":host._graduation_result_seen,"host_process":host.is_processing(),"scheduled":host.scheduled,"mode":app.model.state.mode,"window":app.current_window().mode,"minimized":app.minimized_to_tray,"small":app.small_mode(),"result":view_node("ResultLevels")!=null,"modal":app.modal_open,"active_badges":app.resource_badges.get_child_count(),"notice_priority":app.notice_priority,"notice_seconds":app.toast_time,"wallet":m.state.profile.coins,"observer":app.observed_coins,"observer_profile_current":is_same(app.observed_profile,m.state.profile)})
+			next_trace+=1000
+		for node in app.resource_badges.get_children():
+			var val:Label=node.get_node_or_null("Value")
+			if val!=null and val.text.begins_with("获得金币"):
+				seen_float=true
+				if val.text not in seen_amounts:seen_amounts.append(val.text)
+				if not gold_capture and node.modulate.a>.92:
+					await source_capture("graduation-committed-payout");gold_capture=true
+		await frames(1);show=view_node("M20GraduationPostcard")
+		if is_instance_valid(show) and app.resource_badges.get_child_count()>0:collision=true
+	detail["M21_handoff"]={"trace":handoff_trace,"gold_texts":seen_amounts,"observed_float":seen_float,"float_in_first_photo_frame":collision,"receipt_already_committed":str(b.id) in m.state.profile.settled,"real_ms_to_photo":Time.get_ticks_msec()-settle_start}
 	if not require_(is_instance_valid(show),"committed result triggers real automatic show"):return
+	verify(not collision and app.resource_badges.get_child_count()==0,"real rendered badge lifetime completed before photograph, no gold overlay")
+	verify(seen_float and seen_amounts.size()==1,"one distinct visible gold amount on real result before ceremony")
 	verify(show.emblems.size()==6 and show.companions.size()==8 and not show.companions.has(null) and show.trophy!=null,"six earned regional stamps, eight real portraits, original trophy")
 	verify(show.companions[0]==app.art.portrait("bigmouth"),"approved current Corgi portrait from formal provider")
 	await source_capture("graduation-entrance")
@@ -120,7 +143,23 @@ func observe_game()->void:
 	await escape_real()
 	var book=view_node("M19HonorBook")
 	verify(is_instance_valid(book) and book.tab_id=="graduation","ESC restores graduation bookmark")
-	verify(m.state.profile==profile and state_keys==m.state.profile.keys() and emits==1,"view, skip and replay are strictly read-only")
+	# M21 permits precisely elapsed_ms to tick while a mainline result/book is open.
+	# Keep the exact legacy assertion when absent, and validate the timer itself
+	# against real elapsed time. No economic, entitlement, or extra field ignored.
+	var observed:Dictionary=m.state.profile.duplicate(true)
+	var before_readonly:Dictionary=profile.duplicate(true)
+	if profile.has("m21_online_gift"):
+		var new_state:Dictionary=observed.get("m21_online_gift",{}).duplicate(true)
+		var old_state:Dictionary=before_readonly["m21_online_gift"].duplicate(true)
+		var a:int=old_state.get("elapsed_ms",-1)
+		var z:int=new_state.get("elapsed_ms",-1)
+		var wall:=Time.get_ticks_msec()-profile_sample_ms
+		var expected_growth:=mini(wall,300000-a)
+		verify(a>=0 and z>=a and z<=300000 and absi(z-a-expected_growth)<800,"only real, bounded online gift elapsed time advanced during the ceremony")
+		old_state.erase("elapsed_ms");new_state.erase("elapsed_ms")
+		verify(new_state==old_state,"gift version, cycle and any other fields unchanged: no hidden claim")
+		observed.erase("m21_online_gift");before_readonly.erase("m21_online_gift")
+	verify(observed==before_readonly and state_keys==m.state.profile.keys() and emits==1,"view, skip and replay are strictly read-only on every non-clock field")
 	verify(m.m19_honor_snapshot().forms.owned==0,"graduation never fabricates paid evolution")
 	verify(host.save_checkpoint(),"normal isolated checkpoint remains valid")
 	detail["after_replay_source"]=Source20.inspect(host,app)

@@ -1,0 +1,66 @@
+{
+  "scope": "M21 complete-83 resource/registration checks only; no player, export or independent QA claim",
+  "sha256": {
+    "design/garden-guard/asset_registry.json": "36b27bc0fb6bf24c358da7bdedcca8f23d6ff1a965e2eb49207dd428bef8e54f",
+    "design/garden-guard/m21/art_source/gift/closed.png": "22df0462184bb5996065e2ad7c75f7d182be24da19bde0456e7ad401343ac799",
+    "design/garden-guard/m21/art_source/gift/ready.png": "a1ce2e9a76c69f1d156b149b9167795c27d2936241e97a67657ffbb673b55a0f",
+    "design/garden-guard/m21/art_source/m21_art_sources.json": "cf93174f2543b8bacff5f8d5b7dd45eb5a94e136f31f861517be3282d9e477e9",
+    "design/garden-guard/m21/evidence/gift-resource-20261231-092303-06f3908b/receipt.json": "0ec6314defa74ef3fcd9d370cd4e4f199eb183c93b749eea48c0f5e85a34f057",
+    "design/garden-guard/m21/evidence/import-20261231-092044-db2e050c/receipt.json": "d5fc6402104d18761bc9969a9f1f94a1b25a43945a5f6ca69137cb79ef400084",
+    "design/garden-guard/素材总登记表.md": "909994ca1185c2092a792ba8d61f3a9aab45e9114151ec70f469270d9fc3f2a3",
+    "game/assets/m21/gift/closed.png": "bf2117c25367c96f59a5a64f0aa305f05519a6aa8aae59ea2c5a589ca27e5b24",
+    "game/assets/m21/gift/closed.png.import": "e7ed3d96afae8b42c7319e1ed1c790e2bdcaa6f8370203ac6bb1fbad9919a504",
+    "game/assets/m21/gift/ready.png": "6ffcfe576153db6c2566487c747753c6663eeac56e1dba593974316ecd38dcc1",
+    "game/assets/m21/gift/ready.png.import": "f20abf49af1f5257d63c05f7ce8d3aafd7a9373c7102f194554e3d3b545fc8d0",
+    "game/export_presets.cfg": "98bb39af1c74ddae22ad00f8d46642503e29da73c084bb915d16f4818e39de23",
+    "game/scripts/garden_guard/campaign.gd": "d779507792ce9f3984a5df536a43f313e2276ffaaa541b2f81e239b85ca41a1e",
+    "game/scripts/garden_guard/economy/wallet.gd": "cc795f705e4dd48a138eed06c5c6b91264c2750295d9ce62195f646fdfd5f992",
+    "game/scripts/garden_guard/m14/save_store.gd": "3e5e1e738e9564b786d77c18dc764862a6513ab6bf9793b8cc96d5b515191d6c",
+    "game/scripts/garden_guard/m21/gift_rules.gd": "0e7c319e78a0c69189d38550c3a90f1b934b91f7a42b0bff91526244e8d1394b",
+    "game/scripts/garden_guard/m21/gift_rules.gd.uid": "578e69c0841cf29d742c2744d58cccf45596e57985d766c0b949e16bea228671",
+    "game/scripts/garden_guard/m21/online_gift.gd": "c2a30ac60a67c05adc078b52d20f3d8ee7064c0e890f8e4175c805ce83bef9b0",
+    "game/scripts/garden_guard/m21/online_gift.gd.uid": "1de3db84b7c5765da004bffa690c7f23396b7620b1dcdd21d4a8addbf5fdb3fd",
+    "game/tests/m21_gift_controlled.gd": "a7d14dfc21e193db9eafa751e2ab7afb690d359be5adf75317304ad5fdfadfcb",
+    "game/tests/m21_gift_controlled.gd.uid": "0bc7bcb3d2bea2191978dd4e9c527a819079d7472f56627e539dd8880755408e",
+    "game/tests/m21_gift_native.gd": "708d8597553f9dad934176c66ef78a8e3072d0448e692ee0de590b376248c93b",
+    "game/tests/m21_gift_native.gd.uid": "aefb1da0ab0a67043f2863c91513c7ebcce2878acb380b5e00c019cf05330dd3",
+    "tools/m21_player_delta.py": "e232bddfd6bffc8b276b96c261b0557048c0d2b31811d21006c55a9fc7489138",
+    "tools/m21_review_art.py": "7e8a7887a838f1e6d1ac2d13ed5fe2ec29a45674ebbe8cdcc3667eaf49d7157d",
+    "tools/m21_seal_player_source.py": "94147e67da94f856207903dc2a851cdfd8c3f51c0d661643fe3d3debc5311525",
+    "tools/policy_m21_player_delta.json": "43a057665d8d368483d3c0616d15cf35769d7150bdea855a0f22915e845394d3",
+    "tools/policy_m21_shared_followup.json": "921ac2b55cdddfeacf3d543c35d35485dc40cc376432b64bf1979b036991deed",
+    "tools/policy_m21_shared_player_delta.json": "36f3b407c72e0110b89f4d24798f33843a0a8c1a1cb5addec91623f3079812b3",
+    "tools/tests/test_m21_player_delta.py": "832537367ec839b1e840dfb63c4f44f327e62cdda60ce3fa491563ea7542869d"
+  },
+  "formal_assets": {
+    "files": 8428,
+    "resources": 3337,
+    "raw": 1828,
+    "literal_resource_edges": 2068,
+    "imported_logical": 540,
+    "actual_media_targets": 561,
+    "media_sha256": "35d713d3cddc14bb3b6eef2a41b9cc8b0040ed34e235ad89de4017ef7aeb1bf5",
+    "preset_sha256": "98bb39af1c74ddae22ad00f8d46642503e29da73c084bb915d16f4818e39de23",
+    "policy_sha256": "be8ee27c0372d9a149de27a3e3d484c271dd1459e2a3f0f377bb0765754e7d8e",
+    "m16_policy_sha256": "a40a8ab76502562ce55c116639f0af58481f4db7ebe42bc45ca28ccd36f2937b",
+    "m16r_policy_sha256": "b130db1dced01fdafa827a0c99355119214847eceb72f92e72b9c2091286e641"
+  },
+  "registered_assets": {
+    "files": 2469,
+    "assets": 2465,
+    "used": 2464,
+    "build_inputs": 1,
+    "unused": 0,
+    "non_asset": 4
+  },
+  "runtime_scripts": {
+    "count": 608,
+    "sha256": "d1d8842b726a9b21e81b270b7f795314053c634b00a7364aef157d4bf32d0ac7"
+  },
+  "verified_tests": 17,
+  "native": "design\\garden-guard\\m21\\evidence\\import-20261231-092044-db2e050c\\receipt.json",
+  "no_gift_baseline": {
+    "registered_assets_sha256": "e499456617e916c62081f13a786a4b14a5f49ec68aa3e1b39b4daf17ac8e8065",
+    "source_sha256": "36f3b407c72e0110b89f4d24798f33843a0a8c1a1cb5addec91623f3079812b3"
+  }
+}

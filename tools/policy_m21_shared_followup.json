@@ -1,0 +1,26 @@
+{
+  "previous": "36f3b407c72e0110b89f4d24798f33843a0a8c1a1cb5addec91623f3079812b3",
+  "receipt": {
+    "checks": 46,
+    "file": "design/garden-guard/m21/evidence/cross/20261231-002512-life-0a11c6e1/20261231-002512-life-23db555e/receipt.json",
+    "sha256": "4088e97b8312404a81f6b9cab2819089028d2e771e843d61d7953f584b15b285"
+  },
+  "revision": {
+    "scripts/garden_guard/campaign.gd": {
+      "after": "2f80762a7a5e99f57617d852dad381028a5a4b9f40eb51af6c0cebc9a2b68635",
+      "before": "2d8b352b1894ae727a6e13f242ec17681121bd9e55fc4a836f58f0259dd3ba2f"
+    }
+  },
+  "runtime_scripts": {
+    "after": {
+      "count": 606,
+      "sha256": "c544c8086798fd3e2d700ded7ec149774f1470b66665c5eb2bd264b8ebe50a13"
+    },
+    "before": {
+      "count": 606,
+      "sha256": "29944ec2e357b1133486ea2a62002bedec3b23f7cdc90078b9279d076db69e0b"
+    }
+  },
+  "schema": "gg.m21-shared-followup/1",
+  "scope": "Only the authorized introductory level-hint cross-mode fix; no new assets, population, music authorization, player storage or gift."
+}

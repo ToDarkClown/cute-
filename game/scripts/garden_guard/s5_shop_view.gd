@@ -6,6 +6,8 @@ const LandmarkHomes = preload("res://scripts/garden_guard/s7_4_landmark_homes.gd
 const BasketTerminal = preload("res://scripts/garden_guard/s7_basket_terminal.gd")
 const Wardrobe16=preload("res://scripts/garden_guard/m16_wardrobe.gd")
 const FunShop18=preload("res://scripts/garden_guard/m18_fun_shop.gd")
+const AbstractSkins18=preload("res://scripts/garden_guard/m18_abstract_skins.gd")
+const ShaderFinishes18=preload("res://scripts/garden_guard/m18_shader_finishes.gd")
 const BattleFlair18=preload("res://scripts/garden_guard/m18_battle_flair.gd")
 const COIN_SOURCE_HINT = "通关或在小院收菜可获得金币。"
 const STILL_ACTION := ""
@@ -1132,6 +1134,10 @@ func build_tile(item: Dictionary, owned: Array, formal: Dictionary, sparse := fa
 			var wearer := stage_picture(stage, 17 if embedded else 20)
 			set_trimmed_art(wearer, model_frames.get_frame_texture("idle", 0))
 		stage_picture(stage, 4).texture = app.cosmetic_visuals.item_texture(item.id)
+	elif item.id in AbstractSkins18.NEON_SHADER_SKUS and AbstractSkins18.tube_revision():
+		var pic := stage_picture(stage, 0)
+		pic.texture = app.cosmetic_visuals.item_texture(item.id)
+		pic.material = ShaderFinishes18.neon_material("default", 1.0, app.model.state.settings.reduced_motion, 1.0)
 	else:
 		set_trimmed_art(stage_picture(stage, 5 if embedded and is_scene_target() else 9), app.cosmetic_visuals.item_texture(item.id))
 	var copy: VBoxContainer = column(content) if embedded else content
@@ -1449,6 +1455,7 @@ func refresh_preview() -> void:
 		preview_sprite.pause()
 		var loadout = app.model.cosmetic_shop.outfit(app.model.state.profile, target) if comparing else draft()
 		if target == "scene_home":
+			scene_preview.material = null
 			var global_hid := str(loadout.get(FunShop18.HOME_GLOBAL_SLOT, ""))
 			if str(selected.get("slot", "")) == FunShop18.HOME_GLOBAL_SLOT or (not global_hid.is_empty() and home_region in ["all", "global"]):
 				var show_hid := global_hid
@@ -1467,6 +1474,7 @@ func refresh_preview() -> void:
 			return
 		var id: String = loadout.get("skin", "")
 		if target == "scene_basket" and id.is_empty():
+			scene_preview.material = null
 			var snow := LandmarkHomes.resolve_region_id(app.model, app.model.state.battle) == "region-05"
 			var basket: Texture2D = app.art.texture(BasketTerminal.base_alias(snow, false))
 			if basket != null:
@@ -1476,6 +1484,7 @@ func refresh_preview() -> void:
 		var variant = "daikon" if target == "scene_seed" and scene_variant == "default" else scene_variant
 		scene_preview.texture = app.cosmetic_visuals.garden_scene_texture(target, id, variant) if embedded else app.cosmetic_visuals.scene_texture(target, id, variant)
 		scene_preview.modulate = app.cosmetic_visuals.scene_tint(id, variant == "damaged")
+		scene_preview.material = ShaderFinishes18.neon_material("default", 1.0, app.model.state.settings.reduced_motion, 1.0) if (id in AbstractSkins18.NEON_SHADER_SKUS and AbstractSkins18.tube_revision()) else null
 		return
 	previously_previewed_scene = false
 	var sprite = preview_actor_sprite()

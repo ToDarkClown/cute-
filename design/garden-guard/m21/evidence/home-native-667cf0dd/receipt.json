@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "scope": "controlled formal runtime; not a natural 300-level clear and not independent QA",
+  "kind": "home",
+  "native": true,
+  "independent_live_gates": 34,
+  "preflight": {
+    "project": "D:\\code\\rabbit new art\\cute-\\game",
+    "main": "res://scenes/garden_guard/campaign.tscn",
+    "namespace": "GardenGuard",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "configured_only": true
+  },
+  "process_exit": 0,
+  "process_gone": true,
+  "seconds": 46.25,
+  "isolation": "D:\\code\\rabbit new art\\cute-\\tmp\\s5_m20_home_edges_667cf0ddcd0c47d4bde25c255e0c8b01",
+  "checks": 155,
+  "errors": [],
+  "notes": [],
+  "failures": [],
+  "shots": [
+    "G001-geometry-west-damaged.png",
+    "G001-geometry-west-normal.png",
+    "G004-geometry-east-damaged.png",
+    "G004-geometry-east-normal.png",
+    "G006-geometry-north-damaged.png",
+    "G006-geometry-north-normal.png",
+    "G012-geometry-south-damaged.png",
+    "G012-geometry-south-normal.png",
+    "G201-special-map-real-skin.png",
+    "G201-special-map-unequipped.png",
+    "G278-special-map-real-skin.png",
+    "G278-special-map-unequipped.png"
+  ]
+}

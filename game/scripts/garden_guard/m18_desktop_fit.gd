@@ -4,6 +4,8 @@ extends RefCounted
 ## can slide rather than making the body (or every other item) smaller. Long
 ## feathers keep their aspect ratio. Nothing here is a Control or an input area.
 const PASS := [&"plate", &"seat", &"wings", &"rear_flight", &"front_flight", &"weather", &"title"]
+const AbstractSkins18 = preload("res://scripts/garden_guard/m18_abstract_skins.gd")
+const ShaderFinishes18 = preload("res://scripts/garden_guard/m18_shader_finishes.gd")
 var _owner: WeakRef
 var _slots: Array[Node2D] = []
 
@@ -174,5 +176,10 @@ func sync(fx) -> void:
 			var dy := safe.position.y + 1.5 + hover + 2.*float(fx.motion.rest) - box.position.y
 			pre = to_pet.affine_inverse() * Transform2D(0.,Vector2(0,dy)) * to_pet * pre
 		slot.self_modulate = fx.body.self_modulate # Parent self_modulate is deliberately not inherited by CanvasItem.
+		var want_neon: bool = AbstractSkins18.tube_revision() and (
+			(kind == &"wings" and fx.motion.styles.get("wing_fx", "") == "tube")
+			or (kind in [&"rear_flight", &"front_flight"] and fx.motion.styles.get("companion_fx", "") == "copy")
+		)
+		slot.material = ShaderFinishes18.neon_material("default", 1.0, fx.reduced_motion, 1.0, true) if want_neon else null
 		slot.transform = pre * _placement(to_pet*pre, ink, safe, nudge)
 		slot.queue_redraw()

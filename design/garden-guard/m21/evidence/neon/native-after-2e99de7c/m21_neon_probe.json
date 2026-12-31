@@ -1,0 +1,2333 @@
+{
+  "case": "after",
+  "checks": [
+    {
+      "label": "actual default scene and fresh formal account; no candidate slot",
+      "ok": true
+    },
+    {
+      "label": "resolve project main scene like a normal launch",
+      "ok": true
+    },
+    {
+      "label": "formal root actually instantiated",
+      "ok": true
+    },
+    {
+      "label": "default player initialized without debug override",
+      "ok": true
+    },
+    {
+      "label": "normal wallet, no dev/quick/QA host or model",
+      "ok": true
+    },
+    {
+      "label": "same-process M20 formal source: []",
+      "ok": true
+    },
+    {
+      "label": "known C fixture G146",
+      "ok": true
+    },
+    {
+      "label": "normal player accepts actual travel G146",
+      "ok": true
+    },
+    {
+      "label": "actual frozen map mounted G146 ",
+      "ok": true
+    },
+    {
+      "label": "M20 provenance: []",
+      "ok": true
+    },
+    {
+      "label": "official player, current Corgi/F1, frozen level, real free placement, non-preview",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip bigmouth ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G146 bigmouth",
+      "ok": true
+    },
+    {
+      "label": "real paid E1 bigmouth",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G146 claude",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip mushroom ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G146 mushroom",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip healer ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G146 healer",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip deepseek ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G146 deepseek",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip longneck ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G146 longneck",
+      "ok": true
+    },
+    {
+      "label": "real paid E1 longneck",
+      "ok": true
+    },
+    {
+      "label": "real paid E2 longneck",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip fog ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G146 fog",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip bell ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G146 bell",
+      "ok": true
+    },
+    {
+      "label": "actually bound bigmouth 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound claude 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound mushroom 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound healer 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound deepseek 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound longneck 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound fog 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound bell 1",
+      "ok": true
+    },
+    {
+      "label": "截图 G146-after-default",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "green companion is an equipped follower in a single rig",
+      "ok": true
+    },
+    {
+      "label": "existing holo uses a shader",
+      "ok": true
+    },
+    {
+      "label": "combined finish holo",
+      "ok": true
+    },
+    {
+      "label": "截图 G146-after-holo",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "green companion is an equipped follower in a single rig",
+      "ok": true
+    },
+    {
+      "label": "existing gold uses a shader",
+      "ok": true
+    },
+    {
+      "label": "combined finish gold",
+      "ok": true
+    },
+    {
+      "label": "截图 G146-after-gold",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "green companion is an equipped follower in a single rig",
+      "ok": true
+    },
+    {
+      "label": "existing missing uses a shader",
+      "ok": true
+    },
+    {
+      "label": "combined finish missing",
+      "ok": true
+    },
+    {
+      "label": "截图 G146-after-missing",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "green companion is an equipped follower in a single rig",
+      "ok": true
+    },
+    {
+      "label": "existing glitch uses a shader",
+      "ok": true
+    },
+    {
+      "label": "combined finish glitch",
+      "ok": true
+    },
+    {
+      "label": "截图 G146-after-glitch",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "green companion is an equipped follower in a single rig",
+      "ok": true
+    },
+    {
+      "label": "existing mosaic uses a shader",
+      "ok": true
+    },
+    {
+      "label": "combined finish mosaic",
+      "ok": true
+    },
+    {
+      "label": "截图 G146-after-mosaic",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "green companion is an equipped follower in a single rig",
+      "ok": true
+    },
+    {
+      "label": "legacy checker backing plate is still enabled on this wearer",
+      "ok": true
+    },
+    {
+      "label": "截图 G146-after-fakepng",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "non-stick liquid cat still uses the exact original rainbow shader",
+      "ok": true
+    },
+    {
+      "label": "截图 G146-after-ordinary-skin-holo",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "unequipping restores default and removes only the miniature",
+      "ok": true
+    },
+    {
+      "label": "real waves and eight wearing units in G146",
+      "ok": true
+    },
+    {
+      "label": "截图 G146-after-battle",
+      "ok": true
+    },
+    {
+      "label": "known C fixture G144",
+      "ok": true
+    },
+    {
+      "label": "normal player accepts actual travel G144",
+      "ok": true
+    },
+    {
+      "label": "actual frozen map mounted G144 ",
+      "ok": true
+    },
+    {
+      "label": "M20 provenance: []",
+      "ok": true
+    },
+    {
+      "label": "official player, current Corgi/F1, frozen level, real free placement, non-preview",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip bigmouth ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G144 bigmouth",
+      "ok": true
+    },
+    {
+      "label": "real paid E1 bigmouth",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G144 claude",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip mushroom ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G144 mushroom",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip healer ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G144 healer",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip deepseek ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G144 deepseek",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip longneck ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G144 longneck",
+      "ok": true
+    },
+    {
+      "label": "real paid E1 longneck",
+      "ok": true
+    },
+    {
+      "label": "real paid E2 longneck",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip fog ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G144 fog",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip bell ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G144 bell",
+      "ok": true
+    },
+    {
+      "label": "actually bound bigmouth 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound claude 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound mushroom 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound healer 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound deepseek 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound longneck 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound fog 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound bell 1",
+      "ok": true
+    },
+    {
+      "label": "截图 G144-after-default",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "green companion is an equipped follower in a single rig",
+      "ok": true
+    },
+    {
+      "label": "existing holo uses a shader",
+      "ok": true
+    },
+    {
+      "label": "combined finish holo",
+      "ok": true
+    },
+    {
+      "label": "截图 G144-after-holo",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "unequipping restores default and removes only the miniature",
+      "ok": true
+    },
+    {
+      "label": "real waves and eight wearing units in G144",
+      "ok": true
+    },
+    {
+      "label": "截图 G144-after-battle",
+      "ok": true
+    },
+    {
+      "label": "known C fixture G203",
+      "ok": true
+    },
+    {
+      "label": "normal player accepts actual travel G203",
+      "ok": true
+    },
+    {
+      "label": "actual frozen map mounted G203 ",
+      "ok": true
+    },
+    {
+      "label": "M20 provenance: []",
+      "ok": true
+    },
+    {
+      "label": "official player, current Corgi/F1, frozen level, real free placement, non-preview",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip bigmouth ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G203 bigmouth",
+      "ok": true
+    },
+    {
+      "label": "real paid E1 bigmouth",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G203 claude",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip mushroom ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G203 mushroom",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip healer ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G203 healer",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip deepseek ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G203 deepseek",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip longneck ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G203 longneck",
+      "ok": true
+    },
+    {
+      "label": "real paid E1 longneck",
+      "ok": true
+    },
+    {
+      "label": "real paid E2 longneck",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip fog ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G203 fog",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip bell ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G203 bell",
+      "ok": true
+    },
+    {
+      "label": "actually bound bigmouth 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound claude 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound mushroom 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound healer 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound deepseek 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound longneck 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound fog 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound bell 1",
+      "ok": true
+    },
+    {
+      "label": "截图 G203-after-default",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "green companion is an equipped follower in a single rig",
+      "ok": true
+    },
+    {
+      "label": "existing holo uses a shader",
+      "ok": true
+    },
+    {
+      "label": "combined finish holo",
+      "ok": true
+    },
+    {
+      "label": "截图 G203-after-holo",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "unequipping restores default and removes only the miniature",
+      "ok": true
+    },
+    {
+      "label": "real waves and eight wearing units in G203",
+      "ok": true
+    },
+    {
+      "label": "截图 G203-after-battle",
+      "ok": true
+    },
+    {
+      "label": "known C fixture G126",
+      "ok": true
+    },
+    {
+      "label": "normal player accepts actual travel G126",
+      "ok": true
+    },
+    {
+      "label": "actual frozen map mounted G126 ",
+      "ok": true
+    },
+    {
+      "label": "M20 provenance: []",
+      "ok": true
+    },
+    {
+      "label": "official player, current Corgi/F1, frozen level, real free placement, non-preview",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip bigmouth ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G126 bigmouth",
+      "ok": true
+    },
+    {
+      "label": "real paid E1 bigmouth",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G126 claude",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip mushroom ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G126 mushroom",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip healer ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G126 healer",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip deepseek ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G126 deepseek",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip longneck ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G126 longneck",
+      "ok": true
+    },
+    {
+      "label": "real paid E1 longneck",
+      "ok": true
+    },
+    {
+      "label": "real paid E2 longneck",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip fog ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G126 fog",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip bell ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G126 bell",
+      "ok": true
+    },
+    {
+      "label": "actually bound bigmouth 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound claude 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound mushroom 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound healer 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound deepseek 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound longneck 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound fog 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound bell 1",
+      "ok": true
+    },
+    {
+      "label": "截图 G126-after-default",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "green companion is an equipped follower in a single rig",
+      "ok": true
+    },
+    {
+      "label": "existing holo uses a shader",
+      "ok": true
+    },
+    {
+      "label": "combined finish holo",
+      "ok": true
+    },
+    {
+      "label": "截图 G126-after-holo",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "unequipping restores default and removes only the miniature",
+      "ok": true
+    },
+    {
+      "label": "real waves and eight wearing units in G126",
+      "ok": true
+    },
+    {
+      "label": "截图 G126-after-battle",
+      "ok": true
+    },
+    {
+      "label": "known C fixture G131",
+      "ok": true
+    },
+    {
+      "label": "normal player accepts actual travel G131",
+      "ok": true
+    },
+    {
+      "label": "actual frozen map mounted G131 ",
+      "ok": true
+    },
+    {
+      "label": "M20 provenance: []",
+      "ok": true
+    },
+    {
+      "label": "official player, current Corgi/F1, frozen level, real free placement, non-preview",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip bigmouth ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G131 bigmouth",
+      "ok": true
+    },
+    {
+      "label": "real paid E1 bigmouth",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G131 claude",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip mushroom ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G131 mushroom",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip healer ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G131 healer",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip deepseek ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G131 deepseek",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip longneck ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G131 longneck",
+      "ok": true
+    },
+    {
+      "label": "real paid E1 longneck",
+      "ok": true
+    },
+    {
+      "label": "real paid E2 longneck",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip fog ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G131 fog",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip bell ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G131 bell",
+      "ok": true
+    },
+    {
+      "label": "actually bound bigmouth 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound claude 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound mushroom 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound healer 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound deepseek 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound longneck 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound fog 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound bell 1",
+      "ok": true
+    },
+    {
+      "label": "截图 G131-after-default",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "green companion is an equipped follower in a single rig",
+      "ok": true
+    },
+    {
+      "label": "existing holo uses a shader",
+      "ok": true
+    },
+    {
+      "label": "combined finish holo",
+      "ok": true
+    },
+    {
+      "label": "截图 G131-after-holo",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "unequipping restores default and removes only the miniature",
+      "ok": true
+    },
+    {
+      "label": "real waves and eight wearing units in G131",
+      "ok": true
+    },
+    {
+      "label": "截图 G131-after-battle",
+      "ok": true
+    },
+    {
+      "label": "known C fixture G137",
+      "ok": true
+    },
+    {
+      "label": "normal player accepts actual travel G137",
+      "ok": true
+    },
+    {
+      "label": "actual frozen map mounted G137 ",
+      "ok": true
+    },
+    {
+      "label": "M20 provenance: []",
+      "ok": true
+    },
+    {
+      "label": "official player, current Corgi/F1, frozen level, real free placement, non-preview",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip bigmouth ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G137 bigmouth",
+      "ok": true
+    },
+    {
+      "label": "real paid E1 bigmouth",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G137 claude",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip mushroom ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G137 mushroom",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip healer ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G137 healer",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip deepseek ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G137 deepseek",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip longneck ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G137 longneck",
+      "ok": true
+    },
+    {
+      "label": "real paid E1 longneck",
+      "ok": true
+    },
+    {
+      "label": "real paid E2 longneck",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip fog ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G137 fog",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip bell ",
+      "ok": true
+    },
+    {
+      "label": "legal recruit in G137 bell",
+      "ok": true
+    },
+    {
+      "label": "actually bound bigmouth 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound claude 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound mushroom 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound healer 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound deepseek 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound longneck 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound fog 1",
+      "ok": true
+    },
+    {
+      "label": "actually bound bell 1",
+      "ok": true
+    },
+    {
+      "label": "截图 G137-after-default",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "green companion is an equipped follower in a single rig",
+      "ok": true
+    },
+    {
+      "label": "existing holo uses a shader",
+      "ok": true
+    },
+    {
+      "label": "combined finish holo",
+      "ok": true
+    },
+    {
+      "label": "截图 G137-after-holo",
+      "ok": true
+    },
+    {
+      "label": "isolated M18 owned items: real equip claude ",
+      "ok": true
+    },
+    {
+      "label": "unequipping restores default and removes only the miniature",
+      "ok": true
+    },
+    {
+      "label": "real waves and eight wearing units in G137",
+      "ok": true
+    },
+    {
+      "label": "截图 G137-after-battle",
+      "ok": true
+    }
+  ],
+  "complete": true,
+  "failures": [],
+  "opening": {
+    "actual_user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata/GardenGuard",
+    "cleared": [],
+    "engine": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "entry_check": {
+      "isolated_expected": "D:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata/GardenGuard",
+      "namespace": "GardenGuard",
+      "old_override_absent": true,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata/GardenGuard"
+    },
+    "fresh_slot": true,
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "id": "G001",
+    "initial_wallet": 6000,
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "namespace": "GardenGuard",
+    "scene": "res://scenes/garden_guard/campaign.tscn",
+    "source_witness": {
+      "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+      "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+      "battle_gid": "G001",
+      "candidate_id": "G001-6ffab6003361b40514",
+      "current_art": true,
+      "default_scene": "res://scenes/garden_guard/campaign.tscn",
+      "dirs": {
+        "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata",
+        "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/localappdata",
+        "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/temp",
+        "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/tmp"
+      },
+      "display": "Windows",
+      "engine": "4.7.2-stable (official)",
+      "free_layout": true,
+      "gid": "G001",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+      "issues": [],
+      "layout_cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "map": {
+        "actual_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+        "expected_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+        "path": "res://data/m14/levels/G001.map.bin"
+      },
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "namespace": "GardenGuard",
+      "ok": true,
+      "packet": {
+        "actual_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+        "expected_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+        "path": "res://data/m14/levels/G001.packet.bin"
+      },
+      "pad_count": 64,
+      "player_meta": true,
+      "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+      "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+      "preview": false,
+      "project": "D:/code/rabbit new art/cute-/game/",
+      "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+      "requested_preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "schema": "gg.formal-source/1",
+      "scope": "formal-default",
+      "script_sha256": {
+        "res://scripts/garden_guard/campaign.gd": "2f80762a7a5e99f57617d852dad381028a5a4b9f40eb51af6c0cebc9a2b68635",
+        "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+        "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+        "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+        "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+      },
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata/GardenGuard/"
+    }
+  },
+  "probe": {
+    "provenance": {
+      "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+      "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+      "battle_gid": "G137",
+      "candidate_id": "G137-be3f0bb1308a9f9099",
+      "current_art": true,
+      "default_scene": "res://scenes/garden_guard/campaign.tscn",
+      "dirs": {
+        "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata",
+        "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/localappdata",
+        "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/temp",
+        "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/tmp"
+      },
+      "display": "Windows",
+      "engine": "4.7.2-stable (official)",
+      "free_layout": true,
+      "gid": "G137",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+      "issues": [],
+      "layout_cells": [
+        2,
+        3,
+        14,
+        16,
+        17,
+        18,
+        20,
+        30,
+        31,
+        32,
+        33,
+        35,
+        39,
+        41,
+        43,
+        45,
+        50,
+        59,
+        60,
+        71,
+        72,
+        74,
+        75,
+        78,
+        80,
+        81,
+        87,
+        89,
+        93,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "map": {
+        "actual_sha256": "82ff4c319b20a98b95abd1dd09404ad3ba1d9c58a01e270958099d5d71cd6f4f",
+        "expected_sha256": "82ff4c319b20a98b95abd1dd09404ad3ba1d9c58a01e270958099d5d71cd6f4f",
+        "path": "res://data/m14/levels/G137.map.bin"
+      },
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "namespace": "GardenGuard",
+      "ok": true,
+      "packet": {
+        "actual_sha256": "bd4eff848c4bdbf411f17fb71c4dfc5b50ece6f36f18c686e04cd88ec3e46ebe",
+        "expected_sha256": "bd4eff848c4bdbf411f17fb71c4dfc5b50ece6f36f18c686e04cd88ec3e46ebe",
+        "path": "res://data/m14/levels/G137.packet.bin"
+      },
+      "pad_count": 44,
+      "player_meta": true,
+      "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+      "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+      "preview": false,
+      "project": "D:/code/rabbit new art/cute-/game/",
+      "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+      "requested_preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "schema": "gg.formal-source/1",
+      "scope": "formal-default",
+      "script_sha256": {
+        "res://scripts/garden_guard/campaign.gd": "2f80762a7a5e99f57617d852dad381028a5a4b9f40eb51af6c0cebc9a2b68635",
+        "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+        "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+        "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+        "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+      },
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata/GardenGuard/"
+    },
+    "source": {
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "candidate": "G137-be3f0bb1308a9f9099",
+      "free": true,
+      "gid": "G137",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "m12": true,
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "player": true,
+      "preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user": "D:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata/GardenGuard/",
+      "view": "res://scripts/garden_guard/m14/render_view.gd",
+      "view_size": "(2680, 1508)"
+    },
+    "zones": [
+      {
+        "actual": [
+          [
+            "bigmouth",
+            "bigmouth_bump_1",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png"
+          ],
+          [
+            "claude",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/battle.png"
+          ],
+          [
+            "mushroom",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/battle.png"
+          ],
+          [
+            "healer",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/battle.png"
+          ],
+          [
+            "deepseek",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/battle.png"
+          ],
+          [
+            "longneck",
+            "longneck_pierce_2",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_pierce_2.png"
+          ],
+          [
+            "fog",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/battle.png"
+          ],
+          [
+            "bell",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/battle.png"
+          ]
+        ],
+        "gid": "G146",
+        "source": {
+          "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+          "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+          "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+          "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+          "battle_gid": "G146",
+          "candidate_id": "G146-69c4d5f405572fee95",
+          "current_art": true,
+          "default_scene": "res://scenes/garden_guard/campaign.tscn",
+          "dirs": {
+            "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata",
+            "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/localappdata",
+            "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/temp",
+            "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/tmp"
+          },
+          "display": "Windows",
+          "engine": "4.7.2-stable (official)",
+          "free_layout": true,
+          "gid": "G146",
+          "host": "res://scripts/garden_guard/campaign.gd",
+          "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+          "issues": [],
+          "layout_cells": [
+            14,
+            15,
+            16,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            30,
+            38,
+            39,
+            40,
+            45,
+            47,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            62,
+            63,
+            64,
+            74,
+            79,
+            84,
+            85,
+            89,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            102,
+            103,
+            104,
+            117,
+            118,
+            119
+          ],
+          "map": {
+            "actual_sha256": "d0c02ee57db4fe457f4da463213985bc9e41929863cd05ff70d379e5b710b63b",
+            "expected_sha256": "d0c02ee57db4fe457f4da463213985bc9e41929863cd05ff70d379e5b710b63b",
+            "path": "res://data/m14/levels/G146.map.bin"
+          },
+          "model": "res://scripts/garden_guard/m19/honor_model.gd",
+          "namespace": "GardenGuard",
+          "ok": true,
+          "packet": {
+            "actual_sha256": "7cf65d1ffa60cc3e29bd2b3a59e7a7585841db84f178bc8021d8f2c270957c32",
+            "expected_sha256": "7cf65d1ffa60cc3e29bd2b3a59e7a7585841db84f178bc8021d8f2c270957c32",
+            "path": "res://data/m14/levels/G146.packet.bin"
+          },
+          "pad_count": 43,
+          "player_meta": true,
+          "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+          "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+          "preview": false,
+          "project": "D:/code/rabbit new art/cute-/game/",
+          "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+          "requested_preview": false,
+          "scene": "res://scenes/garden_guard/campaign.tscn",
+          "schema": "gg.formal-source/1",
+          "scope": "formal-default",
+          "script_sha256": {
+            "res://scripts/garden_guard/campaign.gd": "2f80762a7a5e99f57617d852dad381028a5a4b9f40eb51af6c0cebc9a2b68635",
+            "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+            "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+            "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+            "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+          },
+          "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata/GardenGuard/"
+        }
+      },
+      {
+        "actual": [
+          [
+            "bigmouth",
+            "bigmouth_bump_1",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png"
+          ],
+          [
+            "claude",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/battle.png"
+          ],
+          [
+            "mushroom",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/battle.png"
+          ],
+          [
+            "healer",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/battle.png"
+          ],
+          [
+            "deepseek",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/battle.png"
+          ],
+          [
+            "longneck",
+            "longneck_pierce_2",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_pierce_2.png"
+          ],
+          [
+            "fog",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/battle.png"
+          ],
+          [
+            "bell",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/battle.png"
+          ]
+        ],
+        "gid": "G144",
+        "source": {
+          "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+          "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+          "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+          "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+          "battle_gid": "G144",
+          "candidate_id": "G144-d511aede6e6c6017d8",
+          "current_art": true,
+          "default_scene": "res://scenes/garden_guard/campaign.tscn",
+          "dirs": {
+            "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata",
+            "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/localappdata",
+            "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/temp",
+            "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/tmp"
+          },
+          "display": "Windows",
+          "engine": "4.7.2-stable (official)",
+          "free_layout": true,
+          "gid": "G144",
+          "host": "res://scripts/garden_guard/campaign.gd",
+          "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+          "issues": [],
+          "layout_cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            16,
+            17,
+            18,
+            28,
+            29,
+            33,
+            38,
+            45,
+            46,
+            48,
+            53,
+            56,
+            60,
+            61,
+            66,
+            67,
+            68,
+            75,
+            80,
+            81,
+            82,
+            83,
+            84,
+            92,
+            93,
+            101,
+            103,
+            105,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118
+          ],
+          "map": {
+            "actual_sha256": "68145f03844ac4c8916f1d9ffc8fd416945ce7f7d4b8c55ea377825f739ad1a6",
+            "expected_sha256": "68145f03844ac4c8916f1d9ffc8fd416945ce7f7d4b8c55ea377825f739ad1a6",
+            "path": "res://data/m14/levels/G144.map.bin"
+          },
+          "model": "res://scripts/garden_guard/m19/honor_model.gd",
+          "namespace": "GardenGuard",
+          "ok": true,
+          "packet": {
+            "actual_sha256": "c49f173be64184dd193f343e06da3b6f14f4210843d377aa6259c402e96b0718",
+            "expected_sha256": "c49f173be64184dd193f343e06da3b6f14f4210843d377aa6259c402e96b0718",
+            "path": "res://data/m14/levels/G144.packet.bin"
+          },
+          "pad_count": 49,
+          "player_meta": true,
+          "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+          "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+          "preview": false,
+          "project": "D:/code/rabbit new art/cute-/game/",
+          "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+          "requested_preview": false,
+          "scene": "res://scenes/garden_guard/campaign.tscn",
+          "schema": "gg.formal-source/1",
+          "scope": "formal-default",
+          "script_sha256": {
+            "res://scripts/garden_guard/campaign.gd": "2f80762a7a5e99f57617d852dad381028a5a4b9f40eb51af6c0cebc9a2b68635",
+            "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+            "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+            "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+            "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+          },
+          "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata/GardenGuard/"
+        }
+      },
+      {
+        "actual": [
+          [
+            "bigmouth",
+            "bigmouth_bump_1",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png"
+          ],
+          [
+            "claude",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/battle.png"
+          ],
+          [
+            "mushroom",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/battle.png"
+          ],
+          [
+            "healer",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/battle.png"
+          ],
+          [
+            "deepseek",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/battle.png"
+          ],
+          [
+            "longneck",
+            "longneck_pierce_2",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_pierce_2.png"
+          ],
+          [
+            "fog",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/battle.png"
+          ],
+          [
+            "bell",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/battle.png"
+          ]
+        ],
+        "gid": "G203",
+        "source": {
+          "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+          "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+          "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+          "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+          "battle_gid": "G203",
+          "candidate_id": "G203-804975cc6836734d42",
+          "current_art": true,
+          "default_scene": "res://scenes/garden_guard/campaign.tscn",
+          "dirs": {
+            "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata",
+            "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/localappdata",
+            "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/temp",
+            "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/tmp"
+          },
+          "display": "Windows",
+          "engine": "4.7.2-stable (official)",
+          "free_layout": true,
+          "gid": "G203",
+          "host": "res://scripts/garden_guard/campaign.gd",
+          "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+          "issues": [],
+          "layout_cells": [
+            0,
+            1,
+            13,
+            14,
+            15,
+            18,
+            19,
+            25,
+            26,
+            29,
+            30,
+            32,
+            33,
+            34,
+            40,
+            41,
+            42,
+            44,
+            45,
+            47,
+            48,
+            53,
+            55,
+            56,
+            57,
+            59,
+            60,
+            68,
+            69,
+            70,
+            74,
+            75,
+            82,
+            91,
+            92,
+            97,
+            99,
+            100,
+            105
+          ],
+          "map": {
+            "actual_sha256": "befd00bdd6fb234e119fb80a6a2466999beb1c87e0be92d4b208473faff66fa6",
+            "expected_sha256": "befd00bdd6fb234e119fb80a6a2466999beb1c87e0be92d4b208473faff66fa6",
+            "path": "res://data/m14/levels/G203.map.bin"
+          },
+          "model": "res://scripts/garden_guard/m19/honor_model.gd",
+          "namespace": "GardenGuard",
+          "ok": true,
+          "packet": {
+            "actual_sha256": "7c9a92b5a94304e40e30c9f6aa7b7d62c252478e4f19f110a41bc35a461dca3c",
+            "expected_sha256": "7c9a92b5a94304e40e30c9f6aa7b7d62c252478e4f19f110a41bc35a461dca3c",
+            "path": "res://data/m14/levels/G203.packet.bin"
+          },
+          "pad_count": 39,
+          "player_meta": true,
+          "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+          "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+          "preview": false,
+          "project": "D:/code/rabbit new art/cute-/game/",
+          "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+          "requested_preview": false,
+          "scene": "res://scenes/garden_guard/campaign.tscn",
+          "schema": "gg.formal-source/1",
+          "scope": "formal-default",
+          "script_sha256": {
+            "res://scripts/garden_guard/campaign.gd": "2f80762a7a5e99f57617d852dad381028a5a4b9f40eb51af6c0cebc9a2b68635",
+            "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+            "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+            "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+            "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+          },
+          "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata/GardenGuard/"
+        }
+      },
+      {
+        "actual": [
+          [
+            "bigmouth",
+            "bigmouth_bump_1",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png"
+          ],
+          [
+            "claude",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/battle.png"
+          ],
+          [
+            "mushroom",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/battle.png"
+          ],
+          [
+            "healer",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/battle.png"
+          ],
+          [
+            "deepseek",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/battle.png"
+          ],
+          [
+            "longneck",
+            "longneck_pierce_2",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_pierce_2.png"
+          ],
+          [
+            "fog",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/battle.png"
+          ],
+          [
+            "bell",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/battle.png"
+          ]
+        ],
+        "gid": "G126",
+        "source": {
+          "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+          "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+          "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+          "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+          "battle_gid": "G126",
+          "candidate_id": "G126-6f5a1ffc45bd0a1011",
+          "current_art": true,
+          "default_scene": "res://scenes/garden_guard/campaign.tscn",
+          "dirs": {
+            "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata",
+            "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/localappdata",
+            "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/temp",
+            "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/tmp"
+          },
+          "display": "Windows",
+          "engine": "4.7.2-stable (official)",
+          "free_layout": true,
+          "gid": "G126",
+          "host": "res://scripts/garden_guard/campaign.gd",
+          "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+          "issues": [],
+          "layout_cells": [
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            16,
+            17,
+            18,
+            19,
+            20,
+            45,
+            47,
+            50,
+            57,
+            60,
+            63,
+            64,
+            65,
+            72,
+            73,
+            75,
+            78,
+            81,
+            82,
+            86,
+            87,
+            88,
+            90,
+            92,
+            99,
+            100,
+            101,
+            105,
+            110,
+            111
+          ],
+          "map": {
+            "actual_sha256": "beab53039f8e6fb6f5f009d6020e336fa98e7c98d1fbdd203d2a7decc64ff4c4",
+            "expected_sha256": "beab53039f8e6fb6f5f009d6020e336fa98e7c98d1fbdd203d2a7decc64ff4c4",
+            "path": "res://data/m14/levels/G126.map.bin"
+          },
+          "model": "res://scripts/garden_guard/m19/honor_model.gd",
+          "namespace": "GardenGuard",
+          "ok": true,
+          "packet": {
+            "actual_sha256": "a745bcea29fbc363748a691bf16662017cca25c0df3f74ef2e77314649998c01",
+            "expected_sha256": "a745bcea29fbc363748a691bf16662017cca25c0df3f74ef2e77314649998c01",
+            "path": "res://data/m14/levels/G126.packet.bin"
+          },
+          "pad_count": 39,
+          "player_meta": true,
+          "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+          "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+          "preview": false,
+          "project": "D:/code/rabbit new art/cute-/game/",
+          "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+          "requested_preview": false,
+          "scene": "res://scenes/garden_guard/campaign.tscn",
+          "schema": "gg.formal-source/1",
+          "scope": "formal-default",
+          "script_sha256": {
+            "res://scripts/garden_guard/campaign.gd": "2f80762a7a5e99f57617d852dad381028a5a4b9f40eb51af6c0cebc9a2b68635",
+            "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+            "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+            "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+            "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+          },
+          "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata/GardenGuard/"
+        }
+      },
+      {
+        "actual": [
+          [
+            "bigmouth",
+            "bigmouth_bump_1",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png"
+          ],
+          [
+            "claude",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/battle.png"
+          ],
+          [
+            "mushroom",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/battle.png"
+          ],
+          [
+            "healer",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/battle.png"
+          ],
+          [
+            "deepseek",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/battle.png"
+          ],
+          [
+            "longneck",
+            "longneck_pierce_2",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_pierce_2.png"
+          ],
+          [
+            "fog",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/battle.png"
+          ],
+          [
+            "bell",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/battle.png"
+          ]
+        ],
+        "gid": "G131",
+        "source": {
+          "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+          "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+          "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+          "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+          "battle_gid": "G131",
+          "candidate_id": "G131-fad10207e6c758e677",
+          "current_art": true,
+          "default_scene": "res://scenes/garden_guard/campaign.tscn",
+          "dirs": {
+            "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata",
+            "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/localappdata",
+            "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/temp",
+            "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/tmp"
+          },
+          "display": "Windows",
+          "engine": "4.7.2-stable (official)",
+          "free_layout": true,
+          "gid": "G131",
+          "host": "res://scripts/garden_guard/campaign.gd",
+          "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+          "issues": [],
+          "layout_cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10,
+            11,
+            12,
+            13,
+            15,
+            18,
+            19,
+            21,
+            23,
+            25,
+            26,
+            29,
+            30,
+            34,
+            36,
+            37,
+            38,
+            40,
+            44,
+            45,
+            47,
+            51,
+            52,
+            53,
+            57,
+            59,
+            62,
+            74,
+            89,
+            95,
+            97,
+            98,
+            99,
+            112,
+            118,
+            119
+          ],
+          "map": {
+            "actual_sha256": "0f6e5e1b007831feffaf1d84588084b2c8898354a0ac0d070f0d3a4242606bf8",
+            "expected_sha256": "0f6e5e1b007831feffaf1d84588084b2c8898354a0ac0d070f0d3a4242606bf8",
+            "path": "res://data/m14/levels/G131.map.bin"
+          },
+          "model": "res://scripts/garden_guard/m19/honor_model.gd",
+          "namespace": "GardenGuard",
+          "ok": true,
+          "packet": {
+            "actual_sha256": "27ed58e91dc3dd61e8250c13f54b9eaba06008af67efed68c8cfd535ba1b2715",
+            "expected_sha256": "27ed58e91dc3dd61e8250c13f54b9eaba06008af67efed68c8cfd535ba1b2715",
+            "path": "res://data/m14/levels/G131.packet.bin"
+          },
+          "pad_count": 41,
+          "player_meta": true,
+          "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+          "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+          "preview": false,
+          "project": "D:/code/rabbit new art/cute-/game/",
+          "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+          "requested_preview": false,
+          "scene": "res://scenes/garden_guard/campaign.tscn",
+          "schema": "gg.formal-source/1",
+          "scope": "formal-default",
+          "script_sha256": {
+            "res://scripts/garden_guard/campaign.gd": "2f80762a7a5e99f57617d852dad381028a5a4b9f40eb51af6c0cebc9a2b68635",
+            "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+            "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+            "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+            "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+          },
+          "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata/GardenGuard/"
+        }
+      },
+      {
+        "actual": [
+          [
+            "bigmouth",
+            "bigmouth_bump_1",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_corgi_stickdog/evo_bigmouth_bump_1.png"
+          ],
+          [
+            "claude",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_cat_neon/battle.png"
+          ],
+          [
+            "mushroom",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_mushroom_neon/battle.png"
+          ],
+          [
+            "healer",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_healer_neon/battle.png"
+          ],
+          [
+            "deepseek",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_chicken_neon/battle.png"
+          ],
+          [
+            "longneck",
+            "longneck_pierce_2",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_longneck_neon/evo_longneck_pierce_2.png"
+          ],
+          [
+            "fog",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_fog_neon/battle.png"
+          ],
+          [
+            "bell",
+            "",
+            1,
+            "res://assets/garden_guard_m21/neon/skins/m18_skin_bell_neon/battle.png"
+          ]
+        ],
+        "gid": "G137",
+        "source": {
+          "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+          "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+          "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+          "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+          "battle_gid": "G137",
+          "candidate_id": "G137-be3f0bb1308a9f9099",
+          "current_art": true,
+          "default_scene": "res://scenes/garden_guard/campaign.tscn",
+          "dirs": {
+            "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata",
+            "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/localappdata",
+            "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/temp",
+            "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/tmp"
+          },
+          "display": "Windows",
+          "engine": "4.7.2-stable (official)",
+          "free_layout": true,
+          "gid": "G137",
+          "host": "res://scripts/garden_guard/campaign.gd",
+          "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+          "issues": [],
+          "layout_cells": [
+            2,
+            3,
+            14,
+            16,
+            17,
+            18,
+            20,
+            30,
+            31,
+            32,
+            33,
+            35,
+            39,
+            41,
+            43,
+            45,
+            50,
+            59,
+            60,
+            71,
+            72,
+            74,
+            75,
+            78,
+            80,
+            81,
+            87,
+            89,
+            93,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119
+          ],
+          "map": {
+            "actual_sha256": "82ff4c319b20a98b95abd1dd09404ad3ba1d9c58a01e270958099d5d71cd6f4f",
+            "expected_sha256": "82ff4c319b20a98b95abd1dd09404ad3ba1d9c58a01e270958099d5d71cd6f4f",
+            "path": "res://data/m14/levels/G137.map.bin"
+          },
+          "model": "res://scripts/garden_guard/m19/honor_model.gd",
+          "namespace": "GardenGuard",
+          "ok": true,
+          "packet": {
+            "actual_sha256": "bd4eff848c4bdbf411f17fb71c4dfc5b50ece6f36f18c686e04cd88ec3e46ebe",
+            "expected_sha256": "bd4eff848c4bdbf411f17fb71c4dfc5b50ece6f36f18c686e04cd88ec3e46ebe",
+            "path": "res://data/m14/levels/G137.packet.bin"
+          },
+          "pad_count": 44,
+          "player_meta": true,
+          "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+          "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+          "preview": false,
+          "project": "D:/code/rabbit new art/cute-/game/",
+          "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+          "requested_preview": false,
+          "scene": "res://scenes/garden_guard/campaign.tscn",
+          "schema": "gg.formal-source/1",
+          "scope": "formal-default",
+          "script_sha256": {
+            "res://scripts/garden_guard/campaign.gd": "2f80762a7a5e99f57617d852dad381028a5a4b9f40eb51af6c0cebc9a2b68635",
+            "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+            "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+            "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+            "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+          },
+          "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m21_neon_probe_1798650763130609400_fleyqzrn/appdata/GardenGuard/"
+        }
+      }
+    ]
+  },
+  "scope": "native formal game, controlled wearers and food, not natural play or independent QA"
+}

@@ -181,6 +181,8 @@ def extend(root,prior):
         require(sha(root/p)==digest,"Historical authority changed: "+p)
     require(len(prior)==7803 and namesig(prior)=="92cdad82448579c424c5d437724250321bd2d986bf048e76b868838e72432067","Prior M19R membership changed")
     ins,products=source_facts(root)
+    from m21_player_delta import reverse as pre_m21
+    ins=pre_m21(root,ins)
     require(ins==original["inputs"],"Unsigned added, missing or changed M20 source/sidecar")
     require(products==original["imports"],"Unsigned missing or changed native texture payload")
     require(not {p.casefold() for p in prior}&{p.casefold() for p in ins},"Overlapping M20 addition")

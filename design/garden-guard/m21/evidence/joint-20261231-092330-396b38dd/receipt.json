@@ -1,0 +1,663 @@
+{
+  "schema": "m21.joint/1",
+  "gift_scope": "required",
+  "full_m21_delivery": false,
+  "suite": "all",
+  "subset": null,
+  "scope": "Developer-run source/fixture checks only; not production packaging, independent QA or human play. Formal runtime receipts separate.",
+  "source_before": "c00da909312cbaaa04e04d0b370987a90c3f4efc40dd33435e85876f9d8e0cfb",
+  "source_after": "c00da909312cbaaa04e04d0b370987a90c3f4efc40dd33435e85876f9d8e0cfb",
+  "same_source": true,
+  "changed": [],
+  "expected_gates": 25,
+  "gates": [
+    {
+      "name": "campaign-contract",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m20_campaign_contract.py",
+        "--report",
+        "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\joint-20261231-092330-396b38dd\\campaign-contract.json"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 1.25,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-8ed37683e89940b1bd7044adb9e7940c\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-8ed37683e89940b1bd7044adb9e7940c\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-8ed37683e89940b1bd7044adb9e7940c\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-8ed37683e89940b1bd7044adb9e7940c\\TMP"
+      },
+      "log": "campaign-contract.log",
+      "log_sha256": "c8b1920f64c469db4ef60c630927236c8c5e35d6273a4c10233b405f2bc1a286",
+      "passed": true
+    },
+    {
+      "name": "controlled-growth-witness",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m20_level_growth.py",
+        "--verify"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 1.266,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-6f04833b7bb9490ab087c3f5ba923dbb\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-6f04833b7bb9490ab087c3f5ba923dbb\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-6f04833b7bb9490ab087c3f5ba923dbb\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-6f04833b7bb9490ab087c3f5ba923dbb\\TMP"
+      },
+      "log": "controlled-growth-witness.log",
+      "log_sha256": "27386b080e1ef5786dcc101be6738417b6129ab67bb02e65c718c16dabbae94b",
+      "passed": true
+    },
+    {
+      "name": "asset-disposition",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/check_m20_asset_disposition.py"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 7.281,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-a4cf48e25de54ef0ac12bd3cc5bfb5d2\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-a4cf48e25de54ef0ac12bd3cc5bfb5d2\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-a4cf48e25de54ef0ac12bd3cc5bfb5d2\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-a4cf48e25de54ef0ac12bd3cc5bfb5d2\\TMP"
+      },
+      "log": "asset-disposition.log",
+      "log_sha256": "edd0798299d37bd7c847b0ec561d3901149ab44512d1746fb49aeaf2c3e3b277",
+      "passed": true
+    },
+    {
+      "name": "asset-registry",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/build_asset_registry.py",
+        "--check"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 7.297,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-170e6f49f93d46b7a51d4a61cd4b8d3c\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-170e6f49f93d46b7a51d4a61cd4b8d3c\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-170e6f49f93d46b7a51d4a61cd4b8d3c\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-170e6f49f93d46b7a51d4a61cd4b8d3c\\TMP"
+      },
+      "log": "asset-registry.log",
+      "log_sha256": "0019afd976631cf77dc0141888c646e0aedcdb701f28a906c3af0b7d35a6f809",
+      "passed": true
+    },
+    {
+      "name": "m13-projection",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m13_core_projection.py"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 1.281,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-35203c44ebc746f28c985ffaadeaaf5e\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-35203c44ebc746f28c985ffaadeaaf5e\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-35203c44ebc746f28c985ffaadeaaf5e\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-35203c44ebc746f28c985ffaadeaaf5e\\TMP"
+      },
+      "log": "m13-projection.log",
+      "log_sha256": "a40e9bbcb8fdfd7226e2a67a57e6d00508bf1002b45596225e785b209aaeba40",
+      "passed": true
+    },
+    {
+      "name": "m14-projection",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m14_runtime_projection.py",
+        "--check"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 1.266,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-729fabceba894a24b6fc9296f6f13bd9\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-729fabceba894a24b6fc9296f6f13bd9\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-729fabceba894a24b6fc9296f6f13bd9\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-729fabceba894a24b6fc9296f6f13bd9\\TMP"
+      },
+      "log": "m14-projection.log",
+      "log_sha256": "07dc924b648d05be28ada3ee144cbeb20be48a5fc1d4c4ea686670d13825c574",
+      "passed": true
+    },
+    {
+      "name": "formal-source",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/check_m15_formal.py"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 3.281,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-bb2df910e65a43acb5beb455ed537ebb\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-bb2df910e65a43acb5beb455ed537ebb\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-bb2df910e65a43acb5beb455ed537ebb\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-bb2df910e65a43acb5beb455ed537ebb\\TMP"
+      },
+      "log": "formal-source.log",
+      "log_sha256": "449b6aec65eb0bacd4c5e2811934b2a8d88bd13790da0685df705d27a32f8572",
+      "passed": true
+    },
+    {
+      "name": "positive-closure",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m15_export_policy.py"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 3.25,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-dd9c30c9aaff4ef2b58f47f079d4e66f\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-dd9c30c9aaff4ef2b58f47f079d4e66f\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-dd9c30c9aaff4ef2b58f47f079d4e66f\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-dd9c30c9aaff4ef2b58f47f079d4e66f\\TMP"
+      },
+      "log": "positive-closure.log",
+      "log_sha256": "f54ed4da49313c70f2c63131f51de0ab08caca3acccdb94124804783c9504f44",
+      "passed": true
+    },
+    {
+      "name": "license",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/check_licenses.py",
+        "--report",
+        "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\joint-20261231-092330-396b38dd\\license_strict.json"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 2.297,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-4c2572143de24aab8e9dbda600680b5f\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-4c2572143de24aab8e9dbda600680b5f\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-4c2572143de24aab8e9dbda600680b5f\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-4c2572143de24aab8e9dbda600680b5f\\TMP"
+      },
+      "log": "license.log",
+      "log_sha256": "f247a5d13c81c274c596424fdea55c82a3e5134e814ab2ac45a962bbd21dc8e3",
+      "passed": true
+    },
+    {
+      "name": "docs",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "design/garden-guard/validate_plan.py"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 1.265,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-8cc92c9b3f6945c5bf4d783b3c832662\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-8cc92c9b3f6945c5bf4d783b3c832662\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-8cc92c9b3f6945c5bf4d783b3c832662\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-8cc92c9b3f6945c5bf4d783b3c832662\\TMP"
+      },
+      "log": "docs.log",
+      "log_sha256": "abdc0b2d9707731637407f8fd9accbdab682258181787efe1a697cbf8a92a2f3",
+      "passed": true
+    },
+    {
+      "name": "python-full",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-v"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 2599.203,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-edc06e5ffa204f308e1f6b5259de16ff\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-edc06e5ffa204f308e1f6b5259de16ff\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-edc06e5ffa204f308e1f6b5259de16ff\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-edc06e5ffa204f308e1f6b5259de16ff\\TMP"
+      },
+      "log": "python-full.log",
+      "log_sha256": "d4239f599f83b66a20b095aaff9e11041df87df5d37a4c7e21c9a06e5ae0e6f2",
+      "passed": true,
+      "unittest_summary": [
+        "Ran 388 tests in 2597.648s",
+        "OK"
+      ]
+    },
+    {
+      "name": "formal-live-source",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/run_s5_runtime.py",
+        "m20_source_probe",
+        "--visible",
+        "--timeout",
+        "90"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 17.437,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-9367b3e2f2b1469d89ba8e4b2d642a08\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-9367b3e2f2b1469d89ba8e4b2d642a08\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-9367b3e2f2b1469d89ba8e4b2d642a08\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-9367b3e2f2b1469d89ba8e4b2d642a08\\TMP"
+      },
+      "log": "formal-live-source.log",
+      "log_sha256": "a39d047ad7e2aaa962563ded1f3174b6bd82c519501f64b6889cef72f75358da",
+      "passed": true,
+      "live_provenance_verified": true
+    },
+    {
+      "name": "legacy-entry-reject",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m20_entry_qa.py",
+        "legacy-reject"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 7.281,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-4af78a1b919c47cb804f82e7e5ff51b2\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-4af78a1b919c47cb804f82e7e5ff51b2\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-4af78a1b919c47cb804f82e7e5ff51b2\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-4af78a1b919c47cb804f82e7e5ff51b2\\TMP"
+      },
+      "log": "legacy-entry-reject.log",
+      "log_sha256": "02aeec77eebf889587db5c63c392f76e5a543c2eb3036f842ec7a5f955b83d8d",
+      "passed": true
+    },
+    {
+      "name": "legacy-component-control",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m20_entry_qa.py",
+        "legacy-component"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 7.282,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-83b431c587514afbb231b94ca808e8f3\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-83b431c587514afbb231b94ca808e8f3\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-83b431c587514afbb231b94ca808e8f3\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-83b431c587514afbb231b94ca808e8f3\\TMP"
+      },
+      "log": "legacy-component-control.log",
+      "log_sha256": "c83c83de263d02d454c8acbb7e41138df14635d04d7487135762d6f1108157ee",
+      "passed": true
+    },
+    {
+      "name": "wallet-cold-formal",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m20_experience_qa.py",
+        "wallet"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 22.297,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-ff048d353bbf46f693016e9c4ce5f120\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-ff048d353bbf46f693016e9c4ce5f120\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-ff048d353bbf46f693016e9c4ce5f120\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-ff048d353bbf46f693016e9c4ce5f120\\TMP"
+      },
+      "log": "wallet-cold-formal.log",
+      "log_sha256": "f57a8fe7c51514b985911fc3ca3c036c02994a079e04e3568bae4791d6733c04",
+      "passed": true
+    },
+    {
+      "name": "course-formal-g001-g004",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m16r_tutorial_course.py"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 186.5,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-b2fe41dfc5da46b2b28bd198bf6a0f0e\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-b2fe41dfc5da46b2b28bd198bf6a0f0e\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-b2fe41dfc5da46b2b28bd198bf6a0f0e\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-b2fe41dfc5da46b2b28bd198bf6a0f0e\\TMP"
+      },
+      "log": "course-formal-g001-g004.log",
+      "log_sha256": "c5febad028788fd7509c371e4cb634c0af1dd5e2a401789812a26c235bff1461",
+      "passed": true
+    },
+    {
+      "name": "m21-home-native",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m21_special_qa.py",
+        "home"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 49.375,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-0a0e07c0e3514970992c94e679dd0dae\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-0a0e07c0e3514970992c94e679dd0dae\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-0a0e07c0e3514970992c94e679dd0dae\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-0a0e07c0e3514970992c94e679dd0dae\\TMP"
+      },
+      "log": "m21-home-native.log",
+      "log_sha256": "de0332d55e36c5a74f576eab060882cca98693e284e158dd949e55cfb4706a62",
+      "passed": true
+    },
+    {
+      "name": "m21-graduation-native",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m21_special_qa.py",
+        "graduation"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 31.297,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-3f0bed1c74ab4ac6bd0c0ea8190c861b\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-3f0bed1c74ab4ac6bd0c0ea8190c861b\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-3f0bed1c74ab4ac6bd0c0ea8190c861b\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-3f0bed1c74ab4ac6bd0c0ea8190c861b\\TMP"
+      },
+      "log": "m21-graduation-native.log",
+      "log_sha256": "618175dc32faad53a416d1b8108b0e944677cee7b381874a8c8e2caf53df5afd",
+      "passed": true
+    },
+    {
+      "name": "m21-neon-native",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/run_m21_neon.py",
+        "after",
+        "cross"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 101.391,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-3c62a7acbcbc480a95d28b6f9f3a9b6d\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-3c62a7acbcbc480a95d28b6f9f3a9b6d\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-3c62a7acbcbc480a95d28b6f9f3a9b6d\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-3c62a7acbcbc480a95d28b6f9f3a9b6d\\TMP"
+      },
+      "log": "m21-neon-native.log",
+      "log_sha256": "a8472bc3bc242877e25a1cd7d29f522e8375f5771ac2859d75eb77aedf3197f9",
+      "passed": true
+    },
+    {
+      "name": "m21-honor-native",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m21_honor_gallery.py",
+        "after"
+      ],
+      "exit": 1,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 41.328,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-43b8b116e69149b39a41cc7688106245\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-43b8b116e69149b39a41cc7688106245\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-43b8b116e69149b39a41cc7688106245\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-43b8b116e69149b39a41cc7688106245\\TMP"
+      },
+      "log": "m21-honor-native.log",
+      "log_sha256": "dd7f8a0626671e394319d804993694e55ab8c784690fb91cace249867940cac3",
+      "passed": false
+    },
+    {
+      "name": "m21-honor-narrow",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m21_honor_gallery.py",
+        "after",
+        "--narrow"
+      ],
+      "exit": 1,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 27.312,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-d61b6b86e71d4e788be250df6ef6f560\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-d61b6b86e71d4e788be250df6ef6f560\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-d61b6b86e71d4e788be250df6ef6f560\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-d61b6b86e71d4e788be250df6ef6f560\\TMP"
+      },
+      "log": "m21-honor-narrow.log",
+      "log_sha256": "c9ed3a0349a905fc75bad81d8d2b099df9dfcb02944877bbb731acf6f89fac4b",
+      "passed": false
+    },
+    {
+      "name": "collection-visual-fixture",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m19_acceptance.py",
+        "probe",
+        "m19_album_test",
+        "--visible",
+        "--capture",
+        "--fixture-terms",
+        "--timeout",
+        "100"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 42.344,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-6abf46358b2e4817bf240196251d286b\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-6abf46358b2e4817bf240196251d286b\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-6abf46358b2e4817bf240196251d286b\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-6abf46358b2e4817bf240196251d286b\\TMP"
+      },
+      "log": "collection-visual-fixture.log",
+      "log_sha256": "1abacd23988be7b41be548abf8d5ed1253acc04312a943fc9e7618ee30c6492d",
+      "passed": true
+    },
+    {
+      "name": "project",
+      "argv": [
+        "powershell",
+        "-NoProfile",
+        "-File",
+        "tools/check.ps1",
+        "-RequireGame",
+        "-Godot",
+        "D:\\godot\\Godot_v4.7.2-stable_win64_console.exe",
+        "-Python",
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-Report",
+        "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\joint-20261231-092330-396b38dd\\asset_check.json"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 153.641,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-9aedb9e961274326b88c7d6fc1d3ba3c\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-9aedb9e961274326b88c7d6fc1d3ba3c\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-9aedb9e961274326b88c7d6fc1d3ba3c\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-9aedb9e961274326b88c7d6fc1d3ba3c\\TMP"
+      },
+      "log": "project.log",
+      "log_sha256": "cee840b5eb95cca31c68d74484596f25d44abebe723ec1038af83cba5c489896",
+      "passed": true
+    },
+    {
+      "name": "godot-checker-fixtures",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/test_godot_checker.py",
+        "--godot",
+        "D:\\godot\\Godot_v4.7.2-stable_win64_console.exe"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 84.344,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-34be5200fb3043b18bc88a33335cd57e\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-34be5200fb3043b18bc88a33335cd57e\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-34be5200fb3043b18bc88a33335cd57e\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-34be5200fb3043b18bc88a33335cd57e\\TMP"
+      },
+      "log": "godot-checker-fixtures.log",
+      "log_sha256": "8ed1944108fd05afdb03157ed49a0fe5ed6bea119c56dd6103e9bfe410ebf969",
+      "passed": true
+    },
+    {
+      "name": "m21-gift-real-and-controlled",
+      "argv": [
+        "C:\\Users\\ye\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/m21_gift_qa.py",
+        "all"
+      ],
+      "exit": 0,
+      "abort": "",
+      "godot_exited": true,
+      "seconds": 470.687,
+      "isolation": {
+        "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-8b1235ac91044c2d827f9128b5198b45\\APPDATA",
+        "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-8b1235ac91044c2d827f9128b5198b45\\LOCALAPPDATA",
+        "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-8b1235ac91044c2d827f9128b5198b45\\TEMP",
+        "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m21-iso-8b1235ac91044c2d827f9128b5198b45\\TMP"
+      },
+      "log": "m21-gift-real-and-controlled.log",
+      "log_sha256": "f1e3086ccf45d7b3e65c1c662295638a447c25da657f3a7e5cab8eb324ec9eb9",
+      "passed": true,
+      "gift_receipt": "design/garden-guard/m21/evidence/gift-20261231-102019-e6377be6/receipt.json",
+      "gift_receipt_sha256": "53e6d55c13ded6dfe580479bdfebe24e523671395af2ca3783d5e80fa0e9a963",
+      "gift_assertions": 213,
+      "gift_real_wait": {
+        "applied": 500,
+        "early_ready": false,
+        "effective_on_start_ms": 266,
+        "first_ready_ms": 299741,
+        "floating_amounts": [
+          "获得金币 +500"
+        ],
+        "pending": 0,
+        "receipt": {
+          "amount": 500,
+          "applied": 500,
+          "cycle": 1,
+          "id": "m21/online_gift/1",
+          "ok": true,
+          "pending": 0
+        },
+        "screen_hit": "(50.0, 120.02)",
+        "wall_before_click_ms": 301244,
+        "wallet_after": 6500,
+        "wallet_before": 6000
+      }
+    }
+  ],
+  "passed": false
+}

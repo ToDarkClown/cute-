@@ -498,6 +498,27 @@ func _equip_fitted(rig: Node2D, head: Texture2D, aura: Texture2D, offset: Vector
 
 
 func apply_palette(sprite: AnimatedSprite2D, key: String, id: String, reduced: bool = false) -> void:
+	var has_neon_shader: bool = sprite.sprite_frames != null and bool(sprite.sprite_frames.get_meta(&"m21_neon_shader", false))
+	if has_neon_shader:
+		var finish_mode := "default"
+		if FunShop18.is_shader_finish(id):
+			var sid := String(FunShop18.item_spec(id).get("shader_id", ""))
+			if not sid.is_empty() and sid != "fakepng":
+				finish_mode = sid
+		var units := 1.0
+		if sprite.sprite_frames.has_animation(sprite.animation) and sprite.sprite_frames.get_frame_count(sprite.animation) > 0:
+			var ft := sprite.sprite_frames.get_frame_texture(sprite.animation, 0)
+			if ft != null:
+				units = maxf(0.5, float(ft.get_width()) / 128.0)
+		var straight_alpha := sprite.get_viewport() != null and sprite.get_viewport().transparent_bg
+		var neon_key := "m21_neon_shader/%s/%.2f/%s/%s" % [finish_mode, units, str(reduced), str(straight_alpha)]
+		if sprite.get_meta("cosmetic_palette_key", "") != neon_key:
+			if not sprite.get_meta("cosmetic_material_overridden", false):
+				sprite.set_meta("cosmetic_original_material", sprite.material)
+				sprite.set_meta("cosmetic_material_overridden", true)
+			sprite.material = ShaderFinishes18.neon_material(finish_mode, units, reduced, 4.0, straight_alpha)
+			sprite.set_meta("cosmetic_palette_key", neon_key)
+		return
 	if FunShop18.is_shader_finish(id):
 		var shader_id := String(FunShop18.item_spec(id).get("shader_id", ""))
 		if shader_id == "fakepng":
@@ -512,14 +533,16 @@ func apply_palette(sprite: AnimatedSprite2D, key: String, id: String, reduced: b
 			var ft := sprite.sprite_frames.get_frame_texture(sprite.animation, 0)
 			if ft != null:
 				units = maxf(0.5, float(ft.get_width()) / 128.0)
+		var has_tube:bool=sprite.sprite_frames!=null and int(sprite.sprite_frames.get_meta(&"m21_neon_version",0))==1
 		var m18_mat_key := "m18_finish/" + id
+		if has_tube:m18_mat_key+="/m21/"+str(units)+"/"+str(reduced)
 		if sprite.get_meta("cosmetic_palette_key", "") != m18_mat_key:
 			if not sprite.get_meta("cosmetic_material_overridden", false):
 				sprite.set_meta("cosmetic_original_material", sprite.material)
 				sprite.set_meta("cosmetic_material_overridden", true)
-			sprite.material = ShaderFinishes18.make_material(shader_id, units, reduced)
+			sprite.material = ShaderFinishes18.tube_material(shader_id, units, reduced) if has_tube else ShaderFinishes18.make_material(shader_id, units, reduced)
 			sprite.set_meta("cosmetic_palette_key", m18_mat_key)
-		else:
+		elif not has_tube:
 			ShaderFinishes18.update_material(sprite.material, units, reduced)
 		return
 	var masks = config.get("masks", {}).get(key, {})

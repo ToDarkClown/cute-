@@ -1,6 +1,8 @@
 extends Node2D
 
 const Anchor = preload("res://scripts/garden_guard/s5_scene_anchor.gd")
+const AbstractSkins18 = preload("res://scripts/garden_guard/m18_abstract_skins.gd")
+const ShaderFinishes18 = preload("res://scripts/garden_guard/m18_shader_finishes.gd")
 const CART_ART := "res://assets/garden_guard/s7_2b/escort_cart.png"
 const GARDEN_BODY := "res://assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
 const GARDEN_WHEEL := "res://assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
@@ -201,7 +203,9 @@ func update_cart(delta: float, animate: bool) -> void:
 		costume = skin
 		costume_damaged = damaged
 		sprite.texture = app.cosmetic_visuals.scene_texture("scene_cart", skin, "damaged" if damaged else "default") if custom_art else portrait
-		sprite.material = null if custom_art or garden_art_active else wheel
+		sprite.material = ShaderFinishes18.neon_material("default", 1.0, reduced, 1.0) if (skin == "m18_cart_neon" and AbstractSkins18.tube_revision()) else (null if custom_art or garden_art_active else wheel)
+	elif skin == "m18_cart_neon" and AbstractSkins18.tube_revision():
+		sprite.material = ShaderFinishes18.neon_material("default", 1.0, reduced, 1.0)
 	if sprite.texture == null:
 		return
 	var draw_size := Vector2(72, 72) if custom_art else CART_SIZE

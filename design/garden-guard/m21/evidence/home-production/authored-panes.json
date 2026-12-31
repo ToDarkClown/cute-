@@ -1,0 +1,56 @@
+[
+  {
+    "variant": "default",
+    "source": "game/assets/garden_guard_m18_shop/scenes/m18_home_neon/default.png",
+    "source_sha256": "0d379cd2c9407bc44eb8fd090b925a971227a08781a39d66de5c22753756305e",
+    "path": "game/assets/garden_guard_m21/home_neon/default.png",
+    "sha256": "77b475c892279bb7b7a67f2498a7846420f3a5a2587c4b5b5e54322e44de8fd6",
+    "alpha_bounds": [
+      89,
+      40,
+      625,
+      577
+    ],
+    "size": [
+      768,
+      640
+    ],
+    "all_original_opaque_pixels_identical": true
+  },
+  {
+    "variant": "damaged",
+    "source": "game/assets/garden_guard_m18_shop/scenes/m18_home_neon/damaged.png",
+    "source_sha256": "e8b534682d9b16ea50840e198ba5ee82f915a92bf3653960f1a6a7be768f5afd",
+    "path": "game/assets/garden_guard_m21/home_neon/damaged.png",
+    "sha256": "4e5116b49380417e9c7adca4bc1ee4d409d48ff9d43cefe7c6638e153e173864",
+    "alpha_bounds": [
+      89,
+      125,
+      626,
+      577
+    ],
+    "size": [
+      768,
+      640
+    ],
+    "all_original_opaque_pixels_identical": true
+  },
+  {
+    "variant": "thumb",
+    "source": "game/assets/garden_guard_m18_shop/scenes/m18_home_neon/thumb.png",
+    "source_sha256": "eeb06009cf6501530e3bcd8c0eeb899e3cf9ccbf72a6a46901628003994189af",
+    "path": "game/assets/garden_guard_m21/home_neon/thumb.png",
+    "sha256": "0f5def5efa439a4016849b268c21c7763a7d3c33c60d83a14a5001c8f80ae77e",
+    "alpha_bounds": [
+      43,
+      9,
+      272,
+      238
+    ],
+    "size": [
+      320,
+      240
+    ],
+    "all_original_opaque_pixels_identical": true
+  }
+]

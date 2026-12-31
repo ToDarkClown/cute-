@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "scope": "controlled formal runtime; not a natural 300-level clear and not independent QA",
+  "kind": "cold",
+  "native": false,
+  "independent_live_gates": 2,
+  "preflight": {
+    "project": "D:\\code\\rabbit new art\\cute-\\game",
+    "main": "res://scenes/garden_guard/campaign.tscn",
+    "namespace": "GardenGuard",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "configured_only": true
+  },
+  "process_exit": 0,
+  "process_gone": true,
+  "seconds": 9.0,
+  "isolation": "D:\\code\\rabbit new art\\cute-\\tmp\\s5_m20_graduation_test_68f3e68c88ff4f9c9c1f8afd0bd5d822",
+  "checks": 11,
+  "errors": [],
+  "notes": [],
+  "failures": [],
+  "shots": []
+}

@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "details": null,
+      "label": "actual project, four fresh roots and current scene, before any profile is loaded",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "boot default project rather than preview",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "no valid formal app",
+      "ok": false
+    }
+  ],
+  "evidence_complete": false,
+  "failures": [
+    {
+      "details": null,
+      "label": "no valid formal app",
+      "ok": false
+    }
+  ],
+  "frames": [],
+  "known_product_failures": [],
+  "product_pass": false,
+  "scope": "M19R original UI navigation, pause and wallet assertions on M20 verified default current scene; Godot native viewport input, not human QA",
+  "source": {}
+}

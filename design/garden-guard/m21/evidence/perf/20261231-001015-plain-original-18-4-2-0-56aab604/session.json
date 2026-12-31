@@ -1,0 +1,24 @@
+{
+  "cmd": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--script",
+    "res://tests/m21_g143_probe.gd",
+    "--accessibility",
+    "disabled",
+    "--",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\perf\\20261231-001015-plain-original-18-4-2-0-56aab604\\native.json",
+    "18:4:2:0",
+    "--test-user"
+  ],
+  "case": "18:4:2:0",
+  "style": "plain",
+  "dirs": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\s5_m20_battle_probe_m21_fwupcmri\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\s5_m20_battle_probe_m21_fwupcmri\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\s5_m20_battle_probe_m21_fwupcmri\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\s5_m20_battle_probe_m21_fwupcmri\\TMP"
+  },
+  "host_cpu_before": 1.73
+}

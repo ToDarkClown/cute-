@@ -5,6 +5,8 @@ extends RefCounted
 ## Pure Node2D drawing -> never enlarges S6 desktop pet mouse_passthrough_polygon.
 
 const Motion = preload("res://scripts/garden_guard/m18_accessory_motion.gd")
+const AbstractSkins18 = preload("res://scripts/garden_guard/m18_abstract_skins.gd")
+const ShaderFinishes18 = preload("res://scripts/garden_guard/m18_shader_finishes.gd")
 const FONT_PATH := "res://assets/fonts/noto_sans_cjk_sc_regular.otf"
 const MOOD_LINES := ["摸鱼中...", "别打我", "稳住能赢", "下班没?", "想吃萝卜", "全村希望"]
 const ORBIT_WORDS := ["摸", "鱼", "暴", "富"]
@@ -30,6 +32,9 @@ var desktop_fit: DesktopFit
 var body: AnimatedSprite2D
 var back_layer: Node2D
 var front_layer: Node2D
+var neon_wing_layer: Node2D
+var neon_copy_back: Node2D
+var neon_copy_front: Node2D
 var companion_id := ""
 var weather_id := ""
 var overhead_id := ""
@@ -59,6 +64,18 @@ class LayerCanvas extends Node2D:
 				owner_fx._draw_front(self)
 			else:
 				owner_fx._draw_back(self)
+
+
+class NeonPieceCanvas extends Node2D:
+	var owner_fx: RefCounted
+	var kind := ""
+	func _draw() -> void:
+		if owner_fx == null or owner_fx.desktop_fit != null:
+			return
+		match kind:
+			"wing": owner_fx.motion.draw_wings(self)
+			"copy_back": owner_fx.motion.draw_flight(self, false)
+			"copy_front": owner_fx.motion.draw_flight(self, true)
 
 
 static func _ensure_fonts() -> void:
@@ -106,7 +123,47 @@ func configure(outfit: Dictionary) -> void:
 		back_layer.visible = any_active
 	if is_instance_valid(front_layer):
 		front_layer.visible = any_active
+	_sync_neon_pieces()
 	redraw()
+
+
+func _use_neon_wing() -> bool:
+	return motion.styles.get("wing_fx", "") == "tube" and AbstractSkins18.tube_revision()
+
+
+func _use_neon_copy() -> bool:
+	return motion.styles.get("companion_fx", "") == "copy" and AbstractSkins18.tube_revision()
+
+
+func _sync_neon_pieces() -> void:
+	var want_wing := _use_neon_wing() and desktop_fit == null
+	var want_copy := _use_neon_copy() and desktop_fit == null
+	var straight := is_instance_valid(body) and body.get_viewport() != null and body.get_viewport().transparent_bg
+	var mat: ShaderMaterial = ShaderFinishes18.neon_material("default", 1.0, reduced_motion, 1.0, straight) if (want_wing or want_copy) else null
+	if want_wing and not is_instance_valid(neon_wing_layer) and is_instance_valid(back_layer):
+		neon_wing_layer = NeonPieceCanvas.new()
+		neon_wing_layer.name = "M18NeonWing"
+		neon_wing_layer.owner_fx = self
+		neon_wing_layer.kind = "wing"
+		back_layer.add_child(neon_wing_layer)
+	if is_instance_valid(neon_wing_layer):
+		neon_wing_layer.visible = want_wing
+		neon_wing_layer.material = mat if want_wing else null
+	if want_copy and not is_instance_valid(neon_copy_back) and is_instance_valid(back_layer) and is_instance_valid(front_layer):
+		neon_copy_back = NeonPieceCanvas.new()
+		neon_copy_back.name = "M18NeonCopyBack"
+		neon_copy_back.owner_fx = self
+		neon_copy_back.kind = "copy_back"
+		back_layer.add_child(neon_copy_back)
+		neon_copy_front = NeonPieceCanvas.new()
+		neon_copy_front.name = "M18NeonCopyFront"
+		neon_copy_front.owner_fx = self
+		neon_copy_front.kind = "copy_front"
+		front_layer.add_child(neon_copy_front)
+	for piece in [neon_copy_back, neon_copy_front]:
+		if is_instance_valid(piece):
+			piece.visible = want_copy
+			piece.material = mat if want_copy else null
 
 
 func has_any() -> bool:
@@ -178,6 +235,12 @@ func sync(delta: float, paused: bool, reduced: bool, frame_units: float, origin:
 			layer.self_modulate.a *= .56
 		if desktop_fit == null and should_redraw:
 			layer.queue_redraw()
+	if desktop_fit == null and (_use_neon_wing() or _use_neon_copy()):
+		_sync_neon_pieces()
+		if should_redraw:
+			for piece in [neon_wing_layer, neon_copy_back, neon_copy_front]:
+				if is_instance_valid(piece) and piece.visible:
+					piece.queue_redraw()
 	if should_redraw:
 		_force_redraw = false
 	if desktop_fit != null:
@@ -190,6 +253,9 @@ func redraw() -> void:
 		back_layer.queue_redraw()
 	if is_instance_valid(front_layer):
 		front_layer.queue_redraw()
+	for piece in [neon_wing_layer, neon_copy_back, neon_copy_front]:
+		if is_instance_valid(piece) and piece.visible:
+			piece.queue_redraw()
 
 
 func _draw_text_upright(c: CanvasItem, pos: Vector2, text: String, sz: int, fill: Color, outline: Color) -> void:
@@ -255,9 +321,11 @@ func _draw_back(c: CanvasItem) -> void:
 		motion.draw_base(c)
 	elif not backdrop_id.is_empty():
 		_draw_backdrop(c, backdrop_id)
-	motion.draw_wings(c)
+	if not _use_neon_wing():
+		motion.draw_wings(c)
 	if motion.styles.has("companion_fx"):
-		motion.draw_flight(c, false)
+		if not _use_neon_copy():
+			motion.draw_flight(c, false)
 	elif not companion_id.is_empty():
 		_draw_companion(c, companion_id, false)
 
@@ -317,7 +385,8 @@ func _draw_backdrop(c: CanvasItem, id: String) -> void:
 # ------------------------------------------------------------------ Front Layer
 func _draw_front(c: CanvasItem) -> void:
 	if motion.styles.has("companion_fx"):
-		motion.draw_flight(c, true)
+		if not _use_neon_copy():
+			motion.draw_flight(c, true)
 	elif not companion_id.is_empty():
 		_draw_companion(c, companion_id, true)
 	if not weather_id.is_empty():

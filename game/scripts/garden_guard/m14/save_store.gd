@@ -43,7 +43,7 @@ static func valid(p:Variant)->bool:
 	if not p.settings.get("tutorial") is bool or not p.get("tools") is Array or not p.get("mission_counter") is int or p.mission_counter<0:return false
 	for key in p.treasure_book:
 		if not _gid(key) or not p.treasure_book[key] is Dictionary:return false
-	return RewardBook.valid(profile)
+	return RewardBook.valid(profile) and preload("res://scripts/garden_guard/m21/gift_rules.gd").valid(profile)
 
 static func _hash(data:PackedByteArray)->PackedByteArray:
 	var h:=HashingContext.new()

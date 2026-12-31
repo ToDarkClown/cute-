@@ -1,0 +1,47 @@
+{
+  "kind": "cold-partial",
+  "native": false,
+  "pid": 29032,
+  "passed": true,
+  "exit_code": 0,
+  "exited": true,
+  "checks": 11,
+  "seconds": 8.281,
+  "iso": "D:\\code\\rabbit new art\\cute-\\tmp\\m21-gift-4ad0535c6c0b4d9dadb6c66be3503bf1",
+  "evidence": "design\\garden-guard\\m21\\evidence\\gift-20261231-112038-fe3e0f42\\cold-partial",
+  "fail": [],
+  "engine_errors": [],
+  "notes": [],
+  "source_receipts": 1,
+  "source_preflight": {
+    "project": "D:\\code\\rabbit new art\\cute-\\game",
+    "main": "res://scenes/garden_guard/campaign.tscn",
+    "namespace": "GardenGuard",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "configured_only": true
+  },
+  "snapshot": {
+    "book": {
+      "awards": {
+        "m21/online_gift/1": {
+          "credited": 500,
+          "kind": "online_gift",
+          "source": "online_gift",
+          "total": 500
+        }
+      },
+      "queue": [],
+      "seen": {},
+      "serial": 1,
+      "version": 1
+    },
+    "coins": 6500,
+    "cycle": 2,
+    "elapsed_ms": 4062,
+    "gid": "G001"
+  },
+  "shots": [],
+  "real_wait": {},
+  "seeded_from": "design\\garden-guard\\m21\\evidence\\gift-20261231-112038-fe3e0f42\\real",
+  "scope": "Developer-run; real elapsed wait in real arm; synthetic input and controlled setups, not human QA."
+}

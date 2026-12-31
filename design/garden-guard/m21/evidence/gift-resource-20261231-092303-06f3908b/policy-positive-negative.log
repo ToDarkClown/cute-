@@ -1,0 +1,22 @@
+test_independent_version_boundaries (tools.tests.test_m20_player_delta.M20PositiveSource.test_independent_version_boundaries) ... ok
+test_m19_revision_must_match_actual_reviewed_after (tools.tests.test_m20_player_delta.M20PositiveSource.test_m19_revision_must_match_actual_reviewed_after) ... ok
+test_missing_literal_media_or_test_dependency_refused (tools.tests.test_m20_player_delta.M20PositiveSource.test_missing_literal_media_or_test_dependency_refused) ... ok
+test_required_uid_and_product_path (tools.tests.test_m20_player_delta.M20PositiveSource.test_required_uid_and_product_path) ... ok
+test_signed_source_and_native_part_cannot_be_swapped (tools.tests.test_m20_player_delta.M20PositiveSource.test_signed_source_and_native_part_cannot_be_swapped) ... ok
+test_all_runtime_scripts_fail_on_unsanctioned_edit_or_extra_helper (tools.tests.test_m21_player_delta.M21Selection.test_all_runtime_scripts_fail_on_unsanctioned_edit_or_extra_helper) ... ok
+test_denies_absent_wrong_remap_stale_native_and_mutated_image (tools.tests.test_m21_player_delta.M21Selection.test_denies_absent_wrong_remap_stale_native_and_mutated_image) ... ok
+test_denies_wrong_revision_origin_added_key_and_tamper (tools.tests.test_m21_player_delta.M21Selection.test_denies_wrong_revision_origin_added_key_and_tamper) ... ok
+test_exact_selection_not_directory_prefix (tools.tests.test_m21_player_delta.M21Selection.test_exact_selection_not_directory_prefix) ... ok
+test_followup_preserves_whole_signed_source_and_exact_scope (tools.tests.test_m21_player_delta.M21Selection.test_followup_preserves_whole_signed_source_and_exact_scope) ... ok
+test_gift_source_roles_and_true_transparent_renditions_not_substitutable (tools.tests.test_m21_player_delta.M21Selection.test_gift_source_roles_and_true_transparent_renditions_not_substitutable) ... ok
+test_gift_transition_denies_hidden_replacements_even_with_self_consistent_new_hashes (tools.tests.test_m21_player_delta.M21Selection.test_gift_transition_denies_hidden_replacements_even_with_self_consistent_new_hashes) ... ok
+test_intake_does_not_mistake_historical_green_for_current_m18 (tools.tests.test_m21_player_delta.M21Selection.test_intake_does_not_mistake_historical_green_for_current_m18) ... ok
+test_joint_identity_includes_originals_not_screenshots (tools.tests.test_m21_player_delta.M21Selection.test_joint_identity_includes_originals_not_screenshots) ... ok
+test_latest_approval_and_formal_projection (tools.tests.test_m21_player_delta.M21Selection.test_latest_approval_and_formal_projection) ... ok
+test_new_namespace_refuses_unregistered_even_when_not_referenced (tools.tests.test_m21_player_delta.M21Selection.test_new_namespace_refuses_unregistered_even_when_not_referenced) ... ok
+test_two_approved_scopes_are_explicit_not_fallback_on_missing_asset (tools.tests.test_m21_player_delta.M21Selection.test_two_approved_scopes_are_explicit_not_fallback_on_missing_asset) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.117s
+
+OK

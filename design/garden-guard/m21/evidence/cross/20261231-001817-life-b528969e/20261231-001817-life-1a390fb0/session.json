@@ -1,0 +1,23 @@
+{
+  "cmd": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--script",
+    "res://tests/m21_crossmode_audio.gd",
+    "--accessibility",
+    "disabled",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\cross\\20261231-001817-life-b528969e\\20261231-001817-life-1a390fb0\\godot.log",
+    "--",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\cross\\20261231-001817-life-b528969e\\20261231-001817-life-1a390fb0\\m21_life.json",
+    "--test-user",
+    "--case=life"
+  ],
+  "dirs": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-1a390fb048ab43cd90ddf4ce390df710\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-1a390fb048ab43cd90ddf4ce390df710\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-1a390fb048ab43cd90ddf4ce390df710\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-1a390fb048ab43cd90ddf4ce390df710\\TMP"
+  }
+}

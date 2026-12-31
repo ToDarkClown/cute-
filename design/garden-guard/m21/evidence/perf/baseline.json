@@ -1,0 +1,72 @@
+{
+  "scope": "six actual current M21 intake runs; vanilla loadout; not a final M21 result",
+  "intake_head": "ac9facd8",
+  "rows": [
+    {
+      "case": "18:2:1:0",
+      "path": "design/garden-guard/m20/evidence/battle-18-2-1-0-97fc6443/verdict.json",
+      "sha256": "6adfb18371178169544845191ad942f53e6d483144c940c6ba757b08cc2ed60a",
+      "sample_source_sha256": "b6ebf022fa82126058cc546b4e58132ca42e47568d511d0bf99f1c2c2fd4b629",
+      "p95": 69.132,
+      "advancing_p95": 69.132,
+      "goal_reached": false,
+      "source_verified_at_capture": true,
+      "full_functional_checks": 53
+    },
+    {
+      "case": "18:4:1:0",
+      "path": "design/garden-guard/m20/evidence/battle-18-4-1-0-8aef2c9b/verdict.json",
+      "sha256": "1142f56c4664c4ecee6123df12ce99cc4189eb2901efd63d28a345765f9edc10",
+      "sample_source_sha256": "b6ebf022fa82126058cc546b4e58132ca42e47568d511d0bf99f1c2c2fd4b629",
+      "p95": 73.502,
+      "advancing_p95": 73.502,
+      "goal_reached": false,
+      "source_verified_at_capture": true,
+      "full_functional_checks": 56
+    },
+    {
+      "case": "24:2:1:0",
+      "path": "design/garden-guard/m20/evidence/battle-24-2-1-0-f70285dd/verdict.json",
+      "sha256": "e04a73f900c94ff4ff59ed4d7179f6cc56542124b63dd204f23dc12e5d7e56f7",
+      "sample_source_sha256": "b6ebf022fa82126058cc546b4e58132ca42e47568d511d0bf99f1c2c2fd4b629",
+      "p95": 69.945,
+      "advancing_p95": 69.945,
+      "goal_reached": false,
+      "source_verified_at_capture": true,
+      "full_functional_checks": 61
+    },
+    {
+      "case": "24:4:1:0",
+      "path": "design/garden-guard/m20/evidence/battle-24-4-1-0-ee13d6ef/verdict.json",
+      "sha256": "fcae3e8c4e8607d1877638f687b5e22fa55be902dd56cf6029df03d1f294f2a8",
+      "sample_source_sha256": "b6ebf022fa82126058cc546b4e58132ca42e47568d511d0bf99f1c2c2fd4b629",
+      "p95": 78.744,
+      "advancing_p95": 78.744,
+      "goal_reached": false,
+      "source_verified_at_capture": true,
+      "full_functional_checks": 66
+    },
+    {
+      "case": "18:4:2:0",
+      "path": "design/garden-guard/m20/evidence/battle-18-4-2-0-fd102c4a/verdict.json",
+      "sha256": "2b79720c23fb16ddb842445824ee1b359efc656225d68002431a313de9ce2466",
+      "sample_source_sha256": "b6ebf022fa82126058cc546b4e58132ca42e47568d511d0bf99f1c2c2fd4b629",
+      "p95": 84.462,
+      "advancing_p95": 84.462,
+      "goal_reached": false,
+      "source_verified_at_capture": true,
+      "full_functional_checks": 56
+    },
+    {
+      "case": "24:4:3:0",
+      "path": "design/garden-guard/m20/evidence/battle-24-4-3-0-b91c118f/verdict.json",
+      "sha256": "4b183b44b0ce35f3a09b7a0aef3e1f1c7f29c754f6c4f19d488fb268e9bf9abf",
+      "sample_source_sha256": "b6ebf022fa82126058cc546b4e58132ca42e47568d511d0bf99f1c2c2fd4b629",
+      "p95": 127.13,
+      "advancing_p95": 127.13,
+      "goal_reached": false,
+      "source_verified_at_capture": true,
+      "full_functional_checks": 66
+    }
+  ]
+}

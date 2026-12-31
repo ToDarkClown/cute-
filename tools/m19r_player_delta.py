@@ -74,7 +74,8 @@ def facts(root=ROOT):
     # Compare the exact historical M19R bytes while checking BOTH sides of every
     # approved later M20 edit against its independently signed transition.
     from m20_player_delta import historical_m19_view
-    live['inputs']=historical_m19_view(root,previous,live['inputs'])
+    from m21_player_delta import reverse as pre_m21
+    live['inputs']=historical_m19_view(root,previous,pre_m21(root,live['inputs']))
     changes={n:{'before':v,'after':live['inputs'][n]} for n,v in previous['inputs'].items() if v!=live['inputs'][n]}
     if set(changes)-EDITABLE:raise ValueError('Unapproved historical M19 change '+str(set(changes)-EDITABLE))
     media,errors=art_registration(root)

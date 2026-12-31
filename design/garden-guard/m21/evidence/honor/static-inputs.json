@@ -1,0 +1,38 @@
+{
+  "scope": "source/data/art only, never native QA",
+  "head": "ac9facd8b0ea554eb11ae6b4affcb40d88a9262e",
+  "counts": {
+    "maps": 300,
+    "regions": 6,
+    "boss_nodes": 14,
+    "boss_identities": 6,
+    "individual_map_treasure_keys": 891,
+    "partners": 8,
+    "distinct_lobby_covers": 9,
+    "new_icon_vector_masters": 6
+  },
+  "checks": {
+    "maps": true,
+    "regions": true,
+    "boss_nodes": true,
+    "boss_identities": true,
+    "individual_map_treasure_keys": true,
+    "partners": true,
+    "distinct_lobby_covers": true,
+    "new_icon_vector_masters": true,
+    "nine_registered_paintings_exist": true,
+    "original_m19_model_and_badges_unchanged": false,
+    "img_size": true
+  },
+  "exact_source_vs_head": {
+    "game/scripts/garden_guard/m19/honor_model.gd": true,
+    "game/scripts/garden_guard/m19/honors.gd": true,
+    "game/scripts/garden_guard/m19/honor_index.gd": true,
+    "game/scripts/garden_guard/m19/honor_illustration.gd": false
+  },
+  "art": {
+    "design/garden-guard/m21/art_source/honor/cabinet_original.png": "1ff5fe3d47e50a6805c8c0f1799174392bda9267e5e19bc3e3dfe5447b5f48b6",
+    "game/assets/garden_guard/m21_honor/cabinet.webp": "21ec208aca8213f0119a6531a306c79628293d860ba638c109f8c575f90846b6"
+  },
+  "ok": false
+}

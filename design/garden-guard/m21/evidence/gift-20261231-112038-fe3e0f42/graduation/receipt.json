@@ -1,0 +1,60 @@
+{
+  "kind": "graduation",
+  "native": true,
+  "pid": 21380,
+  "passed": true,
+  "exit_code": 0,
+  "exited": true,
+  "checks": 14,
+  "seconds": 16.531,
+  "iso": "D:\\code\\rabbit new art\\cute-\\tmp\\m21-gift-869e5d1f25a848f39c12da1ae28a82d5",
+  "evidence": "design\\garden-guard\\m21\\evidence\\gift-20261231-112038-fe3e0f42\\graduation",
+  "fail": [],
+  "engine_errors": [],
+  "notes": [],
+  "source_receipts": 2,
+  "source_preflight": {
+    "project": "D:\\code\\rabbit new art\\cute-\\game",
+    "main": "res://scenes/garden_guard/campaign.tscn",
+    "namespace": "GardenGuard",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "configured_only": true
+  },
+  "snapshot": {
+    "book": {
+      "awards": {
+        "win/mission_2/base": {
+          "credited": 7700,
+          "kind": "base",
+          "source": "campaign",
+          "total": 7700
+        },
+        "win/mission_2/chapter": {
+          "credited": 9000,
+          "kind": "chapter",
+          "source": "campaign",
+          "total": 9000
+        }
+      },
+      "queue": [],
+      "seen": {
+        "campaign/mission_2": true
+      },
+      "serial": 0,
+      "version": 1
+    },
+    "coins": 22700,
+    "cycle": 1,
+    "elapsed_ms": 300000,
+    "gid": "G300"
+  },
+  "shots": [
+    {
+      "name": "ready-during-graduation.png",
+      "size": "(2680, 1508)"
+    }
+  ],
+  "real_wait": {},
+  "seeded_from": null,
+  "scope": "Developer-run; real elapsed wait in real arm; synthetic input and controlled setups, not human QA."
+}

@@ -9,6 +9,8 @@ signal action_requested(index: int)
 signal detail_requested(index: int)
 
 const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
+const AbstractSkins18 = preload("res://scripts/garden_guard/m18_abstract_skins.gd")
+const ShaderFinishes18 = preload("res://scripts/garden_guard/m18_shader_finishes.gd")
 const GROW_FIRST := 1.0 / 3.0
 const SPARKLE_HZ := 6.0
 
@@ -16,6 +18,7 @@ var scene: Control
 var app: Node
 var index := 0
 var art: Control
+var neon_bed_view: TextureRect
 var crop_view: TextureRect
 var crop_id := ""
 var stage := -1
@@ -55,6 +58,15 @@ func setup(controller: Node, owner_view: Control, bed_index: int) -> void:
 	art.pivot_offset = size * .5
 	art.draw.connect(paint.bind(art))
 	add_child(art)
+	neon_bed_view = TextureRect.new()
+	neon_bed_view.name = "NeonBedArt"
+	neon_bed_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	neon_bed_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	neon_bed_view.stretch_mode = TextureRect.STRETCH_SCALE
+	neon_bed_view.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	neon_bed_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	neon_bed_view.hide()
+	art.add_child(neon_bed_view)
 	crop_view = TextureRect.new()
 	crop_view.name = "Crop"
 	crop_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -149,7 +161,16 @@ func refresh() -> void:
 		tooltip_text = caption
 		accessibility_name = caption
 	var texture := bed_texture()
-	var look := [crop_id, stage, auto_care, reduced, texture]
+	var plot_skin := String(app.cosmetic_visuals.scene_equipped(app.model.state.profile, "scene_plot"))
+	var use_neon := plot_skin == "m18_plot_neon" and AbstractSkins18.tube_revision() and texture != null
+	if is_instance_valid(neon_bed_view):
+		neon_bed_view.visible = use_neon
+		if use_neon:
+			neon_bed_view.texture = texture
+			neon_bed_view.material = ShaderFinishes18.neon_material("default", 1.0, reduced, 1.0, true)
+		else:
+			neon_bed_view.material = null
+	var look := [crop_id, stage, auto_care, reduced, texture, use_neon]
 	if look != last_look:
 		last_look = look
 		field_texture = texture
@@ -232,7 +253,9 @@ func paint(canvas: Control) -> void:
 	var base_tex: Texture2D = field_texture
 	if base_tex == null and using_default:
 		base_tex = v2_bed
-	if base_tex != null:
+	if is_instance_valid(neon_bed_view) and neon_bed_view.visible:
+		pass
+	elif base_tex != null:
 		canvas.draw_texture_rect(base_tex, Rect2(Vector2.ZERO, extent), false)
 	else:
 		canvas.draw_rect(Rect2(Vector2(4, extent.y * .28), Vector2(extent.x - 8, extent.y * .62)), Color("9a7550"))

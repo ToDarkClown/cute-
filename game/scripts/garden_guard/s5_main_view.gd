@@ -34,6 +34,7 @@ const BattleFX=preload("res://scripts/garden_guard/s5_battle_fx.gd")
 const ActiveSkillFX=preload("res://scripts/garden_guard/s5_active_skill_fx.gd")
 const FunShop18=preload("res://scripts/garden_guard/m18_fun_shop.gd")
 const AbstractSkins18=preload("res://scripts/garden_guard/m18_abstract_skins.gd")
+const ShaderFinishes18=preload("res://scripts/garden_guard/m18_shader_finishes.gd")
 const BattleFlair18=preload("res://scripts/garden_guard/m18_battle_flair.gd")
 const MistField=preload("res://scripts/garden_guard/s5_mist_field.gd")
 const GoalHealth=preload("res://scripts/garden_guard/s5_goal_health.gd")
@@ -2227,7 +2228,11 @@ func refresh_farm(battle: Dictionary) -> void:
 	var can_harvest: bool = can_plant or battle.phase == "goal"
 	var profile: Dictionary = model.state.profile
 	var field_texture: Texture2D = app.cosmetic_visuals.scene_image(profile, "scene_plot")
+	var plot_skin: String = app.cosmetic_visuals.scene_equipped(profile, "scene_plot")
 	var seed_skin: String = app.cosmetic_visuals.scene_equipped(profile, "scene_seed")
+	var reduced_motion: bool = model.state.settings.reduced_motion
+	var plot_neon_mat: ShaderMaterial = ShaderFinishes18.neon_material("default", 1.0, reduced_motion, 1.0) if (plot_skin == "m18_plot_neon" and AbstractSkins18.tube_revision()) else null
+	var seed_neon_mat: ShaderMaterial = ShaderFinishes18.neon_material("default", 1.0, reduced_motion, 1.0) if (seed_skin == "m18_seed_neon" and AbstractSkins18.tube_revision()) else null
 	for index in range(plot_buttons.size()):
 		var plot: Button = plot_buttons[index]
 		var crop_id: String = battle.plot_crops[index]
@@ -2243,10 +2248,14 @@ func refresh_farm(battle: Dictionary) -> void:
 			if prior == "growing" and ripe and not model.state.settings.reduced_motion:
 				crop_art.self_modulate = Color("ffeea0")
 				crop_art.create_tween().tween_property(crop_art, "self_modulate", Color.WHITE, .45)
-		plot.get_node("ScenePlotSkin").texture = field_texture
+		var plot_skin_node := plot.get_node("ScenePlotSkin") as TextureRect
+		plot_skin_node.texture = field_texture
+		plot_skin_node.material = plot_neon_mat
 		if empty:
 			crop_art.texture = app.art.texture("s4_talent_early_sprout") if seed_skin.is_empty() else app.cosmetic_visuals.scene_texture("scene_seed", seed_skin, crop_id)
+			crop_art.material = seed_neon_mat
 		else:
+			crop_art.material = null
 			if ripe:
 				crop_art.texture = app.art.texture("crop_" + crop_id)
 			elif model.Garden.NEW_CROPS.has(crop_id) and battle.plots[index] > 0:
@@ -5647,6 +5656,34 @@ func sync_goal_health() -> void:
 
 # Hooks keep original right-bank baskets unchanged; experimental routes may
 # keep the terminal artwork in a separate, explicitly occupied map cell.
+var _neon_baskets: Dictionary = {}
+
+func _hide_neon_baskets() -> void:
+	for k in _neon_baskets:
+		var node: TextureRect = _neon_baskets[k]
+		if is_instance_valid(node):
+			node.visible = false
+
+func show_neon_basket(lane: int, tex: Texture2D, seat: Rect2, tint: Color) -> void:
+	var node: TextureRect = _neon_baskets.get(lane)
+	if not is_instance_valid(node):
+		node = TextureRect.new()
+		node.name = "NeonBasket%d" % lane
+		node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		node.stretch_mode = TextureRect.STRETCH_SCALE
+		node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(node)
+		if is_instance_valid(board):
+			move_child(node, board.get_index())
+		_neon_baskets[lane] = node
+	node.texture = tex
+	node.position = seat.position
+	node.size = seat.size
+	node.self_modulate = tint
+	node.material = ShaderFinishes18.neon_material("default", 1.0, app.model.state.settings.reduced_motion, 1.0)
+	node.visible = true
+
 func draw_basket_target(origin:Vector2, entry:Vector2, lane:int, hp:int)->void:
 	BasketTerminal.draw(self,origin,entry,lane,hp<=2)
 	draw_goal_health(entry+BasketTerminal.PLATE,hp,6,lane)
@@ -5895,6 +5932,7 @@ func _draw() -> void:
 			var reach := Vector2.ONE * float(zone.radius)
 			CombatMarks.wash(self,center,reach,Color("8ebcb6"),.54)
 			CombatMarks.dabs(self,center,reach,Color("729893"),.60,6,.35)
+		_hide_neon_baskets()
 		if b.goal.kind=="dual":
 			for lane in range(2):
 				var p=m.enemy_position({"lane":lane,"distance":m.path_length(lane)})+origin

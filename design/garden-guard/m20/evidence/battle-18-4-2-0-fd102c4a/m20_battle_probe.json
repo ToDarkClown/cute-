@@ -1,0 +1,6661 @@
+{
+  "case": "18:4:2:0",
+  "checks": [
+    {
+      "label": "actual default scene and fresh formal account; no candidate slot",
+      "ok": true
+    },
+    {
+      "label": "resolve project main scene like a normal launch",
+      "ok": true
+    },
+    {
+      "label": "formal root actually instantiated",
+      "ok": true
+    },
+    {
+      "label": "default player initialized without debug override",
+      "ok": true
+    },
+    {
+      "label": "normal wallet, no dev/quick/QA host or model",
+      "ok": true
+    },
+    {
+      "label": "same-process M20 formal source: []",
+      "ok": true
+    },
+    {
+      "label": "case n:wave:speed:cache",
+      "ok": true
+    },
+    {
+      "label": "legal requested case",
+      "ok": true
+    },
+    {
+      "label": "known C fixture G143",
+      "ok": true
+    },
+    {
+      "label": "normal player accepts actual travel G143",
+      "ok": true
+    },
+    {
+      "label": "actual frozen map mounted G143 ",
+      "ok": true
+    },
+    {
+      "label": "M20 provenance: []",
+      "ok": true
+    },
+    {
+      "label": "official player, current Corgi/F1, frozen level, real free placement, non-preview",
+      "ok": true
+    },
+    {
+      "label": "actual speed and conservative original M14 presenter",
+      "ok": true
+    },
+    {
+      "label": "Actual packaged-path M14 body hashes, including approved 12 replacement forms",
+      "ok": true
+    },
+    {
+      "label": "actual signed switching wave",
+      "ok": true
+    },
+    {
+      "label": "original legal center-sorted pads and full roster; identical baseline pressure purchases",
+      "ok": true
+    },
+    {
+      "label": "targeted legal paid footprint 49",
+      "ok": true
+    },
+    {
+      "label": "targeted legal paid footprint 79",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 0",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 1",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 2",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 3",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 4",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 5",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 6",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 7",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 8",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 9",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 10",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 11",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 12",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 13",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 14",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 15",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 16",
+      "ok": true
+    },
+    {
+      "label": "actual recruitment 17",
+      "ok": true
+    },
+    {
+      "label": "controlled choices respect G route cap and prior boundary",
+      "ok": true
+    },
+    {
+      "label": "independent real 4-grain stage",
+      "ok": true
+    },
+    {
+      "label": "independent real 4-grain stage",
+      "ok": true
+    },
+    {
+      "label": "independent real 4-grain stage",
+      "ok": true
+    },
+    {
+      "label": "independent real 4-grain stage",
+      "ok": true
+    },
+    {
+      "label": "independent real 4-grain stage",
+      "ok": true
+    },
+    {
+      "label": "independent real 4-grain stage",
+      "ok": true
+    },
+    {
+      "label": "actual paid evolution and exact population",
+      "ok": true
+    },
+    {
+      "label": "actual paid stages use corresponding original or M8 body, no masquerade",
+      "ok": true
+    },
+    {
+      "label": "截图 G143-pressure-18-m8-prep",
+      "ok": true
+    },
+    {
+      "label": "the selected original or full living terrain/projectile renderer is actually installed",
+      "ok": true
+    },
+    {
+      "label": "real start with unchanged frozen direct queue",
+      "ok": true
+    },
+    {
+      "label": "pressure kept all requested living guards and both gate-states under real advancing clock",
+      "ok": true
+    },
+    {
+      "label": "full-load actual paid branch evidence + live fire launch/land/rain, not a static portrait benchmark",
+      "ok": true
+    },
+    {
+      "label": "M11 requested actual attack renderer arm",
+      "ok": true
+    },
+    {
+      "label": "截图 G143-pressure-18-m8-combat",
+      "ok": true
+    },
+    {
+      "label": "signed both sluice states, full live population, real fire and rain",
+      "ok": true
+    },
+    {
+      "label": "capture native frozen whole frame",
+      "ok": true
+    },
+    {
+      "label": "same-tick full viewport, unchanged business state and player VSync",
+      "ok": true
+    }
+  ],
+  "complete": true,
+  "failures": [],
+  "host": {
+    "actual_user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/appdata/GardenGuard",
+    "cleared": [],
+    "engine": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "entry_check": {
+      "isolated_expected": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/appdata/GardenGuard",
+      "namespace": "GardenGuard",
+      "old_override_absent": true,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/appdata/GardenGuard"
+    },
+    "fresh_slot": true,
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "id": "G001",
+    "initial_wallet": 6000,
+    "m14_pressure_form_hashes": {
+      "m12_forms": {
+        "forms": 4,
+        "sha256": "db50d2850d3fc4c3feb0188afd12043b50edbb011e9ed93c56e1ebff02f11b43",
+        "sheets": 16
+      },
+      "m12_forms_v2": {
+        "forms": 12,
+        "sha256": "31608546bcd94efb1590c706d869bbe2471ae8ef5c118ca67c5b740d06056cdd",
+        "sheets": 48
+      },
+      "m8_forms": {
+        "forms": 16,
+        "sha256": "3b839486d99f3eb7ded613abda490eca8538fe49ac6a363a8a62943aa5caf2ec",
+        "sheets": 48
+      }
+    },
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "namespace": "GardenGuard",
+    "pressure": {
+      "actual_opening_food": 13,
+      "actual_route_events": {
+        "fire_impact": 14,
+        "fire_throw": 14,
+        "fire_tick": 72,
+        "rain_extend": 3,
+        "rain_lift": 3,
+        "rain_return": 2,
+        "rain_start": 3
+      },
+      "actual_skill_pressure": true,
+      "advancing": {
+        "count": 149,
+        "max": 91.726,
+        "mean": 71.6489463087248,
+        "p50": 72.462,
+        "p95": 84.462
+      },
+      "advancing_frames": 149,
+      "advancing_p95_ms": 84.462,
+      "alive_min": 18,
+      "atlas_inventory_before_sample": {
+        "actor_modulated_alpha_before_sample": 0,
+        "atlas_pixels": 1556480,
+        "guaranteed_blank_outer_pixels": 383181,
+        "guardian_sprites": 18,
+        "legacy_mantles": 0,
+        "paid_art_in_use": 4,
+        "paid_expected": 4,
+        "unique_atlas_textures": 23,
+        "unique_frames_objects": 10
+      },
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "captures_during_measurement": 0,
+      "evolutions": [
+        [
+          "fog",
+          6,
+          1,
+          4
+        ],
+        [
+          "fog",
+          6,
+          2,
+          4
+        ],
+        [
+          "claude",
+          8,
+          1,
+          4
+        ],
+        [
+          "claude",
+          8,
+          2,
+          4
+        ],
+        [
+          "fog",
+          14,
+          1,
+          4
+        ],
+        [
+          "claude",
+          16,
+          1,
+          4
+        ]
+      ],
+      "fixture": "rich legal selected-wave boundary/actual paid stages/complete gameplay and art; not natural victory; telemetry ON for both paired arms",
+      "flower_batch_active": true,
+      "flower_batch_requested": true,
+      "frames": [
+        [
+          18,
+          3,
+          59.294,
+          true
+        ],
+        [
+          20,
+          3,
+          57.225,
+          true
+        ],
+        [
+          22,
+          3,
+          54.621,
+          true
+        ],
+        [
+          24,
+          3,
+          56.436,
+          true
+        ],
+        [
+          26,
+          3,
+          55.44,
+          true
+        ],
+        [
+          29,
+          3,
+          57.094,
+          true
+        ],
+        [
+          31,
+          3,
+          57.245,
+          true
+        ],
+        [
+          33,
+          4,
+          57.912,
+          true
+        ],
+        [
+          35,
+          4,
+          57.815,
+          true
+        ],
+        [
+          38,
+          5,
+          59.89,
+          true
+        ],
+        [
+          40,
+          5,
+          57.301,
+          true
+        ],
+        [
+          42,
+          5,
+          58.799,
+          true
+        ],
+        [
+          45,
+          5,
+          58.72,
+          true
+        ],
+        [
+          47,
+          6,
+          57.055,
+          true
+        ],
+        [
+          50,
+          6,
+          58.099,
+          true
+        ],
+        [
+          52,
+          7,
+          57.066,
+          true
+        ],
+        [
+          54,
+          7,
+          56.278,
+          true
+        ],
+        [
+          56,
+          7,
+          59.425,
+          true
+        ],
+        [
+          59,
+          8,
+          60.824,
+          true
+        ],
+        [
+          61,
+          8,
+          62.697,
+          true
+        ],
+        [
+          64,
+          9,
+          65.76,
+          true
+        ],
+        [
+          66,
+          9,
+          62.759,
+          true
+        ],
+        [
+          69,
+          9,
+          63.332,
+          true
+        ],
+        [
+          71,
+          9,
+          66.201,
+          true
+        ],
+        [
+          74,
+          10,
+          67.525,
+          true
+        ],
+        [
+          77,
+          10,
+          69.611,
+          true
+        ],
+        [
+          79,
+          10,
+          65.797,
+          true
+        ],
+        [
+          82,
+          10,
+          69.948,
+          true
+        ],
+        [
+          85,
+          10,
+          67.574,
+          true
+        ],
+        [
+          88,
+          10,
+          65.505,
+          true
+        ],
+        [
+          90,
+          10,
+          62.591,
+          true
+        ],
+        [
+          93,
+          11,
+          76.935,
+          true
+        ],
+        [
+          96,
+          11,
+          71.612,
+          true
+        ],
+        [
+          99,
+          12,
+          65.968,
+          true
+        ],
+        [
+          101,
+          12,
+          61.247,
+          true
+        ],
+        [
+          104,
+          13,
+          68.156,
+          true
+        ],
+        [
+          107,
+          13,
+          65.542,
+          true
+        ],
+        [
+          109,
+          13,
+          61.627,
+          true
+        ],
+        [
+          112,
+          14,
+          65.366,
+          true
+        ],
+        [
+          115,
+          14,
+          67.901,
+          true
+        ],
+        [
+          117,
+          15,
+          63.36,
+          true
+        ],
+        [
+          120,
+          15,
+          71.303,
+          true
+        ],
+        [
+          123,
+          15,
+          67.231,
+          true
+        ],
+        [
+          125,
+          16,
+          68.06,
+          true
+        ],
+        [
+          128,
+          16,
+          70.914,
+          true
+        ],
+        [
+          131,
+          16,
+          69.143,
+          true
+        ],
+        [
+          133,
+          16,
+          65.591,
+          true
+        ],
+        [
+          136,
+          15,
+          70.594,
+          true
+        ],
+        [
+          139,
+          16,
+          71.165,
+          true
+        ],
+        [
+          142,
+          17,
+          69.997,
+          true
+        ],
+        [
+          144,
+          17,
+          65.731,
+          true
+        ],
+        [
+          147,
+          16,
+          71.582,
+          true
+        ],
+        [
+          150,
+          16,
+          69.575,
+          true
+        ],
+        [
+          153,
+          17,
+          71.245,
+          true
+        ],
+        [
+          156,
+          17,
+          73.925,
+          true
+        ],
+        [
+          158,
+          17,
+          64.496,
+          true
+        ],
+        [
+          161,
+          18,
+          67.061,
+          true
+        ],
+        [
+          164,
+          19,
+          66.888,
+          true
+        ],
+        [
+          167,
+          19,
+          68.134,
+          true
+        ],
+        [
+          169,
+          19,
+          66.363,
+          true
+        ],
+        [
+          172,
+          20,
+          77.875,
+          true
+        ],
+        [
+          175,
+          20,
+          73.047,
+          true
+        ],
+        [
+          178,
+          21,
+          81.539,
+          true
+        ],
+        [
+          181,
+          22,
+          82.213,
+          true
+        ],
+        [
+          184,
+          22,
+          75.742,
+          true
+        ],
+        [
+          187,
+          22,
+          75.714,
+          true
+        ],
+        [
+          191,
+          22,
+          80.175,
+          true
+        ],
+        [
+          194,
+          22,
+          74.741,
+          true
+        ],
+        [
+          197,
+          23,
+          74.735,
+          true
+        ],
+        [
+          200,
+          23,
+          78.307,
+          true
+        ],
+        [
+          203,
+          23,
+          74.13,
+          true
+        ],
+        [
+          206,
+          23,
+          72.345,
+          true
+        ],
+        [
+          209,
+          24,
+          74.758,
+          true
+        ],
+        [
+          212,
+          23,
+          84.462,
+          true
+        ],
+        [
+          215,
+          23,
+          76.671,
+          true
+        ],
+        [
+          218,
+          23,
+          76.111,
+          true
+        ],
+        [
+          222,
+          23,
+          83.94,
+          true
+        ],
+        [
+          225,
+          23,
+          72.931,
+          true
+        ],
+        [
+          228,
+          23,
+          71.145,
+          true
+        ],
+        [
+          231,
+          23,
+          75.096,
+          true
+        ],
+        [
+          234,
+          22,
+          78.655,
+          true
+        ],
+        [
+          237,
+          23,
+          85.092,
+          true
+        ],
+        [
+          240,
+          23,
+          77.425,
+          true
+        ],
+        [
+          243,
+          23,
+          81.077,
+          true
+        ],
+        [
+          246,
+          22,
+          80.939,
+          true
+        ],
+        [
+          249,
+          22,
+          75.937,
+          true
+        ],
+        [
+          253,
+          21,
+          84.156,
+          true
+        ],
+        [
+          256,
+          21,
+          80.683,
+          true
+        ],
+        [
+          259,
+          20,
+          76.802,
+          true
+        ],
+        [
+          262,
+          20,
+          72.958,
+          true
+        ],
+        [
+          265,
+          20,
+          75.133,
+          true
+        ],
+        [
+          268,
+          20,
+          75.495,
+          true
+        ],
+        [
+          271,
+          20,
+          77.089,
+          true
+        ],
+        [
+          275,
+          18,
+          91.726,
+          true
+        ],
+        [
+          278,
+          17,
+          78.81,
+          true
+        ],
+        [
+          281,
+          17,
+          72.71,
+          true
+        ],
+        [
+          284,
+          17,
+          77.476,
+          true
+        ],
+        [
+          287,
+          17,
+          74.821,
+          true
+        ],
+        [
+          290,
+          17,
+          68.991,
+          true
+        ],
+        [
+          293,
+          17,
+          75.243,
+          true
+        ],
+        [
+          296,
+          17,
+          71.715,
+          true
+        ],
+        [
+          299,
+          17,
+          72.753,
+          true
+        ],
+        [
+          302,
+          17,
+          76.856,
+          true
+        ],
+        [
+          305,
+          17,
+          72.208,
+          true
+        ],
+        [
+          308,
+          17,
+          74.318,
+          true
+        ],
+        [
+          311,
+          17,
+          71.482,
+          true
+        ],
+        [
+          314,
+          17,
+          71.305,
+          true
+        ],
+        [
+          317,
+          17,
+          73.15,
+          true
+        ],
+        [
+          320,
+          17,
+          71.03,
+          true
+        ],
+        [
+          323,
+          16,
+          72.789,
+          true
+        ],
+        [
+          325,
+          16,
+          72.462,
+          true
+        ],
+        [
+          328,
+          16,
+          75.8,
+          true
+        ],
+        [
+          331,
+          16,
+          73.26,
+          true
+        ],
+        [
+          334,
+          16,
+          80.251,
+          true
+        ],
+        [
+          337,
+          16,
+          84.572,
+          true
+        ],
+        [
+          340,
+          16,
+          82.261,
+          true
+        ],
+        [
+          344,
+          16,
+          91.283,
+          true
+        ],
+        [
+          347,
+          16,
+          81.757,
+          true
+        ],
+        [
+          350,
+          16,
+          79.661,
+          true
+        ],
+        [
+          354,
+          16,
+          90.852,
+          true
+        ],
+        [
+          357,
+          16,
+          79.232,
+          true
+        ],
+        [
+          361,
+          16,
+          86.515,
+          true
+        ],
+        [
+          364,
+          16,
+          77.116,
+          true
+        ],
+        [
+          367,
+          15,
+          82.291,
+          true
+        ],
+        [
+          370,
+          15,
+          73.653,
+          true
+        ],
+        [
+          373,
+          14,
+          74.043,
+          true
+        ],
+        [
+          377,
+          14,
+          83.946,
+          true
+        ],
+        [
+          380,
+          14,
+          75.921,
+          true
+        ],
+        [
+          383,
+          14,
+          71.78,
+          true
+        ],
+        [
+          386,
+          14,
+          72.145,
+          true
+        ],
+        [
+          389,
+          14,
+          75.721,
+          true
+        ],
+        [
+          392,
+          14,
+          72.987,
+          true
+        ],
+        [
+          395,
+          13,
+          73.036,
+          true
+        ],
+        [
+          398,
+          13,
+          71.168,
+          true
+        ],
+        [
+          401,
+          13,
+          72.57,
+          true
+        ],
+        [
+          404,
+          13,
+          71.663,
+          true
+        ],
+        [
+          406,
+          13,
+          67.879,
+          true
+        ],
+        [
+          409,
+          13,
+          70.572,
+          true
+        ],
+        [
+          412,
+          14,
+          79.856,
+          true
+        ],
+        [
+          415,
+          14,
+          72.905,
+          true
+        ],
+        [
+          418,
+          14,
+          86.65,
+          true
+        ],
+        [
+          421,
+          14,
+          74.956,
+          true
+        ],
+        [
+          424,
+          14,
+          68.184,
+          true
+        ],
+        [
+          427,
+          14,
+          73.616,
+          true
+        ],
+        [
+          430,
+          14,
+          73.305,
+          true
+        ],
+        [
+          433,
+          14,
+          75.793,
+          true
+        ],
+        [
+          436,
+          14,
+          76.479,
+          true
+        ],
+        [
+          439,
+          14,
+          73.822,
+          true
+        ],
+        [
+          442,
+          14,
+          68.678,
+          true
+        ]
+      ],
+      "guards": 18,
+      "last_sample_tick": 442,
+      "legacy_match": false,
+      "live_frames": 149,
+      "m10_enemy_hud": {
+        "bars": 14,
+        "fallback_overlap": 1,
+        "scope": "native HP/status rendering only; boss and guardian original bars preserved",
+        "status_icons": 6
+      },
+      "m11_attack_audio": {
+        "clips": 31,
+        "dropped": {
+          "family_gap": 38,
+          "full_lane": 29
+        },
+        "last_start_ms": 26935,
+        "loaded": true,
+        "played": {
+          "buff": 4,
+          "burst": 16,
+          "flight": 21,
+          "heal": 14,
+          "hit_claude": 12,
+          "hit_fog": 12,
+          "launch_bell": 8,
+          "launch_claude": 13,
+          "launch_fog": 3,
+          "launch_healer": 19,
+          "launch_mushroom": 17,
+          "rain": 4,
+          "super": 4
+        },
+        "playing": 4,
+        "voices": 8
+      },
+      "m11_full_fx": true,
+      "m11_visual_events": {
+        "bell/0/buff": 24,
+        "bell/0/cast": 24,
+        "claude/2/cast": 14,
+        "claude/2/hit": 14,
+        "fog/2/cast": 3,
+        "fog/2/hit": 13,
+        "fog/2/zone": 6,
+        "healer/0/cast": 19,
+        "healer/0/heal": 19,
+        "mushroom/0/cast": 20,
+        "mushroom/0/hit": 20
+      },
+      "measure_evolution_telemetry": true,
+      "outlet_live_frames": {
+        "0": 17,
+        "1": 132
+      },
+      "p95_ms": 84.462,
+      "peak_enemies": 24,
+      "profile_fields": [
+        "tick",
+        "enemies",
+        "wall_ms",
+        "advancing",
+        "cpu_bins_us",
+        "main_process_ms",
+        "draw_calls",
+        "primitives"
+      ],
+      "profile_live_frames": [
+        [
+          18,
+          3,
+          59.294,
+          true,
+          {
+            "foot_hud": 230,
+            "m10_enemy_hud": 131,
+            "m10_spacing": 290,
+            "native_model": 6163,
+            "overlap": 908,
+            "q_chestnut_draw": 19,
+            "q_entry_cues_draw": 9,
+            "q_ground_draw": 248,
+            "q_guard_fx_process": 39,
+            "q_mechanism_draw": 17,
+            "q_river_present": 16,
+            "q_view_process": 391,
+            "sync_actors": 1558
+          },
+          1334.84,
+          1590.0,
+          116828.0
+        ],
+        [
+          20,
+          3,
+          57.225,
+          true,
+          {
+            "foot_hud": 199,
+            "m10_enemy_hud": 108,
+            "m10_spacing": 251,
+            "native_model": 4756,
+            "overlap": 75,
+            "q_chestnut_draw": 17,
+            "q_entry_cues_draw": 9,
+            "q_ground_draw": 198,
+            "q_guard_fx_process": 24,
+            "q_mechanism_draw": 11,
+            "q_refresh": 1447,
+            "q_river_present": 368,
+            "q_view_process": 329,
+            "sync_actors": 1183
+          },
+          1334.84,
+          1590.0,
+          116828.0
+        ],
+        [
+          22,
+          3,
+          54.621,
+          true,
+          {
+            "foot_hud": 168,
+            "m10_enemy_hud": 120,
+            "m10_spacing": 198,
+            "native_model": 3970,
+            "overlap": 776,
+            "q_chestnut_draw": 16,
+            "q_entry_cues_draw": 7,
+            "q_ground_draw": 192,
+            "q_guard_fx_process": 22,
+            "q_mechanism_draw": 10,
+            "q_river_present": 15,
+            "q_view_process": 324,
+            "sync_actors": 1321
+          },
+          1334.84,
+          1578.0,
+          116462.0
+        ],
+        [
+          24,
+          3,
+          56.436,
+          true,
+          {
+            "foot_hud": 199,
+            "m10_enemy_hud": 101,
+            "m10_spacing": 223,
+            "native_model": 4725,
+            "overlap": 73,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 8,
+            "q_ground_draw": 244,
+            "q_guard_fx_process": 27,
+            "q_mechanism_draw": 12,
+            "q_refresh": 1383,
+            "q_river_present": 330,
+            "q_view_process": 326,
+            "sync_actors": 1165
+          },
+          1334.84,
+          1578.0,
+          116462.0
+        ],
+        [
+          26,
+          3,
+          55.44,
+          true,
+          {
+            "foot_hud": 212,
+            "m10_enemy_hud": 109,
+            "m10_spacing": 224,
+            "native_model": 4425,
+            "overlap": 778,
+            "q_chestnut_draw": 21,
+            "q_entry_cues_draw": 9,
+            "q_ground_draw": 231,
+            "q_guard_fx_process": 27,
+            "q_mechanism_draw": 12,
+            "q_river_present": 17,
+            "q_view_process": 375,
+            "sync_actors": 1504
+          },
+          1334.84,
+          1578.0,
+          116462.0
+        ],
+        [
+          29,
+          3,
+          57.094,
+          true,
+          {
+            "foot_hud": 171,
+            "m10_enemy_hud": 106,
+            "m10_spacing": 266,
+            "native_model": 5642,
+            "overlap": 61,
+            "q_chestnut_draw": 24,
+            "q_entry_cues_draw": 10,
+            "q_ground_draw": 220,
+            "q_guard_fx_process": 28,
+            "q_mechanism_draw": 10,
+            "q_refresh": 1274,
+            "q_river_present": 293,
+            "q_view_process": 303,
+            "sync_actors": 1332
+          },
+          1334.84,
+          1578.0,
+          116462.0
+        ],
+        [
+          31,
+          3,
+          57.245,
+          true,
+          {
+            "foot_hud": 203,
+            "m10_enemy_hud": 108,
+            "m10_spacing": 235,
+            "native_model": 4509,
+            "overlap": 803,
+            "q_chestnut_draw": 18,
+            "q_entry_cues_draw": 8,
+            "q_ground_draw": 222,
+            "q_guard_fx_process": 25,
+            "q_mechanism_draw": 12,
+            "q_river_present": 15,
+            "q_view_process": 357,
+            "sync_actors": 2312
+          },
+          1334.84,
+          1577.0,
+          116460.0
+        ],
+        [
+          33,
+          4,
+          57.912,
+          true,
+          {
+            "foot_hud": 195,
+            "m10_enemy_hud": 129,
+            "m10_spacing": 244,
+            "native_model": 4626,
+            "overlap": 70,
+            "q_chestnut_draw": 23,
+            "q_entry_cues_draw": 25,
+            "q_ground_draw": 226,
+            "q_guard_fx_process": 27,
+            "q_mechanism_draw": 15,
+            "q_refresh": 1300,
+            "q_river_present": 287,
+            "q_view_process": 406,
+            "sync_actors": 1324
+          },
+          1334.84,
+          1586.0,
+          117022.0
+        ],
+        [
+          35,
+          4,
+          57.815,
+          true,
+          {
+            "foot_hud": 192,
+            "m10_enemy_hud": 118,
+            "m10_spacing": 272,
+            "native_model": 4897,
+            "overlap": 719,
+            "q_chestnut_draw": 18,
+            "q_entry_cues_draw": 19,
+            "q_ground_draw": 205,
+            "q_guard_fx_process": 25,
+            "q_mechanism_draw": 10,
+            "q_river_present": 14,
+            "q_view_process": 390,
+            "sync_actors": 1535
+          },
+          1334.84,
+          1586.0,
+          117022.0
+        ],
+        [
+          38,
+          5,
+          59.89,
+          true,
+          {
+            "foot_hud": 220,
+            "m10_enemy_hud": 125,
+            "m10_spacing": 453,
+            "native_model": 7576,
+            "overlap": 65,
+            "q_chestnut_draw": 19,
+            "q_entry_cues_draw": 25,
+            "q_ground_draw": 217,
+            "q_guard_fx_process": 24,
+            "q_mechanism_draw": 12,
+            "q_refresh": 1063,
+            "q_river_present": 32,
+            "q_view_process": 405,
+            "sync_actors": 1366
+          },
+          1334.84,
+          1594.0,
+          117588.0
+        ],
+        [
+          40,
+          5,
+          57.301,
+          true,
+          {
+            "foot_hud": 198,
+            "m10_enemy_hud": 136,
+            "m10_spacing": 371,
+            "native_model": 5401,
+            "overlap": 690,
+            "q_chestnut_draw": 19,
+            "q_entry_cues_draw": 22,
+            "q_ground_draw": 197,
+            "q_guard_fx_process": 25,
+            "q_mechanism_draw": 11,
+            "q_river_present": 16,
+            "q_view_process": 438,
+            "sync_actors": 1893
+          },
+          59.831,
+          1594.0,
+          117588.0
+        ],
+        [
+          42,
+          5,
+          58.799,
+          true,
+          {
+            "foot_hud": 193,
+            "m10_enemy_hud": 118,
+            "m10_spacing": 359,
+            "native_model": 5651,
+            "overlap": 86,
+            "q_chestnut_draw": 23,
+            "q_entry_cues_draw": 30,
+            "q_ground_draw": 237,
+            "q_guard_fx_process": 26,
+            "q_mechanism_draw": 12,
+            "q_refresh": 1307,
+            "q_river_present": 275,
+            "q_view_process": 399,
+            "sync_actors": 1173
+          },
+          59.831,
+          1594.0,
+          117588.0
+        ],
+        [
+          45,
+          5,
+          58.72,
+          true,
+          {
+            "foot_hud": 162,
+            "m10_enemy_hud": 104,
+            "m10_spacing": 503,
+            "native_model": 7426,
+            "overlap": 592,
+            "q_chestnut_draw": 16,
+            "q_entry_cues_draw": 21,
+            "q_ground_draw": 176,
+            "q_guard_fx_process": 22,
+            "q_mechanism_draw": 10,
+            "q_river_present": 13,
+            "q_view_process": 340,
+            "sync_actors": 1552
+          },
+          59.831,
+          1596.0,
+          117590.0
+        ],
+        [
+          47,
+          6,
+          57.055,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 112,
+            "m10_spacing": 340,
+            "native_model": 5666,
+            "overlap": 59,
+            "q_chestnut_draw": 18,
+            "q_entry_cues_draw": 25,
+            "q_ground_draw": 179,
+            "q_guard_fx_process": 21,
+            "q_mechanism_draw": 10,
+            "q_refresh": 1152,
+            "q_river_present": 282,
+            "q_view_process": 321,
+            "sync_actors": 1145
+          },
+          59.831,
+          1612.0,
+          119124.0
+        ],
+        [
+          50,
+          6,
+          58.099,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 117,
+            "m10_spacing": 600,
+            "native_model": 8161,
+            "overlap": 588,
+            "q_chestnut_draw": 17,
+            "q_entry_cues_draw": 22,
+            "q_ground_draw": 177,
+            "q_guard_fx_process": 22,
+            "q_mechanism_draw": 11,
+            "q_river_present": 14,
+            "q_view_process": 448,
+            "sync_actors": 1311
+          },
+          59.831,
+          1613.0,
+          119124.0
+        ],
+        [
+          52,
+          7,
+          57.066,
+          true,
+          {
+            "foot_hud": 163,
+            "m10_enemy_hud": 125,
+            "m10_spacing": 530,
+            "native_model": 6365,
+            "overlap": 61,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 26,
+            "q_ground_draw": 206,
+            "q_guard_fx_process": 22,
+            "q_mechanism_draw": 12,
+            "q_refresh": 1148,
+            "q_river_present": 232,
+            "q_view_process": 360,
+            "sync_actors": 1297
+          },
+          59.831,
+          1629.0,
+          120658.0
+        ],
+        [
+          54,
+          7,
+          56.278,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 125,
+            "m10_spacing": 585,
+            "native_model": 7042,
+            "overlap": 600,
+            "q_chestnut_draw": 18,
+            "q_entry_cues_draw": 21,
+            "q_ground_draw": 179,
+            "q_guard_fx_process": 22,
+            "q_mechanism_draw": 10,
+            "q_river_present": 14,
+            "q_view_process": 347,
+            "sync_actors": 1476
+          },
+          59.831,
+          1629.0,
+          120658.0
+        ],
+        [
+          56,
+          7,
+          59.425,
+          true,
+          {
+            "foot_hud": 238,
+            "m10_enemy_hud": 174,
+            "m10_spacing": 527,
+            "native_model": 6115,
+            "overlap": 64,
+            "q_chestnut_draw": 23,
+            "q_entry_cues_draw": 30,
+            "q_ground_draw": 209,
+            "q_guard_fx_process": 25,
+            "q_mechanism_draw": 13,
+            "q_refresh": 1406,
+            "q_river_present": 289,
+            "q_view_process": 424,
+            "sync_actors": 2155
+          },
+          59.831,
+          1629.0,
+          120658.0
+        ],
+        [
+          59,
+          8,
+          60.824,
+          true,
+          {
+            "foot_hud": 170,
+            "m10_enemy_hud": 195,
+            "m10_spacing": 697,
+            "native_model": 8617,
+            "overlap": 612,
+            "q_chestnut_draw": 17,
+            "q_entry_cues_draw": 18,
+            "q_ground_draw": 177,
+            "q_guard_fx_process": 26,
+            "q_mechanism_draw": 10,
+            "q_river_present": 27,
+            "q_view_process": 562,
+            "sync_actors": 1548
+          },
+          59.831,
+          1650.0,
+          122324.0
+        ],
+        [
+          61,
+          8,
+          62.697,
+          true,
+          {
+            "foot_hud": 168,
+            "m10_enemy_hud": 135,
+            "m10_spacing": 614,
+            "native_model": 7493,
+            "overlap": 60,
+            "q_chestnut_draw": 24,
+            "q_entry_cues_draw": 26,
+            "q_ground_draw": 233,
+            "q_guard_fx_process": 21,
+            "q_mechanism_draw": 13,
+            "q_refresh": 935,
+            "q_river_present": 27,
+            "q_view_process": 438,
+            "sync_actors": 1662
+          },
+          59.831,
+          1671.0,
+          122792.0
+        ],
+        [
+          64,
+          9,
+          65.76,
+          true,
+          {
+            "foot_hud": 201,
+            "m10_enemy_hud": 181,
+            "m10_spacing": 877,
+            "native_model": 9562,
+            "overlap": 737,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 23,
+            "q_ground_draw": 208,
+            "q_guard_fx_process": 26,
+            "q_mechanism_draw": 12,
+            "q_river_present": 16,
+            "q_view_process": 428,
+            "sync_actors": 4299
+          },
+          59.831,
+          1685.0,
+          123752.0
+        ],
+        [
+          66,
+          9,
+          62.759,
+          true,
+          {
+            "foot_hud": 185,
+            "m10_enemy_hud": 187,
+            "m10_spacing": 586,
+            "native_model": 6382,
+            "overlap": 63,
+            "q_chestnut_draw": 19,
+            "q_entry_cues_draw": 21,
+            "q_ground_draw": 189,
+            "q_guard_fx_draw": 6,
+            "q_guard_fx_process": 130,
+            "q_mechanism_draw": 13,
+            "q_refresh": 859,
+            "q_river_present": 25,
+            "q_view_process": 411,
+            "sync_actors": 1274
+          },
+          59.831,
+          1763.0,
+          127723.0
+        ],
+        [
+          69,
+          9,
+          63.332,
+          true,
+          {
+            "foot_hud": 197,
+            "m10_enemy_hud": 183,
+            "m10_spacing": 862,
+            "native_model": 9533,
+            "overlap": 1587,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 22,
+            "q_ground_draw": 206,
+            "q_guard_fx_draw": 10,
+            "q_guard_fx_process": 40,
+            "q_mechanism_draw": 11,
+            "q_river_present": 15,
+            "q_view_process": 401,
+            "sync_actors": 1784
+          },
+          59.831,
+          1746.0,
+          126607.0
+        ],
+        [
+          71,
+          9,
+          66.201,
+          true,
+          {
+            "foot_hud": 204,
+            "m10_enemy_hud": 177,
+            "m10_spacing": 678,
+            "native_model": 7106,
+            "overlap": 80,
+            "q_chestnut_draw": 22,
+            "q_entry_cues_draw": 25,
+            "q_ground_draw": 214,
+            "q_guard_fx_draw": 562,
+            "q_guard_fx_process": 91,
+            "q_mechanism_draw": 13,
+            "q_refresh": 3683,
+            "q_river_present": 2596,
+            "q_view_process": 397,
+            "sync_actors": 1436
+          },
+          59.831,
+          1762.0,
+          126701.0
+        ],
+        [
+          74,
+          10,
+          67.525,
+          true,
+          {
+            "foot_hud": 197,
+            "m10_enemy_hud": 200,
+            "m10_spacing": 1143,
+            "native_model": 11274,
+            "overlap": 796,
+            "q_chestnut_draw": 21,
+            "q_entry_cues_draw": 21,
+            "q_ground_draw": 208,
+            "q_guard_fx_draw": 34,
+            "q_guard_fx_process": 50,
+            "q_mechanism_draw": 13,
+            "q_river_present": 14,
+            "q_view_process": 425,
+            "sync_actors": 3487
+          },
+          59.831,
+          1742.0,
+          127357.0
+        ],
+        [
+          77,
+          10,
+          69.611,
+          true,
+          {
+            "foot_hud": 198,
+            "m10_enemy_hud": 202,
+            "m10_spacing": 1145,
+            "native_model": 11638,
+            "overlap": 72,
+            "q_chestnut_draw": 22,
+            "q_entry_cues_draw": 24,
+            "q_ground_draw": 209,
+            "q_guard_fx_draw": 32,
+            "q_guard_fx_process": 165,
+            "q_mechanism_draw": 11,
+            "q_refresh": 3712,
+            "q_river_present": 2690,
+            "q_view_process": 395,
+            "sync_actors": 1482
+          },
+          59.831,
+          1789.0,
+          129725.0
+        ],
+        [
+          79,
+          10,
+          65.797,
+          true,
+          {
+            "foot_hud": 215,
+            "m10_enemy_hud": 238,
+            "m10_spacing": 763,
+            "native_model": 7647,
+            "overlap": 730,
+            "q_chestnut_draw": 26,
+            "q_entry_cues_draw": 27,
+            "q_ground_draw": 219,
+            "q_guard_fx_draw": 4,
+            "q_guard_fx_process": 42,
+            "q_mechanism_draw": 13,
+            "q_river_present": 15,
+            "q_view_process": 447,
+            "sync_actors": 3882
+          },
+          69.556,
+          1759.0,
+          128255.0
+        ],
+        [
+          82,
+          10,
+          69.948,
+          true,
+          {
+            "foot_hud": 201,
+            "m10_enemy_hud": 203,
+            "m10_spacing": 1144,
+            "native_model": 10680,
+            "overlap": 71,
+            "q_chestnut_draw": 30,
+            "q_entry_cues_draw": 155,
+            "q_ground_draw": 274,
+            "q_guard_fx_process": 26,
+            "q_mechanism_draw": 14,
+            "q_refresh": 4309,
+            "q_river_present": 3182,
+            "q_view_process": 407,
+            "sync_actors": 1497
+          },
+          69.556,
+          1772.0,
+          128698.0
+        ],
+        [
+          85,
+          10,
+          67.574,
+          true,
+          {
+            "foot_hud": 220,
+            "m10_enemy_hud": 193,
+            "m10_spacing": 1195,
+            "native_model": 11168,
+            "overlap": 752,
+            "q_chestnut_draw": 24,
+            "q_entry_cues_draw": 144,
+            "q_ground_draw": 223,
+            "q_guard_fx_process": 28,
+            "q_mechanism_draw": 12,
+            "q_river_present": 20,
+            "q_view_process": 776,
+            "sync_actors": 1777
+          },
+          69.556,
+          1765.0,
+          128562.0
+        ],
+        [
+          88,
+          10,
+          65.505,
+          true,
+          {
+            "foot_hud": 195,
+            "m10_enemy_hud": 203,
+            "m10_spacing": 1154,
+            "native_model": 11019,
+            "overlap": 68,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 132,
+            "q_ground_draw": 199,
+            "q_guard_fx_process": 24,
+            "q_mechanism_draw": 11,
+            "q_refresh": 1300,
+            "q_river_present": 249,
+            "q_view_process": 417,
+            "sync_actors": 1441
+          },
+          69.556,
+          1735.0,
+          128110.0
+        ],
+        [
+          90,
+          10,
+          62.591,
+          true,
+          {
+            "foot_hud": 193,
+            "m10_enemy_hud": 184,
+            "m10_spacing": 763,
+            "native_model": 7263,
+            "overlap": 678,
+            "q_chestnut_draw": 24,
+            "q_entry_cues_draw": 138,
+            "q_ground_draw": 212,
+            "q_guard_fx_process": 26,
+            "q_mechanism_draw": 13,
+            "q_river_present": 15,
+            "q_view_process": 412,
+            "sync_actors": 1724
+          },
+          69.556,
+          1732.0,
+          128044.0
+        ],
+        [
+          93,
+          11,
+          76.935,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 168,
+            "m10_spacing": 1029,
+            "native_model": 11443,
+            "overlap": 82,
+            "q_chestnut_draw": 27,
+            "q_entry_cues_draw": 17,
+            "q_ground_draw": 240,
+            "q_guard_fx_draw": 13,
+            "q_guard_fx_process": 45,
+            "q_mechanism_draw": 16,
+            "q_refresh": 843,
+            "q_river_present": 28,
+            "q_view_process": 424,
+            "sync_actors": 1528
+          },
+          69.556,
+          1762.0,
+          129450.0
+        ],
+        [
+          96,
+          11,
+          71.612,
+          true,
+          {
+            "foot_hud": 188,
+            "m10_enemy_hud": 194,
+            "m10_spacing": 1293,
+            "native_model": 12192,
+            "overlap": 2736,
+            "q_chestnut_draw": 26,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 224,
+            "q_guard_fx_draw": 1035,
+            "q_guard_fx_process": 231,
+            "q_mechanism_draw": 13,
+            "q_river_present": 15,
+            "q_view_process": 422,
+            "sync_actors": 1415
+          },
+          69.556,
+          1838.0,
+          130532.0
+        ],
+        [
+          99,
+          12,
+          65.968,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 178,
+            "m10_spacing": 1093,
+            "native_model": 10619,
+            "overlap": 63,
+            "q_chestnut_draw": 18,
+            "q_entry_cues_draw": 11,
+            "q_ground_draw": 170,
+            "q_guard_fx_draw": 53,
+            "q_guard_fx_process": 64,
+            "q_mechanism_draw": 10,
+            "q_refresh": 1323,
+            "q_river_present": 219,
+            "q_view_process": 354,
+            "sync_actors": 1803
+          },
+          69.556,
+          1861.0,
+          132390.0
+        ],
+        [
+          101,
+          12,
+          61.247,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 169,
+            "m10_spacing": 887,
+            "native_model": 8086,
+            "overlap": 737,
+            "q_chestnut_draw": 18,
+            "q_entry_cues_draw": 11,
+            "q_ground_draw": 177,
+            "q_guard_fx_draw": 66,
+            "q_guard_fx_process": 88,
+            "q_mechanism_draw": 11,
+            "q_river_present": 13,
+            "q_view_process": 364,
+            "sync_actors": 1575
+          },
+          69.556,
+          1831.0,
+          132270.0
+        ],
+        [
+          104,
+          13,
+          68.156,
+          true,
+          {
+            "foot_hud": 181,
+            "m10_enemy_hud": 195,
+            "m10_spacing": 1204,
+            "native_model": 11520,
+            "overlap": 60,
+            "q_chestnut_draw": 21,
+            "q_entry_cues_draw": 17,
+            "q_ground_draw": 244,
+            "q_guard_fx_draw": 38,
+            "q_guard_fx_process": 61,
+            "q_mechanism_draw": 11,
+            "q_refresh": 2088,
+            "q_river_present": 962,
+            "q_view_process": 473,
+            "sync_actors": 1945
+          },
+          69.556,
+          1868.0,
+          135551.0
+        ],
+        [
+          107,
+          13,
+          65.542,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 189,
+            "m10_spacing": 1294,
+            "native_model": 11189,
+            "overlap": 575,
+            "q_chestnut_draw": 36,
+            "q_entry_cues_draw": 179,
+            "q_ground_draw": 261,
+            "q_guard_fx_draw": 30,
+            "q_guard_fx_process": 30,
+            "q_mechanism_draw": 13,
+            "q_river_present": 13,
+            "q_view_process": 346,
+            "sync_actors": 1490
+          },
+          69.556,
+          1818.0,
+          134485.0
+        ],
+        [
+          109,
+          13,
+          61.627,
+          true,
+          {
+            "foot_hud": 160,
+            "m10_enemy_hud": 188,
+            "m10_spacing": 919,
+            "native_model": 8007,
+            "overlap": 60,
+            "q_chestnut_draw": 21,
+            "q_entry_cues_draw": 115,
+            "q_ground_draw": 187,
+            "q_guard_fx_draw": 2,
+            "q_guard_fx_process": 37,
+            "q_mechanism_draw": 12,
+            "q_refresh": 1097,
+            "q_river_present": 231,
+            "q_view_process": 334,
+            "sync_actors": 1314
+          },
+          69.556,
+          1813.0,
+          134409.0
+        ],
+        [
+          112,
+          14,
+          65.366,
+          true,
+          {
+            "foot_hud": 169,
+            "m10_enemy_hud": 311,
+            "m10_spacing": 1370,
+            "native_model": 11409,
+            "overlap": 568,
+            "q_chestnut_draw": 22,
+            "q_entry_cues_draw": 144,
+            "q_ground_draw": 210,
+            "q_guard_fx_process": 23,
+            "q_mechanism_draw": 11,
+            "q_river_present": 17,
+            "q_view_process": 540,
+            "sync_actors": 1910
+          },
+          69.556,
+          1828.0,
+          135455.0
+        ],
+        [
+          115,
+          14,
+          67.901,
+          true,
+          {
+            "foot_hud": 163,
+            "m10_enemy_hud": 205,
+            "m10_spacing": 1426,
+            "native_model": 12371,
+            "overlap": 58,
+            "q_chestnut_draw": 17,
+            "q_entry_cues_draw": 19,
+            "q_ground_draw": 179,
+            "q_guard_fx_draw": 10,
+            "q_guard_fx_process": 40,
+            "q_mechanism_draw": 10,
+            "q_refresh": 765,
+            "q_river_present": 25,
+            "q_view_process": 335,
+            "sync_actors": 1267
+          },
+          69.556,
+          1827.0,
+          134971.0
+        ],
+        [
+          117,
+          15,
+          63.36,
+          true,
+          {
+            "foot_hud": 162,
+            "m10_enemy_hud": 216,
+            "m10_spacing": 1117,
+            "native_model": 8185,
+            "overlap": 573,
+            "q_chestnut_draw": 18,
+            "q_entry_cues_draw": 18,
+            "q_ground_draw": 174,
+            "q_guard_fx_draw": 55,
+            "q_guard_fx_process": 82,
+            "q_mechanism_draw": 11,
+            "q_river_present": 14,
+            "q_view_process": 366,
+            "sync_actors": 1650
+          },
+          69.556,
+          1847.0,
+          136121.0
+        ],
+        [
+          120,
+          15,
+          71.303,
+          true,
+          {
+            "foot_hud": 253,
+            "m10_enemy_hud": 214,
+            "m10_spacing": 1752,
+            "native_model": 13656,
+            "overlap": 75,
+            "q_chestnut_draw": 25,
+            "q_entry_cues_draw": 27,
+            "q_ground_draw": 214,
+            "q_guard_fx_draw": 50,
+            "q_guard_fx_process": 92,
+            "q_mechanism_draw": 13,
+            "q_refresh": 1261,
+            "q_river_present": 442,
+            "q_view_process": 343,
+            "sync_actors": 1338
+          },
+          76.875,
+          1802.0,
+          132818.0
+        ],
+        [
+          123,
+          15,
+          67.231,
+          true,
+          {
+            "foot_hud": 158,
+            "m10_enemy_hud": 207,
+            "m10_spacing": 1612,
+            "native_model": 12920,
+            "overlap": 612,
+            "q_chestnut_draw": 18,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 190,
+            "q_guard_fx_draw": 42,
+            "q_guard_fx_process": 40,
+            "q_mechanism_draw": 12,
+            "q_river_present": 13,
+            "q_view_process": 367,
+            "sync_actors": 1788
+          },
+          76.875,
+          1911.0,
+          138647.0
+        ],
+        [
+          125,
+          16,
+          68.06,
+          true,
+          {
+            "foot_hud": 160,
+            "m10_enemy_hud": 260,
+            "m10_spacing": 1346,
+            "native_model": 10064,
+            "overlap": 58,
+            "q_chestnut_draw": 22,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 192,
+            "q_guard_fx_draw": 25,
+            "q_guard_fx_process": 53,
+            "q_mechanism_draw": 12,
+            "q_refresh": 831,
+            "q_river_present": 24,
+            "q_view_process": 364,
+            "sync_actors": 1543
+          },
+          76.875,
+          1934.0,
+          139814.0
+        ],
+        [
+          128,
+          16,
+          70.914,
+          true,
+          {
+            "foot_hud": 160,
+            "m10_enemy_hud": 243,
+            "m10_spacing": 1981,
+            "native_model": 15725,
+            "overlap": 676,
+            "q_chestnut_draw": 18,
+            "q_entry_cues_draw": 11,
+            "q_ground_draw": 182,
+            "q_guard_fx_draw": 43,
+            "q_guard_fx_process": 37,
+            "q_mechanism_draw": 11,
+            "q_river_present": 14,
+            "q_view_process": 372,
+            "sync_actors": 1535
+          },
+          76.875,
+          1930.0,
+          139670.0
+        ],
+        [
+          131,
+          16,
+          69.143,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 218,
+            "m10_spacing": 1611,
+            "native_model": 13192,
+            "overlap": 61,
+            "q_chestnut_draw": 19,
+            "q_entry_cues_draw": 11,
+            "q_ground_draw": 170,
+            "q_guard_fx_draw": 36,
+            "q_guard_fx_process": 192,
+            "q_mechanism_draw": 10,
+            "q_refresh": 880,
+            "q_river_present": 29,
+            "q_view_process": 354,
+            "sync_actors": 1275
+          },
+          76.875,
+          1892.0,
+          138170.0
+        ],
+        [
+          133,
+          16,
+          65.591,
+          true,
+          {
+            "foot_hud": 160,
+            "m10_enemy_hud": 233,
+            "m10_spacing": 1135,
+            "native_model": 9996,
+            "overlap": 1461,
+            "q_chestnut_draw": 23,
+            "q_entry_cues_draw": 26,
+            "q_ground_draw": 239,
+            "q_guard_fx_draw": 31,
+            "q_guard_fx_process": 59,
+            "q_mechanism_draw": 12,
+            "q_river_present": 13,
+            "q_view_process": 350,
+            "sync_actors": 1316
+          },
+          76.875,
+          1892.0,
+          137938.0
+        ],
+        [
+          136,
+          15,
+          70.594,
+          true,
+          {
+            "foot_hud": 194,
+            "m10_enemy_hud": 277,
+            "m10_spacing": 1873,
+            "native_model": 14963,
+            "overlap": 60,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 19,
+            "q_ground_draw": 172,
+            "q_guard_fx_draw": 47,
+            "q_guard_fx_process": 264,
+            "q_mechanism_draw": 9,
+            "q_refresh": 979,
+            "q_river_present": 29,
+            "q_view_process": 334,
+            "sync_actors": 1515
+          },
+          76.875,
+          1878.0,
+          137342.0
+        ],
+        [
+          139,
+          16,
+          71.165,
+          true,
+          {
+            "foot_hud": 212,
+            "m10_enemy_hud": 301,
+            "m10_spacing": 2031,
+            "native_model": 15553,
+            "overlap": 816,
+            "q_chestnut_draw": 24,
+            "q_entry_cues_draw": 24,
+            "q_ground_draw": 220,
+            "q_guard_fx_draw": 59,
+            "q_guard_fx_process": 91,
+            "q_mechanism_draw": 15,
+            "q_river_present": 15,
+            "q_view_process": 434,
+            "sync_actors": 1877
+          },
+          76.875,
+          1899.0,
+          139378.0
+        ],
+        [
+          142,
+          17,
+          69.997,
+          true,
+          {
+            "foot_hud": 161,
+            "m10_enemy_hud": 260,
+            "m10_spacing": 2169,
+            "native_model": 15306,
+            "overlap": 59,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 21,
+            "q_ground_draw": 174,
+            "q_guard_fx_draw": 51,
+            "q_guard_fx_process": 72,
+            "q_mechanism_draw": 10,
+            "q_refresh": 805,
+            "q_river_present": 28,
+            "q_view_process": 371,
+            "sync_actors": 1731
+          },
+          76.875,
+          1845.0,
+          125716.0
+        ],
+        [
+          144,
+          17,
+          65.731,
+          true,
+          {
+            "foot_hud": 171,
+            "m10_enemy_hud": 249,
+            "m10_spacing": 1547,
+            "native_model": 11208,
+            "overlap": 604,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 22,
+            "q_ground_draw": 212,
+            "q_guard_fx_draw": 74,
+            "q_guard_fx_process": 104,
+            "q_mechanism_draw": 12,
+            "q_river_present": 14,
+            "q_view_process": 346,
+            "sync_actors": 1438
+          },
+          76.875,
+          1822.0,
+          124544.0
+        ],
+        [
+          147,
+          16,
+          71.582,
+          true,
+          {
+            "foot_hud": 163,
+            "m10_enemy_hud": 241,
+            "m10_spacing": 1856,
+            "native_model": 14744,
+            "overlap": 60,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 120,
+            "q_ground_draw": 186,
+            "q_guard_fx_draw": 23,
+            "q_guard_fx_process": 51,
+            "q_mechanism_draw": 10,
+            "q_refresh": 863,
+            "q_river_present": 27,
+            "q_view_process": 341,
+            "sync_actors": 1296
+          },
+          76.875,
+          1906.0,
+          139570.0
+        ],
+        [
+          150,
+          16,
+          69.575,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 229,
+            "m10_spacing": 1821,
+            "native_model": 14183,
+            "overlap": 593,
+            "q_chestnut_draw": 22,
+            "q_entry_cues_draw": 129,
+            "q_ground_draw": 258,
+            "q_guard_fx_draw": 55,
+            "q_guard_fx_process": 98,
+            "q_mechanism_draw": 21,
+            "q_river_present": 14,
+            "q_view_process": 363,
+            "sync_actors": 1344
+          },
+          76.875,
+          1916.0,
+          139735.0
+        ],
+        [
+          153,
+          17,
+          71.245,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 227,
+            "m10_spacing": 2019,
+            "native_model": 14478,
+            "overlap": 60,
+            "q_chestnut_draw": 22,
+            "q_entry_cues_draw": 119,
+            "q_ground_draw": 201,
+            "q_guard_fx_draw": 61,
+            "q_guard_fx_process": 62,
+            "q_mechanism_draw": 11,
+            "q_refresh": 820,
+            "q_river_present": 42,
+            "q_view_process": 344,
+            "sync_actors": 1479
+          },
+          76.875,
+          1866.0,
+          127359.0
+        ],
+        [
+          156,
+          17,
+          73.925,
+          true,
+          {
+            "foot_hud": 172,
+            "m10_enemy_hud": 278,
+            "m10_spacing": 2037,
+            "native_model": 15287,
+            "overlap": 1761,
+            "q_chestnut_draw": 25,
+            "q_entry_cues_draw": 16,
+            "q_ground_draw": 199,
+            "q_guard_fx_draw": 474,
+            "q_guard_fx_process": 160,
+            "q_mechanism_draw": 13,
+            "q_river_present": 13,
+            "q_view_process": 397,
+            "sync_actors": 1716
+          },
+          76.875,
+          1883.0,
+          124471.0
+        ],
+        [
+          158,
+          17,
+          64.496,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 255,
+            "m10_spacing": 1291,
+            "native_model": 10483,
+            "overlap": 81,
+            "q_chestnut_draw": 23,
+            "q_entry_cues_draw": 16,
+            "q_ground_draw": 241,
+            "q_guard_fx_draw": 49,
+            "q_guard_fx_process": 74,
+            "q_mechanism_draw": 15,
+            "q_refresh": 808,
+            "q_river_present": 26,
+            "q_view_process": 384,
+            "sync_actors": 1397
+          },
+          76.875,
+          1909.0,
+          126738.0
+        ],
+        [
+          161,
+          18,
+          67.061,
+          true,
+          {
+            "foot_hud": 162,
+            "m10_enemy_hud": 260,
+            "m10_spacing": 2034,
+            "native_model": 14234,
+            "overlap": 675,
+            "q_chestnut_draw": 21,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 195,
+            "q_guard_fx_draw": 41,
+            "q_guard_fx_process": 64,
+            "q_mechanism_draw": 13,
+            "q_river_present": 13,
+            "q_view_process": 367,
+            "sync_actors": 1518
+          },
+          73.86,
+          1840.0,
+          126205.0
+        ],
+        [
+          164,
+          19,
+          66.888,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 276,
+            "m10_spacing": 1891,
+            "native_model": 13684,
+            "overlap": 60,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 181,
+            "q_guard_fx_draw": 40,
+            "q_guard_fx_process": 44,
+            "q_mechanism_draw": 11,
+            "q_refresh": 796,
+            "q_river_present": 27,
+            "q_view_process": 353,
+            "sync_actors": 1529
+          },
+          73.86,
+          1878.0,
+          128896.0
+        ],
+        [
+          167,
+          19,
+          68.134,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 258,
+            "m10_spacing": 1975,
+            "native_model": 14616,
+            "overlap": 598,
+            "q_chestnut_draw": 20,
+            "q_entry_cues_draw": 11,
+            "q_ground_draw": 181,
+            "q_guard_fx_draw": 34,
+            "q_guard_fx_process": 180,
+            "q_mechanism_draw": 12,
+            "q_river_present": 13,
+            "q_view_process": 464,
+            "sync_actors": 1595
+          },
+          73.86,
+          1872.0,
+          128650.0
+        ],
+        [
+          169,
+          19,
+          66.363,
+          true,
+          {
+            "foot_hud": 167,
+            "m10_enemy_hud": 300,
+            "m10_spacing": 1362,
+            "native_model": 9750,
+            "overlap": 59,
+            "q_chestnut_draw": 113,
+            "q_entry_cues_draw": 189,
+            "q_ground_draw": 278,
+            "q_guard_fx_draw": 3,
+            "q_guard_fx_process": 44,
+            "q_mechanism_draw": 12,
+            "q_refresh": 777,
+            "q_river_present": 26,
+            "q_view_process": 335,
+            "sync_actors": 1404
+          },
+          73.86,
+          1883.0,
+          129397.0
+        ],
+        [
+          172,
+          20,
+          77.875,
+          true,
+          {
+            "foot_hud": 196,
+            "m10_enemy_hud": 321,
+            "m10_spacing": 2467,
+            "native_model": 17756,
+            "overlap": 690,
+            "q_chestnut_draw": 23,
+            "q_entry_cues_draw": 115,
+            "q_ground_draw": 198,
+            "q_guard_fx_draw": 82,
+            "q_guard_fx_process": 196,
+            "q_mechanism_draw": 11,
+            "q_river_present": 15,
+            "q_view_process": 412,
+            "sync_actors": 1765
+          },
+          73.86,
+          1934.0,
+          131607.0
+        ],
+        [
+          175,
+          20,
+          73.047,
+          true,
+          {
+            "foot_hud": 171,
+            "m10_enemy_hud": 301,
+            "m10_spacing": 2168,
+            "native_model": 15617,
+            "overlap": 62,
+            "q_chestnut_draw": 21,
+            "q_entry_cues_draw": 123,
+            "q_ground_draw": 190,
+            "q_guard_fx_draw": 69,
+            "q_guard_fx_process": 81,
+            "q_mechanism_draw": 11,
+            "q_refresh": 807,
+            "q_river_present": 26,
+            "q_view_process": 349,
+            "sync_actors": 1473
+          },
+          73.86,
+          1974.0,
+          134205.0
+        ],
+        [
+          178,
+          21,
+          81.539,
+          true,
+          {
+            "foot_hud": 217,
+            "m10_enemy_hud": 394,
+            "m10_spacing": 2976,
+            "native_model": 20250,
+            "overlap": 781,
+            "q_chestnut_draw": 31,
+            "q_entry_cues_draw": 162,
+            "q_ground_draw": 238,
+            "q_guard_fx_draw": 59,
+            "q_guard_fx_process": 84,
+            "q_mechanism_draw": 15,
+            "q_river_present": 16,
+            "q_view_process": 466,
+            "sync_actors": 2292
+          },
+          73.86,
+          1959.0,
+          134533.0
+        ],
+        [
+          181,
+          22,
+          82.213,
+          true,
+          {
+            "foot_hud": 163,
+            "m10_enemy_hud": 343,
+            "m10_spacing": 2498,
+            "native_model": 18934,
+            "overlap": 734,
+            "q_chestnut_draw": 27,
+            "q_entry_cues_draw": 27,
+            "q_ground_draw": 191,
+            "q_guard_fx_draw": 128,
+            "q_guard_fx_process": 147,
+            "q_mechanism_draw": 12,
+            "q_refresh": 764,
+            "q_river_present": 25,
+            "q_view_process": 346,
+            "sync_actors": 1644
+          },
+          73.86,
+          2001.0,
+          134156.0
+        ],
+        [
+          184,
+          22,
+          75.742,
+          true,
+          {
+            "foot_hud": 168,
+            "m10_enemy_hud": 294,
+            "m10_spacing": 2753,
+            "native_model": 16664,
+            "overlap": 651,
+            "q_chestnut_draw": 28,
+            "q_entry_cues_draw": 32,
+            "q_ground_draw": 284,
+            "q_guard_fx_draw": 323,
+            "q_guard_fx_process": 143,
+            "q_mechanism_draw": 37,
+            "q_river_present": 14,
+            "q_view_process": 387,
+            "sync_actors": 1526
+          },
+          73.86,
+          1989.0,
+          134138.0
+        ],
+        [
+          187,
+          22,
+          75.714,
+          true,
+          {
+            "foot_hud": 163,
+            "m10_enemy_hud": 318,
+            "m10_spacing": 2670,
+            "native_model": 17948,
+            "overlap": 61,
+            "q_chestnut_draw": 26,
+            "q_entry_cues_draw": 16,
+            "q_ground_draw": 180,
+            "q_guard_fx_draw": 48,
+            "q_guard_fx_process": 227,
+            "q_mechanism_draw": 11,
+            "q_refresh": 820,
+            "q_river_present": 25,
+            "q_view_process": 443,
+            "sync_actors": 1529
+          },
+          73.86,
+          2030.0,
+          134289.0
+        ],
+        [
+          191,
+          22,
+          80.175,
+          true,
+          {
+            "foot_hud": 162,
+            "m10_enemy_hud": 323,
+            "m10_spacing": 3420,
+            "native_model": 22861,
+            "overlap": 693,
+            "q_chestnut_draw": 120,
+            "q_entry_cues_draw": 16,
+            "q_ground_draw": 195,
+            "q_guard_fx_draw": 66,
+            "q_guard_fx_process": 207,
+            "q_mechanism_draw": 13,
+            "q_river_present": 14,
+            "q_view_process": 377,
+            "sync_actors": 1544
+          },
+          73.86,
+          2051.0,
+          134890.0
+        ],
+        [
+          194,
+          22,
+          74.741,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 308,
+            "m10_spacing": 2846,
+            "native_model": 18787,
+            "overlap": 70,
+            "q_chestnut_draw": 106,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 177,
+            "q_guard_fx_draw": 54,
+            "q_guard_fx_process": 227,
+            "q_mechanism_draw": 11,
+            "q_refresh": 790,
+            "q_river_present": 27,
+            "q_view_process": 349,
+            "sync_actors": 1454
+          },
+          73.86,
+          1977.0,
+          133534.0
+        ],
+        [
+          197,
+          23,
+          74.735,
+          true,
+          {
+            "foot_hud": 181,
+            "m10_enemy_hud": 423,
+            "m10_spacing": 2877,
+            "native_model": 18509,
+            "overlap": 620,
+            "q_chestnut_draw": 107,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 184,
+            "q_guard_fx_draw": 49,
+            "q_guard_fx_process": 63,
+            "q_mechanism_draw": 12,
+            "q_river_present": 15,
+            "q_view_process": 416,
+            "sync_actors": 2414
+          },
+          73.86,
+          1955.0,
+          133926.0
+        ],
+        [
+          200,
+          23,
+          78.307,
+          true,
+          {
+            "foot_hud": 248,
+            "m10_enemy_hud": 327,
+            "m10_spacing": 3193,
+            "native_model": 20496,
+            "overlap": 63,
+            "q_chestnut_draw": 218,
+            "q_entry_cues_draw": 22,
+            "q_ground_draw": 183,
+            "q_guard_fx_draw": 3,
+            "q_guard_fx_process": 36,
+            "q_mechanism_draw": 10,
+            "q_refresh": 871,
+            "q_river_present": 27,
+            "q_view_process": 354,
+            "sync_actors": 1600
+          },
+          82.152,
+          1966.0,
+          135808.0
+        ],
+        [
+          203,
+          23,
+          74.13,
+          true,
+          {
+            "foot_hud": 167,
+            "m10_enemy_hud": 332,
+            "m10_spacing": 2759,
+            "native_model": 17113,
+            "overlap": 629,
+            "q_chestnut_draw": 212,
+            "q_entry_cues_draw": 20,
+            "q_ground_draw": 187,
+            "q_guard_fx_draw": 37,
+            "q_guard_fx_process": 124,
+            "q_mechanism_draw": 11,
+            "q_river_present": 13,
+            "q_view_process": 376,
+            "sync_actors": 1783
+          },
+          82.152,
+          2007.0,
+          136821.0
+        ],
+        [
+          206,
+          23,
+          72.345,
+          true,
+          {
+            "foot_hud": 168,
+            "m10_enemy_hud": 412,
+            "m10_spacing": 2711,
+            "native_model": 17207,
+            "overlap": 58,
+            "q_chestnut_draw": 207,
+            "q_entry_cues_draw": 22,
+            "q_ground_draw": 176,
+            "q_guard_fx_draw": 39,
+            "q_guard_fx_process": 49,
+            "q_mechanism_draw": 10,
+            "q_refresh": 886,
+            "q_river_present": 31,
+            "q_view_process": 610,
+            "sync_actors": 1552
+          },
+          82.152,
+          1987.0,
+          136260.0
+        ],
+        [
+          209,
+          24,
+          74.758,
+          true,
+          {
+            "foot_hud": 181,
+            "m10_enemy_hud": 365,
+            "m10_spacing": 2714,
+            "native_model": 17564,
+            "overlap": 643,
+            "q_chestnut_draw": 205,
+            "q_entry_cues_draw": 86,
+            "q_ground_draw": 192,
+            "q_guard_fx_draw": 10,
+            "q_guard_fx_process": 240,
+            "q_mechanism_draw": 11,
+            "q_river_present": 13,
+            "q_view_process": 353,
+            "sync_actors": 1912
+          },
+          82.152,
+          2017.0,
+          138232.0
+        ],
+        [
+          212,
+          23,
+          84.462,
+          true,
+          {
+            "foot_hud": 169,
+            "m10_enemy_hud": 406,
+            "m10_spacing": 3319,
+            "native_model": 22884,
+            "overlap": 59,
+            "q_chestnut_draw": 201,
+            "q_entry_cues_draw": 124,
+            "q_ground_draw": 216,
+            "q_guard_fx_draw": 44,
+            "q_guard_fx_process": 169,
+            "q_mechanism_draw": 12,
+            "q_refresh": 820,
+            "q_river_present": 32,
+            "q_view_process": 417,
+            "sync_actors": 1849
+          },
+          82.152,
+          2131.0,
+          142976.0
+        ],
+        [
+          215,
+          23,
+          76.671,
+          true,
+          {
+            "foot_hud": 171,
+            "m10_enemy_hud": 351,
+            "m10_spacing": 2911,
+            "native_model": 17243,
+            "overlap": 621,
+            "q_chestnut_draw": 213,
+            "q_entry_cues_draw": 125,
+            "q_ground_draw": 211,
+            "q_guard_fx_draw": 386,
+            "q_guard_fx_process": 297,
+            "q_mechanism_draw": 14,
+            "q_river_present": 14,
+            "q_view_process": 428,
+            "sync_actors": 1510
+          },
+          82.152,
+          2129.0,
+          142758.0
+        ],
+        [
+          218,
+          23,
+          76.111,
+          true,
+          {
+            "foot_hud": 168,
+            "m10_enemy_hud": 366,
+            "m10_spacing": 2927,
+            "native_model": 17367,
+            "overlap": 62,
+            "q_chestnut_draw": 195,
+            "q_entry_cues_draw": 114,
+            "q_ground_draw": 190,
+            "q_guard_fx_draw": 57,
+            "q_guard_fx_process": 108,
+            "q_mechanism_draw": 14,
+            "q_refresh": 696,
+            "q_river_present": 25,
+            "q_view_process": 371,
+            "sync_actors": 1538
+          },
+          82.152,
+          2080.0,
+          140328.0
+        ],
+        [
+          222,
+          23,
+          83.94,
+          true,
+          {
+            "foot_hud": 190,
+            "m10_enemy_hud": 429,
+            "m10_spacing": 4175,
+            "native_model": 25464,
+            "overlap": 734,
+            "q_chestnut_draw": 219,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 204,
+            "q_guard_fx_draw": 69,
+            "q_guard_fx_process": 90,
+            "q_mechanism_draw": 12,
+            "q_river_present": 15,
+            "q_view_process": 420,
+            "sync_actors": 1797
+          },
+          82.152,
+          1992.0,
+          136124.0
+        ],
+        [
+          225,
+          23,
+          72.931,
+          true,
+          {
+            "foot_hud": 169,
+            "m10_enemy_hud": 389,
+            "m10_spacing": 2761,
+            "native_model": 17399,
+            "overlap": 60,
+            "q_chestnut_draw": 192,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 174,
+            "q_guard_fx_draw": 72,
+            "q_guard_fx_process": 115,
+            "q_mechanism_draw": 11,
+            "q_refresh": 751,
+            "q_river_present": 25,
+            "q_view_process": 354,
+            "sync_actors": 1876
+          },
+          82.152,
+          1997.0,
+          136075.0
+        ],
+        [
+          228,
+          23,
+          71.145,
+          true,
+          {
+            "foot_hud": 171,
+            "m10_enemy_hud": 379,
+            "m10_spacing": 2861,
+            "native_model": 17107,
+            "overlap": 614,
+            "q_chestnut_draw": 186,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 179,
+            "q_guard_fx_draw": 39,
+            "q_guard_fx_process": 48,
+            "q_mechanism_draw": 15,
+            "q_river_present": 14,
+            "q_view_process": 374,
+            "sync_actors": 1525
+          },
+          82.152,
+          1993.0,
+          136312.0
+        ],
+        [
+          231,
+          23,
+          75.096,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 359,
+            "m10_spacing": 2974,
+            "native_model": 18070,
+            "overlap": 60,
+            "q_chestnut_draw": 189,
+            "q_entry_cues_draw": 19,
+            "q_ground_draw": 205,
+            "q_guard_fx_draw": 36,
+            "q_guard_fx_process": 178,
+            "q_mechanism_draw": 11,
+            "q_refresh": 724,
+            "q_river_present": 25,
+            "q_view_process": 361,
+            "sync_actors": 1514
+          },
+          82.152,
+          1989.0,
+          134948.0
+        ],
+        [
+          234,
+          22,
+          78.655,
+          true,
+          {
+            "foot_hud": 199,
+            "m10_enemy_hud": 392,
+            "m10_spacing": 3247,
+            "native_model": 19680,
+            "overlap": 731,
+            "q_chestnut_draw": 218,
+            "q_entry_cues_draw": 139,
+            "q_ground_draw": 208,
+            "q_guard_fx_draw": 40,
+            "q_guard_fx_process": 176,
+            "q_mechanism_draw": 13,
+            "q_river_present": 14,
+            "q_view_process": 428,
+            "sync_actors": 1777
+          },
+          82.152,
+          1993.0,
+          135444.0
+        ],
+        [
+          237,
+          23,
+          85.092,
+          true,
+          {
+            "foot_hud": 213,
+            "m10_enemy_hud": 398,
+            "m10_spacing": 3972,
+            "native_model": 24336,
+            "overlap": 69,
+            "q_chestnut_draw": 242,
+            "q_entry_cues_draw": 184,
+            "q_ground_draw": 248,
+            "q_guard_fx_draw": 40,
+            "q_guard_fx_process": 340,
+            "q_mechanism_draw": 22,
+            "q_refresh": 862,
+            "q_river_present": 30,
+            "q_view_process": 406,
+            "sync_actors": 2021
+          },
+          82.152,
+          2036.0,
+          138361.0
+        ],
+        [
+          240,
+          23,
+          77.425,
+          true,
+          {
+            "foot_hud": 160,
+            "m10_enemy_hud": 315,
+            "m10_spacing": 3412,
+            "native_model": 20234,
+            "overlap": 580,
+            "q_chestnut_draw": 209,
+            "q_entry_cues_draw": 154,
+            "q_ground_draw": 223,
+            "q_guard_fx_draw": 20,
+            "q_guard_fx_process": 59,
+            "q_mechanism_draw": 16,
+            "q_river_present": 18,
+            "q_view_process": 457,
+            "sync_actors": 1565
+          },
+          85.031,
+          1923.0,
+          131421.0
+        ],
+        [
+          243,
+          23,
+          81.077,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 323,
+            "m10_spacing": 3042,
+            "native_model": 20278,
+            "overlap": 59,
+            "q_chestnut_draw": 174,
+            "q_entry_cues_draw": 26,
+            "q_ground_draw": 181,
+            "q_guard_fx_draw": 7,
+            "q_guard_fx_process": 58,
+            "q_mechanism_draw": 13,
+            "q_refresh": 709,
+            "q_river_present": 25,
+            "q_view_process": 334,
+            "sync_actors": 1569
+          },
+          85.031,
+          1994.0,
+          134059.0
+        ],
+        [
+          246,
+          22,
+          80.939,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 326,
+            "m10_spacing": 2944,
+            "native_model": 20403,
+            "overlap": 594,
+            "q_chestnut_draw": 180,
+            "q_entry_cues_draw": 24,
+            "q_ground_draw": 187,
+            "q_guard_fx_draw": 55,
+            "q_guard_fx_process": 269,
+            "q_mechanism_draw": 11,
+            "q_river_present": 13,
+            "q_view_process": 365,
+            "sync_actors": 1501
+          },
+          85.031,
+          2097.0,
+          137628.0
+        ],
+        [
+          249,
+          22,
+          75.937,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 310,
+            "m10_spacing": 2743,
+            "native_model": 17942,
+            "overlap": 61,
+            "q_chestnut_draw": 179,
+            "q_entry_cues_draw": 16,
+            "q_ground_draw": 189,
+            "q_guard_fx_draw": 75,
+            "q_guard_fx_process": 84,
+            "q_mechanism_draw": 13,
+            "q_refresh": 756,
+            "q_river_present": 26,
+            "q_view_process": 350,
+            "sync_actors": 1477
+          },
+          85.031,
+          2106.0,
+          137213.0
+        ],
+        [
+          253,
+          21,
+          84.156,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 349,
+            "m10_spacing": 3600,
+            "native_model": 24457,
+            "overlap": 624,
+            "q_chestnut_draw": 174,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 181,
+            "q_guard_fx_draw": 58,
+            "q_guard_fx_process": 200,
+            "q_mechanism_draw": 11,
+            "q_river_present": 13,
+            "q_view_process": 369,
+            "sync_actors": 1576
+          },
+          85.031,
+          2121.0,
+          136857.0
+        ],
+        [
+          256,
+          21,
+          80.683,
+          true,
+          {
+            "foot_hud": 206,
+            "m10_enemy_hud": 348,
+            "m10_spacing": 2712,
+            "native_model": 20290,
+            "overlap": 613,
+            "q_chestnut_draw": 233,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 177,
+            "q_guard_fx_draw": 321,
+            "q_guard_fx_process": 323,
+            "q_mechanism_draw": 11,
+            "q_refresh": 864,
+            "q_river_present": 30,
+            "q_view_process": 428,
+            "sync_actors": 1708
+          },
+          85.031,
+          2065.0,
+          135650.0
+        ],
+        [
+          259,
+          20,
+          76.802,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 371,
+            "m10_spacing": 2653,
+            "native_model": 19160,
+            "overlap": 569,
+            "q_chestnut_draw": 23,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 184,
+            "q_guard_fx_draw": 68,
+            "q_guard_fx_process": 229,
+            "q_mechanism_draw": 12,
+            "q_river_present": 14,
+            "q_view_process": 417,
+            "sync_actors": 1714
+          },
+          85.031,
+          1995.0,
+          132991.0
+        ],
+        [
+          262,
+          20,
+          72.958,
+          true,
+          {
+            "foot_hud": 173,
+            "m10_enemy_hud": 462,
+            "m10_spacing": 2591,
+            "native_model": 17180,
+            "overlap": 59,
+            "q_chestnut_draw": 25,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 190,
+            "q_guard_fx_draw": 32,
+            "q_guard_fx_process": 85,
+            "q_mechanism_draw": 13,
+            "q_refresh": 743,
+            "q_river_present": 28,
+            "q_view_process": 405,
+            "sync_actors": 1953
+          },
+          85.031,
+          1957.0,
+          132302.0
+        ],
+        [
+          265,
+          20,
+          75.133,
+          true,
+          {
+            "foot_hud": 219,
+            "m10_enemy_hud": 348,
+            "m10_spacing": 2523,
+            "native_model": 19489,
+            "overlap": 743,
+            "q_chestnut_draw": 27,
+            "q_entry_cues_draw": 17,
+            "q_ground_draw": 244,
+            "q_guard_fx_draw": 3,
+            "q_guard_fx_process": 192,
+            "q_mechanism_draw": 15,
+            "q_river_present": 15,
+            "q_view_process": 390,
+            "sync_actors": 1583
+          },
+          85.031,
+          1929.0,
+          131781.0
+        ],
+        [
+          268,
+          20,
+          75.495,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 322,
+            "m10_spacing": 2245,
+            "native_model": 18111,
+            "overlap": 63,
+            "q_chestnut_draw": 181,
+            "q_entry_cues_draw": 20,
+            "q_ground_draw": 514,
+            "q_guard_fx_draw": 28,
+            "q_guard_fx_process": 180,
+            "q_mechanism_draw": 13,
+            "q_refresh": 733,
+            "q_river_present": 25,
+            "q_view_process": 364,
+            "sync_actors": 1610
+          },
+          85.031,
+          1956.0,
+          131202.0
+        ],
+        [
+          271,
+          20,
+          77.089,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 371,
+            "m10_spacing": 2637,
+            "native_model": 20518,
+            "overlap": 609,
+            "q_chestnut_draw": 102,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 179,
+            "q_guard_fx_draw": 31,
+            "q_guard_fx_process": 41,
+            "q_mechanism_draw": 11,
+            "q_river_present": 12,
+            "q_view_process": 361,
+            "sync_actors": 1543
+          },
+          85.031,
+          1965.0,
+          131537.0
+        ],
+        [
+          275,
+          18,
+          91.726,
+          true,
+          {
+            "foot_hud": 204,
+            "m10_enemy_hud": 372,
+            "m10_spacing": 3460,
+            "native_model": 27325,
+            "overlap": 70,
+            "q_chestnut_draw": 356,
+            "q_entry_cues_draw": 150,
+            "q_ground_draw": 217,
+            "q_guard_fx_draw": 36,
+            "q_guard_fx_process": 226,
+            "q_mechanism_draw": 14,
+            "q_refresh": 910,
+            "q_river_present": 29,
+            "q_view_process": 397,
+            "sync_actors": 1828
+          },
+          85.031,
+          2088.0,
+          136748.0
+        ],
+        [
+          278,
+          17,
+          78.81,
+          true,
+          {
+            "foot_hud": 191,
+            "m10_enemy_hud": 364,
+            "m10_spacing": 2342,
+            "native_model": 18853,
+            "overlap": 679,
+            "q_chestnut_draw": 320,
+            "q_entry_cues_draw": 130,
+            "q_ground_draw": 210,
+            "q_guard_fx_draw": 79,
+            "q_guard_fx_process": 237,
+            "q_mechanism_draw": 12,
+            "q_river_present": 16,
+            "q_view_process": 442,
+            "sync_actors": 1618
+          },
+          85.031,
+          2154.0,
+          140364.0
+        ],
+        [
+          281,
+          17,
+          72.71,
+          true,
+          {
+            "foot_hud": 188,
+            "m10_enemy_hud": 340,
+            "m10_spacing": 1874,
+            "native_model": 15644,
+            "overlap": 70,
+            "q_chestnut_draw": 282,
+            "q_entry_cues_draw": 111,
+            "q_ground_draw": 176,
+            "q_guard_fx_draw": 72,
+            "q_guard_fx_process": 252,
+            "q_mechanism_draw": 12,
+            "q_refresh": 836,
+            "q_river_present": 28,
+            "q_view_process": 369,
+            "sync_actors": 1590
+          },
+          91.663,
+          2069.0,
+          138722.0
+        ],
+        [
+          284,
+          17,
+          77.476,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 300,
+            "m10_spacing": 2140,
+            "native_model": 16586,
+            "overlap": 647,
+            "q_chestnut_draw": 414,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 219,
+            "q_guard_fx_draw": 46,
+            "q_guard_fx_process": 87,
+            "q_mechanism_draw": 12,
+            "q_river_present": 16,
+            "q_view_process": 426,
+            "sync_actors": 1477
+          },
+          91.663,
+          1985.0,
+          134002.0
+        ],
+        [
+          287,
+          17,
+          74.821,
+          true,
+          {
+            "foot_hud": 197,
+            "m10_enemy_hud": 322,
+            "m10_spacing": 2415,
+            "native_model": 18677,
+            "overlap": 73,
+            "q_chestnut_draw": 444,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 208,
+            "q_guard_fx_draw": 34,
+            "q_guard_fx_process": 66,
+            "q_mechanism_draw": 14,
+            "q_refresh": 972,
+            "q_river_present": 32,
+            "q_view_process": 454,
+            "sync_actors": 1642
+          },
+          91.663,
+          1935.0,
+          131631.0
+        ],
+        [
+          290,
+          17,
+          68.991,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 287,
+            "m10_spacing": 1986,
+            "native_model": 15314,
+            "overlap": 750,
+            "q_chestnut_draw": 401,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 195,
+            "q_guard_fx_draw": 29,
+            "q_guard_fx_process": 34,
+            "q_mechanism_draw": 16,
+            "q_river_present": 14,
+            "q_view_process": 356,
+            "sync_actors": 1352
+          },
+          91.663,
+          1937.0,
+          131450.0
+        ],
+        [
+          293,
+          17,
+          75.243,
+          true,
+          {
+            "foot_hud": 168,
+            "m10_enemy_hud": 337,
+            "m10_spacing": 2151,
+            "native_model": 17106,
+            "overlap": 61,
+            "q_chestnut_draw": 436,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 211,
+            "q_guard_fx_draw": 34,
+            "q_guard_fx_process": 47,
+            "q_mechanism_draw": 11,
+            "q_refresh": 718,
+            "q_river_present": 25,
+            "q_view_process": 429,
+            "sync_actors": 1374
+          },
+          91.663,
+          1958.0,
+          132719.0
+        ],
+        [
+          296,
+          17,
+          71.715,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 291,
+            "m10_spacing": 2125,
+            "native_model": 17007,
+            "overlap": 579,
+            "q_chestnut_draw": 431,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 179,
+            "q_guard_fx_draw": 40,
+            "q_guard_fx_process": 120,
+            "q_mechanism_draw": 12,
+            "q_river_present": 15,
+            "q_view_process": 400,
+            "sync_actors": 1418
+          },
+          91.663,
+          1934.0,
+          131475.0
+        ],
+        [
+          299,
+          17,
+          72.753,
+          true,
+          {
+            "foot_hud": 260,
+            "m10_enemy_hud": 278,
+            "m10_spacing": 1933,
+            "native_model": 16359,
+            "overlap": 61,
+            "q_chestnut_draw": 366,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 172,
+            "q_guard_fx_draw": 47,
+            "q_guard_fx_process": 194,
+            "q_mechanism_draw": 12,
+            "q_refresh": 725,
+            "q_river_present": 24,
+            "q_view_process": 332,
+            "sync_actors": 1339
+          },
+          91.663,
+          1926.0,
+          129375.0
+        ],
+        [
+          302,
+          17,
+          76.856,
+          true,
+          {
+            "foot_hud": 162,
+            "m10_enemy_hud": 285,
+            "m10_spacing": 2300,
+            "native_model": 17881,
+            "overlap": 599,
+            "q_chestnut_draw": 420,
+            "q_entry_cues_draw": 34,
+            "q_ground_draw": 235,
+            "q_guard_fx_draw": 62,
+            "q_guard_fx_process": 303,
+            "q_mechanism_draw": 15,
+            "q_river_present": 14,
+            "q_view_process": 359,
+            "sync_actors": 1472
+          },
+          91.663,
+          2000.0,
+          131065.0
+        ],
+        [
+          305,
+          17,
+          72.208,
+          true,
+          {
+            "foot_hud": 181,
+            "m10_enemy_hud": 278,
+            "m10_spacing": 2003,
+            "native_model": 16164,
+            "overlap": 60,
+            "q_chestnut_draw": 409,
+            "q_entry_cues_draw": 29,
+            "q_ground_draw": 237,
+            "q_guard_fx_draw": 43,
+            "q_guard_fx_process": 74,
+            "q_mechanism_draw": 20,
+            "q_refresh": 727,
+            "q_river_present": 24,
+            "q_view_process": 329,
+            "sync_actors": 1357
+          },
+          91.663,
+          1997.0,
+          131603.0
+        ],
+        [
+          308,
+          17,
+          74.318,
+          true,
+          {
+            "foot_hud": 206,
+            "m10_enemy_hud": 346,
+            "m10_spacing": 2402,
+            "native_model": 17792,
+            "overlap": 658,
+            "q_chestnut_draw": 347,
+            "q_entry_cues_draw": 22,
+            "q_ground_draw": 181,
+            "q_guard_fx_draw": 34,
+            "q_guard_fx_process": 130,
+            "q_mechanism_draw": 11,
+            "q_river_present": 15,
+            "q_view_process": 395,
+            "sync_actors": 1617
+          },
+          91.663,
+          1976.0,
+          130467.0
+        ],
+        [
+          311,
+          17,
+          71.482,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 278,
+            "m10_spacing": 2183,
+            "native_model": 15336,
+            "overlap": 60,
+            "q_chestnut_draw": 351,
+            "q_entry_cues_draw": 22,
+            "q_ground_draw": 179,
+            "q_guard_fx_draw": 51,
+            "q_guard_fx_process": 130,
+            "q_mechanism_draw": 12,
+            "q_refresh": 738,
+            "q_river_present": 26,
+            "q_view_process": 332,
+            "sync_actors": 1653
+          },
+          91.663,
+          1928.0,
+          130021.0
+        ],
+        [
+          314,
+          17,
+          71.305,
+          true,
+          {
+            "foot_hud": 167,
+            "m10_enemy_hud": 285,
+            "m10_spacing": 2370,
+            "native_model": 15592,
+            "overlap": 592,
+            "q_chestnut_draw": 345,
+            "q_entry_cues_draw": 11,
+            "q_ground_draw": 176,
+            "q_guard_fx_draw": 60,
+            "q_guard_fx_process": 169,
+            "q_mechanism_draw": 12,
+            "q_river_present": 13,
+            "q_view_process": 354,
+            "sync_actors": 1537
+          },
+          91.663,
+          1963.0,
+          130751.0
+        ],
+        [
+          317,
+          17,
+          73.15,
+          true,
+          {
+            "foot_hud": 174,
+            "m10_enemy_hud": 278,
+            "m10_spacing": 2167,
+            "native_model": 15489,
+            "overlap": 67,
+            "q_chestnut_draw": 330,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 174,
+            "q_guard_fx_draw": 56,
+            "q_guard_fx_process": 70,
+            "q_mechanism_draw": 11,
+            "q_refresh": 936,
+            "q_river_present": 45,
+            "q_view_process": 725,
+            "sync_actors": 1657
+          },
+          91.663,
+          1934.0,
+          129953.0
+        ],
+        [
+          320,
+          17,
+          71.03,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 284,
+            "m10_spacing": 1922,
+            "native_model": 14763,
+            "overlap": 614,
+            "q_chestnut_draw": 336,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 184,
+            "q_guard_fx_draw": 36,
+            "q_guard_fx_process": 215,
+            "q_mechanism_draw": 13,
+            "q_river_present": 15,
+            "q_view_process": 357,
+            "sync_actors": 1397
+          },
+          91.663,
+          1935.0,
+          129309.0
+        ],
+        [
+          323,
+          16,
+          72.789,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 283,
+            "m10_spacing": 1925,
+            "native_model": 15174,
+            "overlap": 68,
+            "q_chestnut_draw": 306,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 172,
+            "q_guard_fx_draw": 48,
+            "q_guard_fx_process": 197,
+            "q_mechanism_draw": 11,
+            "q_refresh": 700,
+            "q_river_present": 24,
+            "q_view_process": 345,
+            "sync_actors": 1312
+          },
+          77.379,
+          2022.0,
+          143187.0
+        ],
+        [
+          325,
+          16,
+          72.462,
+          true,
+          {
+            "foot_hud": 207,
+            "m10_enemy_hud": 384,
+            "m10_spacing": 1489,
+            "native_model": 11637,
+            "overlap": 732,
+            "q_chestnut_draw": 393,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 203,
+            "q_guard_fx_draw": 116,
+            "q_guard_fx_process": 273,
+            "q_mechanism_draw": 12,
+            "q_river_present": 15,
+            "q_view_process": 430,
+            "sync_actors": 1642
+          },
+          77.379,
+          2017.0,
+          143319.0
+        ],
+        [
+          328,
+          16,
+          75.8,
+          true,
+          {
+            "foot_hud": 199,
+            "m10_enemy_hud": 368,
+            "m10_spacing": 2467,
+            "native_model": 17395,
+            "overlap": 74,
+            "q_chestnut_draw": 378,
+            "q_entry_cues_draw": 16,
+            "q_ground_draw": 212,
+            "q_guard_fx_draw": 55,
+            "q_guard_fx_process": 99,
+            "q_mechanism_draw": 14,
+            "q_refresh": 925,
+            "q_river_present": 32,
+            "q_view_process": 424,
+            "sync_actors": 1708
+          },
+          77.379,
+          1972.0,
+          142411.0
+        ],
+        [
+          331,
+          16,
+          73.26,
+          true,
+          {
+            "foot_hud": 192,
+            "m10_enemy_hud": 341,
+            "m10_spacing": 1995,
+            "native_model": 15342,
+            "overlap": 631,
+            "q_chestnut_draw": 359,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 212,
+            "q_guard_fx_draw": 36,
+            "q_guard_fx_process": 38,
+            "q_mechanism_draw": 14,
+            "q_river_present": 15,
+            "q_view_process": 401,
+            "sync_actors": 1609
+          },
+          77.379,
+          1957.0,
+          142155.0
+        ],
+        [
+          334,
+          16,
+          80.251,
+          true,
+          {
+            "foot_hud": 232,
+            "m10_enemy_hud": 342,
+            "m10_spacing": 2333,
+            "native_model": 18808,
+            "overlap": 71,
+            "q_chestnut_draw": 397,
+            "q_entry_cues_draw": 16,
+            "q_ground_draw": 220,
+            "q_guard_fx_draw": 46,
+            "q_guard_fx_process": 210,
+            "q_mechanism_draw": 14,
+            "q_refresh": 879,
+            "q_river_present": 32,
+            "q_view_process": 409,
+            "sync_actors": 1790
+          },
+          77.379,
+          1994.0,
+          143309.0
+        ],
+        [
+          337,
+          16,
+          84.572,
+          true,
+          {
+            "foot_hud": 205,
+            "m10_enemy_hud": 365,
+            "m10_spacing": 2107,
+            "native_model": 16238,
+            "overlap": 736,
+            "q_chestnut_draw": 242,
+            "q_entry_cues_draw": 118,
+            "q_ground_draw": 285,
+            "q_guard_fx_draw": 65,
+            "q_guard_fx_process": 114,
+            "q_mechanism_draw": 17,
+            "q_river_present": 16,
+            "q_view_process": 455,
+            "sync_actors": 1742
+          },
+          77.379,
+          2018.0,
+          142997.0
+        ],
+        [
+          340,
+          16,
+          82.261,
+          true,
+          {
+            "foot_hud": 216,
+            "m10_enemy_hud": 339,
+            "m10_spacing": 2259,
+            "native_model": 18606,
+            "overlap": 73,
+            "q_chestnut_draw": 220,
+            "q_entry_cues_draw": 151,
+            "q_ground_draw": 239,
+            "q_guard_fx_draw": 59,
+            "q_guard_fx_process": 113,
+            "q_mechanism_draw": 18,
+            "q_refresh": 2473,
+            "q_river_present": 30,
+            "q_view_process": 438,
+            "sync_actors": 2047
+          },
+          77.379,
+          1996.0,
+          141959.0
+        ],
+        [
+          344,
+          16,
+          91.283,
+          true,
+          {
+            "foot_hud": 211,
+            "m10_enemy_hud": 332,
+            "m10_spacing": 3030,
+            "native_model": 24624,
+            "overlap": 746,
+            "q_chestnut_draw": 38,
+            "q_entry_cues_draw": 162,
+            "q_ground_draw": 256,
+            "q_guard_fx_draw": 96,
+            "q_guard_fx_process": 449,
+            "q_mechanism_draw": 14,
+            "q_river_present": 18,
+            "q_view_process": 480,
+            "sync_actors": 1736
+          },
+          77.379,
+          2010.0,
+          140395.0
+        ],
+        [
+          347,
+          16,
+          81.757,
+          true,
+          {
+            "foot_hud": 213,
+            "m10_enemy_hud": 487,
+            "m10_spacing": 2197,
+            "native_model": 17401,
+            "overlap": 809,
+            "q_chestnut_draw": 32,
+            "q_entry_cues_draw": 35,
+            "q_ground_draw": 247,
+            "q_guard_fx_draw": 80,
+            "q_guard_fx_process": 281,
+            "q_mechanism_draw": 27,
+            "q_refresh": 1258,
+            "q_river_present": 38,
+            "q_view_process": 562,
+            "sync_actors": 2402
+          },
+          77.379,
+          1979.0,
+          140207.0
+        ],
+        [
+          350,
+          16,
+          79.661,
+          true,
+          {
+            "foot_hud": 219,
+            "m10_enemy_hud": 340,
+            "m10_spacing": 2406,
+            "native_model": 17685,
+            "overlap": 795,
+            "q_chestnut_draw": 132,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 221,
+            "q_guard_fx_draw": 43,
+            "q_guard_fx_process": 108,
+            "q_mechanism_draw": 13,
+            "q_river_present": 20,
+            "q_view_process": 473,
+            "sync_actors": 1785
+          },
+          77.379,
+          1962.0,
+          140779.0
+        ],
+        [
+          354,
+          16,
+          90.852,
+          true,
+          {
+            "foot_hud": 271,
+            "m10_enemy_hud": 484,
+            "m10_spacing": 3855,
+            "native_model": 28266,
+            "overlap": 799,
+            "q_chestnut_draw": 136,
+            "q_entry_cues_draw": 17,
+            "q_ground_draw": 229,
+            "q_guard_fx_draw": 56,
+            "q_guard_fx_process": 57,
+            "q_mechanism_draw": 15,
+            "q_refresh": 1127,
+            "q_river_present": 41,
+            "q_view_process": 604,
+            "sync_actors": 2308
+          },
+          77.379,
+          1955.0,
+          139865.0
+        ],
+        [
+          357,
+          16,
+          79.232,
+          true,
+          {
+            "foot_hud": 238,
+            "m10_enemy_hud": 339,
+            "m10_spacing": 2267,
+            "native_model": 18032,
+            "overlap": 802,
+            "q_chestnut_draw": 245,
+            "q_entry_cues_draw": 20,
+            "q_ground_draw": 275,
+            "q_guard_fx_draw": 52,
+            "q_guard_fx_process": 218,
+            "q_mechanism_draw": 20,
+            "q_river_present": 16,
+            "q_view_process": 470,
+            "sync_actors": 1752
+          },
+          77.379,
+          1966.0,
+          140285.0
+        ],
+        [
+          361,
+          16,
+          86.515,
+          true,
+          {
+            "foot_hud": 232,
+            "m10_enemy_hud": 356,
+            "m10_spacing": 2968,
+            "native_model": 22799,
+            "overlap": 839,
+            "q_chestnut_draw": 374,
+            "q_entry_cues_draw": 17,
+            "q_ground_draw": 226,
+            "q_guard_fx_draw": 35,
+            "q_guard_fx_process": 62,
+            "q_mechanism_draw": 14,
+            "q_refresh": 1009,
+            "q_river_present": 29,
+            "q_view_process": 434,
+            "sync_actors": 1805
+          },
+          91.223,
+          1987.0,
+          142617.0
+        ],
+        [
+          364,
+          16,
+          77.116,
+          true,
+          {
+            "foot_hud": 201,
+            "m10_enemy_hud": 428,
+            "m10_spacing": 2333,
+            "native_model": 17329,
+            "overlap": 750,
+            "q_chestnut_draw": 359,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 227,
+            "q_guard_fx_draw": 9,
+            "q_guard_fx_process": 219,
+            "q_mechanism_draw": 15,
+            "q_river_present": 15,
+            "q_view_process": 498,
+            "sync_actors": 1798
+          },
+          91.223,
+          1965.0,
+          141379.0
+        ],
+        [
+          367,
+          15,
+          82.291,
+          true,
+          {
+            "foot_hud": 193,
+            "m10_enemy_hud": 332,
+            "m10_spacing": 2248,
+            "native_model": 17584,
+            "overlap": 703,
+            "q_chestnut_draw": 470,
+            "q_entry_cues_draw": 32,
+            "q_ground_draw": 266,
+            "q_guard_fx_draw": 65,
+            "q_guard_fx_process": 239,
+            "q_mechanism_draw": 19,
+            "q_refresh": 876,
+            "q_river_present": 31,
+            "q_view_process": 407,
+            "sync_actors": 1618
+          },
+          91.223,
+          2077.0,
+          146247.0
+        ],
+        [
+          370,
+          15,
+          73.653,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 317,
+            "m10_spacing": 2004,
+            "native_model": 16273,
+            "overlap": 1016,
+            "q_chestnut_draw": 397,
+            "q_entry_cues_draw": 23,
+            "q_ground_draw": 191,
+            "q_guard_fx_draw": 51,
+            "q_guard_fx_process": 210,
+            "q_mechanism_draw": 12,
+            "q_river_present": 15,
+            "q_view_process": 402,
+            "sync_actors": 1517
+          },
+          91.223,
+          2028.0,
+          144875.0
+        ],
+        [
+          373,
+          14,
+          74.043,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 253,
+            "m10_spacing": 1654,
+            "native_model": 14839,
+            "overlap": 61,
+            "q_chestnut_draw": 397,
+            "q_entry_cues_draw": 27,
+            "q_ground_draw": 273,
+            "q_guard_fx_draw": 32,
+            "q_guard_fx_process": 80,
+            "q_mechanism_draw": 27,
+            "q_refresh": 742,
+            "q_river_present": 27,
+            "q_view_process": 336,
+            "sync_actors": 1537
+          },
+          91.223,
+          2046.0,
+          147797.0
+        ],
+        [
+          377,
+          14,
+          83.946,
+          true,
+          {
+            "foot_hud": 194,
+            "m10_enemy_hud": 268,
+            "m10_spacing": 2366,
+            "native_model": 18737,
+            "overlap": 736,
+            "q_chestnut_draw": 517,
+            "q_entry_cues_draw": 17,
+            "q_ground_draw": 269,
+            "q_guard_fx_draw": 71,
+            "q_guard_fx_process": 158,
+            "q_mechanism_draw": 23,
+            "q_river_present": 18,
+            "q_view_process": 410,
+            "sync_actors": 1520
+          },
+          91.223,
+          1998.0,
+          144541.0
+        ],
+        [
+          380,
+          14,
+          75.921,
+          true,
+          {
+            "foot_hud": 166,
+            "m10_enemy_hud": 232,
+            "m10_spacing": 1729,
+            "native_model": 14640,
+            "overlap": 609,
+            "q_chestnut_draw": 450,
+            "q_entry_cues_draw": 15,
+            "q_ground_draw": 220,
+            "q_guard_fx_draw": 76,
+            "q_guard_fx_process": 179,
+            "q_mechanism_draw": 13,
+            "q_refresh": 736,
+            "q_river_present": 26,
+            "q_view_process": 374,
+            "sync_actors": 1281
+          },
+          91.223,
+          2011.0,
+          142619.0
+        ],
+        [
+          383,
+          14,
+          71.78,
+          true,
+          {
+            "foot_hud": 167,
+            "m10_enemy_hud": 263,
+            "m10_spacing": 2018,
+            "native_model": 15085,
+            "overlap": 636,
+            "q_chestnut_draw": 368,
+            "q_entry_cues_draw": 11,
+            "q_ground_draw": 188,
+            "q_guard_fx_draw": 54,
+            "q_guard_fx_process": 99,
+            "q_mechanism_draw": 11,
+            "q_river_present": 15,
+            "q_view_process": 395,
+            "sync_actors": 1517
+          },
+          91.223,
+          1944.0,
+          139758.0
+        ],
+        [
+          386,
+          14,
+          72.145,
+          true,
+          {
+            "foot_hud": 164,
+            "m10_enemy_hud": 241,
+            "m10_spacing": 1753,
+            "native_model": 13922,
+            "overlap": 63,
+            "q_chestnut_draw": 382,
+            "q_entry_cues_draw": 11,
+            "q_ground_draw": 183,
+            "q_guard_fx_draw": 9,
+            "q_guard_fx_process": 186,
+            "q_mechanism_draw": 11,
+            "q_refresh": 833,
+            "q_river_present": 31,
+            "q_view_process": 347,
+            "sync_actors": 1447
+          },
+          91.223,
+          1952.0,
+          139694.0
+        ],
+        [
+          389,
+          14,
+          75.721,
+          true,
+          {
+            "foot_hud": 197,
+            "m10_enemy_hud": 375,
+            "m10_spacing": 1985,
+            "native_model": 16254,
+            "overlap": 698,
+            "q_chestnut_draw": 356,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 192,
+            "q_guard_fx_draw": 58,
+            "q_guard_fx_process": 208,
+            "q_mechanism_draw": 12,
+            "q_river_present": 14,
+            "q_view_process": 414,
+            "sync_actors": 1519
+          },
+          91.223,
+          1980.0,
+          139874.0
+        ],
+        [
+          392,
+          14,
+          72.987,
+          true,
+          {
+            "foot_hud": 162,
+            "m10_enemy_hud": 225,
+            "m10_spacing": 1925,
+            "native_model": 16142,
+            "overlap": 80,
+            "q_chestnut_draw": 389,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 195,
+            "q_guard_fx_draw": 59,
+            "q_guard_fx_process": 198,
+            "q_mechanism_draw": 12,
+            "q_refresh": 730,
+            "q_river_present": 24,
+            "q_view_process": 345,
+            "sync_actors": 1338
+          },
+          91.223,
+          1952.0,
+          139954.0
+        ],
+        [
+          395,
+          13,
+          73.036,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 236,
+            "m10_spacing": 1847,
+            "native_model": 13740,
+            "overlap": 641,
+            "q_chestnut_draw": 371,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 290,
+            "q_guard_fx_draw": 37,
+            "q_guard_fx_process": 63,
+            "q_mechanism_draw": 14,
+            "q_river_present": 12,
+            "q_view_process": 447,
+            "sync_actors": 1529
+          },
+          91.223,
+          1965.0,
+          145132.0
+        ],
+        [
+          398,
+          13,
+          71.168,
+          true,
+          {
+            "foot_hud": 209,
+            "m10_enemy_hud": 255,
+            "m10_spacing": 1608,
+            "native_model": 13914,
+            "overlap": 62,
+            "q_chestnut_draw": 386,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 224,
+            "q_guard_fx_draw": 40,
+            "q_guard_fx_process": 42,
+            "q_mechanism_draw": 17,
+            "q_refresh": 800,
+            "q_river_present": 26,
+            "q_view_process": 337,
+            "sync_actors": 1254
+          },
+          91.223,
+          1976.0,
+          146464.0
+        ],
+        [
+          401,
+          13,
+          72.57,
+          true,
+          {
+            "foot_hud": 187,
+            "m10_enemy_hud": 218,
+            "m10_spacing": 1736,
+            "native_model": 14268,
+            "overlap": 626,
+            "q_chestnut_draw": 334,
+            "q_entry_cues_draw": 87,
+            "q_ground_draw": 188,
+            "q_guard_fx_draw": 37,
+            "q_guard_fx_process": 189,
+            "q_mechanism_draw": 11,
+            "q_river_present": 12,
+            "q_view_process": 348,
+            "sync_actors": 1381
+          },
+          83.812,
+          1984.0,
+          146510.0
+        ],
+        [
+          404,
+          13,
+          71.663,
+          true,
+          {
+            "foot_hud": 168,
+            "m10_enemy_hud": 267,
+            "m10_spacing": 1672,
+            "native_model": 13852,
+            "overlap": 59,
+            "q_chestnut_draw": 502,
+            "q_entry_cues_draw": 140,
+            "q_ground_draw": 184,
+            "q_guard_fx_draw": 49,
+            "q_guard_fx_process": 67,
+            "q_mechanism_draw": 12,
+            "q_refresh": 856,
+            "q_river_present": 25,
+            "q_view_process": 425,
+            "sync_actors": 1344
+          },
+          83.812,
+          1992.0,
+          146804.0
+        ],
+        [
+          406,
+          13,
+          67.879,
+          true,
+          {
+            "foot_hud": 168,
+            "m10_enemy_hud": 268,
+            "m10_spacing": 1318,
+            "native_model": 10056,
+            "overlap": 596,
+            "q_chestnut_draw": 313,
+            "q_entry_cues_draw": 115,
+            "q_ground_draw": 190,
+            "q_guard_fx_draw": 39,
+            "q_guard_fx_process": 204,
+            "q_mechanism_draw": 9,
+            "q_river_present": 14,
+            "q_view_process": 380,
+            "sync_actors": 1286
+          },
+          83.812,
+          1972.0,
+          145338.0
+        ],
+        [
+          409,
+          13,
+          70.572,
+          true,
+          {
+            "foot_hud": 167,
+            "m10_enemy_hud": 241,
+            "m10_spacing": 1723,
+            "native_model": 14085,
+            "overlap": 62,
+            "q_chestnut_draw": 314,
+            "q_entry_cues_draw": 117,
+            "q_ground_draw": 252,
+            "q_guard_fx_draw": 46,
+            "q_guard_fx_process": 200,
+            "q_mechanism_draw": 11,
+            "q_refresh": 730,
+            "q_river_present": 26,
+            "q_view_process": 342,
+            "sync_actors": 1465
+          },
+          83.812,
+          1977.0,
+          144794.0
+        ],
+        [
+          412,
+          14,
+          79.856,
+          true,
+          {
+            "foot_hud": 276,
+            "m10_enemy_hud": 271,
+            "m10_spacing": 1782,
+            "native_model": 16738,
+            "overlap": 752,
+            "q_chestnut_draw": 363,
+            "q_entry_cues_draw": 14,
+            "q_ground_draw": 220,
+            "q_guard_fx_draw": 82,
+            "q_guard_fx_process": 319,
+            "q_mechanism_draw": 12,
+            "q_river_present": 13,
+            "q_view_process": 360,
+            "sync_actors": 1673
+          },
+          83.812,
+          2006.0,
+          145742.0
+        ],
+        [
+          415,
+          14,
+          72.905,
+          true,
+          {
+            "foot_hud": 178,
+            "m10_enemy_hud": 264,
+            "m10_spacing": 2071,
+            "native_model": 16099,
+            "overlap": 61,
+            "q_chestnut_draw": 318,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 190,
+            "q_guard_fx_draw": 72,
+            "q_guard_fx_process": 100,
+            "q_mechanism_draw": 11,
+            "q_refresh": 740,
+            "q_river_present": 27,
+            "q_view_process": 352,
+            "sync_actors": 1294
+          },
+          83.812,
+          1983.0,
+          144898.0
+        ],
+        [
+          418,
+          14,
+          86.65,
+          true,
+          {
+            "foot_hud": 228,
+            "m10_enemy_hud": 327,
+            "m10_spacing": 2286,
+            "native_model": 17362,
+            "overlap": 2176,
+            "q_chestnut_draw": 322,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 200,
+            "q_guard_fx_draw": 50,
+            "q_guard_fx_process": 195,
+            "q_mechanism_draw": 12,
+            "q_river_present": 14,
+            "q_view_process": 418,
+            "sync_actors": 1604
+          },
+          83.812,
+          1978.0,
+          145066.0
+        ],
+        [
+          421,
+          14,
+          74.956,
+          true,
+          {
+            "foot_hud": 228,
+            "m10_enemy_hud": 250,
+            "m10_spacing": 1917,
+            "native_model": 16219,
+            "overlap": 870,
+            "q_chestnut_draw": 182,
+            "q_entry_cues_draw": 13,
+            "q_ground_draw": 188,
+            "q_guard_fx_draw": 47,
+            "q_guard_fx_process": 69,
+            "q_mechanism_draw": 11,
+            "q_refresh": 692,
+            "q_river_present": 23,
+            "q_view_process": 373,
+            "sync_actors": 1295
+          },
+          83.812,
+          1965.0,
+          142880.0
+        ],
+        [
+          424,
+          14,
+          68.184,
+          true,
+          {
+            "foot_hud": 181,
+            "m10_enemy_hud": 263,
+            "m10_spacing": 1779,
+            "native_model": 15179,
+            "overlap": 62,
+            "q_chestnut_draw": 177,
+            "q_entry_cues_draw": 11,
+            "q_ground_draw": 208,
+            "q_guard_fx_draw": 35,
+            "q_guard_fx_process": 99,
+            "q_mechanism_draw": 11,
+            "q_river_present": 12,
+            "q_view_process": 357,
+            "sync_actors": 1289
+          },
+          83.812,
+          1957.0,
+          143096.0
+        ],
+        [
+          427,
+          14,
+          73.616,
+          true,
+          {
+            "foot_hud": 251,
+            "m10_enemy_hud": 253,
+            "m10_spacing": 1775,
+            "native_model": 15706,
+            "overlap": 879,
+            "q_chestnut_draw": 22,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 194,
+            "q_guard_fx_draw": 40,
+            "q_guard_fx_process": 78,
+            "q_mechanism_draw": 11,
+            "q_refresh": 691,
+            "q_river_present": 24,
+            "q_view_process": 344,
+            "sync_actors": 1259
+          },
+          83.812,
+          1949.0,
+          141924.0
+        ],
+        [
+          430,
+          14,
+          73.305,
+          true,
+          {
+            "foot_hud": 192,
+            "m10_enemy_hud": 305,
+            "m10_spacing": 1965,
+            "native_model": 16954,
+            "overlap": 67,
+            "q_chestnut_draw": 23,
+            "q_entry_cues_draw": 12,
+            "q_ground_draw": 217,
+            "q_guard_fx_draw": 48,
+            "q_guard_fx_process": 226,
+            "q_mechanism_draw": 13,
+            "q_river_present": 19,
+            "q_view_process": 413,
+            "sync_actors": 1527
+          },
+          83.812,
+          1964.0,
+          141912.0
+        ],
+        [
+          433,
+          14,
+          75.793,
+          true,
+          {
+            "foot_hud": 193,
+            "m10_enemy_hud": 312,
+            "m10_spacing": 2214,
+            "native_model": 17653,
+            "overlap": 795,
+            "q_chestnut_draw": 24,
+            "q_entry_cues_draw": 22,
+            "q_ground_draw": 212,
+            "q_guard_fx_draw": 39,
+            "q_guard_fx_process": 115,
+            "q_mechanism_draw": 12,
+            "q_refresh": 835,
+            "q_river_present": 28,
+            "q_view_process": 394,
+            "sync_actors": 1488
+          },
+          83.812,
+          1928.0,
+          141364.0
+        ],
+        [
+          436,
+          14,
+          76.479,
+          true,
+          {
+            "foot_hud": 188,
+            "m10_enemy_hud": 361,
+            "m10_spacing": 2030,
+            "native_model": 18501,
+            "overlap": 63,
+            "q_chestnut_draw": 112,
+            "q_entry_cues_draw": 18,
+            "q_ground_draw": 194,
+            "q_guard_fx_draw": 48,
+            "q_guard_fx_process": 275,
+            "q_mechanism_draw": 13,
+            "q_river_present": 13,
+            "q_view_process": 377,
+            "sync_actors": 1604
+          },
+          83.812,
+          2028.0,
+          147246.0
+        ],
+        [
+          439,
+          14,
+          73.822,
+          true,
+          {
+            "foot_hud": 165,
+            "m10_enemy_hud": 323,
+            "m10_spacing": 2024,
+            "native_model": 16429,
+            "overlap": 693,
+            "q_chestnut_draw": 126,
+            "q_entry_cues_draw": 19,
+            "q_ground_draw": 189,
+            "q_guard_fx_draw": 81,
+            "q_guard_fx_process": 89,
+            "q_mechanism_draw": 11,
+            "q_refresh": 787,
+            "q_river_present": 26,
+            "q_view_process": 370,
+            "sync_actors": 1377
+          },
+          83.812,
+          1980.0,
+          145252.0
+        ],
+        [
+          442,
+          14,
+          68.678,
+          true,
+          {
+            "foot_hud": 161,
+            "m10_enemy_hud": 260,
+            "m10_spacing": 1810,
+            "native_model": 14999,
+            "overlap": 61,
+            "q_chestnut_draw": 184,
+            "q_entry_cues_draw": 10,
+            "q_ground_draw": 192,
+            "q_guard_fx_draw": 51,
+            "q_guard_fx_process": 64,
+            "q_mechanism_draw": 12,
+            "q_river_present": 14,
+            "q_view_process": 354,
+            "sync_actors": 1316
+          },
+          86.592,
+          1948.0,
+          143712.0
+        ]
+      ],
+      "qid": "G143",
+      "queue": "4d98659156a014749712e72751c6683ffa2a986288710a4d46f098b251e52776",
+      "real_paid_effects": {
+        "claude_fold/E2/fire_tick": 18,
+        "fog_corridor/E2/rain_extend": 3
+      },
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "selected_routes_controlled": {
+        "claude": "claude_fold",
+        "fog": "fog_corridor"
+      },
+      "signed_switch_tick": 395,
+      "spawns": 25,
+      "targeted_role_swap": true,
+      "threshold_ms": 33.3,
+      "transactions": [
+        [
+          "bigmouth",
+          82,
+          2
+        ],
+        [
+          "longneck",
+          83,
+          4
+        ],
+        [
+          "healer",
+          50,
+          2
+        ],
+        [
+          "mushroom",
+          80,
+          6
+        ],
+        [
+          "bell",
+          35,
+          3
+        ],
+        [
+          "fog",
+          79,
+          3
+        ],
+        [
+          "deepseek",
+          112,
+          4
+        ],
+        [
+          "claude",
+          49,
+          5
+        ],
+        [
+          "bigmouth",
+          70,
+          2
+        ],
+        [
+          "longneck",
+          113,
+          4
+        ],
+        [
+          "healer",
+          111,
+          2
+        ],
+        [
+          "mushroom",
+          34,
+          6
+        ],
+        [
+          "bell",
+          8,
+          3
+        ],
+        [
+          "fog",
+          114,
+          3
+        ],
+        [
+          "deepseek",
+          71,
+          4
+        ],
+        [
+          "claude",
+          25,
+          5
+        ],
+        [
+          "bigmouth",
+          56,
+          2
+        ],
+        [
+          "longneck",
+          41,
+          4
+        ]
+      ],
+      "valid_pressure": true,
+      "viewport": "(2680, 1508)",
+      "visual_activity": {
+        "ember_frames": 0,
+        "field_segments_peak": 30,
+        "fire_ground_frames": 98,
+        "flight_shadow_frames": 25,
+        "projectiles_peak": 16,
+        "rain_frames": 51,
+        "same_frame_fire_rain": 29,
+        "spores_frames": 0
+      },
+      "wall": {
+        "count": 149,
+        "max": 91.726,
+        "mean": 71.6489463087248,
+        "p50": 72.462,
+        "p95": 84.462
+      },
+      "wave": 4,
+      "within_threshold": false
+    },
+    "scene": "res://scenes/garden_guard/campaign.tscn",
+    "source_witness": {
+      "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+      "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+      "battle_gid": "G001",
+      "candidate_id": "G001-6ffab6003361b40514",
+      "current_art": true,
+      "default_scene": "res://scenes/garden_guard/campaign.tscn",
+      "dirs": {
+        "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/appdata",
+        "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/localappdata",
+        "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/temp",
+        "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/tmp"
+      },
+      "display": "Windows",
+      "engine": "4.7.2-stable (official)",
+      "free_layout": true,
+      "gid": "G001",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+      "issues": [],
+      "layout_cells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "map": {
+        "actual_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+        "expected_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+        "path": "res://data/m14/levels/G001.map.bin"
+      },
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "namespace": "GardenGuard",
+      "ok": true,
+      "packet": {
+        "actual_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+        "expected_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+        "path": "res://data/m14/levels/G001.packet.bin"
+      },
+      "pad_count": 64,
+      "player_meta": true,
+      "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+      "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+      "preview": false,
+      "project": "D:/code/rabbit new art/cute-/game/",
+      "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+      "requested_preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "schema": "gg.formal-source/1",
+      "scope": "formal-default",
+      "script_sha256": {
+        "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+        "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+        "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+        "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+        "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+      },
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/appdata/GardenGuard/"
+    }
+  },
+  "probe": {
+    "freeze": [
+      [
+        36.358,
+        0.0,
+        0.0,
+        0.005
+      ],
+      [
+        35.406,
+        0.0,
+        0.0,
+        0.006
+      ],
+      [
+        35.337,
+        0.0,
+        0.0,
+        0.005
+      ],
+      [
+        36.263,
+        5.57000017166138,
+        10.6160001754761,
+        0.006
+      ],
+      [
+        37.219,
+        4.88899993896484,
+        10.5209999084473,
+        0.008
+      ],
+      [
+        39.48,
+        5.30399990081787,
+        10.3870000839233,
+        0.015
+      ],
+      [
+        37.741,
+        5.57800006866455,
+        10.293999671936,
+        0.016
+      ],
+      [
+        36.864,
+        5.17999982833862,
+        10.6840000152588,
+        0.007
+      ],
+      [
+        37.908,
+        4.91900014877319,
+        10.6750001907349,
+        0.006
+      ],
+      [
+        37.056,
+        5.79899978637695,
+        10.4079999923706,
+        0.006
+      ],
+      [
+        38.372,
+        6.68100023269653,
+        10.6049995422363,
+        0.011
+      ],
+      [
+        38.137,
+        7.50500011444092,
+        10.7919998168945,
+        0.011
+      ]
+    ],
+    "intervals": [
+      [
+        5,
+        true,
+        1351606,
+        1316429,
+        34670
+      ],
+      [
+        9,
+        true,
+        55595,
+        20925,
+        35510
+      ],
+      [
+        11,
+        true,
+        55150,
+        19640,
+        34588
+      ],
+      [
+        13,
+        true,
+        53317,
+        18729,
+        34044
+      ],
+      [
+        15,
+        true,
+        57325,
+        23281,
+        34743
+      ],
+      [
+        18,
+        true,
+        58281,
+        23538,
+        35898
+      ],
+      [
+        20,
+        true,
+        57073,
+        21175,
+        36062
+      ],
+      [
+        22,
+        true,
+        55900,
+        19838,
+        34776
+      ],
+      [
+        24,
+        true,
+        56099,
+        21323,
+        35111
+      ],
+      [
+        26,
+        true,
+        55695,
+        20584,
+        34858
+      ],
+      [
+        29,
+        true,
+        57284,
+        22426,
+        34661
+      ],
+      [
+        31,
+        true,
+        56630,
+        21969,
+        35277
+      ],
+      [
+        33,
+        true,
+        58355,
+        23078,
+        34802
+      ],
+      [
+        35,
+        true,
+        57346,
+        22544,
+        35313
+      ],
+      [
+        38,
+        true,
+        60534,
+        25221,
+        34661
+      ],
+      [
+        40,
+        true,
+        56612,
+        21951,
+        35350
+      ],
+      [
+        42,
+        true,
+        58998,
+        23648,
+        35127
+      ],
+      [
+        45,
+        true,
+        58271,
+        23144,
+        35581
+      ],
+      [
+        47,
+        true,
+        57713,
+        22132,
+        34915
+      ],
+      [
+        50,
+        true,
+        57874,
+        22959,
+        35168
+      ],
+      [
+        52,
+        true,
+        58083,
+        22915,
+        34109
+      ],
+      [
+        54,
+        true,
+        56101,
+        21992,
+        34335
+      ],
+      [
+        56,
+        true,
+        58559,
+        24224,
+        35174
+      ],
+      [
+        59,
+        true,
+        60256,
+        25082,
+        35739
+      ],
+      [
+        61,
+        true,
+        63228,
+        27489,
+        35205
+      ],
+      [
+        64,
+        true,
+        65520,
+        30315,
+        35471
+      ],
+      [
+        66,
+        true,
+        62443,
+        26972,
+        35761
+      ],
+      [
+        69,
+        true,
+        63846,
+        28085,
+        35257
+      ],
+      [
+        71,
+        true,
+        64850,
+        29593,
+        36624
+      ],
+      [
+        74,
+        true,
+        68264,
+        31640,
+        35859
+      ],
+      [
+        77,
+        true,
+        69968,
+        34109,
+        35528
+      ],
+      [
+        79,
+        true,
+        64684,
+        29156,
+        36619
+      ],
+      [
+        82,
+        true,
+        70482,
+        33863,
+        36104
+      ],
+      [
+        85,
+        true,
+        67631,
+        31527,
+        36046
+      ],
+      [
+        88,
+        true,
+        66538,
+        30492,
+        35021
+      ],
+      [
+        90,
+        true,
+        61005,
+        25984,
+        36595
+      ],
+      [
+        93,
+        true,
+        77036,
+        40441,
+        36501
+      ],
+      [
+        96,
+        true,
+        71929,
+        35428,
+        36174
+      ],
+      [
+        99,
+        true,
+        65829,
+        29655,
+        36307
+      ],
+      [
+        101,
+        true,
+        62220,
+        25913,
+        35337
+      ],
+      [
+        104,
+        true,
+        68018,
+        32681,
+        35466
+      ],
+      [
+        107,
+        true,
+        65039,
+        29573,
+        35995
+      ],
+      [
+        109,
+        true,
+        61747,
+        25752,
+        35862
+      ],
+      [
+        112,
+        true,
+        65392,
+        29530,
+        35845
+      ],
+      [
+        115,
+        true,
+        68393,
+        32548,
+        35360
+      ],
+      [
+        117,
+        true,
+        62443,
+        27083,
+        36271
+      ],
+      [
+        120,
+        true,
+        71595,
+        35324,
+        35863
+      ],
+      [
+        123,
+        true,
+        68232,
+        32369,
+        34979
+      ],
+      [
+        125,
+        true,
+        67538,
+        32559,
+        35477
+      ],
+      [
+        128,
+        true,
+        70989,
+        35512,
+        35432
+      ],
+      [
+        131,
+        true,
+        68821,
+        33389,
+        35713
+      ],
+      [
+        133,
+        true,
+        65153,
+        29440,
+        36173
+      ],
+      [
+        136,
+        true,
+        71204,
+        35031,
+        35558
+      ],
+      [
+        139,
+        true,
+        71169,
+        35611,
+        35558
+      ],
+      [
+        142,
+        true,
+        70560,
+        35002,
+        35000
+      ],
+      [
+        144,
+        true,
+        65326,
+        30326,
+        35405
+      ],
+      [
+        147,
+        true,
+        71465,
+        36060,
+        35508
+      ],
+      [
+        150,
+        true,
+        68572,
+        33064,
+        36531
+      ],
+      [
+        153,
+        true,
+        71309,
+        34778,
+        36437
+      ],
+      [
+        156,
+        true,
+        74370,
+        37933,
+        36011
+      ],
+      [
+        158,
+        true,
+        65887,
+        29876,
+        34610
+      ],
+      [
+        161,
+        true,
+        66340,
+        31730,
+        35359
+      ],
+      [
+        164,
+        true,
+        67488,
+        32129,
+        34759
+      ],
+      [
+        167,
+        true,
+        67293,
+        32534,
+        35514
+      ],
+      [
+        169,
+        true,
+        65201,
+        29687,
+        36694
+      ],
+      [
+        172,
+        true,
+        78756,
+        42062,
+        35853
+      ],
+      [
+        175,
+        true,
+        73459,
+        37606,
+        35455
+      ],
+      [
+        178,
+        true,
+        78578,
+        43123,
+        38399
+      ],
+      [
+        181,
+        true,
+        85052,
+        46653,
+        35576
+      ],
+      [
+        184,
+        true,
+        74333,
+        38757,
+        36956
+      ],
+      [
+        187,
+        true,
+        75899,
+        38943,
+        36815
+      ],
+      [
+        191,
+        true,
+        80377,
+        43562,
+        36591
+      ],
+      [
+        194,
+        true,
+        75211,
+        38620,
+        36111
+      ],
+      [
+        197,
+        true,
+        75650,
+        39539,
+        35199
+      ],
+      [
+        200,
+        true,
+        77493,
+        42294,
+        36042
+      ],
+      [
+        203,
+        true,
+        73702,
+        37660,
+        36443
+      ],
+      [
+        206,
+        true,
+        73331,
+        36888,
+        35475
+      ],
+      [
+        209,
+        true,
+        73733,
+        38258,
+        36468
+      ],
+      [
+        212,
+        true,
+        85190,
+        48722,
+        35766
+      ],
+      [
+        215,
+        true,
+        76049,
+        40283,
+        36393
+      ],
+      [
+        218,
+        true,
+        75178,
+        38785,
+        37322
+      ],
+      [
+        222,
+        true,
+        85896,
+        48574,
+        35368
+      ],
+      [
+        225,
+        true,
+        73046,
+        37678,
+        35257
+      ],
+      [
+        228,
+        true,
+        71420,
+        36163,
+        34983
+      ],
+      [
+        231,
+        true,
+        74129,
+        39146,
+        35927
+      ],
+      [
+        234,
+        true,
+        78342,
+        42415,
+        36242
+      ],
+      [
+        237,
+        true,
+        84757,
+        48515,
+        36593
+      ],
+      [
+        240,
+        true,
+        78651,
+        42058,
+        35379
+      ],
+      [
+        243,
+        true,
+        79102,
+        43723,
+        37314
+      ],
+      [
+        246,
+        true,
+        81431,
+        44117,
+        36840
+      ],
+      [
+        249,
+        true,
+        75582,
+        38742,
+        37209
+      ],
+      [
+        253,
+        true,
+        85297,
+        48088,
+        36021
+      ],
+      [
+        256,
+        true,
+        80160,
+        44139,
+        36569
+      ],
+      [
+        259,
+        true,
+        76664,
+        40095,
+        36685
+      ],
+      [
+        262,
+        true,
+        74041,
+        37356,
+        35640
+      ],
+      [
+        265,
+        true,
+        74621,
+        38981,
+        36162
+      ],
+      [
+        268,
+        true,
+        75293,
+        39131,
+        36350
+      ],
+      [
+        271,
+        true,
+        77860,
+        41510,
+        35534
+      ],
+      [
+        275,
+        true,
+        90468,
+        54934,
+        36841
+      ],
+      [
+        278,
+        true,
+        78186,
+        41345,
+        37472
+      ],
+      [
+        281,
+        true,
+        74310,
+        36838,
+        35843
+      ],
+      [
+        284,
+        true,
+        76539,
+        40696,
+        36758
+      ],
+      [
+        287,
+        true,
+        76314,
+        39556,
+        35311
+      ],
+      [
+        290,
+        true,
+        69080,
+        33769,
+        35210
+      ],
+      [
+        293,
+        true,
+        74285,
+        39075,
+        36173
+      ],
+      [
+        296,
+        true,
+        72970,
+        36797,
+        34938
+      ],
+      [
+        299,
+        true,
+        71055,
+        36117,
+        36625
+      ],
+      [
+        302,
+        true,
+        77232,
+        40607,
+        36248
+      ],
+      [
+        305,
+        true,
+        72877,
+        36629,
+        35551
+      ],
+      [
+        308,
+        true,
+        73812,
+        38261,
+        36077
+      ],
+      [
+        311,
+        true,
+        70739,
+        34662,
+        36829
+      ],
+      [
+        314,
+        true,
+        72939,
+        36110,
+        35206
+      ],
+      [
+        317,
+        true,
+        72036,
+        36830,
+        36308
+      ],
+      [
+        320,
+        true,
+        71466,
+        35158,
+        35722
+      ],
+      [
+        323,
+        true,
+        73115,
+        37393,
+        35539
+      ],
+      [
+        325,
+        true,
+        70407,
+        34868,
+        37604
+      ],
+      [
+        328,
+        true,
+        76735,
+        39131,
+        36614
+      ],
+      [
+        331,
+        true,
+        74231,
+        37617,
+        35688
+      ],
+      [
+        334,
+        true,
+        79875,
+        44187,
+        36078
+      ],
+      [
+        337,
+        true,
+        83628,
+        47550,
+        37010
+      ],
+      [
+        340,
+        true,
+        82750,
+        45740,
+        36520
+      ],
+      [
+        344,
+        true,
+        89202,
+        52682,
+        38611
+      ],
+      [
+        347,
+        true,
+        83421,
+        44810,
+        36919
+      ],
+      [
+        350,
+        true,
+        79251,
+        42332,
+        37347
+      ],
+      [
+        354,
+        true,
+        91703,
+        54356,
+        36502
+      ],
+      [
+        357,
+        true,
+        78538,
+        42036,
+        37200
+      ],
+      [
+        361,
+        true,
+        86196,
+        48996,
+        37513
+      ],
+      [
+        364,
+        true,
+        77412,
+        39899,
+        37227
+      ],
+      [
+        367,
+        true,
+        83540,
+        46313,
+        35983
+      ],
+      [
+        370,
+        true,
+        72472,
+        36489,
+        37155
+      ],
+      [
+        373,
+        true,
+        74396,
+        37241,
+        36788
+      ],
+      [
+        377,
+        true,
+        84793,
+        48005,
+        35861
+      ],
+      [
+        380,
+        true,
+        75670,
+        39809,
+        36205
+      ],
+      [
+        383,
+        true,
+        70589,
+        34384,
+        37377
+      ],
+      [
+        386,
+        true,
+        72969,
+        35592,
+        36575
+      ],
+      [
+        389,
+        true,
+        74371,
+        37796,
+        37799
+      ],
+      [
+        392,
+        true,
+        74537,
+        36738,
+        36334
+      ],
+      [
+        395,
+        true,
+        72540,
+        36206,
+        36817
+      ],
+      [
+        398,
+        true,
+        71867,
+        35050,
+        36166
+      ],
+      [
+        401,
+        true,
+        72381,
+        36215,
+        36327
+      ],
+      [
+        404,
+        true,
+        71580,
+        35253,
+        36442
+      ],
+      [
+        406,
+        true,
+        67874,
+        31432,
+        36287
+      ],
+      [
+        409,
+        true,
+        71036,
+        34749,
+        35953
+      ],
+      [
+        412,
+        true,
+        79416,
+        43463,
+        36371
+      ],
+      [
+        415,
+        true,
+        72330,
+        35959,
+        36954
+      ],
+      [
+        418,
+        true,
+        75955,
+        39001,
+        47692
+      ],
+      [
+        421,
+        true,
+        86609,
+        38917,
+        36038
+      ],
+      [
+        424,
+        true,
+        69574,
+        33536,
+        34644
+      ],
+      [
+        427,
+        true,
+        72779,
+        38135,
+        35472
+      ],
+      [
+        430,
+        true,
+        72896,
+        37424,
+        35879
+      ],
+      [
+        433,
+        true,
+        75530,
+        39651,
+        36113
+      ],
+      [
+        436,
+        true,
+        76748,
+        40635,
+        35858
+      ],
+      [
+        439,
+        true,
+        73525,
+        37667,
+        36167
+      ],
+      [
+        442,
+        true,
+        69826,
+        33659,
+        35006
+      ],
+      [
+        445,
+        true,
+        73023,
+        38017,
+        35495
+      ]
+    ],
+    "monitors": {
+      "adapter": "Intel(R) Iris(R) Xe Graphics",
+      "logical": "(1280.0, 720.0)",
+      "post": {
+        "nodes": 497.0,
+        "objects": 4791.0,
+        "orphan_nodes": 0.0,
+        "render_buffers_bytes": 25434200.0,
+        "render_video_bytes": 363849098.0,
+        "static_bytes": 412253128.0,
+        "texture_bytes": 338414898.0
+      },
+      "pre": {
+        "nodes": 359.0,
+        "objects": 4041.0,
+        "orphan_nodes": 0.0,
+        "render_buffers_bytes": 23741184.0,
+        "render_video_bytes": 304979368.0,
+        "static_bytes": 418739921.0,
+        "texture_bytes": 281238184.0
+      },
+      "speed": 2.0,
+      "vsync": 1,
+      "window": "(2680, 1508)"
+    },
+    "outfit_calls": {
+      "cache_arm": 0,
+      "calculated": 0,
+      "reused_within_same_sync": 0
+    },
+    "provenance": {
+      "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+      "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+      "battle_gid": "G143",
+      "candidate_id": "G143-507840aaf17eee3d8c",
+      "current_art": true,
+      "default_scene": "res://scenes/garden_guard/campaign.tscn",
+      "dirs": {
+        "APPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/appdata",
+        "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/localappdata",
+        "TEMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/temp",
+        "TMP": "d:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/tmp"
+      },
+      "display": "Windows",
+      "engine": "4.7.2-stable (official)",
+      "free_layout": true,
+      "gid": "G143",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+      "issues": [],
+      "layout_cells": [
+        8,
+        17,
+        25,
+        26,
+        34,
+        35,
+        41,
+        45,
+        46,
+        47,
+        49,
+        50,
+        56,
+        62,
+        70,
+        71,
+        73,
+        74,
+        79,
+        80,
+        82,
+        83,
+        94,
+        95,
+        100,
+        101,
+        102,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "map": {
+        "actual_sha256": "7412444ce876ef5be7ade0b8d353de4e40fe810236a310a645078775fd13cc70",
+        "expected_sha256": "7412444ce876ef5be7ade0b8d353de4e40fe810236a310a645078775fd13cc70",
+        "path": "res://data/m14/levels/G143.map.bin"
+      },
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "namespace": "GardenGuard",
+      "ok": true,
+      "packet": {
+        "actual_sha256": "f4b95f1845967ed5eade9928effa9687af63b19c8d2bf1883b1d5745a578c139",
+        "expected_sha256": "f4b95f1845967ed5eade9928effa9687af63b19c8d2bf1883b1d5745a578c139",
+        "path": "res://data/m14/levels/G143.packet.bin"
+      },
+      "pad_count": 43,
+      "player_meta": true,
+      "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+      "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+      "preview": false,
+      "project": "D:/code/rabbit new art/cute-/game/",
+      "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+      "requested_preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "schema": "gg.formal-source/1",
+      "scope": "formal-default",
+      "script_sha256": {
+        "res://scripts/garden_guard/campaign.gd": "ecdcca2ef62f6d9020297d7b1387c9f14d56d744bebec1946a5c1813644f66d7",
+        "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+        "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+        "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+        "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+      },
+      "user_dir": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/appdata/GardenGuard/"
+    },
+    "same_rgba": true,
+    "source": {
+      "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+      "candidate": "G143-507840aaf17eee3d8c",
+      "free": true,
+      "gid": "G143",
+      "host": "res://scripts/garden_guard/campaign.gd",
+      "m12": true,
+      "model": "res://scripts/garden_guard/m19/honor_model.gd",
+      "player": true,
+      "preview": false,
+      "scene": "res://scenes/garden_guard/campaign.tscn",
+      "user": "D:/code/rabbit new art/cute-/tmp/s5_m20_battle_probe_1798645343676752700_zajbrpwe/appdata/GardenGuard/",
+      "view": "res://scripts/garden_guard/m14/render_view.gd",
+      "view_size": "(2680, 1508)"
+    },
+    "ticks": {
+      "112": "faa7cb7fed3221786c12900b624819de191361b9df1543beafeb2eca018cc74c",
+      "128": "128d08b49fde01b05b813e6f312ca71e0c50a694f1ef385892ff0dca9e80b626",
+      "144": "753a14012488d4485f17406d9d06017c76e599367a4dc4880f44e249c50ad115",
+      "240": "d8c1e507184222f37ecf2b6e869e91474687362de3e0260ba2f8f3277784cb42",
+      "256": "d734bbb0b15099596304a138ad6c72f5926d26874594ca94ea7d0754c721b687",
+      "320": "ec83f39abcd31bbd41b0472b939211513459ac26a1426b85d965d506c4bf7dff",
+      "64": "9dbed70e36216a0d1248e3796cc1e32b9ca14665153a1a4eb250e6606833f8c3",
+      "96": "8184f6bb641e4c91c1589ae93fae48d2ca26f6f4299cc949319d8b7389799947"
+    }
+  },
+  "schema": "m20-formal-battle/1"
+}

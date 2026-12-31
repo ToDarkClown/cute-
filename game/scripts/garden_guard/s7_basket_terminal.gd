@@ -3,6 +3,7 @@ extends RefCounted
 ## under the loading deck. These offsets are never added to an actor route.
 const Anchor = preload("res://scripts/garden_guard/s5_scene_anchor.gd")
 const Bounce = preload("res://scripts/garden_guard/s7_4_scenery_bounce.gd")
+const AbstractSkins18 = preload("res://scripts/garden_guard/m18_abstract_skins.gd")
 const TUCK := 48.0
 const FOOT := Vector2(TUCK, 34)
 const PLATE := Vector2(TUCK, -86)
@@ -62,7 +63,10 @@ static func draw(view, origin: Vector2, entry: Vector2, lane: int, damaged: bool
 		seat = skin_rect(foot, scale_now)
 		tint = app.cosmetic_visuals.scene_tint(id, damaged)
 	view.scenery_feedback.register_flat(key, image, Rect2(seat.position - origin, seat.size))
-	view.draw_texture_rect(image, seat, false, tint * light)
+	if id == "m18_basket_neon" and AbstractSkins18.tube_revision() and view.has_method("show_neon_basket"):
+		view.show_neon_basket(lane, image, seat, tint * light)
+	else:
+		view.draw_texture_rect(image, seat, false, tint * light)
 	if damaged:
 		var mark := seat.position + seat.size * Vector2(.78, .44)
 		view.draw_circle(mark, 7, Color("fff0ca"), true, -1, true)

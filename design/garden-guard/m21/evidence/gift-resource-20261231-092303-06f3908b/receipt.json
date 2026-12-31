@@ -1,0 +1,56 @@
+{
+  "schema": "gg.m21.gift-resource-check/1",
+  "passed": true,
+  "steps": [
+    {
+      "step": "regenerate",
+      "argv": [
+        "tools/build_asset_registry.py"
+      ],
+      "exit": 0,
+      "log_sha256": "58454e5c5e5f67bf78170062478c956b88396dc01e95bd30c7fbc325868775da",
+      "isolation": "tmp\\checks\\m21-gift-resource-db95c7b6cc9840cda929e8d2f020c7c6"
+    },
+    {
+      "step": "registry-check",
+      "argv": [
+        "tools/build_asset_registry.py",
+        "--check"
+      ],
+      "exit": 0,
+      "log_sha256": "0019afd976631cf77dc0141888c646e0aedcdb701f28a906c3af0b7d35a6f809",
+      "isolation": "tmp\\checks\\m21-gift-resource-e005e1d43b7e4f3183d2fa3d1c873f2a"
+    },
+    {
+      "step": "exact-player-source",
+      "argv": [
+        "tools/m15_export_policy.py"
+      ],
+      "exit": 0,
+      "log_sha256": "f54ed4da49313c70f2c63131f51de0ab08caca3acccdb94124804783c9504f44",
+      "isolation": "tmp\\checks\\m21-gift-resource-1d51e57dfccf40c39a2a3284301d7864"
+    },
+    {
+      "step": "formal-source",
+      "argv": [
+        "tools/check_m15_formal.py"
+      ],
+      "exit": 0,
+      "log_sha256": "449b6aec65eb0bacd4c5e2811934b2a8d88bd13790da0685df705d27a32f8572",
+      "isolation": "tmp\\checks\\m21-gift-resource-64c18e8a01dc42778f90d2020ed67001"
+    },
+    {
+      "step": "policy-positive-negative",
+      "argv": [
+        "-m",
+        "unittest",
+        "tools.tests.test_m20_player_delta",
+        "tools.tests.test_m21_player_delta",
+        "-v"
+      ],
+      "exit": 0,
+      "log_sha256": "067e9422cdb722a5508e38e8499048c475fff7d9592996e4bcd5bd67b828f60d",
+      "isolation": "tmp\\checks\\m21-gift-resource-f67ea5ccdd6d4c31a25f8d209db28be8"
+    }
+  ]
+}

@@ -61,8 +61,19 @@ func _button(p:Control,title:String,action:Callable,active:bool=false,node_name:
 func _progress(p:Control,done:int,total:int,tint:Color=MOSS)->ProgressBar:
 	var b:=ProgressBar.new();b.max_value=maxi(1,total);b.value=done;b.show_percentage=false;b.custom_minimum_size.y=7
 	b.mouse_filter=Control.MOUSE_FILTER_IGNORE;b.size_flags_horizontal=SIZE_EXPAND_FILL
-	b.add_theme_stylebox_override("background",_surface(Color("e5dac2"),Color("d3c6aa"),0,4))
-	b.add_theme_stylebox_override("fill",_surface(tint,tint,0,4));p.add_child(b);return b
+	# An inlaid enamel gauge: stamped quarter marks are purely decoration, not rewards.
+	var track:=_surface(Color("c8b48a"),Color("a18b65"),0,5)
+	track.border_width_top=2
+	var enamel:=_surface(tint,tint.lightened(.18),0,5);enamel.border_width_bottom=2
+	b.custom_minimum_size.y=9
+	b.add_theme_stylebox_override("background",track);b.add_theme_stylebox_override("fill",enamel)
+	p.add_child(b)
+	b.draw.connect(func():
+		for notch in [0.25,0.5,0.75]:
+			var x:float=roundf(b.size.x*float(notch))
+			b.draw_line(Vector2(x,2),Vector2(x,5),Color(1,.94,.77,.54),1.0,true)
+	)
+	return b
 func _picture(p:Control,texture:Texture2D,side:float)->TextureRect:
 	var box:=TextureRect.new();box.texture=texture;box.custom_minimum_size=Vector2(side,side)
 	box.mouse_filter=Control.MOUSE_FILTER_IGNORE;box.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;box.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -75,7 +86,7 @@ func _grid(p:Control,ideal:float,cap:int)->GridContainer:
 func _resize_grids()->void:
 	for g in grids:
 		if is_instance_valid(g):
-			var width:=maxf(270.0,size.x-30.0)
+			var width:=maxf(215.0,size.x-(41.0 if g.name=="M21DrawerTabs" else 71.0))
 			g.columns=clampi(floori((width+7)/(float(g.get_meta("ideal"))+(15.0 if large_type else 0.0)+7.0)),1,int(g.get_meta("cap")))
 func _drop_children(p:Control)->void:
 	for n in p.get_children():p.remove_child(n);n.queue_free()

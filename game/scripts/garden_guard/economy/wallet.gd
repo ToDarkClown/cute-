@@ -7,7 +7,7 @@ const HISTORY := 256
 static var dev_rejected: Callable
 const SOURCES := ["opening", "legacy", "campaign", "garden", "garden_plot", "talent",
 	"specialization", "garden_building", "campaign_defeat", "shop", "toy", "furniture", "arcade",
-	"card_buy", "card_return", "card_page", "cabinet_stake", "cabinet_return"]
+	"card_buy", "card_return", "card_page", "cabinet_stake", "cabinet_return", "online_gift"]
 
 static func initialize(profile: Dictionary, new_profile: bool) -> void:
 	profile.economy_version = Rules.VERSION

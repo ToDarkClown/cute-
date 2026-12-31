@@ -1,0 +1,471 @@
+{
+  "checks": [
+    {
+      "check": "resolve default formal project, not a preview override",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "instantiate project's actual main scene",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "formal campaign finished boot",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "M20 actual runtime provenance",
+      "details": {
+        "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+        "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+        "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+        "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+        "battle_gid": "G002",
+        "candidate_id": "G002-3f273aa1de399a79f5",
+        "current_art": true,
+        "default_scene": "res://scenes/garden_guard/campaign.tscn",
+        "dirs": {
+          "APPDATA": "d:/code/rabbit new art/cute-/tmp/m21-gift-5d4928e7288b4307a77d4bdf6de427c0/appdata",
+          "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/m21-gift-5d4928e7288b4307a77d4bdf6de427c0/localappdata",
+          "TEMP": "d:/code/rabbit new art/cute-/tmp/m21-gift-5d4928e7288b4307a77d4bdf6de427c0/temp",
+          "TMP": "d:/code/rabbit new art/cute-/tmp/m21-gift-5d4928e7288b4307a77d4bdf6de427c0/tmp"
+        },
+        "display": "Windows",
+        "engine": "4.7.2-stable (official)",
+        "free_layout": true,
+        "gid": "G002",
+        "host": "res://scripts/garden_guard/campaign.gd",
+        "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+        "issues": [],
+        "layout_cells": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          16,
+          17,
+          18,
+          35,
+          36,
+          37,
+          38,
+          39,
+          41,
+          42,
+          43,
+          44,
+          51,
+          52,
+          53,
+          54,
+          59,
+          67,
+          68,
+          69,
+          71,
+          72,
+          75,
+          76,
+          77,
+          78,
+          79,
+          82,
+          83,
+          84,
+          86,
+          87,
+          88,
+          89,
+          101,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116
+        ],
+        "map": {
+          "actual_sha256": "6c598aafdcaff4ab2807d87f6e36eeb27bff85dcf774ca013928313891b8945e",
+          "expected_sha256": "6c598aafdcaff4ab2807d87f6e36eeb27bff85dcf774ca013928313891b8945e",
+          "path": "res://data/m14/levels/G002.map.bin"
+        },
+        "model": "res://scripts/garden_guard/m19/honor_model.gd",
+        "namespace": "GardenGuard",
+        "ok": true,
+        "packet": {
+          "actual_sha256": "059022131ecec3237e1d3159e725fb3bc23284426fbe8293647b86eecfba46c4",
+          "expected_sha256": "059022131ecec3237e1d3159e725fb3bc23284426fbe8293647b86eecfba46c4",
+          "path": "res://data/m14/levels/G002.packet.bin"
+        },
+        "pad_count": 57,
+        "player_meta": true,
+        "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+        "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+        "preview": false,
+        "project": "D:/code/rabbit new art/cute-/game/",
+        "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+        "requested_preview": false,
+        "scene": "res://scenes/garden_guard/campaign.tscn",
+        "schema": "gg.formal-source/1",
+        "scope": "formal-default",
+        "script_sha256": {
+          "res://scripts/garden_guard/campaign.gd": "d779507792ce9f3984a5df536a43f313e2276ffaaa541b2f81e239b85ca41a1e",
+          "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+          "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+          "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+          "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+        },
+        "user_dir": "D:/code/rabbit new art/cute-/tmp/m21-gift-5d4928e7288b4307a77d4bdf6de427c0/APPDATA/GardenGuard/"
+      },
+      "ok": true
+    },
+    {
+      "check": "actual formal gift widget and profile mounted",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "fresh process with preceding run's isolated banks",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "cold cycle/wallet preserved",
+      "details": {
+        "actual": {
+          "book": {},
+          "coins": 6000,
+          "cycle": 1,
+          "elapsed_ms": 300000,
+          "gid": "G002"
+        },
+        "prior": {
+          "book": {},
+          "coins": 6000.0,
+          "cycle": 1.0,
+          "elapsed_ms": 300000.0,
+          "gid": "G002"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "cold-ready persisted, no automatic payment",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "click actual continue button",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "ready on smaller native window with large text and reduced motion: still readable and stationary",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "actual native framebuffer cold-ready",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "reopened ready gift is clickable",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "actual native hovered ready caption before the click",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "pointer stationary: no existing popup continues to promise the already paid gift",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "cold-ready claim immediately returns to half-size translucent state",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "visible post-claim caption uses current remaining time and does not offer a second claim",
+      "details": "在线满 5 分钟可领 500 金币 · 还剩 05:00",
+      "ok": true
+    },
+    {
+      "check": "actual native framebuffer cold-ready-hover-after-claim",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "cold ready can be claimed precisely once",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "controlled fixture for wallet availability gift-ui-room-1",
+      "details": 999999999,
+      "ok": true
+    },
+    {
+      "check": "ready near wallet ceiling 1",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "at wallet cap only actual room credited 1",
+      "details": {
+        "amount": 500,
+        "applied": 1,
+        "cycle": 2,
+        "id": "m21/online_gift/2",
+        "ok": true,
+        "pending": 499
+      },
+      "ok": true
+    },
+    {
+      "check": "actual pending amount is visible in the formal UI 1",
+      "details": "礼盒到账 1 金币，499 金币已记入待领",
+      "ok": true
+    },
+    {
+      "check": "wallet cap never shows +500 that was not credited 1",
+      "details": {
+        "391060130955": "获得金币 +1"
+      },
+      "ok": true
+    },
+    {
+      "check": "actual native framebuffer cold-ready-cap-room-1",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "ready near wallet ceiling 0",
+      "details": null,
+      "ok": true
+    },
+    {
+      "check": "at wallet cap only actual room credited 0",
+      "details": {
+        "amount": 500,
+        "applied": 0,
+        "cycle": 3,
+        "id": "m21/online_gift/3",
+        "ok": true,
+        "pending": 500
+      },
+      "ok": true
+    },
+    {
+      "check": "actual pending amount is visible in the formal UI 0",
+      "details": "礼盒到账 0 金币，500 金币已记入待领",
+      "ok": true
+    },
+    {
+      "check": "wallet cap never shows +500 that was not credited 0",
+      "details": {},
+      "ok": true
+    },
+    {
+      "check": "actual native framebuffer cold-ready-cap-room-0",
+      "details": null,
+      "ok": true
+    }
+  ],
+  "controlled_record": {},
+  "evidence_complete": true,
+  "failures": [],
+  "frames": [
+    {
+      "name": "cold-ready.png",
+      "size": "(1280, 720)"
+    },
+    {
+      "name": "cold-ready-hover-after-claim.png",
+      "size": "(1280, 720)"
+    },
+    {
+      "name": "cold-ready-cap-room-1.png",
+      "size": "(1280, 720)"
+    },
+    {
+      "name": "cold-ready-cap-room-0.png",
+      "size": "(1280, 720)"
+    }
+  ],
+  "kind": "cold-ready",
+  "other_sources": [],
+  "pid": 7540,
+  "real_wait": {},
+  "samples": [],
+  "scope": "Default real campaign on a fictional isolated account. Test-driven viewport clicks. Only real arm is 300 seconds of unaltered monotonic gameplay time.",
+  "snapshot": {
+    "book": {
+      "awards": {
+        "m21/online_gift/1": {
+          "credited": 500,
+          "kind": "online_gift",
+          "source": "online_gift",
+          "total": 500
+        },
+        "m21/online_gift/2": {
+          "credited": 1,
+          "kind": "online_gift",
+          "source": "online_gift",
+          "total": 500
+        },
+        "m21/online_gift/3": {
+          "credited": 0,
+          "kind": "online_gift",
+          "source": "online_gift",
+          "total": 500
+        }
+      },
+      "queue": [
+        "m21/online_gift/2",
+        "m21/online_gift/3"
+      ],
+      "seen": {
+        "legacy/m20-fixture/gift-ui-room-1": true
+      },
+      "serial": 2,
+      "version": 1
+    },
+    "coins": 1000000000,
+    "cycle": 4,
+    "elapsed_ms": 42,
+    "gid": "G002"
+  },
+  "source": {
+    "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+    "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+    "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+    "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+    "battle_gid": "G002",
+    "candidate_id": "G002-3f273aa1de399a79f5",
+    "current_art": true,
+    "default_scene": "res://scenes/garden_guard/campaign.tscn",
+    "dirs": {
+      "APPDATA": "d:/code/rabbit new art/cute-/tmp/m21-gift-5d4928e7288b4307a77d4bdf6de427c0/appdata",
+      "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/m21-gift-5d4928e7288b4307a77d4bdf6de427c0/localappdata",
+      "TEMP": "d:/code/rabbit new art/cute-/tmp/m21-gift-5d4928e7288b4307a77d4bdf6de427c0/temp",
+      "TMP": "d:/code/rabbit new art/cute-/tmp/m21-gift-5d4928e7288b4307a77d4bdf6de427c0/tmp"
+    },
+    "display": "Windows",
+    "engine": "4.7.2-stable (official)",
+    "free_layout": true,
+    "gid": "G002",
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "issues": [],
+    "layout_cells": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      16,
+      17,
+      18,
+      35,
+      36,
+      37,
+      38,
+      39,
+      41,
+      42,
+      43,
+      44,
+      51,
+      52,
+      53,
+      54,
+      59,
+      67,
+      68,
+      69,
+      71,
+      72,
+      75,
+      76,
+      77,
+      78,
+      79,
+      82,
+      83,
+      84,
+      86,
+      87,
+      88,
+      89,
+      101,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116
+    ],
+    "map": {
+      "actual_sha256": "6c598aafdcaff4ab2807d87f6e36eeb27bff85dcf774ca013928313891b8945e",
+      "expected_sha256": "6c598aafdcaff4ab2807d87f6e36eeb27bff85dcf774ca013928313891b8945e",
+      "path": "res://data/m14/levels/G002.map.bin"
+    },
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "namespace": "GardenGuard",
+    "ok": true,
+    "packet": {
+      "actual_sha256": "059022131ecec3237e1d3159e725fb3bc23284426fbe8293647b86eecfba46c4",
+      "expected_sha256": "059022131ecec3237e1d3159e725fb3bc23284426fbe8293647b86eecfba46c4",
+      "path": "res://data/m14/levels/G002.packet.bin"
+    },
+    "pad_count": 57,
+    "player_meta": true,
+    "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+    "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+    "preview": false,
+    "project": "D:/code/rabbit new art/cute-/game/",
+    "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+    "requested_preview": false,
+    "scene": "res://scenes/garden_guard/campaign.tscn",
+    "schema": "gg.formal-source/1",
+    "scope": "formal-default",
+    "script_sha256": {
+      "res://scripts/garden_guard/campaign.gd": "d779507792ce9f3984a5df536a43f313e2276ffaaa541b2f81e239b85ca41a1e",
+      "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+      "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+      "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+      "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+    },
+    "user_dir": "D:/code/rabbit new art/cute-/tmp/m21-gift-5d4928e7288b4307a77d4bdf6de427c0/APPDATA/GardenGuard/"
+  }
+}

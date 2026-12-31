@@ -1,0 +1,919 @@
+{
+  "checks": [
+    {
+      "details": null,
+      "label": "actual project, four fresh roots and current scene, before any profile is loaded",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "boot default project rather than preview",
+      "ok": true
+    },
+    {
+      "details": [],
+      "label": "actual M20 formal campaign assembly",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "normal recruitment; live battle, no tutorial overlay",
+      "ok": true
+    },
+    {
+      "details": {
+        "dpi": 192,
+        "large_text": false,
+        "logical_viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+        "reduced_motion": false,
+        "screen": "(3072, 1920)",
+        "stretch_mode": 1,
+        "window": "(2680, 1508)",
+        "workarea": "[P: (0, 0), S: (3072, 1824)]"
+      },
+      "label": "native screen metrics",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "real campaign handbook",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: honor entry",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-honor entry",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(1000.5, 47.0)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/AdventureHandbook/@VBoxContainer@192/@HBoxContainer@193/@Button@213",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/AdventureHandbook/@VBoxContainer@192/@HBoxContainer@193/@Button@213",
+        "modal_children": [
+          "@ColorRect@266",
+          "@Panel@267"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed honor entry",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "live honor drawer from real handbook",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "native tab regions",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: honor tab regions",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-honor tab regions",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(230.5, 209.5)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabregions",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabregions",
+        "modal_children": [
+          "@ColorRect@266",
+          "@Panel@267"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed honor tab regions",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "real hit selected regions",
+      "ok": true
+    },
+    {
+      "details": {
+        "book": "[P: (134.0, 112.0), S: (1012.0, 498.0)]",
+        "outside": [],
+        "viewport": "(2680, 1508)"
+      },
+      "label": "horizontal button geometry regions",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture honor-regions",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "native tab partners",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: honor tab partners",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-honor tab partners",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(394.5, 209.5)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabpartners",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabpartners",
+        "modal_children": [
+          "@ColorRect@266",
+          "@Panel@267"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed honor tab partners",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "real hit selected partners",
+      "ok": true
+    },
+    {
+      "details": {
+        "book": "[P: (134.0, 105.0), S: (1004.0, 714.0)]",
+        "outside": [],
+        "viewport": "(2680, 1508)"
+      },
+      "label": "horizontal button geometry partners",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture honor-partners",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "native tab bosses",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: honor tab bosses",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-honor tab bosses",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(556.0, 202.5)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabbosses",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabbosses",
+        "modal_children": [
+          "@ColorRect@266",
+          "@Panel@267"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed honor tab bosses",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "real hit selected bosses",
+      "ok": true
+    },
+    {
+      "details": {
+        "book": "[P: (134.0, 107.0), S: (1012.0, 509.0)]",
+        "outside": [],
+        "viewport": "(2680, 1508)"
+      },
+      "label": "horizontal button geometry bosses",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture honor-bosses",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "native tab treasure",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: honor tab treasure",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-honor tab treasure",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(722.5, 204.5)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabtreasure",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabtreasure",
+        "modal_children": [
+          "@ColorRect@266",
+          "@Panel@267"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed honor tab treasure",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "real hit selected treasure",
+      "ok": true
+    },
+    {
+      "details": {
+        "book": "[P: (134.0, 105.0), S: (1004.0, 620.0)]",
+        "outside": [],
+        "viewport": "(2680, 1508)"
+      },
+      "label": "horizontal button geometry treasure",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture honor-treasure",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "native tab games",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: honor tab games",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-honor tab games",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(880.5, 202.5)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabgames",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabgames",
+        "modal_children": [
+          "@ColorRect@266",
+          "@Panel@267"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed honor tab games",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "real hit selected games",
+      "ok": true
+    },
+    {
+      "details": {
+        "book": "[P: (134.0, 105.0), S: (1004.0, 544.0)]",
+        "outside": [],
+        "viewport": "(2680, 1508)"
+      },
+      "label": "horizontal button geometry games",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture honor-games",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "native tab graduation",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: honor tab graduation",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-honor tab graduation",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(1042.5, 202.5)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabgraduation",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabgraduation",
+        "modal_children": [
+          "@ColorRect@266",
+          "@Panel@267"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed honor tab graduation",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "real hit selected graduation",
+      "ok": true
+    },
+    {
+      "details": {
+        "book": "[P: (134.0, 105.0), S: (1004.0, 586.0)]",
+        "outside": [],
+        "viewport": "(2680, 1508)"
+      },
+      "label": "horizontal button geometry graduation",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture honor-graduation",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "effective M19 records and eight complete route pairs",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: region tab again",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-region tab again",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(230.0, 202.5)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabregions",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabregions",
+        "modal_children": [
+          "@ColorRect@266",
+          "@Panel@267"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed region tab again",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: one actual region pin",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-one actual region pin",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(320.5, 398.0)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21CollectionLiner/@VBoxContainer@658/@GridContainer@668/M19Regionspring",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21CollectionLiner/@VBoxContainer@658/@GridContainer@668/M19Regionspring",
+        "modal_children": [
+          "@ColorRect@266",
+          "@Panel@267"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed one actual region pin",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "first ESC closes detail only",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: boss tab again",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-boss tab again",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(558.5, 209.5)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabbosses",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21DrawerTabs/M19HonorTabbosses",
+        "modal_children": [
+          "@ColorRect@266",
+          "@Panel@267"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed boss tab again",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "all actual boss posts selectable",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: third boss post",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-third boss post",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(503.0, 321.0)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21CollectionLiner/@VBoxContainer@824/@GridContainer@833/M19BossG075",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21CollectionLiner/@VBoxContainer@824/@GridContainer@833/M19BossG075",
+        "modal_children": [
+          "@ColorRect@266",
+          "@Panel@267"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed third boss post",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: honor to actual boss codex",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-honor to actual boss codex",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(216.0, 571.0)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21CollectionLiner/@VBoxContainer@860/@HFlowContainer@888/M19BossCodex",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@267/@VBoxContainer@268/@ScrollContainer@276/@VBoxContainer@277/M19HonorBook/@VBoxContainer@280/M21CollectionLiner/@VBoxContainer@860/@HFlowContainer@888/M19BossCodex",
+        "modal_children": [
+          "@ColorRect@889",
+          "AdventureHandbook"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed honor to actual boss codex",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "boss link opens primary handbook",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "boss filter and entry retained across actual codex return",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: tickets tab again",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-tickets tab again",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(886.5, 204.5)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@947/@VBoxContainer@948/@ScrollContainer@956/@VBoxContainer@957/M19HonorBook/@VBoxContainer@960/M21DrawerTabs/M19HonorTabgames",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@947/@VBoxContainer@948/@ScrollContainer@956/@VBoxContainer@957/M19HonorBook/@VBoxContainer@960/M21DrawerTabs/M19HonorTabgames",
+        "modal_children": [
+          "@ColorRect@946",
+          "@Panel@947"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed tickets tab again",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "visible: tickets open actual album",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "capture target-tickets open actual album",
+      "ok": true
+    },
+    {
+      "details": {
+        "at": "(216.0, 604.0)",
+        "battle_phase": "battle",
+        "button": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@947/@VBoxContainer@948/@ScrollContainer@956/@VBoxContainer@957/M19HonorBook/@VBoxContainer@960/M21CollectionLiner/@VBoxContainer@1004/@HFlowContainer@1086/M19GamesAlbum",
+        "hover_before": "/root/GardenGuard/@Node@2/@Control@3/@Control@174/@Panel@947/@VBoxContainer@948/@ScrollContainer@956/@VBoxContainer@957/M19HonorBook/@VBoxContainer@960/M21CollectionLiner/@VBoxContainer@1004/@HFlowContainer@1086/M19GamesAlbum",
+        "modal_children": [
+          "@ColorRect@1087",
+          "@Panel@1088"
+        ],
+        "paused": true,
+        "pressed": 1,
+        "viewport": "[P: (0.0, 0.0), S: (1280.0, 720.0)]"
+      },
+      "label": "actual hit test pressed tickets open actual album",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "campaign card album",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "ESC restored ticket drawer",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "close honor drawer returns to entry",
+      "ok": true
+    },
+    {
+      "details": {
+        "after_ms": 26540,
+        "before_ms": 15,
+        "expected_ms": 26494,
+        "tolerance_ms": 800,
+        "wall_ms": 26494
+      },
+      "label": "only bounded, real online elapsed time advanced in the gallery",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "gallery preserves gift version, cycle and every other gift field",
+      "ok": true
+    },
+    {
+      "details": null,
+      "label": "read-only gallery: every non-clock profile field unchanged",
+      "ok": true
+    }
+  ],
+  "evidence_complete": true,
+  "failures": [],
+  "frames": [
+    {
+      "id": "target-honor entry",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-honor entry.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-honor tab regions",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-honor tab regions.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "honor-regions",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-honor-regions.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-honor tab partners",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-honor tab partners.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "honor-partners",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-honor-partners.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-honor tab bosses",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-honor tab bosses.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "honor-bosses",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-honor-bosses.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-honor tab treasure",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-honor tab treasure.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "honor-treasure",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-honor-treasure.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-honor tab games",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-honor tab games.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "honor-games",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-honor-games.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-honor tab graduation",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-honor tab graduation.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "honor-graduation",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-honor-graduation.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-region tab again",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-region tab again.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-one actual region pin",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-one actual region pin.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-boss tab again",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-boss tab again.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-third boss post",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-third boss post.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-honor to actual boss codex",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-honor to actual boss codex.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-tickets tab again",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-tickets tab again.png",
+      "size": [
+        2680,
+        1508
+      ]
+    },
+    {
+      "id": "target-tickets open actual album",
+      "path": "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\honor\\after-20261231-102835-honor-gallery-dbd819d9/pack-target-tickets open actual album.png",
+      "size": [
+        2680,
+        1508
+      ]
+    }
+  ],
+  "known_product_failures": [],
+  "product_pass": true,
+  "scope": "M19R original UI navigation, pause and wallet assertions on M20 verified default current scene; Godot native viewport input, not human QA",
+  "source": {
+    "app": "res://scripts/garden_guard/m14/generated/core/m67_app.gd",
+    "art": "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd",
+    "atlas": "res://data/m14/runtime/m12_corgi/battle_default.png",
+    "atlas_sha256": "ff095c8fdeb3670a426c38eac78d6099a6bf8635f7aeb55a4e68dc7623b181e3",
+    "battle_gid": "G001",
+    "candidate_id": "G001-6ffab6003361b40514",
+    "current_art": true,
+    "default_scene": "res://scenes/garden_guard/campaign.tscn",
+    "dirs": {
+      "APPDATA": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-dbd819d9e5f54bf3bab9b9c6aa290b43/appdata",
+      "LOCALAPPDATA": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-dbd819d9e5f54bf3bab9b9c6aa290b43/localappdata",
+      "TEMP": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-dbd819d9e5f54bf3bab9b9c6aa290b43/temp",
+      "TMP": "d:/code/rabbit new art/cute-/tmp/checks/m20-experience-dbd819d9e5f54bf3bab9b9c6aa290b43/tmp"
+    },
+    "display": "Windows",
+    "engine": "4.7.2-stable (official)",
+    "free_layout": true,
+    "gid": "G001",
+    "host": "res://scripts/garden_guard/campaign.gd",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "issues": [],
+    "layout_cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      53,
+      54,
+      55,
+      56,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "map": {
+      "actual_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+      "expected_sha256": "3f7c1d5bd42763a5111ecc4b7d45bbdf288301a749ae8b3006f3574704925778",
+      "path": "res://data/m14/levels/G001.map.bin"
+    },
+    "model": "res://scripts/garden_guard/m19/honor_model.gd",
+    "namespace": "GardenGuard",
+    "ok": true,
+    "packet": {
+      "actual_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+      "expected_sha256": "0f8c5b9bc75dbe7323a25d110985816606bec3ebb60ae503ddcdb1e9df7b27f0",
+      "path": "res://data/m14/levels/G001.packet.bin"
+    },
+    "pad_count": 64,
+    "player_meta": true,
+    "portrait": "res://data/m14/runtime/m12_corgi/f1_idle_source.png",
+    "portrait_sha256": "671520406cf4f24d2c6ca02b7799de6fc61a908f037dffb00cf798d11dfe1309",
+    "preview": false,
+    "project": "D:/code/rabbit new art/cute-/game/",
+    "renderer": "res://scripts/garden_guard/m14/render_view.gd",
+    "requested_preview": false,
+    "scene": "res://scenes/garden_guard/campaign.tscn",
+    "schema": "gg.formal-source/1",
+    "scope": "formal-default",
+    "script_sha256": {
+      "res://scripts/garden_guard/campaign.gd": "d779507792ce9f3984a5df536a43f313e2276ffaaa541b2f81e239b85ca41a1e",
+      "res://scripts/garden_guard/m14/generated/core/m12_corgi_library.gd": "77df8d75f729b5903ffea513ba3b5ef42911c184fa22cb956f72d31ac4fd4757",
+      "res://scripts/garden_guard/m14/generated/core/m67_app.gd": "69a14fc3df3b5e753ae489e4da8290a26dda1a675406b4e8053864648ec66e0d",
+      "res://scripts/garden_guard/m14/render_view.gd": "1b062b2b36f57f0fa83a939d27a123f63d88581c8677b68dfcb3498c4ccd81c4",
+      "res://scripts/garden_guard/m19/honor_model.gd": "e1594ec91e0a7974b78ea366b022595da9485607b42741e499ca5b7916d691b2"
+    },
+    "user_dir": "D:/code/rabbit new art/cute-/tmp/checks/m20-experience-dbd819d9e5f54bf3bab9b9c6aa290b43/APPDATA/GardenGuard/"
+  }
+}

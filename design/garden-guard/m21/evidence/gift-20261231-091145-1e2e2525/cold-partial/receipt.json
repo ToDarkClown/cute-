@@ -1,0 +1,51 @@
+{
+  "kind": "cold-partial",
+  "native": false,
+  "pid": 10400,
+  "passed": false,
+  "exit_code": 1,
+  "exited": true,
+  "checks": 9,
+  "seconds": 8.063,
+  "iso": "D:\\code\\rabbit new art\\cute-\\tmp\\m21-gift-09dd54a3a52e4589bd750d9d2a4d0df3",
+  "evidence": "design\\garden-guard\\m21\\evidence\\gift-20261231-091145-1e2e2525\\cold-partial",
+  "fail": [
+    "real first gift ledger survives restart unchanged",
+    "Missing or false engine assertions",
+    "Native arm not accepted; see its preserved failed assertions"
+  ],
+  "engine_errors": [],
+  "notes": [],
+  "source_receipts": 1,
+  "source_preflight": {
+    "project": "D:\\code\\rabbit new art\\cute-\\game",
+    "main": "res://scenes/garden_guard/campaign.tscn",
+    "namespace": "GardenGuard",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "configured_only": true
+  },
+  "snapshot": {
+    "book": {
+      "awards": {
+        "m21/online_gift/1": {
+          "credited": 500,
+          "kind": "online_gift",
+          "source": "online_gift",
+          "total": 500
+        }
+      },
+      "queue": [],
+      "seen": {},
+      "serial": 1,
+      "version": 1
+    },
+    "coins": 6500,
+    "cycle": 2,
+    "elapsed_ms": 4206,
+    "gid": "G001"
+  },
+  "shots": [],
+  "real_wait": {},
+  "seeded_from": "design\\garden-guard\\m21\\evidence\\gift-20261231-091145-1e2e2525\\real",
+  "scope": "Developer-run; real elapsed wait in real arm; synthetic input and controlled setups, not human QA."
+}

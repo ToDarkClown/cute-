@@ -1,0 +1,52 @@
+{
+  "kind": "modes",
+  "native": true,
+  "pid": 24792,
+  "passed": false,
+  "exit_code": 0,
+  "exited": true,
+  "checks": 46,
+  "seconds": 38.031,
+  "iso": "D:\\code\\rabbit new art\\cute-\\tmp\\m21-gift-474dae3060084541a13084e0433b8043",
+  "evidence": "design\\garden-guard\\m21\\evidence\\gift-20261231-090809-763cc31b\\modes",
+  "fail": [],
+  "engine_errors": [
+    "SCRIPT ERROR: Invalid access to property or key 'battle_cosmetic_fx_compact' on a base object of type 'Dictionary'.",
+    "ERROR: 8 RID allocations of type 'N5GLES37TextureE' were leaked at exit.",
+    "ERROR: 2 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.",
+    "ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.",
+    "ERROR: Texture with GL ID of 410: leaked 1364 bytes.",
+    "ERROR: Texture with GL ID of 411: leaked 1364 bytes.",
+    "ERROR: Texture with GL ID of 412: leaked 1364 bytes.",
+    "ERROR: Texture with GL ID of 413: leaked 1364 bytes.",
+    "ERROR: Texture with GL ID of 414: leaked 1364 bytes.",
+    "ERROR: Texture with GL ID of 415: leaked 1364 bytes.",
+    "ERROR: Texture with GL ID of 416: leaked 1364 bytes.",
+    "ERROR: Texture with GL ID of 417: leaked 1364 bytes."
+  ],
+  "notes": [],
+  "source_receipts": 3,
+  "source_preflight": {
+    "project": "D:\\code\\rabbit new art\\cute-\\game",
+    "main": "res://scenes/garden_guard/campaign.tscn",
+    "namespace": "GardenGuard",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "configured_only": true
+  },
+  "snapshot": {
+    "book": {},
+    "coins": 6000,
+    "cycle": 1,
+    "elapsed_ms": 300000,
+    "gid": "G002"
+  },
+  "shots": [
+    {
+      "name": "controlled-ready-before-normal-exit.png",
+      "size": "(2680, 1508)"
+    }
+  ],
+  "real_wait": {},
+  "seeded_from": null,
+  "scope": "Developer-run; real elapsed wait in real arm; synthetic input and controlled setups, not human QA."
+}

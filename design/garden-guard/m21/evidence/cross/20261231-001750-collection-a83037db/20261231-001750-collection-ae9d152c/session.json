@@ -1,0 +1,27 @@
+{
+  "case": "collection",
+  "dirs": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-ae9d152c2b5649169b4cac5a157d3ec2\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-ae9d152c2b5649169b4cac5a157d3ec2\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-ae9d152c2b5649169b4cac5a157d3ec2\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-ae9d152c2b5649169b4cac5a157d3ec2\\TMP"
+  },
+  "cmd": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--accessibility",
+    "disabled",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\cross\\20261231-001750-collection-a83037db\\20261231-001750-collection-ae9d152c\\godot.log",
+    "--script",
+    "res://tests/m20_collection_navigation.gd",
+    "--",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m21\\evidence\\cross\\20261231-001750-collection-a83037db\\20261231-001750-collection-ae9d152c\\m20_experience_probe.json",
+    "--test-user",
+    "--case=collection",
+    "--m19-capture"
+  ],
+  "fixture": "synthetic terms previously accepted, isolated only",
+  "utc": "2026-12-30T16:17:50.882105+00:00"
+}

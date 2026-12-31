@@ -62,10 +62,14 @@ def historical_m16r_names(root=ROOT):
     return prior
 
 
-def current_names(root=ROOT):
+def historical_m20_names(root=ROOT):
     from m19_player_delta import extend_names
     from m20_player_delta import extend as current
     return current(root,extend_names(root,historical_m16r_names(root)))
+
+def current_names(root=ROOT):
+    from m21_player_delta import extend
+    return extend(root,historical_m20_names(root))
 
 def verify_media(im,bs,root=ROOT):
     d=policy(root)

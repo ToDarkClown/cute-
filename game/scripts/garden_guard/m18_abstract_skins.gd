@@ -20,11 +20,39 @@ const EVOLUTION_ROUTES := {
 	"bell": ["bell_duet","bell_watch"],
 }
 
+# M21: procedural shader-driven neon matchstick series (keeps clean original M18 PNGs).
+# Independent laser-bar, 3-D word, liquid-cat, home glass-pane and all non-stick assets keep their paths.
+const NEON_SHADER_SKUS := [
+	"m18_skin_corgi_stickdog","m18_skin_chicken_stick","m18_skin_cat_neon",
+	"m18_skin_healer_neon","m18_skin_fog_neon","m18_skin_mushroom_neon",
+	"m18_skin_bell_neon","m18_skin_longneck_neon","m18_skin_chicken_neon",
+	"m18_plot_neon","m18_cart_neon","m18_seed_neon","m18_basket_neon",
+	"m18_wing_tube","m18_comp_copy"]
+
+# Legacy offline-baked list (empty now that all matchstick SKUs use the live procedural neon shader).
+const TUBE_SKUS := []
+const TUBE_BASE := "res://assets/garden_guard_m21/neon/"
+
+static func tube_revision() -> bool:
+	return not (Engine.get_meta(&"m21_neon_before",false) and "--test-user" in OS.get_cmdline_user_args())
+
+static func effective_source(path: String) -> String:
+	if not path.begins_with(BASE) or not tube_revision(): return path
+	var rel := path.trim_prefix(BASE)
+	var bits := rel.split("/",false)
+	if bits.size()<2:return path
+	var category:=bits[0]
+	var sku:=bits[1].get_basename()
+	if category in ["skins","scenes","icons"] and sku in TUBE_SKUS:
+		return TUBE_BASE+rel
+	return path
+
 static var _tex_cache: Dictionary = {}
 static var _frames_cache: Dictionary = {}
 
 
 static func load_png(path: String) -> Texture2D:
+	path = effective_source(path)
 	if path.is_empty():
 		return null
 	if _tex_cache.has(path):
@@ -58,7 +86,8 @@ static func skin_sheet_path(skin_id: String, context: String) -> String:
 
 # In an imported installation the logical texture exists but raw PNG bytes need
 # not. Keep source hot-replacement and avoid permanently caching full-size E1/E2.
-static func evolution_image(path: String) -> Image:
+static func evolution_image(path: String, project_neon: bool = true) -> Image:
+	if project_neon: path = effective_source(path)
 	if FileAccess.file_exists(path):
 		var source := Image.new()
 		if source.load_png_from_buffer(FileAccess.get_file_as_bytes(path)) == OK:
@@ -87,6 +116,10 @@ static func build_actor_frames(actor: String, skin_id: String, context: String, 
 		form = route + "_" + str(tier)
 	var cell := expected_cell_size(actor, context, art)
 	var key := "%s/%s/%s/%d" % [actor, skin_id, context, cell] + form
+	var tube := skin_id in TUBE_SKUS and tube_revision()
+	var neon_shader := skin_id in NEON_SHADER_SKUS and tube_revision()
+	if tube: key += "#m21tube1"
+	if neon_shader: key += "#m21neonshader"
 	if _frames_cache.has(key):
 		return _frames_cache[key]
 	var img: Image
@@ -138,6 +171,12 @@ static func build_actor_frames(actor: String, skin_id: String, context: String, 
 	# Identify the actual loaded body, not just an outfit requesting a missing PNG.
 	sf.set_meta(&"m18_skin", skin_id)
 	sf.set_meta(&"m18_form", form)
+	if tube:
+		var origin_path:=skin_sheet_path(skin_id,context) if form.is_empty() else BASE+"skins/"+skin_id+"/evo_"+form+".png"
+		sf.set_meta(&"m21_neon_version",1)
+		sf.set_meta(&"m21_neon_path",effective_source(origin_path))
+	if neon_shader:
+		sf.set_meta(&"m21_neon_shader",true)
 	sf.remove_animation(&"default")
 	var add_clip := func(name: String, indices: Array, fps: float, loop: bool) -> void:
 		var sn := StringName(name)
@@ -201,7 +240,17 @@ static func build_actor_frames(actor: String, skin_id: String, context: String, 
 		add_clip.call("m12_down", [12, 13], 6.0, false)
 		add_clip.call("m12_restore", [13, 14, 0], 8.0, false)
 	if actor == "bigmouth" and form.is_empty():
-		PetLandmarks.install(sf, img, cell, skin_id, context == "life")
+		# The new exterior light is not flesh: measure original paw contact only.
+		var fit_img:=img
+		if tube and context=="life":
+			var unlit:=evolution_image(skin_sheet_path(skin_id,context),false)
+			if unlit!=null:
+				if unlit.is_compressed():unlit.decompress()
+				if unlit.get_format()!=Image.FORMAT_RGBA8:unlit.convert(Image.FORMAT_RGBA8)
+				if unlit.get_size()!=Vector2i(target_side,target_side):
+					unlit.resize(target_side,target_side,Image.INTERPOLATE_LANCZOS if target_side<unlit.get_width() else Image.INTERPOLATE_CUBIC)
+				fit_img=unlit
+		PetLandmarks.install(sf, fit_img, cell, skin_id, context == "life")
 	if context == "battle" and actor in ["bigmouth", "claude"]:
 		PetLandmarks.install_battle_fit(sf, skin_id, form)
 	_frames_cache[key] = sf
@@ -210,6 +259,8 @@ static func build_actor_frames(actor: String, skin_id: String, context: String, 
 
 static func scene_texture(skin_id: String, variant: String = "default") -> Texture2D:
 	var dir := BASE + "scenes/" + skin_id + "/"
+	# Versioned underpainting follows the original authored, upright tubes.
+	if skin_id == "m18_home_neon":dir = "res://assets/garden_guard_m21/home_neon/"
 	if variant != "default" and not variant.is_empty():
 		var vpath := dir + variant + ".png"
 		var vtex := load_png(vpath)
@@ -233,6 +284,7 @@ static func item_icon(id: String) -> Texture2D:
 		var sf := build_actor_frames(String(spec.targets[0]), id, "battle", null)
 		return sf.get_frame_texture(&"idle", 0) if sf != null else null
 	if asset_kind in ["scene_home", "scene_prop", "scene_seed"]:
+		if id == "m18_home_neon":return scene_texture(id,"thumb")
 		var st := load_png(BASE + "scenes/" + id + "/thumb.png")
 		if st != null:
 			return st

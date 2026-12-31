@@ -1,0 +1,67 @@
+{
+  "kind": "layouts",
+  "native": true,
+  "pid": 18256,
+  "passed": true,
+  "exit_code": 0,
+  "exited": true,
+  "checks": 36,
+  "seconds": 32.047,
+  "iso": "D:\\code\\rabbit new art\\cute-\\tmp\\m21-gift-2cd794e5a5104caf8da4ba926f4e6921",
+  "evidence": "design\\garden-guard\\m21\\evidence\\gift-20261231-090809-763cc31b\\layouts",
+  "fail": [],
+  "engine_errors": [],
+  "notes": [],
+  "source_receipts": 8,
+  "source_preflight": {
+    "project": "D:\\code\\rabbit new art\\cute-\\game",
+    "main": "res://scenes/garden_guard/campaign.tscn",
+    "namespace": "GardenGuard",
+    "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+    "configured_only": true
+  },
+  "snapshot": {
+    "book": {},
+    "coins": 6000,
+    "cycle": 1,
+    "elapsed_ms": 5538,
+    "gid": "G278"
+  },
+  "shots": [
+    {
+      "name": "hud-G001.png",
+      "size": "(2680, 1508)"
+    },
+    {
+      "name": "hud-G003.png",
+      "size": "(2680, 1508)"
+    },
+    {
+      "name": "hud-G041.png",
+      "size": "(2680, 1508)"
+    },
+    {
+      "name": "hud-G051.png",
+      "size": "(2680, 1508)"
+    },
+    {
+      "name": "hud-G143.png",
+      "size": "(2680, 1508)"
+    },
+    {
+      "name": "hud-G200.png",
+      "size": "(2680, 1508)"
+    },
+    {
+      "name": "hud-G201.png",
+      "size": "(2680, 1508)"
+    },
+    {
+      "name": "hud-G278.png",
+      "size": "(2680, 1508)"
+    }
+  ],
+  "real_wait": {},
+  "seeded_from": null,
+  "scope": "Developer-run; real elapsed wait in real arm; synthetic input and controlled setups, not human QA."
+}

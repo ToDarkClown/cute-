@@ -1121,6 +1121,12 @@ class S5Checker(S4Checker):
   self.require(not (set(deployed_images)&set(m20_images)),'m20_dynamic_skin_overlap','Separate M18 SKU scope')
   deployed_images.update(m20_images)
   if m20_images:self.stages['m20_dynamic_shop']={'status':'checked','images':len(m20_images),'scope':'signed SKU, route and prior source receipts'}
+  from m21_player_delta import art_registration as m21_registration
+  m21_images,m21_errors=m21_registration(self.root)
+  for msg in m21_errors:self.error("m21_art_origin_delta",msg)
+  self.require(not(set(deployed_images)&set(m21_images)),"m21_art_overlap","M21 art is additive, never replaces registered originals")
+  deployed_images.update(m21_images)
+  if m21_images:self.stages["m21_art_delta"]={"status":"checked","images":len(m21_images),"scope":"source and independent SKU authority"}
   from m19_player_delta import art_registration as m19_registration
   m19_images,m19_errors=m19_registration(self.root)
   for msg in m19_errors:self.error('m19_original_art_registration',msg)

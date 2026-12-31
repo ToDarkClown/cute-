@@ -1,0 +1,10 @@
+warning: in the working copy of 'design/garden-guard/asset_registry.json', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'design/garden-guard/素材总登记表.md', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'game/scripts/garden_guard/m18_shader_finishes.gd', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'game/scripts/garden_guard/s5_cosmetic_visuals.gd', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'tools/build_asset_registry.py', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'tools/m15_export_policy.py', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'tools/m16_player_delta.py', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'tools/m20_player_delta.py', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'tools/tests/test_m20_player_delta.py', CRLF will be replaced by LF the next time Git touches it
+{"schema": "m20.asset-disposition/1", "head": "ac9facd8b0ea554eb11ae6b4affcb40d88a9262e", "census_files": 4974, "import_or_uid_sidecars_observed": 3451, "frozen_originals_rewritten": false, "disposition_counts": {"dynamic_or_registered": 890, "dynamic_shop": 252, "fixture_or_tool_edge": 1, "formal_projection": 1137, "historical_projection": 425, "projection_source": 823, "protected_local_change": 81, "retained_fixture_or_source": 125, "retained_with_named_reason": 4, "source_edge": 1165, "uncertain_preserved": 71}, "fewer_literal_edges_than_preset_or_none": 1092, "files_without_source_after": [], "identical_digest_groups": 558, "deleted_count": 101, "deleted_bytes": 3205201}

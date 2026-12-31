@@ -1,0 +1,39 @@
+{
+  "case": "cold",
+  "dirs": {
+    "APPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-ff264d62e5fa4579a71cff5423b05f53\\APPDATA",
+    "LOCALAPPDATA": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-ff264d62e5fa4579a71cff5423b05f53\\LOCALAPPDATA",
+    "TEMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-ff264d62e5fa4579a71cff5423b05f53\\TEMP",
+    "TMP": "D:\\code\\rabbit new art\\cute-\\tmp\\checks\\m20-experience-ff264d62e5fa4579a71cff5423b05f53\\TMP"
+  },
+  "cmd": [
+    "D:\\godot\\Godot_v4.7.2-stable_win64.exe",
+    "--path",
+    "D:\\code\\rabbit new art\\cute-\\game",
+    "--accessibility",
+    "disabled",
+    "--log-file",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m20\\evidence\\experience\\20261231-010811-cold-ff264d62\\godot.log",
+    "--script",
+    "res://tests/m20_experience_probe.gd",
+    "--headless",
+    "--",
+    "D:\\code\\rabbit new art\\cute-\\design\\garden-guard\\m20\\evidence\\experience\\20261231-010811-cold-ff264d62\\m20_experience_probe.json",
+    "--test-user",
+    "--case=cold"
+  ],
+  "fixture": "synthetic terms previously accepted, isolated only",
+  "utc": "2026-12-30T17:08:11.855606+00:00",
+  "exit": 0,
+  "seconds": 9.437,
+  "exited": true,
+  "error": "",
+  "engine_errors": [],
+  "notes": [],
+  "evidence_complete": true,
+  "checks": 13,
+  "observed_failures": [],
+  "product_failures": [],
+  "product_pass": true,
+  "report_sha256": "40a594c9adc9c0e2b545f696c93396df0122b7dbf45e6d9dc3e957091bfcf76d"
+}

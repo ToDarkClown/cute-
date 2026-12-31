@@ -1,0 +1,211 @@
+{
+  "schema": "m21.gift.qa/1",
+  "suite": "all",
+  "expected": [
+    "controlled",
+    "layouts",
+    "modes",
+    "cold-ready",
+    "graduation",
+    "real",
+    "cold-partial"
+  ],
+  "passed": false,
+  "rows": [
+    {
+      "kind": "controlled",
+      "native": false,
+      "pid": 34024,
+      "passed": true,
+      "exit_code": 0,
+      "exited": true,
+      "checks": 48,
+      "seconds": 7.875,
+      "iso": "D:\\code\\rabbit new art\\cute-\\tmp\\m21-gift-a9f57b9c4ead48a58bb76eabfa74ca16",
+      "evidence": "design\\garden-guard\\m21\\evidence\\gift-20261231-090809-763cc31b\\controlled",
+      "fail": [],
+      "engine_errors": [],
+      "notes": [],
+      "source_receipts": 1,
+      "source_preflight": {
+        "project": "D:\\code\\rabbit new art\\cute-\\game",
+        "main": "res://scenes/garden_guard/campaign.tscn",
+        "namespace": "GardenGuard",
+        "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+        "configured_only": true
+      },
+      "snapshot": {
+        "book": {
+          "awards": {
+            "m21/online_gift/1": {
+              "credited": 500,
+              "kind": "online_gift",
+              "source": "online_gift",
+              "total": 500
+            },
+            "m21/online_gift/2": {
+              "credited": 500,
+              "kind": "online_gift",
+              "source": "online_gift",
+              "total": 500
+            },
+            "m21/online_gift/3": {
+              "credited": 500,
+              "kind": "online_gift",
+              "source": "online_gift",
+              "total": 500
+            },
+            "m21/online_gift/4": {
+              "credited": 500,
+              "kind": "online_gift",
+              "source": "online_gift",
+              "total": 500
+            },
+            "m21/online_gift/5": {
+              "credited": 500,
+              "kind": "online_gift",
+              "source": "online_gift",
+              "total": 500
+            }
+          },
+          "queue": [],
+          "seen": {
+            "legacy/qa/m21/redeem/1": true,
+            "legacy/qa/m21/redeem/rest": true
+          },
+          "serial": 8,
+          "version": 1
+        },
+        "coins": 1000000000,
+        "cycle": 6,
+        "elapsed_ms": 0,
+        "gid": "G001"
+      },
+      "shots": [],
+      "real_wait": {},
+      "seeded_from": null,
+      "scope": "Developer-run; real elapsed wait in real arm; synthetic input and controlled setups, not human QA."
+    },
+    {
+      "kind": "layouts",
+      "native": true,
+      "pid": 18256,
+      "passed": true,
+      "exit_code": 0,
+      "exited": true,
+      "checks": 36,
+      "seconds": 32.047,
+      "iso": "D:\\code\\rabbit new art\\cute-\\tmp\\m21-gift-2cd794e5a5104caf8da4ba926f4e6921",
+      "evidence": "design\\garden-guard\\m21\\evidence\\gift-20261231-090809-763cc31b\\layouts",
+      "fail": [],
+      "engine_errors": [],
+      "notes": [],
+      "source_receipts": 8,
+      "source_preflight": {
+        "project": "D:\\code\\rabbit new art\\cute-\\game",
+        "main": "res://scenes/garden_guard/campaign.tscn",
+        "namespace": "GardenGuard",
+        "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+        "configured_only": true
+      },
+      "snapshot": {
+        "book": {},
+        "coins": 6000,
+        "cycle": 1,
+        "elapsed_ms": 5538,
+        "gid": "G278"
+      },
+      "shots": [
+        {
+          "name": "hud-G001.png",
+          "size": "(2680, 1508)"
+        },
+        {
+          "name": "hud-G003.png",
+          "size": "(2680, 1508)"
+        },
+        {
+          "name": "hud-G041.png",
+          "size": "(2680, 1508)"
+        },
+        {
+          "name": "hud-G051.png",
+          "size": "(2680, 1508)"
+        },
+        {
+          "name": "hud-G143.png",
+          "size": "(2680, 1508)"
+        },
+        {
+          "name": "hud-G200.png",
+          "size": "(2680, 1508)"
+        },
+        {
+          "name": "hud-G201.png",
+          "size": "(2680, 1508)"
+        },
+        {
+          "name": "hud-G278.png",
+          "size": "(2680, 1508)"
+        }
+      ],
+      "real_wait": {},
+      "seeded_from": null,
+      "scope": "Developer-run; real elapsed wait in real arm; synthetic input and controlled setups, not human QA."
+    },
+    {
+      "kind": "modes",
+      "native": true,
+      "pid": 24792,
+      "passed": false,
+      "exit_code": 0,
+      "exited": true,
+      "checks": 46,
+      "seconds": 38.031,
+      "iso": "D:\\code\\rabbit new art\\cute-\\tmp\\m21-gift-474dae3060084541a13084e0433b8043",
+      "evidence": "design\\garden-guard\\m21\\evidence\\gift-20261231-090809-763cc31b\\modes",
+      "fail": [],
+      "engine_errors": [
+        "SCRIPT ERROR: Invalid access to property or key 'battle_cosmetic_fx_compact' on a base object of type 'Dictionary'.",
+        "ERROR: 8 RID allocations of type 'N5GLES37TextureE' were leaked at exit.",
+        "ERROR: 2 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.",
+        "ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.",
+        "ERROR: Texture with GL ID of 410: leaked 1364 bytes.",
+        "ERROR: Texture with GL ID of 411: leaked 1364 bytes.",
+        "ERROR: Texture with GL ID of 412: leaked 1364 bytes.",
+        "ERROR: Texture with GL ID of 413: leaked 1364 bytes.",
+        "ERROR: Texture with GL ID of 414: leaked 1364 bytes.",
+        "ERROR: Texture with GL ID of 415: leaked 1364 bytes.",
+        "ERROR: Texture with GL ID of 416: leaked 1364 bytes.",
+        "ERROR: Texture with GL ID of 417: leaked 1364 bytes."
+      ],
+      "notes": [],
+      "source_receipts": 3,
+      "source_preflight": {
+        "project": "D:\\code\\rabbit new art\\cute-\\game",
+        "main": "res://scenes/garden_guard/campaign.tscn",
+        "namespace": "GardenGuard",
+        "index_sha256": "0fa0e5a2d36f93447ca1a0e050c32ef331332ce2d86f468e9ebc2830e5f309e4",
+        "configured_only": true
+      },
+      "snapshot": {
+        "book": {},
+        "coins": 6000,
+        "cycle": 1,
+        "elapsed_ms": 300000,
+        "gid": "G002"
+      },
+      "shots": [
+        {
+          "name": "controlled-ready-before-normal-exit.png",
+          "size": "(2680, 1508)"
+        }
+      ],
+      "real_wait": {},
+      "seeded_from": null,
+      "scope": "Developer-run; real elapsed wait in real arm; synthetic input and controlled setups, not human QA."
+    }
+  ],
+  "full_gift": false,
+  "checks": 130
+}
